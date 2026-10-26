@@ -346,16 +346,48 @@ def held_claim_ids(queue_day: str, supply: Path = SUPPLY) -> set[str]:
 # Claims about Kenneth (ultron P1-4). Two layers, both deny:
 #   1. bin/career/send_day.unconfirmed_claim: the manual pack's own detector,
 #      re-run on the exact body about to be sent (never trusted from supply.json).
-#   2. An ALLOWLIST for auto-send only: a first-person sentence asserting
-#      experience must contain a phrase from confirmed-claims.json. The detector
-#      knows five shapes; this knows the verbs. School/year/major ("I study math
-#      finance at Seton Hall") is not an experience claim and passes.
+#   2. A real ALLOWLIST for auto-send only (ultron re-gate R-P1-2: a verb list let
+#      7 of 9 real claims through). EVERY first-person sentence must either fully
+#      match one of a few safe templates (greeting, the ask, wanting to learn,
+#      scheduling, the bare school/year/major line) or contain a phrase from
+#      confirmed-claims.json. Anything else goes to the manual pack, where
+#      Kenneth reads it. The identity template stops at the major: "I'm a
+#      sophomore at Seton Hall and cover industrials" fails.
 CLAIMS_OK = OUTREACH / "confirmed-claims.json"
 SEND_DAY = REPO / "bin" / "career"
-EXPERIENCE = re.compile(
-    r"\bI(?:'ve| have| had)?\s+(?:also\s+|already\s+)?(interned|intern|worked|work|built|build|ran|run|founded|found|"
-    r"started|covered|cover|managed|manage|led|lead|traded|trade|pitched|placed|won|launched|grew|sold|"
-    r"closed|raised|hired|shipped|co-founded|cofounded)\b", re.I)
+FIRST_PERSON = re.compile(r"\b(?:I|I'(?:m|ve|d|ll)|me|my|mine|we|our|ours|us)\b", re.I)
+_SCHOOL = r"(?:at |from )?(?:seton hall(?: university)?|stillman)"
+_MAJOR = r"(?:math(?:ematical)? finance|finance|mathematics|math)"
+SAFE = [re.compile(p, re.I) for p in (
+    r"(?:hi|hello|hey|dear) [a-z][a-z .'-]{0,40}[,.!]?",                                        # greeting
+    r"(?:thanks|thank you)(?: so much| again| for (?:reading|your time|considering it))?[,.!]?",  # thanks
+    r"(?:best|thanks|regards|best regards|all the best),?(?: kenneth(?: lionel)?)?",              # sign-off
+    r"(?:could|can|would) (?:we|i) [^.?!]{1,140}\?",                                             # the ask
+    r"would you (?:be open to|have|be up for|be willing to) [^.?!]{1,140}\?",                    # the ask
+    r"i(?:'d| would) (?:like|love|value|be glad|be grateful|appreciate (?:the chance|it)) (?:to )?(?:hear|learn|ask|understand|talk|chat)\b[^.?!]{0,140}[.?!]",
+    r"i(?:'m| am) (?:curious|trying to (?:learn|understand)|hoping to (?:learn|understand)) (?:about |what |how |why |whether )[^.?!]{1,140}[.?!]",
+    r"i(?:'ll| will| can| am|'m) (?:happy |glad )?(?:to )?(?:work|fit) around (?:your|whatever)\b[^.?!]{0,80}[.!]",
+    r"i(?:'m| am) an? (?:freshman|sophomore|first-year|second-year)(?: student)? " + _SCHOOL + r"(?:,? (?:studying|majoring in) " + _MAJOR + r")?[.!]",
+    r"i(?:'m| am) an? (?:freshman|sophomore|first-year|second-year)(?: student)? (?:studying|majoring in) " + _MAJOR + r",? " + _SCHOOL + r"[.!]",
+    r"i (?:study|major in) " + _MAJOR + r",? " + _SCHOOL + r"[.!]",
+)]
+
+
+def _norm_sentence(s: str) -> str:
+    s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    return " ".join(s.split())
+
+
+def first_person_problems(body: str, ok: list[str]) -> list[str]:
+    for para in re.split(r"\n\s*\n", body.strip()):
+        for s in re.split(r"(?<=[.?!])\s+|\n", para):
+            s1 = _norm_sentence(s)
+            if not s1 or not FIRST_PERSON.search(s1):
+                continue
+            if any(p.fullmatch(s1) for p in SAFE) or any(o in s1.lower() for o in ok):
+                continue
+            return [f"first-person sentence not on the auto-send allowlist (Kenneth confirms claims): {s1[:90]!r}"]
+    return []
 
 
 def confirmed_claims() -> list[str]:
@@ -380,10 +412,7 @@ def claim_problems(body: str) -> list[str]:
         return [f"claim gate unavailable: {exc}"]
     except Exception as exc:  # noqa: BLE001
         return [f"claim gate failed: {exc!r}"]
-    for s in re.split(r"(?<=[.?!])\s+", body):
-        if EXPERIENCE.search(s) and not any(o in s.lower() for o in ok):
-            out.append(f"experience claim not in confirmed-claims.json (auto-send allowlist): {s.strip()[:80]!r}")
-            break
+    out.extend(first_person_problems(body, ok))
     return out
 
 

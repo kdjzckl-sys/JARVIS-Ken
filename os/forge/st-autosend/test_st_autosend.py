@@ -39,7 +39,7 @@ def contact_text(**kw) -> str:
 
 BODY = ("Hi Pat,\n\nYou ran the CLO warehouse desk through the 2023 spread blowout and then moved over to agency CMBS. "
         "I am curious what changed in how you size risk after that move.\n\n"
-        "I study math finance at Seton Hall and I am trying to learn how a securitized desk actually prices a new issue. "
+        "I study math finance at Seton Hall. I am trying to learn how a securitized desk actually prices a new issue. "
         "Would you have time on Thursday afternoon for a short call?\n\nThanks,\nKenneth")
 
 
@@ -223,6 +223,53 @@ class PolicyGates(Base):
 
     def test_missing_contact(self):
         self.assertTrue(self.check(msg(id="nobody-here")))
+
+
+class ClaimAllowlist(unittest.TestCase):
+    """ultron re-gate R-P1-2: 7 real queue claims + 9 synthetic forms must all go manual."""
+    DENY = [
+        # real, 2026-10-26 queue / st-emails.json
+        "I wrote the healthcare allocation on our student fund.",
+        "I backtested a 12-month momentum screen on the SOX this summer.",
+        "I'm a sophomore at Seton Hall and cover industrials in our student investment fund.",
+        "So far I've only covered companies one sector at a time.",
+        "I study math finance while building and running two AI systems on the side.",
+        "I help run the Hall Street Fund.",
+        "I'm building a model of how the Fed reacts.",
+        # synthetic
+        "I'm interning at a bank this fall.",
+        "I recently interned on a desk.",
+        "I spent the summer on a rates desk.",
+        "I was a summer analyst at a boutique.",
+        "I’ve interned twice.",
+        "My internship at a fund taught me a lot.",
+        "I currently run a small book.",
+        "I helped build a pricing tool.",
+        "I am an analyst on the student fund.",
+    ]
+    PASS = [
+        "Hi Pat,",
+        "I'm a sophomore at Seton Hall studying math finance.",
+        "I am a sophomore studying mathematical finance at Seton Hall.",
+        "I study math finance at Seton Hall.",
+        "Would you have 15 minutes on Thursday afternoon?",
+        "Could we find a time next week?",
+        "I'd love to hear how you think about risk after that move.",
+        "I'm curious how the desk changed after 2023.",
+        "I'm happy to work around your schedule.",
+        "Thanks,",
+    ]
+
+    def test_claims_go_manual(self):
+        for s in self.DENY:
+            self.assertTrue(P.first_person_problems(s, []), s)
+
+    def test_safe_lines_pass(self):
+        for s in self.PASS:
+            self.assertEqual(P.first_person_problems(s, []), [], s)
+
+    def test_confirmed_phrase_unlocks(self):
+        self.assertEqual(P.first_person_problems("I help run the Hall Street Fund.", ["help run the hall street fund"]), [])
 
 
 class HookShape(unittest.TestCase):
