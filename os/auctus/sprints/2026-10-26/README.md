@@ -56,3 +56,14 @@ Four follow-up runs reach queue position 40. That covers 3 of the 11 A-tier befo
 9. Carried decisions (no change): site ownership (auctus owns, forge ships; manifest edit is JARVIS's/yours), reel verdicts on the review page, and the founder-on-camera reel call.
 
 Open for ANVIL (not routed today, RAM at 493 MB): UTMs on the 5 `/insights` booking links, the stale Issue 08 site page (July numbers), and a supported second-touch path in autosend that only Ultron can gate.
+
+## Addendum, ~15:15 ET (second TORQUE seat, after Kenneth's 10-26 answers)
+
+The 14:00 seat did NOT die: it finished everything above by 14:22. This pass checked what changed after that and did only the new work.
+
+- **Nothing moved since 14:22.** No live sends today (every 10-26 audit row is a dry run), no new log.csv activity, and Calendly Fri 10-30 is still 10/10 open and Sat 10-31 13/13: 0 bookings.
+- **`CALENDLY_TOKEN` is not set** at User scope yet. The calendly MCP also failed to connect in this session. Once you set the token, restart the seat (the MCP reads the env when it starts), then say "check Calendly" and TORQUE verifies the 3 questions through the API.
+- **New dead link found:** the LinkedIn post `li-op-free-calls-fri-sat` (posted 10-22) links to the deleted `strategy-call` event. Edit the post and swap in `https://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=linkedin-personal&utm_medium=post&utm_campaign=li-op-free-calls-fri-sat`.
+- **Reels decision, now tracked:** `os/auctus/content/reels/template-ledger/` (`ledger.py`, Class C). It applies conditions 1-3 of `decisions/2026-10-26-reels-autopost-after-proven-template.md` per template and never prints PROVEN. Auctus IG has 0 reels, so nothing is eligible. Before your first reel, log the last 10 posts' reach from Insights so the median bar exists (README there).
+- **Auto-send (your "send emails by yourself"):** for Auctus that's already ratified (09-28). What blocks the daily task is Ultron's pre-install list. TORQUE built item 1 today (RG3-1: a logged callback note or call now holds the follow-up 3 business days; 129 tests; 0 of today's queue affected). Still open: Ultron re-pins `send_cdp.py`, you file the P1-3 risk acceptance via JARVIS, and one supervised `--headed` run by you. Brief for ANVIL: `os/auctus/routed/2026-10-26-anvil-rg3-1-and-open-items.md`. ANVIL is open but not a messageable peer, so paste that path into its tab.
+- Site ownership: still waiting on your yes. TORQUE didn't touch the manifest.
