@@ -38,6 +38,23 @@ Image assets come from `../journey-posters-v2/assets/` and `../journey-posters/a
 - **Don't use Ink Free / Courier New for anything that ships elsewhere.** 15, 18, 23, 24 and 28 use those
   Windows system fonts for handwriting and typewriter text. They render on this box only.
 
+## Status 2026-10-26 (OUTCRY)
+
+All twenty rendered 2026-10-23 21:04-21:10 and shipped to `Downloads/Unity-Journey-Posters/v3/` with the
+contact sheet. That transcript cuts off mid-build because the disk filled, but the build finished. Nothing is left to render.
+
+**HOLD: the date is not confirmed by Nasdaq.** Dawn Padilla (Jeff's EA), 2026-10-23: Jeff "is waiting for
+confirmation from our Nasdaq Purpose team before I'm able to schedule this speaking event on the calendar."
+The Gaiters/Nasdaq thread is still titled "November 4th - Seton Hall University x Jeff Thomas Student Program",
+and every poster here says Mon 11/9. On 10-26 Gaiters sent Nasdaq the session brief: "Capital, Growth & Leadership",
+a fireside chat with Jeff and "most likely" John as the second chair. No date is written down on either side.
+Until Nasdaq puts it on Jeff's calendar:
+- **Poster 18 (memo) carries a CONFIRMED stamp.** Don't use it until the date is booked.
+- If the date moves, v3 does NOT follow FACTS: no v3 poster uses `{{DAY_LONG}}`. The date is hand-set in
+  `posters.tpl.html` (13 x "11.09", the calendar's big 9, plus prose such as "Monday, November 9" and "09 NOV").
+  Grep the template for 11.09, Nov, November and 09, edit every hit, then re-run in batches of 5.
+- "One guest. No panel." (22) still holds: John moderating isn't a panel.
+
 ## Open before anything posts (same as v1/v2)
 
 - [ ] **RSVP link.** Every poster says "RSVP link pending". Re-run with `--rsvp`.

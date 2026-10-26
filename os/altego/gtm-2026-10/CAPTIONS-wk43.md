@@ -4,10 +4,10 @@ Plain, short, his voice. No hashtag walls (3 max, only where they name a real co
 
 **Hook headlines (after the funnel deploy only):** add `&h=<key>` to the bio link so the landing headline echoes the reel. 41 -> `h=quit`, 33 -> `h=habit`, 36 -> `h=standard`, 35 -> `h=become`. Posts without a key (30, 31, 34, 39, 42) keep the default headline. `h` is LIVE since the 10-22 deploy (checked: ?h=quit renders "Take the test. Tell me where you'd quit."). Ready-to-register draft for 41: areas/content/altego/drafts/2026-10-22-ep41-zero-started.md.
 
-## 41 · Thu 10-22 · bio: alt-ego.org/?via=kenneth-ep41
-Last week 13 people visited my site. Zero started the test.
+## 41 · the day after ep24 · bio: alt-ego.org/?via=kenneth-ep41&h=quit
+The week before I fixed it, 13 people visited my site. Zero started the test.
 
-Turns out the first question was the heaviest one, and you had to sign in before you could even see it. As of today both are fixed: no sign-in, easiest question first.
+Turns out the first question was the heaviest one, and you had to sign in before you could even see it. Both are fixed now: no sign-in, easiest question first.
 
 I'm posting the real numbers every week so you can watch them move. Take it and tell me where you'd quit. Link in bio.
 

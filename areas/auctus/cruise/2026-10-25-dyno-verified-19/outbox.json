@@ -2,7 +2,7 @@
   "batch_id": "2026-10-25-dyno-verified-19",
   "from": "kenneth@auctussystemsops.com",
   "built": "2026-10-25",
-  "status": "STAGED, DRAFT ONLY. Not authorized, not sent. Kenneth must run bin/outbound/auctus_autosend.py to execute send gate. Day/time asks are forward-looking from send date: nearest available Fri Oct 31 / Sat Nov 1.",
+  "status": "HELD - DO NOT SEND (TORQUE 2026-10-26): 19/19 duplicate leads already staged in w43 queues; Mid-Realty already sent 10-20; 15/19 name unbookable times. See DO-NOT-SEND.md. STAGED, DRAFT ONLY. Not authorized, not sent. Kenneth must run bin/outbound/auctus_autosend.py to execute send gate. Day/time asks are forward-looking from send date: nearest available Fri Oct 31 / Sat Nov 1.",
   "upstream": "areas/auctus/dyno/2026-10-25-verify-each-lead-in-the-attached-bmw-batch-icp-f/brief.md",
   "messages": [
     {
