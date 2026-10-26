@@ -40,7 +40,8 @@ def contact_text(**kw) -> str:
 BODY = ("Hi Pat,\n\nYou ran the CLO warehouse desk through the 2023 spread blowout and then moved over to agency CMBS. "
         "I am curious what changed in how you size risk after that move.\n\n"
         "I study math finance at Seton Hall. I am trying to learn how a securitized desk actually prices a new issue. "
-        "Would you have time on Thursday afternoon for a short call?\n\nThanks,\nKenneth")
+        "Would you be open to a short call? I'm free Monday, Wednesday or Friday and will work around your schedule."
+        "\n\nThanks,\nKenneth")
 
 
 def msg(**kw) -> dict:
@@ -156,7 +157,7 @@ class PolicyGates(Base):
         generic = BODY.replace("You ran the CLO warehouse desk through the 2023 spread blowout and then moved over to agency CMBS.",
                                "I am a sophomore at Seton Hall studying math finance and want to learn about markets.")
         r = self.check(msg(body=generic))
-        self.assertTrue(any("nothing specific" in x for x in r), r)
+        self.assertTrue(any("nothing specific" in x or "only one recipient-specific anchor" in x for x in r), r)
 
     def test_anchor_shared_with_other_live_recipient_does_not_count(self):
         self.write("sam-other", email="so@example.com")   # same Why-them text = same anchors
@@ -218,6 +219,75 @@ class PolicyGates(Base):
         r = self.check(msg(body=one))
         self.assertTrue(any("only one recipient-specific anchor" in x or "nothing specific" in x for x in r), r)
 
+    # ---- OUTCRY gate spec (os/career/routed/2026-10-26-anvil-st-autosend-gate-spec.md)
+    def test_ask_lint_non_mwf_day(self):
+        r = self.check(msg(body=BODY.replace("Monday, Wednesday or Friday", "Tuesday or Thursday")))
+        self.assertTrue(any("ask lint" in x for x in r), r)
+
+    def test_over_100_words(self):
+        long = BODY.replace("I am curious what changed", "I am curious what changed " + "and how the desk evolved " * 8)
+        r = self.check(msg(body=long))
+        self.assertTrue(any("max 100" in x or "words" in x for x in r), r)
+
+    def test_email_status_pattern_refused(self):
+        self.write("pat-test", email_status="pattern")
+        self.assertTrue(any("email_status" in r for r in self.check()))
+
+    def test_email_status_verified_suffices(self):
+        self.write("pat-test", email_status="verified", channel_verified="", email_verified="")
+        self.assertEqual(self.check(), [])
+
+    def test_md_level_held(self):
+        r = self.check(gate_rows={"pat-test": {"verdict": "SEND", "level": "md"}})
+        self.assertTrue(any("MD" in x for x in r), r)
+
+    def test_md_small_firm_ok(self):
+        self.assertEqual(self.check(gate_rows={"pat-test": {"verdict": "SEND", "level": "md_small_firm"}}), [])
+
+    def test_positions_note(self):
+        p = self.contacts / "pat-test.md"
+        p.write_text(p.read_text(encoding="utf-8") + "\n## Notes\n\n- Careers page: \"Please do not contact employees "
+                     "of the firm directly regarding open positions.\"\n", encoding="utf-8")
+        self.assertEqual(self.check(), [])          # this email mentions no position
+        r = self.check(msg(body=BODY.replace("prices a new issue", "hires for an internship")))
+        self.assertTrue(any("positions" in x for x in r), r)
+
+    def test_queue_verdict_absent_is_derived(self):
+        m = msg()
+        del m["verdict"]
+        self.assertEqual(self.check(m), [])
+
+    def test_designed_intro_and_ask_may_repeat(self):
+        intro = "I study math finance at Seton Hall."
+        ask = "Would you be open to a short call? I'm free Monday, Wednesday or Friday and will work around your schedule."
+        a = msg(body=f"Hi Pat,\n\n{intro}\n\nYou ran the CLO warehouse desk through the 2023 spread blowout and then "
+                     f"moved over to agency CMBS. I'd like to hear what changed in how you size risk.\n\n{ask}\n\nBest,")
+        self.write("sam-other", email="so@example.com", role="Director, Municipal Syndicate Desk",
+                   firm="Other Bank")
+        so = self.contacts / "sam-other.md"
+        so.write_text(so.read_text(encoding="utf-8").replace(
+            "Ran the CLO warehouse desk through the 2023 spread blowout, then moved to agency CMBS.",
+            "Priced the Hudson Yards general obligation deal and teaches a muni course at Fordham."), encoding="utf-8")
+        P.outreach_score()._DF_CACHE.clear()
+        b = msg(id="sam-other", to="so@example.com",
+                body=f"Hi Sam,\n\n{intro}\n\nYou priced the Hudson Yards general obligation deal and teach a muni "
+                     f"course at Fordham. I'd like to hear how syndicate work shapes the way you teach it.\n\n{ask}\n\nBest,")
+        r = self.check(a, live=[a, b], gate_rows={"pat-test": {"verdict": "SEND"}})
+        self.assertEqual(r, [], r)
+
+    def test_quoted_fact_counts_as_phrase(self):
+        self.write("pat-test", role="Trader", firm="Example Bank")   # anchors now weak
+        p = self.contacts / "pat-test.md"
+        p.write_text(p.read_text(encoding="utf-8") + "\n## Gate\n\n| Why-them quote | Told a trade paper the desk has "
+                     "\"a big following with accounts in taxable munis\". |\n", encoding="utf-8")
+        fm = P.contact("pat-test")
+        para = "You told a trade paper the desk has a big following with accounts in taxable munis."
+        self.assertIsNotNone(P.fact_phrase("pat-test", fm, para, ["pat-test"]))
+        # a stored DRAFT section never proves itself
+        p.write_text(contact_text() + "\n## Proposed draft\n\nYou told a trade paper the desk has a big following "
+                     "with accounts in taxable munis.\n", encoding="utf-8")
+        self.assertIsNone(P.fact_phrase("pat-test", P.contact("pat-test"), para, ["pat-test"]))
+
     def test_malformed_slug(self):
         self.assertTrue(self.check(msg(id="../../etc/passwd")))
 
@@ -268,8 +338,50 @@ class ClaimAllowlist(unittest.TestCase):
         for s in self.PASS:
             self.assertEqual(P.first_person_problems(s, []), [], s)
 
-    def test_confirmed_phrase_unlocks(self):
-        self.assertEqual(P.first_person_problems("I help run the Hall Street Fund.", ["help run the hall street fund"]), [])
+    def test_confirmed_sentence_unlocks_only_whole(self):
+        ok = ["I'm Kenneth Lionel, a sophomore at Seton Hall and co-VP of the Hall Street Fund."]
+        self.assertEqual(P.first_person_problems("I’m Kenneth Lionel, a sophomore at Seton Hall and co-VP of the Hall Street Fund.", ok), [])
+        # a confirmed sentence cannot carry an appended claim
+        self.assertTrue(P.first_person_problems(
+            "I'm Kenneth Lionel, a sophomore at Seton Hall and co-VP of the Hall Street Fund, and I traded at Citadel.", ok))
+        # nor does a confirmed PHRASE unlock a sentence for auto-send
+        self.assertTrue(P.first_person_problems("I help run the Hall Street Fund.", ["help run the hall street fund"]))
+
+    def test_frames_pass_and_residue_fails(self):
+        self.assertEqual(P.first_person_problems(
+            "Execution is the part of trading I most want to learn, so I'd like to hear what has stayed constant.", []), [])
+        self.assertEqual(P.first_person_problems("Monday, Wednesday or Friday works for me, around whatever suits you.", []), [])
+        self.assertTrue(P.first_person_problems("I've started two companies of my own, so I'm curious what pulled you.", []))
+        self.assertTrue(P.first_person_problems("I'd like to hear how you trade, since I traded munis last summer.", []))
+        self.assertTrue(P.first_person_problems("As a former intern at a fund, I'd like to hear how you started.", []))
+        self.assertTrue(P.first_person_problems("Having traded rates, I'd like to hear your view.", []))
+        # about the recipient, mid-sentence: not a claim about Kenneth
+        self.assertEqual(P.first_person_problems(
+            "Your bio says you work with the high yield desks, after starting in public finance at Tucker Anthony.", []), [])
+
+
+class Signature(unittest.TestCase):
+    def test_exactly_one_name(self):
+        import transport
+        self.assertIsNone(transport.signature_problem("hi alan, ... best, -- kenneth lionel | seton hall"))
+        self.assertIn("0 times", transport.signature_problem("hi alan, ... best,"))
+        self.assertIn("2 times", transport.signature_problem("best, kenneth -- kenneth lionel | seton hall"))
+
+
+class PackLoader(unittest.TestCase):
+    def test_eclub_pack_defaults_to_first(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            d = tmp / "2026-10-26-gmail-eclub-format"
+            d.mkdir()
+            f = d / "drafts.json"
+            f.write_text('[{"id": "a", "to": "a@b.com", "subject": "s", "body": "b"}]', encoding="utf-8")
+            self.assertEqual(R.load_queue(f)[0]["kind"], "first")
+            g = tmp / "other.json"
+            g.write_text('[{"id": "a", "body": "b"}]', encoding="utf-8")
+            self.assertNotIn("kind", R.load_queue(g)[0])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 class HookShape(unittest.TestCase):

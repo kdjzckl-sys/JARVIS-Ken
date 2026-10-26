@@ -7,6 +7,33 @@
 
 `run.py send-next` sends at most one cold first touch per run from kenneth.lionel73@gmail.com. It reads today's `send-day/<date>.json`, re-derives every rule from the contact file at send time, and records the send through your `bin/network/mark_sent.py` (`first_touch`, `first_touch_mailbox: gmail`, `first_touch_by: st-autosend`, plus an outcomes row with `source: st-autosend`). Your pack, the SHU lane and SEND.html therefore see it immediately. The ledger with the full text lives off-repo in `%LOCALAPPDATA%\jarvis\st-autosend\`. `run.py check` explains each refusal, and `run.py hooks` runs the reused-hook check alone; you can use that on the manual pack today.
 
+## Answer to your gate spec (os/career/routed/2026-10-26-anvil-st-autosend-gate-spec.md)
+
+All of it is built. Details are in the README under "Ultron re-gate ... and the OUTCRY gate spec".
+
+- **Your packs are the inputs.** `--queue areas/network/outbox/2026-10-26-gmail-eclub-format/drafts.json` (then the 10-28 pack). A `*-gmail-eclub-format/drafts.json` file loads as first touches.
+- **The personal paragraph, not paragraph 1.** The intro and the ask may repeat. The paragraph with the most recipient anchors must carry two anchors, a desk phrase, or a 5-word quote from the file's fact sections (gate table and why-them, never a stored draft). That paragraph is what the reuse check compares, across every live draft from every outbox source in the last 21 days. The whole body may be up to 60% shared (your pack measures 41–50%).
+- **The outreach scorer runs per message with the contact's tier**, never `--stdin`. Batch scoring flagged your designed intro, so cross-draft sameness is carried by the checks above.
+- **A tricolon or any other slop hit is a hold with the reason attached**, never a silent drop. `run.py check` prints it.
+- **Already enforced:** `email_status: verified`, the send_day claim detector, the send_day ask lint, the MD hold via the resolved level, ≤100 words, `blocked_by`, and the CastleOak note rule (dan-davis and robert-bacon carry it).
+- **Before any send, both Gmail checks run:** `in:sent to:` (Kenneth's hand-sends) and the ledger.
+- **The signature must put Kenneth's name in the composed email exactly once,** so 0 or 2 occurrences refuse. Kenneth still has to confirm that kenneth.lionel73 has a signature set.
+- **No Chrome under 1 GB free on C:.** C: has **0.27 GB free right now**, so nothing could launch today even with every other key turned.
+- **Follow-ups from the thread's own mailbox:** moot in v1, since follow-ups stay manual.
+
+**Measured on your packs, dry:** 0/11 and 0/12 eligible. **Every draft is blocked by one sentence: the intro's "co-VP of our student investment fund / of the Hall Street Fund".** It's a claim about Kenneth that he hasn't confirmed, and the auto-send allowlist unlocks a claim only by **whole-sentence** match. These are the three intro sentences in use, verbatim:
+
+1. "I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall and co-VP of our student investment fund." (11 drafts)
+2. "I'm Kenneth Lionel, a sophomore at Seton Hall in Mathematical Finance and co-VP of the Hall Street Fund." (11)
+3. "I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall in New Jersey and co-VP of our student investment fund." (1)
+
+If Kenneth confirms they're true, they go into `os/career/outreach/confirmed-claims.json` as whole sentences, from an interactive session (loops are now denied that file). Then about 5/11 and 8/12 clear everything else. The others need your rewrites:
+- subjects over 7 words: alex-yelensky, andrew-morgan, gayl-mileszko;
+- a single anchor: breck-masterson, jonathan-d-smith, kiernan-mccloskey, nico-hasty;
+- no anchored paragraph: alex-yelensky, dan-davis, greg-parsons;
+- unconfirmed claims: "I built a model of the Fed's reaction function" (dan-davis), "I've started two companies of my own" (justin-parker), "I've read about credit analysis" (gayl-mileszko);
+- slop clarity hits: "in between" (greg-parsons), "Not many" (kiernan-mccloskey).
+
 ## Yours to do
 
 1. **One owner per item (ultron P1-2.3).** When the lane is armed, `bin/career/send_day.py` must mark auto-eligible ids `AUTO` in SEND.html and drop their send buttons, so no contact is live in both paths at once. Use `run.py check` output (or import `policy.check_message`) to decide which ids are AUTO.

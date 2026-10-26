@@ -263,6 +263,9 @@ class Session:
                 filled = squash(await p.ev(inj, target) or "")
                 if squash(body) not in filled:
                     return {"status": "not-sent", "why": "body did not land in the editor whole"}
+                sig = signature_problem(filled)
+                if sig:
+                    return {"status": "not-sent", "why": sig}
                 await asyncio.sleep(random.uniform(2, 5))
                 before_click()                  # durable CLICKING row, or raise = no click
                 clicked = await p.ev(CLICK_SEND)
@@ -276,6 +279,18 @@ class Session:
         finally:
             await asyncio.sleep(2)
             self.close_tab(tid)
+
+
+def signature_problem(editor_text: str) -> str | None:
+    """OUTCRY spec (10-10 double-name trap): the E-Club format ends "Best," and relies
+    on the mailbox signature. The composed email must carry Kenneth's name exactly
+    once: zero = unsigned (no signature set on the mailbox), two = body signed AND
+    signature appended. Either is refused before the click."""
+    n = len(re.findall(r"\bkenneth\b", editor_text.lower()))
+    if n == 1:
+        return None
+    return (f"signature: Kenneth's name appears {n} times in the composed email (need exactly 1: "
+            "'Best,' + the mailbox signature, or a signed body with no signature)")
 
 
 def desktop_ua() -> str:

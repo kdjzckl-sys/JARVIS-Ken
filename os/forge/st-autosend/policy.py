@@ -294,6 +294,50 @@ def hook_reuse(hook: str, others: dict[str, str]) -> list[str]:
     return out
 
 
+FACT_HEAD = re.compile(r"(?mi)^#{2,4}\s+(?P<h>[^\n]*)\n(?P<b>.*?)(?=^#{1,4}\s|\Z)", re.S)
+
+
+def fact_text(fm: dict) -> str:
+    """The parts of a contact file that hold sourced FACTS about the person: the
+    gate table, why-them / why-this-person, talking points, background. Any
+    section whose heading mentions a draft, touchpoints or notes is excluded, or a
+    stored copy of the email would prove itself."""
+    out = []
+    for m in FACT_HEAD.finditer(fm.get("_body", "")):
+        h = m.group("h").lower()
+        if re.search(r"draft|touchpoint|note|log|reply|follow", h):
+            continue
+        if re.search(r"gate|why|talking|background|bio|source|career|about", h):
+            out.append(m.group("b"))
+    return "\n".join(out)
+
+
+_FACT_CACHE: dict[tuple, set] = {}
+
+
+def _fact_shingles(slug: str, n: int) -> set:
+    p = CONTACTS / f"{slug}.md"
+    try:
+        key = (str(p), p.stat().st_mtime_ns, n)
+    except OSError:
+        return set()
+    if key not in _FACT_CACHE:
+        _FACT_CACHE[key] = _shingles(fact_text(contact(slug)), n)
+    return _FACT_CACHE[key]
+
+
+def fact_phrase(slug: str, fm: dict, paragraph: str, other_slugs: list[str], n: int = 5) -> str | None:
+    """A 5-word run shared by the paragraph and this contact's fact sections, and
+    by no other live recipient's fact sections (so it is about THIS person)."""
+    mine = _shingles(paragraph, n) & _shingles(fact_text(fm), n)
+    for o in other_slugs:
+        if not mine:
+            return None
+        if o and o != slug and SLUG.fullmatch(o):
+            mine -= _fact_shingles(o, n)
+    return " ".join(sorted(mine)[0]) if mine else None
+
+
 def personal_paragraph(slug: str, fm: dict, body: str, other_slugs: list[str]) -> tuple[str, list[str], list[str]]:
     """OUTCRY gate spec (10-26): in the lane's format the intro (paragraph 1) and the
     call ask (paragraph 3) repeat BY DESIGN; one paragraph is about the recipient.
@@ -320,8 +364,6 @@ def personal_anchors(slug: str, fm: dict, paragraph: str, other_slugs: list[str]
     fm2 = dict(fm)
     fm2["firm"] = ""
     mine = sc.anchors_for(slug, fm2)
-    if not mine:
-        return [], ["contact file offers no recipient-specific facts (Why them / Talking point / desk) to anchor on"]
     shared = set()
     for o in other_slugs:
         if o == slug:
@@ -333,10 +375,15 @@ def personal_anchors(slug: str, fm: dict, paragraph: str, other_slugs: list[str]
     low = paragraph.lower()
     found = [a for a in mine
              if a.lower() not in shared and re.search(r"(?<![a-z0-9])" + re.escape(a.lower()) + r"(?![a-z0-9])", low)]
+    # A verbatim 5-word run from the FACT sections of their file (gate table, why-them,
+    # talking points; never a stored draft) is a retrieved multi-word phrase too.
+    quoted = fact_phrase(slug, fm, paragraph, other_slugs)
+    if quoted:
+        found = found + [quoted]
     if not found:
         return [], ["no paragraph names anything specific to this recipient from their contact file (names nothing specific)"]
     # ultron P3-4: one distinctive word can land by accident. Two anchors, or one
-    # multi-word phrase (the full desk name), is a retrieved fact.
+    # multi-word phrase (the full desk name, or a quoted fact), is a retrieved fact.
     if len(found) < 2 and not any(" " in a for a in found):
         return found, [f"the personal paragraph carries only one recipient-specific anchor ({found[0]!r}); need two or a full phrase"]
     return found, []
@@ -415,10 +462,13 @@ FRAMES = [re.compile(p, re.I) for p in (
     r"\b(?:I )?(?:will|can|'ll|am happy to|'m happy to) work around your schedule\b",
 )]
 # A claim with no pronoun in it ("As a former intern at X, I'd like to hear...").
+# Anchored at the sentence start: the dangling-modifier shape whose implied subject is
+# the writer. "...after starting in public finance at Tucker Anthony" mid-sentence is
+# about the recipient (gayl-mileszko, 10-28 pack) and must not trip it.
 PRONOUNLESS_CLAIM = re.compile(
-    r"\b(?:as an? (?:former |current |summer )?(?:intern|analyst|trader|associate|founder|co-?founder|vp|"
-    r"vice president|president|member|captain|head)\b|having (?:interned|worked|traded|built|run|ran|founded|"
-    r"started|covered|managed|led|pitched)\b|after (?:interning|working|trading|building|running|founding|starting))",
+    r"^(?:as an? (?:former |current |summer |fellow )?(?:intern|analyst|trader|associate|founder|co-?founder|vp|"
+    r"vice president|president|captain|head)\b|having (?:interned|worked|traded|built|run|ran|founded|"
+    r"started|covered|managed|led|pitched)\b|after (?:interning|working|trading|building|running|founding|starting)\b)",
     re.I)
 
 
@@ -436,7 +486,13 @@ def first_person_problems(body: str, ok: list[str]) -> list[str]:
                 continue
             if PRONOUNLESS_CLAIM.search(s1):
                 return [f"claim about Kenneth without a pronoun (goes manual): {s1[:90]!r}"]
-            if not FIRST_PERSON.search(s1) or any(p.fullmatch(s1) for p in SAFE):
+            n_fp = len(FIRST_PERSON.findall(s1))
+            if n_fp == 0:
+                continue
+            # A template's open tail must not smuggle a second first-person clause
+            # ("I'd like to hear how you trade, since I traded munis"): templates
+            # count only for a sentence with exactly one first-person token.
+            if n_fp == 1 and any(p.fullmatch(s1) for p in SAFE):
                 continue
             rest = s1
             for f in FRAMES:
@@ -648,10 +704,12 @@ def check_message(m: dict, live: list[dict], *, held: set[str], sent_hooks: dict
         para, _, why = personal_paragraph(slug, fm, body, [str(x.get("id")) for x in live])
         r.extend(why)
     except GateUnavailable as exc:
-        para = ""
+        para, why = "", [str(exc)]
         r.append(f"anchor gate unavailable: {exc}")
     hook = " ".join(re.split(r"(?<=[.?!])\s+", para)[:2]).strip()
-    if len(_words(hook)) < 6:
+    if why:
+        pass        # no personal paragraph: already denied; comparing the intro only adds noise
+    elif len(_words(hook)) < 6:
         r.append("no personal paragraph long enough to check")
     else:
         others = {}
