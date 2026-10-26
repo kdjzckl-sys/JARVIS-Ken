@@ -25,3 +25,4 @@
 - 2026-10-18 18:43 | Draft + stage approval-ready cold-email sequences for the dyno-cleared, email-de | slug: draft-stage-approval-ready-cold-email-sequences
 - 2026-10-20 10:54 | Dyno cadence 2026-10-20: 2 leads cleared for cruise: fasten-halberstam-llp (efas | slug: dyno-cadence-2026-10-20-2-leads-cleared-for-crui
 - 2026-10-22 21:13 | Dyno cadence 2026-10-22: 9 leads cleared for cruise, all from bmw 2026-10-20 NJ  | slug: dyno-cadence-2026-10-22-9-leads-cleared-for-crui
+- 2026-10-26 16:01 | Direct cruise dispatch: 9 NJ plumbing/HVAC leads cleared by dyno on 2026-10-22 ( | slug: direct-cruise-dispatch-9-nj-plumbinghvac-leads-c
