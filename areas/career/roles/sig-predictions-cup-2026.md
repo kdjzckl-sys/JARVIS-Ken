@@ -31,7 +31,7 @@ ats: "n/a (2026-10-12) - registration is an account on the platform; no resume u
 reviewed: "2026-10-26 (OUTCRY: rules + register page re-read live; packet final)"
 sourced: 2026-10-12
 applied: ""
-revisit: 2026-10-30   # in front of Kenneth by Fri 10-30 (his 10-26 instruction); register before 11-03 election night
+revisit: 2026-10-30
 program: not-insight
 ---
 

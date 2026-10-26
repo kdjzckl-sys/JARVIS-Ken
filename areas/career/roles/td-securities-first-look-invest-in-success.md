@@ -30,8 +30,9 @@ cv_variant: "S&T"
 ats: "pass (2026-10-14) - S&T page vs live req text, 46.7% coverage"
 reviewed: "2026-10-14"
 sourced: 2026-10-05
-applied: 2026-10-26   # Kenneth reported "I apply to TD" on 10-26 (inbox/routed/2026-10-26-kenneth-answers.md); the exact submit date wasn't stated. Recorded by OUTCRY.
-revisit: 2026-11-20   # watch kenneth.lionel73@gmail.com (the Workday account) for a TD decision; program is Jan 19-20, 2027
+applied: 2026-10-26
+applied_note: "Kenneth reported 'I apply to TD' on 10-26 (inbox/routed/2026-10-26-kenneth-answers.md); exact submit date not stated. Recorded by OUTCRY. Watch kenneth.lionel73@gmail.com (the Workday account) for a decision; program is Jan 19-20, 2027."
+revisit: 2026-11-20
 program: insight
 track_class: markets-scoped
 st_track: "Global Markets (Fixed Income / U.S. Equities)"

@@ -6,7 +6,7 @@ role_status: open
 eligible: yes
 score: 79
 closes: 2026-11-04
-days_left: 9   # as of 2026-10-26; register before election night 11-03 (live re-check note in the role file's Packet section)
+days_left: 9
 apply_url: https://sig.thesuper.market/
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
