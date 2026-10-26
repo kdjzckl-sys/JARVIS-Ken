@@ -1,0 +1,477 @@
+#!/usr/bin/env python3
+"""S&T Gmail auto-send: every rule that decides whether ONE email may go out.
+
+Pure logic. No network, no browser, no clock of its own (callers pass `now`).
+The transport (transport.py) asks this file, per message, right before the
+click; nothing in a queue file is trusted until it passes here again.
+
+Authority: decisions/2026-10-26-st-outreach-auto-send.md (Kenneth, 10-26):
+"I want you to be able to send emails by yourself they can't be ai and
+not-personalized". Two conditions, both enforced here:
+
+  1. CAN'T READ AS AI   bin/outbound/human_voice.check_voice == []   AND
+                        the full slop lexicon (ai_tell + clarity families) == 0 hits.
+                        human_voice alone excludes clarity; the decision does not.
+  2. CAN'T BE GENERIC   the opening paragraph names a recipient-specific anchor
+                        from THEIR contact file (desk, move, something they wrote),
+                        not one shared with another live recipient, and the
+                        opening hook does not appear in any other live draft or
+                        any email this lane already sent.
+
+Plus the binding terms carried over from 10-05: S&T lane only, verified address
+only (the address in the queue must BE the contact file's verified `email:`),
+no held claim, os/career/outreach/gate.py verdict SEND, no double first touch,
+replies go to Kenneth (warm/replied contacts never auto-send), 10/day, weekdays
+09:00-16:00 ET, >= 20 minutes apart at irregular minutes.
+
+FAIL CLOSED EVERYWHERE. os/career/outreach/gate.py fails OPEN on its own load
+errors because a manual send Kenneth chose must not be blocked by a scorer
+bug. An auto-send has no Kenneth in the loop, so here a gate that cannot load
+is a DENY.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import random
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+CONTACTS = REPO / "areas" / "network" / "contacts"
+OUTBOX = REPO / "areas" / "network" / "outbox"
+SUPPLY = OUTBOX / "send-day" / "supply.json"
+OUTCOMES = REPO / "areas" / "network" / "learning" / "outcomes.jsonl"
+OUTREACH = REPO / "os" / "career" / "outreach"
+OUTBOUND = REPO / "bin" / "outbound"
+SLOP = REPO / "bin" / "slop"
+
+SENDER = "kenneth.lionel73@gmail.com"
+LANE = "s-and-t"
+
+# ---------------------------------------------------------------- the numbers
+DAILY_CAP = 10                 # decision: Gmail <= 10/day for the first 14 days.
+RAMP_DAYS = 14                 # After day 14 the cap STAYS 10: raising it is a new decision.
+WINDOW = (dt.time(9, 0), dt.time(16, 0))   # weekdays, US Eastern
+MIN_GAP_MIN = 20               # decision floor
+JITTER_MIN = (4, 41)           # next slot = last + 20 + U(4, 41) min, never on a :x0/:x5
+FOLLOWUP_MIN_BDAYS = 5         # os/career/outreach/followups.py STEPS t1 = +5 bd
+FOLLOWUP_CAP = 2               # followups.py CAP: two, then stop
+HOOK_SHINGLE = 4
+HOOK_MAX_SHARE = 0.25          # >25% of the hook's 4-grams found in ONE other hook = reused
+HOOK_PREFIX_WORDS = 7          # identical first 7 words of the hook = a template opener
+BATCH_MAX_SHARE = 0.30         # human_voice.MAX_BATCH_SHARE, restated so a change there is visible
+
+# Contact statuses that mean "nobody has answered; a cold touch is still the
+# right register". Anything warmer is a relationship Kenneth writes to himself.
+FIRST_OK = {"cold"}
+FOLLOW_OK = {"cold", "contacted", "sent-no-reply"}
+SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,80}")
+EMAIL = re.compile(r"[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
+class GateUnavailable(Exception):
+    """A dependency gate could not load. Callers treat this as DENY."""
+
+
+# ---------------------------------------------------------------- time (no tzdata on this box)
+
+def _nth_sunday(year: int, month: int, n: int) -> dt.date:
+    d = dt.date(year, month, 1)
+    d += dt.timedelta(days=(6 - d.weekday()) % 7)
+    return d + dt.timedelta(weeks=n - 1)
+
+
+def to_eastern(t: dt.datetime) -> dt.datetime:
+    """UTC -> US Eastern. DST: 2nd Sun of March 07:00 UTC to 1st Sun of Nov 06:00 UTC.
+    Same rule as bin/outbound/send_cdp.py (tzdata is absent; zoneinfo raises)."""
+    if t.tzinfo is None:
+        raise ValueError("naive datetime: pass an aware UTC time")
+    u = t.astimezone(dt.timezone.utc)
+    start = dt.datetime.combine(_nth_sunday(u.year, 3, 2), dt.time(7), dt.timezone.utc)
+    end = dt.datetime.combine(_nth_sunday(u.year, 11, 1), dt.time(6), dt.timezone.utc)
+    off = -4 if start <= u < end else -5
+    return u.astimezone(dt.timezone(dt.timedelta(hours=off)))
+
+
+def in_window(now: dt.datetime) -> bool:
+    t = to_eastern(now)
+    return t.weekday() < 5 and WINDOW[0] <= t.time() < WINDOW[1]
+
+
+def et_day(now: dt.datetime) -> str:
+    return to_eastern(now).date().isoformat()
+
+
+def next_slot(last_click: dt.datetime, rng: random.Random | None = None) -> dt.datetime:
+    """The earliest moment the NEXT send may happen. Irregular by construction:
+    20 min floor + 4..41 min jitter, then nudged off any minute divisible by 5."""
+    rng = rng or random.SystemRandom()
+    t = last_click + dt.timedelta(minutes=MIN_GAP_MIN + rng.randint(*JITTER_MIN),
+                                  seconds=rng.randint(0, 59))
+    while t.minute % 5 == 0:
+        t += dt.timedelta(minutes=1)
+    return t
+
+
+def business_days_between(a: dt.date, b: dt.date) -> int:
+    """Weekdays strictly after a, up to and including b."""
+    if b <= a:
+        return 0
+    n, d = 0, a
+    while d < b:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5:
+            n += 1
+    return n
+
+
+# ---------------------------------------------------------------- contact file
+
+FM = re.compile(r"\A﻿?---\r?\n(.*?)\r?\n---", re.S)
+
+
+def contact(slug: str) -> dict:
+    """Frontmatter of areas/network/contacts/<slug>.md, '# comments' stripped.
+    {} when the slug is malformed or the file is missing (callers deny)."""
+    if not SLUG.fullmatch(slug or ""):
+        return {}
+    p = CONTACTS / f"{slug}.md"
+    if not p.is_file():
+        return {}
+    raw = p.read_text(encoding="utf-8-sig", errors="replace")
+    m = FM.match(raw)
+    fm: dict = {}
+    if m:
+        for line in m.group(1).splitlines():
+            if ":" in line and not line.startswith((" ", "\t", "-")):
+                k, _, v = line.partition(":")
+                v = re.sub(r"\s+#.*$", "", v.strip())
+                fm[k.strip()] = v.strip().strip('"').strip("'")
+    fm["_body"] = raw[m.end():] if m else raw
+    return fm
+
+
+def _d(v: str) -> dt.date | None:
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", v or "")
+    return dt.date(int(m[1]), int(m[2]), int(m[3])) if m else None
+
+
+# ---------------------------------------------------------------- dependency gates (fail closed)
+
+def _import(dirpath: Path, name: str):
+    if str(dirpath) not in sys.path:
+        sys.path.insert(0, str(dirpath))
+    try:
+        return __import__(name)
+    except Exception as exc:  # noqa: BLE001  any failure = gate unavailable
+        raise GateUnavailable(f"{name} failed to load from {dirpath}: {exc!r}") from exc
+
+
+def human_voice():
+    return _import(OUTBOUND, "human_voice")
+
+
+def outreach_score():
+    return _import(OUTREACH, "score")
+
+
+def outreach_gate():
+    return _import(OUTREACH, "gate")
+
+
+def slop_full_hits(text: str) -> list[str]:
+    """Every slop family, clarity INCLUDED (the decision says clarity and
+    evidence tells). A lexicon that will not load is a hit, not a pass."""
+    try:
+        lib = _import(SLOP, "_lib")
+        sc = _import(SLOP, "score")
+        lex = lib.load_lexicon()
+        rules = sc.RuleSet(lex)
+        hits, _ = rules.scan(lib.defang(text))
+    except GateUnavailable as exc:
+        return [f"slop gate unavailable: {exc}"]
+    except Exception as exc:  # noqa: BLE001
+        return [f"slop scan failed: {exc!r}"]
+    out = []
+    for fam, hl in hits.items():
+        cat = lex["families"].get(fam, {}).get("category", "?")
+        for h in hl[:2]:
+            out.append(f"slop {cat}/{fam}: {h[1]!r}")
+    return out
+
+
+# ---------------------------------------------------------------- the hook
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9']+", text.lower())
+
+
+def opening_paragraph(body: str) -> str:
+    """First paragraph after the greeting. 'Hi Alejandro,' is a greeting, the
+    paragraph after it is where a generic email gives itself away."""
+    paras = [p.strip() for p in re.split(r"\n\s*\n", body.strip()) if p.strip()]
+    if paras and len(_words(paras[0])) <= 4 and paras[0].rstrip().endswith((",", "!", ":")):
+        paras = paras[1:]
+    if not paras:
+        return ""
+    first = paras[0]
+    # A greeting on the same line as the text: "Hi Alejandro, you went from..."
+    first = re.sub(r"\A(hi|hello|hey|dear|good (morning|afternoon))\b[^,\n]{0,40},\s*", "", first, flags=re.I)
+    return first
+
+
+def hook_of(body: str) -> str:
+    """The opening hook: the first two sentences of the opening paragraph."""
+    para = opening_paragraph(body)
+    sents = re.split(r"(?<=[.?!])\s+", para)
+    return " ".join(sents[:2]).strip()
+
+
+def _shingles(text: str, n: int = HOOK_SHINGLE) -> set[tuple]:
+    w = _words(text)
+    return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def hook_reuse(hook: str, others: dict[str, str]) -> list[str]:
+    """Reasons this hook counts as reused. `others` = {label: other hook}."""
+    out = []
+    mine = _shingles(hook)
+    pre = _words(hook)[:HOOK_PREFIX_WORDS]
+    norm = " ".join(_words(hook))
+    for label, other in others.items():
+        if not other:
+            continue
+        if norm and norm == " ".join(_words(other)):
+            out.append(f"opening hook is identical to {label}")
+            continue
+        if len(pre) == HOOK_PREFIX_WORDS and pre == _words(other)[:HOOK_PREFIX_WORDS]:
+            out.append(f"opening hook starts with the same {HOOK_PREFIX_WORDS} words as {label}")
+            continue
+        if mine:
+            share = len(mine & _shingles(other)) / len(mine)
+            if share > HOOK_MAX_SHARE:
+                out.append(f"{share:.0%} of the opening hook is shared with {label}")
+    return out
+
+
+def personal_anchors(slug: str, fm: dict, paragraph: str, other_slugs: list[str]) -> tuple[list[str], list[str]]:
+    """(anchors found in the opening paragraph that are specific to THIS
+    recipient, reasons). Anchors come from os/career/outreach/score.anchors_for,
+    which already drops tokens common across the S&T book. Two further cuts:
+      * the firm field alone is not personal (a colleague shares it), so
+        anchors are computed with `firm` blanked;
+      * an anchor that is ALSO an anchor of another live recipient is not
+        specific to this one."""
+    sc = outreach_score()
+    fm2 = dict(fm)
+    fm2["firm"] = ""
+    mine = sc.anchors_for(slug, fm2)
+    if not mine:
+        return [], ["contact file offers no recipient-specific facts (Why them / Talking point / desk) to anchor on"]
+    shared = set()
+    for o in other_slugs:
+        if o == slug:
+            continue
+        ofm = contact(o)
+        if ofm:
+            ofm["firm"] = ""
+            shared |= {a.lower() for a in sc.anchors_for(o, ofm)}
+    low = paragraph.lower()
+    found = [a for a in mine
+             if a.lower() not in shared and re.search(r"(?<![a-z0-9])" + re.escape(a.lower()) + r"(?![a-z0-9])", low)]
+    if not found:
+        return [], ["opening paragraph names nothing specific to this recipient from their contact file"]
+    return found, []
+
+
+# ---------------------------------------------------------------- supply (held claims)
+
+def held_claim_ids(supply: Path = SUPPLY) -> set[str]:
+    """ids whose email carries a claim Kenneth has not confirmed. Unreadable = raise."""
+    try:
+        d = json.loads(supply.read_text(encoding="utf-8-sig"))
+    except Exception as exc:  # noqa: BLE001
+        raise GateUnavailable(f"cannot read held claims from {supply}: {exc!r}") from exc
+    held = d.get("held_claims")
+    if not isinstance(held, list):
+        raise GateUnavailable(f"{supply} has no held_claims list")
+    return {str(h.get("id")) for h in held if isinstance(h, dict) and h.get("id")}
+
+
+def outcome_rows(path: Path = OUTCOMES) -> list[dict]:
+    rows = []
+    if not path.exists():
+        return rows
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return rows
+
+
+# ---------------------------------------------------------------- the per-message check
+
+def check_message(m: dict, live: list[dict], *, held: set[str], sent_hooks: dict[str, str],
+                  sent_bodies: list[str], ledger_touched: dict[str, list[dict]],
+                  outcomes: list[dict], gate_rows: dict[str, dict], today: dt.date) -> list[str]:
+    """Every reason message `m` may NOT auto-send. Empty list = eligible.
+
+    m              one queue item {id, to, subject, body, kind, verdict}
+    live           every live draft (this queue + st-emails.json), for hook reuse
+    held           ids with an unconfirmed claim
+    sent_hooks     {label: hook} of every email this lane already auto-sent
+    sent_bodies    bodies already auto-sent (batch-sameness history)
+    ledger_touched {slug: [ledger send rows]} from the auto-send ledger
+    outcomes       areas/network/learning/outcomes.jsonl rows (manual sends too)
+    gate_rows      os/career/outreach/gate.score_queue over the live batch
+    """
+    r: list[str] = []
+    slug = str(m.get("id") or "")
+    to = str(m.get("to") or "").strip()
+    subject = str(m.get("subject") or "")
+    body = str(m.get("body") or "")
+    kind = str(m.get("kind") or "")
+
+    # --- identity and lane
+    if not SLUG.fullmatch(slug):
+        return [f"malformed contact id {slug!r}"]
+    fm = contact(slug)
+    if not fm:
+        return [f"no contact file for {slug}"]
+    if (fm.get("network") or "") != LANE:
+        r.append(f"lane is {fm.get('network')!r}, not {LANE} (auto-send is S&T only)")
+    if kind not in ("first", "followup"):
+        r.append(f"kind {kind!r} is not 'first' or 'followup'")
+    if str(m.get("verdict") or "") != "SEND":
+        r.append(f"queue verdict is {m.get('verdict')!r}; only SEND auto-sends (an MD gate is Kenneth's call)")
+
+    # --- verified address: the queue's `to` must BE the contact file's verified email
+    fm_email = (fm.get("email") or "").strip()
+    if not EMAIL.fullmatch(to):
+        r.append(f"recipient {to!r} is not one address")
+    elif to.lower() != fm_email.lower():
+        r.append("recipient is not the contact file's `email:` (a guessed or edited address never auto-sends)")
+    if (fm.get("channel_verified") or "") != "verified" and not _d(fm.get("email_verified", "")):
+        r.append("contact file does not mark the address verified")
+    pat = (fm.get("email_pattern") or "").strip().lower()
+    if pat and pat == to.lower():
+        r.append("recipient is the pattern-tier guess")
+    if (fm.get("blocked_by") or "").strip():
+        r.append(f"blocked_by {fm.get('blocked_by')!r} (one door per firm)")
+
+    # --- claims Kenneth has not confirmed
+    if slug in held or m.get("hold_claim"):
+        r.append("holds an unconfirmed claim (send-day/supply.json held_claims); Kenneth confirms first")
+
+    # --- relationship state: replies go to Kenneth, never an automated touch
+    status = (fm.get("status") or "").strip().lower()
+    out_rows = [o for o in outcomes if o.get("id") == slug]
+    if any(o.get("replied_at") for o in out_rows):
+        r.append("this contact has replied: the conversation is Kenneth's")
+    if any(o.get("bounced_at") for o in out_rows):
+        r.append("an earlier email to this contact bounced")
+    first_touch = _d(fm.get("first_touch", "")) or min(
+        (d for d in (_d(o.get("sent_at", "")) for o in out_rows) if d), default=None)
+    mine = ledger_touched.get(slug, [])
+    if kind == "first":
+        if status not in FIRST_OK:
+            r.append(f"status {status!r}: a first touch auto-sends only to a cold contact")
+        if first_touch or out_rows or mine or fm.get("first_touch_mailbox"):
+            r.append("already first-touched (contact file / outcomes / ledger / other mailbox): no double first touch")
+    elif kind == "followup":
+        if status not in FOLLOW_OK:
+            r.append(f"status {status!r}: follow-ups auto-send only while nobody has answered")
+        last = max([d for d in (_d(fm.get("last_touch", "")), first_touch) if d]
+                   + [d for d in (_d(x.get("day", "")) for x in mine) if d], default=None)
+        if not first_touch and not mine:
+            r.append("follow-up with no recorded first touch")
+        elif last and business_days_between(last, today) < FOLLOWUP_MIN_BDAYS:
+            r.append(f"last touch {last} is under {FOLLOWUP_MIN_BDAYS} business days ago")
+        n_follow = sum(1 for x in mine if x.get("kind") == "followup")
+        if n_follow >= FOLLOWUP_CAP:
+            r.append(f"{n_follow} follow-ups already auto-sent; the cadence stops at {FOLLOWUP_CAP}")
+
+    # --- Kenneth's condition 1: cannot read as AI
+    try:
+        hv = human_voice()
+        for why in hv.check_voice(subject, body):
+            r.append(f"human_voice: {why}")
+        share = hv.batch_boilerplate([body] + [x.get("body", "") for x in live if x.get("id") != slug],
+                                     history=sent_bodies)[0]
+        if share > BATCH_MAX_SHARE:
+            r.append(f"human_voice: {share:.0%} of the body is shared with other drafts/sent mail (max {BATCH_MAX_SHARE:.0%})")
+    except GateUnavailable as exc:
+        r.append(f"human_voice gate unavailable: {exc}")
+    for h in slop_full_hits(subject + "\n" + body):
+        r.append(h)
+
+    # --- Kenneth's condition 2: cannot be generic
+    para = opening_paragraph(body)
+    hook = hook_of(body)
+    if len(_words(hook)) < 6:
+        r.append("no opening hook to check (opening paragraph under 6 words)")
+    else:
+        others = {f"live draft {x.get('id')}": hook_of(str(x.get("body") or ""))
+                  for x in live if x.get("id") != slug}
+        others.update(sent_hooks)
+        r.extend(hook_reuse(hook, others))
+    try:
+        _, why = personal_anchors(slug, fm, para, [str(x.get("id")) for x in live])
+        r.extend(why)
+    except GateUnavailable as exc:
+        r.append(f"anchor gate unavailable: {exc}")
+
+    # --- os/career/outreach/gate.py, unchanged, on every send
+    g = gate_rows.get(slug)
+    if g is None:
+        r.append("outreach gate did not score this message")
+    elif g.get("verdict") != "SEND":
+        r.append(f"outreach gate verdict {g.get('verdict')!r}")
+    return r
+
+
+def gate_scores(live: list[dict]) -> dict[str, dict]:
+    """os/career/outreach/gate.score_queue over the live batch. Raises GateUnavailable."""
+    g = outreach_gate()
+    items = [{"id": x["id"], "subject": x.get("subject", ""), "body": x.get("body", ""),
+              "tier": x.get("level") or x.get("tier") or "unknown"} for x in live
+             if SLUG.fullmatch(str(x.get("id") or ""))]
+    try:
+        return g.score_queue(items)
+    except Exception as exc:  # noqa: BLE001
+        raise GateUnavailable(f"outreach gate failed to score: {exc!r}") from exc
+
+
+# ---------------------------------------------------------------- caps, pacing, kill
+
+def cap_left(sends_today: int, first_live_day: dt.date | None, today: dt.date) -> int:
+    """10 a day. Day 15+ is still 10: the decision only licenses 10, and a raise
+    needs Kenneth's next call, not a calendar."""
+    return max(0, DAILY_CAP - sends_today)
+
+
+def kill_reasons(auto_sent_ids: list[str], outcomes: list[dict], limit_seen: bool) -> list[str]:
+    """The decision's kill condition, computed. Any reason = KILLSWITCH."""
+    r = []
+    if limit_seen:
+        r.append("a Google sending limit/restriction notice was seen")
+    by = {}
+    for o in outcomes:
+        if o.get("id") in auto_sent_ids:
+            by[o["id"]] = o
+    n = len(auto_sent_ids)
+    bounces = sum(1 for i in auto_sent_ids if by.get(i, {}).get("bounced_at"))
+    replies = sum(1 for i in auto_sent_ids if by.get(i, {}).get("replied_at"))
+    # "> 5% over the first 40" = a third bounce inside the first 40 already
+    # guarantees it, so stop then instead of waiting for send 40.
+    if n <= 40 and bounces > 2:
+        r.append(f"{bounces} bounces in the first {n} auto-sends (> 5% of 40)")
+    elif n > 40 and bounces / n > 0.05:
+        r.append(f"bounce rate {bounces}/{n} > 5%")
+    if n >= 60 and replies == 0:
+        r.append(f"0 replies after {n} auto-sends")
+    return r

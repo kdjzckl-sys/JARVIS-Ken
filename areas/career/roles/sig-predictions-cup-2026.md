@@ -2,8 +2,9 @@
 employer: Susquehanna International Group, LLP (SIG) - "Susquehanna Predictions"
 role: "Predictions Cup"
 lane: s-and-t
-status: killed
-drop_reason: "Paid + 50/25/25 rule (Kenneth 2026-10-13): 'do remote and that are paid as a primary ...'. Unpaid roles are excluded from packets. This is a free competition whose only money is three prizes to the top three ('$30,000USD, $5,000USD & $2,500USD'), which is not pay. Killed on 2026-10-13 when PGIM's exit would have promoted it into queue slot 5. Kenneth can reverse this if he rules that competitions sit outside 'applications'."
+status: open
+revived: "2026-10-26: Kenneth, 'I need to do SIG' (inbox/routed/2026-10-26-kenneth-answers.md). His call overrides the 10-13 paid-rule kill below, which is kept for the record. OUTCRY re-verified the rules and register page live 10-26."
+drop_reason_superseded: "Paid + 50/25/25 rule (Kenneth 2026-10-13): 'do remote and that are paid as a primary ...'. Unpaid roles are excluded from packets. This is a free competition whose only money is three prizes to the top three ('$30,000USD, $5,000USD & $2,500USD'), which is not pay. Killed on 2026-10-13 when PGIM's exit would have promoted it into queue slot 5. Kenneth can reverse this if he rules that competitions sit outside 'applications'."
 term: "2026 Midterm Elections Competition: \"Starts 12:00pm ET on October 1, 2026 and ends 12:00pm ET on November 4, 2026.\" Remote, individual, simulated trading."
 class_years: "\"Open to undergraduate, graduate, and PhD students who are the age of majority and reside in\" 36 listed countries incl. the United States. Rules: \"actively enrolled as an undergraduate, graduate, or PhD student ... at an accredited institution in their country of residence\"; must hold an SSN/ITIN or national equivalent. No class-year bar."
 eligible: yes
@@ -27,10 +28,10 @@ crm_link: "areas/network/contacts/devang-patel.md"
 packet: drafted
 cv_variant: "S&T"
 ats: "n/a (2026-10-12) - registration is an account on the platform; no resume upload is stated in the Official Rules"
-reviewed: ""
+reviewed: "2026-10-26 (OUTCRY: rules + register page re-read live; packet final)"
 sourced: 2026-10-12
 applied: ""
-revisit: ""
+revisit: 2026-10-30   # in front of Kenneth by Fri 10-30 (his 10-26 instruction); register before 11-03 election night
 program: not-insight
 ---
 
@@ -86,6 +87,13 @@ This isn't an application, so a referral is worth nothing here, and extro's queu
 message.** That's extro's call when the SIG Discovery ask comes up, not a new draft.
 
 ## Packet
+
+**Live re-check, 2026-10-26 (rules page "Last updated: September 30, 2026"):** still open. *"An Account may be
+created at any time during the Competition Period"*, and *"All trades must be received prior to 12:00pm Eastern
+Standard Time on November 4, 2026."* Rank is *"verified total SUSQies balance as of the resolution of all Markets"*,
+starting from 100,000 SUSQies, with *"No tiebreakers."* Prizes read *"up to"* $30,000 / $5,000 / $2,500. **Timing that
+matters:** the markets are the 2026 midterms, and results start coming in on election night, Tue 11-03 (exactly when each market resolves is per-market and wasn't checked). Register and
+place trades **before** then. An account opened on 11-04 has nothing left to trade.
 
 **Employer:** Susquehanna International Group (SIG) · **Event:** Predictions Cup, 2026 Midterm
 Elections Competition · **Ends 2026-11-04, 12:00 PM ET** · **Time to register: ~10 minutes.** After
