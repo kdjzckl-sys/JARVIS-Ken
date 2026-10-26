@@ -1,0 +1,20 @@
+{
+ "src": "C:/Users/lionelke/Downloads/JARVIS/os/altego/reels/2026-10-26-loom-runway/stock/src/mixkit-23657-720.mp4",
+ "ss": 8.0,
+ "crop": "405:720:437:0",
+ "hook": "you’re a Warrior if a rest day<br>makes you feel guilty, so you<br>trained through the thing<br>you swore you’d rest.",
+ "hook_top": 1080,
+ "cap_bg": "#ffffff",
+ "cap_fg": "#0b0b10",
+ "shade": 0.0,
+ "cards": [
+  ["THE WARRIOR", "You move forward<br>when others freeze."],
+  ["THE SHADOW · THE DESTROYER", "Punishing yourself<br>in the name of discipline."]
+ ],
+ "house": "HOUSE OF THE STANDING SPEAR",
+ "motto": "Carry the weight.",
+ "end_sub": "12 types. which one are you? link in bio",
+ "paper": "#ECEBEF",
+ "paper_hi": "#F7F6FA",
+ "accent": "#1a1820"
+}

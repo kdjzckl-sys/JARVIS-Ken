@@ -402,3 +402,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-23 18:15 | podcast read (retry): same stale window — Venice claim-check, Binance ~33% MiCA venue migration, EF governance split (ossification/capture timestamps from notes), AI-regulation licensed-incumbent parallel; index capped 2026-07-06, 36th stale pull | slug: markets-podcast
 - 2026-10-25 18:04 | postclose read: GEV/VST power-basket wipe held through weekend, 10Y 5.00%/WTI $103, Oct28 FOMC+MSFT Azure co-detonator | slug: markets-postclose
 - 2026-10-25 18:15 | podcast read: governance-vs-claim window stale (37th pull, Jul 6 ceiling), same six episodes, structure question alive in Oct 25 tape | slug: markets-podcast
+- 2026-10-26 16:16 | close read: Anthropic S-1 (Goldman/MS) reignites AI sentiment, SPX +0.70%/NDX +0.82%, GEV +5% partial basket recovery, 10Y 4.986% holds below 5%, Oct28 FOMC+MSFT/GOOGL AH triple-detonator Wednesday | slug: markets-close

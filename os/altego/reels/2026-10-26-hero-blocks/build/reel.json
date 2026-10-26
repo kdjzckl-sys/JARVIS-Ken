@@ -1,0 +1,20 @@
+{
+ "src": "C:/Users/lionelke/Downloads/JARVIS/os/altego/reels/2026-10-26-loom-runway/stock/src/mixkit-588-1080.mp4",
+ "ss": 6.4,
+ "crop": "607:1080:656:0",
+ "hook": "you’re a Hero if you finally<br>hit the goal, felt nothing,<br>and picked a bigger one<br>before you got home.",
+ "hook_top": 380,
+ "cap_bg": "#ffffff",
+ "cap_fg": "#0b0b10",
+ "shade": 0.0,
+ "cards": [
+  ["THE HERO", "You rise when called.<br>You set hard targets<br>and meet them."],
+  ["THE SHADOW · THE STRIVER", "Mistaking the next<br>milestone for arrival."]
+ ],
+ "house": "HOUSE OF THE RISING SUN",
+ "motto": "Rise. Again. Now.",
+ "end_sub": "12 types. which one are you? link in bio",
+ "paper": "#EEEAE2",
+ "paper_hi": "#F8F4EC",
+ "accent": "#7E5E17"
+}
