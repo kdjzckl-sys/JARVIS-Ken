@@ -4,10 +4,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SLUG="$(basename "$PWD" | sed 's/^2026-10-26-//')"
-FREE_GB=$(df -BG /c | awk 'NR==2{gsub("G","",$4); print $4}')
-if [ "${FREE_GB:-0}" -lt 3 ]; then echo "C: has ${FREE_GB}GB free (<3GB). Stopping before render."; exit 4; fi
+FREE_MB_DISK=$(df -BM /c | awk 'NR==2{gsub("M","",$4); print $4}')
+if [ "${FREE_MB_DISK:-0}" -lt 500 ]; then echo "C: has ${FREE_MB_DISK}MB free (<500MB). Stopping before render."; exit 4; fi
 FREE_MB=$(powershell -NoProfile -c "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1KB)" | tr -d '[:space:]')
-echo "free: C: ${FREE_GB} GB, RAM ${FREE_MB} MB"
+echo "free: C: ${FREE_MB_DISK} MB, RAM ${FREE_MB} MB"
 if [ "${FREE_MB:-0}" -lt 1200 ]; then echo "RAM ${FREE_MB}MB free (<1200MB). Stopping before render."; exit 5; fi
 HS=/c/Users/lionelke/AppData/Local/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe
 if [ -z "${CHROMIUM:-}" ] && [ -f "$HS" ]; then export CHROMIUM="$HS"; fi
