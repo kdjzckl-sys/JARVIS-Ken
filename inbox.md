@@ -4,6 +4,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
 
+- [learned] journal/learned/ledger.md — weekly knowledge review logged (2026-10-19→2026-10-26)
+
 
 
 ## For your task tool
@@ -363,3 +365,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-26 14:52] bmw FAILED — API max_turns: max_turns
 [2026-10-26 15:01] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-23-markets-postclose.md (turns=10, cost=$1.1558)
 [2026-10-26 15:04] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-10-26-weekly-review.md (turns=20, cost=$0.7985)
+[2026-10-26 15:08] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-10-26T15-05-43.log) (turns=19, cost=$0.9123)
