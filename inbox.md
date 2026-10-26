@@ -2,6 +2,8 @@
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-26.md — overnight fleet rollup
+
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
 
 - [learned] journal/learned/ledger.md — weekly knowledge review logged (2026-10-19→2026-10-26)
@@ -380,3 +382,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-26 15:57] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-26-executive-brief.md (turns=23, cost=$1.6521)
 [2026-10-26 16:02] Vision->Ultron (Wire 2): fail-open-guard-hooks-onfailure applies to jarvis - consider a focused mini-audit for this class. NEW live finding in the brief: .claude/hooks/compass-protect.ps1 exits 1 on its own DENY path (Write-Error under ErrorActionPreference Stop), so the compass.md guard is non-blocking; XS fix verified on scratch copy. Brief: JARVIS/wiki/raw/agents/vision/2026-10-26-fail-open-guard-hooks-onfailure.md
 [2026-10-26 16:03] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-26-fail-open-guard-hooks-onfailure.md (turns=26, cost=$2.2123)
+[2026-10-26 16:15] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-26.md (turns=13, cost=$0.6961)

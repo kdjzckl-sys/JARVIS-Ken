@@ -38,6 +38,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import uuid
 from pathlib import Path
@@ -58,12 +59,12 @@ ST_QUEUE = P.OUTBOX / "st-emails.json"
 AUDITS = P.REPO / "os" / "forge" / "audits"
 MANIFEST = HERE / "MANIFEST.json"
 PINNED = [  # every file whose behaviour decides what auto-sends
-    HERE / "policy.py", HERE / "ledger.py", HERE / "transport.py", HERE / "run.py",
+    HERE / "policy.py", HERE / "ledger.py", HERE / "transport.py", HERE / "run.py", HERE / "writethrough.py",
     P.OUTBOUND / "human_voice.py",
     P.OUTREACH / "gate.py", P.OUTREACH / "score.py", P.OUTREACH / "mass.json", P.OUTREACH / "levels.json",
     P.SLOP / "_lib.py", P.SLOP / "score.py", P.SLOP / "lexicon.json",
     P.SEND_DAY / "send_day.py", P.CLAIMS_OK, P.REPO / "bin" / "network" / "mark_sent.py",
-    P.REPO / "bin" / "loops" / "guard.ps1",
+    P.REPO / "bin" / "loops" / "guard.ps1", P.REPO / "bin" / "loops" / "agent-loop.ps1",
 ]
 PIN_FILES = "*-st-autosend*.md"   # ultron P1-1: a pin counts only from an st-autosend audit file
 GLOBAL_SENT_CEILING = 30          # ultron P3-3: all Gmail sending in 24h, manual included
@@ -150,29 +151,18 @@ def record_send(slug: str, day: str, body: str) -> str | None:
     so tomorrow's send_day pack, the SHU lane and SEND.html see it at once.
     Returns an error string, or None. Never raises: the ledger already holds
     the send, and a write-through failure must be loud, not fatal."""
+    # ultron re-gate R-P2-1: OUTCRY's unpinned modules (snapshot/connect/bridges)
+    # run in a CHILD process with the arm variable stripped, never in this one.
+    env = {k: v for k, v in os.environ.items() if k != "ST_AUTOSEND_ALLOW"}
     try:
-        mk = P._get("mark_sent", P.REPO / "bin" / "network", "mark_sent")
-        path = P.CONTACTS / f"{slug}.md"
-        text, bom = mk.read(path)
-        have = mk.get_field(text, "first_touch")
-        if have:
-            if have == day and mk.get_field(text, "first_touch_by") == "st-autosend":
-                return None            # already written through at click time
-            return f"{slug}: first_touch already set ({have}); not overwritten"
-        for k, v in (("first_touch", day), ("last_touch", day), ("first_touch_mailbox", "gmail"),
-                     ("first_touch_by", "st-autosend")):
-            text, ok = mk.set_field(text, k, v)
-            if not ok:
-                return f"{slug}: contact file has no frontmatter"
-        text = mk.add_touchpoint(text, day).replace(
-            "**First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.",
-            "**First touch SENT** automatically as Kenneth (email, Gmail). Logged by `os/forge/st-autosend`.", 1)
-        mk.write(path, text, bom)
-        mk.register_outcome(slug, path, text, day, body=body,
-                            extra={"mailbox": "gmail", "source": "st-autosend"})
-        return None
+        p = subprocess.run([sys.executable, "-I", str(HERE / "writethrough.py"), slug, day],
+                           input=body, text=True, encoding="utf-8", capture_output=True,
+                           env=env, cwd=str(P.REPO), timeout=120)
     except Exception as exc:  # noqa: BLE001
-        return f"{slug}: write-through failed: {exc!r}"
+        return f"{slug}: write-through could not run: {exc!r}"
+    if p.returncode != 0:
+        return f"{slug}: write-through rc={p.returncode}: {(p.stdout + p.stderr).strip()[:200]}"
+    return None
 
 
 # ---------------------------------------------------------------- manifest / audit pin
@@ -530,5 +520,4 @@ def main(argv: list[str]) -> int:
             "killcheck": cmd_killcheck, "manifest": cmd_manifest, "send-next": cmd_send_next}[a.cmd](a)
 
 
-if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+if __name__ == "__main_
