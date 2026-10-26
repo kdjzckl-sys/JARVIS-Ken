@@ -189,7 +189,7 @@ class PolicyGates(Base):
 
     def test_experience_claim_needs_allowlist(self):
         r = self.check(msg(body=BODY.replace("I am curious what changed", "I interned on a rates desk this summer. I am curious what changed")))
-        self.assertTrue(any("confirmed-claims.json" in x for x in r), r)
+        self.assertTrue(any("not on the auto-send allowlist" in x for x in r), r)
 
     def test_contact_hold_claim_flag(self):
         self.write("pat-test", hold_claim="unconfirmed")

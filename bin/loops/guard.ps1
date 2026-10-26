@@ -64,9 +64,12 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   # S&T Gmail auto-send (decisions/2026-10-26-st-outreach-auto-send.md, ultron P1-1 2026-10-26):
   # same fence as Auctus. No loop runs the live send, re-pins the manifest, arms the env var,
   # or touches the ledger / KILLSWITCH in %LOCALAPPDATA%\jarvis\st-autosend.
-  if ($cmd -match 'st-autosend.*send-next|st-autosend.*manifest.*--write') { Deny "loops may not run the S&T send path or re-pin its manifest." }
-  if ($cmd -match 'ST_AUTOSEND_ALLOW')                                   { Deny "loops may not arm ST_AUTOSEND_ALLOW." }
-  if ($cmd -match 'jarvis[\\/]st-autosend')                              { Deny "loops may not touch the S&T send ledger or KILLSWITCH." }
+  # Re-gate R-P1-1: name-matching a few verbs was bypassable (>>, Set-Content, python -c, runpy).
+  # Any mention of the lane is denied unless the WHOLE command is a read-only run.py subcommand.
+  $roCmd = '^\s*(py|python3?)(\s+-[3I])*\s+[\w:./\\-]*st-autosend[\\/]run\.py\s+(check|hooks|status|digest)(\s+--(summary|queue|day)(\s+[\w:./\\-]+)?)*\s*$'
+  if ($cmd -match 'st[-_ ]?auto[-_ ]?send' -and $cmd -notmatch $roCmd) { Deny "loops may only run read-only st-autosend subcommands (check/hooks/status/digest)." }
+  if ($cmd -match 'ST_AUTO|autosend-pin')                                 { Deny "loops may not arm ST_AUTOSEND_ALLOW or write an audit pin." }
+  if ($cmd -match 'confirmed-claims|guard\.ps1')                          { Deny "loops may not touch the claim allowlist or the loop guard from the shell." }
 }
 
 # Agents may not rewrite the send gate, the voice rule, or the transport to get mail through.
@@ -75,14 +78,25 @@ if (($tool -eq 'Write' -or $tool -eq 'Edit') -and $path) {
   if ($n -match 'bin/outbound/(send_gate|human_voice|send_cdp|send_gmail|auctus_autosend)\.py$|bin/outbound/(gate\.config\.json|KILLSWITCH)$') {
     Deny "write to the auto-send gate/transport '$path' is not permitted in the loop."
   }
-  # S&T auto-send: its code, its pin (only *-st-autosend*.md audits count) and its ledger.
-  if ($n -match 'os/forge/st-autosend/|os/forge/audits/[^/]*st-autosend[^/]*$|jarvis/st-autosend/') {
-    Deny "write to the S&T auto-send gate, its audit pin, or its ledger '$path' is not permitted in the loop."
+}
+
+# S&T auto-send (ultron 10-26 P1-1 + re-gate R-P1-1). Every file-writing tool, the path
+# NORMALIZED (.. and case), and the written content scanned for the pin and the arm variable.
+if ($tool -in @('Write', 'Edit', 'MultiEdit', 'NotebookEdit')) {
+  $p2 = if ($in.tool_input.file_path) { $in.tool_input.file_path } else { $in.tool_input.notebook_path }
+  if ($p2) {
+    try { $full = [System.IO.Path]::GetFullPath($p2) } catch { Deny "unresolvable path '$p2'." }
+    $f = ($full -replace '\\', '/').ToLowerInvariant()
+    if ($f -match 'os/forge/st-autosend/|os/forge/audits/[^/]*st-?autosend[^/]*$|jarvis/st-autosend/') {
+      Deny "write to the S&T auto-send gate, its audit pin, or its ledger '$p2' is not permitted in the loop."
+    }
+    if ($f -match 'bin/loops/guard\.ps1$|bin/loops/agent-loop\.ps1$|os/career/outreach/confirmed-claims\.json$') {
+      Deny "write to '$p2' is not permitted in the loop."
+    }
   }
-  # The bin/loops guard itself and the claim allowlist the gate reads.
-  if ($n -match 'bin/loops/guard\.ps1$|os/career/outreach/confirmed-claims\.json$') {
-    Deny "write to '$path' is not permitted in the loop."
-  }
+  $blob = (@($in.tool_input.content, $in.tool_input.new_string, $in.tool_input.new_source) +
+           @($in.tool_input.edits | ForEach-Object { $_.new_string })) -join "`n"
+  if ($blob -match 'autosend-pin|ST_AUTO') { Deny "content carries the S&T audit pin or the arm variable." }
 }
 
 exit 0
