@@ -21,6 +21,20 @@ Authority: `decisions/2026-10-26-st-outreach-auto-send.md` (Kenneth: *"I want yo
 | Morning brief lists every send | `run.py digest` | recipient, subject, full text; also written as `digest-<day>.md` in the state dir after each send |
 | Kill condition | `run.py killcheck` + transport | a sending-limit notice in 24 h → KILLSWITCH; > 2 bounces in the first 40 (> 5%), then > 5%; 0 replies after 60. A mailer-daemon notice in 24 h holds the run |
 
+## Ultron 10-26 fix pass (audit `os/forge/audits/2026-10-26-st-autosend.md`, SHIP-WITH-FIXES, pin withheld)
+
+| Finding | Fix |
+|---|---|
+| P1-1 no deny layer, pin forgeable | `bin/loops/guard.ps1` denies loops `send-next`, `manifest --write`, `ST_AUTOSEND_ALLOW`, the ledger dir, and writes to this dir, to `*st-autosend*` audit files, to guard.ps1 and to `confirmed-claims.json` (12/12 probes). The pin is read **only** from `os/forge/audits/*-st-autosend*.md`. guard.ps1 is pinned. The `.claude/settings.json` deny lines are Kenneth's, staged in `os/forge/proposals/2026-10-26-st-autosend-settings-deny.md` |
+| P1-2 double first touch | effect-point `in:sent to:"<addr>"` before the click (HOLD on hit or unreadable), with its own positive control on known-sent addresses. Write-through at click time via OUTCRY's `bin/network/mark_sent.py`: `first_touch`, `last_touch`, `first_touch_mailbox: gmail`, `first_touch_by: st-autosend`, plus an outcomes row `source: st-autosend`. One owner per item (`send_day.py` marks AUTO items in SEND.html) is OUTCRY's change, routed |
+| P1-3 kill never consulted | `kill_now()` runs first on every `send-next`; a mailer-daemon notice is attributed per auto-sent address into `BOUNCE` ledger rows, then the kill re-runs |
+| P1-4 stale claim gate | `supply.json` must be for the queue's date, or deny all. `send_day.unconfirmed_claim` is re-run on the body. **Auto-send allowlist**: a first-person experience sentence ("I interned/built/ran/covered...") must contain a phrase from `confirmed-claims.json` (today `[]`, so any such claim goes manual). Contact-file `hold_claim`, `email_bounced`, `email_dead` and `status: cut*` deny |
+| P1-5 morning brief | staged for JARVIS: `os/forge/proposals/2026-10-26-st-autosend-morning-brief.md` (count + slugs in the note, full text stays off-repo) |
+| P2-1 headless telemetry | `--disable-sync`, the installed Chrome's desktop UA, no Chrome without an eligible item |
+| P2-2 head-of-line hold | a reply or prior send holds a contact permanently; any other HELD/FAILED holds it until tomorrow |
+| P3-2 / P3-3 / P3-4 | Send click scoped to the compose dialog; HOLD if all Gmail sending in 24 h is ≥ 30 (manual included); two anchors or one full phrase |
+| Open | P2-3 (provenance is agent-writable; RG1-1 leaves `kenneth-lionel73` in every browser-use access group, so this lane is the well-behaved path, not the boundary). P3-1 (reconcile is subject-only) |
+
 ## Scope cuts in v1 (deliberate)
 
 - **Follow-ups stay manual.** The transport composes a new thread, and a `RE:` subject on a new thread fakes a reply, which is itself a spam tell. On 10-26 all 9 follow-ups in the queue carried `RE:`. Enabling them needs an in-thread reply transport and a re-audit (`FOLLOWUPS_ENABLED = False`).
@@ -29,7 +43,7 @@ Authority: `decisions/2026-10-26-st-outreach-auto-send.md` (Kenneth: *"I want yo
 
 ## Measured on the real queue, 2026-10-26 (dry, no browser)
 
-**1/20 eligible.** All 9 follow-ups fail (the v1 cut, plus `RE:` colon and subject length). 9 of the 11 first touches score REWRITE in the outreach gate *when today's batch is scored together*: 26–38% of each body is a shared credential paragraph, and two have no recipient-specific fact. The send-day page labels them SEND. That label comes from an earlier batch and disagrees with gate.py today (OUTCRY finding). 5 more fail "address not marked verified", 2 are pattern guesses, 2 are MD-gate, and 2 reuse a 7-word opener.
+**After the fix pass: 0/20.** The one draft that passed before (connor-gobble) had a single anchor, "Corporate", which is the P3-4 case. Before the fix pass: **1/20 eligible.** All 9 follow-ups fail (the v1 cut, plus `RE:` colon and subject length). 9 of the 11 first touches score REWRITE in the outreach gate *when today's batch is scored together*: 26–38% of each body is a shared credential paragraph, and two have no recipient-specific fact. The send-day page labels them SEND. That label comes from an earlier batch and disagrees with gate.py today (OUTCRY finding). 5 more fail "address not marked verified", 2 are pattern guesses, 2 are MD-gate, and 2 reuse a 7-word opener.
 
 ## Going live (in order, none of it done)
 
@@ -47,5 +61,5 @@ python os/forge/st-autosend/run.py status
 python os/forge/st-autosend/run.py digest [--day D]
 python os/forge/st-autosend/run.py killcheck
 python os/forge/st-autosend/run.py manifest [--write]
-python os/forge/st-autosend/test_st_autosend.py        # 49 tests; 24/24 mutants killed (scratchpad mutate_st.py)
+python os/forge/st-autosend/test_st_autosend.py        # 62 tests; 36/36 mutants killed (session scratchpad mutate_st.py)
 ```

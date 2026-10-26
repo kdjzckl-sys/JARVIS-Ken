@@ -442,5 +442,147 @@ class WriteThrough(Base):
         self.assertIn("already set", R.record_send("pat-test", "2026-10-27", BODY) or "")
 
 
+class FakeSession:
+    """Stands in for transport.Session: Gmail answers come from a dict, no Chrome."""
+    instances: list = []
+
+    def __init__(self, headed=False):
+        self.cfg = FakeSession.cfg
+        self.sent_clicks = []
+        FakeSession.instances.append(self)
+
+    def start(self):
+        pass
+
+    def stop(self):
+        pass
+
+    async def signed_in_as(self):
+        return self.cfg.get("who", "kenneth.lionel73@gmail.com")
+
+    async def limit_state(self):
+        return self.cfg.get("lim", 0), self.cfg.get("ndr", 0)
+
+    async def count(self, q):
+        if q.startswith("in:sent newer_than"):
+            return self.cfg.get("sent24", 3)
+        if "mailer-daemon" in q:
+            return 1 if any(a in q for a in self.cfg.get("bounced_addrs", [])) else 0
+        return 0
+
+    async def positive_control(self):
+        pass
+
+    async def sent_positive_control(self, known):
+        if self.cfg.get("sent_control_fails"):
+            import transport
+            raise transport.Refused("sent-guard positive control failed")
+
+    async def sent_subjects(self):
+        return self.cfg.get("subjects", ["Seton Hall student, CLO question"])
+
+    async def ever_heard_from(self, addr):
+        return self.cfg.get("heard", False)
+
+    async def ever_sent_to(self, addr):
+        return self.cfg.get("already_sent", False)
+
+    async def send(self, to, subject, body, before_click):
+        before_click()
+        self.sent_clicks.append(to)
+        return {"status": "clicked"}
+
+
+class SendNextFlow(unittest.TestCase):
+    """End-to-end over run._send_next with a fake Gmail (ultron 10-26 re-gate asks)."""
+
+    def setUp(self):
+        import argparse
+        import asyncio
+        import transport
+        self.asyncio, self.T = asyncio, transport
+        self.tmp = Path(tempfile.mkdtemp())
+        self.L = Ledger(self.tmp)
+        self.q = self.tmp / "queue.json"
+        self.q.write_text("[]", encoding="utf-8")
+        self.m = msg()
+        self.recorded = []
+        self.saved = (R.preflight, R.evaluate, R.queue_path, R.record_send, transport.Session, R.pacing_blockers)
+        R.preflight = lambda L, live, now: []
+        R.pacing_blockers = lambda L, now: []
+        R.evaluate = lambda queue, L, today: [(self.m, [])]
+        R.queue_path = lambda arg, now: self.q
+        R.record_send = lambda slug, day, body: self.recorded.append(slug)
+        transport.Session = FakeSession
+        FakeSession.instances = []
+        self.args = argparse.Namespace(live=True, queue=None, headed=False)
+        self.now = dt.datetime(2026, 10, 27, 15, 7, tzinfo=UTC)
+
+    def tearDown(self):
+        (R.preflight, R.evaluate, R.queue_path, R.record_send, self.T.Session, R.pacing_blockers) = self.saved
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def run_once(self, **cfg):
+        FakeSession.cfg = cfg
+        return self.asyncio.run(R._send_next(self.args, self.L, self.now))
+
+    def evs(self):
+        return [r["ev"] for r in self.L.rows()]
+
+    def test_happy_path_writes_ahead_and_through(self):
+        self.assertEqual(self.run_once(), 0)
+        self.assertEqual(self.evs(), ["CLICKING", "SENT"])
+        self.assertEqual(self.recorded, ["pat-test"])
+        self.assertTrue(self.L.rows()[0]["body"].startswith("Hi Pat"))
+
+    def test_manual_gmail_send_holds(self):
+        self.assertEqual(self.run_once(already_sent=True), 1)
+        self.assertEqual(self.evs(), ["HELD"])
+        self.assertTrue(self.L.rows()[0]["why"].startswith(R.SENT_HOLD))
+        self.assertEqual(FakeSession.instances[-1].sent_clicks, [])
+        self.assertIn("pat-test", R.ledger_holds(self.L, "2026-10-28"))   # permanent
+
+    def test_sent_search_inconclusive_holds(self):
+        self.assertEqual(self.run_once(already_sent=None), 1)
+        self.assertEqual(self.evs(), ["HELD"])
+
+    def test_sent_control_failure_refuses(self):
+        self.assertEqual(self.run_once(sent_control_fails=True), 3)
+        self.assertNotIn("CLICKING", self.evs())
+
+    def test_reply_holds(self):
+        self.assertEqual(self.run_once(heard=True), 1)
+        self.assertTrue(self.L.rows()[0]["why"].startswith(R.PERMANENT_HOLD))
+
+    def test_limit_kills(self):
+        self.assertEqual(self.run_once(lim=1), 2)
+        self.assertTrue(self.L.killswitch.exists())
+
+    def test_wrong_account_refuses(self):
+        self.assertEqual(self.run_once(who="someone@else.com"), 3)
+        self.assertEqual(self.evs(), [])
+
+    def test_global_ceiling_holds(self):
+        self.assertEqual(self.run_once(sent24=30), 1)
+        self.assertNotIn("CLICKING", self.evs())
+
+    def test_bounces_attributed_then_kill(self):
+        for i in range(3):
+            self.L.append("CLICKING", send_id=f"s{i}", contact=f"c{i}", to=f"c{i}@bank.com", day="2026-10-26",
+                          clicked_at="2026-10-26T14:00:00+00:00")
+        rc = self.run_once(ndr=3, bounced_addrs=["c0@bank.com", "c1@bank.com", "c2@bank.com"])
+        self.assertEqual(rc, 2)
+        self.assertEqual(self.L.bounced(), {"c0", "c1", "c2"})
+        self.assertTrue(self.L.killswitch.exists())
+
+    def test_existing_killswitch_short_circuits_before_chrome(self):
+        for i in range(3):
+            self.L.append("CLICKING", send_id=f"s{i}", contact=f"c{i}", day="2026-10-26",
+                          clicked_at="2026-10-26T14:00:00+00:00")
+            self.L.append("BOUNCE", contact=f"c{i}", day="2026-10-26")
+        self.assertEqual(self.run_once(), 2)
+        self.assertEqual(FakeSession.instances, [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

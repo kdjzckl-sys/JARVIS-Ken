@@ -1,10 +1,10 @@
 {
-  "digest": "0ff0dd531844de0315c564340b289b4a610feec3d25d681426679976dff6ba01",
+  "digest": "1d0cd671710564ffa177a55c3a6bc609288b04194477b1c458141fb63d8e306f",
   "files": {
-    "os/forge/st-autosend/policy.py": "1782d41673cc2887207d7e1aa3031c231c38c95022cf4ad6e90977b2e7cd20bf",
-    "os/forge/st-autosend/ledger.py": "dceabefeec508248a9717a97c77bddb110d607ca916ab2b1c91042f62db8e165",
-    "os/forge/st-autosend/transport.py": "072cc51ea34fcc2d91d8a85d92cc81c5f99deafc0b6dcd434fdf119ba87c39ca",
-    "os/forge/st-autosend/run.py": "5f7e118f6655e561555f294f21a27a4dcae72f56ae90939958a46963fb4505f0",
+    "os/forge/st-autosend/policy.py": "e1bf731833d90a8621890939e644a8f548830e5e740339bfbb010a75b78a5b48",
+    "os/forge/st-autosend/ledger.py": "4e477b767329542eed44e489c612ee5eeef5fd2cd4a3d2572b2801fbe404ee60",
+    "os/forge/st-autosend/transport.py": "a05f90b3b9914e0d20a55c7279a0a82a774b134e7f3137df991e585d1884c449",
+    "os/forge/st-autosend/run.py": "ed9eaf0214666fad03b1b1af62bce452129e5124dd56cce2dfc67fe422328493",
     "bin/outbound/human_voice.py": "c30d4048241cba0d5795d6202a109878b5c109818e036cc6fc06b60ae8882324",
     "os/career/outreach/gate.py": "b5f0418db15c96a10fb584baf51125fb46c4aed6d2794606e4d99b105bfd8081",
     "os/career/outreach/score.py": "ac68fcacf524673c7ece91034a47803453c0d623d880a4deffc787b4d6b5851d",
@@ -12,6 +12,10 @@
     "os/career/outreach/levels.json": "74d4d646cd74addf30caedd05dcb4dc714c374a297f4167b013cd9b404e7573e",
     "bin/slop/_lib.py": "f5e916149130adf687abff3897f9164a2c05e9b0cedf4c648d4f22562e3ec753",
     "bin/slop/score.py": "27f23518cd242eebf7b8f41f38a81ccb71cfff83be65b36b214f4a0cceb44922",
-    "bin/slop/lexicon.json": "eac7822203c5dc6f3fe59a6bd0aa886b3b94300de446808f8479601f07541a10"
+    "bin/slop/lexicon.json": "eac7822203c5dc6f3fe59a6bd0aa886b3b94300de446808f8479601f07541a10",
+    "bin/career/send_day.py": "d3c26a07a8332c2fe5ec0522f4dad8104048d02171d6ba07f9886869f5653291",
+    "os/career/outreach/confirmed-claims.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bin/network/mark_sent.py": "74687d91a1a13ec51b6fcbe8766eb548208022acdb781911141e3b6f8e3aa473",
+    "bin/loops/guard.ps1": "b989c7846dc531302efa07ee89e324adafe52de071fdac127ad2486f51851b43"
   }
 }

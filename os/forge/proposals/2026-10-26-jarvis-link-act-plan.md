@@ -2,6 +2,16 @@
 
 **From:** ANVIL, 2026-10-26. **Ask:** Kenneth, 10-26: *"i want to act fro[m], jarvis link"*, in reply to `Desktop/NEEDS-KENNETH-2026-10-26.md` (inbox/routed/2026-10-26-kenneth-answers.md, ANVIL section). That rules out the read-only snapshot as the whole answer.
 **Status:** STAGED. Nothing is built, and nothing goes public before ultron's design gate and the /board verdict. /board is JARVIS's to convene. This file is the brief.
+**Ultron design gate (10-26):** APPROVED TO /BOARD, with D1–D5 binding on the build. B rejected. 0 P0 / 5 P1. Full ruling: `os/forge/audits/2026-10-26-act-gateway-design.md`. Ultron's seat position: **the $0 path (Tailscale on the phone) wins unless Kenneth names a device that can't run Tailscale**; the tailnet today is the box and one iPhone.
+
+### Binding on the build (ultron D1–D5, folded in below)
+- **D1:** Funnel exposure is per host:port, **not per path**. Turning on :443 publishes every serve handler on :443, so :443 must carry **only** `/act`, verified daily with `tailscale serve status --json`. Re-verify the semantics at build time.
+- **D2:** passkey enrollment is never reachable through Funnel (tailnet or console only). Otherwise whoever registers first owns the account.
+- **D3:** `venture.resume` is an un-kill, so it is **removed** from the remote enum. Only `venture.pause` stays.
+- **D4:** the approval card renders untrusted draft bytes on the page that signs. Render text only, under a strict CSP, with the hash computed server-side.
+- **D5:** the `loop.run` allowlist excludes any loop that can send, and every run takes a TOTP step-up.
+- Also: never trust `Tailscale-User-*` or `X-Forwarded-*` headers; every action is POST-only with an Origin check, and a GET never acts.
+- **D8 (today, independent of this plan):** the existing tailnet act link exposes the full cockpit, shell intents included, gated only by tailnet membership. Kenneth should check tailnet ACLs and device approval, bind :3001/:3038/:3040 to loopback, and add a step-up on shell intents. Ultron flagged these as unverified (from an old memory).
 
 ## What I couldn't resolve (read this first)
 
@@ -32,8 +42,8 @@
 - **A new gateway, not the cockpit.** The jarvis-ui cockpit (`:3001`) carries shell intents, free-text dispatch, notes and flag answers. None of it goes public. The gateway is a small loopback service with a **closed action enum** and no free-text input that reaches a model:
   1. `approval.decide(id, hash, approve|deny)`: the page shows the exact bytes. The tap signs the hash through `decide()`, with TOTP step-up (the shared counter in `command_channel/stepup.py`; on SHU, two codes). **Blocked until Phase B's blockers land.**
   2. `lane.kill(lane)` / `lane.pause(lane)`. **Resume is not remote.** A kill made from the internet is cheap and safe; an un-kill from the internet is the attack.
-  3. `venture.pause` / `venture.resume` (`bin/fleet-pause.ps1`).
-  4. `loop.run(name)` for a name on a fixed allowlist, with no arguments.
+  3. `venture.pause` (`bin/fleet-pause.ps1`). Resume is local only (ultron D3).
+  4. `loop.run(name)` for a name on a fixed allowlist that holds no sending loop, with no arguments, and a TOTP step-up on every run (ultron D5).
   - Not on it in v1: shell, agent dispatch with a prompt, goal create, notes, compass, anything that edits a file.
 - **Auth, in order:** a WebAuthn passkey bound to Kenneth's device (the cockpit-vercel `__Host-` cookie pattern, a 503 when the env is missing), then a TOTP step-up for every action that sends or spends. Checked in the handler for every route, not only in middleware (the 08-17 portal P0). Requests are rate-limited, any auth failure is throttled, and there's no Server header. The endpoint is assumed scanned from day one, because the node name is in CT logs (Teams DESIGN §3).
 - **Reach floor:** every gateway action enters through the remote-channel capability floor that went live 10-22 (`app_query --tools ToolSearch --permission-mode dontAsk`). A gateway action can't do anything Teams can't.
