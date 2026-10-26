@@ -38,6 +38,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import uuid
@@ -235,8 +236,22 @@ def preflight(L: Ledger, live: bool, now: dt.datetime) -> list[str]:
         b.append("audit pin: " + why)
     if T.websockets is None:
         b.append("websockets missing (run under browser-use-agent\\.venv python)")
+    free = disk_free_gb()
+    if free < MIN_FREE_GB:
+        b.append(f"C: has {free:.2f} GB free (< {MIN_FREE_GB} GB): no Chrome on the kenneth-lionel73 profile "
+                 "(login-corruption risk, OUTCRY spec)")
     b += pacing_blockers(L, now)
     return b
+
+
+MIN_FREE_GB = 1.0
+
+
+def disk_free_gb() -> float:
+    try:
+        return shutil.disk_usage(str(T.PROFILES.anchor or "C:\\")).free / 1e9
+    except OSError:
+        return 0.0
 
 
 def kill_now(L: Ledger) -> list[str]:
@@ -304,22 +319,16 @@ def cmd_check(a) -> int:
 def cmd_hooks(a) -> int:
     now = now_utc()
     q = queue_path(a.queue, now)
-    queue = load_queue(q)
-    live = queue + other_live()
-    L = Ledger()
-    others_sent = {f"auto-sent {r.get('contact')}": P.hook_of(r.get("body", "")) for r in L.tx_rows()}
+    res = evaluate(load_queue(q), Ledger(), P.to_eastern(now).date())
+    keys = ("hook", "shared with", "names nothing specific", "recipient-specific anchor", "personal paragraph")
     bad = 0
-    for m in queue:
-        hook = P.hook_of(str(m.get("body") or ""))
-        others = {f"live draft {x.get('id')}": P.hook_of(str(x.get("body") or ""))
-                  for x in live if x.get("id") != m.get("id")}
-        others.update(others_sent)
-        r = P.hook_reuse(hook, others)
+    for m, r in res:
+        r = [x for x in r if any(k in x for k in keys)]
         bad += bool(r)
-        print(f"{'REUSED' if r else 'unique'}  {m.get('id')}")
+        print(f"{'GENERIC' if r else 'personal'}  {m.get('id')}")
         for x in r[:3]:
             print(f"        - {x}")
-    print(f"\n{len(queue) - bad}/{len(queue)} opening hooks unique")
+    print(f"\n{len(res) - bad}/{len(res)} personal paragraphs unique and anchored")
     return 0
 
 
@@ -335,6 +344,7 @@ def cmd_status(a) -> int:
     print(f"unresolved: {len(L.unresolved_clicking())} CLICKING")
     ok, why = pin_state()
     print(f"audit pin : {'OK, ' if ok else 'NOT LIVE, '}{why}")
+    print(f"disk C:   : {disk_free_gb():.2f} GB free (Chrome needs >= {MIN_FREE_GB} GB)")
     pb = pacing_blockers(L, now)
     print(f"pacing    : {'open' if not pb else '; '.join(pb)}")
     return 0
@@ -565,4 +575,5 @@ def main(argv: list[str]) -> int:
             "killcheck": cmd_killcheck, "manifest": cmd_manifest, "send-next": cmd_send_next}[a.cmd](a)
 
 
-if __na
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
