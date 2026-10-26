@@ -41,6 +41,9 @@ def write_fixture(tmp: Path) -> tuple[Path, Path, Path]:
         {"id": "dup-b", "title": "Dup Realty, Inc.", "stage": "sourced", "channels": {"email": "info@dup.com"}},
         {"id": "dup-c", "title": "Dupe Two", "stage": "contacted", "channels": {"email": "info@dupc.com"}},
         {"id": "dup-d", "title": "Dupe Two, Inc.", "stage": "sourced", "channels": {"email": "info@dupc.com"}},
+        {"id": "note-firm", "title": "Note Firm", "stage": "contacted", "channels": {"email": "n@note.com"}},
+        {"id": "call-firm", "title": "Call Firm", "stage": "contacted", "channels": {"email": "k@call.com"}},
+        {"id": "draft-firm", "title": "Draft Firm", "stage": "contacted", "channels": {"email": "g@draft.com"}},
     ]}
     dp = tmp / "deals.json"
     dp.write_text(json.dumps(deals), encoding="utf-8")
@@ -67,6 +70,14 @@ def write_fixture(tmp: Path) -> tuple[Path, Path, Path]:
         w.writerow(["2026-10-15", "Dup Realty", "stage-change", "sourced", "contacted", "", "", ""])
         w.writerow(["2026-10-15", "Dupe Two", "stage-change", "sourced", "contacted", "", "", ""])
         w.writerow(["2026-10-20", "Dupe Two, Inc.", "email-sent", "", "contacted", "", "", ""])
+        # RG3-1: Quiet Firm-shaped leads whose newest touch is a logged callback.
+        w.writerow(["2026-10-15", "Note Firm", "stage-change", "sourced", "contacted", "", "", ""])
+        w.writerow(["2026-10-20", "Note Firm", "note", "", "", "", "", "called back, asked for Thursday"])
+        w.writerow(["2026-10-15", "Call Firm", "stage-change", "sourced", "contacted", "", "", ""])
+        w.writerow(["2026-10-19", "Call Firm", "call", "", "", "", "", "connected"])
+        w.writerow(["2026-10-15", "Draft Firm", "stage-change", "sourced", "contacted", "", "", ""])
+        w.writerow(["2026-10-20", "Draft Firm", "drafted", "", "", "", "", "draft only"])
+        w.writerow(["2026-10-20", "Draft Firm", "email-send-failed", "", "", "", "", "never delivered"])
     return dp, lp, sp
 
 
@@ -140,6 +151,17 @@ class TestCallbackWindow(Base):
 
     def test_window_does_not_apply_to_first_touch(self):
         self.assertIsNone(self.problem(to="r@recent.com", lead_slug="recent-firm"))
+
+    def test_callback_logged_as_note_starts_the_window(self):
+        # RG3-1: 10-15 contact, 10-20 note -> 1 business day by Wed 10-21.
+        self.assertIn("1 business day", self.problem(to="n@note.com", lead_slug="note-firm", touch="followup"))
+
+    def test_call_row_starts_the_window(self):
+        self.assertIn("2 business day", self.problem(to="k@call.com", lead_slug="call-firm", touch="followup"))
+
+    def test_draft_and_failed_send_are_not_touches(self):
+        # Only the 10-15 contact counts: 4 business days, so the follow-up passes.
+        self.assertIsNone(self.problem(to="g@draft.com", lead_slug="draft-firm", touch="followup"))
 
     def test_business_day_count(self):
         self.assertEqual(tx.business_days_since("2026-10-16", "2026-10-19"), 1)

@@ -195,6 +195,9 @@ OPEN_STAGES = ("sourced", "contacted")     # the only stages outbound may touch 
 # a follow-up waits this long after the last logged touch. gate.config.json
 # `followup_min_business_days` overrides it.
 FOLLOWUP_MIN_BUSINESS_DAYS = 3
+# log.csv events that count as a touch for that window (RG3-1). `drafted`,
+# `routed` and `email-send-failed` never reached the lead, so they don't.
+TOUCH_EVENTS = frozenset({"email-sent", "call", "note"})
 FREEMAIL = frozenset({
     "gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "rocketmail.com", "hotmail.com",
     "outlook.com", "live.com", "msn.com", "aol.com", "icloud.com", "me.com", "mac.com",
@@ -281,7 +284,10 @@ def lead_history(book: dict) -> dict[str, dict]:
         ev, to_stage = (r.get("event") or "").strip(), (r.get("to_stage") or "").strip().lower()
         if ev == "stage-change" and to_stage and to_stage not in OPEN_STAGES:
             h["responded"].add(to_stage)
-        if ev == "email-sent" or (ev == "stage-change" and to_stage == "contacted"):
+        # RG3-1 (Ultron re-gate 2026-10-22): a callback is usually logged as a
+        # `note` or `call` row, not a stage change, so those start the window too.
+        # Log a callback that is a reply as stage-change -> replied (that ends it).
+        if ev in TOUCH_EVENTS or (ev == "stage-change" and to_stage == "contacted"):
             h["last_touch"] = max(h["last_touch"], str(r.get("date") or "")[:10])
     return hist
 
