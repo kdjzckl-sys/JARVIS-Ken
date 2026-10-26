@@ -19,7 +19,7 @@ LIVE REQUIRES ALL OF (any one missing = dry run, nothing transmitted):
   pin: MANIFEST.json must match the files on disk, and a file in
   os/forge/audits/ must carry the line `st-autosend-pin: <manifest digest> SHIP`.
   An edit to ANY gate this path imports (human_voice, the outreach gate and
-  scorer, the slop lexicon, mailroute) changes the digest and stops live sends
+  scorer, the slop lexicon) changes the digest and stops live sends
   until ultron re-pins. Kenneth's permission allow-rule naming this one script
   is the last key; it is added only after the audit.
 """

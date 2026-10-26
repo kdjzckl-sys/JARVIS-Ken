@@ -39,7 +39,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parents[2]
 CONTACTS = REPO / "areas" / "network" / "contacts"
 OUTBOX = REPO / "areas" / "network" / "outbox"
 SUPPLY = OUTBOX / "send-day" / "supply.json"
@@ -161,33 +161,67 @@ def _d(v: str) -> dt.date | None:
 
 # ---------------------------------------------------------------- dependency gates (fail closed)
 
-def _import(dirpath: Path, name: str):
-    if str(dirpath) not in sys.path:
-        sys.path.insert(0, str(dirpath))
+# Two of the gates ship a top-level module named `score` (os/career/outreach and
+# bin/slop), and human_voice imports the slop one lazily BY NAME. Loaded naively
+# into one process, whichever comes second silently gets the other's module and
+# every slop check "fails to load" (fail-closed, but every message denied for the
+# wrong reason; measured 10-26: 20/20). So each gate is imported in a scope where
+# the clashing names are absent from sys.modules, and we keep our own handles.
+CLASH = ("score", "_lib", "gate", "human_voice")
+_MODS: dict[str, object] = {}
+
+
+def _scoped(dirpath: Path, name: str, warm=None):
+    saved = {n: sys.modules.pop(n) for n in CLASH if n in sys.modules}
+    sys.path.insert(0, str(dirpath))
     try:
-        return __import__(name)
+        mod = __import__(name)
+        if warm:
+            warm(mod)
+        return mod, {n: sys.modules[n] for n in CLASH if n in sys.modules}
     except Exception as exc:  # noqa: BLE001  any failure = gate unavailable
         raise GateUnavailable(f"{name} failed to load from {dirpath}: {exc!r}") from exc
+    finally:
+        try:
+            sys.path.remove(str(dirpath))
+        except ValueError:
+            pass
+        for n in CLASH:
+            sys.modules.pop(n, None)
+        sys.modules.update(saved)
+
+
+def _get(key: str, dirpath: Path, name: str, warm=None):
+    if key not in _MODS:
+        mod, family = _scoped(dirpath, name, warm)
+        _MODS[key] = mod
+        _MODS[key + ".family"] = family
+    return _MODS[key]
 
 
 def human_voice():
-    return _import(OUTBOUND, "human_voice")
-
-
-def outreach_score():
-    return _import(OUTREACH, "score")
+    def warm(hv):
+        # Resolve its lazy slop import NOW, while `score` can only mean bin/slop/score.
+        if hv._slop_rules() is None:
+            raise GateUnavailable("human_voice could not load the slop lexicon")
+    return _get("human_voice", OUTBOUND, "human_voice", warm)
 
 
 def outreach_gate():
-    return _import(OUTREACH, "gate")
+    return _get("outreach_gate", OUTREACH, "gate")
+
+
+def outreach_score():
+    outreach_gate()
+    return _MODS["outreach_gate.family"]["score"]
 
 
 def slop_full_hits(text: str) -> list[str]:
     """Every slop family, clarity INCLUDED (the decision says clarity and
     evidence tells). A lexicon that will not load is a hit, not a pass."""
     try:
-        lib = _import(SLOP, "_lib")
-        sc = _import(SLOP, "score")
+        sc = _get("slop_score", SLOP, "score")
+        lib = _MODS["slop_score.family"]["_lib"]
         lex = lib.load_lexicon()
         rules = sc.RuleSet(lex)
         hits, _ = rules.scan(lib.defang(text))
