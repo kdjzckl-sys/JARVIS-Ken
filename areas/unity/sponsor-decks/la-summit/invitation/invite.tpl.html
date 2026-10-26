@@ -3,128 +3,91 @@
 <title>Unity Trendsetters LA Invitation</title>
 <style>
 {{FONTS}}
-/* Unity Trendsetters LA fundraiser invitation, 5x7 in, front + back.
-   Same system as the LA Summit deck (../deck.css): ink + Unity gold, Cormorant Garamond display,
-   Inter body, Poppins eyebrows, the route-04 lockup at its 1.75in floor. */
+/* Unity Trendsetters LA fundraiser invitation: one 5x7 in page, type only, no photography
+   (Kenneth, 2026-10-25). Same system as the LA Summit deck (../deck.css): ink + Unity gold,
+   Cormorant Garamond display, Inter body, Poppins eyebrows, the route-04 lockup at its 1.75in floor. */
 :root{
-  --ink:#0F0E0D; --cream:#EFE8DC; --cream-mute:#A9A195;
-  --paper:#F5F0E7; --paper-rule:#DCD3C3; --paper-text:#3C3832; --paper-mute:#7A7366;
-  --gold:#FFC629; --gold-deep:#9C7400; --gutter:34px;
+  --ink:#0F0E0D; --cream:#EFE8DC; --cream-mute:#A9A195; --rule:#3A3733;
+  --gold:#FFC629; --gutter:40px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:#6d6a66;color:var(--cream);
   font-size:8pt;line-height:1.5;font-feature-settings:"kern","liga"}
-.page{width:5in;height:7in;margin:0 auto .25in;background:var(--ink);position:relative;overflow:hidden;
-  display:flex;flex-direction:column}
+.page{width:5in;height:7in;margin:0 auto .25in;position:relative;overflow:hidden;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:30px var(--gutter) 26px;
+  background:radial-gradient(120% 70% at 50% 0%,#1C1A17 0%,var(--ink) 62%)}
+/* hairline gold frame, drawn as a pseudo-element so it never counts as a laid-out sibling */
+.page::before{content:"";position:absolute;inset:13px;border:1px solid rgba(255,198,41,.38);pointer-events:none}
 @page{size:5in 7in;margin:0}
-@media print{body{background:#fff}.page{margin:0;page-break-after:always}.page:last-child{page-break-after:auto}}
-.eyebrow{font-family:'Poppins',sans-serif;font-weight:600;font-size:5.8pt;letter-spacing:.32em;
-  text-transform:uppercase;line-height:1.3}
-.serif{font-family:'Cormorant Garamond',Georgia,serif}
+@media print{body{background:#fff}.page{margin:0}}
+.eyebrow{font-family:'Poppins',sans-serif;font-weight:600;font-size:5.6pt;letter-spacing:.34em;
+  text-transform:uppercase;line-height:1.3;color:var(--gold)}
+.block{width:100%;display:flex;flex-direction:column;align-items:center}
 
-/* ---------- front ---------- */
-.still{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
-.still>img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
-.still .shade{position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(15,14,13,.55) 0%,rgba(15,14,13,0) 24%),
-  linear-gradient(0deg,var(--ink) 0%,rgba(15,14,13,.82) 18%,rgba(15,14,13,.25) 48%,rgba(15,14,13,0) 70%)}
-.still .scrim{position:absolute;left:-16px;top:0;width:280px;height:186px;display:block}
 .lockup{display:block;width:168px;height:auto}
-.lockup.top{position:absolute;top:22px;left:var(--gutter)}
-.corner{position:absolute;top:30px;right:var(--gutter);color:var(--cream)}
-
-.cover{flex:none;padding:0 var(--gutter) 0}
-.cover .eyebrow{color:var(--gold)}
-h1.title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:30pt;line-height:1.0;
-  letter-spacing:.005em;color:#fff;margin-top:9px}
+h1.title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24pt;line-height:1.02;
+  color:#fff;margin-top:8px}
 h1.title em{font-style:italic;font-weight:500;color:var(--gold)}
-.rule{width:44px;height:1px;background:var(--gold);margin:15px 0 13px}
-.when{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:14pt;line-height:1.15;color:#fff}
-.when .sep{color:var(--gold);font-weight:500;margin:0 8px}
-.where{font-size:7.6pt;letter-spacing:.02em;color:var(--cream-mute);margin-top:5px}
-.where b{font-weight:500;color:var(--cream)}
-.front .foot{flex:none;display:flex;align-items:center;justify-content:space-between;
-  margin:20px var(--gutter) 0;padding:11px 0 22px;border-top:1px solid #3A3733}
-.front .foot .eyebrow{color:var(--cream-mute);letter-spacing:.28em}
-.front .foot .eyebrow.gold{color:var(--gold)}
+.rule{width:40px;height:1px;background:var(--gold);margin:11px 0 10px}
+.lede{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:11pt;
+  line-height:1.24;color:var(--cream);max-width:372px}
+.body{font-size:6.7pt;line-height:1.55;color:var(--cream-mute);margin-top:6px;max-width:372px}
 
-/* ---------- back ---------- */
-.back{background:var(--paper);color:var(--paper-text)}
-.back .sheet{flex:1 1 auto;display:flex;flex-direction:column;padding:28px var(--gutter) 0;
-  border-top:3px solid var(--gold)}
-.back .sheet>.eyebrow{color:var(--gold-deep)}
-.lede{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:14.4pt;
-  line-height:1.24;color:var(--ink);margin-top:9px}
-.body{font-size:7.7pt;line-height:1.58;color:var(--paper-text);margin-top:9px}
-.details{display:grid;grid-template-columns:1.25fr .95fr 1.1fr;margin-top:15px;
-  border-top:1px solid var(--paper-rule);border-bottom:1px solid var(--paper-rule)}
-.details>div{padding:8px 0 8px 11px}
-.details>div:first-child{padding-left:0}
-.details>div+div{border-left:1px solid var(--paper-rule)}
-.details .eyebrow{display:block;color:var(--gold-deep);font-size:5.4pt;letter-spacing:.26em}
-.details p{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:11.2pt;line-height:1.15;
-  color:var(--ink);margin-top:3px;white-space:nowrap}
-.details p small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:6.6pt;
-  letter-spacing:.01em;color:var(--paper-mute);margin-top:2px}
-h4{font-family:'Poppins',sans-serif;font-weight:600;font-size:5.8pt;letter-spacing:.32em;text-transform:uppercase;
-  color:var(--gold-deep);display:flex;align-items:center;gap:12px;margin-top:17px}
-h4::before,h4::after{content:"";flex:1;height:1px;background:var(--paper-rule)}
-ul.hosts{list-style:none;flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;
-  text-align:center;padding:4px 0 6px}
-ul.hosts .n{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:12.4pt;
-  line-height:1.1;color:var(--ink)}
-ul.hosts .t{display:block;font-size:6.7pt;line-height:1.42;color:var(--paper-mute);margin-top:1px}
-.back .foot{flex:none;background:var(--ink);border-top:2px solid var(--gold);padding:12px var(--gutter) 13px;
-  text-align:center}
-.back .foot p{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:11.2pt;
+.details{width:100%;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0 7px}
+.when{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:12.4pt;line-height:1.15;
+  color:#fff;white-space:nowrap}
+.when .sep{color:var(--gold);font-weight:500;margin:0 7px}
+.where{font-size:6.8pt;color:var(--cream-mute);margin-top:3px}
+.where b{font-weight:500;color:var(--cream)}
+
+h4{font-family:'Poppins',sans-serif;font-weight:600;font-size:5.6pt;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--gold);display:flex;align-items:center;gap:10px;width:100%}
+h4::before,h4::after{content:"";flex:1;height:1px;background:var(--rule)}
+ul.hosts{list-style:none;width:100%;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:8px;margin-top:9px}
+ul.hosts li:last-child{grid-column:1 / -1}
+ul.hosts .n{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:10.6pt;
+  line-height:1.1;color:#fff}
+ul.hosts .t{display:block;font-size:5.9pt;line-height:1.38;color:var(--cream-mute);margin-top:1px}
+
+.foot p{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:9.6pt;
   line-height:1.2;color:var(--gold);white-space:nowrap}
+.foot .eyebrow{display:block;margin-top:6px;color:var(--cream-mute)}
 </style></head>
 <body>
 
-<section class="page front">
-  <div class="still" data-min="300">
-    <img class="ph" src="{{PHOTO:unity-soho-networking}}" alt="">
-    <div class="shade"></div>
-    <img class="scrim" src="{{SCRIM}}" alt="">
-    <img class="lockup top" src="{{LOCKUP}}" alt="Unity Trendsetters">
-    <div class="corner eyebrow">Invitation</div>
+<section class="page">
+  <div class="block">
+    <img class="lockup" src="{{LOCKUP}}" alt="Unity Trendsetters">
   </div>
-  <div class="cover">
-    <div class="eyebrow">Unity Trendsetters &middot; Los Angeles</div>
+  <div class="block">
+    <div class="eyebrow">Invitation</div>
     <h1 class="title">An Evening of Access,<br>Opportunity <em>&amp;</em> Impact</h1>
     <div class="rule"></div>
+    <p class="lede">Join us for an intimate evening bringing together leaders, supporters, and students to help shape the next chapter of Unity Trendsetters.</p>
+    <p class="body">This fundraiser will support our 2027 curriculum, expanded programming, and new student opportunities. We&rsquo;ll share what&rsquo;s ahead, and some of our students will join us to share their experiences and aspirations.</p>
+  </div>
+  <div class="details">
     <div class="when">Thursday, November 19<span class="sep">|</span>6:00&ndash;8:00 p.m.</div>
     <div class="where"><b>Los Angeles</b> &middot; Address TBA</div>
   </div>
-  <div class="foot">
-    <span class="eyebrow gold">By invitation only</span>
-    <span class="eyebrow">Fundraiser &middot; 2026</span>
-  </div>
-</section>
-
-<section class="page back">
-  <div class="sheet">
-    <div class="eyebrow">Unity Trendsetters &middot; Los Angeles Fundraiser</div>
-    <p class="lede">Join us for an intimate evening bringing together leaders, supporters, and students to help shape the next chapter of Unity Trendsetters.</p>
-    <p class="body">This fundraiser will support our 2027 curriculum, expanded programming, and new student opportunities. We&rsquo;ll share what&rsquo;s ahead, and some of our students will join us to share their experiences and aspirations.</p>
-    <div class="details">
-      <div><span class="eyebrow">Date</span><p>Thursday, Nov. 19</p></div>
-      <div><span class="eyebrow">Time</span><p>6:00&ndash;8:00 p.m.</p></div>
-      <div><span class="eyebrow">Place</span><p>Los Angeles<small>Address TBA</small></p></div>
-    </div>
+  <div class="block">
     <h4>Host Committee</h4>
     <ul class="hosts">
-      <li><span class="n">Adam Fogelson</span><span class="t">Chairman, Lionsgate Motion Picture Group</span></li>
-      <li><span class="n">Chris Glass</span><span class="t">Former Head of Inclusion, Soho House</span></li>
-      <li><span class="n">Wade Davis</span><span class="t">Global VP, Inclusion Strategy, Netflix</span></li>
-      <li><span class="n">Bob Nash</span><span class="t">Former Director of Presidential Personnel, The White House</span></li>
-      <li><span class="n">Janis F. Kearney</span><span class="t">Author, Founder of Celebrate! Maya! &amp; Former Presidential Diarist, The White House</span></li>
-      <li><span class="n">Anne Reynolds Robertson</span><span class="t">Founder, Toxic Free Solutions</span></li>
+      <li><span class="n">Adam Fogelson</span><span class="t">Chairman, Lionsgate<br>Motion Picture Group</span></li>
+      <li><span class="n">Chris Glass</span><span class="t">Former Head of Inclusion,<br>Soho House</span></li>
+      <li><span class="n">Wade Davis</span><span class="t">Global VP, Inclusion Strategy,<br>Netflix</span></li>
+      <li><span class="n">Bob Nash</span><span class="t">Former Director of Presidential<br>Personnel, The White House</span></li>
+      <li><span class="n">Janis F. Kearney</span><span class="t">Author, Founder of Celebrate! Maya! &amp;<br>Former Presidential Diarist, The White House</span></li>
+      <li><span class="n">Anne Reynolds Robertson</span><span class="t">Founder,<br>Toxic Free Solutions</span></li>
       <li><span class="n">John Gaiters</span><span class="t">Founder, Unity Brands Management</span></li>
     </ul>
   </div>
-  <div class="foot"><p>Opening doors. Building relationships. Developing tomorrow&rsquo;s leaders.</p></div>
+  <div class="block foot">
+    <p>Opening doors. Building relationships. Developing tomorrow&rsquo;s leaders.</p>
+    <span class="eyebrow">By invitation only</span>
+  </div>
 </section>
 
 </body></html>

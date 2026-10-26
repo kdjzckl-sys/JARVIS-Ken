@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/kalshi/d1c3d4eb-dfa2-4973-a975-2b91430576f9/
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/kalshi-gtm-ai.md
-generated: 2026-10-24
+generated: 2026-10-26
 review: pending
 reviewed_on: ""
 submitted: ""

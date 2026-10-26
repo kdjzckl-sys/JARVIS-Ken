@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 73
 closes: 2027-01-10
-days_left: 78
+days_left: 76
 apply_url: https://www.foxcareers.com/Search/JobDetail/R50034000/summer-2027-fox-corporation-internship-program-ad-sales-fox-corporation?pageLanguage=en-US
 cv_variant: "SALES"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf"
 source_role_file: areas/career/roles/fox-ad-sales-intern-s2027.md
-generated: 2026-10-24
+generated: 2026-10-26
 review: pending
 reviewed_on: ""
 submitted: ""

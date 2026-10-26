@@ -11,7 +11,7 @@ apply_url: https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/ventu
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/hof-capital-vc-investment-intern.md
-generated: 2026-10-24
+generated: 2026-10-26
 review: pending
 reviewed_on: ""
 submitted: ""

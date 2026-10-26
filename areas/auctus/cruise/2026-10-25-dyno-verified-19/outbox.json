@@ -1,0 +1,142 @@
+{
+  "batch_id": "2026-10-25-dyno-verified-19",
+  "from": "kenneth@auctussystemsops.com",
+  "built": "2026-10-25",
+  "status": "STAGED, DRAFT ONLY. Not authorized, not sent. Kenneth must run bin/outbound/auctus_autosend.py to execute send gate. Day/time asks are forward-looking from send date: nearest available Fri Oct 31 / Sat Nov 1.",
+  "upstream": "areas/auctus/dyno/2026-10-25-verify-each-lead-in-the-attached-bmw-batch-icp-f/brief.md",
+  "messages": [
+    {
+      "lead_slug": "coldwell-banker-realty-hoboken",
+      "to": "jill.biggs@coldwellbankermoves.com",
+      "subject": "Eight markets one back office",
+      "body": "Jill,\n\nThe Jill Biggs Group has closed more than 6,000 transactions spanning Hoboken, Jersey City, Weehawken, and five other markets. At that volume the back office runs on coordination, and the bottleneck isn't agents, it's the handoffs between them.\n\nWe built an AI system that handles the mid-deal document and status layer so files move without someone chasing them. No extra headcount.\n\nAre you free Friday at 11 or Saturday at 2?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "mega-team-volume"
+    },
+    {
+      "lead_slug": "stone-goff-partners",
+      "to": "dave@stonegoff.com",
+      "subject": "5Q and One11 on one desk",
+      "body": "Dave,\n\nStone-Goff added 5Q Partners as a platform and One11 Advisors as an add-on in May, four months after you stepped into the Principal role in Portfolio Operations. Two post-close integrations on a 19-person firm is a real operations workload.\n\nThe data extraction, reporting, and cross-entity coordination that comes with a platform-plus-add-on is exactly where we build the AI layer. It reduces what lands on the operations function manually.\n\nAre you free Friday at 11 or Saturday at 3?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "platform-add-on-integration"
+    },
+    {
+      "lead_slug": "csg-partners-llc",
+      "to": "pfallon@csgpartners.com",
+      "subject": "The ESOP lifecycle service line",
+      "body": "Patrick,\n\nCSG launched the post-transaction ESOP work in April, with Steve Suckow running client services. A service line built on recurring reporting, owner education, and annual compliance cycles is a standing ops addition, not a one-time setup.\n\nIf the workflow behind it is still taking shape, this is exactly the point where AI fits, before the manual process becomes permanent. We would build it around CSG's engagement cadence.\n\nAre you around Friday at 10 or Saturday at 1?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "esop-service-line-ops"
+    },
+    {
+      "lead_slug": "clarion-capital-partners-llc",
+      "to": "jhaas@clarion-capital.com",
+      "subject": "Five months into portfolio transformation",
+      "body": "Jonathan,\n\nClarion's Performance Team launched in March and is now five months old. Building a value-creation function from scratch while running operational improvement and M&A integration on the firm's existing portfolio is a lot of concurrent work for a team that size.\n\nThe data extraction and progress-tracking side of that work is exactly where AI pays off early. We set it up so the CPT spends time on decisions, not on pulling numbers.\n\nAre you free Friday at 1 or Saturday at 10?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "new-portfolio-function"
+    },
+    {
+      "lead_slug": "blue-wolf-capital-partners-llc",
+      "to": "vanessa@bluewolfcapital.com",
+      "subject": "Eight weeks into a new CFO seat",
+      "body": "Vanessa,\n\nEight weeks into the CFO seat at Blue Wolf, with Paul Claro and Anne Bailey both joining the operations side in the same stretch, is a real transition. Inheriting a $3.8B book while the team is still forming is the window for tooling decisions.\n\nWe build the AI reporting and operations layer for fund finance teams at this size, so that workload doesn't pile up on one desk.\n\nCan you do Friday at 2 or Saturday at 11?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "new-cfo-window"
+    },
+    {
+      "lead_slug": "vss-capital-partners",
+      "to": "jacobsj@vss.com",
+      "subject": "Three functions at forty-one people",
+      "body": "Jackie,\n\nVSS promoted six people in February across investment, finance, and the operations bench. Running compliance, operations, and HR for a $4B, eight-fund platform while the team is scaling is a real concentration of work on one desk.\n\nThe parts of that job that run on a schedule, reporting cycles, periodic reviews, regulatory filings, we build AI systems to handle those. The judgment calls stay with you.\n\nFree Friday at 11 or Saturday at 2 for twenty minutes?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "compliance-ops-concentration"
+    },
+    {
+      "lead_slug": "dbd-investment-bank",
+      "to": "iliya@dbdinvestmentbank.com",
+      "subject": "Four offices on fifteen people",
+      "body": "Iliya,\n\nDBD opened Los Angeles and Salt Lake City in 2026, taking the firm to four locations. Running deal flow and operations across four offices on a 15-person base is a coordination problem, and it usually falls on the back office.\n\nYou have two ops analysts. When a deal in New York needs something from White Plains or LA, someone is doing that coordination manually. We built the AI layer that handles it without adding headcount.\n\nAre you available Friday at 2 or Saturday at 10?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "multi-office-ops"
+    },
+    {
+      "lead_slug": "douglas-elliman-of-nj-llc",
+      "to": "lisa.poggi@elliman.com",
+      "subject": "New development and the resale desk",
+      "body": "Lisa,\n\nManaging the Hoboken residential team and the NJ New Development Marketing program from the same desk means two different sales cycles in the same inbox. Pre-construction timelines and resale closings don't move on the same clock.\n\nMost of what slows a managing broker at Douglas Elliman is the status-tracking and document-chasing between those two pipelines. That's the layer we automate.\n\nWould Friday at 11 or Saturday at 3 work?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "dual-pipeline-mgr"
+    },
+    {
+      "lead_slug": "kza-realty-group",
+      "to": "kzama@aol.com",
+      "subject": "Westchester expansion and admin load",
+      "body": "Kathy,\n\nKZA's expansion into Westchester puts you managing two markets at once, the Bronx book and the new territory, with different municipalities, different landlord sets, and different reporting requirements. That coordination typically lands on the owner at a firm your size.\n\nWe put AI systems in place that handle the cross-market admin so you're not doing it personally. Would Friday at 10 or Saturday at 1 work for twenty minutes?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "two-market-admin"
+    },
+    {
+      "lead_slug": "christina-gibbons-group",
+      "to": "christina@christinagibbonsgroup.com",
+      "subject": "$240M on one team in Ridgewood",
+      "body": "Christina,\n\n$240M in sales volume on a single team in Ridgewood in 2025 is exceptional output per agent. The back office that supports that volume at Christie's-affiliated scale is what determines how much of it closes cleanly.\n\nMost boutique teams at that volume are running their transaction coordination on shared docs and personal follow-up. We replace that layer with an AI system that keeps every file moving.\n\nFriday at 10 or Saturday at 3, twenty minutes?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "high-volume-boutique-ops"
+    },
+    {
+      "lead_slug": "leslie-j-garfield-co",
+      "to": "jhg@lesliegarfield.com",
+      "subject": "Townhouse paperwork at $5M median",
+      "body": "Jed,\n\nThe townhouse market you own in Manhattan runs at around a $5.7M median. Almost every deal touches title attorneys, buyer counsel, and co-op boards on top of the normal closing sequence. That coordination layer is where most of the day goes.\n\nWe put an AI system on that mid-deal back-and-forth. Document requests, status updates, and attorney follow-up run automatically instead of through your agents' phones.\n\nAre you around Friday at 10 or Saturday at 1?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "townhouse-doc-coordination"
+    },
+    {
+      "lead_slug": "coleman-real-estate",
+      "to": "matt@colemanrealestate.com",
+      "subject": "Luxury volume on a boutique desk",
+      "body": "Matt,\n\nColeman ran a median sale price of around $7M per deal in 2025, up 400% from the prior year on TRD's independent broker data. That's real transaction complexity on what's still a boutique shop.\n\nAt that volume per deal, the coordination between attorneys, buyers, and listing side adds up. We built an AI system for that layer so the desk doesn't slow between contract and close.\n\nCan you do Friday at 10 or Saturday at 3?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "luxury-deal-coordination"
+    },
+    {
+      "lead_slug": "all-island-property-options",
+      "to": "jason@rentaloptionsmgmt.com",
+      "subject": "Mya passed your info along",
+      "body": "Jason,\n\nMya mentioned she'd pass my information along and that you'd be in touch. Figured I'd drop you a note directly.\n\nYou're running SFR leasing across Riverhead, Patchogue, and Hampton Bays, more than 20 years, mostly solo. When an owner can't reach you, they tend not to wait.\n\nWe built an AI front desk that handles those inbound calls and messages, qualifies the lead, and gets you a clean handoff. Are you free Friday at 11 or Saturday at 2?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "gk-referral-ai-frontdesk"
+    },
+    {
+      "lead_slug": "mid-realty-inc",
+      "to": "JarlynnHyde@midrealty.com",
+      "subject": "50 agents at one independent",
+      "body": "Jarlynn,\n\nMid-Realty has 50-plus agents and a live recruiting program, and the Kearny office is still expanding. When a brokerage is actively adding agents, the back office absorbs more onboarding and transaction load without proportionally more staff.\n\nThat's the gap we fill. Agent onboarding, document routing, and compliance checklist items run automatically so you're not managing them individually.\n\nCan you do Friday at 1 or Saturday at 11?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "agent-growth-back-office"
+    },
+    {
+      "lead_slug": "rosa-agency-inc-neno-rosa",
+      "to": "RosaAgencyHomes@gmail.com",
+      "subject": "45 years growing in Kearny",
+      "body": "Augie,\n\nRosa Agency has run out of Kearny for 45 years and is still actively recruiting agents. The transaction mix, residential, commercial, multifamily, short sales, means the back office handles more deal types than most independents.\n\nWhen you add an agent, the admin load increases whether or not the support structure does. We help independent brokers automate the ops side so growth doesn't mean more personal coordination time.\n\nCan you do Friday at 11 or Saturday at 10?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "indie-growth-ops"
+    },
+    {
+      "lead_slug": "prestige-title-agency-inc",
+      "to": "ray@prestigetitle.net",
+      "subject": "Two new entities one closing pipeline",
+      "body": "Raymond,\n\nPrestige stood up PTCS Title Agency and PTCS Paralegal Services this year, plus the Clifton location. The closing pipeline now runs across three legal entities and two offices.\n\nMost of the coordination cost comes from status routing between those entities. We put an AI layer on that handoff so your team isn't manually moving updates between Prestige, PTCS Title, and PTCS Paralegal.\n\nCan you do Friday at 11 or Saturday at 3?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "multi-entity-workflow"
+    },
+    {
+      "lead_slug": "nicholas-real-estate-agency",
+      "to": "Nick@NicholasRealEstate.Com",
+      "subject": "Passaic County rent control compliance",
+      "body": "Nicholas,\n\n46 years in Clifton and Passaic County puts your office at the center of the current rent-control expansion. Passaic County independents are carrying more compliance work per transaction than they were two years ago, and most of it falls on the broker.\n\nWe automate the verification and document workflow for rent-controlled units so that work doesn't fall on an agent manually each time.\n\nWould Friday at 1 or Saturday at 11 work?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "rent-control-compliance"
+    },
+    {
+      "lead_slug": "passaic-valley-title-service-inc",
+      "to": "DaveP@pvts.com",
+      "subject": "Examiner desk at Route 46",
+      "body": "Dave,\n\nWith Nancy Withers running examination and Mary Kuepfer heading closing at 1037 Route 46, you have a real bench. The workload behind those two desks, status updates, attorney callbacks, and lender turnaround, is where most of the hours go.\n\nWe put an AI system on that loop. Status goes out automatically, inbound attorney and lender calls get answered without the phone tag.\n\nWould Friday at 10 or Saturday at 2 work?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "title-examiner-ops"
+    },
+    {
+      "lead_slug": "joseph-a-del-forno-inc",
+      "to": "pauldelforno@gmail.com",
+      "subject": "Jersey City landlord registration deadline",
+      "body": "Paul,\n\nYour management side has worked Jersey City since 1962. You know the March 3 landlord registration, and you know the minimum penalty is now $100 per day per unit on unregistered inventory.\n\nOn a PM book your size, manual entry into the city portal per building is real work. AI handles that process end to end. I'd walk you through it in twenty minutes.\n\nAre you available Friday at 9:30 or Saturday at 11?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "jc-landlord-registration"
+    }
+  ]
+}

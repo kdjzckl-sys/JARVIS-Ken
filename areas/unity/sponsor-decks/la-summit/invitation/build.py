@@ -1,4 +1,4 @@
-"""Build the Unity Trendsetters LA fundraiser invitation (Nov 19), 5x7 in, front + back.
+"""Build the Unity Trendsetters LA fundraiser invitation (Nov 19): one 5x7 in page, type only.
 
     py build.py
 
@@ -16,12 +16,12 @@ S = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(S)
 
 PDF = "Unity-Trendsetters-LA-Invitation.pdf"
-PNGS = ["Unity-Trendsetters-LA-Invitation-front.png", "Unity-Trendsetters-LA-Invitation-back.png"]
+PNGS = ["Unity-Trendsetters-LA-Invitation.png"]
 
 
 def render_html():
     html = open(os.path.join(HERE, "invite.tpl.html"), encoding="utf-8").read()
-    html = html.replace("{{FONTS}}", S.font_faces()).replace("{{SCRIM}}", S.scrim_png()).replace(
+    html = html.replace("{{FONTS}}", S.font_faces()).replace(
         "{{LOCKUP}}", "data:image/svg+xml;base64," + S.b64(os.path.join(SUMMIT, "assets", "ut-lockup-reversed.svg")))
     html = re.sub(r"\{\{PHOTO:([a-z-]+)\}\}",
                   lambda m: "data:image/jpeg;base64," + S.b64(os.path.join(SUMMIT, "photos", m.group(1) + ".jpg")), html)
@@ -71,11 +71,11 @@ def build():
             pg.get_pixmap(dpi=300).save(os.path.join(HERE, PNGS[i]))
         pages = doc.page_count
         doc.close()
-        ok = not res["problems"] and pages == 2 and all(any(w in f for f in embedded) for w in ("Cormorant", "Poppins", "Inter"))
+        ok = not res["problems"] and pages == 1 and all(any(w in f for f in embedded) for w in ("Cormorant", "Poppins", "Inter"))
         if ok:
             for f in [PDF, *PNGS]:
                 shutil.copy(os.path.join(HERE, f), os.path.join(S.DOWNLOADS, f))
-            print(f"  OK -> Downloads/{PDF} + 2 PNGs")
+            print(f"  OK -> Downloads/{PDF} + PNG")
         else:
             print("  FAILED checks; nothing copied to Downloads")
         return ok
