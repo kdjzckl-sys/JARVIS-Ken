@@ -207,7 +207,8 @@ def encode(pngs, out, transitions):
     a += ['-f', 'lavfi', '-t', f'{total:.3f}', '-i', 'anullsrc=r=48000:cl=stereo']
     run(['ffmpeg', '-v', 'error', '-y', *lim, *a, '-filter_complex', ';'.join(fc), '-map', f'[{prev}]', '-map', f'{len(clips)}:a',
          '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', '30',
-         '-c:a', 'aac', '-b:a', '64k', '-shortest', '-movflags', '+faststart', str(out)])
+         '-c:a', 'aac', '-b:a', '64k', '-shortest', '-movflags', '+faststart', '-f', 'mp4', str(out) + '.tmp'])
+    Path(str(out) + '.tmp').replace(out)  # swap in only after ffmpeg succeeded; a failed run never truncates the old reel
     for c in clips: c.unlink()
     ui_at = DUR[0] + DUR[1] - XF[0] - XF[1]
     return round(total, 2), round(ui_at, 2)
