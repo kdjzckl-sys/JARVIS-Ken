@@ -354,3 +354,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
 [2026-10-26 13:14] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-26T13-04-41.log) (turns=9, cost=$1.2814)
 [2026-10-26 17:43] ferrari (wk44 scripts): Kenny 10-25 markets read carries 3 claims no primary source confirmed on 10-26: TSLA 20B-dollar capex CUT (reporting has Tesla RAISING 2026 capex above 25B), WTI 103 (no settle found; crude falling 10-26), META Q3 FCF negative / first since 2012 (single crypto-news source; Q3 may not be out). Route to kenny to re-verify before anything else is drafted off that tape.
+[2026-10-26 13:44] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-10-26-sureflow-diff-frontier-labs-fde-wave.md (turns=27, cost=$1.0473)
+[2026-10-26 13:44] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-23-markets-postclose.md (turns=18, cost=$1.0258)
+[2026-10-26 13:44] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-26-founder-scripts-wk44.md (turns=35, cost=$2.4997)

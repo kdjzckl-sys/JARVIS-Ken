@@ -22,7 +22,7 @@
 # [done 2026-10-04] Frank Knight's risk vs. uncertainty — why the distinction still governs portfolio and venture decisions
 # [done 2026-10-11] Herbert Simon's bounded rationality and satisficing — the ancestor of behavioral finance
 # [done 2026-10-18] Gigerenzer vs. Kahneman — the "heuristics are rational" counterargument to the biases program
-Philip Tetlock's superforecasting — what separates accurate forecasters from credentialed experts
+# [done 2026-10-26] Philip Tetlock's superforecasting — what separates accurate forecasters from credentialed experts
 Charlie Munger's latticework — the 25 standard causes of human misjudgment, audited against the evidence
 Hyman Minsky's financial instability hypothesis — why stability manufactures instability
 Benjamin Graham's margin of safety — the epistemology underneath the valuation mechanics
