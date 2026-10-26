@@ -63,7 +63,9 @@ FOLLOWUP_CAP = 2               # followups.py CAP: two, then stop
 HOOK_SHINGLE = 4
 HOOK_MAX_SHARE = 0.25          # >25% of the hook's 4-grams found in ONE other hook = reused
 HOOK_PREFIX_WORDS = 7          # identical first 7 words of the hook = a template opener
-BATCH_MAX_SHARE = 0.30         # human_voice.MAX_BATCH_SHARE, restated so a change there is visible
+BATCH_MAX_SHARE = 0.30         # human_voice.MAX_BATCH_SHARE: now applied to the PERSONAL paragraph
+BODY_MAX_SHARE = 0.60          # whole body: the lane's intro + ask repeat by design (OUTCRY spec 10-26),
+                               # measured 41-50% on the 10-26 pack; above 60% the template outweighs the person
 
 # Contact statuses that mean "nobody has answered; a cold touch is still the
 # right register". Anything warmer is a relationship Kenneth writes to himself.
@@ -292,6 +294,20 @@ def hook_reuse(hook: str, others: dict[str, str]) -> list[str]:
     return out
 
 
+def personal_paragraph(slug: str, fm: dict, body: str, other_slugs: list[str]) -> tuple[str, list[str], list[str]]:
+    """OUTCRY gate spec (10-26): in the lane's format the intro (paragraph 1) and the
+    call ask (paragraph 3) repeat BY DESIGN; one paragraph is about the recipient.
+    That paragraph is the one carrying the most recipient-specific anchors. It must
+    carry two anchors or a full phrase, and it is what the reuse checks compare.
+    Returns (paragraph, anchors found, reasons)."""
+    best: tuple[str, list[str], list[str]] = ("", [], ["no content paragraph"])
+    for p in content_paragraphs(body):
+        found, why = personal_anchors(slug, fm, p, other_slugs)
+        if not best[0] or len(found) > len(best[1]) or (not why and best[2]):
+            best = (p, found, why)
+    return best
+
+
 def personal_anchors(slug: str, fm: dict, paragraph: str, other_slugs: list[str]) -> tuple[list[str], list[str]]:
     """(anchors found in the opening paragraph that are specific to THIS
     recipient, reasons). Anchors come from os/career/outreach/score.anchors_for,
@@ -318,11 +334,11 @@ def personal_anchors(slug: str, fm: dict, paragraph: str, other_slugs: list[str]
     found = [a for a in mine
              if a.lower() not in shared and re.search(r"(?<![a-z0-9])" + re.escape(a.lower()) + r"(?![a-z0-9])", low)]
     if not found:
-        return [], ["opening paragraph names nothing specific to this recipient from their contact file"]
+        return [], ["no paragraph names anything specific to this recipient from their contact file (names nothing specific)"]
     # ultron P3-4: one distinctive word can land by accident. Two anchors, or one
     # multi-word phrase (the full desk name), is a retrieved fact.
     if len(found) < 2 and not any(" " in a for a in found):
-        return found, [f"opening paragraph carries only one recipient-specific anchor ({found[0]!r}); need two or a full phrase"]
+        return found, [f"the personal paragraph carries only one recipient-specific anchor ({found[0]!r}); need two or a full phrase"]
     return found, []
 
 
@@ -378,16 +394,92 @@ def _norm_sentence(s: str) -> str:
     return " ".join(s.split())
 
 
+# FRAMES (OUTCRY gate spec 10-26): the personal paragraph is written in first person
+# ("...so I'd like to hear how..."), so whole-sentence templates alone would block every
+# personalised email. A first-person token is allowed only INSIDE one of these frames:
+# a want / curiosity / not-yet-knowing frame, a coursework-gap frame, or the scheduling
+# line. Strip the frames; if ANY first-person token is left, the sentence asserts
+# something about Kenneth and goes manual unless the whole sentence is confirmed.
+FRAMES = [re.compile(p, re.I) for p in (
+    r"\bI(?:'d| would) (?:really )?(?:like|love) to (?:hear|understand|know|learn|ask)\b",
+    r"\bI(?:'m| am) (?:really )?curious\b",
+    r"\bI(?:'m| am) (?:trying|hoping) to (?:learn|understand)\b",
+    r"\bI (?:most |really )?want to (?:learn|understand)\b",
+    r"\bI understand (?:least|less|little)\b",
+    r"\bwhere I(?:'m| am) aiming\b",
+    r"\bI(?:'m| am) working toward\b",
+    r"\bmy coursework points\b",
+    r"\bmy (?:classes|courses|coursework) (?:never|don't|do not|barely|rarely|only) (?:reach|cover|get to|touch)\b",
+    r"\bworks for me\b",
+    r"\bI(?:'m| am) free (?:on )?Monday, Wednesday,? (?:or|and) Friday\b",
+    r"\b(?:I )?(?:will|can|'ll|am happy to|'m happy to) work around your schedule\b",
+)]
+# A claim with no pronoun in it ("As a former intern at X, I'd like to hear...").
+PRONOUNLESS_CLAIM = re.compile(
+    r"\b(?:as an? (?:former |current |summer )?(?:intern|analyst|trader|associate|founder|co-?founder|vp|"
+    r"vice president|president|member|captain|head)\b|having (?:interned|worked|traded|built|run|ran|founded|"
+    r"started|covered|managed|led|pitched)\b|after (?:interning|working|trading|building|running|founding|starting))",
+    re.I)
+
+
 def first_person_problems(body: str, ok: list[str]) -> list[str]:
+    """ok = confirmed claims. For AUTO-send a confirmed claim unlocks a sentence
+    only by WHOLE-sentence equality (case/space/end-punctuation-insensitive), so
+    "co-VP of the fund and I traded at Citadel" can't ride a confirmed phrase."""
+    okset = {_norm_sentence(o).lower().rstrip(".!?") for o in ok}
     for para in re.split(r"\n\s*\n", body.strip()):
         for s in re.split(r"(?<=[.?!])\s+|\n", para):
             s1 = _norm_sentence(s)
-            if not s1 or not FIRST_PERSON.search(s1):
+            if not s1:
                 continue
-            if any(p.fullmatch(s1) for p in SAFE) or any(o in s1.lower() for o in ok):
+            if s1.lower().rstrip(".!?") in okset:
                 continue
-            return [f"first-person sentence not on the auto-send allowlist (Kenneth confirms claims): {s1[:90]!r}"]
+            if PRONOUNLESS_CLAIM.search(s1):
+                return [f"claim about Kenneth without a pronoun (goes manual): {s1[:90]!r}"]
+            if not FIRST_PERSON.search(s1) or any(p.fullmatch(s1) for p in SAFE):
+                continue
+            rest = s1
+            for f in FRAMES:
+                rest = f.sub(" ", rest)
+            if FIRST_PERSON.search(rest):
+                return [f"first-person sentence not on the auto-send allowlist (Kenneth confirms claims): {s1[:90]!r}"]
     return []
+
+
+# ---------------------------------------------------------------- OUTCRY gate-spec rules (10-26)
+
+POSITIONS_NOTE = re.compile(r"(?:do not|don't|not to|never) (?:contact|reach out to|email)[^.\n]{0,90}"
+                            r"\b(?:positions?|roles?|jobs?|intern\w*|recruit\w*|openings?|hiring)\b", re.I)
+POSITIONS_WORD = re.compile(r"\b(?:positions?|roles?|jobs?|intern\w*|recruit\w*|openings?|hiring|"
+                            r"opportunit\w+|apply|applying|application)\b", re.I)
+MAX_BODY_WORDS = 100     # the outreach scorer's cold-email hard fail, restated
+
+
+def ask_problem(body: str) -> str | None:
+    """bin/career/send_day.lint: the call ask names Mon/Wed/Fri, offers to work
+    around them, and carries no hard date (Kenneth 10-15, 10-20)."""
+    try:
+        sd = _get("send_day", SEND_DAY, "send_day")
+        return sd.lint(body)
+    except GateUnavailable as exc:
+        return f"ask lint unavailable: {exc}"
+    except Exception as exc:  # noqa: BLE001
+        return f"ask lint failed: {exc!r}"
+
+
+def content_paragraphs(body: str) -> list[str]:
+    """Paragraphs minus the greeting line and the sign-off."""
+    paras = [p.strip() for p in re.split(r"\n\s*\n", body.strip()) if p.strip()]
+    if paras and len(_words(paras[0])) <= 4 and paras[0].rstrip().endswith((",", "!", ":")):
+        paras = paras[1:]
+    while paras and len(_words(paras[-1])) <= 4:
+        paras = paras[:-1]
+    return paras
+
+
+def hooks_of_all(body: str) -> list[str]:
+    """The first two sentences of every content paragraph, for comparison."""
+    return [" ".join(re.split(r"(?<=[.?!])\s+", p)[:2]).strip() for p in content_paragraphs(body)]
 
 
 def confirmed_claims() -> list[str]:
@@ -464,7 +556,9 @@ def check_message(m: dict, live: list[dict], *, held: set[str], sent_hooks: dict
     if kind == "followup" and not FOLLOWUPS_ENABLED:
         r.append("follow-ups stay manual in v1: the transport composes a NEW thread, and a 'RE:' subject "
                  "on a new thread fakes a reply (itself a spam tell). Needs an in-thread reply transport")
-    if str(m.get("verdict") or "") != "SEND":
+    # A queue that carries a verdict must say SEND. A pack without one (the E-Club
+    # drafts.json format) gets its MD rule from the scorer's resolved level below.
+    if "verdict" in m and str(m.get("verdict") or "") != "SEND":
         r.append(f"queue verdict is {m.get('verdict')!r}; only SEND auto-sends (an MD gate is Kenneth's call)")
 
     # --- verified address: the queue's `to` must BE the contact file's verified email
@@ -473,7 +567,12 @@ def check_message(m: dict, live: list[dict], *, held: set[str], sent_hooks: dict
         r.append(f"recipient {to!r} is not one address")
     elif to.lower() != fm_email.lower():
         r.append("recipient is not the contact file's `email:` (a guessed or edited address never auto-sends)")
-    if (fm.get("channel_verified") or "") != "verified" and not _d(fm.get("email_verified", "")):
+    # OUTCRY's field is `email_status`. When present it decides alone (pattern/blank
+    # never sends); older files without it fall back to channel_verified/email_verified.
+    if "email_status" in fm:
+        if (fm.get("email_status") or "").strip().lower() != "verified":
+            r.append(f"contact file email_status is {fm.get('email_status')!r}, not verified")
+    elif (fm.get("channel_verified") or "") != "verified" and not _d(fm.get("email_verified", "")):
         r.append("contact file does not mark the address verified")
     pat = (fm.get("email_pattern") or "").strip().lower()
     if pat and pat == to.lower():
@@ -485,6 +584,15 @@ def check_message(m: dict, live: list[dict], *, held: set[str], sent_hooks: dict
     if slug in held or m.get("hold_claim") or fm.get("hold_claim"):
         r.append("holds an unconfirmed claim (supply.json held_claims / contact hold_claim); Kenneth confirms first")
     r.extend(claim_problems(body))
+    # --- OUTCRY spec: the ask, the length, and "don't contact us about positions"
+    lint = ask_problem(body)
+    if lint:
+        r.append(f"ask lint (send_day): {lint}")
+    nw = len(_words(" ".join(content_paragraphs(body))))
+    if nw > MAX_BODY_WORDS:
+        r.append(f"body is {nw} words (max {MAX_BODY_WORDS} for a cold email)")
+    if POSITIONS_NOTE.search(fm.get("_body", "")) and POSITIONS_WORD.search(subject + "\n" + body):
+        r.append("the contact file says the firm asks not to be contacted about positions, and the email mentions one")
     # --- address health flags mail_sync / send_day write into the contact file
     for flag in ("email_bounced", "email_dead"):
         if (fm.get(flag) or "").strip():
@@ -520,55 +628,83 @@ def check_message(m: dict, live: list[dict], *, held: set[str], sent_hooks: dict
         if n_follow >= FOLLOWUP_CAP:
             r.append(f"{n_follow} follow-ups already auto-sent; the cadence stops at {FOLLOWUP_CAP}")
 
-    # --- Kenneth's condition 1: cannot read as AI
+    # --- Kenneth's condition 1: cannot read as AI. check_voice and the FULL slop
+    # lexicon, per message. A slop hit (e.g. tricolon on a factual career list,
+    # OUTCRY spec) is never a silent drop: the reason goes back with the draft.
     try:
         hv = human_voice()
         for why in hv.check_voice(subject, body):
             r.append(f"human_voice: {why}")
-        share = hv.batch_boilerplate([body] + [x.get("body", "") for x in live if x.get("id") != slug],
-                                     history=sent_bodies)[0]
-        if share > BATCH_MAX_SHARE:
-            r.append(f"human_voice: {share:.0%} of the body is shared with other drafts/sent mail (max {BATCH_MAX_SHARE:.0%})")
     except GateUnavailable as exc:
+        hv = None
         r.append(f"human_voice gate unavailable: {exc}")
     for h in slop_full_hits(subject + "\n" + body):
         r.append(h)
 
-    # --- Kenneth's condition 2: cannot be generic
-    para = opening_paragraph(body)
-    hook = hook_of(body)
-    if len(_words(hook)) < 6:
-        r.append("no opening hook to check (opening paragraph under 6 words)")
-    else:
-        others = {f"live draft {x.get('id')}": hook_of(str(x.get("body") or ""))
-                  for x in live if x.get("id") != slug}
-        others.update(sent_hooks)
-        r.extend(hook_reuse(hook, others))
+    # --- Kenneth's condition 2: cannot be generic. The intro and the ask repeat by
+    # design (OUTCRY spec); the PERSONAL paragraph must not, and the shared part
+    # must not swallow the email.
     try:
-        _, why = personal_anchors(slug, fm, para, [str(x.get("id")) for x in live])
+        para, _, why = personal_paragraph(slug, fm, body, [str(x.get("id")) for x in live])
         r.extend(why)
     except GateUnavailable as exc:
+        para = ""
         r.append(f"anchor gate unavailable: {exc}")
+    hook = " ".join(re.split(r"(?<=[.?!])\s+", para)[:2]).strip()
+    if len(_words(hook)) < 6:
+        r.append("no personal paragraph long enough to check")
+    else:
+        others = {}
+        for x in live:
+            if x.get("id") != slug:
+                for i, h in enumerate(hooks_of_all(str(x.get("body") or ""))):
+                    others[f"live draft {x.get('id')} para {i + 1}"] = h
+        others.update(sent_hooks)
+        r.extend(hook_reuse(hook, others))
+        other_bodies = [str(x.get("body") or "") for x in live if x.get("id") != slug] + list(sent_bodies)
+        theirs = set().union(*(_shingles(b, 5) for b in other_bodies)) if other_bodies else set()
+        mine = _shingles(para, 5)
+        if mine and len(mine & theirs) / len(mine) > BATCH_MAX_SHARE:
+            r.append(f"{len(mine & theirs) / len(mine):.0%} of the personal paragraph is shared with other drafts/sent mail "
+                     f"(max {BATCH_MAX_SHARE:.0%})")
+    if hv is not None:
+        share = hv.batch_boilerplate([body] + [x.get("body", "") for x in live if x.get("id") != slug],
+                                     history=sent_bodies)[0]
+        if share > BODY_MAX_SHARE:
+            r.append(f"{share:.0%} of the whole body is shared with other drafts/sent mail (max {BODY_MAX_SHARE:.0%}): "
+                     "the template outweighs the person")
 
-    # --- os/career/outreach/gate.py, unchanged, on every send
+    # --- os/career/outreach/gate.py, unchanged, scored PER MESSAGE with the contact
+    # file's facts (OUTCRY spec: batch-scoring the lane's format flags the designed
+    # intro/ask repeat; cross-draft sameness is carried by the checks above).
     g = gate_rows.get(slug)
     if g is None:
         r.append("outreach gate did not score this message")
-    elif g.get("verdict") != "SEND":
-        r.append(f"outreach gate verdict {g.get('verdict')!r}")
+    else:
+        if g.get("verdict") != "SEND":
+            r.append(f"outreach gate verdict {g.get('verdict')!r}")
+        if g.get("level") == "md":
+            r.append("resolved level is a bank/large-firm MD: the call ask stays HELD for Kenneth (levels.json md rule)")
     return r
 
 
 def gate_scores(live: list[dict]) -> dict[str, dict]:
-    """os/career/outreach/gate.score_queue over the live batch. Raises GateUnavailable."""
+    """os/career/outreach/gate.score_queue, one message at a time, tier taken from
+    the CONTACT FILE (a pack with no tier field scored as 'unknown' and blinded
+    the MD rule). Raises GateUnavailable."""
     g = outreach_gate()
-    items = [{"id": x["id"], "subject": x.get("subject", ""), "body": x.get("body", ""),
-              "tier": x.get("level") or x.get("tier") or "unknown"} for x in live
-             if SLUG.fullmatch(str(x.get("id") or ""))]
-    try:
-        return g.score_queue(items)
-    except Exception as exc:  # noqa: BLE001
-        raise GateUnavailable(f"outreach gate failed to score: {exc!r}") from exc
+    out: dict[str, dict] = {}
+    for x in live:
+        sid = str(x.get("id") or "")
+        if not SLUG.fullmatch(sid):
+            continue
+        tier = (contact(sid).get("tier") or x.get("level") or x.get("tier") or "unknown")
+        try:
+            out.update(g.score_queue([{"id": sid, "subject": x.get("subject", ""),
+                                       "body": x.get("body", ""), "tier": tier}]))
+        except Exception as exc:  # noqa: BLE001
+            raise GateUnavailable(f"outreach gate failed to score {sid}: {exc!r}") from exc
+    return out
 
 
 # ---------------------------------------------------------------- caps, pacing, kill
