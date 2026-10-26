@@ -19,19 +19,22 @@ Status flow: DRAFT -> APPROVED (Kenneth) -> POSTED (Kenneth, then `/posted --via
 | D9 | 31 | $100 oil | A | kenneth-ep31 | DRAFT | **news-dated: same rule as ep30** |
 | D10 | 33/30 | best-performing D3-D9 piece, hook B/C as a Trial Reel | winner | reuse tag + `hook=B` in the note | DRAFT | pick from performance.jsonl |
 
+**New 10-26, DRAFT, slot after D10:** F1 "I took my own test" (kenneth-ep43), F2 "Every number" (kenneth-ep44, weekly), F3 "One market move" (kenneth-ep45, weekly). Screen + face, recorded in Clipchamp, because Loom free can't export. Pack: os/altego/reels/2026-10-26-loom-runway/README.md.
+
 Order follows the ep24 draft's "branch out" list (building in public, then philosophy, markets, athletics, venture), then rotates the five pillars. Scripts: SCRIPTS-wk43.md. A reused tag (ep30, ep33) means the hook variant goes in the /posted note, e.g. `hook=B`.
 
 ## @altdotego (brand lane): the 10-day identity-quiz test starts on D1
 
-Staged from the 10-23 reel review (os/altego/reels/review/, `node os/altego/reels/review/serve.mjs` -> http://127.0.0.1:3091/). **PENDING Kenneth's "Copy my verdicts".** On 10-26 there were no verdicts on disk or in the review page's storage. Order per REPORT.md slots, daily 12:00 ET, no pin:
+Slots are the stress-test REPORT.md table (os/altego/marketing/2026-10-16-reel-stress-test/REPORT.md section 5, the record). Staged from the 10-23 reel review (os/altego/reels/review/, `node os/altego/reels/review/serve.mjs` -> http://127.0.0.1:3091/). **PENDING Kenneth's "Copy my verdicts".** On 10-26 there were no verdicts on disk or in the review page's storage. Order per REPORT.md slots, daily 12:00 ET, no pin:
 
 | Day | Piece | Lane | Review note |
 |---|---|---|---|
 | D1 | Which one are you? | A identity quiz | 18s, over the 15s brand bar |
 | D1+1 | Magician: the lever | C identity + product | top predicted cut |
 | D1+2 | Caregiver: steady hand | B meme card | pulls comments, not taps |
-| D1+3 | Gym split | A identity quiz | check the ~8px question reads on a phone |
-| then | Shadow pairs, Sage: ship one, Creator: unfinished, Jester: quiet car, Sage: 41 hours, Sovereign | per REPORT.md | judge frame 1 |
+| D1+3 | Sage: ship one | C identity + product | closes its own loop |
+| D1+4..D1+9 | Jester, Gym split (D1+5), Sage: 41 hours, Shadow pairs, Creator, Sovereign | per REPORT.md slots 5-10 (altdotego-ep5..ep10) | judge frame 1 on Shadow pairs + Sovereign |
+| D1+10.. | New Runway reels R1-R5 (altdotego-ep11..15) | os/altego/reels/2026-10-26-loom-runway/ | only after clips exist and Kenneth passes them |
 
 **Never post:** Launch brag (URL + "about 10 minutes" on the end card), Chasing Greatness v5 (broadcast-footage rights), Launch film v4 (shows the removed sign-in gate). No July draft is postable as-is.
 

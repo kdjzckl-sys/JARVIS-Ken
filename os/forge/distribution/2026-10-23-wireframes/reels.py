@@ -178,27 +178,37 @@ def page(x, body):
             f'body{{margin:0;width:1080px;height:1920px;overflow:hidden}}</style></head><body>{body}</body></html>')
 
 def encode(pngs, out, transitions):
+    # Two passes to stay inside a low-RAM box: (1) each scene -> its own short clip, one input at a time;
+    # (2) crossfade the finished 1080x1920 clips. Same frames as the old single filtergraph, a fraction of the memory.
     sig = transitions
     tr = [sig, sig, 'fade', 'fade', sig]
-    a, fc, total = [], [], 0.0
+    lim = ['-threads', '1', '-filter_threads', '1']
+    def run(cmd):
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode: raise SystemExit(r.stderr[-1500:])
+    clips = []
     for i, (p, d) in enumerate(zip(pngs, DUR)):
-        a += ['-loop', '1', '-framerate', '30', '-t', f'{d}', '-i', str(p)]
         n = int(round(d * 30))
         z = "max(1.0,1.12-0.008*on)" if i == 0 else "min(1.0+0.0006*on,1.06)" if i < 5 else "1.0"
-        fc.append(f'[{i}:v]scale=1620:2880,zoompan=z=\'{z}\':x=\'iw/2-(iw/zoom/2)\':y=\'ih/2-(ih/zoom/2)\':d=1:s=1080x1920:fps=30,'
-                  f'trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p[v{i}]')
-    prev, off = 'v0', 0.0
-    for i in range(1, len(pngs)):
-        off += DUR[i - 1] - XF[i - 1] if i == 1 else DUR[i - 1] - XF[i - 1]
-        fc.append(f'[{prev}][v{i}]xfade=transition={tr[i-1]}:duration={XF[i-1]}:offset={off:.3f}[x{i}]')
+        vf = (f"scale=1620:2880,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1080x1920:fps=30,"
+              f"trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p")
+        c = Path(str(out) + f'.part{i}.mp4')
+        run(['ffmpeg', '-v', 'error', '-y', *lim, '-i', str(p), '-vf', vf, '-frames:v', str(n),
+             '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-pix_fmt', 'yuv420p', '-r', '30', str(c)])
+        clips.append(c)
+    a, fc = [], []
+    for c in clips: a += ['-i', str(c)]
+    prev, off = '0:v', 0.0
+    for i in range(1, len(clips)):
+        off += DUR[i - 1] - XF[i - 1]
+        fc.append(f'[{prev}][{i}:v]xfade=transition={tr[i-1]}:duration={XF[i-1]}:offset={off:.3f}[x{i}]')
         prev = f'x{i}'
     total = sum(DUR) - sum(XF)
     a += ['-f', 'lavfi', '-t', f'{total:.3f}', '-i', 'anullsrc=r=48000:cl=stereo']
-    cmd = ['ffmpeg', '-v', 'error', '-y', *a, '-filter_complex', ';'.join(fc), '-map', f'[{prev}]', '-map', f'{len(pngs)}:a',
-           '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', '30',
-           '-c:a', 'aac', '-b:a', '64k', '-shortest', '-movflags', '+faststart', str(out)]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode: raise SystemExit(r.stderr[-1500:])
+    run(['ffmpeg', '-v', 'error', '-y', *lim, *a, '-filter_complex', ';'.join(fc), '-map', f'[{prev}]', '-map', f'{len(clips)}:a',
+         '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', '30',
+         '-c:a', 'aac', '-b:a', '64k', '-shortest', '-movflags', '+faststart', str(out)])
+    for c in clips: c.unlink()
     ui_at = DUR[0] + DUR[1] - XF[0] - XF[1]
     return round(total, 2), round(ui_at, 2)
 

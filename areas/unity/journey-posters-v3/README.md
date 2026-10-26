@@ -55,6 +55,10 @@ Until Nasdaq puts it on Jeff's calendar:
   Grep the template for 11.09, Nov, November and 09, edit every hit, then re-run in batches of 5.
 - "One guest. No panel." (22) still holds: John moderating isn't a panel.
 
+**2026-10-26 later:** the room is the Trading Room (Kenneth). The templates are patched in v1/v2/v3, but the JPGs in
+out/ and Downloads still say TBA, because C: was at 0.25 GB free, so no re-render. Next: `py build.py` here, and the
+v2 build, once C: is above 2 GB.
+
 ## Open before anything posts (same as v1/v2)
 
 - [ ] **RSVP link.** Every poster says "RSVP link pending". Re-run with `--rsvp`.

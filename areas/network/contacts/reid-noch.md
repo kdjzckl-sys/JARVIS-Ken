@@ -176,6 +176,7 @@ said, and do **not** convert the reply into a meeting ask on the spot.
 - 2026-08-31 — Sourced by extro. **Title corrected at sourcing:** a relayed sweep reported "Vice President of U.S. Equity Market Structure" from trade press and a LinkedIn caption; TD Securities' own Bid Out page, fetched directly the same day, says **"Vice President, Sales & Trading."** First-party string recorded, secondary string rejected — and the market-structure title on that page belongs to the *host*, Peter Haynes, not to Noch. Draft written, staged 2026-09-14. No contact made.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 'Reid Noch' 0. first.last@tdsecurities.com confirmed (Limpert 2026-02-20, Sabnis 2025-06-06).
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-14 -> 2026-10-23. Gate: SEND. Nothing sent.
+- 2026-10-26 — Kenneth APPLIED to TD Securities 2027 Invest in Success (Workday R_1515362), reported 10-26. Role file: areas/career/roles/td-securities-first-look-invest-in-success.md. If he messages Noch now, the angle is "I just applied to Invest in Success". The Tue 10/27 / Thu 10/29 ask in the 10-15 draft is stale: it breaks the Mon/Wed/Fri rule (10-20), so rewrite the ask before sending. Nothing sent.
 
 ## Notes
 
