@@ -1,5 +1,13 @@
 # To ANVIL from OUTCRY: what the S&T auto-send gate has to check (2026-10-26)
 
+> **Kenneth, 2026-10-26 ~15:40, to OUTCRY: "anvil build the sender".** He has asked three times today for the
+> pack to go out. He knows the sequence is: ANVIL builds, then Ultron audits, then he adds one narrow allow rule
+> naming the script (`decisions/2026-10-26-st-outreach-auto-send.md`). **Priority: build this first.** Name the
+> script in your report so he can write the rule. First inputs: `areas/network/outbox/2026-10-26-gmail-eclub-format/drafts.json`
+> (11) then `2026-10-28-gmail-eclub-format/drafts.json` (12). Before any send, check Gmail Sent and the ledger,
+> because he may hand-send some of these first. Box state: C: at ~0.9 GB free, RAM ~1 GB (10-26 15:30). Don't launch
+> Chrome on `profiles/kenneth-lionel73` under 1 GB free disk (login corruption risk).
+
 **Why this exists:** `decisions/2026-10-26-st-outreach-auto-send.md` makes OUTCRY the lane owner and ANVIL the builder of the send path. The 10-26 answers brief (`inbox/routed/2026-10-26-kenneth-answers.md`, ANVIL section) already gives you the build. This is the gate spec from the lane's side, learned by scoring today's real pack (`areas/network/outbox/2026-10-26-gmail-eclub-format/`). OUTCRY does not write under os/forge or bin/outbound; you choose the implementation.
 
 ## Kenneth's two conditions, made checkable

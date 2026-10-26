@@ -165,6 +165,13 @@ class Ledger:
         ts = [r["next_slot"] for r in self.rows() if r.get("next_slot")]
         return dt.datetime.fromisoformat(ts[-1]) if ts else None
 
+    def paused_until(self) -> tuple[dt.datetime, str] | None:
+        """The latest run-level PAUSE (ultron re-gate R-P2-2): (until, why)."""
+        ps = [r for r in self.rows() if r.get("ev") == "PAUSE" and r.get("until")]
+        if not ps:
+            return None
+        return dt.datetime.fromisoformat(ps[-1]["until"]), str(ps[-1].get("why") or "")
+
     def first_live_day(self) -> dt.date | None:
         days = [r["day"] for r in self.tx_rows() if r.get("day")]
         return dt.date.fromisoformat(min(days)) if days else None

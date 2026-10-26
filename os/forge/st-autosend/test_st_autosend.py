@@ -465,28 +465,68 @@ class Preflight(unittest.TestCase):
 class WriteThrough(Base):
     """ultron P1-2.2: a send is written to the contact file + outcomes, via OUTCRY's mark_sent."""
 
-    def test_record_send_stamps_contact(self):
-        mk = P._get("mark_sent", P.REPO / "bin" / "network", "mark_sent")
-        calls = []
-        old = mk.register_outcome
+    def _mk(self, calls):
+        import types
+        import writethrough as W
+        real = W.load_mark_sent()
+        mk = types.SimpleNamespace(**{k: getattr(real, k) for k in ("read", "write", "get_field", "set_field", "add_touchpoint")})
         mk.register_outcome = lambda *a, **k: calls.append((a, k))
+        return W, mk
+
+    def test_writethrough_stamps_contact(self):
+        calls = []
+        W, mk = self._mk(calls)
+        rc, msg_ = W.apply("pat-test", "2026-10-27", BODY, self.contacts, mk)
+        self.assertEqual(rc, 0, msg_)
+        fm = P.contact("pat-test")
+        self.assertEqual(fm.get("first_touch"), "2026-10-27")
+        self.assertEqual(fm.get("first_touch_by"), "st-autosend")
+        self.assertEqual(fm.get("first_touch_mailbox"), "gmail")
+        self.assertEqual(calls[0][1]["extra"]["source"], "st-autosend")
+        # a second call (reconcile after a click already written through) is a no-op
+        self.assertEqual(W.apply("pat-test", "2026-10-27", BODY, self.contacts, mk)[0], 0)
+        self.assertEqual(len(calls), 1)
+        # and the policy now refuses a second first touch
+        self.assertTrue(any("no double first touch" in r for r in self.check()))
+
+    def test_writethrough_never_overwrites_manual(self):
+        self.write("pat-test", first_touch="2026-10-12")
+        W, mk = self._mk([])
+        rc, m_ = W.apply("pat-test", "2026-10-27", BODY, self.contacts, mk)
+        self.assertEqual(rc, 1)
+        self.assertIn("already set", m_)
+
+    def test_writethrough_refuses_when_armed(self):
+        import os
+        W, mk = self._mk([])
+        os.environ["ST_AUTOSEND_ALLOW"] = "1"
+        try:
+            self.assertEqual(W.apply("pat-test", "2026-10-27", BODY, self.contacts, mk)[0], 2)
+        finally:
+            del os.environ["ST_AUTOSEND_ALLOW"]
+
+    def test_record_send_is_a_subprocess_without_the_arm_var(self):
+        import os
+        seen = {}
+
+        class Done:
+            returncode, stdout, stderr = 0, "ok", ""
+
+        def fake_run(argv, **kw):
+            seen["argv"], seen["env"], seen["input"] = argv, kw.get("env"), kw.get("input")
+            return Done()
+
+        old = R.subprocess.run
+        R.subprocess.run = fake_run
+        os.environ["ST_AUTOSEND_ALLOW"] = "1"
         try:
             self.assertIsNone(R.record_send("pat-test", "2026-10-27", BODY))
-            fm = P.contact("pat-test")
-            self.assertEqual(fm.get("first_touch"), "2026-10-27")
-            self.assertEqual(fm.get("first_touch_by"), "st-autosend")
-            self.assertEqual(fm.get("first_touch_mailbox"), "gmail")
-            self.assertEqual(calls[0][1]["extra"]["source"], "st-autosend")
-            # second call (reconcile after a click already written through) is a no-op
-            self.assertIsNone(R.record_send("pat-test", "2026-10-27", BODY))
-            # and the policy now refuses a second first touch
-            self.assertTrue(any("no double first touch" in r for r in self.check()))
         finally:
-            mk.register_outcome = old
-
-    def test_record_send_never_overwrites_manual(self):
-        self.write("pat-test", first_touch="2026-10-12")
-        self.assertIn("already set", R.record_send("pat-test", "2026-10-27", BODY) or "")
+            R.subprocess.run = old
+            del os.environ["ST_AUTOSEND_ALLOW"]
+        self.assertTrue(seen["argv"][-3].endswith("writethrough.py"))
+        self.assertNotIn("ST_AUTOSEND_ALLOW", seen["env"])
+        self.assertEqual(seen["input"], BODY)
 
 
 class FakeSession:
@@ -609,9 +649,18 @@ class SendNextFlow(unittest.TestCase):
         self.assertEqual(self.run_once(who="someone@else.com"), 3)
         self.assertEqual(self.evs(), [])
 
-    def test_global_ceiling_holds(self):
+    def test_global_ceiling_pauses_the_lane(self):
         self.assertEqual(self.run_once(sent24=30), 1)
-        self.assertNotIn("CLICKING", self.evs())
+        self.assertEqual(self.evs(), ["PAUSE"])
+        # ultron R-P2-2: the next tick is blocked by pacing, before Chrome (real pacing_blockers)
+        R.pacing_blockers = self.saved[5]
+        b = R.pacing_blockers(self.L, self.now + dt.timedelta(minutes=10))
+        self.assertTrue(any("lane paused" in x for x in b), b)
+
+    def test_ndr_without_attribution_pauses(self):
+        self.assertEqual(self.run_once(ndr=1), 1)
+        self.assertEqual(self.evs(), ["PAUSE"])
+        self.assertFalse(self.L.killswitch.exists())
 
     def test_bounces_attributed_then_kill(self):
         for i in range(3):

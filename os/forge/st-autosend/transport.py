@@ -178,14 +178,34 @@ class Session:
         """ultron P1-2.1: has Kenneth's Gmail ever sent to this address?"""
         return _hit(await self.count(f'in:sent to:("{addr.strip().lower()}")'))
 
+    async def sent_recipients(self) -> list[str]:
+        """Recipient addresses on the first page of Gmail Sent (ultron re-gate
+        R-P2-3: derive the control from the channel, not from files that may
+        hold no address). Kenneth's own address is dropped."""
+        tid, ws = await self.open_tab("https://mail.google.com/mail/u/0/#sent")
+        try:
+            async with websockets.connect(ws, max_size=None, open_timeout=WS_TIMEOUT) as w:
+                p = Page(w)
+                for _ in range(10):
+                    await asyncio.sleep(3)
+                    got = await p.ev(SENT_RECIPIENTS)
+                    if got:
+                        return [a for a in dict.fromkeys(str(x).lower() for x in got) if a and a != SENDER][:3]
+                return []
+        finally:
+            self.close_tab(tid)
+
     async def sent_positive_control(self, known: list[str]) -> None:
-        """The `in:sent to:` form must hit for at least one address Gmail is known
-        to have sent to, or a clean result on the recipient means nothing."""
-        for addr in known:
+        """The `in:sent to:` form must hit for at least one address Gmail has
+        sent to, or a clean result on the recipient means nothing. Candidates:
+        the newest Sent recipients first, then the caller's known-sent list.
+        An empty candidate list is a refusal, never a pass."""
+        cands = list(dict.fromkeys([*(await self.sent_recipients()), *known]))
+        for addr in cands:
             if await self.ever_sent_to(addr) is True:
                 return
         raise Refused("sent-guard positive control failed: no known-sent address hit `in:sent to:` "
-                      f"({len(known)} tried), so a clean result would mean nothing")
+                      f"({len(cands)} tried), so a clean result would mean nothing")
 
     async def limit_state(self) -> tuple[int | None, int | None]:
         """(limit notices in 24h, mailer-daemon notices in 24h)."""
@@ -319,6 +339,10 @@ SEARCH_STATE = r"""(function(){
 
 SENT_SUBJECTS = ("(function(){return [].slice.call(document.querySelectorAll('tr.zA'))"
                  ".map(function(x){var s=x.querySelector('.bog');return s?s.innerText:'';});})()")
+
+SENT_RECIPIENTS = ("(function(){var out=[];[].slice.call(document.querySelectorAll('div[role=\"main\"] tr.zA'))"
+                   ".slice(0,10).forEach(function(r){[].slice.call(r.querySelectorAll('[email]'))"
+                   ".forEach(function(e){out.push(e.getAttribute('email')||'');});});return out;})()")
 
 PROBE = ("(function(){try{var ce=document.querySelector("
          "'[contenteditable=\"true\"],[contenteditable=\"plaintext-only\"]');"

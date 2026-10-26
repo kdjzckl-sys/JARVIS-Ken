@@ -237,7 +237,20 @@ def pacing_blockers(L: Ledger, now: dt.datetime) -> list[str]:
     slot = L.next_slot()
     if slot and now < slot:
         b.append(f"next slot opens {P.to_eastern(slot).strftime('%H:%M')} ET")
+    pause = L.paused_until()
+    if pause and now < pause[0]:
+        b.append(f"lane paused until {P.to_eastern(pause[0]).strftime('%m-%d %H:%M')} ET: {pause[1][:80]}")
     return b
+
+
+def next_morning(now: dt.datetime) -> dt.datetime:
+    """09:00 ET on the next weekday, as UTC. A mailbox-level problem (a bounce
+    notice, the 24h sending ceiling) waits a full window, not one tick."""
+    et = P.to_eastern(now)
+    d = et.date() + dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d += dt.timedelta(days=1)
+    return dt.datetime.combine(d, P.WINDOW[0], et.tzinfo).astimezone(dt.timezone.utc)
 
 
 # ---------------------------------------------------------------- commands
@@ -397,6 +410,12 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
         print(f"HELD {m['id']}: {why}")
         return 1
 
+    def pause(why: str, until: dt.datetime) -> int:
+        """A mailbox-level problem pauses the LANE, not the contact at the head."""
+        L.append("PAUSE", day=day, why=why, until=until.isoformat())
+        print(f"PAUSED until {P.to_eastern(until).strftime('%m-%d %H:%M')} ET: {why}")
+        return 1
+
     s = T.Session(headed=a.headed)
     send_id = uuid.uuid4().hex
     try:
@@ -406,7 +425,7 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
             raise T.Refused(f"profile is signed in as {who or 'nobody'!r}, not {T.SENDER}")
         lim, ndr = await s.limit_state()
         if lim is None or ndr is None:
-            return hold("limit/NDR search unreadable: holding the run")
+            return pause("limit/NDR search unreadable", now_utc() + dt.timedelta(minutes=60))
         if lim > 0:
             L.kill([f"{lim} Google sending-limit notice(s) in the last 24h"])
             print("KILLED: Google sending limit seen")
@@ -424,10 +443,13 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
             if killed:
                 print("KILLED: " + "; ".join(killed))
                 return 2
-            return hold(f"{ndr} mailer-daemon notice(s) in the last 24h; Kenneth looks first")
+            return pause(f"{ndr} mailer-daemon notice(s) in the last 24h; Kenneth looks first", next_morning(now))
         total = await s.count("in:sent newer_than:1d")
-        if total is None or total >= GLOBAL_SENT_CEILING:
-            return hold(f"all Gmail sending in 24h is {total!r} (ceiling {GLOBAL_SENT_CEILING}, manual included)")
+        if total is None:
+            return pause("24h Sent count unreadable", now_utc() + dt.timedelta(minutes=60))
+        if total >= GLOBAL_SENT_CEILING:
+            return pause(f"all Gmail sending in 24h is {total} (ceiling {GLOBAL_SENT_CEILING}, manual included)",
+                         next_morning(now))
         await s.positive_control()
         if L.unresolved_clicking():
             subj = {T.norm(x) for x in await s.sent_subjects()}
@@ -520,4 +542,5 @@ def main(argv: list[str]) -> int:
             "killcheck": cmd_killcheck, "manifest": cmd_manifest, "send-next": cmd_send_next}[a.cmd](a)
 
 
-if __name__ == "__main_
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
