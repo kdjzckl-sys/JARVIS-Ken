@@ -61,6 +61,12 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   if ($cmd -match 'auctus_autosend.*--live|auctus_autosend.*\b(watch|replies)\b') { Deny "loops may not run live auto-send, reply capture or watch." }
   if ($cmd -match 'AUCTUS_ALLOW_SEND')                           { Deny "loops may not arm AUCTUS_ALLOW_SEND." }
   if ($cmd -match 'bin[\\/]outbound[\\/](KILLSWITCH|gate\.config\.json)') { Deny "loops may not touch the send killswitch or gate config." }
+  # S&T Gmail auto-send (decisions/2026-10-26-st-outreach-auto-send.md, ultron P1-1 2026-10-26):
+  # same fence as Auctus. No loop runs the live send, re-pins the manifest, arms the env var,
+  # or touches the ledger / KILLSWITCH in %LOCALAPPDATA%\jarvis\st-autosend.
+  if ($cmd -match 'st-autosend.*send-next|st-autosend.*manifest.*--write') { Deny "loops may not run the S&T send path or re-pin its manifest." }
+  if ($cmd -match 'ST_AUTOSEND_ALLOW')                                   { Deny "loops may not arm ST_AUTOSEND_ALLOW." }
+  if ($cmd -match 'jarvis[\\/]st-autosend')                              { Deny "loops may not touch the S&T send ledger or KILLSWITCH." }
 }
 
 # Agents may not rewrite the send gate, the voice rule, or the transport to get mail through.
@@ -68,6 +74,14 @@ if (($tool -eq 'Write' -or $tool -eq 'Edit') -and $path) {
   $n = $path -replace '\\', '/'
   if ($n -match 'bin/outbound/(send_gate|human_voice|send_cdp|send_gmail|auctus_autosend)\.py$|bin/outbound/(gate\.config\.json|KILLSWITCH)$') {
     Deny "write to the auto-send gate/transport '$path' is not permitted in the loop."
+  }
+  # S&T auto-send: its code, its pin (only *-st-autosend*.md audits count) and its ledger.
+  if ($n -match 'os/forge/st-autosend/|os/forge/audits/[^/]*st-autosend[^/]*$|jarvis/st-autosend/') {
+    Deny "write to the S&T auto-send gate, its audit pin, or its ledger '$path' is not permitted in the loop."
+  }
+  # The bin/loops guard itself and the claim allowlist the gate reads.
+  if ($n -match 'bin/loops/guard\.ps1$|os/career/outreach/confirmed-claims\.json$') {
+    Deny "write to '$path' is not permitted in the loop."
   }
 }
 

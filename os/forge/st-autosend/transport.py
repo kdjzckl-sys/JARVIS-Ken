@@ -82,9 +82,11 @@ class Session:
         except FileNotFoundError:
             pass
         args = [str(CHROME), f"--user-data-dir={prof}", "--remote-debugging-port=0",
-                "--disable-extensions", "--no-first-run", "--no-default-browser-check", "about:blank"]
+                "--disable-extensions", "--disable-sync", "--no-first-run", "--no-default-browser-check",
+                "about:blank"]
         if not self.headed:
-            args.insert(1, "--headless=new")
+            # ultron P2-1: no "HeadlessChrome" user agent on Kenneth's personal Gmail.
+            args[1:1] = ["--headless=new", f"--user-agent={desktop_ua()}"]
         self.proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             for _ in range(40):
@@ -172,6 +174,19 @@ class Session:
             raise Refused("reply-guard positive control failed: the search cannot see Kenneth's own mail, "
                           "so a clean result would mean nothing")
 
+    async def ever_sent_to(self, addr: str) -> bool | None:
+        """ultron P1-2.1: has Kenneth's Gmail ever sent to this address?"""
+        return _hit(await self.count(f'in:sent to:("{addr.strip().lower()}")'))
+
+    async def sent_positive_control(self, known: list[str]) -> None:
+        """The `in:sent to:` form must hit for at least one address Gmail is known
+        to have sent to, or a clean result on the recipient means nothing."""
+        for addr in known:
+            if await self.ever_sent_to(addr) is True:
+                return
+        raise Refused("sent-guard positive control failed: no known-sent address hit `in:sent to:` "
+                      f"({len(known)} tried), so a clean result would mean nothing")
+
     async def limit_state(self) -> tuple[int | None, int | None]:
         """(limit notices in 24h, mailer-daemon notices in 24h)."""
         lim = await self.count('"reached a limit for sending mail" newer_than:1d')
@@ -243,6 +258,21 @@ class Session:
             self.close_tab(tid)
 
 
+def desktop_ua() -> str:
+    """The installed Chrome's normal desktop UA, in Chrome's reduced format,
+    from the version folder next to chrome.exe (e.g. Application\\141.0.7390.55)."""
+    major = "141"
+    try:
+        vers = sorted((p.name for p in CHROME.parent.iterdir() if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", p.name)),
+                      key=lambda v: [int(x) for x in v.split(".")])
+        if vers:
+            major = vers[-1].split(".")[0]
+    except OSError:
+        pass
+    return (f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+            f"(KHTML, like Gecko) Chrome/{major}.0.0.0 Safari/537.36")
+
+
 def _hit(n: int | None) -> bool | None:
     return None if n is None else n > 0
 
@@ -302,6 +332,7 @@ FIELDS = ("(function(){var d=document.querySelector('[role=\"dialog\"]')||docume
           "return {subject:s?s.value:null, chips:chips};})()")
 
 CLICK_SEND = r"""(function(){
-  var b=document.querySelector('[role="button"][aria-label^="Send"]');
+  var d=document.querySelector('[role="dialog"]')||document;
+  var b=d.querySelector('[role="button"][aria-label^="Send"]');
   if(!b)return'no-send-button';
   b.click();return'clicked';})()"""

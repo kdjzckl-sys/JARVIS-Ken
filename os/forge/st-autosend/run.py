@@ -16,12 +16,18 @@ ledger, so a scheduler that fires every 10 minutes cannot make a burst.
 LIVE REQUIRES ALL OF (any one missing = dry run, nothing transmitted):
   --live, ST_AUTOSEND_ALLOW=1, no KILLSWITCH, an intact ledger chain, the
   `websockets` module, the send window, cap left, the slot open, AND an audit
-  pin: MANIFEST.json must match the files on disk, and a file in
-  os/forge/audits/ must carry the line `st-autosend-pin: <manifest digest> SHIP`.
-  An edit to ANY gate this path imports (human_voice, the outreach gate and
-  scorer, the slop lexicon) changes the digest and stops live sends
-  until ultron re-pins. Kenneth's permission allow-rule naming this one script
-  is the last key; it is added only after the audit.
+  pin: MANIFEST.json must match the files on disk, and an ultron audit file
+  named os/forge/audits/*-st-autosend*.md must carry the line
+  `st-autosend-pin: <manifest digest> SHIP`. An edit to ANY gate this path
+  imports (human_voice, the outreach gate and scorer, the slop lexicon, the
+  claim detector) changes the digest and stops live sends until ultron re-pins.
+
+  None of those keys is a boundary on its own: a loop could turn each one
+  (ultron 10-26 P1-1). bin/loops/guard.ps1 denies loops the live run, the
+  arm variable, a manifest rewrite, the ledger dir, and writes to this
+  directory and to st-autosend audit files. Kenneth's permission allow-rule
+  naming this one script, plus the .claude/settings.json deny lines staged in
+  os/forge/proposals/2026-10-26-st-autosend-settings-deny.md, are the rest.
 """
 from __future__ import annotations
 
@@ -56,7 +62,11 @@ PINNED = [  # every file whose behaviour decides what auto-sends
     P.OUTBOUND / "human_voice.py",
     P.OUTREACH / "gate.py", P.OUTREACH / "score.py", P.OUTREACH / "mass.json", P.OUTREACH / "levels.json",
     P.SLOP / "_lib.py", P.SLOP / "score.py", P.SLOP / "lexicon.json",
+    P.SEND_DAY / "send_day.py", P.CLAIMS_OK, P.REPO / "bin" / "network" / "mark_sent.py",
+    P.REPO / "bin" / "loops" / "guard.ps1",
 ]
+PIN_FILES = "*-st-autosend*.md"   # ultron P1-1: a pin counts only from an st-autosend audit file
+GLOBAL_SENT_CEILING = 30          # ultron P3-3: all Gmail sending in 24h, manual included
 
 
 # ---------------------------------------------------------------- inputs
@@ -89,6 +99,27 @@ def other_live() -> list[dict]:
         return []
 
 
+PERMANENT_HOLD = "this address has written to Kenneth"
+SENT_HOLD = "Kenneth's Gmail already sent to this address"
+
+
+def ledger_holds(L: Ledger, day: str) -> dict[str, str]:
+    """ultron P2-2: a held or failed item must not sit at the head of the queue
+    and be re-probed every tick. A reply (or a prior send) holds it for good;
+    any other HELD/FAILED holds it until tomorrow."""
+    out: dict[str, str] = {}
+    for r in L.rows():
+        c = r.get("contact")
+        if r.get("ev") not in ("HELD", "FAILED") or not c:
+            continue
+        why = str(r.get("why") or "")
+        if why.startswith((PERMANENT_HOLD, SENT_HOLD)):
+            out[c] = f"held at send time ({why[:60]}); stays manual"
+        elif r.get("day") == day:
+            out.setdefault(c, f"held/failed earlier today ({why[:60]}); retry tomorrow")
+    return out
+
+
 def evaluate(queue: list[dict], L: Ledger, today: dt.date) -> list[tuple[dict, list[str]]]:
     """Run the full policy over the queue. Gate-load failures deny everything."""
     live = queue + [x for x in other_live() if x.get("id") not in {q.get("id") for q in queue}]
@@ -96,15 +127,52 @@ def evaluate(queue: list[dict], L: Ledger, today: dt.date) -> list[tuple[dict, l
     sent_hooks = {f"auto-sent {r.get('contact')} {r.get('day')}": P.hook_of(r.get("body", "")) for r in tx}
     sent_bodies = [r.get("body", "") for r in tx]
     try:
-        held = P.held_claim_ids()
+        held = P.held_claim_ids(today.isoformat())
         rows = P.gate_scores(queue)
     except P.GateUnavailable as exc:
         return [(m, [f"DENY ALL: {exc}"]) for m in queue]
     outcomes = P.outcome_rows()
     touched = L.touched()
-    return [(m, P.check_message(m, live, held=held, sent_hooks=sent_hooks, sent_bodies=sent_bodies,
-                                ledger_touched=touched, outcomes=outcomes, gate_rows=rows, today=today))
-            for m in queue]
+    holds = ledger_holds(L, today.isoformat())
+    out = []
+    for m in queue:
+        r = P.check_message(m, live, held=held, sent_hooks=sent_hooks, sent_bodies=sent_bodies,
+                            ledger_touched=touched, outcomes=outcomes, gate_rows=rows, today=today)
+        if m.get("id") in holds:
+            r.append(holds[m["id"]])
+        out.append((m, r))
+    return out
+
+
+def record_send(slug: str, day: str, body: str) -> str | None:
+    """ultron P1-2.2: write the send through to where every OTHER consumer looks
+    (the contact file's first_touch, outcomes.jsonl), using OUTCRY's own writer,
+    so tomorrow's send_day pack, the SHU lane and SEND.html see it at once.
+    Returns an error string, or None. Never raises: the ledger already holds
+    the send, and a write-through failure must be loud, not fatal."""
+    try:
+        mk = P._get("mark_sent", P.REPO / "bin" / "network", "mark_sent")
+        path = P.CONTACTS / f"{slug}.md"
+        text, bom = mk.read(path)
+        have = mk.get_field(text, "first_touch")
+        if have:
+            if have == day and mk.get_field(text, "first_touch_by") == "st-autosend":
+                return None            # already written through at click time
+            return f"{slug}: first_touch already set ({have}); not overwritten"
+        for k, v in (("first_touch", day), ("last_touch", day), ("first_touch_mailbox", "gmail"),
+                     ("first_touch_by", "st-autosend")):
+            text, ok = mk.set_field(text, k, v)
+            if not ok:
+                return f"{slug}: contact file has no frontmatter"
+        text = mk.add_touchpoint(text, day).replace(
+            "**First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.",
+            "**First touch SENT** automatically as Kenneth (email, Gmail). Logged by `os/forge/st-autosend`.", 1)
+        mk.write(path, text, bom)
+        mk.register_outcome(slug, path, text, day, body=body,
+                            extra={"mailbox": "gmail", "source": "st-autosend"})
+        return None
+    except Exception as exc:  # noqa: BLE001
+        return f"{slug}: write-through failed: {exc!r}"
 
 
 # ---------------------------------------------------------------- manifest / audit pin
@@ -130,7 +198,7 @@ def pin_state() -> tuple[bool, str]:
         changed = [k for k in cur["files"] if cur["files"][k] != saved.get("files", {}).get(k)]
         return False, "files changed since MANIFEST: " + ", ".join(changed)
     line = re.compile(r"^st-autosend-pin:\s*" + cur["digest"] + r"\s+SHIP\s*$", re.M)
-    for a in sorted(AUDITS.glob("*.md")) if AUDITS.exists() else []:
+    for a in sorted(AUDITS.glob(PIN_FILES)) if AUDITS.exists() else []:
         if line.search(a.read_text(encoding="utf-8", errors="replace")):
             return True, f"pinned by {a.name}"
     return False, f"no audit in os/forge/audits carries `st-autosend-pin: {cur['digest'][:16]}... SHIP`"
@@ -156,6 +224,15 @@ def preflight(L: Ledger, live: bool, now: dt.datetime) -> list[str]:
         b.append("websockets missing (run under browser-use-agent\\.venv python)")
     b += pacing_blockers(L, now)
     return b
+
+
+def kill_now(L: Ledger) -> list[str]:
+    """ultron P1-3: the kill condition is checked on EVERY send path run, not
+    only when someone remembers `killcheck`. Any reason writes the KILLSWITCH."""
+    reasons = P.kill_reasons(L.sent_ids(), P.outcome_rows(), False, L.bounced())
+    if reasons and not L.killswitch.exists():
+        L.kill(reasons)
+    return reasons
 
 
 def pacing_blockers(L: Ledger, now: dt.datetime) -> list[str]:
@@ -247,7 +324,7 @@ def cmd_digest(a) -> int:
 
 def cmd_killcheck(a) -> int:
     L = Ledger()
-    reasons = P.kill_reasons(L.sent_ids(), P.outcome_rows(), limit_seen=False)
+    reasons = P.kill_reasons(L.sent_ids(), P.outcome_rows(), False, L.bounced())
     if not reasons:
         print(f"kill condition: clear ({len(L.sent_ids())} auto-sends so far)")
         return 0
@@ -284,24 +361,51 @@ def cmd_send_next(a) -> int:
         L.unlock()
 
 
+def sent_control_addresses(L: Ledger) -> list[str]:
+    """Addresses Gmail has certainly sent to, for the `in:sent to:` positive
+    control: this lane's own SENT rows first, then manual Gmail sends on file."""
+    out = [r.get("to", "") for r in L.tx_rows() if r.get("ev") == "SENT" and r.get("to")]
+    for o in P.outcome_rows():
+        if o.get("mailbox") == "gmail":
+            em = (P.contact(str(o.get("id") or "")).get("email") or "").strip()
+            if em:
+                out.append(em)
+    seen, uniq = set(), []
+    for a in out:
+        if a.lower() not in seen:
+            seen.add(a.lower())
+            uniq.append(a)
+    return uniq[:5]
+
+
 async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
+    today = P.to_eastern(now).date()
+    day = today.isoformat()
+    killed = kill_now(L)
+    if killed:
+        print("KILLED by the decision's kill condition: " + "; ".join(killed))
+        return 2
     blockers = preflight(L, a.live, now)
     q = queue_path(a.queue, now)
     if not q.exists():
         print(f"no queue at {q}; nothing to send")
         return 0
-    today = P.to_eastern(now).date()
     res = evaluate(load_queue(q), L, today)
     eligible = [m for m, r in res if not r]
     print(f"queue {q.name}: {len(eligible)}/{len(res)} eligible")
     if not eligible:
-        return 0
+        return 0                       # no Chrome is launched without an eligible item (P2-1)
     m = eligible[0]
     if blockers:
         print(f"DRY RUN. would send -> {m['id']} ({m.get('kind')}): {m.get('subject')}")
         for b in blockers:
             print(f"  because: {b}")
         return 0
+
+    def hold(why: str) -> int:
+        L.append("HELD", contact=m["id"], day=day, why=why)
+        print(f"HELD {m['id']}: {why}")
+        return 1
 
     s = T.Session(headed=a.headed)
     send_id = uuid.uuid4().hex
@@ -312,17 +416,28 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
             raise T.Refused(f"profile is signed in as {who or 'nobody'!r}, not {T.SENDER}")
         lim, ndr = await s.limit_state()
         if lim is None or ndr is None:
-            L.append("HELD", contact=m["id"], why="limit/NDR search unreadable: holding the run")
-            print("HELD: could not read the limit/NDR state")
-            return 1
+            return hold("limit/NDR search unreadable: holding the run")
         if lim > 0:
             L.kill([f"{lim} Google sending-limit notice(s) in the last 24h"])
             print("KILLED: Google sending limit seen")
             return 2
         if ndr > 0:
-            L.append("HELD", contact=m["id"], why=f"{ndr} mailer-daemon notice(s) in the last 24h; Kenneth looks first")
-            print("HELD: a bounce notice arrived in the last 24h")
-            return 1
+            # ultron P1-3: attribute the bounce to an address this lane sent to,
+            # write it as the lane's own fact, then re-run the kill condition.
+            for r in L.tx_rows():
+                addr = r.get("to") or ""
+                if addr and r.get("contact") not in L.bounced():
+                    n = await s.count(f'from:mailer-daemon newer_than:1d "{addr.strip().lower()}"')
+                    if n:
+                        L.append("BOUNCE", contact=r.get("contact"), day=day, to=addr)
+            killed = kill_now(L)
+            if killed:
+                print("KILLED: " + "; ".join(killed))
+                return 2
+            return hold(f"{ndr} mailer-daemon notice(s) in the last 24h; Kenneth looks first")
+        total = await s.count("in:sent newer_than:1d")
+        if total is None or total >= GLOBAL_SENT_CEILING:
+            return hold(f"all Gmail sending in 24h is {total!r} (ceiling {GLOBAL_SENT_CEILING}, manual included)")
         await s.positive_control()
         if L.unresolved_clicking():
             subj = {T.norm(x) for x in await s.sent_subjects()}
@@ -330,13 +445,20 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
                 print("cannot read Sent to reconcile an earlier CLICKING row; holding")
                 return 1
             for r in L.unresolved_clicking():
-                L.append("SENT" if T.norm(r.get("subject", "")) in subj else "UNCONFIRMED", send_id=r["send_id"])
+                ev = "SENT" if T.norm(r.get("subject", "")) in subj else "UNCONFIRMED"
+                L.append(ev, send_id=r["send_id"])
+                err = record_send(r.get("contact", ""), r.get("day", day), r.get("body", ""))
+                if err:
+                    L.append("WRITETHROUGH_FAILED", contact=r.get("contact"), why=err)
         heard = await s.ever_heard_from(m["to"])
         if heard is not False:
-            why = "this address has written to Kenneth: his conversation" if heard else "reply search inconclusive"
-            L.append("HELD", contact=m["id"], why=why)
-            print(f"HELD {m['id']}: {why}")
-            return 1
+            return hold(f"{PERMANENT_HOLD}: his conversation" if heard else "reply search inconclusive")
+        # ultron P1-2.1: ask the channel, at the effect point, whether Kenneth
+        # already wrote to this address (a manual SEND.html send not yet synced).
+        await s.sent_positive_control(sent_control_addresses(L))
+        already = await s.ever_sent_to(m["to"])
+        if already is not False:
+            return hold(f"{SENT_HOLD}: no double first touch" if already else "Sent search inconclusive")
 
         def before_click() -> None:
             t = now_utc()
@@ -352,16 +474,22 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
         try:
             out = await s.send(m["to"], m["subject"], m["body"], before_click)
         except T.Refused as exc:
-            L.append("FAILED", contact=m["id"], why=str(exc))
+            L.append("FAILED", contact=m["id"], day=day, why=str(exc))
             print(f"NOT SENT {m['id']}: {exc}")
             return 1
         except Exception as exc:  # noqa: BLE001
             clicked = any(r.get("send_id") == send_id for r in L.tx_rows())
             out = {"status": "clicked" if clicked else "error", "why": repr(exc)}
         if out["status"] != "clicked":
-            L.append("FAILED", contact=m["id"], why=f"{out['status']}: {out.get('why', '')}")
+            L.append("FAILED", contact=m["id"], day=day, why=f"{out['status']}: {out.get('why', '')}")
             print(f"NOT SENT {m['id']}: {out.get('why')}")
             return 1
+        # Write through BEFORE the reconcile: a click is a send for every other
+        # consumer whether or not Sent can be read back (no double first touch).
+        err = record_send(m["id"], day, m["body"])
+        if err:
+            L.append("WRITETHROUGH_FAILED", contact=m["id"], why=err)
+            print(f"WARNING: {err}", file=sys.stderr)
         await asyncio.sleep(5)
         subj = {T.norm(x) for x in await s.sent_subjects()}
         if not subj:

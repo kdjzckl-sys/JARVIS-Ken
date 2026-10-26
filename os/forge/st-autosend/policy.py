@@ -168,7 +168,7 @@ def _d(v: str) -> dt.date | None:
 # every slop check "fails to load" (fail-closed, but every message denied for the
 # wrong reason; measured 10-26: 20/20). So each gate is imported in a scope where
 # the clashing names are absent from sys.modules, and we keep our own handles.
-CLASH = ("score", "_lib", "gate", "human_voice")
+CLASH = ("score", "_lib", "gate", "human_voice", "send_day")
 _MODS: dict[str, object] = {}
 
 
@@ -319,21 +319,72 @@ def personal_anchors(slug: str, fm: dict, paragraph: str, other_slugs: list[str]
              if a.lower() not in shared and re.search(r"(?<![a-z0-9])" + re.escape(a.lower()) + r"(?![a-z0-9])", low)]
     if not found:
         return [], ["opening paragraph names nothing specific to this recipient from their contact file"]
+    # ultron P3-4: one distinctive word can land by accident. Two anchors, or one
+    # multi-word phrase (the full desk name), is a retrieved fact.
+    if len(found) < 2 and not any(" " in a for a in found):
+        return found, [f"opening paragraph carries only one recipient-specific anchor ({found[0]!r}); need two or a full phrase"]
     return found, []
 
 
 # ---------------------------------------------------------------- supply (held claims)
 
-def held_claim_ids(supply: Path = SUPPLY) -> set[str]:
-    """ids whose email carries a claim Kenneth has not confirmed. Unreadable = raise."""
+def held_claim_ids(queue_day: str, supply: Path = SUPPLY) -> set[str]:
+    """ids whose email carries a claim Kenneth has not confirmed. Unreadable, or
+    built for a different day than the queue (ultron P1-4.2) = raise (deny all)."""
     try:
         d = json.loads(supply.read_text(encoding="utf-8-sig"))
     except Exception as exc:  # noqa: BLE001
         raise GateUnavailable(f"cannot read held claims from {supply}: {exc!r}") from exc
+    if str(d.get("date") or "") != queue_day:
+        raise GateUnavailable(f"supply.json is for {d.get('date')!r}, the queue is {queue_day}: stale held-claims list")
     held = d.get("held_claims")
     if not isinstance(held, list):
         raise GateUnavailable(f"{supply} has no held_claims list")
     return {str(h.get("id")) for h in held if isinstance(h, dict) and h.get("id")}
+
+
+# Claims about Kenneth (ultron P1-4). Two layers, both deny:
+#   1. bin/career/send_day.unconfirmed_claim: the manual pack's own detector,
+#      re-run on the exact body about to be sent (never trusted from supply.json).
+#   2. An ALLOWLIST for auto-send only: a first-person sentence asserting
+#      experience must contain a phrase from confirmed-claims.json. The detector
+#      knows five shapes; this knows the verbs. School/year/major ("I study math
+#      finance at Seton Hall") is not an experience claim and passes.
+CLAIMS_OK = OUTREACH / "confirmed-claims.json"
+SEND_DAY = REPO / "bin" / "career"
+EXPERIENCE = re.compile(
+    r"\bI(?:'ve| have| had)?\s+(?:also\s+|already\s+)?(interned|intern|worked|work|built|build|ran|run|founded|found|"
+    r"started|covered|cover|managed|manage|led|lead|traded|trade|pitched|placed|won|launched|grew|sold|"
+    r"closed|raised|hired|shipped|co-founded|cofounded)\b", re.I)
+
+
+def confirmed_claims() -> list[str]:
+    try:
+        v = json.loads(CLAIMS_OK.read_text(encoding="utf-8-sig"))
+    except Exception as exc:  # noqa: BLE001
+        raise GateUnavailable(f"cannot read {CLAIMS_OK}: {exc!r}") from exc
+    if not isinstance(v, list):
+        raise GateUnavailable(f"{CLAIMS_OK} is not a list")
+    return [str(s).lower() for s in v if str(s).strip()]
+
+
+def claim_problems(body: str) -> list[str]:
+    out = []
+    try:
+        sd = _get("send_day", SEND_DAY, "send_day")
+        hit = sd.unconfirmed_claim(body)
+        if hit:
+            out.append(f"unconfirmed claim about Kenneth: {hit[:80]!r}")
+        ok = confirmed_claims()
+    except GateUnavailable as exc:
+        return [f"claim gate unavailable: {exc}"]
+    except Exception as exc:  # noqa: BLE001
+        return [f"claim gate failed: {exc!r}"]
+    for s in re.split(r"(?<=[.?!])\s+", body):
+        if EXPERIENCE.search(s) and not any(o in s.lower() for o in ok):
+            out.append(f"experience claim not in confirmed-claims.json (auto-send allowlist): {s.strip()[:80]!r}")
+            break
+    return out
 
 
 def outcome_rows(path: Path = OUTCOMES) -> list[dict]:
@@ -401,12 +452,19 @@ def check_message(m: dict, live: list[dict], *, held: set[str], sent_hooks: dict
     if (fm.get("blocked_by") or "").strip():
         r.append(f"blocked_by {fm.get('blocked_by')!r} (one door per firm)")
 
-    # --- claims Kenneth has not confirmed
-    if slug in held or m.get("hold_claim"):
-        r.append("holds an unconfirmed claim (send-day/supply.json held_claims); Kenneth confirms first")
+    # --- claims Kenneth has not confirmed (ultron P1-4: re-derived from the body, not trusted)
+    if slug in held or m.get("hold_claim") or fm.get("hold_claim"):
+        r.append("holds an unconfirmed claim (supply.json held_claims / contact hold_claim); Kenneth confirms first")
+    r.extend(claim_problems(body))
+    # --- address health flags mail_sync / send_day write into the contact file
+    for flag in ("email_bounced", "email_dead"):
+        if (fm.get(flag) or "").strip():
+            r.append(f"contact file marks {flag}: {fm.get(flag)!r}")
 
     # --- relationship state: replies go to Kenneth, never an automated touch
     status = (fm.get("status") or "").strip().lower()
+    if status.startswith("cut"):
+        r.append(f"status {status!r}: contact was cut")
     out_rows = [o for o in outcomes if o.get("id") == slug]
     if any(o.get("replied_at") for o in out_rows):
         r.append("this contact has replied: the conversation is Kenneth's")
@@ -494,8 +552,12 @@ def cap_left(sends_today: int) -> int:
     return max(0, DAILY_CAP - sends_today)
 
 
-def kill_reasons(auto_sent_ids: list[str], outcomes: list[dict], limit_seen: bool) -> list[str]:
-    """The decision's kill condition, computed. Any reason = KILLSWITCH."""
+def kill_reasons(auto_sent_ids: list[str], outcomes: list[dict], limit_seen: bool,
+                 ledger_bounced: set[str] | None = None) -> list[str]:
+    """The decision's kill condition, computed. Any reason = KILLSWITCH.
+    Bounces are the union of mail_sync's `bounced_at` on outcomes rows and the
+    lane's own BOUNCE ledger rows (ultron P1-3: the lane must not depend on
+    mail_sync having run)."""
     r = []
     if limit_seen:
         r.append("a Google sending limit/restriction notice was seen")
@@ -504,7 +566,8 @@ def kill_reasons(auto_sent_ids: list[str], outcomes: list[dict], limit_seen: boo
         if o.get("id") in auto_sent_ids:
             by[o["id"]] = o
     n = len(auto_sent_ids)
-    bounces = sum(1 for i in auto_sent_ids if by.get(i, {}).get("bounced_at"))
+    lb = ledger_bounced or set()
+    bounces = sum(1 for i in auto_sent_ids if by.get(i, {}).get("bounced_at") or i in lb)
     replies = sum(1 for i in auto_sent_ids if by.get(i, {}).get("replied_at"))
     # "> 5% over the first 40" = a third bounce inside the first 40 already
     # guarantees it, so stop then instead of waiting for send 40.

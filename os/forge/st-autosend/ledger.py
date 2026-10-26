@@ -175,6 +175,10 @@ class Ledger:
             out.setdefault(r.get("contact", ""), []).append(r)
         return out
 
+    def bounced(self) -> set[str]:
+        """Contacts the lane itself saw bounce (BOUNCE rows), independent of mail_sync."""
+        return {r.get("contact", "") for r in self.rows() if r.get("ev") == "BOUNCE"}
+
     def sent_ids(self) -> list[str]:
         return [r.get("contact", "") for r in self.tx_rows()]
 
