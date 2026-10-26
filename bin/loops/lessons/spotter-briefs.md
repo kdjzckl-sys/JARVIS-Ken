@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-10-19-sureflow-attentionos-lobo-brothers-re-decode.md|17208|20261019182237 -->
+<!-- reflect-artifact: 2026-10-26-sureflow-diff-frontier-labs-fde-wave.md|16612|20261026174242 -->
 ## Lessons (newest first)
 - [les-00004] helpful=0 harmful=0 seen=2026-10-13 [2026-10-13] When a tool, bundle or competitor claim has a hard-to-verify figure, mark it "(unverified)" at first use. Also pair every "Auctus move" with a concrete downstream owner and trigger, as this artifact does with "Queue to aston, first draft after the first closed deal". The artifact conditions each recommendation on a dated event instead of leaving it as a generic idea.
 - [les-00003] helpful=0 harmful=0 seen=2026-10-08 [2026-10-08] When the artifact reports an absence finding ("0/8 firms do X"), put it in the VERIFY block. Scope it to the surfaces that were actually readable, and name the blocked surfaces and the one place a refutation pass should check, as in "IG and most LinkedIn pages returned HTTP 999 / no readable content, so check IG directly". Don't state it as a flat market fact. The artifact does this for "0/8 buyer firms use comment-keyword DM automation", repeats the caveat under "Where I'm uncertain", and then down-weights the pattern as builder-audience.

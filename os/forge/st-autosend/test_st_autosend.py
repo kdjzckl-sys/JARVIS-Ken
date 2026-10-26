@@ -182,6 +182,42 @@ class PolicyGates(Base):
         r = self.check(gate_rows={})
         self.assertTrue(any("did not score" in x for x in r))
 
+    # ---- ultron 10-26 P1-4: claims re-derived from the body, contact-file flags honoured
+    def test_known_claim_shape_refused(self):
+        r = self.check(msg(body=BODY.replace("I study math finance", "I covered 10 names on the student fund and I study math finance")))
+        self.assertTrue(any("claim" in x for x in r), r)
+
+    def test_experience_claim_needs_allowlist(self):
+        r = self.check(msg(body=BODY.replace("I am curious what changed", "I interned on a rates desk this summer. I am curious what changed")))
+        self.assertTrue(any("confirmed-claims.json" in x for x in r), r)
+
+    def test_contact_hold_claim_flag(self):
+        self.write("pat-test", hold_claim="unconfirmed")
+        self.assertTrue(any("unconfirmed claim" in r for r in self.check()))
+
+    def test_email_bounced_flag(self):
+        self.write("pat-test", email_bounced="2026-10-20")
+        self.assertTrue(any("email_bounced" in r for r in self.check()))
+
+    def test_status_cut(self):
+        self.write("pat-test", status="cut-no-fit")
+        self.assertTrue(any("cut" in r for r in self.check()))
+
+    def test_stale_supply_denies_all(self):
+        sup = self.tmp / "supply.json"
+        sup.write_text('{"date": "2026-10-23", "held_claims": []}', encoding="utf-8")
+        with self.assertRaises(P.GateUnavailable):
+            P.held_claim_ids("2026-10-27", sup)
+        sup.write_text('{"date": "2026-10-27", "held_claims": [{"id": "x", "claim": "c"}]}', encoding="utf-8")
+        self.assertEqual(P.held_claim_ids("2026-10-27", sup), {"x"})
+
+    # ---- ultron P3-4: one stray word is not a retrieved fact
+    def test_single_anchor_refused(self):
+        one = BODY.replace("You ran the CLO warehouse desk through the 2023 spread blowout and then moved over to agency CMBS.",
+                           "Your blowout comment stuck with me and I keep thinking about it.")
+        r = self.check(msg(body=one))
+        self.assertTrue(any("only one recipient-specific anchor" in x or "nothing specific" in x for x in r), r)
+
     def test_malformed_slug(self):
         self.assertTrue(self.check(msg(id="../../etc/passwd")))
 
@@ -334,6 +370,76 @@ class Preflight(unittest.TestCase):
     def test_queue_outside_outbox_refused(self):
         with self.assertRaises(SystemExit):
             R.queue_path("os/forge/MEMORY.md", dt.datetime(2026, 10, 27, 15, 0, tzinfo=UTC))
+
+    # ---- ultron P1-3: three bounces kill on the send path, from the lane's own BOUNCE rows
+    def test_three_ledger_bounces_kill(self):
+        for i in range(3):
+            self.L.append("CLICKING", send_id=f"s{i}", contact=f"c{i}", day="2026-10-27",
+                          clicked_at="2026-10-27T14:00:00+00:00")
+            self.L.append("BOUNCE", contact=f"c{i}", day="2026-10-27")
+        self.assertTrue(R.kill_now(self.L))
+        self.assertTrue(self.L.killswitch.exists())
+
+    def test_two_ledger_bounces_do_not_kill(self):
+        for i in range(2):
+            self.L.append("CLICKING", send_id=f"s{i}", contact=f"c{i}", day="2026-10-27",
+                          clicked_at="2026-10-27T14:00:00+00:00")
+            self.L.append("BOUNCE", contact=f"c{i}", day="2026-10-27")
+        self.assertEqual(R.kill_now(self.L), [])
+        self.assertFalse(self.L.killswitch.exists())
+
+    # ---- ultron P2-2: a held item does not block the head of the queue
+    def test_holds(self):
+        self.L.append("HELD", contact="a", day="2026-10-20", why=R.PERMANENT_HOLD + ": his conversation")
+        self.L.append("HELD", contact="b", day="2026-10-27", why="reply search inconclusive")
+        self.L.append("FAILED", contact="c", day="2026-10-26", why="body did not land")
+        self.L.append("HELD", contact="d", day="2026-10-20", why=R.SENT_HOLD + ": no double first touch")
+        h = R.ledger_holds(self.L, "2026-10-27")
+        self.assertEqual(set(h), {"a", "b", "d"})
+
+    # ---- ultron P1-1: a pin counts only from an st-autosend audit file
+    def test_pin_only_from_st_autosend_audit(self):
+        audits = self.tmp / "audits"
+        audits.mkdir()
+        old_a, old_m = R.AUDITS, R.MANIFEST
+        R.AUDITS, R.MANIFEST = audits, self.tmp / "MANIFEST.json"
+        try:
+            m = R.manifest()
+            R.MANIFEST.write_text(__import__("json").dumps(m), encoding="utf-8")
+            line = f"st-autosend-pin: {m['digest']} SHIP\n"
+            (audits / "2026-10-27-unrelated-brief.md").write_text(line, encoding="utf-8")
+            self.assertFalse(R.pin_state()[0])
+            (audits / "2026-10-27-st-autosend-regate.md").write_text(line, encoding="utf-8")
+            self.assertTrue(R.pin_state()[0])
+        finally:
+            R.AUDITS, R.MANIFEST = old_a, old_m
+
+
+class WriteThrough(Base):
+    """ultron P1-2.2: a send is written to the contact file + outcomes, via OUTCRY's mark_sent."""
+
+    def test_record_send_stamps_contact(self):
+        mk = P._get("mark_sent", P.REPO / "bin" / "network", "mark_sent")
+        calls = []
+        old = mk.register_outcome
+        mk.register_outcome = lambda *a, **k: calls.append((a, k))
+        try:
+            self.assertIsNone(R.record_send("pat-test", "2026-10-27", BODY))
+            fm = P.contact("pat-test")
+            self.assertEqual(fm.get("first_touch"), "2026-10-27")
+            self.assertEqual(fm.get("first_touch_by"), "st-autosend")
+            self.assertEqual(fm.get("first_touch_mailbox"), "gmail")
+            self.assertEqual(calls[0][1]["extra"]["source"], "st-autosend")
+            # second call (reconcile after a click already written through) is a no-op
+            self.assertIsNone(R.record_send("pat-test", "2026-10-27", BODY))
+            # and the policy now refuses a second first touch
+            self.assertTrue(any("no double first touch" in r for r in self.check()))
+        finally:
+            mk.register_outcome = old
+
+    def test_record_send_never_overwrites_manual(self):
+        self.write("pat-test", first_touch="2026-10-12")
+        self.assertIn("already set", R.record_send("pat-test", "2026-10-27", BODY) or "")
 
 
 if __name__ == "__main__":
