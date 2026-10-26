@@ -357,3 +357,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-26 13:44] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-10-26-sureflow-diff-frontier-labs-fde-wave.md (turns=27, cost=$1.0473)
 [2026-10-26 13:44] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-23-markets-postclose.md (turns=18, cost=$1.0258)
 [2026-10-26 13:44] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-10-26-founder-scripts-wk44.md (turns=35, cost=$2.4997)
+[2026-10-26 14:03] ford ran — JARVIS/wiki/raw/agents/ford/2026-10-26-tetlock-superforecasting.md (turns=37, cost=$2.0932)
