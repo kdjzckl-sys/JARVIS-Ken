@@ -1,10 +1,11 @@
 {
-  "digest": "1d0cd671710564ffa177a55c3a6bc609288b04194477b1c458141fb63d8e306f",
+  "digest": "c24d7eea20d2acab4bc7daf3efc732d8c0689f806fba9a1c75304101c8085663",
   "files": {
-    "os/forge/st-autosend/policy.py": "e1bf731833d90a8621890939e644a8f548830e5e740339bfbb010a75b78a5b48",
-    "os/forge/st-autosend/ledger.py": "4e477b767329542eed44e489c612ee5eeef5fd2cd4a3d2572b2801fbe404ee60",
-    "os/forge/st-autosend/transport.py": "a05f90b3b9914e0d20a55c7279a0a82a774b134e7f3137df991e585d1884c449",
-    "os/forge/st-autosend/run.py": "ed9eaf0214666fad03b1b1af62bce452129e5124dd56cce2dfc67fe422328493",
+    "os/forge/st-autosend/policy.py": "1acbec328dcdef2e1cac47d35fac90f0ce8169e4c56e7e5610a64320eb81f98b",
+    "os/forge/st-autosend/ledger.py": "cb254e0762090c8a62a2773496ccfce03515ff6ac5e59a637f9a5914956d8909",
+    "os/forge/st-autosend/transport.py": "4ec61f7627079ece691eafc6d3c447e01527836fae403c3a8ca8653e45f1b835",
+    "os/forge/st-autosend/run.py": "5db228bfbedd89291499daa762c1b8846d4c474bc4be61dc218ae43d45651492",
+    "os/forge/st-autosend/writethrough.py": "473a3d31ec781e939c86a51e8fa8a8f10c68ec2642ddb98041187bd962898423",
     "bin/outbound/human_voice.py": "c30d4048241cba0d5795d6202a109878b5c109818e036cc6fc06b60ae8882324",
     "os/career/outreach/gate.py": "b5f0418db15c96a10fb584baf51125fb46c4aed6d2794606e4d99b105bfd8081",
     "os/career/outreach/score.py": "ac68fcacf524673c7ece91034a47803453c0d623d880a4deffc787b4d6b5851d",
@@ -16,6 +17,7 @@
     "bin/career/send_day.py": "d3c26a07a8332c2fe5ec0522f4dad8104048d02171d6ba07f9886869f5653291",
     "os/career/outreach/confirmed-claims.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "bin/network/mark_sent.py": "74687d91a1a13ec51b6fcbe8766eb548208022acdb781911141e3b6f8e3aa473",
-    "bin/loops/guard.ps1": "b989c7846dc531302efa07ee89e324adafe52de071fdac127ad2486f51851b43"
+    "bin/loops/guard.ps1": "ede5814ac25a363c93d2d0562951665a67fcb4d50c250e766767c630434ffd1f",
+    "bin/loops/agent-loop.ps1": "3a2c0bd23d6eadd2c477f7462d8272d012b43000f72934b21d2276e9fefa4c6f"
   }
 }
