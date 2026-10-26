@@ -110,16 +110,16 @@ def top(v, label):
     return f'<div class="top"><b>{e(v["name"])}</b><span>{e(label)}</span></div>'
 
 def fine(v):
-    return f'<div class="fine"><span>Concept wireframe · sample data</span><span>{e(v["fine"])}</span></div>'
+    return f'<div class="fine"><span>Concept · sample data</span><span>{e(v["fine"])}</span></div>'
 
 def cover(v):
-    return (f'<section class="slide">{top(v, "5 WIREFRAMES")}<div class="kick">{e(v["kicker"])}</div><div class="big">{e(v["name"])}</div>'
+    return (f'<section class="slide">{top(v, "FIRST LOOK")}<div class="kick">{e(v["kicker"])}</div><div class="big">{e(v["name"])}</div>'
             f'<div class="tl">{e(v["tagline"])}</div><div class="pr">{e(v["problem"])}</div><div class="stage">{e(v["stage"])}</div>'
             f'<div class="swipe">5 VERSIONS →</div></section>')
 
 def variant(v, i, x):
     notes = ''.join(f'<div class="note"><i>{k+1}</i><div>{e(t)}</div></div>' for k, t in enumerate(x['notes']))
-    head = top(v, f'WIREFRAME {i:02d} / 05')
+    head = top(v, f'VERSION {i:02d} / 05')
     foot = (f'<div class="foot"><div class="vt"><span>{i:02d}</span> {e(x["title"])}</div><div class="vl">{e(x["line"])}</div>{fine(v)}</div>')
     if x['form'] == 'phone':
         dev = (f'<div class="phwrap"><div class="phone"><div class="notch"></div><div class="scr">{x["ui"]}</div></div>'

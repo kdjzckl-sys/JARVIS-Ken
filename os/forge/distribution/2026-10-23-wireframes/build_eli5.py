@@ -39,7 +39,7 @@ def slide(x, n, total):
         body = (f'<div class="mid"><div class="dev desk"><div class="chrome"><i></i><i></i><i></i><span>{e(slug)}</span></div>{strip(x["ui"])}</div>'
                 f'<div class="steps5">{steps}</div></div>')
     foot = (f'<div class="who"><b>Who it helps:</b> {e(x["who"])}</div>'
-            f'<div class="fine"><span>Concept wireframe · sample data</span><span>Would you use it? Comment yes or no.</span></div>')
+            f'<div class="fine"><span>Concept · sample data</span><span>Would you use it? Comment yes or no.</span></div>')
     return f'<section class="slide e5" style="--acc:{x["acc"]}">{head}{body}{foot}</section>'
 
 def page(slides):

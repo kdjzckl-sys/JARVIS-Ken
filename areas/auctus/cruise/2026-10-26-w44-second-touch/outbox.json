@@ -1,0 +1,61 @@
+{
+  "batch_id": "2026-10-26-w44-second-touch",
+  "lane": "auctus",
+  "built_at": "2026-10-26",
+  "touch": "followup",
+  "campaign": "w44-second-touch",
+  "from": "kenneth@auctussystemsops.com",
+  "status": "MANUAL ONLY. auctus_autosend.py drops every address it has ever emailed (Ultron P1-1 double-send guard), so this batch can't run through it, and the guard is not loosened. Kenneth sends each one as a REPLY in the 10-20 Sent thread from kenneth@auctussystemsops.com. Paste sheet: PASTE-SHEET.md. Earliest Tue 2026-10-27.",
+  "note": "Second touch to the 7 delivered 10-20 (audit SENT). Each references its own 10-20 angle and replaces the dead strategy-call link. Footer added by the runner. Slot asks checked against the live free-call slots for Fri 10-30 / Sat 10-31.",
+  "messages": [
+    {
+      "lead_slug": "engel-volkers-hoboken-jersey-city",
+      "to": "lisa.troyano@evrealestate.com",
+      "subject": "The new Jersey City office",
+      "template": "2nd-B",
+      "body": "Lisa,\n\nThe booking link in my note last Tuesday stopped working. My mistake. The question still stands: once Jersey City opens, do its closing files run through Hoboken's back office or stay separate? If that's worth 20 free minutes, Friday at 9:30am or Saturday at 11 works. Thanks.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w44-second-touch&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops"
+    },
+    {
+      "lead_slug": "hauss-dwell-real-estate",
+      "to": "info@haussdwell.com",
+      "subject": "AI at Hauss & Dwell",
+      "template": "2nd-C",
+      "body": "Julio,\n\nA short follow-up on the AI study. One answer is plenty: which tool does Hauss & Dwell actually use for the AI lead generation your job post mentions? Results go back to everyone who replies. The call link in my first email was dead, sorry. This one works, if Friday at 12 or Saturday at 3 beats typing.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w44-second-touch&utm_content=C\n\nKenneth Lionel\nAuctus Systems & Ops"
+    },
+    {
+      "lead_slug": "defino-realtors",
+      "to": "adamdefino201@gmail.com",
+      "subject": "Not using AI yet",
+      "template": "2nd-C",
+      "body": "Adam,\n\nFollowing up on the Bergen brokerage study. If two questions is one too many, just this one: what eats the most hours at DeFino right now? Everyone who answers gets the results. If a call is easier, my last link was broken. Here's the right one, Saturday at 11:30 or Friday at 6pm. Thanks.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w44-second-touch&utm_content=C\n\nKenneth Lionel\nAuctus Systems & Ops"
+    },
+    {
+      "lead_slug": "hudson-digs-realty-llc",
+      "to": "hiring@hudsondigsrealty.com",
+      "subject": "Lofty and the MLS",
+      "template": "2nd-B",
+      "body": "Michael,\n\nBack on Lofty and the MLS. A rough guess is fine: how many minutes does one new listing take to enter twice? The calendar link I sent last week didn't work, which is on me. Fixed one below, Friday at 8:30am or Saturday at 2:30, 20 minutes, free.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w44-second-touch&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops"
+    },
+    {
+      "lead_slug": "exit-realty-urban-living",
+      "to": "success@joinexitrealtyurbanliving.com",
+      "subject": "Recruiting and AI",
+      "template": "2nd-C",
+      "body": "Sunil,\n\nOne more try on the Jersey City AI study. Single question: which admin task costs your team the most hours each week? No names go in the results. If you'd rather talk it through, the link in my first note had expired. The live one is below, Saturday at 12 or Friday at 9am. Thanks.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w44-second-touch&utm_content=C\n\nKenneth Lionel\nAuctus Systems & Ops"
+    },
+    {
+      "lead_slug": "costanza-realtors-inc",
+      "to": "info@costanzarealtors.com",
+      "subject": "B22 and Prospect Crossing",
+      "template": "2nd-B",
+      "body": "Ben,\n\nFollowing up on lease-up at B22 and Prospect Crossing. When applications start, who answers the showing requests that come in after 6pm? I can walk you through how AI would take that over: Friday at 12:30 or Saturday at 3:30, twenty minutes, no charge. Please use the new link; the old one stopped working.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w44-second-touch&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops"
+    },
+    {
+      "lead_slug": "mid-realty-inc",
+      "to": "jarlynnhyde@midrealty.com",
+      "subject": "AI and your 50 agents",
+      "template": "2nd-A",
+      "body": "Jarlynn,\n\nQuick follow-up. I guessed onboarding is what eats your week at Mid-Realty, and I may be wrong. What is it? If it's worth 20 free minutes, Saturday at 1:30 or Friday at 5:30pm. The link in my last email no longer works, so use this one. Thanks.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w44-second-touch&utm_content=A\n\nKenneth Lionel\nAuctus Systems & Ops"
+    }
+  ]
+}

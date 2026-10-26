@@ -167,7 +167,7 @@ def scenes(x):
         st = ''.join(f'<div class="rst {"on" if i == k else "past" if i < k else ""}"><b>{i+1}</b>{e(s)}</div>' for i, s in enumerate(steps))
         out.append(frame(x, f'{mark}<div class="rsteps">{st}</div><div class="rstage">{dev}</div>'))
     end = (f'<div class="disp">Would you use this?</div><div class="cta">Comment <span>YES</span> or <span>NO</span></div>'
-           f'<div class="nm">{e(x["name"])} · {e(x["stage"])}</div><div class="fp">Concept wireframe · {e(fine)}</div>')
+           f'<div class="nm">{e(x["name"])} · {e(x["stage"])}</div><div class="fp">Sample data · {e(fine)}</div>')
     if lay == 3: end = f'<div class="card">{end}</div>'
     out.append(frame(x, f'<div class="safe lay{lay} end">{end}</div>'))
     return out

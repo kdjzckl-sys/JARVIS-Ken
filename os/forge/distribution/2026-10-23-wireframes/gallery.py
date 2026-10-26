@@ -82,7 +82,7 @@ def main():
                   f'<div class="strip">{slides}</div>'
                   f'<div class="cap"><div class="caph"><span>Caption</span><button class="cp" data-for="c-{v["id"]}">Copy</button></div>'
                   f'<pre id="c-{v["id"]}">{cap}</pre>'
-                  f'<p class="files">Files: <code>os/forge/distribution/2026-10-23-wireframes/out/{v["id"]}/</code> · 7 PNGs (1080×1350) for Instagram, <code>{v["id"]}-carousel.pdf</code> for a LinkedIn document post.</p></div></section>')
+                  f'<p class="files">Files: <code>out/{v["id"]}/</code> · 7 PNGs (1080×1350) for Instagram, <code>{v["id"]}-carousel.pdf</code> for a LinkedIn document post.</p></div></section>')
     st = ''.join(f'<button class="sb" data-s="{k}"><b>{html.escape(t)}</b><span>{html.escape(s)}</span></button>' for k, t, s, _ in SCRIPTS)
     sp = ''.join(f'<article class="doc" id="s-{k}" hidden><div class="src">Source: <code>{p}</code></div>{md((REPO / p).read_text(encoding="utf-8"))}</article>' for k, _, _, p in SCRIPTS)
     from eli5 import E

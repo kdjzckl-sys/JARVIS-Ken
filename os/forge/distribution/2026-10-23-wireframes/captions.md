@@ -1,13 +1,13 @@
-# Wireframe carousels: captions (founder account)
+# Venture carousels: captions (founder account)
 
-Built 2026-10-23 by `build.py` from `spec.py`. 7 ventures, 7 slides each: cover, 5 wireframes, vote. PNGs in `out/<id>/` (1080x1350, Instagram 4:5); LinkedIn takes `out/<id>/<id>-carousel.pdf` as a document post.
-Every slide says "Concept wireframe · sample data". Nothing here is posted. Kenneth posts each one himself.
+Built 2026-10-23 by `build.py` from `spec.py`. 7 ventures, 7 slides each: cover, 5 versions, vote. PNGs in `out/<id>/` (1080x1350, Instagram 4:5); LinkedIn takes `out/<id>/<id>-carousel.pdf` as a document post.
+Every slide says "Concept · sample data". No slide or caption uses the word wireframe or sketch (Kenneth, 2026-10-26). Nothing here is posted. Kenneth posts each one himself.
 
 The read: comments naming a number, DMs on the keyword, and saves per 1k reach. A venture whose carousel gets zero numbered comments and zero DMs got no pull.
 
 ## KEEL (AI executive assistant)
 ```
-Every assistant waits for you to ask. I'm sketching one that doesn't.
+Every assistant waits for you to ask. I'm building one that doesn't.
 
 Keel shows up with the decision already drafted: the reply, the calendar move, the invoice nudge. You tap approve. Nothing goes out without you.
 
@@ -33,7 +33,7 @@ If you sell software into the EU, a 24-hour clock has been running since 11 Sept
 
 Actively exploited bug in your product: early warning in 24 hours, notification in 72, final report 14 days after a fix exists. Tools track that clock. Someone still has to beat it.
 
-Five sketches of how WARRANT could do the work in between. Concept stage, no customers, no product code. Which one would you use? Comment the number. "WARRANT: get notified" link in bio.
+Five versions of how WARRANT could do the work in between. Concept stage, no customers, no product code. Which one would you use? Comment the number. "WARRANT: get notified" link in bio.
 
 Source: EU Cyber Resilience Act, Art. 14. Not legal advice.
 ```
