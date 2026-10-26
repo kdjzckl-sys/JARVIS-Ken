@@ -57,7 +57,8 @@ RAMP_DAYS = 14                 # After day 14 the cap STAYS 10: raising it is a 
 WINDOW = (dt.time(9, 0), dt.time(16, 0))   # weekdays, US Eastern
 MIN_GAP_MIN = 20               # decision floor
 JITTER_MIN = (4, 41)           # next slot = last + 20 + U(4, 41) min, never on a :x0/:x5
-FOLLOWUP_MIN_BDAYS = 5         # os/career/outreach/followups.py STEPS t1 = +5 bd
+FOLLOWUPS_ENABLED = False      # v1 sends FIRST touches only (see check_message)
+FOLLOWUP_MIN_BDAYS = 5        # os/career/outreach/followups.py STEPS t1 = +5 bd
 FOLLOWUP_CAP = 2               # followups.py CAP: two, then stop
 HOOK_SHINGLE = 4
 HOOK_MAX_SHARE = 0.25          # >25% of the hook's 4-grams found in ONE other hook = reused
@@ -380,6 +381,9 @@ def check_message(m: dict, live: list[dict], *, held: set[str], sent_hooks: dict
         r.append(f"lane is {fm.get('network')!r}, not {LANE} (auto-send is S&T only)")
     if kind not in ("first", "followup"):
         r.append(f"kind {kind!r} is not 'first' or 'followup'")
+    if kind == "followup" and not FOLLOWUPS_ENABLED:
+        r.append("follow-ups stay manual in v1: the transport composes a NEW thread, and a 'RE:' subject "
+                 "on a new thread fakes a reply (itself a spam tell). Needs an in-thread reply transport")
     if str(m.get("verdict") or "") != "SEND":
         r.append(f"queue verdict is {m.get('verdict')!r}; only SEND auto-sends (an MD gate is Kenneth's call)")
 

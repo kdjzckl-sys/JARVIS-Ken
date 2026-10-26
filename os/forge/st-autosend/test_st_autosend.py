@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""Tests for the S&T auto-send path. Every gate is proven able to FAIL.
+
+    python os/forge/st-autosend/test_st_autosend.py
+
+Contact files are written to a temp dir and policy.CONTACTS is pointed at it;
+the real CRM is never touched. The outreach scorer reads its own CONTACTS, so
+the anchor test patches that too.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import random
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import policy as P  # noqa: E402
+import run as R  # noqa: E402
+from ledger import Ledger, LedgerError  # noqa: E402
+
+UTC = dt.timezone.utc
+
+
+def contact_text(**kw) -> str:
+    fm = {"name": "Test Person", "network": "s-and-t", "tier": "vp", "status": "cold",
+          "role": "Vice President, Securitized Products Trading", "firm": "Example Bank",
+          "email": "tp@example.com", "email_pattern": "", "channel_verified": "verified",
+          "email_verified": "2026-10-01", "blocked_by": "", "first_touch": ""}
+    fm.update(kw)
+    lines = ["---"] + [f'{k}: "{v}"' for k, v in fm.items()] + ["---", "",
+             "## Why them", "", "Ran the CLO warehouse desk through the 2023 spread blowout, then moved to agency CMBS.", ""]
+    return "\n".join(lines)
+
+
+BODY = ("Hi Pat,\n\nYou ran the CLO warehouse desk through the 2023 spread blowout and then moved over to agency CMBS. "
+        "I am curious what changed in how you size risk after that move.\n\n"
+        "I study math finance at Seton Hall and I am trying to learn how a securitized desk actually prices a new issue. "
+        "Would you have time on Thursday afternoon for a short call?\n\nThanks,\nKenneth")
+
+
+def msg(**kw) -> dict:
+    m = {"id": "pat-test", "to": "tp@example.com", "subject": "Seton Hall student, CLO question",
+         "body": BODY, "kind": "first", "verdict": "SEND", "level": "vp"}
+    m.update(kw)
+    return m
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.contacts = self.tmp / "contacts"
+        self.contacts.mkdir()
+        self._old = P.CONTACTS
+        P.CONTACTS = self.contacts
+        sc = P.outreach_score()
+        self._old_sc = sc.CONTACTS
+        sc.CONTACTS = self.contacts
+        sc._DF_CACHE.clear()
+        # The scorer drops any anchor held by > 8% of the lane. A one-contact CRM
+        # makes every word "generic", so pad the lane with 30 unrelated contacts
+        # (2 sharing a token = 2/32 = 6%, still distinctive).
+        for i in range(30):
+            body = contact_text(email=f"f{i}@filler{i}.com", role=f"Analyst, Desk{i}xq",
+                                firm=f"Filler{i} Bank").replace(
+                "Ran the CLO warehouse desk through the 2023 spread blowout, then moved to agency CMBS.",
+                f"Covers zeta{i}word and kappa{i}word flows.")
+            (self.contacts / f"filler-{i}.md").write_text(body, encoding="utf-8")
+        self.write("pat-test")
+
+    def tearDown(self):
+        P.CONTACTS = self._old
+        sc = P.outreach_score()
+        sc.CONTACTS = self._old_sc
+        sc._DF_CACHE.clear()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def write(self, slug, **kw):
+        (self.contacts / f"{slug}.md").write_text(contact_text(**kw), encoding="utf-8")
+        P.outreach_score()._DF_CACHE.clear()
+
+    def check(self, m=None, live=None, **ctx):
+        m = m or msg()
+        live = live if live is not None else [m]
+        base = dict(held=set(), sent_hooks={}, sent_bodies=[], ledger_touched={}, outcomes=[],
+                    gate_rows={m["id"]: {"verdict": "SEND"}}, today=dt.date(2026, 10, 27))
+        base.update(ctx)
+        return P.check_message(m, live, **base)
+
+
+class PolicyGates(Base):
+    def test_clean_message_passes(self):
+        self.assertEqual(self.check(), [])
+
+    def test_wrong_lane(self):
+        self.write("pat-test", network="auctus")
+        self.assertTrue(any("lane" in r for r in self.check()))
+
+    def test_md_gate_never_auto_sends(self):
+        self.assertTrue(any("only SEND" in r for r in self.check(msg(verdict="MD GATE - your call"))))
+
+    def test_followup_blocked_in_v1(self):
+        self.assertTrue(any("follow-ups stay manual" in r for r in self.check(msg(kind="followup"))))
+
+    def test_address_must_be_contact_file_email(self):
+        self.assertTrue(any("contact file's `email:`" in r for r in self.check(msg(to="pat.test@example.com"))))
+
+    def test_pattern_guess_refused(self):
+        self.write("pat-test", email="tp@example.com", email_pattern="tp@example.com")
+        self.assertTrue(any("pattern-tier" in r for r in self.check()))
+
+    def test_unverified_refused(self):
+        self.write("pat-test", channel_verified="pattern", email_verified="")
+        self.assertTrue(any("verified" in r for r in self.check()))
+
+    def test_held_claim(self):
+        self.assertTrue(any("unconfirmed claim" in r for r in self.check(held={"pat-test"})))
+
+    def test_double_first_touch_contact_file(self):
+        self.write("pat-test", first_touch="2026-10-12")
+        self.assertTrue(any("no double first touch" in r for r in self.check()))
+
+    def test_double_first_touch_outcomes(self):
+        r = self.check(outcomes=[{"id": "pat-test", "sent_at": "2026-10-22", "mailbox": "outlook"}])
+        self.assertTrue(any("no double first touch" in x for x in r))
+
+    def test_double_first_touch_ledger(self):
+        r = self.check(ledger_touched={"pat-test": [{"day": "2026-10-26", "kind": "first"}]})
+        self.assertTrue(any("no double first touch" in x for x in r))
+
+    def test_replied_contact_is_kenneths(self):
+        r = self.check(outcomes=[{"id": "pat-test", "replied_at": "2026-10-20"}])
+        self.assertTrue(any("replied" in x for x in r))
+
+    def test_warm_status_refused(self):
+        self.write("pat-test", status="warm")
+        self.assertTrue(any("cold contact" in r for r in self.check()))
+
+    def test_blocked_by(self):
+        self.write("pat-test", blocked_by="one-door")
+        self.assertTrue(any("blocked_by" in r for r in self.check()))
+
+    def test_ai_tell_em_dash(self):
+        r = self.check(msg(body=BODY.replace("and then moved", "— then moved")))
+        self.assertTrue(any(x.startswith("human_voice") for x in r))
+
+    def test_slop_clarity_counts(self):
+        r = self.check(msg(body=BODY.replace("I am curious", "I am really very curious")))
+        self.assertTrue(any(x.startswith("slop") or x.startswith("human_voice") for x in r), r)
+
+    def test_generic_opening_refused(self):
+        generic = BODY.replace("You ran the CLO warehouse desk through the 2023 spread blowout and then moved over to agency CMBS.",
+                               "I am a sophomore at Seton Hall studying math finance and want to learn about markets.")
+        r = self.check(msg(body=generic))
+        self.assertTrue(any("nothing specific" in x for x in r), r)
+
+    def test_anchor_shared_with_other_live_recipient_does_not_count(self):
+        self.write("sam-other", email="so@example.com")   # same Why-them text = same anchors
+        other = msg(id="sam-other", to="so@example.com", body="Hi Sam,\n\nDifferent opening entirely about rates swaps.\n\nKenneth")
+        r = self.check(live=[msg(), other])
+        self.assertTrue(any("nothing specific" in x for x in r), r)
+
+    def test_reused_hook_against_live_draft(self):
+        other = msg(id="sam-other", to="so@example.com")
+        self.write("sam-other", email="so@example.com", role="Director, Rates", **{})
+        r = self.check(live=[msg(), other])
+        self.assertTrue(any("identical" in x or "same 7 words" in x or "shared with" in x for x in r), r)
+
+    def test_reused_hook_against_sent(self):
+        r = self.check(sent_hooks={"auto-sent x": P.hook_of(BODY)})
+        self.assertTrue(any("identical" in x for x in r), r)
+
+    def test_outreach_gate_rewrite(self):
+        r = self.check(gate_rows={"pat-test": {"verdict": "REWRITE"}})
+        self.assertTrue(any("outreach gate verdict" in x for x in r))
+
+    def test_outreach_gate_missing_row_denies(self):
+        r = self.check(gate_rows={})
+        self.assertTrue(any("did not score" in x for x in r))
+
+    def test_malformed_slug(self):
+        self.assertTrue(self.check(msg(id="../../etc/passwd")))
+
+    def test_missing_contact(self):
+        self.assertTrue(self.check(msg(id="nobody-here")))
+
+
+class HookShape(unittest.TestCase):
+    def test_greeting_skipped(self):
+        self.assertTrue(P.hook_of(BODY).startswith("You ran the CLO"))
+
+    def test_inline_greeting_stripped(self):
+        self.assertTrue(P.hook_of("Hi Pat, you ran the desk for years. Then more.\n\nK").lower().startswith("you ran"))
+
+    def test_prefix_rule(self):
+        a = "I study math finance at Seton Hall and I want to ask about your desk."
+        b = "I study math finance at Seton Hall and wonder how rates trading works."
+        self.assertTrue(P.hook_reuse(a, {"b": b}))
+
+    def test_unrelated_hooks_pass(self):
+        self.assertEqual(P.hook_reuse("You moved from S&P sovereign ratings into FX strategy at BBVA.",
+                                      {"b": "Your note on muni curve steepening in September stuck with me."}), [])
+
+
+class Pacing(unittest.TestCase):
+    def test_window_weekday_et(self):
+        self.assertTrue(P.in_window(dt.datetime(2026, 10, 27, 14, 0, tzinfo=UTC)))      # Tue 10:00 EDT
+        self.assertFalse(P.in_window(dt.datetime(2026, 10, 27, 12, 30, tzinfo=UTC)))    # 08:30 EDT
+        self.assertFalse(P.in_window(dt.datetime(2026, 10, 27, 20, 0, tzinfo=UTC)))     # 16:00 EDT: end exclusive
+        self.assertFalse(P.in_window(dt.datetime(2026, 10, 31, 15, 0, tzinfo=UTC)))     # Saturday
+
+    def test_window_after_dst_end(self):
+        self.assertTrue(P.in_window(dt.datetime(2026, 11, 2, 14, 30, tzinfo=UTC)))      # Mon 09:30 EST
+        self.assertFalse(P.in_window(dt.datetime(2026, 11, 2, 13, 30, tzinfo=UTC)))     # 08:30 EST
+
+    def test_naive_time_refused(self):
+        with self.assertRaises(ValueError):
+            P.to_eastern(dt.datetime(2026, 10, 27, 14, 0))
+
+    def test_next_slot_floor_and_irregular(self):
+        t0 = dt.datetime(2026, 10, 27, 14, 0, tzinfo=UTC)
+        for seed in range(300):
+            s = P.next_slot(t0, random.Random(seed))
+            self.assertGreaterEqual(s - t0, dt.timedelta(minutes=P.MIN_GAP_MIN + P.JITTER_MIN[0]))
+            self.assertNotEqual(s.minute % 5, 0)
+
+    def test_cap(self):
+        self.assertEqual(P.cap_left(0), 10)
+        self.assertEqual(P.cap_left(10), 0)
+        self.assertEqual(P.cap_left(13), 0)
+
+    def test_business_days(self):
+        self.assertEqual(P.business_days_between(dt.date(2026, 10, 23), dt.date(2026, 10, 26)), 1)  # Fri -> Mon
+
+
+class Kill(unittest.TestCase):
+    def test_three_bounces_in_first_40(self):
+        ids = [f"c{i}" for i in range(20)]
+        out = [{"id": f"c{i}", "bounced_at": "x"} for i in range(3)]
+        self.assertTrue(P.kill_reasons(ids, out, False))
+
+    def test_two_bounces_ok(self):
+        ids = [f"c{i}" for i in range(20)]
+        out = [{"id": f"c{i}", "bounced_at": "x"} for i in range(2)]
+        self.assertEqual(P.kill_reasons(ids, out, False), [])
+
+    def test_zero_replies_after_60(self):
+        self.assertTrue(P.kill_reasons([f"c{i}" for i in range(60)], [], False))
+
+    def test_limit(self):
+        self.assertTrue(P.kill_reasons([], [], True))
+
+
+class LedgerTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.L = Ledger(self.tmp)
+
+    def tearDown(self):
+        self.L.unlock()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_chain_and_tamper(self):
+        self.L.append("CLICKING", send_id="a", contact="x", day="2026-10-27", clicked_at="2026-10-27T14:00:00+00:00", body="b")
+        self.L.append("SENT", send_id="a")
+        self.assertEqual(self.L.verify(), [])
+        txt = self.L.path.read_text(encoding="utf-8").replace('"contact": "x"', '"contact": "y"')
+        self.L.path.write_text(txt, encoding="utf-8")
+        self.assertTrue(self.L.verify())
+
+    def test_clicking_counts_toward_cap_once(self):
+        self.L.append("CLICKING", send_id="a", contact="x", day="2026-10-27", clicked_at="2026-10-27T14:00:00+00:00")
+        self.assertEqual(self.L.sends_on("2026-10-27"), 1)
+        self.L.append("SENT", send_id="a")
+        self.assertEqual(self.L.sends_on("2026-10-27"), 1)
+        self.assertEqual(self.L.unresolved_clicking(), [])
+
+    def test_crashed_click_still_counts(self):
+        self.L.append("CLICKING", send_id="a", contact="x", day="2026-10-27", clicked_at="2026-10-27T14:00:00+00:00")
+        self.assertEqual(len(self.L.unresolved_clicking()), 1)
+        self.assertIn("x", self.L.touched())
+
+    def test_lock_excludes_second_runner(self):
+        self.L.lock()
+        other = Ledger(self.tmp)
+        with self.assertRaises(LedgerError):
+            other.lock()
+
+    def test_kill_writes_switch(self):
+        self.L.kill(["test"])
+        self.assertTrue(self.L.killswitch.exists())
+
+    def test_digest_lists_full_text(self):
+        self.L.append("CLICKING", send_id="a", contact="x", to="x@e.com", subject="s", body="FULL BODY TEXT",
+                      kind="first", day="2026-10-27", clicked_at="2026-10-27T14:00:00+00:00", sender="me")
+        self.assertIn("FULL BODY TEXT", self.L.digest("2026-10-27"))
+
+
+class Preflight(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.L = Ledger(self.tmp)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_dry_by_default(self):
+        b = R.preflight(self.L, False, dt.datetime(2026, 10, 27, 15, 0, tzinfo=UTC))
+        self.assertTrue(any("--live" in x for x in b))
+        self.assertTrue(any("ST_AUTOSEND_ALLOW" in x for x in b))
+
+    def test_unpinned_is_never_live(self):
+        b = R.preflight(self.L, True, dt.datetime(2026, 10, 27, 15, 0, tzinfo=UTC))
+        self.assertTrue(any("audit pin" in x for x in b))
+
+    def test_gap_and_slot(self):
+        t = dt.datetime(2026, 10, 27, 15, 0, tzinfo=UTC)
+        self.L.append("CLICKING", send_id="a", contact="x", day="2026-10-27", clicked_at=t.isoformat(),
+                      next_slot=(t + dt.timedelta(minutes=31)).isoformat())
+        b = R.pacing_blockers(self.L, t + dt.timedelta(minutes=25))
+        self.assertTrue(any("next slot" in x for x in b))
+        b = R.pacing_blockers(self.L, t + dt.timedelta(minutes=10))
+        self.assertTrue(any("under 20 min" in x for x in b))
+
+    def test_killswitch_blocks(self):
+        self.L.kill(["x"])
+        b = R.preflight(self.L, True, dt.datetime(2026, 10, 27, 15, 0, tzinfo=UTC))
+        self.assertTrue(any("KILLSWITCH" in x for x in b))
+
+    def test_queue_outside_outbox_refused(self):
+        with self.assertRaises(SystemExit):
+            R.queue_path("os/forge/MEMORY.md", dt.datetime(2026, 10, 27, 15, 0, tzinfo=UTC))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)
