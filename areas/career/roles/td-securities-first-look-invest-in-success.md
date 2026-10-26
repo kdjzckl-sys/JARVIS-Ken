@@ -2,7 +2,7 @@
 employer: "TD Securities"
 role: "2027 Invest in Success Program (New York)"
 lane: "s-and-t"
-status: "open"
+status: applied
 term: "Two-day in-office program, January 19 & 20, 2027 (NYC); guaranteed on-site interviews for the 2028 U.S. Summer Analyst Program"
 class_years: "\"Sophomores currently enrolled in a bachelor's degree program (Class of 2029). Must be authorized to work in the U.S.\" (first-party req R_1515362)"
 eligible: "yes"
@@ -30,8 +30,8 @@ cv_variant: "S&T"
 ats: "pass (2026-10-14) - S&T page vs live req text, 46.7% coverage"
 reviewed: "2026-10-14"
 sourced: 2026-10-05
-applied: ""
-revisit: ""
+applied: 2026-10-26   # Kenneth reported "I apply to TD" on 10-26 (inbox/routed/2026-10-26-kenneth-answers.md); the exact submit date wasn't stated. Recorded by OUTCRY.
+revisit: 2026-11-20   # watch kenneth.lionel73@gmail.com (the Workday account) for a TD decision; program is Jan 19-20, 2027
 program: insight
 track_class: markets-scoped
 st_track: "Global Markets (Fixed Income / U.S. Equities)"
@@ -128,4 +128,4 @@ The program also ends in a guaranteed on-site interview for TD's 2028 Summer Ana
 - 2026-10-19 hunter-daily: Workday CXS R_1515362 re-read, `canApply: true`, endDate 2026-10-28, "Application deadline: Wednesday, October 28, 2026 11:59 PM ET". 9 days.
 - 2026-10-21 (hunter daily): re-verified first-party via Workday CXS R_1515362 - canApply true, endDate 2026-10-28, 'Application deadline: Wednesday, October 28, 2026 11:59 PM ET.' 7 days; queue #1; applied: still empty.
 - 2026-10-22: Re-verified first-party via Workday CXS R_1515362: canApply true, endDate 2026-10-28, 'Application deadline: Wednesday, October 28, 2026 11:59 PM ET', 'Sophomores ... (Class of 2029)'. 6 days. Still applied: empty.
-- 2026-10-23 (OUTCRY, Kenneth chat override "override i want you to fill it out I'll look it over and submit it"): Workday application started by Kenneth under account kenneth.lionel73@gmail.com. Step 1 My Information already complete (his entries, untouched). Step 2: S&T resume already uploaded by him; OUTCRY uploaded the essay PDF (copied to os/career/applications/2026-10-23-td-invest-in-success/ because the uploader only takes session-readable folders). The tab then dropped out of the Chrome tab group (RAM 0.66 GB free) before Save and Continue, so the essay upload and step 2 may be unsaved. Work experience/education/languages/skills/LinkedIn NOT yet entered. Submit, EEO and attestation stay Kenneth's. Fill sheet: os/career/applications/2026-10-23-td-invest-in-success/FILL.html. applied: still empty.
+- 2026-10-23 (OUTCRY, Kenneth chat override "override i want you to fill it out I'll look it over and submit it"): Workday application started by Kenneth under account kenneth.lionel73@gmail.com. Step 1 My Information already complete (his entries, untouched). Step 2: S&T resume already uploaded by him; OUTCRY uploaded the essay PDF (copied to os/career/applications/2026-10-23-td-invest-in-success/ because the uploader only takes session-readable folders). The tab then dropped out of the Chrome tab group (RAM 0.66 GB free) before Save and C
