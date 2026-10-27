@@ -2,7 +2,7 @@
 source_id: 2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin.md
 queued: 2026-10-27 03:45:14
-status: pending
+status: ingested
 ---
 
 # Brief: LAGO — Latent Goal Prediction from Language for Model-Based Planning

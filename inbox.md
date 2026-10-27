@@ -401,3 +401,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-27 03:57] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-26-markets-close.md (turns=17, cost=$1.22)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-27)
+- [2026-10-27 03:45] clipping ingested (auto): **Latent Goal Prediction from Language for Model-Based Planning**
