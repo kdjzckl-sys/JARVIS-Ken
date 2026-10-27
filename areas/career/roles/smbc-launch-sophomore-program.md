@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-05
 applied: ""
-revisit: "2027-01-05"
+revisit: 2026-11-15
 program: insight
 track_class: markets-scoped
 st_track: "Global Markets Americas"
@@ -49,3 +49,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, revisit 2027-01-05. Distributed via Handshake and the SMBC Talent Network, which requires an account Kenneth creates himself.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (front-office program covering Global Markets Americas). Kept at watch. Apply ONLY through: Global Markets Americas.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual).
+- 2026-10-27 (hunter, S&T insight sweep): no SMBC events posted; the only Global Markets opening is full-time for final-year students. Stays watch. Revisit 11-15.

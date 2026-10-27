@@ -2,7 +2,7 @@
 employer: Thrive Capital
 role: Thrive Capital Summer Fellowship
 lane: pe-vc
-status: watch
+status: open
 term: Summer 2027 (next cycle)
 class_years: "Current college freshman, sophomore, or junior with US work authorization."
 eligible: yes
@@ -10,11 +10,11 @@ location: In-person, New York office
 seat: nyc
 seat_note: "In-person, New York office"
 opens: ""
-closes: 2026-12-01
-date_confidence: estimated
+closes: 2026-12-11
+date_confidence: stated
 score: 84
 score_note: Names freshmen and sophomores explicitly, sits in New York, and pays a $40,000 grant plus a $100,000-annualized summer — the largest prize on this board that a rising sophomore can actually reach. Capped only because the 2026 cycle closed 2025-12-01 and the Summer 2027 cycle is not posted; the close date here is the prior cycle's date rolled forward and is ESTIMATED, not stated.
-apply_url: ""
+apply_url: https://fellows.thrivecap.com/
 source_urls:
   - https://fellows.thrivecap.com/
 lead_urls: []
@@ -23,7 +23,7 @@ packet: none
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-09
 applied: ""
-revisit: 2026-10-24
+revisit: 2026-11-10
 ---
 
 # Thrive Capital — Thrive Capital Summer Fellowship
@@ -109,3 +109,4 @@ No ask generated; extro is 23 drafts deep unsent.
 - 2026-10-08 - fellows.thrivecap.com re-read: still shows the prior cycle ("Application Deadline December 1, 2025"). Summer 2027 cycle not posted. Stays watch, close date stays ESTIMATED.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (In-person, New York office).
 - 2026-10-22: Revisit was due today; not re-read this pass (turn budget spent on the queue re-verification and the Mizuho lead). Close 12-01 is 40 days out. Pushed to 10-24.
+- 2026-10-27 (hunter, S&T insight sweep): fellows.thrivecap.com re-read first-party (HTTP 200). The Summer 2027 cycle is now OPEN: "Today, we are excited to open the Summer 2027 Thrive Fellowship application", "Application Deadline December 11, 2026", "Interviews Begin January 2027". watch -> open, closes 2026-12-11 stated (was 12-01 estimated). Apply button is JS-rendered, so apply_url is the program page. Score 84 with NO packet: a packet is owed before 11-10. Not built this pass (brief was S&T insight programs).

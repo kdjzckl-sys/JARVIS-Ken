@@ -29,7 +29,7 @@ packet: none
 cv_variant: "FINANCE"
 sourced: 2026-10-15
 applied: ""
-revisit: 2026-10-24
+revisit: 2026-11-15
 ---
 
 # Jefferies - Global Markets Insight Day (sophomore)
@@ -59,3 +59,4 @@ None. Promote only after the five fields are read first-party (open jefferies.co
 - 2026-10-16 - hunter (OUTCRY insight sweep #3): first-party jefferies.tal.net (62 reqs) has exactly one insight day, 'Class of 2029: Investment Banking Insight Day' (ib-only, not filed). There is no Markets insight day, and the events board shows no active events. Stays unconfirmed/unverified. Kill candidate if nothing posts by 11-15.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified (no location on file).
 - 2026-10-22: Revisit was due today; not re-read this pass. Still unverified with no first-party page. Pushed to 10-24.
+- 2026-10-27 (hunter, S&T insight sweep): jefferies.tal.net board now sits behind a captcha (not passed). A copy of a "2027 Sophomore Global Markets Summer Analyst Program - New York" (grads Dec 2028-Jun 2029) exists only on a now-404 uconnectlabs mirror, and its text also matches Societe Generale, so the firm is unresolved. Stays unverified. Kenneth: open https://jefferies.tal.net/vx/lang-en-GB/mobile-0/appcentre-ext/brand-4/xf-016c915b0a67/candidate/jobboard/vacancy/1/adv/ yourself. Kill if nothing by 11-15.

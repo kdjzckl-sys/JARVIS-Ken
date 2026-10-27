@@ -11,7 +11,7 @@ apply_url: https://contrarycap.typeform.com/ContraryVP2026
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/contrary-venture-partner.md
-generated: 2026-10-26
+generated: 2026-10-27
 review: pending
 reviewed_on: ""
 submitted: ""

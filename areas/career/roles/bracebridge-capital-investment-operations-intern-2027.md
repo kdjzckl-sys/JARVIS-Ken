@@ -24,7 +24,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-09
 applied: ""
-revisit: 2026-10-23
+revisit: ""
 ---
 
 # Bracebridge Capital — Summer 2027 Investment Operations Intern
@@ -48,3 +48,4 @@ None. Score 61 is a watch.
 ## Log
 
 - 2026-10-09 — Sourced from the 07:02 sweep's net-new list (Greenhouse 4733666005, first published 2026-09-14). Greenhouse API read first-party: Boston, $35/hr, no close date, no class window. Score 61, watch. Revisit 10-23, after the Winternship decision.
+- 2026-10-27 (hunter): role is killed; stale revisit cleared so queue_query --check stops failing on it.

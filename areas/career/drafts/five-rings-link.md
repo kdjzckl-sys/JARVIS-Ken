@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/fiveringsllc/jobs/5394515008
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/five-rings-link.md
-generated: 2026-10-26
+generated: 2026-10-27
 review: pending
 reviewed_on: ""
 submitted: ""

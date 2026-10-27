@@ -1,8 +1,8 @@
 ---
 area: career
 owner: hunter
-generated: 2026-10-22 (hunter daily; all four dated items re-read first-party; Evercore Oleeo rendered clean for the first time since 10-18, so 11-15 is CONFIRMED, no longer held)
-method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Insight programs pass bin/career/track_gate.py (S&T-only rule, 2026-10-11) and every role passes bin/career/seat_gate.py (NY-only seat + insight pay exemption, 2026-10-16) before score is read.
+generated: 2026-10-27 (hunter S&T insight sweep, on Kenneth's 10-26 "add more insight programs for S&T"; every new item re-read first-party this pass)
+method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Insight programs pass bin/career/track_gate.py (S&T-only rule, 2026-10-11) and every role passes bin/career/seat_gate.py (NY-only seat + insight pay exemption, 2026-10-16) before score is read. The INSIGHT PROGRAMS block is computed from the role files (every live S&T insight program the track gate allows) and sits above the cap on Kenneth's instruction.
 cap: 5
 ---
 
@@ -12,130 +12,215 @@ cap: 5
 Kenneth submits every one of these himself. Nothing here has been or will be auto-submitted.
 
 ```queue-manifest
-td-securities-first-look-invest-in-success
+nomura-ncram-summer-analyst-2027
+deutsche-bank-develop-sophomore-2026
 evercore-isi-equities-sales-trading-2028
 evercore-summer-analyst-2028
 standard-chartered-insight-program
-fox-ad-sales-intern-s2027
 ```
 
 ---
 
-# SENT 10-20: THREE THROUGH THE BOARD
+# THE COUNTDOWN - 2026-10-27
 
-Citi Early ID (Markets), Morgan Stanley 2026 Early Insights (S&T) and Barclays Fall Insights Day all carry
-`applied: 2026-10-20` on their role files. These are the first submissions that went through the review folder.
-They are off the queue; watch the inbox for Citi's interview-prep invite and MS's session confirmation (11-02 / 11-05).
-Barclays' first session is Tue 10-27.
-
-# THE COUNTDOWN - RE-VERIFIED 2026-10-22 (hunter daily)
-
-Days are counted from **10-22**. Where a packet's own day count differs, this table wins.
-
-- **TD** Workday CXS R_1515362 re-read 10-22: `canApply: true`, endDate 2026-10-28, "Application deadline: Wednesday,
-  October 28, 2026 11:59 PM ET." **6 days. Safe evening 10-27. This is the only item inside 14 days.**
-- **Evercore ISI** opp 3260 and **Evercore SA** opp 3220: Oleeo rendered clean on 10-22 with no bot wall, and both pages read
-  "Applications open September 9, 2026, and close November 15, 2026" with a Dec 2028-Jun 2029 graduation window. **11-15 is
-  confirmed first-party. 24 days.** The browser check asked for 10-21 is no longer needed.
-- **Standard Chartered** req 63952 re-read 10-22: "Posting End Date: 15/11/2026", "Sophomore students". **24 days.**
-- **Fox Ad Sales** 2027-01-10 per the role file (not re-read this pass). **80 days.**
+Days are counted from **10-27**. Where a packet's own wording differs, this table wins.
 
 | # | Role | Stated close, first-party | Last safe evening | Days | Mode | Pay |
 |---|---|---|---|---|---|---|
-| 1 | TD Securities 2027 Invest in Success (Markets) | 10-28 11:59 PM ET (re-read 10-22) | 10-27 | **6** | in-person (NYC) | paid ($30-45/hr stated) |
-| 2 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (re-read 10-22) | 11-14 | **24** | in-person (NYC) | paid ($115k stated) |
-| 3 | Evercore 2028 M&A Summer Analyst, NY Generalist | 11-15 (re-read 10-22) | 11-14 | **24** | in-person (NYC) | not recorded on the role file |
-| 4 | Standard Chartered Spring Insight Programme 2027 - US | 15/11/2026 (re-read 10-22) | 11-14 | **24** | in-person (NYC, 3 days) | unpaid (insight: exempt) |
-| 5 | Fox Ad Sales Intern, Summer 2027 | 2027-01-10 | 2027-01-09 | **80** | in-person (NYC) | see packet |
+| 1 | Nomura NCRAM 2027 Summer Analyst (HY credit, buy-side) | 11-01 (Nomura job board, read 10-27) | 10-31 | **5** | in-person (NYC) | paid ($70k annualized) |
+| 2 | Deutsche Bank - Develop with Deutsche Bank (Investment Bank track, FIC) | "5 October - 4 Novemer 2026" (read 10-27) | 11-03 | **8** | in-person (NYC, 1 day) | unpaid (insight: exempt) |
+| 3 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (re-read 10-22) | 11-14 | **19** | in-person (NYC) | paid ($115k stated) |
+| 4 | Evercore 2028 M&A Summer Analyst, NY Generalist | 11-15 (re-read 10-22) | 11-14 | **19** | in-person (NYC) | not recorded on the role file |
+| 5 | Standard Chartered Spring Insight Programme 2027 - US | 15/11/2026 (re-read 10-22) | 11-14 | **19** | in-person (NYC, 3 days) | unpaid (insight: exempt) |
 
-**Order of work this week:** TD by 10-27 (~15 min, essay already built at `Downloads/applications-2026-10/`). Then both
-Evercore applications in one Oleeo sitting (~65 min) before 11-08, and Standard Chartered (~15 min) in the same week.
-Fox can wait for December.
+**Order of work this week:** NCRAM by 10-31 (~20 min, and only if you want buy-side credit; it is not a trading seat).
+DB Develop by 11-03 (~15 min), but first answer its diversity / commitment-to-diversity criterion for yourself and find
+the live form (packet step 1). Then the two Evercore applications in one Oleeo sitting and Standard Chartered in the same week.
 
-**Split (10-13 rule):** 0 remote / 0 hybrid / 5 in-person against a 50/25/25 target. That is worse than yesterday because
-the two remote items (Citi, MS) were just submitted. No dated, paid remote or hybrid qualifier exists on the board. The
-undated remote/hybrid qualifiers (Kalshi GTM - AI, remote; Gemini Prediction Markets Ops and Gemini PM, NYC hybrid) are in
-the undated block below with reviewed packets. Submit them from there if you want the split closer to target. I'm not
-padding the dated queue to hide the gap.
+**Two calls only you can make, both with packets already built:**
+- **State Street Markets Rising Junior Summer Internship 2027: Boston, paid $41.6-65k, Workday end date 11-06 (10 days).**
+  A paid Summer 2027 S&T seat that names your summer, and the only one this sweep found. It's held at `watch` only because
+  Boston housing isn't stated. Say yes and it's a 15-minute submit from `roles/state-street-markets-rising-junior-summer-2027.md`.
+- **DB Develop:** the program is for "Sophomore students who are diverse ... and/or students who can show a commitment to
+  diversity." Hunter has no fact for that and wrote none. If it doesn't apply, skip it.
 
-**Unverified, open it yourself:** JPM IB & Markets Insights, Markets track, NYC Dec 4. The Yello page renders nothing
-without a browser (re-tried 10-21). Confirm Markets track, the date and the May 2029 window, then register. Notes in
-`areas/career/roles/jpmorganchase-ib-markets-insights-markets-nyc-2026-12.md`.
+**Split (10-13 rule):** 0 remote / 0 hybrid / 5 in-person against 50/25/25. The new remote insight item (SIG Discovery
+Event, virtual) has no close date, so it sits in the insight block and the undated block, not in the dated five.
 
-# NEXT IN, ABOVE THE CAP
-
-- **RBC GM SA Origination DE (11-13)**: `watch` via the NY-only seat gate. Not queueable unless the seat call changes.
-- **Undated, reviewed packets, in the block below:** Quadrillion Labs SWE (91), Graham Capital (89), Loop Capital Taxable
-  S&T (87), Garda Rates (84), Five Rings Link (83), SIG Discovery (83). They have no close date, so the deadline sort
-  can't see them. They aren't lost.
-
-# 1. TD Securities - 2027 Invest in Success Program (New York)
-
-*Packet verbatim from `roles/td-securities-first-look-invest-in-success.md`.*
-
-### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
-Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
-### TD Securities — 2027 Invest in Success Program (New York) · closes 2026-10-28 11:59 PM ET · ~15 min
-
-**Time to submit, honestly:** ~12 min — Workday account (if he has no TD account yet) ~5, upload CV ~1, attach the already-built essay PDF as a second document ~1, the standard questions below ~5.
-
-**Where to apply:** https://td.wd3.myworkdayjobs.com/TD_Bank_Careers/job/New-York-New-York/XMLNAME-2027-Invest-in-Success-Program--New-York-_R_1515362
-
-> **Two rules from the posting, verbatim — get these right or the application is incomplete.**
-> 1. Eligibility: *"Sophomores currently enrolled in a bachelor's degree program (Class of 2029). Must be authorized to work in the U.S."* — he is Class of 2029 and authorized; no conflict.
-> 2. The essay is NOT a text box: *"please attach as secondary document under 'Resume/CV' to application."* Save the essay below as a PDF and attach it as a second file in the Resume/CV slot.
-
-**What it is:** two days in TD Securities' NYC office, January 19 & 20, 2027 — IB and Global Markets (Fixed Income and U.S. Equities). Selected students get *"guaranteed on-site interviews for TD Securities' 2028 U.S. Summer Analyst Program."* That interview is the whole point: it is his Summer 2028 cycle.
-
-#### CV to attach
-`Lionel, Kenneth Resume - S&T.pdf` (role `cv_variant: S&T`). ATS gate 2026-10-14 against the live req text: **hard checks PASS** (text layer, name, email, phone, LinkedIn all read back). Keyword coverage 46.7%. Real gap, not patched: `sales`, `fixed income` read as missing because he has never worked a desk. It is not stuffed into the CV, and the essay does not claim desk experience either: it names the two desks his projects point at (Rates; ETF and electronic trading), both from TD's own Global Markets list.
-
-#### Resume bullets, re-angled for this posting (reference — the attached S&T PDF already carries these; use them if a form asks for an experience summary)
-- Built an ordered-logit model of the Federal Reserve's reaction function in Python, fit on 36 years of decisions and scored walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.
-- Built a two-sided limit order book simulator in TypeScript and calibrated it against 1.2 million messages of NASDAQ order-book data; the tape falsified 5 parameters, and the corrected model passes 59 of 60 stylized-fact checks.
-- Investment Banking Intern, Acquisition Network: screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements; advanced 100+ to the pre-LOI stage.
-- Co-Vice President, Hall Street Fund (Seton Hall's student-managed investment fund): oversee the fund's pitch process and defend sector views against the investment committee; authored the thesis behind a 200-share allocation to Merck & Co.
-
-#### Essay — attach as a PDF (prompt: "In 300 words or less, please share how this program would benefit your career advancement.")
-
-**The attachment is already built:** `C:\Users\lionelke\Downloads\applications-2026-10\Lionel, Kenneth - TD Invest in Success Essay.pdf` (one page, text layer verified; `.docx` beside it if you edit). If you change a word, edit the `.docx`, re-export, and keep it under 300.
-
-Last month a model I built lost to the fed funds futures market. I published the loss.
-
-The model is an ordered-logit read of the Fed's reaction function, fit on 36 years of decisions and scored walk-forward across 233 meetings. It called direction correctly 84.6% of the time against a 68.7% always-hold baseline, and the futures strip still priced moves 18.5 points better at equal false-alarm cost. I kept that benchmark instead of swapping in an easier one, because I wanted to know what the market knew that my model didn't.
-
-Then I built a limit order book simulator and calibrated it against 1.2 million messages of NASDAQ order-book data. The tape falsified five of my parameters and exposed a mechanism I had left out entirely.
-
-Both projects taught me the same thing. I can build a view alone. I can't learn alone how a desk uses one.
-
-TD's Global Markets list reads like a map of those two projects. Rates sits in Fixed Income, where my Fed work lives. Exchange-Traded Fund trading and global electronic trading sit in Equities, where my order book does. I don't know yet which of them fits how I think, and two days of career panels and networking with the people who run those desks is the fastest way I know to find out.
-
-The program also ends in a guaranteed on-site interview for TD's 2028 Summer Analyst Program, which rotates analysts across sales and trading desks. I want to walk into that interview knowing which desks I'd rotate through and why, not guessing from a careers page. As Co-Vice President of Seton Hall's student-managed fund, I already defend sector views to an investment committee. I'd like the next room I make a case in to be TD's.
-
-> **287 words by the slop scorer's tokenizer, 294 by a raw `wc -w` (which counts `&` and `300+` style tokens). Under the 300 cap either way. Slop scorer (`bin/slop/score.py`) 2026-10-14: 0.0, clean, no tells.**
-
-> **The optional second half of the prompt is his call, not hunter's.** The posting adds: *"Please add, if relevant to you, if you have experienced life situations in which opportunities were diminished significantly by factors outside of your control..."* Hunter has no facts on this and will not write one. If it applies to him, he adds two honest sentences and cuts the same number of words elsewhere (headroom is ~6 words; the "Both projects taught me" paragraph is the cut); if not, he leaves it out. Leaving it out costs nothing.
-
-#### Short-answer bank (standard TD Workday questions)
-- **Are you legally authorized to work in the U.S.?** Yes.
-- **Will you now or in the future require sponsorship?** No.
-- **School / degree / graduation:** Seton Hall University, Stillman School of Business — B.S. Mathematical Finance — expected May 2029.
-- **Class year:** Sophomore, Class of 2029.
-- **GPA:** 3.9 / 4.0.
-- **Area of interest (if asked to choose):** Global Markets (Sales & Trading). If it asks for a second, pick the other Global Markets desk (Fixed Income or U.S. Equities), not Investment Banking (S&T-only rule, 2026-10-11).
-- **How did you hear about the program?** Answer truthfully. If his only route was the Workday link in this packet: "TD Securities careers site."
-
-#### Referral angle
-`areas/network/contacts/reid-noch.md` — **Vice President, Sales & Trading, TD Securities**, status cold, priority high. Same firm, same division as his target. Second path: `sergio-ferreira.md` (Equity Research Associate, TD Securities). **Extro's queue is saturated (20+ unsent), so one ask only: Reid Noch**, and only after the application is in — a note that says "I just applied to Invest in Success" is a better first touch than a cold ask. Handed to extro; hunter drafts no outreach.
-
-#### What's missing — only Kenneth can supply
-1. A TD Workday account (create it himself; hunter never creates accounts).
-2. The decision on the optional adversity sentence above.
-3. Nothing else: the essay PDF is built (path above). Upload it as the second file in the Resume/CV slot.
+**Deferred above the cap, and why:** Thrive Capital Summer Fellowship (84) is newly OPEN, with its deadline now stated as
+12-11 (was 12-01 estimated), but it has no packet yet. Fox Ad Sales (73, closes 2027-01-10) has 75 days of slack. TD
+Invest in Success, Citi Early ID, MS Early Insights and Barclays Fall Insights are all `applied` and off the queue.
 
 ---
 
-# 2. Evercore ISI - 2028 Equities Sales & Trading Summer Intern Program (New York)
+# INSIGHT PROGRAMS - EVERY LIVE S&T ONE, ABOVE THE CAP (32 rows)
+
+**Kenneth 10-26: "add more insight programs for S&T ... fill out as many as you can".** This block lists every live
+S&T / Markets insight, discovery, early-ID or sophomore program on the board, dated ones first by close date, whatever the
+cap. Rows marked **packet ready** have a complete, reviewed packet in their role file
+(`areas/career/roles/<slug>.md`) and a review draft in `areas/career/drafts/`. The State Street row is a summer internship,
+not an insight day. It's listed because it's this sweep's sophomore-cycle S&T seat.
+
+| Closes | Days | Program | Track applied to | Seat | Role file | Status |
+|---|---|---|---|---|---|---|
+| 2026-10-28 | 1 | TD Securities - 2027 Invest in Success Program (New York) | Global Markets (Fixed Income / U.S. Equities) | nyc | `td-securities-first-look-invest-in-success` | applied 2026-10-26 |
+| 2026-10-30 | 3 | Morgan Stanley - Morgan Stanley 2026 Early Insights Program | Sales & Trading | remote | `morgan-stanley-early-insights` | applied 2026-10-20 |
+| 2026-11-04 | 8 | Deutsche Bank - Develop with Deutsche Bank | Investment Bank division: Fixed Income & Currencies (sales, trading & structuring) | nyc | `deutsche-bank-develop-sophomore-2026` | **packet ready** |
+| 2026-11-06 | 10 | State Street Corporation (State Street Markets) - State Street - Markets Rising Junior Su... | State Street Markets: Sales, Trading and Research | away | `state-street-markets-rising-junior-summer-2027` | watch: Kenneth's call |
+| 2026-11-15 | 19 | Standard Chartered Bank - Spring Insight Programme 2027 - US | Markets (Sales, Trading & Structuring) | nyc | `standard-chartered-insight-program` | **packet ready** |
+| 2026-12-01 | 35 | Management Leadership for Tomorrow (MLT) - Career Prep — Financial Services Track | Finance track, Sales & Trading specialization | remote | `mlt-career-prep-financial-services-2029` | watch: not open yet |
+| none stated | - | Akuna Capital - Expression of Interest: 2027 Trading Sneak Peek Weeks | Trading | away | `akuna-capital-trading-sneak-peek-weeks-2027` | watch: Kenneth's call |
+| none stated | - | BNP Paribas - Open Sophomore Opportunity Summit | Global Markets | remote | `bnp-paribas-open-sophomore-opportunity-summit` | open it yourself (unverified) |
+| none stated | - | Barclays - Barclays Fall Insights Day | Sales & Trading (business area of interest on the form) | remote | `barclays-fall-insights-day-2026` | applied 2026-10-20 |
+| none stated | - | Barclays - Discovery Program | unconfirmed | remote | `barclays-discovery-program-americas` | watch: not open yet |
+| none stated | - | Citadel - Discover Citadel | Trading / Citadel Securities if a track is offered | nyc | `citadel-discover` | watch: not open yet |
+| none stated | - | Citadel Securities - The Trading Invitational | Trading | nyc | `citadel-securities-trading-invitational` | open it yourself (unverified) |
+| none stated | - | Five Rings LLC - LINK 2027: Software Development Intensive Program | Quantitative Trading (department of interest on the form) | nyc | `five-rings-link` | **packet ready** |
+| none stated | - | Hudson River Trading - Inside HRT | Trading | nyc | `hudson-river-trading-inside-hrt` | watch: not open yet |
+| none stated | - | IMC Trading - IMC Launchpad | Trading | away | `imc-launchpad` | watch: Kenneth's call |
+| none stated | - | JPMorgan Chase & Co. - Investment Banking & Markets Insights - Markets (NYC, December 4) ... | Markets (NYC, December 4) | unverified | `jpmorganchase-ib-markets-insights-markets-nyc-2026-12` | open it yourself (unverified) |
+| none stated | - | JPMorganChase - JPMorganChase Fellowship Program | unconfirmed | unverified | `jpmorganchase-fellowship-program` | watch: not open yet |
+| none stated | - | Jefferies - Global Markets Insight Day (sophomore) - title not read first-party | Global Markets (per aggregator; not confirmed) | unverified | `jefferies-global-markets-insight-day-sophomore` | open it yourself (unverified) |
+| none stated | - | MUFG - Discover MUFG Global Markets: Summer Intern Program | Global Markets | remote | `mufg-discover-global-markets-sophomore` | open it yourself (unverified) |
+| none stated | - | Macquarie Group - 2026 Macquarie Insight Days - New York | unconfirmed | nyc | `macquarie-insight-days-new-york-2026` | watch: not open yet |
+| none stated | - | MetLife Investment Management (MIM) - MetLife Investments Future Leaders Externship | buy-side | remote | `metlife-investments-future-leaders-externship` | watch: not open yet |
+| none stated | - | Nomura Holdings, Inc. (Nomura Americas) - Explore Nomura Freshman & Sophomore Program | Global Markets | nyc | `nomura-explore-freshman-sophomore` | open it yourself (unverified) |
+| none stated | - | RBC Capital Markets - RBC Capital Markets Early Insight Programs for Sophomores | unconfirmed | unverified | `rbc-capital-markets-sophomore-insights` | watch: not open yet |
+| none stated | - | Raymond James - Sophomore Opportunities | unconfirmed | unverified | `raymond-james-sophomore-opportunities` | watch: not open yet |
+| none stated | - | Robert W. Baird & Co. - Institutional Equities Sales & Trading Shadow Week (May 2027) – N... | st | nyc | `baird-institutional-equities-st-shadow-week-may-2027` | **packet ready** |
+| none stated | - | SMBC Americas - SMBC Launch - Sophomore Program | Global Markets Americas | remote | `smbc-launch-sophomore-program` | watch: not open yet |
+| none stated | - | Stifel Financial Corp. (Stifel, Nicolaus & Company, Incorporated) - Stifel's Sophomore Ex... | unconfirmed | nyc | `stifel-sophomore-explorers` | watch: not open yet |
+| none stated | - | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | Capital Markets (req 11259) or Quantitative Trading | nyc | `sig-discovery-program` | **packet ready** |
+| none stated | - | Susquehanna International Group, LLP (SIG) - Discovery Event:  High School + First Year C... | Quantitative Trading + Strategy | remote | `sig-discovery-event-virtual-2026` | **packet ready** |
+| none stated | - | Two Sigma - New Seekers Summit | Quantitative research (systematic trading) | nyc | `two-sigma-new-seekers-summit` | watch: not open yet |
+| none stated | - | UBS - Tomorrow's Talent Program - Investment Banking Insights Day - NY | Global Markets | nyc | `ubs-tomorrows-talent-ib-insights-day-ny` | watch: not open yet |
+| rolling | - | Sponsors for Educational Opportunity (SEO) - SEO Career — Financial Services | unconfirmed | nyc | `seo-career-financial-services` | watch: not open yet |
+
+**Open it yourself (no first-party read was possible):** JPM IB & Markets Insights, Markets track (Yello shell renders
+nothing); Jefferies (captcha on jefferies.tal.net, and the "Sophomore Global Markets" lead may belong to SocGen); BNP
+Paribas Open Sophomore Opportunity Summit (403 + captcha); Citadel Securities Trading Invitational and Citadel Discover
+(citadel*.com 403; an aggregator says Citadel Securities "Ignite" for sophomore women ran Jan 11-15 with applications closed).
+
+---
+
+# 1. Nomura Corporate Research and Asset Management Inc. (NCRAM) - 2027 Nomura Corporate Research & Asset Management (NCRAM) Summer Analyst Program
+
+*Packet verbatim from `roles/nomura-ncram-summer-analyst-2027.md`.*
+
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+Paste as the last line of the cover letter or the "anything else" box: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."*
+
+### Header
+**Nomura NCRAM · 2027 Nomura Corporate Research & Asset Management (NCRAM) Summer Analyst Program · closes 2026-11-01 (Nomura job board: "New York 1 Nov 2026"; no time, so submit by the evening of 10-31) · New York, 10 weeks · paid, "$70,000 per year" annualized.**
+**Time to submit: ~20 min.** Create a nomuracampus.tal.net account, upload the BUYSIDE-SELLSIDE PDF, paste the letter, then the standard questions.
+
+> **This is buy-side high-yield credit, not bank S&T.** It's outside the insight-program brief. Skip it if you only want trading seats. It's here because your graduation date is inside the stated window, which is rare for a Summer 2027 seat.
+
+### Where to apply
+https://nomuracampus.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-4/candidate/so/pm/1/pl/1/opp/1570-2027-Nomura-Corporate-Research-Asset-Management-NCRAM-Summer-Analyst-Program/en-GB, then "Login | Register" and apply.
+
+### CV variant + ATS result
+`C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`. ATS 2026-10-27: **hard checks pass** (text layer, name, email, phone, LinkedIn; sections intact). Keyword coverage is 47%. "Asset management" and "corporate research" are flagged missing. Nothing to add: there's no credit or asset-management line to claim.
+
+> **Hunter has not read the application form.** It's behind the tal.net account wall.
+
+### Tailored resume bullets: for any free-text "experience" box (all are on the attached page)
+- Investment Banking Intern (Deal Sourcing), Acquisition Network, Oct 2025 - Mar 2026: screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements, assessing business quality, earnings durability, customer concentration and acquisition fit; advanced 100+ to the pre-LOI stage.
+- Co-Vice President, Hall Street Fund (student-managed investment fund): produce healthcare-sector equity research and pitch to the investment committee; authored the thesis behind the fund's 200-share Merck & Co. allocation.
+- Point72 Equity Research Case Study, Oct 2025: built a three-statement model, DCF and comparable company analysis on Li Auto in a four-person team; delivered a Buy-rated pitch with sensitivity and an explicit risk/reward case.
+- Held the sector-level view behind sourcing decisions at Acquisition Network: where fragmentation, succession risk and multiple spreads made a vertical worth working.
+
+### Cover letter: paste or upload as PDF (~200 words)
+Dear NCRAM Recruiting Team,
+
+Over six months as a deal-sourcing intern at Acquisition Network, I read more than 300 lower middle-market companies through CIMs, P&Ls and full financial statements. The judgment was on business quality, earnings durability and customer concentration, and more than 100 of them moved forward to the pre-LOI stage. I'm a sophomore in Mathematical Finance at Seton Hall's Stillman School of Business, graduating May 2029 with a 3.9 GPA, and I'm applying to the 2027 NCRAM Summer Analyst Program.
+
+I haven't covered a high-yield issuer. What I have done is the screen that comes before it. I also held the sector-level view behind our sourcing, which is your posting's "economic and industry trends": where fragmentation, succession risk and multiple spreads made a vertical worth working. At the Hall Street Fund, our student-managed fund, I write healthcare-sector research for the investment committee, including the thesis behind our 200-share Merck & Co. allocation.
+
+The step I want to learn is the one NCRAM's analysts take: carrying bottom-up work on an issuer through to a recommendation on its bonds, which is where the posting says research and trading skills meet. A summer covering issuers next to senior analysts and portfolio managers is how I'd learn what a credit view adds to the screen I already know.
+
+The summer is full time and in person; during the academic semester I can work hybrid or remote only.
+
+Kenneth Lionel
+
+### Short-answer bank
+**Why NCRAM / why high-yield credit? (≤100 words)** NCRAM is primarily a manager of US and global high-yield corporate bonds, researched bottom-up. In high yield, a company's earnings durability and customer concentration, the things I judged in deal sourcing, decide whether the issuer can carry its debt. NCRAM's analysts also recommend the securities they cover, so the research ends in a position, not a report. The posting says the program isn't rotational. I'd rather spend a summer on one desk's full process than sample four.
+
+**Tell us about an investment idea or analysis (≤150 words).** In a four-person Point72 equity research case study in October 2025, we built a three-statement model, a DCF and a comparable company analysis on Li Auto and delivered a Buy-rated pitch with a sensitivity and an explicit risk/reward case. At the Hall Street Fund I authored the thesis behind the fund's 200-share allocation to Merck & Co. Both are equity work. The credit question I'd add to either one is how much debt the cash flow in that model could actually carry.
+
+**Organization and time management (if asked, ≤80 words).** This semester I carry a full Mathematical Finance courseload, serve as Co-Vice President of the Hall Street Fund, and run two companies I founded, Auctus Systems & Ops and Alt. Ego. That only works if I decide each week what matters now and what can wait.
+
+**Expected graduation:** May 2029. **Major:** BS Mathematical Finance, Stillman School of Business, Seton Hall University. **GPA:** 3.9 / 4.0. **Authorized to work in the US for any employer:** Yes. **Sponsorship now or in the future (including CPT/OPT):** No. (`areas/career/profile.yml`: "US citizen or permanent resident - authorized without sponsorship". Confirm it, because you attest to it.)
+
+### Referral path
+None at NCRAM. `samir-patel.md` is at Nomura Securities International (the broker-dealer), cold. No ask on a window this short.
+
+### What's missing: Kenneth must supply
+- **The decision:** this is buy-side credit research, not a trading seat. Your call whether it fits.
+- The tal.net account, the EEO fields and "how did you hear". Then submit.
+- Possibly an unofficial transcript.
+
+---
+
+# 2. Deutsche Bank - Develop with Deutsche Bank
+
+*Packet verbatim from `roles/deutsche-bank-develop-sophomore-2026.md`.*
+
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+One-day program: skip it unless the form asks about availability.
+
+### Header
+**Deutsche Bank · Develop with Deutsche Bank (US, Investment Bank track, Class of 2029) · application period "5 October - 4 Novemer 2026" (DB's typo; no time zone stated, so submit by the evening of 11-03) · one day. DB's events feed says Dec 4, 2026 in the NYC office; the program page says "One-day virtual program that takes place in Fall (November)". The two disagree, so read the form.**
+Unpaid insight program (exempt, Kenneth 10-16). Travel and accommodation are covered only "for attendees traveling from outside the NYC metro area".
+**Time to submit: ~15 min** once you've found the form (see below).
+
+> **Track: Investment Bank, written for Fixed Income & Currencies.** DB's US table offers two tracks, "Investment Bank" (sophomores, Class of 2029) and "Chief Risk Office" (seniors). Apply to **Investment Bank**. DB's own page says that division "combines Deutsche Bank's Fixed Income & Currencies, Origination & Advisory, as well as Deutsche Bank Research", so every answer below is about FIC. If the form asks for a business interest, choose **Fixed Income & Currencies / Global Markets / Sales & Trading**, never Origination & Advisory.
+
+### Where to apply: the one soft spot, stated plainly
+1. **First:** https://careers.db.com/students-graduates/Search-Programmes/#/graduate/ (the page DB's "Apply now" button points to). Filter to United States and look for **Develop with Deutsche Bank**. Hunter's fetch of DB's programme-search API returned 60 programmes and Develop was not among them. It may be listed under an events or insight filter that the API call didn't cover.
+2. **If it isn't there:** DB's first-party events feed lists "2026 Develop with DB - IB RSVP" (Dec 4, NYC) with this form: https://db.recsolu.com/app/collect/event/nPg2v7snsiKomImuCOcDlw. It is labelled RSVP and hidden from the careers page, so it may be meant for invited students only. If it asks you to confirm an invitation you don't have, stop. Email DB's US campus team instead of guessing.
+
+### CV variant + ATS result
+`C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`. ATS 2026-10-27: **hard checks pass** (text layer, name, email, phone, LinkedIn; sections intact). Keyword coverage is 10%, but the "posting" is DB's program page, mostly site navigation ("school leavers", "recruitment scams"). Nothing to add.
+
+> **Hunter has not read the application form.** The answers below cover what DB insight forms usually ask. Paste the ones this form asks and skip the rest.
+
+### Tailored resume bullets: for any free-text "experience" box (all are on the attached page)
+- Built an ordered-logit model of Federal Reserve policy decisions, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Benchmarked it against the fed funds futures strip and published the loss.
+- Built a two-sided limit order book simulator in TypeScript, calibrated against 1.2 million messages of NASDAQ order-book data. The real tape falsified 5 parameters, and the corrected model passes 59 of 60 stylized-fact checks across six names.
+- Investment Banking Intern (Deal Sourcing), Acquisition Network, Oct 2025 - Mar 2026: screened 300+ lower middle-market targets and advanced 100+ to the pre-LOI stage.
+- Co-Vice President, Hall Street Fund (student-managed investment fund): oversee the pitch process and interview incoming analysts; authored the thesis behind the fund's 200-share Merck & Co. allocation.
+
+### Statement: "Why Deutsche Bank?" / "Why are you interested in this program?" (~150 words)
+I want to understand how a rates desk prices the Federal Reserve. This fall I built a model of Fed decisions from 36 years of FOMC history and scored it against the fed funds futures strip instead of a baseline it could beat. The strip won by 18.5 points at equal false-alarm cost, and I published that. What the market knows that my model doesn't is the question I want to take onto a Fixed Income & Currencies floor.
+
+Deutsche Bank's Investment Bank is built to answer it: Fixed Income & Currencies and Deutsche Bank Research are in the same division, and FIC's own description puts rates trading and structuring next to research. My model is a rates forecast with no desk behind it. I want a day inside the division that has both, a year before I apply for the 2028 summer.
+
+### Short-answer bank
+**Which business are you most interested in?** Fixed Income & Currencies, specifically rates. My Fed reaction-function model is a rates question: what the next policy decision will be, and how far the market's pricing of it can be trusted.
+
+**Tell us about yourself (≤100 words).** I'm a sophomore in Mathematical Finance at Seton Hall's Stillman School of Business (3.9 GPA), and the thread through what I do is testing a view against the market. At the Hall Street Fund, our student-managed fund, I'm Co-Vice President and oversee the pitch process, where every idea gets challenged before the fund acts. As a deal-sourcing intern at Acquisition Network I screened 300+ companies against a mandate. This fall I built two models, one of the Fed and one of an order book, and tested both against real market data. Both lost somewhere, and I published where.
+
+**Describe a market or economic topic you have been following (≤120 words).** Why published Fed-prediction accuracy is usually too high. Three leaks inflate it: training on data revised after the fact, fitting once on the whole history, and choosing the baseline after seeing the result. In my own model I closed all three. I used point-in-time ALFRED vintages filtered by publication date, refitted walk-forward at every meeting, and fixed the baselines first. That honest version gets 84.6% of directions right across 233 meetings, and the futures strip still does better. I want to know what a rates trader reads that a vintage dataset can't.
+
+**Tell us about working in a team (≤120 words).** In October 2025 I was one of four students on a Point72 equity research case study on Li Auto. Between us we built a three-statement model, a DCF and a comparable company analysis, and delivered a Buy-rated pitch with a sensitivity and an explicit risk/reward case. At the Hall Street Fund I'm on the other side of that: as Co-Vice President I interview incoming analysts alongside the Presidents and run the fund's speaker events and networking nights.
+
+**Commitment to diversity / do you meet the program criteria?** **Kenneth answers this one himself.** The program is for "Sophomore students who are diverse ... and/or students who can show a commitment to diversity." Hunter has no fact on disk for either half and won't write one. If neither applies, don't submit.
+
+**Expected graduation:** May 2029. **Major:** BS Mathematical Finance, Stillman School of Business, Seton Hall University. **GPA:** 3.9 / 4.0.
+
+### Referral path
+`areas/network/contacts/matthew-raskin.md`: US Head of Rates Research, Deutsche Bank Research (inside the Investment Bank division), cold, last touch 10-22. Extro owns the thread and is saturated, so there's no new ask. If you're selected, mention the Dec 4 event in your next touch to him.
+
+### What's missing: Kenneth must supply
+- **The diversity criterion.** Your call, honestly answered. It decides whether this application goes in at all.
+- **The form itself.** Confirm the live link: Search Programmes first, the recsolu RSVP form second.
+- The account, "how did you hear", the EEO fields and work authorization. `areas/career/profile.yml` records "US citizen or permanent resident - authorized without sponsorship". Confirm it, because you attest to it. Then submit.
+- **Before you submit:** Dec 4, 2026 is a Friday. Confirm you can miss classes.
+
+---
+
+# 3. Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York
 
 *Packet verbatim from `roles/evercore-isi-equities-sales-trading-2028.md`.*
 
@@ -317,7 +402,7 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 
 ---
 
-# 3. Evercore - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analyst Program - New York Generalist
+# 4. Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analyst Program - New York Generalist
 
 *Packet verbatim from `roles/evercore-summer-analyst-2028.md`.*
 
@@ -516,7 +601,7 @@ room the answer it wants.
 
 ---
 
-# 4. Standard Chartered - Spring Insight Programme 2027 - US
+# 5. Standard Chartered Bank - Spring Insight Programme 2027 - US
 
 *Packet verbatim from `roles/standard-chartered-insight-program.md`.*
 
@@ -578,117 +663,11 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 
 ---
 
-# 5. Fox - Ad Sales Intern, Summer 2027
-
-*Packet verbatim from `roles/fox-ad-sales-intern-s2027.md`.*
-
-### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
-Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
-
-**Employer:** Fox Corporation · **Role:** Summer 2027 FOX Corporation Internship Program - Ad Sales ·
-**"General Application Deadline: Sunday, January 10, 2027"** (stated, foxcareers.com, re-read 2026-10-13) ·
-**Time to submit: ~15 minutes** plus creating a foxcareers account (yours).
-
-**Apply at:**
-https://www.foxcareers.com/Search/JobDetail/R50034000/summer-2027-fox-corporation-internship-program-ad-sales-fox-corporation?pageLanguage=en-US
-
-**Eligibility, verbatim:** "Current class standing of sophomore, (second-year college student) or above" ·
-"Committed and available to work for the entire length of the program" · "Access to own housing and
-transportation to/from the assigned internship site." On-site in New York. $20.00 per hour, 32-40 hours a week.
-Session 1: June 7 - July 30, 2027. Session 2: June 21 - August 13, 2027.
-
-**What the posting asks for:** a 1-page resume (PDF) and a cover letter (PDF) that explains why your background
-fits and shares your top areas of interest. Placement is decided from the cover letter. Interviewees "must
-demonstrate knowledge of the company and media industry."
-
-**CV to attach: `Lionel, Kenneth Resume - SALES.pdf`** from `C:\Users\lionelke\Downloads\resume-2026-08\`.
-**ATS: PASS 2026-10-13** (4,850 chars, all four contact fields parse). Keyword coverage is 23%. The misses are FOX's
-name, the session dates and media vocabulary he doesn't have, so nothing gets added.
-
-### Resume bullets — all on the attached page
-
-- **Founder, Auctus Systems & Ops** — own every stage of the sale: positioning, pricing, cold email sequences and
-  call scripts built off researched detail about the business, discovery calls and proposals; carried self-sourced
-  leads through to proposal.
-- **Business Development Intern — Outbound, WOW Brand (New York)** — rebuilt guest acquisition from manual
-  prospecting into a systematic sourcing process; grew the verified pool of NY small-business owners from **61 to
-  1,100+**, each with a named owner, a direct phone line and a sourced hook.
-- **Financial Services Representative, Primerica** — run **10-15 appointments a week** off **100+** outbound
-  contacts a week from a self-sourced warm market, while completing life-insurance pre-licensing.
-- **Co-Vice President, Hall Street Fund** — run the student-managed fund's speaker events, office visits and
-  networking nights; interview incoming analysts alongside the Presidents.
-
-### Cover letter — save as PDF and upload
-
-> Dear FOX Internship Recruiting Team,
->
-> I'm applying to the Ad Sales program because I've spent this year on the part of selling that happens before the
-> pitch: finding the right buyer and earning the meeting. The part I haven't done is pricing and selling inventory
-> at the scale of FOX Sports, FOX News and Tubi, and that is what I want to learn next summer.
->
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. At Auctus Systems & Ops, the AI consultancy I
-> founded, I own every stage of the sale, from positioning and pricing through discovery calls and proposals. As a
-> business development intern at WOW Brand in New York, I rebuilt the team's prospecting into a systematic process
-> and grew its verified pool of small-business owners from 61 to more than 1,100. As Co-Vice President of our
-> student-managed fund, I run its speaker events and office visits, so hosting senior professionals is already part
-> of the job.
->
-> My top areas of interest, in order: Pricing & Planning / Digital Yield, because pricing perishable inventory
-> against demand is where my math training applies directly; Ad Sales; and Business Development.
->
-> I live in Hoboken, so on-site in New York is a PATH ride, and I can commit to the full length of either summer
-> session.
->
-> Kenneth Lionel
-
-### Short answers — the interview screen
-
-**Why FOX?** ⚠ **YOURS to finish.** Read FOX's latest earnings release first and add one current fact.
-> FOX sells two kinds of audience from one company: live sports and news on the broadcast and cable side, and Tubi,
-> which is ad-supported streaming. Live audiences are scarce and priced that way; streaming inventory behaves more
-> like a market. I want to learn how one sales organization prices and sells both.
-
-**Why ad sales, from a Math Finance major?**
-> Selling is the skill I've practised most this year, and pricing is the one I'm studying. Ad sales is where they
-> meet. An ad slot is perishable inventory whose price moves with demand, and I want to learn from the people who
-> both price it and sell it.
-
-**Tell us about a time you had to sell something.** ⚠ **Have the honest outcome count ready.**
-> Auctus. I founded an AI consultancy with no client list, so every lead had to be self-sourced. I built the
-> outbound engine (970+ verified NJ/NY targets, 210+ advanced into outreach), wrote the sequences and call scripts
-> off researched detail about each business, ran the discovery calls myself and carried leads through to proposal.
-> The lesson: the hook that earns a meeting is a specific detail about their business, never a description of
-> yours.
-> **The first follow-up will be "did they buy?" Hunter does not have that number. Answer it with the real count.**
-
-**Tell us about working on a team.**
-> The Crowe National Case Competition: a four-person team building AuraFlow's business model, go-to-market strategy
-> and the $1.1 million budget plan behind it, which we presented together. Say what your piece was.
-
-**How do you handle rejection?**
-> At Primerica I make 100+ outbound contacts a week to book 10 to 15 appointments, so most of my week is people
-> saying no. I treat a no as information about the list or the opener, and I change one of those before the next
-> hundred.
-
-**What FOX programming do you watch?** ⚠ **YOURS.** The posting names "knowledge of current FOX programming and
-talent" as a top-candidate trait. Answer from what you actually watch.
-
-### What's missing — you must supply
-
-1. **The foxcareers account.** Yours to create.
-2. **Full-session availability.** The posting requires it. If you can't commit to a full session, delete the last
-   sentence of the letter.
-3. **The Auctus outcome count** for the "did they buy?" follow-up.
-4. **Company and programming knowledge for the interview.** FOX's latest earnings release and what you watch.
-5. **An unofficial transcript**, only if accepted.
-
----
-
 <!-- UNDATED-SURFACE:START -->
 
-# THE UNDATED QUALIFIERS — 25 roles the deadline sort CANNOT see
+# THE UNDATED QUALIFIERS — 26 roles the deadline sort CANNOT see
 
-*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-21.*
+*Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-27.*
 
 **These are NOT queue items and they do not count against the cap of five.** Every row is
 `status: open`, scores **≥70**, and publishes **no close date**, so `queue_query.py` — which
@@ -706,31 +685,32 @@ dangerous row**, and the sort says so.
 
 | # | Score | Stale | Employer — role | Lane | Closes | Packet | Resume |
 |---|---|---|---|---|---|---|---|
-| 1 | **91** | 5d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 2 | **89** | 5d | Graham Capital Management, L.P. — 2027 Graham Capital Summer Internship – CT … | `s-and-t` | (empty) | ✅ ready | S&T |
-| 3 | **87** | 5d | Loop Capital Markets LLC — Taxable Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
-| 4 | **84** | 5d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 5 | **83** | 5d | Five Rings LLC — LINK 2027: Software Development Intensive Program | `s-and-t` | (empty) | ✅ ready | S&T |
-| 6 | **83** | 5d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
-| 7 | **82** | 5d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 8 | **82** | 5d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 9 | **82** | 5d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
-| 10 | **81** | 5d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
-| 11 | **81** | 5d | SpaceXAI (xAI) — Summer 2027 Business Operations Internship/Co-op | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 12 | **81** | 1d | Gemini — Prediction Markets Operations Intern (Winter 2027) | `s-and-t` | (empty) | ✅ ready | "AI FOUNDER"                 # set by hand 10-20 after review: cv_route gave S&T, but the evidence-gate and WOW verified-records lines the packet uses are only on AI FOUNDER, which also carries the full FOMC block |
-| 13 | **80** | 5d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
-| 14 | **78** | 5d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
-| 15 | **78** | 4d | Garda Capital Partners — Trading Analyst Intern, Mortgages | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
-| 16 | **78** | 1d | Kalshi — GTM - AI | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 17 | **76** | 1d | Robert W. Baird & Co. — Institutional Equities Sales & Trading Shadow Week (M… | `s-and-t` | (empty) | ✅ ready | S&T |
-| 18 | **75** | 5d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
-| 19 | **75** | 1d | Flow Traders — Quantitative Trading Intern Summer 2027 | `s-and-t` | rolling | ✅ ready | S&T |
-| 20 | **75** | 1d | Gemini — Product Management Intern (Winter 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 21 | **74** | 5d | Loop Capital Markets LLC — Municipal Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
-| 22 | **74** | 5d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
-| 23 | **74** | 5d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
-| 24 | **72** | 5d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 25 | **70** | 5d | Brownstone Investment Group, LLC — Internships (rolling; resume and cover let… | `s-and-t` | rolling | ✅ ready | S&T |
+| 1 | **91** | 11d | Quadrillion Labs — Software Engineering Intern (Summer 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 2 | **89** | 11d | Graham Capital Management, L.P. — 2027 Graham Capital Summer Internship – CT … | `s-and-t` | (empty) | ✅ ready | S&T |
+| 3 | **87** | 11d | Loop Capital Markets LLC — Taxable Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
+| 4 | **84** | 11d | Garda Capital Partners — Trading Analyst Intern, Rates | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 5 | **83** | 11d | Five Rings LLC — LINK 2027: Software Development Intensive Program | `s-and-t` | (empty) | ✅ ready | S&T |
+| 6 | **83** | 11d | Susquehanna International Group (SIG) — Discovery Program: Capital Markets (O… | `s-and-t` | (empty) | ✅ ready | S&T |
+| 7 | **82** | 11d | Garda Capital Partners — Trading Analyst Intern, Credit | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 8 | **82** | 11d | Lazard Asset Management LLC — 2027 Portfolio Manager Summer Internship | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 9 | **82** | 11d | Verition Fund Management LLC — 2027 Investment Internship (US) | `s-and-t` | (empty) | ✅ ready | BUYSIDE-SELLSIDE |
+| 10 | **81** | 11d | Mercatus Center at George Mason University — Emergent Ventures | `founder-edge` | (empty) | ✅ ready | AI FOUNDER |
+| 11 | **81** | 11d | SpaceXAI (xAI) — Summer 2027 Business Operations Internship/Co-op | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 12 | **81** | 7d | Gemini — Prediction Markets Operations Intern (Winter 2027) | `s-and-t` | (empty) | ✅ ready | "AI FOUNDER"                 # set by hand 10-20 after review: cv_route gave S&T, but the evidence-gate and WOW verified-records lines the packet uses are only on AI FOUNDER, which also carries the full FOMC block |
+| 13 | **80** | 11d | HOF Capital — Venture Capital Investment Intern Fall 2026 | `pe-vc` | rolling | ✅ ready | AI FOUNDER |
+| 14 | **80** | 0d | Susquehanna International Group, LLP (SIG) — Discovery Event:  High School + … | `s-and-t` | (empty) | ✅ ready | S&T |
+| 15 | **78** | 11d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
+| 16 | **78** | 10d | Garda Capital Partners — Trading Analyst Intern, Mortgages | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
+| 17 | **78** | 7d | Kalshi — GTM - AI | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 18 | **76** | 7d | Robert W. Baird & Co. — Institutional Equities Sales & Trading Shadow Week (M… | `s-and-t` | (empty) | ✅ ready | S&T |
+| 19 | **75** | 11d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
+| 20 | **75** | 7d | Flow Traders — Quantitative Trading Intern Summer 2027 | `s-and-t` | rolling | ✅ ready | S&T |
+| 21 | **75** | 7d | Gemini — Product Management Intern (Winter 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 22 | **74** | 11d | Loop Capital Markets LLC — Municipal Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
+| 23 | **74** | 11d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
+| 24 | **74** | 11d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
+| 25 | **72** | 11d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 26 | **70** | 11d | Brownstone Investment Group, LLC — Internships (rolling; resume and cover let… | `s-and-t` | rolling | ✅ ready | S&T |
 
 **How to use this block.** Work the five dated items first — they expire. When a slot clears,
 pull the top row here whose packet reads `✅ ready`; its full packet is in its role file and

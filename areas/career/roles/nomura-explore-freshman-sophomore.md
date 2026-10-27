@@ -25,7 +25,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: "2026-10-26"
+revisit: 2026-11-15
 program: insight
 track_class: markets-scoped
 st_track: "Global Markets"
@@ -115,3 +115,4 @@ spend a fetch on it.**
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Americas (New York)).
 - 2026-10-19 hunter-daily: not re-fetched. The 10-16 finding stands: postings/249 is the 2021 edition, and the live board carries London editions only. Held `unverified`, score 0. Revisit 10-26 (needs a human browser past the ALTCHA gate).
 - 2026-10-20 — revisit field corrected to 10-26 to match the 10-19 log line (it still read 10-19). No re-fetch this pass (no browser; ALTCHA gate).
+- 2026-10-27 (hunter, S&T insight sweep): nomuracampus.tal.net board re-read (HTTP 200). The only Discover/Explore edition is London ("Discover Nomura Programme", April 2027). No Americas edition posted. Stays unverified, score 0. Revisit 11-15.

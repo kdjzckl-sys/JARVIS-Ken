@@ -28,7 +28,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-07
 applied: ""
-revisit: "2026-11-15"
+revisit: 2026-11-15
 program: insight
 track_class: markets-scoped
 st_track: "Global Markets"
@@ -51,3 +51,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. group.bnpparibas job-offer pages 403 on fetch (both slugs); brochure PDF unreadable. Unverified, score 0, revisit 2026-11-15 (prior posting cycle ran ahead of a mid-January summit). Needs a human browser to read the -1 posting.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (Banking + Markets summit). Kept at unverified. Apply ONLY through: Global Markets.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual).
+- 2026-10-27 (hunter, S&T insight sweep): group.bnpparibas still 403s and bnppus.tal.net shows a captcha. Last edition (Jan 2026) was for grads Winter 2027-Spring 2028; the 2027 edition is not readable. Stays unverified. Revisit 11-15.

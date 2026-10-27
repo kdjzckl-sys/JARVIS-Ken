@@ -33,6 +33,8 @@ sourced: 2026-10-12
 applied: ""
 revisit: 2026-10-30
 program: not-insight
+seat: remote
+seat_note: "Remote (online platform)"
 ---
 
 # Susquehanna (SIG) — Predictions Cup
@@ -149,3 +151,4 @@ trade.
   prize money for the top three is not a paid role. Evercore ISI 2028 Equities S&T (90, $115,000 base
   stated) takes the slot instead. Reversible by Kenneth if competitions are outside the rule; the
   ten-minute registration still works without a queue slot.
+- 2026-10-27 (hunter): seat field was missing after the 10-26 revival, so seat_gate --check failed. Set seat=remote from location "Remote (online platform)". No other change.
