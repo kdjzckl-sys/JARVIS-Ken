@@ -2,7 +2,7 @@
 source_id: 2026-10-27-cipher-a-decoupled-exploration-selection-framework-for-test
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-27-cipher-a-decoupled-exploration-selection-framework-for-test.md
 queued: 2026-10-27 12:27:04
-status: pending
+status: ingested
 ---
 
 # Brief: CIPHER—Decoupled Exploration-Selection for Data Science Agent Planning

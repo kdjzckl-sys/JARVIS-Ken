@@ -4,6 +4,15 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-27] ingest | CIPHER: Decoupled Exploration-Selection Framework for Data Science Agents (arXiv:2607.14386)
+
+Source: `raw/web/2026-10-27-cipher-a-decoupled-exploration-selection-framework-for-test.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2607.14386v2, cs.AI).
+
+- New source page: `pages/sources/2026-10-27-cipher-a-decoupled-exploration-selection-framework-for-test.md`. **Load-bearing**: "random selection — the only strategy with zero overhead — matches its tuned alternatives" — generation and aggregation are the real performance levers in test-time plan-level scaling; single zero-tuning config within 1.2pp DataWise, 1.3pp Agent-Poirot. D105 in [[agentic-evaluation]]. Auctus delivery surface #114. Paper #187 in JARVIS multi-agent cluster. status: stub.
+- New concept stub: `pages/concepts/des-framework.md` — Decoupled Exploration-Selection architecture; three-stage pipeline (generate N plans → select M<N via random selection → execute + aggregate); links to [[agentic-evaluation]], [[auctus-systems-and-ops]], [[jarvis]].
+- Updated: `agentic-evaluation` (D105 comment added + source prepended in frontmatter); `auctus-systems-and-ops` (source prepended in frontmatter + delivery surface #114 comment); `jarvis` (source prepended in frontmatter + comment); `index.md` (new source entry prepended at Sources top; new [[des-framework]] concept entry added after [[deontology]]).
+- §4a check: source → [[auctus-systems-and-ops]] (entity) ✓, [[jarvis]] (entity) ✓; [[des-framework]] stub → [[auctus-systems-and-ops]] (entity) ✓, [[jarvis]] (entity) ✓; reverse links ✓ (both entity pages updated with source in frontmatter + comment). All touched pages reach an entity in one hop. ✓
+
 ## [2026-10-27] ingest | Measuring Cross-Modal Synergy: A Benchmark for VLM Explainability (arXiv:2605.22168)
 
 Source: `raw/web/2026-10-27-measuring-cross-modal-synergy-a-benchmark-for-vlm-explainabi.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2605.22168v2, cs.AI).
