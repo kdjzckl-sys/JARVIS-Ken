@@ -2007,5 +2007,3 @@ Active callbacks (not yet stale-tier):
 3. **Email auto-send failures — re-send pending (3 contacts)** — Lette Management Group (leads@lettegrp.com), Joseph A. Del Forno Inc (pauldelforno@gmail.com), MIG Real Estate (info@mig.properties). Fragment: "auto-send cdp FAILED (body did not land in the editor); batch=2026-10-20-w43-followup. NOT delivered." Logged by TORQUE 10-23. None reached. Re-sends still pending.
 
 Note: today (2026-10-27) is Tuesday — call block is Fri/Sat only (per `decisions/2026-10-07-auctus-free-call-and-reminders.md`). Call sheet is a Fri 2026-10-31 preview.
-- 2026-10-27 05:23 | [Context from JARVIS/wiki/raw/agents/chairman/2026-10-27-executive-brief.md]
---- | slug: context-from-jarviswikirawagentschairman2026-10
