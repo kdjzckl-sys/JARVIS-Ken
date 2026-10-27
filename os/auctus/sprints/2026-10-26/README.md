@@ -30,10 +30,10 @@ TORQUE, 2026-10-26 ~14:30 ET. Every line below was checked on disk or against a 
 
 | Day | Email (cap 10/UTC day, so run before 20:00 ET) | LinkedIn post (you post) | Other |
 |---|---|---|---|
-| **Mon 10-26** | w43-followup run #1 (Lette, Del Forno, MIG first) | none | the 6 checklist tabs below |
-| **Tue 10-27** | follow-up run #2, plus the 7 second touches by hand (reply in the Sent thread) | `li-bottleneck-08` 07:30 | Issue 09 ships 06:46 (box awake) |
-| **Wed 10-28** | follow-up run #3 | `li-op-write-your-day` | |
-| **Thu 10-29** | follow-up run #4 | `li-op-hiring-an-ai-vendor` | warm-up review: if 0 bounces and 0 complaints, raise the cap (your call) |
+| **Mon 10-26** | ~~run #1~~ **missed**: no live send today (box rebooted 23:04; audit's last live SENT is still 10-20) | none | the 6 checklist tabs below |
+| **Tue 10-27** | follow-up run #1, positions 1-10 (Lette, Del Forno, MIG first), plus the 7 second touches by hand (reply in the Sent thread) | `li-bottleneck-08` 07:30 | Issue 09 ships 06:46 (task Ready; box must be awake and logged in) |
+| **Wed 10-28** | follow-up run #2, positions 11-20 | `li-op-write-your-day` | |
+| **Thu 10-29** | follow-up run #3, positions 21-30 (HomeQuest #23) | `li-op-hiring-an-ai-vendor` | warm-up review: if 0 bounces and 0 complaints, raise the cap (your call) |
 | **Fri 10-30** | none | none | `areas/auctus/lambo/warm-250/2026-10-30-fri-am.md` (11 A-tier, 9:00-11:30), then B rows in `call-block.md`. Log every dial |
 | **Sat 10-31** | none | none | held free calls; lambo scores the 10-24 kill checks (no dial data = KILLED) |
 
@@ -41,7 +41,7 @@ Email run command (PowerShell, from the JARVIS dir):
 ```
 $env:AUCTUS_ALLOW_SEND="1"; python bin/outbound/auctus_autosend.py run --outbox areas/auctus/cruise/2026-10-20-w43-followup/outbox.json --live
 ```
-Four follow-up runs reach queue position 40. That covers 3 of the 11 A-tier before Friday (Lette #1, HomeQuest #23, Q Home #34), and the Fri sheet tells you to open those three calls with the email. The fresh queue (43 first touches) starts after the 10-29 review.
+~~Four follow-up runs reach queue position 40.~~ **Shifted 10-26 23:50:** three runs (Tue-Thu) reach position 30. That covers 2 of the 11 A-tier before Friday: Lette #1 (Tue) and HomeQuest #23 (Thu). Q Home #34 drops out, joining Dekanski #46, Davis #55 and VSS #61. The other 5 A-tier aren't in this queue at all. Positions are the runner's own order from today's 18:48 dry run (61/61 ALLOW). The fresh queue (43 first touches) starts after the 10-29 review.
 
 ## What's still yours (deduped against `sprints/2026-10-23/kenneth-todo.md`)
 
@@ -67,3 +67,10 @@ The 14:00 seat did NOT die: it finished everything above by 14:22. This pass che
 - **Reels decision, now tracked:** `os/auctus/content/reels/template-ledger/` (`ledger.py`, Class C). It applies conditions 1-3 of `decisions/2026-10-26-reels-autopost-after-proven-template.md` per template and never prints PROVEN. Auctus IG has 0 reels, so nothing is eligible. Before your first reel, log the last 10 posts' reach from Insights so the median bar exists (README there).
 - **Auto-send (your "send emails by yourself"):** for Auctus that's already ratified (09-28). What blocks the daily task is Ultron's pre-install list. TORQUE built item 1 today (RG3-1: a logged callback note or call now holds the follow-up 3 business days; 129 tests; 0 of today's queue affected). Still open: Ultron re-pins `send_cdp.py`, you file the P1-3 risk acceptance via JARVIS, and one supervised `--headed` run by you. Brief for ANVIL: `os/auctus/routed/2026-10-26-anvil-rg3-1-and-open-items.md`. ANVIL is open but not a messageable peer, so paste that path into its tab.
 - Site ownership: still waiting on your yes. TORQUE didn't touch the manifest.
+
+## Addendum, 2026-10-26 ~23:50 ET (post-reboot seat)
+
+- **Run #1 never happened.** 0 live rows in `bin/outbound/audit.jsonl` dated 10-26. Every row today is a dry run. The week shifts a day (table above): runs Tue/Wed/Thu reach position 30, not 40. Before Friday's calls, email reaches **Lette (Tue) and HomeQuest (Thu)** only. **Q Home is out** (#34). Don't fix it with a second run after 20:00 ET Thursday. That clears the UTC cap, but it sends 20 in one evening on a mailbox that's still warming up. The clean fix is to move Q Home into the top 30 of the outbox, which is a reorder only and changes no copy. TORQUE will do that if you say "move Q Home up".
+- **`CALENDLY_TOKEN` is still NOT SET** at User scope, so there was no API check. The public booking API shows the same thing as at 15:15: only the default optional "anything that will help prepare" field, and **0 of the 3 questions**. The calendly MCP did load this session, but without the token it can't authenticate.
+- **Bookings: still 0.** Fri 10-30 10/10 open, Sat 10-31 13/13 open (public API, 23:50).
+- No new activity since 15:15. `log.csv`'s only 10-26 row is an apex draft (CORE Real Estate, drafted, not sent).
