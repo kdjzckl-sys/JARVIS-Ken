@@ -4,6 +4,15 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-27] ingest | Measuring Cross-Modal Synergy: A Benchmark for VLM Explainability (arXiv:2605.22168)
+
+Source: `raw/web/2026-10-27-measuring-cross-modal-synergy-a-benchmark-for-vlm-explainabi.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2605.22168v2, cs.AI).
+
+- New source page: `pages/sources/2026-10-27-measuring-cross-modal-synergy-a-benchmark-for-vlm-explainabi.md`. **Load-bearing**: "unimodal metrics penalize faithful explainers, triggering an evaluation collapse where visual and textual rankings fundamentally contradict each other" — cross-modal redundancy in VLMs makes unimodal perturbation metrics structurally unreliable for evaluating VLM explainers; Synergistic Faithfulness (F_syn, Shapley Interaction Index / Harsanyi dividend) is a rigorous fix (ρ=0.93, 88× speedup); XAI methods proposed for VLMs over-index visual salience. D103 in [[agentic-evaluation]]. 49th instance of [[eval-safety-gap]] (proxy: unimodal perturbation score; target: cross-modal synergy faithfulness). Auctus delivery surface #112. Paper #185 in JARVIS multi-agent cluster. status: stub.
+- New concept stub: `pages/concepts/vlm-cross-modal-faithfulness.md` — VLM cross-modal faithfulness evaluation; Synergistic Faithfulness (F_syn); evaluation collapse failure mode; links to [[auctus-systems-and-ops]], [[jarvis]], [[agentic-evaluation]], [[eval-safety-gap]].
+- Updated: `agentic-evaluation` (D103 comment added + source prepended in frontmatter); `eval-safety-gap` (source prepended in frontmatter + last_updated → 2026-10-27); `auctus-systems-and-ops` (source prepended in frontmatter + delivery surface #112 comment); `jarvis` (source prepended in frontmatter + comment); `index.md` (new source entry prepended at Sources top; new [[vlm-cross-modal-faithfulness]] concept entry added near [[multimodal-rag]]).
+- §4a check: source → [[auctus-systems-and-ops]] (entity type) ✓, [[jarvis]] (entity type) ✓; [[vlm-cross-modal-faithfulness]] stub → [[auctus-systems-and-ops]] (entity) ✓, [[jarvis]] (entity) ✓; reverse links ✓ (both entity pages updated with source in frontmatter + comment). All touched pages reach an entity in one hop. ✓
+
 ## [2026-10-27] ingest | LAGO — Latent Goal Prediction from Language (arXiv:2606.20627)
 
 Source: `raw/web/2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2606.20627v3, cs.AI).

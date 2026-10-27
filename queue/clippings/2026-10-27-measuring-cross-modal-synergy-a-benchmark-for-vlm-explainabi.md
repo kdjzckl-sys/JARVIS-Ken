@@ -2,7 +2,7 @@
 source_id: 2026-10-27-measuring-cross-modal-synergy-a-benchmark-for-vlm-explainabi
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-27-measuring-cross-modal-synergy-a-benchmark-for-vlm-explainabi.md
 queued: 2026-10-27 04:31:19
-status: pending
+status: ingested
 ---
 
 # Brief: Measuring Cross-Modal Synergy: A Benchmark for VLM Explainability
