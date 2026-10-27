@@ -3,7 +3,7 @@ title: Agentic RL Training
 type: concept
 created: 2026-07-01
 last_updated: 2026-09-04
-sources: [2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb, 2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr, 2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
+sources: [2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age, 2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb, 2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr, 2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
 last_updated: 2026-10-21
@@ -198,8 +198,44 @@ This axis diverges from all sixteen prior axes in what it trains: not the reward
 
 Abstract only — one source. See [[budget-aware-multi-turn-rl]] for the concept hub. Related but distinct: [[observation-budgeting]] governs external state checks given an observation budget; this axis governs total resource spend via a trained policy.
 
+## Eighteenth axis: Terminus-4B — SFT+RL Post-Training for Terminal Execution Subagents (2026-10-27)
+
+This axis diverges from all seventeen prior axes in what it targets: not reward signal construction, training distribution, sampling strategy, world model architecture, skill repertoire, gradient estimator correctness, or budget internalization — but **task-specialized post-training of a small model to replace a frontier model as a subagent for a narrow execution class**.
+
+**The problem**: modern coding agents delegate terminal execution (running builds, tests, shell commands) to subagent loops. The verbose outputs those loops produce (build logs, stack traces, test results) are isolated inside the subagent context, keeping the main agent's context clean. But those subagents typically use frontier models — the same expensive models as the orchestrator — even though terminal execution is a far narrower and more structured task than general coding.
+
+**Terminus-4B's approach**: post-train Qwen3-4B via SFT (demonstrations of terminal execution) followed by RL with rubric-based LLM-as-judge reward (measuring whether the subagent successfully completed the terminal task). No architectural change to the orchestrator; only the subagent's backbone changes.
+
+**Key results** (SWE-Bench Pro + internal SWE-Bench C#, abstract only):
+- Main agent token usage: **~30% reduction** vs. no-subagent baseline, zero performance cost
+- Terminal execution quality: "not only closes the gap between the Vanilla Qwen model and frontier models like Claude Sonnet / Opus / GPT-5.3-Codex, but often even exceeds their performance"
+- Main agent delegation behavior improves — it delegates more terminal execution tasks once a capable SLM is available
+
+**Why this holds**: terminal execution is a narrow, structured task class with deterministic correctness signals (did the command succeed? did the test pass?). These signals make RL reward construction straightforward and precise. Frontier model generality is overhead here, not an advantage.
+
+**Positioning against prior seventeen axes**:
+- Axes 1–4, 6–8 address training environment design, signal quality, curriculum, or distribution
+- Axis 5 addresses retrieval policy under hard constraints
+- Axis 9 addresses verifier-grounded reward signal construction
+- Axis 10 addresses autonomous skill repertoire management
+- Axis 11 addresses reward-free environment-mediated selection
+- Axis 12 addresses world model architecture for text-based RL
+- Axis 13 addresses repair action space formalization
+- Axis 14 addresses flow-based training
+- Axis 15 addresses sub-goal grounding in world models
+- Axis 16 addresses gradient estimator correctness in partial-observability settings
+- Axis 17 addresses budget-adaptive behavioral learning
+- **This axis addresses task-class specialization**: SFT+RL to produce a narrow-task SLM that outperforms frontier on that class while reducing system cost
+
+**Relationship to axis 1 (LiteResearcher)**: axis 1 established "training paradigm > model scale" for general research tasks. Terminus-4B confirms this principle specifically for terminal execution, adding an architectural dimension: the specialized model should run as a subagent inside a context isolation boundary, not as a drop-in replacement for the orchestrator.
+
+**Implication for JARVIS and Auctus**: the JARVIS routing law already routes "mechanical/classify" tasks to Haiku at low effort. Terminus-4B provides the empirical basis for routing terminal execution tasks specifically to a fine-tuned SLM rather than a frontier model. The [[subagent-context-isolation]] pattern is the structural mechanism: build/test loop verbose outputs stay in the subagent context; the orchestrator receives the result summary only.
+
+Abstract only — one source. See [[terminus-4b]] for the entity and [[subagent-context-isolation]] for the architectural concept.
+
 ## Sources
 
+- [[2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age]] — 18th axis; SFT+RL post-training of Qwen3-4B for terminal execution subagents; ~30% main-agent token reduction at zero SWE-Bench Pro performance cost; matches/exceeds Claude Sonnet/Opus/GPT-5.3-Codex on terminal execution; founding [[terminus-4b]] entity + [[subagent-context-isolation]] concept; abstract only
 - [[2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb]] — 17th axis; budget-aware multi-turn RL; 11 reward objectives compared; sigmoid penalty → highest within-budget success; fixed negative → strongest natural compliance; combined frequency+magnitude → most robust; generalizes to unseen budgets + zero-shot shifted distribution; Qwen3.5 4B/9B on AppWorld + BabyAI; abstract only
 - [[2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr]] — OSCC; certified observation-safe counterfactual coupling; 55.87% return-contrast variance reduction on Leduc; gradient-aware coupling criterion (policy-Jacobian-weighted off-diagonal covariance); OSCC-Select calibration-only selector; abstract only
 - [[2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for]] — founding source; abstract only

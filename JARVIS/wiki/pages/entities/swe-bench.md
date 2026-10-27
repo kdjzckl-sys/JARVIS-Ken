@@ -3,7 +3,7 @@ title: SWE-Bench
 type: entity
 created: 2026-08-28
 last_updated: 2026-10-12
-sources: [2026-08-28-swe-prime-fewer-trajectories-better-performance, 2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng]
+sources: [2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age, 2026-08-28-swe-prime-fewer-trajectories-better-performance, 2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng]
 tags: [benchmark, coding-agents, software-engineering, evaluation]
 status: stub
 ---
@@ -22,6 +22,7 @@ SWE-Bench is the primary evaluation surface for repository-level code generation
 
 - (2026-08-28-swe-prime-fewer-trajectories-better-performance) — SWE-Prime trains on SWE-Bench trajectories; 10% quality-filtered subset outperforms full resolved dataset by up to 12.2% (Pro) / 24.2% (Verified); abstract only
 - (2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng) — SWE-Bench Pro Verified: documents two reliability failure modes in SWE-Bench Pro (reward hacking via gold-solution leakage + task quality issues); hardened version shows some models perform substantially worse than previously reported; abstract only
+- (2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age) — Terminus-4B: fine-tuned 4B SLM as terminal execution subagent reduces main agent token usage ~30% at zero SWE-Bench Pro performance cost; also evaluated on internal SWE-Bench C# (verbose-execution-heavy); abstract only
 
 ## Connections
 
