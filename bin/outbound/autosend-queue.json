@@ -1,0 +1,7 @@
+{
+  "_note": "Ordered. autosend_daily.py sends from the first outbox that still has an eligible message (not already emailed, not suppressed). A batch folder with DO-NOT-SEND.md is skipped. Add a batch here only after a dry run of auctus_autosend.py shows it ALLOW. TORQUE owns this file.",
+  "outboxes": [
+    "areas/auctus/cruise/2026-10-20-w43-followup/outbox.json",
+    "areas/auctus/cruise/2026-10-20-w43-fresh/outbox.json"
+  ]
+}

@@ -20,8 +20,12 @@ const R = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import
 export const LOOK = (process.env.REEL_LOOK || R.look || 'paper') === 'drama' ? 'drama' : 'paper';
 const DR = R.drama || {};
 
-export const SEGS = [['hook', 195], ['card', 75], ['card', 75], ['end', 105]]; // 450f = 15.0s
-export const FOOTAGE = { seg: 'hook', frames: 195 };
+// Hook length: drama cuts on the peak of the footage's motion (reel.json drama.hook_frames), paper keeps 195 (6.5s).
+// Hero 10-27: 147f, so the flash lands as the runner fills the frame, before she exits and before the NIKE wordmark
+// on her leggings shows (f155+). The footage.sh cut is still 195 frames; the extra frames go unused.
+const HF = LOOK === 'drama' && DR.hook_frames ? DR.hook_frames : 195;
+export const SEGS = [['hook', HF], ['card', 75], ['card', 75], ['end', 105]]; // paper: 450f = 15.0s
+export const FOOTAGE = { seg: 'hook', frames: HF };
 export const DATA = { cards: R.cards, look: LOOK };
 export const SFX = [];
 
@@ -94,7 +98,7 @@ export function apply(st, D) {
     const dip = 1 - 0.35 * tail * tail;
     const ft = $('ft');
     ft.style.transform = `scale(${sc.toFixed(4)})`;
-    ft.style.filter = `contrast(1.14) brightness(${(0.9 * dip).toFixed(3)}) saturate(1.04)`;
+    ft.style.filter = `contrast(1.2) brightness(${(0.97 * dip).toFixed(3)}) saturate(1.08)`;
   }
   if (st.id === 'card') {
     const [k, l] = D.cards[st.s - 1];
@@ -113,7 +117,7 @@ export function apply(st, D) {
       // Glow breathes; the shadow card sits darker and lower.
       const g = $('glow');
       const shadow = st.s === 2;
-      g.style.opacity = String((shadow ? 0.20 : 0.34) * (0.85 + 0.15 * Math.sin(st.k / 9)));
+      g.style.opacity = String((shadow ? 0.28 : 0.5) * (0.85 + 0.15 * Math.sin(st.k / 9)));
       g.style.transform = `translateY(${shadow ? 140 : 0}px) scale(${(1 + 0.08 * st.p).toFixed(3)})`;
       le.style.color = shadow ? '#CFCBD8' : '#F4F2F8';
     } else {
@@ -129,8 +133,8 @@ export function apply(st, D) {
       q.style.filter = `blur(${((1 - E(st.k / 10)) * 8).toFixed(2)}px)`;
       q.style.opacity = String(C(st.k / 6));
       const g = $('glow');
-      g.style.opacity = String(0.28 + 0.1 * a);
-      g.style.transform = `translateY(380px) scale(${(0.9 + 0.2 * a).toFixed(3)})`;
+      g.style.opacity = String(0.3 + 0.25 * a);  // centred on the mark (endmk top 860 + ~95)
+      g.style.transform = `translateY(95px) scale(${(0.7 + 0.2 * a).toFixed(3)})`;
     } else {
       mk.style.transform = `scale(${0.92 + 0.08 * E(st.k / 10)})`;
     }
