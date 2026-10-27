@@ -4,6 +4,15 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-27] ingest | Agents' Last Exam (arXiv:2606.05405)
+
+Source: `raw/web/2026-10-27-agents-last-exam.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2606.05405v4, cs.AI).
+
+- New source page: `pages/sources/2026-10-27-agents-last-exam.md`. **Load-bearing**: "the hardest tier remains far from saturated: across mainstream harness and backbone configurations, the average full pass rate is below 1%". D100 in [[agentic-evaluation]]. 47th instance of [[eval-safety-gap]] (proxy: lab-benchmark scores; target: full-pass rate on economically valuable workflows). Auctus delivery surface #109. Paper #182 in JARVIS multi-agent cluster. status: stub.
+- New entity stub: `pages/entities/agents-last-exam.md`. Links to [[agentic-evaluation]], [[eval-safety-gap]], [[auctus-systems-and-ops]].
+- Updated: [[agentic-evaluation]] (D100 comment + source), [[eval-safety-gap]] (source + 47th instance), [[jarvis]] (comment + source), [[auctus-systems-and-ops]] (comment + source).
+- Updated: `index.md` (source entry + entity entry).
+
 ## [2026-10-24] skip | America Has Lost 200k of Jobs in Media, Film and the Arts — no article content captured
 
 Web clipper retrieved title and metadata only; body contains only a "Comments" placeholder. No claims to ingest.
