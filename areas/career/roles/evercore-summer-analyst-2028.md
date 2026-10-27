@@ -2,7 +2,8 @@
 employer: Evercore Group L.L.C.
 role: "2028 Strategic Advisory: Mergers & Acquisitions Summer Analyst Program - New York Generalist"
 lane: s-and-t
-status: open
+status: killed
+drop_reason: "Kenneth 2026-10-27: 'M&A is not a target for me.' Investment-banking M&A seats are out of scope; the target is S&T (and S&T in asset management). The Evercore ISI Equities S&T application (same Oleeo portal, closes 11-15) is unaffected."
 term: Summer 2028 (the "Junior Internship" — his penultimate summer)
 class_years: "Verbatim from the live 2028 requisition: \"Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029\" and \"All majors encouraged to apply\"."
 eligible: yes
@@ -448,3 +449,4 @@ room the answer it wants.
 - 2026-10-21 (hunter daily): Oleeo opp page returned the 'Quick Check Needed' bot wall to plain HTTP (third day: 10-19/20/21); students page static HTML no longer carries the date. 11-15 stands from the last clean read (10-19). Kenneth to confirm in a real browser.
 - 2026-10-22: Re-verified first-party: Oleeo opp 3220 rendered clean, with no bot wall: 'Applications open September 9, 2026, and close November 15, 2026'; grad window Dec 2028-Jun 2029. 24 days.
 - 2026-10-27 - OUTCRY staleness check (no full re-review): the attached `Resume - IB.pdf` carries Exxon/Pioneer, Point72 Li Auto, 300+, Merck and Co-VP. The short answers also cite the Stillman Exchange weekly column and Forage. Both are true (content.py STILLMAN "Aug 2025 - Present", weekly stated by Kenneth; Forage BofA is on the PDF), but the column is NOT on the IB PDF, so say it in the form only if you'd stand behind it in an interview without the resume line. reviewed stays 2026-09-12.
+- 2026-10-27 - **open -> killed (Kenneth: "M&A is not a target for me").** Packet kept for the record; do not resurface M&A or IB coverage seats.

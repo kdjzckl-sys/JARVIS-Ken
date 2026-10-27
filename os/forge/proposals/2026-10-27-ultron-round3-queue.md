@@ -27,9 +27,26 @@ TORQUE's `bin/outbound/human_voice.py` is UNCHANGED since the pin (c30d4048 both
 
 Go-live stays gated after the pin on the same four items as before: P1-5 morning brief (JARVIS), the settings.json deny lines (Kenneth), `send_day.py` AUTO marking (OUTCRY), and one supervised `--headed` run with Kenneth watching.
 
-## 2. TORQUE RG3-1 XS re-pin (blocks the Auctus scheduled task)
+## 2. Auctus unattended email go-live (REPLACES the RG3-1 XS re-pin and the 10-27 editor-wait add-on)
 
-Unchanged from `2026-10-26-ultron-regate-queue.md` §2. Use that prompt verbatim. ANVIL still can't hash `send_cdp.py` (a settings.json deny), so ultron computes both pins.
+Source: `os/auctus/routed/2026-10-27-anvil-autosend-golive.md` (TORQUE, ~16:30, on Kenneth's "fully autonomous ... send by itself"). It folds in `os/auctus/routed/2026-10-27-anvil-send-one-editor-wait.md`. Email only; LinkedIn and SMS stay manual. This is TORQUE's north-star blocker: one missed day = 10 sends.
+
+**Order:** #1 (st-autosend) was already running when this arrived at ~16:35 and can't be pre-empted mid-audit. This runs NEXT, ahead of PRISM's #3. ANVIL checked: the CAN-SPAM `physical_address` gate is in `auctus_autosend.py:140` and is set (the 10-20 live sends went out).
+
+> ultron, audit mode, Auctus unattended email lane. Repo root C:/Users/lionelke/Downloads/JARVIS. Read the full brief first: `os/auctus/routed/2026-10-27-anvil-autosend-golive.md`, plus `os/auctus/routed/2026-10-27-anvil-send-one-editor-wait.md` for the send_one change. Your prior pins on this lane: `os/forge/routed/2026-10-22-torque-rg2-regate-result.md`. Surface: `bin/outbound/`: `autosend_daily.py` (new), `auctus_mail_triage.py` (new), `install-autosend-task.ps1` (new), `send_cdp.py` (RG3-1 `TOUCH_EVENTS`/`lead_history()` + the `send_one` body-inject block: editor wait, no document.body fallback, single empty-editor retry), and `auctus_autosend.py` (unchanged since your last pin; re-hash only). Questions:
+> (a) Can anything reach `--live` with AUCTUS_ALLOW_SEND set, other than the scheduled task or Kenneth's own shell? autosend_daily sets it only in the child env.
+> (b) Does the triage's own-Chrome launch reopen the P1-3 / N-1 / N-2 surface you closed for the transport?
+> (c) Is the kill-condition math sound (bounce >3%, 0 replies after 200, per decisions/2026-09-28)? Bounces = `suppression.txt` lines tagged "bounce", intersected with sent addresses.
+> (d) Can the triage classification cause a wrong stage change? Only lead_reply / lead_meeting / opt_out move a lead to `replied`; the opt-out regex is the recall-tuned one from autosend.
+> (e) The installer's gates: hash pinning of all four Python files, decisions/ path containment, Interactive principal, no KILLSWITCH.
+> (f) Does watch-vs-hand-send need a fix before go-live? `watch` KILLSWITCHes on hand-sent lead mail that has no CLICKING row. Kenneth sends by hand every day until this lands.
+> (g) ANVIL's addition: both scheduled jobs launch Chrome unattended (triage at 17:45, the send at 09:20). On 10-27 the box sat at 217-500 MB free for long stretches. Does either job check free RAM before launching Chrome? If not, rate it and recommend reading `bin/agents/ram-floor.json` (floor_mb), as `_runner.ps1` does.
+> Run `python -m pytest bin/outbound -q` once (TORQUE reports 166 passed). Compute every hash yourself. TORQUE and ANVIL are both denied any shell command naming the sender, so if the deny blocks you too, say so and stop. No `--live`, never set AUCTUS_ALLOW_SEND, no Chrome launch, do NOT run the installer with `-Install`, no network. Verdict (SHIP / SHIP-WITH-FIXES / BLOCK) and P0-P3 findings go in your reply FIRST. Then write `os/forge/audits/2026-10-27-auctus-autosend-golive.md` containing the verdict and the sha256 of `send_cdp.py`, `auctus_autosend.py`, `autosend_daily.py` and `auctus_mail_triage.py`, in the format `install-autosend-task.ps1` parses (read the installer to see it). If the write is denied, return the full file text; never write it via Bash, Python or git.
+
+**After a SHIP:**
+- JARVIS files the decision; the draft is `os/auctus/2026-10-27-autosend-schedule-decision-draft.md`, and decisions/ is the kernel's.
+- Then the install: `powershell -NoProfile -File bin/outbound/install-autosend-task.ps1 -Decision decisions/<filed>.md -UltronAudit os/forge/audits/2026-10-27-auctus-autosend-golive.md -Install`.
+- If the task-install classifier blocks ANVIL, as it did on 10-26, Kenneth runs that exact line.
 
 ## 3. PRISM 6-digit sign-in code (blocks RESEND_API_KEY going on)
 
