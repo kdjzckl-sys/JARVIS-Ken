@@ -21294,38 +21294,6 @@
   "updated": "2026-10-21"
  },
  {
-  "id": "lanzo-plumbing-sewer-llc",
-  "title": "Lanzo Plumbing & Sewer, LLC",
-  "subtitle": "Douglas F. Lanzo \u00b7 Owner (NJ Master Plumber 36BI00806900, DCA active)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
-  "priority": null,
-  "qual": {
-   "fit": 36,
-   "intent": 0,
-   "score": 36,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "doug@lanzoplumbingandsewer.com",
-   "phone": "(201) 488-4383"
-  },
-  "notes": "Bergen. Owner 3 sources: BBB + DCA roster + own site. Plumbing/sewer only, no HVAC. GATEKEEPER: an office woman answers (BBB complaint). The owner email is the warm path. Complaints are mostly about service quality; don't quote them. \u00b7 Signal: 3 BBB complaints Aug-Oct 2025 on phone staff and responsiveness ('no response from him'); office hours Mon-Fri 9-5 only (2025-08-26) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 Hackensack, NJ",
-  "created": "2026-10-21",
-  "updated": "2026-10-21"
- },
- {
   "id": "gladiator-services-llc-fka-jd-hodges-plumbing-mechanical",
   "title": "Gladiator Services LLC (fka JD Hodges Plumbing & Mechanical)",
   "subtitle": "James D. Hodges II \u00b7 Owner (Master Plumber 36BI01318100 + Master HVACR 19HC00716400, DCA active)",
@@ -21353,38 +21321,6 @@
    "phone": "(201) 497-3312"
   },
   "notes": "Bergen. Owner 3 sources: BBB + DCA + site. Plumbing+HVAC. BBB lists a second number, (201) 248-0952. Reviews name techs Nick, Steve and Luke. No office layer seen. The LinkedIn slug in the site footer was not verified, so it ships blank. (no email found) \u00b7 Signal: Careers page hiring Installer, Senior HVAC Tech, Senior Plumbing Tech and Shop Hand (undated, page (c)2026); rebranded from JD Hodges; 250+ Google reviews at 4.9 \u00b7 src: https://www.gladiatorservicestoday.com/about/careers/ \u00b7 BMW fit 5 / signal 2 / reach 3 \u00b7 Hillsdale, NJ",
-  "created": "2026-10-21",
-  "updated": "2026-10-21"
- },
- {
-  "id": "maccabi-plumbing-heating",
-  "title": "Maccabi Plumbing & Heating",
-  "subtitle": "Morey Katzourin \u00b7 Owner & NJ Master Plumber (36BI01334500 per site; DCA not checked)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
-  "priority": null,
-  "qual": {
-   "fit": 34,
-   "intent": 0,
-   "score": 34,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "Office@MaccabiPlumbing.com",
-   "phone": "(908) 376-9159"
-  },
-  "notes": "Essex. Owner 2 sources: site + Jewish Link 2025-07-10 (founded 2019 with 1 van, now 4 trucks). Plumbing only. Site says open 24h Mon-Sat and closed Sunday, so Sunday calls go unanswered (inference). Address conflict: 300 Executive Dr vs 79 Stanford Ave. Office@ inbox suggests some office staff. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 West Orange, NJ",
   "created": "2026-10-21",
   "updated": "2026-10-21"
  },
@@ -21482,38 +21418,6 @@
   "updated": "2026-10-21"
  },
  {
-  "id": "dawson-mechanical-contracting-llc",
-  "title": "Dawson Mechanical Contracting LLC",
-  "subtitle": "David (Dave) Weinfeldt \u00b7 President (BBB licenses 36BI01177200 / 19HC00018200)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
-  "priority": null,
-  "qual": {
-   "fit": 38,
-   "intent": 0,
-   "score": 38,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "info@dawsonmechanical.com",
-   "phone": "908-464-4181"
-  },
-  "notes": "Union. Owner 3 sources: BBB + site + Noritz contractor finder (7 employees). Plumbing/HVAC/boiler. Weinfeldt teaches continuing ed for the NJ State League of Master Plumbers, a possible association intro path (not a referral, ships blank). 4.85 on 123 HomeAdvisor reviews. Small enough that the owner probably handles intake (inference). \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 5 / signal 1 / reach 3 \u00b7 Berkeley Heights, NJ",
-  "created": "2026-10-21",
-  "updated": "2026-10-21"
- },
- {
   "id": "bobby-van-plumbing-heating-cooling",
   "title": "Bobby Van Plumbing, Heating & Cooling",
   "subtitle": "Robert J. Van Vlaanderen Jr. ('Bobby Van') \u00b7 President (Master Plumber 36BI00617400, DCA active)",
@@ -21607,38 +21511,6 @@
   "updated": "2026-10-21"
  },
  {
-  "id": "houdini-plumbing-service-llc",
-  "title": "Houdini Plumbing Service LLC",
-  "subtitle": "Vincent Parise \u00b7 Owner (Master Plumber 36BI00939000 per BBB)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
-  "priority": null,
-  "qual": {
-   "fit": 26,
-   "intent": 0,
-   "score": 26,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "houdinihomeimprovements@gmail.com",
-   "phone": "732-542-0969"
-  },
-  "notes": "Monmouth. single-source owner (BBB). Plumbing only. GATEKEEPER: Ashley handles phone scheduling (BBB contact + review). Three different Gmail addresses across BBB and site, a thin back office (inference). Tech count inferred from reviews (Andrew, George). \u00b7 Signal: Newly BBB accredited 2026-02-24 (reputation spend; no call-handling signal) (2026-02-24) \u00b7 BMW fit 3 / signal 2 / reach 2 \u00b7 Middletown, NJ",
-  "created": "2026-10-21",
-  "updated": "2026-10-21"
- },
- {
   "id": "force-plumbing-heating-llc",
   "title": "Force Plumbing & Heating LLC",
   "subtitle": "Joseph Zanghi \u00b7 Co-owner (with Ali Zanghi)",
@@ -21670,166 +21542,6 @@
   "updated": "2026-10-21"
  },
  {
-  "id": "flood-watch-plumbing",
-  "title": "Flood Watch Plumbing",
-  "subtitle": "Angel L. Cartagena \u00b7 President (Master Plumber 36BI01123800, DCA active)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
-  "priority": null,
-  "qual": {
-   "fit": 26,
-   "intent": 0,
-   "score": 26,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "floodwatchnj@yahoo.com",
-   "phone": "(201) 433-1500"
-  },
-  "notes": "Bergen. Owner 2 sources: BBB + DCA name match (the site names no owner). Plumbing/drain only, no HVAC. Also runs 866-NJ-CLOGS (toll-free, don't dial). \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Ridgewood, NJ",
-  "created": "2026-10-21",
-  "updated": "2026-10-21"
- },
- {
-  "id": "william-travisano-plumbing-and-heating-llc",
-  "title": "William Travisano Plumbing and Heating LLC",
-  "subtitle": "William E. Travisano \u00b7 Owner (Master Plumber 36BI01098100, DCA active)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
-  "priority": null,
-  "qual": {
-   "fit": 26,
-   "intent": 0,
-   "score": 26,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "services@wtplumbingheating.com",
-   "phone": "(973) 227-9242"
-  },
-  "notes": "Essex. Owner 2 sources: BBB + DCA (the site names no owner). Thin site, Saturday service. SOLO RISK: no size evidence, so confirm crew size on the call. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Caldwell, NJ",
-  "created": "2026-10-21",
-  "updated": "2026-10-21"
- },
- {
-  "id": "curcio-plumbing-heating",
-  "title": "Curcio Plumbing & Heating",
-  "subtitle": "Vince (Vincent) Curcio \u00b7 Owner / founder (NJ Plumbing Lic 8900, HVAC 1676 per site)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
-  "priority": null,
-  "qual": {
-   "fit": 26,
-   "intent": 0,
-   "score": 26,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "curcioplumbing@gmail.com",
-   "phone": "908.647.9172"
-  },
-  "notes": "Somerset. Owner 2 sources: site + Bradford White (16 employees, top of band). Hours Mon-Fri 7:30-4:00 plus weekend emergency only. Site footer 2019; liveness only indirect (aggregator reviews), so confirm before dialing. Alt number (908) 647-9101 on neifund.org. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Basking Ridge, NJ",
-  "created": "2026-10-21",
-  "updated": "2026-10-21"
- },
- {
-  "id": "pipe-fitters-plumbing-heating-cooling-llc",
-  "title": "Pipe Fitters Plumbing Heating & Cooling LLC",
-  "subtitle": "Wilbert 'Alex' Blandon \u00b7 President (VP Lina Suarez; BBB licenses 36BI01111100 / 19HC00407400)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
-  "priority": null,
-  "qual": {
-   "fit": 26,
-   "intent": 0,
-   "score": 26,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "info@pipefittersplumbing.com",
-   "phone": "908-241-2362"
-  },
-  "notes": "Union. Owner from BBB plus a review naming Alex as the owner who came out. SIZE UNVERIFIED (President + VP = at least 2). Hours M-F 7-4, Sat 7-2, closed Sunday, an after-hours gap. One undated, ambiguous BBB review about service. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Kenilworth, NJ",
-  "created": "2026-10-21",
-  "updated": "2026-10-21"
- },
- {
-  "id": "continental-plumbers-llc",
-  "title": "Continental Plumbers, LLC",
-  "subtitle": "Elpidio Figueroa \u00b7 Owner (co-owner Jorge Tavares; Master Plumber 36BI00914200 per BBB)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
-  "priority": null,
-  "qual": {
-   "fit": 26,
-   "intent": 0,
-   "score": 26,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "continentalplumbers@gmail.com",
-   "phone": "973-900-0430"
-  },
-  "notes": "Union. single-source owner (BBB). SIZE UNVERIFIED (two owners + 'team of licensed plumbers'). Site advertises a 24/7 emergency line; who staffs it is unknown. BBB accredited since 2020-09. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Union, NJ",
-  "created": "2026-10-21",
-  "updated": "2026-10-21"
- },
- {
   "id": "master-group-hvac-master-group-heating-cooling-plumbing",
   "title": "Master Group HVAC (Master Group Heating, Cooling & Plumbing)",
   "subtitle": "Mohamad Chacha \u00b7 Owner (co-owner Mustafa Chacha; BBB licenses 36BI01363400 / 19HC00089100)",
@@ -21857,70 +21569,6 @@
    "phone": "732-334-3050"
   },
   "notes": "Passaic. single-source owner (BBB). SIZE UNVERIFIED. Phone is the site's number; BBB also lists 862-444-9944. Site claims 15+ years, but BBB shows incorporation 2022-03-11. 2 BBB complaints in 3 years. Site mastergroupnj.com. (no email found) \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Clifton, NJ",
-  "created": "2026-10-21",
-  "updated": "2026-10-21"
- },
- {
-  "id": "tm-adams-inc",
-  "title": "TM Adams, Inc.",
-  "subtitle": "Thomas M. Adams \u00b7 Owner (Master Plumber 36BI01323500 + Master HVACR 19HC00306100, DCA active)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
-  "priority": null,
-  "qual": {
-   "fit": 30,
-   "intent": 0,
-   "score": 30,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "office@tmadams.com",
-   "phone": "(201) 254-9759"
-  },
-  "notes": "Bergen. Owner 3 sources: BBB + DCA + site. GATEKEEPER: BBB office manager Tiffany Galluzzo; BBB alt number (201) 843-6192. Reviews name Tom, Carlos and Brian. 135 business accounts per the site. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 2 \u00b7 Elmwood Park, NJ",
-  "created": "2026-10-21",
-  "updated": "2026-10-21"
- },
- {
-  "id": "above-and-beyond-plumbing-and-heating-llc",
-  "title": "Above and Beyond Plumbing and Heating LLC",
-  "subtitle": "Matthew S. Dealaman \u00b7 President (Master Plumber 36BI01324900, DCA active)",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-20-nj-hvac-plumbing-missed-call",
-  "priority": null,
-  "qual": {
-   "fit": 30,
-   "intent": 0,
-   "score": 30,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "email": "aboveandbeyondtowaco@gmail.com",
-   "phone": "(973) 944-8504"
-  },
-  "notes": "Morris. Owner 3 sources: BBB + DCA + site. GATEKEEPER: BBB office manager Tiffany Delaman (likely family). Hours 8-5 M-F with 24h emergency scheduling. Started 2017. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 2 \u00b7 Pine Brook, NJ",
   "created": "2026-10-21",
   "updated": "2026-10-21"
  },
@@ -22016,5 +21664,439 @@
   "notes": "Union. single-source owner (BBB). SIZE UNVERIFIED ('master plumbers on staff', plural). BBB start 2018-09-24; zero BBB reviews. (no email found) \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 2 \u00b7 Westfield, NJ",
   "created": "2026-10-21",
   "updated": "2026-10-21"
+ },
+ {
+  "id": "avatar-securities-llc",
+  "title": "Avatar Securities, LLC",
+  "subtitle": "Omar Kathwari \u00b7 Managing Member / Co-founder",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 42,
+   "intent": 0,
+   "score": 42,
+   "band": "warm",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "646-290-7763"
+  },
+  "notes": "Prop BD, 148 Madison Ave 5th Fl NY. Phone = Kathwari's own contact line on FY2025 X-17A-5 (filed 2026-03-02, sec.gov/Archives/edgar/data/1438956/000143895626000002); firm main 212-217-2800. DM 2nd source: Scenic Hudson board bio. Pitch = trade-surveillance / supervisory-review automation under FINRA books-and-records. Settlement date not confirmed (article date used). Kathwari also runs Think Alpha. No email found. \u00b7 Signal: Nasdaq Phlx $100k fine + censure: failure to supervise a trader; supervisory systems not reasonably designed to detect spoofing/layering (2026-09-07) \u00b7 BMW fit 4 / signal 5 / reach 4 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "t3-trading-group-llc",
+  "title": "T3 Trading Group, LLC",
+  "subtitle": "Garret Marquis \u00b7 Chief Executive Officer",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "646-346-1700"
+  },
+  "notes": "HQ 88 Pine St 23rd Fl NY; 5 branches incl Millburn + Matawan NJ. DM: CEO signatory on FY2025 X-17A-5 (sec.gov/Archives/edgar/data/1495485/000149548526000002) + ZoomInfo. Crunchbase still shows Sean Hendelman as CEO - SEC filing outranks it. Main line on BrokerCheck + firm site. Regulatory-reporting automation is the pitch. Prop-trading tech may be partly in-house - probe. No email found. \u00b7 Signal: FINRA AWC $175k fine + censure: failed to publish Rule 606 order-routing reports Apr 2020-Apr 2025 + deficient supervision; also Nasdaq Phlx AWC 2025-02-18 on supervision of potentially manipulative trading (2025-08) \u00b7 BMW fit 4 / signal 4 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "samuel-a-ramirez-company-inc",
+  "title": "Samuel A. Ramirez & Company, Inc.",
+  "subtitle": "Samuel A. Ramirez Sr. \u00b7 Founder, President & CEO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-248-0500"
+  },
+  "notes": "Muni underwriter; MSRB/FINRA books-and-records constrains tooling. NAME COLLISION RESOLVED: Sr. = President & CEO (Business Wire 2024-07-30 + Equilar profile 2026-02-03); Sam Ramirez Jr. = Senior Managing Director here and CEO of affiliate Ramirez Asset Management - ask for Sr. Signal from search summary (PDF 404'd on fetch). CFO Michael J. Kick is X-17A-5 contact at 212-248-3847. ramirezco.com 403s. No email found. \u00b7 Signal: Book-running lead on NYC Transitional Finance Authority $2.11B future tax secured subordinate bond sale (BofA + Jefferies co-senior); also co-senior on NYC GO priced 2026-08-05 (2026-05-28) \u00b7 src: https://www.nyc.gov/assets/transitionalfinance/pdf/pr/tfa-pr-05-28-26.pdf \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "rosenblatt-securities-inc",
+  "title": "Rosenblatt Securities Inc.",
+  "subtitle": "Jourdan Frain \u00b7 Chief Operating Officer",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 36,
+   "intent": 0,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-607-3100"
+  },
+  "notes": "Agency-only execution + research, 40 Wall St 59th Fl NY. DM on rblt.com/about + dated news page (both firm-owned - treat as single-source). Alternates: CEO Joe Gawronski, CCO Charles Roney. COO publicly framing the automation question = opening line. No email found. \u00b7 Signal: COO interview in Traders Magazine on the agency desk balancing human traders with algorithmic automation (2026-03-17) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "seaport-global-securities-llc",
+  "title": "Seaport Global Securities LLC",
+  "subtitle": "Michael Meagher \u00b7 Co-Founder & CEO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 30,
+   "intent": 0,
+   "score": 30,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-616-7700"
+  },
+  "notes": "Multi-product fixed income/distressed/equities BD, 360 Madison Ave NY. DM: seaportglobal.com/our-team + 2020 Business Wire title. Near top of size band; in-house dev not ruled out. Ops buyer likely COO Victor Kurylak or CCO Markus Witthaut (team page). Signal 14 months old. Strategic partner of Blaylock Van (also on this list) - don't pitch both the same week. No email found. \u00b7 Signal: Seaport Research Partners hired Jonathan Golub (chief equity strategist) + Patrick Palfrey (head of portfolio strategy) (2025-08-05) \u00b7 BMW fit 3 / signal 3 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "roosevelt-cross-incorporated",
+  "title": "Roosevelt & Cross, Incorporated",
+  "subtitle": "Charles Stavitski \u00b7 Chief Executive Officer",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 28,
+   "intent": 0,
+   "score": 28,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-344-2500"
+  },
+  "notes": "Old-line NYC muni dealer, 140 Broadway 22nd Fl. single-source DM (firm site). Signal ~11 months old; no 2026 deal news found. New CEO ~1 year in seat. No email found. \u00b7 Signal: Leadership reset: Stavitski promoted from interim to CEO; Elaine Brennan named President (2024-11-26) \u00b7 src: https://www.roosevelt-cross.com/roosevelt-cross-gets-new-leadership-team/ \u00b7 BMW fit 3 / signal 2 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "blaylock-van-llc",
+  "title": "Blaylock Van, LLC",
+  "subtitle": "Eric Standifer \u00b7 Founder & CEO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 28,
+   "intent": 0,
+   "score": 28,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-715-6600"
+  },
+  "notes": "MBE fixed-income/muni BD, 600 Lexington Ave 3rd Fl NY. DM: CEO signatory on X-17A-5 (sec.gov/Archives/edgar/data/1413391/000141339126000003) + blaylockvan.com/about-us (snippet). Main line from BrokerCheck; X-17A-5 contact Alexander Ciulla at 212-715-6642. Also listed: President Nyagaka Ongeri, COO/CCO Jervis Hough (best ops buyer). Signal month unknown. Confirm it's not a Seaport subsidiary before sequencing. No email found. \u00b7 Signal: Impact report: first MBE-led joint bookrunner (issued via strategic partner Seaport Global) (2025) \u00b7 BMW fit 3 / signal 2 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "seven-points-capital-llc",
+  "title": "Seven Points Capital, LLC",
+  "subtitle": "Michael Mangieri \u00b7 Managing Partner / Co-founder",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 28,
+   "intent": 0,
+   "score": 28,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "646-837-5029"
+  },
+  "notes": "Principal-only prop BD, 150 E 52nd St Ste 3002 NY; clears through outside broker. Phone = Mangieri's own contact line on FY2025 X-17A-5 (sec.gov/Archives/edgar/data/1399880/000139988026000002); firm main 212-760-0760. DM 2nd source: Chat With Traders ep. 184. One podcast listing names a Michael Katz as co-founder - X-17A-5 signatory is Mangieri. No email found. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 4 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "telsey-advisory-group-llc",
+  "title": "Telsey Advisory Group LLC",
+  "subtitle": "Dana Telsey \u00b7 Chief Executive Officer",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 32,
+   "intent": 0,
+   "score": 32,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-973-9700"
+  },
+  "notes": "Consumer/retail research + execution + IB, 555 Fifth Ave 7th Fl NY. DM: telseygroup.com/contact + Barron's event listing 2026-06-22 (media appearance - not a buying signal). Ops buyer likely Jeff Rairan, Director, Head of Operations (firm site). No email found. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "sidoti-company-llc",
+  "title": "Sidoti & Company, LLC",
+  "subtitle": "Peter Sidoti \u00b7 Founder, Chairman & CEO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "(212) 297-0001"
+  },
+  "notes": "Independent small/microcap research, 1177 Ave of the Americas 5th Fl NY. single-source DM (sidoti.com/about). Affiliate Sidoti Events ran its Sept 23-24 2026 virtual conference - recurring event, not a buying signal (conference ops = possible angle). No email found. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "cjs-securities-inc",
+  "title": "CJS Securities, Inc.",
+  "subtitle": "Bob Labick \u00b7 President",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "914-287-7600"
+  },
+  "notes": "Independent research, 50 Main St Ste 325 White Plains NY. single-source DM (cjssecurities.com). Recurring New Ideas conferences (Jan 14 + Jul 9 2026 per issuer releases) - not a buying signal. Smallest firm on list. No email found. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 White Plains, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "gordon-haskett-capital-corporation",
+  "title": "Gordon, Haskett Capital Corporation",
+  "subtitle": "John Argenti \u00b7 President & Director of Research",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-883-0600"
+  },
+  "notes": "Independent research, 441 Lexington Ave 10th Fl NY. single-source DM (gordonhaskett.com/team). Site line used; BrokerCheck lists 914-329-0370 as business phone - try that if 212 misses. No email found. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "tigress-financial-partners-llc",
+  "title": "Tigress Financial Partners, LLC",
+  "subtitle": "Cynthia DiBartolo \u00b7 Founder & CEO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 20,
+   "intent": 0,
+   "score": 20,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-430-8750"
+  },
+  "notes": "Women-owned BD + RIA, 410 Park Ave 12th Fl NY. DM: CEO signatory on X-17A-5 dated 12-31-2025 (sec.gov/Archives/edgar/data/1497950/000149795026000001) + firm team page/Crunchbase (snippets). One ZoomInfo profile shows tenure ending 2025 - SEC filing still has her signing; confirm on the call. StoneX minority stake (2021). X-17A-5 contact Michael T Marrone 646-930-1906. No email found. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 2 / signal 1 / reach 3 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
+ },
+ {
+  "id": "chimera-securities-llc",
+  "title": "Chimera Securities, LLC",
+  "subtitle": "Christopher Grimaldi \u00b7 Chief Compliance Officer / Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-23-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 24,
+   "intent": 0,
+   "score": 24,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "646-597-6100"
+  },
+  "notes": "Prop trading BD, 27 Union Sq W 4th Fl NY. single-source DM: CCO/Managing Partner signatory on FY2025 X-17A-5 (sec.gov/Archives/edgar/data/1437487/000143748726000003); no web corroboration found. Main line from BrokerCheck; X-17A-5 contact Robert Peters at 212-668-8700. BrokerCheck disclosure flag Y - check for regulatory events before calling. No email found. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 2 \u00b7 New York, NY",
+  "created": "2026-10-24",
+  "updated": "2026-10-24"
  }
 ]
