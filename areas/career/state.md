@@ -1,13 +1,13 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-22
-last_verified: 2026-10-22
-next_pass: 2026-10-23
+last_pass: 2026-10-27
+last_verified: 2026-10-27
+next_pass: 2026-10-28
 board_status: live
-roles_total: 208
+roles_total: 239
 queue_live: 5
-queue_method: "bin/career/queue_query.py --check PASS 2026-10-19 (manifest = top-5 query: Citi EI, TD, MS EI, Evercore ISI, Evercore SA); track_gate 0 violations."
+queue_method: "bin/career/queue_query.py --check: FAIL on sig-predictions-cup-2026 (Kenneth's 10-26 revival of the role conflicts with the 10-13 paid-rule kill still recorded on the role file - open issue, not a packet/submission gap); track_gate 0 violations. Manifest = top-5 by close date: Nomura NCRAM 2027, Deutsche Bank Develop, Evercore ISI 2028, Evercore SA 2028, Standard Chartered Spring Insight."
 sweep_status: "2026-10-19: the 06:30 JARVIS-Career-Sweep task FAILED (Last Result -2147020576 / 0x80070420, run 06:51). Re-run by hand 08:26: 0 net-new across 55 boards (6363 postings), drift 9 all benign (Evercore SA bot wall today, not a closure)."
 ---
 
@@ -51,7 +51,43 @@ conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hy
 
 ---
 
-# 0. HUNTER DAILY, 2026-10-22: EVERCORE 11-15 CONFIRMED. TD HAS 6 DAYS. ONE KILL, ONE UNVERIFIED LEAD
+# 0. HUNTER DAILY, 2026-10-27: TWO PASSES RAN, FOUR NEW PACKETS, NEITHER WROTE THIS FILE
+
+- **Two real passes ran today and neither touched this file — the actual bug this entry fixes.** An OUTCRY-dispatched S&T
+  insight sweep and a 01:25 ET hunter-daily re-fire both ran, both logged to `areas/career/hunter/state.md` (the run-log)
+  and to wiki briefs, but the frontmatter/freshness file this gate reads sat untouched since 10-22, tripping
+  `career-pipeline.ps1`'s staleness check (`staleDays=4/3`, gate FAIL) even though the board was actively worked both
+  passes. This entry is the missed write, not new sourcing — every fact below already happened and is cross-checked
+  against `apply-queue.md`, `areas/career/hunter/state.md`'s 10-27 log line, the two wiki briefs, and role-file mtimes
+  (15 role files touched today).
+- **St-insight sweep (OUTCRY, on Kenneth's 10-26 "add more insight programs for S&T"):** three parallel first-party
+  sweeps (40+ banks, 45 prop/HF firms, 25 AMs + access orgs). New roles: SIG Discovery Event (virtual, open 80),
+  Deutsche Bank Develop (Class of 2029, closes 11-04, markets-scoped via FIC, open 71), State Street Markets Rising
+  Junior SI 2027 (Boston, paid, 11-06, **watch 81** — held on housing not being stated), Nomura NCRAM SA 2027 (HY
+  credit, NYC, 11-01, open 74, explicitly **not** an insight program), MetLife Future Leaders Externship (watch 62,
+  last cycle only). Four packets drafted and reviewed, three blocking overstatements caught and fixed. Queue rebuilt:
+  NCRAM / Deutsche Bank Develop / Evercore ISI / Evercore SA / Standard Chartered, plus a 32-row insight-program block
+  computed above the cap (every live S&T insight program the track gate allows). Brief:
+  `JARVIS/wiki/raw/agents/hunter/2026-10-27-st-insight-sweep.md`.
+- **Hunter-daily re-fire, 01:25 ET:** one packet built — Thrive Capital Summer Fellowship 2027 (score 84, closes 12-11
+  stated, 45 days), the only open 70+ role with no packet. Reviewed, two overstatements fixed. Thrive re-read
+  first-party: eligibility widened to "Current college student" (was freshman/sophomore/junior), location widened to
+  NY or SF (was NY only). Standard Chartered re-confirmed (15/11, Apply live). NCRAM and Deutsche Bank Develop carried
+  from the earlier sweep's first-party read, not re-fetched a second time same day. **Owed and not done:** 5 revisits
+  due today (Point72 Academy IA 2028, Tower Research Ventures, RBC sophomore insights, Ramp applied scientist, Ramp
+  SWE frontend) were not re-read — the turn budget went to the Thrive packet. Brief:
+  `JARVIS/wiki/raw/agents/hunter/2026-10-27-hunter-daily.md`.
+- **Open finding, Kenneth's call, not gate-blocking:** `queue_query --check`'s only FAIL is `sig-predictions-cup-2026` —
+  Kenneth's 10-26 "I need to do SIG" revival conflicts with the 10-13 paid-rule kill still recorded on the role file.
+  Unresolved; not a submission or packet gap.
+- **cv_route claims still can't load `bin/resume`** — same standing defect running since at least 10-18. Packet
+  resume-claims are going unchecked pass to pass. Route to ANVIL if it persists past this week.
+- **Split:** unchanged at 0 remote / 0 hybrid / 5 in-person against the 50/25/25 rule (full breakdown in
+  `apply-queue.md`).
+- Board: 239 roles tracked (per `career-pipeline.ps1`), 40 open, 39 carrying a drafted packet on an open role, queue
+  at cap (5/5).
+
+# 0-prev. HUNTER DAILY, 2026-10-22: EVERCORE 11-15 CONFIRMED. TD HAS 6 DAYS. ONE KILL, ONE UNVERIFIED LEAD
 
 - **Re-verified first-party:** TD (Workday CXS, closes 10-28 11:59 PM ET, **6d**). Evercore ISI + SA (Oleeo rendered clean,
   with no bot wall for the first time since 10-18: "close November 15, 2026", **24d**). Standard Chartered (15/11/2026, **24d**).

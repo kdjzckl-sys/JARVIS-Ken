@@ -392,3 +392,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-27 02:17] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-27-pirate-alumni.md (turns=35, cost=$2.2393)
 [2026-10-27 02:30] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-27-extro-daily.md (turns=22, cost=$3.6501)
 [2026-10-27 02:31] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-10-27-extro-daily.md at 11/20, retry skipped (cap=2 median=2.82) - weakest: actionability (The brief has no draft text, only a pointer to the drafts file and one-line hook labels, and every draft is marked 're-score before sending', so none can be judged sendable as-is.)
+[2026-10-27 02:43] kenny ran — areas\personal\kenny\podcast-brief.md (turns=31, cost=$1.5426)
+- [2026-10-27 02:46] feed-puller dropped 5 new clipping(s) into the triage queue
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-27)
