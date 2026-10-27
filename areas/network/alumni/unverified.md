@@ -2565,3 +2565,7 @@ so they fail the gate and haven't been chased.
 - **Star Mountain** team page (44): 0 hits. Weak, because education is rarely printed.
 - **Seton Hall-published rosters:** SHU Alumni Leaders (16), Alumni Board (32), CES advisory board (14), Regents Dec 2025 (5), the business-mentorship page (43) and the 18th Colloquium bios PDF. Every markets name on them is already in the CRM. **Mined out.**
 - **Blocked; retry later or with a browser:** Fidus, Gerstein Fisher, Kennedy Lewis, Academy Securities, Mischler, Stillman Exchange wp-json (403), firsteagle.com bios (403), the 2025 Colloquium program PDF (410 Gone).
+
+## 2026-10-27 14:55: pirate daily pass: 0 net-new
+
+**Closed this run, so nobody redoes them:** EDGAR FTS "Seton Hall University", fund filings 2025-10 to 2026-10 (30 hits); EDGAR FTS "Seton Hall", proxies/10-K/S-1 2024-06 to 2026-10 (367 hits, financial issuers mined). Every markets-seat name was already banked here or in pipeline.md (Klimowich row 406 and Curry row 2547 are unchanged: still no class year, and Curry still has a legal seat). 0 additions.

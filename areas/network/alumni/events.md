@@ -2892,3 +2892,7 @@ at risk: (1) the send verb; (2) SHU finals season in mid-December: confirm the d
 ```
 
 Weekdays checked with a script: Oct 29 Thu, Nov 2 Mon, Dec 8 Tue, Dec 9 Wed, Dec 10 Thu.
+
+## 2026-10-27 14:55: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: zero `sent` statuses.** No dated event is short on invites, so this run didn't add a speaker. It drafted CX, an internal check on whether Zoom evenings C (Dec 9/10) hits finals, and **it gates CS (Thu 10-29)**. CW, the LinkedIn version of CU, covers Forum alumni whose email Kenneth didn't get tonight.

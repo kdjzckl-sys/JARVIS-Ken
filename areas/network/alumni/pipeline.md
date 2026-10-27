@@ -7013,3 +7013,37 @@ Weekdays checked with a script: Tue 10-27, Wed 10-28, Wed 11-04, Mon 11-09, Mon 
 ### Long-horizon observation
 
 None. Neither draft names a company of Kenneth's.
+
+## 2026-10-27 14:55: pirate daily pass: sourced 0, drafted CW + CX
+
+**Sourcing came back zero, and that's a real zero.** I re-ran EDGAR full-text for "Seton Hall University" in 485BPOS/497/N-1A filings from 2025-10-01 to 2026-10-27 (30 hits) and for "Seton Hall" in proxies, 10-Ks and S-1s from 2024-06-01 (367 hits; I mined the financial-sector issuers: CION, Franklin BSP, Blue Owl, FTAI, Pagaya, loanDepot, Columbia Financial, Kearny, ACIC). Every markets-seat name the sweep surfaced was already in this file or in unverified.md: Cullen, J. M. Murphy, Saltaformaggio, Salzillo, Nicholson, Lencki, Lithgow, Mak, Gatto, Klimowich, Curry. Four WebSearch phrasings returned no new names either. **EDGAR is mined out for 2024-26 filings.** Don't rerun it before the spring 2027 485BPOS cycle.
+
+### DRAFT CW: Forum-night follow-up, LinkedIn version of CU · any Seton Hall alum Kenneth meets at the Forum on Tue 10-27 **whose email he did not get** · send **Wed 2026-10-28 by noon**
+
+- **Use exactly one of CU or CW per person.** Email (CU) if he has a card, LinkedIn (CW) if not. Never both.
+- **Event:** 30-min Zoom with two Hall Street Fund analysts, **Tue 2026-12-08, 6pm ET** (the Zoom evenings B overflow, same slot as CU). **Fallback:** 15 min by phone. **Out:** "If the fall is full, no reply needed."
+- **Why them:** the one thing they said about their seat, filled into [topic they raised]. If Kenneth can't name it, don't send. A generic note after an in-person meeting reads worse than nothing.
+- **Character count:** **297/300** with placeholders as written. "[Last name]" plus "[topic they raised]" use 31 characters, so the filled-in pair has up to 34 characters.
+- **Follow-up trigger:** if the connection is accepted with no reply by **Wed 2026-11-04**, send CU2's text as a LinkedIn message. Nothing after that means `quiet`, next touch spring 2027.
+
+**CW, LinkedIn connection note:**
+```
+Mr./Ms. [Last name], good meeting you at tonight's Forum. I'm a PM at the Hall Street Fund, Seton Hall's student-managed fund. Would you do a 30-min Zoom with two of our analysts, Tue Dec 8 at 6pm ET, on [topic they raised]? 15 min by phone works too. If the fall is full, no reply needed. Kenneth
+```
+
+### DRAFT CX: INTERNAL, not an alumni ask · Hall Street Fund leadership · date check for Zoom evenings C · send **Tue 2026-10-27 (today)**, before CS goes out Thu 10-29
+
+- events.md (2026-10-22) flagged this: Wed 12-09 and Thu 12-10 may fall in SHU finals. **I didn't verify SHU's fall 2026 exam calendar this run**, so this is a question, not a claim.
+- If either date conflicts, move both to **Tue 12-01 / Thu 12-03** (Zoom evenings B) and re-date CS and CT before Thursday.
+
+**CX, message to fund leadership (email or the fund chat):**
+```
+Quick date check before I send two alumni invites on Thursday. I'm asking Cheryl Glory (Morgan Stanley, Structured Products) and Vina Reddy '17 (BlackRock) to do 30-minute Zooms with two of our analysts each, Wed Dec 9 or Thu Dec 10 at 6pm ET. Do either of those land in finals or reading days? If so I'll move them to Dec 1 / Dec 3. Can you confirm by Wednesday? If I hear nothing, I'll hold the invites a week rather than send into finals.
+
+Kenneth Lionel
+Portfolio Manager & Equity Research Analyst, Hall Street Fund
+```
+
+### Long-horizon observation
+
+None. Neither draft names a company of Kenneth's.

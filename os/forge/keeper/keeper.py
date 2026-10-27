@@ -73,6 +73,7 @@ BREAKER_N = 3
 BREAKER_WINDOW_MIN = 60
 BATTERY_FLOOR = 20
 HOLD_POLL_S = 60
+STALE_TICK_MIN = 10        # the tick runs every 2 min; older than this = the task is not running
 
 CODENAMES = {"torque": "auctus", "prism": "altego", "outcry": "career", "anvil": "forge", "ballast": "self"}
 
@@ -427,6 +428,7 @@ def tick() -> int:
         if revived < MAX_REVIVES_PER_TICK:
             time.sleep(20)
 
+    st["lastTick"] = iso(t)
     save_state(st)
 
     # 3. stay awake while anything claude is running
@@ -480,6 +482,25 @@ def _inbox(line: str) -> None:
         pass
 
 
+def shown_state(e: dict, is_alive: bool) -> str:
+    """What `status` prints. Liveness is checked against the live process table, never echoed from
+    state: the state file says `alive` for whatever the LAST tick saw, so with no tick running every
+    dead PID used to print `alive` (10-27: 8/8 tracked PIDs gone, status said alive for all 8)."""
+    if is_alive:
+        return "alive"
+    s = e.get("state") or "?"
+    return "DEAD" if s == "alive" else s
+
+
+def tick_warning(st: dict, t: dt.datetime) -> str | None:
+    last = parse(st.get("lastTick"))
+    if last and (t - last).total_seconds() <= STALE_TICK_MIN * 60:
+        return None
+    when = "never recorded" if not last else "%d min ago" % ((t - last).total_seconds() // 60)
+    return ("WARNING: last tick %s. The tick task is not running, so nothing is being revived "
+            "(install: os/forge/keeper/install.ps1)." % when)
+
+
 def status() -> int:
     st = load_state()
     procs = processes()
@@ -488,8 +509,11 @@ def status() -> int:
         "running" if single_instance("hold") is None else "not running"))
     if not st["kept"]:
         print("nothing kept yet (the first tick tracks whatever is open)")
+    warn = tick_warning(st, now())
+    if warn:
+        print(warn)
     for key, e in sorted(st["kept"].items(), key=lambda kv: (kv[1]["type"], kv[0])):
-        state = "alive" if alive(e, procs, key) else e.get("state", "?")
+        state = shown_state(e, alive(e, procs, key))
         n = len(st["history"].get(key, []))
         label = key if e["type"] == "seat" else "%s (%s)" % (e.get("name") or "tab", key[:8])
         print("  %-5s %-28s %-9s pid=%-6s revives=%d%s" % (e["type"], label, state, e.get("pid"), n,
