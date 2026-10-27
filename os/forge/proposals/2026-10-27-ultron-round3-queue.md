@@ -27,7 +27,9 @@ TORQUE's `bin/outbound/human_voice.py` is UNCHANGED since the pin (c30d4048 both
 
 Go-live stays gated after the pin on the same four items as before: P1-5 morning brief (JARVIS), the settings.json deny lines (Kenneth), `send_day.py` AUTO marking (OUTCRY), and one supervised `--headed` run with Kenneth watching.
 
-## 2. Auctus unattended email go-live (REPLACES the RG3-1 XS re-pin and the 10-27 editor-wait add-on)
+## 2 → DONE 17:00: BLOCK (3 P1, 5 P2), `os/forge/audits/2026-10-27-auctus-autosend-golive.md`. TORQUE had already put the lane ON HOLD at 16:40 (5/7 hard bounces, KILLSWITCH down). ANVIL closed P1-1's loop side in guard.ps1; the rest is in `os/forge/routed/2026-10-27-torque-golive-block.md`. The re-gate waits on TORQUE's fixes plus a mailbox-verified queue.
+
+## 2 (original prompt, kept for the record). Auctus unattended email go-live (REPLACES the RG3-1 XS re-pin and the 10-27 editor-wait add-on)
 
 Source: `os/auctus/routed/2026-10-27-anvil-autosend-golive.md` (TORQUE, ~16:30, on Kenneth's "fully autonomous ... send by itself"). It folds in `os/auctus/routed/2026-10-27-anvil-send-one-editor-wait.md`. Email only; LinkedIn and SMS stay manual. This is TORQUE's north-star blocker: one missed day = 10 sends.
 
@@ -52,7 +54,7 @@ Source: `os/auctus/routed/2026-10-27-anvil-autosend-golive.md` (TORQUE, ~16:30, 
 
 ## 4. st-autosend round 4 re-pin (queued AFTER #2 and #3; not urgent, since go-live is also blocked on the M fix below)
 
-ANVIL landed ultron's "Next pass" item 1 as one batch at ~17:00. MANIFEST is re-stamped to `bc551e62da618093f981435e274b28220c71358e102cde9c01ef971be952e3df`; the 4 files changed are guard.ps1, policy.py, run.py and transport.py.
+ANVIL landed ultron's "Next pass" item 1 as one batch at ~17:00, then the go-live P1-1 loop fence in guard.ps1 at ~17:05. MANIFEST is re-stamped to **`8c58eb43bc1b227692d7784d4f7e1ab2282bb44c609870d3f3dabed3161282f5`** (supersedes bc551e62); the 4 files changed are guard.ps1, policy.py, run.py and transport.py. The round-4 prompt below must use 8c58eb43 and also re-run `guard_probe_golive.py` (15/15 deny).
 - **RG3-P1-1 stopgap:** fenced names are also matched on a squashed copy (quotes, `` ` ``, `^`, `\`, `$(){}+` and whitespace removed), covering the transport/AUCTUS names too. 8.3-shaped path segments are denied; a git revision passes only as a slash-free token inside a git segment. ARM1-4 now deny.
 - **V17:** the git fence checks every `;`/`&`/`|`/newline segment.
 - **RG3-P2-2:** ultron's five extensions, plus a lookahead that exempts "Summer Intern posting/program/role…". FP scan: 0 of 940 real sentences (2 before the lookahead, both a job posting). The 5 variants are must-deny fixtures, and the posting line is a must-pass fixture.
