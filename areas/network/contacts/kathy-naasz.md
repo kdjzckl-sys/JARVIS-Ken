@@ -13,7 +13,7 @@ sourced: 2026-10-01
 first_touch: 2026-10-14
 planned_first_touch: ""
 last_touch: 2026-10-14
-next_touch: 2026-10-21
+next_touch: 2026-10-28
 priority: medium
 pirate_overlap: false
 email: kathy.naasz@njit.edu
@@ -65,3 +65,19 @@ Send the staged reply (low effort, keeps the door open).
 - 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Draft staged in Outlook, NOT sent.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->
+
+## Draft - re-engage, 2026-10-27 (extro)
+
+**Channel:** email, reply on the thread "NJIT's Startup AI Assistant, Oct 20" (kathy.naasz@njit.edu). **Send:** Wed 2026-10-28. **Follow-up trigger:** none until the new E-Club date is set; then one line with the date, then stop.
+**One copy only:** an Outlook reply was staged 10-20 and never sent. Kenneth sends whichever is better and deletes the other. This one adds the 15-minute ask from "How to go deeper". 76 words. Gate: `cli.py score` hung on this box 2026-10-27; re-score before sending.
+
+> Hey Kathy,
+>
+> Thanks again for introducing me to Sepehr and Sheldon. We've since moved the October 20 E-Club session to a later date, which is still being set.
+>
+> What I'd really like to learn is how NJIT built the Center for Student Entrepreneurship, because it's close to what our E-Club is trying to become at Seton Hall. Could I have 15 minutes by phone? Tuesdays, Wednesdays and Thursdays are open for me.
+>
+> Best regards,
+> Kenneth Lionel
+
+- 2026-10-27 - Re-engage draft written by extro (overdue since 10-21). next_touch moved to 2026-10-28. Nothing sent.

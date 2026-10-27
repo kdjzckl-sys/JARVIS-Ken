@@ -1,8 +1,8 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-10-21
-next_pass: 2026-10-22
+last_pass: 2026-10-27
+next_pass: 2026-10-28
 crm_status: live
 frontmatter_note: "TERMINATED 2026-09-18. This file opened with `---` on line 1 and had NO closing delimiter - `grep '^---$'` returned only line 1 and line 4798, and 4798 is a horizontal rule inside a prose section. **This file has never had parseable frontmatter.** Every number below has been read by agents as prose and by no parser at all, which is exactly how a wrong `sends_ever` sat here unchallenged. The closing `---` was added this pass."
 contacts_total: 562     # RE-COUNTED FROM DISK 2026-10-20 (`ls areas/network/contacts | grep -v README | wc -l` -> 562). The jump from 493 is mostly the 10-20 E-Club CRM load by JARVIS (Entrepreneurship CRM), plus 3 entered by extro this pass: steven-joseph (queue), matthew-bethea, jesse-forster.
@@ -5473,3 +5473,7 @@ Nothing sent. sends_ever_by_extro is still 0.
 
 ## 2026-10-23 extro daily pass
 - Contacts +1: matthew-murray (s-and-t, associate, HSBC NY FX; source: HSBC trading-careers page). The queue was stale (dated 10-22): 3 drafts restated, 1 rewritten (john-panin to exchange_feature, send no earlier than 11-19 behind gabe-russell), 4 held (dillmann, fanli-jia, biunno, wilkinson). New drafts: 2, in connect/drafts/2026-10-23.md. Sourcing came in under the 3-5 target: public veins are saturated. Next pass: NY careers/programme pages at foreign banks. Nothing sent.
+
+## 2026-10-27 extro daily pass
+
+Queue 2026-10-27 (8 moves, 10 followups) worked into `connect/drafts/2026-10-27.md`. **New drafts: 4.** From the queue: samuel-kihuguru (Stillman Exchange feature ask) and demetri-allen (seat DM). Part B: kathy-naasz (re-engage, overdue since 10-21) and jackie-benson (first touch). **Held: 6.** aleksi-aaltonen (no new info since 10-20; the new E-Club date is the trigger). angela-lee (declined, low warmth). claudia-scheuren (behind Savastano's unsent Draft B). debra-lee-surface (no published office hours). hasan-choudhry and ike-george (bare "Associate" titles, no hook). The 10 followups were restated from drafts/2026-10-21.md, with the call days to be swapped before sending. **Sourced: 3 new files**: jackie-benson (s-and-t, vp, Wells Fargo CIB economist, title as printed 2025-08-08), demetri-allen (college, BlackRock Aladdin), claudia-scheuren (college, Lazard AM, held). **Quota miss, reported honestly:** this pass sourced exactly one s-and-t person (one vp, zero analyst/associate) from public surfaces. The web sweep (Goldman, MUFG, Wells Fargo economics, Mizuho, BMO/TD/RBC/Nomura/BNP/Natixis junior pages) produced duplicates, pirate-lane alumni, or uncorroborated titles. Thin houses for the next pass: MetLife IM, Western Asset, Janus Henderson, AllianceBernstein, MFS, Invesco, Wellington, BNY, Northern Trust, Mizuho, MUFG, Natixis, Daiwa, KeyBanc. **Box issue:** `cli.py score` and `linkedin_graph.py` both hung past 80-120s this pass, so no draft carries a score. Nothing sent.

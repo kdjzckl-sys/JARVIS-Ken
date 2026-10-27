@@ -110,22 +110,21 @@ a human's click would wedge it shut through one busy week. Submissions are track
 - [x] Task registered in Task Scheduler and observed firing (see §Activation) — REGISTERED: `JARVIS-Agent-Hunter` confirmed in Task Scheduler (State: Ready, daily 08:00 + up to 15 min jitter, StartWhenAvailable: true). FIRES: LastRunTime 2026-08-16 13:36 confirms the trigger works. CAVEAT: scheduled runs exit 0xC0000142 (DLL-init cluster crash — same fleet-wide issue in `project_overnight_loops_wake_fix.md`) before writing state.md, causing staleness gate failures. Hunter runs correctly when triggered directly (confirmed this pass). **Kenneth must fix the 0xC0000142 cluster crash** for the scheduled runs to complete — staggering task start times or adding a `sleep` delay in `_runner.ps1` before spawning are the candidate fixes.
 - [x] Morgan Stanley Early Insights verified first-party (**P0** — his live S&T window)
 - [x] `ai`, `sales`, `founder-edge` lanes swept at least once (currently zero coverage) — VERIFIED 2026-09-28: no longer zero coverage. `ai` 15 roles tracked (5 packets drafted: auctor, junior-swe, quadrillion-labs, verisk-ai, plus killed/watch entries), `sales` 6 roles (3 packets drafted: newform-bd [since closed], revise-robotics, simular-gtm), `founder-edge` 10 roles (3 packets drafted: anthropic-claude-builder-club, cursor-ambassadors, emergent-ventures). Confirmed via `grep lane:` across `areas/career/roles/*.md` — this item predates the 13 subsequent passes that filled it in; closing it now that the evidence is unambiguous.
-- [ ] First application actually submitted — **BLOCKED ON KENNETH, re-confirmed 2026-09-28 (fresh
-  sweep, pass 14).** Hard rule (line 83 above): hunter never submits, ever — no auto-apply, no
-  portal form-filling, no account creation. Gate now **PASSES**: `roles=118/5 livePackets=33/1
-  openRoles=35 staleDays=0/3`, exit 0 — the staleness failure flagged by the prior note is fixed.
-  `applied:` is still non-empty on exactly one role file, `jane-street-bridge.md` (2026-08-28), and
-  that is still a notification-list signup, not an application — **0 real submissions.** The queue
-  moved: **Churchill expired unsubmitted on 2026-09-22 with the packet finished** (the eighth
-  unactioned expiry — confirmed dead with controls, not just a 403: TIAA's own board index returns
-  11 live Portfolio Analytics matches and this requisition isn't among them) and is now `closed`,
-  dropped from the queue. **Bain & Company — Consulting Kickstart** (sophomore-only, closes
-  2026-10-05) took its slot. Current 5-item live queue, all fully-finished packets, all blocked on
-  one click each: **NY Fed (closes TONIGHT 2026-09-28 11:59PM ET — would be the ninth unactioned
-  expiry), Amex (09-30), Point72 (10-01), Goldman (10-04), Bain (10-05).** This is the only
-  remaining checklist item and it cannot be closed by any agent pass — it needs Kenneth to open
-  Workday/Eightfold/Greenhouse/Avature and click submit, starting with NY Fed before midnight
-  tonight.
+- [x] First application actually submitted — **CONFIRMED DONE, verified 2026-10-27 (hunter pass).**
+  The 2026-09-28 note above is stale: it predates four real submissions already on record in
+  `areas/career/roles/`. Checked directly in the role files (not just state.md's narration):
+  `citi-early-identification.md` (`status: applied`, `applied: 2026-10-20`), `morgan-stanley-early-insights.md`
+  (`status: applied`, `applied: 2026-10-20`), `barclays-fall-insights-day-2026.md` (`status: applied`,
+  `applied: 2026-10-20`), `td-securities-first-look-invest-in-success.md` (`status: applied`,
+  `applied: 2026-10-26`). `areas/career/state.md`'s 2026-10-21 entry corroborates the first three —
+  "Submitted 10-20 ... Citi Early ID Markets, MS 2026 Early Insights, Barclays Fall Insights Day.
+  These are the first three submissions through the review folder" — and the 10-13 status pass
+  established that `applied:` dates on this board are set from first-party confirmation (Workday/email),
+  not a hunter guess. Hard rule (line 83 above) still holds going forward: hunter never submits, ever;
+  Kenneth clicked all four himself. This checklist item tracked the *first* submission as a proof the
+  loop could convert past the Kenneth bottleneck, which it long since did — closing it now that the
+  evidence is unambiguous. **Submission volume beyond this one item is not gated** (see "The gate"
+  section above) and is tracked in `state.md`/`apply-queue.md` pass to pass, not here.
 
 ## Activation
 

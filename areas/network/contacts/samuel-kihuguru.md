@@ -72,3 +72,13 @@ Call days are tied to send date 2026-10-15. If it goes out later, swap in the ne
 **Follow-up:** Connected with no reply in 14 days: one line with the FOMC model's next-meeting call, then stop.
 NOT SENDABLE TODAY unless the profile shows "Message" or "Connect". Class year is derived, never printed.
 After sending: `py -3 bin/network/mark_sent.py samuel-kihuguru` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).
+
+## Draft - Stillman Exchange feature ask, 2026-10-27 (connect queue `exchange_feature`). SUPERSEDES the 10-15 call ask; send ONE.
+
+**Channel:** LinkedIn, the same three cases as above ("Message" means send; "Pending" means wait; "Connect" means use this as the note, it's under 300 characters). **Send:** Wed 2026-11-04. **Follow-up:** connected with no reply in 7 business days, send one line with the FOMC model's next-meeting call, then stop.
+**VERIFY before sending:** the Stillman Exchange editors will take the pitch. The draft says "pitch", not "I write for".
+**Gate:** `cli.py score` hung on this box 2026-10-27; re-score before sending.
+
+> Hey Samuel, Seton Hall's 2022 story on your supply-chain data program with Prof. Orenstein is how I found you. I'm a Math Finance sophomore in your program and want to pitch the Stillman Exchange a profile of your path to JPMorgan public finance. 15 minutes by phone Tue 11/10 or Thu 11/12?
+
+- 2026-10-27 - Exchange-feature draft written by extro (daily pass). Nothing sent. Still gated on the April invite.
