@@ -404,3 +404,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-25 18:15 | podcast read: governance-vs-claim window stale (37th pull, Jul 6 ceiling), same six episodes, structure question alive in Oct 25 tape | slug: markets-podcast
 - 2026-10-26 16:16 | close read: Anthropic S-1 (Goldman/MS) reignites AI sentiment, SPX +0.70%/NDX +0.82%, GEV +5% partial basket recovery, 10Y 4.986% holds below 5%, Oct28 FOMC+MSFT/GOOGL AH triple-detonator Wednesday | slug: markets-close
 - 2026-10-26 18:15 | podcast read: token-vs-equity (Venice −50% sourced), MiCA venue migration (Binance EU exit), EF governance split (Paul Dylan-Ennis/UCD), Strategy STRC below $100 par, US pulled Anthropic product — claim question alive in Oct tape; 38th stale pull (Jul 6 ceiling) | slug: markets-podcast
+- 2026-10-27 12:31 | midday read: Anthropic S-1 + Iran oil diplomacy drive risk-on bid, S&P +0.9%/Nasdaq leads, 10Y at 5% ceiling, GEV pre-earnings/FOMC Oct28 are the co-binary | slug: markets-midday

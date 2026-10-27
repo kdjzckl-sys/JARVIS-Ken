@@ -1,75 +1,48 @@
-# Markets read — 2026-10-26 close
+# Markets read — 2026-10-27 midday
 
-_As of 16:16 ET._
+_As of 12:31 ET._
+
+**Fed-meeting odds** (fallback snapshot, fomc-dashboard-sigma.vercel.app/fed, engine run 2026-10-27 01:38 AM ET; CLI timed out this run):
+- **Oct 28, 2026:** hike 12% / hold 88% / cut 0% this meeting; cumulative vs 375–400: higher 12%. SOFR options (Atlanta Fed, report_date 2026-10-23) Dec window: options 88% vs futures 81% — gap −7pp, within threshold.
+- **Dec 9, 2026:** hike 79% / hold 21% / cut 0% this meeting; cumulative vs 375–400: higher 81%.
+- **Jan 27, 2027:** hike 37% / hold 63% / cut 0% this meeting; cumulative vs 375–400: higher 88%.
+- **Mar 17, 2027:** hike 66% / hold 34% / cut 0% this meeting; cumulative vs 375–400: higher 96%.
+
+⚠️ SOFR options disagree with futures at the far end: Jun 9 window futures 98% vs options 81% (+18pp gap); Jul 28 window futures 99% vs options 77% (+22pp gap). Both exceed the 10pp flag threshold — options are pricing a materially more gradual hike path beyond mid-2027.
 
 ---
 
 ## Tape
 
-Single-factor session. Anthropic's public S-1 prospectus — Goldman Sachs and Morgan Stanley leads, $60B+ Nasdaq target — reflated AI sentiment that had been in free-fall since the Oct 22 TSLA $20B capex-cut and META FCF-negative double-shot (Nasdaq -2.60%, GEV -11.64%, VST -9.96% on Oct 22). The spread tells the story: Nasdaq +0.82% vs Dow +0.28%, the canonical "AI is repricing, defensives aren't" gap. VIX fell 4.94% to 18.49, but the 1M/3M vol term structure remains inverted heading into FOMC week — put protection for Oct 28 is still bid further out, so this compression is tactical derisking off the Oct 22 lows, not a structural all-clear. Communication services and technology led the GICS sector table (est. +1.1% and +1.0%); energy lagged (-0.3% as WTI slipped -0.5%), which is the right rotation for a narrative-driven bounce: high-multiple, capex-exposed names outperform, energy/utilities don't. The rate backdrop is unchanged: 10Y at 4.986% (-0.2bps), Oct 28 FOMC at 88% hold (ZQ futures), and WTI $102.72 means Oct CPI is still loading. This rally has a 48-hour shelf life.
+Risk-on, Nasdaq-led, on two concurrent catalysts: Anthropic's S-1 filing Monday evening revived the AI narrative that had been under pressure for weeks from financing-skepticism and the TSLA capex selloff, and oil is falling for a second consecutive session on Iran-diplomacy headlines chipping at the Hormuz premium. S&P 500 ~+0.9% midday (~7,745 from 7,676.77 Oct 26 close), Nasdaq leading. The 10Y is holding near 5% (intraday ~5.003%, CNBC) — the symbolic ceiling that has capped every rally this autumn — and the market's ability to bid through it today signals the Anthropic catalyst is doing real work. Tomorrow's FOMC (Oct 28, 14:00 ET) and GEV pre-market earnings are co-binary events that will either lock in or demolish today's gains.
 
 ---
 
 ## Moves that matter
 
-- **S&P 500** 7,676.77 (+0.70%): Recovered from the Oct 22 lows (~7,400 area, -3.6% off the range after TSLA wipe), but still 1.6% below the Aug 13 ATH of 7,799. Four-index advance, but the move is narrow by sector — without the AI-narrative names, the tape is flat. Sources: TheStreet, Yahoo Finance; 16:16 ET.
-- **Anthropic S-1** (private, prospective Nasdaq listing): Public prospectus filed. Goldman Sachs/Morgan Stanley leads (JPMorgan and Citi also on ticket), >$60B target raise. Pentagon revenue-loss risk called out as a material risk factor. The single catalyst behind today's session — it is the first direct AI monetization public-market proof-of-concept since the Oct 22 capex-cut panic, which is exactly what the AI-infra basket needed to stop the bleed. Source: CNBC, allocations.com; 16:16 ET.
-- **GEV (GE Vernova)** ~$860 (+4.79–5.6%): Largest watchlist move, but only a partial reversal. Oct 22 wipe: $926 → $815 (-11.64%). Today's bounce: ~$815 → ~$860 = approximately 45% of the loss recovered. Options market is pricing ±$91.86 (±8.92%) for Q3 earnings pre-mkt Wednesday Oct 28 — consensus EPS $4.01–$4.03, revenue ~$12.07B. Q2 context: EPS $2.47 vs $3.17 consensus miss. The timing creates sequencing risk: GEV trades 3.5 hours before the FOMC decision, so if Q3 misses, power/grid names will be under pressure going into the 2:30PM Warsh read. Source: earningswhispers.com, gevernova.com; 16:16 ET.
-- **UST 10Y** 4.986% (-0.2bps); **2Y** 4.71% (+2bps); **2s10s = +27.6bps** (computed: 4.986% − 4.710% = 0.276%). Intraday bear-flattener — 2Y rose 2bps on FOMC eve positioning while 10Y was effectively pinned. Curve remains positively sloped. The 10Y has not retaken 5.00% despite WTI $102/Brent $111 — the 88%-hold priced at Oct 28 is doing the anchoring. Sources: CNBC, SOFR Rate; 16:16 ET.
-- **DXY** ~101.67 (firm): Month-end rebalancing models buying USD. Five central banks meeting this week (Fed, BoJ, ECB, BoE, RBA) — all 88%+ priced to hold — suppresses vol but supports the dollar on carry grounds. GBP/USD ~1.335, the G10 laggard: UK Budget Wednesday adds fiscal uncertainty. EUR/USD ~1.1184 (-0.30%). Sources: FXStreet, Newsquawk; 16:16 ET.
-- **WTI** $102.72 (-0.5%), **Brent** $111.84 (~flat): The -0.5% WTI move on diplomatic noise is noise. What matters is the level: crude's energy component is roughly 6% of the CPI basket. WTI at $102 sustained vs a September average of ~$95 represents approximately +7% MoM energy-input appreciation — that adds roughly +0.4pp to October CPI headline MoM. At that pace, Oct CPI headline could print 3.8–4.0% YoY vs September's ~3.6%, directly ratcheting the Dec 9 hike probability from the current 78.9% toward 85%+. Sources: TradingView/Benzinga, ABC News; 16:16 ET.
+- **S&P 500** ~7,745 (+0.9% midday): broad positive. Nasdaq leading vs Dow lagging — classic tech-rotation risk-on pattern. VIX ~18.4 (−5.5%) — risk-on but not complacent ahead of FOMC. (Sources: 247wallst midday update, Newsquawk opening, Oct 27 2026.)
+- **10Y UST** ~5.003% / **2Y** ~4.741% / **30Y** ~5.316% (CNBC, Oct 27 midday): **2s10s = 5.003 − 4.741 = +26.2bps** (computed). The curve has been grinding tighter all month on September's hot CPI (+3.7% YoY). Rates holding at 5% is what's allowing equities to rally — a break above 5.10–5.15% on 10Y would flip the read.
+- **Brent** ~$111 (Jan'27 contract, Newsquawk range $109.53–$111.91) / **WTI** ~$102–103: Down for a second consecutive session on Iran-Oman corridor diplomacy. Still above $100 — the embedded inflation tail that makes any FOMC hold less clean. Ras Tanura refinery was hit by missiles over the weekend; supply concern capped the oil decline.
+- **Gold** ~$4,006–4,026 (mixed sources, Oct 27 intraday): Slightly soft as risk-on unwinds some safe-haven bid. Holding above $4,000 — that tells you the rally is tactical, not a structural repricing of the inflation/fiscal tail.
+- **DXY** ~102.3 (+0.31%, Newsquawk/Alberto DD): Mild dollar bid ahead of FOMC. Adds a marginal headwind to risk-on and caps the gold rally.
+- **GEV** ~$855–860 (Oct 26 close; today unconfirmed): Reports pre-market Oct 28. Options imply ~6.7% move. Down ~28% from Jul 6 ATH ($1,195) — sustained pressure from AI-capex financing debate. Tomorrow's print (MW backlog, grid-services margin guidance) is the single most important physical-layer data point of the week. Ex-dividend date is today ($0.50/qtr).
 
 ---
 
 ## AI-infra basket
 
-Broad recovery driven by the Anthropic S-1 catalyst. NVDA +2.2% (30-day realized vol 24.8%, ATM IV 37.6% per Oct 19 options tracker — elevated heading into Nov 17 earnings); AVGO +2.2% (directional confirmation); MSFT +1.0% ahead of Wednesday AH earnings. GEV standout at +4.79–5.6%, but the math is incomplete: $860 is 45% of the Oct 22 move recovered, and Wednesday's earnings carry a ±$91.86 options-implied move that dwarfs today's gains. Power/grid names (VST, CEG, ETN) lack confirmed same-day closes but directionally consistent with GEV. The basket is bifurcated by revenue structure: contracted-revenue names (GEV turbine backlog, CEG nuclear PPAs) should be less sensitive to an Azure guide miss than multiple-dependent silicon/networking (NVDA, ANET, CRDO) — but correlation runs high on narrative days when all AI-capex names move together. The Wednesday MSFT Azure growth rate is the silicon/networking fulcrum; GEV's backlog reaffirmation is the power/grid separating catalyst.
+Broadly bid on the Anthropic S-1 — AI demand signal back in the window after weeks of circular-financing skepticism. Power/grid (GEV, VST, CEG) and silicon (NVDA, AVGO) both getting a lift; NVDA was down ~7.6% MTD through Oct 26 so today is partial retracement. The forward binary is GEV's earnings tomorrow: a strong backlog print (GW ordered, improved turbine/grid margins) reverses last week's −11% TSLA-capex-cut damage; a guide cut sends the basket another leg lower independent of FOMC. META's $95B equity offering to fund AI spending (announced today) is the hyperscaler capex confirmation — demand is real, the debate is about valuations and timing, not the cycle itself.
 
 ---
 
 ## Deals & IPOs
 
-**Anthropic S-1**: Public prospectus filed today. Goldman Sachs/Morgan Stanley leads, $60B+ Nasdaq target, institutional roadshow expected mid-October, listing tentatively around November. Pentagon revenue-loss risk flagged as material. No pricing timeline given yet. Sources: CNBC, allocations.com; 16:16 ET.
-
-**Surgery Partners / Bon Secours**: Nearing ~$5.7–6B acquisition. Healthcare services consolidation.
-
-**BASF / Evonik**: BASF reportedly raised offer to >€11B — European industrial M&A active.
-
-Sources: Seeking Alpha M&A feed, CNBC; 16:16 ET.
-
----
-
-## Fed-meeting odds
-
-Fallback dashboard: fomc-dashboard-sigma.vercel.app/fed, generated_at 2026-10-27 01:38 ET (engine CLI timed out this run; figures reflect ZQ futures as of Oct 26 close).
-
-- **Oct 28, 2026 FOMC**: hike 12.0% / hold 88.0% / cut 0% (ZQ futures); cumulative vs 3.75–4.00%: higher 12.0%. Note: the internal model puts Oct 28 hike at 82.7% — a 70.7pp gap vs the 12.0% market print. The model is driven by inflation/employment data; market pricing incorporates institutional positioning ahead of a known meeting. The gap is wide enough to flag: if Warsh uses language that maps to the model's read (sticky core CPI, oil above $100, labor market not clearly deteriorating), the repricing toward 82.7% would be violent on short notice.
-- **Dec 9, 2026**: hike 78.9% / hold 21.1% / cut 0%; cumulative vs 3.75–4.00%: higher 81.4%. SOFR options cross-check (Atlanta Fed, 2026-10-23): above 88.3% vs futures 81.4% — gap 6.9pp, within the 10pp threshold. No disagreement to flag.
-- **Jan 27, 2027**: hike 37.1%; cumulative higher 88.3% (SOFR options: 84.0%).
-- **Mar 17, 2027**: hike 66.4%; cumulative higher 96.1%.
-
-Current range: 3.75–4.00% (set 2026-09-16 +25bp hike). EFFR 3.880% (10-day median). CME FedWatch cross-check (TradingKey/Morningstar citing CME, ~Oct 25): hold ~90.6% / hike ~9.4% — within 3pp of the dashboard's 88.0/12.0, no discrepancy to flag.
+- **Anthropic S-1 filed Oct 26**: ANT on Nasdaq, price/share count still blank. Revenue $16.3B H1 2026; net loss $80.7B (mostly $72.4B non-cash convertible-note charge — actual cash burn substantially less). Expected Nasdaq debut before Thanksgiving. Valuation range in reports: $1.5T–$2.0T. OpenAI deferred IPO to 2027. GS left lead.
+- **META $95B equity offering** (today): Announced to fund AI infrastructure spending. Demand-side confirmation for the capex cycle.
+- **LSEG / Octus** $3.54B (Oct 23); **GTCR+Elliott / CCC Intelligent Solutions** $6.1B (Oct 17); **EQT / Range Resources** ~$50B all-stock (date unconfirmed).
 
 ---
 
 ## The sensitivity
 
-**Wednesday Oct 28 has four overlapping catalysts in a 5-hour window:**
-1. **GEV Q3 earnings, pre-mkt, webcast 7:30AM ET** — consensus EPS $4.01–$4.03, rev $12.07B, options-implied ±8.92%.
-2. **Warsh FOMC decision, ~2:30PM ET** — 88% priced to hold.
-3. **MSFT earnings AH, ~5:30PM ET** — Azure growth rate is the AI-capex read-through.
-4. **GOOGL earnings AH, ~5:45PM ET** — Google Cloud growth is the secondary read.
-
-GEV trades first — if it misses (repeat of the $2.47 vs $3.17 Q2 pattern), power/grid names are offered into the FOMC window, which amplifies any Warsh hike surprise.
-
-**Scenario table with supporting mechanics:**
-
-| Scenario | Trigger | Mechanism | Basket move |
-|---|---|---|---|
-| Hold + Azure ≥40% | Warsh holds, MSFT Azure ≥40% growth | AI-capex cycle affirmed; Oct 22 narrative dead. Historical analog: Jul 30, MSFT Azure $100B/43% beat → Nasdaq +2.47%, AI-infra basket +4-5%. | +4–6% AI-infra basket |
-| Hold + Azure <35% | Warsh holds, MSFT Azure <35% | Azure miss compounds the TSLA-capex-cut narrative. GEV options-implied move alone is ±8.92%; NVDA 30-day realized vol 24.8% means a 2-sigma down day is -3.5%. Silicon/networking at high-beta (NVDA ~1.4x to NDX) leads down; power/grid follows on narrative correlation. | -5–8% AI-infra basket |
-| Warsh hikes | +25bp surprise, 12% priced | Short end: 2Y reprices +20–25bps (currently 4.71%). 10Y overshoots from 4.986% toward 5.25–5.35% on "not done yet" language (Aug 18 session showed Nasdaq -1.33% on 30Y at 5.29% alone; a full hike is a 3-sigma event at current 12% pricing). AI-infra basket at ~1.7x SPX beta: Oct 22 analog was -4.6% Nasdaq → -10-12% for basket. A hike adds a rate-shock layer on top. | -8–12% AI-infra basket; 10Y to 5.30%+ |
-
-The one variable that gates all three: **Warsh's statement language post-decision.** A hold with hawkish language ("further firming may be warranted" = Dec hike telegraph) raises 10Y 5–10bps without the full hike shock, and maps to the hold + Azure-miss range. A hold with neutral language + Azure ≥40% validates today's rally. The hike scenario requires overriding 88% market consensus — possible given the 70.7pp model-vs-market gap, low-probability but high-consequence.
-
-_Correction (marker already set in state.md): Oct hike odds quoted 09-23–10-01 (37–73%, sourced secondhand as "CME FedWatch") could not be reproduced. ZQ futures and Atlanta Fed SOFR options priced the hike at Dec 9; Oct 28 per today's dashboard snapshot: 12.0% hike. Older reads in wiki/raw are left unchanged as the record._
+Tomorrow's FOMC (Oct 28, 14:00 ET) is the single flip. Oct 28 hike priced at 12% / hold 88% (ZQ futures, snapshot 2026-10-27 01:38 AM). **Warsh holds + dovish-neutral language** (acknowledging weak NFP trend, CPI progress) → 10Y pulls to 4.85–4.90%, Anthropic rally extends, AI basket +3–5%. **Warsh holds + hawkish-neutral** (his default: sticky oil-embedded CPI, Dec 9 at 79% hike odds) → 10Y stays pinned near 5%+, today's gains stall, Nasdaq gives back 0.5–1.0% into close. **Hike scenario (12%)** → 10Y through 5.30%+, AI basket −8–12%, Anthropic rally fully retraced in one session. **GEV pre-market (concurrent binary):** guide cut on backlog → basket −5–7% regardless of FOMC outcome.
