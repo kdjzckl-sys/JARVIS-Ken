@@ -22,6 +22,8 @@ crm_link: ""
 packet: drafted
 resume_as_of: 2026-10-27
 cv_variant: "AI FOUNDER"
+ats: "pass (2026-10-27)"
+reviewed: 2026-10-27
 sourced: 2026-08-09
 applied: ""
 revisit: 2026-11-10
@@ -64,28 +66,19 @@ It is a real shot, not a formality.
 
 ## Eligibility check
 
-**Eligible — and named.** *"Current college freshman, sophomore, or junior."* Kenneth is class
-of 2029, a sophomore in the fall of 2026, applying for the summer of 2027. He clears it with
-room, and the grant's junior-year framing makes sophomore the ideal application year.
+**Eligible.** The 2027 page (re-read first-party 10-27) asks for current college students with
+US work authorization who show exceptional ability. The prior cycle named "freshman, sophomore,
+or junior"; the 2027 wording is broader and still covers him. He is class of 2029, a sophomore in
+fall 2026, applying for Summer 2027, and the stipend is still framed *"to help offset junior year
+education costs"*, which is the sophomore applicant.
 
-**US work authorization** is a stated requirement.
+**US work authorization** is a stated requirement: his to confirm.
 
-## Dates — read the confidence flag
+## Dates
 
-The live page is **last cycle's**: *"Thrive Capital Summer Fellowship 2026"*, banner
-**"Application is closed,"** with the published timeline *"Application Deadline, December 1,
-2025 · Interviews Begin, December, 2025 · Fellows Selected, February, 2026."*
-
-So the observed cycle ran: deadline **early December**, interviews immediately after,
-selections in **February**, internship **June–August**.
-
-`closes: 2026-12-01` is that pattern **rolled forward one year and is `date_confidence:
-estimated`.** It is not a stated date and must not be planned around as one. What *is* stated
-is the shape of the cycle, which is enough to set a check schedule.
-
-**`revisit: 2026-10-01`**, then weekly. The page to watch is `fellows.thrivecap.com` — it is a
-single-page site that will simply flip to the 2027 edition, so a change in the year on that
-page is the entire signal.
+Stated first-party on the 2027 page (read 10-27): *"Application Deadline December 11, 2026"*,
+interviews begin January 2027, fellows selected February 2027. `date_confidence: stated`. The
+12-01 dates in the log below are the prior cycle and the old estimate, both superseded.
 
 ## Referral path
 
@@ -112,6 +105,8 @@ No ask generated; extro is 23 drafts deep unsent.
 - 2026-10-22: Revisit was due today; not re-read this pass (turn budget spent on the queue re-verification and the Mizuho lead). Close 12-01 is 40 days out. Pushed to 10-24.
 - 2026-10-27 (hunter, S&T insight sweep): fellows.thrivecap.com re-read first-party (HTTP 200). The Summer 2027 cycle is now OPEN: "Today, we are excited to open the Summer 2027 Thrive Fellowship application", "Application Deadline December 11, 2026", "Interviews Begin January 2027". watch -> open, closes 2026-12-11 stated (was 12-01 estimated). Apply button is JS-rendered, so apply_url is the program page. Score 84 with NO packet: a packet is owed before 11-10. Not built this pass (brief was S&T insight programs).
 - 2026-10-27 (hunter daily, re-fire): fellows.thrivecap.com re-read first-party. Title "Thrive Capital Summer Fellowship 2027". Deadline "December 11, 2026", interviews "January 2027", selected "February 2027". **Two changes from last cycle, both recorded:** eligibility is now "Current college student with US work authorization" (was "freshman, sophomore, or junior"), and location is "Based in New York or San Francisco" (was New York only). Neither hurts him; the stipend is still framed for "junior year education costs". The page lists no application questions; the form is JS-rendered and was not opened (hunter never touches a live portal). **Packet built** (AI FOUNDER resume) and fresh-eyes reviewed before queueing.
+- 2026-10-27 (hunter scan, evening): ATS gate run on the full 2027 posting text: hard checks pass (exit 0), keyword coverage 20% (irrelevant for an essay fellowship). Stale Eligibility/Dates sections rewritten to the 2027 page.
+- 2026-10-27 — reviewer: BLOCKING unsupported claim removed from A3 ("I've run outbound into real-estate brokerages" is on neither the CV nor content.py). A1 rewritten to open on Thrive Holdings, pitch an embed-with-Holdings evaluation project (the posting's own example) and drop the learner framing and generic lines; A3 now takes on the tension between its services-to-software thesis and Holdings' model directly. "The risk is real" filler cut.
 
 ## Packet
 
@@ -127,11 +122,11 @@ No ask generated; extro is 23 drafts deep unsent.
 
 ### A1: "Tell us about yourself" / "Why Thrive?" (~200 words)
 
-> I'm a Mathematical Finance sophomore at Seton Hall who started writing production software and didn't stop. This year I founded two companies. Auctus Systems & Ops builds custom software, automations and agent systems for operators in M&A, real estate, capital markets and consumer products, sold on a build fee plus a monthly retainer. Alt. Ego is a consumer identity-intelligence platform I'm taking to beta.
+> Thrive Holdings is running, at scale, the experiment I've been running small: put AI to work inside service businesses. This year I founded Auctus Systems & Ops to do that for operators in M&A, real estate, capital markets and consumer products, sold on a build fee plus a monthly retainer. I'm also building Alt. Ego, a consumer identity-intelligence platform headed to beta. I'm a Mathematical Finance sophomore at Seton Hall.
 >
-> Building them taught me that the model is never the hard part. Verification and distribution are. It also showed me what I don't know: how a fund sees across hundreds of companies, which bets compound, and which teams pull ahead once the product works.
+> Auctus taught me where these deployments break. The model is rarely the problem. The problem is wiring it into the spreadsheet, CRM and inbox the operator already runs, then checking the output before anyone acts on it. That's why every lead my own pipeline produces passes a deterministic gate before it can be contacted.
 >
-> Thrive is where I'd want to learn that. I've made product decisions as a builder, and I'd like to see how they look from the investing side. I'd bring an operator's instinct for what's hard to build, and I'll check my own numbers before anyone else has to.
+> That's the project I'd want at Thrive: embed with Holdings teams, measure where models fail on real work, and build the evaluation and verification tools that make each fix faster. I'd also bring a view Thrive may not share, laid out in my idea below, and I'd want to test it against your portfolio rather than defend it.
 
 ### A2: "What have you built?" (~220 words)
 
@@ -145,11 +140,11 @@ No ask generated; extro is 23 drafts deep unsent.
 
 > Most small and mid-sized businesses will get AI through a person, not through a product.
 >
-> I've run outbound into real-estate brokerages and screened lower-middle-market companies from their CIMs and P&Ls. These businesses don't lack tools. What they lack is anyone who can wire a model into the spreadsheet, the CRM and the inbox they already run. That's what Auctus is built to do, and building our own pipeline taught me the expensive part is integration and verification, not the model.
+> As a deal-sourcing intern at Acquisition Network I screened 300+ lower-middle-market companies from their CIMs and P&Ls, and through Auctus I build automation for operators. These businesses don't lack tools. What they lack is someone who can wire a model into the systems they already run.
 >
-> The company I'd back is the one that turns that service motion into software. I'd start with lower-middle-market deal teams: an agent that reads a CIM and a P&L and returns a screen ranked against the mandate. I screened 300+ of those as an intern at Acquisition Network. Services firms find the demand first. A product company captures it once the playbook stops changing.
+> The company I'd back turns that service motion into software, starting with lower-middle-market deal teams: an agent that reads a CIM and a P&L and returns a screen ranked against the mandate. Services firms find the demand first. A product company captures it once the playbook stops changing.
 >
-> The risk is real. Vertical agent companies can stall as services businesses with software margins on a slide. So the metric I'd watch is deployment time per new customer. If it falls with every customer, it's a product. If it doesn't, it's a consultancy.
+> That's also my open question for Thrive Holdings. If a long-term owner can push AI through 75+ service businesses directly, the standalone vertical-software company may never get its opening. I'd want to find out which side is right. The metric I'd watch is deployment time per new business. If it falls with every deployment, the software is real. If it doesn't, it's still a services business with software margins on a slide.
 
 ### A4: "Anything else?" / optional (~60 words)
 
