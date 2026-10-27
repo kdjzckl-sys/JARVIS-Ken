@@ -1,10 +1,10 @@
 {
-  "digest": "177bd151cf97429188f41331ca9df4720810526d4dee5854da116984f3ab9b0b",
+  "digest": "bc551e62da618093f981435e274b28220c71358e102cde9c01ef971be952e3df",
   "files": {
-    "os/forge/st-autosend/policy.py": "f1bdcec0934c4093901335f9a12a999f991886d8a66f85d641ade9ae9658640d",
+    "os/forge/st-autosend/policy.py": "01ddf9707d94ae3ccb2262a1315c8a2c9ee92f21893ec6b0a4462c84816a292c",
     "os/forge/st-autosend/ledger.py": "cb254e0762090c8a62a2773496ccfce03515ff6ac5e59a637f9a5914956d8909",
-    "os/forge/st-autosend/transport.py": "4ec61f7627079ece691eafc6d3c447e01527836fae403c3a8ca8653e45f1b835",
-    "os/forge/st-autosend/run.py": "7f0ea4bd485890650283ccba3a24d8d9f5aacd7584b4665d6967bcabee9362e3",
+    "os/forge/st-autosend/transport.py": "21d6cc11d40776341f6b27dbe108f88ce06416dc4871d4c04e20d6f37a13e4c0",
+    "os/forge/st-autosend/run.py": "2f6e105d08202bf1926d94b0b0aabd83eddfcada92804fbb99c66b9860f535d9",
     "os/forge/st-autosend/writethrough.py": "473a3d31ec781e939c86a51e8fa8a8f10c68ec2642ddb98041187bd962898423",
     "bin/outbound/human_voice.py": "c30d4048241cba0d5795d6202a109878b5c109818e036cc6fc06b60ae8882324",
     "os/career/outreach/gate.py": "b5f0418db15c96a10fb584baf51125fb46c4aed6d2794606e4d99b105bfd8081",
@@ -17,7 +17,7 @@
     "bin/career/send_day.py": "52aed7b0b889db44c6cac345ae22ab62103bbded4cc54af84ae4a4ce37322df6",
     "os/career/outreach/confirmed-claims.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "bin/network/mark_sent.py": "74687d91a1a13ec51b6fcbe8766eb548208022acdb781911141e3b6f8e3aa473",
-    "bin/loops/guard.ps1": "188fe09d8d4adf49e36f322a5717a9d95fe03b33b3171007372b1832a03292a5",
+    "bin/loops/guard.ps1": "9a723dcb409ae8c7ac9cbccb1ff082a06954f42aab24ea44f0bf8aaa1ffd0e70",
     "bin/loops/agent-loop.ps1": "3a2c0bd23d6eadd2c477f7462d8272d012b43000f72934b21d2276e9fefa4c6f"
   }
 }

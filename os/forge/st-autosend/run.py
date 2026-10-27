@@ -226,6 +226,10 @@ def preflight(L: Ledger, live: bool, now: dt.datetime) -> list[str]:
         b.append("--live not passed")
     if os.environ.get("ST_AUTOSEND_ALLOW") != "1":
         b.append("ST_AUTOSEND_ALLOW != 1")
+    # RG3-P3-1: without -I, a usercustomize.py in the (loop-writable) user site runs inside the
+    # live sender with the arm variable set.
+    if live and not sys.flags.isolated:
+        b.append("live send must run under python -I")
     if L.killswitch.exists():
         b.append(f"KILLSWITCH present ({L.killswitch})")
     broken = L.verify()

@@ -28,6 +28,7 @@
   "ink": "#07080B",
   "accent": "#7FD3E6",
   "glow": "#2E6E80",
-  "push_y": 40
+  "push_y": 35,
+  "hook_frames": 166
  }
 }

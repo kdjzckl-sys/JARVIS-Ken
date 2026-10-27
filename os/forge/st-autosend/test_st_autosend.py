@@ -15,6 +15,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -327,6 +328,12 @@ class ClaimAllowlist(unittest.TestCase):
         "Would you be open to a call with a former Jefferies intern?",
         "Fresh off a summer internship at Jefferies.",
         "Last summer on the Citadel rates desk taught a lot, so I'd like to hear how you see it.",
+        # ultron regate3 RG3-P2-2: five variants that passed the regate2 rule
+        "I'd like to hear how you got started, having just interned at Citadel.",
+        "I'd like to hear how you got started, after a summer interning at Citadel.",
+        "Would you speak with a Citadel summer intern for fifteen minutes?",
+        "Quick note from a Jefferies alum: I'd like to hear how you got started.",
+        "I'd like to hear about the desk (interned at Citadel this summer).",
     ]
     PASS = [
         "Hi Pat,",
@@ -339,6 +346,8 @@ class ClaimAllowlist(unittest.TestCase):
         "I'm curious how the desk changed after 2023.",
         "I'm happy to work around your schedule.",
         "Thanks,",
+        # real queue sentence, 10-27 FP scan: a job posting, not a self-claim
+        "Loop's Taxable Sales & Trading 2027 Summer Intern posting is for a rising college Junior or Senior.",
     ]
 
     def test_claims_go_manual(self):
@@ -531,6 +540,43 @@ class Preflight(unittest.TestCase):
         self.assertTrue(any("next slot" in x for x in b))
         b = R.pacing_blockers(self.L, t + dt.timedelta(minutes=10))
         self.assertTrue(any("under 20 min" in x for x in b))
+
+    # ---- ultron RG3-P3-1: a live send must run under python -I
+    def test_live_requires_isolated_mode(self):
+        t = dt.datetime(2026, 10, 27, 15, 0, tzinfo=UTC)
+        with mock.patch.object(R.sys, "flags", mock.Mock(isolated=0)):
+            self.assertTrue(any("python -I" in x for x in R.preflight(self.L, True, t)))
+            self.assertFalse(any("python -I" in x for x in R.preflight(self.L, False, t)))
+        with mock.patch.object(R.sys, "flags", mock.Mock(isolated=1)):
+            self.assertFalse(any("python -I" in x for x in R.preflight(self.L, True, t)))
+
+    # ---- ultron RG3-P3-2: Session.stop() reaps Chrome even when taskkill fails
+    def test_stop_kills_when_taskkill_fails(self):
+        import transport as T
+        s = T.Session.__new__(T.Session)
+        s.proc = mock.Mock(pid=4242)
+        with mock.patch.object(T.subprocess, "run", return_value=mock.Mock(returncode=128)):
+            s.stop()
+        self.assertIsNone(s.proc)
+
+    def test_stop_waits_after_taskkill(self):
+        import transport as T
+        s = T.Session.__new__(T.Session)
+        p = mock.Mock(pid=4242)
+        s.proc = p
+        with mock.patch.object(T.subprocess, "run", return_value=mock.Mock(returncode=0)):
+            s.stop()
+        p.wait.assert_called()
+        p.kill.assert_not_called()
+
+    def test_stop_failed_taskkill_calls_kill(self):
+        import transport as T
+        s = T.Session.__new__(T.Session)
+        p = mock.Mock(pid=4242)
+        s.proc = p
+        with mock.patch.object(T.subprocess, "run", return_value=mock.Mock(returncode=128)):
+            s.stop()
+        p.kill.assert_called_once()
 
     def test_killswitch_blocks(self):
         self.L.kill(["x"])

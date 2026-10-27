@@ -1,9 +1,9 @@
 {
  "src": "C:/Users/lionelke/Downloads/JARVIS/os/altego/reels/2026-10-26-loom-runway/stock/src/mixkit-31406-1080.mp4",
- "ss": 2.2,
+ "ss": 1.55,
  "crop": "607:1080:150:0",
  "hook": "you’re a Lover if you’ve reread<br>one text eleven times trying<br>to work out what the period<br>at the end meant.",
- "hook_top": 380,
+ "hook_top": 1080,
  "cap_bg": "#ffffff",
  "cap_fg": "#0b0b10",
  "shade": 0.0,
@@ -28,6 +28,7 @@
   "ink": "#0A0712",
   "accent": "#9B86FF",
   "glow": "#5B3FD0",
-  "push_y": 45
+  "push_y": 25,
+  "hook_frames": 138
  }
 }

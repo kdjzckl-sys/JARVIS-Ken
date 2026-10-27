@@ -108,10 +108,19 @@ class Session:
     def stop(self) -> None:
         if self.proc is None:
             return
+        # RG3-P3-2: verify Chrome is actually gone before the deferred write-throughs run
+        # (RG2-P2-2's window). A nonzero taskkill or a proc still alive after 10 s gets kill() + wait.
         try:
-            subprocess.run(["taskkill", "/PID", str(self.proc.pid), "/T", "/F"], capture_output=True, timeout=20)
+            r = subprocess.run(["taskkill", "/PID", str(self.proc.pid), "/T", "/F"], capture_output=True, timeout=20)
+            if r.returncode != 0:
+                raise OSError("taskkill exit %d" % r.returncode)
+            self.proc.wait(timeout=10)
         except Exception:  # noqa: BLE001
-            self.proc.kill()
+            try:
+                self.proc.kill()
+                self.proc.wait(timeout=10)
+            except Exception:  # noqa: BLE001
+                pass
         self.proc = None
 
     async def open_tab(self, url: str):

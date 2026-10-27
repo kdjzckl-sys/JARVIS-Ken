@@ -475,14 +475,21 @@ PRONOUNLESS_CLAIM = re.compile(
 # intern"). Unanchored, and each shape names the WRITER, never the recipient, so
 # "after starting in public finance" (gayl-mileszko) stays clear: only "interning" /
 # "trading" follow "after" here.
+# Re-gate 3 RG3-P2-2 (ultron 10-27): up to 2 words between "having" and the verb ("having just
+# interned"), "after a summer interning", a bare "summer/former intern|analyst|trader" anywhere
+# ("a Citadel summer intern"), "alum", and a parenthetical claim ("(interned at Citadel ...)").
+# Fail-closed: a hit routes the message to manual, it never rewrites it.
 PRONOUNLESS_CLAIM_ANY = re.compile(
-    r",\s*having (?:interned|worked|traded|built|run|ran|founded|started|covered|managed|led|pitched)\b"
+    r",\s*having(?: \w+){0,2} (?:interned|worked|traded|built|run|ran|founded|started|covered|managed|led|pitched)\b"
     r"|\b(?:a|another) (?:former|fellow|current|summer)(?: [\w&.'-]+){0,3} (?:intern|analyst|trader|associate)s?\b"
+    r"|\b(?:summer|former) (?:intern|analyst|trader)s?\b(?! (?:posting|program|programme|role|position|class|recruiting|application|opening)s?\b)"
+    r"|\balum(?:nus|na|ni|nae)?\b"
+    r"|\([^)]*\b(?:interned|interning|worked|traded|trading)\b[^)]*\)"
     r"|\bas an? \w+ who\b"
     r"|\b(?:co-?vp|vp|president|founder|co-?founder|captain) here\b"
     r"|^(?:fresh off|last summer|this summer)\b"
     r"|\bgiven an? (?:summer|semester|year)\b"
-    r"|\bafter (?:interning|trading)\b",
+    r"|\bafter (?:(?:a|the) \w+ )?(?:interning|trading)\b",
     re.I)
 
 

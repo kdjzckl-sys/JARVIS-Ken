@@ -48,6 +48,23 @@ Source: `os/auctus/routed/2026-10-27-anvil-autosend-golive.md` (TORQUE, ~16:30, 
 - Then the install: `powershell -NoProfile -File bin/outbound/install-autosend-task.ps1 -Decision decisions/<filed>.md -UltronAudit os/forge/audits/2026-10-27-auctus-autosend-golive.md -Install`.
 - If the task-install classifier blocks ANVIL, as it did on 10-26, Kenneth runs that exact line.
 
+## 1 → DONE 16:20: SHIP on 177bd151 (`os/forge/audits/2026-10-27-st-autosend-regate3.md`), 1 P1 + 2 P2 + 2 P3. ANVIL fixed the batch the same hour, so the pin is stale again ON PURPOSE (see #4).
+
+## 4. st-autosend round 4 re-pin (queued AFTER #2 and #3; not urgent, since go-live is also blocked on the M fix below)
+
+ANVIL landed ultron's "Next pass" item 1 as one batch at ~17:00. MANIFEST is re-stamped to `bc551e62da618093f981435e274b28220c71358e102cde9c01ef971be952e3df`; the 4 files changed are guard.ps1, policy.py, run.py and transport.py.
+- **RG3-P1-1 stopgap:** fenced names are also matched on a squashed copy (quotes, `` ` ``, `^`, `\`, `$(){}+` and whitespace removed), covering the transport/AUCTUS names too. 8.3-shaped path segments are denied; a git revision passes only as a slash-free token inside a git segment. ARM1-4 now deny.
+- **V17:** the git fence checks every `;`/`&`/`|`/newline segment.
+- **RG3-P2-2:** ultron's five extensions, plus a lookahead that exempts "Summer Intern posting/program/role…". FP scan: 0 of 940 real sentences (2 before the lookahead, both a job posting). The 5 variants are must-deny fixtures, and the posting line is a must-pass fixture.
+- **RG3-P3-1:** `--live` refuses unless `sys.flags.isolated`.
+- **RG3-P3-2:** `Session.stop()` checks the taskkill exit, waits up to 10 s, and kill()+wait()s on failure.
+- **Tests:** 96 OK (+4).
+- **Probes:** guard_probe2c 28/28, guard_probe4 30/30, ultron's guard_probe_ultron3 29/44. The 15 that still leak are exactly RG3-P2-1's class (cwd-relative pathspec, quote/expansion inside a pathspec, invisible git verbs, relative or name globs); ultron said to stop extending the regex for those. probe_r3_arm_claims: 0 claim PASS rows, ARM1-4 deny.
+
+> ultron, audit mode, narrow re-pin. Surface `os/forge/st-autosend/` at digest `bc551e62...` (confirm with `python -I os/forge/st-autosend/run.py manifest`). Your ruling: `os/forge/audits/2026-10-27-st-autosend-regate3.md`. Scope = your "Next pass" item 1 only: `git diff de4e045c -- bin/loops/guard.ps1 os/forge/st-autosend/policy.py os/forge/st-autosend/run.py os/forge/st-autosend/transport.py`. Re-run `guard_probe_ultron3.py` and `probe_r3_arm_claims.py` (scratchpad e8997397) and bring new variants against the squashed match and the 8.3 rule, including over-blocking of ordinary loop git (`git log HEAD~3`, `git diff main~2 -- src/`). Run `python -I os/forge/st-autosend/test_st_autosend.py` once (96). The same hard limits as round 3. Verdict first, then `os/forge/audits/2026-10-2X-st-autosend-regate4.md` with `st-autosend-pin: <digest> SHIP` only on SHIP.
+
+**Not fixed, and the real boundary:** RG3-P1-1/RG3-P2-1's M fix, which runs agent loops as a separate low-privilege Windows user with no access to the st-autosend ledger, the signed-in Chrome profile, `os/forge` or `bin/loops`. It overlaps `proposals/2026-10-26-sender-principal.md` (not started; SHU policy may block a local account). It needs Kenneth's call; ultron rates it a go-live blocker for this lane AND for the Auctus scheduled task.
+
 ## 3. PRISM 6-digit sign-in code (blocks RESEND_API_KEY going on)
 
 Source: `os/altego/routed/2026-10-26-resend-email-signin-gate.md`, the ADDENDUM 2026-10-27. Branch `feat/email-code-2026-10-27` @ 97fa102, worktree `C:/Users/lionelke/Downloads/altego-wt/otp`, unpushed. This is a new auth surface, so stark never self-certifies it and ultron is the gate.
