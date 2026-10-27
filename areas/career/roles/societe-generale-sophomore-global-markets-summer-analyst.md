@@ -45,3 +45,12 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 ## Log
 - 2026-10-05 — Sourced in OUTCRY-requested bank insight-program sweep. Watch, revisit 2026-12-15 for the Summer 2028 sophomore GM SA req.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).
+- 2026-10-27 - OUTCRY (re-run of the European-banks check the reaper killed). CORRECTION to the eligibility line above.
+  The mirror at hirevets.shrm.org/jobs/6954bc99b6e0e51dae25f936 (read 10-27, "posted 10 months ago") titles it
+  "2027 Sophomore Global Markets Summer Analyst Program - New York" and gates it: "Pursuing an undergraduate degree with a
+  graduation date between December 2028 and June 2029." / "Current freshmen are eligible to apply". That is class of 2029,
+  recruited as freshmen around Dec 2025-Jan 2026. The Dec 2027-Jun 2028 window belongs to the separate (non-sophomore)
+  "2027 Global Markets Summer Analyst Program - New York" (official ref 25000QJ1, published 2025-12-29). So his sophomore
+  edition already ran and closed (all SG offer pages 404; careers.societegenerale.com search is JS-only, not verifiable
+  without a browser). Mirror only, not first-party. His next SocGen door is the standard 2028 GM SA (Dec 2028-Jun 2029
+  grads), estimated to post around 12-28 (last cycle opened 2025-12-28). The revisit of 12-15 stands; the target is that req.
