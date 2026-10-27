@@ -372,3 +372,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-27 12:43] clipping ingested (auto): **Multi-Agent Debate for Belief Optimization in Defeasible Domains**
 [2026-10-27 12:56] aston ran — JARVIS/wiki/raw/agents/aston/2026-10-27-nj-hvac-owner-reach.md (turns=24, cost=$2.0491)
 - [2026-10-27 12:50] clipping ingested (auto): **Terminus-4B: Can a Smaller Model Replace Frontier LLMs at Agentic Execution Tasks?**
+- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-10-27): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
