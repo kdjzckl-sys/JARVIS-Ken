@@ -2,7 +2,7 @@
 source_id: 2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age.md
 queued: 2026-10-27 12:50:59
-status: pending
+status: ingested
 ---
 
 # Brief: Terminus-4B — Small Models as Specialized Agentic Subagents
