@@ -3,6 +3,7 @@
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
 - [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-26.md — overnight fleet rollup
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-27.md — overnight fleet rollup
 
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
 
@@ -415,3 +416,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-27 05:07] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-27-executive-brief.md (turns=32, cost=$1.8393)
 [2026-10-27 05:42] vision daily run STOPPED: today's topic (configuration as an execution surface, ultron jarvis 2026-10-19 P1) was not written. No brief saved, state.md not updated, queue line left uncommented, Wire 2 not dispatched. Kenneth to decide whether to rescope or skip the topic.
 [2026-10-27 05:43] vision FAILED — no deliverable at JARVIS/wiki/raw/agents/vision (cost $2.21, turns=30, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\vision\2026-10-27T05-36-23.log)
+[2026-10-27 06:08] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-27.md (turns=20, cost=$0.8102)
