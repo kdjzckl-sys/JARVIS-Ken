@@ -9,7 +9,7 @@ Nothing is submitted, registered or sent until you do it.
 needed; 12Twenty registration encouraged. It's the cheapest live recruiting conversation on the calendar this week, and
 live conversations are the north star.
 
-## 1. Nomura NCRAM 2027 Summer Analyst: is buy-side credit research in scope? Closes **Sat 11-01**; last safe evening **Fri 10-31**
+## 1. Nomura NCRAM 2027 Summer Analyst: DECIDED 10-27, in scope. Submit by **Fri 10-31** (closes Sat 11-01)
 
 - You're eligible: "Graduating between December 2027 and June 2029", GPA 3.5+ (yours is 3.9). NYC, paid at a $70k annualized rate.
 - The catch: it's high-yield credit **research** at Nomura's asset manager. The posting says analysts "develop both research

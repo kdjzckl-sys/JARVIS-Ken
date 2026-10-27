@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-17
 applied: ""
-revisit: 2026-12-01
+revisit: 2026-12-15
 ---
 
 # Santander US — Corporate & Investment Banking Summer Analyst Program (Summer 2028)
@@ -204,3 +204,4 @@ the thing this board exists to not do.
   down — it is absent because Santander has not posted it, and `searchText:"Summer Analyst"`
   returned two requisitions today, neither of them this one.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, Los Angeles, San Francisco: select New York).
+- 2026-10-27 - **Kenneth: in scope, Markets desk only** ("M&A is not a target for me"; the Santander CIB markets track "would be in scope"). Apply to the Markets (Sales & Trading) division, never IB/M&A. CORRECTION to the 09-17 premise: the desk list IS now first-party. The Future Talent hub (fetched 10-27) lists this programme as "Application date: January 2027 - March 2027" with divisions "Investment Banking, Corporate Banking, Markets (Sales & Trading), and Global Transaction Banking". Still no class year stated (the prior cycle targeted May/June 2028 grads for Summer 2027, so Summer 2028 projects to May/June 2029, which is him). Stays `watch` until the requisition posts. revisit moved 12-01 -> 12-15 so the packet is ready before the January open. CRM door: chris-bracco.md (Santander markets). The sophomore programme is no longer on the hub, which confirms that file's `closed`.
