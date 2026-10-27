@@ -2,7 +2,7 @@
 source_id: 2026-10-27-ngm-a-plug-and-play-training-free-memory-module-for-llms
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-27-ngm-a-plug-and-play-training-free-memory-module-for-llms.md
 queued: 2026-10-27 04:38:51
-status: pending
+status: ingested
 ---
 
 # Brief: NGM — Training-Free Memory Augmentation via Pretrained Embeddings

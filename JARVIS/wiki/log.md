@@ -2711,3 +2711,12 @@ Source: `raw/web/2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-mul
 - New entity stub: `pages/entities/rocketagent.md` — [[rocketagent]] entity for the AI agent system described in arXiv:2610.06044.
 - Updated concepts: [[hierarchical-planning]] (plan-owning coordinator pattern case study), [[long-horizon-terminal-evaluation]] (in-the-wild LH engineering execution), [[graph-engineering]] (provenance-aware KG in engineering domain).
 - jarvis.md update skipped (ENOSPC on write — disk full at time of ingest; source-id will be absent from jarvis.md sources frontmatter until disk space is freed and a manual patch run).
+
+## [2026-10-27] ingest | NGM: A Plug-and-Play Training-Free Memory Module for LLMs (arXiv:2605.16893)
+
+Source: `raw/web/2026-10-27-ngm-a-plug-and-play-training-free-memory-module-for-llms.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2605.16893v2, cs.AI).
+
+- New source page: `pages/sources/2026-10-27-ngm-a-plug-and-play-training-free-memory-module-for-llms.md`. **Load-bearing**: "NGM requires neither additional embedding training nor a separately learned memory bank or external retrieval infrastructure" — repurposes backbone LLM's pretrained token embedding space via Causal N-Gram Encoder + Cosine-Gated Memory Injector; GPQA-Diamond +6.56pp, HumanEval +4.26pp, HumanEval+ +2.41pp across 6 backbones; extends to VLMs. Auctus delivery surface #113. Paper #186 in JARVIS multi-agent cluster. D104 in [[agentic-evaluation]]. status: stub.
+- New concept stub: `pages/concepts/ngm-memory-module.md` — training-free forward-pass memory injection for open-weight LLMs; links to [[auctus-systems-and-ops]].
+- Updated: `conversational-memory` (20th axis section added — training-free inference-time embedding-space memory injection; source added to frontmatter; last_updated to 2026-10-27); `auctus-systems-and-ops` (source prepended to frontmatter + delivery surface #113 comment appended); `jarvis` (source prepended to frontmatter + comment); `index.md` (new source entry prepended at Sources top; new [[ngm-memory-module]] concept entry added near [[programmatic-memory-agents]]).
+- §4a check: source page → [[auctus-systems-and-ops]] (type: entity) ✓; [[jarvis]] (type: entity) ✓; [[ngm-memory-module]] stub → [[auctus-systems-and-ops]] (entity) ✓; reverse links ✓ (both entity pages updated with source in frontmatter + body comment). All touched pages reach an entity in one hop. ✓
