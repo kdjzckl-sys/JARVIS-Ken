@@ -279,6 +279,23 @@ python bin/outbound/send_gmail.py --authorized <f.authorized.json> --live
 - **Application submit (hunter).** No candidate-submit API exists for
   Workday/Greenhouse; it would be portal automation against bot detection.
 
+## Unattended lane: `autosend_daily.py` + `install-autosend-task.ps1` (TORQUE 2026-10-27)
+
+Kenneth asked for full autonomy on 10-27. This covers email only; LinkedIn and SMS stay manual. One day, in order:
+1. Stop on a kill condition (bounce rate above 3% of sent addresses, or 0 replies after 200 sends) and write `KILLSWITCH`.
+2. Skip if KILLSWITCH is present, outside Mon-Thu 08:30-17:30 ET, or the cap is spent.
+3. Triage the inbox with `--apply`. If triage fails, nothing sends.
+4. Send from the first outbox in `autosend-queue.json` with an eligible message, skipping folders that hold `DO-NOT-SEND.md`.
+
+AUCTUS_ALLOW_SEND is set in the child env only. Every run logs to `runtime/autosend/daily.jsonl`.
+
+The installer is dry by default. It registers `TORQUE-Auctus-Autosend` (Mon-Thu 09:20) and `TORQUE-Auctus-Triage` (Mon-Sat 17:45), and it REFUSES unless:
+- a decision under decisions/ ratifies the schedule;
+- an Ultron audit holds the current sha256 of send_cdp.py, auctus_autosend.py, autosend_daily.py and auctus_mail_triage.py, plus a SHIP verdict;
+- no KILLSWITCH is present.
+
+Editing any of those four files after the audit blocks a reinstall until Ultron re-pins. Stop anytime: create `bin/outbound/KILLSWITCH`, or run `-Uninstall`.
+
 ## Inbox triage: `auctus_mail_triage.py` (TORQUE 2026-10-27)
 
 The Auctus twin of `bin/network/mail_sync.py`, which reads kenneth.lionel73@gmail.com for the S&T lane. It reads `kenneth@auctussystemsops.com` READ-ONLY:
