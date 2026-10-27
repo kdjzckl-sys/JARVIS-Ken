@@ -2,8 +2,8 @@
 title: World Models
 type: concept
 created: 2026-10-19
-last_updated: 2026-10-19
-sources: [2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
+last_updated: 2026-10-27
+sources: [2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go, 2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin]
 tags: [world-models, planning, deep-learning, jepa, agents]
 status: stub
 ---
@@ -25,7 +25,7 @@ Metro-WM resolves (2) by replacing latent sub-goal *generation* with *retrieval*
 
 - [[code-based-world-models]] — code-based multi-agent world simulators (ChronoAgentic axis)
 - [[text-based-world-modeling]] — text-based RL world modeling formalized as steerable transition-dynamics (MDLM axis, arXiv:2607.16204)
-- JEPA-based visual world models — this page (Metro-WM axis, arXiv:2609.31868)
+- JEPA-based visual world models — this page (Metro-WM axis, arXiv:2609.31868; LAGO language-grounded variant, arXiv:2606.20627)
 
 ## TODO: source needed
 
