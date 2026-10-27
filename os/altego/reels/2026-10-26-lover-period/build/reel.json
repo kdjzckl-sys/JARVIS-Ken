@@ -8,13 +8,26 @@
  "cap_fg": "#0b0b10",
  "shade": 0.0,
  "cards": [
-  ["THE LOVER", "You feel the world<br>in high resolution."],
-  ["THE SHADOW · THE ADDICT", "Chasing the feeling<br>instead of the relationship."]
+  [
+   "THE LOVER",
+   "You feel the world<br>in high resolution."
+  ],
+  [
+   "THE SHADOW · THE ADDICT",
+   "Chasing the feeling<br>instead of the relationship."
+  ]
  ],
  "house": "HOUSE OF THE OPEN HEART",
  "motto": "Devote without dissolving.",
  "end_sub": "tag the one who does this. link in bio",
  "paper": "#F2EFFA",
  "paper_hi": "#FAF8FE",
- "accent": "#6B4FE8"
+ "accent": "#6B4FE8",
+ "look": "drama",
+ "drama": {
+  "ink": "#0A0712",
+  "accent": "#9B86FF",
+  "glow": "#5B3FD0",
+  "push_y": 45
+ }
 }

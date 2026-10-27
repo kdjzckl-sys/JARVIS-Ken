@@ -4,6 +4,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SLUG="$(basename "$PWD" | sed 's/^2026-10-26-//')"
+# 10-27: REEL_LOOK=paper|drama (else reel.json "look", else paper). The drama cut gets its own file name.
+LOOK="${REEL_LOOK:-$(python -c "import json;print(json.load(open('build/reel.json',encoding='utf-8')).get('look','paper'))")}"
+export REEL_LOOK="$LOOK"
+if [ "$LOOK" = "drama" ]; then SLUG="${SLUG}-drama"; fi
+echo "look: $LOOK"
 FREE_MB_DISK=$(df -BM /c | awk 'NR==2{gsub("M","",$4); print $4}')
 if [ "${FREE_MB_DISK:-0}" -lt 500 ]; then echo "C: has ${FREE_MB_DISK}MB free (<500MB). Stopping before render."; exit 4; fi
 FREE_MB=$(powershell -NoProfile -c "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1KB)" | tr -d '[:space:]')

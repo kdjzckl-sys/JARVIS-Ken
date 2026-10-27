@@ -8,13 +8,26 @@
  "cap_fg": "#0b0b10",
  "shade": 0.0,
  "cards": [
-  ["THE HERO", "You rise when called.<br>You set hard targets<br>and meet them."],
-  ["THE SHADOW · THE STRIVER", "Mistaking the next<br>milestone for arrival."]
+  [
+   "THE HERO",
+   "You rise when called.<br>You set hard targets<br>and meet them."
+  ],
+  [
+   "THE SHADOW · THE STRIVER",
+   "Mistaking the next<br>milestone for arrival."
+  ]
  ],
  "house": "HOUSE OF THE RISING SUN",
  "motto": "Rise. Again. Now.",
  "end_sub": "12 types. which one are you? link in bio",
  "paper": "#EEEAE2",
  "paper_hi": "#F8F4EC",
- "accent": "#7E5E17"
+ "accent": "#7E5E17",
+ "look": "drama",
+ "drama": {
+  "ink": "#0A0806",
+  "accent": "#D9B45A",
+  "glow": "#8A6A1E",
+  "push_y": 50
+ }
 }

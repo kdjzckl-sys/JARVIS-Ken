@@ -43,7 +43,7 @@ try {
   }, [st, ftSrc(st)]); };
 
   if (ONLY) {
-    for (const f of ONLY) { await draw(f); await page.screenshot({ path: path.join(ROOT, 'out', `still_f${String(f).padStart(3, '0')}.png`) }); }
+    for (const f of ONLY) { await draw(f); await page.screenshot({ path: path.join(ROOT, 'out', `still_f${String(f).padStart(3, '0')}${S.LOOK === 'drama' ? '-drama' : ''}.png`) }); }
     console.log('stills', ONLY.join(','));
   } else {
     const out = path.join(ROOT, 'out', 'picture.mp4');

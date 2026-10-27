@@ -10,6 +10,11 @@ from pathlib import Path
 HERE = Path(__file__).parent
 OUT = HERE.parent / "out"
 cfg = json.loads((HERE / "audio.json").read_text(encoding="utf-8"))
+# 10-27: the drama look merges audio.json "drama" over the base (deeper kick, bigger pre-cut lift).
+import os
+_look = os.environ.get("REEL_LOOK") or json.loads((HERE / "reel.json").read_text(encoding="utf-8")).get("look", "paper")
+if _look == "drama" and isinstance(cfg.get("drama"), dict):
+    cfg = {**cfg, **cfg["drama"]}
 tl = json.loads((OUT / "timeline.json").read_text(encoding="utf-8"))
 D = tl["dur"]
 cuts = list(tl["cuts"])
