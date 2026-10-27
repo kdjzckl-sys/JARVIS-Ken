@@ -378,6 +378,14 @@ function Get-CommitPct {
 $MaxConcurrentRuns = 4
 $AdmitCommitPct    = 88   # wait while at/above this; matches agent-reaper's PressurePct
 $DeferCommitPct    = 95   # refuse to spawn at/above this; where 0xC000012D lives
+# RAM floor (2026-10-27): a spawn under the floor can push Claude Code's low-memory reaper into
+# killing every interactive seat and tab. Same number as the Agent|Workflow hook, one source:
+# bin/agents/ram-floor.json. Proposal: os/forge/proposals/2026-10-27-fanout-ram-guard.md.
+$RamFloorMb = 1500
+try { $RamFloorMb = [int]((Get-Content (Join-Path $PSScriptRoot 'ram-floor.json') -Raw | ConvertFrom-Json).floor_mb) } catch { }
+function Get-FreeMb {
+    try { return [int](New-Object System.Diagnostics.PerformanceCounter("Memory","Available MBytes")).RawValue } catch { return -1 }
+}
 
 $waitedSec = 0
 while ($waitedSec -lt 900) {
@@ -386,6 +394,10 @@ while ($waitedSec -lt 900) {
     $why = $null
     if ($active -ge $MaxConcurrentRuns) { $why = "$MaxConcurrentRuns fleet runs already active" }
     elseif ($commit -ge 0 -and $commit -ge $AdmitCommitPct) { $why = "commit charge ${commit}% >= ${AdmitCommitPct}%" }
+    else {
+        $free = Get-FreeMb
+        if ($free -ge 0 -and $free -lt $RamFloorMb) { $why = "free RAM ${free} MB < ${RamFloorMb} MB floor" }
+    }
     if (-not $why) { break }
     # Jitter, so agents released from the gate together don't immediately re-collide.
     $sleepSec = Get-Random -Minimum 20 -Maximum 45
@@ -410,6 +422,13 @@ $finalCommit = Get-CommitPct
 if ($finalCommit -ge 0 -and $finalCommit -ge $DeferCommitPct) {
     Add-LineSafe -Path $UsageLog -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=deferred reason=commit_pressure commit=$finalCommit"
     Write-Host "${Agent}: deferred - commit charge ${finalCommit}% >= ${DeferCommitPct}%, not spawning into an OOM"
+    exit 0
+}
+# Same reasoning for the RAM floor: a spawn into a box below it risks the seats, not just this run.
+$finalFree = Get-FreeMb
+if ($finalFree -ge 0 -and $finalFree -lt $RamFloorMb) {
+    Add-LineSafe -Path $UsageLog -Value "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss') agent=$Agent status=deferred reason=ram_floor free=$finalFree floor=$RamFloorMb"
+    Write-Host "${Agent}: deferred - free RAM ${finalFree} MB < ${RamFloorMb} MB floor, not spawning into the reaper"
     exit 0
 }
 Set-Content -Path $MyLock -Value "$Agent $(Get-Date -Format s)" -Encoding utf8

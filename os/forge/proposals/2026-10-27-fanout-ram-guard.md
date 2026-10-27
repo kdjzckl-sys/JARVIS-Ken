@@ -1,4 +1,6 @@
-# Proposal: a RAM floor on agent fan-out. Staged 2026-10-27 by ANVIL. NOT BUILT; needs Kenneth's yes.
+# Proposal: a RAM floor on agent fan-out. Staged 2026-10-27 by ANVIL.
+
+> **BUILT 2026-10-27 on Kenneth's yes.** Options 1 + 3: `bin/agents/ram-floor.py` + `ram-floor.json`, `_runner.ps1` admission gate, tests `bin/tests/test_ram_floor.py` (14). The hook goes live when Kenneth pastes `2026-10-27-ram-floor-settings-lines.md`. Option 2 (workflow-internal check) waits on the probe.
 
 ## What happened
 
