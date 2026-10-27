@@ -269,6 +269,13 @@ def main():
         "skipped": {k: len(v) for k, v in skipped.items()}, "floor": a.floor,
         "held_claims": getattr(collect, "held_claims", []),
     }
+    # One owner per contact (OUTCRY 2026-10-27; ultron P1-2.3 for the manual paths): a first
+    # touch that sits in a Gmail pack (*-gmail-eclub-format/drafts.json, its own SEND-GMAIL.html)
+    # is sent from THAT page. It still counts as ready supply, but it gets no SHU card here,
+    # so the same person can't receive two different emails from two pages.
+    gmail_owned = sorted({str(it.get("id")) for p in OUTBOX.glob("*-gmail-eclub-format/drafts.json")
+                          for it in items_from_json(p) if it.get("id")})
+    supply["gmail_pack_owned"] = gmail_owned
     short = []
     if len(sendable) < a.floor:
         short.append(f"ready first touches {len(sendable)} < floor {a.floor}")
@@ -288,7 +295,8 @@ def main():
            "subject": r["subject"], "body": r["body"], "src": r["src"]} for r in getattr(collect, "rewrite", [])]
     (outdir / "rewrite-queue.json").write_text(json.dumps(rw, indent=1, ensure_ascii=False), encoding="utf-8")
 
-    today = sorted(fus + ready, key=rank)[: a.cap]
+    owned = set(gmail_owned)
+    today = sorted(fus + [r for r in ready if r["id"] not in owned], key=rank)[: a.cap]
     for it in today:
         it["batch"] = ("follow-up" if it["kind"] == "followup" else
                        ("small-firm" if it.get("small") else "S&T")) + f" | {it['level'] or '?'}"
@@ -301,6 +309,10 @@ def main():
                     "--out", str(outdir / "SEND.html"), "--key", f"shu-sendday-{a.date}",
                     "--title", f"Send day {a.date}: {len(clean)} emails", str(jp)], cwd=str(ROOT))
     print(json.dumps(supply, indent=1))
+    n_own = sum(1 for r in ready if r["id"] in owned)
+    if n_own:
+        print(f"\n{n_own} ready first touches live in Gmail packs and are left off this page: "
+              "send them from <pack>/SEND-GMAIL.html")
     print(f"\nToday ({a.date}): {len(clean)} cards -> {outdir / 'SEND.html'}")
     for i, it in enumerate(clean, 1):
         print(f"{i:2}. {it['id']:28} {it['batch']:22} {it['verdict']}")
