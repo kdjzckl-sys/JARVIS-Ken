@@ -2,7 +2,7 @@
 employer: Citigroup Global Markets Inc. (Citi)
 role: "Career Insights: Meet the Business - Markets & Research (NAM Session)"
 lane: s-and-t
-status: watch
+status: closed
 term: "One virtual session, 2026-10-23, 12:00PM-12:45PM ET"
 class_years: "stated: none"
 eligible: "yes"
@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-15
 applied: ""
-revisit: 2026-10-24
+revisit: ""
 program: insight
 track_class: st
 st_track: "Markets & Research"
@@ -68,3 +68,4 @@ account exists.
   open conflict 1).
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual information session).
 - 2026-10-22: Revisit due today; not re-read. Watch at 58, a virtual info session, so no packet is owed, but its stated close is 10-24 (2 days). Kenneth can register directly from apply_url if he wants it. Revisit set to the close date.
+- 2026-10-26 (hunter, S&T insight sweep): session ran 10-23 and the stated close (10-24) has passed. Status watch -> closed, revisit cleared. No application was recorded.
