@@ -4,6 +4,15 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-27] ingest | CHAL: Multi-Agent Debate for Belief Optimization in Defeasible Domains (arXiv:2605.12718)
+
+Source: `raw/web/2026-10-27-multi-agent-debate-for-belief-optimization-in-defeasible-dom.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2605.12718v2, cs.AI).
+
+- New source page: `pages/sources/2026-10-27-multi-agent-debate-for-belief-optimization-in-defeasible-dom.md`. **Load-bearing**: "the genuine value of debate, and dialectic systems as a whole, lies not in ground-truth tasks but in defeasible domains, where every position can in principle be defeated by better reasoning" — reframes the MAD failure-mode cluster as domain-mismatch rather than architectural bugs; CHAL Belief Schema (CBS) provides graph-structured belief representation with gradient-informed revision; adjudicator value system (epistemology/logic/ethics) as configurable hyperparameter; D107 in [[agentic-evaluation]]. Auctus delivery surface #116. Paper #189 in JARVIS multi-agent cluster. status: stub.
+- New concept stub: `pages/concepts/defeasible-argumentation.md` — defeasible reasoning domain; CHAL as founding framework; JARVIS Decision Board as institutional analog; links to [[multi-agent-debate]], [[auctus-systems-and-ops]], [[jarvis]].
+- Updated: `multi-agent-debate` (new CHAL section + defeasible-domain axis added; frontmatter sources prepended + last_updated → 2026-10-27; Related section extended with [[defeasible-argumentation]] + CHAL source link); `agentic-evaluation` (source prepended in frontmatter); `auctus-systems-and-ops` (source prepended in frontmatter + comment); `jarvis` (source prepended in frontmatter + comment); `index.md` (new source entry prepended at Sources top; new [[defeasible-argumentation]] concept entry added after [[des-framework]]).
+- §4a check: source → [[auctus-systems-and-ops]] (entity) ✓, [[jarvis]] (entity) ✓; [[defeasible-argumentation]] stub → [[auctus-systems-and-ops]] (entity) ✓, [[jarvis]] (entity) ✓; reverse links ✓ (both entity pages updated with source in frontmatter + comment). All touched pages reach an entity in one hop. ✓
+
 ## [2026-10-27] ingest | CIPHER: Decoupled Exploration-Selection Framework for Data Science Agents (arXiv:2607.14386)
 
 Source: `raw/web/2026-10-27-cipher-a-decoupled-exploration-selection-framework-for-test.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2607.14386v2, cs.AI).

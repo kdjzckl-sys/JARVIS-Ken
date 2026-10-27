@@ -2,7 +2,7 @@
 source_id: 2026-10-27-multi-agent-debate-for-belief-optimization-in-defeasible-dom
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-27-multi-agent-debate-for-belief-optimization-in-defeasible-dom.md
 queued: 2026-10-27 12:43:08
-status: pending
+status: ingested
 ---
 
 # Brief: Multi-Agent Debate for Belief Optimization in Defeasible Domains

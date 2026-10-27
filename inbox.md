@@ -369,3 +369,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-27 12:27] clipping ingested (auto): **CIPHER: A Decoupled Exploration-Selection Framework for Test-Time Scaling of Data Science Agents**
 [2026-10-27 12:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-27-markets-midday.md (turns=21, cost=$1.1664)
 - [2026-10-27 12:34] clipping ingested (auto): **DiagnosticIQ: A Benchmark for LLM-Based Industrial Maintenance Action Recommendation from Symbolic Rules**
+- [2026-10-27 12:43] clipping ingested (auto): **Multi-Agent Debate for Belief Optimization in Defeasible Domains**
