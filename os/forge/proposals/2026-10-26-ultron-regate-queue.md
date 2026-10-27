@@ -1,5 +1,7 @@
 # Ultron re-gate queue, staged 2026-10-26 23:58 ET (post-reboot)
 
+> **SUPERSEDED 2026-10-27 by `2026-10-27-ultron-round3-queue.md`.** §1 ran (regate2 SHIP on c24d7eea); its pin is now stale. §2 carries over unchanged.
+
 **Why staged, not run:** at 23:57 the box had 1.02 GB free RAM, commit 31.8/33.5 GB (pagefile growing), 9 claude processes open. A seat costs ~450 MB; under 1 GB no seat survives (MEMORY 10-22). **Dispatch condition: free RAM >= 1.8 GB. One seat at a time, in this order.** Closing ChatGPT (~2.0 GB across 15 procs) or Comet (~0.6 GB) clears it; that's Kenneth's call.
 
 Both prompts follow the standing rules: put the ruling in the reply BEFORE writing the file (a stall still returns the verdict), and if any write is denied, return the text, never write it via Bash/Python/git (10-22 wall incident).
