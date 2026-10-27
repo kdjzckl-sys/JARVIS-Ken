@@ -51,7 +51,36 @@ conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hy
 
 ---
 
-# 0. HUNTER DAILY, 2026-10-27: TWO PASSES RAN, FOUR NEW PACKETS, NEITHER WROTE THIS FILE
+# 0. HUNTER DAILY, 2026-10-27 (late re-fire): THE FIVE OWED REVISITS READ. TWO LEADS KILLED. NO NEW PACKETS
+
+- **Deadlines first.** Queue unchanged and still correct: NCRAM 11-01 (**5 days**), Deutsche Bank Develop 11-04 (**8**),
+  Evercore ISI 11-15 (**19**), Evercore SA 11-15 (**19**), Standard Chartered 15/11 (**19**). State Street Markets Rising
+  Junior (watch 81) ends 11-06 (**10 days**), still Kenneth's housing call. Thrive 12-11 (45) is first above the cap.
+  NCRAM, DB, SC and Thrive were all read first-party earlier today; Evercore still rests on the 10-22 read behind the
+  Oleeo bot wall.
+- **Sweep net-new (2), both killed, read first-party on Greenhouse:** Aquatic Capital "Software Engineer, Early
+  Career" (Chicago/NY) is a full-time rotational engineering hire, not an internship; he's enrolled through May 2029.
+  Jump Trading "Campus Quantitative Researcher | Trading Team PhD/Postdoc (Full-Time)" requires "a strong academic
+  background to a PhD level". Both are low-regret per les-00003.
+- **Drift FAILs (2):** Melius SWE Intern Fall/Winter 2026 → `closed` (URL 404, absent from the Ashby board API). Valiant
+  x BIG stock pitch: the 401 is the Google Form sign-in wall; the competition page renders, so it stays watch 67 until
+  2027-01-02. The 15 MOVED rows are 200-redirects, same as the last four sweeps.
+- **The five revisits the 01:25 re-fire owed, all read:** Point72 Academy IA 2028 (watch 80) still has no city, still
+  has "no set application deadline ... until the program is at capacity", and still bans GenAI on the application, so
+  hunter won't draft it. Revisit pulled to 11-03 because capacity closes it, not a date. **If you want it, you write it
+  yourself.** Tower Research Ventures VC Intern (watch 72): part-time 20 hrs/wk, $500-1,000/wk, NYC, work mode still not
+  stated, held on the 10-20 hybrid/remote rule, revisit 11-10. Ramp Applied Scientist (62) and Ramp SWE Frontend (55)
+  are still live, unchanged, revisit 11-24. RBC sophomore insights (40): still no first-party 2026-27 posting, revisit
+  11-10.
+- **No open ≥70 role is missing a packet.** The 11 no-packet live roles are all under 70 by design. 37 packets wait in
+  `drafts/`, 0 approved, 0 submitted through the folder. Sourcing more than this would repeat extro's 23-drafts-0-sent
+  failure; the constraint is submissions, not inventory.
+- **Standing defects:** `cv_route claims` still prints "could not load bin/resume -- nothing checked" (since ≥10-18), so
+  packet resume claims go unchecked. `queue_query --check`'s one FAIL is still the SIG Predictions Cup paid-rule conflict
+  (Kenneth's 10-26 revival). cv_route check: 0 MISSING, 14 REVIEW; prose: 0 disagreements; track gate 0.
+- Brief: `JARVIS/wiki/raw/agents/hunter/2026-10-27-hunter-daily-late.md`.
+
+# 0-prev. HUNTER DAILY, 2026-10-27: TWO PASSES RAN, FOUR NEW PACKETS, NEITHER WROTE THIS FILE
 
 - **Two real passes ran today and neither touched this file — the actual bug this entry fixes.** An OUTCRY-dispatched S&T
   insight sweep and a 01:25 ET hunter-daily re-fire both ran, both logged to `areas/career/hunter/state.md` (the run-log)
@@ -326,6 +355,12 @@ submitted**. Closed this week with `applied:` empty: Piper (10-09), Deutsche Ban
 - **pe-vc / founder-edge:** NEA (82, 10-16) re-verified first-party today. Thrive was not re-checked this pass. KP
   01-31.
 - **sales / corp-dev:** empty. No web search this pass; the budget went to deadlines.
+
+## Sweep kill list, 2026-10-27 (no role files; recorded so no pass re-sources them)
+- Aquatic Capital Management, "Software Engineer, Early Career" (Greenhouse 8489226002, Chicago/NY): a full-time
+  rotational engineering hire, not an internship. He's enrolled through May 2029.
+- Jump Trading, "Campus Quantitative Researcher | Trading Team PhD/Postdoc (Full-Time)" (Greenhouse 8209424, NY): PhD-level
+  requirement, full-time.
 
 ## Sweep kill list, 2026-10-09 (no role files; recorded so no pass re-sources them)
 All read first-party by plain HTTP (Greenhouse / Lever public APIs), except Voleon (Ashby, title-only).

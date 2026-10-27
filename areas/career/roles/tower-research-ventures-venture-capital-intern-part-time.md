@@ -25,7 +25,7 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-10-27"
+revisit: "2026-11-10"
 program: "not-insight"
 pay: "$500-$1,000/week for 20 hrs/week = $25-50/hr (stated: 'Anticipated weekly base salary range $500-$1000')"
 work_mode: "unverified"
@@ -47,3 +47,4 @@ None. HELD at watch until the work mode is confirmed (ask a Tower recruiter, or 
 
 ## Log
 - 2026-10-20 — Sourced and verified first-party (Greenhouse 7368106, first published 2025-10-30, updated 2026-10-12). Watch 72, held on mode.
+- 2026-10-27 — hunter daily (late re-fire): Re-read first-party (Greenhouse 7368106, updated 10-12): 'part-time, 20 hours per week', $500-$1000/week, New York; work mode still never stated. Stays watch 72, held on Kenneth's 10-20 in-semester hybrid/remote rule.

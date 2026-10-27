@@ -2,7 +2,7 @@
 employer: Melius
 role: Software Engineering Intern [Fall/Winter 2026]
 lane: ai
-status: watch
+status: "closed"
 term: Fall/Winter 2026
 class_years: "stated: none on class year. BUT a degree gate IS stated: \"Are pursuing a degree in CS (or equivalent)\". Also a demonstrated-artifact bar: \"have built something real: a side project people actually used, open source contributions, a previous internship where you shipped.\""
 eligible: unclear
@@ -23,7 +23,7 @@ packet: none
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-17
 applied: ""
-revisit: 2027-04-01
+revisit: ""
 ---
 
 # Melius — Software Engineering Intern [Fall/Winter 2026]
@@ -84,3 +84,4 @@ own logistics disqualify it.
   `revisit: 2027-04-01` — if Melius runs a Fall/Winter 2027 cycle it lands after he has more
   runway, but the semester conflict is structural and will likely recur.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (In-person in NYC).
+- 2026-10-27 — hunter daily (late re-fire): CLOSED: apply URL 404s (06:30 sweep) and the posting is absent from the Melius Ashby board API on re-check. The Fall/Winter 2026 term is under way; no successor posting.

@@ -103,3 +103,4 @@ None in the CRM: no Valiant, Berkeley Investment Group or Tiger-lineage contact.
   call is left to Kenneth. Score 67 -> `watch`. `revisit: 2026-12-01`, one month before the
   deadline, as the go/no-go on writing a short over winter break. **Nothing registered.**
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (remote memo; finals in SF only if selected).
+- 2026-10-27 — hunter daily (late re-fire): Sweep FAIL 401 is the Google Form sign-in wall, not a closure: the Berkeley Investment Group competition page still renders. Open the form signed in to Google. No change: watch 67, closes 2027-01-02.

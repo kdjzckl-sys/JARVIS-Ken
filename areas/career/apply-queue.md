@@ -33,6 +33,10 @@ Days are counted from **10-27**. Where a packet's own wording differs, this tabl
 | 4 | Evercore 2028 M&A Summer Analyst, NY Generalist | 11-15 (re-read 10-22) | 11-14 | **19** | in-person (NYC) | not recorded on the role file |
 | 5 | Standard Chartered Spring Insight Programme 2027 - US | "Posting End Date: 15/11/2026" (re-read 10-27, Apply live) | 11-14 | **19** | in-person (NYC, 3 days) | unpaid (insight: exempt) |
 
+*Re-verify 10-27 (late re-fire):* nothing in the five moved. The two sweep leads (Aquatic SWE Early Career, Jump PhD QR)
+are full-time seats and were killed. Melius Fall/Winter closed. Point72 Academy IA 2028 is still rolling to capacity
+with a GenAI ban on the application, so it has no hunter packet. If you want it, write it yourself, ~30 min.
+
 *Re-verify 10-27 (hunter daily re-fire):* SC re-read first-party, 15/11 holds. Evercore's Oleeo pages (tal.net) now sit
 behind a "confirm you're a real person" wall, so the 11-15 date for #3/#4 still rests on the 10-22 read. Treat it as
 stated but open the page yourself before you sit down. NCRAM and DB were read first-party earlier today.

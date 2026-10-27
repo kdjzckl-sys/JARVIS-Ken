@@ -25,7 +25,7 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-10-27"
+revisit: "2026-11-03"
 program: "not-insight"
 pay: "$120,000-$140,000 annual base, prorated (stated)"
 work_mode: "in-person"
@@ -47,3 +47,4 @@ None, deliberately. The posting prohibits GenAI on the application, so the essay
 
 ## Log
 - 2026-10-20 — Sourced and verified first-party (Greenhouse 8876354002, first published 2026-10-19). Watch 80: seat unverified, GenAI ban means no hunter-drafted packet.
+- 2026-10-27 — hunter daily (late re-fire): Re-read first-party (Greenhouse 8876354002, updated 10-22): location still 'United States' with no city, 'no set application deadline ... until the program is at capacity', GenAI ban on the application stands. Stays watch 80, no hunter-drafted packet (the posting forbids it). Revisit shortened to 11-03 because capacity, not a date, closes it.

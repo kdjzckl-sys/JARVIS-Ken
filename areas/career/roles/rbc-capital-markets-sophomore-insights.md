@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-05
 applied: ""
-revisit: "2026-10-27"
+revisit: "2026-11-10"
 program: insight
 track_class: unconfirmed
 ---
@@ -51,3 +51,4 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified ('US' only).
 - 2026-10-19 hunter-daily: RBCEARLYTALENT1 Workday CXS searched ("insight", "sophomore", "first look", "2028"). No sophomore insight program is posted. Only 2027 GM SA Delaware reqs (Origination, already on board; Securitization Financing PM) and a Minneapolis GAM risk internship. Held `watch`, 40. Revisit 10-26.
 - 2026-10-20 — re-checked by search: no 2026-27 US sophomore insights posting found first-party (aggregator says an October window is expected). 10-19 Workday CXS read stands. Re-dated 10-27.
+- 2026-10-27 — hunter daily (late re-fire): Re-checked by search: still no 2026-27 US sophomore insight posting first-party; only prior-cycle (2024/25) pages surface. Stays watch 40.

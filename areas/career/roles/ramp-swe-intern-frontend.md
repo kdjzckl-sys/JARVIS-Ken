@@ -23,7 +23,7 @@ packet: none
 sourced: 2026-09-29
 applied: ""
 cv_variant: ""
-revisit: 2026-10-27
+revisit: "2026-11-24"
 ---
 
 # Ramp - Software Engineer Internship, Frontend
@@ -34,3 +34,4 @@ revisit: 2026-10-27
 ## Log
 - 2026-09-29 - sourced (research subagent fetched the first-party Ashby posting). Watch.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).
+- 2026-10-27 — hunter daily (late re-fire): Re-checked Ashby board API: posting LIVE. Degree gate unchanged. Stays watch 55.
