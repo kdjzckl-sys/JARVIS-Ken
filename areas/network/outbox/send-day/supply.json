@@ -1,12 +1,12 @@
 {
- "date": "2026-10-26",
+ "date": "2026-10-27",
  "ready_first_touches": 42,
  "md_gate_held": 15,
  "small_firm_ready": 24,
  "followups_due_drafted": 9,
  "followups_due_undrafted": [],
  "skipped": {
-  "not verified": 19,
+  "not verified": 20,
   "already sent": 11,
   "dead address": 2,
   "blocked_by (one door per firm)": 10,

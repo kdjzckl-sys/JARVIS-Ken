@@ -223,6 +223,9 @@ $Services = @(
     @{ Task = "JarvisTTS";              Pattern = 'run_server\.py'
        Probe = 'http://127.0.0.1:8001/health';    ProbeTimeoutSec = 10 },
     @{ Task = "JARVIS-ClippingWatcher"; Pattern = 'clipping-watcher\.ps1' },
+    # Added 2026-10-27: a long-running hidden watcher with its own task and no
+    # supervision, same shape as the clipping watcher. Process-only, no HTTP surface.
+    @{ Task = "JARVIS-Watcher-MidasPagani"; Pattern = 'midas-pagani-watcher\.ps1' },
     # `... next start`, not a bare `... next`. Since 2026-08-31 the cockpit
     # launcher rebuilds into an idle build slot WHILE the live server keeps
     # serving, so a `next build` is now routinely alive next to `next start` -

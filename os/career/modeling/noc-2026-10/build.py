@@ -277,10 +277,10 @@ def build_dcf(wb):
     line("up", "Upside / (downside)", "%", "pct", {c: (f"={c}{DCF['vps']}/{c}{DCF['px']}-1", "calc") for c in ("D", "E")})
     line("tvpct", "Terminal value as % of EV", "%", "pct", {c: (f"={c}{DCF['pv_tv']}/{c}{DCF['ev']}", "calc") for c in ("D", "E")},
          "Over ~75% means the answer is mostly the terminal assumption. Say so in the pitch.")
-    line("x_mult", "Cross-check: exit multiple implied by the perpetuity TV", "x", "x",
+    line("x_mult", "Exit multiple implied by the perpetuity TV", "x", "x",
          {"D": (f"=D{DCF['tv']}/K{DCF['ebitda']}", "calc")},
          "Compare with peer EV/EBITDA. Far off = the two methods disagree; find out why.")
-    line("x_g", "Cross-check: perpetual growth implied by the exit-multiple TV", "%", "pct",
+    line("x_g", "Perpetual growth implied by the exit-multiple TV", "%", "pct",
          {"E": (f"=(E{DCF['tv']}*{W}-K{DCF['ufcf']})/(E{DCF['tv']}+K{DCF['ufcf']})", "calc")},
          "Above long-run nominal GDP (~4%) means the exit multiple is the optimistic end.")
     line("chk_g", "check: WACC above perpetual growth (should be 0)", "", None,
