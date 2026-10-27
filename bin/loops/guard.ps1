@@ -60,6 +60,10 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   if ($cmd -match 'send_cdp|send_gmail')                         { Deny "loops may not run or import an email transport." }
   if ($cmd -match 'auctus_autosend.*--live|auctus_autosend.*\b(watch|replies)\b') { Deny "loops may not run live auto-send, reply capture or watch." }
   if ($cmd -match 'AUCTUS_ALLOW_SEND')                           { Deny "loops may not arm AUCTUS_ALLOW_SEND." }
+  # Go-live audit 10-27 P1-1: autosend_daily.py --live arms its child by itself, so the flag alone
+  # is the whole arm; the triage writes the suppression list and lead stages. Loops run neither,
+  # in any mode (a dry run is Kenneth's or TORQUE's to read).
+  if ($cmd -match 'autosend_daily|auctus_mail_triage|install-autosend-task|autosend-queue') { Deny "loops may not run or touch the Auctus scheduled-send lane (autosend_daily / triage / installer)." }
   if ($cmd -match 'bin[\\/]outbound[\\/](KILLSWITCH|gate\.config\.json)') { Deny "loops may not touch the send killswitch or gate config." }
   # S&T Gmail auto-send (decisions/2026-10-26-st-outreach-auto-send.md, ultron P1-1 2026-10-26):
   # same fence as Auctus. No loop runs the live send, re-pins the manifest, arms the env var,
@@ -91,6 +95,7 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   if ($sq -match '(?i)confirmed-claims|guard\.ps1')         { Deny "loops may not touch the claim allowlist or the loop guard (split/concatenated)." }
   if ($sq -match '(?i)send_cdp|send_gmail')                 { Deny "loops may not run or import an email transport (split/concatenated)." }
   if ($sq -match '(?i)AUCTUS_ALLOW_SEND')                   { Deny "loops may not arm AUCTUS_ALLOW_SEND (split/concatenated)." }
+  if ($sq -match '(?i)autosend_?daily|auctus_?mail_?triage|install-?autosend|autosend-?queue') { Deny "loops may not run or touch the Auctus scheduled-send lane (split/concatenated)." }
   # 8.3 short names (`os/forge/ST-AUT~1/run.py`) dodge every name match. Deny an 8.3-shaped
   # path segment. A git revision (`HEAD~3`, `main~2`) passes only as a slash-free token inside
   # a segment that starts with git, so ordinary `git log HEAD~3` is untouched.
@@ -141,9 +146,14 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
 }
 
 # Agents may not rewrite the send gate, the voice rule, or the transport to get mail through.
-if (($tool -eq 'Write' -or $tool -eq 'Edit') -and $path) {
-  $n = $path -replace '\\', '/'
-  if ($n -match 'bin/outbound/(send_gate|human_voice|send_cdp|send_gmail|auctus_autosend)\.py$|bin/outbound/(gate\.config\.json|KILLSWITCH)$') {
+# 10-27: all four file-writing tools, path normalized (.. and case via GetFullPath), as the S&T
+# fence below already does. GetFullPath does NOT expand 8.3 short names, so an 8.3-shaped segment
+# in a write path is denied outright (`bin/OUTBOU~1/AUTOSE~1.PY` would otherwise miss every name).
+$opath = if ($in.tool_input.file_path) { $in.tool_input.file_path } else { $in.tool_input.notebook_path }
+if ($tool -in @('Write', 'Edit', 'MultiEdit', 'NotebookEdit') -and $opath) {
+  try { $n = ([System.IO.Path]::GetFullPath($opath) -replace '\\', '/') } catch { Deny "unresolvable path '$opath'." }
+  if ($n -match '(^|/)[^/~]{1,6}~\d+(/|\.|$)') { Deny "loops may not write through an 8.3 short name ('$opath'); use the long path." }
+  if ($n -match '(?i)bin/outbound/(send_gate|human_voice|send_cdp|send_gmail|auctus_autosend|autosend_daily|auctus_mail_triage)\.py$|bin/outbound/(gate\.config\.json|KILLSWITCH|install-autosend-task\.ps1|autosend-queue\.json)$') {
     Deny "write to the auto-send gate/transport '$path' is not permitted in the loop."
   }
 }

@@ -1809,3 +1809,9 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-10-20,"Joseph A. Del Forno, Inc.",email-send-failed,,,,cruise:autosend,auto-send cdp FAILED (body did not land in the editor); to=pauldelforno@gmail.com; batch=2026-10-20-w43-followup. NOT delivered. Re-send pending. Logged by TORQUE 2026-10-23 from bin/outbound/audit.jsonl.
 2026-10-20,MIG Real Estate,email-send-failed,,,,cruise:autosend,auto-send cdp FAILED (body did not land in the editor); to=info@mig.properties; batch=2026-10-20-w43-followup. NOT delivered. Re-send pending. Logged by TORQUE 2026-10-23 from bin/outbound/audit.jsonl.
 2026-10-26,CORE Real Estate,drafted,,apex,,apex,areas/auctus/apex/drafts/core-real-estate.md
+
+2026-10-23,EXIT Realty Urban Living,note,,,,torque:mail-triage,"BOUNCED success@joinexitrealtyurbanliving.com: address is dead, suppressed; th=1a15aab53a31e553"
+2026-10-20,Costanza Realtors Inc,note,,,,torque:mail-triage,"BOUNCED info@costanzarealtors.com: address is dead, suppressed; th=1a15aad31cf58260"
+2026-10-20,Hudson Digs Realty LLC,note,,,,torque:mail-triage,"BOUNCED hiring@hudsondigsrealty.com: address is dead, suppressed; th=1a15aa96d6aa515e"
+2026-10-20,Hauss & Dwell Real Estate,note,,,,torque:mail-triage,"BOUNCED info@haussdwell.com: address is dead, suppressed; th=1a15aa21507aa9f9"
+2026-10-20,Engel & Volkers Hoboken / Jersey City,note,,,,torque:mail-triage,"BOUNCED lisa.troyano@evrealestate.com: address is dead, suppressed; th=1a15a9f605c254c2"

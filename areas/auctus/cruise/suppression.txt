@@ -9,3 +9,8 @@
 #
 # CAN-SPAM requires honoring an opt-out within 10 business days. Never remove an
 # address from this list without a written request from that address.
+success@joinexitrealtyurbanliving.com  # bounced 2026-10-23 (mail-triage th=1a15aab53a31e553)
+info@costanzarealtors.com  # bounced 2026-10-20 (mail-triage th=1a15aad31cf58260)
+hiring@hudsondigsrealty.com  # bounced 2026-10-20 (mail-triage th=1a15aa96d6aa515e)
+info@haussdwell.com  # bounced 2026-10-20 (mail-triage th=1a15aa21507aa9f9)
+lisa.troyano@evrealestate.com  # bounced 2026-10-20 (mail-triage th=1a15a9f605c254c2)

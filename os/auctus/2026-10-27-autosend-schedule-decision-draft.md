@@ -1,5 +1,7 @@
 # DRAFT for JARVIS to file as decisions/2026-10-27-auctus-email-autosend-schedule.md
 
+> **HOLD, 2026-10-27 16:40:** don't file this yet. Its own kill condition tripped the same afternoon: 5 of 7 sends hard-bounced. KILLSWITCH is down. Re-file after mailbox-level verification (os/auctus/2026-10-27-bounce-kill.md).
+
 **Status:** drafted by TORQUE. Kenneth gave the instruction in chat on 2026-10-27; JARVIS files it, because TORQUE is walled out of decisions/.
 **Supersedes, in part:** the TORQUE seat hard rule "Nothing auto-sends. Every channel agent drafts; the send verb is Kenneth's." That rule now holds for every channel EXCEPT email through the send gate. **Builds on:** decisions/2026-09-28-auctus-email-auto-send.md (auto-send ratified, run by hand until now) and os/auctus/2026-10-21-autosend-proposal.md (the schedule, staged).
 

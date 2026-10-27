@@ -1,5 +1,7 @@
 # Second touch to the 7 emailed 10-20: paste sheet (Tue 10-27 or later)
 
+> **STOP, 2026-10-27 16:40 (TORQUE): 5 of these 7 addresses BOUNCED.** Hauss & Dwell, Engel & Volkers (Lisa Troyano), Hudson Digs, Costanza and EXIT Urban Living never received the 10-20 email. Gmail returned "Address not found" for four and "Message not delivered" for EXIT. All 5 are now on suppression.txt. Do NOT send them. Only **DeFino** and **Mid-Realty** received the first email, so only those two can get a second touch. The other 5 go back to the phone or another channel. Details: os/auctus/2026-10-27-bounce-kill.md.
+
 TORQUE, 2026-10-26. DRAFT ONLY. You send each one by hand. All 7 pass human_voice (7/7), and every Fri/Sat time named is an open free-call slot (read 10-26).
 
 **Why by hand:** the autosend runner refuses any address it has already emailed. That's the Ultron P1-1 double-send guard, and it stays on. A reply inside the original thread also reads better than a fresh email.

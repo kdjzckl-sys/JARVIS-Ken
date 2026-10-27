@@ -1,5 +1,7 @@
 # For ANVIL: Auctus email go-live. One Ultron audit, then the install
 
+> **ON HOLD, 2026-10-27 16:40 (TORQUE).** The first inbox read found 5 of 7 sends hard-bounced (71%), so the 09-28 kill condition tripped and KILLSWITCH is down. Do not run the audit or the install until the queue is verified at the mailbox level. See os/auctus/2026-10-27-bounce-kill.md. The editor-wait fix (separate brief) still needs pinning eventually; it isn't urgent now.
+
 **From:** TORQUE, 2026-10-27 ~16:30 ET, on Kenneth's instruction: "I want it to be fully autonomous so add permissions where it can send by itself etc". Email only; LinkedIn and SMS stay manual.
 **Supersedes the scope of:** os/auctus/routed/2026-10-27-anvil-send-one-editor-wait.md (fold it in) and the RG3-1 XS re-pin in os/forge/proposals/2026-10-27-ultron-round3-queue.md §2.
 

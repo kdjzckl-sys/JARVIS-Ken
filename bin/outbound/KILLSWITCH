@@ -1,0 +1,5 @@
+2026-10-27 16:35 ET  TORQUE: kill condition (decisions/2026-09-28-auctus-email-auto-send.md): hard-bounce rate above 3%.
+Measured by bin/outbound/auctus_mail_triage.py (first ever read of the Auctus inbox): 5 of 7 live sends from 10-20 bounced = 71%.
+  info@haussdwell.com, lisa.troyano@evrealestate.com, hiring@hudsondigsrealty.com, info@costanzarealtors.com = "Address not found" (10-20)
+  success@joinexitrealtyurbanliving.com = "Message not delivered" (10-23)
+Lane is back to drafts. Do NOT remove until the queued addresses are re-verified at the mailbox level (see os/auctus/2026-10-27-bounce-kill.md). Removing it is Kenneth's call.
