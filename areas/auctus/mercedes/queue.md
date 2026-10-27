@@ -166,3 +166,10 @@ Title & escrow companies
 #   bar. Demoted both to the bottom. Promoted the cohorts BMW itself flags as healthiest-unworked:
 #   mortgage (BMW: "reopen only via NMLS Consumer Access county bulk-pull"), property-management
 #   tech-cohort ("enumerable"), and short-term-rental (greenfield, 0 prior runs). Scan these next.
+
+## [chairman 2026-10-27] Spotter positioning steers — fold into next vertical brief
+Three tactics from Spotter 10-26 FDE wave decode, to be woven into the next Auctus brief:
+1. **"45-Day AI Operations Sprint"** — rename the first engagement offer using AWS's framing (time-boxed, scoped, hard end date). Deliverable: one agent in production + one runbook + one trained internal operator.
+2. **"We don't do pilots"** — frame the first 30-day engagement as the pilot that goes live, pre-empting the POC objection. Modeled on Microsoft Frontier positioning.
+3. **Knowledge-handoff deliverable** — "Operations Handoff Package" as a scope add-on: per-agent runbook + 60-min walkthrough. Pre-empts vendor-dependency objection. Sureflow and peers don't publish one.
+These are positioning/copy tasks for Aston, not research tasks for Mercedes.
