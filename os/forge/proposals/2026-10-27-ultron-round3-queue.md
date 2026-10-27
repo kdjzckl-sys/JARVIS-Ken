@@ -67,7 +67,9 @@ ANVIL landed ultron's "Next pass" item 1 as one batch at ~17:00, then the go-liv
 
 **Not fixed, and the real boundary:** RG3-P1-1/RG3-P2-1's M fix, which runs agent loops as a separate low-privilege Windows user with no access to the st-autosend ledger, the signed-in Chrome profile, `os/forge` or `bin/loops`. It overlaps `proposals/2026-10-26-sender-principal.md` (not started; SHU policy may block a local account). It needs Kenneth's call; ultron rates it a go-live blocker for this lane AND for the Auctus scheduled task.
 
-## 3. PRISM 6-digit sign-in code (blocks RESEND_API_KEY going on)
+## 3 → NOT CLEARED 18:00. Ultron ruled 97fa102 needs fixes + a re-gate, but a safety classifier blocked the audit write twice, so no ruling file exists. Status: `os/forge/audits/2026-10-27-altego-email-code-status.md`. Hardening ask to PRISM: `os/forge/routed/2026-10-27-prism-email-code-not-cleared.md`. The re-gate runs on PRISM's fix commit, with a concurrency test.
+
+## 3 (original prompt). PRISM 6-digit sign-in code (blocks RESEND_API_KEY going on)
 
 Source: `os/altego/routed/2026-10-26-resend-email-signin-gate.md`, the ADDENDUM 2026-10-27. Branch `feat/email-code-2026-10-27` @ 97fa102, worktree `C:/Users/lionelke/Downloads/altego-wt/otp`, unpushed. This is a new auth surface, so stark never self-certifies it and ultron is the gate.
 
