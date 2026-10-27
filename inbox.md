@@ -377,3 +377,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-27 14:55] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-27-pirate-alumni-1100.md (turns=27, cost=$2.055)
 [2026-10-27 15:13] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-27-markets-preclose.md (turns=13, cost=$1.7349)
 [2026-10-27 16:22] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-27-markets-close.md (turns=14, cost=$1.7436)
+[2026-10-27 17:31] kenny SKIPPED — daily budget $7 hit (today: $7.40750495)
