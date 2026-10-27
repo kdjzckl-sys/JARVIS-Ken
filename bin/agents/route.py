@@ -101,8 +101,10 @@ def main() -> int:
 
     fm = fleet.free_mb()
     if fm is not None and fleet.seat_room(fm) < 1:
-        print("RAM guard: %d MB free, opening a seat needs %d (bin/agents/ram-floor.json). Close a tab or "
-              "an app, then rerun." % (fm, fleet.ram_floor_mb()))
+        cp = fleet.commit_pct()
+        print("RAM guard: %d MB free (needs %d, bin/agents/ram-floor.json), commit %s%% (refuses at %d%%). "
+              "Close a tab or an app, then rerun." % (fm, fleet.ram_floor_mb(),
+                                                      "?" if cp is None else cp, fleet.DEFER_COMMIT_PCT))
         entry["result"] = "ram-guard"
         _log(entry, a.dry_run)
         return 4

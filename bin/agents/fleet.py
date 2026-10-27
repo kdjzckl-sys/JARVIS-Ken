@@ -96,10 +96,36 @@ def ram_floor_mb() -> int:
         return 1500
 
 
-def seat_room(fm: int, floor: int | None = None) -> int:
+DEFER_COMMIT_PCT = 95  # same as _runner.ps1 $DeferCommitPct: past it, a new process risks 0xC000012D
+
+
+def commit_pct() -> float | None:
+    """Commit charge as % of the commit limit (GlobalMemoryStatusEx page-file fields)."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class MS(ctypes.Structure):
+            _fields_ = [("dwLength", wintypes.DWORD), ("dwMemoryLoad", wintypes.DWORD)] + [
+                (n, ctypes.c_ulonglong) for n in ("tp", "ap", "tpf", "apf", "tv", "av", "aev")]
+        m = MS()
+        m.dwLength = ctypes.sizeof(MS)
+        if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)) or not m.tpf:
+            return None
+        return round(100.0 * (m.tpf - m.apf) / m.tpf, 1)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def seat_room(fm: int, floor: int | None = None, commit: float | None = -1.0) -> int:
     """How many seats can open from `fm` MB free: the first needs the floor, each next one
-    another SEAT_START_MB on top. 0 below the floor."""
+    another SEAT_START_MB on top. 0 below the floor, and 0 at/above DEFER_COMMIT_PCT commit
+    (10-27 15:35: 390 MB free AND commit 29.7/30.1 GB). commit=-1 reads it live; None skips it."""
     floor = ram_floor_mb() if floor is None else floor
+    if commit == -1.0:
+        commit = commit_pct()
+    if commit is not None and commit >= DEFER_COMMIT_PCT:
+        return 0
     if fm < floor:
         return 0
     return 1 + (fm - floor) // SEAT_START_MB

@@ -50,7 +50,32 @@ live conversations are the north star.
 - Supply: **30 ready vs floor 40**. Clearing these MDs takes it to ~40. List and details are in that folder's `README.md`.
 - **Yes (all or some):** send them by hand from `SEND-GMAIL.html` on Friday. **No:** they wait for a firm-size check.
 
+## 6. SEO Career, Markets track: ~8 minutes, rolling (added from hunter's evening sweep)
+
+- Open to "First Year, Sophomore, or Junior" with a 3.2 GPA; no background criterion. The Markets track places into
+  Sales and Trading internships; average intern pay is $10,000. Rolling, with replies in 6-8 weeks, so applying this week
+  gets an answer around mid-December.
+- The packet is reviewed (OUTCRY checked every claim against the resume): `areas/career/roles/seo-career-financial-services.md`.
+- **Only you can supply:** date of birth, which email to give them (a personal one outlasts lionelke@shu.edu), and
+  confirmation of work authorization. Form: https://forms.seo-usa.org/4937761
+
+## 7. RITC 2027 (Rotman trading competition): field a Hall Street Fund team? Decide by ~11-15 (registration closes 12-04)
+
+- It needs a four-person Seton Hall team and a CAD $2,000-2,600 fee. Chris Droussiotis (advised SHU's CFA Research
+  Challenge team) is in the CRM. On a yes, extro drafts the ask.
+
+## 8. Two pages only you can open
+
+- **Discover Citadel Securities (US):** search snippets of Citadel's own pages give a Dec 2028-Jun 2030 grad window
+  (you're in it), a deadline of 2027-03-05 and an early-April NYC event. The site blocks fetches; nothing is verified.
+- **CastleOak Summer Intern** on SHU Handshake: NYC, fixed-income S&T desks, $21/hr. It's a lead only.
+
 ## Not a decision, for the record
+
+hunter (evening): Jefferies' sophomore day was IB-only (killed); JPM IB & Markets Insights is closed (Oct 15); the "Mizuho"
+sophomore GM SA text was SocGen's (killed); William Blair Institutional S&T is for rising juniors in Chicago (watch);
+the Thrive Fellowship packet (84, closes 12-11) is reviewed and ready. Brief:
+`JARVIS/wiki/raw/agents/hunter/2026-10-27-st-verify-sweep-evening.md`.
 
 SocGen: your sophomore-edition S&T seat (Summer 2027 GM SA, class of 2029, open to "current freshmen") was recruited
 around Dec 2025 and is closed. The next door is SocGen's standard 2028 GM SA, estimated to post around 12-28. Watch file:

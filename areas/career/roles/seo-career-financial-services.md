@@ -26,7 +26,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "S&T"
 ats: "pass (2026-10-27)"
-reviewed: ""
+reviewed: 2026-10-27
 sourced: 2026-10-07
 applied: ""
 revisit: "2026-11-10"
@@ -100,3 +100,10 @@ and a 20-30 minute welcome call later. The form's first page has no essay prompt
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (page states no tracks). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (US, NYC-heavy: select New York).
 - 2026-10-27 (hunter scan, evening): apply-faq and internship-tracks re-read first-party (200). Eligibility now STATED: "First Year, Sophomore, or Junior", "3.2 GPA required", "Work Authorized in the U.S.", no background criterion ("All who meet the following criteria are welcome to apply"). Markets track names "Sales and Trading". Rolling, "6-8 weeks" response, summer review "October through April". watch 48 -> open 78, track_class unconfirmed -> st. Packet drafted (S&T resume), ATS hard checks pass. Reviewer pass NOT run: RAM floor refused the agent launch (217 MB free), so reviewed stays empty and the role is not queue-eligible until the next pass reviews it.
+- 2026-10-27 (OUTCRY review, in place of the RAM-blocked reviewer): every claim traced to bin/resume/content.py.
+  Co-Vice President (FUND block, "as of 2026-09-01"); "authored the thesis behind a 200-share allocation to Merck & Co.";
+  "Oversee the fund's pitch process" (the packet says "run", which is fair); Fed model "233 scheduled meetings - 84.6%
+  directional accuracy" plus "Benchmarked it against the fed funds futures strip ... the market prices moves 18.5 points
+  better" (the packet keeps the loss, as content.py requires); "Two-Sided Limit Order Book Simulator, Calibrated to NASDAQ
+  ITCH Data"; phone 917-703-1115 from CONTACT. No claim rounds past the resume. reviewed set to 2026-10-27. Still Kenneth's:
+  date of birth, which email, confirm work authorization.

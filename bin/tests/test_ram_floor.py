@@ -145,11 +145,21 @@ class SeatPaths(unittest.TestCase):
 
     def test_seat_room(self):
         f = self.fleet
-        self.assertEqual(f.seat_room(1499, 1500), 0)
-        self.assertEqual(f.seat_room(1500, 1500), 1)
-        self.assertEqual(f.seat_room(2899, 1500), 1)
-        self.assertEqual(f.seat_room(2900, 1500), 2)
-        self.assertEqual(f.seat_room(350, 1500), 0)  # the old route.py guard let this one open
+        self.assertEqual(f.seat_room(1499, 1500, None), 0)
+        self.assertEqual(f.seat_room(1500, 1500, None), 1)
+        self.assertEqual(f.seat_room(2899, 1500, None), 1)
+        self.assertEqual(f.seat_room(2900, 1500, None), 2)
+        self.assertEqual(f.seat_room(350, 1500, None), 0)  # the old route.py guard let this one open
+
+    def test_commit_pressure_blocks_even_with_free_ram(self):
+        f = self.fleet
+        self.assertEqual(f.seat_room(4000, 1500, 98.7), 0)  # 10-27 15:35: commit 29.7/30.1 GB
+        self.assertEqual(f.seat_room(4000, 1500, 95.0), 0)
+        self.assertEqual(f.seat_room(4000, 1500, 94.9), 2)
+
+    def test_commit_pct_reads(self):
+        cp = self.fleet.commit_pct()
+        self.assertTrue(cp is None or 0 < cp <= 100, cp)
 
     def test_floor_files_agree(self):
         self.assertEqual(self.fleet.ram_floor_mb(), 1500)
