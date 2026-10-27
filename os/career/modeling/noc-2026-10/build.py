@@ -212,8 +212,8 @@ def build_dcf(wb):
     line("ebitda", "EBITDA (EBIT + D&A)", "$mm", "mm",
          {**{c: (f"={c}{ebit}+{I('da', c, False)}", "link") for c in HIST},
           **{c: (f"={c}{ebit}+{c}{DCF['da']}", "calc") for c in PROJ}})
-    for c in [*HIST, *PROJ]:
-        ws[f"{c}{DCF['ufcf']}"].font = BOLD if c in PROJ else ws[f"{c}{DCF['ufcf']}"].font
+    for c in PROJ:
+        ws[f"{c}{DCF['ufcf']}"].font = BOLD
     r += 1
 
     section(ws, r, "3. Discounting (mid-year convention, stub for the rest of FY2026)"); r += 1

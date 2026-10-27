@@ -402,6 +402,16 @@
       "touch": "followup"
     },
     {
+      "lead_slug": "q-home-sales",
+      "to": "kayla.wiederman@qhomesales.com",
+      "recipient_name": "Kayla Wiederman",
+      "subject": "Follow ups across four offices",
+      "body": "Kayla,\n\nWhen I called in August, I heard you've used ChatGPT and Claude for a year and a half on photo cleanup and follow ups. With four offices from Pomona to Spring Valley, does each follow up with leads the same way? Making that automatic with AI is the next step I'd look at. Kayla, do you have a free 20 minutes Saturday at 10:30, otherwise Friday at 9am? Thanks.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-followup&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "B-manual-ai-to-automated",
+      "angle": "B",
+      "touch": "followup"
+    },
+    {
       "lead_slug": "petra-best-realty-llc",
       "to": "ehernandez@petrabestrealty.com",
       "recipient_name": "Enrique Hernandez",
@@ -445,16 +455,6 @@
         "source_url": "https://alta.org/file/Seller-Impersonation-Fraud-Study-Report.pdf",
         "read_on": "2026-10-20"
       }
-    },
-    {
-      "lead_slug": "q-home-sales",
-      "to": "kayla.wiederman@qhomesales.com",
-      "recipient_name": "Kayla Wiederman",
-      "subject": "Follow ups across four offices",
-      "body": "Kayla,\n\nWhen I called in August, I heard you've used ChatGPT and Claude for a year and a half on photo cleanup and follow ups. With four offices from Pomona to Spring Valley, does each follow up with leads the same way? Making that automatic with AI is the next step I'd look at. Kayla, do you have a free 20 minutes Saturday at 10:30, otherwise Friday at 9am? Thanks.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-followup&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops",
-      "template": "B-manual-ai-to-automated",
-      "angle": "B",
-      "touch": "followup"
     },
     {
       "lead_slug": "briante-realty-group-llc",

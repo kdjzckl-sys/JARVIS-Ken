@@ -1,0 +1,547 @@
+"""keeper -- keep the interactive Claude seats and tabs alive.
+
+Kenneth, 2026-10-27: "keep the threads, powershells, seats all active and make sure they don't die."
+
+The daemons (voice, TTS, cockpit, MCP, events, watchers) already have bin/jarvis-watchdog.ps1.
+Nothing supervised the interactive sessions: the OS seats (TORQUE, PRISM, ...) and the plain
+JARVIS tabs. Three things killed them, all observed on 2026-10-26:
+  - sleep: on battery the box sleeps after 180 s idle (AC is "never"), which drops every seat's
+    connections;
+  - RAM: ANVIL died at 14:40 mid-render on a box with ~1 GB free;
+  - reboot: 23:04, which took every seat down at once.
+
+    pyw -3 os/forge/keeper/keeper.py tick          # one supervision pass (scheduled task, every 2 min)
+    py  -3 os/forge/keeper/keeper.py status        # what is kept, alive, dead, held
+    py  -3 os/forge/keeper/keeper.py release TORQUE   # stop keeping a seat (codename or session id)
+    py  -3 os/forge/keeper/keeper.py hold          # the stay-awake holder (the tick starts it)
+
+What a tick does:
+  1. Discovers every live interactive session. An OS seat is `claude --agent X ... --name X`
+     (the same marker fleet.open_sessions uses), keyed by codename. A plain tab is an interactive
+     `cli` session in ~/.claude/sessions/<pid>.json, keyed by session id. Headless runs (-p,
+     sdk-cli) are never touched.
+  2. Revives what died, one decision per entry:
+       - closed tab (its shell is gone, the terminal is still up): Kenneth closed it, so it is dropped;
+       - crash (the shell survived the claude process), reboot, or the whole terminal died: revive;
+       - an OS seat launched straight into a tab has no shell, so a crash and a close look the
+         same. It is revived (Kenneth's instruction is "don't let them die"), and from then on
+         it runs inside a shell, so the next close is honoured.
+     OS seats reopen FRESH with their last routed brief from route.log.jsonl, and are told to
+     continue from their own status files. That is the path that worked on 10-26 at 14:48.
+     They cannot resume: a seat opened from inside Claude writes no transcript (see memory
+     project_os_routing). Plain tabs resume with `claude --resume <id>`, with no prompt, because
+     a positional prompt on resume never landed on 10-18.
+  3. Ensures the stay-awake holder is running while any claude process is alive.
+
+Guards (fail closed, never forced):
+  - RAM: a revive needs REVIVE_MB free; otherwise it waits for the next tick. At most
+    MAX_REVIVES_PER_TICK revives per tick so the box can settle between launches.
+  - Crash loop: BREAKER_N revives inside BREAKER_WINDOW_MIN marks the entry HELD and writes
+    one line to inbox.md. A held entry is never revived until `release` + reopen by hand.
+  - Battery: the holder lets the box sleep below BATTERY_FLOOR % on battery. Sleeping beats
+    dying at 0 % with unsaved state.
+  - It never kills anything, never edits a seat's walls, never sends anything. Revives open
+    tabs in the 'jarvis' Windows Terminal window, as route.py does.
+
+Log: runtime/keeper.log (state changes only). State: runtime/keeper-state.json.
+"""
+import base64
+import ctypes
+import datetime as dt
+import json
+import shutil
+import subprocess
+import sys
+import time
+from ctypes import wintypes
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+RUNTIME = REPO / "runtime"
+STATE = RUNTIME / "keeper-state.json"
+LOG = RUNTIME / "keeper.log"
+ROUTE_LOG = REPO / "bin" / "agents" / "route.log.jsonl"
+INBOX = REPO / "inbox.md"
+SESSIONS = Path.home() / ".claude" / "sessions"
+PROJECTS = Path.home() / ".claude" / "projects"
+WINDOW = "jarvis"
+
+REVIVE_MB = 550            # a reopened seat holds 400-550 MB (measured 10-18), not fleet's 350
+MAX_REVIVES_PER_TICK = 2
+REVIVE_GRACE_MIN = 6       # a revive that has not shown up as a live process after this is retried
+BREAKER_N = 3
+BREAKER_WINDOW_MIN = 60
+BATTERY_FLOOR = 20
+HOLD_POLL_S = 60
+
+CODENAMES = {"torque": "auctus", "prism": "altego", "outcry": "career", "anvil": "forge", "ballast": "self"}
+
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+DETACH = dict(stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+              creationflags=getattr(subprocess, "DETACHED_PROCESS", 0)
+              | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0), close_fds=True)
+
+
+# --- small helpers ---------------------------------------------------------------------------
+
+def now() -> dt.datetime:
+    return dt.datetime.now().replace(microsecond=0)
+
+
+def iso(t: dt.datetime) -> str:
+    return t.isoformat(timespec="seconds")
+
+
+def parse(s: str | None) -> dt.datetime | None:
+    try:
+        return dt.datetime.fromisoformat(s) if s else None
+    except ValueError:
+        return None
+
+
+def log(msg: str) -> None:
+    RUNTIME.mkdir(exist_ok=True)
+    try:
+        if LOG.exists() and LOG.stat().st_size > 512 * 1024:
+            LOG.replace(LOG.with_suffix(".log.1"))
+    except OSError:
+        pass
+    with open(LOG, "a", encoding="utf-8") as fh:
+        fh.write("%s %s\n" % (iso(now()), msg))
+
+
+def load_state() -> dict:
+    try:
+        d = json.loads(STATE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        d = {}
+    d.setdefault("kept", {})
+    d.setdefault("history", {})
+    d.setdefault("released", [])
+    return d
+
+
+def save_state(d: dict) -> None:
+    RUNTIME.mkdir(exist_ok=True)
+    tmp = STATE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(d, indent=1), encoding="utf-8")
+    tmp.replace(STATE)
+
+
+def single_instance(name: str) -> object | None:
+    """A named mutex, so a manual run never lands on top of a scheduled tick."""
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.CreateMutexW.restype = wintypes.HANDLE
+    h = k32.CreateMutexW(None, False, "Local\\jarvis-keeper-" + name)
+    if ctypes.get_last_error() == 183:  # ERROR_ALREADY_EXISTS
+        return None
+    return h
+
+
+def ps_json(script: str, timeout: int = 60):
+    r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
+                       capture_output=True, text=True, timeout=timeout, creationflags=NO_WINDOW)
+    out = r.stdout.strip()
+    if not out:
+        return []
+    v = json.loads(out)
+    return v if isinstance(v, list) else [v]
+
+
+def processes() -> dict[int, dict]:
+    rows = ps_json(
+        "Get-CimInstance Win32_Process | ForEach-Object { [pscustomobject]@{ "
+        "pid=$_.ProcessId; ppid=$_.ParentProcessId; name=$_.Name; cmd=$_.CommandLine; "
+        "start=if($_.CreationDate){$_.CreationDate.ToString('s')}else{''} } } | ConvertTo-Json -Compress")
+    return {int(r["pid"]): r for r in rows}
+
+
+def boot_time() -> dt.datetime | None:
+    try:
+        rows = ps_json("[pscustomobject]@{b=(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToString('s')}"
+                       " | ConvertTo-Json -Compress")
+        return parse(rows[0]["b"])
+    except Exception:  # noqa: BLE001
+        return None
+
+
+class MEMSTAT(ctypes.Structure):
+    _fields_ = [("dwLength", wintypes.DWORD), ("dwMemoryLoad", wintypes.DWORD),
+                ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+
+
+def free_mb() -> int:
+    m = MEMSTAT()
+    m.dwLength = ctypes.sizeof(MEMSTAT)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return int(m.ullAvailPhys // (1024 * 1024))
+
+
+class POWERSTAT(ctypes.Structure):
+    _fields_ = [("ACLineStatus", ctypes.c_byte), ("BatteryFlag", ctypes.c_byte),
+                ("BatteryLifePercent", ctypes.c_byte), ("SystemStatusFlag", ctypes.c_byte),
+                ("BatteryLifeTime", wintypes.DWORD), ("BatteryFullLifeTime", wintypes.DWORD)]
+
+
+def power_ok() -> bool:
+    """False only when on battery and below the floor."""
+    p = POWERSTAT()
+    if not ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(p)):
+        return True
+    on_battery = p.ACLineStatus == 0
+    pct = p.BatteryLifePercent & 0xFF
+    return not (on_battery and pct != 255 and pct < BATTERY_FLOOR)
+
+
+# --- discovery -------------------------------------------------------------------------------
+
+def _argv(cmd: str) -> list[str]:
+    return [a.strip('"') for a in (cmd or "").split()]
+
+
+def is_claude(p: dict) -> bool:
+    return (p.get("name") or "").lower() in ("claude.exe", "node.exe") and "claude" in (p.get("cmd") or "").lower()
+
+
+def seat_of(p: dict) -> str | None:
+    a = _argv(p.get("cmd"))
+    if "-p" in a or "--print" in a:
+        return None
+    if "--agent" in a and "--name" in a:
+        i = a.index("--agent")
+        return a[i + 1].lower() if i + 1 < len(a) else None
+    return None
+
+
+def session_files() -> dict[int, dict]:
+    out = {}
+    for f in SESSIONS.glob("*.json"):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            out[int(d["pid"])] = d
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return out
+
+
+def transcript(sid: str) -> Path | None:
+    for f in PROJECTS.glob("*/%s.jsonl" % sid):
+        return f
+    return None
+
+
+def discover(procs: dict[int, dict]) -> dict[str, dict]:
+    sess = session_files()
+    live = {}
+    for pid, p in procs.items():
+        if not is_claude(p):
+            continue
+        a = _argv(p.get("cmd"))
+        if "-p" in a or "--print" in a:
+            continue
+        seat = seat_of(p)
+        parent = procs.get(int(p.get("ppid") or 0))
+        shell = parent if parent and (parent.get("name") or "").lower() in ("powershell.exe", "pwsh.exe", "cmd.exe") else None
+        base = {"pid": pid, "start": p.get("start"), "shellPid": shell["pid"] if shell else None,
+                "shellStart": shell.get("start") if shell else None}
+        if seat:
+            name = (_arg_after(a, "--name") or seat).upper()
+            live[name] = dict(base, type="seat", agent=seat, os=CODENAMES.get(seat),
+                              settings=_arg_after(a, "--settings"), remote="--remote-control" in a)
+            continue
+        s = sess.get(pid)
+        if seat is None and s and s.get("kind") == "interactive" and s.get("entrypoint") == "cli" and s.get("sessionId"):
+            live[s["sessionId"]] = dict(base, type="tab", sessionId=s["sessionId"], cwd=s.get("cwd") or str(REPO),
+                                        name=s.get("name") or "")
+    return live
+
+
+def _arg_after(a: list[str], flag: str) -> str | None:
+    if flag in a:
+        i = a.index(flag)
+        return a[i + 1] if i + 1 < len(a) else None
+    return None
+
+
+def alive(entry: dict, procs: dict[int, dict], key: str) -> bool:
+    p = procs.get(int(entry.get("pid") or 0))
+    return bool(p and p.get("start") == entry.get("start"))
+
+
+def shell_alive(entry: dict, procs: dict[int, dict]) -> bool:
+    sp = entry.get("shellPid")
+    p = procs.get(int(sp or 0))
+    return bool(p and p.get("start") == entry.get("shellStart"))
+
+
+# --- revive ----------------------------------------------------------------------------------
+
+def last_brief(codename: str) -> dict | None:
+    hit = None
+    try:
+        for line in ROUTE_LOG.read_text(encoding="utf-8").splitlines():
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            if (e.get("seat") or "").upper() == codename and e.get("result") == "opened":
+                hit = e
+    except OSError:
+        return None
+    return hit
+
+
+def seat_prompt(codename: str, oid: str, died: str) -> str:
+    b = last_brief(codename)
+    brief = ("Your last routed brief was %s." % b["brief"]) if b else "No routed brief is on record."
+    p = ("Your seat died around %s and was reopened by the seat keeper (os/forge/keeper) on Kenneth's "
+         "standing instruction of 2026-10-27 to keep the seats alive. %s Read os/%s/MEMORY.md, any status or "
+         "resume file you wrote in your own OS folder today, and that brief, then continue from where the work "
+         "stands. Do not redo finished work. Your hard rules still hold (draft-only, nothing sends). One subagent "
+         "at a time, and no video renders while free RAM is under 1 GB." % (died, brief, oid))
+    return p.replace(";", ",").replace('"', "'")
+
+
+def _ps_quote(s: str) -> str:
+    return "'" + s.replace("'", "''") + "'"
+
+
+def open_tab(title: str, cwd: str, argv: list[str]) -> None:
+    """Open a tab that runs claude INSIDE a shell, so a later crash (shell survives) can be told
+    apart from Kenneth closing the tab (shell gone). EncodedCommand keeps quoting and wt's ';'
+    tab separator out of the picture."""
+    claude = shutil.which("claude") or "claude"
+    script = "& %s %s" % (_ps_quote(claude), " ".join(_ps_quote(x) for x in argv))
+    enc = base64.b64encode(script.encode("utf-16-le")).decode("ascii")
+    shell = ["powershell.exe", "-NoLogo", "-NoExit", "-EncodedCommand", enc]
+    wt = shutil.which("wt")
+    if wt:
+        subprocess.Popen([wt, "-w", WINDOW, "new-tab", "--title", title, "-d", cwd] + shell, **DETACH)
+    else:
+        subprocess.Popen(["cmd", "/c", "start", title, "/D", cwd] + shell, **DETACH)
+
+
+def revive(key: str, e: dict, died: str) -> str | None:
+    """Returns None on launch, or the reason it could not."""
+    if e["type"] == "seat":
+        argv = ["--agent", e["agent"]]
+        wall = e.get("settings") or (str(REPO / "os" / e["os"] / "walls.settings.json") if e.get("os") else None)
+        if wall:
+            if not Path(wall).exists():
+                return "walls file missing: %s" % wall
+            argv += ["--settings", wall]
+        argv += ["--name", key]
+        if e.get("remote"):
+            argv += ["--remote-control", key]
+        if e.get("os"):
+            # An OS seat reopens with its brief. A /fleet agent seat opened bare, so it reopens bare.
+            argv.append(seat_prompt(key, e["os"], died))
+        open_tab(key, str(REPO), argv)
+        return None
+    sid = e["sessionId"]
+    if not transcript(sid):
+        return "no transcript for %s, nothing to resume" % sid
+    open_tab(e.get("name") or "jarvis", e.get("cwd") or str(REPO), ["--resume", sid])
+    return None
+
+
+# --- commands --------------------------------------------------------------------------------
+
+def tick() -> int:
+    if single_instance("tick") is None:
+        return 0
+    st = load_state()
+    procs = processes()
+    live = discover(procs)
+    t = now()
+    boot = boot_time()
+    wt_up = any((p.get("name") or "").lower() == "windowsterminal.exe" for p in procs.values())
+
+    # 1. track everything alive
+    for key, info in live.items():
+        if key in st["released"]:
+            continue
+        prev = st["kept"].get(key)
+        if prev is None or prev.get("state") != "alive" or prev.get("pid") != info["pid"]:
+            log("TRACK %s %s pid=%s" % (info["type"], key, info["pid"]) if not prev or prev.get("state") != "reviving"
+                else "BACK %s pid=%s" % (key, info["pid"]))
+        st["kept"][key] = dict(info, state="alive", lastSeen=iso(t))
+
+    # 2. decide on everything that is not alive
+    revived = 0
+    for key, e in list(st["kept"].items()):
+        if key in live:
+            continue
+        if key in st["released"]:
+            del st["kept"][key]
+            continue
+        if e.get("state") == "held":
+            continue
+        if e.get("state") == "reviving":
+            since = parse(e.get("revivedAt"))
+            if since and (t - since).total_seconds() < REVIVE_GRACE_MIN * 60:
+                continue
+            log("SLOW %s did not come back within %d min, retrying" % (key, REVIVE_GRACE_MIN))
+        else:
+            last = parse(e.get("lastSeen"))
+            rebooted = bool(boot and last and last < boot)
+            if e["type"] == "tab" and not rebooted and wt_up and not shell_alive(e, procs):
+                log("CLOSED %s (tab closed, not a crash) - dropped" % key)
+                del st["kept"][key]
+                continue
+            e["diedAround"] = e.get("lastSeen") or iso(t)
+            e["cause"] = "reboot" if rebooted else ("terminal-down" if not wt_up else "exited")
+
+        hist = [h for h in st["history"].get(key, [])
+                if (parse(h) or t) > t - dt.timedelta(minutes=BREAKER_WINDOW_MIN)]
+        if len(hist) >= BREAKER_N:
+            e["state"] = "held"
+            msg = ("keeper HELD %s: revived %d times in %d min and it keeps dying. Look at its tab, then "
+                   "`py -3 os/forge/keeper/keeper.py release %s` and reopen by hand." % (key, len(hist), BREAKER_WINDOW_MIN, key))
+            log("HELD " + msg)
+            _inbox(msg)
+            continue
+        if revived >= MAX_REVIVES_PER_TICK:
+            continue
+        fm = free_mb()
+        if fm < REVIVE_MB:
+            if e.get("ramWait") != fm // 200:
+                log("RAM-WAIT %s: %d MB free, need %d" % (key, fm, REVIVE_MB))
+            e["ramWait"] = fm // 200
+            continue
+        died = (parse(e.get("diedAround")) or t).strftime("%H:%M")
+        why = revive(key, e, died)
+        if why:
+            log("SKIP %s: %s - dropped" % (key, why))
+            del st["kept"][key]
+            continue
+        revived += 1
+        hist.append(iso(t))
+        st["history"][key] = hist
+        e.update(state="reviving", revivedAt=iso(t))
+        e.pop("ramWait", None)
+        log("REVIVE %s %s (%s, died ~%s, %d MB free)" % (e["type"], key, e.get("cause"), died, fm))
+        if revived < MAX_REVIVES_PER_TICK:
+            time.sleep(20)
+
+    save_state(st)
+
+    # 3. stay awake while anything claude is running
+    if any(is_claude(p) for p in procs.values()) and power_ok():
+        ensure_holder()
+    return 0
+
+
+def ensure_holder() -> None:
+    probe = single_instance("hold")
+    if probe is None:
+        return  # holder already running
+    ctypes.windll.kernel32.CloseHandle(probe)
+    pyw = shutil.which("pyw")
+    exe = [pyw, "-3"] if pyw else [sys.executable]
+    subprocess.Popen(exe + [str(Path(__file__).resolve()), "hold"], cwd=str(REPO), **DETACH)
+
+
+def hold() -> int:
+    """Keep the system (not the display) awake while any claude process runs and power is ok.
+    ES_CONTINUOUS lasts until this thread resets it or exits, so exiting releases it."""
+    if single_instance("hold") is None:
+        return 0
+    ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
+    k32 = ctypes.windll.kernel32
+    holding = False
+    try:
+        while True:
+            r = subprocess.run(["tasklist", "/FI", "IMAGENAME eq claude.exe", "/NH", "/FO", "CSV"],
+                               capture_output=True, text=True, creationflags=NO_WINDOW)
+            want = "claude.exe" in r.stdout.lower() and power_ok()
+            if want and not holding:
+                k32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
+                holding = True
+                log("AWAKE hold on")
+            if not want:
+                break
+            time.sleep(HOLD_POLL_S)
+    finally:
+        k32.SetThreadExecutionState(ES_CONTINUOUS)
+        if holding:
+            log("AWAKE hold released (%s)" % ("battery under %d%%" % BATTERY_FLOOR if not power_ok() else "no claude running"))
+    return 0
+
+
+def _inbox(line: str) -> None:
+    try:
+        with open(INBOX, "a", encoding="utf-8") as fh:
+            fh.write("\n- [%s] %s\n" % (now().strftime("%Y-%m-%d %H:%M"), line))
+    except OSError:
+        pass
+
+
+def status() -> int:
+    st = load_state()
+    procs = processes()
+    print("free RAM %d MB | power %s | holder %s" % (
+        free_mb(), "ok" if power_ok() else "LOW BATTERY",
+        "running" if single_instance("hold") is None else "not running"))
+    if not st["kept"]:
+        print("nothing kept yet (the first tick tracks whatever is open)")
+    for key, e in sorted(st["kept"].items(), key=lambda kv: (kv[1]["type"], kv[0])):
+        state = "alive" if alive(e, procs, key) else e.get("state", "?")
+        n = len(st["history"].get(key, []))
+        label = key if e["type"] == "seat" else "%s (%s)" % (e.get("name") or "tab", key[:8])
+        print("  %-5s %-28s %-9s pid=%-6s revives=%d%s" % (e["type"], label, state, e.get("pid"), n,
+                                                           "  cause=" + e["cause"] if e.get("cause") and state != "alive" else ""))
+    if st["released"]:
+        print("released (not kept): " + ", ".join(st["released"]))
+    return 0
+
+
+def release(key: str) -> int:
+    st = load_state()
+    k = key.upper() if key.lower() in CODENAMES else next((x for x in st["kept"] if x.startswith(key)), key)
+    if k not in st["released"]:
+        st["released"].append(k)
+    st["kept"].pop(k, None)
+    st["history"].pop(k, None)
+    save_state(st)
+    log("RELEASE %s (by hand)" % k)
+    print("Released %s. The keeper won't revive it. `keep %s` to undo." % (k, k))
+    return 0
+
+
+def keep(key: str) -> int:
+    st = load_state()
+    k = key.upper() if key.lower() in CODENAMES else key
+    st["released"] = [x for x in st["released"] if x != k and not x.startswith(key)]
+    if k in st["kept"] and st["kept"][k].get("state") == "held":
+        st["kept"][k]["state"] = "exited"
+        st["history"].pop(k, None)
+    save_state(st)
+    log("KEEP %s (by hand)" % k)
+    print("Keeping %s again. It is tracked from the next tick it is seen alive." % k)
+    return 0
+
+
+def main() -> int:
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    try:
+        if cmd == "tick":
+            return tick()
+        if cmd == "hold":
+            return hold()
+        if cmd == "status":
+            return status()
+        if cmd in ("release", "keep") and len(sys.argv) > 2:
+            return (release if cmd == "release" else keep)(sys.argv[2])
+    except Exception as ex:  # noqa: BLE001 -- a scheduled tick must log, not vanish
+        log("ERROR %s: %s" % (cmd, ex))
+        raise
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
