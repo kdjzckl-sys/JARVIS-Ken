@@ -278,3 +278,25 @@ python bin/outbound/send_gmail.py --authorized <f.authorized.json> --live
   consent provenance would need to be externally auditable, not self-generated.
 - **Application submit (hunter).** No candidate-submit API exists for
   Workday/Greenhouse; it would be portal automation against bot detection.
+
+## Inbox triage: `auctus_mail_triage.py` (TORQUE 2026-10-27)
+
+The Auctus twin of `bin/network/mail_sync.py`, which reads kenneth.lionel73@gmail.com for the S&T lane. It reads `kenneth@auctussystemsops.com` READ-ONLY:
+- Its own headless Chrome on `sender_profile`, on a random port with extensions off, killed afterwards. It refuses if the profile is already open, so it can't run during a live send.
+- It fetches every inbox, spam and sent thread in the window through Gmail's print view.
+- Each inbound thread goes in one bucket: booking / lead_meeting / lead_reply / opt_out / bounce / unknown_human / auto_reply / system.
+
+Run with the browser-use venv python (it has `websockets`):
+
+    C:/Users/lionelke/browser-use-agent/.venv/Scripts/python.exe bin/outbound/auctus_mail_triage.py          # sheet only
+    C:/Users/lionelke/browser-use-agent/.venv/Scripts/python.exe bin/outbound/auctus_mail_triage.py --apply  # + log.csv + suppression
+
+- Writes `areas/auctus/lambo/inbox-triage/<date>.md` (the sheet) and `triage.jsonl` (no bodies).
+- `--apply`:
+  - Only a human lead reply, meeting or opt-out moves a stage (contacted to replied, once per company).
+  - Auto-replies, bounces and Calendly bookings are `note` rows.
+  - Bounces and opt-outs go to `suppression.txt`.
+  - Hand-sent lead mail found in Sent becomes an `email-sent` row (source `kenneth:manual`).
+  - Every row is idempotent on `th=<thread id>`.
+- It supersedes `auctus_autosend.py replies` for triage. That command reads list snippets only and would log an out-of-office as `replied`.
+- Run it AFTER the day's send, never during one. `watch` flags hand-sent lead mail as a rogue send, so don't run `watch` within 3 days of hand sends.
