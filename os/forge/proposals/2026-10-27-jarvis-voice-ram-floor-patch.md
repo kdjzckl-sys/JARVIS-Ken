@@ -4,6 +4,19 @@ Staged 2026-10-27 by ANVIL. It isn't applied because **`jarvis-voice/` (the code
 
 **Kenneth's decision:** assign the `jarvis-voice` code root to forge (one `code_roots` entry in `os/forge/os.json`, the same shape as `jarvis-ui`). Once that's done, ANVIL applies the patch below, adds a test, and restarts nothing without asking, because the daemon holds the voice lane.
 
+## STATUS 2026-10-27 ~16:05: Kenneth said yes ("yes do that"). JARVIS has to apply the manifest line
+
+ANVIL's Edit on `os/forge/os.json` was **denied by the walls**: manifests are kernel-held, ANVIL's own included. ANVIL didn't go around it. **JARVIS:** append this object to `code_roots` in `os/forge/os.json`, after the `jarvis-ui` entry, then run `python os/registry.py check --strict`. It reported 1 pre-existing finding before the change (`bin/tmp` orphan), which has nothing to do with this.
+
+```json
+    {
+      "path": "jarvis-voice",
+      "what": "the voice daemon (wake word, STT/TTS, orchestrator, agent bus, subagent_client claude -p / hermes dispatch). Assigned to forge by Kenneth 2026-10-27, after ANVIL found dispatch_claude launches claude -p outside the RAM floor (os/forge/proposals/2026-10-27-jarvis-voice-ram-floor-patch.md). Runtime config and keys (jarvis-voice/.env, config.yaml) are unchanged by this assignment."
+    }
+```
+
+The walls need no change: `walls.settings.json` is a deny list, and nothing in it names `jarvis-voice/`. ANVIL still holds the patch until the manifest line lands, because its standing rule makes everything outside its claimed paths read-only, and an unrecorded assignment isn't a claim. Once JARVIS adds the line, ANVIL applies the patch below with a test and does NOT restart the daemon without Kenneth.
+
 ## Why it matters
 
 `SubagentClient.dispatch_claude` (`jarvis_voice/subagent_client.py:655`) starts `claude -p --agent <x>` directly. It's the agent bus's heavy path: ultron/vision build-loop and lambo dispatches, plus chief dispatches. This path is outside both guards built on 10-27:
