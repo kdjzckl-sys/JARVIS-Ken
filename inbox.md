@@ -370,3 +370,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-27 12:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-27-markets-midday.md (turns=21, cost=$1.1664)
 - [2026-10-27 12:34] clipping ingested (auto): **DiagnosticIQ: A Benchmark for LLM-Based Industrial Maintenance Action Recommendation from Symbolic Rules**
 - [2026-10-27 12:43] clipping ingested (auto): **Multi-Agent Debate for Belief Optimization in Defeasible Domains**
+[2026-10-27 12:56] aston ran — JARVIS/wiki/raw/agents/aston/2026-10-27-nj-hvac-owner-reach.md (turns=24, cost=$2.0491)
