@@ -385,3 +385,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-26 16:15] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-26.md (turns=13, cost=$0.6961)
 - [2026-10-26] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
 [2026-10-26 16:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-26-markets-close.md (turns=15, cost=$1.8291)
+- [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-10-27): git cannot index `os/career/modeling/noc-2026-10/build.py.tmp.17440.10aa865c6b74` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)

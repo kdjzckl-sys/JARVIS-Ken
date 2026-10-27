@@ -229,7 +229,7 @@ def build_dcf(wb):
          {c: (f"={c}{DCF['ufcf']}*IF({c}{idx}=0,{stub},1)", "calc") for c in PROJ})
     line("period", "Discount period (mid-year)", "years", "yrs",
          {c: (f"=IF({c}{idx}=0,{stub}*0.5,{stub}+{c}{idx}-0.5)", "calc") for c in PROJ})
-    wacc_row = r + 11  # WACC lands in section 4, row fixed below
+    wacc_row = r + 10  # df, pv, blank, section header, then 7 WACC lines: the assert below holds it
     line("df", "Discount factor", "x", "yrs", {c: (f"=1/(1+$D${wacc_row})^{c}{DCF['period']}", "calc") for c in PROJ})
     line("pv", "PV of cash flow", "$mm", "mm", {c: (f"={c}{DCF['cf']}*{c}{DCF['df']}", "calc") for c in PROJ})
     r += 1
