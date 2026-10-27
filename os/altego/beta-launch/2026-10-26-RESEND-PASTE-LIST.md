@@ -67,4 +67,15 @@ Turning on email sign-in **doesn't let an Instagram in-app guest save their resu
 
 What it does fix: anyone in a normal browser can sign in without Google, and a person can come back on a second device.
 
-The fix for IG saves is a **6-digit code in the same email, typed back into the tab that asked for it** (the same tab keeps the guest data and the intent marker). That's a product change on the auth surface. It needs its own build and an ultron gate. It's staged as the next PRISM build if Kenneth wants it, not done.
+The fix for IG saves is a **6-digit code in the same email, typed back into the tab that asked for it** (the same tab keeps the guest data and the intent marker).
+
+**UPDATE 2026-10-27: BUILT** = Alt.-Ego- `feat/email-code-2026-10-27` @ 97fa102 (local, unpushed; it fast-forwards the live tip). It was tested end to end on Chromium and WebKit: an Instagram guest types the code and their result lands in their new account. It's in the same ultron gate brief. **Order once ultron clears both:**
+1. Push 97fa102 to beta/friends-2026-10-05. It touches server/, so Render auto-deploys.
+2. Do Steps 1-3 above.
+
+If the key goes on first, IG users who use email still lose their answers.
+
+Push command (Kenneth's):
+`git -C C:/Users/lionelke/Downloads/altego-wt/otp push origin feat/email-code-2026-10-27:beta/friends-2026-10-05`
+
+Extra check after Step 3: on your phone, open www.alt-ego.org from an Instagram DM link (in-app browser) → take the test → "Enter Your Worlds" → email → type the code from the email → you land in your worlds with your result.

@@ -98,6 +98,9 @@ try {
   const pre = await p.evaluate(() => ({
     saveGate: document.getElementById('auth-gate').classList.contains('saving'),
     codeHiddenBeforeSend: document.getElementById('auth-code-form').hidden,
+    // email is on (dev server): the in-app note must point at the code, not at "Open in browser"
+    inappNoteSaysCode: !!document.getElementById('auth-inapp-email').offsetParent && !document.getElementById('auth-inapp-google').offsetParent,
+    codeInputFontPx: parseFloat(getComputedStyle(document.getElementById('auth-code')).fontSize),
     archetype: (typeof state !== 'undefined' && state && state.archetype && state.archetype.primary) || null
   }));
   Object.assign(out, pre);
@@ -142,6 +145,7 @@ try {
 }
 out.pageErrors = errs;
 out.ok = out.guestAtStart && out.reached === 'reveal' && out.saveGate && out.codeHiddenBeforeSend && out.codeShownAfterSend &&
+  out.inappNoteSaysCode && out.codeInputFontPx >= 16 &&
   !(out.wrongCode.owner || '').match(/^[0-9a-f-]{36}$/) && out.after.signedIn && out.db && out.after.owner === String(out.db.id) &&
   !out.after.guestFlag && !!out.db.has_state && !errs.length;
 console.log(JSON.stringify(out, null, 1));

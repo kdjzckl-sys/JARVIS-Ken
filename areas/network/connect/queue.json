@@ -1,151 +1,150 @@
 {
- "date": "2026-10-24",
- "generated": "2026-10-24T16:36:17",
+ "date": "2026-10-27",
+ "generated": "2026-10-27T01:32:47",
  "moves": [
   {
-   "id": "marcelo-espana",
-   "name": "Marcelo España",
-   "firm": "GoldenTree Asset Management",
-   "role": "Senior Business Development Associate — GoldenTree Asset Management",
-   "tier": "associate",
-   "lane": "s-and-t",
+   "id": "aleksi-aaltonen",
+   "name": "Aleksi Aaltonen",
+   "firm": "Stevens Institute of Technology",
+   "role": "Stevens Business + AI Lab",
+   "tier": "",
+   "lane": "faculty",
    "rung": "known",
    "move": "report_back",
    "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 2026-03-17. Answered Kenneth's cold note in 4h and OFFERED a coffee at his office (49th and Park). Kenneth said he would send availability the next Tuesday and never did.",
+   "evidence": "status: replied",
+   "hooks": [],
+   "gives": [],
+   "in_crm": true,
+   "open_draft": false
+  },
+  {
+   "id": "angela-lee",
+   "name": "Angela Lee",
+   "firm": "Columbia Business School",
+   "role": "Professor, Columbia Business School",
+   "tier": "",
+   "lane": "faculty",
+   "rung": "known",
+   "move": "report_back",
+   "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
+   "owner": "extro",
+   "evidence": "status: replied",
    "hooks": [],
    "gives": [
-    "hsf_pitch",
-    "tempo"
+    "auctus_build"
    ],
    "in_crm": true,
    "open_draft": false
   },
   {
-   "id": "gideon-zvulon",
-   "name": "Gideon Zvulon",
-   "firm": "Citi",
-   "role": "VP, Credit Portfolio Officer",
-   "tier": "vp",
-   "lane": "finance",
-   "rung": "known",
-   "move": "report_back",
-   "do": "Tell them what you did with their advice and what happened. It is the only touch that proves the first one mattered.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 13 May 2026. 42-message thread: an earlier conversation about AI's risks and benefits, a Gregory's coffee set for 06-18, moved by Gideon (Knicks parade) to 06-24, moved by Kenneth to a call, Kenneth missed the 06-25 call, Gideon changed roles in July, a 08-06 coffee lost to a date mix-up. Gideon then gave his cell and moved the thread to text.",
-   "hooks": [],
-   "gives": [],
-   "in_crm": true,
-   "open_draft": false
-  },
-  {
-   "id": "li:alexander-duerr",
-   "name": "Alexander Duerr",
-   "firm": "Guggenheim Securities",
-   "role": "Investment Banking Business Control Analyst",
-   "tier": "analyst",
+   "id": "li:claudia-scheuren",
+   "name": "Claudia Scheuren",
+   "firm": "Lazard Asset Management",
+   "role": "Marketing Associate",
+   "tier": "associate",
    "lane": "finance",
    "rung": "intro",
    "move": "ask_for_intro",
    "do": "Ask the person you know there for a named, double-opt-in intro. Nothing cold.",
    "owner": "extro",
-   "evidence": "knows: andrew-youngberg",
+   "evidence": "knows: albert-savastano",
    "hooks": [],
-   "gives": [],
+   "gives": [
+    "hsf_pitch"
+   ],
    "in_crm": false,
    "open_draft": false
   },
   {
-   "id": "amy-hunter",
-   "name": "Amy Silvestri Hunter",
-   "firm": "Seton Hall University, Department of Psychology",
-   "role": "Professor of Psychology; primary advisor, Psi Chi chapter (as of 2022), Seton Hall University",
+   "id": "debra-lee-surface",
+   "name": "Debra Lee Surface",
+   "firm": "Seton Hall University, Stillman School of Business, Department of Marketing",
+   "role": "Assistant Professor of Marketing, Stillman School of Business, Seton Hall University",
    "tier": "",
    "lane": "faculty",
    "rung": "institution",
    "move": "office_hours",
    "do": "Walk in. Office hours or after class, one question about their path. No cold email.",
    "owner": "extro",
-   "evidence": "Full name Amy Silvestri Hunter Current firm Seton Hall University, Department of Psychology Current se",
+   "evidence": "Assistant Professor of Marketing, Stillman School of Business, Seton Hall University Seton H",
    "hooks": [],
-   "gives": [
-    "auctus_build"
-   ],
+   "gives": [],
    "in_crm": true,
    "open_draft": true
   },
   {
-   "id": "trey-valentine",
-   "name": "Trey Valentine",
-   "firm": "Northland Securities, Inc. (Northland Fixed Income, Kansas City)",
-   "role": "VP, Institutional Sales, Northland Fixed Income",
-   "tier": "vp",
+   "id": "samuel-kihuguru",
+   "name": "Samuel Kihuguru",
+   "firm": "J.P. Morgan Securities LLC",
+   "role": "Public Finance Products Data Analyst, J.P. Morgan Securities",
+   "tier": "analyst",
    "lane": "s-and-t",
    "rung": "institution",
    "move": "exchange_feature",
    "do": "Ask to feature their path in the Stillman Exchange. It is a real publication, they get the profile, and the interview is the conversation.",
    "owner": "extro",
-   "evidence": "sourced and drafted by extro (OUTCRY delegation, SHU-mailbox batch).",
-   "hooks": [],
+   "evidence": "ched through the alum door instead of a cold MD. SHU news Source URL https://www.shu.edu/business/",
+   "hooks": [
+    "knows someone at J.P. Morgan Securities LLC (anthony-rizzo, daniel-rossi, nicholas-nelson) - a question to them, not an intro"
+   ],
    "gives": [
     "fomc"
    ],
    "in_crm": true,
-   "open_draft": false
-  },
-  {
-   "id": "li:aurelien-kamata",
-   "name": "Aurelien KAMATA",
-   "firm": "Societe Generale Corporate and Investment Banking - SGCIB",
-   "role": "Sales support officer Payment Cash Management",
-   "tier": "analyst",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 14 May 2026; NEVER-MESSAGED",
-   "hooks": [],
-   "gives": [],
-   "in_crm": false,
-   "open_draft": false
-  },
-  {
-   "id": "li:talynn-diaz",
-   "name": "Talynn Diaz",
-   "firm": "PGIM",
-   "role": "Global Services Analyst, Investment Operations - Management Reporting & Analysis",
-   "tier": "analyst",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat. Lead with the Auctus AI-ops build (a working automation, not a deck).",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 17 Oct 2025; NEVER-MESSAGED",
-   "hooks": [],
-   "gives": [
-    "auctus_build"
-   ],
-   "in_crm": false,
-   "open_draft": false
-  },
-  {
-   "id": "steven-joseph",
-   "name": "Steven Joseph",
-   "firm": "Baird",
-   "role": "Incoming Investment Banking Summer Analyst, Baird",
-   "tier": "analyst",
-   "lane": "college",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "status: connected-no-reply",
-   "hooks": [],
-   "gives": [],
-   "in_crm": true,
    "open_draft": true
+  },
+  {
+   "id": "li:demetri-allen",
+   "name": "Demetri Allen",
+   "firm": "BlackRock",
+   "role": "Aladdin Client Services Associate",
+   "tier": "associate",
+   "lane": "finance",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 03 Apr 2026; NEVER-MESSAGED",
+   "hooks": [],
+   "gives": [],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "li:hasan-choudhry",
+   "name": "Hasan Choudhry",
+   "firm": "SMBC Capital Markets, Inc.",
+   "role": "Associate",
+   "tier": "associate",
+   "lane": "finance",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 23 Apr 2026; NEVER-MESSAGED",
+   "hooks": [],
+   "gives": [],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "li:ike-george",
+   "name": "Ike George",
+   "firm": "SMBC Group",
+   "role": "Associate",
+   "tier": "associate",
+   "lane": "finance",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 13 May 2026; NEVER-MESSAGED",
+   "hooks": [],
+   "gives": [],
+   "in_crm": false,
+   "open_draft": false
   }
  ],
  "followups": [
@@ -159,7 +158,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-09-28",
-   "days_overdue": 19
+   "days_overdue": 21
   },
   {
    "id": "clara-may-bradbury",
@@ -171,7 +170,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 2
+   "days_overdue": 4
   },
   {
    "id": "brandon-vazquez",
@@ -183,7 +182,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 2
+   "days_overdue": 4
   },
   {
    "id": "ashley-teti",
@@ -195,7 +194,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 2
+   "days_overdue": 4
   },
   {
    "id": "david-fritz",
@@ -207,7 +206,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 2
+   "days_overdue": 4
   },
   {
    "id": "volodymyr-kmetyk",
@@ -219,7 +218,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 2
+   "days_overdue": 4
   },
   {
    "id": "lila-barker",
@@ -231,7 +230,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 2
+   "days_overdue": 4
   },
   {
    "id": "phil-mackintosh",
@@ -243,7 +242,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 2
+   "days_overdue": 4
   },
   {
    "id": "toby-shea",
@@ -255,7 +254,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 2
+   "days_overdue": 4
   },
   {
    "id": "alejandro-cuadrado",
@@ -267,8 +266,8 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-19",
-   "days_overdue": 4
+   "days_overdue": 6
   }
  ],
- "note": "extro drafts every `owner: extro` move into drafts/2026-10-24.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
+ "note": "extro drafts every `owner: extro` move into drafts/2026-10-27.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
 }
