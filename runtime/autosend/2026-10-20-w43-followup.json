@@ -32,6 +32,26 @@
       "touch": "followup"
     },
     {
+      "lead_slug": "homequest-realty-group-llc",
+      "to": "rachelejeanlouis@homequestgrp.com",
+      "recipient_name": "Rachele Jeanlouis",
+      "subject": "Thirty hours a week",
+      "body": "Rachele,\n\nWhen I called in August, I heard you use ChatGPT and Claude by hand for property research and bookkeeping, with nothing automated yet. If manual use saves 30 hours a week, wiring a couple of steps together could save more. Which one would you most like off your plate? Rachele, I'd show you the AI side on a free 20 minute call, 11:30 on Saturday, or noon on Friday. Thanks.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-followup&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops\n\nIf you'd rather not hear from me, reply stop and I won't write again.\nAuctus Systems & Ops, 923 Garden St, Apt 2, Hoboken, NJ 07030",
+      "template": "B-manual-ai-to-automated",
+      "angle": "B",
+      "touch": "followup"
+    },
+    {
+      "lead_slug": "q-home-sales",
+      "to": "kayla.wiederman@qhomesales.com",
+      "recipient_name": "Kayla Wiederman",
+      "subject": "Follow ups across four offices",
+      "body": "Kayla,\n\nWhen I called in August, I heard you've used ChatGPT and Claude for a year and a half on photo cleanup and follow ups. With four offices from Pomona to Spring Valley, does each follow up with leads the same way? Making that automatic with AI is the next step I'd look at. Kayla, do you have a free 20 minutes Saturday at 10:30, otherwise Friday at 9am? Thanks.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-followup&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops\n\nIf you'd rather not hear from me, reply stop and I won't write again.\nAuctus Systems & Ops, 923 Garden St, Apt 2, Hoboken, NJ 07030",
+      "template": "B-manual-ai-to-automated",
+      "angle": "B",
+      "touch": "followup"
+    },
+    {
       "lead_slug": "rosa-agency-inc-neno-rosa",
       "to": "rosaagencyhomes@gmail.com",
       "recipient_name": "Augusto (Augie) Neno",
@@ -252,16 +272,6 @@
       "touch": "followup"
     },
     {
-      "lead_slug": "homequest-realty-group-llc",
-      "to": "rachelejeanlouis@homequestgrp.com",
-      "recipient_name": "Rachele Jeanlouis",
-      "subject": "Thirty hours a week",
-      "body": "Rachele,\n\nWhen I called in August, I heard you use ChatGPT and Claude by hand for property research and bookkeeping, with nothing automated yet. If manual use saves 30 hours a week, wiring a couple of steps together could save more. Which one would you most like off your plate? Rachele, I'd show you the AI side on a free 20 minute call, 11:30 on Saturday, or noon on Friday. Thanks.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-followup&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops\n\nIf you'd rather not hear from me, reply stop and I won't write again.\nAuctus Systems & Ops, 923 Garden St, Apt 2, Hoboken, NJ 07030",
-      "template": "B-manual-ai-to-automated",
-      "angle": "B",
-      "touch": "followup"
-    },
-    {
       "lead_slug": "foya-hospitality-group",
       "to": "development@foyagroup.us",
       "recipient_name": "Adenah Bayoh",
@@ -319,16 +329,6 @@
       "body": "Nick,\n\nAfter 46 years in Clifton, your office has outlasted plenty of software. For a study at Seton Hall I'm asking Passaic County brokers about AI. Has Nicholas tried it yet? Which Clifton task chews up the most time? Ditched a tool before? Results go back to every office that replies. Or Nick, phone me for a free twenty minute AI chat Friday noon or Saturday 10:30. Thanks.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-followup&utm_content=C\n\nKenneth Lionel\nAuctus Systems & Ops\n\nIf you'd rather not hear from me, reply stop and I won't write again.\nAuctus Systems & Ops, 923 Garden St, Apt 2, Hoboken, NJ 07030",
       "template": "C-pulse",
       "angle": "C",
-      "touch": "followup"
-    },
-    {
-      "lead_slug": "q-home-sales",
-      "to": "kayla.wiederman@qhomesales.com",
-      "recipient_name": "Kayla Wiederman",
-      "subject": "Follow ups across four offices",
-      "body": "Kayla,\n\nWhen I called in August, I heard you've used ChatGPT and Claude for a year and a half on photo cleanup and follow ups. With four offices from Pomona to Spring Valley, does each follow up with leads the same way? Making that automatic with AI is the next step I'd look at. Kayla, do you have a free 20 minutes Saturday at 10:30, otherwise Friday at 9am? Thanks.\n\nhttps://calendly.com/kenneth-lionel73/free-20-minute-call?utm_source=email&utm_campaign=w43-followup&utm_content=B\n\nKenneth Lionel\nAuctus Systems & Ops\n\nIf you'd rather not hear from me, reply stop and I won't write again.\nAuctus Systems & Ops, 923 Garden St, Apt 2, Hoboken, NJ 07030",
-      "template": "B-manual-ai-to-automated",
-      "angle": "B",
       "touch": "followup"
     },
     {
