@@ -17,6 +17,33 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-10-27: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: zero `sent` statuses.** Due this week: **CQ (Wed 10-28)**, **CS (Thu 10-29)**, **CR (Fri 10-30)**, and **CU (Wed 10-28, only if Kenneth met an alum at tonight's Forum)**.
+**No dated event is short on asks.** So this run drafted for the two warm doors instead: tonight's Forum, and O'Brien through Advancement.
+
+### What changed on the roster this run
+
+```
+### Finance Networking Forum — 2026-10-27 (TONIGHT)   [UPDATED 2026-10-27]
+role: show-up event for Kenneth; the only face-to-face alumni contact on the fall calendar
+follow-up: Draft CU, send Wed 10-28 by noon, ONE per alum met, [one thing] slot filled from the real conversation or not sent
+CU yes -> lands on Tue 2026-12-08 6pm ET (B overflow); a warm Forum yes outranks every cold ask for a seat
+
+### Spring Zoom (O'Brien) — 2027-01-28 (Thu), 6pm ET, or that week   [NEW 2026-10-27]
+format: 30-min Zoom · 1 seat · two Hall Street Fund analysts
+invited (draft, unsent): O'Brien '82 via Dorothy Lee, Advancement (CV, Mon 11-09; replaces AA if AA still unsent)
+at risk: (1) the send verb; (2) the spring semester calendar isn't confirmed with the fund, so check before CV goes out
+
+### Zoom evenings C — 12-09 / 12-10   [UNCHANGED: Glory (CS), Reddy (CT)]
+### Zoom evenings B — 12-01 / 12-03   [UNCHANGED; overflow Tue 12-08 now also takes any CU yes]
+### Zoom evenings A — 11-18 / 11-19   [UNCHANGED]
+```
+
+Weekdays checked with a script: Wed 10-28, Mon 11-09, Tue 12-08, Thu 2027-01-28.
+
+---
+
 ## 2026-10-21: THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: zero `sent` statuses.** Due today: **CM + CN (Wed 10-21)**. Then **CO (Thu 10-22)**, **CP (Mon 10-26)**, **CQ (Wed 10-28)** and **CR (Fri 10-30)**.

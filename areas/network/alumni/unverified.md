@@ -7,6 +7,11 @@ source — they never enter `pipeline.md` and are never drafted to.
 **Gate:** full name + current firm + current title/seat + Seton Hall tie (degree +
 approx. class year) + public source URL. All five, or it stays here.
 
+## 2026-10-27: no rows added; four re-surfaced names logged so nobody re-derives them
+
+Phrase-first search and new site-filtered firm sweeps (muni/MWBE dealers, Federated Hermes / Conning / Voya / Victory / Hartford, Cantor / BTIG / Stifel / Oppenheimer / Mizuho / TD) returned no new Seton Hall names. Re-surfaced, already logged: **Hugo Barth** (row 692; still blocked on a current seat), **Seth Finkel** (held; the Lehigh PDF still has no text layer), and **Matthew Scott** and **Jim O'Brien** (both verified in `pipeline.md`).
+**Standing intake rule from Draft CU:** anyone Kenneth meets at the 10-27 Forum lands here first, carrying what's on their business card, and moves to the pipeline only when a public source prints the Seton Hall tie and class year.
+
 ## 2026-10-16: four net-new leads that failed the gate (each is missing exactly one field)
 
 | Name | Firm / seat | Seton Hall tie | Missing | Source | Cheapest unblock |

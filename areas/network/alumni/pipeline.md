@@ -6929,3 +6929,87 @@ Weekdays checked with a script: Thu 10-29, Mon 11-02, Thu 11-12, Mon 11-16, Fri 
 ### Long-horizon observation
 
 None. Neither draft names a company of Kenneth's.
+
+---
+
+## 2026-10-27: ZERO NET-NEW VERIFIED (~16 SEARCHES, 3 FETCHES). DRAFTS CU (FORUM-NIGHT FOLLOW-UP, WARM) AND CV (O'BRIEN '82 VIA ADVANCEMENT): THE TWO WARM DOORS THE FILE HAD NO LIVE DRAFT FOR
+
+### NET-NEW VERIFIED: ZERO. Reported, not padded.
+
+- **Phrase-first web search (~12 queries):** "graduate of / degree from Seton Hall University" × trader / head of trading / PM / CIO / equity research / MD; Stillman alumni spotlights; Setonian alumni panels; conference speaker bios (credit, muni, structured). **Every Seton Hall hit was already in this file:** Matthew Scott (AB, verified), Jim O'Brien (verified row 1169), Hugo Barth (unverified, row 692), Seth Finkel (unverified). That's the eleventh documented failure of phrase-first.
+- **New firm-domain sweeps (site: filters, never used in this file before):** muni/MWBE dealers (Ramirez, Siebert Williams Shank, Academy, Loop, Roosevelt & Cross), asset managers (Federated Hermes, Conning, Voya, Victory, Hartford Funds), sell-side equities (Cantor, BTIG, Stifel, Oppenheimer, Mizuho, TD Securities). **0 Seton Hall bios.** One caveat: the site filters return the index, not a sitemap crawl, so "closed" here means "closed to search." It does not mean closed under the 10-02 sitemap-first method. A sitemap-first pass on these 16 domains is the next untried door.
+- **Stillman trading-room expansion article (2021-05-25), fetched:** names faculty only (Strawser, Loviscek). No alumni donors named. Closed.
+- **Lehigh CFS PDF (2022), fetched:** binary only, no text layer. This matches the 10-20 finding that Barth's bio is a hidden layer. Nothing new.
+
+### Why these two drafts
+
+No dated event is short. A has 4+ live asks, B has 5 for 4 seats, and C has 2 for 2, **all unsent**. One more cold invite only lengthens a queue nobody has sent from. So this run took the standing rule literally (**warm before cold**) and drafted for the only two warm doors the file has no live draft for:
+
+1. **Tonight is the Finance Networking Forum (Tue 10-27).** It's the only event on the calendar where Kenneth meets alumni face to face. A follow-up sent within 24 hours is the cheapest yes this file will see this semester, and no draft existed for it.
+2. **Jim O'Brien '82.** He's the namesake of the Capital Markets Colloquium and the most senior markets alum in the file. His row says *route via Stillman, not cold*, and Draft AA (Advancement, a general ask) lapsed unsent on 09-16. His seat changed: napierparkglobal.com now lists him as **Managing Principal, Senior Advisor** (10-22 correction). A senior-advisor seat is the cheaper ask, so it's time for a dated, O'Brien-only version.
+
+### DRAFT CU: Forum-night follow-up · any Seton Hall alum Kenneth meets at the Forum on Tue 10-27 · email · send **Wed 2026-10-28 by noon**
+
+- **Event:** 30-min Zoom with two Hall Street Fund analysts on **Tue Dec 8, 6pm ET** (B's overflow date). A warm Forum yes **outranks** every cold ask for a seat. Log it that way in `events.md`.
+- **Why them:** the `[one thing]` slot is the reason. **Hard rule: if Kenneth can't fill it from the actual conversation, he doesn't send.** A blank or generic slot turns a warm follow-up into a mail merge.
+- **CRM:** the person enters `unverified.md` with what the business card says. They move to the pipeline only when a public source confirms the Seton Hall tie and class year. The gate controls the CRM, not Kenneth's follow-up.
+- **Fallback:** 15 minutes by phone. **Out:** "If the fall is full, no reply needed."
+- **Follow-up trigger:** no reply by **Wed 2026-11-04** → CU2. Nothing after that → `quiet`, next touch spring 2027.
+
+**CU, email:**
+```
+Subject: Hall Street Fund, following up from last night's Forum
+
+Mr./Ms. [Last name],
+
+We met last night at the Finance Networking Forum. You mentioned [one thing they said about their seat], and I've been thinking about it since.
+
+I'm a portfolio manager and equity research analyst at the Hall Street Fund, Seton Hall's student-managed investment fund. Would you join two of our analysts for a 30-minute Zoom on Tuesday, December 8 at 6pm ET to walk them through [that thing]? If 30 minutes is too much, 15 minutes by phone works just as well.
+
+If the fall is full, no reply needed.
+
+Kenneth Lionel
+Portfolio Manager & Equity Research Analyst, Hall Street Fund
+Stillman School of Business, Seton Hall University
+```
+
+**CU2, one-line follow-up (Wed 11-04):**
+```
+Mr./Ms. [Last name], one follow-up on the 30-minute Zoom with two Hall Street Fund analysts, Tue Dec 8 at 6pm ET, or 15 minutes by phone. If this fall doesn't work, no reply needed. Kenneth
+```
+
+### DRAFT CV: Dorothy Lee (Director of Volunteer & Strategic Engagement, SHU Advancement) · intro request for Jim O'Brien '82 · email · send **Mon 2026-11-09**
+
+- **One ask to Lee at a time.** If Draft AA is still unsent on 11-09, send **CV instead** and hold AA until Lee replies. CV is narrower and dated; AA is not.
+- **Event:** 30-min Zoom with O'Brien and two analysts, **Thu 2027-01-28, 6pm ET**, or any evening that week. That's early spring semester, two weeks before the 19th Colloquium in Feb 2027. The draft deliberately avoids Colloquium week.
+- **Why him:** he ran Global Cash Corporate Trading and Global Credit Research at Morgan Stanley. Fund analysts value the equity, and nobody has shown them how the credit desk prices the same issuers.
+- **Guardrails:** title exactly as napierparkglobal.com prints it ("Managing Principal, Senior Advisor"); class year '82 as printed by Stillman; no ask to O'Brien directly, ever, unless Lee declines and Kenneth decides otherwise. Napier Park is a First Eagle company: don't send CV the same week as any First Eagle ask (CO / CB / CC).
+- **Fallback:** 15 minutes, or a few minutes with the fund the next time he's on campus. **Out:** "a one-line no is fine, and I won't write to him directly."
+- **Follow-up trigger:** no reply by **Mon 2026-11-23** → CV2. Nothing by **Mon 2026-12-07** → `quiet`, next touch spring 2027.
+
+**CV, email:**
+```
+Subject: Introduction request: Jim O'Brien '82 and the Hall Street Fund
+
+Ms. Lee,
+
+I'm a portfolio manager and equity research analyst at the Hall Street Fund, the Stillman School's student-managed investment fund. I'm asking for one introduction, and I'm asking you rather than writing to him cold.
+
+Jim O'Brien '82 ran Global Cash Corporate Trading and Global Credit Research at Morgan Stanley and is now Managing Principal and Senior Advisor at Napier Park. Our analysts value companies from the equity side; nobody has shown them how a credit desk prices the same issuers. We'd like 30 minutes on Zoom with him and two of our analysts on Thursday, January 28 at 6pm ET, or any evening that week. If that's too much, 15 minutes works, or a few minutes with the fund the next time he's on campus.
+
+If an introduction isn't appropriate, a one-line no is fine, and I won't write to him directly.
+
+Kenneth Lionel
+Portfolio Manager & Equity Research Analyst, Hall Street Fund
+```
+
+**CV2, follow-up (Mon 11-23):**
+```
+Ms. Lee, one follow-up on the introduction to Jim O'Brien for a 30-minute Zoom with two Hall Street Fund analysts, Thu Jan 28 at 6pm ET or that week. If it isn't a fit, a one-line no is fine. Kenneth
+```
+
+Weekdays checked with a script: Tue 10-27, Wed 10-28, Wed 11-04, Mon 11-09, Mon 11-23, Mon 12-07, Tue 12-08, Thu 2027-01-28. Nothing is automated. Kenneth sends both by hand.
+
+### Long-horizon observation
+
+None. Neither draft names a company of Kenneth's.
