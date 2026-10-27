@@ -36,6 +36,19 @@ Verified 10-27, with that exact command string run through a shell the way Claud
 
 **Trade-off to know:** on a night like 10-26/27 (~1 GB free for hours), scheduled loops will defer instead of running. That's the point (a headless run is 300-550 MB the seats don't have), but it means a quiet loop overnight may be the floor, not a fault. Check `reason=ram_floor` before debugging the agent.
 
+## What the hook covers (docs, code.claude.com/docs/en/hooks, read 10-27)
+
+- **Agents launched by a subagent: covered.** The docs say "When a subagent calls a tool, tool events such as `PreToolUse` ... fire the same configured hooks as in the main conversation", and the input carries `agent_id`/`agent_type`. `--report` counts those.
+- **`SubagentStart` can't block.** Exit 2 is shown to the user only, so PreToolUse on the launching tool is the right place to block, and the only one that can.
+- **Agents a running workflow launches itself (`agent()` in the script): UNKNOWN.** The docs don't mention workflows, and those launches aren't tool calls by any session. **The test:** the first workflow run after the paste. A workflow of N agents that produces one `tool=Workflow` row and nothing per agent means the runtime launches bypass the hook. In that case only the in-script check (proposal option 2, `goals/` = JARVIS) covers them.
+
+## Other launch paths, same floor (10-27)
+
+- `route.py` (opens an OS seat) refused below 350 MB until 10-27. It now refuses below the floor: `fleet.seat_room()` gives 0 under 1,500, then one extra seat per 1,400 MB above it.
+- `fleet.py` counts the room the same way.
+- The keeper waits for the floor before reviving a seat. It used to wait for 550 MB.
+- **Not covered:** `jarvis-voice`'s own `claude -p` dispatches. The draft is in `2026-10-27-jarvis-voice-ram-floor-patch.md`, and it's blocked on who owns that code.
+
 ## Turning it off / changing the number
 
 The number is in `bin/agents/ram-floor.json` and is read by both the hook and the runner. `floor_mb: 0` disables both. Remove the settings block to drop the hook. Kill check 2026-11-10 (proposal `2026-10-27-fanout-ram-guard.md`).
