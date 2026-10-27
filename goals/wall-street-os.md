@@ -16,6 +16,31 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-10-27, stark)
+Gate run today is a false FAIL, not a regression - verified in an isolated worktree before
+touching anything:
+- The main checkout at `C:\Users\lionelke\Downloads\wall-street-os` is currently on branch
+  `goal/2026-10-27-masterpiece` (HEAD e3b5079), NOT `feat/accounts-connectors`. That branch has
+  76 commits, the newest four dated today 00:59-03:41 ("goal(r1)".."goal(r4)": propensity rank,
+  buyer archetypes, outreach gate/queue, suppression hardening, **send-ledger, draft handler**),
+  co-authored by Claude Opus 5.5 under a different git email (kdjzck.l@gmail.com) than this
+  session's. None of that work is reflected in this file's checklist. It adds `scripts/record-sent.ts`
+  and `outreach:queue` - worth Kenneth's eyes given the hard rule below ("No send path, ever") -
+  I did not audit or touch that branch, it's out of scope for this checklist item.
+- `bin/loops/gates/wall-street-os-smoke.ps1` defaults `-AppDir` to that same main checkout, so the
+  authoritative gate is currently grading whatever branch happens to be checked out there, not
+  `feat/accounts-connectors`. That's why gate=FAIL even though the tracked branch itself is fine.
+- Re-ran the gate against `feat/accounts-connectors` (458e68c) in a disposable
+  `git worktree add` sidecar (`npm install` + full gate, then `git worktree remove`, no changes
+  left behind): **SMOKE GATE: GO, exit 0, all checks PASS** (build, boot, pagination, advisory
+  404-parked, login shell, Auth.js providers route). The checklist's tracked code has not drifted.
+- **Needs Kenneth:** decide whether `goal/2026-10-27-masterpiece` is sanctioned work (which
+  process produced it, and does it belong merged into `feat/accounts-connectors` or discarded),
+  and whether the main checkout should be switched back to `feat/accounts-connectors` so the gate
+  reads the tracked branch again. Did not switch it myself - that directory may be mid-use by
+  whatever produced those commits 2-3 hours before this run, and picking a side between two
+  unreconciled branches isn't a call this loop should make alone.
+
 ## Hard rules (Ultron gates these; breaking one fails the night)
 - **NEVER run `npm run seed`, `npm run loop -- --reset`, or write `data/dataset.json` directly.**
   `data/dataset.json` is the LIVE sourced book (100 real companies). The gate boots against a
@@ -92,6 +117,11 @@ merge to master, never deploy, never send any email.**
       + FKs on all six tables above) run on a throwaway branch of THAT project, then
       `PgOriginationStore.refreshMarketBook` rewritten to actually copy rows instead of failing
       loudly.
+      **Reconfirmed blocked 2026-10-27 (stark):** `mcp__neon__list_projects` still shows no
+      wall-street-os project (Auctus-Portal / Alt-Ego / auctus-portal-verify / WOW Brand Cockpit /
+      Rev Engine only), and `feat/accounts-connectors` still has no `.env.local`. Nothing to do
+      here without Kenneth's hands item 4 first - see the status note above for what I verified
+      instead this run.
 - [x] **First-run onboarding** - DONE 2026-10-20 (dd85e60). Dismissible checklist on /terminal:
       connect Gmail/Outlook (real signal via connectedSet), invite a teammate (real signal via
       listMembers/listInvites), import a list + open a top-ranked company (action links only - no
