@@ -3,10 +3,10 @@ title: Hierarchical Planning
 type: concept
 created: 2026-10-19
 last_updated: 2026-10-19
-sources: [2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go, 2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip]
+sources: [2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go, 2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip, 2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin]
 tags: [planning, world-models, jepa, agents, model-predictive-control]
 status: stub
-last_updated: 2026-10-23
+last_updated: 2026-10-27
 ---
 
 # Hierarchical Planning
@@ -24,6 +24,14 @@ Metro-WM's fix: replace generation with retrieval. Build a graph of observed fra
 Engineering-domain case study. A single plan-owning Coding Agent coordinates specialist tools (performance sizing, subsystem optimization, geometry generation, multiphysics assessment) for liquid-rocket thrust chamber design. The coordinator owns the plan; specialists own execution. A typed Design Intermediate Representation (DIR) maintains shared state; revision-aware checks propagate invalidations downward through the dependency graph. Key difference from Metro-WM's macro/micro split: the coordinator here does not predict sub-goals — it sequences tool calls against a typed shared-state graph. (arXiv:2610.06044, abstract only)
 
 See [[rocketagent]], [[graph-engineering]].
+
+## LAGO: language-grounded latent subgoal prediction (2026-10-27)
+
+LAGO (arXiv:2606.20627) introduces a third macro/micro approach: instead of retrieving subgoals from an observed-frame graph (Metro-WM) or sequencing tool calls against a typed state graph (RocketAgent), LAGO predicts subgoal sequences from natural language instructions, grounded in the world model's shared latent space. A soft-minimum alignment cost rewards the agent for staying near any predicted subgoal without committing to a rigid path; subgoals are repredicted as state evolves.
+
+Empirical finding (abstract only): LAGO more than doubles the success rate of a behavior cloning baseline on long-horizon curved, hazard-constrained navigation. Grounding language in the world model's own latent space outperforms external vision-language reward models, including one with ground-truth dynamics access. (2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin)
+
+Relation to Metro-WM: Metro-WM fixed unrealisable subgoals via retrieval; LAGO fixes them via language-constrained generation. Each requires a different input (demo graph vs. language spec) — they address the same failure mode from different starting conditions. See [[lago]], [[world-models]].
 
 ## TODO: source needed
 

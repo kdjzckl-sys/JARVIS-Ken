@@ -27,6 +27,14 @@ Metro-WM resolves (2) by replacing latent sub-goal *generation* with *retrieval*
 - [[text-based-world-modeling]] — text-based RL world modeling formalized as steerable transition-dynamics (MDLM axis, arXiv:2607.16204)
 - JEPA-based visual world models — this page (Metro-WM axis, arXiv:2609.31868; LAGO language-grounded variant, arXiv:2606.20627)
 
+## LAGO: language-grounded JEPA planning (2026-10-27)
+
+LAGO (arXiv:2606.20627) is a third JEPA world model variant that grounds language instructions as latent subgoal sequences in the world model's own latent space — no separate VLM required. A single predictor and a single regression objective train both action-conditioned dynamics prediction and language grounding simultaneously. Key empirical finding: language grounding via the world model's internal latent space **outperforms external vision-language reward models, including one that plans with ground-truth dynamics** (2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin).
+
+Relation to Metro-WM's unrealisability finding: Metro-WM showed *unconstrained* latent subgoal generation fails; LAGO resolves this via *language-constrained* generation rather than retrieval. Complementary, not contradictory — each is appropriate when the other's prerequisite (offline demo graph vs. language spec) is unavailable.
+
+See [[lago]], [[hierarchical-planning]].
+
 ## TODO: source needed
 
 More primary sources on world model architectures (Dreamer, RSSM, JEPA paper itself) needed to mature this page.
