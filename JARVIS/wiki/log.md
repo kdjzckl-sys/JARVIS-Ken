@@ -4,6 +4,15 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-27] ingest | LAGO — Latent Goal Prediction from Language (arXiv:2606.20627)
+
+Source: `raw/web/2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2606.20627v3, cs.AI).
+
+- New source page: `pages/sources/2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin.md`. **Load-bearing**: LAGO more than doubles behavior cloning success on long-horizon curved hazard-constrained navigation; language grounding in world model's own latent space outperforms VLM reward models including one with ground-truth dynamics. D102 in [[agentic-evaluation]]. Auctus delivery surface #111. Paper #184 in JARVIS multi-agent cluster. status: stub.
+- New entity stub: `pages/entities/lago.md`. Links to [[world-models]], [[hierarchical-planning]], [[agentic-evaluation]], [[jarvis]], [[auctus-systems-and-ops]].
+- Updated: [[world-models]] (added LAGO language-grounded JEPA variant section + source), [[hierarchical-planning]] (added LAGO section as third macro/micro approach + source), [[agentic-evaluation]] (D102 comment + source), [[jarvis]] (comment + source), [[auctus-systems-and-ops]] (Auctus delivery surface #111 comment + source).
+- Updated: `index.md` (source entry at top of Sources + entity entry).
+
 ## [2026-10-27] ingest | HealthAgentBench (arXiv:2606.31179)
 
 Source: `raw/web/2026-10-27-healthagentbench-a-unified-benchmark-suite-of-realistic-agen.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2606.31179v2, cs.AI, Microsoft).
