@@ -2,7 +2,7 @@
 source_id: 2026-10-27-agents-last-exam
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-27-agents-last-exam.md
 queued: 2026-10-27 02:58:38
-status: pending
+status: ingested
 ---
 
 # Brief: Agents' Last Exam

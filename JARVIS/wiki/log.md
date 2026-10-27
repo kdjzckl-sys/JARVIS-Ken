@@ -4,6 +4,15 @@ Chronological, append-only. Ingests, syntheses-filed-back-from-query, and lint p
 
 Entry format — keep the `## [YYYY-MM-DD] <action> | <subject>` prefix consistent so the log stays grep-able: `grep "^## \[" log.md | tail -10`.
 
+## [2026-10-27] ingest | HealthAgentBench (arXiv:2606.31179)
+
+Source: `raw/web/2026-10-27-healthagentbench-a-unified-benchmark-suite-of-realistic-agen.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2606.31179v2, cs.AI, Microsoft).
+
+- New source page: `pages/sources/2026-10-27-healthagentbench-a-unified-benchmark-suite-of-realistic-agen.md`. **Load-bearing**: "Claude Code Opus-5.5 leads with a 57.3% success rate" — even the best frontier model fails on >42% of 75 realistic clinical workflow tasks. D101 in [[agentic-evaluation]]. 48th instance of [[eval-safety-gap]] (proxy: static/narrow healthcare benchmarks; target: end-to-end clinical workflow completion on raw patient data). Auctus delivery surface #110. Paper #183 in JARVIS multi-agent cluster. status: stub.
+- New entity stub: `pages/entities/healthagentbench.md`. Links to [[auctus-systems-and-ops]], [[agentic-evaluation]], [[eval-safety-gap]], [[healthcare-front-office]].
+- Updated: [[agentic-evaluation]] (D101 comment + source), [[eval-safety-gap]] (source + 48th instance), [[healthcare-front-office]] (source), [[jarvis]] (comment + source), [[auctus-systems-and-ops]] (comment + source).
+- Updated: `index.md` (source entry + entity entry).
+
 ## [2026-10-27] ingest | Agents' Last Exam (arXiv:2606.05405)
 
 Source: `raw/web/2026-10-27-agents-last-exam.md`. Auto-clipper autonomous ingest; abstract only (arXiv:2606.05405v4, cs.AI).

@@ -2,8 +2,8 @@
 title: Healthcare front-office (independent practice segment)
 type: concept
 created: 2026-05-20
-last_updated: 2026-09-16
-sources: [2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-28-making-clinical-language-models-auditable-concept-guided-fin, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex, 2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar, 2026-09-16-fairness-at-every-intersection-uncovering-and-mitigating-int, 2026-10-08-a-case-study-in-assuring-ai-written-software]
+last_updated: 2026-10-27
+sources: [2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-28-making-clinical-language-models-auditable-concept-guided-fin, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex, 2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar, 2026-09-16-fairness-at-every-intersection-uncovering-and-mitigating-int, 2026-10-08-a-case-study-in-assuring-ai-written-software, 2026-10-27-healthagentbench-a-unified-benchmark-suite-of-realistic-agen]
 tags: [auctus, healthcare, gtm, sub-vertical]
 status: draft
 ---
