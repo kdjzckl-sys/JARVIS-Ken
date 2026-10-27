@@ -1,0 +1,6 @@
+{
+  "floor_mb": 1500,
+  "wait_s": 45,
+  "poll_s": 5,
+  "why": "A seat costs ~1.4 GB at start (10-27). On 10-27 00:04-04:32 a 223-agent /goals workflow launched at ~1 GB free and Claude Code's low-memory reaper killed 4 seats + 4 tabs. Proposal: os/forge/proposals/2026-10-27-fanout-ram-guard.md. Read by bin/agents/ram-floor.py (PreToolUse hook on Agent|Task|Workflow) and bin/agents/_runner.ps1 (headless spawns). Change the number here only after re-measuring; kill check 2026-11-10."
+}
