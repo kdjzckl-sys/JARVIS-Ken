@@ -44,3 +44,4 @@ Slots are the stress-test REPORT.md table (os/altego/marketing/2026-10-16-reel-s
 3. Post the @altdotego D1 piece at 12:00 ET (once the verdicts confirm it).
 4. Next morning: `node os/altego/csuite/scoreboard.mjs` shows `kenneth-ep24` under ASKED/UNASKED. If it reads 0 tagged landings after 24h, the bio link is wrong, not the reel.
 5. D2: swap the bio link to ep41's, then film and post ep41.
+6. Day 7 after EACH post (ep24 onward): copy reach / plays / saves / shares / likes / comments from Instagram Insights into one line of `os/altego/marketing/template-ledger/insights.jsonl`, then `py os/altego/marketing/template-ledger/tracker.py`. That's the per-template record `decisions/2026-10-26-reels-autopost-after-proven-template.md` needs. Every new via tag gets a template in `templates.json` before it posts.

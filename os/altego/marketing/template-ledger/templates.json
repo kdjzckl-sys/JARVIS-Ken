@@ -1,0 +1,39 @@
+{
+  "_doc": "via tag -> template, per account. Formats A/B/C are REPORT.md section 5 (2026-10-16-reel-stress-test). Add a row BEFORE the post goes up. account 'kenneth' is tracked but is outside decisions/2026-10-26-reels-autopost-after-proven-template.md (Kenneth posts his own account himself, always).",
+  "templates": {
+    "altdotego:A": "identity quiz (Which one are you? / Gym split / Shadow pairs)",
+    "altdotego:B": "meme card (Caregiver, Jester, Sage research, Sovereign)",
+    "altdotego:C": "identity + product (Magician lever, Sage ship one, Creator)",
+    "altdotego:S": "stock-footage archetype family (reel-template/build: hook over footage -> archetype -> shadow -> House end)",
+    "kenneth:intro": "founder intro",
+    "kenneth:building": "founder: building in public",
+    "kenneth:philosophy": "founder: philosophy",
+    "kenneth:markets": "founder: markets",
+    "kenneth:athletics": "founder: athletics",
+    "kenneth:venture": "founder: venture / AI"
+  },
+  "posts": {
+    "altdotego-ep1": "altdotego:A",
+    "altdotego-ep2": "altdotego:C",
+    "altdotego-ep3": "altdotego:B",
+    "altdotego-ep4": "altdotego:C",
+    "altdotego-ep5": "altdotego:B",
+    "altdotego-ep6": "altdotego:A",
+    "altdotego-ep7": "altdotego:B",
+    "altdotego-ep8": "altdotego:A",
+    "altdotego-ep9": "altdotego:C",
+    "altdotego-ep10": "altdotego:B",
+    "altdotego-ep11": "altdotego:S",
+    "altdotego-ep12": "altdotego:S",
+    "altdotego-ep13": "altdotego:S",
+    "kenneth-ep24": "kenneth:intro",
+    "kenneth-ep41": "kenneth:building",
+    "kenneth-ep33": "kenneth:philosophy",
+    "kenneth-ep30": "kenneth:markets",
+    "kenneth-ep36": "kenneth:athletics",
+    "kenneth-ep39": "kenneth:venture",
+    "kenneth-ep42": "kenneth:building",
+    "kenneth-ep34": "kenneth:philosophy",
+    "kenneth-ep31": "kenneth:markets"
+  }
+}
