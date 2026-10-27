@@ -81,6 +81,28 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   if ($cmd -match 'st[-_ ]?auto[-_ ]?send' -and -not $roOk) { Deny "loops may only run read-only st-autosend subcommands (check/hooks/status/digest) of the lane's own run.py." }
   if ($cmd -match 'ST_AUTO|autosend-pin')                                 { Deny "loops may not arm ST_AUTOSEND_ALLOW or write an audit pin." }
   if ($cmd -match 'confirmed-claims|guard\.ps1')                          { Deny "loops may not touch the claim allowlist or the loop guard from the shell." }
+  # Re-gate 3 RG3-P1-1 (stopgap; the real fix is a separate low-privilege Windows user for loops).
+  # The shell removes quote splits and concatenation before running: `env S""T_AUTOSEND_ALLOW=1`,
+  # `export S''T_...`, `$env:('S'+'T_...')`, `st-auto""send/run.py`. Match the fenced names again
+  # on a SQUASHED copy (quotes, backtick/caret escapes, backslashes, $(){}+, and whitespace removed).
+  $sq = $cmd -replace '[\s"''`^\\$(){}+]', ''
+  if ($sq -match '(?i)st-?_?auto-?_?send' -and -not $roOk) { Deny "loops may only run read-only st-autosend subcommands (a split/concatenated lane name was found)." }
+  if ($sq -match '(?i)ST_AUTO|autosend-pin')                { Deny "loops may not arm ST_AUTOSEND_ALLOW or write an audit pin (split/concatenated)." }
+  if ($sq -match '(?i)confirmed-claims|guard\.ps1')         { Deny "loops may not touch the claim allowlist or the loop guard (split/concatenated)." }
+  if ($sq -match '(?i)send_cdp|send_gmail')                 { Deny "loops may not run or import an email transport (split/concatenated)." }
+  if ($sq -match '(?i)AUCTUS_ALLOW_SEND')                   { Deny "loops may not arm AUCTUS_ALLOW_SEND (split/concatenated)." }
+  # 8.3 short names (`os/forge/ST-AUT~1/run.py`) dodge every name match. Deny an 8.3-shaped
+  # path segment. A git revision (`HEAD~3`, `main~2`) passes only as a slash-free token inside
+  # a segment that starts with git, so ordinary `git log HEAD~3` is untouched.
+  foreach ($seg in ($cmd -split '[;&|\r\n]+')) {
+    $segIsGit = $seg -match '^\s*git\b'
+    foreach ($tok in ($seg -split '[\s"''=<>()]+')) {
+      if ($tok -match '(?i)(^|[\\/])[^\\/\s~]{1,6}~\d+([\\/.]|$)') {
+        if ($segIsGit -and $tok -notmatch '[\\/]') { continue }
+        Deny "loops may not use 8.3 short names ('$tok'); use the long path."
+      }
+    }
+  }
   # Re-gate 2 RG2-P2-1: routes that never NAME the fenced file.
   # (a) A glob in any token that reaches a fenced dir (`sed -i ... os/forge/st-*/policy.py`,
   #     `>> .../2026-10-26-st-auto*.md`). Loops read files with the Read tool, not shell globs.
@@ -97,17 +119,22 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   #     A missing cwd counts as in-repo: fail closed.
   $inRepo = (-not $cwd) -or $cwd.ToLowerInvariant().StartsWith($repoRoot.ToLowerInvariant()) -or
             ($cmd -match '(?i)JARVIS|\bgit\s+-C\b|--git-dir|--work-tree')
-  if ($inRepo -and $cmd -match '\bgit\b[^;&|]*?\s(checkout|switch|restore|reset|stash|apply|am|cherry-pick|revert|merge|rebase|pull|read-tree|checkout-index|update-index)\b') {
-    $parts = $cmd -split '\s--\s', 2
-    if ($parts.Count -lt 2) { Deny "loops may not run tree-writing git in this repo without an explicit '--' pathspec." }
-    $specs = @((($parts[1] -split '[;&|]')[0]).Trim() -split '\s+' | Where-Object { $_ })
-    if ($specs.Count -eq 0) { Deny "loops may not run tree-writing git in this repo without a pathspec." }
-    foreach ($s in $specs) {
-      $s2 = ($s.Trim('"', "'") -replace '\\', '/').ToLowerInvariant()
-      if ($s2 -match '^(\./)?\.?/?$|^:' -or $s2 -match '[*?\[]' -or
-          $s2 -match '^(\./)?(bin(/loops)?|os(/forge|/career(/outreach)?)?)(/|$)' -or
-          $s2 -match '(^|/)(bin/loops|os/forge|os/career/outreach)(/|$)') {
-        Deny "loops may not restore or rewrite fenced paths with git ('$s')."
+  # Re-gate 3 V17: check EVERY ;/&/|/newline segment. Only the first `--` used to be read, so
+  # `git checkout x -- README.md; git checkout HEAD~40 -- bin/loops` passed.
+  if ($inRepo) {
+    foreach ($gseg in ($cmd -split '[;&|\r\n]+')) {
+      if ($gseg -notmatch '\bgit\b.*?\s(checkout|switch|restore|reset|stash|apply|am|cherry-pick|revert|merge|rebase|pull|read-tree|checkout-index|update-index)\b') { continue }
+      $parts = $gseg -split '\s--\s', 2
+      if ($parts.Count -lt 2) { Deny "loops may not run tree-writing git in this repo without an explicit '--' pathspec." }
+      $specs = @($parts[1].Trim() -split '\s+' | Where-Object { $_ })
+      if ($specs.Count -eq 0) { Deny "loops may not run tree-writing git in this repo without a pathspec." }
+      foreach ($s in $specs) {
+        $s2 = ($s.Trim('"', "'") -replace '\\', '/').ToLowerInvariant()
+        if ($s2 -match '^(\./)?\.?/?$|^:' -or $s2 -match '[*?\[]' -or
+            $s2 -match '^(\./)?(bin(/loops)?|os(/forge|/career(/outreach)?)?)(/|$)' -or
+            $s2 -match '(^|/)(bin/loops|os/forge|os/career/outreach)(/|$)') {
+          Deny "loops may not restore or rewrite fenced paths with git ('$s')."
+        }
       }
     }
   }
