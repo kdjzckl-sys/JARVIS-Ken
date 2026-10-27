@@ -114,6 +114,55 @@ class Config(unittest.TestCase):
             self.assertEqual(rf.config(), rf.DEFAULTS)
 
 
+class RunnerDeferrals(unittest.TestCase):
+    def test_counts_only_ram_floor_deferrals(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "usage.log"
+            p.write_text("\n".join([
+                "2026-10-28T02:00:00 agent=bmw status=deferred reason=ram_floor free=900 floor=1500",
+                "2026-10-28T02:05:00 agent=bmw status=deferred reason=ram_floor free=800 floor=1500",
+                "2026-10-28T02:10:00 agent=extro status=deferred reason=ram_floor free=700 floor=1500",
+                "2026-10-28T02:15:00 agent=dyno status=deferred reason=commit_pressure commit=96",
+                "2026-10-28T02:20:00 agent=bmw status=ok cost=1.20",
+            ]), encoding="utf-8")
+            self.assertEqual(rf.runner_deferrals(p), {"bmw": 2, "extro": 1})
+
+    def test_missing_log(self):
+        self.assertEqual(rf.runner_deferrals(Path("C:/nonexistent/usage.log")), {})
+
+
+class SeatPaths(unittest.TestCase):
+    """route.py / fleet.py / keeper all open seats; all three now read the same floor."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "bin" / "agents"))
+        sys.path.insert(0, str(ROOT / "os" / "forge" / "keeper"))
+        import fleet
+        import keeper
+        cls.fleet, cls.keeper = fleet, keeper
+
+    def test_seat_room(self):
+        f = self.fleet
+        self.assertEqual(f.seat_room(1499, 1500), 0)
+        self.assertEqual(f.seat_room(1500, 1500), 1)
+        self.assertEqual(f.seat_room(2899, 1500), 1)
+        self.assertEqual(f.seat_room(2900, 1500), 2)
+        self.assertEqual(f.seat_room(350, 1500), 0)  # the old route.py guard let this one open
+
+    def test_floor_files_agree(self):
+        self.assertEqual(self.fleet.ram_floor_mb(), 1500)
+        self.assertEqual(self.keeper.revive_mb(), 1500)
+        self.assertEqual(rf.config()["floor_mb"], 1500)
+        self.assertEqual(self.fleet.RAM_FLOOR_FILE.resolve(), self.keeper.RAM_FLOOR_FILE.resolve())
+
+    def test_route_refuses_under_floor(self):
+        src = (ROOT / "bin" / "agents" / "route.py").read_text(encoding="utf-8")
+        self.assertIn("fleet.seat_room(fm) < 1", src)
+        self.assertNotIn("fm < fleet.MB_PER_SESSION", src)
+
+
 class EndToEnd(unittest.TestCase):
     """The real script in a real subprocess, the way Claude Code calls it. Floor forced to a value the
     box can't meet, wait 0, so the refusal path runs against the live GlobalMemoryStatusEx read."""

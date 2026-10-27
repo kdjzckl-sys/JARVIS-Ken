@@ -54,7 +54,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 AGENTS_DIR = REPO / ".claude" / "agents"
 OS_IDS = ["auctus", "altego", "career", "forge", "self"]
-MB_PER_SESSION = 350
+# A seat costs ~1.4 GB of free RAM while it starts and settles to 400-550 MB (keeper, measured
+# 10-18). The old 350 let route.py open a seat at 351 MB free; on 10-27 the low-memory reaper took
+# every seat at ~1 GB. Opening a seat now needs the shared floor (bin/agents/ram-floor.json, the same
+# number the Agent|Workflow hook and _runner.ps1 enforce), and each extra seat another SEAT_START_MB.
+SEAT_START_MB = 1400
+MB_PER_SESSION = SEAT_START_MB  # kept for callers that still read the old name
+RAM_FLOOR_FILE = Path(__file__).resolve().parent / "ram-floor.json"
 WINDOW = "jarvis"
 
 
@@ -80,6 +86,23 @@ def launchable(name: str) -> bool:
     # Harness seats (claude, general-purpose) have no agent file; they are the
     # default session, not a seat you walk into.
     return (AGENTS_DIR / f"{name}.md").exists()
+
+
+def ram_floor_mb() -> int:
+    try:
+        v = json.loads(RAM_FLOOR_FILE.read_text(encoding="utf-8")).get("floor_mb")
+        return v if isinstance(v, int) and v >= 0 else 1500
+    except (OSError, ValueError):
+        return 1500
+
+
+def seat_room(fm: int, floor: int | None = None) -> int:
+    """How many seats can open from `fm` MB free: the first needs the floor, each next one
+    another SEAT_START_MB on top. 0 below the floor."""
+    floor = ram_floor_mb() if floor is None else floor
+    if fm < floor:
+        return 0
+    return 1 + (fm - floor) // SEAT_START_MB
 
 
 def free_mb() -> int | None:
@@ -155,7 +178,8 @@ def show(ros: list[dict]) -> None:
           "\n  A whole OS: --os <id|codename>   Chiefs only: --chiefs")
     fm = free_mb()
     if fm is not None:
-        print("  Free RAM %d MB -> room for about %d more session(s)." % (fm, fm // MB_PER_SESSION))
+        print("  Free RAM %d MB -> room for about %d more session(s) (floor %d MB)."
+              % (fm, seat_room(fm), ram_floor_mb()))
 
 
 # ------------------------------------------------------------------ OS consoles
@@ -587,7 +611,7 @@ def main() -> int:
 
     fm = free_mb()
     if fm is not None and not a.force:
-        room = fm // MB_PER_SESSION
+        room = seat_room(fm)
         if len(todo) > room:
             print("  RAM guard: %d MB free covers %d session(s), asked for %d."
                   % (fm, room, len(todo)))

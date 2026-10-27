@@ -34,7 +34,8 @@ What a tick does:
   3. Ensures the stay-awake holder is running while any claude process is alive.
 
 Guards (fail closed, never forced):
-  - RAM: a revive needs REVIVE_MB free; otherwise it waits for the next tick. At most
+  - RAM: a revive needs the shared floor free (bin/agents/ram-floor.json, 1500 MB: a seat takes
+    ~1.4 GB while it starts); otherwise it waits for the next tick. Was 550 until 10-27. At most
     MAX_REVIVES_PER_TICK revives per tick so the box can settle between launches.
   - Crash loop: BREAKER_N revives inside BREAKER_WINDOW_MIN marks the entry HELD and writes
     one line to inbox.md. A held entry is never revived until `release` + reopen by hand.
@@ -66,7 +67,8 @@ SESSIONS = Path.home() / ".claude" / "sessions"
 PROJECTS = Path.home() / ".claude" / "projects"
 WINDOW = "jarvis"
 
-REVIVE_MB = 550            # a reopened seat holds 400-550 MB (measured 10-18), not fleet's 350
+REVIVE_MB = 1500           # fallback only; the live number is bin/agents/ram-floor.json (see revive_mb)
+RAM_FLOOR_FILE = REPO / "bin" / "agents" / "ram-floor.json"
 MAX_REVIVES_PER_TICK = 2
 REVIVE_GRACE_MIN = 6       # a revive that has not shown up as a live process after this is retried
 BREAKER_N = 3
@@ -179,6 +181,16 @@ def free_mb() -> int:
     m.dwLength = ctypes.sizeof(MEMSTAT)
     ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
     return int(m.ullAvailPhys // (1024 * 1024))
+
+
+def revive_mb() -> int:
+    """The free RAM a revive needs: the same floor the Agent|Workflow hook, _runner.ps1 and route.py
+    enforce. Reviving a seat under it is what feeds the low-memory reaper the keeper exists to undo."""
+    try:
+        v = json.loads(RAM_FLOOR_FILE.read_text(encoding="utf-8")).get("floor_mb")
+        return v if isinstance(v, int) and v >= 0 else REVIVE_MB
+    except (OSError, ValueError):
+        return REVIVE_MB
 
 
 class POWERSTAT(ctypes.Structure):
@@ -408,9 +420,10 @@ def tick() -> int:
         if revived >= MAX_REVIVES_PER_TICK:
             continue
         fm = free_mb()
-        if fm < REVIVE_MB:
+        need = revive_mb()
+        if fm < need:
             if e.get("ramWait") != fm // 200:
-                log("RAM-WAIT %s: %d MB free, need %d" % (key, fm, REVIVE_MB))
+                log("RAM-WAIT %s: %d MB free, need %d" % (key, fm, need))
             e["ramWait"] = fm // 200
             continue
         died = (parse(e.get("diedAround")) or t).strftime("%H:%M")

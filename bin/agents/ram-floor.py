@@ -125,9 +125,29 @@ def check() -> int:
     return 0 if fm >= cfg["floor_mb"] else 1
 
 
+USAGE_LOG = REPO / "runtime" / "agent-usage.log"
+
+
+def runner_deferrals(path: Path = USAGE_LOG) -> dict[str, int]:
+    """Headless runs _runner.ps1 deferred on the floor, per agent."""
+    out: dict[str, int] = {}
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return out
+    for ln in lines:
+        if "status=deferred" in ln and "reason=ram_floor" in ln:
+            a = next((p[6:] for p in ln.split() if p.startswith("agent=")), "?")
+            out[a] = out.get(a, 0) + 1
+    return out
+
+
 def report() -> int:
+    d = runner_deferrals()
+    print("headless runs deferred by _runner.ps1: %d%s" % (
+        sum(d.values()), (" (" + ", ".join("%s %d" % kv for kv in sorted(d.items())) + ")") if d else ""))
     if not LOG.exists():
-        print("no log yet (%s)" % LOG)
+        print("no hook log yet (%s): the settings.json hook is not pasted, or nothing has launched" % LOG)
         return 0
     counts: dict[str, int] = {}
     agents = 0

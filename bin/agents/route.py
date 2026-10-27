@@ -100,8 +100,9 @@ def main() -> int:
         return 3
 
     fm = fleet.free_mb()
-    if fm is not None and fm < fleet.MB_PER_SESSION:
-        print("RAM guard: %d MB free, a seat needs about %d. Close a tab, then rerun." % (fm, fleet.MB_PER_SESSION))
+    if fm is not None and fleet.seat_room(fm) < 1:
+        print("RAM guard: %d MB free, opening a seat needs %d (bin/agents/ram-floor.json). Close a tab or "
+              "an app, then rerun." % (fm, fleet.ram_floor_mb()))
         entry["result"] = "ram-guard"
         _log(entry, a.dry_run)
         return 4
