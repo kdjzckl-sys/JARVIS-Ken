@@ -2,7 +2,7 @@
 source_id: 2026-10-27-diagnosticiq-a-benchmark-for-llm-based-industrial-maintenanc
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-27-diagnosticiq-a-benchmark-for-llm-based-industrial-maintenanc.md
 queued: 2026-10-27 12:34:39
-status: pending
+status: ingested
 ---
 
 # Brief: DiagnosticIQ—LLM Brittleness in Industrial Maintenance Rule-to-Action Translation
