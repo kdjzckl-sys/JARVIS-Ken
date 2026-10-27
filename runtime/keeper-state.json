@@ -10,7 +10,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-50",
    "state": "alive",
-   "lastSeen": "2026-10-27T00:09:39"
+   "lastSeen": "2026-10-27T00:12:21"
   },
   "0620055d-ec87-4724-b0ff-b524801c4e1f": {
    "pid": 16220,
@@ -22,7 +22,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-9c",
    "state": "alive",
-   "lastSeen": "2026-10-27T00:09:39"
+   "lastSeen": "2026-10-27T00:12:21"
   },
   "45c1f437-0f87-43a5-85e5-14b7067c6287": {
    "pid": 24052,
@@ -34,7 +34,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-5c",
    "state": "alive",
-   "lastSeen": "2026-10-27T00:09:39"
+   "lastSeen": "2026-10-27T00:12:21"
   },
   "OUTCRY": {
    "pid": 29880,
@@ -47,7 +47,7 @@
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\career\\walls.settings.json",
    "remote": false,
    "state": "alive",
-   "lastSeen": "2026-10-27T00:09:39"
+   "lastSeen": "2026-10-27T00:12:21"
   },
   "ANVIL": {
    "pid": 37788,
@@ -60,7 +60,7 @@
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\walls.settings.json",
    "remote": false,
    "state": "alive",
-   "lastSeen": "2026-10-27T00:09:39"
+   "lastSeen": "2026-10-27T00:12:21"
   },
   "PRISM": {
    "pid": 35016,
@@ -73,7 +73,7 @@
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\altego\\walls.settings.json",
    "remote": false,
    "state": "alive",
-   "lastSeen": "2026-10-27T00:09:39"
+   "lastSeen": "2026-10-27T00:12:21"
   },
   "TORQUE": {
    "pid": 29672,
@@ -86,7 +86,7 @@
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\auctus\\walls.settings.json",
    "remote": false,
    "state": "alive",
-   "lastSeen": "2026-10-27T00:09:39"
+   "lastSeen": "2026-10-27T00:12:21"
   },
   "ed79332a-b244-4756-9afe-d1a304e1245a": {
    "pid": 36704,
@@ -98,7 +98,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-a2",
    "state": "alive",
-   "lastSeen": "2026-10-27T00:09:39"
+   "lastSeen": "2026-10-27T00:12:21"
   }
  },
  "history": {},
