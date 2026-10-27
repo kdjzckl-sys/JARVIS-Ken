@@ -1,8 +1,8 @@
 {
  "date": "2026-10-27",
- "ready_first_touches": 42,
- "md_gate_held": 15,
- "small_firm_ready": 24,
+ "ready_first_touches": 23,
+ "md_gate_held": 0,
+ "small_firm_ready": 23,
  "followups_due_drafted": 9,
  "followups_due_undrafted": [],
  "skipped": {
@@ -11,7 +11,8 @@
   "dead address": 2,
   "blocked_by (one door per firm)": 10,
   "hold_claim (Kenneth must confirm a claim)": 3,
-  "REWRITE: no call ask": 1
+  "REWRITE: no call ask": 1,
+  "gate REWRITE": 34
  },
  "floor": 40,
  "held_claims": [
@@ -28,5 +29,32 @@
    "claim": "I sized a 5-name allocation on Seton Hall's student fund and none of it was tax-exempt"
   }
  ],
- "short": []
+ "gmail_pack_owned": [
+  "alan-greco",
+  "alex-yelensky",
+  "amy-raymond",
+  "andrew-morgan",
+  "breck-masterson",
+  "chris-pilecki",
+  "connor-gobble",
+  "dan-davis",
+  "gayl-mileszko",
+  "gracie-c-matsuda",
+  "greg-parsons",
+  "jonathan-d-smith",
+  "justin-dillon",
+  "justin-parker",
+  "kiernan-mccloskey",
+  "kyle-collazo",
+  "matt-dunn",
+  "matthew-kiselica",
+  "nico-hasty",
+  "pete-koelewyn",
+  "philip-day",
+  "rob-fine",
+  "selena-gonzalez"
+ ],
+ "short": [
+  "ready first touches 23 < floor 40"
+ ]
 }

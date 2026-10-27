@@ -316,6 +316,17 @@ class ClaimAllowlist(unittest.TestCase):
         "I currently run a small book.",
         "I helped build a pricing tool.",
         "I am an analyst on the student fund.",
+        # ultron regate2 RG2-P2-3: pronoun-free self-claims mid-sentence
+        "As a sophomore who interned on a rates desk at Citadel, I'd like to hear how you think about the curve.",
+        "I'd like to hear how you made the jump, having interned on a rates desk at Citadel this summer.",
+        "I'm curious how the desk handled March, given a summer interning at Jefferies.",
+        "I'm working toward a rates seat after interning at Citadel.",
+        "I'd like to hear how you think about it, having built a Fed model myself.",
+        "Hall Street Fund co-VP here, and I'd like to hear how you got into rates.",
+        "Could we find 15 minutes to compare notes with a fellow Citadel intern?",
+        "Would you be open to a call with a former Jefferies intern?",
+        "Fresh off a summer internship at Jefferies.",
+        "Last summer on the Citadel rates desk taught a lot, so I'd like to hear how you see it.",
     ]
     PASS = [
         "Hi Pat,",
@@ -651,10 +662,10 @@ class FakeSession:
         FakeSession.instances.append(self)
 
     def start(self):
-        pass
+        self.proc = object()          # stands in for the live Chrome process
 
     def stop(self):
-        pass
+        self.proc = None
 
     async def signed_in_as(self):
         return self.cfg.get("who", "kenneth.lionel73@gmail.com")
@@ -711,7 +722,12 @@ class SendNextFlow(unittest.TestCase):
         R.pacing_blockers = lambda L, now: []
         R.evaluate = lambda queue, L, today: [(self.m, [])]
         R.queue_path = lambda arg, now: self.q
-        R.record_send = lambda slug, day, body: self.recorded.append(slug)
+        def fake_record(slug, day, body):
+            # ultron RG2-P2-2: no write-through while a signed-in session is alive
+            live = [i for i in FakeSession.instances if getattr(i, "proc", None) is not None]
+            self.assertEqual(live, [], "record_send ran while Chrome was alive")
+            self.recorded.append(slug)
+        R.record_send = fake_record
         transport.Session = FakeSession
         FakeSession.instances = []
         self.args = argparse.Namespace(live=True, queue=None, headed=False)
@@ -733,6 +749,16 @@ class SendNextFlow(unittest.TestCase):
         self.assertEqual(self.evs(), ["CLICKING", "SENT"])
         self.assertEqual(self.recorded, ["pat-test"])
         self.assertTrue(self.L.rows()[0]["body"].startswith("Hi Pat"))
+
+    def test_reconcile_writethrough_waits_for_session_close(self):
+        # an orphaned CLICKING row from a crashed run, then a hold on the new item:
+        # the orphan's write-through still runs, after Chrome is stopped
+        self.L.append("CLICKING", send_id="old", contact="orphan", to="o@e.com",
+                      subject="Seton Hall student, CLO question", body="B",
+                      day="2026-10-26", clicked_at="2026-10-26T14:00:00+00:00")
+        self.assertEqual(self.run_once(heard=True), 1)
+        self.assertEqual(self.recorded, ["orphan"])
+        self.assertIn("SENT", self.evs())
 
     def test_manual_gmail_send_holds(self):
         self.assertEqual(self.run_once(already_sent=True), 1)

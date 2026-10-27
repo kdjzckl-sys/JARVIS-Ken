@@ -244,6 +244,36 @@ def lint(body):
     return None
 
 
+def batch_gate(ready, skipped, exempt=frozenset()):
+    """The outreach scorer's own verdict on every first touch (ANVIL handoff 10-26, item 2:
+    "SEND.html labels them SEND, a verdict from an earlier batch"). Scored as ONE batch, so
+    boilerplate share is what these recipients would see if they compared notes. A REWRITE
+    leaves the page and goes to rewrite-queue.json with the scorer's fixes. Fail-open on the
+    tool (a scorer bug must not blank the page), fail-closed on the message."""
+    first = [r for r in ready if r["kind"] == "first" and r["id"] not in exempt]
+    if not first:
+        return ready
+    try:
+        sys.path.insert(0, str(ROOT / "os" / "career" / "outreach"))
+        import gate  # noqa: E402
+        rows = gate.score_queue([{"id": r["id"], "subject": r["subject"], "body": r["body"],
+                                  "tier": r["level"] or "unknown"} for r in first])
+    except Exception as e:  # noqa: BLE001
+        print(f"WARN outreach gate unavailable, verdicts are send_day's own: {e!r}", file=sys.stderr)
+        return ready
+    keep = []
+    for r in ready:
+        row = rows.get(r["id"]) if (r["kind"] == "first" and r["id"] not in exempt) else None
+        if row and row["verdict"] != "SEND":
+            fixes = [f.split(":")[0] for f in row.get("fixes", []) if not f.startswith("CLICHE")]
+            r["verdict"] = "REWRITE (gate): " + (", ".join(dict.fromkeys(fixes)) or row["verdict"])
+            skipped.setdefault("gate REWRITE", []).append(r["id"])
+            collect.rewrite.append(r)
+            continue
+        keep.append(r)
+    return keep
+
+
 def rank(it):
     if it["kind"] == "followup":
         return (0, it["id"])
@@ -261,6 +291,13 @@ def main():
     a = ap.parse_args()
 
     ready, fus, fu_missing, skipped = collect()
+    # One owner per contact (OUTCRY 2026-10-27; ultron P1-2.3 for the manual paths): a first
+    # touch that sits in a Gmail pack (*-gmail-eclub-format/drafts.json, its own SEND-GMAIL.html)
+    # is sent from THAT page. It still counts as ready supply (the pack copy is the one that was
+    # gated), but it gets no SHU card here, so one person can't get two different emails.
+    gmail_owned = sorted({str(it.get("id")) for p in OUTBOX.glob("*-gmail-eclub-format/drafts.json")
+                          for it in items_from_json(p) if it.get("id")})
+    ready = batch_gate(ready, skipped, exempt=set(gmail_owned))
     sendable = [r for r in ready if r["verdict"] == "SEND"]
     supply = {
         "date": a.date, "ready_first_touches": len(sendable), "md_gate_held": len(ready) - len(sendable),
@@ -269,12 +306,6 @@ def main():
         "skipped": {k: len(v) for k, v in skipped.items()}, "floor": a.floor,
         "held_claims": getattr(collect, "held_claims", []),
     }
-    # One owner per contact (OUTCRY 2026-10-27; ultron P1-2.3 for the manual paths): a first
-    # touch that sits in a Gmail pack (*-gmail-eclub-format/drafts.json, its own SEND-GMAIL.html)
-    # is sent from THAT page. It still counts as ready supply, but it gets no SHU card here,
-    # so the same person can't receive two different emails from two pages.
-    gmail_owned = sorted({str(it.get("id")) for p in OUTBOX.glob("*-gmail-eclub-format/drafts.json")
-                          for it in items_from_json(p) if it.get("id")})
     supply["gmail_pack_owned"] = gmail_owned
     short = []
     if len(sendable) < a.floor:

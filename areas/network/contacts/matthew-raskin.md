@@ -15,7 +15,7 @@ last_touch: 2026-10-22
 next_touch: 2026-10-23
 priority: high
 pirate_overlap: false
-email: ""
+email: matthew.raskin@db.com
 email_pattern: "matthew.raskin@db.com"
 email_pattern_basis: "deutsche bank published format (high confidence), constructed 2026-09-15 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: "https://www.linkedin.com/in/matthew-raskin-68634b8"
@@ -26,6 +26,7 @@ channel_source: "https://www.linkedin.com/in/matthew-raskin-68634b8"
 channel_verified: verified
 channel_checked: 2026-09-10
 email_source: ""
+email_note: "Pattern guess, hand-sent by Kenneth from SHU 2026-10-22 18:32 ET (SHU Sent Items). No NDR through 2026-10-27, so accepted, not verified. Do not treat as first-party."
 email_verified: ""
 blocked_by: ""
 source_urls:

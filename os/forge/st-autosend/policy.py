@@ -470,6 +470,20 @@ PRONOUNLESS_CLAIM = re.compile(
     r"vice president|president|captain|head)\b|having (?:interned|worked|traded|built|run|ran|founded|"
     r"started|covered|managed|led|pitched)\b|after (?:interning|working|trading|building|running|founding|starting)\b)",
     re.I)
+# ultron RG2-P2-3: the same claim mid-sentence, inside an otherwise allowed line
+# ("I'd like to hear..., having interned at Citadel", "a call with a former Jefferies
+# intern"). Unanchored, and each shape names the WRITER, never the recipient, so
+# "after starting in public finance" (gayl-mileszko) stays clear: only "interning" /
+# "trading" follow "after" here.
+PRONOUNLESS_CLAIM_ANY = re.compile(
+    r",\s*having (?:interned|worked|traded|built|run|ran|founded|started|covered|managed|led|pitched)\b"
+    r"|\b(?:a|another) (?:former|fellow|current|summer)(?: [\w&.'-]+){0,3} (?:intern|analyst|trader|associate)s?\b"
+    r"|\bas an? \w+ who\b"
+    r"|\b(?:co-?vp|vp|president|founder|co-?founder|captain) here\b"
+    r"|^(?:fresh off|last summer|this summer)\b"
+    r"|\bgiven an? (?:summer|semester|year)\b"
+    r"|\bafter (?:interning|trading)\b",
+    re.I)
 
 
 def first_person_problems(body: str, ok: list[str]) -> list[str]:
@@ -484,7 +498,7 @@ def first_person_problems(body: str, ok: list[str]) -> list[str]:
                 continue
             if s1.lower().rstrip(".!?") in okset:
                 continue
-            if PRONOUNLESS_CLAIM.search(s1):
+            if PRONOUNLESS_CLAIM.search(s1) or PRONOUNLESS_CLAIM_ANY.search(s1):
                 return [f"claim about Kenneth without a pronoun (goes manual): {s1[:90]!r}"]
             n_fp = len(FIRST_PERSON.findall(s1))
             if n_fp == 0:

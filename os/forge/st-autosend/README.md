@@ -35,6 +35,16 @@ Authority: `decisions/2026-10-26-st-outreach-auto-send.md` (Kenneth: *"I want yo
 | P3-2 / P3-3 / P3-4 | Send click scoped to the compose dialog; HOLD if all Gmail sending in 24 h is ≥ 30 (manual included); two anchors or one full phrase |
 | Open | P2-3 (provenance is agent-writable; RG1-1 leaves `kenneth-lionel73` in every browser-use access group, so this lane is the well-behaved path, not the boundary). P3-1 (reconcile is subject-only) |
 
+## Ultron re-gate 2 (10-27, `os/forge/audits/2026-10-27-st-autosend-regate2.md`): SHIP on c24d7eea, then the P2 batch
+
+The pin on c24d7eea went stale the same night: OUTCRY edited `bin/career/send_day.py` (batch gate + Gmail-pack ownership), which is pinned. ANVIL then landed ultron's three P2s in one batch, so the lane needs ONE re-pin covering both.
+
+| Item | Fix |
+|---|---|
+| RG2-P2-1 shell routes that never name the file | guard.ps1: a glob in any token that reaches `bin/loops`, `os/forge` or `os/career/outreach` is denied. Tree-writing git (`checkout/switch/restore/reset/stash/apply/am/cherry-pick/revert/merge/rebase/pull/read-tree/checkout-index/update-index`) inside the JARVIS repo needs an explicit `--` pathspec that misses every fenced dir (`.`, `:/`, a bare ref and globs count as hits). It's scoped to the repo (hook `cwd`, or the command naming JARVIS / `-C` / `--git-dir`), so loops on target repos keep a bare `git checkout main`. Probe: scratchpad `guard_probe4.py` |
+| RG2-P2-2 write-through while Chrome is alive | every `record_send` is queued and runs in `finally`, after `s.stop()` (taskkill /T), on reconcile and main paths. Test: the fake `record_send` asserts no FakeSession is alive, plus a reconcile-then-hold test |
+| RG2-P2-3 pronoun-free self-claims mid-sentence | `PRONOUNLESS_CLAIM_ANY` (unanchored): `, having <verb>`, `a/another former/fellow/current/summer (<=3 words) intern/analyst/trader/associate`, `as a X who`, `<title> here`, a sentence that starts with `fresh off/last summer/this summer`, `given a summer/semester/year`, `after interning/trading`. 11/11 of ultron's shapes deny. 0 hits across 746 real sentences (8 files, 82 bodies). RG2-P3-1 (a compound scheduling sentence fails closed) is left as is |
+
 ## Ultron re-gate (10-26, `os/forge/audits/2026-10-26-st-autosend-regate.md`, SHIP-WITH-FIXES, pin withheld) and the OUTCRY gate spec
 
 | Item | Fix |

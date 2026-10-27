@@ -451,6 +451,10 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
 
     s = T.Session(headed=a.headed)
     send_id = uuid.uuid4().hex
+    # ultron RG2-P2-2: the write-through runs unpinned OUTCRY code, and signed-in
+    # Chrome publishes its debug port in DevToolsActivePort. So no write-through
+    # runs while the session is alive: queue them here, run them after s.stop().
+    pending: list[tuple[str, str, str]] = []
     try:
         s.start()
         who = await s.signed_in_as()
@@ -492,9 +496,7 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
             for r in L.unresolved_clicking():
                 ev = "SENT" if T.norm(r.get("subject", "")) in subj else "UNCONFIRMED"
                 L.append(ev, send_id=r["send_id"])
-                err = record_send(r.get("contact", ""), r.get("day", day), r.get("body", ""))
-                if err:
-                    L.append("WRITETHROUGH_FAILED", contact=r.get("contact"), why=err)
+                pending.append((r.get("contact", ""), r.get("day", day), r.get("body", "")))
         heard = await s.ever_heard_from(m["to"])
         if heard is not False:
             return hold(f"{PERMANENT_HOLD}: his conversation" if heard else "reply search inconclusive")
@@ -529,12 +531,10 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
             L.append("FAILED", contact=m["id"], day=day, why=f"{out['status']}: {out.get('why', '')}")
             print(f"NOT SENT {m['id']}: {out.get('why')}")
             return 1
-        # Write through BEFORE the reconcile: a click is a send for every other
-        # consumer whether or not Sent can be read back (no double first touch).
-        err = record_send(m["id"], day, m["body"])
-        if err:
-            L.append("WRITETHROUGH_FAILED", contact=m["id"], why=err)
-            print(f"WARNING: {err}", file=sys.stderr)
+        # A click is a send for every other consumer whether or not Sent can be
+        # read back (no double first touch): queue the write-through now, and it
+        # runs in `finally`, after Chrome is gone, on every exit path.
+        pending.append((m["id"], day, m["body"]))
         await asyncio.sleep(5)
         subj = {T.norm(x) for x in await s.sent_subjects()}
         if not subj:
@@ -550,6 +550,11 @@ async def _send_next(a, L: Ledger, now: dt.datetime) -> int:
         return 3
     finally:
         s.stop()
+        for contact, d, body in pending:
+            err = record_send(contact, d, body)
+            if err:
+                L.append("WRITETHROUGH_FAILED", contact=contact, why=err)
+                print(f"WARNING: {err}", file=sys.stderr)
 
 
 def main(argv: list[str]) -> int:

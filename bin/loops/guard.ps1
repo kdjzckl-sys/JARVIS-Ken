@@ -70,6 +70,37 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   if ($cmd -match 'st[-_ ]?auto[-_ ]?send' -and $cmd -notmatch $roCmd) { Deny "loops may only run read-only st-autosend subcommands (check/hooks/status/digest)." }
   if ($cmd -match 'ST_AUTO|autosend-pin')                                 { Deny "loops may not arm ST_AUTOSEND_ALLOW or write an audit pin." }
   if ($cmd -match 'confirmed-claims|guard\.ps1')                          { Deny "loops may not touch the claim allowlist or the loop guard from the shell." }
+  # Re-gate 2 RG2-P2-1: routes that never NAME the fenced file.
+  # (a) A glob in any token that reaches a fenced dir (`sed -i ... os/forge/st-*/policy.py`,
+  #     `>> .../2026-10-26-st-auto*.md`). Loops read files with the Read tool, not shell globs.
+  foreach ($tok in ($cmd -split '[\s"''=<>|;&()]+')) {
+    $t = ($tok -replace '\\', '/').ToLowerInvariant()
+    if ($t -match '(^|/)(bin/loops|os/forge|os/career/outreach)(/|$)' -and $t -match '[*?\[]') {
+      Deny "loops may not use a glob on a fenced directory ('$tok')."
+    }
+  }
+  # (b) Tree-writing git inside THIS repo (`git checkout HEAD~40 -- bin/loops` restores an
+  #     older, unfenced guard). Allowed only with an explicit `--` pathspec that misses every
+  #     fenced dir; `.`, `:/`, a bare ref and globs count as hits. Scoped to the JARVIS repo
+  #     (hook cwd, or the command naming it / using -C) so loops on target repos keep git.
+  $repoRoot = (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -replace '\\', '/'
+  $cwd = "$($in.cwd)" -replace '\\', '/'
+  $inRepo = ($cwd -and $cwd.ToLowerInvariant().StartsWith($repoRoot.ToLowerInvariant())) -or
+            ($cmd -match '(?i)JARVIS|\bgit\s+-C\b|--git-dir|--work-tree')
+  if ($inRepo -and $cmd -match '\bgit\b[^;&|]*?\s(checkout|switch|restore|reset|stash|apply|am|cherry-pick|revert|merge|rebase|pull|read-tree|checkout-index|update-index)\b') {
+    $parts = $cmd -split '\s--\s', 2
+    if ($parts.Count -lt 2) { Deny "loops may not run tree-writing git in this repo without an explicit '--' pathspec." }
+    $specs = @((($parts[1] -split '[;&|]')[0]).Trim() -split '\s+' | Where-Object { $_ })
+    if ($specs.Count -eq 0) { Deny "loops may not run tree-writing git in this repo without a pathspec." }
+    foreach ($s in $specs) {
+      $s2 = ($s.Trim('"', "'") -replace '\\', '/').ToLowerInvariant()
+      if ($s2 -match '^(\./)?\.?/?$|^:' -or $s2 -match '[*?\[]' -or
+          $s2 -match '^(\./)?(bin(/loops)?|os(/forge|/career(/outreach)?)?)(/|$)' -or
+          $s2 -match '(^|/)(bin/loops|os/forge|os/career/outreach)(/|$)') {
+        Deny "loops may not restore or rewrite fenced paths with git ('$s')."
+      }
+    }
+  }
 }
 
 # Agents may not rewrite the send gate, the voice rule, or the transport to get mail through.

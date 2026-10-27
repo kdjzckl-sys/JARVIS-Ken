@@ -33,8 +33,13 @@ const p = await ctx.newPage();
 const errs = [];
 p.on('pageerror', e => errs.push(String(e).slice(0, 160)));
 const out = { engine, email };
-const db = new pg.Client({ connectionString: env.DATABASE_URL, ssl: { rejectUnauthorized: true } });
-await db.connect();
+// A fresh connection per use: an idle one is cut while the intake runs (several minutes).
+async function withDb(fn) {
+  const db = new pg.Client({ connectionString: env.DATABASE_URL, ssl: { rejectUnauthorized: true } });
+  db.on('error', () => {});
+  await db.connect();
+  try { return await fn(db); } finally { await db.end().catch(() => {}); }
+}
 try {
   await p.goto(`${BASE}/?h=quit&via=test-ep994`, { waitUntil: 'networkidle' });
   await p.click('[data-ae-cta="hero"]');
@@ -124,15 +129,16 @@ try {
     archetype: (typeof state !== 'undefined' && state && state.archetype && state.archetype.primary) || null
   }));
   await p.waitForTimeout(4000);   // let the debounced profile sync land
-  const row = await db.query(
+  const row = await withDb(db => db.query(
     `select pr.archetype, pr.onboarding_complete, (pr.data ? 'engine' or pr.data ? 'state') as has_state, u.id
-       from users u left join profiles pr on pr.user_id = u.id where lower(u.email) = lower($1)`, [email]);
+       from users u left join profiles pr on pr.user_id = u.id where lower(u.email) = lower($1)`, [email]));
   out.db = row.rows[0] || null;
 } finally {
   await b.close();
-  await db.query('delete from auth_magic_links where lower(email) = lower($1)', [email]);
-  await db.query('delete from users where lower(email) = lower($1)', [email]);
-  await db.end();
+  await withDb(async db => {
+    await db.query('delete from auth_magic_links where lower(email) = lower($1)', [email]);
+    await db.query('delete from users where lower(email) = lower($1)', [email]);
+  });
 }
 out.pageErrors = errs;
 out.ok = out.guestAtStart && out.reached === 'reveal' && out.saveGate && out.codeHiddenBeforeSend && out.codeShownAfterSend &&

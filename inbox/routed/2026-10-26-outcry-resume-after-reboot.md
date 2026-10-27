@@ -18,7 +18,10 @@ The box rebooted at 23:04 and every window died. JARVIS checked the state below 
 5. Profile sequencing on `kenneth-lionel73` (sender vs the 9222 drafter vs mail_sync).
 Keep the manual send pack running. Nothing auto-sends: Ultron's re-gate is still SHIP-WITH-FIXES with the pin withheld (`os/forge/audits/2026-10-26-st-autosend-regate.md`).
 
-## Thread 2: Northrop Grumman DCF, died mid-build (gordon's lane, `os/career/modeling/`)
+## Thread 2: DONE by JARVIS 10-27 00:25. SKIP IT.
+Kenneth re-asked in the JARVIS window, narrowed to the template + links PDF (no reverse-engineering walkthrough). Built and verified in `os/career/modeling/noc-2026-10/` (`build.py`, `guide.py`, `NOC_DCF_Template_v1.xlsx`, `NOC_DCF_Source_Guide_v1.pdf`, copies in Downloads). Don't rebuild it. The original notes below are kept for the record.
+
+## (superseded) Thread 2: Northrop Grumman DCF, died mid-build (gordon's lane, `os/career/modeling/`)
 Kenneth's ask, verbatim from that window: "create a dcf template for my analysts we are pitching Northrop Grumman and create a pdf with all the links to files for the numbers that will help the anaylsts fill it out, keep the dcf template really simple. For me, find a finished dcf model and reverse engineer it for me so i can understand every[thing]"
 - Got as far as: NOC 10-K FY2025 + Q3 2026 10-Q pulled and mapped (`py bin/edgar.py NOC --years 4 --latest`, SEC UA set). The finished model chosen was Damodaran's **Nvidia Jan 2025** valuation (`pages.stern.nyu.edu/~adamodar/pc/blog/NvidiaJan2025.xlsx`), whose three segments map onto NOC's four. Its engine was fully dumped, and five latent formula bugs were found (good teaching material). It died at "writing the template builder". **No file was written.**
 - Survivors, read-only, outside the repo: `C:/Users/lionelke/AppData/Local/Temp/claude/C--Users-lionelke-Downloads-JARVIS/b0b648f7-1eef-4710-99e5-5436b53b6a24/scratchpad/` (`sec/10k.txt`, `sec/10q.txt`, `sec/er.txt`, `nvda_dump.txt`, `ginzu_dump.txt`, `dump.py`). Re-derive the five bugs from `nvda_dump.txt`; they aren't written down anywhere.
