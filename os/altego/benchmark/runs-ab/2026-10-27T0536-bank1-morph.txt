@@ -1,0 +1,17 @@
+BANK 1: 5400 users (10/cell), A=C:/Users/lionelke/Downloads/altego-wt/otp  B=C:/Users/lionelke/AppData/Local/Temp/claude/C--Users-lionelke-Downloads-JARVIS/3315cc4a-e35a-416c-aa26-f8f5da5194ac/scratchpad/rootB  errors=0  99s
+any signal               A 53.8% [52.4-55.1] n=5280     B 55.8% [54.5-57.1] n=5280     delta 2.03pt  flips B+107/A+0  McNemar p=1.2e-32  changed 107
+written only (c=0,on>=1) A 48.6% [45.5-51.8] n=960      B 49.9% [46.7-53.1] n=960      delta 1.25pt  flips B+12/A+0  McNemar p=0.00049  changed 12
+on=0 (dilemmas only)     A 18.1% [14.9-21.8] n=480      B 18.1% [14.9-21.8] n=480      delta 0.00pt  flips B+0/A+0  McNemar p=1.0  changed 0
+on=0, c=0 (no signal)    A 8.3% [4.6-14.7] n=120        B 8.3% [4.6-14.7] n=120        delta 0.00pt  flips B+0/A+0  McNemar p=1.0  changed 0
+  sovereign              A 26.1% [22.2-30.4] n=440      B 26.1% [22.2-30.4] n=440      delta 0.00pt  flips B+0/A+0  McNemar p=1.0  changed 0
+  sage                   A 77.0% [72.9-80.7] n=440      B 77.0% [72.9-80.7] n=440      delta 0.00pt  flips B+0/A+0  McNemar p=1.0  changed 0
+  warrior                A 49.5% [44.9-54.2] n=440      B 49.5% [44.9-54.2] n=440      delta 0.00pt  flips B+0/A+0  McNemar p=1.0  changed 0
+  creator                A 73.9% [69.6-77.8] n=440      B 74.3% [70.0-78.2] n=440      delta 0.45pt  flips B+2/A+0  McNemar p=0.50  changed 2
+  magician               A 49.1% [44.4-53.7] n=440      B 49.1% [44.4-53.7] n=440      delta 0.00pt  flips B+0/A+0  McNemar p=1.0  changed 0
+  lover                  A 55.2% [50.6-59.8] n=440      B 55.2% [50.6-59.8] n=440      delta 0.00pt  flips B+0/A+0  McNemar p=1.0  changed 0
+  explorer               A 26.8% [22.9-31.1] n=440      B 40.2% [35.7-44.9] n=440      delta 13.41pt  flips B+59/A+0  McNemar p=3.5e-18  changed 59
+  rebel                  A 26.1% [22.2-30.4] n=440      B 36.6% [32.2-41.2] n=440      delta 10.45pt  flips B+46/A+0  McNemar p=2.8e-14  changed 46
+  caregiver              A 70.7% [66.3-74.7] n=440      B 70.7% [66.3-74.7] n=440      delta 0.00pt  flips B+0/A+0  McNemar p=1.0  changed 0
+  hero                   A 68.4% [63.9-72.6] n=440      B 68.4% [63.9-72.6] n=440      delta 0.00pt  flips B+0/A+0  McNemar p=1.0  changed 0
+  innocent               A 64.1% [59.5-68.4] n=440      B 64.1% [59.5-68.4] n=440      delta 0.00pt  flips B+0/A+0  McNemar p=1.0  changed 0
+  jester                 A 58.2% [53.5-62.7] n=440      B 58.2% [53.5-62.7] n=440      delta 0.00pt  flips B+0/A+0  McNemar p=1.0  changed 0
