@@ -1,4 +1,8 @@
-# Wed 10-28: 12 S&T first touches, E-Club format, from kenneth.lionel73@ (built 2026-10-26)
+# Wed 10-28: 12 S&T first touches, E-Club format (built 2026-10-26)
+
+> **OWNER CHANGED 2026-10-27, on Kenneth's ask: all 12 are now drafts in SHU Outlook (kenneth.lionel@student.shu.edu Drafts),
+> signed "Best, / Kenneth Lionel". Send from Outlook only and do NOT use SEND-GMAIL.html, or people get two emails.
+> After sending: `py -3 bin/network/mark_sent.py <ids> --mailbox shu`.**
 
 ## v2, 2026-10-27 00:30 (OUTCRY). This supersedes the format notes below.
 
