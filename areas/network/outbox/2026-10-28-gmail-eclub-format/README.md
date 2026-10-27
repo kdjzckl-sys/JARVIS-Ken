@@ -1,5 +1,30 @@
 # Wed 10-28: 12 S&T first touches, E-Club format, from kenneth.lionel73@ (built 2026-10-26)
 
+## v2, 2026-10-27 00:30 (OUTCRY). This supersedes the format notes below.
+
+Rewritten after ANVIL's handoff (os/forge/routed/2026-10-26-outcry-st-autosend-built.md): v1 was 0/12 auto-eligible
+(and 9 of Monday's 11 were REWRITE on the batch gate). v1 is kept at os/career/outreach/pack-backups/.
+- **Intro:** "I'm a sophomore at Seton Hall studying Mathematical Finance." The name is gone, so the signature adds it
+  once; the sender refuses 0 or 2. The co-VP line is out until you confirm it
+  (os/career/outreach/confirmed-claims-ASK-2026-10-27.md).
+- **Personal paragraph:** each one carries a verbatim 5-word fact from the contact file's sourced sections, or two anchors.
+- **Ask:** worded differently in each email (Mon/Wed/Fri plus "work around your schedule" kept). The fixed
+  "I'd love to hear more about your journey" line is gone, because it put every email over the shared-text cap.
+- **Claims cut:** "I built a model of the Fed's reaction function", "I've started two companies of my own",
+  "I've read about credit analysis". Also fixed: subjects over 7 words, "in between", "Not many", "shift", and "role"
+  (CastleOak's no-positions rule).
+
+| Check (all 12) | v2 result |
+|---|---|
+| os/career/outreach/gate.py, as one batch | SEND on every draft; shared text 12.2-24.0% (cap 25%) |
+| os/forge/st-autosend/run.py check | 12/12 eligible (the pin is still withheld, so nothing auto-sends) |
+| /slop | 0.0 clean |
+| send_day lint + claim detector | clean |
+| Words | 73-87 |
+
+**One owner:** these ids are left off send-day/SEND.html (bin/career/send_day.py `gmail_pack_owned`). Send them from
+SEND-GMAIL.html only.
+
 Same format, rules and checks as `../2026-10-26-gmail-eclub-format/README.md`. Read that first. **Nothing sends.** Open `SEND-GMAIL.html` on Wednesday and press Send on each one yourself.
 
 ## The batch

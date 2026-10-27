@@ -69,3 +69,8 @@ v2 build, once C: is above 2 GB.
 - [ ] **No Nasdaq logo or brand colour.** "Nasdaq" is text only. 14 says "Nasdaq, Times Square" as
       Jeff's point of departure.
 - [ ] **Moderator.** It isn't named anywhere.
+
+**2026-10-27 00:30 (OUTCRY):** re-render started at C: 4.7 GB, RAM ~0.8-1.0 GB free. Only 11 and 12 rendered
+(out/poster-11.png, poster-12.png; not converted, not shipped). Chrome hit its 120 s cap on 12, then on 13: each poster
+took ~120 s against ~20 s on 10-23, with 5 Claude sessions open. Re-run `py build.py` (full, ships) with RAM above
+~2 GB, then v2. 13-30 in out/ and everything in Downloads/.../v3 are still the 10-23 renders ("TBA" room).

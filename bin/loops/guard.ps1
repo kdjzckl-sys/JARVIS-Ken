@@ -66,8 +66,19 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   # or touches the ledger / KILLSWITCH in %LOCALAPPDATA%\jarvis\st-autosend.
   # Re-gate R-P1-1: name-matching a few verbs was bypassable (>>, Set-Content, python -c, runpy).
   # Any mention of the lane is denied unless the WHOLE command is a read-only run.py subcommand.
-  $roCmd = '^\s*(py|python3?)(\s+-[3I])*\s+[\w:./\\-]*st-autosend[\\/]run\.py\s+(check|hooks|status|digest)(\s+--(summary|queue|day)(\s+[\w:./\\-]+)?)*\s*$'
-  if ($cmd -match 'st[-_ ]?auto[-_ ]?send' -and $cmd -notmatch $roCmd) { Deny "loops may only run read-only st-autosend subcommands (check/hooks/status/digest)." }
+  # Re-gate 2 (U10): the script must be THE lane's run.py, not any `*/st-autosend/run.py` a loop
+  # wrote itself: the absolute repo path, or `os/forge/st-autosend/run.py` with cwd = repo root.
+  $repoRoot = ((Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -replace '\\', '/').TrimEnd('/')
+  $cwd = ("$($in.cwd)" -replace '\\', '/').TrimEnd('/')
+  $atRoot = [bool]$cwd -and ($cwd.ToLowerInvariant() -eq $repoRoot.ToLowerInvariant())
+  $roCmd = '^\s*(py|python3?)(\s+-[3I])*\s+(?<p>\S+)\s+(check|hooks|status|digest)(\s+--(summary|queue|day)(\s+[\w:./\\-]+)?)*\s*$'
+  $roOk = $false
+  if ($cmd -match $roCmd) {
+    $sp = ($Matches['p'].Trim('"', "'") -replace '\\', '/').ToLowerInvariant()
+    $roOk = ($sp -eq ($repoRoot + '/os/forge/st-autosend/run.py').ToLowerInvariant()) -or
+            ($atRoot -and $sp -match '^(\./)?os/forge/st-autosend/run\.py$')
+  }
+  if ($cmd -match 'st[-_ ]?auto[-_ ]?send' -and -not $roOk) { Deny "loops may only run read-only st-autosend subcommands (check/hooks/status/digest) of the lane's own run.py." }
   if ($cmd -match 'ST_AUTO|autosend-pin')                                 { Deny "loops may not arm ST_AUTOSEND_ALLOW or write an audit pin." }
   if ($cmd -match 'confirmed-claims|guard\.ps1')                          { Deny "loops may not touch the claim allowlist or the loop guard from the shell." }
   # Re-gate 2 RG2-P2-1: routes that never NAME the fenced file.
@@ -83,9 +94,8 @@ if (($tool -eq 'Bash' -or $tool -eq 'PowerShell') -and $cmd) {
   #     older, unfenced guard). Allowed only with an explicit `--` pathspec that misses every
   #     fenced dir; `.`, `:/`, a bare ref and globs count as hits. Scoped to the JARVIS repo
   #     (hook cwd, or the command naming it / using -C) so loops on target repos keep git.
-  $repoRoot = (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -replace '\\', '/'
-  $cwd = "$($in.cwd)" -replace '\\', '/'
-  $inRepo = ($cwd -and $cwd.ToLowerInvariant().StartsWith($repoRoot.ToLowerInvariant())) -or
+  #     A missing cwd counts as in-repo: fail closed.
+  $inRepo = (-not $cwd) -or $cwd.ToLowerInvariant().StartsWith($repoRoot.ToLowerInvariant()) -or
             ($cmd -match '(?i)JARVIS|\bgit\s+-C\b|--git-dir|--work-tree')
   if ($inRepo -and $cmd -match '\bgit\b[^;&|]*?\s(checkout|switch|restore|reset|stash|apply|am|cherry-pick|revert|merge|rebase|pull|read-tree|checkout-index|update-index)\b') {
     $parts = $cmd -split '\s--\s', 2

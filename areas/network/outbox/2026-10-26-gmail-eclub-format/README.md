@@ -1,5 +1,30 @@
 # 11 S&T first touches in Kenneth's E-Club format, for kenneth.lionel73@ Gmail Drafts (2026-10-26)
 
+## v2, 2026-10-27 00:30 (OUTCRY). This supersedes the format notes below.
+
+Rewritten after ANVIL's handoff (os/forge/routed/2026-10-26-outcry-st-autosend-built.md): v1 was 0/11 auto-eligible,
+and 9 of 11 were REWRITE on the batch gate. v1 is kept at os/career/outreach/pack-backups/.
+- **Intro:** "I'm a sophomore at Seton Hall studying Mathematical Finance." The name is gone, so the signature adds it
+  once; the sender refuses 0 or 2. The co-VP line is out until you confirm it
+  (os/career/outreach/confirmed-claims-ASK-2026-10-27.md).
+- **Personal paragraph:** each one carries a verbatim 5-word fact from the contact file's sourced sections, or two anchors.
+- **Ask:** worded differently in each email (Mon/Wed/Fri plus "work around your schedule" kept). The fixed
+  "I'd love to hear more about your journey" line is gone, because it put every email over the shared-text cap.
+- **Claims cut:** "I built a model of the Fed's reaction function", "I've started two companies of my own",
+  "I've read about credit analysis". Also fixed: subjects over 7 words, "in between", "Not many", "shift", and "role"
+  (CastleOak's no-positions rule).
+
+| Check (all 11) | v2 result |
+|---|---|
+| os/career/outreach/gate.py, as one batch | SEND on every draft; shared text 13.5-18.7% (cap 25%) |
+| os/forge/st-autosend/run.py check | 11/11 eligible (the pin is still withheld, so nothing auto-sends) |
+| /slop | 0.0 clean |
+| send_day lint + claim detector | clean |
+| Words | 76-83 |
+
+**One owner:** these ids are left off send-day/SEND.html (bin/career/send_day.py `gmail_pack_owned`). Send them from
+SEND-GMAIL.html only.
+
 **Kenneth (10-26):** "paste the draft emails in kenneth.lionel73@ and send them out in my outlook email make sure the format is similar to my emails out for the entrepeneurship club because they are personalized."
 
 **Nothing here sends.** `decisions/2026-10-26-st-outreach-auto-send.md` holds every auto-send until ANVIL's send path passes an Ultron audit. Kenneth clicks Send on each one.
