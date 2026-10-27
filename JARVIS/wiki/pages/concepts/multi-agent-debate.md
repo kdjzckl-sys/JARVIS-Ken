@@ -2,8 +2,8 @@
 title: Multi-Agent Debate
 type: concept
 created: 2026-06-16
-last_updated: 2026-09-16
-sources: [2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-07-16-interaction-protocol-shapes-moral-judgment-in-multi-agent-de, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent, 2026-08-12-when-does-critique-improve-ai-assisted-theoretical-physics-s, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex, 2026-09-16-evince-optimizing-multi-llm-dialogues-using-conditional-stat]
+last_updated: 2026-10-27
+sources: [2026-10-27-multi-agent-debate-for-belief-optimization-in-defeasible-dom, 2026-06-16-dynadebate-breaking-homogeneity-in-multi-agent-debate, 2026-07-16-interaction-protocol-shapes-moral-judgment-in-multi-agent-de, 2026-08-04-m3mad-bench-multi-dimensional-evaluation-of-multi-agent-deba, 2026-08-11-artificial-leviathan-exploring-social-evolution-of-llm-agent, 2026-08-12-when-does-critique-improve-ai-assisted-theoretical-physics-s, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex, 2026-09-16-evince-optimizing-multi-llm-dialogues-using-conditional-stat]
 tags: [multi-agent, llm, debate, reasoning, ai-systems]
 status: stub
 ---
@@ -107,6 +107,27 @@ Source: (2026-09-16-evince-optimizing-multi-llm-dialogues-using-conditional-stat
 
 [[multi-agent-llm-privacy]] covers a *different* failure mode in the same class of systems: inter-agent messages (C2) leak private data at 68.8% — the architecture that enables debate also enables leakage. The two findings compose: a well-designed multi-agent debate pipeline needs path diversity seeding (DynaDebate), protocol-aware model selection (arXiv:2510.10002), and internal-channel privacy controls (AgentLeak).
 
+## Defeasible domains and belief optimization: CHAL (paper #189)
+
+CHAL (arXiv:2605.12718v2) reframes the MAD failure-mode cluster by arguing that the documented failures (martingale over belief trajectories, majority-vote dominance, confidence escalation) are not bugs to patch — they are symptoms of applying debate to the wrong problem class. Ground-truth tasks have a fixed correct answer; debate's adversarial structure cannot improve over retrieval or majority vote. **The genuine value of debate is in defeasible domains, where every position can in principle be defeated by better reasoning.**
+
+CHAL operationalizes defeasible debate as structured belief optimization: each agent maintains a CHAL Belief Schema (CBS) — a graph-structured belief representation with a Bayesian-inspired architecture supporting gradient-informed belief revision. The belief's thesis is a differentiable objective.
+
+**Key ablation findings (load-bearing for JARVIS and Auctus):**
+- The adjudicator's value system (epistemology / logic / ethics, configurable hyperparameters) determines the debate's overall trajectories in latent belief space. This is not cosmetic — it controls outcome direction.
+- Council diversity (heterogeneous agents) refines beliefs for all participants.
+- Framework generalizes across broad fields (claimed; no per-field numbers in abstract).
+
+**How this fits the MAD failure-mode model:** The prior six sources (DynaDebate through EVINCE) document HOW debate fails on ground-truth tasks. CHAL explains WHY — domain mismatch — and specifies the correct target. The two bodies of work are complementary: use the prior sources to diagnose failure in factual/code/math deployments; use CHAL's defeasible-domain framing for deliberation over normative, strategy, or ethical questions.
+
+**Design implication for JARVIS Decision Board:** The Decision Board (§9 of CLAUDE.md) is a defeasible deliberation system — structured debate over consequential, hard-to-reverse calls. Its isolation-in-round-one and protected-dissent mechanisms are the institutional analog of CHAL's diverse council with differentiable belief schemas. CHAL is the closest academic evidence for the board's operating logic.
+
+**Caveat:** Abstract only. No per-domain accuracy numbers given; generalization claim is authors' self-assessment.
+
+Source: (2026-10-27-multi-agent-debate-for-belief-optimization-in-defeasible-dom). Abstract only. Paper #189 in JARVIS multi-agent cluster.
+
+See [[defeasible-argumentation]] for the concept hub.
+
 ## Related
 
 - [[jarvis]] — entity; runs coordinator-worker multi-agent dispatch; both homogeneity and protocol-induced conformity are design constraints for sequential agent chains
@@ -124,6 +145,8 @@ Source: (2026-09-16-evince-optimizing-multi-llm-dialogues-using-conditional-stat
 - [[healthcare-front-office]] — clinical deployment context for DMoA; independent physician practices and FQHCs as the target segment
 - [[2026-09-16-evince-optimizing-multi-llm-dialogues-using-conditional-stat]] — seventh source: EVINCE (arXiv:2408.14575v5, paper #139); dual entropy optimization + MI/CE/WD phase steering; first quantitative framework for contentious vs. conciliatory phase governance; abstract only
 - [[multi-agent-channel-decomposition]] — DIANOIA coverage/fidelity/synthesis decomposition; EVINCE contentious phase = coverage, conciliatory phase = synthesis — orthogonal decompositions of the same dialogue arc
+- [[defeasible-argumentation]] — concept hub; defeasible domains (where positions can be defeated by better reasoning) are the correct target for structured MAD; explains WHY ground-truth failures occur
+- [[2026-10-27-multi-agent-debate-for-belief-optimization-in-defeasible-dom]] — eighth source: CHAL (arXiv:2605.12718v2, paper #189); first framework for MAD-as-belief-optimization over defeasible domains; CBS graph-structured belief schema; adjudicator value system as hyperparameter; abstract only
 
 ## Clinical diagnostic debate: DMoA (paper #127)
 
