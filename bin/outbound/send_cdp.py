@@ -601,20 +601,42 @@ async def send_one(m: dict, address: str, before_click) -> dict:
             if chips != [m["to"].lower()]:
                 return {"status": "not-sent", "why": f"recipients are not exactly the one authorized address: {chips}"}
 
-            target = None
-            for c in p.ctx:
-                try:
-                    if await p.ev(PROBE, c["id"]) is True:
-                        target = c["id"]
-                        break
-                except Exception:
-                    pass
+            # 10-27 (TORQUE): 3 of 10 live sends on 10-20 (Lette, Del Forno, MIG)
+            # aborted "body did not land". The probe ran once, 2 s after the
+            # subject box appeared; when the body editor had not mounted yet the
+            # inject fell back to document.body, where insertText is a no-op.
+            # Now: wait up to ~12 s for an editor in any frame, never fall back
+            # to document.body, and retry the insert only if the editor is
+            # still EMPTY (a partial or wrong landing still aborts).
+            target, found = None, False
+            for _ in range(12):
+                for c in list(p.ctx):
+                    try:
+                        if await p.ev(PROBE, c["id"]) is True:
+                            target, found = c["id"], True
+                            break
+                    except Exception:
+                        pass
+                if not found and await p.ev(PROBE) is True:
+                    found = True
+                if found:
+                    break
+                await asyncio.sleep(1)
+            if not found:
+                return {"status": "not-sent", "why": "body editor never mounted"}
             inj = ("(function(){var ce=document.querySelector("
-                   "'[contenteditable=\"true\"],[contenteditable=\"plaintext-only\"]')"
-                   "||document.body;ce.focus();"
+                   "'[contenteditable=\"true\"],[contenteditable=\"plaintext-only\"]');"
+                   "if(!ce)return null;"
+                   "if(%s && (ce.innerText||'').trim()!=='')return (ce.innerText||'');"
+                   "ce.focus();"
                    "document.execCommand('insertText',false,%s);"
-                   "return (ce.innerText||'');})()" % json.dumps(m["body"]))
-            filled = _squash(await p.ev(inj, target) or "")
+                   "return (ce.innerText||'');})()")
+            body_js = json.dumps(m["body"])
+            got = await p.ev(inj % ("false", body_js), target)
+            if got is not None and _squash(got) == "":
+                await asyncio.sleep(2)   # editor present but insert did not take
+                got = await p.ev(inj % ("true", body_js), target)
+            filled = _squash(got or "")
             # The whole body must be in the editor, and the CAN-SPAM footer with it.
             if _squash(m["body"])[:60] not in filled:
                 return {"status": "not-sent", "why": "body did not land in the editor"}

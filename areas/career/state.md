@@ -5,7 +5,7 @@ last_pass: 2026-10-27
 last_verified: 2026-10-27
 next_pass: 2026-10-28
 board_status: live
-roles_total: 239
+roles_total: 247
 queue_live: 5
 queue_method: "bin/career/queue_query.py --check: FAIL on sig-predictions-cup-2026 (Kenneth's 10-26 revival of the role conflicts with the 10-13 paid-rule kill still recorded on the role file - open issue, not a packet/submission gap); track_gate 0 violations. Manifest = top-5 by close date: Nomura NCRAM 2027, Deutsche Bank Develop, Evercore ISI 2028, Evercore SA 2028, Standard Chartered Spring Insight."
 sweep_status: "2026-10-19: the 06:30 JARVIS-Career-Sweep task FAILED (Last Result -2147020576 / 0x80070420, run 06:51). Re-run by hand 08:26: 0 net-new across 55 boards (6363 postings), drift 9 all benign (Evercore SA bot wall today, not a closure)."

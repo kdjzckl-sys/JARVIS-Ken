@@ -2,7 +2,7 @@
 employer: Mizuho Americas
 role: "2027 Sophomore Global Markets Summer Analyst Program – New York"
 lane: s-and-t
-status: unverified
+status: killed
 term: Summer 2027
 class_years: "lead only (unverified): graduation between December 2028 and June 2029"
 eligible: unclear
@@ -23,7 +23,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-22
 applied: ""
-revisit: 2026-10-30
+revisit: ""
 seat: nyc
 seat_note: "New York, per lead (unverified)"
 work_mode: in-person
@@ -48,3 +48,4 @@ None. Unverified roles don't get packets.
 - 2026-10-22: Lead from web search. First-party check: Mizuho Americas Workday (`mizuho.wd1.myworkdayjobs.com/wday/cxs/mizuho/mizuhoamericas`) resolves, but "sophomore" returns 0 postings and "Summer Analyst" returns 4, none of them this one (Credit Analyst, Credit VP, Credit Associate, Greenhill Stockholm IB). The US campus posting may sit on a separate campus site or may not be posted yet. Recorded `unverified`, empty `source_urls`. **Next: find Mizuho's US campus portal (mizuhogroup.com/americas careers → students) in a real browser; re-check 10-23.**
 - 2026-10-22: Seat set to nyc (from the lead) to satisfy the NY-only seat gate; still unverified. CRM cross-reference found Droussiotis (ex-Mizuho).
 - 2026-10-23 (hunter daily): revisit due. The lead URL (premiumdemo.demo.uconnectlabs.com/?p=413456) now returns 404. A search on the verbatim title surfaces only Societe Generale Americas listings (uconnectlabs + hirevets reposts), none from Mizuho, so this lead is probably mis-attributed and is SocGen's "2027 Sophomore Global Markets Summer Analyst Program - New York" (repost wording: graduation Dec 2028-Jun 2029, "current freshmen (Class of 2029)"). SocGen's own careers pages surfaced for it (sg_careers_offers_entity/88566, 88568, 85927) all return 404 to a plain fetch today, so it is neither confirmable first-party nor confirmed closed. Stays `unverified`, not promoted, no packet. Revisit 10-30; if SocGen's careers site shows a live sophomore GM posting, re-file it under Societe Generale and kill this Mizuho row.
+- 2026-10-27 (hunter scan, evening): KILLED, misattribution confirmed. mizuhogroup.com/americas/careers/campus-recruiting (200) lists only the NYC Markets Summer Internship and Full-Time Analyst programs, with no sophomore or early-insight program. The mirror slug names "societe-generale-americas-2027-global-markets-summer-analyst-program-new-york". This is SocGen's text (see societe-generale-sophomore-global-markets-summer-analyst). Do not re-source.

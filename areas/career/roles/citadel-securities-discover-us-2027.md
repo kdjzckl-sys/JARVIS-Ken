@@ -1,0 +1,58 @@
+---
+employer: Citadel Securities
+role: "Discover Citadel Securities - US [title from first-party search index; page not rendered]"
+lane: s-and-t
+status: unverified
+term: "Early April 2027 (one event)"
+class_years: "first-party snippet (not rendered): 'Must be a first-year or second-year to apply (December 2028 - June 2030 graduation date)'"
+eligible: "yes"
+location: "New York (per first-party snippet)"
+seat: nyc
+seat_note: "New York, in person (snippet)"
+pay: "unverified (stated: none; insight program, exempt from the paid rule)"
+opens: ""
+closes: 2027-03-05
+date_confidence: estimated
+score: 0
+score_note: "UNVERIFIED, 0 by rule: citadelsecurities.com 403s to fetch, so every fact here is a search-index snippet of the first-party page, not a retrieval. On those facts it would score ~85: eligibility 35 (May 2029 sits inside Dec 2028 - Jun 2030), vector 20 (the top US market maker, NYC), edge 12, timing 10 (March 5 deadline), logistics 8. date_confidence stays estimated until the page is read."
+apply_url: https://www.citadelsecurities.com/careers/programs-and-events/discover-citadel-securities/apply/
+source_urls: []
+lead_urls:
+  - https://www.citadelsecurities.com/careers/programs-and-events/discover-citadel-securities/
+  - https://www.citadelsecurities.com/careers/programs-and-events/discover-citadel-securities/apply/
+  - https://www.extern.com/post/sophomore-internships-2027-guide
+crm_link: ""
+packet: none
+cv_variant: "S&T"
+ats: ""
+reviewed: ""
+sourced: 2026-10-27
+applied: ""
+revisit: 2026-12-01
+program: insight
+track_class: st
+---
+
+# Citadel Securities - Discover Citadel Securities (US, 2027)
+
+## Why this fits (or doesn't)
+A first- and second-year markets event at the top US market maker, in New York, whose 2027 window
+(December 2028 - June 2030 grads) contains his May 2029 graduation. The 2026 cycle used Dec 2027 - Jun 2029.
+Don't mix the two up. Strongest S&T insight fit on the board after JPM Markets, but nothing is read first-party.
+
+## Eligibility check
+Eligible on the snippet: first- or second-year, grad between Dec 2028 and Jun 2030. A resume with cumulative GPA
+is required (snippet).
+
+## Referral path
+None in CRM.
+
+## Packet
+None. Unverified. The March 5 deadline leaves time. Kenneth: open the program page in your own browser once; if it
+renders the 2027 dates, tell hunter and the packet gets built that day.
+
+## Log
+- 2026-10-27 - Sourced (hunter scan, verification sweep). First-party pages 403 to WebFetch; facts from
+  allowed-domain search snippets of citadelsecurities.com: "Apply For Discover Citadel Securities - US",
+  "December 2028 - June 2030 graduation date", "Application Deadline: March 5, 2027", notified by March 12, event
+  "Early April 2027". Lead (extern) agrees on March 5. Unverified, revisit 12-01.

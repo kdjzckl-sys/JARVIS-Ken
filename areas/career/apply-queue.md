@@ -33,6 +33,12 @@ Days are counted from **10-27**. Where a packet's own wording differs, this tabl
 | 4 | Evercore 2028 M&A Summer Analyst, NY Generalist | 11-15 (re-read 10-22) | 11-14 | **19** | in-person (NYC) | not recorded on the role file |
 | 5 | Standard Chartered Spring Insight Programme 2027 - US | "Posting End Date: 15/11/2026" (re-read 10-27, Apply live) | 11-14 | **19** | in-person (NYC, 3 days) | unpaid (insight: exempt) |
 
+*Scan 10-27 (evening):* the five are unchanged. Three more first-party sweeps (8 unverifiable firms, 45 mid-size and
+diversity dealers, 25 access orgs, exchanges and competitions) found no new dated S&T seat for this week. Movement:
+SEO Career rescored from watch 48 to open 78 (sophomores, 3.2 GPA, Markets track, rolling; packet drafted, review
+pending). JPM IB & Markets Insights is closed. Jefferies and the Mizuho sophomore GM SA are killed. Discover Citadel
+Securities (deadline 3-05-2027, your grad window) and RITC 2027 (team entry, 12-04) are filed.
+
 *Re-verify 10-27 (late re-fire):* nothing in the five moved. The two sweep leads (Aquatic SWE Early Career, Jump PhD QR)
 are full-time seats and were killed. Melius Fall/Winter closed. Point72 Academy IA 2028 is still rolling to capacity
 with a GenAI ban on the application, so it has no hunter packet. If you want it, write it yourself, ~30 min.
@@ -59,13 +65,15 @@ Event, virtual) has no close date, so it sits in the insight block and the undat
 days**). **Its packet is now BUILT and reviewed** (`roles/thrive-capital-summer-fellowship.md`, AI FOUNDER resume, ~35 min).
 It's 6th by close date, so it sits just outside the five-item cap. It's the first item to move up the day NCRAM or DB
 clears. One thing only you can supply: A3, the "idea that reflects your own interests", is drafted as your thesis, so
-rewrite it if it isn't the bet you'd make. Eligibility now reads "Current college student"; location is NY or SF, so pick NY.
+rewrite it if it isn't the bet you'd make. *10-27 evening:* a second fresh-eyes review caught a claim that isn't on your
+resume ("I've run outbound into real-estate brokerages"), and it's cut. A1 now opens on Thrive Holdings and pitches the
+embed-and-evaluate project the posting itself names. The ATS gate passes. The packet in the role file is the current one. Eligibility now reads "Current college student"; location is NY or SF, so pick NY.
 Fox Ad Sales (73, closes 2027-01-10) has 75 days of slack. TD
 Invest in Success, Citi Early ID, MS Early Insights and Barclays Fall Insights are all `applied` and off the queue.
 
 ---
 
-# INSIGHT PROGRAMS - EVERY LIVE S&T ONE, ABOVE THE CAP (32 rows)
+# INSIGHT PROGRAMS - EVERY LIVE S&T ONE, ABOVE THE CAP (31 rows)
 
 **Kenneth 10-26: "add more insight programs for S&T ... fill out as many as you can".** This block lists every live
 S&T / Markets insight, discovery, early-ID or sophomore program on the board, dated ones first by close date, whatever the
@@ -81,18 +89,17 @@ not an insight day. It's listed because it's this sweep's sophomore-cycle S&T se
 | 2026-11-06 | 10 | State Street Corporation (State Street Markets) - State Street - Markets Rising Junior Su... | State Street Markets: Sales, Trading and Research | away | `state-street-markets-rising-junior-summer-2027` | watch: Kenneth's call |
 | 2026-11-15 | 19 | Standard Chartered Bank - Spring Insight Programme 2027 - US | Markets (Sales, Trading & Structuring) | nyc | `standard-chartered-insight-program` | **packet ready** |
 | 2026-12-01 | 35 | Management Leadership for Tomorrow (MLT) - Career Prep — Financial Services Track | Finance track, Sales & Trading specialization | remote | `mlt-career-prep-financial-services-2029` | watch: not open yet |
+| 2027-03-05 | 129 | Citadel Securities - Discover Citadel Securities - US (Dec 2028 - Jun 2030 grads, early April 2027, NYC) | Trading | nyc | `citadel-securities-discover-us-2027` | open it yourself (snippet only, 403) |
 | none stated | - | Akuna Capital - Expression of Interest: 2027 Trading Sneak Peek Weeks | Trading | away | `akuna-capital-trading-sneak-peek-weeks-2027` | watch: Kenneth's call |
 | none stated | - | BNP Paribas - Open Sophomore Opportunity Summit | Global Markets | remote | `bnp-paribas-open-sophomore-opportunity-summit` | open it yourself (unverified) |
 | none stated | - | Barclays - Barclays Fall Insights Day | Sales & Trading (business area of interest on the form) | remote | `barclays-fall-insights-day-2026` | applied 2026-10-20 |
 | none stated | - | Barclays - Discovery Program | unconfirmed | remote | `barclays-discovery-program-americas` | watch: not open yet |
-| none stated | - | Citadel - Discover Citadel | Trading / Citadel Securities if a track is offered | nyc | `citadel-discover` | watch: not open yet |
+| none stated | - | Citadel - Discover Citadel | Trading / Citadel Securities if a track is offered | nyc | `citadel-discover` | watch: 2027 cycle in first-party snippet (deadline 3-05), buy-side track call owed |
 | none stated | - | Citadel Securities - The Trading Invitational | Trading | nyc | `citadel-securities-trading-invitational` | open it yourself (unverified) |
 | none stated | - | Five Rings LLC - LINK 2027: Software Development Intensive Program | Quantitative Trading (department of interest on the form) | nyc | `five-rings-link` | **packet ready** |
 | none stated | - | Hudson River Trading - Inside HRT | Trading | nyc | `hudson-river-trading-inside-hrt` | watch: not open yet |
 | none stated | - | IMC Trading - IMC Launchpad | Trading | away | `imc-launchpad` | watch: Kenneth's call |
-| none stated | - | JPMorgan Chase & Co. - Investment Banking & Markets Insights - Markets (NYC, December 4) ... | Markets (NYC, December 4) | unverified | `jpmorganchase-ib-markets-insights-markets-nyc-2026-12` | open it yourself (unverified) |
 | none stated | - | JPMorganChase - JPMorganChase Fellowship Program | unconfirmed | unverified | `jpmorganchase-fellowship-program` | watch: not open yet |
-| none stated | - | Jefferies - Global Markets Insight Day (sophomore) - title not read first-party | Global Markets (per aggregator; not confirmed) | unverified | `jefferies-global-markets-insight-day-sophomore` | open it yourself (unverified) |
 | none stated | - | MUFG - Discover MUFG Global Markets: Summer Intern Program | Global Markets | remote | `mufg-discover-global-markets-sophomore` | open it yourself (unverified) |
 | none stated | - | Macquarie Group - 2026 Macquarie Insight Days - New York | unconfirmed | nyc | `macquarie-insight-days-new-york-2026` | watch: not open yet |
 | none stated | - | MetLife Investment Management (MIM) - MetLife Investments Future Leaders Externship | buy-side | remote | `metlife-investments-future-leaders-externship` | watch: not open yet |
@@ -106,12 +113,15 @@ not an insight day. It's listed because it's this sweep's sophomore-cycle S&T se
 | none stated | - | Susquehanna International Group, LLP (SIG) - Discovery Event:  High School + First Year C... | Quantitative Trading + Strategy | remote | `sig-discovery-event-virtual-2026` | **packet ready** |
 | none stated | - | Two Sigma - New Seekers Summit | Quantitative research (systematic trading) | nyc | `two-sigma-new-seekers-summit` | watch: not open yet |
 | none stated | - | UBS - Tomorrow's Talent Program - Investment Banking Insights Day - NY | Global Markets | nyc | `ubs-tomorrows-talent-ib-insights-day-ny` | watch: not open yet |
-| rolling | - | Sponsors for Educational Opportunity (SEO) - SEO Career — Financial Services | unconfirmed | nyc | `seo-career-financial-services` | watch: not open yet |
+| rolling | - | Sponsors for Educational Opportunity (SEO) - SEO Career | Markets (Sales and Trading placements) | nyc | `seo-career-financial-services` | **open 78, packet drafted, reviewer pending** |
 
-**Open it yourself (no first-party read was possible):** JPM IB & Markets Insights, Markets track (Yello shell renders
-nothing); Jefferies (captcha on jefferies.tal.net, and the "Sophomore Global Markets" lead may belong to SocGen); BNP
-Paribas Open Sophomore Opportunity Summit (403 + captcha); Citadel Securities Trading Invitational and Citadel Discover
-(citadel*.com 403; an aggregator says Citadel Securities "Ignite" for sophomore women ran Jan 11-15 with applications closed).
+**Open it yourself (no first-party read was possible):** Citadel Securities Discover US and the Trading Invitational
+(citadelsecurities.com 403s to a fetch; the Discover dates come from first-party search snippets); BNP Paribas Open
+Sophomore Opportunity Summit (403 + captcha).
+
+**Removed 10-27 evening:** JPM IB & Markets Insights is closed (a lead gives the deadline as Oct 15; open the Yello link
+once if you want to be sure). Jefferies is killed: its own events board says "no active events", and the class-of-2029 day
+was IB-only, closed Oct 2. The Mizuho sophomore GM SA is killed because the text was SocGen's.
 
 ---
 
@@ -677,7 +687,7 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 
 <!-- UNDATED-SURFACE:START -->
 
-# THE UNDATED QUALIFIERS — 26 roles the deadline sort CANNOT see
+# THE UNDATED QUALIFIERS — 27 roles the deadline sort CANNOT see
 
 *Generated by `bin/career/undated.py` (Class C, deterministic, $0) — 2026-10-27.*
 
@@ -714,15 +724,16 @@ dangerous row**, and the sort says so.
 | 15 | **78** | 11d | Simular — GTM Intern, Growth Operations | `sales` | (empty) | ✅ ready | SALES |
 | 16 | **78** | 10d | Garda Capital Partners — Trading Analyst Intern, Mortgages | `s-and-t` | rolling | ✅ ready | BUYSIDE-SELLSIDE |
 | 17 | **78** | 7d | Kalshi — GTM - AI | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 18 | **76** | 7d | Robert W. Baird & Co. — Institutional Equities Sales & Trading Shadow Week (M… | `s-and-t` | (empty) | ✅ ready | S&T |
-| 19 | **75** | 11d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
-| 20 | **75** | 7d | Flow Traders — Quantitative Trading Intern Summer 2027 | `s-and-t` | rolling | ✅ ready | S&T |
-| 21 | **75** | 7d | Gemini — Product Management Intern (Winter 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 22 | **74** | 11d | Loop Capital Markets LLC — Municipal Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
-| 23 | **74** | 11d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
-| 24 | **74** | 11d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
-| 25 | **72** | 11d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
-| 26 | **70** | 11d | Brownstone Investment Group, LLC — Internships (rolling; resume and cover let… | `s-and-t` | rolling | ✅ ready | S&T |
+| 18 | **78** | 0d | Sponsors for Educational Opportunity (SEO) — SEO Career | `s-and-t` | rolling | ✅ ready | S&T |
+| 19 | **76** | 7d | Robert W. Baird & Co. — Institutional Equities Sales & Trading Shadow Week (M… | `s-and-t` | (empty) | ✅ ready | S&T |
+| 20 | **75** | 11d | Contrary (Contrary Capital) — Venture Partner | `pe-vc` | (empty) | ✅ ready | AI FOUNDER |
+| 21 | **75** | 7d | Flow Traders — Quantitative Trading Intern Summer 2027 | `s-and-t` | rolling | ✅ ready | S&T |
+| 22 | **75** | 7d | Gemini — Product Management Intern (Winter 2027) | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 23 | **74** | 11d | Loop Capital Markets LLC — Municipal Sales & Trading 2027 Summer Intern | `s-and-t` | (empty) | ✅ ready | S&T |
+| 24 | **74** | 11d | Revise Robotics — Business Development Intern – Summer/Fall 2026 | `sales` | (empty) | ✅ ready | SALES |
+| 25 | **74** | 11d | Rilla — Generalist Intern, 2027 | `sales` | (empty) | ✅ ready | SALES |
+| 26 | **72** | 11d | Auctor — Software Engineering Intern | `ai` | (empty) | ✅ ready | AI FOUNDER |
+| 27 | **70** | 11d | Brownstone Investment Group, LLC — Internships (rolling; resume and cover let… | `s-and-t` | rolling | ✅ ready | S&T |
 
 **How to use this block.** Work the five dated items first — they expire. When a slot clears,
 pull the top row here whose packet reads `✅ ready`; its full packet is in its role file and

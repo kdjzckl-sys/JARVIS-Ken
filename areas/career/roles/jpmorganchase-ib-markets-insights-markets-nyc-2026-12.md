@@ -2,7 +2,7 @@
 employer: JPMorgan Chase & Co.
 role: "Investment Banking & Markets Insights - Markets (NYC, December 4) [title UNVERIFIED: Yello page did not render]"
 lane: s-and-t
-status: unverified
+status: closed
 term: "Markets session, New York City, December 4, 2026 (per lead; unverified first-party)"
 class_years: "per lead only: graduating December 2028 - June 2029, GPA 3.6+ (UNVERIFIED)"
 eligible: unclear
@@ -26,7 +26,7 @@ ats: "pass (2026-10-20, S&T PDF hard checks)"
 reviewed: ""
 sourced: 2026-10-20
 applied: ""
-revisit: 2026-10-31
+revisit: ""
 program: insight
 track_class: markets-scoped
 st_track: "Markets (NYC, December 4)"
@@ -67,3 +67,4 @@ Then tell hunter it was live, so the role file can be promoted with a first-part
   unauthorized. Not queue-eligible until confirmed. Revisit 10-21, or as soon as Kenneth opens it.
 - 2026-10-21 (hunter daily): revisit due. jpmc.recsolu.com still serves an empty 'Yello' JS shell to a plain fetch; no first-party read possible without a browser (hunter runs none against careers sites). Stays unverified; revisit pushed to 2026-10-24. Kenneth: open the link once and confirm Markets track + Dec 4 + the 2029 window.
 - 2026-10-27 (hunter, S&T insight sweep): still unverifiable. jpmc.recsolu.com serves an empty Yello shell to a plain fetch, and the bank-sweep agent found no Markets insight listing in JPM careers search. Stays unverified, not queue-eligible. Kenneth: open the link once and confirm Markets track, Dec 4 date and the May 2029 window. Revisit 10-31.
+- 2026-10-27 (hunter scan, evening): CLOSED on lead evidence, labelled as such. An underclassmen digest (github.com/Jose-Gael-Cruz-Lopez/underclassmen-opportunities/issues/139, 10-26) gives "deadline: October 15, 2026 (12:00 PM ET)". jpmc.recsolu.com still renders only "Yello" and careers.jpmorgan.com/.../north-america-early-insights now 301s to the careers home. No first-party text was ever read. Kenneth: if the Yello page shows registration open when you open it, tell hunter and this reopens.

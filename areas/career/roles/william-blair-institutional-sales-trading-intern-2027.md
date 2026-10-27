@@ -33,6 +33,8 @@ sourced: 2026-10-27
 applied: ""
 revisit: 2026-12-01
 program: not-insight
+track_class: st
+st_track: "Institutional sales & trading (equity sales learning track)"
 ---
 
 # William Blair & Company - Institutional Sales & Trading Intern Program

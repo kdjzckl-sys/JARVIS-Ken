@@ -1,50 +1,102 @@
 ---
 employer: "Sponsors for Educational Opportunity (SEO)"
-role: "SEO Career — Financial Services"
+role: "SEO Career"
 lane: "s-and-t"
-status: "watch"
-term: "Training + placement into partner-firm summer internships (rolling cohorts)"
-class_years: "stated: none on the retrieved first-party homepage (\"recruits and prepares high-achieving undergraduates for summer internships\"; partner form refers to \"underserved undergraduates\"). Aggregator: first-years, sophomores, juniors; 3.2 GPA."
-eligible: "unclear"
-location: "US (NYC-heavy)"
+status: "open"
+term: "Training + placement into partner-firm summer internships; Summer 2027 candidates reviewed October through April"
+class_years: "stated: 'First Year, Sophomore, or Junior'; '3.2 GPA required' (3.0 'may be considered'); 'All Majors'; 'Accredited 4-Year University'; 'Work Authorized in the U.S.'"
+eligible: "yes"
+location: "US, 'over 40 cities'; select New York"
 seat: nyc
-seat_note: "US, NYC-heavy: select New York"
-opens: ""
+seat_note: "'over 40 cities' (no list on the page): select New York"
+pay: "paid (stated: '$10,000' = 'Average salary for SEO Career Interns')"
+opens: rolling
 closes: "rolling"
-date_confidence: "estimated"
-score: 48
-score_note: "Historically a major pipeline into bank sales & trading and IB internships, but the retrieved page states no eligibility criteria and no deadline, and 'underserved undergraduates' is a criterion only Kenneth can judge. Watch until the Apply & FAQ page is read."
-apply_url: ""
+date_confidence: "stated"
+score: 78
+score_note: "Eligibility 35/35: 'First Year, Sophomore, or Junior', 3.2 GPA bar (he has 3.9), work-authorized, all stated first-party; the page lists no background criterion ('All who meet the following criteria are welcome to apply'). Edge 10/25: a volume pipeline; his founder/markets profile is strong but SEO screens on GPA, resume and a welcome call. Vector 18/20: the 'Markets' track names 'Sales and Trading' as a placement, into partner-firm summer internships. Timing 9/10: rolling, 6-8 week response, apply inside the Oct-Apr summer review window. Logistics 6/10: 40+ cities, placement city not chosen by him."
+apply_url: https://forms.seo-usa.org/4937761
 source_urls:
+  - https://career.seo-usa.org/apply-faq/
+  - https://career.seo-usa.org/internship-tracks/
   - https://career.seo-usa.org/
 lead_urls:
   - https://prospectrockpartners.com/early-insight-programs-for-2027/
 crm_link: ""
-packet: none
+packet: drafted
 cv_variant: "S&T"
-ats: ""
+ats: "pass (2026-10-27)"
 reviewed: ""
 sourced: 2026-10-07
 applied: ""
 revisit: "2026-11-10"
 program: insight
-track_class: unconfirmed
+track_class: st
+st_track: "Markets (placements named: Sales and Trading, Wealth Management, Investment Management, Investment Research)"
 ---
 # Sponsors for Educational Opportunity (SEO) — SEO Career — Financial Services
 
 ## Why this fits (or doesn't)
-Multi-bank pipeline, finance track; if he qualifies it is worth more than any single insight day. Qualification is unknown.
+A multi-firm pipeline, not one insight day. SEO trains its candidates, then places them into partner-firm summer
+internships, and its "Markets" track names Sales and Trading as a placement. One application puts him in front of
+several S&T desks for Summer 2027. The trade-off: he doesn't pick the firm or the city, and the average stated pay
+($10,000 for the summer) is below a bank SA.
 
 ## Eligibility check
-No stated class/GPA/identity criteria on the page retrieved. Read the Apply & FAQ page before scoring higher; do not infer.
+Stated first-party on career.seo-usa.org/apply-faq/ (read 10-27): "First Year, Sophomore, or Junior", "3.2 GPA
+required", "All Majors", "Accredited 4-Year University", "Work Authorized in the U.S.". He clears every line. The page
+lists no background criterion and says "All who meet the following criteria are welcome to apply." (An older partner
+form described "underserved undergraduates". That is not on the apply page, so it isn't treated as a gate. If the
+welcome call raises it, answer it honestly.)
 
 ## Referral path
-none in CRM.
+None in CRM.
 
 ## Packet
-None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep rules.
+
+**Where to apply:** https://forms.seo-usa.org/4937761 (the "Apply Now" form on career.seo-usa.org/apply-faq/).
+**Closes:** rolling. Summer candidates are reviewed "October through April", and the reply takes "6-8 weeks", so applying
+this week lands a reply around mid-December, before most Summer 2027 S&T seats are filled.
+
+**Time to submit:** ~8 minutes for the form. Then ~5 minutes to upload the resume on Blackboard once SEO sends access,
+and a 20-30 minute welcome call later. The form's first page has no essay prompts.
+
+**Resume:** `Lionel, Kenneth Resume - S&T.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`).
+
+**Track to pick:** Markets (training in "bond yields and valuation, equities, portfolio construction, and fixed income").
+
+### Form fields (paste)
+- First / Last name: Kenneth / Lionel
+- Date of birth: **yours to enter** (not on file)
+- Personal email: **yours to choose.** The resume uses `lionelke@shu.edu`. A personal address survives graduation, and
+  SEO is a multi-year program.
+- Mobile: 917-703-1115
+- Current school: Seton Hall University (pick it from the dropdown; if it's missing, type it in "List your school")
+- If asked: class year Sophomore, expected graduation May 2029, major Mathematical Finance, GPA 3.9, work authorized in
+  the U.S. (`profile.yml`: "US citizen or permanent resident - authorized without sponsorship". Confirm before you submit.)
+
+### Welcome-call prep (two answers, ~45 seconds each)
+
+**"Walk me through your background / why Markets?"**
+> I'm a Mathematical Finance sophomore at Seton Hall, Co-Vice President of the Hall Street Fund, our student-managed
+> fund, where I run the pitch process and wrote the Merck thesis behind a 200-share position. The work that pulled me to
+> markets was a model I built of the Fed's reaction function: 84.6% directional accuracy across 233 meetings, walk-forward.
+> Then I benchmarked it against fed funds futures and found the market priced moves better than my model did. Working out
+> why the market beat me is the job I want, and that's a trading desk.
+
+**"Why SEO?"**
+> I've built most of what I know about markets on my own: the Fed model, a limit order book simulator calibrated to
+> Nasdaq data. What I don't have is a structured path onto a desk. SEO's Markets track trains in what I haven't been
+> taught formally yet (fixed income, bond valuation, portfolio construction), then places you with firms that hire
+> into sales and trading. I'd rather show up to a Summer 2027 desk prepared than lucky.
+
+### What's missing (Kenneth must supply)
+1. Date of birth (form field).
+2. Which email to give SEO.
+3. Confirm work authorization.
 
 ## Log
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. career.seo-usa.org homepage retrieved; eligibility and deadlines not on it. Watch 48, revisit 2026-11-10.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (page states no tracks). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (US, NYC-heavy: select New York).
+- 2026-10-27 (hunter scan, evening): apply-faq and internship-tracks re-read first-party (200). Eligibility now STATED: "First Year, Sophomore, or Junior", "3.2 GPA required", "Work Authorized in the U.S.", no background criterion ("All who meet the following criteria are welcome to apply"). Markets track names "Sales and Trading". Rolling, "6-8 weeks" response, summer review "October through April". watch 48 -> open 78, track_class unconfirmed -> st. Packet drafted (S&T resume), ATS hard checks pass. Reviewer pass NOT run: RAM floor refused the agent launch (217 MB free), so reviewed stays empty and the role is not queue-eligible until the next pass reviews it.

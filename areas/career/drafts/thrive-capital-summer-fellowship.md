@@ -65,11 +65,11 @@ _(write here - this section is yours and survives every regeneration)_
 
 ### A1: "Tell us about yourself" / "Why Thrive?" (~200 words)
 
-> I'm a Mathematical Finance sophomore at Seton Hall who started writing production software and didn't stop. This year I founded two companies. Auctus Systems & Ops builds custom software, automations and agent systems for operators in M&A, real estate, capital markets and consumer products, sold on a build fee plus a monthly retainer. Alt. Ego is a consumer identity-intelligence platform I'm taking to beta.
+> Thrive Holdings is running, at scale, the experiment I've been running small: put AI to work inside service businesses. This year I founded Auctus Systems & Ops to do that for operators in M&A, real estate, capital markets and consumer products, sold on a build fee plus a monthly retainer. I'm also building Alt. Ego, a consumer identity-intelligence platform headed to beta. I'm a Mathematical Finance sophomore at Seton Hall.
 >
-> Building them taught me that the model is never the hard part. Verification and distribution are. It also showed me what I don't know: how a fund sees across hundreds of companies, which bets compound, and which teams pull ahead once the product works.
+> Auctus taught me where these deployments break. The model is rarely the problem. The problem is wiring it into the spreadsheet, CRM and inbox the operator already runs, then checking the output before anyone acts on it. That's why every lead my own pipeline produces passes a deterministic gate before it can be contacted.
 >
-> Thrive is where I'd want to learn that. I've made product decisions as a builder, and I'd like to see how they look from the investing side. I'd bring an operator's instinct for what's hard to build, and I'll check my own numbers before anyone else has to.
+> That's the project I'd want at Thrive: embed with Holdings teams, measure where models fail on real work, and build the evaluation and verification tools that make each fix faster. I'd also bring a view Thrive may not share, laid out in my idea below, and I'd want to test it against your portfolio rather than defend it.
 
 ### A2: "What have you built?" (~220 words)
 
@@ -83,11 +83,11 @@ _(write here - this section is yours and survives every regeneration)_
 
 > Most small and mid-sized businesses will get AI through a person, not through a product.
 >
-> I've run outbound into real-estate brokerages and screened lower-middle-market companies from their CIMs and P&Ls. These businesses don't lack tools. What they lack is anyone who can wire a model into the spreadsheet, the CRM and the inbox they already run. That's what Auctus is built to do, and building our own pipeline taught me the expensive part is integration and verification, not the model.
+> As a deal-sourcing intern at Acquisition Network I screened 300+ lower-middle-market companies from their CIMs and P&Ls, and through Auctus I build automation for operators. These businesses don't lack tools. What they lack is someone who can wire a model into the systems they already run.
 >
-> The company I'd back is the one that turns that service motion into software. I'd start with lower-middle-market deal teams: an agent that reads a CIM and a P&L and returns a screen ranked against the mandate. I screened 300+ of those as an intern at Acquisition Network. Services firms find the demand first. A product company captures it once the playbook stops changing.
+> The company I'd back turns that service motion into software, starting with lower-middle-market deal teams: an agent that reads a CIM and a P&L and returns a screen ranked against the mandate. Services firms find the demand first. A product company captures it once the playbook stops changing.
 >
-> The risk is real. Vertical agent companies can stall as services businesses with software margins on a slide. So the metric I'd watch is deployment time per new customer. If it falls with every customer, it's a product. If it doesn't, it's a consultancy.
+> That's also my open question for Thrive Holdings. If a long-term owner can push AI through 75+ service businesses directly, the standalone vertical-software company may never get its opening. I'd want to find out which side is right. The metric I'd watch is deployment time per new business. If it falls with every deployment, the software is real. If it doesn't, it's still a services business with software margins on a slide.
 
 ### A4: "Anything else?" / optional (~60 words)
 

@@ -40,6 +40,7 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | rolling | rolling | Lazard Asset Management LLC - 2027 Portfolio Manager Summer Internship | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [lazard-am-portfolio-manager-summer-internship-2027](lazard-am-portfolio-manager-summer-internship-2027.md) |
 | rolling | rolling | HOF Capital - Venture Capital Investment Intern Fall 2026 | yes | 80 | AI FOUNDER | pending | no | [hof-capital-vc-investment-intern](hof-capital-vc-investment-intern.md) |
 | rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Mortgages | yes | 78 | BUYSIDE-SELLSIDE | pending | no | [garda-mortgages-trading-analyst-intern-s2027](garda-mortgages-trading-analyst-intern-s2027.md) |
+| rolling | rolling | Sponsors for Educational Opportunity (SEO) - SEO Career | yes | 78 | S&T | pending | no | [seo-career-financial-services](seo-career-financial-services.md) |
 | rolling | rolling | Flow Traders - Quantitative Trading Intern Summer 2027 | yes | 75 | S&T | pending | no | [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md) |
 | rolling | rolling | Brownstone Investment Group, LLC - Internships (rolling; resume and cover letter to interns@bro | yes | 70 | S&T | pending | no | [brownstone-investment-group-internship-2027](brownstone-investment-group-internship-2027.md) |
 | rolling | rolling | Capula Investment Management - 2027 Trading and Research Summer Internship | no | 43 | BUYSIDE-SELLSIDE | pending | no | [capula-2027-trading-and-research-summer-internship](capula-2027-trading-and-research-summer-internship.md) |
@@ -55,8 +56,9 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - Virtu Financial - 2027 Internship - Quantitative Trading (score 45, eligible no, closes none) - `areas/career/roles/virtu-quantitative-trading-intern-2027.md`
 - Coinbase - Sales Intern (score 43, eligible no, closes none) - `areas/career/roles/coinbase-sales-intern-summer-2027.md`
 - BNP Paribas - Open Sophomore Opportunity Summit (score 0, eligible unclear, closes none) - `areas/career/roles/bnp-paribas-open-sophomore-opportunity-summit.md`
+- CastleOak Securities, L.P. - Summer Intern [title from Handshake preview; not read first- (score 0, eligible unclear, closes none) - `areas/career/roles/castleoak-securities-summer-intern.md`
+- Citadel Securities - Discover Citadel Securities - US [title from first-party sea (score 0, eligible yes, closes 2027-03-05) - `areas/career/roles/citadel-securities-discover-us-2027.md`
 - Citadel Securities - The Trading Invitational (score 0, eligible unclear, closes none) - `areas/career/roles/citadel-securities-trading-invitational.md`
-- Mizuho Americas - 2027 Sophomore Global Markets Summer Analyst Program – New Y (score 0, eligible unclear, closes none) - `areas/career/roles/mizuho-sophomore-global-markets-summer-analyst-2027-ny.md`
 - MUFG - Discover MUFG Global Markets: Summer Intern Program (score 0, eligible unclear, closes none) - `areas/career/roles/mufg-discover-global-markets-sophomore.md`
 - Nomura Holdings, Inc. (Nomura Americas) - Explore Nomura Freshman & Sophomore Program (score 0, eligible unclear, closes none) - `areas/career/roles/nomura-explore-freshman-sophomore.md`
 

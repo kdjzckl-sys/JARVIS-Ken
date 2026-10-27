@@ -2,7 +2,7 @@
 employer: Jefferies
 role: "Global Markets Insight Day (sophomore) - title not read first-party"
 lane: s-and-t
-status: unverified
+status: killed
 track_class: unconfirmed
 st_track: "Global Markets (per aggregator; not confirmed)"
 term: ""
@@ -29,7 +29,7 @@ packet: none
 cv_variant: "FINANCE"
 sourced: 2026-10-15
 applied: ""
-revisit: 2026-11-15
+revisit: ""
 ---
 
 # Jefferies - Global Markets Insight Day (sophomore)
@@ -60,3 +60,4 @@ None. Promote only after the five fields are read first-party (open jefferies.co
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified (no location on file).
 - 2026-10-22: Revisit was due today; not re-read this pass. Still unverified with no first-party page. Pushed to 10-24.
 - 2026-10-27 (hunter, S&T insight sweep): jefferies.tal.net board now sits behind a captcha (not passed). A copy of a "2027 Sophomore Global Markets Summer Analyst Program - New York" (grads Dec 2028-Jun 2029) exists only on a now-404 uconnectlabs mirror, and its text also matches Societe Generale, so the firm is unresolved. Stays unverified. Kenneth: open https://jefferies.tal.net/vx/lang-en-GB/mobile-0/appcentre-ext/brand-4/xf-016c915b0a67/candidate/jobboard/vacancy/1/adv/ yourself. Kill if nothing by 11-15.
+- 2026-10-27 (hunter scan, evening): KILLED. The first-party jefferies.tal.net campus-events board rendered without a captcha: "Sorry, we currently have no active events." The internship board (rows 1-50 of 62) has no sophomore, insight or Global Markets row; its only S&T rows are Hong Kong and London 2027 SAs. Lead (extern): the class-of-2029 day was an "IB Insight Day", deadline "October 2", so the program was IB-only (blocked by the 10-11 S&T rule) and is closed. Do not re-source.
