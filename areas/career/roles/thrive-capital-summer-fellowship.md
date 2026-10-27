@@ -4,22 +4,23 @@ role: Thrive Capital Summer Fellowship
 lane: pe-vc
 status: open
 term: Summer 2027 (next cycle)
-class_years: "Current college freshman, sophomore, or junior with US work authorization."
+class_years: "Current college student with US work authorization."
 eligible: yes
-location: In-person, New York office
+location: "Based in New York or San Francisco."
 seat: nyc
-seat_note: "In-person, New York office"
-opens: ""
+seat_note: "2027 page: 'Based in New York or San Francisco.' Select New York (NY-only seat gate, Kenneth 10-16)."
+opens: 2026-10-27
 closes: 2026-12-11
 date_confidence: stated
 score: 84
-score_note: Names freshmen and sophomores explicitly, sits in New York, and pays a $40,000 grant plus a $100,000-annualized summer — the largest prize on this board that a rising sophomore can actually reach. Capped only because the 2026 cycle closed 2025-12-01 and the Summer 2027 cycle is not posted; the close date here is the prior cycle's date rolled forward and is ESTIMATED, not stated.
+score_note: "Eligibility 35/35 ('Current college student'; the $40,000 stipend is framed 'to help offset junior year education costs', which is the sophomore applicant). Edge 22/25: the bar is 'demonstration of exceptional ability', and two operating companies plus shipped production software is his strongest card. Vector 12/20: venture, not S&T, but a top NYC fund. Timing 8/10: stated 12-11 close. Logistics 7/10: in-person NY, paid $100k annualized. Most oversubscribed fellowship on the board, so it's a real shot, not a likely one."
 apply_url: https://fellows.thrivecap.com/
 source_urls:
   - https://fellows.thrivecap.com/
 lead_urls: []
 crm_link: ""
-packet: none
+packet: drafted
+resume_as_of: 2026-10-27
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-09
 applied: ""
@@ -110,3 +111,64 @@ No ask generated; extro is 23 drafts deep unsent.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (In-person, New York office).
 - 2026-10-22: Revisit was due today; not re-read this pass (turn budget spent on the queue re-verification and the Mizuho lead). Close 12-01 is 40 days out. Pushed to 10-24.
 - 2026-10-27 (hunter, S&T insight sweep): fellows.thrivecap.com re-read first-party (HTTP 200). The Summer 2027 cycle is now OPEN: "Today, we are excited to open the Summer 2027 Thrive Fellowship application", "Application Deadline December 11, 2026", "Interviews Begin January 2027". watch -> open, closes 2026-12-11 stated (was 12-01 estimated). Apply button is JS-rendered, so apply_url is the program page. Score 84 with NO packet: a packet is owed before 11-10. Not built this pass (brief was S&T insight programs).
+- 2026-10-27 (hunter daily, re-fire): fellows.thrivecap.com re-read first-party. Title "Thrive Capital Summer Fellowship 2027". Deadline "December 11, 2026", interviews "January 2027", selected "February 2027". **Two changes from last cycle, both recorded:** eligibility is now "Current college student with US work authorization" (was "freshman, sophomore, or junior"), and location is "Based in New York or San Francisco" (was New York only). Neither hurts him; the stipend is still framed for "junior year education costs". The page lists no application questions; the form is JS-rendered and was not opened (hunter never touches a live portal). **Packet built** (AI FOUNDER resume) and fresh-eyes reviewed before queueing.
+
+## Packet
+
+**Where to apply:** https://fellows.thrivecap.com/ → the Apply button on that page. **Closes 2026-12-11 (stated). 45 days out as of 10-27.**
+
+**Resume:** `Lionel, Kenneth Resume - AI FOUNDER.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`). Every number below matches that page as read 10-27.
+
+**Location choice:** New York.
+
+**Time to submit:** ~35 minutes, *if* the form asks for the prompts below. Thrive does not publish its questions, so the bank covers the four a venture fellowship nearly always asks. **Open the form first and check which of these it actually wants before pasting anything.** The one instruction the page does state, verbatim: *"we encourage you to articulate in your application ideas that reflect your own interests."* So the "idea" answer (A3) is the one that carries this application. Spend your edit time there.
+
+---
+
+### A1: "Tell us about yourself" / "Why Thrive?" (~200 words)
+
+> I'm a Mathematical Finance sophomore at Seton Hall who started writing production software and didn't stop. This year I founded two companies. Auctus Systems & Ops builds custom software, automations and agent systems for operators in M&A, real estate, capital markets and consumer products, sold on a build fee plus a monthly retainer. Alt. Ego is a consumer identity-intelligence platform I'm taking to beta.
+>
+> Building them taught me that the model is never the hard part. Verification and distribution are. It also showed me what I don't know: how a fund sees across hundreds of companies, which bets compound, and which teams pull ahead once the product works.
+>
+> Thrive is where I'd want to learn that. I've made product decisions as a builder, and I'd like to see how they look from the investing side. I'd bring an operator's instinct for what's hard to build, and I'll check my own numbers before anyone else has to.
+
+### A2: "What have you built?" (~220 words)
+
+> **Auctus Systems & Ops.** The system I'd point to is the outbound engine, built on Next.js, Node and Postgres. It's a multi-agent pipeline that sources, verifies and routes leads. So far it has produced 970+ verified targets and moved 210+ into active outreach. Before anyone gets contacted, a deterministic evidence gate scores and filters the lead, and an intent layer ranks the pipeline on observed buying signals instead of static firmographics. I've shipped 8 working systems in total, including an M&A deal-origination platform, a real-estate distress-scoring engine, and a client portal with Stripe billing.
+>
+> **Alt. Ego.** It's pre-beta, targeting 2026. I architected the Node and Postgres stack, and I own product, AI workflow design and go-to-market. The V1 web app has an LLM mentor that runs a tool-calling layer to schedule focus blocks and regenerate a user's weekly plan.
+>
+> **Research.** I built an ordered-logit model of the Fed's reaction function in dependency-free Python. It's fitted on 36 years of decisions and scored walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss: the market prices moves 18.5 points better at equal false-alarm cost. I also built a limit order book simulator calibrated against 1.2 million NASDAQ messages. That data falsified 5 of my parameters before the model passed 59 of 60 stylized-fact checks.
+
+### A3: "Share an idea / a company you'd back / what you're interested in" (~200 words). The page explicitly invites this. ⚠ Kenneth: this one is a draft of *your* view. Change it if it isn't the bet you'd make.
+
+> Most small and mid-sized businesses will get AI through a person, not through a product.
+>
+> I've run outbound into real-estate brokerages and screened lower-middle-market companies from their CIMs and P&Ls. These businesses don't lack tools. What they lack is anyone who can wire a model into the spreadsheet, the CRM and the inbox they already run. That's what Auctus is built to do, and building our own pipeline taught me the expensive part is integration and verification, not the model.
+>
+> The company I'd back is the one that turns that service motion into software. I'd start with lower-middle-market deal teams: an agent that reads a CIM and a P&L and returns a screen ranked against the mandate. I screened 300+ of those as an intern at Acquisition Network. Services firms find the demand first. A product company captures it once the playbook stops changing.
+>
+> The risk is real. Vertical agent companies can stall as services businesses with software margins on a slide. So the metric I'd watch is deployment time per new customer. If it falls with every customer, it's a product. If it doesn't, it's a consultancy.
+
+### A4: "Anything else?" / optional (~60 words)
+
+> I'm Co-Vice President of the Hall Street Fund, Seton Hall's student-managed investment fund. I oversee its pitch process and wrote the thesis behind its 200-share Merck allocation. I'd do the summer from the New York office.
+
+---
+
+### Short fields
+
+Name · `lionelke@shu.edu` · 917-703-1115 · Seton Hall University · Mathematical Finance · **Expected graduation May 2029** · LinkedIn `linkedin.com/in/kenneth-lionel73` · Location preference: **New York**.
+
+### Referral path
+
+**None.** `areas/network/` grepped for "Thrive" on 10-27. The only hit is an alumni temp file (`areas/network/alumni/hs.tmp`), and it's not a contact record. No ask generated, and extro's queue is saturated anyway.
+
+### What's missing (Kenneth must supply)
+
+1. **US work authorization: confirm yes.** It's a stated requirement.
+2. **Links.** If there's a field for them, `auctussystemsops.com` is the strongest. Whether to share a GitHub or the FOMC writeup is your call.
+3. **A3 is your thesis, not mine.** Rewrite it if you'd back something else. A generic idea is the fastest way to lose this application.
+4. **Check the actual form prompts** before pasting. The bank above is anticipated, not quoted.
+5. **"Summer in New York"** in A4 assumes you're available June–August 2027. Confirm that before you submit.

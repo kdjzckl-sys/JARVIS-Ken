@@ -388,3 +388,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-10-27): git cannot index `os/career/modeling/noc-2026-10/build.py.tmp.17440.10aa865c6b74` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 [2026-10-27 01:22] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-26T23-41-07.log) (turns=16, cost=$0.9789)
 [2026-10-27 01:23] mercedes FAILED — API max_turns: max_turns
+[2026-10-27 01:59] hunter FAILED — API max_turns: max_turns

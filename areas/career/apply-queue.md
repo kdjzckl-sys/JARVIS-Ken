@@ -31,7 +31,11 @@ Days are counted from **10-27**. Where a packet's own wording differs, this tabl
 | 2 | Deutsche Bank - Develop with Deutsche Bank (Investment Bank track, FIC) | "5 October - 4 Novemer 2026" (read 10-27) | 11-03 | **8** | in-person (NYC, 1 day) | unpaid (insight: exempt) |
 | 3 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (re-read 10-22) | 11-14 | **19** | in-person (NYC) | paid ($115k stated) |
 | 4 | Evercore 2028 M&A Summer Analyst, NY Generalist | 11-15 (re-read 10-22) | 11-14 | **19** | in-person (NYC) | not recorded on the role file |
-| 5 | Standard Chartered Spring Insight Programme 2027 - US | 15/11/2026 (re-read 10-22) | 11-14 | **19** | in-person (NYC, 3 days) | unpaid (insight: exempt) |
+| 5 | Standard Chartered Spring Insight Programme 2027 - US | "Posting End Date: 15/11/2026" (re-read 10-27, Apply live) | 11-14 | **19** | in-person (NYC, 3 days) | unpaid (insight: exempt) |
+
+*Re-verify 10-27 (hunter daily re-fire):* SC re-read first-party, 15/11 holds. Evercore's Oleeo pages (tal.net) now sit
+behind a "confirm you're a real person" wall, so the 11-15 date for #3/#4 still rests on the 10-22 read. Treat it as
+stated but open the page yourself before you sit down. NCRAM and DB were read first-party earlier today.
 
 **Order of work this week:** NCRAM by 10-31 (~20 min, and only if you want buy-side credit; it is not a trading seat).
 DB Develop by 11-03 (~15 min), but first answer its diversity / commitment-to-diversity criterion for yourself and find
@@ -47,8 +51,12 @@ the live form (packet step 1). Then the two Evercore applications in one Oleeo s
 **Split (10-13 rule):** 0 remote / 0 hybrid / 5 in-person against 50/25/25. The new remote insight item (SIG Discovery
 Event, virtual) has no close date, so it sits in the insight block and the undated block, not in the dated five.
 
-**Deferred above the cap, and why:** Thrive Capital Summer Fellowship (84) is newly OPEN, with its deadline now stated as
-12-11 (was 12-01 estimated), but it has no packet yet. Fox Ad Sales (73, closes 2027-01-10) has 75 days of slack. TD
+**Deferred above the cap, and why:** Thrive Capital Summer Fellowship (84) closes 12-11 (stated, re-read 10-27, **45
+days**). **Its packet is now BUILT and reviewed** (`roles/thrive-capital-summer-fellowship.md`, AI FOUNDER resume, ~35 min).
+It's 6th by close date, so it sits just outside the five-item cap. It's the first item to move up the day NCRAM or DB
+clears. One thing only you can supply: A3, the "idea that reflects your own interests", is drafted as your thesis, so
+rewrite it if it isn't the bet you'd make. Eligibility now reads "Current college student"; location is NY or SF, so pick NY.
+Fox Ad Sales (73, closes 2027-01-10) has 75 days of slack. TD
 Invest in Success, Citi Early ID, MS Early Insights and Barclays Fall Insights are all `applied` and off the queue.
 
 ---
