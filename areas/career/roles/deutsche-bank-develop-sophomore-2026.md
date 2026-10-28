@@ -2,7 +2,7 @@
 employer: Deutsche Bank
 role: "Develop with Deutsche Bank"
 lane: s-and-t
-status: open
+status: watch
 term: "One-day program; DB's program page says 'One-day virtual program that takes place in Fall (November)'. DB's first-party events feed lists the US IB session as 2026-12-04, 8:30-4:00, in person at the NYC office"
 class_years: "stated: 'IB: Students in the fall of sophomore year, Class of 2029'; program page: 'Sophomore students who are diverse (for example, students who identify as women, Black, Hispanic/Latinx, LGBTQI, veterans, people with disabilities, and those who may be diverse in other ways) and/or students who can show a commitment to diversity.'"
 eligible: unclear
@@ -31,7 +31,7 @@ ats: "pass (2026-10-27)"
 reviewed: 2026-10-27
 sourced: 2026-10-27
 applied: ""
-revisit: 2026-11-01
+revisit: 2026-11-17
 program: insight
 track_class: markets-scoped
 st_track: "Investment Bank division: Fixed Income & Currencies (sales, trading & structuring)"
@@ -86,6 +86,8 @@ Unpaid insight program (exempt, Kenneth 10-16). Travel and accommodation are cov
 > **Track: Investment Bank, written for Fixed Income & Currencies.** DB's US table offers two tracks, "Investment Bank" (sophomores, Class of 2029) and "Chief Risk Office" (seniors). Apply to **Investment Bank**. DB's own page says that division "combines Deutsche Bank's Fixed Income & Currencies, Origination & Advisory, as well as Deutsche Bank Research", so every answer below is about FIC. If the form asks for a business interest, choose **Fixed Income & Currencies / Global Markets / Sales & Trading**, never Origination & Advisory.
 
 ### Where to apply: the one soft spot, stated plainly
+
+> **2026-10-28 (JARVIS): no public application path exists today. Don't submit the RSVP form.** DB's programme-search API (61 programmes, 7 US) has no Develop entry. DB's events feed lists Develop for the **Infra** track only (event 8769/8800: "intended only for juniors and seniors", Group Audit / CRO, deadline Nov 1). The IB form below (event 8817) reads "Please complete this form to RSVP", isn't shown on the careers page, and states no deadline or eligibility. It's the confirmation for students already selected. Filling it would claim an invitation you don't hold. The real route is to ask DB US Early Careers how sophomores apply to the IB track. You can do that at their virtual info session on **Tue 11-17, 4-5 PM ET** (event 8567, db.recsolu.com/app/collect/event/EJKrhIAlovFPiBDmNCs37A, shown on the careers page). That date falls after the 11-04 window closes, so the realistic outcome is the **Spring (March)** edition the program page also lists.
 1. **First:** https://careers.db.com/students-graduates/Search-Programmes/#/graduate/ (the page DB's "Apply now" button points to). Filter to United States and look for **Develop with Deutsche Bank**. Hunter's fetch of DB's programme-search API returned 60 programmes and Develop was not among them. It may be listed under an events or insight filter that the API call didn't cover.
 2. **If it isn't there:** DB's first-party events feed lists "2026 Develop with DB - IB RSVP" (Dec 4, NYC) with this form: https://db.recsolu.com/app/collect/event/nPg2v7snsiKomImuCOcDlw. It is labelled RSVP and hidden from the careers page, so it may be meant for invited students only. If it asks you to confirm an invitation you don't have, stop. Email DB's US campus team instead of guessing.
 
