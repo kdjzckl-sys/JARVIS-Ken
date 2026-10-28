@@ -409,3 +409,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-27 16:15 | close read: Nasdaq +1.18%/S&P +0.60%/VIX ~16 AI-beta risk-on into FOMC Day 1 end; ZQ holds converge 90%/10% hike; 10Y 4.995% held 5% ceiling all session; WTI 9.97 just under 00 CPI fuse; GOOGL/MSFT AH + GEV pre-open Wed + FOMC 14:00 tomorrow = 24hr triple-binary | slug: markets-close
 
 - 2026-10-28 15:13 | preclose read: FOMC hold 10-2 + WTI $100 break (Ras Tanura), S&P +0.18%/10Y 5.02%, MSFT/GOOGL AH = basket binary | slug: markets-preclose
+- 2026-10-28 18:15 | podcast read: claim question persists (Venice −50%, Binance MiCA, EF governance/treasury opacity, STRC below par, Strategy insider insulation) — 39th stale pull; Jul 6 ceiling holds; two new title-only episodes (Jun 24/Jun 26) discovered | slug: markets-podcast
