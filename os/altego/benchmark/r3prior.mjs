@@ -30,6 +30,7 @@ const ON = HELD ? BANK2.ON2 : BANK1.ON, NEUTRAL = HELD ? BANK2.NEUTRAL2 : BANK1.
 const ROOT = (process.env.ALTEGO_ROOT || 'C:/Users/lionelke/Downloads/altego-wt/cappin').replace(/\\/g, '/');
 const DIR = 'C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/';
 const perCell = +(process.argv[2] || 2);
+const MODE = process.env.MODE === 'U' ? 'U' : 'C';
 const ONS = [0,1,2,3,4,5,6,7,8], CONS = [0,0.25,0.5,0.75,1], TIMES = ['known','unknown'], KS = [0,4,8,12,16,20];
 
 function wilson(k, n) { if (!n) return { pct: null, lo: null, hi: null, n }; const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d, r = x => +(100 * x).toFixed(2); return { pct: r(p), lo: r(c - h), hi: r(c + h), n }; }
@@ -71,7 +72,7 @@ E.reset(); E.newSession('Bench', ''); E.buildTraitGraph(); const MEAN0 = vec(E.s
 
 // ---------- 1. coverage: the starting read over births ----------
 const births = (seed, n) => { const r = rng(seed); return Array.from({ length: n }, (_, i) => mkBirth(r, i % 2 ? 'unknown' : 'known')); };
-const fitV = births(424242, 5000).map(chartVec), testV = births(777001, 5000).map(chartVec);
+const fitV = births(424242, 3000).map(chartVec), testV = births(777001, 5000).map(chartVec);
 const MU = A.map((_, j) => fitV.reduce((s, v) => s + v[j], 0) / fitV.length);
 const SD = A.map((_, j) => Math.sqrt(fitV.reduce((s, v) => s + (v[j] - MU[j]) ** 2, 0) / fitV.length) || 1);
 const argmax = v => v.reduce((bi, x, i) => (x > v[bi] ? i : bi), 0);
@@ -128,15 +129,25 @@ if (mism) { console.error('ABORT: arithmetic does not reproduce the engine'); pr
 const liveStop = cp => { for (const K of [8, 12, 16]) { const o = live(cp, K); if (o.m >= 0.4) return { ...o, K }; } return { ...live(cp, 20), K: 20 }; };
 
 // ---------- prior mode ----------
-// C0: mean top deviation of perfectly consistent users after all 20 picks (dilemma data is bank-independent)
-const devOf = ph => { const m = ph.reduce((s, x) => s + x, 0) / ph.length; return ph.map(x => x - m); };
-const c1 = users.map((u, i) => ({ u, cp: comps[i] })).filter(x => x.u.c === 1 && !x.u.zeroBatch);
-const C0 = c1.reduce((s, x) => s + Math.max(...devOf(x.cp.ph[20])), 0) / c1.length;
+// Null references, fit OUTSIDE the test users:
+//   PH0[K]  mean dilemma profile per archetype for RANDOM answers after K picks (2,000 random runs)
+//   KW0     mean keyword hits per archetype for NEUTRAL-only written answers, from BANK 1's neutral
+//           sentences always (so on bank 2 it is out of sample)
+//   C0      mean top centred deviation of a perfectly consistent 20-pick user (600 separate users)
+// MODE=U: raw evidence (dilemma dev centred on the person's own mean). MODE=C: evidence centred on the nulls.
 const HIT = 0.8;   // archetypeUpdates per keyword hit
+const nr = rng(99173);
+const PH0 = {};
+KS.forEach(K => { if (!K) { PH0[K] = null; return; } const acc = A.map(() => 0); for (let i = 0; i < 2000; i++) { const sub = {}; ORDER.slice(0, K).forEach(id => { const it = PHIL.items.find(x => x.id === id); sub[id] = it.options[Math.floor(nr() * it.options.length)].id; }); const p = E.scorePhilosophy(sub); vec(p.archetypePrior).forEach((x, j) => { acc[j] += x / 2000; }); } PH0[K] = acc; });
+const KW0 = (() => { const acc = A.map(() => 0), N1 = BANK1.NEUTRAL, n = 1500; for (let i = 0; i < n; i++) { E.reset(); E.newSession('Bench', ''); E.buildTraitGraph(); E.PHASE2_PROMPTS.forEach(pr => E.captureAnswer(pr.id, N1[Math.floor(nr() * N1.length)] + (nr() < 0.4 ? ' ' + N1[Math.floor(nr() * N1.length)] : ''))); E.commitPhilosophy({}); const o = E.runScoringPipeline(); if (!o.ok) throw new Error(o.error); vec(E.store.get(E.KEYS.phase2Extraction).archetypeUpdates).forEach((x, j) => { acc[j] += x / HIT / n; }); } return acc; })();
+const devOfU = ph => { const m = ph.reduce((s, x) => s + x, 0) / ph.length; return ph.map(x => x - m); };
+const devOfC = (ph, K) => ph.map((x, j) => x - PH0[K][j]);
+const C0 = (() => { let s = 0; const n = 600; for (let i = 0; i < n; i++) { const T = ARCHS[i % 12]; const sub = {}; PHIL.items.forEach(it => { const sc = it.options.map(o => Object.entries(o.keys || {}).reduce((a, [f, w]) => a + w * ((PHIL.affinity[f] || {})[T] || 0), 0)); const best = Math.max(...sc); const opts = it.options.filter((o, k) => sc[k] === best); sub[it.id] = opts[Math.floor(nr() * opts.length)].id; }); const p = vec(E.scorePhilosophy(sub).archetypePrior); s += Math.max(...(MODE === 'U' ? devOfU(p) : devOfC(p, 20))); } return s / n; })();
+comps.forEach(cp => { cp.st = startOf(cp.on); cp.stF = startOf(cp.fl); });
 function prior(cp, K, P, D, which = 'on') {
-  const st = P ? startOf(which === 'on' ? cp.on : cp.fl) : null;
-  const dev = cp.ph[K] ? devOf(cp.ph[K]).map(x => x / C0) : null;
-  const s = A.map((_, i) => (st ? P * st[i] : 0) + cp.upd[i] / HIT + (dev ? D * (K / 20) * dev[i] : 0));
+  const st = P ? (which === 'on' ? cp.st : cp.stF) : null;
+  const dev = cp.ph[K] ? (MODE === 'U' ? devOfU(cp.ph[K]) : devOfC(cp.ph[K], K)).map(x => x / C0) : null;
+  const s = A.map((_, i) => (st ? P * st[i] : 0) + cp.upd[i] / HIT - (MODE === 'U' ? 0 : KW0[i]) + (dev ? D * (K / 20) * dev[i] : 0));
   const r = rank(s); return { p: A[r[0][0]], m: r[0][1] - r[1][1] };
 }
 const stopRule = (cp, P, D, cps, th, which) => { for (const K of cps) { const o = prior(cp, K, P, D, which); if (o.m >= th) return { ...o, K }; } return { ...prior(cp, 20, P, D, which), K: 20 }; };
@@ -173,14 +184,17 @@ out.P = PS.map(P => {
   // override curve: users whose chart says B != true A, % ending at A, by on-type written answers (all dilemma levels pooled) and by dilemma consistency (0 written)
   const curveOn = ONS.map(o => { const g = conflict.filter(x => x.u.on === o); return { on: o, P: wilson(sum(hitv(g, x => prior(x.cp, 20, P, D))), g.length).pct, answersOnly: wilson(sum(hitv(g, x => prior(x.cp, 20, 0, D))), g.length).pct, n: g.length }; });
   const curveC = CONS.map(c => { const g = conflict.filter(x => x.u.on === 0 && x.u.c === c); return { c, P: wilson(sum(hitv(g, x => prior(x.cp, 20, P, D))), g.length).pct, answersOnly: wilson(sum(hitv(g, x => prior(x.cp, 20, 0, D))), g.length).pct, n: g.length }; });
-  return { P, top1: wilson(sum(h), h.length), vsLive: paired(liveHits, h), vsAnswersOnly: paired(ansOnly, h), flip: wilson(flip, sig.length),
+  const mod = conflict.filter(x => x.u.on >= 3 || x.u.c >= 0.5), weak = conflict.filter(x => (x.u.on >= 1 || x.u.c > 0) && !(x.u.on >= 3 || x.u.c >= 0.5));
+  const overrideModerate = paired(hitv(mod, x => prior(x.cp, 20, 0, D)), hitv(mod, x => prior(x.cp, 20, P, D)));
+  const overrideWeak = paired(hitv(weak, x => prior(x.cp, 20, 0, D)), hitv(weak, x => prior(x.cp, 20, P, D)));
+  return { P, overrideModerate, overrideWeak, top1: wilson(sum(h), h.length), vsLive: paired(liveHits, h), vsAnswersOnly: paired(ansOnly, h), flip: wilson(flip, sig.length),
            zeroGetsChartType: wilson(zChart, zero.length), zeroModalShare: +(100 * zMax / zero.length).toFixed(1), zeroMinShare: +(100 * zMin / zero.length).toFixed(1), curveOn, curveC };
 });
 
 // C. early stop with the prior in the margin (P from env or each P in a short list)
 out.stop = [];
 for (const P of (process.env.R3_PSTOP ? process.env.R3_PSTOP.split(',').map(Number) : [1, 1.5, 2])) {
-  for (const cps of [[8, 12, 16], [4, 8, 12, 16], [0, 4, 8, 12, 16]]) for (const th of [0.5, 1, 1.5, 2, 3]) {
+  for (const cps of [[8, 12, 16], [4, 8, 12, 16], [0, 4, 8, 12, 16]]) for (const th of [0.5, 0.75, 1, 1.5, 2, 3]) {
     const res = sig.map(x => ({ x, s: stopRule(x.cp, P, D, cps, th, 'on'), f: prior(x.cp, 20, P, D) }));
     const h = res.map(r => (r.s.p === r.x.u.T ? 1 : 0));
     const fullH = res.map(r => (r.f.p === r.x.u.T ? 1 : 0));
@@ -191,10 +205,12 @@ for (const P of (process.env.R3_PSTOP ? process.env.R3_PSTOP.split(',').map(Numb
 }
 
 fs.mkdirSync(DIR + 'runs-r3/', { recursive: true });
-const file = DIR + 'runs-r3/' + out.meta.ran.replace(/[:.]/g, '-') + '-' + out.meta.appCommit + '-bank' + (HELD ? 2 : 1) + '-prior.json';
+out.meta.mode = MODE; out.meta.KW0 = Object.fromEntries(A.map((k, j) => [k, +KW0[j].toFixed(3)])); out.meta.MU = MU; out.meta.SD = SD; out.meta.archOrder = A;
+const file = DIR + 'runs-r3/' + out.meta.ran.replace(/[:.]/g, '-') + '-' + out.meta.appCommit + '-bank' + (HELD ? 2 : 1) + '-prior-' + MODE + (process.env.R3_D ? '-D' + process.env.R3_D : '') + '.json';
 fs.writeFileSync(file, JSON.stringify(out, null, 1));
 console.log('wrote', file);
 console.log('C0', out.meta.C0, '| live top1', out.live.top1.pct, 'avgK', out.live.avgK, '| zero-signal today:', JSON.stringify(out.zeroSignalToday));
 console.log('coverage (starting read over 5,000 births):'); for (const [k, v] of Object.entries(coverage)) console.log('  ' + k.padEnd(9), A.map(a => a.slice(0, 4) + ' ' + v[a]).join(' | '));
 console.log('D sweep (P=0, K=20):', out.D.map(d => `D${d.D} ${d.top1.pct} (${d.vsLive.diff})`).join('  '), '-> D', D);
-out.P.forEach(r => console.log(`P=${String(r.P).padEnd(3)} top1 ${r.top1.pct} vsLive ${r.vsLive.diff} [${r.vsLive.lo},${r.vsLive.hi}] vsAns ${r.vsAnswersOnly.diff} [${r.vsAnswersOnly.lo},${r.vsAnswersOnly.hi}] flip ${r.flip.pct} zero->chart ${r.zeroGetsChartType.pct} zeroModal ${r.zeroModalShare} zeroMin ${r.zeroMinShare}`));
+console.log('mode', MODE, 'KW0 (stray hits per neutral answer set):', A.map((k, j) => k.slice(0, 4) + ' ' + KW0[j].toFixed(2)).join(' '));
+out.P.forEach(r => console.log(`P=${String(r.P).padEnd(3)} overrideMod ${r.overrideModerate.diff} [${r.overrideModerate.lo},${r.overrideModerate.hi}] overrideWeak ${r.overrideWeak.diff} top1 ${r.top1.pct} vsLive ${r.vsLive.diff} [${r.vsLive.lo},${r.vsLive.hi}] vsAns ${r.vsAnswersOnly.diff} [${r.vsAnswersOnly.lo},${r.vsAnswersOnly.hi}] flip ${r.flip.pct} zero->chart ${r.zeroGetsChartType.pct} zeroModal ${r.zeroModalShare} zeroMin ${r.zeroMinShare}`));
