@@ -118,7 +118,7 @@ const one = (jobs) => jobs.map(j => {
     const S = {}; ['off', 'on', 'flip'].forEach(b => { S[b] = mk(b); });
     const res = j.VAR.map(v => { restore(S[v.b]); return score(v.n, v.k); });
     if (j.fresh) { // shortcut check: fresh reset path for (on, 8, 20) and (off, 4, 12)
-      const chk = [['on', 8, 20], ['off', 4, 12]].map(([b, n, k]) => { mk(b); return score(n, k).p; });
+      const chk = [['on', 8, 20], ['off', NS[NS.length - 1], 12]].map(([b, n, k]) => { mk(b); return score(n, k).p; });
       res.push({ fresh: chk });
     }
     return res;
@@ -139,7 +139,7 @@ console.log(`\ndone in ${secs.toFixed(0)}s`);
 const ok = users.map((u, i) => ({ u, r: out[i] })).filter(x => x.r && x.r.length >= VAR.length && !x.r.slice(0, VAR.length).some(v => !v || v.err));
 const errors = users.length - ok.length;
 let freshChecked = 0, freshMismatch = 0;
-ok.forEach(x => { const f = x.r[VAR.length]; if (f && f.fresh) { freshChecked++; if (f.fresh[0] !== x.r[vi('on', 8, 20)].p) freshMismatch++; if (f.fresh[1] !== x.r[vi('off', 4, 12)].p) freshMismatch++; } });
+ok.forEach(x => { const f = x.r[VAR.length]; if (f && f.fresh) { freshChecked++; if (f.fresh[0] !== x.r[vi('on', 8, 20)].p) freshMismatch++; if (f.fresh[1] !== x.r[vi('off', NS[NS.length - 1], 12)].p) freshMismatch++; } });
 const sig = ok.filter(x => x.u.on >= 1 || x.u.c > 0);
 const noSig = ok.filter(x => x.u.on === 0 && x.u.c === 0);
 

@@ -153,8 +153,8 @@ def html():
            "<h1>Northrop Grumman (NOC) simple DCF: where the numbers are</h1>",
            "<div class='sub'>For NOC_DCF_Template_v2.xlsx · built 2026-10-28 · links checked 2026-10-28</div>",
            "<p>Every yellow cell in the template has a guide # in column L. Find it below, click the link (SEC links jump "
-           "straight to the right statement), and copy the number from the line named in bold. 46 cells in total; "
-           "15 history, 6 market data, 5 cost of capital, 25 forecast, 1 terminal. Budget about an hour.</p>",
+           "straight to the right statement), and copy the number from the line named in bold. 51 cells to type: "
+           "15 history, 5 market data, 5 cost of capital, 25 forecast, 1 terminal. Budget about an hour.</p>",
            "<div class='box'><b>The three documents you need</b><ul>"
            f"<li>{a(K, 'Form 10-K, fiscal year 2025')} (filed 2026-01-27): history, section A.</li>"
            f"<li>{a(Q, 'Form 10-Q, Q3 2026')} (filed 2026-10-20): shares, debt, cash, section B.</li>"

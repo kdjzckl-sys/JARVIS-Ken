@@ -1,13 +1,0 @@
-BANK 2 (held-out): 1080 cells x 2 = 2160 users, 38880 pipeline runs, 2 workers, root C:/Users/lionelke/Downloads/altego-wt/cappin
-100/2160 users  25s  eta 522s   200/2160 users  43s  eta 425s   300/2160 users  57s  eta 352s   400/2160 users  69s  eta 305s   500/2160 users  82s  eta 273s   600/2160 users  93s  eta 242s   700/2160 users  104s  eta 218s   800/2160 users  115s  eta 195s   900/2160 users  127s  eta 178s   1000/2160 users  136s  eta 157s   1100/2160 users  147s  eta 142s   1200/2160 users  158s  eta 126s   1300/2160 users  168s  eta 111s   1400/2160 users  180s  eta 97s   1500/2160 users  189s  eta 83s   1600/2160 users  199s  eta 70s   1700/2160 users  209s  eta 57s   1800/2160 users  219s  eta 44s   1900/2160 users  228s  eta 31s   2000/2160 users  239s  eta 19s   2100/2160 users  247s  eta 7s   
-done in 252s
-file:///C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/r3sim.mjs:142
-ok.forEach(x => { const f = x.r[VAR.length]; if (f && f.fresh) { freshChecked++; if (f.fresh[0] !== x.r[vi('on', 8, 20)].p) freshMismatch++; if (f.fresh[1] !== x.r[vi('off', 4, 12)].p) freshMismatch++; } });
-                                                                                                                                                                                      ^
-
-TypeError: Cannot read properties of undefined (reading 'p')
-    at file:///C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/r3sim.mjs:142:183
-    at Array.forEach (<anonymous>)
-    at file:///C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/r3sim.mjs:142:4
-
-Node.js v24.13.1
