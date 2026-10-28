@@ -20,6 +20,9 @@ async function fresh(opts = {}) {
   page.on('pageerror', e => errors.push(String(e)));
   return { ctx, page, errors };
 }
+// The app boots auth + profile fetches after load; give them up to 15 s to go quiet,
+// but never hard-fail on networkidle (a loaded box may never reach it: 2026-10-28).
+const settle = async page => { try { await page.waitForLoadState('networkidle', { timeout: 15000 }); } catch (_e) {} await page.waitForTimeout(800); };
 const snap = page => page.evaluate(() => ({
   gate: document.getElementById('auth-gate').classList.contains('shown'),
   owner: localStorage.getItem('altego.owner'),
@@ -36,7 +39,7 @@ try {
   // with both "I don't know" ticks -> report -> one check -> prompt 1.
   {
     const { ctx, page, errors } = await fresh();
-    await page.goto(base + '/app?start=1', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app?start=1', { waitUntil: 'load', timeout: 60000 }); await settle(page);
     await page.waitForSelector('#intake.active, #q-textarea', { state: 'visible', timeout: 12000 }).catch(() => {});
     const s = await snap(page);
     const birthFirst = await page.evaluate(() => document.getElementById('intake').classList.contains('active'));
@@ -63,7 +66,7 @@ try {
   // T1b: /app without ?start shows the entry splash, still no gate.
   {
     const { ctx, page } = await fresh();
-    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app', { waitUntil: 'load', timeout: 60000 }); await settle(page);
     await page.waitForTimeout(2000);
     const s = await snap(page);
     ok('T1b plain /app: entry screen, no gate', !s.gate && s.entry);
@@ -74,7 +77,7 @@ try {
     const { ctx, page } = await fresh();
     await page.goto(base + '/privacy');
     await page.evaluate(() => { localStorage.setItem('altego.owner', 'user-123'); localStorage.setItem('altego.identity', '{"k":"A-private"}'); });
-    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app', { waitUntil: 'load', timeout: 60000 }); await settle(page);
     await page.waitForTimeout(2000);
     const s = await snap(page);
     const guestBtn = await page.isVisible('#auth-guest-btn');
@@ -83,7 +86,7 @@ try {
     ok('T2 gate offers "take the test first"', guestBtn);
     // T3: that button wipes the other account's leftovers before the guest answers anything.
     await page.click('#auth-guest-btn');
-    await page.waitForLoadState('networkidle'); await page.waitForTimeout(2000);
+    await settle(page); await page.waitForTimeout(2000);
     const s3 = await snap(page);
     ok('T3 guest button: A\'s local state wiped', !s3.keys.includes('altego.identity'));
     ok('T3 guest button: now a guest run, gate gone', !s3.gate && !!s3.nonce && s3.owner === 'guest:' + s3.nonce);
@@ -94,7 +97,7 @@ try {
     const { ctx, page } = await fresh();
     await page.goto(base + '/privacy');
     await page.evaluate(() => { localStorage.setItem('altego.owner', 'guest:deadbeef'); localStorage.setItem('altego.identity', '{"k":"B-private"}'); });
-    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app', { waitUntil: 'load', timeout: 60000 }); await settle(page);
     await page.waitForTimeout(2500);
     const s = await snap(page);
     ok('T4 stale guest: answers wiped', !s.keys.includes('altego.identity'));
@@ -104,7 +107,7 @@ try {
   // T5: Instagram in-app browser gets told to open in a real browser on the save gate.
   {
     const { ctx, page } = await fresh({ userAgent: IG_UA });
-    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app', { waitUntil: 'load', timeout: 60000 }); await settle(page);
     await page.waitForTimeout(2000);
     await page.evaluate(() => openSaveGate());
     const inapp = await page.isVisible('#auth-inapp-note');
@@ -120,7 +123,7 @@ try {
   // T6: claim rules (unit, in page).
   {
     const { ctx, page } = await fresh();
-    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app', { waitUntil: 'load', timeout: 60000 }); await settle(page);
     await page.waitForTimeout(2000);
     const claimed = await page.evaluate(() => {
       localStorage.setItem('altego.identity', '{"k":"guest-answers"}');
@@ -136,13 +139,13 @@ try {
     ['account with only an archetype column', { userId: 'u-old2', data: null, archetype: 'sage' }],
   ]) {
     const { ctx, page } = await fresh();
-    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app', { waitUntil: 'load', timeout: 60000 }); await settle(page);
     await page.waitForTimeout(2000);
     let r = null;
     // Intent IS set, so only the account-not-empty rule can stop the claim.
     try { r = await page.evaluate(p => { localStorage.setItem('altego.identity', '{"k":"guest-answers"}'); sessionStorage.setItem('altego_save_intent', String(Date.now())); return applyProfileToState(p); }, prof); }
     catch (_e) { r = 'handoff(reloaded)'; }
-    await page.waitForLoadState('networkidle'); await page.waitForTimeout(1500);
+    await settle(page); await page.waitForTimeout(1500);
     const after = await page.evaluate(() => ({ owner: localStorage.getItem('altego.owner'), kept: localStorage.getItem('altego.identity') }));
     ok(`T6 ${label}: not claimed, guest answers wiped`, String(r).startsWith('handoff') && !after.kept, JSON.stringify({ r, ...after }));
     await ctx.close();
@@ -151,7 +154,7 @@ try {
     // ultron P1-1: a session that arrives without this tab choosing to save (planted token,
     // deep link) can't claim, even in the right tab with an empty account.
     const { ctx, page } = await fresh();
-    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app', { waitUntil: 'load', timeout: 60000 }); await settle(page);
     await page.waitForTimeout(2000);
     let r = null;
     try { r = await page.evaluate(() => { sessionStorage.removeItem('altego_save_intent'); localStorage.setItem('altego.identity', '{"k":"x"}'); return applyProfileToState({ userId: 'attacker', data: null }); }); }
@@ -162,7 +165,7 @@ try {
   {
     // Stale intent (>15 min) can't claim either.
     const { ctx, page } = await fresh();
-    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app', { waitUntil: 'load', timeout: 60000 }); await settle(page);
     await page.waitForTimeout(2000);
     let r = null;
     try { r = await page.evaluate(() => { sessionStorage.setItem('altego_save_intent', String(Date.now() - 16 * 60 * 1000)); localStorage.setItem('altego.identity', '{"k":"x"}'); return applyProfileToState({ userId: 'u-late', data: null }); }); }
@@ -173,7 +176,7 @@ try {
   {
     // ultron P2-1: no Account link for a guest; a reload after the reveal shows the reveal, not the worlds.
     const { ctx, page, errors } = await fresh();
-    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app', { waitUntil: 'load', timeout: 60000 }); await settle(page);
     await page.waitForTimeout(2000);
     const acct = await page.evaluate(() => document.getElementById('sign-out-link').classList.contains('shown'));
     ok('T7 guest: no Account link', !acct);
@@ -182,7 +185,7 @@ try {
       s.archetype = { primaryKey: 'sage', secondaryKey: 'hero', primary: 'The Sage', primaryShortName: 'Sage', secondary: 'The Hero', shadow: 'The Know-It-All', pathway: 'Test Path', pathwayLine: 'test line', essence: 'test essence' };
       sessionStorage.setItem('altego_state', JSON.stringify(s));
     });
-    await page.reload({ waitUntil: 'networkidle' });
+    await page.reload({ waitUntil: 'load', timeout: 60000 }); await settle(page);
     await page.waitForTimeout(2500);
     const s = await page.evaluate(() => ({ active: [...document.querySelectorAll('.screen.active')].map(e => e.id), shell: document.getElementById('app-shell').classList.contains('active'), name: (document.getElementById('reveal-archetype-name') || {}).textContent }));
     ok('T8 guest reload after reveal: reveal, not worlds', s.active.includes('reveal') && !s.shell && s.name === 'Sage', JSON.stringify(s));
@@ -195,7 +198,7 @@ try {
   {
     // Another tab's guest (nonce absent in THIS tab) can't claim.
     const { ctx, page } = await fresh();
-    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app', { waitUntil: 'load', timeout: 60000 }); await settle(page);
     await page.waitForTimeout(2000);
     let r = null;
     try { r = await page.evaluate(() => { sessionStorage.removeItem('altego_guest'); localStorage.setItem('altego.identity', '{"k":"x"}'); return applyProfileToState({ userId: 'u-new2', data: null }); }); }
