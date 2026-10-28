@@ -16,6 +16,9 @@ async function setup(page, typeKey, consistent) {
   return page.evaluate(async ([T, onSentences, consistent]) => {
     const P = await ENGINE.loadPhilosophy();
     goToIntake();                                   // fresh session, neutral graph, like a real start
+    // Birth-first builds (rebuild 2026-10-28) stop at the birth step without a trait
+    // graph: build the no-chart one so the probe can score (no-op on older builds).
+    if (!ENGINE.store.get(ENGINE.KEYS.traitGraph)) ENGINE.buildTraitGraph();
     ENGINE.PHASE2_PROMPTS.forEach((pr, i) => ENGINE.captureAnswer(pr.id, onSentences[i % onSentences.length]));
     // first 8 dilemmas: on-type option (consistent) or the first option (arbitrary)
     const answers = {};

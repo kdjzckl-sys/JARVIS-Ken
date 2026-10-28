@@ -26,7 +26,7 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 && args[i + 1] 
 // Canonical screen order. Birth-first flow: aligning/birth/chart/rc* come before p1;
 // in the test-first flow they are simply empty rows (or post-reveal for birth/chart).
 export const ORDER = [
-  'aligning', 'birth', 'chart', 'reconfirm', 'rc1', 'rc2', 'rc3',
+  'birth', 'birth_time', 'birth_place', 'chart', 'reconfirm', 'rc1', 'rc2', 'rc3', 'aligning',
   ...Array.from({ length: 8 }, (_v, i) => 'p' + (i + 1)),
   'ph0', ...Array.from({ length: 20 }, (_v, i) => 'ph' + (i + 1)),
   ...Array.from({ length: 8 }, (_v, i) => 'sh' + (i + 1)),
