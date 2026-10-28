@@ -246,3 +246,4 @@ deliberate — the posting names HubSpot/Salesforce/Zapier/Airtable and he has u
   ..."* seat. Two near-identical intern titles on one board is precisely the shape of `les-00008`, where a
   lookalike requisition silently absorbs another's filing.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (isRemote true; 'Remote' is a listed location).
+- 2026-10-28 (hunter via JARVIS): LIVE. api.ashbyhq.com/posting-api/job-board/simular (curl, HTTP 200) still lists 'GTM Intern, Growth Operations' (id 0597dd82...), isListed true, Hybrid / Palo Alto with isRemote true, publishedAt 2026-07-29. No close date stated; closes stays blank.

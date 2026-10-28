@@ -200,3 +200,4 @@ to the company, not a referral ask — extro is not involved.
   `406e99a2-51df-4229-adb9-451755691e77` **`isListed: true`**,
   *"Business Development Intern - Summer/Fall 2026"*, New York City.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Dumbo, Brooklyn).
+- 2026-10-28 (hunter via JARVIS): LIVE. api.ashbyhq.com/posting-api/job-board/reviserobotics (curl, HTTP 200) still lists the posting (id 406e99a2...), isListed true, OnSite NYC, publishedAt 2026-04-23. The title still reads 'Business Development Intern - Summer/Fall 2026', so the fall seat is under way and this can come down any day. No close date stated; closes stays blank.

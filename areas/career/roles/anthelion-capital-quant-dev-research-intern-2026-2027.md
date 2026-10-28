@@ -156,3 +156,4 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
   rather than re-justified. Posting re-verified live: Ashby `isListed: true`, published
   2026-07-23.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY (Midtown)).
+- 2026-10-28 (hunter via JARVIS): LIVE. api.ashbyhq.com/posting-api/job-board/anthelioncap (curl, HTTP 200) still lists 'Quant Developer / Quant Research Intern - 2026/2027' (id 5e2ea37b...), the board's only job, isListed true, OnSite NYC, publishedAt 2026-07-23. No close date stated; closes stays blank.

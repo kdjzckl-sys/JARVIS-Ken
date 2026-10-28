@@ -58,6 +58,8 @@ None in CRM at Kalshi.
 https://jobs.ashbyhq.com/kalshi/d1c3d4eb-dfa2-4973-a975-2b91430576f9/application
 
 ### CV variant + ATS result
+CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`
+
 See frontmatter `cv_variant` / `ats`.
 
 ### Tailored resume bullets
@@ -107,3 +109,4 @@ does not choose this for you.
 - 2026-10-20 — Sourced (lane 3, remote FT) and verified first-party on Kalshi's Ashby board API (title "GTM - AI",
   location Remote, workplaceType Remote, FullTime, published 2026-07-21). Score 78, packet drafted.
 - 2026-10-20 — reviewer: BLOCKED, fixed. "built 1,100+ packets" -> "built the packaging process behind"; restored "at equal false-alarm cost" on the 18.5-point figure; "two AI companies" and "my own companies" cut to Auctus only; Alt. Ego GTM bullet (no result to show) swapped for the order-book simulator, which answers the posting's liquidity ask. Paid social and an existing AI-Twitter following stay unaddressed: nothing on file supports either.
+- 2026-10-28 (hunter via JARVIS): LIVE. api.ashbyhq.com/posting-api/job-board/kalshi (curl, HTTP 200) still lists 'GTM - AI' (id d1c3d4eb...), isListed true, Remote, publishedAt 2026-07-21. No close date in the description; closes stays blank. Packet now names the CV PDF (AI FOUNDER) so the board can attach it.

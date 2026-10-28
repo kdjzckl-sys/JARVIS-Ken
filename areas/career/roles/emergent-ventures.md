@@ -300,3 +300,4 @@ a large round one.**
   **No deadline is stated - and, recorded precisely, the page does not say "rolling" either.** `closes: ""`
   with nothing inferred in either direction. 22 days stale before this check.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (global / remote).
+- 2026-10-28 (hunter via JARVIS): live. mercatus.tfaforms.net/5099527 HTTP 200, grant application form renders, no deadline, rolling. New line on the form: "Emergent Ventures no longer accepts AI-written applications. We will test all submissions and reject those using AI for anything other than proofreading." The drafted proposal must be rewritten in his own words before submitting. www.mercatus.org/emergent-ventures returned HTTP 403 (not retried).

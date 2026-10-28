@@ -329,3 +329,4 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
   entries in Workstream's i18n translation dictionary, not live page state. Recorded so a future pass does
   not rediscover them and mis-read them as a closure.)*
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (1/2 Bond St, New York (or remote)).
+- 2026-10-28 (hunter via JARVIS): live. workstream.us HOF Capital "Venture Capital Investment Intern Fall 2026" HTTP 200, Apply button present, $1,000-6,000/month, New York / Remote; no deadline stated. The title is Fall 2026 and we are in late fall, so the seat can be filled at any time.

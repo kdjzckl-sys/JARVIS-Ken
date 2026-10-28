@@ -107,3 +107,4 @@ and a 20-30 minute welcome call later. The form's first page has no essay prompt
   better" (the packet keeps the loss, as content.py requires); "Two-Sided Limit Order Book Simulator, Calibrated to NASDAQ
   ITCH Data"; phone 917-703-1115 from CONTACT. No claim rounds past the resume. reviewed set to 2026-10-27. Still Kenneth's:
   date of birth, which email, confirm work authorization.
+- 2026-10-28 (hunter via JARVIS): LIVE. forms.seo-usa.org/4937761 serves the live application form (12 tfa_ fields: First Name, Last Name, Date of Birth...). career.seo-usa.org/apply-faq/ still says 'Applications are reviewed on a rolling basis year-round' and partners review 'October through April'; 'Our Success Class typically closes in mid-April' is a habit, not a date, so closes stays rolling.

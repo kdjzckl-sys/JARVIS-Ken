@@ -2,7 +2,7 @@
 employer: Garda Capital Partners
 role: Trading Analyst Intern, Mortgages
 lane: s-and-t
-status: open
+status: closed
 program: not-insight
 term: Summer 2027
 class_years: "stated: none (this req lists skills only; no degree or class year; re-read 2026-10-15)"
@@ -149,3 +149,4 @@ written for the mortgage desk.
 - 2026-10-15 — ATS run on the attached variant (hard checks PASS, exit 0). **reviewer: run 2026-10-15, see the line above.** This pass ran in a worker fork that cannot spawn the fresh-context reviewer; the input bundle (posting + profile + packet + ATS) is at `C:/Users/lionelke/AppData/Local/Temp/claude/C--Users-lionelke-Downloads-JARVIS/70c7671d-b7a7-4d65-affe-722c67e34bed/scratchpad/laneA/review_garda_mtg.md`. `reviewed:` stays blank, so this file is NOT queue-eligible until the reviewer runs and one revision lands.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Greenhouse API 6179468004 HTTP 200: live, Summer 2027 Mortgage desk NY, "$55 - $55 USD" hourly. Rolling.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting: 'Mortgage Trading Desk in New York' (Greenhouse 6179468004, read 10-16)).
+- 2026-10-28 (hunter via JARVIS): REMOVED. boards-api.greenhouse.io/v1/boards/gardacp/jobs/6179468004 returns 404, and the gardacp board list (boards-api.greenhouse.io/v1/boards/gardacp/jobs, 10 jobs) no longer carries any Mortgages Trading Analyst posting. status open -> closed. The same board still lists 'Trading Assistant Intern' (id 4308947004, updated 2026-09-29) as a lead for a separate pass; not sourced here.

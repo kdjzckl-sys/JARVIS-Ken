@@ -151,3 +151,4 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
   - **Short answers:** the generic "Why Loop?" is rewritten around the posting's between-the-desks wording, and a "what does taxable mean" prep answer is added.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Paycor Job Id 415 HTTP 200: live, "$22.00 - $30.00 per hour", program June 7 - Aug 13 2027, no close stated.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting body: 'Location: New York, NY').
+- 2026-10-28 (hunter via JARVIS): live. recruitingbypaycor.com JobIntroduction id 8a7887a19fd3ba9001a01ae5c98413e5 HTTP 200, "Taxable Sales & Trading 2027 Summer Intern", Job Id 415, 1 opening, $22-$30/hr; no deadline stated. loopcapital.com/careers/internships/ HTTP 200 still says Summer 2027 program in Chicago, NY, Miami. closes stays blank.

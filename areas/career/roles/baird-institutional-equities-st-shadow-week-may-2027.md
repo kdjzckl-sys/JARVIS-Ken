@@ -119,3 +119,4 @@ exam calendar. Do not say yes on hunter's word.
   Workday CXS JSON (title verbatim, NY-New York, posted 2026-10-06, `canApply: true`, no end date). Unpaid stated:
   insight exemption. Score 76, packet drafted, ATS pass.
 - 2026-10-20 — reviewer: no blocking claim; softened two WOW lines ("I run outbound", "behind each one") by replacing WOW with the Auctus 970+ pipeline that is on the attached S&T page; removed the unsupported "only program" line; letter now names Baird's desks and Stillman. The summer-internship-timing line stays flagged as a fit risk in Why/Eligibility.
+- 2026-10-28 (hunter via JARVIS): LIVE. Workday CXS wd1.myworkdaysite.com/wday/cxs/baird/Careers/job/... (R20261061) returns canApply true, 'Posted 22 Days Ago', no end date. Shadow Week dates still stated as May 17-21, 2027. No close date; closes stays blank.

@@ -362,3 +362,4 @@ nobody tells you.** Live since **2026-07-24 — 38 days.**
   > process.
 - 2026-10-01 — liveness spot-check: Ashby posting-api job-board/quadrillion-labs still lists a4acc44c… "Software Engineering Intern (Summer 2027)", isListed true. Live; no close date published.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Midtown Manhattan).
+- 2026-10-28 (hunter via JARVIS): live. api.ashbyhq.com/posting-api/job-board/quadrillion-labs HTTP 200 (answered this time, no 403), a4acc44c "Software Engineering Intern (Summer 2027)" isListed true, published 2026-07-24; description states no close date. closes stays blank.

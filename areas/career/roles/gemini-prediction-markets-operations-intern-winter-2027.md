@@ -128,3 +128,4 @@ verified escalation example on file. Do not use the Fed-model loss here: publish
   escalation; the sample contract is fully specified (named 2027 meeting from federalreserve.gov, expiry with UTC,
   intermeeting and reschedule rules); CV moved to AI FOUNDER so every cited line is on the attached page; added the AP
   invoice work (70-100/day) and WOW verified records the posting's process emphasis asked for.
+- 2026-10-28 (hunter via JARVIS): live. boards-api.greenhouse.io/v1/boards/gemini/jobs/8240204 HTTP 200, "Prediction Markets Operations Intern (Winter 2027)", first_published 2026-10-02, "January to April 2027", 3 days/week NYC; no deadline stated. Start is ~9 weeks out, so selection likely runs through November.

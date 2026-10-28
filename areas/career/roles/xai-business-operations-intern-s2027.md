@@ -71,3 +71,4 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 ## Log
 - 2026-10-12 — sourced (hunter daily, lane ai, sourcing subagent; posting re-read first-party via the Greenhouse API). ATS pass. reviewer: BLOCKED "at the company building the models I build on" (his stack has no Grok/xAI) and called the WOW answer non-technical against a "most highly technical" prompt; Grok line cut, answer 2 replaced with Auctus, 12-week availability added, WOW moved to the letter.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York (Palo Alto also offered): select New York).
+- 2026-10-28 (hunter via JARVIS): live. boards-api.greenhouse.io/v1/boards/xai/jobs/5255116007 HTTP 200, "Summer 2027 Business Operations Internship/Co-op", company_name "SpaceXSI", Palo Alto CA; New York NY, first_published 2026-10-02, updated today 2026-10-28; no deadline stated.

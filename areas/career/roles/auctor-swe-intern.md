@@ -71,6 +71,8 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 
 **Time to submit: ~10 minutes.** Ashby form, CV upload, short answers below already written.
 
+CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`
+
 ### Resume bullets — use as-is
 
 - **Founder, Auctus Systems & Ops** — AI consulting practice implementing AI infrastructure into
@@ -158,7 +160,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 
 ### What's missing — you must supply
 
-1. **The CV** — un-hydrated iCloud stub, 26 days open. Download it locally.
+1. ~~**The CV** — un-hydrated iCloud stub.~~ Resolved 2026-10-28: `Lionel, Kenneth Resume - AI FOUNDER.pdf` is on disk in `Downloads\resume-2026-08\`.
 2. **A portfolio or public repo link.** Same binding gap as Junior. The whole argument here is
    "I ship, look." A live Alt. Ego URL or a public repo outperforms every sentence above.
 3. **The season/term answer** — not stated in the posting. Ask; don't assume.
@@ -234,3 +236,4 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
   `9d67c881-3ca7-4616-a059-e94c03e19607` **`isListed: true`**, *"Software Engineering Intern"*, New York.
   **22 days since the last touch** - joint-stalest row on the undated surface, and clean.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York City on-site).
+- 2026-10-28 (hunter via JARVIS): LIVE. api.ashbyhq.com/posting-api/job-board/auctor (curl, HTTP 200) still lists 'Software Engineering Intern' (id 9d67c881...), isListed true, OnSite New York, publishedAt 2026-04-13. No close date or season stated; closes stays blank. Packet now names the CV PDF (AI FOUNDER) so the board can attach it.

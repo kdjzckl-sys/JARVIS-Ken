@@ -2,7 +2,7 @@
 employer: Verition Fund Management LLC
 role: 2027 Investment Internship (US)
 lane: s-and-t
-status: open
+status: closed
 term: Summer 2027 (10 weeks)
 class_years: "stated: none — \"Pursuing a Bachelor's degree, Master's degree, or PhD in finance, economics, applied mathematics, statistics, business, computer science, or a related field.\""
 eligible: yes
@@ -213,3 +213,4 @@ hedge-fund job, so those terms stay off it.
 - 2026-10-13 - packet rebuilt against the current BUYSIDE-SELLSIDE page (Stillman bullet, sector-view/committee line, "Node, Python and Postgres", and the evidence-gate/intent-layer/retrieval claims that are not on the page all removed; FOMC engine and Trading Floor now lead). Greenhouse re-read: live, updated 2026-09-24, 18 fields. ATS pass. drafted-stale -> drafted.
 - 2026-10-13 - reviewer: no unsupported claims. Fixed: opener misstated the PM pairing and never named Verition; multi-strategy answer argued against the program; ML answer skipped the walk-forward/point-in-time evidence; added Point72 case (hedge-fund interest) and the strategy mapping (Fixed Income & Macro, Quantitative Trading); authorization answers handed back to Kenneth as legal attestations.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York among several offices: select New York).
+- 2026-10-28 (hunter via JARVIS): REMOVED. boards-api.greenhouse.io/v1/boards/veritiongroupllc/jobs/5214825007 HTTP 404, and the veritiongroupllc board list (HTTP 200, 15 jobs) carries no internship of any kind. status open -> closed.

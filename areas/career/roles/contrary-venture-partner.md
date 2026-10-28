@@ -2,7 +2,7 @@
 employer: Contrary (Contrary Capital)
 role: Venture Partner
 lane: pe-vc
-status: open
+status: closed
 term: Academic year 2026-27
 class_years: "2025 cycle stated: 'We generally prefer people with more than one year of school left, but have made exceptions in the past'"
 eligible: yes
@@ -10,8 +10,8 @@ location: Remote / on-campus
 seat: remote
 seat_note: "remote / on-campus"
 opens: ""
-closes: ""
-date_confidence: estimated
+closes: 2026-09-13
+date_confidence: stated
 score: 75
 score_note: Same shape as Pear Fellows — a campus venture scout role that selects for founders and ignores class year, which is where his profile converts best. The 2026 cycle has not posted; the open date below is inferred from the 2025 cycle and is explicitly an estimate, which is what caps the score.
 apply_url: https://contrarycap.typeform.com/ContraryVP2026
@@ -328,3 +328,4 @@ relationship.
   delivering book of business. **Flag carried to the next pass.**
 - 2026-10-15 - Overdue revisit actioned. Typeform ContraryVP2026 still returns HTTP 200 (JS-rendered, no close text readable by plain HTTP). No close stated anywhere first-party; packet stands. Revisit 10-29.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (remote / on-campus).
+- 2026-10-28 (hunter via JARVIS): CYCLE OVER. contrary.com/blog/venture-partner-apps-2026 still states 'We have a final deadline of Sunday, September 13th at 11:59pm PT', and contrary.com/blog/class-of-2027 (Contrary HQ, dated 2026-10-28) announces the Class of 2027 Venture Partners: 'we received over 1500 applications, of which we ultimately accepted 28.' applications.contrary.com still returns open:true for the program card and the Typeform still renders, but the cohort is picked. closes -> 2026-09-13 (stated), status open -> closed. Revisit for the 2027 cycle (2026's blog went up 2026-08-23).

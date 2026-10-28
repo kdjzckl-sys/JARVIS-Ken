@@ -2,7 +2,7 @@
 employer: Garda Capital Partners
 role: Trading Analyst Intern, Credit
 lane: s-and-t
-status: open
+status: closed
 term: Summer 2027
 class_years: "stated: none — \"Pursuing a Bachelor's or Master's Degree in finance, economics, etc.\""
 eligible: yes
@@ -101,3 +101,4 @@ application lands on the same candidate record as the first — that is normal, 
 - 2026-10-12 — hunter daily: cover letter rebuilt from the current BUYSIDE-SELLSIDE page. Removed the Stillman Exchange claim, "Node, Python and Postgres" (page says Node and Postgres), and the evidence-gate / intent-layer systems (not on the page); FOMC engine + Trading Floor in. ATS pass. reviewer: BLOCKED the opening (relative-value claim about private, untraded companies) and found 51-58% verbatim overlap with the Rates letter on the same Garda candidate record, incl. "I'd rather be running it on rates/credit". Rewritten: macro-credit opener, de-duplicated, says he applied to both. packet drafted-stale -> drafted.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Greenhouse API 6163540004 HTTP 200: live, Summer 2027 Credit desk NY, "$55 - $55 USD" hourly. Rolling.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting: 'Credit Trading Desk in New York' (Greenhouse 6163540004, read 10-16)).
+- 2026-10-28 (hunter via JARVIS): REMOVED. boards-api.greenhouse.io/v1/boards/gardacp/jobs/6163540004 HTTP 404, and the gardacp board list (HTTP 200, 10 jobs) no longer carries any Credit Trading Analyst intern. status open -> closed. Last seen live 2026-10-16.

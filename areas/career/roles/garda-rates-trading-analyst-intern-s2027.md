@@ -2,7 +2,7 @@
 employer: Garda Capital Partners
 role: Trading Analyst Intern, Rates
 lane: s-and-t
-status: open
+status: closed
 term: Summer 2027
 class_years: "stated: none — \"Pursuing a Bachelor's or Master's Degree in finance, economics, etc.\""
 eligible: yes
@@ -125,3 +125,4 @@ https://linkedin.com/in/kenneth-lionel73 · Website: leave blank (ASK_KENNETH) �
 - 2026-10-12 — hunter daily: cover letter rebuilt from the current BUYSIDE-SELLSIDE page. Removed the Stillman Exchange claim, "Node, Python and Postgres" (page says Node and Postgres), and the evidence-gate / intent-layer systems (not on the page); FOMC engine + Trading Floor in. ATS pass. reviewer: no unsupported claims; "rates experience" contradicted the skills line and "same loop with a different dataset" read naive (he has not backtested a trade) — both replaced; Trading Floor + trading/risk-systems line added. packet drafted-stale -> drafted.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Greenhouse API 4934006004 HTTP 200: live, Summer 2027 Rates desk NY, "$55 - $55 USD" hourly. Rolling.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting: 'Rates Trading Desk in New York' (Greenhouse 4934006004, read 10-16)).
+- 2026-10-28 (hunter via JARVIS): REMOVED. boards-api.greenhouse.io/v1/boards/gardacp/jobs/4934006004 HTTP 404, and the gardacp board list (HTTP 200, 10 jobs) no longer carries any Rates Trading Analyst intern; only Geneva/Wayzata interns remain. status open -> closed. Last seen live 2026-10-16.
