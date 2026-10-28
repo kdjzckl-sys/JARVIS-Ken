@@ -187,7 +187,8 @@ const report = {
 };
 fs.mkdirSync(RUNS, { recursive: true });
 report.meta.chartWeight = process.env.R3_CHART_W != null ? +process.env.R3_CHART_W : 0.25;
-const file = RUNS + report.meta.ran.replace(/[:.]/g, '-') + '-' + appCommit + '-bank' + (HELD ? 2 : 1) + '-' + (process.env.TAG || 'R3') + (process.env.R3_CHART_W != null ? '-w' + process.env.R3_CHART_W : '') + '.json';
+report.meta.patch = process.env.R3_PATCH || null;
+const file = RUNS + report.meta.ran.replace(/[:.]/g, '-') + '-' + appCommit + '-bank' + (HELD ? 2 : 1) + '-' + (process.env.TAG || 'R3') + (process.env.R3_PATCH ? '-' + process.env.R3_PATCH : '') + (process.env.R3_CHART_W != null ? '-w' + process.env.R3_CHART_W : '') + '.json';
 fs.writeFileSync(file, JSON.stringify(report, null, 1));
 console.log('wrote', file);
 console.log(`errors ${errors}, fresh-path check ${freshMismatch} mismatches in ${freshChecked * 2}`);

@@ -16,6 +16,14 @@ export function loadEngine(ROOT) {
   if (c < 0 || d < 0) throw new Error('ARCHETYPES / SHADOWS not found');
   let src = html.slice(a, b + 6) + '\n' + html.slice(c, e) + '\n;globalThis.ENGINE = ENGINE;';
   // R3_CHART_W overrides CHART_PRIOR_WEIGHT (sweep only; the app file is never touched).
+  // R3_PATCH=scalefix: size the dilemma nudge from the WRITTEN signal only (floor = one keyword hit,
+  // 0.8 x 1.4), so the chart term can no longer set its own scale. Keyword bases are 0 or >= 1.12,
+  // so chart-off results are unchanged by construction. Sim only.
+  if (process.env.R3_PATCH === 'scalefix') {
+    const before = 'const scale = Math.max(...Object.keys(ARCHETYPES).map(base), 1e-9);';
+    if (!src.includes(before)) throw new Error('scale line not found');
+    src = src.replace(before, 'const scale = Math.max(...Object.keys(ARCHETYPES).map(k => (ex.archetypeUpdates[k] || 0) * 1.4), 1.12);');
+  }
   if (process.env.R3_CHART_W != null) {
     const before = 'const CHART_PRIOR_WEIGHT = 0.25;';
     if (!src.includes(before)) throw new Error('CHART_PRIOR_WEIGHT line not found');
