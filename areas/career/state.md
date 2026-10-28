@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-27
-last_verified: 2026-10-27
-next_pass: 2026-10-28
+last_pass: 2026-10-28
+last_verified: 2026-10-28
+next_pass: 2026-10-29
 board_status: live
 roles_total: 247
 queue_live: 5
-queue_method: "bin/career/queue_query.py --check: FAIL on sig-predictions-cup-2026 (Kenneth's 10-26 revival of the role conflicts with the 10-13 paid-rule kill still recorded on the role file - open issue, not a packet/submission gap); track_gate 0 violations. Manifest = top-5 by close date: Nomura NCRAM 2027, Deutsche Bank Develop, Evercore ISI 2028, Evercore SA 2028, Standard Chartered Spring Insight."
-sweep_status: "2026-10-19: the 06:30 JARVIS-Career-Sweep task FAILED (Last Result -2147020576 / 0x80070420, run 06:51). Re-run by hand 08:26: 0 net-new across 55 boards (6363 postings), drift 9 all benign (Evercore SA bot wall today, not a closure)."
+queue_method: "bin/career/queue_query.py --check 2026-10-28: manifest matches the top-5 query (NCRAM 2027, State Street Markets Rising Junior 2027, Evercore ISI 2028, Standard Chartered Spring Insight, Thrive Fellowship). Only FAIL: sig-predictions-cup-2026 (Kenneth 10-26 revival vs the unpaid rule; his call). track_gate 0 violations."
+sweep_status: "2026-10-28: sweep ran 17:56 (55 boards, 6327 postings, 6 net-new, all 6 killed first-party; drift 19: 4 FAIL explained, 15 MOVED benign; Old Mission board unreachable)."
 ---
 
 # Career - opportunity board
@@ -51,7 +51,30 @@ conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hy
 
 ---
 
-# 0. HUNTER DAILY, 2026-10-27 (late re-fire): THE FIVE OWED REVISITS READ. TWO LEADS KILLED. NO NEW PACKETS
+# 0. HUNTER DAILY, 2026-10-28: QUEUE REBUILT AROUND STATE STREET. SIX SWEEP LEADS KILLED. NO NEW PACKETS
+
+- **Queue manifest rebuilt:** NCRAM (11-01, **4 days**) / State Street Markets Rising Junior 2027 (11-06, **9**) /
+  Evercore ISI 2028 (11-15, 18) / Standard Chartered (15/11, 18) / Thrive (12-11, 44). DB Develop is out: JARVIS found
+  no public application (the IB form is a post-selection RSVP), so it's `watch` with a revisit on 11-17. State Street is in
+  on Kenneth's Boston yes. Thrive's packet is now inline. queue_query `--check` clears both manifest flags.
+- **Deadlines re-read first-party today:** NCRAM (Nomura job board "Application Deadline: 1 Nov 2026"), State Street
+  (Workday endDate 2026-11-06, canApply true), SC ("Posting End Date: 15/11/2026", Apply live), Thrive ("December 11,
+  2026"). **Evercore is NOT re-read.** The Oleeo bot wall is up for the second day, so 11-15 still rests on the 10-22 read.
+- **Sweep net-new (6), all killed, role files written:** Databricks SWE New Grad 2027 x2 (full-time, 2026-27 grads),
+  Engineers Gate QR Intern (Master's/PhD, Singapore), Keyrock DeFi Quant Research and Quant Analyst HFT (six months in
+  Brussels from 1 March 2027), Point72 Quantitative Software Developer Intern (systems programming, CS/eng; score 36).
+- **Drift:** Melius SWE Intern → `closed` (off the Ashby board). Fresh Prints apply link 404s but Greenhouse is live, so
+  apply_url is repointed (stays watch 66). Citadel Securities Discover 403 and Valiant 401 are walls. 15 MOVED are benign.
+- **No sourcing beyond the sweep.** The own-portal S&T sweeps ran last evening, and 37 packets pending / 0 approved / 0
+  submitted is the constraint. No open ≥70 role lacks a packet; the 12 un-packeted live roles are all under 70.
+- **Split:** 0 remote / 0 hybrid / 4 paid in-person + SC (unpaid insight, exempt). Every dated ≥70 seat is in-person.
+  Gemini PM Winter 2027 (75) is the one confirmed paid hybrid. Kalshi GTM AI (78) is remote with pay unstated.
+  **Owed:** Simular, Contrary, Rilla, Revise Robotics and Auctor carry no `work_mode`.
+- **Standing defects:** `cv_route claims` still can't load bin/resume (unchecked since ≥10-18). The SIG Predictions Cup
+  FAIL is Kenneth's call. A decaying "45 days out" line in Thrive was caught by the check and removed.
+- Brief: `JARVIS/wiki/raw/agents/hunter/2026-10-28-hunter-daily.md`.
+
+# 0-prev. HUNTER DAILY, 2026-10-27 (late re-fire): THE FIVE OWED REVISITS READ. TWO LEADS KILLED. NO NEW PACKETS
 
 - **Deadlines first.** Queue unchanged and still correct: NCRAM 11-01 (**5 days**), Deutsche Bank Develop 11-04 (**8**),
   Evercore ISI 11-15 (**19**), Evercore SA 11-15 (**19**), Standard Chartered 15/11 (**19**). State Street Markets Rising
@@ -80,7 +103,7 @@ conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hy
   (Kenneth's 10-26 revival). cv_route check: 0 MISSING, 14 REVIEW; prose: 0 disagreements; track gate 0.
 - Brief: `JARVIS/wiki/raw/agents/hunter/2026-10-27-hunter-daily-late.md`.
 
-# 0-prev. HUNTER DAILY, 2026-10-27: TWO PASSES RAN, FOUR NEW PACKETS, NEITHER WROTE THIS FILE
+# 0-prev-2. HUNTER DAILY, 2026-10-27: TWO PASSES RAN, FOUR NEW PACKETS, NEITHER WROTE THIS FILE
 
 - **Two real passes ran today and neither touched this file — the actual bug this entry fixes.** An OUTCRY-dispatched S&T
   insight sweep and a 01:25 ET hunter-daily re-fire both ran, both logged to `areas/career/hunter/state.md` (the run-log)

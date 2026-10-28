@@ -27,6 +27,7 @@ reviewed: 2026-10-27
 sourced: 2026-08-09
 applied: ""
 revisit: 2026-11-10
+last_verified: 2026-10-28
 ---
 
 # Thrive Capital — Thrive Capital Summer Fellowship
@@ -107,10 +108,11 @@ No ask generated; extro is 23 drafts deep unsent.
 - 2026-10-27 (hunter daily, re-fire): fellows.thrivecap.com re-read first-party. Title "Thrive Capital Summer Fellowship 2027". Deadline "December 11, 2026", interviews "January 2027", selected "February 2027". **Two changes from last cycle, both recorded:** eligibility is now "Current college student with US work authorization" (was "freshman, sophomore, or junior"), and location is "Based in New York or San Francisco" (was New York only). Neither hurts him; the stipend is still framed for "junior year education costs". The page lists no application questions; the form is JS-rendered and was not opened (hunter never touches a live portal). **Packet built** (AI FOUNDER resume) and fresh-eyes reviewed before queueing.
 - 2026-10-27 (hunter scan, evening): ATS gate run on the full 2027 posting text: hard checks pass (exit 0), keyword coverage 20% (irrelevant for an essay fellowship). Stale Eligibility/Dates sections rewritten to the 2027 page.
 - 2026-10-27 — reviewer: BLOCKING unsupported claim removed from A3 ("I've run outbound into real-estate brokerages" is on neither the CV nor content.py). A1 rewritten to open on Thrive Holdings, pitch an embed-with-Holdings evaluation project (the posting's own example) and drop the learner framing and generic lines; A3 now takes on the tension between its services-to-software thesis and Holdings' model directly. "The risk is real" filler cut.
+- 2026-10-28 - Re-verified first-party (hunter daily): 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027', 'Based in New York or San Francisco'. 44 days.
 
 ## Packet
 
-**Where to apply:** https://fellows.thrivecap.com/ → the Apply button on that page. **Closes 2026-12-11 (stated). 45 days out as of 10-27.**
+**Where to apply:** https://fellows.thrivecap.com/ → the Apply button on that page. **Closes 2026-12-11 (stated).**
 
 **Resume:** `Lionel, Kenneth Resume - AI FOUNDER.pdf` (`C:\Users\lionelke\Downloads\resume-2026-08\`). Every number below matches that page as read 10-27.
 

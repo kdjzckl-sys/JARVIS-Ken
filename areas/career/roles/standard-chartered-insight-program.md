@@ -25,7 +25,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "S&T"
 sourced: 2026-08-08
-last_verified: 2026-10-22
+last_verified: 2026-10-28
 applied: ""
 revisit: ""
 program: insight
@@ -167,3 +167,4 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 - 2026-10-19 hunter-daily: 63952 renders, "Program Dates 1-3 February 2027", "Sophomore students", "an unpaid educational workshop". 11-15 close per the board, 27 days. Still held on the insight pay-exemption call.
 - 2026-10-21 (hunter daily): re-verified first-party - 'Posting Start Date: 16/10/2026 Posting End Date: 15/11/2026', 'Sophomore students', fast-track to the 2028 NY Summer Internship. Entered the queue at #4 (Citi + MS left as applied).
 - 2026-10-22: Re-verified first-party: req 63952 'Posting End Date: 15/11/2026', 'Sophomore students'. 24 days.
+- 2026-10-28 - Re-verified first-party (hunter daily): req 63952, 'Posting Start Date: 16/10/2026 Posting End Date: 15/11/2026', 'Apply now' live. 18 days.

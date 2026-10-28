@@ -14,7 +14,7 @@ closes: ""
 date_confidence: stated
 score: 66
 score_note: "The ONLY role found in either lane that actually fits a 10-20 hour school-year schedule - it runs on his own campus, flexes around classes, and gives him a real book of business. That is a genuine gap-filler. Held down by commission-only pay, explicitly \"not a guaranteed-pay position\", and by a credential ceiling: campus merch sales does not move the S&T compass."
-apply_url: https://apply.freshprints.com/fresh-prints-campus-manager-application-2026/
+apply_url: https://job-boards.greenhouse.io/freshprints/jobs/6002965004
 source_urls:
   - https://job-boards.greenhouse.io/freshprints/jobs/6002965004
 lead_urls: []
@@ -72,3 +72,4 @@ graduation bar. **Dates: none stated.** `updated_at` 2026-05-22, live at retriev
   apparel sales does not move the compass. Apply URL re-verified HTTP 200. `revisit`
   2026-10-01 → **2027-01-15**, the spring campus-manager cycle.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (on-campus at Seton Hall: no commute).
+- 2026-10-28 - Drift FAIL explained: apply.freshprints.com/fresh-prints-campus-manager-application-2026/ 404s, but the Greenhouse source ('Campus Manager (US)', job 6002965004) is still live. apply_url repointed to the Greenhouse posting. Stays watch 66, revisit 2027-01-15.

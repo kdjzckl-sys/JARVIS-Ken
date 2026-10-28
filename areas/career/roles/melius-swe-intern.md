@@ -2,7 +2,7 @@
 employer: Melius
 role: Software Engineering Intern [Spring/Summer 2027]
 lane: ai
-status: watch
+status: closed
 term: Spring/Summer 2027
 class_years: "stated: none on class year. BUT a degree gate IS stated: \"Are pursuing a degree in CS (or equivalent)\" — plus an artifact bar: \"have built something real: a side project people actually used, open source contributions, a previous internship where you shipped.\""
 eligible: yes
@@ -23,7 +23,7 @@ packet: none
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-09
 applied: ""
-revisit: 2026-11-01
+revisit: ""
 ---
 
 # Melius — Software Engineering Intern [Spring/Summer 2027]
@@ -144,3 +144,4 @@ to look first.** Applying to both would also burn the same recruiter twice for n
   `roles/melius-swe-intern-fall-winter-2026.md` (score 59) — Melius is running **two** intern
   reqs and this board had only one.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York City).
+- 2026-10-28 - **Closed.** The posting URL 404s and the Melius Ashby board API now lists only five roles (Member of Technical/Growth/Creative Staff, Account Executive, Sales Development Rep), none an internship. Same as the Fall/Winter seat closed 10-27.
