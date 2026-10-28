@@ -212,6 +212,7 @@ def build():
 
     # 6. Value per share -----------------------------------------------------------------------
     section(59, "6. Value per share: no typing")
+    R.update({k: 60 + i for i, k in enumerate(["spv", "tv", "pvtv", "ev"])})
     val = [("spv", "Sum of PV of FY2026-FY2030 cash flows", "$mm", f"=SUM(G{R['pv']}:K{R['pv']})", "mm"),
            ("tv", "Terminal value at end of FY2030 (perpetuity growth)", "$mm",
             f"=K{R['ufcf']}*(1+{c('tg')})/({c('wacc')}-{c('tg')})", "mm"),

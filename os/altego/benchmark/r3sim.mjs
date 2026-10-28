@@ -28,7 +28,8 @@ const perCell = +(process.argv[2] || 2);
 const WORKERS = +(process.argv[3] || 2);
 const ARCHS = ['sovereign','sage','warrior','creator','magician','lover','explorer','rebel','caregiver','hero','innocent','jester'];
 const ONS = [0, 1, 2, 3, 4, 5, 6, 7, 8], CONS = [0, 0.25, 0.5, 0.75, 1], TIMES = ['known', 'unknown'];
-const NS = [8, 6, 4, 2], KS = [0, 4, 8, 12, 16, 20], BASES = ['off', 'on', 'flip'];
+// R3_LITE=1: N=8 only (chart-weight sweeps). R3_CHART_W=<w> is applied inside r3vm.mjs.
+const NS = process.env.R3_LITE === '1' ? [8] : [8, 6, 4, 2], KS = [0, 4, 8, 12, 16, 20], BASES = ['off', 'on', 'flip'];
 
 function wilson(k, n) {
   if (!n) return { pct: null, lo: null, hi: null, n };
@@ -185,7 +186,8 @@ const report = {
   live: evalS(LIVE), structures: results
 };
 fs.mkdirSync(RUNS, { recursive: true });
-const file = RUNS + report.meta.ran.replace(/[:.]/g, '-') + '-' + appCommit + '-bank' + (HELD ? 2 : 1) + '-' + (process.env.TAG || 'R3') + '.json';
+report.meta.chartWeight = process.env.R3_CHART_W != null ? +process.env.R3_CHART_W : 0.25;
+const file = RUNS + report.meta.ran.replace(/[:.]/g, '-') + '-' + appCommit + '-bank' + (HELD ? 2 : 1) + '-' + (process.env.TAG || 'R3') + (process.env.R3_CHART_W != null ? '-w' + process.env.R3_CHART_W : '') + '.json';
 fs.writeFileSync(file, JSON.stringify(report, null, 1));
 console.log('wrote', file);
 console.log(`errors ${errors}, fresh-path check ${freshMismatch} mismatches in ${freshChecked * 2}`);

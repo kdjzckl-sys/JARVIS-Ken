@@ -14,7 +14,13 @@ export function loadEngine(ROOT) {
   // ARCHETYPES + SHADOWS live after the IIFE in the same <script> and are read lazily by the engine.
   const c = html.indexOf('const ARCHETYPES = {', b), d = html.indexOf('const SHADOWS = {', c), e = html.indexOf('\n', d);
   if (c < 0 || d < 0) throw new Error('ARCHETYPES / SHADOWS not found');
-  const src = html.slice(a, b + 6) + '\n' + html.slice(c, e) + '\n;globalThis.ENGINE = ENGINE;';
+  let src = html.slice(a, b + 6) + '\n' + html.slice(c, e) + '\n;globalThis.ENGINE = ENGINE;';
+  // R3_CHART_W overrides CHART_PRIOR_WEIGHT (sweep only; the app file is never touched).
+  if (process.env.R3_CHART_W != null) {
+    const before = 'const CHART_PRIOR_WEIGHT = 0.25;';
+    if (!src.includes(before)) throw new Error('CHART_PRIOR_WEIGHT line not found');
+    src = src.replace(before, 'const CHART_PRIOR_WEIGHT = ' + (+process.env.R3_CHART_W) + ';');
+  }
   const mem = new Map();
   const localStorage = { getItem: k => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k), clear: () => mem.clear(), key: i => [...mem.keys()][i] ?? null, get length() { return mem.size; } };
   const fetch = async (url) => {
