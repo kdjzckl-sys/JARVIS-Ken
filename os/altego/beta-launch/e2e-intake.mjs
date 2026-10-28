@@ -93,19 +93,42 @@ try {
   // Birth step typed like a person (WebKit ignores the DOM value setter on the geo lookup).
   // Birth-first builds show the form right after Begin Initiation; GTM P2 (birth optional)
   // builds go straight to the prompts and offer birth after the reveal (tested below).
+  // BIRTH_UNKNOWN=1 ticks "I don't know my birth time" + "I don't know where I was born"
+  // instead of typing them (the rebuild 2026-10-28 honest paths: noon, solar houses).
+  const UNKNOWN = process.env.BIRTH_UNKNOWN === '1';
   const fillBirth = async (submitText) => {
     await p.fill('input[name=rawName]', 'Test User');
     await p.fill('input[name=rawDate]', '2006-06-15');
-    await p.fill('input[name=rawTime]', '14:30');
-    await p.fill('#rawPlaceText', 'New York');
-    await p.waitForSelector('#birthplace-results .geo-item', { timeout: 15000 });
-    await p.click('#birthplace-results .geo-item');
+    if (UNKNOWN && await p.$('#timeUnknown')) {
+      await p.check('#timeUnknown'); await p.check('#placeUnknown');
+    } else {
+      await p.fill('input[name=rawTime]', '14:30');
+      await p.fill('#rawPlaceText', 'New York');
+      await p.waitForSelector('#birthplace-results .geo-item', { timeout: 15000 });
+      await p.click('#birthplace-results .geo-item');
+    }
     await p.click('text=' + submitText); await p.waitForTimeout(1500);
   };
   await p.click('text=Begin Initiation'); await p.waitForTimeout(800);
   const birthFirst = await p.evaluate(() => (document.querySelector('.screen.active') || {}).id === 'intake');
-  console.log('flow', birthFirst ? 'birth-first' : 'birth-optional (P2)');
-  if (birthFirst) await fillBirth('See My Chart');
+  console.log('flow', birthFirst ? 'birth-first' : 'birth-optional (P2)', UNKNOWN ? '(time+place unknown)' : '');
+  if (birthFirst) {
+    await p.screenshot({ path: OUT + 'e2e-' + tag + '-birth.png' });
+    await fillBirth('See my chart');
+    // The report comes up after the ~6s "Reading your chart" animation.
+    const rep = await p.waitForSelector('#phase1-reveal.active', { timeout: 30000 }).catch(() => null);
+    const r = await p.evaluate(() => {
+      const c = ENGINE.store.get(ENGINE.KEYS.chart) || {};
+      return { screen: (document.querySelector('.screen.active') || {}).id,
+        source: c.source, house: (c.computedSettings || {}).houseSystem, asc: (c.placements || []).some(x => x.planet === 'ascendant'),
+        ascConf: (c.confidenceMetadata || {}).ascendant, tg: (ENGINE.store.get(ENGINE.KEYS.traitGraph) || {}).source,
+        sections: document.querySelectorAll('#phase1-reveal .ctr-section').length,
+        archetypeNameShown: !!document.querySelector('#p1r-archetype .p1r-arch-name'),
+        err: (document.getElementById('intake-errors') || {}).hidden === false ? document.getElementById('intake-errors').innerText : null };
+    });
+    console.log('BIRTH_FIRST_REPORT', JSON.stringify({ reached: !!rep, ...r }));
+    await p.screenshot({ path: OUT + 'e2e-' + tag + '-report.png' });
+  }
 
   // Generic driver: fill what is visible, pick a choice, press the forward button.
   const FWD = /^(begin|continue|next|submit|confirm|reveal|see|finish|done|i'?m ready|start|enter|proceed|lock|save|that'?s me|yes|compute|calculate|initiate|show|open|go|accept|keep|this is|it fits|correct|onward)/i;
@@ -157,9 +180,21 @@ try {
   console.log('REVEAL', JSON.stringify(reveal));
   await p.screenshot({ path: OUT + 'e2e-' + tag + '-reveal.png' });
 
-  // ---- P2: opt-in birth after the reveal. Archetype must NOT change. ----
+  // ---- Birth-first: "View your Origin Report" from the reveal. Nothing re-scored. ----
   const unlockBtn = await p.$('#origin-unlock:not([hidden]) .origin-unlock-btn');
-  if (unlockBtn) {
+  const unlockText = unlockBtn ? (await unlockBtn.innerText()).trim() : '';
+  if (unlockBtn && /^view/i.test(unlockText)) {
+    const before = await p.evaluate(() => state && state.archetype && (state.archetype.primaryKey + '/' + state.archetype.secondaryKey));
+    await unlockBtn.scrollIntoViewIfNeeded(); await unlockBtn.click(); await p.waitForTimeout(1200);
+    const onReport = await p.evaluate(() => (document.querySelector('.screen.active') || {}).id);
+    const cont = await p.waitForSelector('#phase1-reveal button[onclick="confirmPhase1()"]', { state: 'visible', timeout: 15000 }).catch(() => null);
+    if (cont) { await cont.scrollIntoViewIfNeeded(); await cont.click({ timeout: 8000 }).catch(e => console.log('CLICKFAIL', e.message.split('\n')[0])); await p.waitForTimeout(2000); }
+    const after = await p.evaluate(() => state && state.archetype && (state.archetype.primaryKey + '/' + state.archetype.secondaryKey));
+    const back = await p.evaluate(() => ({ screen: (document.querySelector('.screen.active') || {}).id, sessionState: (ENGINE.store.get(ENGINE.KEYS.session) || {}).state }));
+    console.log('VIEW_REPORT', JSON.stringify({ onReport, back, archetypeBefore: before, archetypeAfter: after, unchanged: before === after }));
+    if (back.screen !== 'reveal') { await p.evaluate(() => window.showScreen && showScreen('reveal')); await p.waitForTimeout(1500); }
+  } else if (unlockBtn) {
+  // ---- P2: opt-in birth after the reveal. Archetype must NOT change. ----
     const before = await p.evaluate(() => state && state.archetype && (state.archetype.primaryKey + '/' + state.archetype.secondaryKey));
     await unlockBtn.scrollIntoViewIfNeeded(); await unlockBtn.click(); await p.waitForTimeout(800);
     await fillBirth('Unlock my Origin Report');

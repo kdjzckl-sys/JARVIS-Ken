@@ -31,17 +31,31 @@ const snap = page => page.evaluate(() => ({
 }));
 
 try {
-  // T1: a new visitor from the landing CTA lands on prompt 1, no gate.
+  // T1: a new visitor from the landing CTA lands on the birth step (birth-first,
+  // rebuild 2026-10-28; the birth-optional build opened prompt 1), no gate. Birth
+  // with both "I don't know" ticks -> report -> one check -> prompt 1.
   {
     const { ctx, page, errors } = await fresh();
     await page.goto(base + '/app?start=1', { waitUntil: 'networkidle' });
-    // goToIntake plays the ~4 s "Aligning" interstitial (#phase2) before prompt 1.
-    await page.waitForSelector('#q-textarea', { state: 'visible', timeout: 12000 }).catch(() => {});
+    await page.waitForSelector('#intake.active, #q-textarea', { state: 'visible', timeout: 12000 }).catch(() => {});
     const s = await snap(page);
+    const birthFirst = await page.evaluate(() => document.getElementById('intake').classList.contains('active'));
     ok('T1 new visitor: no sign-in gate', !s.gate, JSON.stringify({ gate: s.gate }));
     ok('T1 tagged as this tab\'s guest', !!s.nonce && s.owner === 'guest:' + s.nonce);
-    ok('T1 ?start=1 opens prompt 1', s.q, `url=${s.url}`);
+    ok('T1 ?start=1 opens the birth step (or prompt 1 on a birth-optional build)', birthFirst || s.q, `url=${s.url}`);
     ok('T1 start param scrubbed', !/start=1/.test(s.url));
+    if (birthFirst) {
+      await page.fill('input[name=rawDate]', '2004-03-09');
+      await page.check('#timeUnknown'); await page.check('#placeUnknown');
+      await page.click('#intake-form button[type=submit]');
+      const cont = await page.waitForSelector('#p1r-continue', { state: 'visible', timeout: 30000 }).catch(() => null);
+      if (cont) { await cont.click(); await page.waitForSelector('#reconfirm.active', { timeout: 5000 }).catch(() => {}); await page.click('[data-rc="yes"]').catch(() => {}); }
+      await page.waitForSelector('#q-textarea', { state: 'visible', timeout: 15000 }).catch(() => {});
+      const s2 = await snap(page);
+      const k = await page.evaluate(() => ({ chart: !!localStorage.getItem('altego.chartObject'), owner: localStorage.getItem('altego.owner') }));
+      ok('T1 birth (time+place unknown) -> report -> check -> prompt 1', !!cont && s2.q, JSON.stringify({ cont: !!cont, q: s2.q }));
+      ok('T1 guest chart kept locally under altego.*', k.chart && k.owner === 'guest:' + s.nonce, JSON.stringify(k));
+    }
     ok('T1 no page errors', errors.length === 0, errors.slice(0, 2).join(' | '));
     await ctx.close();
   }
