@@ -57,3 +57,4 @@ Proposed: `birth_view`, `birth_submit` {has_time, has_place}, `origin_report_vie
 
 ## Log
 (agents append: date time, seat, what, commit SHA after git returns it)
+- 2026-10-28 R1: R1-FUNNEL.md written (prod events, aggregate only). Era A n=15 starts: birth net -4 (27%, median 113s), p1 -5/11 (45%), 0 losses after p2; landing is the biggest leak every era (48/84/91%); since 10-08 ~1 real starter. Blind: intake_birth_submit + signin_* never fire, no early-stop/chart events. No code changes.

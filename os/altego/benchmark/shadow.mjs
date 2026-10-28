@@ -48,6 +48,10 @@ const html = fs.readFileSync(ROOT + '/alt-ego-app.html', 'utf8');
 const DATA = JSON.parse(fs.readFileSync(ROOT + '/assets/data/shadow/items.json', 'utf8'));
 // SHADOW_MARGIN / SHADOW_PAIR_MARGIN env override the item thresholds for a sweep (sim/plan only).
 if (process.env.SHADOW_MARGIN) DATA.scoring.margin_items = +process.env.SHADOW_MARGIN;
+// R3 2026-10-28: SHADOW_ITEMS=id,id,... keeps only those items (a shorter shadow section);
+// SHADOW_MIN overrides scoring.min_items (5 can never be met with 4 items).
+if (process.env.SHADOW_ITEMS) { const keep = new Set(process.env.SHADOW_ITEMS.split(',')); DATA.items = DATA.items.filter(it => keep.has(it.id)); }
+if (process.env.SHADOW_MIN) DATA.scoring.min_items = +process.env.SHADOW_MIN;
 const slice = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); if (i < 0 || j < 0) throw new Error('slice not found: ' + a); return html.slice(i, j); };
 
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
