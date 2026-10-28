@@ -1036,44 +1036,6 @@
    ]
   },
   {
-   "slug": "garda-rates-trading-analyst-intern-s2027",
-   "employer": "Garda Capital Partners",
-   "role": "Trading Analyst Intern, Rates",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "",
-   "pay": "paid",
-   "insight": false,
-   "score": 84,
-   "apply_url": "https://job-boards.greenhouse.io/gardacp/jobs/4934006004",
-   "time_to_submit": "~10 minutes",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
-   "file": "areas/career/roles/garda-rates-trading-analyst-intern-s2027.md",
-   "blocks": [
-    {
-     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
-      }
-     ]
-    },
-    {
-     "title": "Cover letter — paste",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "I built a model of how the Fed decides. I'd like to spend a summer on the desk that trades it.\n\nI'm a Mathematical Finance sophomore at Seton Hall with a 3.9. This fall I fitted an ordered-logit model of the Fed's reaction function in dependency-free Python on 36 years of decisions and scored it walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip instead of a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost. That gap is why I want to sit next to the people pricing it. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share position in Merck. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to the pre-LOI stage.\n\nThe posting asks for Python and SQL and for people who can implement solutions for the trading and risk systems. Python is how I built the Fed model. I also built a two-sided limit order book simulator in TypeScript and calibrated it against 1.2 million messages of real NASDAQ order-book data, and my AI implementation consultancy has shipped eight working systems on Node and Postgres backends, including an M&A deal-origination platform and a real-estate distress-scoring engine.\n\nWhat I don't have is time on a rates desk, which the posting says isn't necessary. What I bring is the habit of forming a view, testing it against the market, and publishing the result when the market wins.\n\nTime to submit: ~10 minutes once the two files are attached."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "five-rings-link",
    "employer": "Five Rings LLC",
    "role": "LINK 2027: Software Development Intensive Program",
@@ -1296,44 +1258,6 @@
    ]
   },
   {
-   "slug": "garda-credit-trading-analyst-intern-s2027",
-   "employer": "Garda Capital Partners",
-   "role": "Trading Analyst Intern, Credit",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "",
-   "pay": "paid",
-   "insight": false,
-   "score": 82,
-   "apply_url": "https://job-boards.greenhouse.io/gardacp/jobs/6163540004",
-   "time_to_submit": "~10 minutes",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
-   "file": "areas/career/roles/garda-credit-trading-analyst-intern-s2027.md",
-   "blocks": [
-    {
-     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
-      }
-     ]
-    },
-    {
-     "title": "Cover letter — paste",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "The macro question I've spent this fall on is what the Fed does next. The question I'd like to spend a summer on is what that does to credit.\n\nI'm in my second year of a Mathematical Finance degree at Seton Hall, with a 3.9. I fitted an ordered-logit model of the Fed's reaction function on 36 years of decisions; scored walk-forward across 233 meetings, it called direction 84.6% of the time against a 68.7% always-hold baseline, and it still lost to the fed funds futures strip, which I published. Before that, at Acquisition Network, I read the financial statements of 300+ lower middle-market companies for earnings durability and customer concentration, weighing downside and upside drivers, and advanced 100+ to pre-LOI.\n\nFor the systems side of the seat: I built a limit order book simulator calibrated against 1.2 million messages of real NASDAQ data, and my AI consultancy has shipped eight working systems on Node and Postgres backends. I've applied to Garda's Rates seat as well. Credit is where a macro view has to survive contact with a balance sheet, and reading balance sheets is the half of this my deal-sourcing work trained.\n\nI don't have credit-desk experience, which the posting says isn't necessary.\n\nTime to submit: ~10 minutes. Greenhouse keys candidates on email, so the second Garda\napplication lands on the same candidate record as the first — that is normal, not a duplicate."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "lazard-am-portfolio-manager-summer-internship-2027",
    "employer": "Lazard Asset Management LLC",
    "role": "2027 Portfolio Manager Summer Internship",
@@ -1442,90 +1366,6 @@
       {
        "label": "",
        "text": "Savastano's yes before naming him anywhere on the form."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "verition-investment-internship-2027",
-   "employer": "Verition Fund Management LLC",
-   "role": "2027 Investment Internship (US)",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "",
-   "pay": "unverified",
-   "insight": false,
-   "score": 82,
-   "apply_url": "https://www.verition.com/open-positions?gh_jid=5214825007",
-   "time_to_submit": "~12 minutes",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
-   "file": "areas/career/roles/verition-investment-internship-2027.md",
-   "blocks": [
-    {
-     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
-      }
-     ]
-    },
-    {
-     "title": "Resume bullets — all on the attached page, in the order a PM on a data-driven team reads them",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "- FOMC Reaction-Function Engine (independent research) — ordered-logit model of the Fed's reaction function in\n  dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings:\n  84.6% directional accuracy against a 68.7% always-hold baseline, on point-in-time ALFRED vintages.\n  Benchmarked against the fed funds futures strip and published the loss: the market prices moves 18.5 points\n  better at equal false-alarm cost.\n- Trading Floor (independent research) — two-sided limit order book simulator in TypeScript with Hawkes-process\n  arrivals, calibrated against 1.2 million messages of real NASDAQ order-book data across three names; the tape\n  falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks\n  across six names.\n- Point72 Equity Research Case Study (Oct 2025) — three-statement model, DCF and comparable company analysis on\n  Li Auto in a four-person team; delivered a Buy-rated pitch with an explicit risk/reward case.\n- Co-Vice President, Hall Street Fund — healthcare-sector equity research pitched to the investment committee;\n  authored the thesis behind a 200-share allocation to Merck & Co.; interview incoming analysts alongside the\n  Presidents.\n- Founder, Auctus Systems & Ops — AI implementation consultancy building software, automations and agent\n  systems; shipped 8 working systems on Node and Postgres backends, including an M&A deal-origination platform\n  and a real-estate distress-scoring engine."
-      }
-     ]
-    },
-    {
-     "title": "Cover letter — the form has no field for it; use it as the spine for the recruiter screen",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Verition puts each intern on an investment team to find data-driven insights that improve decisions. I've spent\nthis year building exactly that kind of signal and then testing whether it survives, which is why the two\nstrategies I'd most want to sit with are Fixed Income & Macro and Quantitative Trading.\n\nI'm a Mathematical Finance sophomore at Seton Hall with a 3.9. For macro, I built an ordered-logit model of the\nFed's reaction function, fitted on 36 years of decisions and scored walk-forward across 233 meetings: 84.6%\ndirectional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures\nstrip. The market beat it, and I published that. For market structure, I built a limit order book simulator and\ncalibrated it against 1.2 million messages of real NASDAQ order-book data. The tape falsified five parameters and\nexposed one missing mechanism; the corrected model passes 59 of 60 stylized-fact checks. That is also why the\nintern trading simulation is the part of your program I'd look forward to most.\n\nMy hedge-fund interest isn't new. I worked a four-person Point72 equity research case on Li Auto, and on the Hall\nStreet Fund I wrote the thesis behind our 200-share Merck position.\n\nYour form asks for my graduation year: 2029. The posting sets no class year, so I'm applying on the work."
-      }
-     ]
-    },
-    {
-     "title": "Short answers — recruiter screen",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Why Verition, and why a multi-strategy fund?\nBecause the program gives me two things at once: a seat on one investment team next to a PM, and a firm-wide view\nof how four strategies share one platform. My Fed model is a macro question and my order-book work is a market-\nstructure question, and at most places those would be different internships. The trading simulation matters too.\nMy fund views get graded over years, and I want one graded in weeks against the rest of the intern class.\n\nWhere does your familiarity with ML and AI actually come from?\nTwo places. The research: the Fed model is scored walk-forward and out of sample, on point-in-time data so the\nbacktest never sees revised numbers, and the order-book simulator was calibrated against 1.2 million real NASDAQ\nmessages instead of its own assumptions. The applications: I founded an AI implementation consultancy and have\nshipped eight working systems for it, including an M&A deal-origination platform and a real-estate\ndistress-scoring engine. I'm not a trained ML researcher and won't claim to be. What I bring is the habit of\ntesting a model against something it might lose to.\n\nWalk me through the Fed model.\nThe outcome at each scheduled meeting is ordered (cut, hold, hike), which is what an ordered logit is for. The\ndata discipline is the part that matters: every input is the vintage actually published before that meeting,\nfrom ALFRED, filtered by publication date, so the backtest never sees revised data. It's scored walk-forward\nacross 233 meetings against an always-hold baseline of 68.7%, because the Fed usually holds and a model that\ncan't beat that is noise. It reached 84.6%. Then I compared it with fed funds futures, and the market was 18.5\npoints better at equal false-alarm cost, which says most of what my model knows is already in the price.\n\nTell us about a view you hold. ⚠ YOURS — use Merck.\nYou wrote the thesis and the fund holds 200 shares. Structure: what the market is missing, what has to happen\nfor you to be right, and what would make you wrong. Have a second name in a different sector ready."
-      }
-     ]
-    },
-    {
-     "title": "What's missing — you must supply",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "Work authorization and sponsorship answers. Legal attestations; answer them yourself."
-      },
-      {
-       "label": "",
-       "text": "Your high-school graduation date. Required field, not in the repo."
-      },
-      {
-       "label": "",
-       "text": "The \"other processes\" answer. A truthful list of anything live at the moment you submit."
-      },
-      {
-       "label": "",
-       "text": "The cities answer. New York only, unless you would actually take Greenwich or Norwalk."
-      },
-      {
-       "label": "",
-       "text": "The Merck pitch, verbal, for the screen."
       }
      ]
     }
@@ -1972,90 +1812,6 @@
    ]
   },
   {
-   "slug": "garda-mortgages-trading-analyst-intern-s2027",
-   "employer": "Garda Capital Partners",
-   "role": "Trading Analyst Intern, Mortgages",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "in-person",
-   "pay": "paid",
-   "insight": false,
-   "score": 78,
-   "apply_url": "https://job-boards.greenhouse.io/gardacp/jobs/6179468004",
-   "time_to_submit": "",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
-   "file": "areas/career/roles/garda-mortgages-trading-analyst-intern-s2027.md",
-   "blocks": [
-    {
-     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
-      }
-     ]
-    },
-    {
-     "title": "Form answers (10 fields, read from the Greenhouse boards API 2026-10-15)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "| Field | Answer |\n|---|---|\n| First / Last name | Kenneth / Lionel |\n| Email / Phone | lionelke@shu.edu / 917-703-1115 |\n| Resume/CV (required) | BUYSIDE-SELLSIDE PDF above |\n| Cover Letter (required) | The letter below, saved as a PDF |\n| LinkedIn Profile | https://linkedin.com/in/kenneth-lionel73 |\n| Website | leave blank |\n| Are you authorized to work in the United States? (text) | Yes (`profile.yml`) |\n| Require sponsorship now or in the future? (text) | No (`profile.yml`) |\n| Location questions | New York, NY |"
-      }
-     ]
-    },
-    {
-     "title": "Cover letter (required; save as PDF) (~215 words)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Dear Garda Recruiting Team,\n\nThe back test I trust most is the one my model lost. This fall I built a model of the Federal Reserve's reaction function in dependency-free Python: an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 scheduled meetings, on point-in-time ALFRED vintages so it only sees data as it was released. It reached 84.6% directional accuracy against a 68.7% always-hold baseline. Against the fed funds futures strip, at the same false-alarm rate, the market caught 18.5 percentage points more of the Fed's actual moves. I published that.\n\nThe mortgage desk is where that work stops. A Fed model calls the front end. A mortgage position also turns on longer rates, volatility and how fast borrowers prepay, and I haven't modeled any of it. I'd like to learn it from your desk, doing the data collection, back testing and performance monitoring your posting describes, in Python.\n\nI've also had to present a view, not just compute one. I pitch investment ideas to the Hall Street Fund's investment committee, and as a Stillman Exchange staff writer I publish macro analysis that carries an explicit view. At Acquisition Network I screened 300+ lower middle-market targets, working through CIMs and full financial statements, and advanced 100+ to the pre-LOI stage.\n\nI'm a Mathematical Finance sophomore at Seton Hall with a 3.9, graduating in May 2029.\n\nKenneth Lionel"
-      }
-     ]
-    },
-    {
-     "title": "Short-answer bank (phone screen)",
-     "kind": "answers",
-     "items": [
-      {
-       "label": "Why mortgages, not just rates?",
-       "text": "My model forecasts the front end, a Fed decision. In a mortgage, the rate path also changes when the cash flows arrive, because borrowers prepay when rates fall. That makes the product a rates view, a volatility view and a borrower-behavior view at once, and the third one is where I'd learn the most."
-      },
-      {
-       "label": "Walk me through your back test.",
-       "text": "To predict meeting i, the model sees only meetings before i and refits at every step. The inputs come from ALFRED vintages filtered by publication date, so nothing reaches the model before it was actually released. I fixed the baselines before I saw the result. That got 84.6% directional accuracy on 233 meetings against 68.7% for always-hold. Then I compared it to the futures strip, which caught 18.5 percentage points more of the actual moves at the same false-alarm rate. (Source for refitting and fixed baselines: `bin/resume/content.py` FOMC bullet \"walk-forward refitting at every step, and baselines fixed before the result\". It isn't on the BUYSIDE-SELLSIDE page, so say it on the call, don't write it.)"
-      },
-      {
-       "label": "",
-       "text": "SQL? ⚠ Answer honestly. The posting asks for Python and SQL. The resume lists Python and Node/Postgres backends, not SQL. If you write SQL against Postgres yourself, say so on the call. Otherwise say you've used Python and are learning SQL."
-      }
-     ]
-    },
-    {
-     "title": "What's missing (you must supply)",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "The cover letter as a PDF (required file)."
-      },
-      {
-       "label": "",
-       "text": "SQL: answer from what you have actually written. The letter claims Python only."
-      },
-      {
-       "label": "",
-       "text": "Order: Rates and Credit first, or all three in one sitting."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "kalshi-gtm-ai",
    "employer": "Kalshi",
    "role": "GTM - AI",
@@ -2068,7 +1824,7 @@
    "score": 78,
    "apply_url": "https://jobs.ashbyhq.com/kalshi/d1c3d4eb-dfa2-4973-a975-2b91430576f9/application",
    "time_to_submit": "~10 min",
-   "cv_path": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
    "file": "areas/career/roles/kalshi-gtm-ai.md",
    "blocks": [
     {
@@ -2097,7 +1853,7 @@
      "items": [
       {
        "label": "",
-       "text": "See frontmatter `cv_variant` / `ats`."
+       "text": "CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`\n\nSee frontmatter `cv_variant` / `ats`."
       }
      ]
     },
@@ -2438,130 +2194,6 @@
    ]
   },
   {
-   "slug": "contrary-venture-partner",
-   "employer": "Contrary (Contrary Capital)",
-   "role": "Venture Partner",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "",
-   "pay": "unverified",
-   "insight": false,
-   "score": 75,
-   "apply_url": "https://contrarycap.typeform.com/ContraryVP2026",
-   "time_to_submit": "",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
-   "file": "areas/career/roles/contrary-venture-partner.md",
-   "blocks": [
-    {
-     "title": "Notes",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "Where to apply: https://contrarycap.typeform.com/ContraryVP2026 — *\"VP Program Application\n2026.\"* Seventeen fields; six required short ones and FOUR required long-text answers. The form\nstates \"Takes 7+ minutes.\" Realistically ~20 minutes with the four answers below pasted in.\n\nResume: `Lionel, Kenneth Resume - AI FOUNDER.pdf`. Note the field is optional and phrased\nprecisely: \"Attach your resume if it includes anything your profiles/links don't describe.\"\nAttach it — the FOMC engine, the order book simulator, the Merck thesis and the Acquisition\nNetwork deal seat are not on his LinkedIn in that detail.\n\n### The form answers the eligibility question this file could not.\n\"What year do you graduate?\" is a required multiple choice and its options are 2027 | 2028 |\n2029 | 2030+. 2029 is a selectable answer. Contrary publishes no graduation window in prose,\nand the board recorded that as an absence rather than inferring one — the form resolves it\nfirst-party. He selects 2029 and the form accepts it.\n\n---"
-      }
-     ]
-    },
-    {
-     "title": "The short fields",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Name · `lionelke@shu.edu` · phone · School: Seton Hall University *(if not on the list, use the\n\"If your school wasn't listed\" box — Seton Hall is not among the twelve schools Contrary's partners\npage currently shows)* · Graduate: 2029 · LinkedIn: `linkedin.com/in/kenneth-lionel73`\n(required) · Twitter/X (optional) · Other links (optional).\n\n\"Add any other links you would like to share\" is the highest-leverage optional field on this\nform. This is a VC application from a founder; a live product beats any paragraph. Use\n`auctussystemsops.com` and, if he wants it seen, his GitHub. ⚠ His call on which links.\n\nReference (optional) — ⚠ HIS. Leave blank rather than name someone who has not agreed.\n\n\"How did you hear about Contrary?\" (required) — ⚠ HIS TO CONFIRM. If it was this board,\nthe honest answer is their 2026 Venture Partner blog post.\n\n---"
-      }
-     ]
-    },
-    {
-     "title": "Q1 — \"What have you built in the past?\" *(required)*",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Two companies, both live, both mine to run.\n\nAuctus Systems & Ops is an AI implementation consultancy — I build custom software,\nautomations and agent systems for operators across M&A, real estate, capital markets and consumer\nproducts, sold on a build fee plus a monthly retainer. I've shipped eight working systems: an M&A\ndeal-origination platform, a real-estate distress-scoring engine, a client portal with Stripe\nbilling, and an agent-orchestration layer with hybrid keyword and embedding retrieval, on Node,\nPython and Postgres. The outbound system is the one I'd point at — a multi-agent sourcing,\nverification and routing pipeline on Next.js, Node and Postgres that has produced 970+ verified\ntargets and moved 210+ into active outreach, with a deterministic evidence gate that scores and\nfilters every lead before it can be contacted.\n\nAlt. Ego is a consumer identity-intelligence platform — three product worlds covering\nself-assessment, structured development and community, targeting a 2026 beta. I own product\nstrategy, AI workflow design and go-to-market, architected the Node and Postgres stack, and\nshipped a V1 web app whose LLM mentor runs a tool-calling layer that schedules focus blocks and\nregenerates a user's weekly plan.\n\nTwo things outside the companies. I built an ordered-logit model of the Fed's reaction function in\ndependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233\nmeetings — 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it\nagainst the fed funds futures strip rather than a baseline it could beat, and published the loss:\nthe market prices moves 18.5 points better at equal false-alarm cost. And I built a two-sided limit\norder book in TypeScript, calibrated against 1.2 million messages of real NASDAQ data, which\nfalsified 5 of my parameters before the corrected model reached 59 of 60 stylized-fact checks.\n\nThe second half of both of those is the part I'd want you to read. Publishing the number that\nmakes your own model look worse is most of what separates a real result from a demo.\n\n---"
-      }
-     ]
-    },
-    {
-     "title": "Q2 — \"What are you interested in?\" *(required)*",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "The seam between finance and software, from the software side.\n\nI'm a Mathematical Finance major who ended up writing production code, so I keep landing on the\nsame observation: the highest-margin workflows in finance are still people reading documents. I\nscreened 300+ lower middle-market targets by hand at Acquisition Network — CIMs, P&Ls, full\nfinancial statements — and advanced 100+ to pre-LOI. That work is judgment wrapped in an enormous\namount of mechanical reading, and the mechanical half is now buildable. My first company exists\nbecause I got tired of doing the mechanical half by hand.\n\nSo: applied AI in workflows where being wrong is expensive and the ground truth arrives late.\nDeal origination, credit, compliance, diligence. The interesting constraint in all of them is that\nyou cannot evaluate the system on whether the output reads well — you have to wait for the\noutcome, which is why most of what gets demoed in this category never gets measured. I build\nevidence gates for that reason and I benchmark against things I might lose to.\n\nLonger term I want to be on a trading floor, and I don't think that's in tension with the above.\nMarkets are the one place where the feedback loop is immediate and public, and I'd rather learn\njudgment somewhere the scoreboard is honest.\n\n---"
-      }
-     ]
-    },
-    {
-     "title": "Q3 — \"What/who are some of the most exciting startups or founders you've come across?\" *(required)*",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "⚠ The first two paragraphs are his own observed experience and ship as written. The third is a\nslot he should fill with a founder he actually has a view on — hunter will not invent one.\n\nThe one I keep watching is Anysphere. Not the valuation — the distribution mechanic. They got\nadopted by making the switching cost near zero (a VS Code fork you can open your existing repo in)\nand then made the thing you'd switch back for impossible to replicate without the usage data. I\nwork in that tooling layer daily and the thing I notice is how fast the frontier moves from\n\"autocomplete\" to \"delegate a task and review a diff,\" which is a completely different product and\na completely different buyer.\n\nCloser to what I actually do: I run a competitive read on a consultancy called Sureflow —\nfounder Sean Purvis — because they sell almost exactly what Auctus sells, to the same buyer, with\nthe same stack. It has been more useful than any market report. Watching one competitor's pricing,\nproof and lead-gen motion week over week tells you what the market will actually pay for, which is\na thing you cannot get from a landscape map. Most of my positioning decisions came out of that.\n\n[⚠ HIS: one founder or startup he has a genuine, specific view on — ideally one he has used,\ntalked to, or competed with. Contrary is screening for judgment and network here, and a borrowed\nopinion is worse than a short answer.]\n\n---"
-      }
-     ]
-    },
-    {
-     "title": "Q4 — \"Why do you want to join Contrary?\" *(required)*",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Because the part of your model I can actually contribute to is the part I'm already doing badly\nwithout you.\n\nI'm a founder before I'm a student — two companies, live clients, a product in beta. That means I\nmeet other student founders constantly, and right now I meet them with nothing to offer except\nadvice. A Venture Partner seat turns those conversations into something useful on both ends.\n\nThe second reason is more specific to where I sit. Your partners page lists twelve schools and\nSeton Hall isn't one of them. I'm at a business school twenty minutes from Manhattan that sends\npeople to trading floors and banks and almost nobody to startups, and the founders here are\nbuilding anyway — quietly, without a campus ecosystem to surface them. That's a coverage gap, and\nI'd rather be the person who closes it than one more VP at a school you already have three of.\n\nAnd I want the reps on the other side of the table. I've spent a year building an evidence gate\nthat decides which leads are worth contacting — scoring, filtering, refusing most of them. That is\nstructurally the same problem as sourcing, and I've only ever run it on my own deal flow.\n\n---"
-      }
-     ]
-    },
-    {
-     "title": "Referral path",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "None in CRM (285 contact files grepped 2026-09-22 for Contrary). The `Reference` field is\noptional and stays blank — naming someone who has not agreed is worse than leaving it empty."
-      }
-     ]
-    },
-    {
-     "title": "What's missing — his to supply",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "The third paragraph of Q3. A founder he has a real view on. Non-negotiable."
-      },
-      {
-       "label": "",
-       "text": "Which links to share in the optional links field, and whether to include GitHub."
-      },
-      {
-       "label": "",
-       "text": "Twitter/X handle, if he has one. Optional; blank is fine."
-      },
-      {
-       "label": "",
-       "text": "\"How did you hear about Contrary?\""
-      },
-      {
-       "label": "",
-       "text": "Nothing else. The four scored answers are otherwise complete and paste-ready."
-      }
-     ]
-    },
-    {
-     "title": "⚠ Read this before filing",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "The published deadline was September 13 and it has passed. The form is live, the dashboard says\n\"Open,\" and Contrary's own post says \"We review applications as they come in.\" Nobody can tell\nyou which of those governs — two of their surfaces disagree and this packet does not pretend to\nresolve it.\n\nThe honest framing: this is a ~20-minute bet with a real chance of landing in a closed pile.\nWorth taking, because this is the single lane where being a sophomore founder is an advantage rather\nthan something to apologise for — and because the cost of being late here is a no, not a burned\nrelationship."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "flow-traders-quantitative-trading-intern-s2027",
    "employer": "Flow Traders",
    "role": "Quantitative Trading Intern Summer 2027",
@@ -2650,7 +2282,7 @@
    "score": 75,
    "apply_url": "https://boards.greenhouse.io/embed/job_app?for=gemini&token=8214332",
    "time_to_submit": "~10 min",
-   "cv_path": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
    "file": "areas/career/roles/gemini-product-management-intern-winter-2027.md",
    "blocks": [
     {
@@ -2679,7 +2311,7 @@
      "items": [
       {
        "label": "",
-       "text": "See frontmatter `cv_variant` / `ats`."
+       "text": "CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`\n\nSee frontmatter `cv_variant` / `ats`."
       }
      ]
     },
@@ -3094,7 +2726,7 @@
    "score": 72,
    "apply_url": "https://jobs.ashbyhq.com/auctor/9d67c881-3ca7-4616-a059-e94c03e19607/application",
    "time_to_submit": "~10 minutes",
-   "cv_path": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
    "file": "areas/career/roles/auctor-swe-intern.md",
    "blocks": [
     {
@@ -3143,7 +2775,7 @@
      "items": [
       {
        "label": "",
-       "text": "The CV — un-hydrated iCloud stub, 26 days open. Download it locally."
+       "text": "~~The CV — un-hydrated iCloud stub.~~ Resolved 2026-10-28: `Lionel, Kenneth Resume - AI FOUNDER.pdf` is on disk in `Downloads\\resume-2026-08\\`."
       },
       {
        "label": "",
@@ -3303,7 +2935,7 @@
  "split": {
   "remote": 2,
   "hybrid": 2,
-  "in-person": 14,
-  "unverified-pay": 16
+  "in-person": 11,
+  "unverified-pay": 14
  }
 }
