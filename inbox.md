@@ -1,4 +1,4 @@
-﻿# Inbox
+# Inbox
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
@@ -373,3 +373,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-28 18:17] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-28-hunter-daily.md (turns=24, cost=$2.4195)
 [2026-10-28 18:18] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7441)
 - [2026-10-28 18:21] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-10-28 18:43] [CLIP-REVIEW] **The Agent SDK** -- auto-ingest returned no verdict (`SKIPPED — empty clipping, no article content captured`), run `/ingest 2026-10-28-the-agent-sdk` manually
