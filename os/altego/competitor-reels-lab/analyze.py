@@ -10,6 +10,9 @@ rows = [json.loads(l) for l in open(os.path.join(HERE, 'corpus.jsonl'), encoding
 # an account baseline needs >= 9 listed posts (archetype_yt has 2: its "median" is 5 views, so it is excluded)
 scored = [r for r in rows if r.get('reach') is not None and r.get('labeled') and r.get('lab_confidence') != 'low'
           and (r.get('acct_n_listed') or 0) >= 9]
+NO_OUT = '--no-outliers' in sys.argv   # robustness: drop posts above 20x (likely boosted or once-off)
+if NO_OUT:
+    scored = [r for r in scored if r['reach'] <= 20]
 random.seed(20261028)
 
 
@@ -109,7 +112,8 @@ for fname, fn in FEATURES.items():
                       'status': status})
 json.dump({'n_scored': len(scored), 'n_rows': len(rows),
            'accounts': sorted(set(r['acct'] for r in scored)), 'cells': cells},
-          open(os.path.join(HERE, 'cells.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+          open(os.path.join(HERE, 'cells_no_outliers.json' if NO_OUT else 'cells.json'), 'w', encoding='utf-8'),
+          indent=1, ensure_ascii=False)
 print('scored', len(scored), 'of', len(rows), 'base breakout', round(sum(1 for r in scored if r['reach'] >= 2) / max(len(scored), 1), 2))
 for c in sorted(cells, key=lambda c: (c['feature'], -c['n'])):
     print(f"{c['feature']:16} {str(c['value'])[:24]:24} n={c['n']:3} ac={c['accounts']} reach={c['median_reach']:6} rest={c['median_reach_rest']:6} eff={c['effect']} P={c['p_better']} wk={c['within_agree']}/{c['within_k']} bo={c['breakout_rate']} lr={c['median_like_rate']} sr={c['median_share_rate']} sv={c['median_save_rate']} {c['status']}")

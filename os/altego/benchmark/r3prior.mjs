@@ -30,7 +30,7 @@ const ON = HELD ? BANK2.ON2 : BANK1.ON, NEUTRAL = HELD ? BANK2.NEUTRAL2 : BANK1.
 const ROOT = (process.env.ALTEGO_ROOT || 'C:/Users/lionelke/Downloads/altego-wt/cappin').replace(/\\/g, '/');
 const DIR = 'C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/';
 const perCell = +(process.argv[2] || 2);
-const MODE = process.env.MODE === 'U' ? 'U' : 'C';
+const MODE = ['U', 'S'].includes(process.env.MODE) ? process.env.MODE : 'C';
 const ONS = [0,1,2,3,4,5,6,7,8], CONS = [0,0.25,0.5,0.75,1], TIMES = ['known','unknown'], KS = [0,4,8,12,16,20];
 
 function wilson(k, n) { if (!n) return { pct: null, lo: null, hi: null, n }; const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d, r = x => +(100 * x).toFixed(2); return { pct: r(p), lo: r(c - h), hi: r(c + h), n }; }
@@ -138,15 +138,21 @@ const liveStop = cp => { for (const K of [8, 12, 16]) { const o = live(cp, K); i
 const HIT = 0.8;   // archetypeUpdates per keyword hit
 const nr = rng(99173);
 const PH0 = {};
-KS.forEach(K => { if (!K) { PH0[K] = null; return; } const acc = A.map(() => 0); for (let i = 0; i < 2000; i++) { const sub = {}; ORDER.slice(0, K).forEach(id => { const it = PHIL.items.find(x => x.id === id); sub[id] = it.options[Math.floor(nr() * it.options.length)].id; }); const p = E.scorePhilosophy(sub); vec(p.archetypePrior).forEach((x, j) => { acc[j] += x / 2000; }); } PH0[K] = acc; });
+const RAND = {};   // random-answer profiles per K, kept for the chance threshold (MODE=S)
+KS.forEach(K => { if (!K) { PH0[K] = null; return; } const acc = A.map(() => 0); RAND[K] = []; for (let i = 0; i < 2000; i++) { const sub = {}; ORDER.slice(0, K).forEach(id => { const it = PHIL.items.find(x => x.id === id); sub[id] = it.options[Math.floor(nr() * it.options.length)].id; }); const p = vec(E.scorePhilosophy(sub).archetypePrior); RAND[K].push(p); p.forEach((x, j) => { acc[j] += x / 2000; }); } PH0[K] = acc; });
 const KW0 = (() => { const acc = A.map(() => 0), N1 = BANK1.NEUTRAL, n = 1500; for (let i = 0; i < n; i++) { E.reset(); E.newSession('Bench', ''); E.buildTraitGraph(); E.PHASE2_PROMPTS.forEach(pr => E.captureAnswer(pr.id, N1[Math.floor(nr() * N1.length)] + (nr() < 0.4 ? ' ' + N1[Math.floor(nr() * N1.length)] : ''))); E.commitPhilosophy({}); const o = E.runScoringPipeline(); if (!o.ok) throw new Error(o.error); vec(E.store.get(E.KEYS.phase2Extraction).archetypeUpdates).forEach((x, j) => { acc[j] += x / HIT / n; }); } return acc; })();
 const devOfU = ph => { const m = ph.reduce((s, x) => s + x, 0) / ph.length; return ph.map(x => x - m); };
 const devOfC = (ph, K) => ph.map((x, j) => x - PH0[K][j]);
 const C0 = (() => { let s = 0; const n = 600; for (let i = 0; i < n; i++) { const T = ARCHS[i % 12]; const sub = {}; PHIL.items.forEach(it => { const sc = it.options.map(o => Object.entries(o.keys || {}).reduce((a, [f, w]) => a + w * ((PHIL.affinity[f] || {})[T] || 0), 0)); const best = Math.max(...sc); const opts = it.options.filter((o, k) => sc[k] === best); sub[it.id] = opts[Math.floor(nr() * opts.length)].id; }); const p = vec(E.scorePhilosophy(sub).archetypePrior); s += Math.max(...(MODE === 'U' ? devOfU(p) : devOfC(p, 20))); } return s / n; })();
 comps.forEach(cp => { cp.st = startOf(cp.on); cp.stF = startOf(cp.fl); });
+// MODE=S: only dilemma evidence that beats chance counts. TK[K] = 90th percentile, over random answer
+// sets, of the largest centred deviation (in C0 units) after K picks; evidence = max(0, d - TK[K]).
+const TK = {};
+KS.forEach(K => { if (!K) return; const mx = RAND[K].map(p => Math.max(...devOfC(p, K)) / C0).sort((a, b) => a - b); TK[K] = mx[Math.floor(0.9 * mx.length)]; });
 function prior(cp, K, P, D, which = 'on') {
   const st = P ? (which === 'on' ? cp.st : cp.stF) : null;
-  const dev = cp.ph[K] ? (MODE === 'U' ? devOfU(cp.ph[K]) : devOfC(cp.ph[K], K)).map(x => x / C0) : null;
+  let dev = cp.ph[K] ? (MODE === 'U' ? devOfU(cp.ph[K]) : devOfC(cp.ph[K], K)).map(x => x / C0) : null;
+  if (dev && MODE === 'S') dev = dev.map(x => Math.max(0, x - TK[K]));
   const s = A.map((_, i) => (st ? P * st[i] : 0) + cp.upd[i] / HIT - (MODE === 'U' ? 0 : KW0[i]) + (dev ? D * (K / 20) * dev[i] : 0));
   const r = rank(s); return { p: A[r[0][0]], m: r[0][1] - r[1][1] };
 }
@@ -172,7 +178,7 @@ const D = +(process.env.R3_D || out.D.slice().sort((a, b) => b.top1.pct - a.top1
 out.Dused = D;
 
 // B. P sweep at K=20
-const PS = [0, 0.5, 1, 1.5, 2, 3, 4];
+const PS = [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 3];
 const ansOnly = hitv(sig, x => prior(x.cp, 20, 0, D));
 const conflict = grid.filter(x => A[argmax(startOf(x.cp.on))] !== x.u.T);   // chart's starting read != true type
 out.P = PS.map(P => {
@@ -205,7 +211,7 @@ for (const P of (process.env.R3_PSTOP ? process.env.R3_PSTOP.split(',').map(Numb
 }
 
 fs.mkdirSync(DIR + 'runs-r3/', { recursive: true });
-out.meta.mode = MODE; out.meta.KW0 = Object.fromEntries(A.map((k, j) => [k, +KW0[j].toFixed(3)])); out.meta.MU = MU; out.meta.SD = SD; out.meta.archOrder = A;
+out.meta.mode = MODE; out.meta.TK = TK; out.meta.KW0 = Object.fromEntries(A.map((k, j) => [k, +KW0[j].toFixed(3)])); out.meta.MU = MU; out.meta.SD = SD; out.meta.archOrder = A;
 const file = DIR + 'runs-r3/' + out.meta.ran.replace(/[:.]/g, '-') + '-' + out.meta.appCommit + '-bank' + (HELD ? 2 : 1) + '-prior-' + MODE + (process.env.R3_D ? '-D' + process.env.R3_D : '') + '.json';
 fs.writeFileSync(file, JSON.stringify(out, null, 1));
 console.log('wrote', file);

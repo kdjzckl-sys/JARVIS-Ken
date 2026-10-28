@@ -2,7 +2,7 @@
 employer: State Street Corporation (State Street Markets)
 role: "State Street - Markets Rising Junior Summer Internship 2027"
 lane: s-and-t
-status: watch
+status: open
 term: "Summer 2027, 10 weeks; 'two 10-week internships over the course of two consecutive summers'"
 class_years: "stated: none (title says 'Rising Junior'; 'Candidates are required to be pursuing a bachelor's degree'; '3.4 minimum GPA preferred')"
 eligible: "yes"
@@ -129,3 +129,4 @@ Kenneth Lionel
 
 - 2026-10-27 - Sourced (hunter, S&T insight sweep, bank agent) and re-read first-party by hunter: Workday CXS R-800244 HTTP 200, startDate 2026-10-26, endDate 2026-11-06, canApply true, Boston, "$41,600 - $65,000 Annual". Score 81. Held at watch by the seat gate (S&T away, housing not stated): Kenneth's Boston call. Packet built same-run (les-00001) so a yes is a 15-minute submit.
 - 2026-10-27 - Packet built (S&T PDF, ATS hard checks pass, 43%). reviewer: blocked on "the first summer is a real start, not a trial" (the posting makes Rising Senior placement conditional on completion; rewritten) and on the unsourced work-auth line (now cites profile.yml); 18.5 now carries its resume qualifier. Opening line rewritten off "I am applying"; Auctus added against the posting's technology-adoption line; "Why S&T" now covers the client side (WOW field sales from the profile table, Auctus pipeline from the resume); availability line moved out of the letter into the "anything else" box; generic State Street lines tightened.
+- 2026-10-28 - **Kenneth: yes to Boston** (JARVIS /outcry session: "fill State Street Markets (11-06)"). `status: watch -> open`. JARVIS pre-fills the Workday form in Chrome under the 10-23 TD precedent; Kenneth owns the account, EEO, attestation and Submit.

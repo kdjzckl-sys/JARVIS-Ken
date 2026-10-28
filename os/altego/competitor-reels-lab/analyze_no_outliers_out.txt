@@ -1,0 +1,79 @@
+scored 131 of 158 base breakout 0.32
+audio            named_track              n= 53 ac=7 reach=  1.13 rest=  0.92 eff=1.23 P=0.802 wk=3/7 bo=0.28 lr=0.0547 sr=0.001 sv=0.0032 open
+audio            reused_sound             n= 33 ac=7 reach=   1.1 rest=  0.96 eff=1.14 P=0.74 wk=2/7 bo=0.39 lr=0.0787 sr=0.0024 sv=0.006 open
+audio            original                 n= 27 ac=7 reach=  0.79 rest=  1.12 eff=0.71 P=0.036 wk=3/7 bo=0.22 lr=0.0633 sr=0.0032 sv=0.0037 holding
+duration         <=15s                    n= 77 ac=8 reach=  1.08 rest=  0.98 eff=1.1 P=0.735 wk=3/7 bo=0.31 lr=0.0621 sr=0.0012 sv=0.0039 open
+duration         30-60s                   n= 26 ac=6 reach=  0.86 rest=  1.08 eff=0.8 P=0.158 wk=2/6 bo=0.35 lr=0.0331 sr=0.0016 sv=0.0024 open
+duration         15-30s                   n= 25 ac=6 reach=  1.35 rest=   1.0 eff=1.35 P=0.815 wk=5/6 bo=0.36 lr=0.0636 sr=0.0038 sv=0.0083 open
+duration         >60s                     n=  3 ac=1 reach=  0.19 rest=  1.07 eff=0.18 P=0.0 wk=1/1 bo=0.0 lr=0.0198 sr=0.0004 sv=0.0037 not evidence (n<5)
+face_plus_line   no                       n= 77 ac=8 reach=  0.92 rest=  1.14 eff=0.81 P=0.092 wk=2/5 bo=0.3 lr=0.0528 sr=0.0031 sv=0.0043 holding
+face_plus_line   yes                      n= 54 ac=5 reach=  1.14 rest=  0.92 eff=1.24 P=0.896 wk=2/5 bo=0.35 lr=0.0553 sr=0.0011 sv=0.0035 open
+first_frame      face                     n= 82 ac=6 reach=  1.07 rest=  0.92 eff=1.16 P=0.701 wk=1/3 bo=0.33 lr=0.0448 sr=0.0009 sv=0.003 open
+first_frame      broll                    n= 22 ac=4 reach=  1.26 rest=   1.0 eff=1.26 P=0.688 wk=1/3 bo=0.36 lr=0.067 sr=0.0042 sv=0.0083 open
+first_frame      illustration             n= 22 ac=3 reach=  0.75 rest=  1.07 eff=0.7 P=0.144 wk=2/3 bo=0.23 lr=0.0803 sr=0.0061 sv=0.0048 open
+first_frame      mixed                    n=  4 ac=3 reach=  0.48 rest=  1.07 eff=0.45 P=0.225 wk=2/3 bo=0.25 lr=0.0331 sr=0.0011 sv=0.0024 not evidence (n<5)
+first_frame      product_ui               n=  1 ac=1 reach= 11.61 rest=  1.02 eff=11.39 P=1.0 wk=1/1 bo=1.0 lr=0.0059 sr=None sv=None not evidence (n<5)
+format           talking_head             n= 60 ac=6 reach=  1.14 rest=  0.82 eff=1.4 P=0.91 wk=2/6 bo=0.37 lr=0.0506 sr=0.0011 sv=0.0042 holding
+format           meme_text_over_broll     n= 21 ac=3 reach=  1.35 rest=   1.0 eff=1.35 P=0.763 wk=1/2 bo=0.38 lr=0.0668 sr=0.0046 sv=0.0083 open
+format           illustration_animation   n= 17 ac=2 reach=  1.08 rest=  1.02 eff=1.06 P=0.539 wk=1/2 bo=0.29 lr=0.0654 sr=0.0079 sv=0.0075 open
+format           other                    n= 10 ac=1 reach=  0.16 rest=   1.1 eff=0.15 P=0.007 wk=1/1 bo=0.1 lr=0.0547 sr=0.001 sv=0.0022 open
+format           slideshow_photo_dump     n=  7 ac=2 reach=  0.26 rest=  1.05 eff=0.25 P=0.357 wk=1/2 bo=0.29 lr=0.0301 sr=0.0 sv=0.0011 open
+format           comment_reply_talking    n=  6 ac=3 reach=   1.1 rest=  1.04 eff=1.06 P=0.516 wk=2/3 bo=0.17 lr=0.0234 sr=0.0003 sv=0.0015 open
+format           skit_acted               n=  6 ac=1 reach=  0.07 rest=  1.08 eff=0.06 P=0.0 wk=1/1 bo=0.0 lr=0.1047 sr=0.0038 sv=0.0043 open
+format           ugc_testimonial          n=  2 ac=1 reach=   1.5 rest=  1.04 eff=1.44 P=0.509 wk=1/1 bo=0.5 lr=0.0244 sr=0.0004 sv=0.0033 not evidence (n<5)
+format           green_screen             n=  1 ac=1 reach=  4.58 rest=  1.02 eff=4.5 P=1.0 wk=1/1 bo=1.0 lr=0.0187 sr=None sv=None not evidence (n<5)
+format           screen_demo              n=  1 ac=1 reach= 11.61 rest=  1.02 eff=11.39 P=1.0 wk=1/1 bo=1.0 lr=0.0059 sr=None sv=None not evidence (n<5)
+grade            light_natural            n= 78 ac=8 reach=  1.02 rest=  1.08 eff=0.94 P=0.468 wk=3/6 bo=0.31 lr=0.0542 sr=0.0011 sv=0.0031 open
+grade            illustrated_flat         n= 23 ac=4 reach=  1.08 rest=  1.02 eff=1.06 P=0.55 wk=3/4 bo=0.35 lr=0.0423 sr=0.0032 sv=0.004 open
+grade            dark_moody               n= 18 ac=3 reach=  1.54 rest=   1.0 eff=1.54 P=0.789 wk=2/3 bo=0.33 lr=0.067 sr=0.0046 sv=0.0083 open
+grade            saturated_bright         n= 12 ac=2 reach=  0.79 rest=  1.07 eff=0.74 P=0.17 wk=2/2 bo=0.33 lr=0.0246 sr=0.0055 sv=0.0044 open
+has_cta          no                       n=107 ac=8 reach=  0.93 rest=  2.71 eff=0.34 P=0.002 wk=5/5 bo=0.25 lr=0.0526 sr=0.0016 sv=0.0036 holding
+has_cta          yes                      n= 24 ac=5 reach=  2.71 rest=  0.93 eff=2.93 P=0.999 wk=5/5 bo=0.62 lr=0.0607 sr=0.0023 sv=0.0054 holding
+hook_text_at_0s  yes                      n=116 ac=8 reach=  1.07 rest=  0.82 eff=1.31 P=0.754 wk=3/7 bo=0.32 lr=0.0553 sr=0.0016 sv=0.0042 open
+hook_text_at_0s  no                       n= 15 ac=7 reach=  0.82 rest=  1.07 eff=0.76 P=0.232 wk=3/7 bo=0.33 lr=0.0349 sr=0.0044 sv=0.0049 open
+hook_type        relatable_meme           n= 26 ac=4 reach=  0.86 rest=   1.1 eff=0.78 P=0.124 wk=2/4 bo=0.19 lr=0.0653 sr=0.002 sv=0.0027 open
+hook_type        announcement             n= 25 ac=5 reach=  0.82 rest=  1.05 eff=0.78 P=0.395 wk=1/4 bo=0.32 lr=0.0639 sr=0.0039 sv=0.008 open
+hook_type        story                    n= 21 ac=7 reach=  2.58 rest=   1.0 eff=2.58 P=0.938 wk=5/7 bo=0.52 lr=0.0402 sr=0.0011 sv=0.0057 holding
+hook_type        list                     n= 17 ac=5 reach=   1.0 rest=  1.05 eff=0.95 P=0.365 wk=3/5 bo=0.29 lr=0.0274 sr=0.0001 sv=0.0014 open
+hook_type        identity                 n= 15 ac=1 reach=  2.71 rest=   1.0 eff=2.71 P=0.943 wk=1/1 bo=0.6 lr=0.0827 sr=0.0034 sv=0.0108 open
+hook_type        question                 n= 13 ac=2 reach=  0.45 rest=  1.09 eff=0.41 P=0.028 wk=1/2 bo=0.23 lr=0.0501 sr=0.001 sv=0.0022 open
+hook_type        comment_reply            n=  6 ac=3 reach=   1.1 rest=  1.04 eff=1.06 P=0.546 wk=2/3 bo=0.17 lr=0.0234 sr=0.0003 sv=0.0015 open
+hook_type        quote                    n=  3 ac=1 reach=  1.08 rest=  1.02 eff=1.06 P=0.657 wk=0/1 bo=0.0 lr=0.0159 sr=None sv=None not evidence (n<5)
+hook_type        other                    n=  2 ac=2 reach=  0.61 rest=  1.04 eff=0.59 P=0.214 wk=2/2 bo=0.0 lr=0.0409 sr=0.0028 sv=0.0032 not evidence (n<5)
+hook_type        contrarian               n=  1 ac=1 reach=  0.08 rest=  1.05 eff=0.07 P=0.0 wk=1/1 bo=0.0 lr=0.0997 sr=0.0045 sv=0.0041 not evidence (n<5)
+hook_type        secret                   n=  1 ac=1 reach=  1.78 rest=  1.02 eff=1.74 P=1.0 wk=1/1 bo=0.0 lr=0.0583 sr=0.001 sv=0.0045 not evidence (n<5)
+hook_type        testimonial              n=  1 ac=1 reach=  1.73 rest=  1.02 eff=1.7 P=0.999 wk=1/1 bo=0.0 lr=0.0422 sr=0.0004 sv=0.0032 not evidence (n<5)
+hook_words_0s    1-7                      n= 48 ac=8 reach=  1.11 rest=   1.0 eff=1.11 P=0.637 wk=6/8 bo=0.35 lr=0.0497 sr=0.0027 sv=0.0042 open
+hook_words_0s    15+                      n= 42 ac=6 reach=  1.69 rest=  0.92 eff=1.83 P=0.992 wk=4/6 bo=0.43 lr=0.0607 sr=0.0017 sv=0.0054 holding
+hook_words_0s    8-14                     n= 26 ac=8 reach=  0.76 rest=  1.27 eff=0.6 P=0.009 wk=8/8 bo=0.08 lr=0.0582 sr=0.0007 sv=0.0023 holding
+hook_words_0s    0                        n= 15 ac=7 reach=  0.82 rest=  1.07 eff=0.76 P=0.232 wk=3/7 bo=0.33 lr=0.0349 sr=0.0044 sv=0.0049 open
+in_series        yes                      n=114 ac=8 reach=   1.0 rest=  1.16 eff=0.86 P=0.234 wk=3/7 bo=0.32 lr=0.0553 sr=0.002 sv=0.0047 open
+in_series        no                       n= 17 ac=7 reach=  1.16 rest=   1.0 eff=1.16 P=0.75 wk=3/7 bo=0.29 lr=0.0344 sr=0.0009 sv=0.0031 open
+median_shot      3.5-8s                   n= 49 ac=7 reach=  1.16 rest=  0.92 eff=1.25 P=0.893 wk=4/7 bo=0.29 lr=0.0384 sr=0.0009 sv=0.0031 open
+median_shot      one_take(>=8s)           n= 48 ac=7 reach=  1.45 rest=   1.0 eff=1.45 P=0.881 wk=4/6 bo=0.42 lr=0.0635 sr=0.0034 sv=0.008 open
+median_shot      1-2s                     n= 19 ac=6 reach=  0.69 rest=  1.14 eff=0.6 P=0.004 wk=3/6 bo=0.21 lr=0.0567 sr=0.003 sv=0.0026 holding
+median_shot      2-3.5s                   n= 13 ac=6 reach=  0.77 rest=  1.08 eff=0.71 P=0.088 wk=4/6 bo=0.23 lr=0.0425 sr=0.0011 sv=0.0024 holding
+median_shot      <1s                      n=  2 ac=2 reach=  1.12 rest=  1.04 eff=1.07 P=0.254 wk=1/2 bo=0.5 lr=0.0593 sr=0.0022 sv=0.0026 not evidence (n<5)
+person           actor_or_ugc_creator     n= 47 ac=5 reach=  1.07 rest=   1.0 eff=1.07 P=0.605 wk=1/5 bo=0.3 lr=0.0567 sr=0.0011 sv=0.0026 open
+person           creator_founder_to_camer n= 40 ac=5 reach=  1.08 rest=  1.04 eff=1.04 P=0.529 wk=4/5 bo=0.38 lr=0.0296 sr=0.0006 sv=0.0036 open
+person           none                     n= 26 ac=4 reach=  1.31 rest=   1.0 eff=1.31 P=0.873 wk=1/3 bo=0.38 lr=0.0615 sr=0.0042 sv=0.0083 open
+person           illustrated_character    n= 18 ac=1 reach=  0.56 rest=   1.1 eff=0.51 P=0.021 wk=0/0 bo=0.17 lr=0.1035 sr=0.0058 sv=0.0046 open
+product_first    never                    n=104 ac=8 reach=  1.07 rest=  0.97 eff=1.11 P=0.736 wk=4/5 bo=0.32 lr=0.0607 sr=0.002 sv=0.0046 open
+product_first    0-0.5s                   n= 15 ac=3 reach=  0.62 rest=  1.05 eff=0.59 P=0.314 wk=2/3 bo=0.33 lr=0.0274 sr=0.0045 sv=0.0041 open
+product_first    3-6s                     n=  9 ac=3 reach=   1.0 rest=  1.05 eff=0.95 P=0.49 wk=2/3 bo=0.33 lr=0.0218 sr=0.0003 sv=0.0029 open
+product_first    0.5-3s                   n=  3 ac=2 reach=  0.72 rest=  1.05 eff=0.68 P=0.271 wk=0/2 bo=0.33 lr=0.0292 sr=0.0005 sv=0.0021 not evidence (n<5)
+share_mechanic   self_identify_comment    n= 53 ac=7 reach=  1.41 rest=  0.95 eff=1.49 P=0.925 wk=5/7 bo=0.42 lr=0.0646 sr=0.0012 sv=0.0049 holding
+share_mechanic   save_reference           n= 33 ac=6 reach=  1.35 rest=  0.96 eff=1.42 P=0.936 wk=3/6 bo=0.39 lr=0.0274 sr=0.0022 sv=0.0065 holding
+share_mechanic   none_visible             n= 29 ac=7 reach=  0.34 rest=  1.38 eff=0.25 P=0.0 wk=6/7 bo=0.03 lr=0.0567 sr=0.002 sv=0.0027 holding
+share_mechanic   tag_a_friend             n= 13 ac=4 reach=  1.61 rest=   1.0 eff=1.61 P=0.924 wk=3/4 bo=0.38 lr=0.0654 sr=0.0032 sv=0.0042 holding
+share_mechanic   controversy              n=  3 ac=3 reach=  1.16 rest=   1.0 eff=1.16 P=0.837 wk=1/3 bo=0.33 lr=0.0187 sr=0.0003 sv=0.001 not evidence (n<5)
+speaks_to_camera no                       n= 80 ac=8 reach=  1.15 rest=  0.97 eff=1.19 P=0.846 wk=5/6 bo=0.35 lr=0.067 sr=0.003 sv=0.006 open
+speaks_to_camera yes                      n= 47 ac=6 reach=   1.0 rest=  1.12 eff=0.9 P=0.232 wk=4/6 bo=0.3 lr=0.0325 sr=0.0006 sv=0.0024 open
+speaks_to_camera unclear                  n=  4 ac=2 reach=  0.64 rest=  1.07 eff=0.6 P=0.175 wk=2/2 bo=0.0 lr=0.042 sr=0.0009 sv=0.0022 not evidence (n<5)
+text_amount      per_beat                 n= 55 ac=8 reach=  0.87 rest=  1.12 eff=0.78 P=0.108 wk=5/7 bo=0.31 lr=0.0423 sr=0.0022 sv=0.004 open
+text_amount      paragraph                n= 38 ac=5 reach=  1.83 rest=   0.8 eff=2.28 P=0.999 wk=4/5 bo=0.47 lr=0.0587 sr=0.0017 sv=0.006 holding
+text_amount      one_line                 n= 32 ac=6 reach=  0.86 rest=  1.13 eff=0.76 P=0.091 wk=5/6 bo=0.22 lr=0.0653 sr=0.0012 sv=0.003 holding
+text_amount      none                     n=  6 ac=3 reach=   0.6 rest=  1.07 eff=0.56 P=0.011 wk=2/3 bo=0.0 lr=0.059 sr=0.0034 sv=0.0024 holding
+text_style       native                   n= 80 ac=7 reach=  1.14 rest=   0.8 eff=1.43 P=0.924 wk=4/5 bo=0.35 lr=0.0553 sr=0.0012 sv=0.004 holding
+text_style       designed                 n= 46 ac=4 reach=  0.87 rest=   1.1 eff=0.79 P=0.146 wk=2/3 bo=0.3 lr=0.0524 sr=0.0039 sv=0.0071 open
+text_style       none                     n=  5 ac=3 reach=  0.51 rest=  1.07 eff=0.48 P=0.041 wk=2/3 bo=0.0 lr=0.0633 sr=0.0002 sv=0.0021 holding
