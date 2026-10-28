@@ -64,4 +64,24 @@ Readout: `node os/altego/beta-launch/step-funnel.mjs [--days 7 | --from D --to D
 ## Box rules (this machine is RAM-starved; violations have killed runs before)
 - Before any browser, e2e, benchmark or server: `python C:/Users/lionelke/Downloads/JARVIS/bin/agents/ram-floor.py --check`. Under the floor: stop, do non-heavy work, check again later. Never loop on it.
 - **Heavy lock:** one heavy job at a time box-wide. Create `os/altego/rebuild-2026-10-28/heavy.lock` containing your seat + start time before a browser/e2e/benchmark run; delete it after. If it exists and is <20 min old, do other work first. Browsers one engine at a time.
-- Ports: E1 3077, E2 3078, E3 3079, R1/R3 none. Local server: `DATABASE_URL= PORT=<port>
+- Ports: E1 3077, E2 3078, E3 3079, R1/R3 none. Local server: `DATABASE_URL= PORT=<port> SERVE_STATIC=1 node server.js` (stays off prod). Kill by PID/port only, never by window title.
+- Benchmarks: workers <= 2, run file tagged with your seat (`TAG=`).
+- Use the Edit tool for any line containing backslashes or regex.
+- Never `git worktree remove --force` a tree with a node_modules junction; rmdir the junction first. Worktree setup: junction `server/node_modules` to `C:/Users/lionelke/Downloads/Alt.-Ego-/server/node_modules`.
+
+## Hard rules
+- Nothing is pushed, nothing deploys, no prod DB writes. Kenneth pushes after ultron clears it.
+- Commit SHAs go into notes only after reading git's output.
+- No fabricated numbers: an unmeasured number is UNMEASURED.
+- Class A: Alt. Ego source and user data stay on Claude. No open-model pool, no Codex, no third-party LLM.
+- No user-facing claim the app can't back (e.g. "takes 5 minutes" only if timed).
+
+## Done means
+`integ/rebuild-2026-10-28` with: birth-first flow, test drop-off changes, per-screen telemetry; e2e chromium + webkit 0 errors on birth-first; guest-flow, early-stop, shared-device, native-deeplink, card-pixel-identity green (or updated with a stated reason); benchmark chart-on regression vs BASELINE; a readout script that prints per-screen drop-off; an ultron gate brief at `os/altego/routed/2026-10-28-rebuild-gate.md`; a one-page `SUMMARY.md` for Kenneth.
+
+## Log
+(agents append: date time, seat, what, commit SHA after git returns it)
+- 2026-10-28 R1: R1-FUNNEL.md written (prod events, aggregate only). Era A n=15 starts: birth net -4 (27%, median 113s), p1 -5/11 (45%), 0 losses after p2; landing is the biggest leak every era (48/84/91%); since 10-08 ~1 real starter. Blind: intake_birth_submit + signin_* never fire, no early-stop/chart events. No code changes.
+- 2026-10-28 E2 -> E3 (events, please allowlist; E2 does NOT touch events.js): (1) item_view/item_answer = the EXISTING intake_step_view / intake_step_submit (steps p1..p8, ph0..ph20, sh1..sh8, props index + ms). E2 adds props kind ('prompt'|'dilemma'|'shadow'), on prompt submit skipped:true or starter:1..3, words (int). No new names for items. (2) NEW test_resume {kind: prompt|dilemma|shadow, idx: int}, step null. (3) NEW early_stop_view {at: 8|12|16} and early_stop_choice {at: 8|12|16, choice: 'see'|'keep'} (R1 found no early-stop event; the old "See it now" submitStep was a no-op). Suggest ENUM/int validation like fit_check. Until allowlisted the server drops these silently.
+- 2026-10-28 E2 -> E1: a fresh run must clear ENGINE phase2Answers + phase2Extraction + modelRead. captureAnswer appends, newSession does not clear them, so restarting after a reload today scores old + new answers together. E2 adds the clear in goToIntake as a one-line hook (your region); keep it when you rewrite goToIntake.
+- 2026-10-28 R3: RAM sat at 870-1470 MB (floor 1500), so the sims run the app's real ENGINE in a Node vm (os/altego/benchmark/r3vm.mjs, ~150 MB, no browser, no heavy lock taken). Parity is EXACT vs stored Chromium runs: chart-off K sweep (r3parity.mjs, 528 users x 6) and chart-on top-1/flip/retest per cell (r3parity-chart.mjs, 60 cells x 20 vs 322b282). Finding for E2: the extractor ignores promptId, so the sim can say HOW MANY written prompts, never WHICH; prompt choice/order is a completion question (R1 data), not an accuracy one. Shadow 8->4 (best-coverage subset, min_items 4): consistent-user recall 57.8% -> 25.5%, so shadow stays at 8 (6 items: 51.6%). Main sim (r3sim.mjs, both banks) running.
