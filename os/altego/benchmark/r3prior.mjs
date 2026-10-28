@@ -200,7 +200,7 @@ out.P = PS.map(P => {
 // C. early stop with the prior in the margin (P from env or each P in a short list)
 out.stop = [];
 for (const P of (process.env.R3_PSTOP ? process.env.R3_PSTOP.split(',').map(Number) : [1, 1.5, 2])) {
-  for (const cps of [[8, 12, 16], [4, 8, 12, 16], [0, 4, 8, 12, 16]]) for (const th of [0.5, 0.75, 1, 1.5, 2, 3]) {
+  for (const cps of [[8, 12, 16], [4, 8, 12, 16], [0, 4, 8, 12, 16]]) for (const th of [0.5, 0.75, 1, 1.25, 1.5, 2, 3]) {
     const res = sig.map(x => ({ x, s: stopRule(x.cp, P, D, cps, th, 'on'), f: prior(x.cp, 20, P, D) }));
     const h = res.map(r => (r.s.p === r.x.u.T ? 1 : 0));
     const fullH = res.map(r => (r.f.p === r.x.u.T ? 1 : 0));
