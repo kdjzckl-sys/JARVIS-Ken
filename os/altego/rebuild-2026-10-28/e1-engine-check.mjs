@@ -102,6 +102,13 @@ ok('7b ALTEGO_CHART_SCORE=off scores exactly like no chart', off === none);
 const E25 = load({ ALTEGO_CHART_SCORE: '0.25' }); const w25 = await scores(E25, B, ANS);
 ok('7c 0.25 is not an accepted value (falls back to the 0.05 default)', w25 === on);
 
+// 8. Starting read: present with a chart (a real archetype id), null without one.
+birth({ rawName: '', rawDate: '2004-03-09', rawTime: '06:45', birthTimeConfidence: 'exact', rawPlaceText: 'New York' }, NY); chart();
+const p8 = E.composePhase1Reveal();
+ok('8a Phase 1 payload carries a starting read (archetype id)', !!(p8.startingRead && /^[a-z]+$/.test(p8.startingRead.key)), JSON.stringify(p8.startingRead));
+E.reset(); E.newSession('', ''); E.buildTraitGraph();
+ok('8b no chart -> no starting read', E.chartStartingRead() === null);
+
 const pass = results.filter(Boolean).length;
 console.log(`\n${pass}/${results.length} passed`);
 process.exit(pass === results.length ? 0 : 1);

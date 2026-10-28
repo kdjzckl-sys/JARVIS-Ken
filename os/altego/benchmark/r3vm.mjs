@@ -14,7 +14,7 @@ export function loadEngine(ROOT) {
   // ARCHETYPES + SHADOWS live after the IIFE in the same <script> and are read lazily by the engine.
   const c = html.indexOf('const ARCHETYPES = {', b), d = html.indexOf('const SHADOWS = {', c), e = html.indexOf('\n', d);
   if (c < 0 || d < 0) throw new Error('ARCHETYPES / SHADOWS not found');
-  let src = html.slice(a, b + 6) + '\n' + html.slice(c, e) + '\n;globalThis.ENGINE = ENGINE;';
+  let src = html.slice(a, b + 6) + '\n' + html.slice(c, e) + '\n;globalThis.ENGINE = ENGINE; globalThis.__ARCH = Object.keys(ARCHETYPES);';
   // R3_CHART_W overrides CHART_PRIOR_WEIGHT (sweep only; the app file is never touched).
   // R3_PATCH=scalefix: size the dilemma nudge from the WRITTEN signal only (floor = one keyword hit,
   // 0.8 x 1.4), so the chart term can no longer set its own scale. Keyword bases are 0 or >= 1.12,

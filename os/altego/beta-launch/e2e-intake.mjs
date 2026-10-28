@@ -137,7 +137,7 @@ try {
         source: c.source, house: (c.computedSettings || {}).houseSystem, asc: (c.placements || []).some(x => x.planet === 'ascendant'),
         ascConf: (c.confidenceMetadata || {}).ascendant, tg: (ENGINE.store.get(ENGINE.KEYS.traitGraph) || {}).source,
         sections: document.querySelectorAll('#phase1-reveal .ctr-section').length,
-        archetypeNameShown: !!document.querySelector('#p1r-archetype .p1r-arch-name'),
+        startingRead: (document.querySelector('#p1r-archetype .p1r-arch-name') || {}).innerText || null,
         err: (document.getElementById('intake-errors') || {}).hidden === false ? document.getElementById('intake-errors').innerText : null };
     });
     console.log('BIRTH_FIRST_REPORT', JSON.stringify({ reached: !!rep, ...r }));
@@ -190,7 +190,8 @@ try {
 
   // ---- Reveal ----------------------------------------------------------
   await p.waitForTimeout(9000);
-  const reveal = await p.evaluate(() => ({ screen: (document.querySelector('.screen.active') || {}).id, archetype: (document.querySelector('.reveal-archetype') || {}).innerText }));
+  const reveal = await p.evaluate(() => ({ screen: (document.querySelector('.screen.active') || {}).id, archetype: (document.querySelector('.reveal-archetype') || {}).innerText,
+    shift: (document.getElementById('reveal-shift') || {}).hidden === false ? document.getElementById('reveal-shift').innerText : null }));
   console.log('REVEAL', JSON.stringify(reveal));
   await p.screenshot({ path: OUT + 'e2e-' + tag + '-reveal.png' });
 

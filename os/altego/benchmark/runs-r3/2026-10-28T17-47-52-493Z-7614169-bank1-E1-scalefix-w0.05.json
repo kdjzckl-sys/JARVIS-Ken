@@ -1,0 +1,1069 @@
+{
+ "meta": {
+  "ran": "2026-10-28T17:47:52.493Z",
+  "bank": 1,
+  "perCell": 2,
+  "users": 2160,
+  "signalUsers": 2112,
+  "noSignalUsers": 48,
+  "errors": 0,
+  "freshChecked": 44,
+  "freshMismatch": 0,
+  "seconds": 199,
+  "appRoot": "C:/Users/lionelke/Downloads/altego-wt/birth",
+  "appCommit": "7614169",
+  "dilemmaOrder": "items.json",
+  "note": "extractor ignores promptId: N measures how many written prompts, not which",
+  "chartWeight": 0.25,
+  "patch": null
+ },
+ "live": {
+  "label": "LIVE: no chart, 8 prompts, stop 8/12/16 @0.4",
+  "top1": {
+   "pct": 53.69,
+   "lo": 51.56,
+   "hi": 55.81,
+   "n": 2112
+  },
+  "vsLive": {
+   "diff": 0,
+   "lo": 0,
+   "hi": 0,
+   "n": 2112
+  },
+  "sameAsLive": {
+   "pct": 100,
+   "lo": 99.82,
+   "hi": 100,
+   "n": 2112
+  },
+  "avgDilemmas": 11.25,
+  "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+ },
+ "structures": [
+  {
+   "label": "off N=8 K=20 (all dilemmas)",
+   "top1": {
+    "pct": 53.84,
+    "lo": 51.7,
+    "hi": 55.95,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": 0.14,
+    "lo": -0.22,
+    "hi": 0.5,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 99.01,
+    "lo": 98.48,
+    "hi": 99.35,
+    "n": 2112
+   },
+   "avgDilemmas": 20,
+   "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 8/12/16 @0.4",
+   "top1": {
+    "pct": 53.69,
+    "lo": 51.56,
+    "hi": 55.81,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 100,
+    "lo": 99.82,
+    "hi": 100,
+    "n": 2112
+   },
+   "avgDilemmas": 11.25,
+   "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 4/8/12/16 @0.3",
+   "top1": {
+    "pct": 52.13,
+    "lo": 50,
+    "hi": 54.26,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -1.56,
+    "lo": -2.3,
+    "hi": -0.83,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 95.27,
+    "lo": 94.27,
+    "hi": 96.09,
+    "n": 2112
+   },
+   "avgDilemmas": 6.64,
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 4/8/12/16 @0.4",
+   "top1": {
+    "pct": 52.79,
+    "lo": 50.66,
+    "hi": 54.92,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.9,
+    "lo": -1.49,
+    "hi": -0.31,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 96.88,
+    "lo": 96.04,
+    "hi": 97.54,
+    "n": 2112
+   },
+   "avgDilemmas": 7.7,
+   "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 4/8/12/16 @0.5",
+   "top1": {
+    "pct": 52.94,
+    "lo": 50.8,
+    "hi": 55.06,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.76,
+    "lo": -1.28,
+    "hi": -0.23,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 97.73,
+    "lo": 97,
+    "hi": 98.28,
+    "n": 2112
+   },
+   "avgDilemmas": 8.88,
+   "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 4/8/12/16 @0.6",
+   "top1": {
+    "pct": 53.5,
+    "lo": 51.37,
+    "hi": 55.62,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.19,
+    "lo": -0.6,
+    "hi": 0.23,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 98.44,
+    "lo": 97.81,
+    "hi": 98.89,
+    "n": 2112
+   },
+   "avgDilemmas": 9.93,
+   "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 4/8/12 @0.3",
+   "top1": {
+    "pct": 52.13,
+    "lo": 50,
+    "hi": 54.26,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -1.56,
+    "lo": -2.3,
+    "hi": -0.83,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 95.27,
+    "lo": 94.27,
+    "hi": 96.09,
+    "n": 2112
+   },
+   "avgDilemmas": 6.7,
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 4/8/12 @0.4",
+   "top1": {
+    "pct": 52.79,
+    "lo": 50.66,
+    "hi": 54.92,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.9,
+    "lo": -1.49,
+    "hi": -0.31,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 96.88,
+    "lo": 96.04,
+    "hi": 97.54,
+    "n": 2112
+   },
+   "avgDilemmas": 7.76,
+   "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 4/8/12 @0.5",
+   "top1": {
+    "pct": 52.94,
+    "lo": 50.8,
+    "hi": 55.06,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.76,
+    "lo": -1.28,
+    "hi": -0.23,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 97.73,
+    "lo": 97,
+    "hi": 98.28,
+    "n": 2112
+   },
+   "avgDilemmas": 8.94,
+   "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 4/8/12 @0.6",
+   "top1": {
+    "pct": 53.5,
+    "lo": 51.37,
+    "hi": 55.62,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.19,
+    "lo": -0.6,
+    "hi": 0.23,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 98.44,
+    "lo": 97.81,
+    "hi": 98.89,
+    "n": 2112
+   },
+   "avgDilemmas": 9.98,
+   "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 8/12 @0.3",
+   "top1": {
+    "pct": 53.74,
+    "lo": 51.61,
+    "hi": 55.86,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": 0.05,
+    "lo": -0.29,
+    "hi": 0.38,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 99.15,
+    "lo": 98.66,
+    "hi": 99.46,
+    "n": 2112
+   },
+   "avgDilemmas": 10.43,
+   "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 8/12 @0.4",
+   "top1": {
+    "pct": 53.69,
+    "lo": 51.56,
+    "hi": 55.81,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": 0,
+    "lo": 0,
+    "hi": 0,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 100,
+    "lo": 99.82,
+    "hi": 100,
+    "n": 2112
+   },
+   "avgDilemmas": 11.34,
+   "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 8/12 @0.5",
+   "top1": {
+    "pct": 53.65,
+    "lo": 51.51,
+    "hi": 55.76,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.05,
+    "lo": -0.33,
+    "hi": 0.23,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 99.48,
+    "lo": 99.07,
+    "hi": 99.71,
+    "n": 2112
+   },
+   "avgDilemmas": 12.15,
+   "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 stop 8/12 @0.6",
+   "top1": {
+    "pct": 53.65,
+    "lo": 51.51,
+    "hi": 55.76,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.05,
+    "lo": -0.36,
+    "hi": 0.26,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 99.38,
+    "lo": 98.95,
+    "hi": 99.64,
+    "n": 2112
+   },
+   "avgDilemmas": 12.85,
+   "noSignalModal": "sage 47.9% (n=48, 5 distinct)"
+  },
+  {
+   "label": "off N=8 K=8 fixed",
+   "top1": {
+    "pct": 52.08,
+    "lo": 49.95,
+    "hi": 54.21,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -1.61,
+    "lo": -2.57,
+    "hi": -0.65,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 91.15,
+    "lo": 89.86,
+    "hi": 92.28,
+    "n": 2112
+   },
+   "avgDilemmas": 8,
+   "noSignalModal": "sage 39.6% (n=48, 7 distinct)"
+  },
+  {
+   "label": "off N=8 K=12 fixed",
+   "top1": {
+    "pct": 53.27,
+    "lo": 51.14,
+    "hi": 55.39,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.43,
+    "lo": -1.2,
+    "hi": 0.34,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 93.66,
+    "lo": 92.53,
+    "hi": 94.62,
+    "n": 2112
+   },
+   "avgDilemmas": 12,
+   "noSignalModal": "sage 41.7% (n=48, 4 distinct)"
+  },
+  {
+   "label": "on N=8 K=20 (all dilemmas)",
+   "top1": {
+    "pct": 53.27,
+    "lo": 51.14,
+    "hi": 55.39,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.43,
+    "lo": -1.08,
+    "hi": 0.22,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 95.79,
+    "lo": 94.84,
+    "hi": 96.56,
+    "n": 2112
+   },
+   "avgDilemmas": 20,
+   "flip": {
+    "pct": 5.4,
+    "lo": 4.51,
+    "hi": 6.44,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 53.88,
+    "lo": 50.87,
+    "hi": 56.87,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 52.65,
+    "lo": 49.64,
+    "hi": 55.65,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 8/12/16 @0.4",
+   "top1": {
+    "pct": 53.13,
+    "lo": 50.99,
+    "hi": 55.25,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.57,
+    "lo": -1.17,
+    "hi": 0.03,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 96.35,
+    "lo": 95.47,
+    "hi": 97.07,
+    "n": 2112
+   },
+   "avgDilemmas": 11.2,
+   "flip": {
+    "pct": 5.68,
+    "lo": 4.77,
+    "hi": 6.75,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 53.6,
+    "lo": 50.58,
+    "hi": 56.59,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 52.65,
+    "lo": 49.64,
+    "hi": 55.65,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 4/8/12/16 @0.3",
+   "top1": {
+    "pct": 51.85,
+    "lo": 49.71,
+    "hi": 53.97,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -1.85,
+    "lo": -2.72,
+    "hi": -0.97,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 92.71,
+    "lo": 91.52,
+    "hi": 93.74,
+    "n": 2112
+   },
+   "avgDilemmas": 6.62,
+   "flip": {
+    "pct": 5.78,
+    "lo": 4.86,
+    "hi": 6.85,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 52.46,
+    "lo": 49.45,
+    "hi": 55.46,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 51.23,
+    "lo": 48.22,
+    "hi": 54.24,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 4/8/12/16 @0.4",
+   "top1": {
+    "pct": 52.56,
+    "lo": 50.42,
+    "hi": 54.68,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -1.14,
+    "lo": -1.91,
+    "hi": -0.36,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 94.13,
+    "lo": 93.04,
+    "hi": 95.05,
+    "n": 2112
+   },
+   "avgDilemmas": 7.74,
+   "flip": {
+    "pct": 5.63,
+    "lo": 4.73,
+    "hi": 6.7,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 52.94,
+    "lo": 49.92,
+    "hi": 55.93,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 52.18,
+    "lo": 49.16,
+    "hi": 55.18,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 4/8/12/16 @0.5",
+   "top1": {
+    "pct": 52.75,
+    "lo": 50.61,
+    "hi": 54.87,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.95,
+    "lo": -1.66,
+    "hi": -0.23,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 94.98,
+    "lo": 93.97,
+    "hi": 95.83,
+    "n": 2112
+   },
+   "avgDilemmas": 8.81,
+   "flip": {
+    "pct": 5.73,
+    "lo": 4.82,
+    "hi": 6.8,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 53.5,
+    "lo": 50.49,
+    "hi": 56.49,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 51.99,
+    "lo": 48.97,
+    "hi": 54.99,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 4/8/12/16 @0.6",
+   "top1": {
+    "pct": 52.94,
+    "lo": 50.8,
+    "hi": 55.06,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.76,
+    "lo": -1.45,
+    "hi": -0.06,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 95.31,
+    "lo": 94.33,
+    "hi": 96.13,
+    "n": 2112
+   },
+   "avgDilemmas": 10.01,
+   "flip": {
+    "pct": 5.54,
+    "lo": 4.64,
+    "hi": 6.6,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 53.69,
+    "lo": 50.68,
+    "hi": 56.68,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 52.18,
+    "lo": 49.16,
+    "hi": 55.18,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 4/8/12 @0.3",
+   "top1": {
+    "pct": 51.85,
+    "lo": 49.71,
+    "hi": 53.97,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -1.85,
+    "lo": -2.72,
+    "hi": -0.97,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 92.71,
+    "lo": 91.52,
+    "hi": 93.74,
+    "n": 2112
+   },
+   "avgDilemmas": 6.68,
+   "flip": {
+    "pct": 5.78,
+    "lo": 4.86,
+    "hi": 6.85,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 52.46,
+    "lo": 49.45,
+    "hi": 55.46,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 51.23,
+    "lo": 48.22,
+    "hi": 54.24,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 4/8/12 @0.4",
+   "top1": {
+    "pct": 52.56,
+    "lo": 50.42,
+    "hi": 54.68,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -1.14,
+    "lo": -1.91,
+    "hi": -0.36,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 94.13,
+    "lo": 93.04,
+    "hi": 95.05,
+    "n": 2112
+   },
+   "avgDilemmas": 7.82,
+   "flip": {
+    "pct": 5.63,
+    "lo": 4.73,
+    "hi": 6.7,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 52.94,
+    "lo": 49.92,
+    "hi": 55.93,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 52.18,
+    "lo": 49.16,
+    "hi": 55.18,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 4/8/12 @0.5",
+   "top1": {
+    "pct": 52.75,
+    "lo": 50.61,
+    "hi": 54.87,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.95,
+    "lo": -1.66,
+    "hi": -0.23,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 94.98,
+    "lo": 93.97,
+    "hi": 95.83,
+    "n": 2112
+   },
+   "avgDilemmas": 8.88,
+   "flip": {
+    "pct": 5.73,
+    "lo": 4.82,
+    "hi": 6.8,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 53.5,
+    "lo": 50.49,
+    "hi": 56.49,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 51.99,
+    "lo": 48.97,
+    "hi": 54.99,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 4/8/12 @0.6",
+   "top1": {
+    "pct": 52.94,
+    "lo": 50.8,
+    "hi": 55.06,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.76,
+    "lo": -1.45,
+    "hi": -0.06,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 95.31,
+    "lo": 94.33,
+    "hi": 96.13,
+    "n": 2112
+   },
+   "avgDilemmas": 10.07,
+   "flip": {
+    "pct": 5.54,
+    "lo": 4.64,
+    "hi": 6.6,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 53.69,
+    "lo": 50.68,
+    "hi": 56.68,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 52.18,
+    "lo": 49.16,
+    "hi": 55.18,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 8/12 @0.3",
+   "top1": {
+    "pct": 53.22,
+    "lo": 51.09,
+    "hi": 55.34,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.47,
+    "lo": -1.12,
+    "hi": 0.17,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 95.98,
+    "lo": 95.05,
+    "hi": 96.73,
+    "n": 2112
+   },
+   "avgDilemmas": 10.46,
+   "flip": {
+    "pct": 5.73,
+    "lo": 4.82,
+    "hi": 6.8,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 53.69,
+    "lo": 50.68,
+    "hi": 56.68,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 52.75,
+    "lo": 49.73,
+    "hi": 55.74,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 8/12 @0.4",
+   "top1": {
+    "pct": 53.13,
+    "lo": 50.99,
+    "hi": 55.25,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.57,
+    "lo": -1.17,
+    "hi": 0.03,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 96.35,
+    "lo": 95.47,
+    "hi": 97.07,
+    "n": 2112
+   },
+   "avgDilemmas": 11.31,
+   "flip": {
+    "pct": 5.68,
+    "lo": 4.77,
+    "hi": 6.75,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 53.6,
+    "lo": 50.58,
+    "hi": 56.59,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 52.65,
+    "lo": 49.64,
+    "hi": 55.65,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 8/12 @0.5",
+   "top1": {
+    "pct": 53.13,
+    "lo": 50.99,
+    "hi": 55.25,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.57,
+    "lo": -1.17,
+    "hi": 0.03,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 96.31,
+    "lo": 95.41,
+    "hi": 97.03,
+    "n": 2112
+   },
+   "avgDilemmas": 12.15,
+   "flip": {
+    "pct": 5.59,
+    "lo": 4.69,
+    "hi": 6.65,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 53.5,
+    "lo": 50.49,
+    "hi": 56.49,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 52.75,
+    "lo": 49.73,
+    "hi": 55.74,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 stop 8/12 @0.6",
+   "top1": {
+    "pct": 53.13,
+    "lo": 50.99,
+    "hi": 55.25,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.57,
+    "lo": -1.2,
+    "hi": 0.06,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 96.12,
+    "lo": 95.21,
+    "hi": 96.86,
+    "n": 2112
+   },
+   "avgDilemmas": 12.9,
+   "flip": {
+    "pct": 5.35,
+    "lo": 4.47,
+    "hi": 6.39,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 53.6,
+    "lo": 50.58,
+    "hi": 56.59,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 52.65,
+    "lo": 49.64,
+    "hi": 55.65,
+    "n": 1056
+   },
+   "noSignalModal": "sage 45.8% (n=48, 5 distinct)"
+  },
+  {
+   "label": "on N=8 K=8 fixed",
+   "top1": {
+    "pct": 52.23,
+    "lo": 50.09,
+    "hi": 54.35,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -1.47,
+    "lo": -2.43,
+    "hi": -0.51,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 91.05,
+    "lo": 89.76,
+    "hi": 92.2,
+    "n": 2112
+   },
+   "avgDilemmas": 8,
+   "flip": {
+    "pct": 5.97,
+    "lo": 5.03,
+    "hi": 7.06,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 52.37,
+    "lo": 49.35,
+    "hi": 55.37,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 52.08,
+    "lo": 49.07,
+    "hi": 55.08,
+    "n": 1056
+   },
+   "noSignalModal": "sage 39.6% (n=48, 6 distinct)"
+  },
+  {
+   "label": "on N=8 K=12 fixed",
+   "top1": {
+    "pct": 53.08,
+    "lo": 50.95,
+    "hi": 55.2,
+    "n": 2112
+   },
+   "vsLive": {
+    "diff": -0.62,
+    "lo": -1.43,
+    "hi": 0.2,
+    "n": 2112
+   },
+   "sameAsLive": {
+    "pct": 92.8,
+    "lo": 91.62,
+    "hi": 93.83,
+    "n": 2112
+   },
+   "avgDilemmas": 12,
+   "flip": {
+    "pct": 5.63,
+    "lo": 4.73,
+    "hi": 6.7,
+    "n": 2112
+   },
+   "top1_time_known": {
+    "pct": 53.22,
+    "lo": 50.2,
+    "hi": 56.21,
+    "n": 1056
+   },
+   "top1_time_unknown": {
+    "pct": 52.94,
+    "lo": 49.92,
+    "hi": 55.93,
+    "n": 1056
+   },
+   "noSignalModal": "sage 41.7% (n=48, 5 distinct)"
+  }
+ ]
+}
