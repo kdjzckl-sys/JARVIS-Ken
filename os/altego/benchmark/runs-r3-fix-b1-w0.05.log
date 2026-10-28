@@ -1,2 +1,12 @@
 BANK 1: 1080 cells x 2 = 2160 users, 38880 pipeline runs, 2 workers, root C:/Users/lionelke/Downloads/altego-wt/cappin
-100/2160 users  14s  eta 290s   200/2160 users  27s  eta 261s   300/2160 users  36s  eta 224s   400/2160 users  48s  eta 210s   500/2160 users  59s  eta 196s   600/2160 users  69s  eta 180s   700/2160 users  82s  eta 171s   800/2160 users  95s  eta 162s   900/2160 users  107s  eta 150s   1000/2160 users  116s  eta 135s   
+100/2160 users  14s  eta 290s   200/2160 users  27s  eta 261s   300/2160 users  36s  eta 224s   400/2160 users  48s  eta 210s   500/2160 users  59s  eta 196s   600/2160 users  69s  eta 180s   700/2160 users  82s  eta 171s   800/2160 users  95s  eta 162s   900/2160 users  107s  eta 150s   1000/2160 users  116s  eta 135s   1100/2160 users  130s  eta 125s   1200/2160 users  140s  eta 112s   1300/2160 users  152s  eta 101s   1400/2160 users  165s  eta 89s   1500/2160 users  176s  eta 77s   1600/2160 users  185s  eta 65s   1700/2160 users  194s  eta 52s   1800/2160 users  202s  eta 40s   1900/2160 users  214s  eta 29s   2000/2160 users  226s  eta 18s   2100/2160 users  238s  eta 7s   
+done in 245s
+wrote C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/runs-r3/2026-10-28T17-33-26-817Z-1b65457-bank1-R3-scalefix-w0.05.json
+errors 0, fresh-path check 0 mismatches in 88
+LIVE: no chart, 8 prompts, stop 8/12/16 @0.4 top1 53.69 [51.56-55.81]  vsLive      0 [0,0]  sameLive   100  K~11.25
+off N=8 K=20 (all dilemmas)          top1 53.84 [51.7-55.95]  vsLive   0.14 [-0.22,0.5]  sameLive 99.01  K~20
+off N=8 stop 8/12/16 @0.4            top1 53.69 [51.56-55.81]  vsLive      0 [0,0]  sameLive   100  K~11.25
+off N=8 stop 4/8/12/16 @0.4          top1 52.79 [50.66-54.92]  vsLive   -0.9 [-1.49,-0.31]  sameLive 96.88  K~7.7
+on N=8 K=20 (all dilemmas)           top1 53.27 [51.14-55.39]  vsLive  -0.43 [-1.08,0.22]  sameLive 95.79  K~20  flip 5.4
+on N=8 stop 8/12/16 @0.4             top1 53.13 [50.99-55.25]  vsLive  -0.57 [-1.17,0.03]  sameLive 96.35  K~11.2  flip 5.68
+on N=8 stop 4/8/12/16 @0.4           top1 52.56 [50.42-54.68]  vsLive  -1.14 [-1.91,-0.36]  sameLive 94.13  K~7.74  flip 5.63

@@ -45,7 +45,15 @@ FEATURES = {
     'median_shot': lambda r: shot_bucket(r.get('median_shot_s')),
     'product_first': lambda r: prod_bucket(r.get('lab_product_first_s')),
     'hook_text_at_0s': lambda r: 'yes' if (r.get('lab_hook_text_0s') or '') not in ('', 'UNREADABLE') else 'no',
+    'hook_words_0s': lambda r: words_bucket(r.get('lab_hook_text_0s')),
+    'face_plus_line': lambda r: 'yes' if (r.get('lab_first_frame') == 'face' and words_bucket(r.get('lab_hook_text_0s')) in ('8-14', '15+')) else 'no',
 }
+
+
+def words_bucket(t):
+    if t in (None, 'UNREADABLE'): return None
+    n = len([w for w in str(t).split() if w.strip()])
+    return '0' if n == 0 else '1-7' if n <= 7 else '8-14' if n <= 14 else '15+'
 
 
 def lg(x): return math.log(max(x, 1e-4))

@@ -95,10 +95,12 @@ const ANS = ['I lead the room when nobody else will.', 'I build plans and run th
   'I take charge under pressure.', 'I keep standards high.', 'I decide fast.', 'I want to be respected for what I build.'];
 const B = { rawName: '', rawDate: '1990-07-20', rawTime: '03:10', birthTimeConfidence: 'exact', rawPlaceText: 'New York', resolved: NY };
 const on = await scores(E, B, ANS), none = await scores(E, 'none', ANS);
-const Eoff = load({ ALTEGO_CHART_IN_SCORING: false });
+const Eoff = load({ ALTEGO_CHART_SCORE: 'off' });
 const off = await scores(Eoff, B, ANS);
-ok('7a default (chart in scoring) differs from no-chart', on !== none);
-ok('7b ALTEGO_CHART_IN_SCORING=false scores exactly like no chart', off === none);
+ok('7a default (chart 0.05) differs from no-chart', on !== none);
+ok('7b ALTEGO_CHART_SCORE=off scores exactly like no chart', off === none);
+const E25 = load({ ALTEGO_CHART_SCORE: '0.25' }); const w25 = await scores(E25, B, ANS);
+ok('7c 0.25 is not an accepted value (falls back to the 0.05 default)', w25 === on);
 
 const pass = results.filter(Boolean).length;
 console.log(`\n${pass}/${results.length} passed`);

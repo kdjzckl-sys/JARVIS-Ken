@@ -95,10 +95,16 @@ try {
     ok('T3 counter = section name, no total', ui.counter === 'Written\nShort is fine', JSON.stringify(ui.counter));
     ok('T3 no pip bar on the written part', await page.evaluate(() => document.getElementById('q-progress').children.length === 0));
     if (shotDir) await page.screenshot({ path: shotDir + '/prompt1-375x667.png' });
+    // T3b: on a 375x667 phone, Continue and Skip are on screen without scrolling.
+    const fold = await page.evaluate(() => {
+      const b = r => { const x = document.querySelector(r); return x ? Math.round(x.getBoundingClientRect().bottom) : 9999; };
+      return { cont: b('#q-submit'), skip: b('.q-skip'), h: innerHeight };
+    });
+    ok('T3b 375x667: Continue + Skip above the fold', fold.cont <= fold.h && fold.skip <= fold.h, JSON.stringify(fold));
     await page.click('.q-starter >> nth=0');
     const s1 = await page.evaluate(() => ({ v: document.getElementById('q-textarea').value, dis: document.getElementById('q-submit').disabled, hidden: document.querySelector('.q-starters').hidden }));
-    ok('T3 starter seeds the box, submit stays disabled', s1.v === 'When I’m ' && s1.dis && s1.hidden, JSON.stringify(s1));
-    await page.type('#q-textarea', 'outside early');
+    ok('T3 starter seeds the box, submit stays disabled', s1.v === 'With people who ' && s1.dis && s1.hidden, JSON.stringify(s1));
+    await page.type('#q-textarea', 'get it');
     if (shotDir) await page.screenshot({ path: shotDir + '/prompt1-starter-375x667.png' });
     ok('T3 two own words enable Continue', !(await page.evaluate(() => document.getElementById('q-submit').disabled)));
     await page.click('#q-submit'); await page.waitForTimeout(450);
@@ -106,13 +112,12 @@ try {
     await page.click('.q-skip'); await page.waitForTimeout(450);
     ok('T3 skip advanced to question 3', (await counter(page)) === 'Written\n2 done');
     const a = await answers(page);
-    ok('T3 stored p8 (4 words) + p2 empty', JSON.stringify(a) === '[["p8",4],["p2",0]]', JSON.stringify(a));
+    ok('T3 stored p8 (5 words) + p2 empty', JSON.stringify(a) === '[["p8",5],["p2",0]]', JSON.stringify(a));
     await flush(page); await page.waitForTimeout(300);
     const subs = events.filter(e => e.name === 'intake_step_submit').map(e => [e.step, e.props]);
     const p1 = subs.find(s => s[0] === 'p1'), p2 = subs.find(s => s[0] === 'p2');
-    ok('T3 event p1: starter 1, words 4, kind prompt', p1 && p1[1].starter === 1 && p1[1].words === 4 && p1[1].kind === 'prompt', JSON.stringify(p1));
-    ok('T3 event p2: skipped, words 0', p2 && p2[1].skipped === true && p2[1].words === 0, JSON.stringify(p2));
-    ok('T3 no free text in any event prop', !events.some(e => /outside early|When I/.test(JSON.stringify(e.props || {}))));
+    ok('T3 event p1: starter 1, words 5, kind prompt', p1 && p1[1].starter === 1 && p1[1].words === 5 && p1[1].kind === 'prompt', JSON.stringify(p1));    ok('T3 event p2: skipped, words 0', p2 && p2[1].skipped === true && p2[1].words === 0, JSON.stringify(p2));
+    ok('T3 no free text in any event prop', !events.some(e => /get it|people who/.test(JSON.stringify(e.props || {}))));
   }
 
   // T4: resume mid-prompts: draft kept, same prompt, no duplicate answers.
@@ -126,7 +131,7 @@ try {
     const qt = await page.evaluate(() => document.getElementById('q-text').textContent);
     ok('T4 reload lands on question 3, not the entry', s.active.includes('assessment') && s.c === 'Written\n2 done' && /^What do people keep coming to you for/.test(qt), JSON.stringify([s.active, s.c]));
     ok('T4 unsent draft restored', s.v === 'half typed answer here');
-    ok('T4 earlier answers kept, no duplicates', JSON.stringify(await answers(page)) === '[["p8",4],["p2",0]]');
+    ok('T4 earlier answers kept, no duplicates', JSON.stringify(await answers(page)) === '[["p8",5],["p2",0]]');
     await flush(page); await page.waitForTimeout(300);
     const res = events.find(e => e.name === 'test_resume');
     ok('T4 test_resume {prompt, 3, reload}', res && res.props.kind === 'prompt' && res.props.idx === 3 && res.props.from === 'reload', JSON.stringify(res && res.props));
