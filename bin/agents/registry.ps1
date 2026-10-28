@@ -36,7 +36,7 @@ $global:JarvisAgentRegistry = @(
         DaysOfWeek     = @("Monday")
         At             = "07:00"
         MaxInputTokens = 500000
-        MaxTurns       = 30
+        MaxTurns       = 40   # 30 -> 40 2026-10-28: runs died at max_turns; per-run spend now capped at the remaining daily budget (_runner.ps1)
         Autoresearch   = @{ Mode = "window" }
         Description    = "Auctus research — surfaces AI gaps in the industry of the week."
     },
@@ -333,7 +333,7 @@ $global:JarvisAgentRegistry = @(
         Daily          = $true
         At             = "10:00"
         MaxInputTokens = 300000
-        MaxTurns       = 20
+        MaxTurns       = 35   # 20 -> 35 2026-10-28: runs died at max_turns; per-run spend now capped at the remaining daily budget (_runner.ps1)
         Autoresearch   = @{ Mode = "247" }
         Description    = "Networking 24-7 — sources new people to connect with and drafts the day's touches."
     },
@@ -365,7 +365,7 @@ $global:JarvisAgentRegistry = @(
         Daily          = $true
         At             = "08:00"
         MaxInputTokens = 300000
-        MaxTurns       = 20
+        MaxTurns       = 35   # 20 -> 35 2026-10-28: runs died at max_turns; per-run spend now capped at the remaining daily budget (_runner.ps1)
         # 2026-09-06 -- Kenneth ratified a dedicated carve-out. WHY, and why this number:
         #
         #   hunter was in the SHARED pool ($JarvisDailyBudgetUsd, $30). It fires at 08:00,
@@ -402,7 +402,7 @@ $global:JarvisAgentRegistry = @(
         Daily          = $true
         At             = "11:00"
         MaxInputTokens = 300000
-        MaxTurns       = 20
+        MaxTurns       = 35   # 20 -> 35 2026-10-28: runs died at max_turns; per-run spend now capped at the remaining daily budget (_runner.ps1)
         Autoresearch   = @{ Mode = "247" }
         Description    = "Seton Hall alumni relations — speaker + networking events for the Hall Street Fund."
     },
@@ -413,7 +413,7 @@ $global:JarvisAgentRegistry = @(
         Daily          = $true
         At             = "05:30"
         MaxInputTokens = 400000
-        MaxTurns       = 25
+        MaxTurns       = 40   # 25 -> 40 2026-10-28: runs died at max_turns; per-run spend now capped at the remaining daily budget (_runner.ps1)
         Autoresearch   = @{ Mode = "window" }   # usage cut 2026-07-14: 247->window (all-day ~8 fires -> 2 overnight). Security learning isn't time-sensitive. Revert to "247" to restore.
         Description    = "Security + coding learning — next topic from areas/learning/vision/queue.md. Proactive counterpart to Ultron."
     },

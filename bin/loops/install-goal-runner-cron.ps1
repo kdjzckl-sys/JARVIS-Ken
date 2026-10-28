@@ -31,7 +31,11 @@ $settings = New-ScheduledTaskSettingsSet `
     -MultipleInstances IgnoreNew `
     -RestartCount 1 `
     -RestartInterval (New-TimeSpan -Minutes 10)
-$settings.ExecutionTimeLimit = "PT3H"   # generous; the runner self-bounds per-goal caps
+# 3h -> 5h on 2026-10-28. The runner bounds DOLLARS per goal, not wall-clock: on 10-28 one
+# slow iteration (131 min on a RAM-starved box) used up the 3h window, Task Scheduler killed
+# the run (267014), and no goal after the first one ran. agent-loop.ps1 now allows 60 turns per
+# iteration, so a night needs more headroom. 02:00 + 5h still ends before the day starts.
+$settings.ExecutionTimeLimit = "PT5H"
 
 $principal = New-ScheduledTaskPrincipal `
     -UserId $env:USERNAME `

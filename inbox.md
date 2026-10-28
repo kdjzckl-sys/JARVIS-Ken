@@ -405,3 +405,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-28T17:40:24] [P1] chairman escalation — career: NCRAM closes Nov 1 (4 days) — same day as Alt. Ego raise window; hunter has packet, 12 min to submit  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md
 [2026-10-28T17:40:24] [P1] chairman escalation — career: Extro 8 moves queued (0 sent all-time) + pirate Forum follow-up CU ready for TODAY noon — send side is the constraint  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md
 [2026-10-28T17:40:24] [P1] chairman escalation — jarvis: Compass refresh 40 days overdue (due 2026-09-18) — both north-stars are fiction; run /compass refresh  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md
+[2026-10-28 17:41] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md (turns=38, cost=$3.0789)

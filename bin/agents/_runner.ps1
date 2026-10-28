@@ -224,6 +224,7 @@ if (-not (Test-Path $PromptPath)) {
 #     registry is carved OUT of the shared pool and checked against its OWN
 #     today spend only. This keeps a high-frequency agent (e.g. kenny, 6 reads/
 #     day) from starving the others or being starved by them.
+$remainingDailyUsd = 0.0   # what is left of whichever pool governs this agent; feeds the per-run cap below
 if (-not $IgnoreBudget -and (Test-Path $UsageLog)) {
     $todayPrefix = Get-Date -Format "yyyy-MM-dd"
 
@@ -277,6 +278,8 @@ if (-not $IgnoreBudget -and (Test-Path $UsageLog)) {
     } else {
         if ($sharedPoolSpend -ge $global:JarvisDailyBudgetUsd) { $overBudget = $true; $capLabel = $global:JarvisDailyBudgetUsd; $spentLabel = $sharedPoolSpend }
     }
+    $remainingDailyUsd = if ($carvedAgents.ContainsKey($Agent)) { $carvedAgents[$Agent] - $thisAgentSpend }
+                         else { $global:JarvisDailyBudgetUsd - $sharedPoolSpend }
 
     if ($overBudget) {
         $skipMsg = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] $Agent SKIPPED — daily budget `$$capLabel hit (today: `$$spentLabel)"
@@ -588,6 +591,11 @@ $runBudgetUsd = if ($entry.MaxBudgetUsd) { [double]$entry.MaxBudgetUsd } else { 
 if ($MaxBudgetUsd -gt 0) {
     $runBudgetUsd = if ($runBudgetUsd -gt 0) { [math]::Min($runBudgetUsd, $MaxBudgetUsd) } else { $MaxBudgetUsd }
 }
+# Default (2026-10-28): with no explicit cap, one run may spend at most what is left of
+# the daily pool that governs it. The budget check above only gates the START of a run,
+# so bmw's 2026-10-26 fire spent $18.70 against an $8/day carve-out and still died at
+# max-turns. A run can no longer overshoot its own day.
+if ($runBudgetUsd -le 0 -and $remainingDailyUsd -gt 0) { $runBudgetUsd = [math]::Round($remainingDailyUsd, 2) }
 if ($runBudgetUsd -gt 0) { $claudeArgs += @("--max-budget-usd", $runBudgetUsd.ToString([System.Globalization.CultureInfo]::InvariantCulture)) }
 
 # Invoke with one retry. Concurrent `claude -p` fires (batch triggers, or the
