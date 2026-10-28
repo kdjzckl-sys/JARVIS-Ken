@@ -291,7 +291,7 @@
      "items": [
       {
        "label": "",
-       "text": "Held at `watch` on one question only: Boston. The seat is in Boston and the posting states no housing. Under the 10-19 rule, \"can I afford housing there\" is your call. If yes, set `status: open` and submit from here. If no, set `status: killed` with `drop_reason: \"location: Boston, no housing (Kenneth)\"`."
+       "text": "Boston: answered yes (Kenneth, 2026-10-28). You cover housing yourself (`housing: self`). Submit from here."
       }
      ]
     },
@@ -395,10 +395,6 @@
      "title": "What's missing: Kenneth must supply",
      "kind": "missing",
      "items": [
-      {
-       "label": "",
-       "text": "The Boston call. Housing for 10 weeks in Boston isn't stated as covered."
-      },
       {
        "label": "",
        "text": "The Workday account, the EEO fields and \"how did you hear\". Then submit."
@@ -518,7 +514,28 @@
     {
      "title": "What's missing - you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "The stock pitch and the Merck two-minute version. Not submission blockers; they are the interview, and the internship's own final deliverable."
+      },
+      {
+       "label": "",
+       "text": "An Evercore/Oleeo candidate account. Hunter never creates accounts."
+      },
+      {
+       "label": "",
+       "text": "Whether the form takes a cover letter - and if not, where the letter goes. See the fallback box above; this is the one open risk in the packet."
+      },
+      {
+       "label": "",
+       "text": "Your transcript, if the portal asks."
+      },
+      {
+       "label": "",
+       "text": "THE TWO-APPLICATION DECISION - see the decision block at the top of the apply queue. Once you submit, the slot is spent. Withdrawal does not give it back."
+      }
+     ]
     }
    ]
   },
@@ -763,7 +780,28 @@
     {
      "title": "What's missing (Kenneth must supply)",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "US work authorization: confirm yes. It's a stated requirement."
+      },
+      {
+       "label": "",
+       "text": "Links. If there's a field for them, `auctussystemsops.com` is the strongest. Whether to share a GitHub or the FOMC writeup is your call."
+      },
+      {
+       "label": "",
+       "text": "A3 is your thesis, not mine. Rewrite it if you'd back something else. A generic idea is the fastest way to lose this application."
+      },
+      {
+       "label": "",
+       "text": "Check the actual form prompts before pasting. The bank above is anticipated, not quoted."
+      },
+      {
+       "label": "",
+       "text": "\"Summer in New York\" in A4 assumes you're available June–August 2027. Confirm that before you submit."
+      }
+     ]
     }
    ]
   },
@@ -826,7 +864,28 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "The foxcareers account. Yours to create."
+      },
+      {
+       "label": "",
+       "text": "Full-session availability. The posting requires it. If you can't commit to a full session, delete the last sentence of the letter."
+      },
+      {
+       "label": "",
+       "text": "The Auctus outcome count for the \"did they buy?\" follow-up."
+      },
+      {
+       "label": "",
+       "text": "Company and programming knowledge for the interview. FOX's latest earnings release and what you watch."
+      },
+      {
+       "label": "",
+       "text": "An unofficial transcript, only if accepted."
+      }
+     ]
     }
    ]
   }
@@ -901,7 +960,16 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "The Python line in `content.py`. See the box at the top. Sixty seconds, verified true, applies to the whole `ai` lane."
+      },
+      {
+       "label": "",
+       "text": "A public repo or live link. This posting is engineering-gated, your entire thesis is \"I built this,\" and 860/169 are unverifiable assertions to a stranger. Even a stripped repo showing `boutique-filter.py` and `score.py` would carry more weight than any sentence in this packet. This is the third role file to record the same gap and it is now costing you in the lane where your edge is strongest."
+      }
+     ]
     },
     {
      "title": "Why \"no deadline\" argues for moving NOW",
@@ -986,7 +1054,24 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "Three \"No\" answers to confirm: applied before, related to a Graham employee, Ernst & Young family."
+      },
+      {
+       "label": "",
+       "text": "The Rowayton decision. NYC is the stated preference; know whether you'd take Rowayton before the form asks."
+      },
+      {
+       "label": "",
+       "text": "The cover letter as a PDF. Greenhouse takes a file here, not pasted text."
+      },
+      {
+       "label": "",
+       "text": "The futures-as-input fact from the repo, before any phone screen."
+      }
+     ]
     }
    ]
   },
@@ -1065,7 +1150,28 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "The later Paycor screens, answered from `profile.yml` on the day."
+      },
+      {
+       "label": "",
+       "text": "The cover letter as a PDF."
+      },
+      {
+       "label": "",
+       "text": "Bloomberg: the posting names it and it isn't on the resume. The posting has no close date, so Bloomberg Market Concepts (free in many university labs, ~8 hours) can be finished before you submit. If you do it, add one sentence to the letter. If you don't, the letter stays silent and you answer honestly on the call."
+      },
+      {
+       "label": "",
+       "text": "PowerPoint: the posting names it, and the resume lists Excel only. Don't claim it unless it's true."
+      },
+      {
+       "label": "",
+       "text": "The field-sales line: confirm \"carried a quota in door-to-door field sales\" is how you'd describe the WOW role. It comes from your profile, not the resume."
+      }
+     ]
     }
    ]
   },
@@ -1168,7 +1274,24 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "Unofficial transcript PDF (required upload)."
+      },
+      {
+       "label": "",
+       "text": "Session boxes: tick all three you can attend, checked against the SHU spring 2027 start date (Bracebridge is dead, so no clash)."
+      },
+      {
+       "label": "",
+       "text": "The two repo facts (ITCH ingestion, price-level data structure) before any call."
+      },
+      {
+       "label": "",
+       "text": "The \"how did you hear\" and \"outstanding offers\" answers, truthfully on the day."
+      }
+     ]
     }
    ]
   },
@@ -1523,7 +1646,28 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "Work authorization and sponsorship answers. Legal attestations; answer them yourself."
+      },
+      {
+       "label": "",
+       "text": "Your high-school graduation date. Required field, not in the repo."
+      },
+      {
+       "label": "",
+       "text": "The \"other processes\" answer. A truthful list of anything live at the moment you submit."
+      },
+      {
+       "label": "",
+       "text": "The cities answer. New York only, unless you would actually take Greenwich or Norwalk."
+      },
+      {
+       "label": "",
+       "text": "The Merck pitch, verbal, for the screen."
+      }
+     ]
     }
    ]
   },
@@ -1596,7 +1740,28 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "The two budget fields. See above. This is the whole blocker. Everything else in this packet is finished text."
+      },
+      {
+       "label": "",
+       "text": "The form's actual four prompts. Confirmed to exist; only part two was captured verbatim. Read them at open and re-map the sections above — do not paste blind."
+      },
+      {
+       "label": "",
+       "text": "A Twitter handle if you have one (the form asks, marked \"if applicable\")."
+      },
+      {
+       "label": "",
+       "text": "A multimedia URL or live Alt. Ego link, if one exists. Optional field, and a working surface is worth more here than anywhere else on this board because EV explicitly discounts credentials and weighs the thing itself."
+      },
+      {
+       "label": "",
+       "text": "Attach the `.docx`. Not the PDF. It will be rejected."
+      }
+     ]
     }
    ]
   },
@@ -1817,7 +1982,24 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "Your SAT/ACT score. A required field. Not something hunter has."
+      },
+      {
+       "label": "",
+       "text": "Your hours-and-days-per-week number. See above. This is a real decision."
+      },
+      {
+       "label": "",
+       "text": "GitHub / personal site. The form asks for all four links and the GitHub field is the one that matters for a posting gated on \"experience building software.\" If you have nothing public, that is now the third role file recording the same gap — it is costing you in the `ai` lane specifically."
+      },
+      {
+       "label": "",
+       "text": "Expected graduation and current enrollment — trivial, but pre-fill it: May 2029, Seton Hall University, GPA 3.9."
+      }
+     ]
     }
    ]
   },
@@ -1996,7 +2178,20 @@
     {
      "title": "What's missing (you must supply)",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "The cover letter as a PDF (required file)."
+      },
+      {
+       "label": "",
+       "text": "SQL: answer from what you have actually written. The letter claims Python only."
+      },
+      {
+       "label": "",
+       "text": "Order: Rates and Credit first, or all three in one sitting."
+      }
+     ]
     }
    ]
   },
@@ -2090,7 +2285,7 @@
      "items": [
       {
        "label": "",
-       "text": "Decide the hours question before you submit. This is a full-time seat. The note says you're a full-time student and"
+       "text": "Decide the hours question before you submit. This is a full-time seat. The note says you're a full-time student and nothing more; if you'd only take it part-time, say so in the form, because they will ask on the first call."
       },
       {
        "label": "",
@@ -2153,7 +2348,20 @@
     {
      "title": "What's missing (Kenneth must supply)",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "Date of birth (form field)."
+      },
+      {
+       "label": "",
+       "text": "Which email to give SEO."
+      },
+      {
+       "label": "",
+       "text": "Confirm work authorization."
+      }
+     ]
     }
    ]
   },
@@ -2226,7 +2434,24 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "Intended start and end dates. Both required, both `ASK_KENNETH` in `profile.yml` (`earliest_start_date`). This is a hard stop on the form — you cannot submit without them."
+      },
+      {
+       "label": "",
+       "text": "The desired salary range. Required. Framing above; the number is yours."
+      },
+      {
+       "label": "",
+       "text": "The criminal-history disclosure. Yours by rule."
+      },
+      {
+       "label": "",
+       "text": "The full-time / part-time call, if you disagree with the part-time recommendation."
+      }
+     ]
     }
    ]
   },
@@ -2441,7 +2666,28 @@
     {
      "title": "What's missing — his to supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "The third paragraph of Q3. A founder he has a real view on. Non-negotiable."
+      },
+      {
+       "label": "",
+       "text": "Which links to share in the optional links field, and whether to include GitHub."
+      },
+      {
+       "label": "",
+       "text": "Twitter/X handle, if he has one. Optional; blank is fine."
+      },
+      {
+       "label": "",
+       "text": "\"How did you hear about Contrary?\""
+      },
+      {
+       "label": "",
+       "text": "Nothing else. The four scored answers are otherwise complete and paste-ready."
+      }
+     ]
     },
     {
      "title": "⚠ Read this before filing",
@@ -2514,7 +2760,20 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "The essay in your own words. The draft above is a spine. The employer screens for AI; this application under your name must be yours."
+      },
+      {
+       "label": "",
+       "text": "Mental-math reps. Not a writing task; the real gate."
+      },
+      {
+       "label": "",
+       "text": "The \"other offers\" answer, truthfully, at the time you submit."
+      }
+     ]
     }
    ]
   },
@@ -2693,7 +2952,24 @@
     {
      "title": "What's missing (you must supply)",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "The later Paycor screens, answered on the day from the table above."
+      },
+      {
+       "label": "",
+       "text": "The cover letter as a PDF."
+      },
+      {
+       "label": "",
+       "text": "Bloomberg: say it only if it's true."
+      },
+      {
+       "label": "",
+       "text": "Order: Taxable first, this one second."
+      }
+     ]
     }
    ]
   },
@@ -2776,7 +3052,20 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "Nothing to submit. Both essays are written, the resume passes ATS, and the form has five fields. This is the cheapest complete application on the board."
+      },
+      {
+       "label": "",
+       "text": "The hours question, above — but it is a post-submission conversation, not a blocker."
+      },
+      {
+       "label": "",
+       "text": "A decision on the Brooklyn commute if they say full-time now. Hoboken → Dumbo is not the one-PATH-stop story Midtown is."
+      }
+     ]
     }
    ]
   },
@@ -2991,7 +3280,24 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "The CV — un-hydrated iCloud stub, 26 days open. Download it locally."
+      },
+      {
+       "label": "",
+       "text": "A portfolio or public repo link. Same binding gap as Junior. The whole argument here is \"I ship, look.\" A live Alt. Ego URL or a public repo outperforms every sentence above."
+      },
+      {
+       "label": "",
+       "text": "The season/term answer — not stated in the posting. Ask; don't assume."
+      },
+      {
+       "label": "",
+       "text": "Work authorization — not stated on the posting, so no answer is pre-written."
+      }
+     ]
     }
    ]
   },
@@ -3044,7 +3350,20 @@
     {
      "title": "What's missing (you must supply)",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "Send it yourself from your SHU inbox, with both PDFs attached."
+      },
+      {
+       "label": "",
+       "text": "The cover letter as a PDF."
+      },
+      {
+       "label": "",
+       "text": "Pay and dates are unknown. If they reply, ask both before you commit to anything."
+      }
+     ]
     }
    ]
   },
@@ -3107,7 +3426,16 @@
     {
      "title": "What's missing — you must supply",
      "kind": "missing",
-     "items": []
+     "items": [
+      {
+       "label": "",
+       "text": "Confirmation of the Ashby form fields — the public API does not expose custom questions."
+      },
+      {
+       "label": "",
+       "text": "A public repo or link. The posting asks for \"evidence of building things\" and this packet points at nothing a stranger can open. Recorded on five role files now; still the highest-value non-writing task on the board."
+      }
+     ]
     }
    ]
   }

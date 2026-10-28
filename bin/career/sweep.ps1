@@ -15,6 +15,8 @@ Set-Location $RepoRoot
 $stamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 $out = & $Py $Script 2>&1 | Out-String
 $rc = $LASTEXITCODE
+# Apply board (areas/career/apply-board/APPLY.html). Its failure is logged, never the sweep's rc.
+$out += & $Py (Join-Path $RepoRoot "bin\career\apply_board.py") 2>&1 | Out-String
 Add-Content -Path $Log -Value ("[{0}] rc={1}`n{2}" -f $stamp, $rc, $out.TrimEnd())
 if (-not $Quiet) { Write-Host $out }
 exit $rc

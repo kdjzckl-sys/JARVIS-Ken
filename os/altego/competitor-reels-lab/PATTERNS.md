@@ -9,7 +9,7 @@
 | # | Mechanic | Cell | n / accts | Median reach (rest) | Effect | P | Within-account | Without outliers |
 |---|---|---|---|---|---|---|---|---|
 | 1 | **Engineer the response.** Every winner gives the viewer a job: send it to someone, comment your type, ask for a code, rate him. Reels with no visible share/comment mechanic almost never break out | share_mechanic = none_visible | 29 / 7 | **0.34x** (1.54x) | 0.22x | 0.000 | 6 of 7 accounts agree | 0.34x, P=0.000 |
-|   | ...the explicit ask | caption/on-screen ask present | 25 / 5 | **2.71x** (0.97x) | 2.81x | 0.999 | 5 of 5 | 2.71x, P=0.999 |
+|   | ...the explicit ask (18 of 25 are engagement asks: send / comment / code / rate, median 3.4x) | caption/on-screen ask present | 25 / 5 | **2.71x** (0.97x) | 2.81x | 0.999 | 5 of 5 | 2.71x, P=0.999 |
 |   | ...the send-to version | share_mechanic = tag_a_friend | 16 / 4 | **2.33x** (1.00x) | 2.33x | 0.984 | 3 of 4 | 1.61x, P=0.924 |
 | 2 | **A full sentence on frame one.** 15+ words of readable text at 0s. The 8-14 word middle is the worst place to be | hook words at 0s = 15+ | 44 / 6 | **1.75x** (0.92x) | 1.90x | 0.996 | 4 of 6 | 1.69x, P=0.992 |
 |   | | hook words at 0s = 8-14 | 26 / 8 | **0.76x** (1.32x) | 0.58x | 0.005 | **8 of 8** | 0.76x, P=0.009 |
@@ -38,7 +38,7 @@
 | Claim | Earlier lab | This lab | Status |
 |---|---|---|---|
 | Original audio | startup-reels H14: original 2.99x (n=121) vs trending 1.02x (n=25), holding | original 0.69x (n=28/7, P=0.065); named tracks and reused sounds about 1.1x | **Conflict.** Here "original" is mostly long founder talk (Dimensional CEO, Status replies). Hold H14 as the rule for founder voice; for the brand meme lane, a reused sound is allowed. Our own posts decide |
-| CTA | startup-reels H11: none 2.34x vs any 2.19x, no difference | engagement ask 2.71x vs none 0.97x (P=0.999) | **Not a conflict.** H11 counted any CTA, including "link in bio". This lab separates the *engagement* ask (comment / send / code), which wins, from install asks |
+| CTA | startup-reels H11: none 2.34x vs any 2.19x, no difference | any explicit ask 2.71x vs none 0.97x (P=0.999); the 18 engagement asks (comment / send / code / rate) median 3.4x across 4 accounts; the 7 install asks ("download", "learn more", "check in on the app") median 2.2x, carried by Imprint's 175-view YouTube | **Mostly not a conflict.** H11 counted any CTA, mostly "link in bio". The ask that wins here is the engagement ask; install asks are too few and too small-account to read |
 | Cut rhythm | showcase rule 2: median shot 2.0-3.5s best for product showcases | 1-2s loses (0.59x); 3.5s+ and one-take best | **Different genre.** Product showcases want 2-3.5s; identity and confession reels want one take |
 
 ## Cross-account system read

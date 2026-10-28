@@ -71,7 +71,7 @@ State Street Markets is his desk family and the window is 11-06.
 
 ## Packet
 
-> **Held at `watch` on one question only: Boston.** The seat is in Boston and the posting states no housing. Under the 10-19 rule, "can I afford housing there" is your call. If yes, set `status: open` and submit from here. If no, set `status: killed` with `drop_reason: "location: Boston, no housing (Kenneth)"`.
+> **Boston: answered yes (Kenneth, 2026-10-28).** You cover housing yourself (`housing: self`). Submit from here.
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
 Paste into the "anything else" box (it's kept out of the letter, so the letter doesn't end on it): *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."*
@@ -121,7 +121,6 @@ Kenneth Lionel
 `areas/network/contacts/paul-tscherednikov.md`: AVP Derivatives, State Street, cold. If you say yes to Boston, this is the **one** referral ask worth adding to extro's queue this week. It's handed to extro, not drafted here.
 
 ### What's missing: Kenneth must supply
-- **The Boston call.** Housing for 10 weeks in Boston isn't stated as covered.
 - The Workday account, the EEO fields and "how did you hear". Then submit.
 - Possibly an unofficial transcript, if Workday asks.
 

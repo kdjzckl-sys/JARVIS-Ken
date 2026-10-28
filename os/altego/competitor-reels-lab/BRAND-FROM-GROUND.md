@@ -14,7 +14,7 @@ That is a reset, not a tweak, and it overturns four of our standing defaults. Ea
 | Designed ink cards, Michroma on screen | **Platform-native caption text** for the hook; brand type only on the last half-second, if at all | Native text 1.65x (n=83/7, holding); showcase rule 6 (2.16x, n=26/10) |
 | Stock-footage montage, 6.5s hook over cuts | **One take, 7-12 seconds** | Median shot 1-2s: 0.59x (n=19/6, holding). The top series (Dimensional) is a single 8.7s take |
 | Faceless brand account | **A real face on most brand reels** (friends who agree to it), faceless only in one test lane | Face on frame one doesn't separate here (1.07x, open) or in the startup lab's brand accounts (H05b). But the formats that won are face-reaction formats (Dimensional, Status), and Kenneth rejected the faceless stock family. A friend's face is the cheapest way to get the winning format |
-| "12 types. which one are you? link in bio" | **An engagement ask**: send / comment / request | Engagement ask 2.71x vs 0.97x (n=25/5, P=0.999); no visible share mechanic 0.34x (n=29/7, 6 of 7 accounts agree) |
+| "12 types. which one are you? link in bio" | **An engagement ask**: send / comment / request | An explicit ask 2.71x vs 0.97x (n=25/5, P=0.999); 18 of those 25 are engagement asks (send / comment / code / rate), median 3.4x across 4 accounts. No visible share mechanic: 0.34x (n=29/7, 6 of 7 accounts agree) |
 
 ## Positioning line for the feed
 

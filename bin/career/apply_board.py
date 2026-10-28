@@ -78,6 +78,18 @@ def cv_path(pk):
     return str(p if p.is_absolute() else RESUME_DIR / p.name)
 
 
+def list_items(body):
+    """`- x`, `* x` and `1. x` items, with wrapped continuation lines folded in."""
+    items = []
+    for ln in body.splitlines():
+        m = re.match(r"^(?:[-*]|\d+\.)\s+(.*)$", ln)
+        if m:
+            items.append(m.group(1))
+        elif items and ln.startswith((" ", "\t")) and ln.strip():
+            items[-1] += " " + ln.strip()
+    return [clean(t) for t in items]
+
+
 def split_paragraphs(body):
     return [p.strip() for p in re.split(r"\n\s*\n", body.strip()) if p.strip()]
 
@@ -103,7 +115,7 @@ def parse_packet(text):
         if not body:
             continue
         if low.startswith("what's missing") or low.startswith("what is missing"):
-            items = [clean(ln[2:]) for ln in body.splitlines() if ln.startswith("- ")]
+            items = list_items(body)
             blocks.append({"title": title, "kind": "missing", "items": [{"label": "", "text": t} for t in items]})
         elif low.startswith("short-answer bank"):
             items = []
