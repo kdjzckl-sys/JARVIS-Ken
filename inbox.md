@@ -387,3 +387,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-28 11:52] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-28T11-48-06.log) (turns=11, cost=$0.8375)
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-10-28): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 [2026-10-28 11:54] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-28.md (turns=25, cost=$0.9629)
+[2026-10-28 11:58] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-27-markets-close.md (turns=8, cost=$0.8484)
+[2026-10-28 12:04] vision run INCOMPLETE: brief on 'Configuration as an execution surface' [ultron jarvis 2026-10-19 P1] was stopped mid-write; no brief saved, queue line left uncommented, Wire 2 not fired. Needs Kenneth's call on whether to re-run or reframe the topic.
+[2026-10-28 12:04] vision FAILED — API max_turns: max_turns
