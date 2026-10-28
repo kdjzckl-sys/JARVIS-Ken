@@ -33,7 +33,7 @@ async function fresh(viewport = { width: 375, height: 667 }) {
 const flush = page => page.evaluate(() => window.AE && AE.flush(false));
 const counter = page => page.evaluate(() => document.getElementById('q-counter').textContent);
 const startTest = async page => {
-  await page.goto(base + '/app?start=1', { waitUntil: 'networkidle' });
+  await page.goto(base + '/app?start=1', { waitUntil: 'load' });
   await page.waitForSelector('#q-textarea', { state: 'visible', timeout: 45000 });
 };
 const answers = page => page.evaluate(() => (ENGINE.store.get(ENGINE.KEYS.phase2Answers) || []).map(a => [a.promptId, a.wordCount]));
@@ -147,7 +147,7 @@ try {
     await page.fill('#q-textarea', 'half typed answer here');
     await page.waitForTimeout(150);
     events.length = 0;
-    await page.reload({ waitUntil: 'networkidle' });
+    await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('#q-textarea', { state: 'visible', timeout: 45000 });
     const s = await page.evaluate(() => ({ active: [...document.querySelectorAll('.screen.active')].map(e => e.id), v: document.getElementById('q-textarea').value, c: document.getElementById('q-counter').textContent }));
     const qt = await page.evaluate(i => document.getElementById('q-text').textContent === ENGINE.PHASE2_PROMPTS.find(p => p.id === i).text, ORDER[2]);
@@ -172,7 +172,7 @@ try {
     ok('T5 choice 1: "can stop early", no total, no pips', (await counter(page)) === 'Quick choices\ncan stop early' && await page.evaluate(() => document.getElementById('q-progress').children.length === 0), JSON.stringify(await counter(page)));
     for (let k = 0; k < 3; k++) { await page.click('.q-option >> nth=0'); await page.waitForTimeout(350); }
     events.length = 0;
-    await page.reload({ waitUntil: 'networkidle' });
+    await page.reload({ waitUntil: 'load' });
     await page.waitForSelector('.q-option', { timeout: 45000 });
     ok('T5 reload resumes at choice 4', (await counter(page)) === 'Quick choices\n3 done · can stop early', JSON.stringify(await counter(page)));
     await flush(page); await page.waitForTimeout(300);
@@ -220,7 +220,7 @@ try {
   // (the probe needs written answers), prompts second, shadow last, a real reveal.
   {
     const { ctx, page, errors } = await fresh({ width: 390, height: 844 });
-    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app', { waitUntil: 'load' });
     await page.waitForFunction(() => typeof TEST_CONFIG === 'object' && typeof goToIntake === 'function');
     await page.evaluate(() => { TEST_CONFIG.sections = ['dilemmas', 'prompts', 'shadow']; goToIntake(); });
     await page.waitForSelector('.q-phil-intro', { timeout: 45000 });
