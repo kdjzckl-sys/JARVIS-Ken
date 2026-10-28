@@ -47,7 +47,14 @@ Separately, the rule meant to stop the secondary landing on the shadow has never
 | Shared device (a second person on the same browser) | **PASS** 12/12 on the merged tip |
 | Origin Card (the share card never carries the chart, both themes) | **PASS** 13/13 on the merged tip |
 
-## How to ship it (after ultron clears it)
+## How to ship it
+**Ultron: CONDITIONAL GO on `179b1b1`** (2026-10-28, `os/forge/audits/2026-10-28-altego-rebuild-gate.md`). No P0, P1 or P2. Conditions:
+1. The shared-device re-run passes on `179b1b1`. **Met**: 12/12.
+2. Push exactly `179b1b1`, nothing newer.
+3. No env change goes with it: `RESEND_API_KEY` stays unset.
+
+Ultron confirmed the sign-in code is unchanged: every auth, sync and claim function is byte-identical to live. It also confirmed the privacy wording holds, and that early stop can only come later than intended, never earlier. Four small P3s ride the next push and are being fixed on a separate branch. One of them is the watch-list correction in item 2 below.
+
 ```
 git -C C:/Users/lionelke/Downloads/altego-wt/rebuild push origin integ/rebuild-2026-10-28:beta/friends-2026-10-05
 ```
@@ -57,7 +64,7 @@ This changes `server/`, so Render should deploy on its own. Then check that it a
 ## What to watch in week 1
 Run: `node os/altego/beta-launch/step-funnel.mjs --days 7`. It reads your admin token from server/.env and works once this is deployed.
 1. **"Left here" at `birth`, `birth_time` and `birth_place`.** If the date screen alone loses more than about 1 in 4 starters, the birth step is the new prompt 1.
-2. **"Left here" at prompt 1 (`p8` under the new order) and `p6`.** This is the old leak. The starters and Skip are the fix being tested.
+2. **"Left here" at `p1` and `p2`.** Step names are screen positions, not prompt ids, so these are the first two written-prompt screens, which now show the questions that used to be p8 and p6. This is the old leak. The starters and Skip are the fix being tested.
 3. **The `early_stop_choice` split, see vs keep.** It tells you whether people want the shorter test.
 4. **`signin_request` -> `signin_complete` by method.** This is save-gate conversion, measured for the first time.
 5. **Fit-check labels split by "backed" vs "moved".** If people whose answers moved them away from the chart say "Fits" just as often as people whose chart was confirmed, the chart is adding noise at P = 1.

@@ -19,6 +19,13 @@
 #     by hand from a Claude Code session will not kill that session.
 #   - Only ever targets `claude`, plus `powershell` shells whose command line
 #     matches a known fleet launcher. An interactive shell is never a target.
+#   - An INTERACTIVE claude is never a target either: Claude Code writes
+#     ~/.claude/sessions/<pid>.json with kind=interactive for every human tab
+#     and OS seat, and those carry no PT4H limit. Until 2026-10-28 pass 1
+#     checked age only, and under pressure it killed four of Kenneth's live
+#     threads (17:29 and 19:22, all 5.3-5.8h old) while the header above
+#     promised otherwise. Headless `claude -p` runs have no such file, or a
+#     non-interactive kind, and stay reapable.
 #   - A fleet shell is spared while it still has a living child, so we never
 #     orphan a claude that is genuinely mid-run.
 #   - -DryRun prints the plan and kills nothing.
@@ -173,9 +180,21 @@ function Try-Kill($proc, [string]$why) {
   }
 }
 
+# Interactive sessions by pid, from Claude Code's own registry. A file we cannot
+# read is treated as interactive: sparing a stranded agent costs RAM for an
+# hour, killing a human thread costs the thread.
+$SessionsDir = Join-Path $env:USERPROFILE ".claude\sessions"
+function Test-Interactive([int]$ProcId) {
+  $f = Join-Path $SessionsDir ("{0}.json" -f $ProcId)
+  if (-not (Test-Path $f)) { return $false }
+  try { $s = Get-Content $f -Raw -ErrorAction Stop | ConvertFrom-Json } catch { return $true }
+  return ($s.kind -eq "interactive")
+}
+
 # --- pass 1: stranded claude processes ---------------------------------------
 foreach ($p in @(Get-Process claude -ErrorAction SilentlyContinue)) {
   if ($protected -contains $p.Id) { $spared++; continue }
+  if (Test-Interactive $p.Id) { $spared++; continue }
   $start = $null
   try { $start = $p.StartTime } catch { $spared++; continue }   # access denied / already gone
   if ($start -gt $cutoff) { $spared++; continue }
