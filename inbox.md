@@ -2,7 +2,6 @@
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
-- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-10-28.md — overnight fleet rollup
 
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
 
@@ -241,7 +240,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **W43 Auctus dial window OPEN (Mon 10-23): dial RE brokerage owner-direct lines Mon-Thu per `dial-sheet-2026-10-19.csv` (35 warm re-contacts first); gatekeeper dials 0/29 on tape — only owner pickups have ever produced meetings; log every dial in /dial to test W43 forecast** — Brief: `JARVIS/wiki/raw/agents/rolls/2026-10-18-auctus-rollup.md`
 - [P1] **auto-commit blocked: `areas/unity/journey-posters-v2/out/poster-10.png` has a reserved Windows path component and cannot be indexed by git; everything else commits normally. Rename or delete it. (2026-10-23)** — Details: `runtime/auto-commit.log`
 - [P1] **auto-commit blocked: `areas/unity/journey-posters-v3/out/poster-24.jpg` reserved Windows path component (2026-10-23)** — git cannot index this file; everything else committed. Rename or delete it. Details: `runtime/auto-commit.log` (memory `project_autocommit_stop_hook`)
-- [P1] **TD Securities Invest in Success (Markets) closes Oct 28 (2026-10-24)** — submit by Tue Oct 27 EOD (Workday req can drop early — Piper precedent). Honest time: 12 min; essay + CV both drafted and ATS-verified. Checklist: `wiki/raw/agents/hunter/2026-10-23-submission-checklist.md`. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-24-executive-brief.md`
+- [P0] **TD Securities Invest in Success (Markets) closes Oct 28 — TODAY (Workday CXS R_1515362, 2026-10-24)** — submit by Tue Oct 27 EOD (Workday req can drop early — Piper precedent). Honest time: 12 min; essay + CV both drafted and ATS-verified. Checklist: `wiki/raw/agents/hunter/2026-10-23-submission-checklist.md`. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-24-executive-brief.md`
 - **Manual ingest needed: America Has Lost 200k Jobs in Media, Film and Arts (2026-10-24)** — Auto-ingest SKIPPED (web clipper returned title + "Comments" only); run `/ingest 2026-10-24-america-has-lost-200k-of-jobs-in-media-film-and-the-arts-how` manually. File: `queue/clippings/2026-10-24-america-has-lost-200k-of-jobs-in-media-film-and-the-arts-how.md`
 - [P0] **Alt. Ego MONDAY-CHECKLIST: deploy unblocked — raise window closes Nov 1 (5 days)** — Ultron cleared the gate (SHIP 10-22). Push e5e2b25 (removes fabricated 47-active-members stat), set DATABASE_URL + AUTH_SESSION_SECRET + RESEND_API_KEY + AUTH_MAIL_FROM + APP_BASE_URL in server/.env, then Render manual deploy (60-75 min). YC closes Oct 31, speedrun Oct 30. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-27-executive-brief.md`
 - [P1] **Finance Networking Forum TONIGHT (Oct 27)** — Highest-leverage live recruiting conversation of the week. Show up, collect contacts, log them. Pirate built follow-up draft CU (send Wed 10-28 noon). Hunter has packets for any recruiter met. Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-27-executive-brief.md`
@@ -252,6 +251,12 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **auto-commit FAILED: unable to create threaded lstat: Invalid argument at git add (2026-10-26)** — Run `powershell -File .claude/hooks/auto-commit.ps1 -Worker` to diagnose.
 - **Ferrari markets fact-check: 3 unverified claims in Kenny 10-25 brief** — TSLA 20B capex CUT (reporting shows RAISING), WTI 103 (no settle found), META Q3 FCF negative (single source). Route to kenny re-verify before drafting off that tape. (2026-10-26)
 - **Vision topic deferred: 2026-10-27 run stopped without deliverable** — Topic was 'configuration as execution surface' (Ultron jarvis 2026-10-19 P1). Kenneth to decide: rescope or skip. Queue line left uncommented in vision daily. (2026-10-27)
+- [P1] **auto-commit blocked: `JARVIS/wiki/log.md` control-byte (2026-10-28)** — held on both 10-27 and 10-28; repair per memory `project_shell_patch_escape_collapse`, then re-run `powershell -File .claude/hooks/auto-commit.ps1 -Worker`.
+- [P1] **auto-commit blocked: `os/altego/benchmark/r3sim.mjs` reserved Windows name (2026-10-28)** — git cannot index this file; rename or delete it. Details: `runtime/auto-commit.log`.
+- [P1] **Disk-full / iCloud Photos 93.6 GB on C: (2026-10-28)** — 10+ loops failing, midas PERM LOCKOUT, stark blocked; clear C: drive (memory: `project_c_drive_space_map`). (Chairman 2026-10-28) Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md`
+- [P1] **Career: NCRAM closes Nov 1 (4 days)** — hunter has packet, 12 min to submit; same day as Alt. Ego raise window. (Chairman 2026-10-28) Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md`
+- [P1] **Career: Pirate Forum follow-up CU (today noon) + Extro 8 S&T moves queued (0 sent all-time)** — send side is the constraint, both manual. (Chairman 2026-10-28) Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md`
+- [P1] **Alt. Ego reel cadence restart: Maybach kill-question Day 3 unanswered** — founder-lane restart yes/no; speedrun Oct 30 in 2 days. Answer at `runtime/agent-replies/20261025-190602-maybach-0.md`. (Chairman 2026-10-28) Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md`
 
 ---
 

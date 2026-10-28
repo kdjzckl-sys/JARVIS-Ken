@@ -1,0 +1,64 @@
+# Alt. Ego rebuild, 2026-10-28: one page for Kenneth
+
+**Branch:** Alt.-Ego- `integ/rebuild-2026-10-28` @ `179b1b1`, local only. **Nothing is pushed or live.** The ultron gate brief is at `os/altego/routed/2026-10-28-rebuild-gate.md`.
+
+E3 drafted this page; the PRISM session died at 17:28 ET before E3 could save it or finish the browser rows. JARVIS saved it and filled in the test table from the suite logs.
+
+## What changed (your three asks)
+1. **Birth data comes first again, as at the private-beta launch.** Start -> birth date (the only required answer) -> birth time ("I don't know my time" is as visible as Continue) -> birthplace ("I don't know where") -> "Reading your chart" -> a preview of your Origin Report with **"Your chart's starting read: The X. Your answers can move it."** -> one quick check -> the test -> the reveal. The reveal says either "Your answers backed your chart's starting read" or "Your chart started you at The X. Your answers moved you to The Y."
+2. **The chart now counts the way you described it.** It is the starting read, and the answers reweight it (prior strength P = 1). Simulated on both question banks, the result matches what someone would get by finishing for 98.25% / 98.67% of users with early stop on, and top-1 is 74.1% / 64.5% against 52.3% / 36.8% today. **That is a ceiling, not a real-user accuracy figure.** Synthetic births are random against type, so no simulation can show the chart being *right* about anyone. Two costs come with it: changing only the birth date changes the result for **14-20%** of people, and moderate answers that disagree with the chart lose 2-4 points to it.
+3. **The test's drop-off.** Your own data (R1) says people quit on the **first one or two written prompts**, not because the test is long: 5 of 11 left on prompt 1 in the launch week, and nobody who got past prompt 2 quit. So:
+   - The easiest prompts go first, each with 3 tap-to-start openers and a "Skip this one" button.
+   - Progress shows no "N of 28" totals early.
+   - A reload resumes where you were.
+   - The entry line no longer announces counts: "Your chart first, then short answers and quick picks. It can stop early once your read is settled."
+   - Early stop is now offered at 8, 12 or 16 quick picks, and the "locked in" promise only shows because it measured above 98%.
+4. **Every screen is now measured.** Each screen of birth, chart, check, prompts, picks, shadow, reveal and the save gate logs who viewed it, who finished it, and **where people left**. Sign-in is counted for the first time: Google sign-in was never tracked before.
+
+## The variety you liked is kept, and goes up
+You asked that people keep getting different primary / secondary / shadow combinations, the way they did after launch. R3 measured it on the merged branch against live:
+- **More combinations, less bunching.** People with a clear signal get 487 / 475 different combinations against 433 / 430 on live, and the 10 most common take 15.4% / 18.6% against 19.9% / 19.3%. Live gives Sage 23.6% / 32.8% of primaries; the rebuild's largest primary is 11.6%.
+- **People with no clear signal** get 320 / 312 combinations against 189 / 180, where live hands 40-52% of them Sage.
+- **Early stop and the chart both add variety** rather than narrowing it.
+
+## One decision for you
+**The birth date picks the secondary for about half of people** (50% / 52%), and still 36% even when someone's quick picks are perfectly consistent, because the chart gives all 12 types a starting value. Pick one:
+- **(a) Keep it**, and say in the copy that the chart shapes the secondary.
+- **(b) Rank the secondary on answers only.** Variety stays; the birth-date sensitivity on the secondary goes away.
+
+Separately, the rule meant to stop the secondary landing on the shadow has never fired, on live or here: it compares the wrong things. Delete it, or say what it was meant to do before anyone "fixes" it, since a working version would cut variety.
+
+## What it costs
+- **The birth step itself:** in the launch week it took a median of 113 s and lost 4 of 15 starters, net 27%. It's easier now (three short screens, only the date required), but that's UNMEASURED until real people use it.
+- **Early stop:** at P = 1 it needs about 3 more quick picks than live (13.8 / 16.1 vs 10.9 / 12.9), roughly 65-70 s.
+- **The biggest leak is still the landing page,** not the app: 48% / 84% / 91% of visitors left without clicking, across the three periods. This rebuild doesn't touch the landing page.
+
+## Test results on `179b1b1`
+| Check | Result |
+|---|---|
+| Scoring reproduces R3 FINAL on this engine (both banks) | **PASS, identical**, 0 mismatches in 5,520 checks per bank |
+| App's own scorer == R3's formula (both banks) | **PASS**: 0 mismatches in 6,480 checks per bank |
+| Telemetry unit test / live round trip on the smoke DB (never prod) | **PASS** 26/26 / **PASS** 26/26 |
+| App script syntax | **PASS** (8 inline scripts, 0 errors) |
+| Test drop-off suite, incl. Continue + Skip above the fold on a small iPhone | **PASS** 41/41 |
+| Early stop | **PASS** 14/14 |
+| Full run to the reveal, Chromium and WebKit (iPhone Safari's engine) | **PASS** both, 0 console errors, 0 page errors |
+| Guest flow | **PASS** 27/27 |
+| Shared device, Origin Card | **PASS** on E1's branch; not re-run on the merged tip |
+
+## How to ship it (after ultron clears it)
+```
+git -C C:/Users/lionelke/Downloads/altego-wt/rebuild push origin integ/rebuild-2026-10-28:beta/friends-2026-10-05
+```
+This changes `server/`, so Render should deploy on its own. Then check that it actually went live (memory says root files have needed a Manual Deploy before): `curl -s https://www.alt-ego.org/app | findstr r3-prior-2026-10-28` should print a line. If it doesn't, run Render -> Manual Deploy -> Deploy latest commit.
+**Do not ship `97fa102`** (the 6-digit sign-in code) with this. Ultron has not cleared it.
+
+## What to watch in week 1
+Run: `node os/altego/beta-launch/step-funnel.mjs --days 7`. It reads your admin token from server/.env and works once this is deployed.
+1. **"Left here" at `birth`, `birth_time` and `birth_place`.** If the date screen alone loses more than about 1 in 4 starters, the birth step is the new prompt 1.
+2. **"Left here" at prompt 1 (`p8` under the new order) and `p6`.** This is the old leak. The starters and Skip are the fix being tested.
+3. **The `early_stop_choice` split, see vs keep.** It tells you whether people want the shorter test.
+4. **`signin_request` -> `signin_complete` by method.** This is save-gate conversion, measured for the first time.
+5. **Fit-check labels split by "backed" vs "moved".** If people whose answers moved them away from the chart say "Fits" just as often as people whose chart was confirmed, the chart is adding noise at P = 1.
+
+Every number here is on n = 0 real users of this build until it ships. With fewer than 20 starters, one person moves any rate by 5 points or more.

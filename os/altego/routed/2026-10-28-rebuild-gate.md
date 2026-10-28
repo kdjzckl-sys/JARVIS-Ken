@@ -48,4 +48,22 @@ Merges: `dffb675` (E3) · `9b70dff` (E2 @ce1a429) · `39dc5a5` (E1; conflict in 
 See "Results" below (filled in by E3 as each suite ran; a timeout is reported as a timeout, never a pass).
 
 ## Results
-(pending: filled in below)
+All on `179b1b1` unless marked. The PRISM session that ran E3 died at 17:28 ET (box out of RAM) before E3 wrote this section; JARVIS filled it in from E3's transcript and the suite logs it wrote (`%TEMP%/e3-*.log`), each result checked against its log, not E3's narration.
+
+| Check | Result |
+|---|---|
+| Scoring reproduces R3 FINAL (r3prior, both banks) | PASS, identical: top-1 74.1 / 64.5%, same-as-finishing 98.25 / 98.67%, 13.78 / 16.06 picks, flip 14.06 / 20.45%; 0 mismatches in 5,520 checks per bank |
+| App scorer == R3 formula (`e1-prior-verify.mjs`, both banks) | PASS: 0 pick, 0 margin, 0 starting-read mismatches in 6,480 checks per bank |
+| Telemetry schema unit test (`server/scripts/test-step-telemetry.mjs`) | PASS 26/26 |
+| Telemetry live round trip, smoke Neon branch (never prod) | PASS 26/26 |
+| App inline-script syntax | PASS (8 scripts, 0 errors) |
+| Test drop-off suite (E2's) | PASS 41/41, incl. T3b: at 375x667 Continue and Skip sit at y=629 of 667 (above the fold) |
+| Early-stop regression | PASS 14/14 (clear user offered at checkpoint 8; probe leaves every ENGINE key byte-identical) |
+| E2E intake, Chromium | PASS: reveal reached in 56 steps, 0 console errors, 0 page errors, EXIT 0 (`e3-e2e-chromium.log`) |
+| E2E intake, WebKit (iPhone Safari engine) | PASS: reveal reached in 57 steps, 0 console errors, 0 page errors, EXIT 0 (`e3-e2e-webkit.log`) |
+| Guest flow (`guest-flow.mjs`) | PASS 27/27, EXIT 0 (`e3-guest.log`); includes the 10-22 claim rules: same tab + empty account claimed, account with data not claimed, stale save intent not claimed, other tab not claimed |
+| Shared device (`shared-device.mjs`) | PASS on E1's branch at `674916f` only. **Not re-run on the integ tip.** |
+| Origin Card render (no chart / two charts x 3 themes) | PASS on E1's branch only. **Not re-run on the integ tip.** |
+| Combination variety vs live (R3, vm engine, no browser) | integ more varied than live on both banks: signal users 487 / 475 distinct primary-secondary-shadow combos vs 433 / 430, top-10 share 15.4 / 18.6% vs 19.9 / 19.3%; zero-signal users 320 / 312 vs 189 / 180. Write-up: `os/altego/benchmark/R3-TEST-DESIGN.md` ("R3 COMBOS") |
+
+Correctness note for the audit (not new in this diff): the secondary-exclusion rule compares an archetype id to a shadow name, so it never fires on live or on integ (0 of 1,680 simulated users). Kenneth decides whether to delete it or define it; either way it should not be "fixed" silently, since a working exclusion would cut variety.
