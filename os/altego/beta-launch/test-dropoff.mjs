@@ -32,8 +32,25 @@ async function fresh(viewport = { width: 375, height: 667 }) {
 }
 const flush = page => page.evaluate(() => window.AE && AE.flush(false));
 const counter = page => page.evaluate(() => document.getElementById('q-counter').textContent);
+// Birth-first builds (rebuild 2026-10-28 integration, E3): ?start=1 opens the birth step,
+// so walk it the way guest-flow T1 does (date, both "I don't know", report Continue, one
+// check) before the first prompt. On a test-first build #q-textarea shows directly.
+const walkBirthIfShown = async page => {
+  const birthFirst = await page.evaluate(() => document.getElementById('intake').classList.contains('active'));
+  if (!birthFirst) return false;
+  await page.fill('#dobMonth', '3'); await page.fill('#dobDay', '9'); await page.fill('#dobYear', '2004');
+  await page.click('.birth-pane[data-pane="1"] button[type=submit]');
+  await page.click('#birth-time-unknown');
+  await page.click('#birth-place-unknown');
+  await (await page.waitForSelector('#p1r-continue', { state: 'visible', timeout: 45000 })).click();
+  await page.waitForSelector('#reconfirm.active', { timeout: 10000 });
+  await page.click('[data-rc="yes"]');
+  return true;
+};
 const startTest = async page => {
   await page.goto(base + '/app?start=1', { waitUntil: 'load' });
+  await page.waitForSelector('#intake.active, #q-textarea', { state: 'visible', timeout: 45000 });
+  await walkBirthIfShown(page);
   await page.waitForSelector('#q-textarea', { state: 'visible', timeout: 45000 });
 };
 const answers = page => page.evaluate(() => (ENGINE.store.get(ENGINE.KEYS.phase2Answers) || []).map(a => [a.promptId, a.wordCount]));
@@ -223,6 +240,8 @@ try {
     await page.goto(base + '/app', { waitUntil: 'load' });
     await page.waitForFunction(() => typeof TEST_CONFIG === 'object' && typeof goToIntake === 'function');
     await page.evaluate(() => { TEST_CONFIG.sections = ['dilemmas', 'prompts', 'shadow']; goToIntake(); });
+    await page.waitForSelector('#intake.active, .q-phil-intro', { timeout: 45000 });
+    await walkBirthIfShown(page);   // birth-first builds: birth -> report -> check, then the test
     await page.waitForSelector('.q-phil-intro', { timeout: 45000 });
     const intro = await page.evaluate(() => ({ c: document.getElementById('q-counter').textContent, h: document.getElementById('q-text').textContent, t: document.querySelector('.q-phil-intro').textContent }));
     ok('T8 opens with taps, no early-stop promise', intro.h === 'Start with quick taps.' && intro.c === 'Quick choices' && /^Quick choices\. No right answers/.test(intro.t), JSON.stringify(intro));
