@@ -1,2 +1,12 @@
 BANK 2 (held-out): 1080 cells x 2 = 2160 users, 38880 pipeline runs, 2 workers, root C:/Users/lionelke/Downloads/altego-wt/cappin
-100/2160 users  9s  eta 194s   200/2160 users  18s  eta 172s   300/2160 users  27s  eta 166s   400/2160 users  37s  eta 164s   500/2160 users  47s  eta 156s   600/2160 users  57s  eta 149s   700/2160 users  67s  eta 139s   800/2160 users  78s  eta 133s   900/2160 users  88s  eta 123s   1000/2160 users  96s  eta 111s   1100/2160 users  105s  eta 101s   1200/2160 users  116s  eta 93s   1300/2160 users  127s  eta 84s   1400/2160 users  137s  eta 75s   1500/2160 users  148s  eta 65s   1600/2160 users  161s  eta 56s   1700/2160 users  173s  eta 47s   
+100/2160 users  9s  eta 194s   200/2160 users  18s  eta 172s   300/2160 users  27s  eta 166s   400/2160 users  37s  eta 164s   500/2160 users  47s  eta 156s   600/2160 users  57s  eta 149s   700/2160 users  67s  eta 139s   800/2160 users  78s  eta 133s   900/2160 users  88s  eta 123s   1000/2160 users  96s  eta 111s   1100/2160 users  105s  eta 101s   1200/2160 users  116s  eta 93s   1300/2160 users  127s  eta 84s   1400/2160 users  137s  eta 75s   1500/2160 users  148s  eta 65s   1600/2160 users  161s  eta 56s   1700/2160 users  173s  eta 47s   1800/2160 users  184s  eta 37s   1900/2160 users  193s  eta 26s   2000/2160 users  205s  eta 16s   2100/2160 users  216s  eta 6s   
+done in 222s
+wrote C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/runs-r3/2026-10-28T17-08-44-703Z-1b65457-bank2-R3-w0.05.json
+errors 0, fresh-path check 0 mismatches in 88
+LIVE: no chart, 8 prompts, stop 8/12/16 @0.4 top1 36.74 [34.71-38.82]  vsLive      0 [0,0]  sameLive   100  K~13.28
+off N=8 K=20 (all dilemmas)          top1 36.84 [34.81-38.92]  vsLive   0.09 [-0.09,0.28]  sameLive 99.53  K~20
+off N=8 stop 8/12/16 @0.4            top1 36.74 [34.71-38.82]  vsLive      0 [0,0]  sameLive   100  K~13.28
+off N=8 stop 4/8/12/16 @0.4          top1 36.32 [34.29-38.39]  vsLive  -0.43 [-1.01,0.15]  sameLive 97.21  K~10.5
+on N=8 K=20 (all dilemmas)           top1 29.59 [27.68-31.58]  vsLive  -7.15 [-8.51,-5.78]  sameLive  79.5  K~20  flip 21.4
+on N=8 stop 8/12/16 @0.4             top1  29.5 [27.59-31.48]  vsLive  -7.24 [-8.6,-5.89]  sameLive 79.69  K~13.13  flip 21.59
+on N=8 stop 4/8/12/16 @0.4           top1 29.02 [27.13-31]  vsLive  -7.72 [-9.17,-6.27]  sameLive 77.41  K~10.32  flip 22.11

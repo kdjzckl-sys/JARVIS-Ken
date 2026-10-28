@@ -41,8 +41,8 @@ const shot = async (name, full) => { await p.waitForTimeout(450); console.log(na
 const pane = n => p.waitForSelector(`.birth-pane[data-pane="${n}"]:not([hidden])`, { timeout: 5000 });
 const cont = n => p.click(`.birth-pane[data-pane="${n}"] button[type=submit]`);
 
-await p.goto(base + '/app?start=1', { waitUntil: 'networkidle' });
-await p.waitForSelector('#intake.active', { timeout: 15000 });
+await p.goto(base + '/app?start=1', { waitUntil: 'load', timeout: 60000 });
+await p.waitForSelector('#intake.active', { timeout: 45000 });
 await shot('1-date');
 await cont(1); await shot('1-date-error');
 console.log('  error:', JSON.stringify(await p.evaluate(() => document.getElementById('intake-errors').innerText)));

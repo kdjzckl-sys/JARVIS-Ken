@@ -1,13 +1,12 @@
 BANK 1: 1080 cells x 2 = 2160 users, 38880 pipeline runs, 2 workers, root C:/Users/lionelke/Downloads/altego-wt/cappin
-100/2160 users  13s  eta 267s   200/2160 users  24s  eta 231s   300/2160 users  43s  eta 265s   400/2160 users  57s  eta 251s   500/2160 users  69s  eta 227s   600/2160 users  79s  eta 206s   700/2160 users  88s  eta 183s   800/2160 users  97s  eta 164s   900/2160 users  107s  eta 150s   1000/2160 users  119s  eta 138s   1100/2160 users  132s  eta 127s   1200/2160 users  143s  eta 114s   1300/2160 users  154s  eta 102s   1400/2160 users  168s  eta 91s   1500/2160 users  185s  eta 81s   1600/2160 users  201s  eta 70s   1700/2160 users  216s  eta 58s   1800/2160 users  227s  eta 45s   1900/2160 users  235s  eta 32s   2000/2160 users  246s  eta 20s   2100/2160 users  260s  eta 7s   
-done in 268s
-file:///C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/r3sim.mjs:142
-ok.forEach(x => { const f = x.r[VAR.length]; if (f && f.fresh) { freshChecked++; if (f.fresh[0] !== x.r[vi('on', 8, 20)].p) freshMismatch++; if (f.fresh[1] !== x.r[vi('off', 4, 12)].p) freshMismatch++; } });
-                                                                                                                                                                                      ^
-
-TypeError: Cannot read properties of undefined (reading 'p')
-    at file:///C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/r3sim.mjs:142:183
-    at Array.forEach (<anonymous>)
-    at file:///C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/r3sim.mjs:142:4
-
-Node.js v24.13.1
+100/2160 users  17s  eta 359s   200/2160 users  41s  eta 403s   300/2160 users  74s  eta 461s   400/2160 users  96s  eta 423s   500/2160 users  115s  eta 382s   600/2160 users  130s  eta 338s   700/2160 users  145s  eta 303s   800/2160 users  161s  eta 274s   900/2160 users  175s  eta 245s   1000/2160 users  187s  eta 217s   1100/2160 users  205s  eta 197s   1200/2160 users  223s  eta 178s   1300/2160 users  242s  eta 160s   1400/2160 users  258s  eta 140s   1500/2160 users  278s  eta 122s   1600/2160 users  292s  eta 102s   1700/2160 users  312s  eta 84s   1800/2160 users  330s  eta 66s   1900/2160 users  347s  eta 47s   2000/2160 users  367s  eta 29s   2100/2160 users  384s  eta 11s   
+done in 393s
+wrote C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/runs-r3/2026-10-28T17-15-59-056Z-1b65457-bank1-R3-w0.05.json
+errors 0, fresh-path check 0 mismatches in 88
+LIVE: no chart, 8 prompts, stop 8/12/16 @0.4 top1 53.69 [51.56-55.81]  vsLive      0 [0,0]  sameLive   100  K~11.3
+off N=8 K=20 (all dilemmas)          top1 53.84 [51.7-55.95]  vsLive   0.14 [-0.22,0.5]  sameLive 99.01  K~20
+off N=8 stop 8/12/16 @0.4            top1 53.69 [51.56-55.81]  vsLive      0 [0,0]  sameLive   100  K~11.3
+off N=8 stop 4/8/12/16 @0.4          top1 52.84 [50.71-54.96]  vsLive  -0.85 [-1.44,-0.27]  sameLive 96.92  K~7.8
+on N=8 K=20 (all dilemmas)           top1 51.94 [49.81-54.07]  vsLive  -1.75 [-2.6,-0.9]  sameLive 92.66  K~20  flip 8.62
+on N=8 stop 8/12/16 @0.4             top1 51.75 [49.62-53.88]  vsLive  -1.94 [-2.76,-1.12]  sameLive 93.13  K~11.24  flip 8.9
+on N=8 stop 4/8/12/16 @0.4           top1 51.18 [49.05-53.31]  vsLive  -2.51 [-3.45,-1.56]  sameLive 90.96  K~7.8  flip 8.95
