@@ -37,26 +37,31 @@ All engineering branches start from `origin/beta/friends-2026-10-05` @ `1b65457`
 ### Event contract (E3 finalises names in its first pass; reuse existing names where they exist)
 Proposed: `birth_view`, `birth_submit` {has_time, has_place}, `origin_report_view`, `item_view` {kind: prompt|dilemma|shadow, idx}, `item_answer` {kind, idx}, `test_resume` {kind, idx}. Values are enums/small ints only, never free text, never birth data itself. `/api/events` takes anonId PER EVENT (a top-level anonId silently drops everything). Verify by reading stored rows, not the 204.
 
+#### FINAL (E3, 2026-10-28) — use exactly these. Server: `feat/step-telemetry-2026-10-28`, `server/routes/events.js`
+Every screen is a STEP on the existing pair: `AE.enterStep(step, props)` -> `intake_step_view`, `AE.submitStep(props)` -> `intake_step_submit`; leaving unsubmitted auto-sends `intake_abandon`. Props on all three are a CLOSED schema; anything else is dropped server-side:
+`index` int 1-40 · `item` / `choice` short id `[a-z0-9_.-]` · `words` int · `ms` int · `skipped` bool · `early` int · `from` start|reveal|astra · `kind` prompt|dilemma|shadow · `starter` int 1-3 · `debug` bool.
+
+| Screen / moment | Call (client) | Owner |
+|---|---|---|
+| "Aligning" interstitial (#phase2) | `enterStep('aligning')` on show, `submitStep()` when it hands off | E1 (flow start) |
+| Birth screen | `enterStep('birth', {from:'start'})` (post-reveal unlock: `from:'reveal'|'astra'`) ... `submitStep()` on valid submit | E1 |
+| Birth submitted | `AE.track('intake_birth_submit', null, {birth_time:'exact'|'approximate'|'unknown', has_place:bool, from})` — never the date/time/place | E1 |
+| Birth failed | `AE.track('intake_birth_error', null, {code, from})`, code = invalid_input / place_ambiguous / place_unresolved / geo_unreachable / chart_failed / report_failed | E1 |
+| Chart computed | `AE.track('chart_computed', null, {source:'astronomy-engine'|'meeus-ephemeris'|'golden-lookup', birth_time, from})` | E1 |
+| Origin Report screen | `enterStep('chart')` ... `submitStep()` on Continue | E1 |
+| Reconfirm prompts | `enterStep('rc1'|'rc2'|'rc3', {index})` ... `submitStep({choice:'yes'|'somewhat'|'no'})` (`'reconfirm'` = whole-screen fallback) | E1 |
+| Prompts / dilemmas / shadow | existing `p1..p8`, `ph0..ph20`, `sh1..sh8`, add `kind`; prompt submit may add `skipped:true` or `starter:1-3`, `words` | E2 |
+| Resume | `AE.track('test_resume', null, {kind, idx, from:'reload'|'return'})` — server derives the step (prompt 3 -> p3); an item that doesn't exist is dropped | E2 |
+| Early-stop offer | `AE.track('early_stop_view', null, {at: 8|12|16})` | E2 |
+| Early-stop choice | `AE.track('early_stop_choice', null, {choice:'see'|'keep', at})` | E2 |
+| Flow label | `AE.track('intake_start', null, {flow:'birth_first'|'test_first', variant?:'<id>'})` | E1 (start), E2 may set `variant` |
+| Sign-in | `signin_request` {method: google|email|code, ok} and `signin_complete` {method} | **E3, done** (auth seam: Google path now tracks + beacons before the redirect; completion fires at session boot) |
+
+Why the old ones were empty in prod (answering R1): `intake_birth_submit`, `intake_birth_error`, `chart_computed` and `signin_complete` were allowlisted but had **no client call site** (never called, not dropped). `signin_request` fired only from the magic-link path, which has been off in prod since 10-04; the Google path never tracked. The `chart` step was allowlisted but never entered.
+
+Readout: `node os/altego/beta-launch/step-funnel.mjs [--days 7 | --from D --to D] [--via any|untagged|tagged|<tag>|card:<arch>] [--include-test]` -> stages, splits (flow / early-stop choice / sign-in method / birth_time / birth error code / in-app), and per-screen viewed / submitted / skipped / **left here** (last screen seen by people who never reached the reveal) / median seconds. Server endpoint `GET /api/events/steps` (admin). Test traffic (app_view demo, props.debug, via=test-*) is excluded by default: tag your local runs `debug:true` or `?nologin=1`.
+
 ## Box rules (this machine is RAM-starved; violations have killed runs before)
 - Before any browser, e2e, benchmark or server: `python C:/Users/lionelke/Downloads/JARVIS/bin/agents/ram-floor.py --check`. Under the floor: stop, do non-heavy work, check again later. Never loop on it.
 - **Heavy lock:** one heavy job at a time box-wide. Create `os/altego/rebuild-2026-10-28/heavy.lock` containing your seat + start time before a browser/e2e/benchmark run; delete it after. If it exists and is <20 min old, do other work first. Browsers one engine at a time.
-- Ports: E1 3077, E2 3078, E3 3079, R1/R3 none. Local server: `DATABASE_URL= PORT=<port> SERVE_STATIC=1 node server.js` (stays off prod). Kill by PID/port only, never by window title.
-- Benchmarks: workers <= 2, run file tagged with your seat (`TAG=`).
-- Use the Edit tool for any line containing backslashes or regex.
-- Never `git worktree remove --force` a tree with a node_modules junction; rmdir the junction first. Worktree setup: junction `server/node_modules` to `C:/Users/lionelke/Downloads/Alt.-Ego-/server/node_modules`.
-
-## Hard rules
-- Nothing is pushed, nothing deploys, no prod DB writes. Kenneth pushes after ultron clears it.
-- Commit SHAs go into notes only after reading git's output.
-- No fabricated numbers: an unmeasured number is UNMEASURED.
-- Class A: Alt. Ego source and user data stay on Claude. No open-model pool, no Codex, no third-party LLM.
-- No user-facing claim the app can't back (e.g. "takes 5 minutes" only if timed).
-
-## Done means
-`integ/rebuild-2026-10-28` with: birth-first flow, test drop-off changes, per-screen telemetry; e2e chromium + webkit 0 errors on birth-first; guest-flow, early-stop, shared-device, native-deeplink, card-pixel-identity green (or updated with a stated reason); benchmark chart-on regression vs BASELINE; a readout script that prints per-screen drop-off; an ultron gate brief at `os/altego/routed/2026-10-28-rebuild-gate.md`; a one-page `SUMMARY.md` for Kenneth.
-
-## Log
-(agents append: date time, seat, what, commit SHA after git returns it)
-- 2026-10-28 R1: R1-FUNNEL.md written (prod events, aggregate only). Era A n=15 starts: birth net -4 (27%, median 113s), p1 -5/11 (45%), 0 losses after p2; landing is the biggest leak every era (48/84/91%); since 10-08 ~1 real starter. Blind: intake_birth_submit + signin_* never fire, no early-stop/chart events. No code changes.
-- 2026-10-28 E2 -> E3 (events, please allowlist; E2 does NOT touch events.js): (1) item_view/item_answer = the EXISTING intake_step_view / intake_step_submit (steps p1..p8, ph0..ph20, sh1..sh8, props index + ms). E2 adds props kind ('prompt'|'dilemma'|'shadow'), on prompt submit skipped:true or starter:1..3, words (int). No new names for items. (2) NEW test_resume {kind: prompt|dilemma|shadow, idx: int}, step null. (3) NEW early_stop_view {at: 8|12|16} and early_stop_choice {at: 8|12|16, choice: 'see'|'keep'} (R1 found no early-stop event; the old "See it now" submitStep was a no-op). Suggest ENUM/int validation like fit_check. Until allowlisted the server drops these silently.
-- 2026-10-28 E2 -> E1: a fresh run must clear ENGINE phase2Answers + phase2Extraction + modelRead. captureAnswer appends, newSession does not clear them, so restarting after a reload today scores old + new answers together. E2 adds the clear in goToIntake as a one-line hook (your region); keep it when you rewrite goToIntake.
+- Ports: E1 3077, E2 3078, E3 3079, R1/R3 none. Local server: `DATABASE_URL= PORT=<port>

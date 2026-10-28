@@ -13,13 +13,11 @@
 // Each base is computed once per user and its ENGINE store snapshotted, then restored per variant
 // (same trick as the app's _probeMargin); a fresh-reset spot check proves the shortcut is exact.
 // Synthetic users only: this measures recovery of a type built into the answers, not real-person truth.
-import http from 'node:http';
 import fs from 'node:fs';
-import path from 'node:path';
 import { execSync } from 'node:child_process';
-import { createRequire } from 'node:module';
 import * as BANK1 from './bank.mjs';
 import * as BANK2 from './bank2.mjs';
+import { loadEngine } from './r3vm.mjs';
 
 const HELD = process.env.BANK === '2';
 const ON = HELD ? BANK2.ON2 : BANK1.ON, NEUTRAL = HELD ? BANK2.NEUTRAL2 : BANK1.NEUTRAL;
@@ -93,26 +91,10 @@ const VAR = []; BASES.forEach(b => NS.forEach(n => KS.forEach(k => VAR.push({ b,
 const vi = (b, n, k) => VAR.findIndex(v => v.b === b && v.n === n && v.k === k);
 console.log(`${HELD ? 'BANK 2 (held-out)' : 'BANK 1'}: ${cells.length} cells x ${perCell} = ${users.length} users, ${users.length * VAR.length} pipeline runs, ${WORKERS} workers, root ${ROOT}`);
 
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
-const srv = http.createServer((q, s) => {
-  const u = decodeURIComponent(q.url.split('?')[0]); const f = path.join(ROOT, u === '/' ? '/alt-ego-app.html' : u);
-  if (!f.startsWith(path.normalize(ROOT)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); return s.end(); }
-  s.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s);
-});
-await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
-const base = 'http://127.0.0.1:' + srv.address().port;
-const require = createRequire('C:/Users/lionelke/Downloads/Alt.-Ego-/server/package.json');
-const pw = require('playwright');
-const browser = await pw.chromium.launch();
-const pages = [];
-for (let w = 0; w < WORKERS; w++) {
-  const pg = await (await browser.newContext()).newPage();
-  await pg.route('**/api/**', r => r.abort());
-  await pg.goto(base + '/alt-ego-app.html', { waitUntil: 'load' });
-  await pg.waitForFunction(() => typeof ENGINE === 'object' && typeof Astronomy === 'object', null, { timeout: 60000 });
-  await pg.evaluate(() => ENGINE.loadPhilosophy());
-  pages.push(pg);
-}
+// ENGINE runs in a Node vm (r3vm.mjs): exact parity with the Chromium path was checked on 10-28
+// (r3parity.mjs chart-off K sweep, r3parity-chart.mjs chart-on top-1/flip/retest per cell), ~150 MB vs a browser.
+const { ENGINE } = loadEngine(ROOT);
+await ENGINE.loadPhilosophy();
 
 // In-page. job = { u: {birth, flipBirth, answers, phil}, VAR, ORDER, fresh } -> [{p, m}] per VAR.
 const one = (jobs) => jobs.map(j => {
@@ -143,21 +125,12 @@ const one = (jobs) => jobs.map(j => {
 });
 
 const out = new Array(users.length);
-const CHUNK = 20;
-let next = 0, done = 0;
 const t0 = Date.now();
-await Promise.all(pages.map(async pg => {
-  while (next < users.length) {
-    const s = next; next += CHUNK;
-    const slice = users.slice(s, s + CHUNK);
-    const jobs = slice.map((u, k) => ({ u: { birth: u.birth, flipBirth: u.flipBirth, answers: u.answers, phil: u.phil }, VAR, ORDER, fresh: (s + k) % 50 === 0 }));
-    const res = await pg.evaluate(`(${one.toString()})(${JSON.stringify(jobs)})`);
-    slice.forEach((u, k) => { out[s + k] = res[k]; });
-    done += slice.length;
-    if (done % 200 < CHUNK) { const el = (Date.now() - t0) / 1000; process.stdout.write(`\r${done}/${users.length} users  ${el.toFixed(0)}s  eta ${(el / done * (users.length - done)).toFixed(0)}s   `); }
-  }
-}));
-await browser.close(); srv.close();
+for (let s = 0; s < users.length; s++) {
+  const u = users[s];
+  out[s] = one([{ u: { birth: u.birth, flipBirth: u.flipBirth, answers: u.answers, phil: u.phil }, VAR, ORDER, fresh: s % 50 === 0 }])[0];
+  if ((s + 1) % 100 === 0) { const el = (Date.now() - t0) / 1000; process.stdout.write(`\r${s + 1}/${users.length} users  ${el.toFixed(0)}s  eta ${(el / (s + 1) * (users.length - s - 1)).toFixed(0)}s   `); }
+}
 const secs = (Date.now() - t0) / 1000;
 console.log(`\ndone in ${secs.toFixed(0)}s`);
 

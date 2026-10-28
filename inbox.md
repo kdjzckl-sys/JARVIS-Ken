@@ -390,3 +390,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-28 11:58] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-27-markets-close.md (turns=8, cost=$0.8484)
 [2026-10-28 12:04] vision run INCOMPLETE: brief on 'Configuration as an execution surface' [ultron jarvis 2026-10-19 P1] was stopped mid-write; no brief saved, queue line left uncommented, Wire 2 not fired. Needs Kenneth's call on whether to re-run or reframe the topic.
 [2026-10-28 12:04] vision FAILED — API max_turns: max_turns
+- [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-10-28): git cannot index `os/altego/benchmark/r3sim.mjs` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)

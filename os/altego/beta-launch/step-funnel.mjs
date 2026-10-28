@@ -34,7 +34,7 @@ export const ORDER = [
 ];
 const STAGES = ['landing_view', 'landing_cta_click', 'app_view', 'gate_view', 'guest_start', 'intake_start',
   'intake_birth_submit', 'intake_birth_error', 'chart_computed', 'early_stop_view', 'early_stop_choice',
-  'intake_resume', 'reveal_view', 'save_gate_view', 'signin_request', 'signin_complete', 'intake_complete'];
+  'test_resume', 'reveal_view', 'save_gate_view', 'signin_request', 'signin_complete', 'intake_complete'];
 
 function envVal(name) {
   try {
@@ -91,7 +91,7 @@ function selftest() {
     include_test: false, people: 10, excluded_people: 3,
     stages: [{ name: 'landing_view', people: 10 }, { name: 'intake_start', people: 5 }, { name: 'reveal_view', people: 2 },
       { name: 'early_stop_choice', people: 2 }],
-    breakdowns: [{ name: 'early_stop_choice', value: 'stop', people: 1 }, { name: 'early_stop_choice', value: 'keep', people: 1 }],
+    breakdowns: [{ name: 'early_stop_choice', value: 'see', people: 1 }, { name: 'early_stop_choice', value: 'keep', people: 1 }],
     steps: [
       { step: 'p2', viewed: 3, submitted: 2, skipped: 0, abandoned: 0, resumed: 0, median_ms: 21000, left_here: 1 },
       { step: 'birth', viewed: 5, submitted: 4, skipped: 0, abandoned: 1, resumed: 0, median_ms: 113000, left_here: 1 },
@@ -110,7 +110,7 @@ function selftest() {
   check('median shown in seconds (birth 113)', /birth.*\s113$/m.test(txt));
   check('left-here total + biggest leaks', /never reached reveal\): 3/.test(txt) && /biggest: /.test(txt));
   check('stage share of landing (reveal 2/10 = 20%)', /reveal_view\s+2\s+20%\s+40%/.test(txt));
-  check('splits printed', /early_stop_choice\s+stop\s+1/.test(txt));
+  check('splits printed', /early_stop_choice\s+see\s+1/.test(txt));
   check('n warning under 20 starters', /n warning: 5 starters/.test(txt));
   check('excluded count printed', /excluded test browsers=3/.test(txt));
   const empty = render({ ok: true, range: {}, via: 'any', people: 0, excluded_people: 0, stages: [], steps: [], breakdowns: [] }).join('\n');
@@ -185,14 +185,14 @@ async function selftestLive(BASE, TOKEN) {
       ev(C, 'intake_step_view', 'ph8', { index: 8, item: 'ph_trolley' }, T()),
       ev(C, 'intake_step_submit', 'ph8', { choice: 'b', ms: 9000 }, T()),
       ev(C, 'early_stop_view', null, { at: 8, margin: 0.52 }, T()),
-      ev(C, 'early_stop_choice', null, { choice: 'stop', at: 8 }, T()),
+      ev(C, 'early_stop_choice', null, { choice: 'see', at: 8 }, T()),
       ev(C, 'reveal_view', 'reveal', { primary: 'sage', shadow: 'cynic' }, T()),
       ev(C, 'save_gate_view', null, { inapp: true }, T()),
       ev(C, 'signin_request', null, { method: 'google', ok: true, email: 'someone@example.com' }, T()),
       ev(C, 'signin_complete', null, { method: 'google' }, T()),
       // D: resume (valid) + resume with a bad step (dropped) + an unknown name (dropped)
-      ev(D, 'intake_resume', 'p3', { from: 'reload' }, T()),
-      ev(D, 'intake_resume', 'p99', { from: 'reload' }, T()),
+      ev(D, 'test_resume', null, { kind: 'prompt', idx: 3, from: 'reload' }, T()),
+      ev(D, 'test_resume', null, { kind: 'prompt', idx: 99, from: 'reload' }, T()),
       ev(D, 'totally_made_up', null, {}, T())
     ];
     const r1 = await fetch(`${BASE}/api/events`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ events: batch }) });
@@ -213,7 +213,7 @@ async function selftestLive(BASE, TOKEN) {
     check('stored row count = 33 valid events (2 dropped)', rows.length === 33, rows.length);
     check('top-level anonId stored nothing', !rows.some(r => r.anon_id === id('top')));
     check('unknown event name dropped', by(D, 'totally_made_up').length === 0);
-    check('resume with invalid step dropped, valid kept', by(D, 'intake_resume').length === 1 && by(D, 'intake_resume')[0].step === 'p3');
+    check('resume with invalid step dropped, valid kept', by(D, 'test_resume').length === 1 && by(D, 'test_resume')[0].step === 'p3');
     const bs = by(A, 'intake_birth_submit')[0];
     check('birth submit stored WITHOUT date/place', bs && JSON.stringify(bs.props) === JSON.stringify({ birth_time: 'unknown', has_place: true }), bs && JSON.stringify(bs.props));
     const p1 = by(A, 'intake_step_submit', 'p1')[0];
@@ -235,7 +235,7 @@ async function selftestLive(BASE, TOKEN) {
     const sp = (j, n, v) => ((j.breakdowns || []).find(r => r.name === n && r.value === v) || {}).people || 0;
     check('intake_start +3', st(after, 'intake_start') - st(before, 'intake_start') === 3, st(after, 'intake_start') - st(before, 'intake_start'));
     check('birth_first split +2', sp(after, 'intake_start', 'birth_first') - sp(before, 'intake_start', 'birth_first') === 2);
-    check('early stop split stop +1', sp(after, 'early_stop_choice', 'stop') - sp(before, 'early_stop_choice', 'stop') === 1);
+    check('early stop split see +1', sp(after, 'early_stop_choice', 'see') - sp(before, 'early_stop_choice', 'see') === 1);
     check('signin_complete google +1', sp(after, 'signin_complete', 'google') - sp(before, 'signin_complete', 'google') === 1);
     check('left_here p2 +1 (A)', stp(after, 'p2', 'left_here') - stp(before, 'p2', 'left_here') === 1);
     check('left_here birth +1 (B)', stp(after, 'birth', 'left_here') - stp(before, 'birth', 'left_here') === 1);
