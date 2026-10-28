@@ -396,3 +396,12 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-28)
 [2026-10-28 15:15] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-28-birth-first-onboarding-benchmarks.md (turns=5, cost=$0.8831)
 [2026-10-28 15:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-28-markets-preclose.md (turns=22, cost=$1.0346)
+[2026-10-28 17:36] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-27-markets-close.md (turns=7, cost=$1.0864)
+[2026-10-28T17:40:24] [P0] chairman escalation — career: TD Securities closes TONIGHT — submit NOW (12 min, Workday CXS R_1515362)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md
+[2026-10-28T17:40:24] [P0] chairman escalation — alt-ego: MONDAY-CHECKLIST: raise window closes Nov 1 (4d), YC Oct 31 (3d) — product has 0 users  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md
+[2026-10-28T17:40:24] [P0] chairman escalation — auctus: physical_address null Day 28 — set bin/outbound/gate.config.json NOW (5 min, blocks 9 HVAC emails + 397 drafts)  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md
+[2026-10-28T17:40:24] [P1] chairman escalation — alt-ego: Maybach kill question (20261025-190602) Day 3 unanswered — founder-lane restart yes/no, speedrun Oct 30 in 2 days  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md
+[2026-10-28T17:40:24] [P1] chairman escalation — jarvis: Disk-full (iCloud Photos 93.6 GB on C:): 10+ loops failing, midas PERM LOCKOUT, stark blocked — clear C: drive  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md
+[2026-10-28T17:40:24] [P1] chairman escalation — career: NCRAM closes Nov 1 (4 days) — same day as Alt. Ego raise window; hunter has packet, 12 min to submit  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md
+[2026-10-28T17:40:24] [P1] chairman escalation — career: Extro 8 moves queued (0 sent all-time) + pirate Forum follow-up CU ready for TODAY noon — send side is the constraint  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md
+[2026-10-28T17:40:24] [P1] chairman escalation — jarvis: Compass refresh 40 days overdue (due 2026-09-18) — both north-stars are fiction; run /compass refresh  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md

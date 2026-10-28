@@ -56,7 +56,12 @@ $agent        = $cfg.agent
 $ProjectDir   = if ($ProjectDir) { $ProjectDir } elseif ($cfg.projectDir) { $cfg.projectDir } else { throw "ProjectDir not set (param or config)." }
 $MaxIters     = [int]   (Pick 'maxIters'     25)
 $MaxUsd       = [double](Pick 'maxUsd'       15)
-$MaxTurns     = [int]   (Pick 'maxTurns'     30)
+# 30 -> 60 on 2026-10-28. Over the prior 30 days the successful runs of the turn-heavy
+# loops used 24-47 turns, so a 30 cap killed about half of them mid-edit (auctus-content-quality
+# 15 of 23 runs, network-outreach 11 of 21, wall-street-os 7 of 9) and the spend bought nothing.
+# The money bound is unchanged: every iteration also gets --max-budget-usd = what is left of maxUsd.
+$MaxTurns     = [int]   (Pick 'maxTurns'     60)
+$TurnCapStop  = [int]   (Pick 'turnCapStop'  2)   # stop after this many max-turns iterations in a row
 $StallWindow  = [int]   (Pick 'stallWindow'  3)
 $Model        =          Pick 'model'        'opus'
 $RawPerm      =          Pick 'permissionMode' 'bypassPermissions'
@@ -278,13 +283,56 @@ function Build-Prompt($iter, $gateText) {
   # lessons without touching 14 config files - including the ones (bmw, inbox, ultron)
   # whose templates never mentioned a ledger at all.
   if ($lessons -and $t -notmatch '\{lessons\}') { $t = $t + "`n" + $lessons }
+  # Set when the previous iteration hit max-turns; without it the next iteration re-explores
+  # from zero and dies at the same point (wall-street-os did that 7 nights running).
+  if ($script:Handoff) { $t = $t + "`n" + $script:Handoff }
   $t.Replace('{iter}', "$iter").Replace('{gate}', $gateText).Replace('{agent}', $agent).
      Replace('{goalFile}', [string]$cfg.goalFile).Replace('{planFile}', [string]$cfg.planFile).
      Replace('{lessons}', $lessons)
 }
 
-function Run-Agent($prompt, $iter) {
+# What a max-turns iteration already did, handed to the next one so it continues instead of
+# starting over. Built from the in-memory stream, not iter-N.jsonl: Tee-Object writes that
+# file as UTF-16 on PS 5.1.
+function Get-Handoff($lines) {
+  $read = New-Object System.Collections.Generic.List[string]
+  $edited = New-Object System.Collections.Generic.List[string]
+  $cmds = New-Object System.Collections.Generic.List[string]
+  $lastText = ""
+  foreach ($l in $lines) {
+    try { $o = $l | ConvertFrom-Json -ErrorAction Stop } catch { continue }
+    if ($o.type -ne "assistant" -or -not $o.message.content) { continue }
+    foreach ($c in $o.message.content) {
+      if ($c.type -eq "text" -and $c.text) { $lastText = [string]$c.text; continue }
+      if ($c.type -ne "tool_use" -or -not $c.input) { continue }
+      $fp = [string]$c.input.file_path
+      if ($fp) {
+        if (@('Edit','Write','MultiEdit','NotebookEdit') -contains $c.name) { if (-not $edited.Contains($fp)) { $edited.Add($fp) } }
+        elseif (-not $read.Contains($fp)) { $read.Add($fp) }
+      } elseif ($c.input.command) {
+        $cmd = ([string]$c.input.command) -replace '\s+', ' '
+        if ($cmd.Length -gt 140) { $cmd = $cmd.Substring(0, 140) + '...' }
+        $cmds.Add($cmd)
+      }
+    }
+  }
+  $last = { param($list, $n) if ($list.Count -le $n) { $list } else { $list.GetRange($list.Count - $n, $n) } }
+  $note = ($lastText -replace '\s+', ' ').Trim()
+  if ($note.Length -gt 600) { $note = $note.Substring(0, 600) + '...' }
+  $out = @("=== HANDOFF: the previous iteration ran out of turns before it finished ===",
+           "Continue its work. Do not re-read or re-explore what it already covered.")
+  if ($edited.Count) { $out += "Files it already edited (check their current state, then finish the change): " + ($edited -join '; ') }
+  if ($read.Count)   { $out += "Files it already read: " + ((& $last $read 25) -join '; ') }
+  if ($cmds.Count)   { $out += "Its last commands: " + ((& $last $cmds 8) -join ' | ') }
+  if ($note)         { $out += "Its last note: $note" }
+  $out += "Orient in at most 5 tool calls, then make the change and verify it. If you cannot finish, write a 3-line status into {planFile} before you stop."
+  $out += "=== END HANDOFF ==="
+  return ($out -join "`n")
+}
+
+function Run-Agent($prompt, $iter, $budgetUsd) {
   $iterLog = Join-Path $logDir "iter-$iter.jsonl"
+  $budgetArg = ([math]::Max([double]$budgetUsd, 0.25)).ToString("0.##", [System.Globalization.CultureInfo]::InvariantCulture)
   # Two things, both learned from _runner.ps1:
   #  1. Pipe empty stdin ($null |) so claude.exe doesn't block 3s waiting on stdin
   #     and emit "no stdin data received" to stderr.
@@ -295,6 +343,7 @@ function Run-Agent($prompt, $iter) {
   try {
     $lines = $null | & claude -p $prompt --output-format stream-json --verbose `
               --permission-mode $PermMode --max-turns $MaxTurns --model $Model `
+              --max-budget-usd $budgetArg `
               --settings $guardSettings `
               2>&1 | Tee-Object -FilePath $iterLog
   } finally { $ErrorActionPreference = $prevEAP }
@@ -303,6 +352,7 @@ function Run-Agent($prompt, $iter) {
     try { $o = $l | ConvertFrom-Json -ErrorAction Stop } catch { continue }
     if ($o.type -eq "result") { $result = $o }
   }
+  $script:Handoff = if ($result -and $result.subtype -eq "error_max_turns") { Get-Handoff $lines } else { $null }
   return $result
 }
 
@@ -317,6 +367,7 @@ if ($GitCheckpoint) {
 }
 
 $spent = 0.0; $history = New-Object System.Collections.Generic.List[int]; $status = "running"
+$turnCapStreak = 0; $script:Handoff = $null
 Write-Host "`n[$agent] loop  caps: $MaxIters iters / `$$MaxUsd / $MaxTurns turns  perm=$PermMode  gate: $($Checks.Count) checks" -ForegroundColor Green
 
 $gate = Run-Gate 0   # iter 0 = the seed gate, before the agent has touched anything
@@ -329,7 +380,7 @@ for ($iter = 1; $iter -le $MaxIters; $iter++) {
   Write-Host "`n[$agent] === iteration $iter ===" -ForegroundColor Cyan
   Notify @{ event="iter_start"; iter=$iter; max_iters=$MaxIters; max_usd=$MaxUsd; branch=$branch; gate=$gate.results; spent=[math]::Round($spent,2) }
 
-  $r = Run-Agent (Build-Prompt $iter $gateText) $iter
+  $r = Run-Agent (Build-Prompt $iter $gateText) $iter ($MaxUsd - $spent)
   if ($r -and $r.total_cost_usd) { $spent += [double]$r.total_cost_usd }
 
   # Ledger BEFORE the gate re-run and before any break below. A `break` on
@@ -363,7 +414,12 @@ for ($iter = 1; $iter -le $MaxIters; $iter++) {
 
   # guardrails
   if ($spent -ge $MaxUsd) { $status = "cost_cap"; break }
+  if ($r -and $r.subtype -eq "error_max_budget_usd") { $status = "cost_cap"; break }
   if ($r -and $r.is_error -and ($r.subtype -ne "error_max_turns")) { $status = "agent_error"; break }
+  # Same task overrunning its turns twice in a row is a task that doesn't fit, not bad luck.
+  # Stop and escalate instead of paying for a third identical failure.
+  if ($r -and $r.subtype -eq "error_max_turns") { $turnCapStreak++ } else { $turnCapStreak = 0 }
+  if ($turnCapStreak -ge $TurnCapStop) { $status = "turn_cap_repeat"; break }
   if ($history.Count -ge $StallWindow -and $gate.failing -gt 0) {
     $arr = $history.ToArray(); $win = $arr[($arr.Count-$StallWindow)..($arr.Count-1)]; $improved = $false
     for ($i=1; $i -lt $win.Count; $i++) { if ($win[$i] -lt $win[$i-1]) { $improved = $true; break } }
