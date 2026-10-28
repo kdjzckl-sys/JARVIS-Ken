@@ -1,19 +1,18 @@
 # Application drafts - review index
 
-Generated 2026-10-27 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-10-28 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-01 | 5 | Nomura Corporate Research and Asset Management Inc. (NCRAM) - 2027 Nomura Corporate Research & Asset Management (NCRAM) Su | yes | 74 | BUYSIDE-SELLSIDE | pending | no | [nomura-ncram-summer-analyst-2027](nomura-ncram-summer-analyst-2027.md) |
-| 2026-11-04 | 8 | Deutsche Bank - Develop with Deutsche Bank | unclear | 71 | S&T | pending | no | [deutsche-bank-develop-sophomore-2026](deutsche-bank-develop-sophomore-2026.md) |
-| 2026-11-13 | 17 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
-| 2026-11-15 | 19 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
-| 2026-11-15 | 19 | Evercore Group L.L.C. - 2028 Strategic Advisory: Mergers & Acquisitions Summer Analy | yes | 88 | IB | pending | no | [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md) |
-| 2026-11-15 | 19 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
-| 2026-12-11 | 45 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
-| 2027-01-10 | 75 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
+| 2026-11-01 | 4 | Nomura Corporate Research and Asset Management Inc. (NCRAM) - 2027 Nomura Corporate Research & Asset Management (NCRAM) Su | yes | 74 | BUYSIDE-SELLSIDE | pending | no | [nomura-ncram-summer-analyst-2027](nomura-ncram-summer-analyst-2027.md) |
+| 2026-11-06 | 9 | State Street Corporation (State Street Markets) - State Street - Markets Rising Junior Summer Internship 2027 | yes | 81 | S&T | pending | no | [state-street-markets-rising-junior-summer-2027](state-street-markets-rising-junior-summer-2027.md) |
+| 2026-11-13 | 16 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
+| 2026-11-15 | 18 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
+| 2026-11-15 | 18 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
+| 2026-12-11 | 44 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
+| 2027-01-10 | 74 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC | yes | 89 | S&T | pending | no | [graham-capital-summer-internship-2027](graham-capital-summer-internship-2027.md) |
 | none | none stated | Loop Capital Markets LLC - Taxable Sales & Trading 2027 Summer Intern | yes | 87 | S&T | pending | no | [loop-capital-taxable-sales-trading-intern-2027](loop-capital-taxable-sales-trading-intern-2027.md) |
@@ -76,10 +75,12 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [citi-early-identification](citi-early-identification.md)
 - [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md)
 - [cursor-ambassadors](cursor-ambassadors.md)
+- [deutsche-bank-develop-sophomore-2026](deutsche-bank-develop-sophomore-2026.md)
 - [deutsche-bank-early-careers-info-session](deutsche-bank-early-careers-info-session.md)
 - [deutsche-bank-virtual-insight-series](deutsche-bank-virtual-insight-series.md)
 - [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md)
 - [dv-trading-fo-trading-analyst-intern-s2027](dv-trading-fo-trading-analyst-intern-s2027.md)
+- [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md)
 - [gelber-group-discretionary-trading-internship-s2027](gelber-group-discretionary-trading-internship-s2027.md)
 - [goldman-sachs-emerging-leaders-series](goldman-sachs-emerging-leaders-series.md)
 - [group-one-trading-analyst-intern-s2027](group-one-trading-analyst-intern-s2027.md)

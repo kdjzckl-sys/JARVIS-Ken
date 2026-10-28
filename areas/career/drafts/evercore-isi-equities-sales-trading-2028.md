@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 90
 closes: 2026-11-15
-days_left: 19
+days_left: 18
 apply_url: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/evercore-isi-equities-sales-trading-2028.md
-generated: 2026-10-27
+generated: 2026-10-28
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -55,6 +55,36 @@ _(write here - this section is yours and survives every regeneration)_
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
 Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
+
+> **v2 PASTE TEXT (OUTCRY re-review 2026-10-27). Use this one-liner and cover letter, not the 09-12 ones below.**
+> The 09-12 text predates the resume's Fed-model and order-book-simulator entries (Sep 2026), so it leaves out the two
+> strongest S&T lines on the page. It also leans on the Stillman Exchange column, which is **not on the S&T PDF** you
+> attach (that variant drops it), so the letter claimed something the resume doesn't show. Every line below was checked
+> against the text of `Lionel, Kenneth Resume - S&T.pdf` (09-22). The 09-12 short-answer bank still holds, except: leave
+> out the "column every week" phrase there too.
+>
+> **One-liner:** Class of 2029, BS Mathematical Finance, 3.9. I build models, then test them against what the market
+> actually priced: my Fed reaction-function model lost to the fed funds futures strip by 18.5 points, and I published
+> that. What I have never done is say a view to someone who can trade against it.
+>
+> **Cover letter (~220 words):**
+> I built a model of the Fed's reaction function that called direction on 84.6% of 233 meetings, walk-forward. Then I
+> benchmarked it against the fed funds futures strip instead of a baseline it could beat, and the market priced moves
+> 18.5 points better. I published the loss. That result is why I want a Sales and Trading seat: the useful question was
+> never whether my view was clever, but whether it beat what was already priced.
+>
+> I am a Mathematical Finance sophomore at Seton Hall, 3.9, graduating May 2029. I also built a two-sided limit order
+> book with a market-making seat and an execution seat, then calibrated it against 1.2 million messages of real Nasdaq
+> data. The tape falsified five of my parameters before the corrected model passed 59 of 60 stylized-fact checks. As
+> Co-Vice President of the Hall Street Fund I oversee the pitch process and authored the thesis behind our 200-share
+> Merck position, so defending a view to people allowed to disagree is something I do every week.
+>
+> I have never traded. What I can offer is the habit of checking my work against the market and saying so when I lose.
+>
+> Evercore ISI sells the view itself. That is the standard I want to learn.
+>
+> *(Kept out on purpose: the Institutional Investor #1 ranking. The 09-12 letter quoted it from the posting; re-read it
+> on the live page before you add it back.)*
 
 **Score 90 - closes 2026-11-15 - time to submit ~35 min** (Oleeo account creation the
 first time, then a short form; every long answer is written below).

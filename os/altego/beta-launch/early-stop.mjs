@@ -64,7 +64,7 @@ try {
     await page.evaluate(() => { showScreen('assessment'); renderPhilLocked(8); });
     await page.click('text=Keep going');
     const r = await page.evaluate(() => ({ declined: state.phil.earlyDeclined, at12: _earlyStopReady(12), at16: _earlyStopReady(16), counter: document.getElementById('q-counter').textContent }));
-    ok('Keep going: back to choice 9, never offered again', r.declined === true && !r.at12 && !r.at16 && /Choice 9|8 done$/.test(r.counter), JSON.stringify(r));
+    ok('Keep going: back to choice 9, never offered again', r.declined === true && !r.at12 && !r.at16 && /Choice 9|(^|\D)8 done$/.test(r.counter), JSON.stringify(r));
   }
   // Only at checkpoints.
   {
@@ -93,6 +93,35 @@ try {
       return { ready, early: pick(first8), full: pick(all) };
     }, BANK.NEUTRAL);
     ok('no-signal user: if offered, the early result equals the full-test result', !r.ready || r.early === r.full, JSON.stringify(r));
+  }
+  // Birth-first with a REAL chart in the trait graph (E3 2026-10-28): the probe reads the
+  // engine's own margin (ENGINE.scoreMargin, hits in prior mode, chart term included) and
+  // the offer fires exactly when it reaches TEST_CONFIG's theta. Skipped on builds with no
+  // TEST_CONFIG / scoreMargin (pre-rebuild).
+  {
+    const page = await (await browser.newContext()).newPage();
+    const errors = []; page.on('pageerror', e => errors.push(String(e)));
+    await setup(page, 'warrior', true);
+    const r = await page.evaluate(() => {
+      if (typeof TEST_CONFIG !== 'object' || typeof ENGINE.scoreMargin !== 'function') return { skip: true };
+      const raw = { rawName: '', rawDate: '1994-06-21', rawTime: '14:30', birthTimeConfidence: 'exact', rawPlaceText: 'Newark, NJ' };
+      const res = ENGINE.intakeBirth(raw, { canonical: 'Newark, NJ', lat: 40.74, lon: -74.17, tz: 'America/New_York' });
+      if (res && res.ok === false) return { err: 'intake' };
+      ENGINE.computeChart(); ENGINE.buildTraitGraph();
+      const tg = ENGINE.store.get(ENGINE.KEYS.traitGraph);
+      const margin = _probeMargin(state.phil.answers);
+      const theta = TEST_CONFIG.dilemmas.earlyStop.theta;
+      ENGINE.commitPhilosophy(state.phil.answers);
+      const sc = ENGINE.runScoringPipeline().scoreCard;
+      return { source: tg && tg.source, mode: sc.scoreMode, margin, direct: ENGINE.scoreMargin(sc), theta, ready: _earlyStopReady(8) };
+    });
+    if (r.skip) ok('chart-on probe (skipped: pre-rebuild build)', true);
+    else {
+      ok('chart-on: trait graph carries the chart', r.source === 'chart', JSON.stringify(r));
+      ok('chart-on: probe margin == ENGINE.scoreMargin of the same answers', typeof r.margin === 'number' && Math.abs(r.margin - r.direct) < 1e-9, JSON.stringify(r));
+      ok('chart-on: offer fires iff margin >= TEST_CONFIG theta', r.ready === (r.margin >= r.theta), JSON.stringify(r));
+      ok('chart-on: no page errors', errors.length === 0, errors.slice(0, 2).join(' | '));
+    }
   }
 } finally { await browser.close(); }
 const failed = results.filter(x => !x).length;
