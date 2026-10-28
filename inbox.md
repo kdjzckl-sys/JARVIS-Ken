@@ -374,3 +374,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-28 18:18] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7441)
 - [2026-10-28 18:21] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-10-28 18:43] [CLIP-REVIEW] **The Agent SDK** -- auto-ingest returned no verdict (`SKIPPED — empty clipping, no article content captured`), run `/ingest 2026-10-28-the-agent-sdk` manually
+[2026-10-28 19:26] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-28-extro-daily.md (turns=25, cost=$3.8952)
+[2026-10-28 19:29] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-10-28-extro-daily.md at 11/20, retry skipped (cap=2 median=2.93) - weakest: voice_fit (The brief contains no draft text (only a pointer to the drafts file), so Kenneth's voice can't be checked, and it never says outright that Kenneth sends each message himself; 'sent: 0' and 'Kenneth's three moves' only imply it.)

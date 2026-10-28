@@ -62,8 +62,8 @@ All on `179b1b1` unless marked. The PRISM session that ran E3 died at 17:28 ET (
 | E2E intake, Chromium | PASS: reveal reached in 56 steps, 0 console errors, 0 page errors, EXIT 0 (`e3-e2e-chromium.log`) |
 | E2E intake, WebKit (iPhone Safari engine) | PASS: reveal reached in 57 steps, 0 console errors, 0 page errors, EXIT 0 (`e3-e2e-webkit.log`) |
 | Guest flow (`guest-flow.mjs`) | PASS 27/27, EXIT 0 (`e3-guest.log`); includes the 10-22 claim rules: same tab + empty account claimed, account with data not claimed, stale save intent not claimed, other tab not claimed |
-| Shared device (`shared-device.mjs`) | PASS on E1's branch at `674916f` only. **Not re-run on the integ tip.** |
-| Origin Card render (no chart / two charts x 3 themes) | PASS on E1's branch only. **Not re-run on the integ tip.** |
+| Shared device (`shared-device.mjs`) | PASS 12/12 on `179b1b1`, 0 page errors (re-run by JARVIS 2026-10-28 evening against a static serve of the worktree, `/api/**` aborted). Includes R1 503-then-B, R2 handoff, R4a-d push/pull ownership races. |
+| Origin Card render (`server/scripts/test-origin-card.mjs`) | PASS 13/13 on `179b1b1`: chart A vs chart B vs no chart give byte-identical PNGs in both themes (ink, paper; Glow retired 10-18, so 2 themes, not 3), not vacuous (10/10 marks drawn), theme-name prototype keys rejected, 0 page errors. |
 | Combination variety vs live (R3, vm engine, no browser) | integ more varied than live on both banks: signal users 487 / 475 distinct primary-secondary-shadow combos vs 433 / 430, top-10 share 15.4 / 18.6% vs 19.9 / 19.3%; zero-signal users 320 / 312 vs 189 / 180. Write-up: `os/altego/benchmark/R3-TEST-DESIGN.md` ("R3 COMBOS") |
 
 Correctness note for the audit (not new in this diff): the secondary-exclusion rule compares an archetype id to a shadow name, so it never fires on live or on integ (0 of 1,680 simulated users). Kenneth decides whether to delete it or define it; either way it should not be "fixed" silently, since a working exclusion would cut variety.

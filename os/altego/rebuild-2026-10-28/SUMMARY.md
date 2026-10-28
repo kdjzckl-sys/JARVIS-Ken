@@ -44,7 +44,8 @@ Separately, the rule meant to stop the secondary landing on the shadow has never
 | Early stop | **PASS** 14/14 |
 | Full run to the reveal, Chromium and WebKit (iPhone Safari's engine) | **PASS** both, 0 console errors, 0 page errors |
 | Guest flow | **PASS** 27/27 |
-| Shared device, Origin Card | **PASS** on E1's branch; not re-run on the merged tip |
+| Shared device (a second person on the same browser) | **PASS** 12/12 on the merged tip |
+| Origin Card (the share card never carries the chart, both themes) | **PASS** 13/13 on the merged tip |
 
 ## How to ship it (after ultron clears it)
 ```
