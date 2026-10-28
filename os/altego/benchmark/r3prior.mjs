@@ -211,6 +211,7 @@ for (const P of (process.env.R3_PSTOP ? process.env.R3_PSTOP.split(',').map(Numb
 }
 
 fs.mkdirSync(DIR + 'runs-r3/', { recursive: true });
+{ const g8 = grid.filter(x => x.u.on === 8), g0 = grid.filter(x => x.u.on === 0); const mT = g => g.reduce((a, x) => a + x.cp.upd[ai[x.u.T]] / HIT, 0) / g.length; out.meta.trueTypeHitsPerOnAnswer = +((mT(g8) - mT(g0)) / 8).toFixed(3); }
 out.meta.mode = MODE; out.meta.TK = TK; out.meta.KW0 = Object.fromEntries(A.map((k, j) => [k, +KW0[j].toFixed(3)])); out.meta.MU = MU; out.meta.SD = SD; out.meta.archOrder = A;
 const file = DIR + 'runs-r3/' + out.meta.ran.replace(/[:.]/g, '-') + '-' + out.meta.appCommit + '-bank' + (HELD ? 2 : 1) + '-prior-' + MODE + (process.env.R3_D ? '-D' + process.env.R3_D : '') + '.json';
 fs.writeFileSync(file, JSON.stringify(out, null, 1));

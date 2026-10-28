@@ -286,6 +286,16 @@
    "file": "areas/career/roles/state-street-markets-rising-junior-summer-2027.md",
    "blocks": [
     {
+     "title": "Notes",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Held at `watch` on one question only: Boston. The seat is in Boston and the posting states no housing. Under the 10-19 rule, \"can I afford housing there\" is your call. If yes, set `status: open` and submit from here. If no, set `status: killed` with `drop_reason: \"location: Boston, no housing (Kenneth)\"`."
+      }
+     ]
+    },
+    {
      "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
      "kind": "copy",
      "items": [
@@ -414,7 +424,7 @@
    "score": 90,
    "apply_url": "https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB",
    "time_to_submit": "",
-   "cv_path": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
    "file": "areas/career/roles/evercore-isi-equities-sales-trading-2028.md",
    "blocks": [
     {
@@ -426,6 +436,89 @@
        "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
       }
      ]
+    },
+    {
+     "title": "The one-liner to lead with",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Class of 2029, BS Mathematical Finance, 3.9. I write the research and I run the room it gets\npresented in - Co-VP of Seton Hall's student-managed fund, covering healthcare, and a weekly\nmacro and policy column. What I have never done is say a view to someone who can trade against it."
+      }
+     ]
+    },
+    {
+     "title": "Tailored resume bullets - every line traces to `Lionel, Kenneth Resume - S&T.pdf`",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "- Co-Vice President, Hall Street Fund (Seton Hall's student-managed investment fund) - oversee\n  the fund's pitch process and set the agenda for general meetings; interview incoming analysts\n  alongside the Presidents; run its external programming - speaker events, office visits and\n  networking nights. Produce healthcare-sector equity research and pitch investment ideas to the\n  investment committee; authored the thesis behind a 200-share allocation to Merck & Co.;\n  develop sector views from company filings, sell-side estimates and macro data and defend them\n  against committee challenge. *(The leadership half leads deliberately. The posting's stated\n  qualification is \"strong interpersonal skills and ability to articulate ideas\" - this is the only\n  evidence on the page for it, and the first draft of this packet cut it.)*\n- Staff Writer, Stillman Exchange - publish equity and macro research on market-moving events -\n  rate decisions, earnings and policy - translating them into concise, thesis-driven analysis\n  on a weekly deadline. *(Evercore ISI's own page says coverage spans macro and policy as well\n  as sector. This is the closest line on the page to what ISI actually sells.)*\n- Point72 Equity Research Case Study (Oct 2025) - Li Auto Inc. (NASDAQ: LI) - built a\n  three-statement model, DCF and comparable company analysis; owned the valuation build and the\n  sensitivity case, stress-testing the price target against delivery volume and gross-margin\n  assumptions before the team committed to the rating.\n- Investment Banking Intern - Deal Sourcing, Acquisition Network (Oct 2025-Mar 2026) - screened\n  300+ lower middle-market targets through CIMs, P&Ls and full financial statements, assessing\n  business quality, earnings durability, customer concentration and acquisition fit; advanced 100+\n  to the pre-LOI stage. (The posting prefers \"relevant internship experience.\" This is it.)\n- Python and Excel, on the technical skills line - used to build and run production systems on\n  Postgres backends. *(Named deliberately and narrowly. The trading rotation covers Cash,\n  Electronic, Options and Program - two of those four are systematic, and this is the only line on\n  the page that reads on them. He has never traded. Do not let this bullet imply he has.)*\n- BS Mathematical Finance, Seton Hall University (Stillman School of Business), GPA 3.9/4.0,\n  expected May 2029.\n\nCUT from the first draft and staying cut: the High Finance Club Exxon/Pioneer bullet. It is the\nstrongest line he owns and it belongs on the M&A application, not this one - an M&A\nretrospective on a closed 2023 deal, pointed at a desk that trades cash, electronic, options and\nprogram, spends a slot it does not earn. It is still on the attached PDF, so nothing is hidden."
+      }
+     ]
+    },
+    {
+     "title": "Cover letter / statement of interest - paste",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "I have written the pitch and defended it to a committee that could vote it down. What I have never\ndone is say a view out loud to someone who can trade against it in the next minute. That gap is why\nI want a Sales and Trading seat, and why I want it at a research firm rather than a bank.\n\nI am a Mathematical Finance sophomore at Seton Hall, 3.9, graduating May 2029. As Co-Vice President\nof the Hall Street Fund I cover healthcare, authored the thesis behind our 200-share Merck\nposition, and build sector views out of filings, sell-side estimates and macro data that I then\nhave to hold under challenge. I also run the fund's pitch process and its external programming -\nspeaker events, office visits, networking nights - so the half of this desk that is talking to\npeople is the half I already do every week. On a Point72 case I owned the valuation build and the\nsensitivity work on Li Auto. And I write on rate decisions, earnings and policy weekly for the\nStillman Exchange, which is ISI's macro and policy beat at a student's scale.\n\nStraight about the gap: two real pitches, not dozens, and no trading experience at all. What I am\noffering is the research half done properly and a year of having to say it in a room. Evercore ISI's\nproduct is the view itself - Institutional Investor ranked it #1 in US equity research last year -\nand I would rather learn that standard where the research is the business than where it is an input\nto something else being sold.\n\n*(~245 words. Every figure traces to the attached FINANCE PDF; the II ranking is quoted from\nEvercore's own posting.)*"
+      }
+     ]
+    },
+    {
+     "title": "Short-answer bank",
+     "kind": "answers",
+     "items": [
+      {
+       "label": "Why sales and trading rather than banking?",
+       "text": "Because I have already seen what a slow feedback loop does to judgement. In the deal-sourcing seat\nI held I would screen a company and find out months later, or never, whether the read was any good.\nI want the version where the market marks you. And the specific thing I am short of is not analysis\n- it is having a view priced."
+      },
+      {
+       "label": "Why Evercore ISI specifically?",
+       "text": "Because independence is not a slogan here, it is the business model, and it changes what the\nresearch is for. At a bank, research sits next to things the bank is trying to sell. At ISI the\nview is the product - which is why Institutional Investor ranks it #1 on a weighted basis in US\nequity research and why I would rather learn the standard here. The narrower reason: healthcare is\nthe sector I actually cover for our fund, and macro and policy is what I write on every week, and\nboth of those are named coverage areas rather than things I am hoping map across."
+      },
+      {
+       "label": "Sales or trading - which one, and commit.",
+       "text": "Sales. The thing I can already evidence is holding a view and defending it to someone who is\nallowed to disagree - that is a fund committee twice a semester and a column every week, and it is\nthe sales job in miniature. Trading I would be starting from zero, and I would rather say that than\nclaim a preference I cannot support. If the rotation shows me I am wrong about myself, that is a\ngood outcome and cheap to find out."
+      },
+      {
+       "label": "",
+       "text": "Walk me through your Merck thesis. YOURS - prepare it, do not improvise.\nYou wrote it; this board will not reconstruct it from a resume line. Before you submit, write the\ntwo-minute version: the thesis, the number that mattered, the main risk, and what would make you\nwrong. Expect the follow-up \"how big is the fund?\" - the 200-share figure is on your resume and\ninvites it. Have the answer ready rather than discovering the question live."
+      },
+      {
+       "label": "",
+       "text": "Pitch me a stock. YOURS, and it is the highest-value hour in this application.\nThis is the literal deliverable the internship ends with, so it is the question most likely to\ndecide the interview. One name, one number you would want to see, one thing that would make you\nwrong. Hunter will not invent an investment view you would have to defend. Route it to\n`belfort` the moment this converts."
+      },
+      {
+       "label": "",
+       "text": "What is a market view you hold right now? YOURS - and it has a shelf life.\nAnything written here would be stale by the interview. Build it off the beat you already write on\nfor the Stillman Exchange, because it is defensible that you actually follow it. Refresh it the\nweek of any conversation."
+      },
+      {
+       "label": "Why should we take a sophomore?",
+       "text": "Because the objection to a sophomore is markets knowledge, and I would rather answer that than talk\nabout work ethic. I do not have markets knowledge yet - I have a weekly macro and policy column, a\nhealthcare sector I cover properly, the BofA Global Markets S&T and Citi Markets Quantitative\nAnalysis Forage programmes, which are exercises and not experience, and no tape time. What I do\nhave is two full years of runway to fix that before a full-time seat, which is more than a junior\napplying to the same desk has."
+      },
+      {
+       "label": "",
+       "text": "What do you read? YOURS - answer truthfully, do not perform it."
+      }
+     ]
+    },
+    {
+     "title": "Referral path",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "None in CRM at Evercore or Evercore ISI - 212 contact files re-grepped 2026-09-12. The three\nfiles that mention the name do so incidentally and none is a path: `matthew-raskin.md` is Deutsche\nBank, `paul-duffy.md` lists Evercore only as a prior firm in a news article whose ordering the file\nitself flags as imprecise, and `nayeem-azan.md` mentions it about a different person.\n\nONE GENUINE ADJACENT LEAD, HANDED TO EXTRO, NOT ACTIONED HERE. `nayeem-azan.md` records\nJames Demchuk, a Co-Chief Development Officer at Baruch's Investment Management Group, named on\n`baruchimg.com/about` with an upcoming Evercore Restructuring internship. One degree from a\ncontact already in the CRM, a student rather than a gatekeeper, and a peer about to work there is a\nbetter read on the process than a cold MD note.\n\nNo outreach is drafted here - extro owns messages to humans, and its queue is saturated (212\ncontacts, 0 sends on record). If extro works exactly one new name this month, this is the one."
+      }
+     ]
+    },
+    {
+     "title": "What's missing - you must supply",
+     "kind": "missing",
+     "items": []
     }
    ]
   },
@@ -593,10 +686,20 @@
    "insight": false,
    "score": 84,
    "apply_url": "https://fellows.thrivecap.com/",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~35 minutes,",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
    "file": "areas/career/roles/thrive-capital-summer-fellowship.md",
    "blocks": [
+    {
+     "title": "Notes",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Where to apply: https://fellows.thrivecap.com/ → the Apply button on that page. Closes 2026-12-11 (stated). 45 days out as of 10-27.\n\nResume: `Lionel, Kenneth Resume - AI FOUNDER.pdf` (`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`). Every number below matches that page as read 10-27.\n\nLocation choice: New York.\n\nTime to submit: ~35 minutes, if the form asks for the prompts below. Thrive does not publish its questions, so the bank covers the four a venture fellowship nearly always asks. Open the form first and check which of these it actually wants before pasting anything. The one instruction the page does state, verbatim: \"we encourage you to articulate in your application ideas that reflect your own interests.\" So the \"idea\" answer (A3) is the one that carries this application. Spend your edit time there.\n\n---"
+      }
+     ]
+    },
     {
      "title": "A1: \"Tell us about yourself\" / \"Why Thrive?\" (~200 words)",
      "kind": "copy",
@@ -676,8 +779,8 @@
    "insight": false,
    "score": 73,
    "apply_url": "https://www.foxcareers.com/Search/JobDetail/R50034000/summer-2027-fox-corporation-internship-program-ad-sales-fox-corporation?pageLanguage=en-US",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~15 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - SALES.pdf",
    "file": "areas/career/roles/fox-ad-sales-intern-s2027.md",
    "blocks": [
     {
@@ -741,8 +844,8 @@
    "insight": false,
    "score": 91,
    "apply_url": "https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-2500487b4d05/application",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~12 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
    "file": "areas/career/roles/quadrillion-labs-swe-intern-s2027.md",
    "blocks": [
     {
@@ -757,7 +860,7 @@
     },
     {
      "title": "The one-liner to lead with",
-     "kind": "copy",
+     "kind": "info",
      "items": [
       {
        "label": "",
@@ -825,7 +928,7 @@
    "score": 89,
    "apply_url": "https://job-boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005",
    "time_to_submit": "",
-   "cv_path": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
    "file": "areas/career/roles/graham-capital-summer-internship-2027.md",
    "blocks": [
     {
@@ -900,7 +1003,7 @@
    "score": 87,
    "apply_url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01ae5c98413e5&source=&lang=en",
    "time_to_submit": "",
-   "cv_path": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
    "file": "areas/career/roles/loop-capital-taxable-sales-trading-intern-2027.md",
    "blocks": [
     {
@@ -978,8 +1081,8 @@
    "insight": false,
    "score": 84,
    "apply_url": "https://job-boards.greenhouse.io/gardacp/jobs/4934006004",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~10 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
    "file": "areas/career/roles/garda-rates-trading-analyst-intern-s2027.md",
    "blocks": [
     {
@@ -1017,7 +1120,7 @@
    "score": 83,
    "apply_url": "https://job-boards.greenhouse.io/fiveringsllc/jobs/5394515008",
    "time_to_submit": "",
-   "cv_path": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
    "file": "areas/career/roles/five-rings-link.md",
    "blocks": [
     {
@@ -1081,8 +1184,8 @@
    "insight": true,
    "score": 83,
    "apply_url": "https://careers-sig.icims.com/jobs/11259/login",
-   "time_to_submit": "",
-   "cv_path": "Lionel, Kenneth Resume - S&T.pdf",
+   "time_to_submit": "~15 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
    "file": "areas/career/roles/sig-discovery-program.md",
    "blocks": [
     {
@@ -1221,8 +1324,8 @@
    "insight": false,
    "score": 82,
    "apply_url": "https://job-boards.greenhouse.io/gardacp/jobs/6163540004",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~10 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
    "file": "areas/career/roles/garda-credit-trading-analyst-intern-s2027.md",
    "blocks": [
     {
@@ -1259,8 +1362,8 @@
    "insight": false,
    "score": 82,
    "apply_url": "https://icbpjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LazardStudentCareers/job/6613",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~20 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
    "file": "areas/career/roles/lazard-am-portfolio-manager-summer-internship-2027.md",
    "blocks": [
     {
@@ -1373,8 +1476,8 @@
    "insight": false,
    "score": 82,
    "apply_url": "https://www.verition.com/open-positions?gh_jid=5214825007",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~12 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
    "file": "areas/career/roles/verition-investment-internship-2027.md",
    "blocks": [
     {
@@ -1436,10 +1539,20 @@
    "insight": false,
    "score": 81,
    "apply_url": "https://mercatus.tfaforms.net/5099527",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~25 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\.pdf",
    "file": "areas/career/roles/emergent-ventures.md",
    "blocks": [
+    {
+     "title": "Notes",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Employer: Mercatus Center at George Mason University · Programme: Emergent Ventures ·\nRolling, no deadline · Time to submit: ~25 minutes — longer than the board previously\nsaid, and the reason is below.\n\nApply at: https://mercatus.tfaforms.net/5099527\n(re-verified live 2026-08-31 — form renders as \"Emergent Ventures Grant Application\")\n\n### ⚠ THREE CONSTRAINTS THIS BOARD DID NOT KNOW UNTIL TODAY. EACH ONE BREAKS THE OLD PACKET.\n\n1. Attach the `.docx`, NOT the `.pdf`. The upload accepts\n`bmp gif jpg jpeg png qtf tif doc docx key keynote numbers odp ods odt pages xls xlsx` and\nstates \"Please note the acceptable file types (no PDF's)\". Every other item in this queue\ntakes the PDF. This one takes\n`Lionel, Kenneth Resume - AI FOUNDER.docx` from\n`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`. A packet that said \"attach your resume\"\nwould have handed the form a file it rejects.\n\n2. The proposal is capped at 1,500 words and has a mandated multi-part structure. Every\nprior version of this packet was written with no idea a limit existed.\n\n3. Part two is a deliberate trick question, verbatim: *\"what is one mainstream or\n'consensus' view that you absolutely agree with? (This is our version of a 'trick' question,\nreversing the now-fashionable contrarianism.)\"* Answering this with a contrarian take fails\nit by answering it. Draft below.\n\nATS: N/A for the hard gate — this form takes a `.docx`, so the PDF text-layer check does not\ngovern. The AI FOUNDER variant passed all hard checks on 2026-08-31 and the `.docx` is\ngenerated from the same `content.py` source, so the content is identical.\n\n⚠ READ THE FORM'S OWN FOUR PROMPTS BEFORE PASTING. Retrieval this pass confirmed the\nproposal has four parts and a 1,500-word cap, and captured part two verbatim — it did\nnot capture parts one, three and four. Hunter is not inventing them. The material below\ncovers the ground EV's public guidance describes; map it onto the actual prompts when the\nform is open rather than pasting blind."
+      }
+     ]
+    },
     {
      "title": "What he should ask for",
      "kind": "copy",
@@ -1619,8 +1732,8 @@
    "insight": false,
    "score": 81,
    "apply_url": "https://job-boards.greenhouse.io/xai/jobs/5255116007",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~15 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
    "file": "areas/career/roles/xai-business-operations-intern-s2027.md",
    "blocks": [
     {
@@ -1647,8 +1760,8 @@
    "insight": false,
    "score": 80,
    "apply_url": "https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/venture-capital-investment-intern-fall-2026-66411a4b/apply?locale=en",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~25 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
    "file": "areas/career/roles/hof-capital-vc-investment-intern.md",
    "blocks": [
     {
@@ -1829,7 +1942,7 @@
    "score": 78,
    "apply_url": "https://job-boards.greenhouse.io/gardacp/jobs/6179468004",
    "time_to_submit": "",
-   "cv_path": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
    "file": "areas/career/roles/garda-mortgages-trading-analyst-intern-s2027.md",
    "blocks": [
     {
@@ -2003,10 +2116,20 @@
    "insight": true,
    "score": 78,
    "apply_url": "https://forms.seo-usa.org/4937761",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~8 minutes for the form",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
    "file": "areas/career/roles/seo-career-financial-services.md",
    "blocks": [
+    {
+     "title": "Notes",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Where to apply: https://forms.seo-usa.org/4937761 (the \"Apply Now\" form on career.seo-usa.org/apply-faq/).\nCloses: rolling. Summer candidates are reviewed \"October through April\", and the reply takes \"6-8 weeks\", so applying\nthis week lands a reply around mid-December, before most Summer 2027 S&T seats are filled.\n\nTime to submit: ~8 minutes for the form. Then ~5 minutes to upload the resume on Blackboard once SEO sends access,\nand a 20-30 minute welcome call later. The form's first page has no essay prompts.\n\nResume: `Lionel, Kenneth Resume - S&T.pdf` (`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`).\n\nTrack to pick: Markets (training in \"bond yields and valuation, equities, portfolio construction, and fixed income\")."
+      }
+     ]
+    },
     {
      "title": "Form fields (paste)",
      "kind": "copy",
@@ -2046,10 +2169,20 @@
    "insight": false,
    "score": 78,
    "apply_url": "https://jobs.ashbyhq.com/simular/0597dd82-d5e7-4d3d-b434-7396a81c91d4/application",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~18 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - SALES.pdf",
    "file": "areas/career/roles/simular-gtm-intern-growth-ops.md",
    "blocks": [
+    {
+     "title": "Notes",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Employer: Simular · Role: GTM Intern, Growth Operations · No deadline stated ·\nTime to submit: ~18 minutes — the form is long but only one field is real writing, and it is\nwritten below.\n\nApply at: https://jobs.ashbyhq.com/simular/0597dd82-d5e7-4d3d-b434-7396a81c91d4/application\n\nCV to attach: `Lionel, Kenneth Resume - SALES.pdf` from\n`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`. ATS: PASS (2026-09-06)."
+      }
+     ]
+    },
     {
      "title": "The form, field by field — retrieved from Simular's own Ashby form definition 2026-09-06",
      "kind": "copy",
@@ -2082,7 +2215,7 @@
     },
     {
      "title": "The one-liner, if a conversation starts",
-     "kind": "copy",
+     "kind": "info",
      "items": [
       {
        "label": "",
@@ -2232,9 +2365,19 @@
    "score": 75,
    "apply_url": "https://contrarycap.typeform.com/ContraryVP2026",
    "time_to_submit": "",
-   "cv_path": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - AI FOUNDER.pdf",
    "file": "areas/career/roles/contrary-venture-partner.md",
    "blocks": [
+    {
+     "title": "Notes",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Where to apply: https://contrarycap.typeform.com/ContraryVP2026 — *\"VP Program Application\n2026.\"* Seventeen fields; six required short ones and FOUR required long-text answers. The form\nstates \"Takes 7+ minutes.\" Realistically ~20 minutes with the four answers below pasted in.\n\nResume: `Lionel, Kenneth Resume - AI FOUNDER.pdf`. Note the field is optional and phrased\nprecisely: \"Attach your resume if it includes anything your profiles/links don't describe.\"\nAttach it — the FOMC engine, the order book simulator, the Merck thesis and the Acquisition\nNetwork deal seat are not on his LinkedIn in that detail.\n\n### The form answers the eligibility question this file could not.\n\"What year do you graduate?\" is a required multiple choice and its options are 2027 | 2028 |\n2029 | 2030+. 2029 is a selectable answer. Contrary publishes no graduation window in prose,\nand the board recorded that as an absence rather than inferring one — the form resolves it\nfirst-party. He selects 2029 and the form accepts it.\n\n---"
+      }
+     ]
+    },
     {
      "title": "The short fields",
      "kind": "copy",
@@ -2324,10 +2467,20 @@
    "insight": false,
    "score": 75,
    "apply_url": "https://job-boards.greenhouse.io/flowtraders/jobs/8047166",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~20 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
    "file": "areas/career/roles/flow-traders-quantitative-trading-intern-s2027.md",
    "blocks": [
+    {
+     "title": "Notes",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Form (Greenhouse, 11 fields, read from the boards API 2026-09-03): First Name · Last Name ·\nEmail · Phone · Resume/CV (required) · Essay (required, 100–250 words, AI-screened) ·\nWhat school do you currently attend? · Expected graduation date · Flow Traders sponsored event\nattended? (opt) · Other active offers / late-stage processes + deadlines? (opt) · Require\nsponsorship now or in the future?\n\nAnswers (profile.yml, verified): Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 ·\nSeton Hall University · May 2029 · Event: leave blank · Other offers: truthfully, blank\nunless something is live · Sponsorship: No.\n\nCV to attach: `Lionel, Kenneth Resume - S&T.pdf` from\n`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`. ATS: hard checks PASS 2026-09-03; 35% coverage,\nmisses are the firm's own nouns."
+      }
+     ]
+    },
     {
      "title": "Resume bullets — the S&T PDF carries these; read order for a trading screener",
      "kind": "copy",
@@ -2486,7 +2639,7 @@
    "score": 74,
    "apply_url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01add43940fbc&source=&lang=en",
    "time_to_submit": "",
-   "cv_path": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
    "file": "areas/career/roles/loop-capital-municipal-sales-trading-intern-2027.md",
    "blocks": [
     {
@@ -2556,8 +2709,8 @@
    "insight": false,
    "score": 74,
    "apply_url": "https://jobs.ashbyhq.com/reviserobotics/406e99a2-51df-4229-adb9-451755691e77/application",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~12 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - SALES.pdf",
    "file": "areas/career/roles/revise-robotics-bd-intern.md",
    "blocks": [
     {
@@ -2602,7 +2755,7 @@
     },
     {
      "title": "The one-liner, if a conversation starts",
-     "kind": "copy",
+     "kind": "info",
      "items": [
       {
        "label": "",
@@ -2639,8 +2792,8 @@
    "insight": false,
    "score": 74,
    "apply_url": "https://jobs.ashbyhq.com/rilla/450c6d61-15d8-40b8-8f72-bfbe49935831",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~25 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - SALES.pdf",
    "file": "areas/career/roles/rilla-generalist-intern-2027.md",
    "blocks": [
     {
@@ -2791,7 +2944,7 @@
    "insight": false,
    "score": 72,
    "apply_url": "https://jobs.ashbyhq.com/auctor/9d67c881-3ca7-4616-a059-e94c03e19607/application",
-   "time_to_submit": "",
+   "time_to_submit": "~10 minutes",
    "cv_path": "",
    "file": "areas/career/roles/auctor-swe-intern.md",
    "blocks": [
@@ -2855,7 +3008,7 @@
    "score": 70,
    "apply_url": "mailto:interns@brownstone.com",
    "time_to_submit": "",
-   "cv_path": "",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
    "file": "areas/career/roles/brownstone-investment-group-internship-2027.md",
    "blocks": [
     {
@@ -2907,8 +3060,8 @@
    "insight": false,
    "score": 48,
    "apply_url": "https://jobs.ashbyhq.com/anthelioncap/5e2ea37b-2369-474e-b717-c24c60976e96/application",
-   "time_to_submit": "",
-   "cv_path": "",
+   "time_to_submit": "~10 minutes",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
    "file": "areas/career/roles/anthelion-capital-quant-dev-research-intern-2026-2027.md",
    "blocks": [
     {

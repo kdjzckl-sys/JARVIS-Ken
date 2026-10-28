@@ -66,6 +66,18 @@ def clean(s):
     return out.strip()
 
 
+RESUME_DIR = pathlib.Path(r"C:\Users\lionelke\Downloads\resume-2026-08")
+
+
+def cv_path(pk):
+    """The resume PDF a packet names. Older packets give a bare filename plus the folder."""
+    m = re.search(r"`([^`]*?\.pdf)`", pk, re.I)
+    if not m:
+        return ""
+    p = pathlib.PureWindowsPath(m.group(1))
+    return str(p if p.is_absolute() else RESUME_DIR / p.name)
+
+
 def split_paragraphs(body):
     return [p.strip() for p in re.split(r"\n\s*\n", body.strip()) if p.strip()]
 
@@ -77,21 +89,19 @@ def parse_packet(text):
     | info (shown, not a paste target: header, where to apply, referral, CV/ATS).
     """
     pk = packet_section(text)
-    blocks, meta = [], {"time_to_submit": "", "cv_path": ""}
-    parts = re.split(r"^### +(.+)$", pk, flags=re.M)
+    blocks, meta = [], {"time_to_submit": "", "cv_path": cv_path(pk)}
+    m = re.search(r"Time to submit:\s*\**\s*([^.*\n]+)", pk)
+    if m:
+        meta["time_to_submit"] = m.group(1).strip()
+    # Two packet generations: 10-27+ uses ### per block, pre-10-20 nests #### under one ###.
+    parts = re.split(r"^#{3,4} +(.+)$", pk, flags=re.M)
+    if parts[0].strip():
+        blocks.append({"title": "Notes", "kind": "info", "items": [{"label": "", "text": clean(parts[0])}]})
     for i in range(1, len(parts) - 1, 2):
         title, body = parts[i].strip(), parts[i + 1].strip()
-        low = title.lower()
+        low = title.lower().replace("’", "'")
         if not body:
             continue
-        if low.startswith("header"):
-            m = re.search(r"Time to submit:\s*\**\s*([^.*\n]+)", body)
-            if m:
-                meta["time_to_submit"] = m.group(1).strip()
-        if low.startswith("cv variant"):
-            m = re.search(r"`([^`]+\.pdf)`", body, re.I)
-            if m:
-                meta["cv_path"] = m.group(1)
         if low.startswith("what's missing") or low.startswith("what is missing"):
             items = [clean(ln[2:]) for ln in body.splitlines() if ln.startswith("- ")]
             blocks.append({"title": title, "kind": "missing", "items": [{"label": "", "text": t} for t in items]})
@@ -108,7 +118,7 @@ def parse_packet(text):
             m = re.search(r"\*\"(.+?)\"\*", body, re.S)
             blocks.append({"title": title, "kind": "copy" if m else "info",
                            "items": [{"label": "", "text": m.group(1) if m else clean(body)}]})
-        elif re.match(r"(header|where to apply|referral|cv variant)", low):
+        elif re.match(r"(header|where to apply|referral|cv variant|the one-liner)", low):
             blocks.append({"title": title, "kind": "info", "items": [{"label": "", "text": clean(body)}]})
         else:  # cover letter, statement, tailored bullets, anything new hunter adds
             blocks.append({"title": title, "kind": "copy", "items": [{"label": "", "text": clean(body)}]})
