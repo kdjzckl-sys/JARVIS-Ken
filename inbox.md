@@ -378,3 +378,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-27 15:13] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-27-markets-preclose.md (turns=13, cost=$1.7349)
 [2026-10-27 16:22] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-27-markets-close.md (turns=14, cost=$1.7436)
 [2026-10-27 17:31] kenny SKIPPED — daily budget $7 hit (today: $7.40750495)
+[2026-10-27 18:28] kenny SKIPPED — daily budget $7 hit (today: $7.40750495)
+- [2026-10-27 20:11] feed-puller dropped 5 new clipping(s) into the triage queue
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-27)
