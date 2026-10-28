@@ -83,6 +83,7 @@ try {
     const r = await page.evaluate(async (neutral) => {
       const P = await ENGINE.loadPhilosophy();
       goToIntake();
+      if (!ENGINE.store.get(ENGINE.KEYS.traitGraph)) ENGINE.buildTraitGraph();   // birth-first builds: see setup()
       ENGINE.PHASE2_PROMPTS.forEach((pr, i) => ENGINE.captureAnswer(pr.id, neutral[i % neutral.length]));
       const all = {}; P.items.forEach((it, i) => { all[it.id] = it.options[i % it.options.length].id; });
       const first8 = {}; P.items.slice(0, 8).forEach(it => { first8[it.id] = all[it.id]; });

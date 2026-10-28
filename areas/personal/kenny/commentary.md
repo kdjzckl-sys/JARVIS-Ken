@@ -1,40 +1,29 @@
-# Markets read — 2026-10-27 close
+# Markets read — 2026-10-28 pre-close
 
-_As of 16:15 ET._
+_As of 15:13 ET._
 
-**Fed-meeting odds** (ZQ futures via engine, quote_date 2026-10-27; SOFR options Atlanta Fed, report_date 2026-10-26):
-- Oct 28, 2026: hike 10% / hold 90% / cut 0%; cumulative vs 375-400: higher 10%
-- Dec 9, 2026: hike 82% / hold 18% / cut 0%; cumulative vs 375-400: higher 84% (SOFR options 90.2%, gap +6.7pp — within 10pp tolerance)
-- Jan 27, 2027: hike 38% / hold 62% / cut 0%; cumulative vs 375-400: higher 90% (SOFR options 86.0%, gap −3.9pp — within 10pp tolerance)
-- Mar 17, 2027: hike 66% / hold 34% / cut 0%; cumulative vs 375-400: higher 97% | no direct SOFR options window; nearest broader window (Jun 9, 2027): options 82.2% vs futures 98.7%, **gap 16.5pp — instrument disagreement; futures price materially more tightening than SOFR options by Jun 9**
-
-Note: preclose cited 88% hold / 12% hike (ZQ) vs engine 82.7% hike (70pp divergence). Engine close run shows 90% hold / 10% hike — ZQ contracts repriced into the close, resolving the divergence. Current engine is authoritative.
+**Fed-meeting odds — ENGINE DOWN** (FOMC engine timeout; Vercel fallback `fomc-dashboard-sigma.vercel.app/fed` not reached this run). Oct 28 FOMC hold confirmed (10-2 vote, two dissenters favored hike) per live press. Dec 9 FOMC: hike ~76–89% (unverified secondhand — CNBC "better than 80%", FXStreet 84.4%, rateprobability 76.4%; source inconsistency of ~13pp flagged). Do not treat these as engine-verified ZQ futures figures.
 
 ---
 
 ## Tape
-
-Single-factor risk-on: Nasdaq +1.18% while Dow closed flat (+0.03%), confirming this was AI-beta positioning, not macro rotation. Two catalysts drove the bid — Anthropic S-1 momentum (Goldman/MS co-lead, filed Oct 26) as a private-AI compute demand signal for the silicon and hyperscaler names; and Iran Middle East talks pulling WTI under $100, reducing the stagflation tail that has been the primary long-end risk since mid-August. FOMC Day 1 settled cleanly from a rates standpoint: ZQ contracts resolved a 70pp divergence at pre-close to 90% hold, and the 10Y held within 1bp of the 5% ceiling all session without breaching it. That ceiling hold is the structural tell for tomorrow — a market front-running a hawkish surprise would have sold long-end duration intraday; it did not. The open binary: 24hrs ahead contains three overlapping catalysts (Warsh 14:00 ET, GOOGL AH, MSFT AH), any one of which reprices the hold thesis. Today's tape is a FOMC-hold bet, not a cleared thesis.
+FOMC day, and the hold is a conditional non-event: Warsh held at 3.75–4.00% in a 10-2 split — two dissenters called for an immediate hike — and the market barely moved because the hold was ~90% priced. What matters is the Dec 9 read-through, and the separate, more urgent variable is oil: a Houthi missile struck Saudi Arabia's Ras Tanura refinery overnight and WTI broke above $100 for the first time this cycle. Brent at $115.90. That breach re-loads the November CPI fuse, cements the Dec hike path, and keeps the 10Y anchored above 5.00%. S&P +0.18%, Nasdaq flat, Dow barely positive — the power-hour positioning is entirely about MSFT + GOOGL earnings AH, where capex guides will set the AI-infra basket trajectory into Q4.
 
 ## Moves that matter
-
-- **Nasdaq Composite** 26,477.81 (+1.18%): AI-beta isolation confirmed — Dow only +0.03%, breadth narrow. Rally is a single-name positioning story heading into GOOGL/MSFT AH. (Yahoo Finance / CNBC, 16:15 ET)
-- **S&P 500** ~7,722.60 (+0.60%): Reversed the 3-session corrective tape from the Oct 22 TSLA/SpaceX wipe; still below the Oct 26 close range. The reversal is positioning, not fundamental — the earnings gauntlet starting tonight is the next gating level. (Yahoo Finance, 16:15 ET)
-- **VIX** ~15.9 (−3.7%): Sub-16 for the first time since the Oct 22 carnage. Vol compression into a known binary event reads as dealer gamma neutral, not genuine complacency — the positioning reset post-FOMC unwinds this print in either direction. (CNBC, 16:15 ET)
-- **10Y UST** 4.995% (<+1bp): 5% ceiling held all session. 2s10s: 4.995% − 4.730% = **+26.5bps steepener** (10Y from CNBC Treasury yields ~16:00 ET; 2Y 4.730% from preclose context — computed: spread = 10Y minus 2Y = 26.5bps). No new duration buying or selling — terminal-rate market in hold mode. (CNBC ~16:00 ET)
-- **WTI** ~$99.97 (unch. est.): Iran talks held crude under the $100 handle; $100 simultaneously is resistance ceiling and the November CPI fuse. Each session sub-$100 reduces the probability of a Hormuz shock contributing to the Nov 12 CPI print. (FXStreet, intraday ~16:15 ET est.)
-- **Gold** ~$4,021 (indicative): DXY ~102.09 (FXStreet ~16:15 ET) suppressing the bid; zero safe-haven demand is consistent with a market that believes the hold narrative and the Iran de-escalation tone.
+- **WTI crude** ~$101.91 (+2.0%) / **Brent** $115.90 (+1.8%): Houthi missile strike on Ras Tanura refinery broke the $100/bbl ceiling. Prior three inflation reads had energy retreating; that tailwind is gone. This is direct Nov CPI input loading. (Reuters / Investing.com, ~09:30 ET)
+- **10Y UST** ~5.02–5.03% (+2bps); **2Y** 4.774% (+3bps); **30Y** ~5.32% (+1bp): 2s10s = +25bps (computed: 5.02 − 4.77 = 0.25). Held above 5% before and after the FOMC decision. Curve not steepening on the hold — it's anchored by the Dec hike thesis, not easing. (CNBC / TradingEconomics, pre- and post-decision, Oct 28)
+- **FOMC 10-2 HOLD** at 3.75–4.00%: Two hawks dissented for an immediate hike. Warsh said "politics played no role" — the pre-midterms framing makes this read hawkish-hold, not dovish relief. Dec 9 hike ~76–89% (unverified secondhand above). ENGINE DOWN — no ZQ futures read this run.
+- **DXY** ~102.4 (two-week high): Dollar bid on the hawkish-hold interpretation. **Gold** ~$4,040–4,066 (softening into the decision — rate-driven not geopolitical, despite WTI above $100). (FXStreet / Invezz, morning ET, Oct 28)
+- **GEV** ~$895 (down from ~$1,000+ range in prior sessions): 10Y above 5% + WTI $100 re-inflation = dual headwind for long-duration power/grid names. Structural AI-energy thesis intact; multiples under compression.
+- **MSFT** ~$531 / **GOOGL** ~$323–344 (conflicting intraday snapshots): Flat-to-slight-bid in the session — full positioning mode ahead of AH prints. Azure FY27 capex trajectory and Cloud growth rate are the two specific numbers the basket is waiting on. (FinancialContent / Yahoo Finance, intraday Oct 28)
 
 ## AI-infra basket
-
-Power/grid (GEV, VST) are in technical recovery from the Oct 22 selloff: GEV −11.64% and VST −9.96% on Oct 22 after TSLA's $20B AI capex announcement and SpaceX merger committee overhang. The basket stabilized Monday but has not re-rated — GEV remains below pre-Oct-22 levels, with Wednesday pre-open earnings the binary test of whether Oct 22 was a stock-specific overreaction or a structural signal on AI-power demand. Silicon (NVDA ~$210-213, AVGO) traded bid on the Anthropic S-1 read-through: a live S-1 filing with named bulge-bracket underwriters means Anthropic is actively spending on compute and has disclosed forward plans to institutional investors. That is a demand-confirmation data point for H100/H200 cluster demand, not a re-rate catalyst — NVDA at $210-213 already prices ongoing hyperscaler demand growth. The Anthropic filing keeps existing positioning intact; it does not open new price discovery. Networking (ANET) and data-center REITs (DLR, EQIX) quiet ahead of earnings — the actual CapEx line items that price the basket sit in the GOOGL/MSFT AH guides starting tomorrow.
+10Y above 5.00% is the structural ceiling on multiples for long-duration AI capex names — GEV ($895), VRT, DLR, EQIX all trading below cycle highs. NVDA (~$218) holding but not leading. Tonight's MSFT Azure + GOOGL Cloud capex guides are the real basket catalyst: a double-beat (MSFT $100B+ FY27 trajectory, GOOGL Cloud 40%+) reasserts the cycle and likely gives the basket a 3–5% open Thursday. A guide miss on either — especially with WTI $100+ baking in the Dec hike — reprices the basket 5–7% lower, with GEV and VRT taking the first hit.
 
 ## Deals & IPOs
-
-Anthropic S-1 (Goldman/MS co-lead, filed Oct 26) drove today's AI sentiment bid and is the week's primary deal catalyst. No new M&A or IPO headlines on Oct 27 proper. Nothing material on the calendar.
+- **Anthropic S-1 filed** (Goldman/MS): Claude developer filed this week; lifted tech sentiment on Oct 27 (+0.82% Nasdaq). Not priced yet, but the biggest AI liquidity signal of the cycle. (TheStreet, Oct 27)
+- **Jio Platforms** IPO listing today on BSE/NSE (₹30,213 crore, price band ₹1,065–₹1,119). (BusinessToday, Oct 28)
+- **EQT / Range Resources** $50B all-stock: Creates largest US natural gas producer. Relevant given WTI $100+ and energy sector repricing in progress. (The Middle Market aggregator)
 
 ## The sensitivity
-
-**Bear case (~10% priced, hawkish surprise):** Warsh statement (Oct 28, 14:00 ET) explicitly pre-commits Dec 9 — +25bp from 375-400 to 400-425, currently 82% priced in ZQ — or signals a terminal rate above current forward pricing. Mechanism: 10Y breaks 5% intraday and carries to 5.30%+ over 2-3 sessions on a bear steepener with 2Y anchored near 4.73% (ZQ-constrained through Dec 9) and the long end repricing terminal inflation risk. Measured rate-sensitivity for the AI basket: Aug 18, 2026 established the empirical beta — 30Y +3bp intraday drove Nasdaq −1.32% and SOX −2%+ (GEV −5.65%). A sustained +31bp move over 2 sessions (4.995% → 5.30%+) carries approximately 4-6% basket compression, applying the Aug 18 intraday slope scaled for duration (intraday shock vs. 2-session hold, with carry and positioning reset reducing the linear extrapolation). GEV and VST are the highest-beta basket names to rate moves — long-dated contracted AI-power revenues discount heavily at a higher risk-free rate. Duration: move initiates intraday post-statement, extends 2 sessions absent a dovish counter-signal.
-
-**Bull case (~90% priced, consensus soft-hold):** Statement matches the priced hold: 375-400 maintained, no explicit Dec 9 pre-commitment, terminal language unchanged or marginally softened. 10Y stays below 5%, 2s10s steepener holds near +26bps. Nasdaq extends today's +1.18% close another +1-2% close-to-close — duration capped at Wednesday 16:00 ET, at which point GOOGL and MSFT AH capex guides become the dominant variable. The hyperscaler CapEx line items, not FOMC statement language, are the key basket re-rating catalyst for the rest of the week.
+WTI $105+ sustained into the next two weeks → Nov CPI MoM ≥0.4% → 10Y to 5.35%+ → AI-infra basket −6–8% and Dec 9 hike ≥95% priced. Simultaneous risk: MSFT Azure guide disappoints (say $85B FY27 vs $100B+ street) + GOOGL Cloud misses → hyperscaler multiple compression → basket −5–7% before the energy/rate tail even hits. Both are live tonight.
