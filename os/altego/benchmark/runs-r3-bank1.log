@@ -1,2 +1,2 @@
 BANK 1: 1080 cells x 2 = 2160 users, 155520 pipeline runs, 2 workers, root C:/Users/lionelke/Downloads/altego-wt/cappin
-100/2160 users  47s  eta 959s   200/2160 users  81s  eta 795s   300/2160 users  121s  eta 751s   
+100/2160 users  47s  eta 959s   200/2160 users  81s  eta 795s   300/2160 users  121s  eta 751s   400/2160 users  155s  eta 683s   500/2160 users  186s  eta 617s   600/2160 users  215s  eta 559s   700/2160 users  243s  eta 507s   800/2160 users  267s  eta 453s   900/2160 users  292s  eta 409s   1000/2160 users  314s  eta 364s   1100/2160 users  345s  eta 332s   1200/2160 users  372s  eta 298s   
