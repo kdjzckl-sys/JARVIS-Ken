@@ -104,3 +104,107 @@ The chart does not offset the loss; it makes it worse, because fewer keyword hit
 - `BANK=1|2 TAG=R3 node os/altego/benchmark/r3sim.mjs 2` (full grid: off/on/flip x N 8/6/4/2 x K 0..20, ~11 min per bank on the vm); `R3_LITE=1` (N=8 only) for the weight sweeps. A fresh-reset spot check runs every 50th user: 0 mismatches in 88, every run.
 - Shadow: `SHADOW_ITEMS=<ids> SHADOW_MIN=<n> node shadow.mjs sim 200`; subsets: `node r3-shadow-subsets.mjs 4`.
 - Runs: `os/altego/benchmark/runs-r3/` (full: `*-bank{1,2}-R3.json`; sweeps `*-w0.1`, `*-w0.05`, `*-scalefix-w*`). Bank 3 untouched.
+
+---
+
+## Chart as prior (Kenneth 10-28)
+
+Kenneth: *"for the actual test its the birth data that basically say what type of person you are than the other questions reweight the original say depending on how you answer"*. So the chart is the **starting read** (prior) and the answers are evidence that moves it (posterior). This supersedes "chart out of scoring" above. The early-stop and time numbers above were for the old model; the ones in this section replace them.
+
+### Answer first
+1. **It works, and the evidence model matters more than the chart.** Scoring every answer as evidence on one scale (keyword hits; quick picks centred on what *random* picks produce) beats live on both banks. All 20 picks, chart at the recommended strength: **76.2% vs 52.3% on bank 1, 68.0% vs 36.8% on held-out language**. Almost none of that gain comes from the chart; it comes from no longer letting random-looking picks and stray keywords like "know" default people to Sage. Treat the size as an upper bound: synthetic "consistent" users pick exactly what the engine's affinity map rewards.
+2. **For the answers to be able to override the chart, the chart can be worth about one answer.** At **P = 0.25 keyword hits**, people whose answers point away from their chart (moderate signal or more) end at their answers' type within 0.2 pt (bank 1) and 0.7 pt (held-out) of answers-only, and the birth date alone changes the result for **3% / 5%**. At P = 0.5 the held-out override cost is already -1.7 pt. At P = 2 ("the chart is basically your type") it is **-6.7 / -12.6 pt**, and the birth date alone flips **27% / 37%** of people.
+3. **The zero-signal target can't be met alongside the override target.** A person with no clear signal still answers the quick picks, and random picks look like weak evidence. To beat that, the chart needs P of about 2 or more, which breaks point 2. At P = 0.25, zero-signal users get their chart's type only ~10% of the time, against 8.3% chance. **But they are no longer funnelled into Sage**: today **41-50% of them get Sage** and 4 types take 97%. Under prior mode the most common type takes 15-18%. Kenneth still gets his model: the chart is literally the starting read on screen, and the reveal says how the answers moved it.
+4. **Coverage fixed.** The raw chart prior can never produce Creator, Innocent or Jester (0% of 5,000 births). Today's centring still gives Sovereign 16.4% and Creator 2.7%. **Per-archetype z-scoring** (mean AND spread) puts all 12 between 3.8% (Hero) and 10.7% (Caregiver).
+5. **Early stop: confirmers don't stop much sooner at P = 0.25.** The prior adds at most a quarter hit to the margin. To keep "finishing rarely changes the result" true (>= 98% same), the stop needs **8/12/16 at θ = 1.0 hit**. That is 13.6 / 16.0 quick picks, against live's 10.9 / 12.9: about **+60-70 s**. It still scores **+22.9 / +30.5 pt over live**.
+
+### The model (all terms in keyword-hit units)
+```
+score_k = P * start_k  +  (hits_k - KW0_k)  +  D * (K/20) * (phil_k - PH0[K]_k) / C0
+start_k = per-person min-max of z_k,  z_k = (chartPrior_k - MU_k) / SD_k          (top chart type = P, bottom = 0)
+hits_k  = archetypeUpdates_k / 0.8     (one matched keyword = 1)
+phil_k  = philProfile.archetypePrior after K quick picks;  PH0[K] = the same for random picks
+P = 0.25, D = 4 (20 perfectly consistent picks = ~4 hits), early stop 8/12/16 at margin >= 1.0
+```
+Constants: `os/altego/rebuild-2026-10-28/prior-constants.json` (generator `os/altego/benchmark/r3prior-constants.mjs`; MU/SD over 5,000 births, PH0 for every K 1..20, KW0, C0 = 0.166).
+**P in other units:** 0.25 hits is about **1 consistent quick pick**, about **0.9 on-type written answers** in the engine's own vocabulary (0.28 true-type hits per on-type answer), and about **2.2** in held-out language (0.11).
+**D** was chosen on bank 1 (D 1/2/3/4/6 = 64.1/72.2/75.3/76.1/75.9%) and pinned before bank 2 was scored.
+**KW0** is non-zero only for Sage 0.46, Creator 0.44, Caregiver 0.43 and Innocent 0.47: the stray hits neutral text gives them, which is today's Sage default. It was fit on bank 1's neutral sentences, so it is out of sample for bank 2. **Refit it on real answers.**
+This replaces the scale logic in `rerankArchetypes`, so the one-line scale fix above is moot under prior mode. The model read needs its own unit (0-1 score x R hits): **re-run `modelread-eval.mjs` before it is turned on.**
+
+### Prior strength sweep (C = evidence centred on its nulls, D = 4, all 20 picks; 2,112 signal users + 648 zero-signal users per bank)
+| P (hits) | top-1 b1 / b2 | vs answers-only b1 / b2 | override cost, moderate+ signal b1 / b2 [95% CI] | birth-date flip b1 / b2 | zero-signal -> chart type b1 / b2 | zero-signal most common type |
+|---|---|---|---|---|---|---|
+| 0 (answers only) | 76.1 / 68.4 | 0 / 0 | 0 / 0 | 0 / 0 | 6.6 / 7.9 | 15.3 / 18.7% |
+| **0.25** | **76.2 / 68.0** | +0.05 / -0.43 | **-0.23 [-0.77, 0.30] / -0.70 [-1.35, -0.05]** | **3.3 / 5.3%** | 9.1 / 10.5% | 15.3 / 18.2% |
+| 0.5 | 76.2 / 67.5 | +0.09 / -0.95 | -0.70 / -1.69 [-2.64, -0.75] | 7.3 / 10.9% | 12.8 / 13.6% | 15.0 / 16.5% |
+| 0.75 | 75.7 / 66.7 | -0.47 / -1.75 | -1.34 / -2.74 | 11.0 / 15.8% | 15.1 / 17.1% | |
+| 1 | 75.1 / 65.4 | -1.04 / -3.03 | -2.16 / -4.38 | 14.1 / 20.5% | 19.0 / 21.6% | |
+| 2 | 70.9 / 58.5 | -5.21 / -9.90 | -6.66 / -12.61 | 27.1 / 37.4% | 34.1 / 37.7% | 13.9 / 14.5% |
+| 3 | 63.2 / 49.8 | -12.9 / -18.7 | -15.8 / -22.8 | 40.2 / 52.0% | 46.0 / 50.8% | |
+| live today (chart off) | 52.3 / 36.8 | | | 0 | n/a | **Sage 41.2 / 50.2%** |
+
+"Moderate+" means the user's chart starting read is not their true type and they have >= 3 on-type written answers or quick-pick consistency >= 0.5. "Zero-signal" means 0 on-type answers and random quick picks.
+
+**Override curve at P = 0.25** (users whose chart says B while their answers point to A: % ending at A, prior mode / answers-only, all 20 picks):
+- By on-type written answers 0..8, all pick levels pooled:
+  - bank 1: 52.6/53.1, 64.3/65.6, 73.4/72.4, 74.9/75.3, 78.9/78.9, 78.8/79.7, 80.9/80.5, 84.7/84.7, 85.4/85.4
+  - held-out: 59.1/60.0, 60.3/61.2, 68.2/68.2, 68.8/69.3, 67.4/69.7, 69.8/71.2, 68.2/69.1, 64.9/64.9, 71.6/71.6
+- By quick-pick consistency 0/.25/.5/.75/1 with 0 written signal:
+  - bank 1: 2.4/2.4, 20.9/23.3, 61.9/61.9, 83.7/83.7, 92.9/92.9
+  - held-out: 9.3/9.3, 28.9/31.1, 68.9/71.1, 90.9/90.9, 97.7/97.7
+
+The chart costs a point or two only at the weakest signal (1 written answer, consistency 0.25). That is where a tie-breaker is supposed to act.
+
+**Tried and rejected: counting only above-chance quick-pick evidence (MODE=S).** It raised zero-signal -> chart type to 21% / 32% at P = 0.5. But top-1 fell to 70.7 / 56.8, the held-out override cost rose to -2.3 pt, and the most common zero-signal type went to 23-30% (held-out neutral text hits keywords that KW0, fit on bank 1, doesn't cover). Not worth it.
+
+### Early stop under the prior (P = 0.25; margin in hits, includes the prior)
+| rule | quick picks b1 / b2 (live 10.9 / 12.9) | top-1 b1 / b2 | same result as finishing, b1 / b2 |
+|---|---|---|---|
+| **8/12/16, θ 1.0** | **13.6 / 16.0** | **75.2 / 67.3** | **98.3 / 98.5%** |
+| 8/12/16, θ 0.75 | 12.5 / 14.5 | 74.9 / 66.2 | 96.6 / 96.3% |
+| 4/8/12/16, θ 1.5 | 14.1 / 17.4 | 75.3 / 67.3 | 98.7 / 99.1% |
+| 4/8/12/16, θ 0.5 (fast) | **7.9 / 10.3** | 69.8 / 59.8 | 87.1 / 84.9% |
+| 0/4/8/12/16 (stop before any pick) | 4.7-7.5 at θ 0.5 | 64.5 / 53.7 | 80.0 / 75.3% |
+
+Quick picks accrue as K/20 of their full weight, so a margin at 8 picks is honestly small. Recommended: 8/12/16 at θ 1.0, which keeps the live promise.
+The fast row is still +17.5 / +23 pt over live with fewer picks than live. But 1 person in 7 would get a different result by finishing, so it needs different copy ("Good enough to show you. Keep going to sharpen it.").
+Zero-signal users answer ~18-19 picks before any stop fires (nothing settles), which is the right behaviour.
+
+### Coverage of the starting read (5,000 births, half with a known time)
+| normalisation | sove | sage | warr | crea | magi | love | expl | rebe | care | hero | inno | jest |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| raw prior | 31.6 | 17.8 | 8.3 | **0** | 7.8 | 19.3 | 4.7 | 5.0 | 3.9 | 1.6 | **0** | **0** |
+| today (minus CHART_PRIOR_MEAN) | 16.4 | 7.5 | 10.1 | 2.7 | 10.7 | 7.9 | 11.7 | 6.6 | 10.8 | 4.2 | 5.2 | 6.1 |
+| **z-score (proposed)** | 10.5 | 6.0 | 8.7 | 9.9 | 8.5 | 6.2 | 10.1 | 6.9 | 10.7 | **3.8** | 9.4 | 9.3 |
+
+Hero stays lowest: it is the sign rules, not the normalisation. If 3.8% is too thin, map per-archetype percentiles instead (exactly uniform), or review Hero's SIGN_RULES. **MU/SD depend on the share of people who know their birth time.** Unknown time drops the ascendant and multiplies the prior by 0.85, which is why this MU runs 0.15-0.3 under the app's CHART_PRIOR_MEAN. Refit with `r3prior-constants.mjs <knownShare>` once E3's `birth_submit {has_time}` gives the real share. `tune.mjs` computes means only; this generator replaces it for prior mode.
+
+### UI copy (honest at P = 0.25)
+- After the birth step: **"Your chart's starting read: The Sage. Your answers decide."**
+- Reveal, same type: **"Your answers confirmed your chart's starting read."**
+- Reveal, moved: **"Your chart started you at The Sage. Your answers moved you to The Warrior."**
+- Do NOT say "your birth chart says you are X" or "your chart decides". At this strength the chart is worth about one answer, and the copy should not promise more.
+
+### What the sim can and can't show
+- **Can:** cost (how much the chart moves results away from what the answers say), override (whether answers can beat it), coverage (which types the chart can start people at), flip (how much the birth date alone moves results), and stop behaviour.
+- **Can't:** whether the chart is right about anyone. Synthetic birth dates are drawn independently of the true type, so the chart is noise by construction and can only cost. Real fit-check labels ("Did we get you right?") split by whether the reveal matched the starting read are the only test. Gate any increase in P on them.
+- **Can't:** how consistent real people are on quick picks. D = 4 is fit to synthetic users who pick exactly what the affinity map rewards. If real people are noisier, the evidence gain shrinks and P matters more. Refit D and KW0 on the first ~100 real completions.
+- Unchanged from above: unit times are n = 5, and prompt order is unmeasured.
+
+### Updated config for E1/E2 (supersedes the earlier chart/earlyStop lines)
+```js
+const TEST_CONFIG = {
+  birth:   { position: 'before-test', required: ['date'], optional: ['time', 'place'] },
+  chart:   { show: true, role: 'prior', P: 0.25, normalise: 'zscore' },          // starting read shown before prompt 1
+  scoring: { mode: 'prior', D: 4, constants: 'prior-constants.json' },          // replaces rerankArchetypes' base/scale/nudge
+  prompts: { ids: ['p8', 'p6', 'p3', 'p4', 'p5', 'p7', 'p2', 'p1'] },
+  dilemmas:{ max: 20, order: 'items.json', earlyStop: { checkpoints: [8, 12, 16], theta: 1.0 } },   // theta in hit units
+  shadow:  { count: 8 }                                                          // shadow items still pick the shadow, not the type
+};
+```
+
+### Rerun
+`BANK=1|2 MODE=C R3_D=4 R3_PSTOP=0.25,0.5 node os/altego/benchmark/r3prior.mjs 2` (~4 min per bank; vm engine).
+The arithmetic is checked every run against the engine's own live pick (0 mismatches in 5,520 per bank).
+Runs: `runs-r3/*-prior-C-D4.json`, `*-prior-S*.json`, `*-prior.json` (raw-evidence smoke, MODE=U). Constants: `node os/altego/benchmark/r3prior-constants.mjs 0.5`.
