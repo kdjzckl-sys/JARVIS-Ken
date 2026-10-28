@@ -102,7 +102,7 @@ def parse_packet(text):
     """
     pk = packet_section(text)
     blocks, meta = [], {"time_to_submit": "", "cv_path": cv_path(pk)}
-    m = re.search(r"Time to submit:\s*\**\s*([^.*\n]+)", pk)
+    m = re.search(r"(?i)time to submit:?\s*\**\s*([^.*\n(]+)", pk)
     if m:
         meta["time_to_submit"] = m.group(1).strip()
     # Two packet generations: 10-27+ uses ### per block, pre-10-20 nests #### under one ###.

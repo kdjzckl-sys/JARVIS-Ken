@@ -353,10 +353,12 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 3. **Whether the form takes a cover letter** - and if not, where the letter goes. See the fallback
    box above; this is the one open risk in the packet.
 4. **Your transcript**, if the portal asks.
-5. **THE TWO-APPLICATION DECISION - see the decision block at the top of the apply queue.** Once you
-   submit, the slot is spent. Withdrawal does not give it back.
+5. **Two-application cap: settled 10-28.** Evercore M&A SA 2028 was killed 10-27 ("M&A is not a target
+   for me"), so this application is your one Evercore slot and the second stays free. Nothing to decide
+   before you submit. A submitted application still can't be withdrawn to free its slot.
 
 ## Log
+- 2026-10-28 - JARVIS: "What's missing" item 5 rewritten. The two-application decision closed when Evercore M&A SA 2028 was killed 10-27; this is the only Evercore application. Close 11-15 still rests on the 10-22 read (Oleeo bot wall 10-27); open the page yourself before you sit down.
 
 - 2026-10-18 (hunter daily): tal.net opp 3260 rendered live, Dec 2028-Jun 2029 window. 11-15 still from the students page.
 - 2026-10-15 - OUTCRY apply-board pass: re-verified first-party, evercore.tal.net opp 3260 HTTP 200 (rendered this time, no bot check): "Applications open September 9, 2026, and close November 15, 2026"; "graduation date between December 2028 and June 2029"; "Applications will not be reviewed on a rolling basis"; "Students may submit a maximum of two applications".
