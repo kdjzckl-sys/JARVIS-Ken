@@ -92,7 +92,8 @@ try {
     }));
     ok('T3 prompt 1 shows 3 starters + Skip', ui.chips.length === 3 && ui.skip, JSON.stringify(ui.chips));
     ok('T3 keeps "One honest sentence is enough"', /One honest sentence is enough/.test(ui.placeholder));
-    ok('T3 counter = Part 1 of 3 + Question 1 of 8', ui.counter === 'Part 1 of 3 · Written\nQuestion 1 of 8', JSON.stringify(ui.counter));
+    ok('T3 counter = section name, no total', ui.counter === 'Written\nShort is fine', JSON.stringify(ui.counter));
+    ok('T3 no pip bar on the written part', await page.evaluate(() => document.getElementById('q-progress').children.length === 0));
     if (shotDir) await page.screenshot({ path: shotDir + '/prompt1-375x667.png' });
     await page.click('.q-starter >> nth=0');
     const s1 = await page.evaluate(() => ({ v: document.getElementById('q-textarea').value, dis: document.getElementById('q-submit').disabled, hidden: document.querySelector('.q-starters').hidden }));
@@ -101,9 +102,9 @@ try {
     if (shotDir) await page.screenshot({ path: shotDir + '/prompt1-starter-375x667.png' });
     ok('T3 two own words enable Continue', !(await page.evaluate(() => document.getElementById('q-submit').disabled)));
     await page.click('#q-submit'); await page.waitForTimeout(450);
-    ok('T3 advanced to question 2', /Question 2 of 8/.test(await counter(page)));
+    ok('T3 advanced to question 2', (await counter(page)) === 'Written\n1 done', JSON.stringify(await counter(page)));
     await page.click('.q-skip'); await page.waitForTimeout(450);
-    ok('T3 skip advanced to question 3', /Question 3 of 8/.test(await counter(page)));
+    ok('T3 skip advanced to question 3', (await counter(page)) === 'Written\n2 done');
     const a = await answers(page);
     ok('T3 stored p8 (4 words) + p2 empty', JSON.stringify(a) === '[["p8",4],["p2",0]]', JSON.stringify(a));
     await flush(page); await page.waitForTimeout(300);
@@ -122,17 +123,18 @@ try {
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForSelector('#q-textarea', { state: 'visible', timeout: 15000 });
     const s = await page.evaluate(() => ({ active: [...document.querySelectorAll('.screen.active')].map(e => e.id), v: document.getElementById('q-textarea').value, c: document.getElementById('q-counter').textContent }));
-    ok('T4 reload lands on question 3, not the entry', s.active.includes('assessment') && /Question 3 of 8/.test(s.c), JSON.stringify(s.active));
+    const qt = await page.evaluate(() => document.getElementById('q-text').textContent);
+    ok('T4 reload lands on question 3, not the entry', s.active.includes('assessment') && s.c === 'Written\n2 done' && /^What do people keep coming to you for/.test(qt), JSON.stringify([s.active, s.c]));
     ok('T4 unsent draft restored', s.v === 'half typed answer here');
     ok('T4 earlier answers kept, no duplicates', JSON.stringify(await answers(page)) === '[["p8",4],["p2",0]]');
     await flush(page); await page.waitForTimeout(300);
     const res = events.find(e => e.name === 'test_resume');
-    ok('T4 test_resume {prompt, 3}', res && res.props.kind === 'prompt' && res.props.idx === 3, JSON.stringify(res && res.props));
+    ok('T4 test_resume {prompt, 3, reload}', res && res.props.kind === 'prompt' && res.props.idx === 3 && res.props.from === 'reload', JSON.stringify(res && res.props));
     await page.click('#q-submit'); await page.waitForTimeout(450);
     for (let i = 4; i <= 8; i++) await typeAndContinue(page, 'plain words here ' + i);
     await page.waitForSelector('.q-phil-intro', { timeout: 10000 });
     const intro = await page.evaluate(() => ({ c: document.getElementById('q-counter').textContent, t: document.querySelector('.q-phil-intro').textContent }));
-    ok('T4 dilemma intro: Part 2 + "Up to 20"', /^Part 2 of 3/.test(intro.c) && /^Up to 20 quick choices/.test(intro.t), JSON.stringify(intro));
+    ok('T4 dilemma intro: no count, early stop said', intro.c === 'Quick choices\nWritten part done' && /^Quick choices that stop early once your read is clear\./.test(intro.t) && !/[0-9]/.test(intro.t), JSON.stringify(intro));
     ok('T4 8 answers, one per prompt', (await answers(page)).length === 8);
     ok('T4 resume marker off after the last prompt', await page.evaluate(() => state.promptsActive === false));
   }
@@ -140,15 +142,15 @@ try {
   // T5: dilemma counters + resume mid-dilemmas.
   {
     await page.click('.q-submit'); await page.waitForTimeout(300);
-    ok('T5 choice 1 says "of up to 20"', /Choice 1 of up to 20$/.test(await counter(page)), JSON.stringify(await counter(page)));
+    ok('T5 choice 1: "can stop early", no total, no pips', (await counter(page)) === 'Quick choices\ncan stop early' && await page.evaluate(() => document.getElementById('q-progress').children.length === 0), JSON.stringify(await counter(page)));
     for (let k = 0; k < 3; k++) { await page.click('.q-option >> nth=0'); await page.waitForTimeout(350); }
     events.length = 0;
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForSelector('.q-option', { timeout: 15000 });
-    ok('T5 reload resumes at choice 4', /Choice 4 of up to 20$/.test(await counter(page)), JSON.stringify(await counter(page)));
+    ok('T5 reload resumes at choice 4', (await counter(page)) === 'Quick choices\n3 done · can stop early', JSON.stringify(await counter(page)));
     await flush(page); await page.waitForTimeout(300);
     const res = events.find(e => e.name === 'test_resume');
-    ok('T5 test_resume {dilemma, 4}', res && res.props.kind === 'dilemma' && res.props.idx === 4, JSON.stringify(res && res.props));
+    ok('T5 test_resume {dilemma, 4, reload}', res && res.props.kind === 'dilemma' && res.props.idx === 4 && res.props.from === 'reload', JSON.stringify(res && res.props));
   }
 
   // T6: early-stop offer + choice are events now; declining drops "up to".
@@ -160,7 +162,7 @@ try {
     const v = events.find(e => e.name === 'early_stop_view'), ch = events.find(e => e.name === 'early_stop_choice');
     ok('T6 early_stop_view {at: 8}', v && v.props.at === 8, JSON.stringify(v && v.props));
     ok('T6 early_stop_choice {at: 8, keep}', ch && ch.props.at === 8 && ch.props.choice === 'keep', JSON.stringify(ch && ch.props));
-    ok('T6 after declining: "of 20"', /Choice 9 of 20$/.test(await counter(page)), JSON.stringify(await counter(page)));
+    ok('T6 after declining: plain count, no early-stop promise', (await counter(page)) === 'Quick choices\n8 done', JSON.stringify(await counter(page)));
     ok('T3-T6 no page errors', errors.length === 0, errors.slice(0, 2).join(' | '));
   }
   await ctx.close();
@@ -184,6 +186,38 @@ try {
     ok('T7 all-skipped run reaches a reveal with an archetype', r.reveal && r.arch, JSON.stringify(r));
     ok('T7 8 empty answers, confidence low (no fake confident read)', r.n === 8 && r.words === 0 && r.conf === 'low', JSON.stringify(r));
     ok('T7 no page errors', errors.length === 0, errors.slice(0, 2).join(' | '));
+    await ctx.close();
+  }
+
+  // T8: TEST_CONFIG.sections = dilemmas first (R2: open with taps). No early-stop promise
+  // (the probe needs written answers), prompts second, shadow last, a real reveal.
+  {
+    const { ctx, page, errors } = await fresh({ width: 390, height: 844 });
+    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => typeof TEST_CONFIG === 'object' && typeof goToIntake === 'function');
+    await page.evaluate(() => { TEST_CONFIG.sections = ['dilemmas', 'prompts', 'shadow']; goToIntake(); });
+    await page.waitForSelector('.q-phil-intro', { timeout: 15000 });
+    const intro = await page.evaluate(() => ({ c: document.getElementById('q-counter').textContent, h: document.getElementById('q-text').textContent, t: document.querySelector('.q-phil-intro').textContent }));
+    ok('T8 opens with taps, no early-stop promise', intro.h === 'Start with quick taps.' && intro.c === 'Quick choices' && /^Quick choices\. No right answers/.test(intro.t), JSON.stringify(intro));
+    await page.click('.q-submit'); await page.waitForTimeout(300);
+    let saw = 0;
+    for (let k = 0; k < 20; k++) {
+      if (await page.isVisible('text=See it now')) saw++;
+      await page.click('.q-option >> nth=0'); await page.waitForTimeout(250);
+    }
+    ok('T8 no early-stop offer without written answers', saw === 0);
+    await page.waitForSelector('#q-textarea', { state: 'visible', timeout: 8000 });
+    ok('T8 prompts come second', (await counter(page)) === 'Written\nShort is fine', JSON.stringify(await counter(page)));
+    for (let i = 1; i <= 8; i++) await typeAndContinue(page, 'plain honest words ' + i);
+    for (let guard = 0; guard < 14; guard++) {
+      if (await page.evaluate(() => document.getElementById('reveal').classList.contains('active'))) break;
+      if (await page.isVisible('#assessment .q-option')) await page.click('.q-option >> nth=0');
+      await page.waitForTimeout(350);
+    }
+    await page.waitForTimeout(1500);
+    const r = await page.evaluate(() => ({ reveal: document.getElementById('reveal').classList.contains('active'), arch: !!(state.archetype && state.archetype.primaryKey), phil: !!ENGINE.store.get(ENGINE.KEYS.philProfile), n: (ENGINE.store.get(ENGINE.KEYS.phase2Answers) || []).length }));
+    ok('T8 reaches the reveal with dilemmas + 8 answers scored', r.reveal && r.arch && r.phil && r.n === 8, JSON.stringify(r));
+    ok('T8 no page errors', errors.length === 0, errors.slice(0, 2).join(' | '));
     await ctx.close();
   }
 } finally {

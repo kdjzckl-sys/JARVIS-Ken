@@ -61,7 +61,7 @@ try {
     await page.evaluate(() => { showScreen('assessment'); renderPhilLocked(8); });
     await page.click('text=Keep going');
     const r = await page.evaluate(() => ({ declined: state.phil.earlyDeclined, at12: _earlyStopReady(12), at16: _earlyStopReady(16), counter: document.getElementById('q-counter').textContent }));
-    ok('Keep going: back to choice 9, never offered again', r.declined === true && !r.at12 && !r.at16 && /Choice 9/.test(r.counter), JSON.stringify(r));
+    ok('Keep going: back to choice 9, never offered again', r.declined === true && !r.at12 && !r.at16 && /Choice 9|8 done$/.test(r.counter), JSON.stringify(r));
   }
   // Only at checkpoints.
   {

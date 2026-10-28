@@ -97,16 +97,30 @@ try {
   // instead of typing them (the rebuild 2026-10-28 honest paths: noon, solar houses).
   const UNKNOWN = process.env.BIRTH_UNKNOWN === '1';
   const fillBirth = async (submitText) => {
+    if (await p.$('#dobMonth')) {
+      // Split birth step (rebuild 2026-10-28): date pane -> time pane -> place pane.
+      const cont = sel => p.click(`.birth-pane[data-pane="${sel}"] button[type=submit]`);
+      await p.fill('#dobMonth', '06'); await p.fill('#dobDay', '15'); await p.fill('#dobYear', '2006');
+      await cont(1); await p.waitForSelector('.birth-pane[data-pane="2"]:not([hidden])', { timeout: 5000 });
+      if (UNKNOWN) await p.click('#birth-time-unknown');
+      else { await p.fill('#rawTime', '14:30'); await cont(2); }
+      await p.waitForSelector('.birth-pane[data-pane="3"]:not([hidden])', { timeout: 5000 });
+      if (UNKNOWN) await p.click('#birth-place-unknown');
+      else {
+        await p.fill('#rawPlaceText', 'New York');
+        await p.waitForSelector('#birthplace-results .geo-item', { timeout: 15000 });
+        await p.click('#birthplace-results .geo-item');
+        await cont(3);
+      }
+      await p.waitForTimeout(1500);
+      return;
+    }
     await p.fill('input[name=rawName]', 'Test User');
     await p.fill('input[name=rawDate]', '2006-06-15');
-    if (UNKNOWN && await p.$('#timeUnknown')) {
-      await p.check('#timeUnknown'); await p.check('#placeUnknown');
-    } else {
-      await p.fill('input[name=rawTime]', '14:30');
-      await p.fill('#rawPlaceText', 'New York');
-      await p.waitForSelector('#birthplace-results .geo-item', { timeout: 15000 });
-      await p.click('#birthplace-results .geo-item');
-    }
+    await p.fill('input[name=rawTime]', '14:30');
+    await p.fill('#rawPlaceText', 'New York');
+    await p.waitForSelector('#birthplace-results .geo-item', { timeout: 15000 });
+    await p.click('#birthplace-results .geo-item');
     await p.click('text=' + submitText); await p.waitForTimeout(1500);
   };
   await p.click('text=Begin Initiation'); await p.waitForTimeout(800);

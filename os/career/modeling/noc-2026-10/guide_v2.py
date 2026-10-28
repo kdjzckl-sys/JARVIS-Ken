@@ -13,7 +13,6 @@ from guide import ER, K, K_CF, K_DEBT, K_IS, K_LIQ, K_TAX, Q, Q_BS, Q_EPS, Q_IS,
 
 HERE = Path(__file__).parent
 EDGAR = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001133421&type=&dateb=&owner=include&count=40"
-IR = "https://investor.northropgrumman.com/"
 YH = "https://finance.yahoo.com/quote/"
 DAM = "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/"
 
@@ -127,7 +126,6 @@ LEFT_OUT = [
 
 EXTRA = [
     (EDGAR, "SEC EDGAR: every NOC filing", "10-Ks, 10-Qs and 8-Ks in date order. Use it if a link above ever moves."),
-    (IR, "NOC investor relations", "Earnings decks, call webcasts, the annual report."),
     (DAM + "vebitda.html", "Damodaran: EV/EBITDA by industry", "For the exit-multiple cross-check."),
 ]
 

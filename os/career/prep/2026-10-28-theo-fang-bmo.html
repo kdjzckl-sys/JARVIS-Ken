@@ -27,6 +27,11 @@
   .tag { display: inline-block; font-size: 8.4pt; color: #0a3d62; background: #e4edf6; border-radius: 3px; padding: 0 5px; margin-left: 4px; font-weight: 600; }
   .src { font-size: 8.6pt; color: #555; word-break: break-all; }
   .avoid-break { break-inside: avoid; }
+  .pb { break-before: page; }
+  .part { font-size: 15pt; color: #0a3d62; margin: 0 0 4px; }
+  .math { font-family: Consolas, "Courier New", monospace; background: #f3f5f8; padding: 1px 4px; border-radius: 3px; font-size: 9.4pt; }
+  td.p { font-weight: 600; white-space: nowrap; }
+  .ans { color: #2b6a3a; }
 </style>
 </head>
 <body>
@@ -133,12 +138,123 @@
 </ul>
 </div>
 
+<div class="pb">
+<header>
+  <div class="part">Part 2: Product Deep Dive</div>
+  <div class="sub">What a rates vol desk trades, how it's priced, who's on the other side, and what BMO specifically does</div>
+</header>
+</div>
+
+<h2>1. The product map</h2>
+<table>
+  <tr><th style="width:17%">Product</th><th style="width:38%">What it is</th><th style="width:27%">Who uses it</th><th>How it's quoted</th></tr>
+  <tr><td class="p">Swaption</td><td>Option to enter a swap at a set fixed rate on expiry. "1y10y" = 1-year expiry into a 10-year swap. <b>Payer</b> = right to pay fixed (wins if rates rise). <b>Receiver</b> = right to receive fixed (wins if rates fall).</td><td>Mortgage hedgers, macro funds, insurers, corporates hedging a future bond deal</td><td>Normal vol (bp/yr) or upfront premium in bp of notional</td></tr>
+  <tr><td class="p">Straddle</td><td>Payer + receiver at the at-the-money forward rate. Close to zero delta at the start, so it's a pure bet on how much rates move.</td><td>Vol traders, funds</td><td>Normal vol</td></tr>
+  <tr><td class="p">Caps / floors</td><td>A strip of options on each SOFR reset (caplets / floorlets). A cap pays when rates go above the strike.</td><td>Floating-rate borrowers (commercial real estate lenders often require caps); banks buy floors to protect loan yields</td><td>Flat vol or upfront premium</td></tr>
+  <tr><td class="p">Treasury futures options</td><td>Listed CME calls and puts on 2y/5y/10y/bond futures, including weekly expiries.</td><td>Event trading (CPI, payrolls, FOMC), hedge funds</td><td>Price in 64ths; implied yield vol</td></tr>
+  <tr><td class="p">SOFR futures options</td><td>Options on 3-month SOFR futures. "Midcurves" expire well before the futures they're on.</td><td>Views on the Fed path</td><td>Price in bp</td></tr>
+  <tr><td class="p">Bermudans / callables</td><td>Swaptions exercisable on several dates. They're embedded in callable bonds (agency debt, bank structured notes).</td><td>Issuers, then the dealers who take the option off them</td><td>Model-driven</td></tr>
+  <tr><td class="p">CMS and CMS spread options</td><td>Payoffs tied to a swap rate (e.g., 10y) or a curve spread (10y minus 2y).</td><td>Curve views, structured-note steepeners</td><td>Price; spread options also depend on correlation</td></tr>
+</table>
+
+<h2>2. Pricing in 60 seconds (mental math you can do in the chat)</h2>
+<ul>
+  <li><b>Normal vol, in bp.</b> Rates vol is quoted in basis points per year (the Bachelier model) because rate moves are roughly additive in bp and rates can get near or below zero.</li>
+  <li><b>Daily breakeven = annual vol &divide; 16</b> (&radic;252 &asymp; 15.9). If 1y10y trades at 100bp/yr, a delta-hedged long straddle needs about <span class="math">100/16 &asymp; 6bp</span> of movement a day to pay for itself.</li>
+  <li><b>ATM straddle &asymp; 0.8 &times; vol &times; &radic;T &times; annuity.</b> For 1y10y at 100bp with an annuity of about 8: <span class="math">0.8 &times; 1% &times; 1 &times; 8 &asymp; 6.4%</span> of notional, about $6.4mm on $100mm. One payer alone costs about half that.</li>
+  <li><b>Annuity &asymp; DV01.</b> A 10-year swap's annuity of about 8 means roughly $8k of DV01 per $10mm notional.</li>
+  <li><b>The core trade-off.</b> Owning options means owning gamma and paying theta. A delta-hedged long position makes money when <b>realized</b> vol beats <b>implied</b>. Short options is the reverse: you collect theta and lose on big moves.</li>
+</ul>
+
+<h2>3. The Greeks the desk lives in</h2>
+<ul>
+  <li><b>Delta</b> (measured in DV01): hedged with swaps or Treasury futures.</li>
+  <li><b>Gamma</b>: how fast delta changes. Being long gamma and re-hedging the moves is called "gamma scalping."</li>
+  <li><b>Vega</b>: P&amp;L per 1bp change in normal vol, bucketed across the grid of expiry by tenor.</li>
+  <li><b>Theta</b>: daily time decay. Gamma against theta is the heart of the job.</li>
+  <li><b>Skew</b>: vol by strike. Payer skew against receiver skew shows which way the market is more worried rates will break.</li>
+  <li><b>P&amp;L explain</b>: every night the book's P&amp;L gets split into delta, gamma, vega, theta, carry/roll and new trades. Junior analysts usually own this. Ask him about it.</li>
+</ul>
+
+<h2>4. The vol surface (the grid)</h2>
+<ul>
+  <li>Rows are option expiries (1 month to 10+ years). Columns are the swap tenor, or "tail" (1 to 30 years). Add strike and it's called the vol <b>cube</b>.</li>
+  <li><b>Top-left</b> (short expiry into a short tail, e.g., 3m2y): Fed-path uncertainty. It jumps around FOMC and CPI.</li>
+  <li><b>Bottom-right</b> (long expiry into a long tail, e.g., 10y30y): driven by structural flows. Supply comes from callable and structured-note issuance; demand comes from pension and insurance hedging. It moves slowly.</li>
+  <li><b>Mortgage hedging</b> mostly sits in shorter expiries into 5y&ndash;10y tails.</li>
+</ul>
+
+<div class="avoid-break">
+<h2>5. Who's on the other side (the flows)</h2>
+<ul>
+  <li><b>Mortgage convexity (the biggest structural buyer).</b> Anyone holding mortgages is short the homeowner's option to prepay. When rates fall, prepayments jump and the asset shortens. Servicers, banks and REITs buy receivers and straddles to hedge.</li>
+  <li><b>Callable issuance (the biggest structural seller).</b> An issuer of a callable bond owns the right to call it. When it swaps the bond with a dealer, it sells that option to the dealer, so the dealer is long a Bermudan receiver. The dealer then sells vol in the market to hedge, which pushes long-dated vol down.</li>
+  <li><b>Macro funds:</b> directional views on vol around the Fed and data, often through SOFR and Treasury futures options.</li>
+  <li><b>Real money and insurers:</b> sell options against holdings for extra yield ("overwriting") or buy them to hedge.</li>
+  <li><b>Corporates and real estate:</b> caps on floating-rate debt, and swaptions or forward swaps ahead of a bond deal.</li>
+</ul>
+</div>
+
+<div class="avoid-break">
+<h2>6. What moves rates vol</h2>
+<ul>
+  <li>Fed uncertainty (front end), data surprises (CPI, payrolls), Treasury supply and term premium (long end), and liquidity shocks like March 2020, the March 2023 regional-bank stress (MOVE near 200), and this year's early-October spike.</li>
+  <li>Implied usually trades above realized; that gap is the premium for selling insurance. Desks get paid to supply vol until a shock hits.</li>
+  <li><b>MOVE</b> (ICE BofA) is one-month implied vol on Treasuries across 2y/5y/10y/30y, quoted in bp. It was about 102 on 10-26, after about 116 in early October.</li>
+</ul>
+</div>
+
+<div class="avoid-break">
+<h2>7. A day on the desk (typical for a junior; confirm with him)</h2>
+<ul>
+  <li><b>Before the open:</b> overnight moves, update vol marks against broker screens, run risk.</li>
+  <li><b>During the day:</b> price client requests for sales, hedge delta, book trades, trade around data releases.</li>
+  <li><b>At the close:</b> mark the surface, P&amp;L explain, risk reports.</li>
+  <li>What makes a strong analyst: knowing the surface cold and explaining P&amp;L fast and correctly.</li>
+</ul>
+</div>
+
+<div class="avoid-break">
+<h2>8. BMO specifics worth knowing</h2>
+<ul>
+  <li>BMO Capital Markets Corp. is a NY Fed primary dealer.</li>
+  <li>BMO's 2026 job postings for New York and Chicago rates derivatives roles list swaptions, caps/floors and futures options. They also describe an <b>interest-rate exotics and structured-notes</b> desk and a <b>white-label rates platform</b> where BMO executes for other banks' clients.</li>
+  <li>Bank of Montreal regularly files structured-note offerings with the SEC, so its own issuance is a likely source of the callable vol in section 5.</li>
+  <li>BMO's rates strategy team publishes the <b>Macro Horizons</b> podcast. An August 2026 episode is titled <b>"Dear Vol."</b> The page blocked me, so I haven't heard it. Listen before the call; it's the best reference you can bring.</li>
+</ul>
+</div>
+
+<div class="avoid-break">
+<h2>9. Sharper questions that come out of the products</h2>
+<ol>
+  <li>How much of the desk's flow is client-driven and how much is structural: mortgage hedgers, recycling callables and structured notes, the white-label platform?</li>
+  <li>Does BMO's own structured-note issuance land on your book as long-dated vol you then recycle?</li>
+  <li>Where on the grid do you spend most of your time: the Fed-driven top-left or the long end?</li>
+  <li>Through the October spike, how did realized compare to implied? Was the desk long or short gamma?</li>
+  <li>What does P&amp;L explain look like for you each night, and what did you get wrong when you first started?</li>
+</ol>
+</div>
+
+<div class="avoid-break">
+<h2>10. Practice (cover the answers)</h2>
+<ol>
+  <li>3m10y normal vol is 112bp/yr. What daily move does a delta-hedged long straddle need to break even? <span class="ans">About 112/16 = 7bp a day.</span></li>
+  <li>You're long a 1y10y receiver and rates drop 20bp. What happened to your position, and how do you re-hedge? <span class="ans">The receiver gained and, being long gamma, you got longer duration. To flatten, pay fixed on a swap or sell Treasury futures.</span></li>
+  <li>Why does a mortgage servicer buy receivers? <span class="ans">Servicing value falls when rates drop because loans prepay. Receivers pay off when rates drop.</span></li>
+  <li>Callable agency issuance spikes. What happens to long-dated vol? <span class="ans">Dealers buy the calls from issuers and sell vol to hedge, so long-dated vol tends to fall.</span></li>
+  <li>ATM 1y10y straddle, $50mm notional, 90bp vol, annuity 8. What's the premium? <span class="ans">0.8 &times; 0.9% &times; 8 &asymp; 5.8%, about $2.9mm.</span></li>
+</ol>
+</div>
+
 <div class="avoid-break">
 <h2>Sources</h2>
 <p class="src">FINRA BrokerCheck, Theodore Fang, CRD# 7760403: https://files.brokercheck.finra.org/individual/individual_7760403.pdf<br>
 LinkedIn notification emails to SHU inbox, 2026-10-20<br>
 SWBC market commentary, week of 10-26-2026: https://blog.swbc.com/investmenthub/market-commentary-week-of-october-26-2026<br>
-MOVE: https://finance.yahoo.com/quote/%5EMOVE/ &middot; https://www.coindesk.com/daybook-us/2026/10/06/the-vix-of-bonds-is-rising-but-bitcoin-and-stocks-aren-t-hearing-it-yet</p>
+MOVE: https://finance.yahoo.com/quote/%5EMOVE/ &middot; https://www.coindesk.com/daybook-us/2026/10/06/the-vix-of-bonds-is-rising-but-bitcoin-and-stocks-aren-t-hearing-it-yet<br>
+BMO Macro Horizons, "Dear Vol" (Aug 2026): https://capitalmarkets.bmo.com/en/insights/dear-vol-macro-horizons<br>
+BMO rates derivatives postings: https://misujob.com/jobs-public/senior-associate-interest-rate-derivatives-trade-d-new-york-ny-usa-1018763 &middot; https://www.sonara.ai/job-details/director-at-bmo-bank-of-montreal-26ecac2c-2639-3f64-064f-e0bd2b1b0a3d<br>
+Product mechanics (normal vol, Greeks, flows) are standard market practice, not sourced to one document. Check any number against your coursework before you quote it.</p>
 </div>
 
 </body>

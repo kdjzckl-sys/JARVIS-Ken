@@ -45,9 +45,10 @@ try {
     ok('T1 ?start=1 opens the birth step (or prompt 1 on a birth-optional build)', birthFirst || s.q, `url=${s.url}`);
     ok('T1 start param scrubbed', !/start=1/.test(s.url));
     if (birthFirst) {
-      await page.fill('input[name=rawDate]', '2004-03-09');
-      await page.check('#timeUnknown'); await page.check('#placeUnknown');
-      await page.click('#intake-form button[type=submit]');
+      await page.fill('#dobMonth', '3'); await page.fill('#dobDay', '9'); await page.fill('#dobYear', '2004');
+      await page.click('.birth-pane[data-pane="1"] button[type=submit]');
+      await page.click('#birth-time-unknown');
+      await page.click('#birth-place-unknown');
       const cont = await page.waitForSelector('#p1r-continue', { state: 'visible', timeout: 30000 }).catch(() => null);
       if (cont) { await cont.click(); await page.waitForSelector('#reconfirm.active', { timeout: 5000 }).catch(() => {}); await page.click('[data-rc="yes"]').catch(() => {}); }
       await page.waitForSelector('#q-textarea', { state: 'visible', timeout: 15000 }).catch(() => {});
