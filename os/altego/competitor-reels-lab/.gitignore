@@ -1,0 +1,14 @@
+# media never enters git (untrusted downloads, large binaries)
+*.mp4
+*.mov
+*.webm
+*.m4a
+*.mp3
+*.wav
+*.jpg
+*.jpeg
+*.png
+*.gif
+media/
+frames/
+raw/
