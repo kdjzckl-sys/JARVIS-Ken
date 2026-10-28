@@ -260,3 +260,75 @@ const TEST_CONFIG = {
 };
 ```
 `prior-constants.json` now carries `"P": 1`; MU/SD, PH0, KW0 and C0 are unchanged. The model read stays off until `modelread-eval.mjs` is re-run under prior mode.
+
+---
+
+## Combination variety (Kenneth 10-28)
+
+Kenneth wants the many different results he saw after the beta launch (primary + secondary + shadow combinations, not one archetype with its default pairing), and the rebuild must keep that.
+
+**Setup.** Real engines in the vm:
+- LIVE = `altego-wt/cappin` @ 1b65457 (`rerank-v4-philmax-shadowitems`, no birth in scoring, stop 8/12/16 @0.4).
+- INTEG = `altego-wt/rebuild` @ 179b1b1 (`prior-v1-p1-d4-zscore`, birth first, stop 8/12/16 @1.0 hit).
+
+**Users.** The same synthetic users went through both tips, on both banks: 1,056 signal and 624 zero-signal per bank (1 per cell; free RAM was 470-960 MB, so one process at a time). Each user also carries a planted shadow (uniform over the 12, independent of type) and a shadow-item consistency of 0, 0.5 or 1. The flow is the app's own: 8 prompts, quick picks with the tip's own early-stop probe, 8 shadow items, then scoring.
+
+**Files.** Harness `os/altego/benchmark/r3combos.mjs`; per-user results `runs-r3/combos-{live,integ}-bank{1,2}.json`; summary `runs-r3/combos-report.json`.
+
+### Answer first: no collapse. The rebuild is MORE varied than live on every measure, both banks, signal and zero-signal.
+
+**1. Variety** (realistic early stop; H = Shannon entropy in bits; 12 equal types = 3.585):
+
+| | combos | top-10 share | H combo | H primary | H secondary | H shadow | largest primary | largest secondary | largest shadow |
+|---|---|---|---|---|---|---|---|---|---|
+| live b1, signal | 433 | 19.9% | 8.05 | 3.16 | 3.00 | 3.49 | Sage 23.6% | Sage 25.2% | Cynic 15.5% |
+| **integ b1, signal** | **487** | **15.4%** | **8.36** | **3.55** | **3.50** | **3.56** | Creator 11.6% | Sovereign 13.5% | Naive 11.8% |
+| live b2, signal | 430 | 19.3% | 8.03 | 2.96 | 3.27 | 3.47 | **Sage 32.8%** | Sage 22.9% | Cynic 17.3% |
+| **integ b2, signal** | **475** | **18.6%** | **8.22** | **3.56** | **3.51** | **3.57** | Creator 11.4% | Sovereign 13.1% | Tyrant 10.6% |
+| live b1, zero-signal | 189 | **41.5%** | 6.46 | 2.16 | 2.75 | 3.22 | **Sage 39.9%** | Sage 26.4% | Cynic 23.6% |
+| **integ b1, zero-signal** | **320** | **19.2%** | **7.76** | **3.46** | **3.58** | **3.56** | Innocent 12.7% | Explorer 10.1% | Martyr 10.6% |
+| live b2, zero-signal | 180 | **43.6%** | 6.27 | 1.90 | 2.76 | 3.17 | **Sage 51.8%** | Sovereign 30.0% | Cynic 29.0% |
+| **integ b2, zero-signal** | **312** | **17.5%** | **7.77** | **3.39** | **3.46** | **3.53** | Warrior 17.6% | Sovereign 14.1% | Destroyer 12.8% |
+
+**Live is the concentrated one.** Sage takes 24-52% of primaries, and zero-signal users land on 180-189 combos, with the top 10 taking 42-44%. The rebuild spreads primaries almost evenly (H 3.55 of a possible 3.585).
+
+**2. Per primary** (primaries with n >= 10):
+- **Different secondaries per primary, at least:** live 4 (b1) / 6 (b2); integ 7 / 8.
+- **Different shadows per primary, at least:** live 9 / 8; integ 12 / 11.
+- **Shadow = the primary's default pairing:** live 44.3 / 43.8%; integ 45.0 / 45.9% (signal users). Zero-signal: live 59.8 / 57.4%; integ 62.2 / 59.0%.
+- **Planted shadow recovered:** live 44.8 / 42.6%; integ 44.3 / 43.8%.
+
+The shadow layer is unchanged code (items at margin 0.5, then markers, then the default pairing), and the items still override the default exactly as often as before.
+
+**3. The secondary rule is still a no-op on both tips.** `cand !== ARCHETYPES[primary].shadow_pair` compares an archetype id (e.g. `sage`) to a shadow id (e.g. `cynic`), so it can never be true. Measured: the secondary differed from the plain runner-up **0 times** in 1,680 users x every variant, on both tips and both banks.
+
+Prior mode computes the secondary the same way: `ranked[1]`, now over the prior-mode scores. The rule is harmless as written, but it does nothing. Either delete it, or write down what docs §7.4 step 6 meant before "fixing" it; any real exclusion would cut variety.
+
+**4. Early stop and the chart do not shrink variety.**
+- **Early stop slightly increases it.** Integ final vs all 20 picks: 487 vs 456 combos (b1), 475 vs 452 (b2). People who stop at 8 picks still get a well-spread secondary (H 3.46 / 3.41), against live's stoppers at 2.93 / 3.20.
+- **The chart adds variety.** Integ with birth vs the same users with no birth: 487 vs 473 combos (b1), 475 vs 442 (b2).
+
+**Birth-date flip** (the same answers with a different birth date; integ, signal users, b1 / b2):
+
+| slot | changes |
+|---|---|
+| primary | 14.1 / 22.9% |
+| **secondary** | **50.2 / 52.2%** (43.3 / 42.0% even when the primary stays the same) |
+| shadow | 7.5 / 11.1% |
+| whole combo | 51.3 / 55.3% |
+
+### Flag, not a blocker: the birth date picks the secondary for about half of people
+- The secondary flip is roughly flat by on-type written answers: 43-55% at 0, 2, 4, 6 and 8.
+- It falls with quick-pick consistency, but is still 36% at perfect consistency.
+- **Why:** these synthetic users carry no secondary signal, so whatever separates the also-rans wins. In prior mode the chart gives all 12 types a 0-1 starting value, so it usually decides second place.
+- **Same users with no birth:** the secondary is the same as with birth only 58% of the time. The variety is real either way (no-birth secondary entropy 3.48 / 3.49).
+- **This is Kenneth's model working as designed** (the chart is the starting read for every position, not just first). But it means the secondary is mostly astrology unless a person's answers carry a real second signal.
+- **Kenneth's call between:**
+  - (a) Keep it, and say so in the copy: "Your second archetype leans on your chart more than your answers."
+  - (b) Rank the secondary on the answers-only score. That keeps the variety (no-birth secondary entropy matches) and cuts the birth-date sensitivity, at the cost of the chart having no say in the secondary.
+- The sim can't say which is closer to the truth. Fit-check labels on the secondary ("Sort of" vs "Fits") can.
+
+### Limits
+- 1 user per cell (n = 1,056 signal per bank). Entropy here is bounded by n, so compare tips with each other, not with the 1,584-combo maximum.
+- Synthetic users are single-type with a planted shadow. Real people's secondary signal is unknown.
+- The secondary result is the one most sensitive to that.

@@ -10,8 +10,10 @@ if (/alt-ego\.org|onrender\.com/.test(base)) { console.error('refusing to run ag
 const results = [];
 const ok = (n, p, d) => { results.push(p); console.log(`${p ? 'PASS' : 'FAIL'}  ${n}${d ? '  ' + d : ''}`); };
 const browser = await chromium.launch();
+// 'load' + an explicit wait for the functions under test: a 30 s networkidle timed out on a
+// busy box with nothing wrong in the app (E3 2026-10-28; E1/E2 hit the same in their suites).
 async function setup(page, typeKey, consistent) {
-  await page.goto(base + '/app', { waitUntil: 'networkidle' });
+  await page.goto(base + '/app', { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => typeof ENGINE === 'object' && typeof _earlyStopReady === 'function');
   return page.evaluate(async ([T, onSentences, consistent]) => {
     const P = await ENGINE.loadPhilosophy();
@@ -78,7 +80,7 @@ try {
   // that: the pick at 8 equals the pick after all 20 (sim: 99.2% / 100% for no-signal users).
   {
     const page = await (await browser.newContext()).newPage();
-    await page.goto(base + '/app', { waitUntil: 'networkidle' });
+    await page.goto(base + '/app', { waitUntil: 'load', timeout: 90000 });
     await page.waitForFunction(() => typeof _earlyStopReady === 'function');
     const r = await page.evaluate(async (neutral) => {
       const P = await ENGINE.loadPhilosophy();
