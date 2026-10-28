@@ -51,7 +51,7 @@ const C0 = s / n;
 const out = {
   about: 'Chart-as-prior reranker constants (R3 2026-10-28). score_k = P*start_k + (hits_k - KW0_k) + D*(K/20)*(phil_k - PH0[K]_k)/C0, all in keyword-hit units; start_k = per-person min-max of (chartPrior_k - MU_k)/SD_k. hits_k = archetypeUpdates_k / 0.8. See os/altego/rebuild-2026-10-28/R3-TEST-DESIGN.md.',
   generatedBy: 'os/altego/benchmark/r3prior-constants.mjs', appRoot: ROOT, timeKnownShare: KNOWN, archetypeOrder: A,
-  P: 0.25, D: 4, earlyStop: { checkpoints: [8, 12, 16], theta: 1.0 },
+  P: 1, D: 4, earlyStop: { checkpoints: [8, 12, 16], theta: 1.0 },   // P = 1 = Kenneth's call 10-28 (R3-TEST-DESIGN.md "P = 1 final")
   MU: Object.fromEntries(A.map((k, j) => [k, +MU[j].toFixed(4)])), SD: Object.fromEntries(A.map((k, j) => [k, +SD[j].toFixed(4)])),
   startingReadShare: Object.fromEntries(A.map((k, j) => [k, +(100 * cov[j] / V.length).toFixed(1)])),
   KW0: Object.fromEntries(A.map((k, j) => [k, +KW0[j].toFixed(4)])), C0: +C0.toFixed(5),

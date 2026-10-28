@@ -208,3 +208,55 @@ const TEST_CONFIG = {
 `BANK=1|2 MODE=C R3_D=4 R3_PSTOP=0.25,0.5 node os/altego/benchmark/r3prior.mjs 2` (~4 min per bank; vm engine).
 The arithmetic is checked every run against the engine's own live pick (0 mismatches in 5,520 per bank).
 Runs: `runs-r3/*-prior-C-D4.json`, `*-prior-S*.json`, `*-prior.json` (raw-evidence smoke, MODE=U). Constants: `node os/altego/benchmark/r3prior-constants.mjs 0.5`.
+
+---
+
+## P = 1 final (Kenneth 10-28)
+
+Kenneth set the chart prior at **P = 1 hit** and early stop must keep the promise: **>= 98% same result as finishing, on both banks**. Setup: D = 4, z-score normalisation, vm engine, 2,112 signal + 648 zero-signal users per bank. Runs: `runs-r3/2026-10-28T18-45-09-180Z-1b65457-bank1-prior-C-D4.json`, `...T18-44-58-492Z-...-bank2-prior-C-D4.json`.
+
+**Shortest rule that keeps the promise on both banks: checkpoints 8/12/16, θ = 1.0 hit.**
+
+| | bank 1 | held-out bank 2 |
+|---|---|---|
+| same result as finishing | **98.25%** | **98.67%** |
+| quick picks (live 10.9 / 12.9) | **13.8** | **16.1** |
+| top-1 with the stop / all 20 | 74.1 / 75.1% | 64.5 / 65.4% |
+| vs live (52.3 / 36.8%) | +21.8 pt | +27.7 pt |
+| override cost, moderate+ signal [95% CI] | **-2.16 [-3.39, -0.94]** | **-4.38 [-5.72, -3.04]** |
+| override cost, weak signal | -3.72 | -6.36 |
+| birth date alone changes the result | **14.1%** | **20.5%** |
+| zero-signal users get their chart's type | 19.0% | 21.6% |
+| zero-signal most common type | 14.5% | 17.7% |
+
+**The next-shortest rules fail the promise:**
+- 4/8/12/16 at θ 1.25: 97.77% on bank 1.
+- 0/4/8/12/16 at θ 1.5: 97.73% on bank 1.
+- 4/8/12/16 at θ 1.5 passes (98.86 / 99.29%) but needs more picks (14.2 / 17.4).
+
+**P = 1 does not let people whose answers confirm their chart stop sooner overall.** It costs about the same picks as P = 0.25 (13.6 / 16.0). A confirming chart widens the margin, but a disagreeing one narrows it by the same amount, and births are random against type, so the two cancel. Against live this is about 3 more quick picks (~65-70 s at 22.5 s each), on top of the birth step's ~113 s.
+
+**What P = 1 means in answers:** the chart is worth about **5 perfectly consistent quick picks** (D = 4 spreads 4 hits over 20), about **3.5 on-type written answers** in the engine's own vocabulary, and about **9** in held-out language. It is a real vote, not a tie-breaker: 1 person in 5-7 would get a different type with a different birth date.
+
+**Honest UI copy at P = 1.** "Your answers decide" overclaims: moderate answers that disagree with the chart lose 2-4 pt to it.
+- After the birth step: **"Your chart's starting read: The Sage. Your answers can move it."**
+- Under it, one line on how it works: **"Your chart sets where you start. Clear, consistent answers can change it; mixed answers mostly won't."**
+- Reveal, same type: **"Your answers backed your chart's starting read."**
+- Reveal, moved: **"Your chart started you at The Sage. Your answers moved you to The Warrior."**
+- Never: "Your chart says you are X", "Your answers decide", "Finishing won't change it" (it changes for ~1.5%).
+
+**Unchanged caveats.** Synthetic births are independent of type, so these runs measure what the chart costs and can never show it being right. The 14-20% birth-date sensitivity is the number to watch against real fit-check labels: if people whose reveal matched their starting read say "Fits" no more often than people whose reveal moved, the chart is adding noise at P = 1.
+
+### FINAL TEST_CONFIG (supersedes every config above)
+```js
+// R3 FINAL 2026-10-28 (Kenneth: chart = starting read, P = 1; early stop keeps >= 98% same-as-finishing)
+const TEST_CONFIG = {
+  birth:   { position: 'before-test', required: ['date'], optional: ['time', 'place'] },
+  chart:   { show: true, role: 'prior', P: 1, normalise: 'zscore' },            // starting read shown before prompt 1
+  scoring: { mode: 'prior', D: 4, constants: 'prior-constants.json' },          // score_k = P*start_k + (hits_k - KW0_k) + D*(K/20)*(phil_k - PH0[K]_k)/C0
+  prompts: { ids: ['p8', 'p6', 'p3', 'p4', 'p5', 'p7', 'p2', 'p1'] },           // all 8, easiest/shortest first (order UNMEASURED for completion)
+  dilemmas:{ max: 20, order: 'items.json', earlyStop: { checkpoints: [8, 12, 16], theta: 1.0 } },   // theta in keyword-hit units; margin includes the prior
+  shadow:  { count: 8 }                                                          // shadow items pick the shadow only
+};
+```
+`prior-constants.json` now carries `"P": 1`; MU/SD, PH0, KW0 and C0 are unchanged. The model read stays off until `modelread-eval.mjs` is re-run under prior mode.
