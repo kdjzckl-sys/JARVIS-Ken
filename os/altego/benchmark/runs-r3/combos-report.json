@@ -1,0 +1,2226 @@
+{
+ "integ|bank1|final|signal": {
+  "n": 1056,
+  "combos": 487,
+  "top10": 15.4,
+  "Hcombo": 8.356,
+  "Hp": 3.554,
+  "Hs": 3.497,
+  "Hsh": 3.563,
+  "maxP": "creator 11.6%",
+  "maxS": "sovereign 13.5%",
+  "maxSh": "naive 11.8%",
+  "shadowIsDefault": 45,
+  "plantedShadowRecovered": 44.3,
+  "src": {
+   "items-weak": 43,
+   "default": 43.8,
+   "items": 12.1,
+   "blend": 1.1
+  },
+  "avgK": 13.76,
+  "stoppedAt8": 452,
+  "stoppedAt8Hs": 3.46,
+  "perPrimaryMinSec": 7,
+  "perPrimaryMinSh": 12,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 88,
+    "sec": 7,
+    "sh": 12,
+    "def": 40.9
+   },
+   {
+    "a": "sage",
+    "n": 105,
+    "sec": 11,
+    "sh": 12,
+    "def": 43.8
+   },
+   {
+    "a": "warrior",
+    "n": 65,
+    "sec": 10,
+    "sh": 12,
+    "def": 47.7
+   },
+   {
+    "a": "creator",
+    "n": 122,
+    "sec": 11,
+    "sh": 12,
+    "def": 50
+   },
+   {
+    "a": "magician",
+    "n": 96,
+    "sec": 10,
+    "sh": 12,
+    "def": 43.8
+   },
+   {
+    "a": "lover",
+    "n": 73,
+    "sec": 10,
+    "sh": 12,
+    "def": 43.8
+   },
+   {
+    "a": "explorer",
+    "n": 71,
+    "sec": 9,
+    "sh": 12,
+    "def": 46.5
+   },
+   {
+    "a": "rebel",
+    "n": 69,
+    "sec": 9,
+    "sh": 12,
+    "def": 42
+   },
+   {
+    "a": "caregiver",
+    "n": 99,
+    "sec": 10,
+    "sh": 12,
+    "def": 42.4
+   },
+   {
+    "a": "hero",
+    "n": 81,
+    "sec": 11,
+    "sh": 12,
+    "def": 46.9
+   },
+   {
+    "a": "innocent",
+    "n": 115,
+    "sec": 11,
+    "sh": 12,
+    "def": 46.1
+   },
+   {
+    "a": "jester",
+    "n": 72,
+    "sec": 11,
+    "sh": 12,
+    "def": 44.4
+   }
+  ],
+  "flip": {
+   "primary": 14.1,
+   "secondary": 50.2,
+   "shadow": 7.5,
+   "secondaryWhenPrimarySame": 43.3,
+   "combo": 51.3
+  }
+ },
+ "integ|bank1|final|zero": {
+  "n": 624,
+  "combos": 320,
+  "top10": 19.2,
+  "Hcombo": 7.763,
+  "Hp": 3.46,
+  "Hs": 3.576,
+  "Hsh": 3.555,
+  "maxP": "innocent 12.7%",
+  "maxS": "explorer 10.1%",
+  "maxSh": "martyr 10.6%",
+  "shadowIsDefault": 62.2,
+  "plantedShadowRecovered": 8.7,
+  "src": {
+   "default": 61.7,
+   "items-weak": 34.3,
+   "items": 4
+  },
+  "avgK": 18.22,
+  "stoppedAt8": 67,
+  "stoppedAt8Hs": 3.426,
+  "perPrimaryMinSec": 7,
+  "perPrimaryMinSh": 6,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 71,
+    "sec": 10,
+    "sh": 11,
+    "def": 69
+   },
+   {
+    "a": "sage",
+    "n": 75,
+    "sec": 10,
+    "sh": 11,
+    "def": 56
+   },
+   {
+    "a": "warrior",
+    "n": 19,
+    "sec": 7,
+    "sh": 8,
+    "def": 57.9
+   },
+   {
+    "a": "creator",
+    "n": 76,
+    "sec": 11,
+    "sh": 12,
+    "def": 60.5
+   },
+   {
+    "a": "magician",
+    "n": 53,
+    "sec": 11,
+    "sh": 12,
+    "def": 50.9
+   },
+   {
+    "a": "lover",
+    "n": 35,
+    "sec": 11,
+    "sh": 6,
+    "def": 71.4
+   },
+   {
+    "a": "explorer",
+    "n": 36,
+    "sec": 10,
+    "sh": 9,
+    "def": 61.1
+   },
+   {
+    "a": "rebel",
+    "n": 48,
+    "sec": 10,
+    "sh": 10,
+    "def": 62.5
+   },
+   {
+    "a": "caregiver",
+    "n": 72,
+    "sec": 10,
+    "sh": 9,
+    "def": 70.8
+   },
+   {
+    "a": "hero",
+    "n": 24,
+    "sec": 10,
+    "sh": 7,
+    "def": 62.5
+   },
+   {
+    "a": "innocent",
+    "n": 79,
+    "sec": 11,
+    "sh": 12,
+    "def": 58.2
+   },
+   {
+    "a": "jester",
+    "n": 36,
+    "sec": 11,
+    "sh": 7,
+    "def": 66.7
+   }
+  ]
+ },
+ "integ|bank1|all20|signal": {
+  "n": 1056,
+  "combos": 456,
+  "top10": 18.9,
+  "Hcombo": 8.155,
+  "Hp": 3.556,
+  "Hs": 3.481,
+  "Hsh": 3.563,
+  "maxP": "creator 11.4%",
+  "maxS": "sovereign 14.2%",
+  "maxSh": "naive 11.8%",
+  "shadowIsDefault": 45.1,
+  "plantedShadowRecovered": 44.4,
+  "src": {
+   "items-weak": 42.9,
+   "default": 43.8,
+   "items": 12.1,
+   "blend": 1.1
+  },
+  "avgK": 20,
+  "stoppedAt8": 0,
+  "stoppedAt8Hs": null,
+  "perPrimaryMinSec": 7,
+  "perPrimaryMinSh": 12,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 89,
+    "sec": 7,
+    "sh": 12,
+    "def": 40.4
+   },
+   {
+    "a": "sage",
+    "n": 103,
+    "sec": 11,
+    "sh": 12,
+    "def": 46.6
+   },
+   {
+    "a": "warrior",
+    "n": 65,
+    "sec": 9,
+    "sh": 12,
+    "def": 46.2
+   },
+   {
+    "a": "creator",
+    "n": 120,
+    "sec": 11,
+    "sh": 12,
+    "def": 50
+   },
+   {
+    "a": "magician",
+    "n": 96,
+    "sec": 11,
+    "sh": 12,
+    "def": 42.7
+   },
+   {
+    "a": "lover",
+    "n": 73,
+    "sec": 11,
+    "sh": 12,
+    "def": 43.8
+   },
+   {
+    "a": "explorer",
+    "n": 71,
+    "sec": 10,
+    "sh": 12,
+    "def": 46.5
+   },
+   {
+    "a": "rebel",
+    "n": 71,
+    "sec": 9,
+    "sh": 12,
+    "def": 42.3
+   },
+   {
+    "a": "caregiver",
+    "n": 98,
+    "sec": 11,
+    "sh": 12,
+    "def": 42.9
+   },
+   {
+    "a": "hero",
+    "n": 81,
+    "sec": 11,
+    "sh": 12,
+    "def": 46.9
+   },
+   {
+    "a": "innocent",
+    "n": 116,
+    "sec": 11,
+    "sh": 12,
+    "def": 45.7
+   },
+   {
+    "a": "jester",
+    "n": 73,
+    "sec": 10,
+    "sh": 12,
+    "def": 45.2
+   }
+  ]
+ },
+ "integ|bank1|all20|zero": {
+  "n": 624,
+  "combos": 323,
+  "top10": 19.4,
+  "Hcombo": 7.77,
+  "Hp": 3.463,
+  "Hs": 3.572,
+  "Hsh": 3.554,
+  "maxP": "innocent 12.7%",
+  "maxS": "explorer 10.4%",
+  "maxSh": "martyr 10.4%",
+  "shadowIsDefault": 62.3,
+  "plantedShadowRecovered": 8.7,
+  "src": {
+   "default": 61.9,
+   "items-weak": 34.1,
+   "items": 4
+  },
+  "avgK": 20,
+  "stoppedAt8": 0,
+  "stoppedAt8Hs": null,
+  "perPrimaryMinSec": 7,
+  "perPrimaryMinSh": 6,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 74,
+    "sec": 9,
+    "sh": 11,
+    "def": 70.3
+   },
+   {
+    "a": "sage",
+    "n": 72,
+    "sec": 10,
+    "sh": 11,
+    "def": 55.6
+   },
+   {
+    "a": "warrior",
+    "n": 19,
+    "sec": 7,
+    "sh": 8,
+    "def": 57.9
+   },
+   {
+    "a": "creator",
+    "n": 75,
+    "sec": 11,
+    "sh": 12,
+    "def": 61.3
+   },
+   {
+    "a": "magician",
+    "n": 53,
+    "sec": 11,
+    "sh": 12,
+    "def": 50.9
+   },
+   {
+    "a": "lover",
+    "n": 35,
+    "sec": 11,
+    "sh": 6,
+    "def": 71.4
+   },
+   {
+    "a": "explorer",
+    "n": 37,
+    "sec": 10,
+    "sh": 9,
+    "def": 62.2
+   },
+   {
+    "a": "rebel",
+    "n": 48,
+    "sec": 10,
+    "sh": 10,
+    "def": 62.5
+   },
+   {
+    "a": "caregiver",
+    "n": 71,
+    "sec": 10,
+    "sh": 9,
+    "def": 70.4
+   },
+   {
+    "a": "hero",
+    "n": 24,
+    "sec": 10,
+    "sh": 7,
+    "def": 62.5
+   },
+   {
+    "a": "innocent",
+    "n": 79,
+    "sec": 11,
+    "sh": 12,
+    "def": 58.2
+   },
+   {
+    "a": "jester",
+    "n": 37,
+    "sec": 11,
+    "sh": 7,
+    "def": 64.9
+   }
+  ]
+ },
+ "integ|bank1|noBirth|signal": {
+  "n": 1056,
+  "combos": 473,
+  "top10": 17.1,
+  "Hcombo": 8.249,
+  "Hp": 3.555,
+  "Hs": 3.482,
+  "Hsh": 3.565,
+  "maxP": "creator 11.7%",
+  "maxS": "sovereign 14.9%",
+  "maxSh": "naive 11.6%",
+  "shadowIsDefault": 43.8,
+  "plantedShadowRecovered": 44.8,
+  "src": {
+   "items-weak": 44.4,
+   "default": 42.2,
+   "items": 12.1,
+   "blend": 1.2
+  },
+  "avgK": 13.56,
+  "stoppedAt8": 468,
+  "stoppedAt8Hs": 3.388,
+  "perPrimaryMinSec": 7,
+  "perPrimaryMinSh": 11,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 92,
+    "sec": 7,
+    "sh": 12,
+    "def": 42.4
+   },
+   {
+    "a": "sage",
+    "n": 106,
+    "sec": 9,
+    "sh": 12,
+    "def": 42.5
+   },
+   {
+    "a": "warrior",
+    "n": 64,
+    "sec": 9,
+    "sh": 12,
+    "def": 45.3
+   },
+   {
+    "a": "creator",
+    "n": 124,
+    "sec": 11,
+    "sh": 12,
+    "def": 49.2
+   },
+   {
+    "a": "magician",
+    "n": 91,
+    "sec": 10,
+    "sh": 11,
+    "def": 41.8
+   },
+   {
+    "a": "lover",
+    "n": 73,
+    "sec": 10,
+    "sh": 12,
+    "def": 43.8
+   },
+   {
+    "a": "explorer",
+    "n": 73,
+    "sec": 8,
+    "sh": 12,
+    "def": 45.2
+   },
+   {
+    "a": "rebel",
+    "n": 78,
+    "sec": 10,
+    "sh": 12,
+    "def": 38.5
+   },
+   {
+    "a": "caregiver",
+    "n": 95,
+    "sec": 10,
+    "sh": 12,
+    "def": 43.2
+   },
+   {
+    "a": "hero",
+    "n": 79,
+    "sec": 10,
+    "sh": 12,
+    "def": 45.6
+   },
+   {
+    "a": "innocent",
+    "n": 113,
+    "sec": 11,
+    "sh": 12,
+    "def": 44.2
+   },
+   {
+    "a": "jester",
+    "n": 68,
+    "sec": 10,
+    "sh": 11,
+    "def": 41.2
+   }
+  ]
+ },
+ "integ|bank1|noBirth|zero": {
+  "n": 624,
+  "combos": 313,
+  "top10": 17.6,
+  "Hcombo": 7.74,
+  "Hp": 3.426,
+  "Hs": 3.55,
+  "Hsh": 3.536,
+  "maxP": "sage 13.1%",
+  "maxS": "sovereign 11.7%",
+  "maxSh": "perfectionist 11.2%",
+  "shadowIsDefault": 61.7,
+  "plantedShadowRecovered": 7.5,
+  "src": {
+   "default": 61.2,
+   "items-weak": 34.8,
+   "items": 4
+  },
+  "avgK": 18.52,
+  "stoppedAt8": 59,
+  "stoppedAt8Hs": 3.479,
+  "perPrimaryMinSec": 7,
+  "perPrimaryMinSh": 4,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 66,
+    "sec": 11,
+    "sh": 10,
+    "def": 71.2
+   },
+   {
+    "a": "sage",
+    "n": 82,
+    "sec": 10,
+    "sh": 10,
+    "def": 54.9
+   },
+   {
+    "a": "warrior",
+    "n": 16,
+    "sec": 8,
+    "sh": 6,
+    "def": 56.3
+   },
+   {
+    "a": "creator",
+    "n": 80,
+    "sec": 11,
+    "sh": 11,
+    "def": 63.8
+   },
+   {
+    "a": "magician",
+    "n": 56,
+    "sec": 10,
+    "sh": 12,
+    "def": 57.1
+   },
+   {
+    "a": "lover",
+    "n": 36,
+    "sec": 9,
+    "sh": 8,
+    "def": 72.2
+   },
+   {
+    "a": "explorer",
+    "n": 40,
+    "sec": 9,
+    "sh": 8,
+    "def": 62.5
+   },
+   {
+    "a": "rebel",
+    "n": 46,
+    "sec": 9,
+    "sh": 10,
+    "def": 63
+   },
+   {
+    "a": "caregiver",
+    "n": 76,
+    "sec": 11,
+    "sh": 11,
+    "def": 65.8
+   },
+   {
+    "a": "hero",
+    "n": 27,
+    "sec": 9,
+    "sh": 7,
+    "def": 59.3
+   },
+   {
+    "a": "innocent",
+    "n": 79,
+    "sec": 11,
+    "sh": 12,
+    "def": 55.7
+   },
+   {
+    "a": "jester",
+    "n": 20,
+    "sec": 7,
+    "sh": 4,
+    "def": 55
+   }
+  ]
+ },
+ "integ|bank2|final|signal": {
+  "n": 1056,
+  "combos": 475,
+  "top10": 18.6,
+  "Hcombo": 8.221,
+  "Hp": 3.56,
+  "Hs": 3.511,
+  "Hsh": 3.569,
+  "maxP": "creator 11.4%",
+  "maxS": "sovereign 13.1%",
+  "maxSh": "tyrant 10.6%",
+  "shadowIsDefault": 45.9,
+  "plantedShadowRecovered": 43.8,
+  "src": {
+   "items-weak": 41.1,
+   "default": 44.4,
+   "items": 12.6,
+   "blend": 1.9
+  },
+  "avgK": 16.03,
+  "stoppedAt8": 246,
+  "stoppedAt8Hs": 3.406,
+  "perPrimaryMinSec": 8,
+  "perPrimaryMinSh": 11,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 114,
+    "sec": 11,
+    "sh": 12,
+    "def": 45.6
+   },
+   {
+    "a": "sage",
+    "n": 100,
+    "sec": 11,
+    "sh": 12,
+    "def": 51
+   },
+   {
+    "a": "warrior",
+    "n": 93,
+    "sec": 11,
+    "sh": 12,
+    "def": 50.5
+   },
+   {
+    "a": "creator",
+    "n": 120,
+    "sec": 11,
+    "sh": 12,
+    "def": 48.3
+   },
+   {
+    "a": "magician",
+    "n": 98,
+    "sec": 10,
+    "sh": 12,
+    "def": 40.8
+   },
+   {
+    "a": "lover",
+    "n": 71,
+    "sec": 11,
+    "sh": 11,
+    "def": 45.1
+   },
+   {
+    "a": "explorer",
+    "n": 83,
+    "sec": 8,
+    "sh": 12,
+    "def": 42.2
+   },
+   {
+    "a": "rebel",
+    "n": 80,
+    "sec": 8,
+    "sh": 12,
+    "def": 51.3
+   },
+   {
+    "a": "caregiver",
+    "n": 71,
+    "sec": 9,
+    "sh": 12,
+    "def": 47.9
+   },
+   {
+    "a": "hero",
+    "n": 65,
+    "sec": 10,
+    "sh": 12,
+    "def": 41.5
+   },
+   {
+    "a": "innocent",
+    "n": 75,
+    "sec": 9,
+    "sh": 11,
+    "def": 48
+   },
+   {
+    "a": "jester",
+    "n": 86,
+    "sec": 11,
+    "sh": 12,
+    "def": 37.2
+   }
+  ],
+  "flip": {
+   "primary": 22.9,
+   "secondary": 52.2,
+   "shadow": 11.1,
+   "secondaryWhenPrimarySame": 42,
+   "combo": 55.3
+  }
+ },
+ "integ|bank2|final|zero": {
+  "n": 624,
+  "combos": 312,
+  "top10": 17.5,
+  "Hcombo": 7.766,
+  "Hp": 3.394,
+  "Hs": 3.463,
+  "Hsh": 3.533,
+  "maxP": "warrior 17.6%",
+  "maxS": "sovereign 14.1%",
+  "maxSh": "destroyer 12.8%",
+  "shadowIsDefault": 59,
+  "plantedShadowRecovered": 8.8,
+  "src": {
+   "items-weak": 37.7,
+   "default": 59,
+   "items": 3.4
+  },
+  "avgK": 18.81,
+  "stoppedAt8": 45,
+  "stoppedAt8Hs": 3.297,
+  "perPrimaryMinSec": 8,
+  "perPrimaryMinSh": 6,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 85,
+    "sec": 10,
+    "sh": 11,
+    "def": 60
+   },
+   {
+    "a": "sage",
+    "n": 54,
+    "sec": 11,
+    "sh": 11,
+    "def": 55.6
+   },
+   {
+    "a": "warrior",
+    "n": 110,
+    "sec": 11,
+    "sh": 12,
+    "def": 59.1
+   },
+   {
+    "a": "creator",
+    "n": 56,
+    "sec": 10,
+    "sh": 11,
+    "def": 64.3
+   },
+   {
+    "a": "magician",
+    "n": 70,
+    "sec": 11,
+    "sh": 11,
+    "def": 51.4
+   },
+   {
+    "a": "lover",
+    "n": 43,
+    "sec": 11,
+    "sh": 9,
+    "def": 58.1
+   },
+   {
+    "a": "explorer",
+    "n": 35,
+    "sec": 10,
+    "sh": 8,
+    "def": 60
+   },
+   {
+    "a": "rebel",
+    "n": 64,
+    "sec": 9,
+    "sh": 11,
+    "def": 56.3
+   },
+   {
+    "a": "caregiver",
+    "n": 11,
+    "sec": 8,
+    "sh": 6,
+    "def": 54.5
+   },
+   {
+    "a": "hero",
+    "n": 30,
+    "sec": 9,
+    "sh": 8,
+    "def": 60
+   },
+   {
+    "a": "innocent",
+    "n": 22,
+    "sec": 8,
+    "sh": 6,
+    "def": 63.6
+   },
+   {
+    "a": "jester",
+    "n": 44,
+    "sec": 9,
+    "sh": 10,
+    "def": 68.2
+   }
+  ]
+ },
+ "integ|bank2|all20|signal": {
+  "n": 1056,
+  "combos": 452,
+  "top10": 21.3,
+  "Hcombo": 8.084,
+  "Hp": 3.563,
+  "Hs": 3.495,
+  "Hsh": 3.57,
+  "maxP": "creator 11.1%",
+  "maxS": "sovereign 13.4%",
+  "maxSh": "tyrant 10.6%",
+  "shadowIsDefault": 46,
+  "plantedShadowRecovered": 43.8,
+  "src": {
+   "items-weak": 41,
+   "default": 44.5,
+   "items": 12.6,
+   "blend": 1.9
+  },
+  "avgK": 20,
+  "stoppedAt8": 0,
+  "stoppedAt8Hs": null,
+  "perPrimaryMinSec": 8,
+  "perPrimaryMinSh": 11,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 115,
+    "sec": 10,
+    "sh": 12,
+    "def": 45.2
+   },
+   {
+    "a": "sage",
+    "n": 96,
+    "sec": 11,
+    "sh": 12,
+    "def": 53.1
+   },
+   {
+    "a": "warrior",
+    "n": 90,
+    "sec": 11,
+    "sh": 12,
+    "def": 50
+   },
+   {
+    "a": "creator",
+    "n": 117,
+    "sec": 11,
+    "sh": 12,
+    "def": 47.9
+   },
+   {
+    "a": "magician",
+    "n": 98,
+    "sec": 10,
+    "sh": 12,
+    "def": 40.8
+   },
+   {
+    "a": "lover",
+    "n": 71,
+    "sec": 9,
+    "sh": 11,
+    "def": 45.1
+   },
+   {
+    "a": "explorer",
+    "n": 85,
+    "sec": 9,
+    "sh": 12,
+    "def": 42.4
+   },
+   {
+    "a": "rebel",
+    "n": 81,
+    "sec": 8,
+    "sh": 12,
+    "def": 50.6
+   },
+   {
+    "a": "caregiver",
+    "n": 73,
+    "sec": 9,
+    "sh": 12,
+    "def": 49.3
+   },
+   {
+    "a": "hero",
+    "n": 66,
+    "sec": 11,
+    "sh": 12,
+    "def": 40.9
+   },
+   {
+    "a": "innocent",
+    "n": 77,
+    "sec": 8,
+    "sh": 11,
+    "def": 48.1
+   },
+   {
+    "a": "jester",
+    "n": 87,
+    "sec": 10,
+    "sh": 12,
+    "def": 37.9
+   }
+  ]
+ },
+ "integ|bank2|all20|zero": {
+  "n": 624,
+  "combos": 311,
+  "top10": 17.6,
+  "Hcombo": 7.772,
+  "Hp": 3.398,
+  "Hs": 3.473,
+  "Hsh": 3.533,
+  "maxP": "warrior 17.3%",
+  "maxS": "sovereign 13.9%",
+  "maxSh": "destroyer 12.7%",
+  "shadowIsDefault": 59.1,
+  "plantedShadowRecovered": 8.8,
+  "src": {
+   "items-weak": 37.5,
+   "default": 59.1,
+   "items": 3.4
+  },
+  "avgK": 20,
+  "stoppedAt8": 0,
+  "stoppedAt8Hs": null,
+  "perPrimaryMinSec": 8,
+  "perPrimaryMinSh": 6,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 85,
+    "sec": 10,
+    "sh": 11,
+    "def": 60
+   },
+   {
+    "a": "sage",
+    "n": 54,
+    "sec": 11,
+    "sh": 11,
+    "def": 55.6
+   },
+   {
+    "a": "warrior",
+    "n": 108,
+    "sec": 11,
+    "sh": 12,
+    "def": 59.3
+   },
+   {
+    "a": "creator",
+    "n": 55,
+    "sec": 10,
+    "sh": 11,
+    "def": 65.5
+   },
+   {
+    "a": "magician",
+    "n": 70,
+    "sec": 11,
+    "sh": 11,
+    "def": 51.4
+   },
+   {
+    "a": "lover",
+    "n": 44,
+    "sec": 11,
+    "sh": 9,
+    "def": 59.1
+   },
+   {
+    "a": "explorer",
+    "n": 36,
+    "sec": 10,
+    "sh": 9,
+    "def": 58.3
+   },
+   {
+    "a": "rebel",
+    "n": 65,
+    "sec": 9,
+    "sh": 11,
+    "def": 56.9
+   },
+   {
+    "a": "caregiver",
+    "n": 11,
+    "sec": 8,
+    "sh": 6,
+    "def": 54.5
+   },
+   {
+    "a": "hero",
+    "n": 30,
+    "sec": 9,
+    "sh": 8,
+    "def": 60
+   },
+   {
+    "a": "innocent",
+    "n": 22,
+    "sec": 8,
+    "sh": 6,
+    "def": 63.6
+   },
+   {
+    "a": "jester",
+    "n": 44,
+    "sec": 9,
+    "sh": 10,
+    "def": 68.2
+   }
+  ]
+ },
+ "integ|bank2|noBirth|signal": {
+  "n": 1056,
+  "combos": 442,
+  "top10": 20,
+  "Hcombo": 8.079,
+  "Hp": 3.565,
+  "Hs": 3.491,
+  "Hsh": 3.575,
+  "maxP": "creator 10.6%",
+  "maxS": "sovereign 13.4%",
+  "maxSh": "tyrant 10.2%",
+  "shadowIsDefault": 45.7,
+  "plantedShadowRecovered": 44,
+  "src": {
+   "items-weak": 41.2,
+   "default": 44.2,
+   "items": 12.6,
+   "blend": 2
+  },
+  "avgK": 16.09,
+  "stoppedAt8": 225,
+  "stoppedAt8Hs": 3.448,
+  "perPrimaryMinSec": 5,
+  "perPrimaryMinSh": 10,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 105,
+    "sec": 5,
+    "sh": 12,
+    "def": 48.6
+   },
+   {
+    "a": "sage",
+    "n": 107,
+    "sec": 11,
+    "sh": 12,
+    "def": 44.9
+   },
+   {
+    "a": "warrior",
+    "n": 87,
+    "sec": 10,
+    "sh": 12,
+    "def": 50.6
+   },
+   {
+    "a": "creator",
+    "n": 112,
+    "sec": 10,
+    "sh": 12,
+    "def": 44.6
+   },
+   {
+    "a": "magician",
+    "n": 102,
+    "sec": 10,
+    "sh": 12,
+    "def": 42.2
+   },
+   {
+    "a": "lover",
+    "n": 66,
+    "sec": 10,
+    "sh": 10,
+    "def": 53
+   },
+   {
+    "a": "explorer",
+    "n": 82,
+    "sec": 9,
+    "sh": 12,
+    "def": 39
+   },
+   {
+    "a": "rebel",
+    "n": 82,
+    "sec": 8,
+    "sh": 12,
+    "def": 47.6
+   },
+   {
+    "a": "caregiver",
+    "n": 68,
+    "sec": 10,
+    "sh": 12,
+    "def": 51.5
+   },
+   {
+    "a": "hero",
+    "n": 78,
+    "sec": 11,
+    "sh": 12,
+    "def": 41
+   },
+   {
+    "a": "innocent",
+    "n": 79,
+    "sec": 10,
+    "sh": 12,
+    "def": 51.9
+   },
+   {
+    "a": "jester",
+    "n": 88,
+    "sec": 10,
+    "sh": 12,
+    "def": 37.5
+   }
+  ]
+ },
+ "integ|bank2|noBirth|zero": {
+  "n": 624,
+  "combos": 311,
+  "top10": 20.2,
+  "Hcombo": 7.673,
+  "Hp": 3.364,
+  "Hs": 3.499,
+  "Hsh": 3.528,
+  "maxP": "warrior 16.8%",
+  "maxS": "sovereign 12.5%",
+  "maxSh": "destroyer 13.1%",
+  "shadowIsDefault": 58.2,
+  "plantedShadowRecovered": 8.5,
+  "src": {
+   "items-weak": 38.5,
+   "default": 58.2,
+   "items": 3.4
+  },
+  "avgK": 19.09,
+  "stoppedAt8": 34,
+  "stoppedAt8Hs": 2.646,
+  "perPrimaryMinSec": 3,
+  "perPrimaryMinSh": 3,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 87,
+    "sec": 9,
+    "sh": 12,
+    "def": 59.8
+   },
+   {
+    "a": "sage",
+    "n": 56,
+    "sec": 10,
+    "sh": 12,
+    "def": 57.1
+   },
+   {
+    "a": "warrior",
+    "n": 105,
+    "sec": 11,
+    "sh": 12,
+    "def": 61
+   },
+   {
+    "a": "creator",
+    "n": 59,
+    "sec": 11,
+    "sh": 11,
+    "def": 61
+   },
+   {
+    "a": "magician",
+    "n": 73,
+    "sec": 11,
+    "sh": 12,
+    "def": 49.3
+   },
+   {
+    "a": "lover",
+    "n": 34,
+    "sec": 8,
+    "sh": 8,
+    "def": 55.9
+   },
+   {
+    "a": "explorer",
+    "n": 49,
+    "sec": 9,
+    "sh": 10,
+    "def": 65.3
+   },
+   {
+    "a": "rebel",
+    "n": 54,
+    "sec": 9,
+    "sh": 11,
+    "def": 63
+   },
+   {
+    "a": "caregiver",
+    "n": 8,
+    "sec": 4,
+    "sh": 5,
+    "def": 25
+   },
+   {
+    "a": "hero",
+    "n": 30,
+    "sec": 8,
+    "sh": 9,
+    "def": 50
+   },
+   {
+    "a": "innocent",
+    "n": 12,
+    "sec": 3,
+    "sh": 3,
+    "def": 83.3
+   },
+   {
+    "a": "jester",
+    "n": 57,
+    "sec": 11,
+    "sh": 11,
+    "def": 54.4
+   }
+  ]
+ },
+ "live|bank1|final|signal": {
+  "n": 1056,
+  "combos": 433,
+  "top10": 19.9,
+  "Hcombo": 8.047,
+  "Hp": 3.16,
+  "Hs": 2.996,
+  "Hsh": 3.488,
+  "maxP": "sage 23.6%",
+  "maxS": "sage 25.2%",
+  "maxSh": "cynic 15.5%",
+  "shadowIsDefault": 44.3,
+  "plantedShadowRecovered": 44.8,
+  "src": {
+   "items-weak": 43.3,
+   "default": 43.5,
+   "items": 12.1,
+   "blend": 1.1
+  },
+  "avgK": 11.38,
+  "stoppedAt8": 713,
+  "stoppedAt8Hs": 2.925,
+  "perPrimaryMinSec": 4,
+  "perPrimaryMinSh": 9,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 25,
+    "sec": 4,
+    "sh": 9,
+    "def": 44
+   },
+   {
+    "a": "sage",
+    "n": 249,
+    "sec": 11,
+    "sh": 12,
+    "def": 45.8
+   },
+   {
+    "a": "warrior",
+    "n": 50,
+    "sec": 7,
+    "sh": 11,
+    "def": 46
+   },
+   {
+    "a": "creator",
+    "n": 180,
+    "sec": 10,
+    "sh": 12,
+    "def": 43.9
+   },
+   {
+    "a": "magician",
+    "n": 45,
+    "sec": 7,
+    "sh": 11,
+    "def": 46.7
+   },
+   {
+    "a": "lover",
+    "n": 49,
+    "sec": 8,
+    "sh": 10,
+    "def": 42.9
+   },
+   {
+    "a": "explorer",
+    "n": 26,
+    "sec": 7,
+    "sh": 10,
+    "def": 46.2
+   },
+   {
+    "a": "rebel",
+    "n": 27,
+    "sec": 5,
+    "sh": 11,
+    "def": 40.7
+   },
+   {
+    "a": "caregiver",
+    "n": 134,
+    "sec": 10,
+    "sh": 12,
+    "def": 40.3
+   },
+   {
+    "a": "hero",
+    "n": 57,
+    "sec": 8,
+    "sh": 11,
+    "def": 45.6
+   },
+   {
+    "a": "innocent",
+    "n": 164,
+    "sec": 10,
+    "sh": 12,
+    "def": 44.5
+   },
+   {
+    "a": "jester",
+    "n": 50,
+    "sec": 6,
+    "sh": 11,
+    "def": 46
+   }
+  ]
+ },
+ "live|bank1|final|zero": {
+  "n": 624,
+  "combos": 189,
+  "top10": 41.5,
+  "Hcombo": 6.463,
+  "Hp": 2.158,
+  "Hs": 2.751,
+  "Hsh": 3.224,
+  "maxP": "sage 39.9%",
+  "maxS": "sage 26.4%",
+  "maxSh": "cynic 23.6%",
+  "shadowIsDefault": 59.8,
+  "plantedShadowRecovered": 8,
+  "src": {
+   "default": 59.3,
+   "items-weak": 36.7,
+   "items": 4
+  },
+  "avgK": 12.62,
+  "stoppedAt8": 357,
+  "stoppedAt8Hs": 2.734,
+  "perPrimaryMinSec": 3,
+  "perPrimaryMinSh": 6,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 20,
+    "sec": 3,
+    "sh": 6,
+    "def": 70
+   },
+   {
+    "a": "sage",
+    "n": 249,
+    "sec": 8,
+    "sh": 12,
+    "def": 57
+   },
+   {
+    "a": "warrior",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "creator",
+    "n": 121,
+    "sec": 7,
+    "sh": 11,
+    "def": 63.6
+   },
+   {
+    "a": "magician",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "lover",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "explorer",
+    "n": 9,
+    "sec": 3,
+    "sh": 3,
+    "def": 77.8
+   },
+   {
+    "a": "rebel",
+    "n": 3,
+    "sec": 1,
+    "sh": 3,
+    "def": 33.3
+   },
+   {
+    "a": "caregiver",
+    "n": 115,
+    "sec": 7,
+    "sh": 11,
+    "def": 61.7
+   },
+   {
+    "a": "hero",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "innocent",
+    "n": 107,
+    "sec": 9,
+    "sh": 12,
+    "def": 57
+   },
+   {
+    "a": "jester",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   }
+  ]
+ },
+ "live|bank1|all20|signal": {
+  "n": 1056,
+  "combos": 411,
+  "top10": 21.1,
+  "Hcombo": 7.942,
+  "Hp": 3.166,
+  "Hs": 2.939,
+  "Hsh": 3.487,
+  "maxP": "sage 23.6%",
+  "maxS": "sage 28.2%",
+  "maxSh": "cynic 15.6%",
+  "shadowIsDefault": 44.5,
+  "plantedShadowRecovered": 44.9,
+  "src": {
+   "items-weak": 43.2,
+   "default": 43.6,
+   "items": 12.1,
+   "blend": 1.1
+  },
+  "avgK": 20,
+  "stoppedAt8": 0,
+  "stoppedAt8Hs": null,
+  "perPrimaryMinSec": 4,
+  "perPrimaryMinSh": 9,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 25,
+    "sec": 4,
+    "sh": 9,
+    "def": 44
+   },
+   {
+    "a": "sage",
+    "n": 249,
+    "sec": 11,
+    "sh": 12,
+    "def": 46.2
+   },
+   {
+    "a": "warrior",
+    "n": 49,
+    "sec": 6,
+    "sh": 11,
+    "def": 46.9
+   },
+   {
+    "a": "creator",
+    "n": 181,
+    "sec": 10,
+    "sh": 12,
+    "def": 43.6
+   },
+   {
+    "a": "magician",
+    "n": 45,
+    "sec": 7,
+    "sh": 11,
+    "def": 46.7
+   },
+   {
+    "a": "lover",
+    "n": 49,
+    "sec": 6,
+    "sh": 10,
+    "def": 42.9
+   },
+   {
+    "a": "explorer",
+    "n": 27,
+    "sec": 6,
+    "sh": 10,
+    "def": 48.1
+   },
+   {
+    "a": "rebel",
+    "n": 29,
+    "sec": 5,
+    "sh": 11,
+    "def": 41.4
+   },
+   {
+    "a": "caregiver",
+    "n": 134,
+    "sec": 9,
+    "sh": 12,
+    "def": 40.3
+   },
+   {
+    "a": "hero",
+    "n": 57,
+    "sec": 6,
+    "sh": 11,
+    "def": 45.6
+   },
+   {
+    "a": "innocent",
+    "n": 161,
+    "sec": 10,
+    "sh": 12,
+    "def": 44.7
+   },
+   {
+    "a": "jester",
+    "n": 50,
+    "sec": 6,
+    "sh": 11,
+    "def": 46
+   }
+  ]
+ },
+ "live|bank1|all20|zero": {
+  "n": 624,
+  "combos": 175,
+  "top10": 44.6,
+  "Hcombo": 6.313,
+  "Hp": 2.16,
+  "Hs": 2.608,
+  "Hsh": 3.229,
+  "maxP": "sage 39.7%",
+  "maxS": "sage 32.7%",
+  "maxSh": "cynic 23.4%",
+  "shadowIsDefault": 59.5,
+  "plantedShadowRecovered": 8,
+  "src": {
+   "default": 59,
+   "items-weak": 37,
+   "items": 4
+  },
+  "avgK": 20,
+  "stoppedAt8": 0,
+  "stoppedAt8Hs": null,
+  "perPrimaryMinSec": 3,
+  "perPrimaryMinSh": 6,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 20,
+    "sec": 3,
+    "sh": 6,
+    "def": 70
+   },
+   {
+    "a": "sage",
+    "n": 248,
+    "sec": 7,
+    "sh": 12,
+    "def": 56.5
+   },
+   {
+    "a": "warrior",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "creator",
+    "n": 120,
+    "sec": 8,
+    "sh": 12,
+    "def": 63.3
+   },
+   {
+    "a": "magician",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "lover",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "explorer",
+    "n": 9,
+    "sec": 3,
+    "sh": 3,
+    "def": 77.8
+   },
+   {
+    "a": "rebel",
+    "n": 3,
+    "sec": 1,
+    "sh": 3,
+    "def": 33.3
+   },
+   {
+    "a": "caregiver",
+    "n": 116,
+    "sec": 6,
+    "sh": 11,
+    "def": 62.1
+   },
+   {
+    "a": "hero",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "innocent",
+    "n": 108,
+    "sec": 7,
+    "sh": 12,
+    "def": 56.5
+   },
+   {
+    "a": "jester",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   }
+  ]
+ },
+ "live|bank2|final|signal": {
+  "n": 1056,
+  "combos": 430,
+  "top10": 19.3,
+  "Hcombo": 8.033,
+  "Hp": 2.963,
+  "Hs": 3.268,
+  "Hsh": 3.473,
+  "maxP": "sage 32.8%",
+  "maxS": "sage 22.9%",
+  "maxSh": "cynic 17.3%",
+  "shadowIsDefault": 43.8,
+  "plantedShadowRecovered": 42.6,
+  "src": {
+   "items-weak": 42.4,
+   "default": 42.7,
+   "items": 12.6,
+   "blend": 2.3
+  },
+  "avgK": 13.23,
+  "stoppedAt8": 549,
+  "stoppedAt8Hs": 3.198,
+  "perPrimaryMinSec": 6,
+  "perPrimaryMinSh": 8,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 47,
+    "sec": 6,
+    "sh": 11,
+    "def": 42.6
+   },
+   {
+    "a": "sage",
+    "n": 346,
+    "sec": 11,
+    "sh": 12,
+    "def": 43.1
+   },
+   {
+    "a": "warrior",
+    "n": 117,
+    "sec": 9,
+    "sh": 12,
+    "def": 47.9
+   },
+   {
+    "a": "creator",
+    "n": 214,
+    "sec": 11,
+    "sh": 12,
+    "def": 45.8
+   },
+   {
+    "a": "magician",
+    "n": 32,
+    "sec": 6,
+    "sh": 11,
+    "def": 43.8
+   },
+   {
+    "a": "lover",
+    "n": 16,
+    "sec": 6,
+    "sh": 8,
+    "def": 18.8
+   },
+   {
+    "a": "explorer",
+    "n": 39,
+    "sec": 6,
+    "sh": 11,
+    "def": 38.5
+   },
+   {
+    "a": "rebel",
+    "n": 30,
+    "sec": 6,
+    "sh": 8,
+    "def": 60
+   },
+   {
+    "a": "caregiver",
+    "n": 74,
+    "sec": 8,
+    "sh": 12,
+    "def": 37.8
+   },
+   {
+    "a": "hero",
+    "n": 30,
+    "sec": 7,
+    "sh": 10,
+    "def": 50
+   },
+   {
+    "a": "innocent",
+    "n": 76,
+    "sec": 9,
+    "sh": 12,
+    "def": 47.4
+   },
+   {
+    "a": "jester",
+    "n": 35,
+    "sec": 6,
+    "sh": 11,
+    "def": 28.6
+   }
+  ]
+ },
+ "live|bank2|final|zero": {
+  "n": 624,
+  "combos": 180,
+  "top10": 43.6,
+  "Hcombo": 6.274,
+  "Hp": 1.9,
+  "Hs": 2.759,
+  "Hsh": 3.174,
+  "maxP": "sage 51.8%",
+  "maxS": "sovereign 30.0%",
+  "maxSh": "cynic 29.0%",
+  "shadowIsDefault": 57.4,
+  "plantedShadowRecovered": 8.5,
+  "src": {
+   "items-weak": 39.4,
+   "default": 57.2,
+   "items": 3.4
+  },
+  "avgK": 14.51,
+  "stoppedAt8": 261,
+  "stoppedAt8Hs": 2.886,
+  "perPrimaryMinSec": 3,
+  "perPrimaryMinSh": 4,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 30,
+    "sec": 3,
+    "sh": 9,
+    "def": 60
+   },
+   {
+    "a": "sage",
+    "n": 323,
+    "sec": 10,
+    "sh": 12,
+    "def": 53.9
+   },
+   {
+    "a": "warrior",
+    "n": 110,
+    "sec": 8,
+    "sh": 12,
+    "def": 62.7
+   },
+   {
+    "a": "creator",
+    "n": 132,
+    "sec": 8,
+    "sh": 12,
+    "def": 58.3
+   },
+   {
+    "a": "magician",
+    "n": 3,
+    "sec": 1,
+    "sh": 2,
+    "def": 66.7
+   },
+   {
+    "a": "lover",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "explorer",
+    "n": 16,
+    "sec": 5,
+    "sh": 4,
+    "def": 68.8
+   },
+   {
+    "a": "rebel",
+    "n": 7,
+    "sec": 4,
+    "sh": 4,
+    "def": 57.1
+   },
+   {
+    "a": "caregiver",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "hero",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "innocent",
+    "n": 3,
+    "sec": 2,
+    "sh": 1,
+    "def": 100
+   },
+   {
+    "a": "jester",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   }
+  ]
+ },
+ "live|bank2|all20|signal": {
+  "n": 1056,
+  "combos": 435,
+  "top10": 19.6,
+  "Hcombo": 8.025,
+  "Hp": 2.966,
+  "Hs": 3.275,
+  "Hsh": 3.473,
+  "maxP": "sage 32.8%",
+  "maxS": "sage 24.0%",
+  "maxSh": "cynic 17.3%",
+  "shadowIsDefault": 43.8,
+  "plantedShadowRecovered": 42.6,
+  "src": {
+   "items-weak": 42.3,
+   "default": 42.8,
+   "items": 12.6,
+   "blend": 2.3
+  },
+  "avgK": 20,
+  "stoppedAt8": 0,
+  "stoppedAt8Hs": null,
+  "perPrimaryMinSec": 5,
+  "perPrimaryMinSh": 8,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 47,
+    "sec": 6,
+    "sh": 11,
+    "def": 42.6
+   },
+   {
+    "a": "sage",
+    "n": 346,
+    "sec": 11,
+    "sh": 12,
+    "def": 43.1
+   },
+   {
+    "a": "warrior",
+    "n": 116,
+    "sec": 10,
+    "sh": 12,
+    "def": 48.3
+   },
+   {
+    "a": "creator",
+    "n": 212,
+    "sec": 11,
+    "sh": 12,
+    "def": 46.2
+   },
+   {
+    "a": "magician",
+    "n": 32,
+    "sec": 5,
+    "sh": 11,
+    "def": 43.8
+   },
+   {
+    "a": "lover",
+    "n": 16,
+    "sec": 6,
+    "sh": 8,
+    "def": 18.8
+   },
+   {
+    "a": "explorer",
+    "n": 39,
+    "sec": 6,
+    "sh": 11,
+    "def": 38.5
+   },
+   {
+    "a": "rebel",
+    "n": 30,
+    "sec": 6,
+    "sh": 8,
+    "def": 60
+   },
+   {
+    "a": "caregiver",
+    "n": 75,
+    "sec": 10,
+    "sh": 12,
+    "def": 37.3
+   },
+   {
+    "a": "hero",
+    "n": 29,
+    "sec": 7,
+    "sh": 10,
+    "def": 48.3
+   },
+   {
+    "a": "innocent",
+    "n": 78,
+    "sec": 8,
+    "sh": 12,
+    "def": 48.7
+   },
+   {
+    "a": "jester",
+    "n": 36,
+    "sec": 6,
+    "sh": 11,
+    "def": 27.8
+   }
+  ]
+ },
+ "live|bank2|all20|zero": {
+  "n": 624,
+  "combos": 157,
+  "top10": 47,
+  "Hcombo": 5.996,
+  "Hp": 1.9,
+  "Hs": 2.567,
+  "Hsh": 3.174,
+  "maxP": "sage 51.8%",
+  "maxS": "sage 31.1%",
+  "maxSh": "cynic 29.0%",
+  "shadowIsDefault": 57.4,
+  "plantedShadowRecovered": 8.5,
+  "src": {
+   "items-weak": 39.4,
+   "default": 57.2,
+   "items": 3.4
+  },
+  "avgK": 20,
+  "stoppedAt8": 0,
+  "stoppedAt8Hs": null,
+  "perPrimaryMinSec": 3,
+  "perPrimaryMinSh": 4,
+  "perP": [
+   {
+    "a": "sovereign",
+    "n": 30,
+    "sec": 3,
+    "sh": 9,
+    "def": 60
+   },
+   {
+    "a": "sage",
+    "n": 323,
+    "sec": 8,
+    "sh": 12,
+    "def": 53.9
+   },
+   {
+    "a": "warrior",
+    "n": 110,
+    "sec": 6,
+    "sh": 12,
+    "def": 62.7
+   },
+   {
+    "a": "creator",
+    "n": 132,
+    "sec": 7,
+    "sh": 12,
+    "def": 58.3
+   },
+   {
+    "a": "magician",
+    "n": 3,
+    "sec": 1,
+    "sh": 2,
+    "def": 66.7
+   },
+   {
+    "a": "lover",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "explorer",
+    "n": 16,
+    "sec": 5,
+    "sh": 4,
+    "def": 68.8
+   },
+   {
+    "a": "rebel",
+    "n": 7,
+    "sec": 4,
+    "sh": 4,
+    "def": 57.1
+   },
+   {
+    "a": "caregiver",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "hero",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   },
+   {
+    "a": "innocent",
+    "n": 3,
+    "sec": 2,
+    "sh": 1,
+    "def": 100
+   },
+   {
+    "a": "jester",
+    "n": 0,
+    "sec": 0,
+    "sh": 0,
+    "def": null
+   }
+  ]
+ }
+}
