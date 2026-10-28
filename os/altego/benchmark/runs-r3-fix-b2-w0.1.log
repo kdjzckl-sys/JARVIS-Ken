@@ -1,0 +1,12 @@
+BANK 2 (held-out): 1080 cells x 2 = 2160 users, 38880 pipeline runs, 2 workers, root C:/Users/lionelke/Downloads/altego-wt/cappin
+100/2160 users  9s  eta 176s   200/2160 users  19s  eta 185s   300/2160 users  28s  eta 173s   400/2160 users  36s  eta 159s   500/2160 users  44s  eta 146s   600/2160 users  53s  eta 139s   700/2160 users  63s  eta 132s   800/2160 users  74s  eta 127s   900/2160 users  86s  eta 120s   1000/2160 users  94s  eta 109s   1100/2160 users  105s  eta 101s   1200/2160 users  117s  eta 94s   1300/2160 users  128s  eta 85s   1400/2160 users  139s  eta 76s   1500/2160 users  148s  eta 65s   1600/2160 users  158s  eta 55s   1700/2160 users  168s  eta 46s   1800/2160 users  178s  eta 36s   1900/2160 users  190s  eta 26s   2000/2160 users  202s  eta 16s   2100/2160 users  213s  eta 6s   
+done in 217s
+wrote C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/runs-r3/2026-10-28T17-27-39-874Z-1b65457-bank2-R3-scalefix-w0.1.json
+errors 0, fresh-path check 0 mismatches in 88
+LIVE: no chart, 8 prompts, stop 8/12/16 @0.4 top1 36.74 [34.71-38.82]  vsLive      0 [0,0]  sameLive   100  K~13.06
+off N=8 K=20 (all dilemmas)          top1 36.84 [34.81-38.92]  vsLive   0.09 [-0.09,0.28]  sameLive 99.53  K~20
+off N=8 stop 8/12/16 @0.4            top1 36.74 [34.71-38.82]  vsLive      0 [0,0]  sameLive   100  K~13.06
+off N=8 stop 4/8/12/16 @0.4          top1 36.22 [34.2-38.29]  vsLive  -0.52 [-1.11,0.07]  sameLive 97.06  K~10.11
+on N=8 K=20 (all dilemmas)           top1 35.75 [33.73-37.82]  vsLive  -0.99 [-2.11,0.12]  sameLive 85.98  K~20  flip 17.99
+on N=8 stop 8/12/16 @0.4             top1 35.65 [33.64-37.72]  vsLive  -1.09 [-2.2,0.02]  sameLive 86.03  K~12.86  flip 18.47
+on N=8 stop 4/8/12/16 @0.4           top1 35.37 [33.36-37.43]  vsLive  -1.37 [-2.57,-0.17]  sameLive 84.38  K~9.85  flip 18.51

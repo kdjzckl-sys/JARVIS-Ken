@@ -45,10 +45,12 @@ for acct_dir in sorted(glob.glob(os.path.join(SP, 'meta', '*'))):
             audio = 'UNMEASURED'
         elif not track:
             audio = 'UNMEASURED'
-        elif track.lower().startswith('original sound') or track.lower().startswith('son original') or (artist and uploader and artist.strip().lower() == uploader.strip().lower()):
-            audio = 'original'
+        elif artist and uploader and artist.strip().lower() == uploader.strip().lower():
+            audio = 'original'          # the account's own sound (voice, VO or its own upload)
+        elif track.lower().startswith(('original sound', 'son original', 'som original', 'sonido original')):
+            audio = 'reused_sound'      # someone else's "original sound": a meme/trend sound
         else:
-            audio = 'named_track'
+            audio = 'named_track'       # licensed or named song
         row = {
             'acct': acct, 'id': vid, 'platform': m.get('platform'), 'source_url': url,
             'upload_date': m.get('upload_date'), 'duration_s': m.get('measured_duration') or m.get('duration'),
