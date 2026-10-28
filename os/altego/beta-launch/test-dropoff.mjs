@@ -51,7 +51,7 @@ try {
     const c = await page.evaluate(async () => {
       await ENGINE.loadPhilosophy(); await ENGINE.loadShadowItems();
       return {
-        v: TEST_CONFIG.version, prompts: TEST_CONFIG.prompts, cp: EARLY_STOP_CHECKPOINTS, m: EARLY_STOP_MARGIN,
+        v: TEST_CONFIG.version, prompts: TEST_CONFIG.prompts, cp: _earlyStopCfg().checkpoints, m: _earlyStopCfg().theta, pr: _earlyStopCfg().promise,
         order: testPrompts().map(p => p.id).join(','), live: ENGINE.PHASE2_PROMPTS.map(p => p.id).join(','),
         nd: testPhilItems(ENGINE.getPhil()).length, allD: ENGINE.getPhil().items.length,
         ns: testShadowItems(ENGINE.getShadowItems()).length, allS: ENGINE.getShadowItems().items.length
@@ -60,7 +60,21 @@ try {
     // Two known defaults: live (prompts null = shipped order) and R3's reorder.
     const EXPECT = { 'live-2026-10-22': 'p8,p2,p3,p4,p5,p6,p7,p1', 'r3-2026-10-28': 'p8,p6,p3,p4,p5,p7,p2,p1' };
     ok(`T1 default prompts = ${c.v} order (all 8)`, EXPECT[c.v] === c.order && (c.v !== 'live-2026-10-22' || (c.prompts === null && c.order === c.live)), `${c.v}: ${c.order}`);
-    ok('T1 default early stop = [8,12,16] @ 0.4', JSON.stringify(c.cp) === '[8,12,16]' && c.m === 0.4);
+    // Early stop per config version. r3-prior-* versions carry R3's FINAL numbers;
+    // this check then only asserts they are well-formed (checkpoints ascending, theta finite).
+    if (/^r3-prior/.test(c.v)) ok(`T1 ${c.v} early stop well-formed`, c.cp.length > 0 && c.cp.every((x, i) => !i || x > c.cp[i - 1]) && isFinite(c.m), JSON.stringify(c));
+    else ok('T1 default early stop = [8,12,16] @ 0.4, promise on (98.8%)', JSON.stringify(c.cp) === '[8,12,16]' && c.m === 0.4 && c.pr === true);
+    // The promise copy follows sameAsFull: >= 0.98 shows it, < 0.98 hides it.
+    const pc = await page.evaluate(() => {
+      const es = TEST_CONFIG.dilemmas.earlyStop, keep = es.sameAsFull;
+      const read = () => { state.phil = state.phil || { active: true, index: 8, answers: {} }; showScreen('assessment'); renderPhilLocked(8); state.phil.earlyOffered = null;
+        return document.getElementById('q-text').textContent + ' | ' + document.querySelector('.q-phil-intro').textContent; };
+      es.sameAsFull = 0.99; const hi = read();
+      es.sameAsFull = 0.97; const lo = read();
+      es.sameAsFull = keep;
+      return { hi, lo };
+    });
+    ok('T1 promise copy only at >= 98% same-as-finishing', /rarely changes the result/.test(pc.hi) && !/rarely changes|locked in/.test(pc.lo), JSON.stringify(pc));
     ok('T1 default = every dilemma and shadow item', c.nd === c.allD && c.nd === 20 && c.ns === c.allS && c.ns === 8, `${c.nd}/${c.allD} ${c.ns}/${c.allS}`);
     ok('T1 no page errors', errors.length === 0, errors.slice(0, 2).join(' | '));
     await ctx.close();
