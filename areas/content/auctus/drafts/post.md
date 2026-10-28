@@ -1,21 +1,21 @@
-An employee who never says the word FMLA can still start a five-business-day clock on you. Miss it and the rule does not call that a paperwork lapse. It calls it "an interference with, restraint, or denial of the exercise of an employee's FMLA rights."
+The 60 days you are counting do not start the day your security team confirmed anything. They start on the first day anyone on your payroll could have known, and 60 days is the outer wall rather than the deadline.
 
-29 CFR 825.300(b)(1) hangs that clock on two triggers, and only one of them is a request:
+45 CFR 164.404(b) states the test, and the famous number sits behind it as a cap:
 
-"When an employee requests FMLA leave, or when the employer acquires knowledge that an employee's leave may be for an FMLA-qualifying reason, the employer must notify the employee of the employee's eligibility to take FMLA leave within five business days, absent extenuating circumstances."
+"a covered entity shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach"
 
-Acquires knowledge. Not receives a form. And the employee is under no duty to use the acronym, because 825.303(b) says so outright:
+Without unreasonable delay is the standard. In no case later is the ceiling. There is a law-enforcement carve-out at 164.412, and that is the only thing that moves the ceiling. Then the rule defines discovery in terms that have nothing to do with your incident record:
 
-"When an employee seeks leave for the first time for a FMLA-qualifying reason, the employee need not expressly assert rights under the FMLA or even mention the FMLA."
+"the first day on which such breach is known to the covered entity, or, by exercising reasonable diligence would have been known to the covered entity. A covered entity shall be deemed to have knowledge of a breach if such breach is known, or by exercising reasonable diligence would have been known, to any person, other than the person committing the breach, who is a workforce member or agent of the covered entity"
 
-So a shift supervisor who hears "my father had a stroke, I need next week" is already holding a running clock, and nothing in your HRIS knows it started. Nobody in your HR office thinks an employee has to file paperwork to have rights, and that rule never got any less clear. The clock just starts in a hallway, and your case file opens three days later.
+Your tracker dates the clock from a field: the day someone opened the incident. The rule dates it from the earliest moment reasonable diligence would have surfaced it to any workforce member, which can be a help-desk ticket about a misdirected fax, or a shared mailbox nobody closed. Your compliance lead knows the 60 days is real, and that rule never got any less clear. The start date is the part nobody owns.
 
-It looks like an intake problem. It is a knowledge-capture problem.
+It looks like a reporting problem. It is a date-of-knowledge problem.
 
-This is the kind of check we build agents to run: read the absence notes, call-out logs and manager messages where a reason actually surfaces, open a candidate clock the moment someone describes a qualifying reason, and count business days from that date instead of from the day a case got opened.
+This is the kind of check we build agents to run: sweep help-desk tickets, mailbox and access alerts and manager messages for the first description of an exposure, propose a discovery date from that evidence, and count from there instead of from the day the incident record was created.
 
-Illustrative: say the check reads a week of absence notes and opens two candidate clocks. It stays silent on an employee who called in sick and said nothing else. Under 825.303(b) calling in sick without providing more information is not sufficient notice to trigger an employer's obligations, so that silence is the rule read correctly, not a clock missed.
+Illustrative: say the check reads a quarter of tickets and proposes three discovery dates. It stays silent on a billing clerk who opened the wrong patient's chart, closed it, and told their supervisor, because 164.402 says Breach excludes "Any unintentional acquisition, access, or use" by a workforce member "made in good faith and within the scope of authority" that "does not result in further use or disclosure in a manner not permitted." The check applies an exclusion the definition already wrote.
 
-Worth knowing before you go looking: 825.300(d)(1) says the employer "is responsible in all circumstances" for designating leave as FMLA-qualifying. There is no reading of this where the duty shifts to the employee who stayed quiet.
+One more thing worth knowing before you go looking: under 164.408(c), a breach involving less than 500 individuals goes on a log and gets reported to HHS "not later than 60 days after the end of each calendar year." The small ones never ride the 60-day clock you are watching, which is how a tracker tuned to that clock loses them.
 
-Ask me for the knowledge-date walkthrough and I will show you the three places a started clock usually hides: a manager's text thread, an absence note, and a call-out log.
+Ask me for the discovery-date audit. One quarter of your own tickets is enough to run it.
