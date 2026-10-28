@@ -13,7 +13,8 @@ sourced: 2026-10-06
 first_touch: ""
 planned_first_touch: 2026-10-16
 last_touch: ""
-next_touch: ""  # held 2026-10-10: no hook on file
+next_touch: 2026-10-29  # 2026-10-28: unheld for the State Street Markets app join; draft in areas/network/outbox/2026-10-28-paul-tscherednikov-state-street.md
+crm: st
 priority: medium
 pirate_overlap: false
 email: ""
@@ -62,3 +63,9 @@ Hook rung 4, his seat, as printed in the export. The message names the function 
 ## 2026-10-10: DRAFT WITHDRAWN. Do not send the text above (extro-daily 10-06 retry).
 
 The draft above restates the job title and nothing else. kenneth-t1 rung 5 says that if nothing provable is on file, don't send yet. Checked 2026-10-10: the LinkedIn export (Connections, Invitations, messages, Events, Endorsements) and a public web search turned up no school, shared organization, event, or news. The unlock and the next step are in the 10-06 brief (JARVIS/wiki/raw/agents/extro/2026-10-06-extro-daily.md), section "Held: no hook on file".
+
+## 2026-10-28: UNHELD for the State Street Markets Rising Junior join (OUTCRY dispatch)
+
+The role (`areas/career/roles/state-street-markets-rising-junior-summer-2027.md`) closes 2026-11-06. A new draft does not lean on his title. Its reason to write is Kenneth's own: he is applying to State Street, and Paul is a connection he already has there. It asks about the seat, with no referral. Draft and send conditions: `areas/network/outbox/2026-10-28-paul-tscherednikov-state-street.md`. Gates 2026-10-28: slop 0.0, outreach MASS 35 / SIGNAL 84 / SEND. Send 10-29, by 10-30, and only if Kenneth is submitting the Boston application.
+
+- 2026-10-28 — Application-join draft written (LinkedIn DM, 1st-degree). Nothing sent.
