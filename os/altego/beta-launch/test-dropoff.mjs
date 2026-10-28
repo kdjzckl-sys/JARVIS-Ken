@@ -58,11 +58,11 @@ try {
       };
     });
     // Two known defaults: live (prompts null = shipped order) and R3's reorder.
-    const EXPECT = { 'live-2026-10-22': 'p8,p2,p3,p4,p5,p6,p7,p1', 'r3-2026-10-28': 'p8,p6,p3,p4,p5,p7,p2,p1' };
+    const EXPECT = { 'live-2026-10-22': 'p8,p2,p3,p4,p5,p6,p7,p1', 'r3-2026-10-28': 'p8,p6,p3,p4,p5,p7,p2,p1', 'r3-prior-2026-10-28': 'p8,p6,p3,p4,p5,p7,p2,p1' };
     ok(`T1 default prompts = ${c.v} order (all 8)`, EXPECT[c.v] === c.order && (c.v !== 'live-2026-10-22' || (c.prompts === null && c.order === c.live)), `${c.v}: ${c.order}`);
-    // Early stop per config version. r3-prior-* versions carry R3's FINAL numbers;
-    // this check then only asserts they are well-formed (checkpoints ascending, theta finite).
-    if (/^r3-prior/.test(c.v)) ok(`T1 ${c.v} early stop well-formed`, c.cp.length > 0 && c.cp.every((x, i) => !i || x > c.cp[i - 1]) && isFinite(c.m), JSON.stringify(c));
+    // Early stop per config version: r3-prior = R3 FINAL at P = 1 (theta 1.0 hit units,
+    // 98.25% lower bank -> promise on); older versions = theta 0.4 (98.8%).
+    if (/^r3-prior/.test(c.v)) ok(`T1 ${c.v} early stop = [8,12,16] @ 1.0, promise on (98.25%)`, JSON.stringify(c.cp) === '[8,12,16]' && c.m === 1.0 && c.pr === true, JSON.stringify(c));
     else ok('T1 default early stop = [8,12,16] @ 0.4, promise on (98.8%)', JSON.stringify(c.cp) === '[8,12,16]' && c.m === 0.4 && c.pr === true);
     // The promise copy follows sameAsFull: >= 0.98 shows it, < 0.98 hides it.
     const pc = await page.evaluate(() => {
