@@ -96,11 +96,17 @@ const ANS = ['I lead the room when nobody else will.', 'I build plans and run th
 const B = { rawName: '', rawDate: '1990-07-20', rawTime: '03:10', birthTimeConfidence: 'exact', rawPlaceText: 'New York', resolved: NY };
 const on = await scores(E, B, ANS), none = await scores(E, 'none', ANS);
 const Eoff = load({ ALTEGO_CHART_SCORE: 'off' });
-const off = await scores(Eoff, B, ANS);
-ok('7a default (chart 0.05) differs from no-chart', on !== none);
-ok('7b ALTEGO_CHART_SCORE=off scores exactly like no chart', off === none);
+const off = await scores(Eoff, B, ANS), offNone = await scores(Eoff, 'none', ANS);
+ok('7a default (prior mode) with a chart differs from no chart', on !== none);
+ok('7b ALTEGO_CHART_SCORE=off (legacy) scores exactly like no chart', off === offNone);
 const E25 = load({ ALTEGO_CHART_SCORE: '0.25' }); const w25 = await scores(E25, B, ANS);
-ok('7c 0.25 is not an accepted value (falls back to the 0.05 default)', w25 === on);
+ok('7c 0.25 is not an accepted value (falls back to the prior default)', w25 === on);
+// prior mode bookkeeping: the score card says which mode and carries the margin in hits
+E.reset(); E.newSession('', ''); E.intakeBirth(B, B.resolved); E.computeChart(); E.buildTraitGraph(); E.composePhase1Reveal();
+for (let i = 0; i < 8; i++) E.captureAnswer(E.PHASE2_PROMPTS[i].id, ANS[i]);
+E.commitPhilosophy({}); const o7 = E.runScoringPipeline();
+ok('7d prior mode: scoreMode prior, marginHits = ranked[0]-ranked[1], scoring version prior-v1-p1', o7.ok && o7.scoreCard.scoreMode === 'prior'
+  && Math.abs(o7.scoreCard.marginHits - (o7.scoreCard.ranked[0][1] - o7.scoreCard.ranked[1][1])) < 1e-6 && /^prior-v1-p1-/.test(E.V.scoring), JSON.stringify({ m: o7.scoreCard && o7.scoreCard.marginHits, v: E.V.scoring }));
 
 // 8. Starting read: present with a chart (a real archetype id), null without one.
 birth({ rawName: '', rawDate: '2004-03-09', rawTime: '06:45', birthTimeConfidence: 'exact', rawPlaceText: 'New York' }, NY); chart();

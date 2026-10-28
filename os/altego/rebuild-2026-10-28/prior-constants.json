@@ -17,7 +17,7 @@
   "innocent",
   "jester"
  ],
- "P": 0.25,
+ "P": 1,
  "D": 4,
  "earlyStop": {
   "checkpoints": [
