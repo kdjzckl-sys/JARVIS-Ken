@@ -371,3 +371,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-28 17:57] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-28T17-45-39.log) (turns=13, cost=$1.6909)
 [2026-10-28 18:10] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-28-vc-council-lens-refresh-1.md (turns=45, cost=$2.4139)
 [2026-10-28 18:17] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-28-hunter-daily.md (turns=24, cost=$2.4195)
+[2026-10-28 18:18] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7441)
+- [2026-10-28 18:21] feed-puller dropped 5 new clipping(s) into the triage queue
