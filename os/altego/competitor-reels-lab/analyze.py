@@ -7,7 +7,9 @@ import sys, os, json, math, random, statistics
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 rows = [json.loads(l) for l in open(os.path.join(HERE, 'corpus.jsonl'), encoding='utf-8') if l.strip()]
-scored = [r for r in rows if r.get('reach') is not None and r.get('labeled') and r.get('lab_confidence') != 'low']
+# an account baseline needs >= 9 listed posts (archetype_yt has 2: its "median" is 5 views, so it is excluded)
+scored = [r for r in rows if r.get('reach') is not None and r.get('labeled') and r.get('lab_confidence') != 'low'
+          and (r.get('acct_n_listed') or 0) >= 9]
 random.seed(20261028)
 
 
