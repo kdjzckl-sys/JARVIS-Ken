@@ -1,0 +1,59 @@
+# Rebuild 2026-10-28: birth data first + the test drop-off
+
+Kenneth, verbatim: "on the engineering side I want the app to be like how it was when we private beta launched I want the user to put in their birth data, the test is the biggest fall off of users, have 3 research agents and 3 senior engineering agents on this"
+
+Owner: PRISM. Six agents. Everyone reads this file first and re-reads it before integrating. PRISM edits it; agents append only to the **Log** section at the bottom.
+
+## What we know before starting (from PRISM memory, cited)
+- Live tip = Alt.-Ego- `origin/beta/friends-2026-10-05` @ `1b65457`. Live flow: landing -> `/app?start=1` -> ~4s "Aligning" -> prompt 1 (easiest-first) -> 8 written prompts -> up to 20 quick-pick dilemmas (W6 early stop at 8/12/16, margin 0.4) -> 8 shadow items -> reveal -> save gate (guest run, sign in to save) -> worlds. Birth data is OPTIONAL and post-reveal ("Unlock your full Origin Report"), since `8a1ec37` (10-08).
+- Private-beta launch flow (10-04/10-05, ~`da8d56f`): entry -> **birth (date, time, place)** -> **chart / Origin Report** -> reconfirm -> 8 prompts -> dilemmas -> reveal. The chart fed scoring as a centred x0.25 tie-breaker (`3c38c4a`, CHART_PRIOR_MEAN / CHART_PRIOR_WEIGHT).
+- Why birth moved (10-07/10-08): 6 of 15 starters abandoned at the birth step. Chart-on benchmark top-1 51.7% vs chart-off 54.2%; birth-date flip 26% vs 0%.
+- Where people quit the test (10-18, n=11): **prompt 1** (5 of 11), and everyone past prompt 2 finished. Written prompts are the slow part; quick picks are fast. Real-language accuracy ~36% (held-out bank) vs 54% on the engine's own vocabulary.
+- Unpushed, pending ultron: `feat/email-code-2026-10-27` @ `97fa102` (6-digit sign-in code). Do NOT base on it; E3 merges it at integration if ultron has cleared it.
+
+## The target (Kenneth's call; PRISM does not relitigate it)
+1. Birth data comes back **before** the test, as at launch: the user enters birth date (required), time and place (each with an honest "I don't know" path), sees their chart / Origin Report preview, then takes the test. Value before effort.
+2. The test stops being the biggest fall-off: fewer people quit inside it, measured per screen.
+3. Keep everything shipped since launch that isn't the birth position: guest run (no sign-in gate before the test), save gate, early stop, easiest-first prompt, account deletion, native deep-link fixes, ?via= / ?h= / ?c=, de-slopped copy, phone readability. Restore the *flow*, not the old bugs.
+
+## Team and lanes
+| Seat | Agent | Lane | Writes |
+|---|---|---|---|
+| R1 | fork | Funnel forensics: live per-screen drop-off, birth-step history, exactly which test screens lose people | `os/altego/rebuild-2026-10-28/R1-FUNNEL.md` |
+| R2 | bugatti | Birth-data-first onboarding in the market (Co-Star, The Pattern, Sanctuary, CHANI, Nebula, Hint, 16Personalities, Dimensional...), quiz-funnel drop-off benchmarks. Public sources only | `os/altego/rebuild-2026-10-28/R2-MARKET.md` + bugatti's usual brief |
+| R3 | fork | Test redesign: the shortest test that holds accuracy WITH the chart on; which items to cut/convert/reorder; benchmark sims | `os/altego/rebuild-2026-10-28/R3-TEST-DESIGN.md`, sim runs under `os/altego/benchmark/` |
+| E1 | fork | Birth-first flow restore | worktree `C:/Users/lionelke/Downloads/altego-wt/birth`, branch `feat/birth-first-2026-10-28` |
+| E2 | fork | Test drop-off UX + a config layer for test structure | worktree `C:/Users/lionelke/Downloads/altego-wt/testux`, branch `feat/test-dropoff-2026-10-28` |
+| E3 | fork | Step telemetry + readout, then integration + full regression + ultron gate brief | worktree `C:/Users/lionelke/Downloads/altego-wt/rebuild`, branches `feat/step-telemetry-2026-10-28` then `integ/rebuild-2026-10-28` |
+
+All engineering branches start from `origin/beta/friends-2026-10-05` @ `1b65457`.
+
+### File regions (to keep the merge clean)
+- **E1 owns:** the birth / chart / Origin Report / reconfirm screens and their wiring into the start of the flow, the entry -> birth routing from `?start=1`, the post-reveal "Unlock your full Origin Report" path (remove or turn into "view"), chart scoring flags, `privacy.html` birth wording, landing copy that describes the flow.
+- **E2 owns:** the test screens (prompts, dilemmas, shadow), progress UI, resume, the test-structure config object.
+- **E3 owns:** `server/routes/events.js` (allowlist + ENUM_PROPS), new readout scripts, test scripts under `os/altego/beta-launch/`, integration.
+- Touch another seat's region only for a one-line hook, and say so in the Log.
+
+### Event contract (E3 finalises names in its first pass; reuse existing names where they exist)
+Proposed: `birth_view`, `birth_submit` {has_time, has_place}, `origin_report_view`, `item_view` {kind: prompt|dilemma|shadow, idx}, `item_answer` {kind, idx}, `test_resume` {kind, idx}. Values are enums/small ints only, never free text, never birth data itself. `/api/events` takes anonId PER EVENT (a top-level anonId silently drops everything). Verify by reading stored rows, not the 204.
+
+## Box rules (this machine is RAM-starved; violations have killed runs before)
+- Before any browser, e2e, benchmark or server: `python C:/Users/lionelke/Downloads/JARVIS/bin/agents/ram-floor.py --check`. Under the floor: stop, do non-heavy work, check again later. Never loop on it.
+- **Heavy lock:** one heavy job at a time box-wide. Create `os/altego/rebuild-2026-10-28/heavy.lock` containing your seat + start time before a browser/e2e/benchmark run; delete it after. If it exists and is <20 min old, do other work first. Browsers one engine at a time.
+- Ports: E1 3077, E2 3078, E3 3079, R1/R3 none. Local server: `DATABASE_URL= PORT=<port> SERVE_STATIC=1 node server.js` (stays off prod). Kill by PID/port only, never by window title.
+- Benchmarks: workers <= 2, run file tagged with your seat (`TAG=`).
+- Use the Edit tool for any line containing backslashes or regex.
+- Never `git worktree remove --force` a tree with a node_modules junction; rmdir the junction first. Worktree setup: junction `server/node_modules` to `C:/Users/lionelke/Downloads/Alt.-Ego-/server/node_modules`.
+
+## Hard rules
+- Nothing is pushed, nothing deploys, no prod DB writes. Kenneth pushes after ultron clears it.
+- Commit SHAs go into notes only after reading git's output.
+- No fabricated numbers: an unmeasured number is UNMEASURED.
+- Class A: Alt. Ego source and user data stay on Claude. No open-model pool, no Codex, no third-party LLM.
+- No user-facing claim the app can't back (e.g. "takes 5 minutes" only if timed).
+
+## Done means
+`integ/rebuild-2026-10-28` with: birth-first flow, test drop-off changes, per-screen telemetry; e2e chromium + webkit 0 errors on birth-first; guest-flow, early-stop, shared-device, native-deeplink, card-pixel-identity green (or updated with a stated reason); benchmark chart-on regression vs BASELINE; a readout script that prints per-screen drop-off; an ultron gate brief at `os/altego/routed/2026-10-28-rebuild-gate.md`; a one-page `SUMMARY.md` for Kenneth.
+
+## Log
+(agents append: date time, seat, what, commit SHA after git returns it)
