@@ -9,7 +9,7 @@
 | Instagram `@imprintapp` (owner-declared on imprintapp.com) | **Walled**: "Profile isn't available" logged out, public profile API 429 | Nothing. Follower count, captions, organic reels: UNMEASURED |
 | TikTok | **No owned account found.** imprintapp.com links none; 8 handle guesses empty | Nothing |
 | Meta Ad Library (US, active, sorted by total impressions) | Reachable, logged out, 2026-10-28 | The top 10 creatives by impressions, watched frame by frame. 30 visible cards: 26 of 30 carry the same primary text ("This app made learning fun and addictive." attributed to a named user); start dates 2026-07-29 to 2026-10-26, most 2026-09-24. Search showed "~1,000 results" for the keyword, **not verified to all be Imprint** |
-| YouTube `@imprintapp/shorts` (title "Imprint: Learn Visually"; owner link NOT confirmed) | Reachable | 25 listed shorts, median 175 views; 16 collected |
+| YouTube `@imprintapp/shorts` (title "Imprint: Learn Visually"; owner link NOT confirmed) | Reachable | 25 listed shorts, median 175 views, last upload 2024-07-28; 19 collected, 17 watched |
 
 Ads have **no public view counts**, so Imprint's ads are not scored against a median. Impression rank (the Library's own sort) is the only performance signal, and it is ordinal.
 
@@ -23,9 +23,9 @@ Ads have **no public view counts**, so Imprint's ads are not scored against a me
 6. **Proof is invented-precise or testimonial.** "137% smarter" (ad06), "In 72 hours, I stopped doom scrolling / On day 10..." (ad09). We would never ship the first kind (unverifiable number); the diary structure (72h, day 10) is a usable mechanic.
 7. **CTA lives off-video.** None of the ten has an on-screen CTA; the ad unit's button ("Install now", "Start Your Free Trial Today") does the asking.
 
-## The organic mirror (YouTube Shorts)
+## The organic mirror (YouTube Shorts, dormant since July 2024)
 
-Imprint's organic shorts are lesson cards cut straight from the app: an in-app multiple-choice quiz ("The Pratfall Effect... A/B/C/D", the top short at **2,000 views = 11.4x the 175 median**), a book quote on an off-white editorial card with a red diagonal band (Ryan Holiday's "obstacle" line, app mark bottom-right), a three-part empathy diagram, and a creator explaining Kierkegaard to camera with the app's illustration cut in. The quiz card asks the viewer to answer, so the comment is the engagement. n=1 quiz post: an anecdote, not evidence.
+Imprint's organic shorts are lesson cards cut straight from the app and creator explainers on a royal-blue backdrop with a title chip, burned-in captions and the app's illustration cut in (Camus, Kierkegaard, digital minimalism). The formats: an in-app multiple-choice quiz ("The Pratfall Effect... A/B/C/D", **2,000 views = 11.4x the 175 median**), off-white editorial book-quote cards (a Ryan Holiday line on a red diagonal band; an Esther Perel line over a blue-hands illustration), and a green-screen creator over the app's philosopher grid. The numbers are tiny and noisy: Imprint posted the **identical** "How to use contrasting" short twice, three weeks apart, and it got 2,759 views (15.8x) the first time and 73 (0.42x) the second. Nothing on this channel is evidence at this scale; the quiz card is a format worth testing, not a finding.
 
 ## The growth loop
 

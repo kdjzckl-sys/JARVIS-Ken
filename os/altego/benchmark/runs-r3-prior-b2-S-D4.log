@@ -1,0 +1,19 @@
+500/2760  34s   1000/2760  66s   1500/2760  92s   2000/2760  117s   2500/2760  157s   
+components for 2760 users in 181s
+live replication vs engine: 0 mismatches in 5520
+wrote C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/runs-r3/2026-10-28T18-18-40-846Z-1b65457-bank2-prior-S-D4.json
+C0 0.1659 | live top1 36.79 avgK 12.9 | zero-signal today: {"sage":50.2,"creator":19.9,"warrior":17.6,"sovereign":6.8,"explorer":3.5,"innocent":0.9,"rebel":0.6,"magician":0.3,"lover":0.2}
+coverage (starting read over 5,000 births):
+  raw       sove 31.6 | sage 17.8 | warr 8.3 | crea 0 | magi 7.8 | love 19.3 | expl 4.7 | rebe 5 | care 3.9 | hero 1.6 | inno 0 | jest 0
+  centered  sove 16.4 | sage 7.5 | warr 10.1 | crea 2.7 | magi 10.7 | love 7.9 | expl 11.7 | rebe 6.6 | care 10.8 | hero 4.2 | inno 5.2 | jest 6.1
+  zscore    sove 10.6 | sage 6.6 | warr 8.2 | crea 9.5 | magi 8.5 | love 6.8 | expl 10.5 | rebe 7 | care 10.4 | hero 3.9 | inno 9.1 | jest 8.7
+D sweep (P=0, K=20): D1 41.67 (4.88)  D2 49.43 (12.64)  D3 55.16 (18.37)  D4 57.81 (21.02)  D6 60.61 (23.82) -> D 4
+mode S KW0 (stray hits per neutral answer set): sove 0.00 sage 0.46 warr 0.00 crea 0.44 magi 0.00 love 0.00 expl 0.00 rebe 0.00 care 0.43 hero 0.00 inno 0.47 jest 0.00
+P=0   overrideMod 0 [0,0] overrideWeak 0 top1 57.81 vsLive 21.02 [19.03,23.02] vsAns 0 [0,0] flip 0 zero->chart 10.8 zeroModal 40.7 zeroMin 0
+P=0.25 overrideMod -1.4 [-2.14,-0.66] overrideWeak -0.91 top1 57.2 vsLive 20.41 [18.41,22.41] vsAns -0.62 [-1.35,0.12] flip 10.94 zero->chart 31.94 zeroModal 29.3 zeroMin 0
+P=0.5 overrideMod -2.28 [-3.26,-1.29] overrideWeak -0.45 top1 56.77 vsLive 19.98 [17.95,22.01] vsAns -1.04 [-2,-0.09] flip 14.44 zero->chart 32.25 zeroModal 29.5 zeroMin 0
+P=0.75 overrideMod -4.5 [-5.77,-3.22] overrideWeak -2.73 top1 55.11 vsLive 18.32 [16.24,20.41] vsAns -2.7 [-3.91,-1.49] flip 24.53 zero->chart 40.12 zeroModal 30.2 zeroMin 0
+P=1   overrideMod -7.12 [-8.62,-5.62] overrideWeak -4.55 top1 52.98 vsLive 16.19 [14.07,18.32] vsAns -4.83 [-6.23,-3.42] flip 30.54 zero->chart 45.06 zeroModal 29.9 zeroMin 0.2
+P=1.5 overrideMod -13.43 [-15.24,-11.61] overrideWeak -7.27 top1 48.15 vsLive 11.36 [9.15,13.58] vsAns -9.66 [-11.37,-7.95] flip 43.42 zero->chart 55.56 zeroModal 23.1 zeroMin 1.5
+P=2   overrideMod -19.56 [-21.61,-17.5] overrideWeak -10.45 top1 43.32 vsLive 6.53 [4.25,8.82] vsAns -14.49 [-16.43,-12.55] flip 55.4 zero->chart 64.66 zeroModal 19.8 zeroMin 2.9
+P=3   overrideMod -32.28 [-34.67,-29.9] overrideWeak -14.55 top1 32.77 vsLive -4.02 [-6.42,-1.63] vsAns -25.05 [-27.28,-22.82] flip 71.92 zero->chart 79.17 zeroModal 15.1 zeroMin 2.9

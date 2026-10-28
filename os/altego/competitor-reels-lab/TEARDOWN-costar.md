@@ -4,7 +4,7 @@
 
 ## Lineage
 
-TikTok `@costarastrology` (bio links Co-Star's App Store page; 351.5K followers, 381 videos, `tiktok_ssr` 2026-10-28). 35-post median **26,700** views. 20 collected, 16 watched and scored, 4 are photo carousels (captions only). **The account has not posted since 2025-08-06**, eleven weeks after the Midjourney acquisition was reported (TechCrunch 2026-07-24) the account is still dark.
+TikTok `@costarastrology` (bio links Co-Star's App Store page; 351.5K followers, 381 videos, `tiktok_ssr` 2026-10-28). 35-post median **26,700** views. 20 collected, 16 watched and scored, 4 are photo carousels (captions only). **The account has not posted since 2025-08-06**, almost a year before Midjourney's acquisition was reported (TechCrunch 2026-07-24); it is still dark.
 
 ## Scored (reach = views / 26,700)
 

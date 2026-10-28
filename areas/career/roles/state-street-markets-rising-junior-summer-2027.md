@@ -9,7 +9,7 @@ eligible: "yes"
 location: Boston, Massachusetts
 seat: away
 seat_note: "req R-800244 location 'Boston, Massachusetts'"
-housing: none
+housing: self
 housing_note: "stated: none (no housing or relocation line in the posting)"
 work_mode: in-person
 pay: paid

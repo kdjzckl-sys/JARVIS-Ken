@@ -34,7 +34,7 @@
 1. **Address one niche by name.** Not "AI fans": "shifters", "fame DR", "Harry Potter fans". The paragraph speaks the niche's own vocabulary, and the invite codes are words from it ("reality", "desiredreality", "conscious", "pixel"). Being named is the hook.
 2. **The maker's voice, in text, over a still face.** "i made a game that...", "Me accidentally mentioning to randoms that i made a game...". The face doesn't talk; the paragraph does. A person admitting they built something reads as a friend's tip, not an ad.
 3. **Scarcity converts views into comments.** Invite codes and "lmk if you wanna test" make the comment section a queue. 448-517 comments per post vs 0-61 on non-ask posts.
-4. **The formula decays when repeated verbatim.** The same "Fame dr this fame dr that..." pitch ran 1.32x the first time and 0.70x when re-posted a week later with a new code. New wording each time.
+4. **The formula decays with repetition.** In date order the maker-pitch posts ran 4.75x (Dec 12), 3.77x, 3.40x, 3.35x, 0.70x, 1.54x, 1.32x (Feb 26): the same structure, re-worded each time, lost about two-thirds of its reach over ten weeks. Time and repetition are confounded, but the direction is clear. New angle, not just new words.
 5. **No UI.** When she held the app up to camera, it lagged (0.34-0.62x). Consistent with the startup-reels lab's open H06 (product UI on the cover 1.07x vs 2.51x).
 6. **The second account is the community.** Player memes ("when characters update to 'enemies' for no reason"), quoted objections ("\"But Status is boring\""), trend templates ("Top 5 canon events: trying Status"). Insider jokes only players get; commenting is how you show you're in.
 

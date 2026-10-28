@@ -23,7 +23,24 @@ Follower counts are TikTok's own number on that date. Nothing was followed, like
 | **Finch** | TikTok `@finchcare` (verified) | 482.1K | 724 | Self-improvement app with a character; prior ferrari decode (07-28) found its TikTok is a user-voice testimonial channel. Competes with Higher-Self |
 | **Umax** | TikTok `@umax.app` (linktr.ee/umax.app) | 43.9K | 9 | Male self-improvement "scan your face, get your rating": the Brotherhood viewer. n=9 caps what it can teach |
 
-Dropped for this run: Personality Hacker (person-led podcast clips, 3K followers; already the top UGC creator fit in the 10-17 brief), Umax's sister apps, Cal AI and the dev-tool tier (culled in earlier reference-list runs).
+Dropped for this run: Personality Hacker (person-led podcast clips, 3K followers; already the top UGC creator fit in the 10-17 brief), Cal AI and the dev-tool tier (culled in earlier reference-list runs).
+
+## What we actually collected (2026-10-28)
+
+| Source | 35-post median views | Reels collected | Watched + scored | Last post in window | Live? |
+|---|---|---|---|---|---|
+| Imprint, Meta ads (top 10 by impressions) | no public views | 10 | 10 watched, 0 scored | ads started 2026-07-29 to 10-26 | **Active (paid)** |
+| Imprint, YouTube `@imprintapp/shorts` | 175 | 19 | 17 | 2024-07-28 | Dormant |
+| Status `@cl16flitter` | 9,865 | 20 | 20 | 2025-07-10 | Dormant |
+| Status `@cedric.lover3` | 1,642 | 19 | 19 | 2025-07-04 | Dormant |
+| Dimensional `@dimensional.me` | 8,622 | 20 | 19 | 2026-04-22 | Sporadic |
+| Archetype `@ArchetypeApp` (YouTube) | 5 (2 posts) | 2 | 1 watched, excluded from scoring | 2026-07-08 | Effectively dead; TikTok private |
+| Co-Star `@costarastrology` | 26,700 | 20 (4 carousels) | 16 | 2025-08-06 | Dormant |
+| The Pattern `@thepattern` | 4,974 | 20 (2-3 carousels) | 17 | 2026-10-27 | Active, fading |
+| Finch `@finchcare` | 27,900 | 20 | 19 | 2026-10-26 | Active, fading |
+| Umax `@umax.app` | 466,100 (9 posts) | 9 (2 carousels) | 7 | 2024-03-16 | Dormant |
+
+Per account: the 16 most recent posts plus the 4 highest-view posts in the 35-post window (so a declining account still shows what used to win). TikTok photo carousels have no video; they are recorded with captions as `PHOTO_CAROUSEL` and not scored.
 
 ## Data lineage tags used in the corpus
 

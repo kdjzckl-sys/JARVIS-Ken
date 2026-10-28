@@ -38,8 +38,10 @@ THE FIELD (frontmatter, see areas/career/ROLE-SPEC.md "Seat gate"):
               out        any other track anywhere else. A live role with seat: out must be `killed`
               unverified the posting names no city. Watch only, never the queue
   seat_note:  the posting's own words for the city, plus "select New York" if multi-office
-  housing:    provided | stipend | none | unverified   (read for `away` seats only)
+  housing:    provided | stipend | self | none | unverified   (read for `away` seats only)
               provided / stipend  the posting says so first-party: the seat surfaces
+              self                Kenneth made the affordability call: yes, he covers it. Set
+                                  only on his word, logged in the role file (2026-10-28)
               none / unverified   Kenneth's affordability call: held at watch
   housing_note: the posting's own words on housing
 
@@ -68,7 +70,7 @@ GATED = ("open", "watch", "unverified")       # applied / interviewing are alrea
 SEATS = ("nyc", "remote", "ask", "away", "out", "unverified")
 QUEUEABLE = ("nyc", "remote")                 # plus `away` with housing covered
 ST_TRACKS = ("st", "markets-scoped")          # track_gate classes that count as S&T
-HOUSED = ("provided", "stipend")
+HOUSED = ("provided", "stipend", "self")
 
 NYC = re.compile(
     r"(?i)(new\s*york|\bnyc\b|\bny\b|manhattan|brooklyn|queens|bronx|staten\s+island|"
