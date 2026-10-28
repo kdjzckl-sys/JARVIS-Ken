@@ -21,6 +21,11 @@ thrive-capital-summer-fellowship
 
 ---
 
+> **2026-10-28 (JARVIS) - read this before the table.** Row 2, **DB Develop, is off: it has no public application.** The
+> IB form is a post-selection RSVP; details are in its role file, now `watch`, revisit 11-17. **State Street is ON:** Kenneth
+> said yes to Boston (`housing: self`), so it's a 15-minute Workday submit by 11-05. Order this week: **NCRAM by Fri 10-31
+> night, then State Street.** Every ready packet with copy buttons: `areas/career/apply-board/APPLY.html`.
+
 # THE COUNTDOWN - 2026-10-27
 
 Days are counted from **10-27**. Where a packet's own wording differs, this table wins.
