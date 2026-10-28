@@ -131,6 +131,8 @@ async function selftestLive(BASE, TOKEN) {
   await client.connect();
   const nonce = 'e3st' + randomBytes(4).toString('hex');
   const id = (k) => `${nonce}-${k}`;
+  // jsonb stores keys in its own order: compare key-sorted.
+  const canon = o => JSON.stringify(Object.keys(o || {}).sort().reduce((a, k) => { a[k] = o[k]; return a; }, {}));
   let fail = 0;
   const check = (name, cond, extra) => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (cond || !extra ? '' : '   got: ' + extra)); if (!cond) fail++; };
   const q = async (days) => {
@@ -215,15 +217,15 @@ async function selftestLive(BASE, TOKEN) {
     check('unknown event name dropped', by(D, 'totally_made_up').length === 0);
     check('resume with invalid step dropped, valid kept', by(D, 'test_resume').length === 1 && by(D, 'test_resume')[0].step === 'p3');
     const bs = by(A, 'intake_birth_submit')[0];
-    check('birth submit stored WITHOUT date/place', bs && JSON.stringify(bs.props) === JSON.stringify({ birth_time: 'unknown', has_place: true }), bs && JSON.stringify(bs.props));
+    check('birth submit stored WITHOUT date/place', bs && canon(bs.props) === canon({ birth_time: 'unknown', has_place: true }), bs && JSON.stringify(bs.props));
     const p1 = by(A, 'intake_step_submit', 'p1')[0];
     check('p1 submit stored WITHOUT the answer text', p1 && !('answer' in p1.props) && p1.props.words === 6, p1 && JSON.stringify(p1.props));
     const be = by(B, 'intake_birth_error')[0];
-    check('birth error stored code only', be && JSON.stringify(be.props) === JSON.stringify({ code: 'place_unresolved' }), be && JSON.stringify(be.props));
+    check('birth error stored code only', be && canon(be.props) === canon({ code: 'place_unresolved' }), be && JSON.stringify(be.props));
     const sr = by(C, 'signin_request')[0];
-    check('signin_request stored method/ok, no email', sr && JSON.stringify(sr.props) === JSON.stringify({ method: 'google', ok: true }), sr && JSON.stringify(sr.props));
+    check('signin_request stored method/ok, no email', sr && canon(sr.props) === canon({ method: 'google', ok: true }), sr && JSON.stringify(sr.props));
     const es = by(C, 'early_stop_view')[0];
-    check('early_stop_view stored at only', es && JSON.stringify(es.props) === JSON.stringify({ at: 8 }), es && JSON.stringify(es.props));
+    check('early_stop_view stored at only', es && canon(es.props) === canon({ at: 8 }), es && JSON.stringify(es.props));
     check('aligning + chart steps stored', by(B, 'intake_step_view', 'aligning').length === 1 && by(A, 'intake_step_view', 'chart').length === 1);
     const lv = by(A, 'landing_view')[0];
     check('landing via kept (test source)', lv && lv.props.via === 'test-ep990');
