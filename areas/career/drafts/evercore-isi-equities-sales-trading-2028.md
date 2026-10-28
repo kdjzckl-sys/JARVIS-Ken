@@ -256,5 +256,6 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 3. **Whether the form takes a cover letter** - and if not, where the letter goes. See the fallback
    box above; this is the one open risk in the packet.
 4. **Your transcript**, if the portal asks.
-5. **THE TWO-APPLICATION DECISION - see the decision block at the top of the apply queue.** Once you
-   submit, the slot is spent. Withdrawal does not give it back.
+5. **Two-application cap: settled 10-28.** Evercore M&A SA 2028 was killed 10-27 ("M&A is not a target
+   for me"), so this application is your one Evercore slot and the second stays free. Nothing to decide
+   before you submit. A submitted application still can't be withdrawn to free its slot.
