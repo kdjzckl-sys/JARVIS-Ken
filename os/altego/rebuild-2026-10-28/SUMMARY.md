@@ -31,7 +31,12 @@ You asked that people keep getting different primary / secondary / shadow combin
 3. **The rule is ON with the next push, after its own gate.** The order: push `5735eb3` (`179b1b1` + the P3 fixes; ultron GO), then the wheel on top, once its browser suites pass with the switch on and ultron re-gates it.
    - **Built:** `integ/wheel-on-2026-10-29` @ `b6f8cd7` (worktree `altego-wt/rebuild-wheel-on`). It is `5735eb3` + the wheel build (`ca54e22`, a cherry-pick of `d7b402b`) + the switch on at λ 1 / μ 0.1, the reveal line, the switch-off rationale fix, and ultron's P3-5 geocode sweep.
    - **Passed:** syntax 8/8, telemetry 37/37, client 20/20. The default-on engine equals the simulated setting (0 of 30,240 fields differ).
-   - **Still to run:** the e2e intake and early-stop browser suites, then the ultron re-gate. Both wait for RAM.
+   - **Browser:** e2e intake reaches the reveal on chromium and webkit with the wheel on, 0 console and 0 page errors. Early stop 14/14. The reveal-line test (`cca6aca`) passes 24/24, and the negative control fails as it should.
+   - **Ultron: GO on `cca6aca`** (2026-10-29, gate section in the audit brief). No P0/P1/P2. Push by SHA, because the local `beta/friends-2026-10-05` branch is stale: `git -C C:/Users/lionelke/Downloads/altego-wt/rebuild-wheel-on push origin cca6aca:refs/heads/beta/friends-2026-10-05`. Never `--force`. Live check: `/app` contains `reveal-secondary-why`.
+   - **Three XS P3s ride the following push:**
+     - P3-6: the reveal check hardcodes `wheel0`, and editing only the wheel map doesn't change the version string.
+     - P3-7: two of the new reveal checks can't fail.
+     - P3-8: the privacy page says "up to 24 hours", but the sweep allows 24 h 10 min.
 4. **The reveal's line about the secondary:** "Your second archetype comes from your answers, your chart, and how it pairs with your first." It replaces 1(a)'s drafted line, which the simulation showed would overstate the chart.
 
 ## The decision as it was put (kept for the record)

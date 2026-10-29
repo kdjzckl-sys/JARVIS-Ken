@@ -34,11 +34,22 @@ v1 lives here: `os/forge/ventures/keel/v1/`.
 4. **Kenneth connects his own Google account** as the only test user, installs on phone, iPad and laptop, and runs 7 days.
    Gate (Phase 1 in projects/keel.md): opened 5 of 7 mornings without being prompted.
 
-## Decisions that are Kenneth's (blocking)
+## Kenneth's decisions (2026-10-29, AskUserQuestion)
 
-- Hosting and DB (his accounts): where the worker runs.
-- What Approve does in v1: create a Gmail draft (he hits send) vs actually send.
-- Anthropic API key + monthly cap for the deployed worker (subscription auth doesn't work off this box).
+- **Hosting:** Vercel + Supabase (his accounts).
+- **Approve = really send** (email sent, event moved). The send path ships behind a server flag that is OFF until ultron's audit
+  clears it. That's what the option he picked said.
+- **Models:** "run it on the open source models and tweak it up, you can use ollama and install the best one for this."
+  **Conflict, unresolved:** mail and calendar are Class A. Class A may reach a LOCAL model (the revolver's one A-ceiling chamber) and
+  never a hosted open-model API. A local Ollama model on this laptop is compliant but only drafts while the laptop is awake, which
+  fails "while you're away". A rented always-on server running the model is a hard-rule interpretation (is a server he rents "local"?),
+  so it goes to /board, not to an agent. Free + away + private: pick two. So **the model layer is pluggable**: one interface,
+  with an Anthropic provider and an Ollama provider (OpenAI-compatible endpoint), chosen by env. Phase 1 runs on the fake inbox with a stub
+  and doesn't block on this.
+- **Ollama install:** after ultron's supply-chain review (pinned official installer) and only when the box can hold a model.
+  A 7-8B model at Q4 needs ~5 GB RAM; the box had ~1.5 GB free on 10-29. Pick the model with a modellab-style bench on Keel's own
+  task (draft a reply from a fixture thread) with the no-fabrication gate: with Approve = really send, a model that invents a date,
+  a number or a commitment is barred.
 - He creates the Google Cloud OAuth client himself and adds himself as a test user. No agent creates accounts.
 
 Nothing is deployed until ultron clears it and Kenneth says deploy.

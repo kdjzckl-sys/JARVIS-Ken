@@ -279,3 +279,154 @@ RAM was checked first: 2,350 MB free against a 1,500 MB floor. `DATABASE_URL` an
 ### For Vision
 
 None. P3-5 is a one-off precision slip, not a missing mental model.
+
+## Gate: wheel `cca6aca` (2026-10-29)
+
+### Verdict: GO. Push `cca6aca` to `beta/friends-2026-10-05`.
+
+There is no P0, P1 or P2. There are three new P3s (P3-6 to P3-8), all XS. None blocks the push, and all can ride the next one. P3-5 is fixed to within 10 minutes; P3-8 is the residual.
+
+**Push mechanics.** These are not security conditions, but do them exactly:
+1. **Push the SHA with an explicit refspec:** `git -C C:/Users/lionelke/Downloads/altego-wt/rebuild-wheel-on push origin cca6aca:refs/heads/beta/friends-2026-10-05`. The local branch `beta/friends-2026-10-05` is stale at `c46446e`, an ancestor of `5735eb3`, so `git push origin beta/friends-2026-10-05` would be rejected instead of shipping. Never `--force`.
+2. **It fast-forwards.** A read-only `git ls-remote` (no fetch) shows the remote at `5735eb3`, which is the parent of `ca54e22`. The chain `ca54e22` -> `b6f8cd7` -> `cca6aca` is linear. `97fa102` is not an ancestor.
+3. **No env change.** `RESEND_API_KEY` stays unset.
+4. **Live check:** `curl -s https://www.alt-ego.org/app | findstr reveal-secondary-why` prints a line. If it prints nothing, run Render -> Manual Deploy.
+
+### Scope
+
+`git diff 5735eb3 cca6aca` covers 3 files: alt-ego-app.html, server/routes/geocode.js (+6) and server/scripts/test-intake-client.mjs (+23). I read them at the tip, along with the code the diff calls into:
+- ENGINE scoring: `selectShadow`, `selectShadowOnWheel`, the secondary loop, `rationaleLines`, `scoreMargin`;
+- the reveal: `computeAndReveal`, `_repaintRevealFromState`, `originUnlockReturn`, `_probeMargin`;
+- telemetry: the fit-check sender and events.js `fitCheckProps`;
+- geocode.js.
+
+My context was SECONDARY-SHADOW-SPEC.md and SUMMARY.md. Everything was read-only, and the worktree was clean before and after. I ran no browser, server or DB. I ran one node process at a time and checked the RAM floor first: 1,231 MB at the first check was below the floor, so I waited and ran at 1,564 MB.
+
+### Q1. The override: who can set it, and what it changes. No need to strip or gate it.
+
+- **It is read once, at parse time.** `SECONDARY_SHADOW` (:8085) is built inside the ENGINE IIFE while the classic script executes. Setting the global later does nothing.
+- **In production, only code already running in the page can set it.**
+  - The repo has no writer: no `ALTEGO_*` assignment, no `window[...]` or `globalThis[...]` write, no `message` listener.
+  - `/app` is served by `sendFile` with no templating, so there is no HTML injection point ahead of the script.
+  - Only JARVIS's node-vm harnesses (`r3combos.mjs`, `r3vm.mjs`) set it.
+  - In a browser that leaves the user's own devtools, extension or userscript, or an XSS, which already owns the bearer token.
+- **DOM clobbering is inert.** No element has that id or name. Even a planted `<form name=ALTEGO_SECONDARY_SHADOW>` only turns `sim` on: `mode` must be the string `'on'` or `'off'`, and `lambda`, `mu` and every wheel entry must pass `num()`, which an HTMLElement fails.
+- **What it changes, if set. Only the setter's own data.**
+  - **Their scoreCard:** the secondary and the shadow.
+  - **`V.scoring`:** it becomes `snapshot.versions` (:8441), then `state.archetype.versions` (:12351). From there it goes to their own localStorage, and through `pushProfile` to their own profile row.
+  - **The fit-check `scoring` label:** the client slices it to 40 chars (:13159), and the server re-checks it against `/^[a-z0-9._-]{1,40}$/i` (events.js:87), storing `'unknown'` if it fails.
+  - **With `sim` on:** `scoreCard.secondaryShadow`, holding numbers and one archetype id, lands in `altego.archetypeScoreCard` and syncs to their own row.
+  - **The Origin Card** renders the setter's own result.
+  - Nothing reaches another user.
+- **No new capability.** `/api/events` is public and unauthenticated, so anyone can already POST a `fit_check_submit` with any regex-valid `scoring`, and a user can already rewrite their own profile with their own bearer. This is the same pattern as `ALTEGO_CHART_SCORE`, ruled acceptable on 10-28. It is recorded as ruled out in the ledger. Gating it would add a branch to the scoring path and reduce no risk.
+
+### Q2. Is the change honest end to end? The displayed copy is. One latent coupling is a P3.
+
+- **Users see only the reveal line.** The rationale lines and `SHADOW_WHY` are written into the scoreCard and synced, but nothing in the app renders `rationale` (grep: 0 readers outside the ENGINE).
+- **The reveal line is true as a statement of inputs.** In prior mode the secondary is the argmax of `score_k + λ·sin²(θ_k − θ_p)` (:8282). `score_k` carries both the answers and the chart's `P·start_k`.
+  - The line shows only with the wheel on AND a starting read (:12290, :12298). So a no-chart run, where the chart contributes nothing, never claims the chart.
+  - It describes inputs, not what decided the secondary: the answers alone settle about 50%. Kenneth chose the wording with that sim in hand.
+- **The tilt cannot move early stop.** `marginHits` is `ranked[0] − ranked[1]` on the untilted ranking (:8317), and the tilt never changes the primary. The "locked in" promise is still a claim about the primary only, as gated on 10-28.
+- **`SHADOW_WHY.wheel` is accurate for the fallback:** the shadow nearest the point opposite the score-weighted circular mean. In the degenerate near-opposite pair (R < 0.05) the target is opposite the primary alone, so "taken together" is loose there. It is stored text only.
+- **The blend, items-weak and language texts** still don't mention the μ tilt (spec copy note 2).
+  - The text is stored only, and the tilt cannot elect a shadow with zero evidence: the branch still requires `blend[top] > 0` (:8031).
+  - It is not a finding while `rationale` stays unrendered. If it is ever rendered, add the lean toward the opposite to those three texts.
+- **The off-path text fix ("the next-strongest signal") is exactly true.** The old exclusion compares an archetype id with a shadow id, so it can't fire.
+- **The wheel's integrity holds.**
+  - The 12 wheel keys are exactly the 12 ARCHETYPES keys.
+  - The 12 `shadow_pair` values are distinct and are exactly the 12 SHADOWS keys, so `shadowOwner` and `wheelRad` can never yield NaN.
+  - The cherry-pick `ca54e22` has the same patch-id as `d7b402b`.
+
+### Q3. Restore and shared device: clean.
+
+- **An older profile never shows the line.**
+  - **The restore path** (`_repaintRevealFromState`, :16959) passes the stored `state.archetype`. Its `versions` is the `V` serialized when that profile was scored.
+  - **Verified in vm, starting from a stale visible line:** `prior-v1-p1-d4-zscore`, a missing `versions`, `rerank-v4-…`, no chart, an unknown starting read and `a = null` all end hidden and empty. Only wheel plus chart shows the line.
+  - **Nothing rescores a stored profile on load.** `runScoringPipeline` has two callers: `computeAndReveal` and `_probeMargin`, which restores every ENGINE key.
+- **The third route to the reveal**, `originUnlockReturn` (:10996), does not call `renderRevealShift`. That is correct: that user was scored without a chart, so the line must stay hidden.
+- **Shared device:** the line is a constant string with no user data in it.
+  - Both render paths set or clear it, sign-out reloads, and the diff touches no wipe, sync, claim or auth function.
+  - The worst a stale line could tell B is that the previous person's profile was wheel-scored with a chart.
+  - I did not re-run `shared-device.mjs`, because nothing it exercises changed.
+
+### Q4. The geocode sweep is correct and timer-safe. The residual is P3-8.
+
+- **The fake-clock run of the real geocode.js body passes every case:**
+  - The interval is registered at 600,000 ms with `.unref()`.
+  - An entry survives at exactly 24 h (strict `>`) and is swept at 24 h + 1 ms.
+  - A `cacheGet` refreshes recency but not `at`, so the bound counts from the first fetch.
+  - Deleting during Map iteration clears all 1,000 expired entries in one pass.
+  - Importing the real module exits on its own, in 1.7 s.
+- **The remaining gap.** Residence is now bounded at 24 h + one sweep period, i.e. 24 h 10 min; before, it was unbounded short of a restart or 1,000 newer entries. The page says "up to 24 hours", hence P3-8.
+
+### Q5. The push shape: a fast-forward, with no auth, sync, claim, env or native change.
+
+- **The alt-ego-app.html hunks** are one markup line (:5303), the ENGINE scoring (:7981-8350) and `renderRevealShift` (:12285-12300).
+- **The auth seam is untouched.** The auth-seam module and every function on the 10-28 byte-identical list have zero hunks.
+- **No other sensitive file is touched:** none of server.js, auth.js, _tokens.js, profile.js, events.js, capacitor.config.ts, `android/`, `ios/`, `package*`, `.env` or codemagic.yaml.
+- **What syncs changes, by design.** The scoring change alters what gets synced (secondary, shadow, `scoringVersion`). That is the intended product change, not a change to how sync works.
+
+### Findings
+
+#### [P3-6] The `wheel0` tag is coupled to the reveal regex, and the code says the map is "the only thing to edit"
+- **Where:** alt-ego-app.html:8082 (the comment), :8100 (`'-wheel0-l'`), :12298 (`/-wheel0-/`).
+- **What:** the wheel's angles are not in `V.scoring`; only the literal `wheel0` is. That causes two problems:
+  - Follow the comment and edit only the map, and fit-check labels from two different wheels share one version string. Those labels are the only evidence the spec names for whether the wheel is right.
+  - Bump the tag to `wheel1`, and the reveal line silently disappears for every new profile.
+- **Fix (XS).** The output is byte-identical at `WHEEL_V = 0`, so the parity and replay evidence still holds.
+  ```js
+  // :8082  "...approved by Kenneth 2026-10-29. Edit the map AND bump WHEEL_V, so labels from two wheels never share a version."
+  const WHEEL_V = 0;
+  if (SECONDARY_SHADOW.mode === 'on') V.scoring += '-wheel' + WHEEL_V + '-l' + SECONDARY_SHADOW.lambda + '-m' + SECONDARY_SHADOW.mu;
+  // :12298
+  const wheel = /-wheel\d+-/.test(String((a.versions && a.versions.scoring) || ''));
+  ```
+- **Effort:** XS
+
+#### [P3-7] Two of the four new test checks cannot fail
+- **Where:** server/scripts/test-intake-client.mjs:226. `el()` starts the element as `hidden: true, textContent: ''`, and checks w2 and w3 build on it.
+- **What:** "never claims the pairing" (w2) and "no chart, no line" (w3) start from the state they assert. So they pass on code that never clears the line, which is why the negative control on `5735eb3` scored 22/24 and not 20/24.
+  - I mutated `renderRevealShift` to drop both clears. The shipped w2 and w3 still pass, and the same checks started from a stale visible line catch it.
+  - The real code passes from a stale start (Q3), so nothing is broken today. The test just can't catch the regression it is named for: the restore and shared-device one.
+- **Fix (XS):** give w2 and w3 a stale, visible starting state.
+  ```js
+  const run = (a, init = { hidden: true, textContent: '' }) => {
+    const dom = { 'reveal-shift': el('reveal-shift'), 'reveal-secondary-why': { id: 'reveal-secondary-why', ...init } };
+    /* ...unchanged... */ };
+  const STALE = { hidden: false, textContent: LINE };
+  const w2 = run({ /* off */ }, STALE), w3 = run({ /* no chart */ }, STALE);
+  ```
+- **Effort:** XS
+
+#### [P3-8] The geocode residence bound is 24 h 10 min, but the page says 24 h
+- **Where:** server/routes/geocode.js:46-49.
+- **What:** the sweep runs every 10 min and deletes when `now - at > CACHE_TTL_MS`, so an entry can sit up to one sweep period past 24 h.
+  - The 10-29 fix spec subtracted the sweep period; the build dropped that.
+  - The facts are the same as P3-5: no identifier, process memory only. The point is that the page's number should be exact, on the one surface that already has three privacy copy/code drifts.
+- **Fix (XS):** `for (const [k, v] of _cache) if (now - v.at > CACHE_TTL_MS - 10 * 60_000) _cache.delete(k);`
+- **Effort:** XS
+
+### Test runs (mine, on `cca6aca`)
+
+`DATABASE_URL` and `NEON_DATABASE_URL` were blank, and nothing touched a browser or a server.
+1. `node check-html-js.mjs ../alt-ego-app.html`: **8/8, exit 0.**
+2. `node scripts/test-intake-client.mjs`: **24/24.**
+3. `node scripts/test-step-telemetry.mjs`: **37/37.**
+4. `ultron-wheel-mut.mjs` (session scratchpad): **7/7** on the real `renderRevealShift` from a stale start. The mutant passes the shipped w2/w3 and is caught from a stale start.
+5. `ultron-geo-sweep.mjs` (session scratchpad): **5/5.** Importing the real module exits in 1.7 s.
+
+I accepted these from JARVIS without re-running them: vm parity 0 of 80,640; replay 0 of 67,200; spot 0 of 40,320; default-on 0 of 30,240; e2e on chromium and webkit with 0 console and 0 page errors; early stop 14/14.
+
+### Not checked
+
+- **The new line in a real browser.** e2e-intake.mjs records only `#reveal-shift` in its REVEAL capture (:194), not `#reveal-secondary-why`.
+  - The chromium log does show the inputs that make the line visible: starting read The Jester, scoring `...-wheel0-l1-m0.1`. The vm test covers the function itself.
+  - No run has looked at the rendered line. This is functional, not a gate. Add a `why` capture there before the next run.
+- **`shared-device.mjs` on `cca6aca`.** Not needed (Q3).
+- **A fresh `git fetch`.** The remote state comes from a read-only `ls-remote` only.
+- **Whether the wheel is true.** The sim can't say. The week-1 fit-check labels, split by `scoring`, can.
+- **An aside, outside this push.** The JARVIS test server used for the browser runs binds to every interface: wheel-server.log lists LAN and Tailscale addresses, in flat-file dev mode. The data is synthetic and the exposure lasts minutes.
+
+### For Vision
+
+None. P3-6 to P3-8 are one-off slips, not missing mental models.
