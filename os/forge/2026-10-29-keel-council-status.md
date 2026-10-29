@@ -35,3 +35,8 @@ Disclose this in VERDICT.md.
 - RESOLVED: Claude for the test week (Kenneth 15:0x "fine use claude for this"). Budget guard defaults to $25/mo.
 - 15:05 battery 21% discharging, C: 2.2 GB free, commit 94.6%. Nothing dispatched. A background watcher
   (scratchpad wait-ac-ram.ps1, gives up after 2 h) fires when on AC with free RAM >= 1600 MB. Then dispatch stark phase 1, then the seats one at a time.
+- Google Cloud OAuth setup: Kenneth APPROVED (15:1x). Project owner + the one test user = kdjzck.l@gmail.com; may accept the Cloud ToS
+  and download the client-secret JSON to Downloads. ABORTED 15:24 with NOTHING created: `?authuser=<email>` redirected to authuser=0
+  (account not yet verified from the session), the extension disconnected twice, and the tab was killed and recreated at 350 MB free /
+  98.3% commit / 13% battery. Retry only on AC with RAM: open projectcreate, verify the account chip reads kdjzck.l BEFORE Create,
+  and if slot 0 isn't kdjzck.l, take the slot index from the account chooser.
