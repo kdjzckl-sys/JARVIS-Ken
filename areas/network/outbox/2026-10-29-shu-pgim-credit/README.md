@@ -4,20 +4,19 @@ Kenneth (10-29): "send connections to 5 people that work in that space at pgim a
 PGIM Public & Private Credit, the program behind the closed sophomore externship. No draft mentions the externship
 or the HireVue.
 
-> **OWNER: `SEND.html` in this folder (SHU, OWA compose links).** Each card opens a filled-in compose window from
-> kenneth.lionel@student.shu.edu, signed "Best, / Kenneth Lionel". You press Send. These are NOT in SHU Outlook Drafts:
-> desktop Outlook costs ~1.2 GB of RAM to open and the box had 0.2-1.3 GB free. If they ever get loaded into Drafts,
-> retire SEND.html at the same time, so nobody gets the same email twice. **Nothing sends.**
-> After sending: `py -3 bin/network/mark_sent.py <ids> --mailbox outlook`.
+> **OWNER: SHU Outlook Drafts (kenneth.lionel@student.shu.edu).** The 4 verified emails were saved there 10-29 ~16:10
+> via Outlook COM, signed "Best, / Kenneth Lionel" (recipients and bodies checked on the server copy). The interim OWA
+> page is retired (`SEND.RETIRED-2026-10-29.html`), so don't use it: one owner per person. Hausle is NOT in Drafts.
+> **Nothing sends.** After sending: `py -3 bin/network/mark_sent.py <ids> --mailbox outlook`.
 
 ## Emails (`drafts.json`)
 
 | Person | Seat (pgim.com bio) | Address | Status |
 |---|---|---|---|
-| Florence Chan | ED, Securitized Products research (non-U.S. securitized credit) | florence.s.chan@pgim.com | verified (bio mailto), ON SEND.html |
-| Brent Huggins | Senior Director, Direct Lending (Windhill CLO, private credit BDC) | brent.huggins@pgim.com | verified (bio mailto), ON SEND.html |
-| Ty Bowman | ED, Power group (Private Capital, Dallas) | ty.bowman@pgim.com | verified (bio mailto), ON SEND.html |
-| Elise Moulinier | ED, Direct Lending (Continental Europe sponsor coverage, Paris) | elise.moulinier@pgim.com | verified (bio mailto), ON SEND.html |
+| Florence Chan | ED, Securitized Products research (non-U.S. securitized credit) | florence.s.chan@pgim.com | verified (bio mailto), IN SHU DRAFTS |
+| Brent Huggins | Senior Director, Direct Lending (Windhill CLO, private credit BDC) | brent.huggins@pgim.com | verified (bio mailto), IN SHU DRAFTS |
+| Ty Bowman | ED, Power group (Private Capital, Dallas) | ty.bowman@pgim.com | verified (bio mailto), IN SHU DRAFTS |
+| Elise Moulinier | ED, Direct Lending (Continental Europe sponsor coverage, Paris) | elise.moulinier@pgim.com | verified (bio mailto), IN SHU DRAFTS |
 | Maxwell Hausle | Credit analyst, U.S. IG Credit Research (utilities) | maxwell.hausle@pgim.com is a GUESS | **HELD**: pattern only, verified-only rule |
 
 | Check | Result |
@@ -36,8 +35,8 @@ alumni, so they use your alumni opener), plus Koushiki Bose and Jordan Rosenhous
 
 ## Before you send
 
-- **Michael Gormally's follow-up is due today (10-29).** You emailed him at PGIM High Yield on 10-22 and he hasn't replied.
-  Sending 9 new PGIM touches this week while his thread sits open is fine, but his in-thread follow-up should go too.
+- **Michael Gormally's follow-up is due today (10-29)** and sits in SHU Drafts as an in-thread reply
+  (`outbox/2026-10-29-followups/`). You emailed him at PGIM High Yield on 10-22 and he hasn't replied. Send it with this batch.
 - Ten new PGIM doors at once is a deliberate exception to the CRM's one-door-per-firm habit. The teams differ
   (securitized, direct lending, power, IG, LevFin, EM debt, multi-sector, CLO), so no two notes land on the same desk.
 - Elise Moulinier is in Paris and Ty Bowman in Dallas. Their drafts already name the time difference.
