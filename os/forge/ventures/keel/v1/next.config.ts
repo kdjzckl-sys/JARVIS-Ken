@@ -20,6 +20,9 @@ const config: NextConfig = {
   // PGlite ships a WASM Postgres; bundling it breaks its asset loading.
   serverExternalPackages: ["@electric-sql/pglite"],
   eslint: { ignoreDuringBuilds: true },
+  // No next/image in this app. Turning the optimizer off removes the /_next/image endpoint, so the
+  // optional sharp/libvips dependency is never reachable at runtime.
+  images: { unoptimized: true },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
