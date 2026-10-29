@@ -156,19 +156,100 @@ def ps_json(script: str, timeout: int = 60):
     return v if isinstance(v, list) else [v]
 
 
+# The process table comes straight from Win32 (toolhelp snapshot, GetProcessTimes, and the command line
+# from ntdll), not from `powershell Get-CimInstance Win32_Process`. On 10-29 at ~350 MB free / 92 % commit
+# that CIM round trip ran past its 60 s timeout on the very first scheduled tick, so every tick under
+# memory pressure, the moment seats die, ended in ERROR having seen nothing.
+
+class _PE32(ctypes.Structure):
+    _fields_ = [("dwSize", wintypes.DWORD), ("cntUsage", wintypes.DWORD), ("th32ProcessID", wintypes.DWORD),
+                ("th32DefaultHeapID", ctypes.c_size_t), ("th32ModuleID", wintypes.DWORD),
+                ("cntThreads", wintypes.DWORD), ("th32ParentProcessID", wintypes.DWORD),
+                ("pcPriClassBase", ctypes.c_long), ("dwFlags", wintypes.DWORD),
+                ("szExeFile", ctypes.c_wchar * 260)]
+
+
+class _USTR(ctypes.Structure):
+    _fields_ = [("Length", wintypes.USHORT), ("MaximumLength", wintypes.USHORT), ("Buffer", ctypes.c_void_p)]
+
+
+_K32 = ctypes.WinDLL("kernel32", use_last_error=True)
+_K32.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+_K32.CreateToolhelp32Snapshot.argtypes = [wintypes.DWORD, wintypes.DWORD]
+_K32.OpenProcess.restype = wintypes.HANDLE
+_K32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+_K32.CloseHandle.argtypes = [wintypes.HANDLE]
+_NT = ctypes.WinDLL("ntdll")
+_NT.NtQueryInformationProcess.restype = ctypes.c_long
+_NT.NtQueryInformationProcess.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.ULONG,
+                                          ctypes.POINTER(wintypes.ULONG)]
+_QUERY_LIMITED = 0x1000
+_PROCESS_COMMAND_LINE = 60      # ProcessCommandLineInformation, Windows 8.1+
+_CMD_FOR = ("claude.exe", "node.exe")   # is_claude() is the only reader of `cmd`
+
+
+def _snapshot() -> dict[int, tuple[int, str]]:
+    snap = _K32.CreateToolhelp32Snapshot(0x2, 0)          # TH32CS_SNAPPROCESS
+    if not snap or snap == wintypes.HANDLE(-1).value:
+        raise OSError("CreateToolhelp32Snapshot failed (%d)" % ctypes.get_last_error())
+    try:
+        e = _PE32()
+        e.dwSize = ctypes.sizeof(_PE32)
+        out, ok = {}, _K32.Process32FirstW(snap, ctypes.byref(e))
+        while ok:
+            out[int(e.th32ProcessID)] = (int(e.th32ParentProcessID), e.szExeFile)
+            ok = _K32.Process32NextW(snap, ctypes.byref(e))
+    finally:
+        _K32.CloseHandle(snap)
+    return out
+
+
+def _start_and_cmd(pid: int, want_cmd: bool) -> tuple[str, str | None]:
+    """('YYYY-MM-DDTHH:MM:SS' local, the same string Win32_Process.CreationDate.ToString('s') gave, or '';
+    the command line or None). Processes this user cannot open come back ('', None)."""
+    h = _K32.OpenProcess(_QUERY_LIMITED, False, pid)
+    if not h:
+        return "", None
+    try:
+        c, x, k, u = wintypes.FILETIME(), wintypes.FILETIME(), wintypes.FILETIME(), wintypes.FILETIME()
+        start = ""
+        if _K32.GetProcessTimes(h, ctypes.byref(c), ctypes.byref(x), ctypes.byref(k), ctypes.byref(u)):
+            t = filetime_local((c.dwHighDateTime << 32) | c.dwLowDateTime)
+            start = t.isoformat(timespec="seconds") if t else ""
+        cmd = None
+        if want_cmd:
+            size = wintypes.ULONG(0)
+            _NT.NtQueryInformationProcess(h, _PROCESS_COMMAND_LINE, None, 0, ctypes.byref(size))
+            if size.value:
+                buf = ctypes.create_string_buffer(size.value)
+                if _NT.NtQueryInformationProcess(h, _PROCESS_COMMAND_LINE, buf, size.value, ctypes.byref(size)) == 0:
+                    us = _USTR.from_buffer(buf)
+                    cmd = ctypes.wstring_at(us.Buffer, us.Length // 2) if us.Buffer and us.Length else ""
+        return start, cmd
+    finally:
+        _K32.CloseHandle(h)
+
+
 def processes() -> dict[int, dict]:
-    rows = ps_json(
-        "Get-CimInstance Win32_Process | ForEach-Object { [pscustomobject]@{ "
-        "pid=$_.ProcessId; ppid=$_.ParentProcessId; name=$_.Name; cmd=$_.CommandLine; "
-        "start=if($_.CreationDate){$_.CreationDate.ToString('s')}else{''} } } | ConvertTo-Json -Compress")
-    return {int(r["pid"]): r for r in rows}
+    """pid -> {pid, ppid, name, cmd, start}. Raises rather than return a partial table: an empty or
+    broken table makes every kept entry look dead, and the tick would revive all of them."""
+    snap = _snapshot()
+    me = snap.get(ctypes.windll.kernel32.GetCurrentProcessId())
+    if not me:
+        raise OSError("process snapshot does not contain this process; refusing to decide on it")
+    out = {}
+    for pid, (ppid, name) in snap.items():
+        start, cmd = _start_and_cmd(pid, name.lower() in _CMD_FOR) if pid else ("", None)
+        out[pid] = {"pid": pid, "ppid": ppid, "name": name, "cmd": cmd, "start": start}
+    return out
 
 
 def boot_time() -> dt.datetime | None:
+    """Now minus GetTickCount64. Same answer as LastBootUpTime without a CIM round trip."""
     try:
-        rows = ps_json("[pscustomobject]@{b=(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToString('s')}"
-                       " | ConvertTo-Json -Compress")
-        return parse(rows[0]["b"])
+        _K32.GetTickCount64.restype = ctypes.c_ulonglong
+        up = dt.timedelta(milliseconds=_K32.GetTickCount64())
+        return (dt.datetime.now() - up).replace(microsecond=0)
     except Exception:  # noqa: BLE001
         return None
 
