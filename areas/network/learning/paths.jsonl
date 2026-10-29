@@ -18,3 +18,9 @@
 {"id": "deen-hussain", "rung": "substance", "move": "fomc", "hooks": [], "frozen_at": "2026-10-28"}
 {"id": "jenny-xia", "rung": "substance", "move": "fomc", "hooks": [], "frozen_at": "2026-10-28"}
 {"id": "jack-cameron", "rung": "cold", "move": "park", "hooks": [], "frozen_at": "2026-10-28"}
+{"id": "ken-freeman", "rung": "substance", "move": "auctus_build", "hooks": ["improbable_path"], "frozen_at": "2026-10-27"}
+{"id": "petter-kolm", "rung": "substance", "move": "auctus_build", "hooks": [], "frozen_at": "2026-10-27"}
+{"id": "yelena-shulyatyeva", "rung": "substance", "move": "fomc", "hooks": [], "frozen_at": "2026-10-27"}
+{"id": "loop-capital-recruiting", "rung": "institution", "move": "exchange_feature", "hooks": [], "frozen_at": "2026-10-27"}
+{"id": "siebert-williams-shank-recruiting", "rung": "institution", "move": "exchange_feature", "hooks": [], "frozen_at": "2026-10-27"}
+{"id": "stifel-institutional-recruiting", "rung": "institution", "move": "exchange_feature", "hooks": [], "frozen_at": "2026-10-27"}

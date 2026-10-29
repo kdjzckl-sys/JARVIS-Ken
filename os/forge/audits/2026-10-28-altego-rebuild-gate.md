@@ -164,3 +164,118 @@ None. All four findings are one-off slips, not missing mental models.
 
 1. Read JARVIS's `shared-device.mjs` result on 179b1b1. Green satisfies condition 1. Red means NO-GO and a re-gate of `goToIntake`.
 2. Batch P3-1 to P3-4 into one small commit. A diff-only re-gate is enough (XS).
+
+## Re-gate: P3 batch `5735eb3` (2026-10-29)
+
+### Verdict: GO. Push `5735eb3` to `beta/friends-2026-10-05`.
+
+Pushing `5735eb3` carries `179b1b1` with it. There is no P0, P1 or P2. All four P3s are closed. The new privacy sentence adds one new P3 (P3-5, below). It does not block the push, because the sentence is strictly more accurate than the `179b1b1` wording it replaces. That wording implied the birthplace never left the device.
+
+**The 10-28 conditions, carried over:**
+1. **`shared-device.mjs` green: met.** SUMMARY.md:56 records 12/12 on `179b1b1`. I did not re-run it on `5735eb3`, and the delta cannot change its outcome. It removes one more sessionStorage key after the existing wipe, through a function that cannot throw (Q1, P3-3). `test-intake-client.mjs` exercises that line on the real source.
+2. **The push is `5735eb3` exactly.** It has one parent, `179b1b1`. `1b65457` is an ancestor and `97fa102` is not. It fast-forwards the local `origin/beta/friends-2026-10-05`, which is at `1b65457`, last updated 10-24. I did not fetch. If the remote has moved, a plain push is rejected rather than overwriting anything. Never `--force` it.
+3. **No env change.** `RESEND_API_KEY` stays unset, as on 10-28.
+
+### Scope
+
+`git diff 179b1b1 5735eb3`: 5 files in 1 commit, read at the tip via `git show 5735eb3:<file>`. I also read the code the diff calls into or makes claims about:
+- the draft helpers;
+- all six wipe paths and their callers (`startGuest`, `onAltEgoSignedIn`);
+- `AE.track` and `_inAppBrowser`, including every historical `save_gate_view` call shape;
+- the events.js POST pipeline and `/steps`;
+- routes/geocode.js, server.js, and privacy.html §3.
+
+All reads were read-only. The worktree was clean before and after. No browser, no DB, no server.
+
+### Q1. Does each fix close its finding? Yes, all four.
+
+- **P3-1: closed on both sides.**
+  - **Write side.** `save_gate_view: { inapp: 'bool' }` (events.js:162) runs at :379, after `cleanProps` (:374).
+  - **Read side.** `closeBreakdowns` (:663) is applied before the response (:787, :797).
+  - **No new 500 path.** Every `BREAKDOWN_VALUES` entry is a `Set`: `flow`, `choice`, `SIGNIN_METHOD` twice, `BIRTH_TIME`, `code`, and `{'true','false'}`. So `.has()` cannot throw.
+  - **Read and write cannot drift.** The entries are the write-schema Set objects, by reference, and test 6d asserts this.
+  - **No legitimate group is lost.** The SQL `case` lists exactly the 7 keys, and a stored JSON boolean reads back through `props->>'inapp'` as `'true'`/`'false'`.
+  - **`breakdowns_filtered` is harmless.** It is an int count of groups. An attacker can inflate it, but it carries no value of theirs.
+- **P3-2: closed.**
+  - `item: p.id` is at alt-ego-app.html:11536. `p` is bound and null-guarded at :11526-11527, before that line, so there is no TDZ or undefined read.
+  - The server keeps the id through `STEP_PROPS.item` (ID_RE), per test 6e.
+  - SUMMARY.md:71 now reads `p1`/`p2` as screen positions.
+- **P3-3: closed.**
+  - `_clearPromptDraft()` was added to `_wipeUserLocalState` (:16972) and to `restart()` (:21385).
+  - The helper (:11491) is a hoisted function declaration in the same classic script block (6858-21966) as both callers.
+  - Its whole body is inside try/catch, including the read of the `_DRAFT_KEY` const, so a TDZ error or a storage throw is swallowed.
+  - In both callers it sits after the existing try block. It cannot abort the existing wipe, `gateSignOut`'s `showAuthGate()`/`reload()`, or `ENGINE.reset()`.
+- **P3-4: closed as written.**
+  - The new sentence discloses that the place text leaves the device.
+  - The cross-reference now points to §3, which is correct: §3, "Who your data is shared with", holds the Open-Meteo row at :171. My 10-28 fix text said §5, which was wrong.
+
+### Q2. Does the diff introduce anything new? One P3, in the privacy sentence.
+
+- **The `/steps` read filter is sound** (see P3-1 above). Its only effect is to close the output.
+- **The `save_gate_view` write schema rejects nothing any shipped client sends.**
+  - `schemaProps` drops keys, never rows.
+  - There is one call site (:16874): `{ inapp: _inAppBrowser() }`. `_inAppBrowser` returns a `RegExp.test` result, so it is always a boolean. That has been true at every commit since the event shipped: `da79cf2`, live `1b65457`, and the tip.
+  - Stripping unknown keys costs nothing. The client never sends any other key, including `debug`. `/steps` also excludes test traffic per `anon_id` (the `excluded` CTE), not per event.
+- **Draft deletion removes nothing that should survive.**
+  - There are six wipe paths. Five go through `_wipeUserLocalState`: guest foreign-owner (:16793), `gateSignOut` (:16957), handoff account mismatch (:17136), sign-out-everywhere (:20469) and account delete (:20495). The sixth is `restart()` (:21365).
+  - Every one removes `altego_state` in the same function (:16970, :21368). A draft is only restored through resume, and resume needs `altego_state`, so every draft these paths now delete was already unreachable.
+  - The two cases that must keep the draft never reach a wipe. A same-tab guest reload returns at `isGuestRun()` first, and a same-account reload has no owner mismatch.
+  - No other sweep exists that could need the new call. The only prefix sweeps are `altego.` with a dot (:16968, :21382-21383).
+- **The privacy sentence, checked against geocode.js claim by claim:**
+  - *"Sent to our server as you type it and when you submit it."* True. Type-ahead fires at 3 or more chars with a 350 ms debounce (:10945-10952), plus the submit (:11003) and the error re-render (:11041). All three go through `fetch(_backendUrl('/api/geocode?q=…'))` (:10909).
+  - *"Passes the place name (the part before any comma) to Open-Meteo."* True, at geocode.js:63-68. On a cache hit (:57-58), nothing is sent to Open-Meteo.
+  - *"No account or identifier attached."* True. The request is a plain fetch with no bearer. The cache entry is `{at, results}`, keyed by the lowercased query. geocode.js has no DB import. server.js has no request-URL logging: `originalUrl` is read only by the canonical redirect. The IP is inherent to any HTTP request, and Render's edge logs are still unverified, as on 10-28.
+  - *"Not written to our database."* True.
+  - *"Keeps the lookup in memory for up to 24 hours."* **Not true as a retention bound.** See P3-5.
+  - *"With one exception"* (the claim that nothing else leaves). True:
+    - `/api/archetype/read` sends answers, not birth data.
+    - `llmCompleteAsync` is only ever called for `higherSelfCoursePathway` (:9732), so the Origin Report never goes to the server.
+    - The chart is computed client-side.
+    - Events carry only the `birth_time` category and the `has_place` boolean.
+    - The signed-in sync is covered by the sentence that follows.
+
+### Q3. Is the push still the same shape? Yes.
+
+- **Files.** It is 5 files in 1 commit. None of them is auth.js, _tokens.js, profile.js, server.js, capacitor.config.ts, `android/`, `ios/`, `package*`, `.env` or codemagic.yaml.
+- **The auth-seam module** (`<script type="module">`, :21991-22362) has zero hunks.
+- **The one sync-adjacent touch** is the added line in `_wipeUserLocalState`. That line is the P3-3 fix, and it decides nothing: it involves no owner, nonce, intent or token. Every other function on the 10-28 byte-identical list is untouched.
+- **The `_test` export grew** (`cleanProps`, `closeBreakdowns`, `BREAKDOWN_VALUES`, `EVENT_NAMES`). Only `server/scripts/` consumes it.
+
+### Findings
+
+#### [P3-5] privacy.html promises a 24-hour memory bound that the geocode cache does not enforce
+- **Where:** privacy.html:108 and server/routes/geocode.js:32-43.
+- **What:** the cache checks its TTL only when an entry is read (`cacheGet`, :35). The only other eviction is the oldest entry once the cache passes 1,000 (`cacheSet`, :42).
+  - An entry nobody looks up again therefore stays in process memory until 1,000 newer distinct queries arrive or the process restarts.
+  - Type-ahead caches each debounced prefix ("new", "newa", "newark, nj"), so at beta volume 1,000 keys is a few hundred people. A place string can sit in memory for days.
+  - The page says "keeps"; the code only stops *serving* an entry after 24 h.
+- **Why it matters:** there is no exploit here. Nothing identifies the person, the data is in process memory only, and no endpoint lists the cache. But the page states a concrete retention bound that Kenneth is held to, and this is the third privacy-copy/code drift on this surface (10-03 P2, 10-28 P3-4, now this one). It does not block the push: it is a precision gap in a sentence that is more accurate than the one live.
+- **Fix (XS):** make the copy true rather than weakening it. `cacheGet`'s refresh keeps the original `at`, so this bounds residence at 24 h from the first fetch.
+  ```js
+  // geocode.js, after cacheSet()
+  const SWEEP_MS = 10 * 60 * 1000;
+  setInterval(() => {
+    const now = Date.now();
+    for (const [k, v] of _cache) if (now - v.at > CACHE_TTL_MS - SWEEP_MS) _cache.delete(k);
+  }, SWEEP_MS).unref();
+  ```
+  Optionally, in the same edit, drop `cached: true` from the hit response (:58). The client reads only `results`. The flag lets anyone ask "has someone searched this exact string in the last 24 h?" There is no identity in it and it predates this diff, so it is not a finding on its own. Removing it costs nothing.
+- **Effort:** XS. It can ride the next push.
+
+### Test runs (mine, on `5735eb3`)
+
+RAM was checked first: 2,350 MB free against a 1,500 MB floor. `DATABASE_URL` and `NEON_DATABASE_URL` were blank, and nothing touched a browser or a server.
+1. `node server/check-html-js.mjs <wt>/alt-ego-app.html`: **8/8 inline blocks OK, exit 0.**
+2. `node scripts/test-step-telemetry.mjs` (from `server/`): **37/37, exit 0.**
+3. `node scripts/test-intake-client.mjs`: **20/20, exit 0.**
+4. Negative control on `altego-wt/rebuild/alt-ego-app.html`, whose HEAD is `179b1b1`: **7 FAIL (13/20), exit 1.** The new test is not vacuous.
+
+### Not checked
+
+- The browser suites on `5735eb3` (`shared-device.mjs`, origin card, e2e). The static argument in condition 1 stands in for them.
+- Whether Render's edge logs retain `/api/geocode?q=` query strings. Unchanged from 10-28.
+- A fresh fetch of the remote branch. The fast-forward check ran against the local remote-tracking ref only.
+
+### For Vision
+
+None. P3-5 is a one-off precision slip, not a missing mental model.

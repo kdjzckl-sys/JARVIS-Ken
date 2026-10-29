@@ -602,8 +602,10 @@ def ensure_holder() -> None:
     if probe is None:
         return  # holder already running
     ctypes.windll.kernel32.CloseHandle(probe)
+    # This interpreter's own pythonw, not the WindowsApps `pyw` alias (40 s to start under pressure, 10-29).
+    w = Path(sys.executable).with_name("pythonw.exe")
     pyw = shutil.which("pyw")
-    exe = [pyw, "-3"] if pyw else [sys.executable]
+    exe = [str(w)] if w.exists() else ([pyw, "-3"] if pyw else [sys.executable])
     subprocess.Popen(exe + [str(Path(__file__).resolve()), "hold"], cwd=str(REPO), **DETACH)
 
 

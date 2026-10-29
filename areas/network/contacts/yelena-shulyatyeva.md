@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-08-09
-first_touch: ""
+first_touch: 2026-10-27
 planned_first_touch: 2026-10-22
-last_touch: ""
+last_touch: 2026-10-27
 next_touch: 2026-10-22
 priority: medium
 pirate_overlap: false
@@ -33,6 +33,7 @@ headline: "57k, three sectors: late-cycle or not?"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
 crm: st
+first_touch_mailbox: outlook
 ---
 
 # Yelena Shulyatyeva
@@ -162,6 +163,7 @@ as a coffee chat that converts to nothing.
 
 ## Touchpoints
 
+- 2026-10-27 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-08-09 — Sourced from The Conference Board's own labor-markets brief
   (published 2026-07-02, retrieved 2026-08-09). Full name, exact byline title and a
   verbatim analytical sentence all taken from that single first-party page. No

@@ -10,9 +10,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-10-16
-first_touch: ""
+first_touch: 2026-10-27
 planned_first_touch: 2026-10-20
-last_touch: ""
+last_touch: 2026-10-27
 next_touch: 2026-10-20
 priority: high
 pirate_overlap: false
@@ -29,7 +29,7 @@ email_source: "https://www.loopcapital.com/careers/internships/"
 email_verified: ""
 blocked_by: ""
 campaign: shu-2026-10-16
-first_touch_mailbox: ""
+first_touch_mailbox: outlook
 source_urls:
   - https://www.loopcapital.com/careers/internships/
   - https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01ae5c98413e5&source=&lang=en
@@ -97,6 +97,7 @@ Kenneth Lionel
 - Re-open the Paycor posting the day you send; if it is gone or shows a close date, cut the 'no close date' sentence.
 
 ## Touchpoints
+- 2026-10-27 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
 - 2026-10-22 — Verify pass (OUTCRY): loopcapital.com/careers/internships re-fetched: mailto hr@loopcapital.com still prints under 'Get in touch'. Paycor posting not re-checked this pass (pre-send check in file still applies) Nothing sent.
 

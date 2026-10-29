@@ -10,9 +10,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-10-16
-first_touch: ""
+first_touch: 2026-10-27
 planned_first_touch: 2026-10-22
-last_touch: ""
+last_touch: 2026-10-27
 next_touch: 2026-10-22
 priority: medium
 pirate_overlap: false
@@ -29,7 +29,7 @@ email_source: "https://www.siebertwilliams.com/careers"
 email_verified: ""
 blocked_by: ""
 campaign: shu-2026-10-16
-first_touch_mailbox: ""
+first_touch_mailbox: outlook
 source_urls:
   - https://www.siebertwilliams.com/careers
   - https://www.siebertwilliams.com/careers/internship-program-recent-graduates
@@ -94,6 +94,7 @@ Kenneth Lionel
 - Re-open the internship page the day you send; if dates or a class year now appear, quote them and ask only what's left.
 
 ## Touchpoints
+- 2026-10-27 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
 
 ## Notes

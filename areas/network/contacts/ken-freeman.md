@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-08-04
-first_touch: ""
+first_touch: 2026-10-27
 planned_first_touch: 2026-10-23
-last_touch: ""
+last_touch: 2026-10-27
 next_touch: 2026-10-23
 priority: high
 pirate_overlap: false
@@ -37,6 +37,7 @@ tier_basis: "corrected from md/vp 2026-09-22 -- Assistant Professor of Professio
 queued_at: "2026-09-22"
 gmail_draft_at: "2026-09-28"
 crm: st
+first_touch_mailbox: outlook
 ---
 
 # Ken Freeman
@@ -217,6 +218,7 @@ He is the contact where lateness costs the most.
 
 ## Touchpoints
 
+- 2026-10-27 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-08-04 — Sourced by extro from Rutgers Business School's own Road to Wall Street page, seat continuity cross-checked against RBS's own 2019 news item. **Gated on address retrieval. No contact.**
 - 2026-08-05 — **Gate lifted.** RBS faculty page retrieved (adds "Assistant Professor of Professional Practice, Finance & Economics"); his own company site `theroadtowallstreet.com` retrieved and publishes a LinkedIn URL, an email, and two creator handles. Channel set to LinkedIn, draft written, staged 2026-09-15. Still no contact.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-15 -> 2026-10-23. Gate: SEND. Nothing sent.

@@ -9,9 +9,9 @@ how_kenneth_knows: ""
 how_met: cold
 status: cold
 sourced: 2026-09-10
-first_touch: ""
+first_touch: 2026-10-27
 planned_first_touch: 2026-10-27
-last_touch: ""
+last_touch: 2026-10-27
 next_touch: 2026-10-27
 priority: high
 pirate_overlap: false
@@ -36,6 +36,7 @@ headline: "Courant to Miami: the one thing to derive by hand"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
 crm: st
+first_touch_mailbox: outlook
 ---
 
 # Petter N. Kolm
@@ -170,6 +171,7 @@ a question into a relationship.
 
 ## Touchpoints
 
+- 2026-10-27 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-09-10 — Sourced by extro. Found on the Society of Quantitative Analysts board roster; **the SQA title was found to be stale and was rejected.** Current seat established from Miami Herbert's own Finance faculty listing and confirmed by the University of Miami newsroom (05-19-2026). NYU Courant's own page independently corroborates the departure ("Ex-Program Director") and publishes the `@miami.edu` contact used here. All four sources retrieved and read as raw HTML this pass. All five gate fields pass. Email drafted, ~165 words, staged 2026-09-28, `Prerequisites: NONE`, `Hook expiry: 2026-12-05 (soft)`. No contact made.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-09-28 -> 2026-10-27. Gate: SEND. Nothing sent.
 
