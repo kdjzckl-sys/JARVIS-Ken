@@ -2,7 +2,7 @@
 source_id: 2026-10-28-moderation-by-interrogation-uncovering-concealed-intent-in-a
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-28-moderation-by-interrogation-uncovering-concealed-intent-in-a.md
 queued: 2026-10-28 21:00:59
-status: pending
+status: ingested
 ---
 
 # Brief: Moderation by Interrogation
