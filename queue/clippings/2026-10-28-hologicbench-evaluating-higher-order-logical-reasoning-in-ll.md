@@ -2,7 +2,7 @@
 source_id: 2026-10-28-hologicbench-evaluating-higher-order-logical-reasoning-in-ll
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-28-hologicbench-evaluating-higher-order-logical-reasoning-in-ll.md
 queued: 2026-10-28 20:45:56
-status: pending
+status: ingested
 ---
 
 # Brief: HOLogicBench—Higher-Order Logical Reasoning Benchmark

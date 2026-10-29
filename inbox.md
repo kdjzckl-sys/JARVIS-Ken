@@ -378,3 +378,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-28 19:29] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-10-28-extro-daily.md at 11/20, retry skipped (cap=2 median=2.93) - weakest: voice_fit (The brief contains no draft text (only a pointer to the drafts file), so Kenneth's voice can't be checked, and it never says outright that Kenneth sends each message himself; 'sent: 0' and 'Kenneth's three moves' only imply it.)
 - [2026-10-28 20:20] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-10-28 20:24] clipping ingested (auto): **Hedge-Bench: Benchmarking Agents on Hard, Realistic Tasks Pertaining to Financial Reasoning**
+[2026-10-28 20:46] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-28-pirate-alumni.md (turns=26, cost=$14.1267)
+- [2026-10-28 20:45] clipping ingested (auto): **HOLogicBench: Evaluating Higher-Order Logical Reasoning in LLMs**
