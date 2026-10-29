@@ -1815,3 +1815,11 @@ date,company,event,from_stage,to_stage,acv,source,notes
 2026-10-20,Hudson Digs Realty LLC,note,,,,torque:mail-triage,"BOUNCED hiring@hudsondigsrealty.com: address is dead, suppressed; th=1a15aa96d6aa515e"
 2026-10-20,Hauss & Dwell Real Estate,note,,,,torque:mail-triage,"BOUNCED info@haussdwell.com: address is dead, suppressed; th=1a15aa21507aa9f9"
 2026-10-20,Engel & Volkers Hoboken / Jersey City,note,,,,torque:mail-triage,"BOUNCED lisa.troyano@evrealestate.com: address is dead, suppressed; th=1a15a9f605c254c2"
+2026-10-29,Prestige Property Group Montclair,routed,,apex,,dyno,JARVIS/wiki/raw/agents/dyno/routing-2026-10-29-2106.md
+2026-10-29,Salt + Cedar Properties,routed,,apex,,dyno,JARVIS/wiki/raw/agents/dyno/routing-2026-10-29-2106.md
+2026-10-29,Premier Homes,routed,,apex,,dyno,JARVIS/wiki/raw/agents/dyno/routing-2026-10-29-2106.md
+2026-10-29,Migrate Realty LLC,routed,,apex,,dyno,JARVIS/wiki/raw/agents/dyno/routing-2026-10-29-2106.md
+2026-10-29,Hudson Valley Home Connection LLC,routed,,apex,,dyno,JARVIS/wiki/raw/agents/dyno/routing-2026-10-29-2106.md
+2026-10-29,Fahey Realtors,routed,,apex,,dyno,JARVIS/wiki/raw/agents/dyno/routing-2026-10-29-2106.md
+2026-10-29,Fortune Realty Group,routed,,apex,,dyno,JARVIS/wiki/raw/agents/dyno/routing-2026-10-29-2106.md
+2026-10-29,Whitley Realty,routed,,apex,,dyno,JARVIS/wiki/raw/agents/dyno/routing-2026-10-29-2106.md
