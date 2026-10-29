@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkCronAuth } from "@/lib/http/cron";
+import { ProviderConfigError } from "@/lib/model/types";
 import { workerDepsFromEnv } from "@/lib/runtime";
 import { runWorkerPass } from "@/lib/worker/pass";
 
@@ -14,7 +15,14 @@ export async function GET(req: Request) {
   if (auth === "not_configured") return new NextResponse("Cron is not configured", { status: 503 });
   if (auth === "unauthorized") return new NextResponse("Unauthorized", { status: 401 });
 
-  const results = await runWorkerPass(await workerDepsFromEnv(), "cron");
+  let deps;
+  try {
+    deps = await workerDepsFromEnv();
+  } catch (err) {
+    if (err instanceof ProviderConfigError) return new NextResponse("Model provider is not configured", { status: 503 });
+    throw err;
+  }
+  const results = await runWorkerPass(deps, "cron");
   return NextResponse.json(
     {
       ok: results.every((r) => r.status !== "error"),

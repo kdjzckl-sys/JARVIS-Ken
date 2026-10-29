@@ -1,24 +1,23 @@
 # Application drafts - review index
 
-Generated 2026-10-28 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-10-29 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-01 | 4 | Nomura Corporate Research and Asset Management Inc. (NCRAM) - 2027 Nomura Corporate Research & Asset Management (NCRAM) Su | yes | 74 | BUYSIDE-SELLSIDE | pending | no | [nomura-ncram-summer-analyst-2027](nomura-ncram-summer-analyst-2027.md) |
-| 2026-11-06 | 9 | State Street Corporation (State Street Markets) - State Street - Markets Rising Junior Summer Internship 2027 | yes | 81 | S&T | pending | no | [state-street-markets-rising-junior-summer-2027](state-street-markets-rising-junior-summer-2027.md) |
-| 2026-11-13 | 16 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
-| 2026-11-15 | 18 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
-| 2026-11-15 | 18 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
-| 2026-12-11 | 44 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
-| 2027-01-10 | 74 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
+| 2026-11-01 | 3 | Nomura Corporate Research and Asset Management Inc. (NCRAM) - 2027 Nomura Corporate Research & Asset Management (NCRAM) Su | yes | 74 | BUYSIDE-SELLSIDE | pending | no | [nomura-ncram-summer-analyst-2027](nomura-ncram-summer-analyst-2027.md) |
+| 2026-11-06 | 8 | State Street Corporation (State Street Markets) - State Street - Markets Rising Junior Summer Internship 2027 | yes | 81 | S&T | pending | no | [state-street-markets-rising-junior-summer-2027](state-street-markets-rising-junior-summer-2027.md) |
+| 2026-11-13 | 15 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
+| 2026-11-15 | 17 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
+| 2026-11-15 | 17 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
+| 2026-12-11 | 43 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
+| 2027-01-10 | 73 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC | yes | 89 | S&T | pending | no | [graham-capital-summer-internship-2027](graham-capital-summer-internship-2027.md) |
 | none | none stated | Loop Capital Markets LLC - Taxable Sales & Trading 2027 Summer Intern | yes | 87 | S&T | pending | no | [loop-capital-taxable-sales-trading-intern-2027](loop-capital-taxable-sales-trading-intern-2027.md) |
 | none | none stated | Five Rings LLC - LINK 2027: Software Development Intensive Program | yes | 83 | S&T | pending | no | [five-rings-link](five-rings-link.md) |
 | none | none stated | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | S&T | pending | no | [sig-discovery-program](sig-discovery-program.md) |
-| none | none stated | Verition Fund Management LLC - 2027 Investment Internship (US) | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [verition-investment-internship-2027](verition-investment-internship-2027.md) |
 | none | none stated | Mercatus Center at George Mason University - Emergent Ventures | yes | 81 | AI FOUNDER | pending | no | [emergent-ventures](emergent-ventures.md) |
 | none | none stated | Gemini - Prediction Markets Operations Intern (Winter 2027) | yes | 81 | AI FOUNDER | pending | no | [gemini-prediction-markets-operations-intern-winter-2027](gemini-prediction-markets-operations-intern-winter-2027.md) |
 | none | none stated | SpaceXAI (xAI) - Summer 2027 Business Operations Internship/Co-op | yes | 81 | AI FOUNDER | pending | no | [xai-business-operations-intern-s2027](xai-business-operations-intern-s2027.md) |
@@ -26,7 +25,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | none | none stated | Kalshi - GTM - AI | yes | 78 | AI FOUNDER | pending | no | [kalshi-gtm-ai](kalshi-gtm-ai.md) |
 | none | none stated | Simular - GTM Intern, Growth Operations | yes | 78 | SALES | pending | no | [simular-gtm-intern-growth-ops](simular-gtm-intern-growth-ops.md) |
 | none | none stated | Robert W. Baird & Co. - Institutional Equities Sales & Trading Shadow Week (May 2027 | yes | 76 | S&T | pending | no | [baird-institutional-equities-st-shadow-week-may-2027](baird-institutional-equities-st-shadow-week-may-2027.md) |
-| none | none stated | Contrary (Contrary Capital) - Venture Partner | yes | 75 | AI FOUNDER | pending | no | [contrary-venture-partner](contrary-venture-partner.md) |
 | none | none stated | Gemini - Product Management Intern (Winter 2027) | yes | 75 | AI FOUNDER | pending | no | [gemini-product-management-intern-winter-2027](gemini-product-management-intern-winter-2027.md) |
 | none | none stated | Loop Capital Markets LLC - Municipal Sales & Trading 2027 Summer Intern | yes | 74 | S&T | pending | no | [loop-capital-municipal-sales-trading-intern-2027](loop-capital-municipal-sales-trading-intern-2027.md) |
 | none | none stated | Revise Robotics - Business Development Intern – Summer/Fall 2026 | yes | 74 | SALES | pending | no | [revise-robotics-bd-intern](revise-robotics-bd-intern.md) |
@@ -34,11 +32,8 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | none | none stated | Auctor - Software Engineering Intern | yes | 72 | AI FOUNDER | pending | no | [auctor-swe-intern](auctor-swe-intern.md) |
 | none | none stated | Trillium Trading - Summer 2027 Equity Trader Internship | no | 53 | S&T | pending | no | [trillium-summer-2027-equity-trader-internship-nyc](trillium-summer-2027-equity-trader-internship-nyc.md) |
 | none | none stated | Anthelion Capital - Quant Developer / Quant Research Intern - 2026/2027 | no | 48 | S&T | pending | no | [anthelion-capital-quant-dev-research-intern-2026-2027](anthelion-capital-quant-dev-research-intern-2026-2027.md) |
-| rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Rates | yes | 84 | BUYSIDE-SELLSIDE | pending | no | [garda-rates-trading-analyst-intern-s2027](garda-rates-trading-analyst-intern-s2027.md) |
-| rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Credit | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [garda-credit-trading-analyst-intern-s2027](garda-credit-trading-analyst-intern-s2027.md) |
 | rolling | rolling | Lazard Asset Management LLC - 2027 Portfolio Manager Summer Internship | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [lazard-am-portfolio-manager-summer-internship-2027](lazard-am-portfolio-manager-summer-internship-2027.md) |
 | rolling | rolling | HOF Capital - Venture Capital Investment Intern Fall 2026 | yes | 80 | AI FOUNDER | pending | no | [hof-capital-vc-investment-intern](hof-capital-vc-investment-intern.md) |
-| rolling | rolling | Garda Capital Partners - Trading Analyst Intern, Mortgages | yes | 78 | BUYSIDE-SELLSIDE | pending | no | [garda-mortgages-trading-analyst-intern-s2027](garda-mortgages-trading-analyst-intern-s2027.md) |
 | rolling | rolling | Sponsors for Educational Opportunity (SEO) - SEO Career | yes | 78 | S&T | pending | no | [seo-career-financial-services](seo-career-financial-services.md) |
 | rolling | rolling | Flow Traders - Quantitative Trading Intern Summer 2027 | yes | 75 | S&T | pending | no | [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md) |
 | rolling | rolling | Brownstone Investment Group, LLC - Internships (rolling; resume and cover letter to interns@bro | yes | 70 | S&T | pending | no | [brownstone-investment-group-internship-2027](brownstone-investment-group-internship-2027.md) |
@@ -74,6 +69,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [churchill-portfolio-analytics-intern-2027](churchill-portfolio-analytics-intern-2027.md)
 - [citi-early-identification](citi-early-identification.md)
 - [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md)
+- [contrary-venture-partner](contrary-venture-partner.md)
 - [cursor-ambassadors](cursor-ambassadors.md)
 - [deutsche-bank-develop-sophomore-2026](deutsche-bank-develop-sophomore-2026.md)
 - [deutsche-bank-early-careers-info-session](deutsche-bank-early-careers-info-session.md)
@@ -81,6 +77,9 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md)
 - [dv-trading-fo-trading-analyst-intern-s2027](dv-trading-fo-trading-analyst-intern-s2027.md)
 - [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md)
+- [garda-credit-trading-analyst-intern-s2027](garda-credit-trading-analyst-intern-s2027.md)
+- [garda-mortgages-trading-analyst-intern-s2027](garda-mortgages-trading-analyst-intern-s2027.md)
+- [garda-rates-trading-analyst-intern-s2027](garda-rates-trading-analyst-intern-s2027.md)
 - [gelber-group-discretionary-trading-internship-s2027](gelber-group-discretionary-trading-internship-s2027.md)
 - [goldman-sachs-emerging-leaders-series](goldman-sachs-emerging-leaders-series.md)
 - [group-one-trading-analyst-intern-s2027](group-one-trading-analyst-intern-s2027.md)
@@ -112,6 +111,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [td-securities-first-look-invest-in-success](td-securities-first-look-invest-in-success.md)
 - [tulane-imo-summer-investment-analyst-2027](tulane-imo-summer-investment-analyst-2027.md)
 - [verisk-ai-intern-summer-2027](verisk-ai-intern-summer-2027.md)
+- [verition-investment-internship-2027](verition-investment-internship-2027.md)
 - [voloridge-quantitative-trading-intern-2027](voloridge-quantitative-trading-intern-2027.md)
 - [william-blair-fast-track-investment-banking-2026](william-blair-fast-track-investment-banking-2026.md)
 - [z-fellows](z-fellows.md)

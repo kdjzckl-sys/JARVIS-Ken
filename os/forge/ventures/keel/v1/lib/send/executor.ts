@@ -117,7 +117,7 @@ export async function executeApproval(
   approvalId: unknown,
 ): Promise<SendResult> {
   if (!ctx || !isUuid(ctx.userId) || !isUuid(ctx.sessionId)) return deny("no_session");
-  if (!isUuid(decisionId)) return deny("approval_invalid");
+  if (!isUuid(decisionId) || !isUuid(approvalId)) return deny("approval_invalid");
 
   const claim: Claim = await withUser(deps.db, ctx.userId, async (tx): Promise<Claim> => {
     const live = await tx.query<{ live: boolean }>("select keel.session_is_live($1) as live", [ctx.sessionId]);
@@ -131,7 +131,7 @@ export async function executeApproval(
       [approvalId, decisionId, ctx.userId, ctx.sessionId],
     );
     const approval = a.rows[0];
-    if (!approval) return { go: true, executionId: "mutant-no-approval", effect: effectFor((await tx.query("select draft from keel.decisions where id = $1", [decisionId])).rows[0].draft) };
+    if (!approval) return { go: false, result: deny("approval_invalid") };
 
     const d = await tx.query<{ status: DecisionStatus; draft_version: number; draft: Draft }>(
       "select status, draft_version, draft from keel.decisions where id = $1 and user_id = $2 for update",

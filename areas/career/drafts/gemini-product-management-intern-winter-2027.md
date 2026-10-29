@@ -11,7 +11,7 @@ apply_url: https://boards.greenhouse.io/embed/job_app?for=gemini&token=8214332
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/gemini-product-management-intern-winter-2027.md
-generated: 2026-10-28
+generated: 2026-10-29
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -61,6 +61,8 @@ _(write here - this section is yours and survives every regeneration)_
 https://boards.greenhouse.io/embed/job_app?for=gemini&token=8214332
 
 ### CV variant + ATS result
+CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`
+
 See frontmatter `cv_variant` / `ats`.
 
 ### Tailored resume bullets

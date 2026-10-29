@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 82
 closes: 2026-11-15
-days_left: 18
+days_left: 17
 apply_url: https://jobs.standardchartered.com/job/Spring-Insight-Programme-2027-US/63952-en_GB
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/standard-chartered-insight-program.md
-generated: 2026-10-28
+generated: 2026-10-29
 review: pending
 reviewed_on: ""
 submitted: ""

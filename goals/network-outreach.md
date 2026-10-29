@@ -229,6 +229,20 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   Self" / "Startup Grind": zero threads). No connector trail exists. The block is confirmed
   irreducibly Kenneth's own memory of the event, not an unexplored research avenue. Still FAIL,
   still Kenneth's action.
+  **Re-confirmed fresh 2026-10-29 (3rd invocation today):** the first two goal-runs today already
+  took the two live increments available — `jake-meneskie.md` and `joselito-abarca.md`, both
+  entered from yesterday's send sheet, both correctly blocked `one-door-per-house` (Goldman Sachs
+  now holds 4 unsent doors: `aidan-kelly`, `ingrid-tierens`, `jake-meneskie`, `joselito-abarca`).
+  This pass checked every other open item in today's queue (`connect/queue.json`, generated
+  09:49) and today's send sheet (`connect/today.md`, 2026-10-28) for a third: `li:nelson-pea` is
+  gated on Albert Savastano's own unresolved report-back (unchanged); `li:paul-dimauro` is a stale
+  `in_crm:false` flag — he already has a file and a staged draft; `jacob-douglas-walker` was
+  already drafted 2026-10-28; `sandeep-sadineni` and `james-calechman` already carry drafts;
+  `cheryl-glory` is correctly `blocked_by: pirate-speaker-ask`; and the four report-back/reply
+  items (`david-a-rosenthal`, `kathy-naasz`, `ryan-mcneilly`, `theo-fang`) all need Kenneth's own
+  account of what happened or his own read of a LinkedIn reply — none is a sourcing task. Zero
+  further non-padding drafts exist today. Gate: `draftsToday=0/2`, still FAIL, still Kenneth's
+  action — see `areas/network/extro/state.md`, 2026-10-29 entries.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is

@@ -1,7 +1,7 @@
 import { monthToDateSpendUsd } from "../budget/guard";
 import { type Db, isUuid, withUser } from "../db/client";
 import { cleanOutbound } from "../sanitize/untrusted";
-import { formatClock, formatDay, nextLocalTime } from "../time";
+import { addDays, formatClock, formatDay, zonedParts, zonedToUtc } from "../time";
 import {
   type DecisionContext,
   type DecisionKind,
@@ -164,7 +164,11 @@ export async function holdDecision(db: Db, userId: string, decisionId: unknown, 
   return withUser(db, userId, async (tx) => {
     const tz = (await tx.query<{ timezone: string }>("select timezone from keel.users where id = $1", [userId])).rows[0]?.timezone;
     if (!tz) return NOT_OPEN;
-    const until = nextLocalTime(now, tz, 8, 0);
+    // "Tomorrow at 8:00 am" in the user's zone, as the button says (not the next 8:00, which
+    // could be twenty minutes away).
+    const today = zonedParts(now, tz);
+    const t = addDays(today.year, today.month, today.day, 1);
+    const until = zonedToUtc(t.year, t.month, t.day, 8, 0, tz);
     const r = await tx.query(
       `update keel.decisions set status = 'held', held_until = $3::timestamptz, decided_at = $4::timestamptz
         where id = $1 and user_id = $2 and status in ('pending', 'held', 'failed') returning id`,
