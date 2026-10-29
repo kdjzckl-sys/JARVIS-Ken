@@ -385,15 +385,26 @@
       "class_reason": "Decision-maker names and direct phone numbers across six verticals. Prospect PII, hard gate - identical to loop:bmw.",
       "current": {
         "model": "claude-sonnet-5",
-        "maxTurns": 20,
+        "maxTurns": 30,
         "dailyBudgetUsd": 8.0
       },
       "route": "sonnet-5",
       "effort": "medium",
       "optimize": true,
       "rationale": "Nightly vertical rotation added 2026-08-27 at Kenneth's request (six nights, one vertical each). Sourcing + verification is production work, not judgment - same call as loop:bmw, so it inherits that route. Model/budget/MaxTurns are NOT set on this task's own registry entry and cannot be: _runner.ps1 resolves a multi-task agent with Select-Object -First 1, so the weekly JARVIS-Agent-Bmw entry governs both fires. The $8/day sub-budget was added to that governing entry and is SHARED across all bmw fires per day.",
-      "status": "staged",
-      "staged_note": "RECORDED, NOT RATIFIED. Written by JARVIS on 2026-08-27 so a live Class A lane is not running outside the routing table. It changes no existing route - it documents the route the new task already inherits. Run /council to ratify or re-route."
+      "status": "ratified",
+      "ratified": {
+        "date": "2026-10-28",
+        "by": "kenneth",
+        "how": "Explicit approval in the JARVIS session: 'ratify it' (JARVIS proposal: bmw MaxTurns 20 -> 30). Ratifies the route recorded 2026-08-27 and the turn change together.",
+        "change": "maxTurns 20 -> 30 on the governing JARVIS-Agent-Bmw registry entry. Safe on spend because _runner.ps1 now caps every run at the agent's remaining daily budget ($8 carve-out), so more turns cannot exceed the day.",
+        "decision": "decisions/2026-10-28-bmw-maxturns-30.md"
+      },
+      "kill_check": {
+        "date": "2026-11-11",
+        "condition": "2+ bmw api_max_turns errors in the 14 days at 30 turns, or bmw 7-day spend over $56 (the $8/day carve-out x 7) -> revert to 20 and re-scope the task"
+      },
+      "history": "Staged 2026-08-27 by JARVIS as RECORDED, NOT RATIFIED (documented the route the nightly task inherited from the weekly bmw entry)."
     },
     "agent:midas": {
       "type": "agent-task",

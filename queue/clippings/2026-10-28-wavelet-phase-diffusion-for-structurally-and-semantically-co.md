@@ -2,7 +2,7 @@
 source_id: 2026-10-28-wavelet-phase-diffusion-for-structurally-and-semantically-co
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-28-wavelet-phase-diffusion-for-structurally-and-semantically-co.md
 queued: 2026-10-28 21:18:54
-status: pending
+status: skipped
 ---
 
 # Brief: Wavelet Phase Diffusion for Sim-to-Real Translation

@@ -58,7 +58,7 @@ $global:JarvisAgentRegistry = @(
         DaysOfWeek     = @("Tuesday")
         At             = "06:00"
         MaxInputTokens = 500000
-        MaxTurns       = 20   # capped 2026-06-12 (was 30) - bound runaway lead-gen cost (hit ~$9/run at 30)
+        MaxTurns       = 30   # 20 -> 30 RATIFIED by Kenneth 2026-10-28 (routing/policy.json agent:bmw-nightly). Was capped 2026-06-12 to bound ~$9/run; spend is now bounded by _runner.ps1's per-run cap = remaining $8/day carve-out.
         # $8/day sub-budget carved OUT of the shared $JarvisDailyBudgetUsd pool,
         # added 2026-08-27 alongside the nightly vertical rotation below. It is on
         # THIS entry, not that one, and the placement is load-bearing: _runner.ps1
