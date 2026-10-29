@@ -616,6 +616,51 @@ def buyside(pt=FIT_DEFAULT, drop=("crowe", "prim", "shufin", "stillman"),
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.docx"))
 
 
+def buyside_pe(pt=FIT_DEFAULT, drop=("fomc",)):
+    """BUYSIDE-SELLSIDE tailored to a small private-equity / VC / SMB-advisory seat.
+    Built 2026-10-29 for Cronus Capital Management's remote Private Equity Intern
+    posting (Kenneth: "tailor my buy-sellside resume to this job"). Reusable for any
+    lower-middle-market PE or search-style seat.
+
+    SAME APPROVED TEXT, NEW READ ORDER. Nothing here is new copy: every list is an
+    existing content.py list, and SKILLS_PE is a reselection of the two existing
+    technical lines. What changes is what a PE reader meets first:
+      1. Acquisition Network leads, as "deep": 300+ targets through CIMs, P&Ls and
+         full statements, 100+ to pre-LOI against mandate criteria. That is the
+         diligence and transaction-process line the posting asks for.
+      2. The Merck thesis and the Li Auto model follow: the investment memo and the
+         three-statement / DCF / comps work.
+      3. High Finance Club runs its buy-side list (modeling, pitch-deck construction,
+         presentation, equity research coaching), the posting's "pitch materials".
+      4. Auctus runs FULL under Founded Companies: an AI-implementation consultancy
+         scoped through discovery calls with owner-operators is the closest thing on
+         any page to "guides SMBs ... tailored consulting engagements" in a
+         technology-driven shop. Alt. Ego carries the venture/fintech-interest line.
+    OFF: the Trading Floor sim (sell-side trading, no PE reader weight). The FOMC
+    engine is off by default and is the first thing to add back if the fitter
+    reports more than 0.75" of white (it is the "data analysis tools" evidence)."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Deal & Investment Experience")
+    role(r, C.ACQ, C.ACQ_B["deep"])
+    role(r, C.HSF, C.HSF_B["buyside"][:2])
+    role(r, C.P72, C.P72_B["short"])
+    role(r, C.HFC, C.HFC_B["buyside"])
+    if "fomc" not in drop:
+        role(r, C.FOMC, C.FOMC_B["two"])
+    r.section("Founded Companies")
+    role(r, C.AUCTUS, C.AUCTUS_B["full"])
+    role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    skills(r, C.SKILLS_PE)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - BUYSIDE-SELLSIDE (PE).docx"))
+
+
+# Tailored one-off pages. NOT in VARIANTS, so fit.py's standing seven-page run is
+# unchanged; build one with: py -3 bin/resume/fit_one.py buyside_pe
+TAILORED = dict(buyside_pe=buyside_pe)
+
+
 # FINANCE stays. It is no longer the markets page or the banking page, but 20 roles
 # on the board are corp-dev, pe-vc or fit-other -- PwC, Prudential, KPMG, PGIM Real
 # Estate, Blackstone BXPE, Stryker, the Richmond Fed -- and those want a general

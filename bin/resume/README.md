@@ -8,6 +8,11 @@ C:/Users/lionelke/AppData/Local/Python/bin/python.exe bin/resume/bullet_check.py
 C:/Users/lionelke/AppData/Local/Python/bin/python.exe bin/resume/fit.py            # fit + build + PDF
 ```
 
+**One page only:** `py -3 bin/resume/fit_one.py <name>` fits, builds and exports a single page,
+either a standing variant or a tailored one-off in `make_all.TAILORED` (first one: `buyside_pe`,
+2026-10-29, BUYSIDE-SELLSIDE re-ordered for a small PE/VC/SMB-advisory seat; same approved text).
+It opens Word for one page instead of seven, so use it when memory is tight.
+
 `bullet_check.py` enforces the two-bullet minimum (below). It builds every variant in
 memory — no Word, no COM, no PDF — so it costs nothing and should run before the fitter;
 `--sets` also gates every bullet list in `content.py`, which is what you want when adding

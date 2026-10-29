@@ -12,7 +12,7 @@
    "remote": false,
    "sessionId": "cfe719a9-ed84-4eb0-957f-0b09c9d948a0",
    "state": "alive",
-   "lastSeen": "2026-10-29T13:33:09"
+   "lastSeen": "2026-10-29T13:37:32"
   },
   "ANVIL": {
    "pid": 10428,
@@ -26,7 +26,10 @@
    "remote": false,
    "sessionId": null,
    "state": "alive",
-   "lastSeen": "2026-10-29T13:33:09"
+   "lastSeen": "2026-10-29T13:33:09",
+   "diedAround": "2026-10-29T13:33:09",
+   "cause": "exited",
+   "ramWait": 1
   },
   "aa137e4a-bdda-4fa2-905f-9b5604edb510": {
    "pid": 6948,
@@ -38,7 +41,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-72",
    "state": "alive",
-   "lastSeen": "2026-10-29T13:33:09"
+   "lastSeen": "2026-10-29T13:37:32"
   },
   "fa220b4c-8a1a-429a-ad8a-f9773b55fd25": {
    "pid": 31416,
@@ -50,7 +53,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-47",
    "state": "alive",
-   "lastSeen": "2026-10-29T13:33:09"
+   "lastSeen": "2026-10-29T13:37:32"
   },
   "c6c08506-bf1f-40f5-a6cb-90601c5fdd64": {
    "pid": 24232,
@@ -62,7 +65,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-bb",
    "state": "alive",
-   "lastSeen": "2026-10-29T13:33:09"
+   "lastSeen": "2026-10-29T13:37:32"
   }
  },
  "history": {
@@ -76,5 +79,5 @@
   "ed79332a-b244-4756-9afe-d1a304e1245a",
   "0620055d-ec87-4724-b0ff-b524801c4e1f"
  ],
- "lastTick": "2026-10-29T13:33:09"
+ "lastTick": "2026-10-29T13:37:32"
 }
