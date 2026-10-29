@@ -25,6 +25,12 @@ You asked that people keep getting different primary / secondary / shadow combin
 1. **(a) Keep the chart's say in the secondary**, and say so in the copy. The copy line waits for the measurement in item 2, which may change how much the chart decides.
 2. **Define the rule, don't delete it:** "the secondary should be a complement to the primary and the shadow is almost the opposite of the primary and secondary combined." The spec and the draft wheel of the 12 are in `SECONDARY-SHADOW-SPEC.md`. It gets built behind a switch, simulated against live for variety, then re-gated. It doesn't go on `179b1b1`.
 
+## Decided by Kenneth, 2026-10-29 (after the simulation, `SECONDARY-SHADOW-SPEC.md` "Results (sim)")
+1. **Setting: λ = 1, μ = 0.1.** Complement secondaries go from ~15% to 33-36%. Shadows near the opposite point go from ~10% to ~48%. Variety stays above live on every measure. The cost: a different birth date now changes the shadow for 21-26% of people, against 7-11%.
+2. **Keep the draft wheel**, including the three judgment-call pairs: Sage/Jester, Magician/Creator and Innocent/Warrior, with Warrior in the Everyman slot.
+3. **The rule is ON with the next push, after its own gate.** The order: push `5735eb3` (`179b1b1` + the P3 fixes; ultron GO), then the wheel on top, once its browser suites pass with the switch on and ultron re-gates it.
+4. **The reveal's line about the secondary:** "Your second archetype comes from your answers, your chart, and how it pairs with your first." It replaces 1(a)'s drafted line, which the simulation showed would overstate the chart.
+
 ## The decision as it was put (kept for the record)
 **The birth date picks the secondary for about half of people** (50% / 52%), and still 36% even when someone's quick picks are perfectly consistent, because the chart gives all 12 types a starting value. Pick one:
 - **(a) Keep it**, and say in the copy that the chart shapes the secondary.
@@ -52,6 +58,12 @@ Separately, the rule meant to stop the secondary landing on the shadow has never
 | Origin Card (the share card never carries the chart, both themes) | **PASS** 13/13 on the merged tip |
 
 ## How to ship it
+**Ship `5735eb3`, not `179b1b1`.** On 2026-10-29 ultron re-gated the P3 batch and gave a **GO** for `5735eb3` (parent `179b1b1`; 1 commit, 5 files, no auth/env/native change). Its re-gate section is in the same audit brief. It found one new XS item, P3-5: the geocode cache's 24 h limit is enforced only on re-read. That rides the next push.
+```
+git -C C:/Users/lionelke/Downloads/altego-wt/rebuild-p3 push origin fix/rebuild-p3-2026-10-28:beta/friends-2026-10-05
+```
+Never `--force`. The live check, the Manual Deploy fallback and the "do not ship `97fa102`" rule below all still apply. The original gate of `179b1b1` follows, kept for the record.
+
 **Ultron: CONDITIONAL GO on `179b1b1`** (2026-10-28, `os/forge/audits/2026-10-28-altego-rebuild-gate.md`). No P0, P1 or P2. Conditions:
 1. The shared-device re-run passes on `179b1b1`. **Met**: 12/12.
 2. Push exactly `179b1b1`, nothing newer.

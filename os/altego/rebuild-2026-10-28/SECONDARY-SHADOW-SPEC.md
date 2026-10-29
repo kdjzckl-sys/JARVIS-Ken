@@ -1,6 +1,6 @@
 # Secondary and shadow: Kenneth's definition, made computable
 
-Status: **Built and simulated, still not live. Waiting on two calls from Kenneth: an OK of the wheel below, and a choice of setting** (recommended: λ = 1, μ = 0.1; see "Results (sim)" at the end). It's on branch `feat/secondary-shadow-wheel-2026-10-28` @ `d7b402b`, off `179b1b1`, worktree `altego-wt/rebuild-wheel`, with the switch defaulting to **off**. With the switch off it matches `179b1b1` exactly. `179b1b1` itself is untouched (ultron cleared exactly that commit). Browser suites and an ultron re-gate come after Kenneth's two calls.
+Status: **Decided 2026-10-29. Kenneth chose λ = 1, μ = 0.1, kept the draft wheel, wants it ON with the next push after its own gate, and picked the reveal line "Your second archetype comes from your answers, your chart, and how it pairs with your first."** (`SUMMARY.md`, "Decided by Kenneth, 2026-10-29"). The build history follows. It's on branch `feat/secondary-shadow-wheel-2026-10-28` @ `d7b402b`, off `179b1b1`, worktree `altego-wt/rebuild-wheel`, with the switch defaulting to **off**. With the switch off it matches `179b1b1` exactly. `179b1b1` itself is untouched (ultron cleared exactly that commit). Browser suites and an ultron re-gate come after Kenneth's two calls.
 
 ## Kenneth's decisions (2026-10-28, his words)
 1. Birth date and the secondary: **(a), keep it.** The chart keeps its say in the secondary, and the copy says so.

@@ -21,7 +21,8 @@ const DIR = 'C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/runs-r3/';
 // wheel = altego-wt/rebuild-wheel (feat/secondary-shadow-wheel-2026-10-28, off 179b1b1): integ + the
 // SECONDARY_SHADOW switch, set through ALTEGO_SECONDARY_SHADOW (JSON; unset = app default, mode 'off').
 // Writes runs-r3/combos-wheel-<WHEEL_TAG>-bankN.json and adds per-run replay inputs (cap) for r3wheel.mjs.
-const ROOTS = { live: 'C:/Users/lionelke/Downloads/altego-wt/cappin', integ: 'C:/Users/lionelke/Downloads/altego-wt/rebuild', wheel: 'C:/Users/lionelke/Downloads/altego-wt/rebuild-wheel' };
+// WHEEL_ROOT points the wheel tip at another worktree (2026-10-29: altego-wt/rebuild-wheel-on, the switch on by default).
+const ROOTS = { live: 'C:/Users/lionelke/Downloads/altego-wt/cappin', integ: 'C:/Users/lionelke/Downloads/altego-wt/rebuild', wheel: process.env.WHEEL_ROOT || 'C:/Users/lionelke/Downloads/altego-wt/rebuild-wheel' };
 const STOP = { live: { cps: [8, 12, 16], th: 0.4 }, integ: { cps: [8, 12, 16], th: 1.0 }, wheel: { cps: [8, 12, 16], th: 1.0 } };
 const ARCHS = ['sovereign','sage','warrior','creator','magician','lover','explorer','rebel','caregiver','hero','innocent','jester'];
 const SH = ['tyrant','cynic','destroyer','perfectionist','manipulator','addict','wanderer','outlaw','martyr','striver','naive','fool'];
