@@ -50,6 +50,11 @@ v1 lives here: `os/forge/ventures/keel/v1/`.
   A 7-8B model at Q4 needs ~5 GB RAM; the box had ~1.5 GB free on 10-29. Pick the model with a modellab-style bench on Keel's own
   task (draft a reply from a fixture thread) with the no-fabrication gate: with Approve = really send, a model that invents a date,
   a number or a commitment is barred.
+- **RESOLVED 2026-10-29 (Kenneth: "fine use claude for this"):** the test week runs on Claude (Anthropic API) from the cloud worker.
+  Use pinned full model ids from the claude-api skill, never aliases: classify/triage on Haiku, drafting on Sonnet. A worker-side
+  budget guard defaults to $25/mo (ANVIL's recommendation; Kenneth didn't set a number) and pauses the worker at the cap.
+  The Ollama provider stays in the interface as the challenger, to be benched later.
 - He creates the Google Cloud OAuth client himself and adds himself as a test user. No agent creates accounts.
+- **Box prerequisites before stark runs:** on AC, and C: has room. It was 2.2 GB free on 10-29 15:03, and npm + .next need several hundred MB.
 
 Nothing is deployed until ultron clears it and Kenneth says deploy.

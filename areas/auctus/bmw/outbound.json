@@ -1,14 +1,14 @@
 {
-  "updated": "2026-10-25T23:23:25.690Z",
+  "updated": "2026-10-29T19:02:52.508Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 1421
+    "leads_in_window": 1422
   },
   "verified": 518,
-  "blocked": 903,
+  "blocked": 904,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
@@ -22728,13 +22728,28 @@
       "channels": [],
       "followup": false,
       "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "magone-company-pc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
       "icp": 412,
-      "unreachable": 488,
+      "unreachable": 489,
       "compliance": 3
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."

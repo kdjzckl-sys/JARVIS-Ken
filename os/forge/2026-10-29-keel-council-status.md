@@ -32,4 +32,6 @@ Disclose this in VERDICT.md.
 - [ ] stark phase 1: PWA + schema + worker on a fake inbox, pluggable model layer. Waiting on the RAM floor.
 - [ ] ultron gate, then vision compliance facts, then Kenneth connects Google.
 - [ ] Ollama: ultron supply-chain review, then a bench, only once the box can hold a model (~5 GB free).
-- OPEN: the model for "while you're away" (Claude API vs laptop Ollama vs a rented server, which needs /board). Asked Kenneth.
+- RESOLVED: Claude for the test week (Kenneth 15:0x "fine use claude for this"). Budget guard defaults to $25/mo.
+- 15:05 battery 21% discharging, C: 2.2 GB free, commit 94.6%. Nothing dispatched. A background watcher
+  (scratchpad wait-ac-ram.ps1, gives up after 2 h) fires when on AC with free RAM >= 1600 MB. Then dispatch stark phase 1, then the seats one at a time.
