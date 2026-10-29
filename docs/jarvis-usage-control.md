@@ -69,7 +69,32 @@ So the real recurring burn is the stuff that fires **unconditionally**, regardle
 
 ---
 
-## Loop inventory (the 22 loop configs)
+## Measured state, 2026-10-28 (supersedes the August tables below)
+
+Read from `runtime/agent-usage.log`. The tables below are kept for history; their numbers are August-era.
+
+- **Spend:** $314.56 over the 7 days to 10-27, about $45/day and $1,350/mo. Interactive sessions are not in the ledger. The $30/day shared pool only gates when a run *starts*, so spend topped $30 on 9 of the 14 days.
+- **Loops:** 14 configs, not 22. Models are `claude-sonnet-5`, with `claude-opus-5` on auctus-content-quality and ultron and Haiku on inbox. Active goals that fire: auctus-content, auctus-content-quality, auctus-pipeline, career-pipeline, network-outreach, wall-street-os. Together they can spend up to $39/night. Autoresearch is 11 agents at $3/day, refiring every 180 minutes (cut on 07-14). Synthesis agents (rolls, maybach) already run weekly.
+- **The real waste was failure, not cadence.** $73 of the $315 (23%) went to runs that hit `max_turns` and delivered nothing. Successful loop runs need 24–47 turns, and the loop harness capped them at 30.
+
+**Reliability fixes, 2026-10-28.** No ratified route changed, and every dollar cap is the same as before.
+
+| Fix | Where | What it does |
+|---|---|---|
+| maxTurns 30 → 60 | `bin/loops/agent-loop.ps1` | gives an iteration the room successful runs actually use |
+| `--max-budget-usd` per iteration | same | each iteration may spend only what's left of the loop's `maxUsd`, so the money bound is unchanged |
+| Handoff on max-turns | same (`Get-Handoff`) | the next iteration is told what was already read and edited, so it continues instead of restarting |
+| 2-strike stop (`turn_cap_repeat`) | same | stops after two max-turns iterations in a row instead of paying for a third |
+| 75-min iteration watchdog (`iter_timeout`) | same (`Start-IterWatchdog`) | kills a runaway iteration and stops that loop so later goals still run |
+| Per-run cap = remaining daily pool | `bin/agents/_runner.ps1` | a single agent run can't overshoot its own day (bmw spent $18.70 vs $8 on 10-26) |
+| MaxTurns raised: mercedes 40, extro/hunter/pirate 35, vision 40 | `bin/agents/registry.ps1` | these agents were dying at 20–30; the cap above bounds the cost |
+| Goal-Runner limit 3h → 5h | `bin/loops/install-goal-runner-cron.ps1` (re-registered) | on 10-28 the 3h limit killed the night after one slow goal |
+
+New ledger reasons to watch: `iter_timeout`, `turn_cap_repeat` (loop status), and `api_error_max_budget_usd`. bmw's MaxTurns of 20 is ratified in `routing/policy.json`. Raising it is a `/council` call.
+
+The Auctus collapse in the cut menu is obsolete. Only three Auctus loops remain and each has its own job: reels, $0 in 7 days; the judged post; dyno routing. Merging any two drops a product.
+
+## Loop inventory (the 22 loop configs, August-era)
 
 `bin/loops/configs/*.loop.json` — `model` · `maxIters` · `maxUsd` are the three per-loop dials.
 
