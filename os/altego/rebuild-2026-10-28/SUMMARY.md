@@ -34,7 +34,8 @@ You asked that people keep getting different primary / secondary / shadow combin
    - **Browser:** e2e intake reaches the reveal on chromium and webkit with the wheel on, 0 console and 0 page errors. Early stop 14/14. The reveal-line test (`cca6aca`) passes 24/24, and the negative control fails as it should.
    - **PUSHED and LIVE, 2026-10-29 15:06 ET**, on Kenneth's instruction ("i would like you to push it"). `beta/friends-2026-10-05` went `5735eb3..cca6aca` by SHA, a fast-forward with no force. Render auto-deployed in about 60 s. `/app` carries `reveal-secondary-why` and `mode: 'on', lambda: 1, mu: 0.1`. New reveals use the wheel from now on; profiles scored earlier keep their results and never show the line.
    - **Ultron: GO on `cca6aca`** (2026-10-29, gate section in the audit brief). No P0/P1/P2. Push by SHA, because the local `beta/friends-2026-10-05` branch is stale: `git -C C:/Users/lionelke/Downloads/altego-wt/rebuild-wheel-on push origin cca6aca:refs/heads/beta/friends-2026-10-05`. Never `--force`. Live check: `/app` contains `reveal-secondary-why`.
-   - **Three XS P3s ride the following push:**
+   - **P3-6..8 fixed, not pushed:** `fix/wheel-p3-2026-10-29` @ `784bc64`, on `cca6aca`. Client test 28/28, and both negative controls fail as they should; syntax 8/8; telemetry 37/37. It needs ultron's diff-only re-gate, then Kenneth's OK to push.
+   - **The three XS P3s, as ultron found them:**
      - P3-6: the reveal check hardcodes `wheel0`, and editing only the wheel map doesn't change the version string.
      - P3-7: two of the new reveal checks can't fail.
      - P3-8: the privacy page says "up to 24 hours", but the sweep allows 24 h 10 min.
