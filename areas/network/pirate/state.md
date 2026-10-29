@@ -183,3 +183,6 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 2 -->
 - 2026-10-27 14:55 | sourced 0 / drafted 2 (CW alumni-facing LinkedIn 297/300; CX internal date check) | slug: pirate-alumni
 <!-- draft-count: 2 -->
+
+- 2026-10-28 20:41 | sourced 1 / drafted 2 (CY Cutcliff live, LinkedIn 277/300; CZ Fagan email HELD on class year) | slug: pirate-alumni
+<!-- draft-count: 2 -->

@@ -2,7 +2,7 @@
 source_id: 2026-10-28-hedge-bench-benchmarking-agents-on-hard-realistic-tasks-pert
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-28-hedge-bench-benchmarking-agents-on-hard-realistic-tasks-pert.md
 queued: 2026-10-28 20:24:04
-status: pending
+status: ingested
 ---
 
 # Brief: Hedge-Bench – Real-World Financial Forecasting Evaluation

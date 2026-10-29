@@ -7047,3 +7047,98 @@ Portfolio Manager & Equity Research Analyst, Hall Street Fund
 ### Long-horizon observation
 
 None. Neither draft names a company of Kenneth's.
+
+
+## 2026-10-28 20:41: ONE VERIFIED (CUTCLIFF '19, FROM A NEW VEIN: SHU ATHLETICS SENIOR-CLASS ARTICLES). DRAFTS CY (CUTCLIFF, LIVE) AND CZ (FAGAN, HELD BEHIND THE CLASS-YEAR GATE)
+
+**Mode: source + draft.** **Sourcing under-delivered: 1 net-new verified against a target of 5 to 10.** Two drafts written. **Sent count is still 0.** Three workers ran about 155 tool calls; pirate re-read the three load-bearing sources directly on 2026-10-28 (SHU Athletics article, FINRA API, NW Financial bio) before anything entered this file.
+
+### NET-NEW VERIFIED: ONE
+
+| Name | Firm | Title / seat | Seton Hall tie | Status | Reply | Next touch | Source |
+|---|---|---|---|---|---|---|---|
+| **Taylor Beth Cutcliff '19**: net-new verified 2026-10-28 | **Morgan Stanley** (Westlake Village, CA branch). FINRA CRD **7088931**, broker-dealer **Active** and investment-adviser **Active**, current employment MORGAN STANLEY, Westlake Village CA, in the industry since **2019-07-28** (pirate read the FINRA API directly) | **Registered representative + investment adviser representative** (FINRA). "Financial Advisor" appears only on an unclaimed third-party listing, so **no draft asserts the capitalised title**; CY says "advisor", which the IA registration supports. Licenses: Series 66, 7TO, SIE. SHU printed in May 2019 that she would *"begin her professional career in June as a branch analyst for Morgan Stanley."* **Seat honesty: tier 3 (wealth, branch level). California, so a remote ask, not NJ/NY** | **Undergraduate, Class of 2019, PRINTED by Seton Hall Athletics:** "Pirates Honor Outstanding 2019 Senior Class" names her *"this year's Senior Most Valuable Pirate, Taylor Cutcliff of women's soccer"*, senior captain, four-year BIG EAST All-Academic, president of the Student Athlete Advisory Committee, 2019 Mother Seton Award for Presidential Leadership. **Degree type and major are not printed; no draft asserts either** | drafted (CY) | none | **CY Wed 2026-11-04** (not the week of CS: the CS guardrail bars a second Morgan Stanley ask that week) | https://shupirates.com/news/2019/5/16/general-pirates-honor-outstanding-2019-senior-class · https://api.brokercheck.finra.org/search/individual?query=Taylor%20Cutcliff&wt=json · https://advisor.guide/advisors/taylor-cutcliff-westlake-village-ca |
+
+**Gate call made this run, stated so Kenneth can overrule it:** a Seton Hall-printed graduating-senior article is read as *undergraduate degree + class year*, even though it doesn't name the degree type. If Kenneth disagrees, demote Cutcliff to `unverified.md` and void CY. Nothing else changes.
+
+### Sourcing: what was tried and what it returned
+
+- **Worker 1, athletics join + LinkedIn search snippets (~51 calls).** Athletics phrase search ("played X at Seton Hall", Hall of Fame finance inductees, "where are they now"): **dry**; HoF finance hits were insurance executives, two deceased. **SHU Athletics senior-banquet articles: the new vein.** They print the class year and the first employer in one sentence. 2019 read (Cutcliff), 2026 read (Deloitte only). **Not yet read: 2017, 2018, 2020-2025.** shupirates.com renders through embedded data, so curl the page and parse it. WebFetch sees only the title. LinkedIn snippets **can't clear the gate**: the search tool returns a summary, not raw snippet text. They're leads only (see `unverified.md`).
+- **Worker 2, press releases + industry societies + NJ muni advisors (~65 calls).** Wire-service appointment releases: **0 hits, closed for this search tool.** CFA Society NY site search for "Seton Hall"/"Stillman": 17 results, 9 person bios, **5 net-new near-misses, all missing only the year** (society bios never print one). STANY, GARP, PRMIA, CAIA, SIFMA, BDA: 0. CFA Society NJ leadership page: not found, so unsearched. NJ muni advisors: NW Financial 23 bios, 1 hit (Fagan); Phoenix Advisors 17 bios, 0; Acacia 14 bios, 0; NJ Division of Investment leadership, 0. **Closed.**
+- **Worker 3, sitemap-first on 22 domains (~900 bios).** The only Seton Hall hit was Celeste Wright Harris (Loop Capital, CHRO), already excluded on seat. **Strong zeros (they print education and have no Seton Hall alumni): BTIG 68/61, Conning 18/17, Federated Hermes ~350, Victory Capital 151/138, Mizuho Americas 29/23, Academy, Seaport Global, Loop Capital 37/36.** **Weak zeros (no education printed or no bios published):** Siebert Williams Shank, Ramirez & Co, TD Securities, Voya, Hartford Funds, Great Elm, AmeriVet, Roosevelt & Cross, Mischler (8 bios only). **Never reached:** Cantor (Cloudflare 403), Fidus (unreachable), Kennedy Lewis and R. Seelaus (JS-only), SMBC Nikko (no sitemap, Leadership link 404s). Those need Playwright, not curl. The box hit fork failures under memory pressure mid-sweep, so the next sweep should run at low parallelism.
+- **pirate direct.** SHU fall 2026 finals: the registrar URL 404s, and two third-party aggregators disagree (Dec 14-18 vs Dec 16-22). **Both put finals after Zoom C (Dec 9/10), but neither is official, so CX stands as written.** MarketScreener "degree from Seton Hall University in [year]": one query, thin (Seton Hall *officers*, not alumni). It's untried at depth, so it's a candidate for the next run.
+
+### Why these two drafts
+
+Every `sourced` row without a draft is gated (Advancement-only: O'Brien, D'Alessandro, Christie, Cullen; recruiting lane, which belongs to extro: Steck, Walier, Kihuguru, Istambouli, Zanzalari, Carswell, Waldron). Every send due this week (CQ, CR, CS) already has its follow-up written. So the drafts go to the two names this run produced:
+
+1. **CY, Cutcliff:** the only net-new verified name. She's a recent alum and a student-leader type (SAAC president), the cheapest yes profile in the file. The ask is matched to a cold temperature: 30 minutes, two analysts.
+2. **CZ, James Fagan:** the strongest near-miss the file has seen in weeks. He's a **Managing Director running underwriting at a Hoboken muni dealer since 1997** (live firm bio), holds a Seton Hall MBA, and his firm bio **publishes his email** (so it isn't guessed). He's **one field short (class year)**, so **CZ is HELD.** It does not go out until Kenneth reads the year on Fagan's public LinkedIn by hand, or another public source prints it, and pirate promotes the row. The note asserts no year.
+
+Both land on **Tue 2026-12-08**, the B overflow evening, as two sequential 30-minute seats (Cutcliff 6:00pm ET / 3pm PT, Fagan 6:45pm ET). Zoom A, B and C are full on paper. A warm Forum yes (CU/CW) outranks both and takes 7:30pm, or the first open seat.
+
+### DRAFT CY: Taylor Cutcliff '19 · Morgan Stanley (Westlake Village, CA), wealth · COLD FIRST TOUCH · LinkedIn · send **Wed 2026-11-04**
+
+- **Event:** 30-min Zoom with two Hall Street Fund analysts, **Tue 2026-12-08, 3pm PT (6pm ET).** **Fallback:** 15 min. **The out:** "A no is fine."
+- **Why her:** SHU printed that she was going to Morgan Stanley as a branch analyst in June 2019, and FINRA shows her registered there as both broker and adviser six years on. The branch-analyst-to-advisor track is the one question about wealth seats the fund's analysts can't get answered from a 10-K.
+- **Guardrails:** no class year, no major, no "Financial Advisor" title, no soccer or "fellow Pirate" line. **Not the week of CS (Thu 10-29):** one Morgan Stanley ask per week.
+- **Channel:** no published email. Kenneth finds the profile by hand; nothing is automated.
+- **Follow-up trigger:** accepted but no reply by **Wed 2026-11-18** → CY2. Nothing by **Wed 2026-12-02** → `quiet`, next touch spring 2027. Not accepted → no follow-up.
+
+**CY, LinkedIn connection note, 277/300:**
+```
+Ms. Cutcliff, I'm a PM at the Hall Street Fund, Seton Hall's student-managed fund. Two of our analysts want to hear how you went from branch analyst to advisor at Morgan Stanley. Would you do a 30-min Zoom with them, Tue Dec 8 at 3pm PT? 15 min works too. A no is fine. Kenneth
+```
+
+**CY2, LinkedIn message after acceptance, 240 chars:**
+```
+Ms. Cutcliff, thanks for connecting. One follow-up on the 30-min Zoom with two Hall Street Fund analysts on the branch-analyst-to-advisor path: Tue Dec 8 at 3pm PT, or 15 min by phone if easier. If the fall is full, no reply needed. Kenneth
+```
+
+### DRAFT CZ: James Fagan · NW Capital / NW Financial Group (Hoboken, NJ), Managing Director, underwriting · COLD FIRST TOUCH · email (published on the firm bio) · **HELD: send Thu 2026-11-05 only if the row is promoted by then**
+
+- **HELD on one field.** The NW Financial bio prints *"Seton Hall University Master of Business Administration"* but no year. Promotion needs a printed year: Kenneth reading Fagan's public LinkedIn by hand counts, and so does a Seton Hall publication. If the row is promoted after 11-05, the promoting run re-dates CZ once. Until then, CZ is not a live ask.
+- **Event:** 30-min Zoom with two analysts, **Tue 2026-12-08, 6:45pm ET.** **Fallback:** 15 min by phone. **The out:** "If the fall is full, no reply needed."
+- **Why him:** per his live bio, he has run NW Capital's underwriting since 1997 and structures and executes taxable and tax-exempt transactions. He came up through Thomson McKinnon, Dean Witter, Merrill Lynch and Moore, Schley & Cameron. Muni underwriting is a markets seat nobody on A, B or C covers, and it sits about 15 miles from campus.
+- **Guardrails:** no class year; no deal names, issuers or volumes; no claim about NW Financial's league-table rank.
+- **Email:** `jfagan@nwfinancial.com`, **printed on https://www.nwfinancial.com/about-the-firm/james-fagan/** (read 2026-10-28). Not guessed.
+- **Follow-up trigger:** no reply by **Thu 2026-11-19** → CZ2. Nothing by **Thu 2026-12-03** → `quiet`, next touch spring 2027.
+
+**CZ, email:**
+```
+Subject: Hall Street Fund (Seton Hall SMIF): 30-min Zoom on muni underwriting, Tue Dec 8?
+
+Mr. Fagan,
+
+I'm a Portfolio Manager and Equity Research Analyst at the Hall Street Fund, the student-managed investment fund at Seton Hall's Stillman School of Business. Our analysts run a live equity book, and none of them has seen how a municipal deal gets structured, priced and sold.
+
+You've run NW Capital's underwriting since 1997, across taxable and tax-exempt deals, and you're a Seton Hall MBA working in Hoboken. Would you do a 30-minute Zoom with two of our analysts on Tuesday, December 8, at 6:45pm ET? Twenty minutes on how a deal gets structured and priced, ten for their questions.
+
+If an evening doesn't work, 15 minutes by phone at a time you pick works just as well. If the fall is full, no reply needed.
+
+Kenneth Lionel
+Portfolio Manager & Equity Research Analyst, Hall Street Fund
+Stillman School of Business, Seton Hall University
+```
+
+**CZ2, follow-up email:**
+```
+Subject: Re: Hall Street Fund (Seton Hall SMIF): 30-min Zoom on muni underwriting, Tue Dec 8?
+
+Mr. Fagan, one follow-up on the 30-minute Zoom on muni underwriting with two Hall Street Fund analysts: Tue Dec 8 at 6:45pm ET, or 15 minutes by phone if that's easier. If the fall is full, no reply needed.
+
+Kenneth Lionel
+Portfolio Manager & Equity Research Analyst, Hall Street Fund
+```
+
+**Weekdays, checked with a script:** Wed 11-04, Thu 11-05, Wed 11-18, Thu 11-19, Wed 12-02, Thu 12-03, Tue 12-08. Character counts computed with `len()`.
+
+### Gate questions for Kenneth (carried, plus one)
+
+1. Does a **printed age** count the same as a printed year of birth? (Nigro, Allorto, Hughes.)
+2. Does a **first-ever FINRA registration** count as the class-year anchor? (Gravenhorst.)
+3. **New:** does a Seton Hall **graduating-senior article** count as degree + year when it doesn't name the degree type? pirate said yes for Cutcliff; overrule if not.
+
+### Long-horizon observation
+
+None. Neither draft names a company of Kenneth's.

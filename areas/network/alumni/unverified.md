@@ -2569,3 +2569,35 @@ so they fail the gate and haven't been chased.
 ## 2026-10-27 14:55: pirate daily pass: 0 net-new
 
 **Closed this run, so nobody redoes them:** EDGAR FTS "Seton Hall University", fund filings 2025-10 to 2026-10 (30 hits); EDGAR FTS "Seton Hall", proxies/10-K/S-1 2024-06 to 2026-10 (367 hits, financial issuers mined). Every markets-seat name was already banked here or in pipeline.md (Klimowich row 406 and Curry row 2547 are unchanged: still no class year, and Curry still has a legal seat). 0 additions.
+
+
+## 2026-10-28 20:41: pirate daily pass: 6 net-new near-misses (all one field short: the class year), 3 LinkedIn-derived leads, 1 update
+
+| Name | What we have | Missing | Source |
+|---|---|---|---|
+| **James Fagan**: **WORK FIRST (Draft CZ is held on this row)** | Managing Director, NW Capital / NW Financial Group (Hoboken, NJ). Has run the firm's underwriting since 1997, taxable and tax-exempt. Earlier: Thomson McKinnon, Dean Witter Reynolds, Merrill Lynch, Moore Schley & Cameron. Bio: *"Seton Hall University Master of Business Administration"*; bachelor's from Villanova. Email **printed** on the bio: jfagan@nwfinancial.com. Tier 5 (muni underwriting/sales). Live firm page, re-read by pirate 2026-10-28 | **MBA year** | https://www.nwfinancial.com/about-the-firm/james-fagan/ |
+| **Erin DeBellis, CFA** | Investment Associate, PGIM Quantitative Equity (Newark, NJ); came over from Senior Investment Operations Specialist on Trade Ops. *"earned a B.S. in Mathematics and an M.B.A. in Finance from Seton Hall University."* Math major, the closest profile to Kenneth's in the file. Tier 3 | Year; the bio is undated, so currency is unconfirmed too | https://cfany.org/speaker-organizer/erin-debellis-cfa/ |
+| **Brian Curran, CFA** | Managing Director, Global Portfolio Management, Prudential (Newark, NJ); asset allocation for the Retirement and Group portfolios. *"bachelor's degree in economics from Seton hall University"*; MBA Rutgers. Tier 3/4 | Year; bio undated | https://cfany.org/speaker-organizer/brian-curran-cfa/ |
+| **Brian O'Grady** | Global head of business development and capital solutions, Palistar Capital (IREI, May 14 2025). Earlier Keppel, Vida Capital. CFANY bio: *"his MBA from Seton Hall University."* Tier 4 | Year | https://irei.com/?p=637330 · https://cfany.org/speaker-organizer/brian-ogrady/ |
+| **Mark Lebida, CFA** | Heads the investment vertical and chairs the investment committee at an unnamed multi-family office; earlier Moody's and TIAA-CREF. *"MBA in Finance from Seton Hall University."* NJ. Tier 3 | Firm name, year, current date | https://cfany.org/speaker-organizer/mark-lebida-cfa/ |
+| **Michael Gulliford** | Founder, General Counsel and Managing Principal, Soryn IP Group (NYC); sister company Soryn Capital runs a patent litigation finance fund. *"magna cum laude from the Seton Hall University School of Law."* Tier 4 | Year, current date; the tie is the Law School, not Stillman | https://cfany.org/speaker-organizer/michael-gulliford/ |
+| **Ryan McNeilly** | SHU men's cross country; the 2019 roster prints "Class: Senior". LinkedIn search result headline: "Global Coverage Banking (Sub-IG) at ..." (cut off) | A printed graduation year ('20 is derived only); current firm conflicts (Santander vs Truist Securities) | https://shupirates.com/sports/mens-cross-country/roster/ryan-mcneilly/3001 · https://www.linkedin.com/in/ryan-mcneilly-b44b23122/ |
+| **Robert Lussier** | LinkedIn search result: Wells Fargo (Charlotte), FX and derivatives; lists the Seton Hall student-managed fund; earlier Goldman analyst start | Title, year. A likely Hall Street Fund predecessor; worth a FINRA check | https://www.linkedin.com/in/robert-lussier/ |
+| **John Gabrial** | LinkedIn search result: Barclays Capital (Budd Lake, NJ), 13+ years supporting trading desks; Seton Hall listed | Title, year; a second profile under the same name shows JPMorgan, so identity is unresolved | https://www.linkedin.com/in/john-gabrial-0bb16471/ |
+
+**Update to an existing row:** **Andrew Youngberg.** SHU's "What Great Minds Can Do" page prints Finance and Information Technology Management majors, hometown Montgomery NJ, and *"Portfolio Manager for the Seton Hall Student Managed Investment Fund"*, so he's a **Hall Street Fund predecessor.** It describes his job as an analyst at an unnamed boutique investment bank. Still missing: class year and current firm. https://www.shu.edu/leadership/great-minds/what-great-minds-can-do-andrew-youngberg.html
+
+**Leads too thin to row** (they surfaced in Seton Hall-filtered LinkedIn searches, but the Seton Hall tie isn't confirmed): Frank S. Panucci (Barclays IB), Brent Robinson (Raymond James IB), Jack Markowski (Prudential), Mike Palazzolla (JPMorganChase), Rounak Lele (DWS), Hunter Ramee (BMO IB).
+
+**Closed this run, so nobody redoes them:**
+- Wire-service appointment releases, via this search tool.
+- STANY, GARP, PRMIA, CAIA, SIFMA, BDA bios.
+- Phoenix Advisors, Acacia, NJ Division of Investment.
+- Sitemap-first strong zeros: BTIG, Conning, Federated Hermes, Victory Capital, Mizuho Americas, Academy, Seaport, Loop.
+- Athletics phrase search and the Hall of Fame.
+
+**Open:**
+- SHU Athletics senior-banquet articles for 2017, 2018 and 2020-2025.
+- CFA Society NJ (find the live URL).
+- MarketScreener education lines.
+- Cantor, Fidus, Kennedy Lewis, R. Seelaus, SMBC Nikko (all need Playwright).

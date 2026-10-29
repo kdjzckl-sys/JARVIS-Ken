@@ -17,6 +17,29 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-10-28 20:41: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: zero `sent` statuses.** Due this week: CQ (Wed 10-28), CS (Thu 10-29), CR (Fri 10-30). **No dated event is short on asks.** This run's two drafts go to the B overflow evening, so they don't lengthen A, B or C.
+
+### What changed on the roster this run
+
+```
+### Zoom evenings B overflow — 2026-12-08 (Tue)   [UPDATED 2026-10-28]
+format: 30-min Zoom per alum · two Hall Street Fund analysts each · sequential seats
+6:00pm ET (3pm PT): Cutcliff '19, Morgan Stanley wealth (CY, LinkedIn, send Wed 11-04)
+6:45pm ET: Fagan, NW Capital muni underwriting (CZ, email, HELD until his MBA year is confirmed)
+7:30pm ET: open; a warm Forum yes (CU/CW) outranks both and takes the first open seat
+at risk: (1) the send verb; (2) CZ is held on the gate; (3) Cutcliff is Pacific time, so the seat is mid-afternoon for her
+
+### Zoom evenings C — 12-09 / 12-10   [UNCHANGED: Glory (CS), Reddy (CT)]
+finals check (CX): registrar URL 404s; two unofficial aggregators put finals at Dec 14-18 / Dec 16-22, both after C. Not official, so CX still decides.
+### Zoom evenings B — 12-01 / 12-03   [UNCHANGED]
+### Zoom evenings A — 11-18 / 11-19   [UNCHANGED]
+### Spring Zoom (O'Brien) — 2027-01-28   [UNCHANGED]
+```
+
+---
+
 ## 2026-10-27: THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: zero `sent` statuses.** Due this week: **CQ (Wed 10-28)**, **CS (Thu 10-29)**, **CR (Fri 10-30)**, and **CU (Wed 10-28, only if Kenneth met an alum at tonight's Forum)**.
