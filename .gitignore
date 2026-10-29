@@ -237,3 +237,7 @@ JARVIS/wiki/raw/agents/bmw/_pm/*.json
 # Remotion downloads + webpack cache (194 MB exe blocked every push 10-13..10-14)
 .remotion/
 .cache/
+
+# Thread handoff briefs, relay flags and log (os/forge/keeper/handoff.py). Briefs quote Kenneth's
+# conversations verbatim, so they never get committed.
+runtime/handoff/

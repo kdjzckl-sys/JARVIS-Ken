@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Theo Fang Deep Prep</title>
+<style>
+  @page { size: Letter; margin: 0.6in 0.65in; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.2pt; line-height: 1.42; color: #1a1d23; margin: 0; }
+  header { border-bottom: 2px solid #0a3d62; padding-bottom: 8px; margin-bottom: 12px; }
+  h1 { font-size: 19pt; margin: 0; color: #0a3d62; letter-spacing: -0.01em; }
+  .sub { color: #555; font-size: 9.5pt; margin-top: 3px; }
+  h2 { font-size: 11.5pt; color: #0a3d62; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #d5dbe3; padding-bottom: 3px; }
+  h3 { font-size: 10.2pt; margin: 10px 0 4px; color: #333; }
+  p { margin: 4px 0 6px; }
+  ul, ol { margin: 4px 0 6px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 8px; font-size: 9.6pt; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #e3e7ec; vertical-align: top; }
+  th { background: #eef2f6; font-weight: 600; }
+  tr.hl td { background: #fff6dd; font-weight: 600; }
+  .callout { background: #eef5fb; border-left: 3px solid #0a3d62; padding: 7px 10px; margin: 8px 0; }
+  .warn { background: #fdf1ef; border-left: 3px solid #b23b2a; padding: 7px 10px; margin: 8px 0; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+  .k { color: #666; font-size: 8.8pt; text-transform: uppercase; letter-spacing: 0.04em; }
+  .q { font-weight: 600; }
+  .tag { display: inline-block; font-size: 8.4pt; color: #0a3d62; background: #e4edf6; border-radius: 3px; padding: 0 5px; margin-left: 4px; font-weight: 600; }
+  .src { font-size: 8.6pt; color: #555; word-break: break-all; }
+  .avoid-break { break-inside: avoid; }
+  .pb { break-before: page; }
+  .part { font-size: 15pt; color: #0a3d62; margin: 0 0 4px; }
+  .math { font-family: Consolas, "Courier New", monospace; background: #f3f5f8; padding: 1px 4px; border-radius: 3px; font-size: 9.4pt; }
+  td.p { font-weight: 600; white-space: nowrap; }
+  .ans { color: #2b6a3a; }
+  .ask { background: #f4f8ec; border-left: 3px solid #2b6a3a; padding: 5px 10px; margin: 6px 0 4px; }
+  .one { font-size: 10.6pt; margin: 2px 0 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Theo Fang Deep Prep: The Internship and the Products</h1>
+  <div class="sub">BMO Capital Markets &middot; Rates Vol &middot; Built 2026-10-28 (evening ET) by Kenny for Kenneth Lionel &middot; Companion to the main prep, not a replacement</div>
+</header>
+
+<p><span class="tag">BMO</span> BMO's own posting text, read on a job board that republished it. <span class="tag">2nd</span> secondary source. <span class="tag">unverified</span> one thin source or my inference. <span class="tag">illustrative</span> a number I chose to teach the mechanics, not a market quote.</p>
+
+<h2>Tonight's tape (re-checked 2026-10-28, ~19:45 ET)</h2>
+<table>
+  <tr><th style="width:20%">Data point</th><th>Value</th><th style="width:20%">Source</th></tr>
+  <tr class="hl"><td>FOMC (Oct 27&ndash;28)</td><td>Held at 3.75&ndash;4.00%, vote 10&ndash;2. Cook and Hammack dissented, wanting a +25bp hike. Statement released 2:00pm ET today.</td><td>Fed statement</td></tr>
+  <tr><td>Next FOMC</td><td>Dec 8&ndash;9, with a new dot plot (SEP)</td><td>Fed calendar</td></tr>
+  <tr><td>10y Treasury</td><td><b>5.05%</b> today, up 6bp on the day. It was 5.31% on 10-05 and 4.96% on 10-22.</td><td>Treasury par curve</td></tr>
+  <tr><td>The big day</td><td><b>10-22: the 10y fell 17bp in one session</b> (5.13% to 4.96%) and the 2y fell 16bp (4.81% to 4.65%). I didn't verify the cause.</td><td>Treasury par curve</td></tr>
+  <tr><td>Curve</td><td>2y 4.67% &middot; 5y 4.85% &middot; 30y 5.37% &middot; 2s10s <b>+38bp</b></td><td>Treasury par curve</td></tr>
+  <tr><td>MOVE</td><td><b>~94.5 late today</b>, after 97.9 on 10-27 and 102.2 on 10-26. Month high: 113.6 close on 10-05 (114.5 intraday). 1-year range: 55.8 (01-26) to 115.0 (03-26).</td><td>Yahoo ^MOVE</td></tr>
+</table>
+<div class="warn"><b>Corrections to this morning's file:</b> the early-October MOVE spike was a 113.6 close (114.5 intraday), not ~116, and the 1-year high is 115.0 on 03-26. MOVE kept falling through the Fed, so vol came <i>in</i> on FOMC day. The "~85% December hike odds" were <b>not</b> re-verified, so don't quote them. The fact you can safely use is the two hawkish dissents.</div>
+<div class="callout">Ask, don't pitch: "Vol came in through the Fed even with two hike dissents. Was the desk long event vol into it, or were clients selling it to you?"</div>
+
+<div class="pb">
+<header>
+  <div class="part">Part 1: The Internship Theo Actually Did</div>
+  <div class="sub">BMO Capital Markets, Global Markets Summer Analyst, NYC, summer 2023, which converted to full-time Rates Vol in 06/2024. Mention it only if it's on his LinkedIn; FINRA-only details stay out.</div>
+</header>
+</div>
+
+<h2>What I could confirm</h2>
+<table>
+  <tr><th style="width:18%">Question</th><th>Answer</th><th style="width:22%">Confidence</th></tr>
+  <tr><td class="p">Length</td><td><b>10 weeks, early June to mid-August</b> (US). Canada runs 16 weeks.</td><td>Confirmed: BMO careers page + 2026/27 postings + Extern</td></tr>
+  <tr><td class="p">Who it's for</td><td>Penultimate-year undergrads (rising seniors) and first-year MBAs</td><td><span class="tag">BMO</span> careers page</td></tr>
+  <tr class="hl"><td class="p">Rotation?</td><td><b>No. One desk for the full 10 weeks.</b> "Summer interns will work on one desk in Global Markets over a 10-week period. Interns will be provided with desk job descriptions prior to starting."</td><td><span class="tag">BMO</span> Summer 2026 + 2027 postings</td></tr>
+  <tr><td class="p">Placement</td><td>Week 1 is onboarding with all BMO CM interns, including a <b>Showcase day</b> where desks pitch themselves, then "a matching process based on preference and skill set." Extern says everyone is hired as a <b>generalist</b>.</td><td><span class="tag">BMO</span>; generalist offer <span class="tag">2nd</span></td></tr>
+  <tr><td class="p">Training</td><td>One week of onboarding, then "teach-ins, trading games, meetings with senior leaders, and networking events"</td><td><span class="tag">BMO</span></td></tr>
+  <tr><td class="p">Desks (NY)</td><td>Equity S&amp;T, Clearpool E-trading, Prime Finance, Structured Notes S&amp;T, Leveraged Finance, Securitized Products S&amp;T, Origination, <b>US Interest Rates S&amp;T</b>, Global Markets Engineering</td><td><span class="tag">BMO</span> Summer 2026 posting</td></tr>
+  <tr><td class="p">Pay</td><td>$100,000 annualized base (Summer 2026). Extern reports ~$110k plus a ~$3k housing stipend for 2027&ndash;28.</td><td><span class="tag">BMO</span> / <span class="tag">2nd</span></td></tr>
+  <tr><td class="p">Return offers</td><td>Full-time Analyst classes "start in July and are primarily comprised of our past summer interns." The <b>~65&ndash;70%</b> return rate is an unattributed third-party estimate.</td><td>Pipeline <span class="tag">BMO</span>; rate <span class="tag">unverified</span></td></tr>
+</table>
+
+<h3>What the postings tell you about his seat (inference, so ask him)</h3>
+<ul>
+  <li><b>No FX, commodities or separate credit-trading desk appears in the US summer-analyst list.</b> Rates Vol most likely sits under "US Interest Rates S&amp;T" <span class="tag">unverified</span>.</li>
+  <li><b>Structured Notes S&amp;T is its own summer desk.</b> Structured notes are a classic source of long-dated rates vol (Bermudans, CMS spreads) that lands on a vol book. Plausible for BMO, not confirmed.</li>
+  <li><b>I could not find the 2023 NY posting.</b> The one-desk Showcase structure is sourced to 2024&ndash;27 postings, so his summer may have run differently. Ask whether Rates Vol was his summer desk or his full-time landing.</li>
+</ul>
+
+<h2>Recruiting timeline for you (Summer 2028 SA, class of 2029)</h2>
+<table>
+  <tr><th style="width:22%">Cycle</th><th>What happened</th><th style="width:18%">Source</th></tr>
+  <tr><td>Summer 2026 GM, NY</td><td>Deadline <b>08/17/2025</b>, for grads in Dec 2026 or Spring 2027. Possibly the referral version of the posting.</td><td><span class="tag">BMO</span> Handshake</td></tr>
+  <tr><td>Summer 2027 GM, NY</td><td>Deadlines listed as Feb 3, Feb 6 and Mar 15, 2026 (the copies conflict). The SEO version closed 01/04/2026. Extern: GM closed "a full four months before IB (March vs. July)."</td><td><span class="tag">2nd</span></td></tr>
+  <tr class="hl"><td>Summer 2028 GM, NY (yours)</td><td><b>Not live as of 10-11-2026.</b> Extern <i>expects</i> it to open Nov&ndash;Dec 2026, and says GM may open earlier.</td><td><span class="tag">2nd</span> estimate</td></tr>
+</table>
+<div class="callout"><b>So what:</b> if the 2027 pattern holds, your window opens in the next ~1&ndash;2 months and could close by ~Q1 2027, about 15 months before the internship starts. That's one secondary estimate. <b>Set a jobs.bmo.com alert tonight and ask Theo to confirm the timing.</b> BMO's FAQ says to check with your career center whether BMO recruits at your school, and to apply directly if it doesn't. I couldn't confirm that BMO recruits at Seton Hall.</div>
+
+<h3>Early programs (the most actionable find)</h3>
+<ul>
+  <li><b>Launch</b> (first-years): 5 weeks in NY. One week of training (Wall Street Prep, Excel), weekly mentorship from IB, Corporate Banking and GM, and a capstone presented to senior leaders. Minimum GPA 3.0. Completing it "will result in an offer to return as a second year BMO Capital Markets <b>Elevate</b> intern." The 2025 cohort closed around 12/22/2024. <span class="tag">BMO</span></li>
+  <li><b>Elevate</b> (sophomores): <b>10 weeks in NY, "3 three-week rotations within Investment Banking, Corporate Banking and Global Markets"</b>, $80k annualized, minimum GPA 3.0. The 2025 posting was open to any "second-year student at an accredited U.S. College/University" and <b>did not say Launch alumni only</b>. It leads to "an offer to return as a third-year BMO Capital Markets intern." The 2025 cycle closed around <b>12/22/2024</b>. <span class="tag">BMO</span></li>
+  <li><b>For you:</b> the equivalent is a <b>Summer 2027 Elevate</b> (for grads in Dec 2028 or Spring 2029), which includes you. <b>I found no 2026 or 2027 Elevate posting</b>, so I can't say whether it still runs <span class="tag">unverified</span>. If it follows the 2025 pattern, it would close around <b>mid-to-late December 2026</b>, this semester. Ask Theo.</li>
+  <li><b>Partner channels:</b> SEO, Lime Connect and HACE all carried BMO GM postings. Eligibility is program-specific. <span class="tag">2nd</span></li>
+</ul>
+<p><b>Not found:</b> the 2023 posting itself, how the matching weighs intern rank against desk demand, and a return-offer rate from a named source. No Glassdoor or WSO threads surfaced for BMO S&amp;T in NY.</p>
+
+<div class="pb">
+<header>
+  <div class="part">Part 2: The Products, Explained</div>
+  <div class="sub">For each product: what it is, mechanics, a worked number, who buys and sells, what risk the desk keeps, and one question to ask</div>
+</header>
+</div>
+
+<h2>The 60-second toolkit (rates vol is in bp, not %)</h2>
+<ul>
+  <li><b>Normal (Bachelier) vol, bp per year.</b> "1y10y at 100" means a one-standard-deviation move of about 100bp over a year. For <b>lognormal (Black) vol, divide by the forward</b>: <span class="math">100bp / 4.5% &asymp; 22%</span>.</li>
+  <li><b>Daily breakeven = annual vol &divide; 16.</b> At 100bp/yr, a delta-hedged option needs about <span class="math">6.3bp/day</span> of realized movement to pay its theta.</li>
+  <li><b>ATM payer &asymp; 0.4 &times; &sigma;&radic;T &times; annuity.</b> <b>ATM straddle &asymp; 0.8 &times; &sigma;&radic;T &times; annuity.</b> Straddle breakeven at expiry &asymp; <span class="math">0.8 &times; &sigma;&radic;T</span>.</li>
+  <li><b>Annuity &asymp; DV01 per unit notional.</b> A forward 10y annuity of about 7.6 means $100mm of swap carries about <span class="math">$76k/bp</span>.</li>
+  <li><b>The job in one line:</b> long options means you own gamma and pay theta, so you win if <i>realized</i> &gt; <i>implied</i>. Vega is your exposure to the market re-pricing implied vol itself.</li>
+</ul>
+
+<h2>1. Swaptions: payer, receiver, straddle, the surface</h2>
+<p class="one"><b>One sentence:</b> an option to enter an interest-rate swap at a fixed rate you lock in today.</p>
+<ul>
+  <li><b>Payer</b> = the right to <i>pay</i> fixed at strike K, which wins if rates rise. Payoff &asymp; annuity &times; max(S &minus; K, 0). <b>Receiver</b> = the right to <i>receive</i> fixed, which wins if rates fall. Payoff &asymp; annuity &times; max(K &minus; S, 0).</li>
+  <li><b>"1y10y"</b> = a 1-year expiry into a 10-year tail, struck on the <i>forward</i> swap rate. ATM means K = the forward, and other strikes are quoted as ATM&plusmn;50, &plusmn;100.</li>
+  <li><b>Quoted</b> in normal vol (bp/yr). Premium is paid <b>upfront in bp of notional</b>, or shown as <b>bp running</b> (upfront &divide; annuity). Settlement is physical or cash, on SOFR swaps.</li>
+</ul>
+<div class="avoid-break">
+<table>
+  <tr><th colspan="2">Worked example <span class="tag">illustrative</span>: $100mm 1y10y, forward 4.50%, normal vol 100bp, annuity 7.6</th></tr>
+  <tr><td style="width:24%">ATM payer</td><td><span class="math">0.4 &times; 1.00% &times; 1 &times; 7.6 &asymp; 3.03%</span> upfront &asymp; <b>$3.0mm</b>, about 40bp running</td></tr>
+  <tr><td>ATM straddle</td><td>&asymp; <b>$6.1mm</b>. The swap rate has to move about <b>80bp either way</b> by expiry to pay for itself.</td></tr>
+  <tr><td>Delta</td><td>Payer &asymp; 50% = $50mm of a 10y payer swap &asymp; <b>$38k/bp</b>. After +10bp, delta = N(10/100) = 54%.</td></tr>
+  <tr><td>Vega</td><td>+1bp of vol = +3.03bp of premium = <b>$30k per bp of vol</b> (straddle: $61k)</td></tr>
+  <tr><td>Theta</td><td>The straddle bleeds about <b>$12k per trading day</b> at the start</td></tr>
+</table>
+</div>
+<ul>
+  <li><b>Straddle:</b> payer + receiver at ATM, close to zero delta. It's a bet on <i>how much</i> rates move, not which way, and it's what "vol" usually means on the desk.</li>
+  <li><b>The surface:</b> expiries (rows) by tails (columns), and add strike for the cube. <b>Top-left</b> (short expiry into 1&ndash;2y tails) is Fed-path vol and jumps on FOMC and CPI. The <b>middle</b> (expiries up to ~5y into 5&ndash;10y tails) is where mortgage hedging lives. <b>Bottom-right</b> (e.g., 10y30y) is structural, driven by callable supply and insurer demand, and moves slowly.</li>
+  <li><b>Skew/smile:</b> vol by strike. Rich receivers mean the market is paying for a rally tail; rich payers mean it's paying for an inflation or hike tail. I didn't pull live skew.</li>
+  <li><b>Buyers:</b> mortgage hedgers, corporates locking a future coupon (payers), macro funds. <b>Sellers:</b> callable issuers (via the dealer), insurers and real money overwriting, vol-premium harvesters.</li>
+  <li><b>Desk risk and hedge:</b> delta goes into swaps or futures. Vega is bucketed by expiry &times; tail and hedged with neighboring points (2y10y, 1y7y). Short expiries are mostly gamma and theta, long expiries mostly vega.</li>
+</ul>
+<div class="ask"><b>Ask:</b> "Where on the grid do you spend your day: the Fed-driven top-left or the mortgage-hedging middle?"</div>
+
+<h2>2. Caps and floors (SOFR now that LIBOR is gone)</h2>
+<p class="one"><b>One sentence:</b> a strip of call options on a floating rate, one per reset, that pays whenever the rate fixes above the strike. A floor is the same in puts.</p>
+<ul>
+  <li><b>Caplet payoff</b> = notional &times; max(rate &minus; K, 0) &times; accrual, paid at the end of the period. A floorlet pays max(K &minus; rate, 0).</li>
+  <li><b>Post-LIBOR underlying:</b> <b>CME Term SOFR</b> (1m or 3m, known at the start of the period; the loan and commercial real estate standard) or <b>compounded SOFR in arrears</b>. With in-arrears, the rate isn't known until period end, so the option keeps living through the accrual period, which adds a little vol versus LIBOR.</li>
+  <li><b>Quoted</b> as an upfront premium. Vol is shown as <b>flat vol</b> (one number for all caplets) or <b>spot vol</b> (one per caplet), normal bp. <b>Cap &minus; floor at the same strike = a payer swap</b> (rates put-call parity). A long cap plus a short floor at different strikes is a collar.</li>
+</ul>
+<div class="avoid-break">
+<table>
+  <tr><th colspan="2">Worked example <span class="tag">illustrative</span>: commercial real estate borrower, $50mm floating loan on 1m Term SOFR, buys a 3y cap at 5.00%</th></tr>
+  <tr><td style="width:24%">One month at 5.50%</td><td><span class="math">50mm &times; 0.50% &times; 30/360 &asymp; $20.8k</span> paid to the borrower, offsetting the extra interest</td></tr>
+  <tr><td>One caplet's value</td><td>ATM, 1y expiry, 3-month period, 100bp vol: <span class="math">50mm &times; 0.25 &times; 0.4 &times; 1.00% &asymp; $50k</span>. The cap is the sum of 12 of these, each with its own expiry and strike distance.</td></tr>
+</table>
+</div>
+<ul>
+  <li><b>Buyers:</b> floating-rate borrowers. Commercial real estate lenders often <i>require</i> a cap, and leveraged-loan borrowers and corporates use them too. <b>Floor buyers</b> are lenders protecting income if the Fed cuts. <b>The dealer sells most of the flow</b>, so it ends up <b>short front-end vol</b>.</li>
+  <li><b>Desk risk and hedge:</b> short gamma and vega in the front end. Delta goes into SOFR futures and swaps. The desk buys vol back in SOFR options or short-expiry swaptions, or keeps some of it short and collects theta.</li>
+  <li><b>BMO angle (plausible, not confirmed):</b> BMO owns a large US commercial bank, which is a natural source of corporate and real estate cap flow.</li>
+</ul>
+<div class="ask"><b>Ask:</b> "How much of your flow is corporate and real-estate caps versus fund vol trading? Does it leave the desk structurally short front-end vol?"</div>
+
+<h2>3. Options on Treasury futures (CME: TU, FV, TY, US)</h2>
+<p class="one"><b>One sentence:</b> listed CME calls and puts on the 2y, 5y, 10y and bond futures (plus Ultra 10y and Ultra bond).</p>
+<ul>
+  <li><b>Underlying</b> is the future, which tracks its cheapest-to-deliver (CTD) Treasury. One TY = $100k face, and 1 point = $1,000. The options are <b>American-style</b>, priced in <b>64ths</b> (1/64 = $15.625).</li>
+  <li><b>The sign flips versus swaptions:</b> a TY <b>call</b> wins when yields fall, so it's receiver-like. A put is payer-like.</li>
+  <li><b>Expiries:</b> quarterlies, serial monthlies and <b>weeklies</b> on several weekdays, so an option can die on CPI or FOMC afternoon (I didn't re-check the current weekday schedule). Traders convert price vol to <b>bp vol &asymp; dollar price vol &divide; futures DV01</b>, and CME publishes CVOL.</li>
+</ul>
+<div class="callout"><b>Worked example</b> <span class="tag">illustrative</span>: TY DV01 is about $60&ndash;70/bp per contract (estimate). A weekly ATM straddle into CPI at <span class="math">0-48</span> = 48/64 of a point = <b>$750</b>. Breakeven &asymp; $750 &divide; $65 &asymp; <b>11&ndash;12bp</b>. The 10-22 session moved 17bp.</div>
+<ul>
+  <li><b>Why it's the most liquid listed rates vol:</b> a central order book, cleared and anonymous, small tickets, margin offsets against the futures, the deepest underlying in rates, and expiries on top of every data release. CME reported record Treasury futures and options volume for Sept/Q3 2026 (about 9.5mm contracts/day in September, +42% y/y) <span class="tag">unverified</span> (from a search summary of the release).</li>
+  <li><b>Users:</b> macro and relative-value funds, CTAs, bank ALM desks, dealers. A swaption desk uses them as a <b>fast hedge</b> for short-dated gamma and vega, or trades <b>listed vs. OTC vol</b> (TY options vs. 1m10y).</li>
+  <li><b>Desk risk:</b> the same Greeks, with delta hedged in the futures. Watch <b>basis risk</b>: futures track the CTD Treasury, not the swap rate, so the two vols diverge when swap spreads move.</li>
+</ul>
+<div class="ask"><b>Ask:</b> "Are listed options a hedge for the OTC book, or do you run listed vs. OTC vol as its own trade?"</div>
+
+<h2>4. SOFR futures options, including mid-curves</h2>
+<p class="one"><b>One sentence:</b> options on CME 3-month SOFR futures (SR3), the most direct listed bet on where the Fed has rates in a given future quarter.</p>
+<ul>
+  <li><b>SR3 = 100 &minus; 3-month compounded SOFR</b> for the reference quarter, and 1bp = $25 per contract. <b>A call bets on lower rates</b> (receiver-like) and <b>a put bets on hikes</b> (payer-like).</li>
+  <li><b>Mid-curves</b> are short-dated options on a <i>deferred</i> future. CME's own example: a <b>Dec 2026 one-year mid-curve exercises into the Dec 2027 SR3</b>. They're listed as 1&ndash;5y quarterly and serial contracts, plus weekly 1-, 2- and 3-year mid-curves expiring on set Fridays.</li>
+  <li><b>Why they matter:</b> a 1y mid-curve is roughly a short expiry into a 3-month rate starting a year later. It's the cleanest listed way to trade <b>Fed-path uncertainty for 2027&ndash;28</b> without paying for the front contract, which is pinned by the next meeting or two.</li>
+</ul>
+<div class="callout"><b>Worked example</b> <span class="tag">illustrative</span>: Dec-27 SR3 at 95.80 (rate 4.20%). Buy the 95.75 put (pays above 4.25%) for 8bp = <b>$200</b>. The Fed hikes more than priced, and SR3 expires at 95.50 (4.50%). The put is worth 25bp = <b>$625</b>, a net <b>$425</b> per contract. That's how you hedge "two hawkish dissents turn into hikes."</div>
+<ul>
+  <li><b>Users:</b> macro funds (Fed views), bank ALM desks, and dealers hedging a short cap/floor book or short-expiry swaption gamma.</li>
+  <li><b>Desk risk:</b> delta goes into SR3. Gamma clusters around FOMC dates. Vega here is really <b>Fed-path vol</b>.</li>
+</ul>
+<div class="ask"><b>Ask:</b> "With two hike dissents today and the dot plot Dec 8&ndash;9, is the Fed tail trading in SOFR mid-curves or in short-expiry swaptions on your desk?"</div>
+
+<div class="avoid-break">
+<h2>5. Briefly: Bermudans and CMS / curve spread options</h2>
+<p><b>Status: plausible for BMO, not confirmed.</b> Structured Notes S&amp;T is a verified summer desk. The earlier prep found postings for an interest-rate exotics and structured-notes desk, which I didn't re-verify tonight.</p>
+<ul>
+  <li><b>Bermudan swaption:</b> exercisable on <b>several dates</b>. It comes from callable bonds. An issuer (an FHLB, Fannie or Freddie, a corporate, or a bank issuing structured notes) sells a 10nc2, then swaps it to floating with a cancellable swap, which leaves <b>the dealer long a Bermudan receiver</b>. The dealer hedges by <b>selling co-terminal Europeans</b> (2y8y, 3y7y...), which makes callables a structural supply of long-dated vol. What's left over is model risk (Hull-White, LMM) and "switch" value, because you get to pick the exercise date.</li>
+  <li><b>CMS:</b> a coupon that resets to a swap rate (e.g., the 10y swap rate). Pricing needs a convexity adjustment, replicated with swaptions across strikes, so it lives on a swaption desk. <b>CMS spread option:</b> pays max(CMS10 &minus; CMS2 &minus; K, 0) and is the engine of steepener notes. Its key risk is <b>correlation</b>: lower correlation means a more volatile spread and a more valuable option. Treasury 2s10s is +38bp tonight (the swap curve differs).</li>
+</ul>
+<div class="ask"><b>Ask:</b> "Does BMO's structured-note and callable issuance land on your book as long-dated vol, and how much do you recycle versus hold?"</div>
+</div>
+
+<div class="avoid-break">
+<h2>How the desk makes money</h2>
+<table>
+  <tr><th style="width:17%">Engine</th><th style="width:33%">How it works</th><th>Example <span class="tag">illustrative</span></th></tr>
+  <tr><td class="p">Bid/offer</td><td>Quote clients slightly off mid, then hedge. This is the base income.</td><td>Sell a $100mm 1y10y payer at 101 vs. a 100 mid: 1bp of vol &times; $30k vega &asymp; <b>$30k</b></td></tr>
+  <tr><td class="p">Long/short vol</td><td>Holding vega on purpose because implied looks cheap or rich</td><td>Short front-end event vol into today's Fed gained as implied came in. MOVE (1m Treasury implied) went from ~102 on Monday to ~94.5 tonight.</td></tr>
+  <tr><td class="p">Gamma scalping</td><td>Long options, re-hedge delta as rates move. You buy low and sell high mechanically, and win if realized &gt; implied.</td><td>Long the $100mm straddle (theta &asymp; $12k/day) on 10-22's 17bp day: <span class="math">theta &times; (17/6.3)&sup2; &asymp; 7.3&times; &asymp; $87k</span></td></tr>
+  <tr><td class="p">Theta bleed</td><td>Short options collect theta every quiet day and give it back on the big ones</td><td>The same straddle short collects about $12k a quiet day, and lost about $75k net on 10-22</td></tr>
+  <tr><td class="p">Relative value</td><td>Calendar, tail, skew, listed vs. OTC</td><td>Ask which ones the desk actually runs</td></tr>
+</table>
+<p><b>Identity to remember:</b> <span class="math">delta-hedged daily P&amp;L &asymp; &frac12; &Gamma; (realized move&sup2; &minus; implied move&sup2;)</span>. Every number above comes from that line.</p>
+</div>
+
+<div class="avoid-break">
+<h2>Structural flows (who's on the other side)</h2>
+<ul>
+  <li><b>Mortgage servicers and MBS holders: the biggest structural buyers.</b> A mortgage holder is short the homeowner's option to refinance. When rates fall, prepayments speed up and the MBS shortens (negative convexity), so holders have to receive fixed into the rally, which amplifies the move. They buy receivers and straddles so they don't have to hedge dynamically. Servicers, whose mortgage servicing rights lose value when loans prepay, buy receivers. How big this is right now depends on how much of the mortgage stock is refinanceable, which I didn't pull, so ask.</li>
+  <li><b>Callable issuers: the biggest structural sellers.</b> GSE callable debt (the FHLB system is a large issuer), swapped corporate callables, and structured notes, all of which supply long-dated Bermudan vol through dealers.</li>
+  <li><b>Insurers and pensions:</b> annuity writers with rate guarantees buy long-dated receivers and floors. Pensions hedge duration and sometimes sell payers or overwrite. Two-way, mostly long-dated.</li>
+  <li><b>Macro hedge funds:</b> event and directional vol through short-expiry swaptions, SOFR mid-curves and TY weeklies. Today's hold-with-two-hike-dissents and Dec 8&ndash;9 are their trades.</li>
+  <li><b>Corporates and real estate:</b> caps on floating debt, plus payers or forward-starting swaps ahead of a bond deal.</li>
+</ul>
+</div>
+
+<div class="avoid-break">
+<h2>5 sharper questions for Theo</h2>
+<ol>
+  <li class="q">"BMO's postings say GM summer analysts get matched to one desk after a Showcase in week one. Was Rates Vol your summer desk, or did you land on it at full time? How much did your ranking matter versus what the desk needed?"</li>
+  <li class="q">"For Summer 2028, does the GM posting open before the new year, and is the sophomore Elevate rotation still running? Would you go for Elevate or wait for the junior-year process?" <span class="tag">MOST ACTIONABLE</span></li>
+  <li>"Vol came in through the Fed today even with two dissents for a hike, with MOVE down from about 102 Monday to the mid-90s. Was the desk long event vol into the meeting, or were clients selling it to you?"</li>
+  <li>"On a day like the 10-22 rally, 17bp in the 10y, a long-gamma book makes several days of theta. Does your book tend to run long or short gamma, and is that a choice or the result of the flow: caps, callables, structured notes?"</li>
+  <li>"Where do you spend most of your day on the grid: the Fed-driven top-left, the mortgage middle, or the long end? And do you trade TY and SOFR options against OTC, or use them only as hedges?"</li>
+</ol>
+</div>
+
+<div class="avoid-break">
+<h2>Explain in 20 seconds ("do you know what we do?")</h2>
+<ol>
+  <li><b>Swaptions.</b> "An option to enter a swap. A 1y10y payer is the right, in a year, to pay fixed on a 10-year swap, so it pays if rates rise. A receiver is the opposite. It's quoted in normal vol, bp per year. The desk earns the bid/offer and manages vega, gamma and theta across the expiry-by-tail grid, hedging delta with swaps and futures."</li>
+  <li><b>Caps and floors.</b> "Strips of options on each SOFR reset. A cap pays when the floating rate fixes above the strike, so borrowers, especially real estate, buy them to put a ceiling on their interest cost. Floors protect lenders if rates fall. The dealer usually ends up short front-end vol and hedges with SOFR futures and options."</li>
+  <li><b>Treasury futures options.</b> "Listed CME options on TU, FV, TY and the bond future, priced in 64ths, with weeklies that land on CPI, payrolls and FOMC. It's the most liquid listed rates vol. Funds use it for event bets, and dealers use it as a fast hedge for the OTC book."</li>
+</ol>
+</div>
+
+<div class="avoid-break">
+<h2>Claims I could not verify</h2>
+<ul>
+  <li>Whether the 2023 program had the same one-desk, Showcase-matching structure (sourced to 2024&ndash;27 postings), and whether Rates Vol was Theo's summer desk.</li>
+  <li>The ~65&ndash;70% return-offer rate; Summer 2028 GM open/close dates (Extern estimate); whether Launch or Elevate run for 2026/27 and accept non-Launch sophomores; whether BMO recruits at Seton Hall.</li>
+  <li>That Rates Vol sits under "US Interest Rates S&amp;T" (inference); that BMO's vol desk touches Bermudans or CMS (plausible).</li>
+  <li>The CME weekly-expiry weekday schedule and the Sept-2026 volume figures (search summary only).</li>
+  <li>The cause of the 10-22 rally, the December hike odds, and how much of today's 10y move came after the 2:00pm statement.</li>
+</ul>
+</div>
+
+<div class="avoid-break">
+<h2>Sources (accessed 2026-10-28)</h2>
+<p class="src"><b>Markets.</b> Fed FOMC statement 10-28-2026: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm<br>
+Fed FOMC calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm<br>
+US Treasury daily par yield curve 2026: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026<br>
+Yahoo Finance ^MOVE: https://finance.yahoo.com/quote/%5EMOVE/ &middot; ^TNX/^FVX/^TYX: https://finance.yahoo.com/quote/%5ETNX/<br>
+CME Sept/Q3 2026 volume release (search summary only): https://www.cmegroup.com/media-room/press-releases/2026/10/02/cme_group_reportsrecordaveragedailyvolumeforseptemberandq3driven.html<br>
+CME SOFR options / mid-curves: https://www.cmegroup.com/education/articles-and-reports/trading-sofr-options.html &middot; https://www.cmegroup.com/articles/2026/sofr-options-the-new-criteria-to-hedge-interest-rate-risk.html<br>
+<b>BMO program.</b> BMO Capital Markets careers (blocked direct fetch; text via search index): https://capitalmarkets.bmo.com/en/careers/<br>
+BMO students FAQ: https://jobs.bmo.com/global/en/students-faq<br>
+BMO GM Summer 2026 Internship, NY (Handshake): https://app.joinhandshake.com/jobs/10135468/share_preview<br>
+BMO Sophomore 2025 Elevate, NY: https://www.career.com/job/bank-of-montreal/bmo-capital-markets-sophomore-2025-elevate-internship-program-new-york/j202407052013101765948<br>
+BMO Freshman 2025 Launch, NY: https://simplify.jobs/p/a786d190-6f60-46f5-9064-d42e07eae8d9/BMO-Capital-Markets-Freshman-2025-Launch-Internship-Program<br>
+SEO NY Summer 2027 GM (BMO): https://joinrise.co/bmo/seo-new-york-summer-2027-internship-global-markets-vv6v<br>
+HACE BMO GM Summer 2027 (expired): https://jobs.haceonline.org/job/global-markets-summer-2027-internship-new-york/82161641<br>
+Extern BMO Capital Markets internship guide (secondary): https://www.extern.com/post/bmo-capital-markets-internship-guide<br>
+Product mechanics are standard market practice (Bachelier pricing, caplet payoffs, CME conventions). Worked numbers are illustrative and labeled.</p>
+</div>
+
+</body>
+</html>

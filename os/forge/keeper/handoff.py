@@ -665,9 +665,9 @@ def cmd_open(a) -> int:
               "inbox.md line). Brief: %s" % (free, floor, sid[:8], a.wait, rel(str(brief))))
         return 0
     if not ok:
-        print("RAM guard: %d MB free < %d MB floor. Not opened. Close something (Chrome tabs, Spotify, Comet) "
-              "or re-run with --wait N to open it by itself within N minutes. Brief: %s" % (
-                  free, floor, rel(str(brief))))
+        print("RAM guard: %d MB free (floor %d MB), or another thread opened under %d s ago. Not opened. Close "
+              "something (Chrome tabs, Spotify, Comet) or re-run with --wait N to open it by itself within N "
+              "minutes. Brief: %s" % (free, floor, OPEN_SETTLE_S, rel(str(brief))))
         return 4
     mode = "fork" if (live and me) else ("fresh" if a.fresh else "resume")
     launch(sid, path, mode, brief, tab_title(t, sid), (live or {}).get("cwd") or t["cwd"] or str(keeper.REPO))
@@ -736,3 +736,7 @@ def main() -> int:
     except LookupError as e:
         print(e)
         return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
