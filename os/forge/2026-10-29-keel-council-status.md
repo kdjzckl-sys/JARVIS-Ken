@@ -17,7 +17,7 @@ Isolation: each `r1-<seat>.md` is moved byte-exact to `os/forge/ventures/keel/co
 as soon as that seat finishes, and all seven are moved back into the run dir before tally.py runs.
 Disclose this in VERDICT.md.
 
-- [ ] 1. stark prototype -> os/forge/ventures/keel/prototype/index.html
+- [~] 1. stark prototype (dispatched 1803 MB avail) -> os/forge/ventures/keel/prototype/index.html
 - [ ] 2. pitch-seat CLERK -> FACTS.md
 - [ ] 3. seats: graham thiel bezos jobs andreessen hoffman musk (sealed after each)
 - [ ] 4. restate check, unseal, tally.py
