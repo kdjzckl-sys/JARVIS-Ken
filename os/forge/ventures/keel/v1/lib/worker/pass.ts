@@ -1,3 +1,4 @@
+import type { ZodType } from "zod";
 import { BudgetGuard, monthToDateSpendUsd, recordUsage } from "../budget/guard";
 import type { Connector, ConnectorSnapshot } from "../connectors/types";
 import { NUDGE_AFTER_DAYS } from "../connectors/fixture";
@@ -340,7 +341,7 @@ async function finish(deps: WorkerDeps, r: UserPassResult): Promise<UserPassResu
 
 // ---------------------------------------------------------------------------- one item
 
-type Caller = <T>(req: ModelRequest, schema: Parameters<typeof runStructured<T>>[2]) => Promise<StructuredResult<T>>;
+type Caller = <T>(req: ModelRequest, schema: ZodType<T>) => Promise<StructuredResult<T>>;
 
 interface NewDecision {
   kind: DecisionKind;
