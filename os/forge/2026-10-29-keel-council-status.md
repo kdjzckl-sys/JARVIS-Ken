@@ -18,8 +18,8 @@ as soon as that seat finishes, and all seven are moved back into the run dir bef
 Disclose this in VERDICT.md.
 
 - [x] 1. stark prototype (done 14:31, parses, NEVER rendered; pinned CDNs, 0 network calls) -> os/forge/ventures/keel/prototype/index.html
-- [~] 2. pitch-seat CLERK (dispatched 14:34, 1543 MB) -> FACTS.md
-- [ ] 3. seats: graham thiel bezos jobs andreessen hoffman musk (sealed after each)
+- [x] 2. pitch-seat CLERK (done ~14:50; 46 sources, 8 UNSOURCED) -> FACTS.md
+- [ ] 3. seats: graham thiel bezos jobs andreessen hoffman musk (sealed after each). 14:48 graham REFUSED by ram-floor (1,095 MB free after 45 s), battery 34% discharging ~0.9%/min. Next: graham, once free RAM is over 1,500 and he is on AC
 - [ ] 4. restate check, unseal, tally.py
 - [ ] 5. round 2 if exit 3
 - [ ] 6. VERDICT.md, tally.py --apply
