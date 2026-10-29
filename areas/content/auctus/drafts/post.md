@@ -1,21 +1,21 @@
-You can be forty days late on a HIPAA breach notice while your incident record still says day three. The clock starts on the first day anyone on your payroll could have known, and the 60 days everybody quotes is a ceiling, not the deadline.
+An employee can spend a week in the hospital and never be reportable to OSHA. A fingertip amputation on a worker who finishes the shift is reportable, and you have 24 hours.
 
-45 CFR 164.404(b) states the test, and the famous number sits behind it as a cap:
+29 CFR 1904.39(a)(2) sets the trigger, and it is not keyed to severity:
 
-"a covered entity shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach"
+"Within twenty-four (24) hours after the in-patient hospitalization of one or more employees or an employee's amputation or an employee's loss of an eye, as a result of a work-related incident, you must report the in-patient hospitalization, amputation, or loss of an eye to OSHA"
 
-Without unreasonable delay is the operative standard; the 60 days is the outer limit on it. A law-enforcement carve-out at 164.412 is the only thing that moves that limit. Then the rule defines discovery in terms that have nothing to do with your incident record:
+Two tests sit behind that sentence. (b)(6) is the timing test: "For an in-patient hospitalization, amputation, or loss of an eye, you must only report the event to OSHA if it occurs within twenty-four (24) hours of the work-related incident." The admission that starts thirty hours after the fall never enters the reporting system at all, however long the stay runs. (b)(9) is the admission test: in-patient hospitalization means "a formal admission to the in-patient service of a hospital or clinic for care or treatment." An amputation skips that second test entirely, and (b)(11) counts "fingertip amputations with or without bone loss." Nobody has to be admitted anywhere for your 24 hours to be running.
 
-"the first day on which such breach is known to the covered entity, or, by exercising reasonable diligence would have been known to the covered entity. A covered entity shall be deemed to have knowledge of a breach if such breach is known, or by exercising reasonable diligence would have been known, to any person, other than the person committing the breach, who is a workforce member or agent of the covered entity"
+The 24 hours may also have started before anyone in your office opened the file. Under (b)(7), if you do not learn of the event when it happens, the clock runs from the point it "is reported to you or to any of your agent(s)." The shift supervisor who got the text Friday night is one of your agents. Monday morning intake is not the start.
 
-Your tracker dates the clock from a field: the day someone opened the incident. The rule dates it from the earliest moment reasonable diligence would have surfaced the exposure to any workforce member, which can be a help-desk ticket about a misdirected fax, or a shared mailbox nobody closed. Your compliance lead knows the 60 days is real, and that rule never got any less clear. The start date is the part nobody owns.
+Your incident system ranks severity: days away, whether an ambulance came, what the claim is likely to cost. The rule keys on two different objects, the type of admission and the hour it happened. A minor injury can be reportable inside 24 hours and a catastrophic one can sit outside the reporting rule completely. The field your system ranks on and the test the rule applies are not the same object.
 
-It looks like a reporting problem. It is a date-of-knowledge problem.
+It looks like a severity problem. It is a definition problem.
 
-This is the kind of check we build agents to run: sweep help-desk tickets, mailbox and access alerts and manager messages for the first description of an exposure, propose a discovery date from that evidence, and count from there instead of from the day the incident record was created.
+This is the kind of check we build agents to run: read the intake note, the supervisor message and the hospital paperwork on every work-related injury, open a candidate 24-hour clock when the language describes a formal admission for care or an amputation, and timestamp that clock from the first notice to any supervisor rather than from the day the file was created.
 
-Illustrative: say the check reads a quarter of tickets and proposes three discovery dates. It stays silent on a billing clerk who opened the wrong patient's chart, closed it, and told their supervisor, because 164.402 says Breach excludes "Any unintentional acquisition, access, or use" by a workforce member "made in good faith and within the scope of authority" that "does not result in further use or disclosure in a manner not permitted." The definition already carves that out, and the check follows it.
+Illustrative: say the check reads a quarter of injury files and opens four candidate clocks. It stays silent on the employee held overnight after a fall for a CT scan and sent home untreated, because 1904.39(b)(10) says "you do not have to report an in-patient hospitalization that involves only observation or diagnostic testing." The rule carves that out, so the check leaves it alone.
 
-One more thing worth knowing before you go looking: under 164.408(c), a breach involving less than 500 individuals goes on a log and gets reported to HHS "not later than 60 days after the end of each calendar year." The small ones never ride the 60-day clock you are watching, which is how a tracker tuned to that clock loses them.
+One more thing before you go looking. (b)(3) and (b)(4) do exempt the highway crash outside a construction work zone and the injury on a commercial airplane, train or bus. Each one closes with the same sentence: the event "must be recorded on your OSHA injury and illness records." The exception you remember kills the phone call, not the log.
 
-Ask me for the discovery-date audit. It is a one-page memo off a quarter of your own tickets, and it takes me a day.
+Reply ADMITTED and I will send the trigger map: the two timing tests, the admission-type test, and the list of events that are recordable but never reportable. One page, built against your own last quarter of injury files.
