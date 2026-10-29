@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keel prototype</title>
+<meta name="description" content="Prototype for the Pitch Council: Keel pushes a queue of decisions it has already drafted (a reply, a calendar move, an invoice nudge). You approve, hold or kill each one, and the role tabs running in the background close. Invented data; nothing is sent.">
+<!--
+  PROTOTYPE, forge OS Pitch Council (keel, 2026-10-29).
+  Self-contained: no backend, no storage, no network calls except the pinned CDN
+  scripts below. Every person, company, address and amount is invented. Every
+  address uses the reserved .example TLD (RFC 2606). Mail and calendar are
+  simulated in the page; there are no connectors. Type is Sitka and Segoe UI
+  (both ship with Windows) with Apple/serif fallbacks, so no font is fetched.
+-->
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Segoe UI Variable Text"', '"Segoe UI"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          serif: ['"Sitka Text"', '"Iowan Old Style"', 'Charter', '"Palatino Linotype"', 'Georgia', 'serif']
+        },
+        colors: {
+          harbor: 'var(--harbor)', hull: 'var(--hull)', deck: 'var(--deck)', rope: 'var(--rope)',
+          foam: 'var(--foam)', mist: 'var(--mist)', fog: 'var(--fog)', brass: 'var(--brass)'
+        }
+      }
+    }
+  };
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --harbor: #0F1F22;   /* page */
+    --frame: #0A1719;    /* window chrome, below the waterline */
+    --tab: #12272A;      /* background tab */
+    --hull: #162D30;     /* panel + active tab */
+    --deck: #1D383C;     /* raised: draft, current row */
+    --rope: #284649;     /* hairlines */
+    --rope-2: #3A5F63;   /* strong lines */
+    --foam: #EAF1ED;     /* ink */
+    --mist: #AFC3BE;     /* secondary ink */
+    --fog: #88A39D;      /* tertiary ink, AA on hull and deck */
+    --brass: #E5BC5C;    /* approve, the one accent */
+    --brass-ink: #1E1705;
+    --sky: #93BEDA;      /* hold */
+    --coral: #EF8C86;    /* kill */
+    --serif: "Sitka Text", "Iowan Old Style", Charter, "Palatino Linotype", Georgia, serif;
+    --display: "Sitka Display", "Sitka Heading", "Iowan Old Style", Charter, Georgia, serif;
+    --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  html body { background: var(--harbor); color: var(--foam); font-family: var(--sans);
+              -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  #root .boot { padding: 32px 16px; color: #AFC3BE; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  /* clip, not hidden: hidden makes a scroll container and the sticky action bar stops sticking */
+  .app { min-height: 100vh; line-height: 1.5; overflow-x: clip; }
+
+  :where(button, a, textarea, [tabindex]):focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+  /* top bar */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+            max-width: 1120px; margin: 0 auto; padding: 18px 16px 10px;
+            padding-top: max(18px, env(safe-area-inset-top)); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .wordmark { font-family: var(--display); font-size: 23px; font-weight: 600; letter-spacing: .01em; }
+  .demo-tag { font-size: 13px; color: var(--fog); text-align: right; max-width: 30ch; line-height: 1.35; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+  @media (min-width: 768px) { .wrap, .topbar { padding-left: 32px; padding-right: 32px; } }
+
+  /* intro: the push, the headline */
+  .intro { padding: 14px 0 26px; max-width: 780px; }
+  .push { display: inline-flex; gap: 12px; align-items: flex-start; max-width: 100%;
+          background: var(--deck); border: 1px solid var(--rope-2); border-radius: 14px;
+          padding: 10px 16px 10px 10px; font-size: 14px; color: var(--mist); line-height: 1.4;
+          box-shadow: 0 14px 34px -16px rgba(0, 0, 0, .7); }
+  .push strong { color: var(--foam); font-weight: 600; }
+  .push-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--frame);
+               display: grid; place-items: center; flex: none; }
+  .push-time { color: var(--fog); margin-left: 8px; }
+  .push-body { display: block; }
+  .headline { font-family: var(--display); font-weight: 600; font-size: clamp(36px, 6vw, 64px);
+              line-height: 1.04; letter-spacing: -.015em; margin-top: 22px; text-wrap: balance; }
+  .num { display: inline-block; }
+  .lede { margin-top: 14px; font-size: 18px; line-height: 1.55; color: var(--mist); max-width: 60ch; }
+  .strip-caption { font-size: 13px; color: var(--fog); margin: 0 0 8px 4px; }
+
+  /* the window: role tabs over the panel */
+  /* no overflow here for the same reason: the panel rounds its own corners */
+  .window { background: var(--frame); border: 1px solid var(--rope); border-radius: 16px; }
+  .tabstrip { display: flex; align-items: flex-end; gap: 4px; padding: 10px 10px 0; min-height: 52px;
+              overflow-x: auto; scrollbar-width: none; }
+  .tabstrip::-webkit-scrollbar { display: none; }
+  .tab { flex: none; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px;
+         border-radius: 10px 10px 0 0; background: var(--tab); color: var(--mist);
+         font-size: 14px; white-space: nowrap; overflow: hidden; }
+  .tab.is-active { background: var(--hull); color: var(--foam); }
+  .tab.is-held { color: var(--fog); }
+  .tab-count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--rope);
+               color: var(--foam); font-size: 12px; font-weight: 600; display: inline-grid; place-items: center;
+               font-variant-numeric: tabular-nums; }
+  .tab.is-active .tab-count { background: var(--brass); color: var(--brass-ink); }
+  .tab-held { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--sky); }
+  .tabs-empty { align-self: center; padding: 0 8px 10px; font-size: 14px; color: var(--fog); }
+  .panel { background: var(--hull); border-radius: 0 0 15px 15px; }
+  @media (max-width: 519px) { .tab { padding: 0 12px; font-size: 13px; } }
+
+  /* queue + stage */
+  .grid-q { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .queue { display: none; }
+  @media (min-width: 900px) {
+    .grid-q { grid-template-columns: 290px minmax(0, 1fr); }
+    .queue { display: block; border-right: 1px solid var(--rope); padding: 16px 10px; }
+  }
+  .queue-list { display: flex; flex-direction: column; gap: 2px; }
+  .q-row { width: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left;
+           padding: 12px; min-height: 56px; border-radius: 10px; color: var(--foam); }
+  .q-row:hover:not(:disabled) { background: rgba(255, 255, 255, .035); }
+  .q-row.is-current, .q-row.is-current:hover { background: var(--deck); }
+  .q-row.is-done { color: var(--fog); cursor: default; }
+  .q-status { flex: none; width: 22px; height: 22px; display: grid; place-items: center; margin-top: 1px; color: var(--fog); }
+  .s-approved { color: var(--brass); }
+  .s-held { color: var(--sky); }
+  .s-killed { color: var(--coral); }
+  .q-title { display: block; font-size: 15px; line-height: 1.3; }
+  .q-meta { display: block; font-size: 13px; color: var(--fog); margin-top: 2px; }
+  .stage { min-width: 0; display: flex; flex-direction: column; scroll-margin-top: 12px; }
+
+  /* the decision card */
+  .card { padding: 22px 18px 6px; }
+  @media (min-width: 768px) { .card { padding: 30px 36px 10px; } }
+  .card-head { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mist); }
+  .kind { padding: 3px 10px; border-radius: 999px; background: var(--deck); color: var(--foam); }
+  .card-count { margin-left: auto; color: var(--fog); font-variant-numeric: tabular-nums; }
+  .card-title { font-family: var(--display); font-size: clamp(26px, 3.2vw, 34px); line-height: 1.12;
+                font-weight: 600; margin-top: 14px; letter-spacing: -.01em; }
+  .card-who { color: var(--mist); font-size: 15px; margin-top: 6px; }
+  .mini { font-size: 13px; font-weight: 600; color: var(--mist); }
+  .why { margin-top: 22px; max-width: 66ch; }
+  .why p { margin-top: 6px; font-size: 16px; line-height: 1.6; color: var(--foam); }
+
+  .draft { margin-top: 22px; background: var(--deck); border-radius: 12px; padding: 14px 18px 20px; max-width: 68ch; }
+  .draft-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .edit-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--brass);
+              padding: 0 10px; margin-right: -10px; min-height: 44px; border-radius: 8px; }
+  .edit-btn:hover { background: rgba(229, 188, 92, .08); }
+  .fields { margin-top: 6px; display: grid; gap: 2px; font-size: 14px; }
+  .fields div { display: flex; gap: 10px; }
+  .fields dt { color: var(--fog); width: 58px; flex: none; }
+  .fields dd { color: var(--mist); min-width: 0; overflow-wrap: anywhere; }
+  .draft-body { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rope); font-family: var(--serif);
+                font-size: 17px; line-height: 1.7; white-space: pre-wrap; color: var(--foam); overflow-wrap: anywhere; }
+  .draft-edit { display: block; width: 100%; min-height: 240px; padding: 12px 14px; resize: vertical;
+                background: var(--hull); border: 1px solid var(--rope-2); border-radius: 8px; color: var(--foam); }
+  .effect { margin-top: 18px; font-size: 15px; color: var(--mist); max-width: 66ch; }
+  .effect strong { color: var(--foam); font-weight: 600; }
+
+  /* calendar diff */
+  .cal { margin-top: 22px; max-width: 520px; }
+  .cal-grid { position: relative; margin-top: 16px; }
+  .cal-hour { position: absolute; left: 0; right: 0; border-top: 1px solid var(--rope); }
+  .cal-hour span { position: absolute; top: -9px; left: 0; padding-right: 6px; background: var(--hull);
+                   font-size: 11px; color: var(--fog); font-variant-numeric: tabular-nums; }
+  .cal-clash { position: absolute; left: 52px; right: 0; border-radius: 4px;
+               background: repeating-linear-gradient(135deg, rgba(239, 140, 134, .24) 0 6px, transparent 6px 12px); }
+  .cal-block { position: absolute; border-radius: 6px; padding: 3px 8px; font-size: 12px; line-height: 1.3;
+               overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .b-other { left: 52px; width: calc((100% - 52px) / 2 - 3px); background: var(--rope); color: var(--foam); }
+  .b-before, .b-after { left: calc(52px + (100% - 52px) / 2 + 3px); right: 0; }
+  .b-before { border: 1.5px dashed var(--coral); color: var(--coral); background: rgba(22, 45, 48, .55); }
+  .b-after { background: var(--brass); color: var(--brass-ink); font-weight: 600; }
+  .cal-legend { margin-top: 10px; font-size: 13px; color: var(--fog); }
+
+  /* invoice facts */
+  .facts { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; max-width: 600px; }
+  @media (min-width: 640px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .facts dt { font-size: 13px; color: var(--fog); }
+  .facts dd { font-size: 16px; color: var(--foam); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  /* action bar */
+  .actionbar { position: sticky; bottom: 0; margin-top: 18px; padding: 12px 18px;
+               padding-bottom: max(14px, env(safe-area-inset-bottom));
+               background: rgba(22, 45, 48, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+               border-top: 1px solid var(--rope); }
+  @media (min-width: 768px) { .actionbar { padding: 14px 36px 18px; } }
+  @media (max-width: 899px) { .actionbar { border-radius: 0 0 15px 15px; } }
+  @media (min-width: 900px) { .actionbar { border-bottom-right-radius: 15px; } }
+  .status { font-size: 13px; color: var(--fog); min-height: 20px; margin-bottom: 10px; }
+  .status.st-approved { color: var(--brass); }
+  .status.st-held { color: var(--sky); }
+  .status.st-killed { color: var(--coral); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+         padding: 0 18px; border-radius: 12px; font-size: 16px; font-weight: 600;
+         transition: transform .12s ease, background-color .15s ease; }
+  .btn:active { transform: scale(.98); }
+  .btn-approve { flex: 1 1 100%; background: var(--brass); color: var(--brass-ink); }
+  .btn-approve:hover { background: #EDC873; }
+  .btn-hold { flex: 1 1 0; color: var(--sky); box-shadow: inset 0 0 0 1.5px rgba(147, 190, 218, .45); }
+  .btn-hold:hover { background: rgba(147, 190, 218, .08); }
+  .btn-kill { flex: 1 1 0; color: var(--coral); box-shadow: inset 0 0 0 1.5px rgba(239, 140, 134, .4); }
+  .btn-kill:hover { background: rgba(239, 140, 134, .08); }
+  @media (min-width: 520px) {
+    .btn-approve { flex: 0 1 auto; min-width: 190px; }
+    .btn-hold, .btn-kill { flex: 0 1 auto; min-width: 120px; }
+  }
+  .btn kbd { display: none; }
+  @media (min-width: 900px) and (hover: hover) {
+    .btn kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; margin-left: 2px;
+               border-radius: 6px; font: 600 12px var(--sans); background: rgba(0, 0, 0, .16); }
+    .btn-hold kbd, .btn-kill kbd { background: rgba(255, 255, 255, .07); }
+  }
+
+  /* result: the ledger */
+  .ledger { padding: 26px 18px 30px; }
+  @media (min-width: 768px) { .ledger { padding: 34px 36px 38px; } }
+  .ledger-title { font-family: var(--display); font-size: 26px; font-weight: 600; }
+  .ledger-title:focus { outline: none; }
+  .ledger-list { margin-top: 18px; display: flex; flex-direction: column; }
+  .l-row { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--rope); }
+  @media (max-width: 519px) { .l-row { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+  .l-badge { display: inline-flex; align-items: center; gap: 6px; align-self: start; font-size: 14px; font-weight: 600; }
+  .o-approved { color: var(--brass); }
+  .o-held { color: var(--sky); }
+  .o-killed { color: var(--coral); }
+  .l-title { font-size: 16px; color: var(--foam); }
+  .l-edited { margin-left: 8px; font-size: 12px; color: var(--mist); border: 1px solid var(--rope-2);
+              border-radius: 999px; padding: 1px 8px; vertical-align: 2px; white-space: nowrap; }
+  .l-what { font-size: 15px; color: var(--mist); margin-top: 3px; max-width: 64ch; }
+  .ledger-foot { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+                 border-top: 1px solid var(--rope); padding-top: 20px; }
+  .tally { font-size: 15px; color: var(--mist); max-width: 60ch; }
+  .btn-again { background: var(--deck); color: var(--foam); box-shadow: inset 0 0 0 1px var(--rope-2); }
+  .btn-again:hover { background: #24434A; }
+
+  .foot { margin-top: 22px; font-size: 13px; color: var(--fog); max-width: 72ch; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+    .btn:active { transform: none; }
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/framer-motion@10.18.0/dist/framer-motion.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"><p class="boot">Loading the Keel prototype. It needs the pinned CDN scripts (React, Framer Motion, Babel, Tailwind), so it will not draw offline.</p></div>
+<noscript><p style="padding:24px">This prototype needs JavaScript and the pinned CDN scripts (React, Framer Motion, Babel, Tailwind).</p></noscript>
+<script>
+  Babel.registerPreset('tsx', { presets: [[Babel.availablePresets['typescript'], { allExtensions: true, isTSX: true }]] });
+</script>
+<script type="text/babel" data-presets="tsx,react">
+const { useState, useEffect, useRef, useCallback } = React;
+const { motion, AnimatePresence, MotionConfig } = (window as any).Motion;
+
+/* ------------------------------------------------------------------ data
+   Everything below is invented. Every address is on the reserved .example TLD
+   (RFC 2606), so none of them can reach a real inbox. */
+
+type Outcome = 'approved' | 'held' | 'killed';
+type TabId = 'fundraise' | 'team' | 'cash' | 'hiring';
+type Kind = 'reply' | 'move' | 'nudge' | 'decline';
+type IconName = 'check' | 'clock' | 'x' | 'dot' | 'pen';
+
+interface Mail { to: string; subject: string; body: string }
+interface Block { label: string; start: number; end: number }
+interface CalendarMove { other: Block; before: Block; after: Block }
+interface Decision {
+  id: string;
+  tab: TabId;
+  kind: Kind;
+  title: string;
+  who: string;
+  noticed: string;
+  mail: Mail;
+  effect: string;
+  calendar?: CalendarMove;
+  invoice?: Array<[string, string]>;
+}
+interface TabView { id: TabId; label: string; open: number; held: number }
+interface LastAction { outcome: Outcome; title: string }
+
+const ME = 'rae@lumen.example';
+const HOLD_UNTIL = 'tomorrow, 8:00 am';
+const HOLD_AT = 'tomorrow at 8:00 am';
+const NEXT_PUSH = '1:30 pm';
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+
+const TABS: Array<{ id: TabId; label: string }> = [
+  { id: 'fundraise', label: 'Fundraise' },
+  { id: 'team', label: 'Team' },
+  { id: 'cash', label: 'Cash' },
+  { id: 'hiring', label: 'Hiring' },
+];
+
+const KIND_LABEL: Record<Kind, string> = {
+  reply: 'Reply', move: 'Calendar move', nudge: 'Invoice nudge', decline: 'Decline',
+};
+const DRAFT_LABEL: Record<Kind, string> = {
+  reply: 'Drafted reply', move: 'Drafted note to attendees', nudge: 'Drafted reminder', decline: 'Drafted decline',
+};
+const OUTCOME_LABEL: Record<Outcome, string> = { approved: 'Approved', held: 'Held', killed: 'Killed' };
+const OUTCOME_ICON: Record<Outcome, IconName> = { approved: 'check', held: 'clock', killed: 'x' };
+
+const DECISIONS: Decision[] = [
+  {
+    id: 'ines',
+    tab: 'fundraise',
+    kind: 'reply',
+    title: 'Reply to Ines Halvorsen',
+    who: 'Ines Halvorsen, partner at Fabrikam Capital',
+    noticed: "Ines asked on Monday for the updated data room and a call before her Friday partner meeting. It has been two days, and Thursday afternoon is the last time you are both free.",
+    mail: {
+      to: 'ines@fabrikam.example',
+      subject: 'Re: Lumen Pantry, next steps',
+      body: "Hi Ines,\n\nHere's the updated data room, with October numbers added:\ndataroom.lumen.example/fabrikam\n\nThursday at 2:30 pm works for a 30-minute call. I've sent a calendar hold; move it if another time is easier.\n\nRae",
+    },
+    effect: `Sends this reply from ${ME} and sends Ines a calendar hold for Thursday, 2:30 pm.`,
+  },
+  {
+    id: 'review',
+    tab: 'team',
+    kind: 'move',
+    title: 'Move the design review',
+    who: 'With Dev Okoro and Mara Quill',
+    noticed: "Your 10:30 am dentist appointment runs into the 11:00 am design review. Dev, Mara and you are all free at 3:00 pm, and the room is open.",
+    calendar: {
+      other: { label: 'Dentist', start: 10.5, end: 11.5 },
+      before: { label: 'Design review', start: 11, end: 12 },
+      after: { label: 'Design review', start: 15, end: 16 },
+    },
+    mail: {
+      to: 'dev@lumen.example, mara@lumen.example',
+      subject: 'Design review moved to 3:00 pm',
+      body: "Hi both,\n\nI have a clash at 11, so I've moved today's design review to 3:00 pm. Same room, same link.\n\nRae",
+    },
+    effect: 'Moves the event to 3:00 pm today and sends Dev and Mara this note. The room and the video link stay the same.',
+  },
+  {
+    id: 'contoso',
+    tab: 'cash',
+    kind: 'nudge',
+    title: 'Nudge Contoso on invoice 1042',
+    who: 'Accounts payable, Contoso Outfitters',
+    noticed: 'Invoice 1042 for $4,800.00 is 12 days past due. The first reminder went out last Thursday and nobody has replied.',
+    invoice: [
+      ['Invoice', '1042'],
+      ['Amount', '$4,800.00'],
+      ['Past due', '12 days'],
+      ['Reminders', '1 sent, no reply'],
+    ],
+    mail: {
+      to: 'ap@contoso.example',
+      subject: 'Invoice 1042, $4,800.00',
+      body: "Hi Contoso team,\n\nChecking in on invoice 1042 for $4,800.00, which is now 12 days past due. Here's the payment link again:\npay.lumen.example/1042\n\nIf it's stuck on a PO number or a missing detail, reply with what you need and I'll send it today.\n\nThanks,\nRae",
+    },
+    effect: `Sends this from ${ME} with the invoice PDF attached.`,
+  },
+  {
+    id: 'sam',
+    tab: 'hiring',
+    kind: 'reply',
+    title: 'Next step for Sam Ortiz-Wren',
+    who: 'Sam Ortiz-Wren, product designer candidate',
+    noticed: 'Sam sent the design exercise six days ago and has not heard back. Mara marked it a strong yes in the hiring notes.',
+    mail: {
+      to: 'sam@mail.example',
+      subject: 'Re: Design exercise',
+      body: "Hi Sam,\n\nThank you for the exercise. The team liked how you handled the restock flow, and we'd like you to meet two more of us.\n\nPick any 45-minute slot that suits you:\ncal.lumen.example/sam\n\nRae",
+    },
+    effect: `Sends this from ${ME}. The booking link only offers times when you and Mara are both free.`,
+  },
+  {
+    id: 'panel',
+    tab: 'fundraise',
+    kind: 'decline',
+    title: 'Decline the Northwind investor panel',
+    who: 'Theo Brandt, Northwind Investor Summit',
+    noticed: 'The panel is the same morning as your board meeting. You turned down the last two speaking invites that landed on board days.',
+    mail: {
+      to: 'theo@northwind.example',
+      subject: 'Re: Panel invitation',
+      body: "Hi Theo,\n\nThank you for thinking of me. That morning is our board meeting, so I can't do this one. I'd be glad to be considered for the spring event.\n\nBest,\nRae",
+    },
+    effect: `Sends this from ${ME}. Nothing is added to your calendar.`,
+  },
+];
+
+/* --------------------------------------------------------------- helpers */
+
+function fmtHour(h: number): string {
+  const hr = Math.floor(h);
+  const min = Math.round((h - hr) * 60);
+  const suffix = hr >= 12 ? 'pm' : 'am';
+  return `${((hr + 11) % 12) + 1}:${String(min).padStart(2, '0')} ${suffix}`;
+}
+
+function fmtHourShort(h: number): string {
+  return `${((h + 11) % 12) + 1} ${h >= 12 ? 'pm' : 'am'}`;
+}
+
+function fmtElapsed(ms: number): string {
+  const s = Math.max(1, Math.round(ms / 1000));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m ? `${m} min ${r} s` : `${r} s`;
+}
+
+function statusText(a: LastAction): string {
+  if (a.outcome === 'approved') return `Approved: ${a.title}.`;
+  if (a.outcome === 'held') return `Held until ${HOLD_UNTIL}: ${a.title}.`;
+  return `Killed: ${a.title}. The draft is gone.`;
+}
+
+function whatHappens(d: Decision, o: Outcome): string {
+  if (o === 'approved') return d.effect;
+  if (o === 'held') return `Back in your queue ${HOLD_AT}. Nothing sent.`;
+  return "Draft discarded. Nothing sent, and Keel won't raise it again.";
+}
+
+function prefersReducedMotion(): boolean {
+  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/* ----------------------------------------------------------------- icons */
+
+function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
+  const p = {
+    width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+    strokeWidth: 1.75, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const,
+    'aria-hidden': true, focusable: 'false',
+  };
+  switch (name) {
+    case 'check': return <svg {...p}><path d="M3.5 8.5l3 3 6-7" /></svg>;
+    case 'clock': return <svg {...p}><circle cx="8" cy="8" r="5.75" /><path d="M8 5v3.25l2 1.25" /></svg>;
+    case 'x': return <svg {...p}><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" /></svg>;
+    case 'pen': return <svg {...p}><path d="M10.5 3.25l2.25 2.25-7 7H3.5v-2.25z" /></svg>;
+    default: return <svg {...p}><circle cx="8" cy="8" r="4.25" /></svg>;
+  }
+}
+
+/* A hull in cross-section with the keel below the waterline. */
+function Mark({ size = 26 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+      <path d="M2.5 8.5h21l-5 7.5h-11z" style={{ fill: 'var(--brass)' }} />
+      <path d="M11.6 16h2.8l-.6 8h-1.6z" style={{ fill: 'var(--brass)' }} />
+      <path d="M0.5 12.25h25" style={{ stroke: 'var(--harbor)', strokeOpacity: 0.6, strokeWidth: 1.25 }} />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------ tab strip */
+
+function TabStrip({ tabs, active }: { tabs: TabView[]; active: TabId | null }) {
+  return (
+    <div className="tabstrip" role="list" aria-labelledby="strip-caption">
+      <AnimatePresence>
+        {tabs.map((t, i) => (
+          <motion.div
+            key={t.id}
+            role="listitem"
+            className={`tab${t.id === active ? ' is-active' : ''}${t.open === 0 ? ' is-held' : ''}`}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0, transition: { delay: 0.3 + i * 0.07, duration: 0.3 } }}
+            exit={{ opacity: 0, width: 0, paddingLeft: 0, paddingRight: 0, transition: { duration: 0.34, ease: [0.4, 0, 0.2, 1] } }}
+          >
+            <span>{t.label}</span>
+            {t.open > 0 ? (
+              <span className="tab-count" aria-label={`${t.open} open`}>{t.open}</span>
+            ) : (
+              <span className="tab-held"><Icon name="clock" size={13} />back at 8 am</span>
+            )}
+          </motion.div>
+        ))}
+      </AnimatePresence>
+      {tabs.length === 0 && (
+        <motion.p className="tabs-empty" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.35 } }}>
+          No tabs open
+        </motion.p>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------ queue list */
+
+function QueueList({ outcomes, currentId, onSelect }: {
+  outcomes: Record<string, Outcome>; currentId: string; onSelect: (id: string) => void;
+}) {
+  return (
+    <nav className="queue" aria-label="Decision queue">
+      <ol className="queue-list">
+        {DECISIONS.map(d => {
+          const o = outcomes[d.id];
+          const isCurrent = !o && d.id === currentId;
+          return (
+            <li key={d.id}>
+              <button
+                type="button"
+                className={`q-row${isCurrent ? ' is-current' : ''}${o ? ' is-done' : ''}`}
+                onClick={() => onSelect(d.id)}
+                disabled={!!o}
+                aria-current={isCurrent ? 'true' : undefined}
+              >
+                <span className={`q-status s-${o || 'open'}`}>
+                  <Icon name={o ? OUTCOME_ICON[o] : 'dot'} size={14} />
+                </span>
+                <span>
+                  <span className="q-title">{d.title}</span>
+                  <span className="q-meta">{KIND_LABEL[d.kind]}{o ? `, ${OUTCOME_LABEL[o].toLowerCase()}` : ''}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+/* --------------------------------------------------------- card pieces */
+
+function CalendarDiff({ cal }: { cal: CalendarMove }) {
+  const START = 9, END = 17, PX = 26;
+  const y = (h: number) => (h - START) * PX;
+  const box = (b: Block) => ({ top: y(b.start), height: (b.end - b.start) * PX });
+  const hours: number[] = [];
+  for (let h = START; h <= END; h++) hours.push(h);
+  const clashStart = Math.max(cal.other.start, cal.before.start);
+  const clashEnd = Math.min(cal.other.end, cal.before.end);
+  const label = `${cal.before.label} at ${fmtHour(cal.before.start)} overlaps ${cal.other.label} at ${fmtHour(cal.other.start)}. Keel would move it to ${fmtHour(cal.after.start)}.`;
+  return (
+    <figure className="cal">
+      <h3 className="mini">Today</h3>
+      <div className="cal-grid" style={{ height: (END - START) * PX }} role="img" aria-label={label}>
+        {hours.map(h => (
+          <div key={h} className="cal-hour" style={{ top: y(h) }}><span>{fmtHourShort(h)}</span></div>
+        ))}
+        {clashEnd > clashStart && (
+          <div className="cal-clash" style={{ top: y(clashStart), height: (clashEnd - clashStart) * PX }} />
+        )}
+        <div className="cal-block b-other" style={box(cal.other)}>{cal.other.label}, {fmtHour(cal.other.start)}</div>
+        <div className="cal-block b-before" style={box(cal.before)}>{cal.before.label}, {fmtHour(cal.before.start)}</div>
+        <div className="cal-block b-after" style={box(cal.after)}>{cal.after.label}, {fmtHour(cal.after.start)}</div>
+      </div>
+      <figcaption className="cal-legend">Dashed is where it sits now, solid is where Keel would move it, and the stripes are the overlap.</figcaption>
+    </figure>
+  );
+}
+
+function InvoiceFacts({ rows }: { rows: Array<[string, string]> }) {
+  return (
+    <dl className="facts">
+      {rows.map(([k, v]) => (
+        <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+      ))}
+    </dl>
+  );
+}
+
+const cardVariants = {
+  enter: { opacity: 0, y: 14 },
+  center: { opacity: 1, y: 0, x: 0, scale: 1, transition: { duration: 0.28, ease: [0.2, 0.7, 0.2, 1] } },
+  exit: (o: Outcome | undefined) => {
+    if (o === 'approved') return { opacity: 0, y: -30, transition: { duration: 0.22 } };
+    if (o === 'held') return { opacity: 0, x: 40, transition: { duration: 0.22 } };
+    return { opacity: 0, scale: 0.97, transition: { duration: 0.18 } };
+  },
+};
+
+function DecisionCard({ d, position, total, body, editing, onToggleEdit, onBody }: {
+  d: Decision; position: number; total: number; body: string; editing: boolean;
+  onToggleEdit: () => void; onBody: (v: string) => void;
+}) {
+  const tab = TABS.find(t => t.id === d.tab);
+  return (
+    <motion.article className="card" variants={cardVariants} initial="enter" animate="center" exit="exit" aria-labelledby={`title-${d.id}`}>
+      <div className="card-head">
+        <span className="kind">{KIND_LABEL[d.kind]}</span>
+        <span>{tab ? tab.label : ''}</span>
+        <span className="card-count">{position} of {total}</span>
+      </div>
+      <h2 id={`title-${d.id}`} className="card-title">{d.title}</h2>
+      <p className="card-who">{d.who}</p>
+
+      <section className="why">
+        <h3 className="mini">Why it's here</h3>
+        <p>{d.noticed}</p>
+      </section>
+
+      {d.calendar && <CalendarDiff cal={d.calendar} />}
+      {d.invoice && <InvoiceFacts rows={d.invoice} />}
+
+      <section className="draft" aria-label={DRAFT_LABEL[d.kind]}>
+        <div className="draft-head">
+          <h3 className="mini">{DRAFT_LABEL[d.kind]}</h3>
+          <button type="button" className="edit-btn" onClick={onToggleEdit}>
+            <Icon name="pen" size={15} />{editing ? 'Done editing' : 'Edit draft'}
+          </button>
+        </div>
+        <dl className="fields">
+          <div><dt>To</dt><dd>{d.mail.to}</dd></div>
+          <div><dt>Subject</dt><dd>{d.mail.subject}</dd></div>
+        </dl>
+        {editing ? (
+          <textarea
+            className="draft-body draft-edit"
+            value={body}
+            autoFocus
+            aria-label="Edit the drafted message"
+            onChange={e => onBody(e.target.value)}
+            onKeyDown={e => { if (e.key === 'Escape') onToggleEdit(); }}
+          />
+        ) : (
+          <p className="draft-body">{body}</p>
+        )}
+      </section>
+
+      <p className="effect"><strong>If you approve:</strong> {d.effect}</p>
+    </motion.article>
+  );
+}
+
+function ActionBar({ last, onDecide }: { last: LastAction | null; onDecide: (o: Outcome) => void }) {
+  return (
+    <div className="actionbar">
+      <p className={`status${last ? ` st-${last.outcome}` : ''}`}>
+        {last ? statusText(last) : `Hold brings it back ${HOLD_AT}. Kill throws the draft away.`}
+      </p>
+      <div className="actions">
+        <button type="button" className="btn btn-approve" onClick={() => onDecide('approved')} aria-keyshortcuts="A">
+          <Icon name="check" size={18} />Approve<kbd aria-hidden="true">A</kbd>
+        </button>
+        <button type="button" className="btn btn-hold" onClick={() => onDecide('held')} aria-keyshortcuts="H" aria-label={`Hold until ${HOLD_UNTIL}`}>
+          <Icon name="clock" size={18} />Hold<kbd aria-hidden="true">H</kbd>
+        </button>
+        <button type="button" className="btn btn-kill" onClick={() => onDecide('killed')} aria-keyshortcuts="K" aria-label="Kill this draft">
+          <Icon name="x" size={18} />Kill<kbd aria-hidden="true">K</kbd>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- result */
+
+function Ledger({ outcomes, edits, onReset }: {
+  outcomes: Record<string, Outcome>; edits: Record<string, string>; onReset: () => void;
+}) {
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (titleRef.current) titleRef.current.focus(); }, []);
+  const count = (o: Outcome) => DECISIONS.filter(d => outcomes[d.id] === o).length;
+  return (
+    <motion.section
+      className="ledger"
+      aria-labelledby="ledger-title"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, delay: 0.15 }}
+    >
+      <h2 id="ledger-title" ref={titleRef} tabIndex={-1} className="ledger-title">What happens now</h2>
+      <ol className="ledger-list">
+        {DECISIONS.map(d => {
+          const o = outcomes[d.id] as Outcome;
+          const edited = o === 'approved' && edits[d.id] !== undefined && edits[d.id] !== d.mail.body;
+          return (
+            <li key={d.id} className="l-row">
+              <span className={`l-badge o-${o}`}><Icon name={OUTCOME_ICON[o]} size={16} />{OUTCOME_LABEL[o]}</span>
+              <div>
+                <p className="l-title">{d.title}{edited ? <span className="l-edited">your edit</span> : null}</p>
+                <p className="l-what">{whatHappens(d, o)}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="ledger-foot">
+        <p className="tally">
+          {count('approved')} approved, {count('held')} held, {count('killed')} killed. Sent from this page: nothing.
+          This is a prototype, so every send above is simulated.
+        </p>
+        <button type="button" className="btn btn-again" onClick={onReset}>Run it again</button>
+      </div>
+    </motion.section>
+  );
+}
+
+/* ------------------------------------------------------------------ demo */
+
+function Demo({ onReset }: { onReset: () => void }) {
+  const [outcomes, setOutcomes] = useState<Record<string, Outcome>>({});
+  const [edits, setEdits] = useState<Record<string, string>>({});
+  const [selectedId, setSelectedId] = useState<string>(DECISIONS[0].id);
+  const [editing, setEditing] = useState(false);
+  const [last, setLast] = useState<LastAction | null>(null);
+  const [elapsed, setElapsed] = useState<number | null>(null);
+  const startRef = useRef<number>(performance.now());
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  const pending = DECISIONS.filter(d => !outcomes[d.id]);
+  const done = pending.length === 0;
+  const current: Decision | undefined = pending.find(d => d.id === selectedId) || pending[0];
+  const decidedCount = DECISIONS.length - pending.length;
+  const heldCount = DECISIONS.filter(d => outcomes[d.id] === 'held').length;
+
+  const decide = useCallback((outcome: Outcome) => {
+    if (!current) return;
+    const next = { ...outcomes, [current.id]: outcome };
+    const ids = DECISIONS.map(d => d.id);
+    const at = ids.indexOf(current.id);
+    const rest = [...ids.slice(at + 1), ...ids.slice(0, at)].filter(id => !next[id]);
+    setOutcomes(next);
+    setEditing(false);
+    setLast({ outcome, title: current.title });
+    if (rest.length) setSelectedId(rest[0]);
+    else setElapsed(performance.now() - startRef.current);
+  }, [current, outcomes]);
+
+  // A, H, K decide; E opens the draft. Ignored while typing.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (done || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.isContentEditable)) return;
+      const k = e.key.toLowerCase();
+      if (k === 'a') { e.preventDefault(); decide('approved'); }
+      else if (k === 'h') { e.preventDefault(); decide('held'); }
+      else if (k === 'k') { e.preventDefault(); decide('killed'); }
+      else if (k === 'e') { e.preventDefault(); setEditing(v => !v); }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [decide, done]);
+
+  // On a phone the action bar sits low; bring the next card's top back into view.
+  useEffect(() => {
+    if (decidedCount === 0 || done) return;
+    const el = stageRef.current;
+    if (el && el.getBoundingClientRect().top < 0) {
+      el.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
+  }, [decidedCount, done]);
+
+  const tabs: TabView[] = TABS.map(t => {
+    const items = DECISIONS.filter(d => d.tab === t.id);
+    return {
+      ...t,
+      open: items.filter(d => !outcomes[d.id]).length,
+      held: items.filter(d => outcomes[d.id] === 'held').length,
+    };
+  }).filter(t => t.open > 0 || t.held > 0);
+
+  const word = WORDS[pending.length] || String(pending.length);
+  const announce = done
+    ? `All ${DECISIONS.length} decisions made.`
+    : last ? `${statusText(last)} ${pending.length} left.` : '';
+
+  return (
+    <div className="app">
+      <header className="topbar">
+        <div className="brand"><Mark size={26} /><span className="wordmark">Keel</span></div>
+        <p className="demo-tag">Prototype. Every name is invented, and nothing on this page sends.</p>
+      </header>
+
+      <main className="wrap">
+        <section className="intro" aria-labelledby="headline">
+          <motion.div
+            className="push"
+            role="note"
+            initial={{ opacity: 0, y: -14, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 24, delay: 0.1 }}
+          >
+            <span className="push-icon"><Mark size={20} /></span>
+            <span>
+              <strong>Keel</strong><span className="push-time">7:40 am</span>
+              <span className="push-body">5 decisions are drafted and waiting for you. Nothing has been sent.</span>
+            </span>
+          </motion.div>
+
+          {done ? (
+            <h1 id="headline" className="headline">
+              {heldCount ? `Clear until ${HOLD_UNTIL}.` : 'Nothing left running in the background.'}
+            </h1>
+          ) : (
+            <h1 id="headline" className="headline">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={word}
+                  className="num"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.16 }}
+                >
+                  {word}
+                </motion.span>
+              </AnimatePresence>{' '}
+              {pending.length === 1 ? 'decision' : 'decisions'}, already drafted.
+            </h1>
+          )}
+
+          <p className="lede">
+            {done
+              ? `You made ${DECISIONS.length} decisions in ${fmtElapsed(elapsed || 0)}. Keel's next push is at ${NEXT_PUSH}, and until then it won't ask you for anything.`
+              : 'Overnight, Keel read 214 new emails and three calendars and drafted the five that need a yes from you. Approve, hold or kill each one. Nothing goes out until you approve it.'}
+          </p>
+        </section>
+
+        <p className="strip-caption" id="strip-caption">Still open in your head</p>
+        <div className="window">
+          <TabStrip tabs={tabs} active={current ? current.tab : null} />
+          <div className="panel">
+            {done || !current ? (
+              <Ledger outcomes={outcomes} edits={edits} onReset={onReset} />
+            ) : (
+              <div className="grid-q">
+                <QueueList
+                  outcomes={outcomes}
+                  currentId={current.id}
+                  onSelect={id => { setSelectedId(id); setEditing(false); }}
+                />
+                <div className="stage" ref={stageRef}>
+                  <AnimatePresence mode="wait" custom={last ? last.outcome : undefined}>
+                    <DecisionCard
+                      key={current.id}
+                      d={current}
+                      position={decidedCount + 1}
+                      total={DECISIONS.length}
+                      body={edits[current.id] ?? current.mail.body}
+                      editing={editing}
+                      onToggleEdit={() => setEditing(v => !v)}
+                      onBody={v => setEdits(prev => ({ ...prev, [current.id]: v }))}
+                    />
+                  </AnimatePresence>
+                  <ActionBar last={last} onDecide={decide} />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="sr-only" aria-live="polite">{announce}</div>
+
+        <footer className="foot">
+          Keel prototype for the Pitch Council. Rae Calder, Lumen Pantry and everyone else on this page are invented, every
+          address is on the reserved .example domain, and mail and calendar are simulated in the page. There are no
+          connectors and no network calls beyond the pinned scripts that draw it.
+        </footer>
+      </main>
+    </div>
+  );
+}
+
+function App() {
+  const [run, setRun] = useState(0);
+  const reset = () => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    setRun(r => r + 1);
+  };
+  return (
+    <MotionConfig reducedMotion="user">
+      <Demo key={run} onReset={reset} />
+    </MotionConfig>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')!).render(<App />);
+</script>
+</body>
+</html>
