@@ -1,0 +1,4502 @@
+{
+ "generated": "2026-10-29T13:57:41.885Z",
+ "wheel": {
+  "innocent": 0,
+  "sage": 30,
+  "explorer": 60,
+  "hero": 90,
+  "rebel": 120,
+  "magician": 150,
+  "warrior": 180,
+  "jester": 210,
+  "lover": 240,
+  "caregiver": 270,
+  "sovereign": 300,
+  "creator": 330
+ },
+ "wheelAlt": {
+  "innocent": 0,
+  "sage": 60,
+  "explorer": 30,
+  "hero": 90,
+  "rebel": 150,
+  "magician": 120,
+  "warrior": 180,
+  "jester": 210,
+  "lover": 240,
+  "caregiver": 270,
+  "sovereign": 300,
+  "creator": 330
+ },
+ "shadowCfg": {
+  "minItems": 5,
+  "margin": 0.5,
+  "markerWeight": 0.25,
+  "markerCap": 2
+ },
+ "captures": {
+  "1": {
+   "tip": "wheel",
+   "bank": 1,
+   "root": "C:/Users/lionelke/Downloads/altego-wt/rebuild-wheel",
+   "commit": "d7b402b",
+   "scoring": "prior-v1-p1-d4-zscore",
+   "perCell": 1,
+   "users": 1680,
+   "secondaryRuleFired": 0,
+   "seconds": 117,
+   "tag": "off",
+   "override": null,
+   "dirty": null
+  },
+  "2": {
+   "tip": "wheel",
+   "bank": 2,
+   "root": "C:/Users/lionelke/Downloads/altego-wt/rebuild-wheel",
+   "commit": "d7b402b",
+   "scoring": "prior-v1-p1-d4-zscore",
+   "perCell": 1,
+   "users": 1680,
+   "secondaryRuleFired": 0,
+   "seconds": 111,
+   "tag": "off",
+   "override": null,
+   "dirty": null
+  }
+ },
+ "selfCheck": {
+  "fields": 67200,
+  "mismatches": 0
+ },
+ "scale": {
+  "bank1|signal": {
+   "n": 1056,
+   "blendBranchN": 928,
+   "blendNoEvidence": 0,
+   "blendTop": {
+    "p10": 0.667,
+    "p50": 0.8,
+    "p90": 1
+   },
+   "blendGap12": {
+    "p10": 0,
+    "p50": 0.19,
+    "p90": 0.371
+   },
+   "blendTopMinusPair": {
+    "p10": 0,
+    "p50": 0.6,
+    "p75": 0.8,
+    "p90": 1
+   },
+   "blendSpread": {
+    "p10": 0.667,
+    "p50": 0.8,
+    "p90": 1
+   },
+   "secRunnerUpMinus3rd": {
+    "p10": 0.047,
+    "p50": 0.356,
+    "p90": 1.146
+   },
+   "secRunnerUpMinusBest90": {
+    "p10": 0.211,
+    "p25": 0.489,
+    "p50": 0.923,
+    "p75": 1.602,
+    "p90": 2.335
+   },
+   "secRunnerUpAlready90": 14.5
+  },
+  "bank1|zero": {
+   "n": 624,
+   "blendBranchN": 599,
+   "blendNoEvidence": 0,
+   "blendTop": {
+    "p10": 0.6,
+    "p50": 0.667,
+    "p90": 1
+   },
+   "blendGap12": {
+    "p10": 0,
+    "p50": 0.1,
+    "p90": 0.333
+   },
+   "blendTopMinusPair": {
+    "p10": 0,
+    "p50": 0.429,
+    "p75": 0.667,
+    "p90": 0.8
+   },
+   "blendSpread": {
+    "p10": 0.6,
+    "p50": 0.667,
+    "p90": 1
+   },
+   "secRunnerUpMinus3rd": {
+    "p10": 0.029,
+    "p50": 0.191,
+    "p90": 0.637
+   },
+   "secRunnerUpMinusBest90": {
+    "p10": 0.142,
+    "p25": 0.302,
+    "p50": 0.626,
+    "p75": 1.083,
+    "p90": 1.557
+   },
+   "secRunnerUpAlready90": 18.3
+  },
+  "bank2|signal": {
+   "n": 1056,
+   "blendBranchN": 923,
+   "blendNoEvidence": 0,
+   "blendTop": {
+    "p10": 0.667,
+    "p50": 0.8,
+    "p90": 1
+   },
+   "blendGap12": {
+    "p10": 0,
+    "p50": 0.2,
+    "p90": 0.4
+   },
+   "blendTopMinusPair": {
+    "p10": 0.048,
+    "p50": 0.6,
+    "p75": 0.8,
+    "p90": 1
+   },
+   "blendSpread": {
+    "p10": 0.667,
+    "p50": 0.8,
+    "p90": 1
+   },
+   "secRunnerUpMinus3rd": {
+    "p10": 0.046,
+    "p50": 0.315,
+    "p90": 1.179
+   },
+   "secRunnerUpMinusBest90": {
+    "p10": 0.231,
+    "p25": 0.562,
+    "p50": 1,
+    "p75": 1.641,
+    "p90": 2.504
+   },
+   "secRunnerUpAlready90": 14.8
+  },
+  "bank2|zero": {
+   "n": 624,
+   "blendBranchN": 603,
+   "blendNoEvidence": 0,
+   "blendTop": {
+    "p10": 0.571,
+    "p50": 0.667,
+    "p90": 1
+   },
+   "blendGap12": {
+    "p10": 0,
+    "p50": 0.095,
+    "p90": 0.333
+   },
+   "blendTopMinusPair": {
+    "p10": 0,
+    "p50": 0.467,
+    "p75": 0.667,
+    "p90": 0.8
+   },
+   "blendSpread": {
+    "p10": 0.571,
+    "p50": 0.667,
+    "p90": 1
+   },
+   "secRunnerUpMinus3rd": {
+    "p10": 0.025,
+    "p50": 0.171,
+    "p90": 0.623
+   },
+   "secRunnerUpMinusBest90": {
+    "p10": 0.146,
+    "p25": 0.351,
+    "p50": 0.678,
+    "p75": 1.053,
+    "p90": 1.47
+   },
+   "secRunnerUpAlready90": 17.6
+  }
+ },
+ "configs": {
+  "l0.5-m0.1": {
+   "cfg": {
+    "lambda": 0.5,
+    "mu": 0.1
+   },
+   "rescaled": false,
+   "byBank": {
+    "bank1|signal": {
+     "n": 1056,
+     "combos": 519,
+     "top10": 11.4,
+     "Hcombo": 8.572,
+     "Hp": 3.554,
+     "Hs": 3.534,
+     "Hsh": 3.566,
+     "maxP": {
+      "k": "creator",
+      "v": 11.553030303030303
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 12.215909090909092
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 10.606060606060606
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 19.6,
+     "shNotInteg": 52.7,
+     "sec90": 25.2,
+     "sec90integ": 14.5,
+     "secSameMotive": 14.3,
+     "secOpposite": 4.5,
+     "shWithin30": 47.9,
+     "shWithin30integ": 11.3,
+     "who": {
+      "chartOnly": 21.5,
+      "complementOnly": 8,
+      "both": 11.6,
+      "neither": 58.9,
+      "noBirthRunChangesS": 42.1
+     },
+     "flip": {
+      "p": 14.1,
+      "s": 52,
+      "sWhenPSame": 45.8,
+      "sh": 20.6,
+      "combo": 56.7
+     },
+     "planted": 44.7,
+     "plantedInteg": 44.3,
+     "plantedLive": 44.8,
+     "branch": {
+      "items": 12.1,
+      "blend": 47.3,
+      "fallback": 40.5
+     },
+     "live": {
+      "n": 1056,
+      "combos": 433,
+      "top10": 19.9,
+      "Hcombo": 8.047,
+      "Hp": 3.16,
+      "Hs": 2.996,
+      "Hsh": 3.488,
+      "maxP": {
+       "k": "sage",
+       "v": 23.579545454545453
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 25.189393939393938
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 15.530303030303031
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 487,
+      "top10": 15.4,
+      "Hcombo": 8.356,
+      "Hp": 3.554,
+      "Hs": 3.497,
+      "Hsh": 3.563,
+      "maxP": {
+       "k": "creator",
+       "v": 11.553030303030303
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.541666666666666
+      },
+      "maxSh": {
+       "k": "naive",
+       "v": 11.837121212121213
+      }
+     }
+    },
+    "bank1|zero": {
+     "n": 624,
+     "combos": 334,
+     "top10": 18.3,
+     "Hcombo": 7.867,
+     "Hp": 3.46,
+     "Hs": 3.552,
+     "Hsh": 3.54,
+     "maxP": {
+      "k": "innocent",
+      "v": 12.66025641025641
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 13.461538461538462
+     },
+     "maxSh": {
+      "k": "striver",
+      "v": 12.5
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 27.4,
+     "shNotInteg": 75.2,
+     "sec90": 35.4,
+     "sec90integ": 18.3,
+     "secSameMotive": 13.6,
+     "secOpposite": 2.2,
+     "shWithin30": 62.3,
+     "shWithin30integ": 8.3,
+     "who": {
+      "chartOnly": 29.3,
+      "complementOnly": 11.7,
+      "both": 15.7,
+      "neither": 43.3,
+      "noBirthRunChangesS": 63.1
+     },
+     "flip": {
+      "p": 44.4,
+      "s": 65.7,
+      "sWhenPSame": 49.9,
+      "sh": 47,
+      "combo": 75.3
+     },
+     "planted": 9.3,
+     "plantedInteg": 8.7,
+     "plantedLive": 8,
+     "branch": {
+      "items": 4,
+      "blend": 40.1,
+      "fallback": 55.9
+     },
+     "live": {
+      "n": 624,
+      "combos": 189,
+      "top10": 41.5,
+      "Hcombo": 6.463,
+      "Hp": 2.158,
+      "Hs": 2.751,
+      "Hsh": 3.224,
+      "maxP": {
+       "k": "sage",
+       "v": 39.90384615384615
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 26.442307692307693
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 23.557692307692307
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 320,
+      "top10": 19.2,
+      "Hcombo": 7.763,
+      "Hp": 3.46,
+      "Hs": 3.576,
+      "Hsh": 3.555,
+      "maxP": {
+       "k": "innocent",
+       "v": 12.66025641025641
+      },
+      "maxS": {
+       "k": "explorer",
+       "v": 10.096153846153847
+      },
+      "maxSh": {
+       "k": "martyr",
+       "v": 10.576923076923077
+      }
+     }
+    },
+    "bank2|signal": {
+     "n": 1056,
+     "combos": 482,
+     "top10": 15.2,
+     "Hcombo": 8.344,
+     "Hp": 3.56,
+     "Hs": 3.518,
+     "Hsh": 3.572,
+     "maxP": {
+      "k": "creator",
+      "v": 11.363636363636363
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 12.31060606060606
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 10.132575757575758
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 18.6,
+     "shNotInteg": 54.5,
+     "sec90": 24,
+     "sec90integ": 14.8,
+     "secSameMotive": 16.2,
+     "secOpposite": 4.5,
+     "shWithin30": 49.1,
+     "shWithin30integ": 9.7,
+     "who": {
+      "chartOnly": 21.6,
+      "complementOnly": 7.8,
+      "both": 10.8,
+      "neither": 59.8,
+      "noBirthRunChangesS": 45.2
+     },
+     "flip": {
+      "p": 22.9,
+      "s": 53.8,
+      "sWhenPSame": 43.5,
+      "sh": 24.4,
+      "combo": 59.4
+     },
+     "planted": 43,
+     "plantedInteg": 43.8,
+     "plantedLive": 42.6,
+     "branch": {
+      "items": 12.6,
+      "blend": 46.6,
+      "fallback": 40.8
+     },
+     "live": {
+      "n": 1056,
+      "combos": 430,
+      "top10": 19.3,
+      "Hcombo": 8.033,
+      "Hp": 2.963,
+      "Hs": 3.268,
+      "Hsh": 3.473,
+      "maxP": {
+       "k": "sage",
+       "v": 32.765151515151516
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 22.916666666666668
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 17.329545454545453
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 475,
+      "top10": 18.6,
+      "Hcombo": 8.221,
+      "Hp": 3.56,
+      "Hs": 3.511,
+      "Hsh": 3.569,
+      "maxP": {
+       "k": "creator",
+       "v": 11.363636363636363
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.068181818181818
+      },
+      "maxSh": {
+       "k": "tyrant",
+       "v": 10.606060606060606
+      }
+     }
+    },
+    "bank2|zero": {
+     "n": 624,
+     "combos": 324,
+     "top10": 20.4,
+     "Hcombo": 7.794,
+     "Hp": 3.394,
+     "Hs": 3.425,
+     "Hsh": 3.556,
+     "maxP": {
+      "k": "warrior",
+      "v": 17.628205128205128
+     },
+     "maxS": {
+      "k": "warrior",
+      "v": 14.903846153846153
+     },
+     "maxSh": {
+      "k": "naive",
+      "v": 11.217948717948717
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 28.4,
+     "shNotInteg": 72.9,
+     "sec90": 31.9,
+     "sec90integ": 17.6,
+     "secSameMotive": 9.1,
+     "secOpposite": 1.8,
+     "shWithin30": 62.3,
+     "shWithin30integ": 8,
+     "who": {
+      "chartOnly": 27.7,
+      "complementOnly": 12.3,
+      "both": 16,
+      "neither": 43.9,
+      "noBirthRunChangesS": 61.2
+     },
+     "flip": {
+      "p": 45.4,
+      "s": 72.1,
+      "sWhenPSame": 60.4,
+      "sh": 48.4,
+      "combo": 80.4
+     },
+     "planted": 8.3,
+     "plantedInteg": 8.8,
+     "plantedLive": 8.5,
+     "branch": {
+      "items": 3.4,
+      "blend": 41.8,
+      "fallback": 54.8
+     },
+     "live": {
+      "n": 624,
+      "combos": 180,
+      "top10": 43.6,
+      "Hcombo": 6.274,
+      "Hp": 1.9,
+      "Hs": 2.759,
+      "Hsh": 3.174,
+      "maxP": {
+       "k": "sage",
+       "v": 51.76282051282051
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 29.96794871794872
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 29.006410256410255
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 312,
+      "top10": 17.5,
+      "Hcombo": 7.766,
+      "Hp": 3.394,
+      "Hs": 3.463,
+      "Hsh": 3.533,
+      "maxP": {
+       "k": "warrior",
+       "v": 17.628205128205128
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 14.102564102564102
+      },
+      "maxSh": {
+       "k": "destroyer",
+       "v": 12.820512820512821
+      }
+     }
+    }
+   }
+  },
+  "l0.5-m0.25": {
+   "cfg": {
+    "lambda": 0.5,
+    "mu": 0.25
+   },
+   "rescaled": false,
+   "byBank": {
+    "bank1|signal": {
+     "n": 1056,
+     "combos": 486,
+     "top10": 13.1,
+     "Hcombo": 8.394,
+     "Hp": 3.554,
+     "Hs": 3.534,
+     "Hsh": 3.571,
+     "maxP": {
+      "k": "creator",
+      "v": 11.553030303030303
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 12.215909090909092
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 9.848484848484848
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 19.6,
+     "shNotInteg": 58.1,
+     "sec90": 25.2,
+     "sec90integ": 14.5,
+     "secSameMotive": 14.3,
+     "secOpposite": 4.5,
+     "shWithin30": 55.4,
+     "shWithin30integ": 11.3,
+     "who": {
+      "chartOnly": 21.5,
+      "complementOnly": 8,
+      "both": 11.6,
+      "neither": 58.9,
+      "noBirthRunChangesS": 42.1
+     },
+     "flip": {
+      "p": 14.1,
+      "s": 52,
+      "sWhenPSame": 45.8,
+      "sh": 24.1,
+      "combo": 57.1
+     },
+     "planted": 41,
+     "plantedInteg": 44.3,
+     "plantedLive": 44.8,
+     "branch": {
+      "items": 12.1,
+      "blend": 40.4,
+      "fallback": 47.4
+     },
+     "live": {
+      "n": 1056,
+      "combos": 433,
+      "top10": 19.9,
+      "Hcombo": 8.047,
+      "Hp": 3.16,
+      "Hs": 2.996,
+      "Hsh": 3.488,
+      "maxP": {
+       "k": "sage",
+       "v": 23.579545454545453
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 25.189393939393938
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 15.530303030303031
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 487,
+      "top10": 15.4,
+      "Hcombo": 8.356,
+      "Hp": 3.554,
+      "Hs": 3.497,
+      "Hsh": 3.563,
+      "maxP": {
+       "k": "creator",
+       "v": 11.553030303030303
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.541666666666666
+      },
+      "maxSh": {
+       "k": "naive",
+       "v": 11.837121212121213
+      }
+     }
+    },
+    "bank1|zero": {
+     "n": 624,
+     "combos": 299,
+     "top10": 19.2,
+     "Hcombo": 7.666,
+     "Hp": 3.46,
+     "Hs": 3.552,
+     "Hsh": 3.536,
+     "maxP": {
+      "k": "innocent",
+      "v": 12.66025641025641
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 13.461538461538462
+     },
+     "maxSh": {
+      "k": "striver",
+      "v": 12.01923076923077
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 27.4,
+     "shNotInteg": 81.7,
+     "sec90": 35.4,
+     "sec90integ": 18.3,
+     "secSameMotive": 13.6,
+     "secOpposite": 2.2,
+     "shWithin30": 71.8,
+     "shWithin30integ": 8.3,
+     "who": {
+      "chartOnly": 29.3,
+      "complementOnly": 11.7,
+      "both": 15.7,
+      "neither": 43.3,
+      "noBirthRunChangesS": 63.1
+     },
+     "flip": {
+      "p": 44.4,
+      "s": 65.7,
+      "sWhenPSame": 49.9,
+      "sh": 52.6,
+      "combo": 75.8
+     },
+     "planted": 9.5,
+     "plantedInteg": 8.7,
+     "plantedLive": 8,
+     "branch": {
+      "items": 4,
+      "blend": 31.4,
+      "fallback": 64.6
+     },
+     "live": {
+      "n": 624,
+      "combos": 189,
+      "top10": 41.5,
+      "Hcombo": 6.463,
+      "Hp": 2.158,
+      "Hs": 2.751,
+      "Hsh": 3.224,
+      "maxP": {
+       "k": "sage",
+       "v": 39.90384615384615
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 26.442307692307693
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 23.557692307692307
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 320,
+      "top10": 19.2,
+      "Hcombo": 7.763,
+      "Hp": 3.46,
+      "Hs": 3.576,
+      "Hsh": 3.555,
+      "maxP": {
+       "k": "innocent",
+       "v": 12.66025641025641
+      },
+      "maxS": {
+       "k": "explorer",
+       "v": 10.096153846153847
+      },
+      "maxSh": {
+       "k": "martyr",
+       "v": 10.576923076923077
+      }
+     }
+    },
+    "bank2|signal": {
+     "n": 1056,
+     "combos": 456,
+     "top10": 16.9,
+     "Hcombo": 8.18,
+     "Hp": 3.56,
+     "Hs": 3.518,
+     "Hsh": 3.569,
+     "maxP": {
+      "k": "creator",
+      "v": 11.363636363636363
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 12.31060606060606
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 10.511363636363637
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 18.6,
+     "shNotInteg": 60.6,
+     "sec90": 24,
+     "sec90integ": 14.8,
+     "secSameMotive": 16.2,
+     "secOpposite": 4.5,
+     "shWithin30": 56.8,
+     "shWithin30integ": 9.7,
+     "who": {
+      "chartOnly": 21.6,
+      "complementOnly": 7.8,
+      "both": 10.8,
+      "neither": 59.8,
+      "noBirthRunChangesS": 45.2
+     },
+     "flip": {
+      "p": 22.9,
+      "s": 53.8,
+      "sWhenPSame": 43.5,
+      "sh": 27.5,
+      "combo": 59.5
+     },
+     "planted": 39.3,
+     "plantedInteg": 43.8,
+     "plantedLive": 42.6,
+     "branch": {
+      "items": 12.6,
+      "blend": 39.3,
+      "fallback": 48.1
+     },
+     "live": {
+      "n": 1056,
+      "combos": 430,
+      "top10": 19.3,
+      "Hcombo": 8.033,
+      "Hp": 2.963,
+      "Hs": 3.268,
+      "Hsh": 3.473,
+      "maxP": {
+       "k": "sage",
+       "v": 32.765151515151516
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 22.916666666666668
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 17.329545454545453
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 475,
+      "top10": 18.6,
+      "Hcombo": 8.221,
+      "Hp": 3.56,
+      "Hs": 3.511,
+      "Hsh": 3.569,
+      "maxP": {
+       "k": "creator",
+       "v": 11.363636363636363
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.068181818181818
+      },
+      "maxSh": {
+       "k": "tyrant",
+       "v": 10.606060606060606
+      }
+     }
+    },
+    "bank2|zero": {
+     "n": 624,
+     "combos": 296,
+     "top10": 22.6,
+     "Hcombo": 7.591,
+     "Hp": 3.394,
+     "Hs": 3.425,
+     "Hsh": 3.563,
+     "maxP": {
+      "k": "warrior",
+      "v": 17.628205128205128
+     },
+     "maxS": {
+      "k": "warrior",
+      "v": 14.903846153846153
+     },
+     "maxSh": {
+      "k": "naive",
+      "v": 10.416666666666666
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 28.4,
+     "shNotInteg": 77.9,
+     "sec90": 31.9,
+     "sec90integ": 17.6,
+     "secSameMotive": 9.1,
+     "secOpposite": 1.8,
+     "shWithin30": 69.7,
+     "shWithin30integ": 8,
+     "who": {
+      "chartOnly": 27.7,
+      "complementOnly": 12.3,
+      "both": 16,
+      "neither": 43.9,
+      "noBirthRunChangesS": 61.2
+     },
+     "flip": {
+      "p": 45.4,
+      "s": 72.1,
+      "sWhenPSame": 60.4,
+      "sh": 53.8,
+      "combo": 80.9
+     },
+     "planted": 8.8,
+     "plantedInteg": 8.8,
+     "plantedLive": 8.5,
+     "branch": {
+      "items": 3.4,
+      "blend": 35.1,
+      "fallback": 61.5
+     },
+     "live": {
+      "n": 624,
+      "combos": 180,
+      "top10": 43.6,
+      "Hcombo": 6.274,
+      "Hp": 1.9,
+      "Hs": 2.759,
+      "Hsh": 3.174,
+      "maxP": {
+       "k": "sage",
+       "v": 51.76282051282051
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 29.96794871794872
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 29.006410256410255
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 312,
+      "top10": 17.5,
+      "Hcombo": 7.766,
+      "Hp": 3.394,
+      "Hs": 3.463,
+      "Hsh": 3.533,
+      "maxP": {
+       "k": "warrior",
+       "v": 17.628205128205128
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 14.102564102564102
+      },
+      "maxSh": {
+       "k": "destroyer",
+       "v": 12.820512820512821
+      }
+     }
+    }
+   }
+  },
+  "l0.5-m0.5": {
+   "cfg": {
+    "lambda": 0.5,
+    "mu": 0.5
+   },
+   "rescaled": false,
+   "byBank": {
+    "bank1|signal": {
+     "n": 1056,
+     "combos": 433,
+     "top10": 14.7,
+     "Hcombo": 8.137,
+     "Hp": 3.554,
+     "Hs": 3.534,
+     "Hsh": 3.56,
+     "maxP": {
+      "k": "creator",
+      "v": 11.553030303030303
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 12.215909090909092
+     },
+     "maxSh": {
+      "k": "destroyer",
+      "v": 10.321969696969697
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 19.6,
+     "shNotInteg": 64.8,
+     "sec90": 25.2,
+     "sec90integ": 14.5,
+     "secSameMotive": 14.3,
+     "secOpposite": 4.5,
+     "shWithin30": 64,
+     "shWithin30integ": 11.3,
+     "who": {
+      "chartOnly": 21.5,
+      "complementOnly": 8,
+      "both": 11.6,
+      "neither": 58.9,
+      "noBirthRunChangesS": 42.1
+     },
+     "flip": {
+      "p": 14.1,
+      "s": 52,
+      "sWhenPSame": 45.8,
+      "sh": 26.2,
+      "combo": 56.9
+     },
+     "planted": 35.3,
+     "plantedInteg": 44.3,
+     "plantedLive": 44.8,
+     "branch": {
+      "items": 12.1,
+      "blend": 33,
+      "fallback": 54.9
+     },
+     "live": {
+      "n": 1056,
+      "combos": 433,
+      "top10": 19.9,
+      "Hcombo": 8.047,
+      "Hp": 3.16,
+      "Hs": 2.996,
+      "Hsh": 3.488,
+      "maxP": {
+       "k": "sage",
+       "v": 23.579545454545453
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 25.189393939393938
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 15.530303030303031
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 487,
+      "top10": 15.4,
+      "Hcombo": 8.356,
+      "Hp": 3.554,
+      "Hs": 3.497,
+      "Hsh": 3.563,
+      "maxP": {
+       "k": "creator",
+       "v": 11.553030303030303
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.541666666666666
+      },
+      "maxSh": {
+       "k": "naive",
+       "v": 11.837121212121213
+      }
+     }
+    },
+    "bank1|zero": {
+     "n": 624,
+     "combos": 261,
+     "top10": 22.3,
+     "Hcombo": 7.403,
+     "Hp": 3.46,
+     "Hs": 3.552,
+     "Hsh": 3.533,
+     "maxP": {
+      "k": "innocent",
+      "v": 12.66025641025641
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 13.461538461538462
+     },
+     "maxSh": {
+      "k": "striver",
+      "v": 11.378205128205128
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 27.4,
+     "shNotInteg": 85.1,
+     "sec90": 35.4,
+     "sec90integ": 18.3,
+     "secSameMotive": 13.6,
+     "secOpposite": 2.2,
+     "shWithin30": 80.4,
+     "shWithin30integ": 8.3,
+     "who": {
+      "chartOnly": 29.3,
+      "complementOnly": 11.7,
+      "both": 15.7,
+      "neither": 43.3,
+      "noBirthRunChangesS": 63.1
+     },
+     "flip": {
+      "p": 44.4,
+      "s": 65.7,
+      "sWhenPSame": 49.9,
+      "sh": 55.3,
+      "combo": 76.6
+     },
+     "planted": 9.6,
+     "plantedInteg": 8.7,
+     "plantedLive": 8,
+     "branch": {
+      "items": 4,
+      "blend": 23.4,
+      "fallback": 72.6
+     },
+     "live": {
+      "n": 624,
+      "combos": 189,
+      "top10": 41.5,
+      "Hcombo": 6.463,
+      "Hp": 2.158,
+      "Hs": 2.751,
+      "Hsh": 3.224,
+      "maxP": {
+       "k": "sage",
+       "v": 39.90384615384615
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 26.442307692307693
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 23.557692307692307
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 320,
+      "top10": 19.2,
+      "Hcombo": 7.763,
+      "Hp": 3.46,
+      "Hs": 3.576,
+      "Hsh": 3.555,
+      "maxP": {
+       "k": "innocent",
+       "v": 12.66025641025641
+      },
+      "maxS": {
+       "k": "explorer",
+       "v": 10.096153846153847
+      },
+      "maxSh": {
+       "k": "martyr",
+       "v": 10.576923076923077
+      }
+     }
+    },
+    "bank2|signal": {
+     "n": 1056,
+     "combos": 419,
+     "top10": 19.2,
+     "Hcombo": 7.941,
+     "Hp": 3.56,
+     "Hs": 3.518,
+     "Hsh": 3.564,
+     "maxP": {
+      "k": "creator",
+      "v": 11.363636363636363
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 12.31060606060606
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 10.416666666666666
+     },
+     "failsVsLive": [
+      "combos",
+      "Hcombo"
+     ],
+     "secNotRunnerUp": 18.6,
+     "shNotInteg": 67.9,
+     "sec90": 24,
+     "sec90integ": 14.8,
+     "secSameMotive": 16.2,
+     "secOpposite": 4.5,
+     "shWithin30": 66,
+     "shWithin30integ": 9.7,
+     "who": {
+      "chartOnly": 21.6,
+      "complementOnly": 7.8,
+      "both": 10.8,
+      "neither": 59.8,
+      "noBirthRunChangesS": 45.2
+     },
+     "flip": {
+      "p": 22.9,
+      "s": 53.8,
+      "sWhenPSame": 43.5,
+      "sh": 31.9,
+      "combo": 60.9
+     },
+     "planted": 33,
+     "plantedInteg": 43.8,
+     "plantedLive": 42.6,
+     "branch": {
+      "items": 12.6,
+      "blend": 31.8,
+      "fallback": 55.6
+     },
+     "live": {
+      "n": 1056,
+      "combos": 430,
+      "top10": 19.3,
+      "Hcombo": 8.033,
+      "Hp": 2.963,
+      "Hs": 3.268,
+      "Hsh": 3.473,
+      "maxP": {
+       "k": "sage",
+       "v": 32.765151515151516
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 22.916666666666668
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 17.329545454545453
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 475,
+      "top10": 18.6,
+      "Hcombo": 8.221,
+      "Hp": 3.56,
+      "Hs": 3.511,
+      "Hsh": 3.569,
+      "maxP": {
+       "k": "creator",
+       "v": 11.363636363636363
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.068181818181818
+      },
+      "maxSh": {
+       "k": "tyrant",
+       "v": 10.606060606060606
+      }
+     }
+    },
+    "bank2|zero": {
+     "n": 624,
+     "combos": 252,
+     "top10": 24.8,
+     "Hcombo": 7.317,
+     "Hp": 3.394,
+     "Hs": 3.425,
+     "Hsh": 3.559,
+     "maxP": {
+      "k": "warrior",
+      "v": 17.628205128205128
+     },
+     "maxS": {
+      "k": "warrior",
+      "v": 14.903846153846153
+     },
+     "maxSh": {
+      "k": "wanderer",
+      "v": 10.256410256410257
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 28.4,
+     "shNotInteg": 84,
+     "sec90": 31.9,
+     "sec90integ": 17.6,
+     "secSameMotive": 9.1,
+     "secOpposite": 1.8,
+     "shWithin30": 78.8,
+     "shWithin30integ": 8,
+     "who": {
+      "chartOnly": 27.7,
+      "complementOnly": 12.3,
+      "both": 16,
+      "neither": 43.9,
+      "noBirthRunChangesS": 61.2
+     },
+     "flip": {
+      "p": 45.4,
+      "s": 72.1,
+      "sWhenPSame": 60.4,
+      "sh": 58.5,
+      "combo": 81.1
+     },
+     "planted": 8.7,
+     "plantedInteg": 8.8,
+     "plantedLive": 8.5,
+     "branch": {
+      "items": 3.4,
+      "blend": 26,
+      "fallback": 70.7
+     },
+     "live": {
+      "n": 624,
+      "combos": 180,
+      "top10": 43.6,
+      "Hcombo": 6.274,
+      "Hp": 1.9,
+      "Hs": 2.759,
+      "Hsh": 3.174,
+      "maxP": {
+       "k": "sage",
+       "v": 51.76282051282051
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 29.96794871794872
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 29.006410256410255
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 312,
+      "top10": 17.5,
+      "Hcombo": 7.766,
+      "Hp": 3.394,
+      "Hs": 3.463,
+      "Hsh": 3.533,
+      "maxP": {
+       "k": "warrior",
+       "v": 17.628205128205128
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 14.102564102564102
+      },
+      "maxSh": {
+       "k": "destroyer",
+       "v": 12.820512820512821
+      }
+     }
+    }
+   }
+  },
+  "l1-m0.1": {
+   "cfg": {
+    "lambda": 1,
+    "mu": 0.1
+   },
+   "rescaled": false,
+   "byBank": {
+    "bank1|signal": {
+     "n": 1056,
+     "combos": 503,
+     "top10": 12.3,
+     "Hcombo": 8.51,
+     "Hp": 3.554,
+     "Hs": 3.544,
+     "Hsh": 3.564,
+     "maxP": {
+      "k": "creator",
+      "v": 11.553030303030303
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 10.984848484848484
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 10.511363636363637
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 34,
+     "shNotInteg": 52.7,
+     "sec90": 36.2,
+     "sec90integ": 14.5,
+     "secSameMotive": 9.9,
+     "secOpposite": 2,
+     "shWithin30": 47.5,
+     "shWithin30integ": 11.3,
+     "who": {
+      "chartOnly": 17,
+      "complementOnly": 18,
+      "both": 16,
+      "neither": 49,
+      "noBirthRunChangesS": 41.3
+     },
+     "flip": {
+      "p": 14.1,
+      "s": 49,
+      "sWhenPSame": 43.1,
+      "sh": 21.5,
+      "combo": 55.3
+     },
+     "planted": 45.4,
+     "plantedInteg": 44.3,
+     "plantedLive": 44.8,
+     "branch": {
+      "items": 12.1,
+      "blend": 47.3,
+      "fallback": 40.6
+     },
+     "live": {
+      "n": 1056,
+      "combos": 433,
+      "top10": 19.9,
+      "Hcombo": 8.047,
+      "Hp": 3.16,
+      "Hs": 2.996,
+      "Hsh": 3.488,
+      "maxP": {
+       "k": "sage",
+       "v": 23.579545454545453
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 25.189393939393938
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 15.530303030303031
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 487,
+      "top10": 15.4,
+      "Hcombo": 8.356,
+      "Hp": 3.554,
+      "Hs": 3.497,
+      "Hsh": 3.563,
+      "maxP": {
+       "k": "creator",
+       "v": 11.553030303030303
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.541666666666666
+      },
+      "maxSh": {
+       "k": "naive",
+       "v": 11.837121212121213
+      }
+     }
+    },
+    "bank1|zero": {
+     "n": 624,
+     "combos": 308,
+     "top10": 21.5,
+     "Hcombo": 7.673,
+     "Hp": 3.46,
+     "Hs": 3.523,
+     "Hsh": 3.539,
+     "maxP": {
+      "k": "innocent",
+      "v": 12.66025641025641
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 14.743589743589743
+     },
+     "maxSh": {
+      "k": "manipulator",
+      "v": 11.538461538461538
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 45.7,
+     "shNotInteg": 74.7,
+     "sec90": 49,
+     "sec90integ": 18.3,
+     "secSameMotive": 7.9,
+     "secOpposite": 0.3,
+     "shWithin30": 61.5,
+     "shWithin30integ": 8.3,
+     "who": {
+      "chartOnly": 18.1,
+      "complementOnly": 25.6,
+      "both": 20,
+      "neither": 36.2,
+      "noBirthRunChangesS": 56.6
+     },
+     "flip": {
+      "p": 44.4,
+      "s": 62,
+      "sWhenPSame": 44.1,
+      "sh": 44.4,
+      "combo": 72.6
+     },
+     "planted": 9.9,
+     "plantedInteg": 8.7,
+     "plantedLive": 8,
+     "branch": {
+      "items": 4,
+      "blend": 40.7,
+      "fallback": 55.3
+     },
+     "live": {
+      "n": 624,
+      "combos": 189,
+      "top10": 41.5,
+      "Hcombo": 6.463,
+      "Hp": 2.158,
+      "Hs": 2.751,
+      "Hsh": 3.224,
+      "maxP": {
+       "k": "sage",
+       "v": 39.90384615384615
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 26.442307692307693
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 23.557692307692307
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 320,
+      "top10": 19.2,
+      "Hcombo": 7.763,
+      "Hp": 3.46,
+      "Hs": 3.576,
+      "Hsh": 3.555,
+      "maxP": {
+       "k": "innocent",
+       "v": 12.66025641025641
+      },
+      "maxS": {
+       "k": "explorer",
+       "v": 10.096153846153847
+      },
+      "maxSh": {
+       "k": "martyr",
+       "v": 10.576923076923077
+      }
+     }
+    },
+    "bank2|signal": {
+     "n": 1056,
+     "combos": 461,
+     "top10": 16.1,
+     "Hcombo": 8.281,
+     "Hp": 3.56,
+     "Hs": 3.496,
+     "Hsh": 3.57,
+     "maxP": {
+      "k": "creator",
+      "v": 11.363636363636363
+     },
+     "maxS": {
+      "k": "warrior",
+      "v": 12.594696969696969
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 10.416666666666666
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 33.8,
+     "shNotInteg": 54.4,
+     "sec90": 33.2,
+     "sec90integ": 14.8,
+     "secSameMotive": 11.9,
+     "secOpposite": 1,
+     "shWithin30": 48.8,
+     "shWithin30integ": 9.7,
+     "who": {
+      "chartOnly": 13.3,
+      "complementOnly": 18.5,
+      "both": 15.3,
+      "neither": 52.9,
+      "noBirthRunChangesS": 41
+     },
+     "flip": {
+      "p": 22.9,
+      "s": 52.1,
+      "sWhenPSame": 42,
+      "sh": 25.6,
+      "combo": 58.6
+     },
+     "planted": 43.4,
+     "plantedInteg": 43.8,
+     "plantedLive": 42.6,
+     "branch": {
+      "items": 12.6,
+      "blend": 47,
+      "fallback": 40.4
+     },
+     "live": {
+      "n": 1056,
+      "combos": 430,
+      "top10": 19.3,
+      "Hcombo": 8.033,
+      "Hp": 2.963,
+      "Hs": 3.268,
+      "Hsh": 3.473,
+      "maxP": {
+       "k": "sage",
+       "v": 32.765151515151516
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 22.916666666666668
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 17.329545454545453
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 475,
+      "top10": 18.6,
+      "Hcombo": 8.221,
+      "Hp": 3.56,
+      "Hs": 3.511,
+      "Hsh": 3.569,
+      "maxP": {
+       "k": "creator",
+       "v": 11.363636363636363
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.068181818181818
+      },
+      "maxSh": {
+       "k": "tyrant",
+       "v": 10.606060606060606
+      }
+     }
+    },
+    "bank2|zero": {
+     "n": 624,
+     "combos": 307,
+     "top10": 21.3,
+     "Hcombo": 7.657,
+     "Hp": 3.394,
+     "Hs": 3.442,
+     "Hsh": 3.553,
+     "maxP": {
+      "k": "warrior",
+      "v": 17.628205128205128
+     },
+     "maxS": {
+      "k": "warrior",
+      "v": 13.942307692307692
+     },
+     "maxSh": {
+      "k": "tyrant",
+      "v": 10.897435897435898
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 41.8,
+     "shNotInteg": 72.6,
+     "sec90": 42.3,
+     "sec90integ": 17.6,
+     "secSameMotive": 6.6,
+     "secOpposite": 0.8,
+     "shWithin30": 62.2,
+     "shWithin30integ": 8,
+     "who": {
+      "chartOnly": 18.9,
+      "complementOnly": 21.8,
+      "both": 20,
+      "neither": 39.3,
+      "noBirthRunChangesS": 57.5
+     },
+     "flip": {
+      "p": 45.4,
+      "s": 68.3,
+      "sWhenPSame": 55.4,
+      "sh": 47.3,
+      "combo": 78.4
+     },
+     "planted": 9,
+     "plantedInteg": 8.8,
+     "plantedLive": 8.5,
+     "branch": {
+      "items": 3.4,
+      "blend": 41.5,
+      "fallback": 55.1
+     },
+     "live": {
+      "n": 624,
+      "combos": 180,
+      "top10": 43.6,
+      "Hcombo": 6.274,
+      "Hp": 1.9,
+      "Hs": 2.759,
+      "Hsh": 3.174,
+      "maxP": {
+       "k": "sage",
+       "v": 51.76282051282051
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 29.96794871794872
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 29.006410256410255
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 312,
+      "top10": 17.5,
+      "Hcombo": 7.766,
+      "Hp": 3.394,
+      "Hs": 3.463,
+      "Hsh": 3.533,
+      "maxP": {
+       "k": "warrior",
+       "v": 17.628205128205128
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 14.102564102564102
+      },
+      "maxSh": {
+       "k": "destroyer",
+       "v": 12.820512820512821
+      }
+     }
+    }
+   }
+  },
+  "l1-m0.25": {
+   "cfg": {
+    "lambda": 1,
+    "mu": 0.25
+   },
+   "rescaled": false,
+   "byBank": {
+    "bank1|signal": {
+     "n": 1056,
+     "combos": 467,
+     "top10": 14.7,
+     "Hcombo": 8.302,
+     "Hp": 3.554,
+     "Hs": 3.544,
+     "Hsh": 3.568,
+     "maxP": {
+      "k": "creator",
+      "v": 11.553030303030303
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 10.984848484848484
+     },
+     "maxSh": {
+      "k": "destroyer",
+      "v": 10.416666666666666
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 34,
+     "shNotInteg": 59.1,
+     "sec90": 36.2,
+     "sec90integ": 14.5,
+     "secSameMotive": 9.9,
+     "secOpposite": 2,
+     "shWithin30": 55.8,
+     "shWithin30integ": 11.3,
+     "who": {
+      "chartOnly": 17,
+      "complementOnly": 18,
+      "both": 16,
+      "neither": 49,
+      "noBirthRunChangesS": 41.3
+     },
+     "flip": {
+      "p": 14.1,
+      "s": 49,
+      "sWhenPSame": 43.1,
+      "sh": 25,
+      "combo": 55.9
+     },
+     "planted": 41.1,
+     "plantedInteg": 44.3,
+     "plantedLive": 44.8,
+     "branch": {
+      "items": 12.1,
+      "blend": 39.5,
+      "fallback": 48.4
+     },
+     "live": {
+      "n": 1056,
+      "combos": 433,
+      "top10": 19.9,
+      "Hcombo": 8.047,
+      "Hp": 3.16,
+      "Hs": 2.996,
+      "Hsh": 3.488,
+      "maxP": {
+       "k": "sage",
+       "v": 23.579545454545453
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 25.189393939393938
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 15.530303030303031
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 487,
+      "top10": 15.4,
+      "Hcombo": 8.356,
+      "Hp": 3.554,
+      "Hs": 3.497,
+      "Hsh": 3.563,
+      "maxP": {
+       "k": "creator",
+       "v": 11.553030303030303
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.541666666666666
+      },
+      "maxSh": {
+       "k": "naive",
+       "v": 11.837121212121213
+      }
+     }
+    },
+    "bank1|zero": {
+     "n": 624,
+     "combos": 279,
+     "top10": 22.6,
+     "Hcombo": 7.483,
+     "Hp": 3.46,
+     "Hs": 3.523,
+     "Hsh": 3.538,
+     "maxP": {
+      "k": "innocent",
+      "v": 12.66025641025641
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 14.743589743589743
+     },
+     "maxSh": {
+      "k": "manipulator",
+      "v": 11.698717948717949
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 45.7,
+     "shNotInteg": 80.3,
+     "sec90": 49,
+     "sec90integ": 18.3,
+     "secSameMotive": 7.9,
+     "secOpposite": 0.3,
+     "shWithin30": 69.9,
+     "shWithin30integ": 8.3,
+     "who": {
+      "chartOnly": 18.1,
+      "complementOnly": 25.6,
+      "both": 20,
+      "neither": 36.2,
+      "noBirthRunChangesS": 56.6
+     },
+     "flip": {
+      "p": 44.4,
+      "s": 62,
+      "sWhenPSame": 44.1,
+      "sh": 50.3,
+      "combo": 73.1
+     },
+     "planted": 9.8,
+     "plantedInteg": 8.7,
+     "plantedLive": 8,
+     "branch": {
+      "items": 4,
+      "blend": 33.3,
+      "fallback": 62.7
+     },
+     "live": {
+      "n": 624,
+      "combos": 189,
+      "top10": 41.5,
+      "Hcombo": 6.463,
+      "Hp": 2.158,
+      "Hs": 2.751,
+      "Hsh": 3.224,
+      "maxP": {
+       "k": "sage",
+       "v": 39.90384615384615
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 26.442307692307693
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 23.557692307692307
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 320,
+      "top10": 19.2,
+      "Hcombo": 7.763,
+      "Hp": 3.46,
+      "Hs": 3.576,
+      "Hsh": 3.555,
+      "maxP": {
+       "k": "innocent",
+       "v": 12.66025641025641
+      },
+      "maxS": {
+       "k": "explorer",
+       "v": 10.096153846153847
+      },
+      "maxSh": {
+       "k": "martyr",
+       "v": 10.576923076923077
+      }
+     }
+    },
+    "bank2|signal": {
+     "n": 1056,
+     "combos": 438,
+     "top10": 18,
+     "Hcombo": 8.117,
+     "Hp": 3.56,
+     "Hs": 3.496,
+     "Hsh": 3.569,
+     "maxP": {
+      "k": "creator",
+      "v": 11.363636363636363
+     },
+     "maxS": {
+      "k": "warrior",
+      "v": 12.594696969696969
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 10.890151515151516
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 33.8,
+     "shNotInteg": 60.9,
+     "sec90": 33.2,
+     "sec90integ": 14.8,
+     "secSameMotive": 11.9,
+     "secOpposite": 1,
+     "shWithin30": 56.7,
+     "shWithin30integ": 9.7,
+     "who": {
+      "chartOnly": 13.3,
+      "complementOnly": 18.5,
+      "both": 15.3,
+      "neither": 52.9,
+      "noBirthRunChangesS": 41
+     },
+     "flip": {
+      "p": 22.9,
+      "s": 52.1,
+      "sWhenPSame": 42,
+      "sh": 29,
+      "combo": 58.9
+     },
+     "planted": 39.3,
+     "plantedInteg": 43.8,
+     "plantedLive": 42.6,
+     "branch": {
+      "items": 12.6,
+      "blend": 39.4,
+      "fallback": 48
+     },
+     "live": {
+      "n": 1056,
+      "combos": 430,
+      "top10": 19.3,
+      "Hcombo": 8.033,
+      "Hp": 2.963,
+      "Hs": 3.268,
+      "Hsh": 3.473,
+      "maxP": {
+       "k": "sage",
+       "v": 32.765151515151516
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 22.916666666666668
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 17.329545454545453
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 475,
+      "top10": 18.6,
+      "Hcombo": 8.221,
+      "Hp": 3.56,
+      "Hs": 3.511,
+      "Hsh": 3.569,
+      "maxP": {
+       "k": "creator",
+       "v": 11.363636363636363
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.068181818181818
+      },
+      "maxSh": {
+       "k": "tyrant",
+       "v": 10.606060606060606
+      }
+     }
+    },
+    "bank2|zero": {
+     "n": 624,
+     "combos": 279,
+     "top10": 23.6,
+     "Hcombo": 7.444,
+     "Hp": 3.394,
+     "Hs": 3.442,
+     "Hsh": 3.558,
+     "maxP": {
+      "k": "warrior",
+      "v": 17.628205128205128
+     },
+     "maxS": {
+      "k": "warrior",
+      "v": 13.942307692307692
+     },
+     "maxSh": {
+      "k": "tyrant",
+      "v": 10.897435897435898
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 41.8,
+     "shNotInteg": 77.6,
+     "sec90": 42.3,
+     "sec90integ": 17.6,
+     "secSameMotive": 6.6,
+     "secOpposite": 0.8,
+     "shWithin30": 69.2,
+     "shWithin30integ": 8,
+     "who": {
+      "chartOnly": 18.9,
+      "complementOnly": 21.8,
+      "both": 20,
+      "neither": 39.3,
+      "noBirthRunChangesS": 57.5
+     },
+     "flip": {
+      "p": 45.4,
+      "s": 68.3,
+      "sWhenPSame": 55.4,
+      "sh": 53.4,
+      "combo": 78.8
+     },
+     "planted": 9.3,
+     "plantedInteg": 8.8,
+     "plantedLive": 8.5,
+     "branch": {
+      "items": 3.4,
+      "blend": 35.1,
+      "fallback": 61.5
+     },
+     "live": {
+      "n": 624,
+      "combos": 180,
+      "top10": 43.6,
+      "Hcombo": 6.274,
+      "Hp": 1.9,
+      "Hs": 2.759,
+      "Hsh": 3.174,
+      "maxP": {
+       "k": "sage",
+       "v": 51.76282051282051
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 29.96794871794872
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 29.006410256410255
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 312,
+      "top10": 17.5,
+      "Hcombo": 7.766,
+      "Hp": 3.394,
+      "Hs": 3.463,
+      "Hsh": 3.533,
+      "maxP": {
+       "k": "warrior",
+       "v": 17.628205128205128
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 14.102564102564102
+      },
+      "maxSh": {
+       "k": "destroyer",
+       "v": 12.820512820512821
+      }
+     }
+    }
+   }
+  },
+  "l1-m0.5": {
+   "cfg": {
+    "lambda": 1,
+    "mu": 0.5
+   },
+   "rescaled": false,
+   "byBank": {
+    "bank1|signal": {
+     "n": 1056,
+     "combos": 417,
+     "top10": 16.6,
+     "Hcombo": 8.049,
+     "Hp": 3.554,
+     "Hs": 3.544,
+     "Hsh": 3.556,
+     "maxP": {
+      "k": "creator",
+      "v": 11.553030303030303
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 10.984848484848484
+     },
+     "maxSh": {
+      "k": "destroyer",
+      "v": 11.268939393939394
+     },
+     "failsVsLive": [
+      "combos"
+     ],
+     "secNotRunnerUp": 34,
+     "shNotInteg": 65.6,
+     "sec90": 36.2,
+     "sec90integ": 14.5,
+     "secSameMotive": 9.9,
+     "secOpposite": 2,
+     "shWithin30": 64.1,
+     "shWithin30integ": 11.3,
+     "who": {
+      "chartOnly": 17,
+      "complementOnly": 18,
+      "both": 16,
+      "neither": 49,
+      "noBirthRunChangesS": 41.3
+     },
+     "flip": {
+      "p": 14.1,
+      "s": 49,
+      "sWhenPSame": 43.1,
+      "sh": 27.7,
+      "combo": 55.9
+     },
+     "planted": 35.4,
+     "plantedInteg": 44.3,
+     "plantedLive": 44.8,
+     "branch": {
+      "items": 12.1,
+      "blend": 32.1,
+      "fallback": 55.8
+     },
+     "live": {
+      "n": 1056,
+      "combos": 433,
+      "top10": 19.9,
+      "Hcombo": 8.047,
+      "Hp": 3.16,
+      "Hs": 2.996,
+      "Hsh": 3.488,
+      "maxP": {
+       "k": "sage",
+       "v": 23.579545454545453
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 25.189393939393938
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 15.530303030303031
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 487,
+      "top10": 15.4,
+      "Hcombo": 8.356,
+      "Hp": 3.554,
+      "Hs": 3.497,
+      "Hsh": 3.563,
+      "maxP": {
+       "k": "creator",
+       "v": 11.553030303030303
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.541666666666666
+      },
+      "maxSh": {
+       "k": "naive",
+       "v": 11.837121212121213
+      }
+     }
+    },
+    "bank1|zero": {
+     "n": 624,
+     "combos": 234,
+     "top10": 25.5,
+     "Hcombo": 7.157,
+     "Hp": 3.46,
+     "Hs": 3.523,
+     "Hsh": 3.539,
+     "maxP": {
+      "k": "innocent",
+      "v": 12.66025641025641
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 14.743589743589743
+     },
+     "maxSh": {
+      "k": "manipulator",
+      "v": 12.01923076923077
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 45.7,
+     "shNotInteg": 84.9,
+     "sec90": 49,
+     "sec90integ": 18.3,
+     "secSameMotive": 7.9,
+     "secOpposite": 0.3,
+     "shWithin30": 79.8,
+     "shWithin30integ": 8.3,
+     "who": {
+      "chartOnly": 18.1,
+      "complementOnly": 25.6,
+      "both": 20,
+      "neither": 36.2,
+      "noBirthRunChangesS": 56.6
+     },
+     "flip": {
+      "p": 44.4,
+      "s": 62,
+      "sWhenPSame": 44.1,
+      "sh": 54,
+      "combo": 73.9
+     },
+     "planted": 9.6,
+     "plantedInteg": 8.7,
+     "plantedLive": 8,
+     "branch": {
+      "items": 4,
+      "blend": 24.2,
+      "fallback": 71.8
+     },
+     "live": {
+      "n": 624,
+      "combos": 189,
+      "top10": 41.5,
+      "Hcombo": 6.463,
+      "Hp": 2.158,
+      "Hs": 2.751,
+      "Hsh": 3.224,
+      "maxP": {
+       "k": "sage",
+       "v": 39.90384615384615
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 26.442307692307693
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 23.557692307692307
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 320,
+      "top10": 19.2,
+      "Hcombo": 7.763,
+      "Hp": 3.46,
+      "Hs": 3.576,
+      "Hsh": 3.555,
+      "maxP": {
+       "k": "innocent",
+       "v": 12.66025641025641
+      },
+      "maxS": {
+       "k": "explorer",
+       "v": 10.096153846153847
+      },
+      "maxSh": {
+       "k": "martyr",
+       "v": 10.576923076923077
+      }
+     }
+    },
+    "bank2|signal": {
+     "n": 1056,
+     "combos": 394,
+     "top10": 21.2,
+     "Hcombo": 7.831,
+     "Hp": 3.56,
+     "Hs": 3.496,
+     "Hsh": 3.563,
+     "maxP": {
+      "k": "creator",
+      "v": 11.363636363636363
+     },
+     "maxS": {
+      "k": "warrior",
+      "v": 12.594696969696969
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 11.174242424242424
+     },
+     "failsVsLive": [
+      "combos",
+      "top10",
+      "Hcombo"
+     ],
+     "secNotRunnerUp": 33.8,
+     "shNotInteg": 68.4,
+     "sec90": 33.2,
+     "sec90integ": 14.8,
+     "secSameMotive": 11.9,
+     "secOpposite": 1,
+     "shWithin30": 66.7,
+     "shWithin30integ": 9.7,
+     "who": {
+      "chartOnly": 13.3,
+      "complementOnly": 18.5,
+      "both": 15.3,
+      "neither": 52.9,
+      "noBirthRunChangesS": 41
+     },
+     "flip": {
+      "p": 22.9,
+      "s": 52.1,
+      "sWhenPSame": 42,
+      "sh": 33.5,
+      "combo": 60.2
+     },
+     "planted": 32.7,
+     "plantedInteg": 43.8,
+     "plantedLive": 42.6,
+     "branch": {
+      "items": 12.6,
+      "blend": 31.2,
+      "fallback": 56.3
+     },
+     "live": {
+      "n": 1056,
+      "combos": 430,
+      "top10": 19.3,
+      "Hcombo": 8.033,
+      "Hp": 2.963,
+      "Hs": 3.268,
+      "Hsh": 3.473,
+      "maxP": {
+       "k": "sage",
+       "v": 32.765151515151516
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 22.916666666666668
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 17.329545454545453
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 475,
+      "top10": 18.6,
+      "Hcombo": 8.221,
+      "Hp": 3.56,
+      "Hs": 3.511,
+      "Hsh": 3.569,
+      "maxP": {
+       "k": "creator",
+       "v": 11.363636363636363
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.068181818181818
+      },
+      "maxSh": {
+       "k": "tyrant",
+       "v": 10.606060606060606
+      }
+     }
+    },
+    "bank2|zero": {
+     "n": 624,
+     "combos": 235,
+     "top10": 26.3,
+     "Hcombo": 7.136,
+     "Hp": 3.394,
+     "Hs": 3.442,
+     "Hsh": 3.555,
+     "maxP": {
+      "k": "warrior",
+      "v": 17.628205128205128
+     },
+     "maxS": {
+      "k": "warrior",
+      "v": 13.942307692307692
+     },
+     "maxSh": {
+      "k": "tyrant",
+      "v": 10.737179487179487
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 41.8,
+     "shNotInteg": 83.5,
+     "sec90": 42.3,
+     "sec90integ": 17.6,
+     "secSameMotive": 6.6,
+     "secOpposite": 0.8,
+     "shWithin30": 78.7,
+     "shWithin30integ": 8,
+     "who": {
+      "chartOnly": 18.9,
+      "complementOnly": 21.8,
+      "both": 20,
+      "neither": 39.3,
+      "noBirthRunChangesS": 57.5
+     },
+     "flip": {
+      "p": 45.4,
+      "s": 68.3,
+      "sWhenPSame": 55.4,
+      "sh": 58.7,
+      "combo": 79.2
+     },
+     "planted": 9.1,
+     "plantedInteg": 8.8,
+     "plantedLive": 8.5,
+     "branch": {
+      "items": 3.4,
+      "blend": 25.8,
+      "fallback": 70.8
+     },
+     "live": {
+      "n": 624,
+      "combos": 180,
+      "top10": 43.6,
+      "Hcombo": 6.274,
+      "Hp": 1.9,
+      "Hs": 2.759,
+      "Hsh": 3.174,
+      "maxP": {
+       "k": "sage",
+       "v": 51.76282051282051
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 29.96794871794872
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 29.006410256410255
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 312,
+      "top10": 17.5,
+      "Hcombo": 7.766,
+      "Hp": 3.394,
+      "Hs": 3.463,
+      "Hsh": 3.533,
+      "maxP": {
+       "k": "warrior",
+       "v": 17.628205128205128
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 14.102564102564102
+      },
+      "maxSh": {
+       "k": "destroyer",
+       "v": 12.820512820512821
+      }
+     }
+    }
+   }
+  },
+  "l2-m0.1": {
+   "cfg": {
+    "lambda": 2,
+    "mu": 0.1
+   },
+   "rescaled": false,
+   "byBank": {
+    "bank1|signal": {
+     "n": 1056,
+     "combos": 447,
+     "top10": 13.4,
+     "Hcombo": 8.317,
+     "Hp": 3.554,
+     "Hs": 3.51,
+     "Hsh": 3.563,
+     "maxP": {
+      "k": "creator",
+      "v": 11.553030303030303
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 13.636363636363637
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 10.606060606060606
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 52.5,
+     "shNotInteg": 52.4,
+     "sec90": 53.1,
+     "sec90integ": 14.5,
+     "secSameMotive": 4.7,
+     "secOpposite": 0.4,
+     "shWithin30": 47.1,
+     "shWithin30integ": 11.3,
+     "who": {
+      "chartOnly": 10.1,
+      "complementOnly": 33.3,
+      "both": 19.1,
+      "neither": 37.4,
+      "noBirthRunChangesS": 37.4
+     },
+     "flip": {
+      "p": 14.1,
+      "s": 46,
+      "sWhenPSame": 39.5,
+      "sh": 22.1,
+      "combo": 53.5
+     },
+     "planted": 45.5,
+     "plantedInteg": 44.3,
+     "plantedLive": 44.8,
+     "branch": {
+      "items": 12.1,
+      "blend": 47.6,
+      "fallback": 40.2
+     },
+     "live": {
+      "n": 1056,
+      "combos": 433,
+      "top10": 19.9,
+      "Hcombo": 8.047,
+      "Hp": 3.16,
+      "Hs": 2.996,
+      "Hsh": 3.488,
+      "maxP": {
+       "k": "sage",
+       "v": 23.579545454545453
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 25.189393939393938
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 15.530303030303031
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 487,
+      "top10": 15.4,
+      "Hcombo": 8.356,
+      "Hp": 3.554,
+      "Hs": 3.497,
+      "Hsh": 3.563,
+      "maxP": {
+       "k": "creator",
+       "v": 11.553030303030303
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.541666666666666
+      },
+      "maxSh": {
+       "k": "naive",
+       "v": 11.837121212121213
+      }
+     }
+    },
+    "bank1|zero": {
+     "n": 624,
+     "combos": 281,
+     "top10": 22.9,
+     "Hcombo": 7.512,
+     "Hp": 3.46,
+     "Hs": 3.512,
+     "Hsh": 3.544,
+     "maxP": {
+      "k": "innocent",
+      "v": 12.66025641025641
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 15.064102564102564
+     },
+     "maxSh": {
+      "k": "destroyer",
+      "v": 11.217948717948717
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 57.1,
+     "shNotInteg": 74.2,
+     "sec90": 63.8,
+     "sec90integ": 18.3,
+     "secSameMotive": 4.6,
+     "secOpposite": 0,
+     "shWithin30": 61.4,
+     "shWithin30integ": 8.3,
+     "who": {
+      "chartOnly": 11.9,
+      "complementOnly": 40.1,
+      "both": 17,
+      "neither": 31.1,
+      "noBirthRunChangesS": 48.4
+     },
+     "flip": {
+      "p": 44.4,
+      "s": 58.5,
+      "sWhenPSame": 36.6,
+      "sh": 44.6,
+      "combo": 70.2
+     },
+     "planted": 10.6,
+     "plantedInteg": 8.7,
+     "plantedLive": 8,
+     "branch": {
+      "items": 4,
+      "blend": 41.7,
+      "fallback": 54.3
+     },
+     "live": {
+      "n": 624,
+      "combos": 189,
+      "top10": 41.5,
+      "Hcombo": 6.463,
+      "Hp": 2.158,
+      "Hs": 2.751,
+      "Hsh": 3.224,
+      "maxP": {
+       "k": "sage",
+       "v": 39.90384615384615
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 26.442307692307693
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 23.557692307692307
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 320,
+      "top10": 19.2,
+      "Hcombo": 7.763,
+      "Hp": 3.46,
+      "Hs": 3.576,
+      "Hsh": 3.555,
+      "maxP": {
+       "k": "innocent",
+       "v": 12.66025641025641
+      },
+      "maxS": {
+       "k": "explorer",
+       "v": 10.096153846153847
+      },
+      "maxSh": {
+       "k": "martyr",
+       "v": 10.576923076923077
+      }
+     }
+    },
+    "bank2|signal": {
+     "n": 1056,
+     "combos": 439,
+     "top10": 16.8,
+     "Hcombo": 8.185,
+     "Hp": 3.56,
+     "Hs": 3.475,
+     "Hsh": 3.565,
+     "maxP": {
+      "k": "creator",
+      "v": 11.363636363636363
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 14.962121212121213
+     },
+     "maxSh": {
+      "k": "tyrant",
+      "v": 10.511363636363637
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 48.5,
+     "shNotInteg": 54,
+     "sec90": 47.2,
+     "sec90integ": 14.8,
+     "secSameMotive": 6.4,
+     "secOpposite": 0.1,
+     "shWithin30": 48.2,
+     "shWithin30integ": 9.7,
+     "who": {
+      "chartOnly": 9.3,
+      "complementOnly": 32.8,
+      "both": 15.7,
+      "neither": 42.2,
+      "noBirthRunChangesS": 39.4
+     },
+     "flip": {
+      "p": 22.9,
+      "s": 47.8,
+      "sWhenPSame": 37.7,
+      "sh": 25.4,
+      "combo": 56.3
+     },
+     "planted": 44.3,
+     "plantedInteg": 43.8,
+     "plantedLive": 42.6,
+     "branch": {
+      "items": 12.6,
+      "blend": 47.9,
+      "fallback": 39.5
+     },
+     "live": {
+      "n": 1056,
+      "combos": 430,
+      "top10": 19.3,
+      "Hcombo": 8.033,
+      "Hp": 2.963,
+      "Hs": 3.268,
+      "Hsh": 3.473,
+      "maxP": {
+       "k": "sage",
+       "v": 32.765151515151516
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 22.916666666666668
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 17.329545454545453
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 475,
+      "top10": 18.6,
+      "Hcombo": 8.221,
+      "Hp": 3.56,
+      "Hs": 3.511,
+      "Hsh": 3.569,
+      "maxP": {
+       "k": "creator",
+       "v": 11.363636363636363
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.068181818181818
+      },
+      "maxSh": {
+       "k": "tyrant",
+       "v": 10.606060606060606
+      }
+     }
+    },
+    "bank2|zero": {
+     "n": 624,
+     "combos": 264,
+     "top10": 23.2,
+     "Hcombo": 7.401,
+     "Hp": 3.394,
+     "Hs": 3.435,
+     "Hsh": 3.544,
+     "maxP": {
+      "k": "warrior",
+      "v": 17.628205128205128
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 15.064102564102564
+     },
+     "maxSh": {
+      "k": "naive",
+      "v": 11.217948717948717
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 56.9,
+     "shNotInteg": 72.9,
+     "sec90": 59.6,
+     "sec90integ": 17.6,
+     "secSameMotive": 3.2,
+     "secOpposite": 0,
+     "shWithin30": 63.3,
+     "shWithin30integ": 8,
+     "who": {
+      "chartOnly": 11.4,
+      "complementOnly": 35.4,
+      "both": 21.5,
+      "neither": 31.7,
+      "noBirthRunChangesS": 52.9
+     },
+     "flip": {
+      "p": 45.4,
+      "s": 60.9,
+      "sWhenPSame": 40.5,
+      "sh": 44.9,
+      "combo": 72.3
+     },
+     "planted": 8.7,
+     "plantedInteg": 8.8,
+     "plantedLive": 8.5,
+     "branch": {
+      "items": 3.4,
+      "blend": 39.9,
+      "fallback": 56.7
+     },
+     "live": {
+      "n": 624,
+      "combos": 180,
+      "top10": 43.6,
+      "Hcombo": 6.274,
+      "Hp": 1.9,
+      "Hs": 2.759,
+      "Hsh": 3.174,
+      "maxP": {
+       "k": "sage",
+       "v": 51.76282051282051
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 29.96794871794872
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 29.006410256410255
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 312,
+      "top10": 17.5,
+      "Hcombo": 7.766,
+      "Hp": 3.394,
+      "Hs": 3.463,
+      "Hsh": 3.533,
+      "maxP": {
+       "k": "warrior",
+       "v": 17.628205128205128
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 14.102564102564102
+      },
+      "maxSh": {
+       "k": "destroyer",
+       "v": 12.820512820512821
+      }
+     }
+    }
+   }
+  },
+  "l2-m0.25": {
+   "cfg": {
+    "lambda": 2,
+    "mu": 0.25
+   },
+   "rescaled": false,
+   "byBank": {
+    "bank1|signal": {
+     "n": 1056,
+     "combos": 415,
+     "top10": 16.4,
+     "Hcombo": 8.099,
+     "Hp": 3.554,
+     "Hs": 3.51,
+     "Hsh": 3.564,
+     "maxP": {
+      "k": "creator",
+      "v": 11.553030303030303
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 13.636363636363637
+     },
+     "maxSh": {
+      "k": "destroyer",
+      "v": 10.795454545454545
+     },
+     "failsVsLive": [
+      "combos"
+     ],
+     "secNotRunnerUp": 52.5,
+     "shNotInteg": 58.7,
+     "sec90": 53.1,
+     "sec90integ": 14.5,
+     "secSameMotive": 4.7,
+     "secOpposite": 0.4,
+     "shWithin30": 55.7,
+     "shWithin30integ": 11.3,
+     "who": {
+      "chartOnly": 10.1,
+      "complementOnly": 33.3,
+      "both": 19.1,
+      "neither": 37.4,
+      "noBirthRunChangesS": 37.4
+     },
+     "flip": {
+      "p": 14.1,
+      "s": 46,
+      "sWhenPSame": 39.5,
+      "sh": 25.4,
+      "combo": 54.5
+     },
+     "planted": 41.2,
+     "plantedInteg": 44.3,
+     "plantedLive": 44.8,
+     "branch": {
+      "items": 12.1,
+      "blend": 39.7,
+      "fallback": 48.2
+     },
+     "live": {
+      "n": 1056,
+      "combos": 433,
+      "top10": 19.9,
+      "Hcombo": 8.047,
+      "Hp": 3.16,
+      "Hs": 2.996,
+      "Hsh": 3.488,
+      "maxP": {
+       "k": "sage",
+       "v": 23.579545454545453
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 25.189393939393938
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 15.530303030303031
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 487,
+      "top10": 15.4,
+      "Hcombo": 8.356,
+      "Hp": 3.554,
+      "Hs": 3.497,
+      "Hsh": 3.563,
+      "maxP": {
+       "k": "creator",
+       "v": 11.553030303030303
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.541666666666666
+      },
+      "maxSh": {
+       "k": "naive",
+       "v": 11.837121212121213
+      }
+     }
+    },
+    "bank1|zero": {
+     "n": 624,
+     "combos": 250,
+     "top10": 24.5,
+     "Hcombo": 7.282,
+     "Hp": 3.46,
+     "Hs": 3.512,
+     "Hsh": 3.547,
+     "maxP": {
+      "k": "innocent",
+      "v": 12.66025641025641
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 15.064102564102564
+     },
+     "maxSh": {
+      "k": "destroyer",
+      "v": 11.538461538461538
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 57.1,
+     "shNotInteg": 80,
+     "sec90": 63.8,
+     "sec90integ": 18.3,
+     "secSameMotive": 4.6,
+     "secOpposite": 0,
+     "shWithin30": 69.9,
+     "shWithin30integ": 8.3,
+     "who": {
+      "chartOnly": 11.9,
+      "complementOnly": 40.1,
+      "both": 17,
+      "neither": 31.1,
+      "noBirthRunChangesS": 48.4
+     },
+     "flip": {
+      "p": 44.4,
+      "s": 58.5,
+      "sWhenPSame": 36.6,
+      "sh": 50.6,
+      "combo": 71.3
+     },
+     "planted": 10.6,
+     "plantedInteg": 8.7,
+     "plantedLive": 8,
+     "branch": {
+      "items": 4,
+      "blend": 34.1,
+      "fallback": 61.9
+     },
+     "live": {
+      "n": 624,
+      "combos": 189,
+      "top10": 41.5,
+      "Hcombo": 6.463,
+      "Hp": 2.158,
+      "Hs": 2.751,
+      "Hsh": 3.224,
+      "maxP": {
+       "k": "sage",
+       "v": 39.90384615384615
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 26.442307692307693
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 23.557692307692307
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 320,
+      "top10": 19.2,
+      "Hcombo": 7.763,
+      "Hp": 3.46,
+      "Hs": 3.576,
+      "Hsh": 3.555,
+      "maxP": {
+       "k": "innocent",
+       "v": 12.66025641025641
+      },
+      "maxS": {
+       "k": "explorer",
+       "v": 10.096153846153847
+      },
+      "maxSh": {
+       "k": "martyr",
+       "v": 10.576923076923077
+      }
+     }
+    },
+    "bank2|signal": {
+     "n": 1056,
+     "combos": 421,
+     "top10": 18.8,
+     "Hcombo": 8.03,
+     "Hp": 3.56,
+     "Hs": 3.475,
+     "Hsh": 3.565,
+     "maxP": {
+      "k": "creator",
+      "v": 11.363636363636363
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 14.962121212121213
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 10.795454545454545
+     },
+     "failsVsLive": [
+      "combos",
+      "Hcombo"
+     ],
+     "secNotRunnerUp": 48.5,
+     "shNotInteg": 60.1,
+     "sec90": 47.2,
+     "sec90integ": 14.8,
+     "secSameMotive": 6.4,
+     "secOpposite": 0.1,
+     "shWithin30": 55.9,
+     "shWithin30integ": 9.7,
+     "who": {
+      "chartOnly": 9.3,
+      "complementOnly": 32.8,
+      "both": 15.7,
+      "neither": 42.2,
+      "noBirthRunChangesS": 39.4
+     },
+     "flip": {
+      "p": 22.9,
+      "s": 47.8,
+      "sWhenPSame": 37.7,
+      "sh": 28.2,
+      "combo": 56.6
+     },
+     "planted": 40.4,
+     "plantedInteg": 43.8,
+     "plantedLive": 42.6,
+     "branch": {
+      "items": 12.6,
+      "blend": 40.7,
+      "fallback": 46.7
+     },
+     "live": {
+      "n": 1056,
+      "combos": 430,
+      "top10": 19.3,
+      "Hcombo": 8.033,
+      "Hp": 2.963,
+      "Hs": 3.268,
+      "Hsh": 3.473,
+      "maxP": {
+       "k": "sage",
+       "v": 32.765151515151516
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 22.916666666666668
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 17.329545454545453
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 475,
+      "top10": 18.6,
+      "Hcombo": 8.221,
+      "Hp": 3.56,
+      "Hs": 3.511,
+      "Hsh": 3.569,
+      "maxP": {
+       "k": "creator",
+       "v": 11.363636363636363
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.068181818181818
+      },
+      "maxSh": {
+       "k": "tyrant",
+       "v": 10.606060606060606
+      }
+     }
+    },
+    "bank2|zero": {
+     "n": 624,
+     "combos": 238,
+     "top10": 25.6,
+     "Hcombo": 7.16,
+     "Hp": 3.394,
+     "Hs": 3.435,
+     "Hsh": 3.546,
+     "maxP": {
+      "k": "warrior",
+      "v": 17.628205128205128
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 15.064102564102564
+     },
+     "maxSh": {
+      "k": "perfectionist",
+      "v": 11.85897435897436
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 56.9,
+     "shNotInteg": 78,
+     "sec90": 59.6,
+     "sec90integ": 17.6,
+     "secSameMotive": 3.2,
+     "secOpposite": 0,
+     "shWithin30": 70.4,
+     "shWithin30integ": 8,
+     "who": {
+      "chartOnly": 11.4,
+      "complementOnly": 35.4,
+      "both": 21.5,
+      "neither": 31.7,
+      "noBirthRunChangesS": 52.9
+     },
+     "flip": {
+      "p": 45.4,
+      "s": 60.9,
+      "sWhenPSame": 40.5,
+      "sh": 51,
+      "combo": 72.9
+     },
+     "planted": 8.5,
+     "plantedInteg": 8.8,
+     "plantedLive": 8.5,
+     "branch": {
+      "items": 3.4,
+      "blend": 33.5,
+      "fallback": 63.1
+     },
+     "live": {
+      "n": 624,
+      "combos": 180,
+      "top10": 43.6,
+      "Hcombo": 6.274,
+      "Hp": 1.9,
+      "Hs": 2.759,
+      "Hsh": 3.174,
+      "maxP": {
+       "k": "sage",
+       "v": 51.76282051282051
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 29.96794871794872
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 29.006410256410255
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 312,
+      "top10": 17.5,
+      "Hcombo": 7.766,
+      "Hp": 3.394,
+      "Hs": 3.463,
+      "Hsh": 3.533,
+      "maxP": {
+       "k": "warrior",
+       "v": 17.628205128205128
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 14.102564102564102
+      },
+      "maxSh": {
+       "k": "destroyer",
+       "v": 12.820512820512821
+      }
+     }
+    }
+   }
+  },
+  "l2-m0.5": {
+   "cfg": {
+    "lambda": 2,
+    "mu": 0.5
+   },
+   "rescaled": false,
+   "byBank": {
+    "bank1|signal": {
+     "n": 1056,
+     "combos": 378,
+     "top10": 19,
+     "Hcombo": 7.833,
+     "Hp": 3.554,
+     "Hs": 3.51,
+     "Hsh": 3.554,
+     "maxP": {
+      "k": "creator",
+      "v": 11.553030303030303
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 13.636363636363637
+     },
+     "maxSh": {
+      "k": "destroyer",
+      "v": 11.647727272727273
+     },
+     "failsVsLive": [
+      "combos",
+      "Hcombo"
+     ],
+     "secNotRunnerUp": 52.5,
+     "shNotInteg": 65.2,
+     "sec90": 53.1,
+     "sec90integ": 14.5,
+     "secSameMotive": 4.7,
+     "secOpposite": 0.4,
+     "shWithin30": 64.3,
+     "shWithin30integ": 11.3,
+     "who": {
+      "chartOnly": 10.1,
+      "complementOnly": 33.3,
+      "both": 19.1,
+      "neither": 37.4,
+      "noBirthRunChangesS": 37.4
+     },
+     "flip": {
+      "p": 14.1,
+      "s": 46,
+      "sWhenPSame": 39.5,
+      "sh": 29.3,
+      "combo": 55.3
+     },
+     "planted": 35.6,
+     "plantedInteg": 44.3,
+     "plantedLive": 44.8,
+     "branch": {
+      "items": 12.1,
+      "blend": 32.1,
+      "fallback": 55.8
+     },
+     "live": {
+      "n": 1056,
+      "combos": 433,
+      "top10": 19.9,
+      "Hcombo": 8.047,
+      "Hp": 3.16,
+      "Hs": 2.996,
+      "Hsh": 3.488,
+      "maxP": {
+       "k": "sage",
+       "v": 23.579545454545453
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 25.189393939393938
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 15.530303030303031
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 487,
+      "top10": 15.4,
+      "Hcombo": 8.356,
+      "Hp": 3.554,
+      "Hs": 3.497,
+      "Hsh": 3.563,
+      "maxP": {
+       "k": "creator",
+       "v": 11.553030303030303
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.541666666666666
+      },
+      "maxSh": {
+       "k": "naive",
+       "v": 11.837121212121213
+      }
+     }
+    },
+    "bank1|zero": {
+     "n": 624,
+     "combos": 210,
+     "top10": 27.7,
+     "Hcombo": 6.958,
+     "Hp": 3.46,
+     "Hs": 3.512,
+     "Hsh": 3.551,
+     "maxP": {
+      "k": "innocent",
+      "v": 12.66025641025641
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 15.064102564102564
+     },
+     "maxSh": {
+      "k": "destroyer",
+      "v": 11.538461538461538
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 57.1,
+     "shNotInteg": 84.5,
+     "sec90": 63.8,
+     "sec90integ": 18.3,
+     "secSameMotive": 4.6,
+     "secOpposite": 0,
+     "shWithin30": 79.3,
+     "shWithin30integ": 8.3,
+     "who": {
+      "chartOnly": 11.9,
+      "complementOnly": 40.1,
+      "both": 17,
+      "neither": 31.1,
+      "noBirthRunChangesS": 48.4
+     },
+     "flip": {
+      "p": 44.4,
+      "s": 58.5,
+      "sWhenPSame": 36.6,
+      "sh": 55,
+      "combo": 72
+     },
+     "planted": 10.4,
+     "plantedInteg": 8.7,
+     "plantedLive": 8,
+     "branch": {
+      "items": 4,
+      "blend": 25.3,
+      "fallback": 70.7
+     },
+     "live": {
+      "n": 624,
+      "combos": 189,
+      "top10": 41.5,
+      "Hcombo": 6.463,
+      "Hp": 2.158,
+      "Hs": 2.751,
+      "Hsh": 3.224,
+      "maxP": {
+       "k": "sage",
+       "v": 39.90384615384615
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 26.442307692307693
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 23.557692307692307
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 320,
+      "top10": 19.2,
+      "Hcombo": 7.763,
+      "Hp": 3.46,
+      "Hs": 3.576,
+      "Hsh": 3.555,
+      "maxP": {
+       "k": "innocent",
+       "v": 12.66025641025641
+      },
+      "maxS": {
+       "k": "explorer",
+       "v": 10.096153846153847
+      },
+      "maxSh": {
+       "k": "martyr",
+       "v": 10.576923076923077
+      }
+     }
+    },
+    "bank2|signal": {
+     "n": 1056,
+     "combos": 372,
+     "top10": 21.9,
+     "Hcombo": 7.725,
+     "Hp": 3.56,
+     "Hs": 3.475,
+     "Hsh": 3.561,
+     "maxP": {
+      "k": "creator",
+      "v": 11.363636363636363
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 14.962121212121213
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 11.174242424242424
+     },
+     "failsVsLive": [
+      "combos",
+      "top10",
+      "Hcombo"
+     ],
+     "secNotRunnerUp": 48.5,
+     "shNotInteg": 67.7,
+     "sec90": 47.2,
+     "sec90integ": 14.8,
+     "secSameMotive": 6.4,
+     "secOpposite": 0.1,
+     "shWithin30": 65.5,
+     "shWithin30integ": 9.7,
+     "who": {
+      "chartOnly": 9.3,
+      "complementOnly": 32.8,
+      "both": 15.7,
+      "neither": 42.2,
+      "noBirthRunChangesS": 39.4
+     },
+     "flip": {
+      "p": 22.9,
+      "s": 47.8,
+      "sWhenPSame": 37.7,
+      "sh": 33.2,
+      "combo": 58
+     },
+     "planted": 33.8,
+     "plantedInteg": 43.8,
+     "plantedLive": 42.6,
+     "branch": {
+      "items": 12.6,
+      "blend": 32.6,
+      "fallback": 54.8
+     },
+     "live": {
+      "n": 1056,
+      "combos": 430,
+      "top10": 19.3,
+      "Hcombo": 8.033,
+      "Hp": 2.963,
+      "Hs": 3.268,
+      "Hsh": 3.473,
+      "maxP": {
+       "k": "sage",
+       "v": 32.765151515151516
+      },
+      "maxS": {
+       "k": "sage",
+       "v": 22.916666666666668
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 17.329545454545453
+      }
+     },
+     "integ": {
+      "n": 1056,
+      "combos": 475,
+      "top10": 18.6,
+      "Hcombo": 8.221,
+      "Hp": 3.56,
+      "Hs": 3.511,
+      "Hsh": 3.569,
+      "maxP": {
+       "k": "creator",
+       "v": 11.363636363636363
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 13.068181818181818
+      },
+      "maxSh": {
+       "k": "tyrant",
+       "v": 10.606060606060606
+      }
+     }
+    },
+    "bank2|zero": {
+     "n": 624,
+     "combos": 201,
+     "top10": 28.4,
+     "Hcombo": 6.864,
+     "Hp": 3.394,
+     "Hs": 3.435,
+     "Hsh": 3.55,
+     "maxP": {
+      "k": "warrior",
+      "v": 17.628205128205128
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 15.064102564102564
+     },
+     "maxSh": {
+      "k": "tyrant",
+      "v": 10.897435897435898
+     },
+     "failsVsLive": [],
+     "secNotRunnerUp": 56.9,
+     "shNotInteg": 83.5,
+     "sec90": 59.6,
+     "sec90integ": 17.6,
+     "secSameMotive": 3.2,
+     "secOpposite": 0,
+     "shWithin30": 78.5,
+     "shWithin30integ": 8,
+     "who": {
+      "chartOnly": 11.4,
+      "complementOnly": 35.4,
+      "both": 21.5,
+      "neither": 31.7,
+      "noBirthRunChangesS": 52.9
+     },
+     "flip": {
+      "p": 45.4,
+      "s": 60.9,
+      "sWhenPSame": 40.5,
+      "sh": 54.6,
+      "combo": 72.9
+     },
+     "planted": 8.7,
+     "plantedInteg": 8.8,
+     "plantedLive": 8.5,
+     "branch": {
+      "items": 3.4,
+      "blend": 25.8,
+      "fallback": 70.8
+     },
+     "live": {
+      "n": 624,
+      "combos": 180,
+      "top10": 43.6,
+      "Hcombo": 6.274,
+      "Hp": 1.9,
+      "Hs": 2.759,
+      "Hsh": 3.174,
+      "maxP": {
+       "k": "sage",
+       "v": 51.76282051282051
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 29.96794871794872
+      },
+      "maxSh": {
+       "k": "cynic",
+       "v": 29.006410256410255
+      }
+     },
+     "integ": {
+      "n": 624,
+      "combos": 312,
+      "top10": 17.5,
+      "Hcombo": 7.766,
+      "Hp": 3.394,
+      "Hs": 3.463,
+      "Hsh": 3.533,
+      "maxP": {
+       "k": "warrior",
+       "v": 17.628205128205128
+      },
+      "maxS": {
+       "k": "sovereign",
+       "v": 14.102564102564102
+      },
+      "maxSh": {
+       "k": "destroyer",
+       "v": 12.820512820512821
+      }
+     }
+    }
+   }
+  }
+ },
+ "baseline": {
+  "bank1|signal": {
+   "n": 1056,
+   "combos": 487,
+   "top10": 15.4,
+   "Hcombo": 8.356,
+   "Hp": 3.554,
+   "Hs": 3.497,
+   "Hsh": 3.563,
+   "maxP": {
+    "k": "creator",
+    "v": 11.553030303030303
+   },
+   "maxS": {
+    "k": "sovereign",
+    "v": 13.541666666666666
+   },
+   "maxSh": {
+    "k": "naive",
+    "v": 11.837121212121213
+   },
+   "failsVsLive": [],
+   "secNotRunnerUp": 0,
+   "shNotInteg": 0,
+   "sec90": 14.5,
+   "sec90integ": 14.5,
+   "secSameMotive": 18.9,
+   "secOpposite": 8.5,
+   "shWithin30": 11.3,
+   "shWithin30integ": 11.3,
+   "who": {
+    "chartOnly": 31.2,
+    "complementOnly": 0,
+    "both": 0,
+    "neither": 68.8,
+    "noBirthRunChangesS": 41.4
+   },
+   "flip": {
+    "p": 14.1,
+    "s": 50.2,
+    "sWhenPSame": 43.3,
+    "sh": 7.5,
+    "combo": 51.3
+   },
+   "planted": 44.3,
+   "plantedInteg": 44.3,
+   "plantedLive": 44.8,
+   "branch": {
+    "items": 12.1,
+    "blend": 44.1,
+    "fallback": 43.8
+   },
+   "live": {
+    "n": 1056,
+    "combos": 433,
+    "top10": 19.9,
+    "Hcombo": 8.047,
+    "Hp": 3.16,
+    "Hs": 2.996,
+    "Hsh": 3.488,
+    "maxP": {
+     "k": "sage",
+     "v": 23.579545454545453
+    },
+    "maxS": {
+     "k": "sage",
+     "v": 25.189393939393938
+    },
+    "maxSh": {
+     "k": "cynic",
+     "v": 15.530303030303031
+    }
+   },
+   "integ": {
+    "n": 1056,
+    "combos": 487,
+    "top10": 15.4,
+    "Hcombo": 8.356,
+    "Hp": 3.554,
+    "Hs": 3.497,
+    "Hsh": 3.563,
+    "maxP": {
+     "k": "creator",
+     "v": 11.553030303030303
+    },
+    "maxS": {
+     "k": "sovereign",
+     "v": 13.541666666666666
+    },
+    "maxSh": {
+     "k": "naive",
+     "v": 11.837121212121213
+    }
+   }
+  },
+  "bank1|zero": {
+   "n": 624,
+   "combos": 320,
+   "top10": 19.2,
+   "Hcombo": 7.763,
+   "Hp": 3.46,
+   "Hs": 3.576,
+   "Hsh": 3.555,
+   "maxP": {
+    "k": "innocent",
+    "v": 12.66025641025641
+   },
+   "maxS": {
+    "k": "explorer",
+    "v": 10.096153846153847
+   },
+   "maxSh": {
+    "k": "martyr",
+    "v": 10.576923076923077
+   },
+   "failsVsLive": [],
+   "secNotRunnerUp": 0,
+   "shNotInteg": 0,
+   "sec90": 18.3,
+   "sec90integ": 18.3,
+   "secSameMotive": 19.6,
+   "secOpposite": 8.2,
+   "shWithin30": 8.3,
+   "shWithin30integ": 8.3,
+   "who": {
+    "chartOnly": 45.7,
+    "complementOnly": 0,
+    "both": 0,
+    "neither": 54.3,
+    "noBirthRunChangesS": 65.4
+   },
+   "flip": {
+    "p": 44.4,
+    "s": 70.8,
+    "sWhenPSame": 56.5,
+    "sh": 32.4,
+    "combo": 75.8
+   },
+   "planted": 8.7,
+   "plantedInteg": 8.7,
+   "plantedLive": 8,
+   "branch": {
+    "items": 4,
+    "blend": 34.3,
+    "fallback": 61.7
+   },
+   "live": {
+    "n": 624,
+    "combos": 189,
+    "top10": 41.5,
+    "Hcombo": 6.463,
+    "Hp": 2.158,
+    "Hs": 2.751,
+    "Hsh": 3.224,
+    "maxP": {
+     "k": "sage",
+     "v": 39.90384615384615
+    },
+    "maxS": {
+     "k": "sage",
+     "v": 26.442307692307693
+    },
+    "maxSh": {
+     "k": "cynic",
+     "v": 23.557692307692307
+    }
+   },
+   "integ": {
+    "n": 624,
+    "combos": 320,
+    "top10": 19.2,
+    "Hcombo": 7.763,
+    "Hp": 3.46,
+    "Hs": 3.576,
+    "Hsh": 3.555,
+    "maxP": {
+     "k": "innocent",
+     "v": 12.66025641025641
+    },
+    "maxS": {
+     "k": "explorer",
+     "v": 10.096153846153847
+    },
+    "maxSh": {
+     "k": "martyr",
+     "v": 10.576923076923077
+    }
+   }
+  },
+  "bank2|signal": {
+   "n": 1056,
+   "combos": 475,
+   "top10": 18.6,
+   "Hcombo": 8.221,
+   "Hp": 3.56,
+   "Hs": 3.511,
+   "Hsh": 3.569,
+   "maxP": {
+    "k": "creator",
+    "v": 11.363636363636363
+   },
+   "maxS": {
+    "k": "sovereign",
+    "v": 13.068181818181818
+   },
+   "maxSh": {
+    "k": "tyrant",
+    "v": 10.606060606060606
+   },
+   "failsVsLive": [],
+   "secNotRunnerUp": 0,
+   "shNotInteg": 0,
+   "sec90": 14.8,
+   "sec90integ": 14.8,
+   "secSameMotive": 19.8,
+   "secOpposite": 9.8,
+   "shWithin30": 9.7,
+   "shWithin30integ": 9.7,
+   "who": {
+    "chartOnly": 30.3,
+    "complementOnly": 0,
+    "both": 0,
+    "neither": 69.7,
+    "noBirthRunChangesS": 42.2
+   },
+   "flip": {
+    "p": 22.9,
+    "s": 52.2,
+    "sWhenPSame": 42,
+    "sh": 11.1,
+    "combo": 55.3
+   },
+   "planted": 43.8,
+   "plantedInteg": 43.8,
+   "plantedLive": 42.6,
+   "branch": {
+    "items": 12.6,
+    "blend": 43,
+    "fallback": 44.4
+   },
+   "live": {
+    "n": 1056,
+    "combos": 430,
+    "top10": 19.3,
+    "Hcombo": 8.033,
+    "Hp": 2.963,
+    "Hs": 3.268,
+    "Hsh": 3.473,
+    "maxP": {
+     "k": "sage",
+     "v": 32.765151515151516
+    },
+    "maxS": {
+     "k": "sage",
+     "v": 22.916666666666668
+    },
+    "maxSh": {
+     "k": "cynic",
+     "v": 17.329545454545453
+    }
+   },
+   "integ": {
+    "n": 1056,
+    "combos": 475,
+    "top10": 18.6,
+    "Hcombo": 8.221,
+    "Hp": 3.56,
+    "Hs": 3.511,
+    "Hsh": 3.569,
+    "maxP": {
+     "k": "creator",
+     "v": 11.363636363636363
+    },
+    "maxS": {
+     "k": "sovereign",
+     "v": 13.068181818181818
+    },
+    "maxSh": {
+     "k": "tyrant",
+     "v": 10.606060606060606
+    }
+   }
+  },
+  "bank2|zero": {
+   "n": 624,
+   "combos": 312,
+   "top10": 17.5,
+   "Hcombo": 7.766,
+   "Hp": 3.394,
+   "Hs": 3.463,
+   "Hsh": 3.533,
+   "maxP": {
+    "k": "warrior",
+    "v": 17.628205128205128
+   },
+   "maxS": {
+    "k": "sovereign",
+    "v": 14.102564102564102
+   },
+   "maxSh": {
+    "k": "destroyer",
+    "v": 12.820512820512821
+   },
+   "failsVsLive": [],
+   "secNotRunnerUp": 0,
+   "shNotInteg": 0,
+   "sec90": 17.6,
+   "sec90integ": 17.6,
+   "secSameMotive": 14.1,
+   "secOpposite": 6.7,
+   "shWithin30": 8,
+   "shWithin30integ": 8,
+   "who": {
+    "chartOnly": 46.6,
+    "complementOnly": 0,
+    "both": 0,
+    "neither": 53.4,
+    "noBirthRunChangesS": 66.5
+   },
+   "flip": {
+    "p": 45.4,
+    "s": 72,
+    "sWhenPSame": 58.9,
+    "sh": 31.9,
+    "combo": 77.6
+   },
+   "planted": 8.8,
+   "plantedInteg": 8.8,
+   "plantedLive": 8.5,
+   "branch": {
+    "items": 3.4,
+    "blend": 37.7,
+    "fallback": 59
+   },
+   "live": {
+    "n": 624,
+    "combos": 180,
+    "top10": 43.6,
+    "Hcombo": 6.274,
+    "Hp": 1.9,
+    "Hs": 2.759,
+    "Hsh": 3.174,
+    "maxP": {
+     "k": "sage",
+     "v": 51.76282051282051
+    },
+    "maxS": {
+     "k": "sovereign",
+     "v": 29.96794871794872
+    },
+    "maxSh": {
+     "k": "cynic",
+     "v": 29.006410256410255
+    }
+   },
+   "integ": {
+    "n": 624,
+    "combos": 312,
+    "top10": 17.5,
+    "Hcombo": 7.766,
+    "Hp": 3.394,
+    "Hs": 3.463,
+    "Hsh": 3.533,
+    "maxP": {
+     "k": "warrior",
+     "v": 17.628205128205128
+    },
+    "maxS": {
+     "k": "sovereign",
+     "v": 14.102564102564102
+    },
+    "maxSh": {
+     "k": "destroyer",
+     "v": 12.820512820512821
+    }
+   }
+  }
+ },
+ "sensitivity": {
+  "chosen": "l1-m0.25",
+  "bank1|signal": {
+   "altVariety": {
+    "n": 1056,
+    "combos": 481,
+    "top10": 13.2,
+    "Hcombo": 8.377,
+    "Hp": 3.554,
+    "Hs": 3.532,
+    "Hsh": 3.573,
+    "maxP": {
+     "k": "creator",
+     "v": 11.553030303030303
+    },
+    "maxS": {
+     "k": "innocent",
+     "v": 11.837121212121213
+    },
+    "maxSh": {
+     "k": "cynic",
+     "v": 9.659090909090908
+    },
+    "failsVsLive": [],
+    "secNotRunnerUp": 33.7,
+    "shNotInteg": 59,
+    "sec90": 29.5,
+    "sec90integ": 11.6,
+    "secSameMotive": 14.9,
+    "secOpposite": 3.1,
+    "shWithin30": 55.9,
+    "shWithin30integ": 11.1,
+    "who": {
+     "chartOnly": 17.2,
+     "complementOnly": 18,
+     "both": 15.7,
+     "neither": 49.1,
+     "noBirthRunChangesS": 41.4
+    },
+    "flip": {
+     "p": 14.1,
+     "s": 50.4,
+     "sWhenPSame": 44.7,
+     "sh": 26.5,
+     "combo": 56.5
+    },
+    "planted": 41.9,
+    "plantedInteg": 44.3,
+    "plantedLive": 44.8,
+    "branch": {
+     "items": 12.1,
+     "blend": 40.2,
+     "fallback": 47.6
+    },
+    "live": {
+     "n": 1056,
+     "combos": 433,
+     "top10": 19.9,
+     "Hcombo": 8.047,
+     "Hp": 3.16,
+     "Hs": 2.996,
+     "Hsh": 3.488,
+     "maxP": {
+      "k": "sage",
+      "v": 23.579545454545453
+     },
+     "maxS": {
+      "k": "sage",
+      "v": 25.189393939393938
+     },
+     "maxSh": {
+      "k": "cynic",
+      "v": 15.530303030303031
+     }
+    },
+    "integ": {
+     "n": 1056,
+     "combos": 487,
+     "top10": 15.4,
+     "Hcombo": 8.356,
+     "Hp": 3.554,
+     "Hs": 3.497,
+     "Hsh": 3.563,
+     "maxP": {
+      "k": "creator",
+      "v": 11.553030303030303
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 13.541666666666666
+     },
+     "maxSh": {
+      "k": "naive",
+      "v": 11.837121212121213
+     }
+    }
+   },
+   "moved": {
+    "s": 20.9,
+    "sh": 38.5,
+    "combo": 49.2
+   }
+  },
+  "bank1|zero": {
+   "altVariety": {
+    "n": 624,
+    "combos": 273,
+    "top10": 21.6,
+    "Hcombo": 7.46,
+    "Hp": 3.46,
+    "Hs": 3.536,
+    "Hsh": 3.529,
+    "maxP": {
+     "k": "innocent",
+     "v": 12.66025641025641
+    },
+    "maxS": {
+     "k": "explorer",
+     "v": 13.461538461538462
+    },
+    "maxSh": {
+     "k": "striver",
+     "v": 11.378205128205128
+    },
+    "failsVsLive": [],
+    "secNotRunnerUp": 44.6,
+    "shNotInteg": 80.6,
+    "sec90": 42.3,
+    "sec90integ": 13.8,
+    "secSameMotive": 11.4,
+    "secOpposite": 0.2,
+    "shWithin30": 71,
+    "shWithin30integ": 7.7,
+    "who": {
+     "chartOnly": 18.1,
+     "complementOnly": 23.2,
+     "both": 21.3,
+     "neither": 37.3,
+     "noBirthRunChangesS": 58
+    },
+    "flip": {
+     "p": 44.4,
+     "s": 62.5,
+     "sWhenPSame": 46.4,
+     "sh": 51.9,
+     "combo": 75.2
+    },
+    "planted": 10.1,
+    "plantedInteg": 8.7,
+    "plantedLive": 8,
+    "branch": {
+     "items": 4,
+     "blend": 31.6,
+     "fallback": 64.4
+    },
+    "live": {
+     "n": 624,
+     "combos": 189,
+     "top10": 41.5,
+     "Hcombo": 6.463,
+     "Hp": 2.158,
+     "Hs": 2.751,
+     "Hsh": 3.224,
+     "maxP": {
+      "k": "sage",
+      "v": 39.90384615384615
+     },
+     "maxS": {
+      "k": "sage",
+      "v": 26.442307692307693
+     },
+     "maxSh": {
+      "k": "cynic",
+      "v": 23.557692307692307
+     }
+    },
+    "integ": {
+     "n": 624,
+     "combos": 320,
+     "top10": 19.2,
+     "Hcombo": 7.763,
+     "Hp": 3.46,
+     "Hs": 3.576,
+     "Hsh": 3.555,
+     "maxP": {
+      "k": "innocent",
+      "v": 12.66025641025641
+     },
+     "maxS": {
+      "k": "explorer",
+      "v": 10.096153846153847
+     },
+     "maxSh": {
+      "k": "martyr",
+      "v": 10.576923076923077
+     }
+    }
+   },
+   "moved": {
+    "s": 27.6,
+    "sh": 53.4,
+    "combo": 62
+   }
+  },
+  "bank2|signal": {
+   "altVariety": {
+    "n": 1056,
+    "combos": 440,
+    "top10": 18.2,
+    "Hcombo": 8.096,
+    "Hp": 3.56,
+    "Hs": 3.478,
+    "Hsh": 3.566,
+    "maxP": {
+     "k": "creator",
+     "v": 11.363636363636363
+    },
+    "maxS": {
+     "k": "warrior",
+     "v": 14.962121212121213
+    },
+    "maxSh": {
+     "k": "martyr",
+     "v": 11.268939393939394
+    },
+    "failsVsLive": [],
+    "secNotRunnerUp": 32,
+    "shNotInteg": 59.5,
+    "sec90": 29.2,
+    "sec90integ": 13.5,
+    "secSameMotive": 15.1,
+    "secOpposite": 2,
+    "shWithin30": 56,
+    "shWithin30integ": 10.3,
+    "who": {
+     "chartOnly": 14.2,
+     "complementOnly": 19.1,
+     "both": 12.9,
+     "neither": 53.8,
+     "noBirthRunChangesS": 39
+    },
+    "flip": {
+     "p": 22.9,
+     "s": 50,
+     "sWhenPSame": 39.1,
+     "sh": 28.9,
+     "combo": 57.8
+    },
+    "planted": 39.9,
+    "plantedInteg": 43.8,
+    "plantedLive": 42.6,
+    "branch": {
+     "items": 12.6,
+     "blend": 38.4,
+     "fallback": 49.1
+    },
+    "live": {
+     "n": 1056,
+     "combos": 430,
+     "top10": 19.3,
+     "Hcombo": 8.033,
+     "Hp": 2.963,
+     "Hs": 3.268,
+     "Hsh": 3.473,
+     "maxP": {
+      "k": "sage",
+      "v": 32.765151515151516
+     },
+     "maxS": {
+      "k": "sage",
+      "v": 22.916666666666668
+     },
+     "maxSh": {
+      "k": "cynic",
+      "v": 17.329545454545453
+     }
+    },
+    "integ": {
+     "n": 1056,
+     "combos": 475,
+     "top10": 18.6,
+     "Hcombo": 8.221,
+     "Hp": 3.56,
+     "Hs": 3.511,
+     "Hsh": 3.569,
+     "maxP": {
+      "k": "creator",
+      "v": 11.363636363636363
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 13.068181818181818
+     },
+     "maxSh": {
+      "k": "tyrant",
+      "v": 10.606060606060606
+     }
+    }
+   },
+   "moved": {
+    "s": 20.1,
+    "sh": 39.2,
+    "combo": 49.6
+   }
+  },
+  "bank2|zero": {
+   "altVariety": {
+    "n": 624,
+    "combos": 275,
+    "top10": 22.8,
+    "Hcombo": 7.486,
+    "Hp": 3.394,
+    "Hs": 3.445,
+    "Hsh": 3.563,
+    "maxP": {
+     "k": "warrior",
+     "v": 17.628205128205128
+    },
+    "maxS": {
+     "k": "warrior",
+     "v": 14.423076923076923
+    },
+    "maxSh": {
+     "k": "striver",
+     "v": 10.256410256410257
+    },
+    "failsVsLive": [],
+    "secNotRunnerUp": 42.6,
+    "shNotInteg": 76.1,
+    "sec90": 39.1,
+    "sec90integ": 16.7,
+    "secSameMotive": 7.4,
+    "secOpposite": 0.5,
+    "shWithin30": 68.9,
+    "shWithin30integ": 8.2,
+    "who": {
+     "chartOnly": 18.4,
+     "complementOnly": 22.8,
+     "both": 19.9,
+     "neither": 38.9,
+     "noBirthRunChangesS": 58.8
+    },
+    "flip": {
+     "p": 45.4,
+     "s": 67.3,
+     "sWhenPSame": 51.6,
+     "sh": 49.8,
+     "combo": 76.1
+    },
+    "planted": 9.3,
+    "plantedInteg": 8.8,
+    "plantedLive": 8.5,
+    "branch": {
+     "items": 3.4,
+     "blend": 34.6,
+     "fallback": 62
+    },
+    "live": {
+     "n": 624,
+     "combos": 180,
+     "top10": 43.6,
+     "Hcombo": 6.274,
+     "Hp": 1.9,
+     "Hs": 2.759,
+     "Hsh": 3.174,
+     "maxP": {
+      "k": "sage",
+      "v": 51.76282051282051
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 29.96794871794872
+     },
+     "maxSh": {
+      "k": "cynic",
+      "v": 29.006410256410255
+     }
+    },
+    "integ": {
+     "n": 624,
+     "combos": 312,
+     "top10": 17.5,
+     "Hcombo": 7.766,
+     "Hp": 3.394,
+     "Hs": 3.463,
+     "Hsh": 3.533,
+     "maxP": {
+      "k": "warrior",
+      "v": 17.628205128205128
+     },
+     "maxS": {
+      "k": "sovereign",
+      "v": 14.102564102564102
+     },
+     "maxSh": {
+      "k": "destroyer",
+      "v": 12.820512820512821
+     }
+    }
+   },
+   "moved": {
+    "s": 25.3,
+    "sh": 49,
+    "combo": 57.4
+   }
+  }
+ }
+}
