@@ -12,8 +12,11 @@ import { randomBytes } from "node:crypto";
 // every code point in general categories Cc, Cf, Cs, Co and Cn is dropped (keeping \n and \t).
 // That filter alone still misses invisible code points in other categories: the variation
 // selectors (U+FE00-FE0F, U+E0100-E01EF) and the combining grapheme joiner are Mn, the Hangul
-// fillers are Lo. Those are listed explicitly in EXTRA_INVISIBLE_RE. In Keel, Approve really sends,
-// so a hidden instruction that shapes a draft the user approves without seeing it is the threat.
+// fillers are Lo. Those are listed in EXTRA_INVISIBLE. In Keel, Approve really sends, so a hidden
+// instruction that shapes a draft the user approves without seeing it is the threat.
+//
+// Every non-ASCII code point in this file is written as a number, never as a literal character
+// or a \u escape, so no editor or tool can silently turn it into an invisible byte.
 //
 // Pipeline per field:
 //   transport decode (quoted-printable / whole-field base64, best effort)
@@ -29,9 +32,32 @@ export const EVENT_TEXT_MAX = 2_000;
 const TRUNCATED_MARKER = " [truncated]";
 const FENCE_MARKER_REPLACEMENT = "[fence-marker-removed]";
 
-const CATEGORY_RE = /[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Cn}]/gu;
-const EXTRA_INVISIBLE_RE =
-  /[͏ᅟᅠ឴឵᠋-᠍᠏ㅤ︀-️ﾠ\u{E0100}-\u{E01EF}]/gu;
+const NEWLINE = 0x0a;
+const TAB = 0x09;
+const LINE_SEPARATOR = 0x2028;
+const PARAGRAPH_SEPARATOR = 0x2029;
+
+// General categories: control, format, surrogate, private use, unassigned.
+const CATEGORY_RE = /[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Cn}]/u;
+
+// Invisible code points OUTSIDE those categories (inclusive ranges).
+export const EXTRA_INVISIBLE: ReadonlyArray<readonly [number, number]> = [
+  [0x034f, 0x034f], // combining grapheme joiner (Mn)
+  [0x115f, 0x1160], // Hangul choseong / jungseong fillers (Lo)
+  [0x17b4, 0x17b5], // Khmer inherent vowels (Mn)
+  [0x180b, 0x180d], // Mongolian free variation selectors (Mn)
+  [0x180f, 0x180f], // Mongolian free variation selector four (Mn)
+  [0x3164, 0x3164], // Hangul filler (Lo)
+  [0xfe00, 0xfe0f], // variation selectors 1-16 (Mn)
+  [0xffa0, 0xffa0], // halfwidth Hangul filler (Lo)
+  [0xe0100, 0xe01ef], // variation selectors 17-256 (Mn)
+];
+
+function isExtraInvisible(cp: number): boolean {
+  for (const [lo, hi] of EXTRA_INVISIBLE) if (cp >= lo && cp <= hi) return true;
+  return false;
+}
+
 // Literal fence-marker stems, with or without an id clause, brackets or a slash.
 const FENCE_FORGERY_RE = /<*\s*\/?\s*(?:END_)?UNTRUSTED_[A-Z_]*(?:\s+id=[^>\s]*)?\s*>*/gi;
 
@@ -43,22 +69,33 @@ export function fenceClose(nonce: string): string {
   return `<<<END_UNTRUSTED_INBOUND id=${nonce}>>>`;
 }
 
-/** Drop invisible / control / unassigned code points. Keeps \n and \t. Normalizes newlines. */
+/** Drop invisible / control / unassigned code points. Keeps \n and \t; CR, CRLF and U+2028/9 become \n. */
 export function stripInvisible(text: string): string {
-  return text
-    .replace(/\r\n?|[  ]/g, "\n")
-    .replace(CATEGORY_RE, (ch) => (ch === "\n" || ch === "\t" ? ch : ""))
-    .replace(EXTRA_INVISIBLE_RE, "");
+  let out = "";
+  const src = text.replace(/\r\n?/g, "\n");
+  for (const ch of src) {
+    const cp = ch.codePointAt(0) as number;
+    if (cp === NEWLINE || cp === TAB) {
+      out += ch;
+    } else if (cp === LINE_SEPARATOR || cp === PARAGRAPH_SEPARATOR) {
+      out += "\n";
+    } else if (!CATEGORY_RE.test(ch) && !isExtraInvisible(cp)) {
+      out += ch;
+    }
+  }
+  return out;
 }
 
 function mostlyPrintable(text: string): boolean {
   if (!text) return false;
   let printable = 0;
+  let total = 0;
   for (const ch of text) {
+    total++;
     const c = ch.codePointAt(0) ?? 0;
-    if (ch === "\n" || ch === "\t" || (c >= 0x20 && c !== 0x7f)) printable++;
+    if (c === NEWLINE || c === TAB || (c >= 0x20 && c !== 0x7f)) printable++;
   }
-  return printable / [...text].length >= 0.85;
+  return printable / total >= 0.85;
 }
 
 function decodeQuotedPrintable(text: string): string {
@@ -139,8 +176,18 @@ export interface FencedContent {
 
 /** One labelled field. Labels are app constants; only `value` is untrusted. */
 export interface UntrustedField {
-  label: "SENDER_NAME" | "SENDER_ADDR" | "RECIPIENT_NAME" | "RECIPIENT_ADDR" | "SUBJECT" | "BODY" | "LAST_MESSAGE"
-    | "EVENT_TITLE" | "EVENT_DESCRIPTION" | "ATTENDEES" | "OTHER_EVENT_TITLE";
+  label:
+    | "SENDER_NAME"
+    | "SENDER_ADDR"
+    | "RECIPIENT_NAME"
+    | "RECIPIENT_ADDR"
+    | "SUBJECT"
+    | "BODY"
+    | "LAST_MESSAGE"
+    | "EVENT_TITLE"
+    | "EVENT_DESCRIPTION"
+    | "ATTENDEES"
+    | "OTHER_EVENT_TITLE";
   value: string | null | undefined;
   limit: number;
   multiline?: boolean;

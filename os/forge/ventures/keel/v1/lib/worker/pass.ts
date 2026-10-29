@@ -260,9 +260,14 @@ export async function runUserPass(deps: WorkerDeps, userId: string, trigger: Run
 
     const ctx: PromptContext = { userName: user.display_name ?? user.email.split("@")[0]!, today: formatDay(now, user.timezone) };
 
+    const estimate = (req: ModelRequest) => estimateMaxCostUsd(provider.price(provider.modelFor(req.task)), req);
+    // Before an item's first call, its whole worst-case path must fit. Otherwise an email could be
+    // triaged, refused its draft, released, and re-triaged on every pass until the cap.
+    const reserve = (reqs: ModelRequest[]): void => {
+      if (!guard.allows(reqs.reduce((sum, r) => sum + estimate(r), 0))) throw new BudgetPause();
+    };
     const call = async <T>(req: ModelRequest, schema: ZodType<T>): Promise<StructuredResult<T>> => {
-      const estimate = estimateMaxCostUsd(provider.price(provider.modelFor(req.task)), req);
-      if (!guard.allows(estimate)) throw new BudgetPause();
+      if (!guard.allows(estimate(req))) throw new BudgetPause();
       const res = await runStructured(provider, req, schema);
       const cost = costUsd(provider.price(res.completion.model), res.completion.usage);
       guard.record(cost);
@@ -279,7 +284,7 @@ export async function runUserPass(deps: WorkerDeps, userId: string, trigger: Run
     );
     for (const item of ordered) {
       try {
-        const drafted = await processItem(deps, userId, user, item, ctx, now, call);
+        const drafted = await processItem(deps, userId, user, item, ctx, now, { call, reserve });
         if (drafted) result.decisionsDrafted++;
       } catch (err) {
         if (err instanceof BudgetPause) {
@@ -341,7 +346,10 @@ async function finish(deps: WorkerDeps, r: UserPassResult): Promise<UserPassResu
 
 // ---------------------------------------------------------------------------- one item
 
-type Caller = <T>(req: ModelRequest, schema: ZodType<T>) => Promise<StructuredResult<T>>;
+interface Budgeted {
+  call: <T>(req: ModelRequest, schema: ZodType<T>) => Promise<StructuredResult<T>>;
+  reserve: (reqs: ModelRequest[]) => void;
+}
 
 interface NewDecision {
   kind: DecisionKind;
@@ -408,8 +416,9 @@ async function processItem(
   item: InboxRow,
   ctx: PromptContext,
   now: Date,
-  call: Caller,
+  budget: Budgeted,
 ): Promise<boolean> {
+  const { call, reserve } = budget;
   const tz = user.timezone;
   const providerTag = (model: string) => `${deps.provider.name}:${model}`;
   const occurred = new Date(item.occurred_at);
@@ -417,11 +426,14 @@ async function processItem(
   if (item.kind === "email_in") {
     const addr = item.counterpart_addr ?? "";
     const input = { fromName: item.counterpart_name, fromAddr: addr, subject: item.subject, body: item.body_text };
-    const triage = await call(triageRequest(input, ctx), TriageOutput);
+    const triageReq = triageRequest(input, ctx);
+    const draftReq = replyDraftRequest(input, ctx);
+    reserve([triageReq, draftReq]);
+    const triage = await call(triageReq, TriageOutput);
     if (!triage.ok) return settle(deps, userId, item, `triage_${triage.reason}`);
     if (triage.value.action === "none") return settle(deps, userId, item, "triage_none");
 
-    const draft = await call(replyDraftRequest(input, ctx), DraftOutput);
+    const draft = await call(draftReq, DraftOutput);
     if (!draft.ok) return settle(deps, userId, item, `draft_${draft.reason}`);
     const name = item.counterpart_name;
     return settle(deps, userId, item, "drafted", {

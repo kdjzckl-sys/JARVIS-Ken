@@ -1,0 +1,108 @@
+import { describe, expect, it } from "vitest";
+import { withService } from "@/lib/db/client";
+import { StubProvider } from "@/lib/model/stub";
+import { type ModelProvider, type ModelRequest, type RawCompletion, TransientModelError } from "@/lib/model/types";
+import { killDecision } from "@/lib/queue/repo";
+import { runUserPass } from "@/lib/worker/pass";
+import { RecordingTransport, T0, count, freshDb, makeUser, subscribePush, workerDeps } from "./helpers";
+
+// (b) Rerunning the worker on the same fixture drafts nothing twice, spends nothing twice, and
+// pushes once. The demo fixture yields 6 decisions: 4 replies (Ines, Sam, Theo, and the injection
+// attempt from billing-desk), 1 nudge (Contoso invoice), 1 calendar move (design review).
+// The newsletter is triaged "none". Model calls on a first pass: 5 triage + 6 drafts = 11.
+
+const EXPECTED_DECISIONS = 6;
+const EXPECTED_CALLS = 11;
+
+describe("worker idempotency", () => {
+  it("a rerun on the same fixture drafts nothing, calls no model and pushes nothing", async () => {
+    const db = await freshDb();
+    const u = await makeUser(db, "rae@example.com");
+    await subscribePush(db, u.userId);
+    const stub = new StubProvider();
+    const transport = new RecordingTransport();
+
+    const first = await runUserPass(workerDeps(db, { provider: stub, transport }), u.userId, "test");
+    expect(first).toMatchObject({ status: "ok", decisionsDrafted: EXPECTED_DECISIONS, modelCalls: EXPECTED_CALLS, pushSent: true });
+    expect(stub.calls).toHaveLength(EXPECTED_CALLS);
+    expect(transport.sent).toHaveLength(1);
+    expect(JSON.parse(transport.sent[0]!.payload)).toEqual({
+      title: "Keel",
+      body: "6 decisions drafted, nothing sent.",
+      tag: "keel-drafts",
+      url: "/",
+    });
+
+    const second = await runUserPass(workerDeps(db, { provider: stub, transport }), u.userId, "test");
+    expect(second).toMatchObject({ status: "ok", decisionsDrafted: 0, itemsNew: 0, modelCalls: 0, pushSent: false });
+
+    const later = new Date(T0.getTime() + 15 * 60_000);
+    const third = await runUserPass(workerDeps(db, { provider: stub, transport, now: () => later }), u.userId, "test");
+    expect(third).toMatchObject({ decisionsDrafted: 0, itemsNew: 0, modelCalls: 0 });
+
+    expect(stub.calls).toHaveLength(EXPECTED_CALLS);
+    expect(transport.sent).toHaveLength(1);
+    expect(await count(db, "select count(*)::int as n from keel.decisions")).toBe(EXPECTED_DECISIONS);
+    expect(await count(db, "select count(*)::int as n from keel.inbox_items")).toBe(7);
+    expect(await count(db, "select count(*)::int as n from keel.usage_ledger")).toBeGreaterThan(0);
+    await db.close();
+  });
+
+  it("two overlapping passes draft each item once", async () => {
+    const db = await freshDb();
+    const u = await makeUser(db, "rae@example.com");
+    const stub = new StubProvider();
+    const [r1, r2] = await Promise.all([
+      runUserPass(workerDeps(db, { provider: stub }), u.userId, "test"),
+      runUserPass(workerDeps(db, { provider: stub }), u.userId, "test"),
+    ]);
+    expect(r1.decisionsDrafted + r2.decisionsDrafted).toBe(EXPECTED_DECISIONS);
+    expect(stub.calls).toHaveLength(EXPECTED_CALLS);
+    expect(await count(db, "select count(*)::int as n from keel.decisions")).toBe(EXPECTED_DECISIONS);
+    await db.close();
+  });
+
+  it("a killed draft is never raised again", async () => {
+    const db = await freshDb();
+    const u = await makeUser(db, "rae@example.com");
+    await runUserPass(workerDeps(db), u.userId, "test");
+    const ines = await withService(db, (tx) =>
+      tx.query<{ id: string }>("select id from keel.decisions where title = 'Reply to Ines Halvorsen'"),
+    );
+    await killDecision(db, u.userId, ines.rows[0]!.id, T0);
+    await runUserPass(workerDeps(db), u.userId, "test");
+    const rows = await withService(db, (tx) =>
+      tx.query<{ status: string }>("select status from keel.decisions where title = 'Reply to Ines Halvorsen'"),
+    );
+    expect(rows.rows.map((r) => r.status)).toEqual(["killed"]);
+    await db.close();
+  });
+
+  it("a transient model failure retries only that item on the next pass", async () => {
+    const db = await freshDb();
+    const u = await makeUser(db, "rae@example.com");
+    const stub = new StubProvider();
+    let failSam = true;
+    const flaky: ModelProvider = {
+      name: "stub",
+      modelFor: (t) => stub.modelFor(t),
+      price: () => stub.price(),
+      async complete(req: ModelRequest): Promise<RawCompletion> {
+        if (failSam && req.schemaName === "reply_draft" && req.untrusted.text.includes("SENDER_NAME: Sam Ortiz-Wren")) {
+          throw new TransientModelError("simulated 529");
+        }
+        return stub.complete(req);
+      },
+    };
+    const first = await runUserPass(workerDeps(db, { provider: flaky }), u.userId, "test");
+    expect(first.decisionsDrafted).toBe(EXPECTED_DECISIONS - 1);
+    failSam = false;
+    const callsBefore = stub.calls.length;
+    const second = await runUserPass(workerDeps(db, { provider: flaky }), u.userId, "test");
+    expect(second.decisionsDrafted).toBe(1);
+    // Only Sam's item is retried: one triage + one draft.
+    expect(stub.calls.length - callsBefore).toBe(2);
+    expect(await count(db, "select count(*)::int as n from keel.decisions")).toBe(EXPECTED_DECISIONS);
+    await db.close();
+  });
+});

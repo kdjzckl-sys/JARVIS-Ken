@@ -374,3 +374,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-29 10:14] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-29-markets-open.md (turns=20, cost=$0.9243)
 [2026-10-29 10:18] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-27-markets-close.md (turns=10, cost=$1.0125)
 [2026-10-29 16:30] chairman FAILED — API budget_exhausted: budget_exhausted
+[2026-10-29 16:39] Vision->Ultron (Wire 2): config-as-execution-surface-create-only-keys applies to jarvis, alt-ego - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-29-config-as-execution-surface-create-only-keys.md
+[2026-10-29 16:41] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-29-config-as-execution-surface-create-only-keys.md (turns=26, cost=$2.2432)

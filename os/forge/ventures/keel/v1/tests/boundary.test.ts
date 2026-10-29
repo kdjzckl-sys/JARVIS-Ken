@@ -1,0 +1,128 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { devToolsEnabled, googleOAuthEnabled } from "@/lib/config";
+import { resetDbForTests } from "@/lib/db";
+import { checkCronAuth } from "@/lib/http/cron";
+import { isSameOrigin } from "@/lib/http/guard";
+import { assertLoopback, providerFromEnv } from "@/lib/model";
+import { PushSubscriptionInput, isAllowedPushEndpoint } from "@/lib/push/validate";
+
+// Edges of the system: the cron secret, push endpoints (SSRF), the Class A model routes, CSRF.
+
+const SECRET = "s".repeat(40);
+const env = (o: Record<string, string>) => o as unknown as NodeJS.ProcessEnv;
+
+describe("cron route auth", () => {
+  it("fails closed without a (long enough) secret, and compares in constant time", () => {
+    expect(checkCronAuth(`Bearer ${SECRET}`, undefined)).toBe("not_configured");
+    expect(checkCronAuth("Bearer short", "short")).toBe("not_configured");
+    expect(checkCronAuth(null, SECRET)).toBe("unauthorized");
+    expect(checkCronAuth(SECRET, SECRET)).toBe("unauthorized");
+    expect(checkCronAuth(`bearer ${SECRET}`, SECRET)).toBe("unauthorized");
+    expect(checkCronAuth(`Bearer ${SECRET}x`, SECRET)).toBe("unauthorized");
+    expect(checkCronAuth(`Bearer ${SECRET}`, SECRET)).toBe("ok");
+  });
+
+  describe("the route handler", () => {
+    const saved = { ...process.env };
+    afterEach(async () => {
+      process.env = { ...saved };
+      await resetDbForTests();
+    });
+
+    it("503 unconfigured, 401 wrong secret, 200 with counts only when authorized", async () => {
+      const { GET } = await import("@/app/api/cron/worker/route");
+      delete process.env.CRON_SECRET;
+      expect((await GET(new Request("http://localhost/api/cron/worker"))).status).toBe(503);
+      process.env.CRON_SECRET = SECRET;
+      expect((await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: "Bearer nope" } }))).status).toBe(401);
+      process.env.KEEL_PGLITE_DIR = "memory://";
+      process.env.KEEL_MODEL_PROVIDER = "stub";
+      const ok = await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: `Bearer ${SECRET}` } }));
+      expect(ok.status).toBe(200);
+      expect(await ok.json()).toEqual({ ok: true, users: 0, drafted: 0, paused: 0, errors: 0 });
+    });
+  });
+});
+
+describe("push endpoints (the server POSTs to them: SSRF allowlist)", () => {
+  it("accepts the browser push services only", () => {
+    for (const ok of [
+      "https://fcm.googleapis.com/fcm/send/abc",
+      "https://updates.push.services.mozilla.com/wpush/v2/abc",
+      "https://web.push.apple.com/QAbc",
+      "https://wns2-par02p.notify.windows.com/w/?token=abc",
+    ]) {
+      expect(isAllowedPushEndpoint(ok)).toBe(true);
+    }
+    for (const bad of [
+      "http://fcm.googleapis.com/fcm/send/abc",
+      "https://fcm.googleapis.com.evil.example/x",
+      "https://evil.example/fcm.googleapis.com",
+      "https://fcm.googleapis.com:8443/x",
+      "https://user:pw@fcm.googleapis.com/x",
+      "https://169.254.169.254/latest/meta-data",
+      "https://localhost/x",
+      "not a url",
+    ]) {
+      expect(isAllowedPushEndpoint(bad)).toBe(false);
+    }
+  });
+
+  it("validates the subscription shape strictly", () => {
+    const good = {
+      endpoint: "https://fcm.googleapis.com/fcm/send/abc",
+      expirationTime: null,
+      keys: { p256dh: "B".repeat(87), auth: "A".repeat(22) },
+    };
+    expect(PushSubscriptionInput.safeParse(good).success).toBe(true);
+    expect(PushSubscriptionInput.safeParse({ ...good, extra: 1 }).success).toBe(false);
+    expect(PushSubscriptionInput.safeParse({ ...good, keys: { p256dh: "x", auth: "A".repeat(22) } }).success).toBe(false);
+    expect(PushSubscriptionInput.safeParse({ ...good, endpoint: "https://evil.example/x" }).success).toBe(false);
+  });
+});
+
+describe("Class A model routes", () => {
+  it("Ollama must be on this machine", () => {
+    for (const ok of ["http://127.0.0.1:11434", "http://localhost:11434", "http://[::1]:11434"]) expect(() => assertLoopback(ok)).not.toThrow();
+    for (const bad of [
+      "https://api.example.com",
+      "http://10.0.0.5:11434",
+      "http://127.0.0.1.nip.io:11434",
+      "http://user:pw@127.0.0.1:11434",
+      "ftp://127.0.0.1",
+      "nonsense",
+    ]) {
+      expect(() => assertLoopback(bad)).toThrow();
+    }
+  });
+
+  it("there is no open-model or revolver provider, and production must choose explicitly", () => {
+    expect(() => providerFromEnv(env({ KEEL_MODEL_PROVIDER: "revolver" }))).toThrow();
+    expect(() => providerFromEnv(env({ KEEL_MODEL_PROVIDER: "openai" }))).toThrow();
+    expect(() => providerFromEnv(env({ NODE_ENV: "production" }))).toThrow();
+    expect(() => providerFromEnv(env({ KEEL_MODEL_PROVIDER: "anthropic" }))).toThrow(/ANTHROPIC_API_KEY/);
+    expect(() => providerFromEnv(env({ KEEL_MODEL_PROVIDER: "ollama", KEEL_OLLAMA_BASE_URL: "https://ollama.example.com", KEEL_OLLAMA_MODEL: "m" }))).toThrow();
+    expect(providerFromEnv(env({})).name).toBe("stub");
+    expect(providerFromEnv(env({ KEEL_MODEL_PROVIDER: "anthropic", ANTHROPIC_API_KEY: "sk-test-not-real" })).modelFor("triage")).toBe("claude-haiku-5-5");
+    expect(providerFromEnv(env({ KEEL_MODEL_PROVIDER: "anthropic", ANTHROPIC_API_KEY: "sk-test-not-real" })).modelFor("draft")).toBe("claude-sonnet-5-5");
+  });
+});
+
+describe("request guards and feature gates", () => {
+  it("mutations must come from this origin", () => {
+    const req = (headers: Record<string, string>) => new Request("http://localhost:3070/api/x", { method: "POST", headers });
+    expect(isSameOrigin(req({ origin: "http://localhost:3070" }), env({}))).toBe(true);
+    expect(isSameOrigin(req({ "sec-fetch-site": "same-origin" }), env({}))).toBe(true);
+    expect(isSameOrigin(req({ origin: "https://evil.example" }), env({}))).toBe(false);
+    expect(isSameOrigin(req({ origin: "http://localhost:3070", "sec-fetch-site": "cross-site" }), env({}))).toBe(false);
+    expect(isSameOrigin(req({}), env({}))).toBe(false);
+    expect(isSameOrigin(req({ origin: "http://localhost:3070" }), env({ KEEL_APP_URL: "https://keel.example.com" }))).toBe(false);
+  });
+
+  it("dev sign-in is off by default and never on Vercel; Google sign-in needs every secret", () => {
+    expect(devToolsEnabled(env({}))).toBe(false);
+    expect(devToolsEnabled(env({ KEEL_DEV_LOGIN: "true" }))).toBe(true);
+    expect(devToolsEnabled(env({ KEEL_DEV_LOGIN: "true", VERCEL: "1" }))).toBe(false);
+    expect(googleOAuthEnabled(env({ KEEL_GOOGLE_OAUTH_ENABLED: "true" }))).toBe(false);
+  });
+});
