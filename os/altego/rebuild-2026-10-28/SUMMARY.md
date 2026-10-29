@@ -29,6 +29,9 @@ You asked that people keep getting different primary / secondary / shadow combin
 1. **Setting: λ = 1, μ = 0.1.** Complement secondaries go from ~15% to 33-36%. Shadows near the opposite point go from ~10% to ~48%. Variety stays above live on every measure. The cost: a different birth date now changes the shadow for 21-26% of people, against 7-11%.
 2. **Keep the draft wheel**, including the three judgment-call pairs: Sage/Jester, Magician/Creator and Innocent/Warrior, with Warrior in the Everyman slot.
 3. **The rule is ON with the next push, after its own gate.** The order: push `5735eb3` (`179b1b1` + the P3 fixes; ultron GO), then the wheel on top, once its browser suites pass with the switch on and ultron re-gates it.
+   - **Built:** `integ/wheel-on-2026-10-29` @ `b6f8cd7` (worktree `altego-wt/rebuild-wheel-on`). It is `5735eb3` + the wheel build (`ca54e22`, a cherry-pick of `d7b402b`) + the switch on at λ 1 / μ 0.1, the reveal line, the switch-off rationale fix, and ultron's P3-5 geocode sweep.
+   - **Passed:** syntax 8/8, telemetry 37/37, client 20/20. The default-on engine equals the simulated setting (0 of 30,240 fields differ).
+   - **Still to run:** the e2e intake and early-stop browser suites, then the ultron re-gate. Both wait for RAM.
 4. **The reveal's line about the secondary:** "Your second archetype comes from your answers, your chart, and how it pairs with your first." It replaces 1(a)'s drafted line, which the simulation showed would overstate the chart.
 
 ## The decision as it was put (kept for the record)
