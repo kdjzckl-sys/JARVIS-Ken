@@ -410,3 +410,5 @@ One line per autonomous run. Newest at bottom.
 
 - 2026-10-28 15:13 | preclose read: FOMC hold 10-2 + WTI $100 break (Ras Tanura), S&P +0.18%/10Y 5.02%, MSFT/GOOGL AH = basket binary | slug: markets-preclose
 - 2026-10-28 18:15 | podcast read: claim question persists (Venice −50%, Binance MiCA, EF governance/treasury opacity, STRC below par, Strategy insider insulation) — 39th stale pull; Jul 6 ceiling holds; two new title-only episodes (Jun 24/Jun 26) discovered | slug: markets-podcast
+
+- 2026-10-29 10:08 | open read: GOOGL -12%/Nasdaq -1.5% on sales miss vs MSFT beat; FOMC hold+2 dissenters → Dec hike 79% priced; WTI -2.1%/$100.61; Russell +1% small-cap divergence | slug: markets-open

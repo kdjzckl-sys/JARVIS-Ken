@@ -2052,3 +2052,46 @@ Pending items carrying forward from 10-27:
 - 3 cruise send failures (Lette Management Group leads@lettegrp.com, Joseph A. Del Forno pauldelforno@gmail.com, MIG Real Estate info@mig.properties) — re-sends pending.
 - 6 LI invites sent 10-20 awaiting acceptance check (Blue Wolf, Stone-Goff, CSG, Clarion, Garnett Station, A Neumann) — 8d since send; check in-app.
 - 5 bounced email addresses suppressed (EXIT Realty Urban Living, Costanza Realtors, Hudson Digs, Hauss & Dwell, Engel & Volkers) — upstream data for bosch.
+
+---
+## 2026-10-29 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 20 explicit next_touch dates set and overdue. Top 10 by days overdue (all contacted stage; stage value uniform so ranked by days).
+
+**Stale callback tier** (57-62d overdue; appeared in 5+ consecutive sweeps — recommend decide: log terminal outcome or switch to LinkedIn/email, do not repeat call instruction):
+1. **Blue Wolf Capital Partners LLC** — 62d overdue (next_touch 2026-08-28). Phone (212) 488-1340. Fit 48 / intent 0. LI invite sent 10-20, acceptance unknown — check in-app first.
+2. **Stone-Goff Partners** — 62d overdue (next_touch 2026-08-28). Phone 215-805-7634, dave@stonegoff.com. Fit 48 / intent 0. LI invite sent 10-20, pending.
+3. **Atlantic Westchester, Inc.** — 62d overdue (next_touch 2026-08-28). Phone (914) 666-2268, info@atlanticwestchester.com. Fit 48 / intent 0.
+4. **The Agency Rutherford** — 60d overdue (next_touch 2026-08-30). Phone (201) 939-7500. Fit 7 / intent 39.
+5. **O'Neill Logistics** — 59d overdue (next_touch 2026-08-31). Phone 732-340-1200, sreilly@oneilllogistics.com. Fit 48 / intent 0.
+6. **MidCap Advisors, LLC** — 59d overdue (next_touch 2026-08-31). Phone 212-722-6547, douglas.hendrickson@midcapadvisors.com. Fit 48 / intent 0.
+7. **Levitt-Fuirst Associates, Ltd.** — 58d overdue (next_touch 2026-09-01). Phone 914-457-4200. Fit 48 / intent 0.
+8. **Thalle Industries, Inc.** — 58d overdue (next_touch 2026-09-01). Phone (845) 896-5156. Fit 48 / intent 0.
+
+**LinkedIn-pending (58-57d overdue, LI invites sent 10-20 — hold on call until acceptance checked):**
+9. **CSG Partners, LLC** — 58d overdue (next_touch 2026-09-01). LI invite to Patrick Fallon sent 10-20, acceptance unknown. Check in-app before dialing.
+10. **Clarion Capital Partners, LLC** — 57d overdue (next_touch 2026-09-02). LI invite to Jonathan Haas sent 10-20, acceptance unknown. Check in-app before dialing.
+
+**Actionable calls (below stale threshold — see call sheet):**
+- TKR Property Services — 6d overdue. Howard Mandel (718) 788-7900.
+- Carollo Management — 13d overdue. Anthony Carollo 718-366-6636.
+- Ed Ryan Real Estate Group — 37d overdue, HOT (fit 44 / intent 45). 631-647-4100.
+- Librett Real Estate Group — 51d overdue, Keel Phase-0. Steve Librett 914-636-6100.
+- KeyVest LLC — 51d overdue, Keel Phase-0. Thomas Santoro 732-597-1840.
+
+**Stale deals** — Threshold applied: Contacted >14d without activity = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+246/250 contacted deals are stale. No structural change from prior sweeps. No new activity logged since 10-26. Key leads:
+- **All Island Property Options** — HOT (fit 44 / intent 32), 71d stale (last touch 2026-08-19). jason@rentaloptionsmgmt.com / 631-565-7899. GK Mya gave direct email 08-19: "will call back" — no callback in 71d.
+- **Blue Island Homes** — warm (fit 50 / intent 16), 71d stale. (646) 678-2875. "Uses Claude for listing, market news, sourcing properties."
+- **Mission Realty** — warm (fit 40 / intent 20), 71d stale. info@myrealestatemission.com / 201-359-5843.
+- June-30 wave (Platinum Forbes 121d, Coldwell Banker Hoboken 121d, Hauss & Dwell 121d — email dead, MIG RE 121d — email failed) + Henry J. Austin (10d), Zufall Health (10d), Engel & Volkers (10d — email dead).
+
+**Signal changes (since 2026-10-28 sweep):**
+
+Zero new signals. No log entries dated 2026-10-28 or 2026-10-29. Pipeline static since 10-26.
+
+Pending items carrying forward:
+- 3 cruise send failures pending re-send: Lette Management Group (leads@lettegrp.com), Joseph A. Del Forno (pauldelforno@gmail.com), MIG Real Estate (info@mig.properties) — CDP body-drop failure on 10-20 batch, NOT delivered.
+- 6 LI invites sent 10-20 awaiting acceptance check (Blue Wolf, Stone-Goff, CSG, Clarion, Garnett Station, A Neumann) — 9d since send; check in-app.
+- 5 email addresses permanently suppressed (EXIT Realty Urban Living, Costanza Realtors, Hudson Digs, Hauss & Dwell, Engel & Volkers) — phone-only channel remains.

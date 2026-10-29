@@ -3,13 +3,29 @@
 Five decisions only you can make. OUTCRY decided none of them. Each one has its fact, its clock and what happens on yes.
 Nothing is submitted, registered or sent until you do it.
 
+## Update Thu 10-29 (OUTCRY, after the seat restart)
+
+- **Theo Fang (BMO Rates Vol) answered you on LinkedIn at 09:03 today: 2 new messages.** He's the only live conversation
+  this week. Read and answer him in the app and lock a day and time. Prep: `os/career/prep/2026-10-28-theo-fang-bmo-deep.pdf`.
+- **PGIM Credit Sophomore Externship is closed.** Their Workday mail of 10-27: you were selected for the first-round video
+  interview, it wasn't completed by the deadline (the 09-30 HireVue, 7-day window), so the application is out. No other
+  video or assessment invite is pending in SHU since 10-10. Gmail (kenneth.lionel73, the TD Workday account) is not
+  readable from here, so check it yourself for anything from HireVue, Pymetrics or Workday.
+- **You sent 6 of the Mon 11-02 pack on 10-27 at 16:11** (Stifel, Siebert Williams, Loop, Shulyatyeva, Kolm, Freeman).
+  Now on the ledger. Tell me if that wasn't you.
+- **44 S&T first touches are still sitting in SHU Drafts, unsent:** Mon pack 11, Wed pack 12, Fri pack 18 (11 of them
+  are MD asks, see #5), plus Makino, Kerr and Pell. Sending is the bottleneck, not drafting.
+- Clock: NCRAM Sun 11-01 (submit Fri/Sat), SIG register before Tue 11-03, DB Develop Wed 11-04, State Street Fri 11-06.
+
 ## Tonight, no decision needed
 
 **SHU Career Center + Stillman Finance Networking Forum, today 6:30-8:30 PM, Jubilee Hall 4th-floor atrium.** No resume
 needed; 12Twenty registration encouraged. It's the cheapest live recruiting conversation on the calendar this week, and
 live conversations are the north star.
 
-## 1. Nomura NCRAM 2027 Summer Analyst: DECIDED 10-27, in scope. Submit by **Fri 10-31** (closes Sat 11-01)
+## 1. Nomura NCRAM 2027 Summer Analyst: DECIDED 10-27, in scope. Submit by **Fri 10-30 or Sat 10-31 evening** (closes **Sun 11-01**, no time stated)
+
+*(Corrected 10-29: this line said "Fri 10-31 / Sat 11-01"; 10-31 is a Saturday and 11-01 a Sunday.)*
 
 - You're eligible: "Graduating between December 2027 and June 2029", GPA 3.5+ (yours is 3.9). NYC, paid at a $70k annualized rate.
 - The catch: it's high-yield credit **research** at Nomura's asset manager. The posting says analysts "develop both research
