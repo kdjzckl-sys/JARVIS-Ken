@@ -21,7 +21,11 @@ You asked that people keep getting different primary / secondary / shadow combin
 - **People with no clear signal** get 320 / 312 combinations against 189 / 180, where live hands 40-52% of them Sage.
 - **Early stop and the chart both add variety** rather than narrowing it.
 
-## One decision for you
+## Decided by Kenneth, 2026-10-28
+1. **(a) Keep the chart's say in the secondary**, and say so in the copy. The copy line waits for the measurement in item 2, which may change how much the chart decides.
+2. **Define the rule, don't delete it:** "the secondary should be a complement to the primary and the shadow is almost the opposite of the primary and secondary combined." The spec and the draft wheel of the 12 are in `SECONDARY-SHADOW-SPEC.md`. It gets built behind a switch, simulated against live for variety, then re-gated. It doesn't go on `179b1b1`.
+
+## The decision as it was put (kept for the record)
 **The birth date picks the secondary for about half of people** (50% / 52%), and still 36% even when someone's quick picks are perfectly consistent, because the chart gives all 12 types a starting value. Pick one:
 - **(a) Keep it**, and say in the copy that the chart shapes the secondary.
 - **(b) Rank the secondary on answers only.** Variety stays; the birth-date sensitivity on the secondary goes away.
