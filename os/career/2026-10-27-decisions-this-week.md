@@ -3,6 +3,18 @@
 Five decisions only you can make. OUTCRY decided none of them. Each one has its fact, its clock and what happens on yes.
 Nothing is submitted, registered or sent until you do it.
 
+## Update Thu 10-29 afternoon (OUTCRY, second restart)
+
+- **Jack Cameron (Barclays, Equity Trader) replied on LinkedIn at 11:44** to your 10-28 DM, the one that asked for a call
+  on Wednesday or Friday next week. That makes two live conversations this week (Theo and Jack). His text isn't in the
+  digest. Answer him in LinkedIn and lock the slot. Call card: `os/career/calls/2026-10-29-jack-cameron-call-card.md`.
+  Logged on the ledger as a reply; his 11-04 follow-up is cancelled.
+- **Jeff Thomas is out for Nov 9.** Nasdaq's EA (Dawn Padilla) told Gaiters at 13:36 ET, cc you: "He is no longer
+  available to stop at Seton Hall ahead of his business travel." The Journey was Jeff only, so you and Gaiters need to
+  decide: a new date with Jeff, a different speaker, or cancel. Every Journey poster, the flyer and the campaign doc now
+  carry a HOLD banner. Poster 13 (rendered 13:53) is on hold with the rest.
+- The Cronus PE resume is fitted and exported (10.75pt, one page). The PDF opened for you at 13:42.
+
 ## Update Thu 10-29 (OUTCRY, after the seat restart)
 
 - **Theo Fang (BMO Rates Vol) answered you on LinkedIn at 09:03 today: 2 new messages.** He's the only live conversation

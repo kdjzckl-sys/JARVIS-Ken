@@ -1,5 +1,7 @@
 # The Journey (Mon Nov 9): posters v3, twenty more directions (11-30)
 
+> **HOLD 2026-10-29 (OUTCRY): Jeff Thomas is OUT for Nov 9** (Dawn Padilla, Nasdaq, 13:36 ET: "He is no longer available to stop at Seton Hall"). Every poster here names Jeff, including #13, which was re-rendered 10-29 13:53 with no flap split, no 09:30 row and no QR placeholder. Don't post, print or re-render any of them until Kenneth and Gaiters settle the replacement. See `../journey-campaign/CAMPAIGN.md`.
+
 Built 2026-10-23, after v2 (`../journey-posters-v2/`, 06-10). Same rule as v2: each poster is a real
 object or a real print process, never a cut-out floating on a gradient. Same 1080x1350 (Instagram 4:5)
 frame, the same facts and the same brand tokens.

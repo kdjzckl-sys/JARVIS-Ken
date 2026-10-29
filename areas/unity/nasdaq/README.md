@@ -1,5 +1,7 @@
 # Unity Trendsetters x Nasdaq - save-the-date flyer
 
+> **HOLD 2026-10-29 (OUTCRY): Jeff Thomas (Nasdaq) is OUT for Nov 9.** Nasdaq's EA told Gaiters at 13:36 ET. Don't use this flyer until the replacement is settled. See `../journey-campaign/CAMPAIGN.md`.
+
 Built 2026-09-20. A4 portrait, date/place/time all TBA by instruction.
 
 ## Files
