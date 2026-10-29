@@ -3,7 +3,7 @@ title: GDPval Benchmark
 type: entity
 created: 2026-10-05
 last_updated: 2026-10-05
-sources: [2026-10-05-the-hitchhikers-guide-to-rubric-quality-understanding-and-en]
+sources: [2026-10-28-hedge-bench-benchmarking-agents-on-hard-realistic-tasks-pert, 2026-10-05-the-hitchhikers-guide-to-rubric-quality-understanding-and-en]
 tags: [benchmark, ai-evaluation, rubrics]
 status: stub
 ---
@@ -19,7 +19,7 @@ AI evaluation benchmark. One of the two benchmarks examined in arXiv:2604.01375 
 
 ## TODO: source needed
 
-Full description of GDPval (task type, domain, organization behind it) — only mentioned in abstract of arXiv:2604.01375.
+Full description of GDPval (task type, domain, organization behind it) — first mentioned in abstract of arXiv:2604.01375 (RIFT study). Also used as an OOD evaluation target in Hedge-Bench (arXiv:2606.03918): GRPO-trained Muse-Glimmer scores +3.94 improvement over base model on GDPval at high effort.
 
 ## Connections
 

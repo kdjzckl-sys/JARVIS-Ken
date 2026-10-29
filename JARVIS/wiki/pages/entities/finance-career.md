@@ -3,10 +3,10 @@ title: Finance Career
 type: entity
 created: 2026-05-20
 last_updated: 2026-07-15
-sources: [2026-10-13-creator-chase-enloe, 2026-10-13-creator-luke-stne, 2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-08-fomc-minutes-june-2026, 2026-07-14-berkshire-winmark-fire-safety-rollup, 2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin, 2026-09-01-can-agentic-trading-systems-pay-for-their-own-intelligence]
+sources: [2026-10-28-hedge-bench-benchmarking-agents-on-hard-realistic-tasks-pert, 2026-10-13-creator-chase-enloe, 2026-10-13-creator-luke-stne, 2026-07-01-prospect-theory-behavior-from-bellman-optimality-in-mdps-wit, 2026-07-08-fomc-minutes-june-2026, 2026-07-14-berkshire-winmark-fire-safety-rollup, 2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr, 2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro, 2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin, 2026-09-01-can-agentic-trading-systems-pay-for-their-own-intelligence]
 tags: [career, finance, sales-and-trading, asset-management, life-area]
 status: stub
-last_updated: 2026-08-29
+last_updated: 2026-10-28
 ---
 
 # Finance Career
@@ -55,6 +55,7 @@ A 2026 survey (arXiv:2605.23955) adds **algorithmic determinism** as a fourth ev
 - [[2026-07-15-measurement-risk-in-supervised-financial-nlp-rubric-and-metr]] — arXiv:2604.27374; benchmark measurement risk in supervised financial NLP; metric-identifiability audit; rubric sensitivity on JF-ICR; abstract only.
 - [[2026-08-27-fraudbench-protocol-sensitive-benchmarking-of-adversarial-ro]] — arXiv:2608.24551v1; FraudBench; evaluation protocol as a second measurement variable orthogonal to metric identifiability; ~765× feasible-flip gap between post-hoc filtering and constraint-integrated attack generation on Lending Club data (same budget, same model); model-family ranking reversals under black-box evaluation; abstract only.
 - [[2026-08-29-from-accuracy-to-auditability-a-survey-of-determinism-in-fin]] — arXiv:2605.23955v4; financial AI auditability survey; mechanical nondeterminism (hardware/architecture-level) as a fourth evaluation variable in regulated financial AI; three modalities covered (tabular/GNN/LLM-agentic); layered metric framework (RBO, D_cos, TDI, PSD) for audit readiness; paper #110 in JARVIS cluster; abstract only.
+- [[2026-10-28-hedge-bench-benchmarking-agents-on-hard-realistic-tasks-pert]] — arXiv:2606.03918v2; Hedge-Bench; 92 real-world hedge fund forecasting environments; frozen information snapshots paired with resolved predictions; joint success metric (correct forecast + >60% research coverage); best frontier joint rate: 31.52%; GRPO-trained Muse-Glimmer improves coverage from 17.17%→47.02% (effort-dependent); trained low-effort model exceeds base model extra-high-effort at 47.9% fewer tokens; OOD transfer to GDPval (+3.94), Harvey LAB (+7.07), Frontier Finance (+4.96); Trata Inc.; D109 in [[agentic-evaluation]]; abstract only.
 - [[2026-09-01-can-agentic-trading-systems-pay-for-their-own-intelligence]] — arXiv:2607.10286v2; TradeLens diagnostic toolkit; intelligence-to-profit conversion as the operative viability criterion for LLM trading agents; two orthogonal failure axes: asset selection (DeepSeek-V3.2) and negative timing (GLM-4.7); capital scale and architecture are amplifiers, not primary levers; paper #116 in JARVIS cluster; D51 in [[agentic-evaluation]]; abstract only.
 
 ## Investing / portfolio (Berkshire scout feed)
