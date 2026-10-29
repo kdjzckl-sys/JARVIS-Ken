@@ -45,6 +45,9 @@ export function loadEngine(ROOT) {
   // E3 2026-10-28: the app reads globalThis.ALTEGO_CHART_SCORE ('prior' | '0.05' | 'off') on engines
   // from 674916f on; unset = the app's own default. Lets r3prior's chart-off live replication run there.
   if (process.env.ALTEGO_CHART_SCORE) ctx.ALTEGO_CHART_SCORE = process.env.ALTEGO_CHART_SCORE;
+  // Secondary/shadow wheel (feat/secondary-shadow-wheel-2026-10-28 on): a JSON override of the app's
+  // SECONDARY_SHADOW config, e.g. {"mode":"on","lambda":1,"mu":0.25}. Unset = the app's own default.
+  if (process.env.ALTEGO_SECONDARY_SHADOW) ctx.ALTEGO_SECONDARY_SHADOW = process.env.ALTEGO_SECONDARY_SHADOW;
   vm.createContext(ctx);
   for (const v of ['/assets/vendor/luxon-3.4.4.min.js', '/assets/vendor/astronomy-engine-2.1.19.min.js']) vm.runInContext(fs.readFileSync(ROOT + v, 'utf8'), ctx, { filename: v });
   if (typeof ctx.Astronomy !== 'object') throw new Error('Astronomy did not load in vm');

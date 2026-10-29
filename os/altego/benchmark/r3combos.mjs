@@ -18,8 +18,11 @@ import * as BANK2 from './bank2.mjs';
 import { loadEngine } from './r3vm.mjs';
 
 const DIR = 'C:/Users/lionelke/Downloads/JARVIS/os/altego/benchmark/runs-r3/';
-const ROOTS = { live: 'C:/Users/lionelke/Downloads/altego-wt/cappin', integ: 'C:/Users/lionelke/Downloads/altego-wt/rebuild' };
-const STOP = { live: { cps: [8, 12, 16], th: 0.4 }, integ: { cps: [8, 12, 16], th: 1.0 } };
+// wheel = altego-wt/rebuild-wheel (feat/secondary-shadow-wheel-2026-10-28, off 179b1b1): integ + the
+// SECONDARY_SHADOW switch, set through ALTEGO_SECONDARY_SHADOW (JSON; unset = app default, mode 'off').
+// Writes runs-r3/combos-wheel-<WHEEL_TAG>-bankN.json and adds per-run replay inputs (cap) for r3wheel.mjs.
+const ROOTS = { live: 'C:/Users/lionelke/Downloads/altego-wt/cappin', integ: 'C:/Users/lionelke/Downloads/altego-wt/rebuild', wheel: 'C:/Users/lionelke/Downloads/altego-wt/rebuild-wheel' };
+const STOP = { live: { cps: [8, 12, 16], th: 0.4 }, integ: { cps: [8, 12, 16], th: 1.0 }, wheel: { cps: [8, 12, 16], th: 1.0 } };
 const ARCHS = ['sovereign','sage','warrior','creator','magician','lover','explorer','rebel','caregiver','hero','innocent','jester'];
 const SH = ['tyrant','cynic','destroyer','perfectionist','manipulator','addict','wanderer','outlaw','martyr','striver','naive','fool'];
 const PAIR = { sovereign: 'tyrant', sage: 'cynic', warrior: 'destroyer', creator: 'perfectionist', magician: 'manipulator', lover: 'addict', explorer: 'wanderer', rebel: 'outlaw', caregiver: 'martyr', hero: 'striver', innocent: 'naive', jester: 'fool' };
@@ -68,7 +71,8 @@ if (mode === 'report') {
 }
 
 // ------------------------------------------------------------------ run
-const TIP = process.env.TIP === 'integ' ? 'integ' : 'live';
+const TIP = process.env.TIP === 'integ' ? 'integ' : process.env.TIP === 'wheel' ? 'wheel' : 'live';
+const BIRTH = TIP !== 'live';   // integ and wheel both score with birth first
 const HELD = process.env.BANK === '2';
 const ROOT = ROOTS[TIP];
 const ON = HELD ? BANK2.ON2 : BANK1.ON, NEUTRAL = HELD ? BANK2.NEUTRAL2 : BANK1.NEUTRAL;
@@ -127,7 +131,17 @@ function run(u, birth, stopRule) {
   E.commitPhilosophy(phK(K)); E.commitShadowItems(u.shItems);
   const o = E.runScoringPipeline(); if (!o.ok) throw new Error(o.error);
   const sc = o.scoreCard;
-  return { p: sc.selectedPrimary, s: sc.selectedSecondary, sh: sc.selectedShadow, src: sc.shadowSource, K, r2: sc.ranked[1][0] };
+  const out = { p: sc.selectedPrimary, s: sc.selectedSecondary, sh: sc.selectedShadow, src: sc.shadowSource, K, r2: sc.ranked[1][0] };
+  if (TIP === 'wheel') {
+    // Replay inputs: everything the secondary + shadow rules read, captured after the final scoring.
+    // fs = final scores (prior mode, hit units); ap = chart archetypePrior (null = no chart);
+    // sp = shadow-item profile; su = free-text shadow marker hits. JSON keeps doubles exact.
+    const tg = E.store.get(E.KEYS.traitGraph), sp = E.store.get(E.KEYS.shadowProfile), ex = E.store.get(E.KEYS.phase2Extraction);
+    out.cap = { fs: sc.finalScores, ap: tg && tg.source === 'chart' ? tg.archetypePrior : null,
+      sp: sp ? { n: sp.answeredCount, m: sp.margin, top: sp.primary, sc: sp.scores } : null, su: (ex && ex.shadowUpdates) || {} };
+    if (sc.secondaryShadow) out.d = sc.secondaryShadow;
+  }
+  return out;
 }
 const t0 = Date.now();
 const rows = users.map((u, i) => {
@@ -135,13 +149,15 @@ const rows = users.map((u, i) => {
   if (TIP === 'live') { v.final = run(u, null, st); v.all20 = run(u, null, null); }
   else { v.final = run(u, u.birth, st); v.all20 = run(u, u.birth, null); v.noBirth = run(u, null, st); }
   const row = { T: u.T, on: u.on, c: u.c, zero: u.zero, S: u.S, cs: u.cs, v };
-  if (TIP === 'integ') row.flip = run(u, u.flipBirth, st);
+  if (BIRTH) row.flip = run(u, u.flipBirth, st);
   if ((i + 1) % 200 === 0) process.stdout.write(`\r${i + 1}/${users.length}  ${((Date.now() - t0) / 1000).toFixed(0)}s   `);
   return row;
 });
 // rule 3 check: does the secondary-exclusion rule ever fire? (secondary != runner-up)
 const fired = rows.filter(r => Object.values(r.v).some(x => x.s !== x.r2)).length;
 const meta = { tip: TIP, bank: HELD ? 2 : 1, root: ROOT, commit: execSync(`git -C "${ROOT}" rev-parse --short HEAD`).toString().trim(), scoring: E.V && E.V.scoring, perCell, users: users.length, secondaryRuleFired: fired, seconds: Math.round((Date.now() - t0) / 1000) };
+if (TIP === 'wheel') { meta.tag = process.env.WHEEL_TAG || 'off'; meta.override = process.env.ALTEGO_SECONDARY_SHADOW || null;
+  meta.dirty = execSync(`git -C "${ROOT}" status --porcelain -- alt-ego-app.html`).toString().trim() || null; }
 fs.mkdirSync(DIR, { recursive: true });
-fs.writeFileSync(DIR + `combos-${TIP}-bank${meta.bank}.json`, JSON.stringify({ meta, rows }));
+fs.writeFileSync(DIR + (TIP === 'wheel' ? `combos-wheel-${meta.tag}-bank${meta.bank}.json` : `combos-${TIP}-bank${meta.bank}.json`), JSON.stringify({ meta, rows }));
 console.log('\n' + JSON.stringify(meta));
