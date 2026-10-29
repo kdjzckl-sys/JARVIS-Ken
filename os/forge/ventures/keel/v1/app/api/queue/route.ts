@@ -1,0 +1,21 @@
+import type { NextRequest } from "next/server";
+import { sessionFromRequest } from "@/lib/auth/request";
+import { devToolsEnabled, monthlyBudgetUsd, sendEnabled } from "@/lib/config";
+import { getDb } from "@/lib/db";
+import { json, unauthorized } from "@/lib/http/guard";
+import { listQueue } from "@/lib/queue/repo";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export async function GET(req: NextRequest) {
+  const session = await sessionFromRequest(req);
+  if (!session) return unauthorized();
+  const view = await listQueue(await getDb(), session.userId, {
+    now: new Date(),
+    sendEnabled: sendEnabled(),
+    devTools: devToolsEnabled(),
+    defaultBudgetUsd: monthlyBudgetUsd(),
+  });
+  return json(view);
+}

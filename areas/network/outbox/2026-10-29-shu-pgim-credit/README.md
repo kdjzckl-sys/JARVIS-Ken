@@ -27,6 +27,13 @@ or the HireVue.
 | MD gate | none held: every ED and Senior Director maps to `vp` in levels.json aliases |
 | `send_day` supply | this pack is NOT counted (send_day counts first touches from `*-gmail-eclub-format` packs only). 10-29 read: 33 ready vs floor 40 |
 
+**No verified 5th email exists on pgim.com (extro, 10-29 ~16:30).** extro swept 345 bio pages across every pgim.com
+sitemap. Only 34 bios print an address, and the only non-MD credit people among them are the four above. Everyone
+else who prints one is an MD/Head/Partner or on the sales side. Non-MD credit staff with good seats but no printed
+address: Omari Douglas-Hall (Principal), Darren Ku (VP, EM corporates, Singapore), Gianluca Consoli (VP, European
+LevFin, London), Richard Kus (Principal), Yi Ming Oh (Associate). The batch stays at 4 verified emails unless you
+hand-send Hausle's pattern address or another first-party source turns up.
+
 ## LinkedIn (`LINKEDIN.md`)
 
 Five notes of at most 200 characters, sent by hand: John Maxwell, Johnny Mak and Scott Motta (all three Seton Hall

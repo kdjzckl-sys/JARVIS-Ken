@@ -373,3 +373,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-29 10:14] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-29T09-36-03.log) (turns=14, cost=$0.7978)
 [2026-10-29 10:14] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-29-markets-open.md (turns=20, cost=$0.9243)
 [2026-10-29 10:18] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-27-markets-close.md (turns=10, cost=$1.0125)
+[2026-10-29 16:30] chairman FAILED — API budget_exhausted: budget_exhausted

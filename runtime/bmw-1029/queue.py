@@ -1,4 +1,4 @@
-"""Tonight's candidate queues.
+﻿"""Tonight's candidate queues.
 
 A) PE / sponsor queue: the 2026-09-01 ADV-roster queue left over from 10-15 (bmw-1015/fresh.tsv),
    minus anything now in the corpus, minus anything named in the 10-08 / 10-08-r1 / 10-15 outputs.
@@ -40,8 +40,8 @@ raw = open(os.path.join(HERE, 'bd100126.txt'), 'rb').read()
 txt = raw.decode('utf-16') if raw[:2] in (b'\xff\xfe', b'\xfe\xff') else raw.decode('utf-8', 'ignore')
 lines = [l.split('\t') for l in txt.splitlines() if l.strip()]
 print('BD rows', len(lines), 'sample', lines[0][:12])
-ADV = re.compile(r'\b(advis|m ?& ?a|merger|acquisition|corporate finance|investment bank|transaction|capital markets|partners)\b', re.I)
-NOT = re.compile(r'\b(wealth|insurance|annuit|life|retire|financial planning|municipal|muni|clearing|trading|brokerage|planners?)\b', re.I)
+ADV = re.compile(r'\b(advis\w*|m ?& ?a|merger\w*|acquisition\w*|corporate finance|investment bank\w*|transaction\w*|capital markets|partners)\b', re.I)
+NOT = re.compile(r'\b(wealth|insurance|annuit\w*|life|retire\w*|financial planning|municipal|muni|clearing|trading|brokerage|planners?|capital markets)\b', re.I)
 bq = []
 for p in lines:
     joined = '\t'.join(p)
@@ -62,3 +62,4 @@ with open(os.path.join(HERE, 'bd-queue.tsv'), 'w', encoding='utf-8') as fh:
     for p in bq:
         fh.write('\t'.join(p) + '\n')
 print('BD queue (NJ/NY advisory-named, net-new):', len(bq), ' NJ', sum(1 for p in bq if p[0] == 'NJ'))
+
