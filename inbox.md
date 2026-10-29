@@ -381,3 +381,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-28 20:46] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-28-pirate-alumni.md (turns=26, cost=$14.1267)
 - [2026-10-28 20:45] clipping ingested (auto): **HOLogicBench: Evaluating Higher-Order Logical Reasoning in LLMs**
 - [2026-10-28 21:00] clipping ingested (auto): **Moderation by Interrogation: Uncovering Concealed Intent in Agent Social Networks**
+- [2026-10-28 21:10] clipping ingested (auto): **ScalableRAG: High-Quality RAG with Exact Corpus Operations at Minimal Ingestion Cost**

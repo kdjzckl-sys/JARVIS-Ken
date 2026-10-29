@@ -2,7 +2,7 @@
 source_id: 2026-10-28-scalablerag-high-quality-rag-with-exact-corpus-operations-at
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-10-28-scalablerag-high-quality-rag-with-exact-corpus-operations-at.md
 queued: 2026-10-28 21:10:00
-status: pending
+status: ingested
 ---
 
 # Brief: ScalableRAG
