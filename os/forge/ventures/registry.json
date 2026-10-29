@@ -1,6 +1,6 @@
 {
   "_about": "Every startup project and idea Kenneth has, one entry each. The venture wheel (bin/wheel/venture-wheel.ps1) reads this live; /greenlight writes `council` back via tally.py --apply. Facts only: every status line cites its source. Stages: idea, research, prototype, validating, building, beta, live, parked, killed. `owner` is the OS whose console opens when Kenneth enters it from the wheel; a venture another OS owns opens THERE, not in ANVIL. Add one: new entry here + a folder os/forge/ventures/<id>/ (or pick '+ new idea' on the wheel).",
-  "updated": "2026-10-13",
+  "updated": "2026-10-29",
   "ventures": [
     {
       "id": "warrant",
@@ -141,16 +141,17 @@
     {
       "id": "keel",
       "name": "Keel",
-      "one_liner": "AI exec-assistant 'attention layer' Auctus installs. Push, never prompt; every action approval-gated",
-      "owner": "auctus",
+      "one_liner": "AI exec-assistant 'attention layer'. Push, never prompt; every action approval-gated",
+      "owner": "forge",
       "stage": "research",
       "home": [
+        "os/forge/ventures/keel/",
         "projects/keel.md"
       ],
       "status": {
-        "date": "2026-09-14",
-        "fact": "Phase-0 gate failed, 0 of 12. Title-agency vertical killed; the next beachhead is unconfirmed",
-        "source": "projects/keel.md"
+        "date": "2026-10-29",
+        "fact": "Moved from auctus to forge as a standalone venture idea on Kenneth's instruction ('keel shouldn't belong to auctus, its a venture idea'). Standing facts: Phase-0 gate failed 0 of 12 (2026-09-14), title-agency vertical killed, next beachhead unconfirmed, nothing built",
+        "source": "ANVIL session 2026-10-29 (Kenneth); projects/keel.md"
       },
       "kill_check": {
         "date": "2026-11-28",

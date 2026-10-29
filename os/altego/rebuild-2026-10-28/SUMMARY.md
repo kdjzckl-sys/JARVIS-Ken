@@ -61,6 +61,8 @@ Separately, the rule meant to stop the secondary landing on the shadow has never
 | Origin Card (the share card never carries the chart, both themes) | **PASS** 13/13 on the merged tip |
 
 ## How to ship it
+**PUSHED 2026-10-29, afternoon ET.** JARVIS pushed on Kenneth's instruction ("you can push it"): `beta/friends-2026-10-05` went `1b65457..5735eb3`, a fast-forward with no force and without `97fa102`. **LIVE, verified:** Render deployed on its own, with no Manual Deploy needed. `www.alt-ego.org/app` was last modified at 14:14:58 ET and carries `r3-prior-2026-10-28`. `/privacy` carries the new birthplace sentence: Open-Meteo, "up to 24 hours". Week-1 watch (below) starts today. The next push is the wheel: `integ/wheel-on-2026-10-29` @ `b6f8cd7` sits directly on `5735eb3`, so it will also fast-forward once its browser suites and the ultron re-gate pass.
+
 **Ship `5735eb3`, not `179b1b1`.** On 2026-10-29 ultron re-gated the P3 batch and gave a **GO** for `5735eb3` (parent `179b1b1`; 1 commit, 5 files, no auth/env/native change). Its re-gate section is in the same audit brief. It found one new XS item, P3-5: the geocode cache's 24 h limit is enforced only on re-read. That rides the next push.
 ```
 git -C C:/Users/lionelke/Downloads/altego-wt/rebuild-p3 push origin fix/rebuild-p3-2026-10-28:beta/friends-2026-10-05

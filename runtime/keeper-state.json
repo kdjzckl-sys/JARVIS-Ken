@@ -1,21 +1,18 @@
 {
  "kept": {
   "OUTCRY": {
-   "pid": 23460,
-   "start": "2026-10-29T10:02:35",
-   "shellPid": 11424,
-   "shellStart": "2026-10-29T10:02:32",
+   "pid": 396,
+   "start": "2026-10-29T14:13:52",
+   "shellPid": 20812,
+   "shellStart": "2026-10-29T14:13:49",
    "type": "seat",
    "agent": "outcry",
    "os": "career",
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\career\\walls.settings.json",
    "remote": false,
-   "sessionId": "cfe719a9-ed84-4eb0-957f-0b09c9d948a0",
+   "sessionId": "0f30b2b2-00f5-41fe-a110-82d18155f7bb",
    "state": "alive",
-   "lastSeen": "2026-10-29T13:43:54",
-   "diedAround": "2026-10-29T13:43:54",
-   "cause": "exited",
-   "ramWait": 5
+   "lastSeen": "2026-10-29T14:15:35"
   },
   "ANVIL": {
    "pid": 24064,
@@ -29,7 +26,7 @@
    "remote": false,
    "sessionId": "780e613d-0ad4-436e-a05b-0f310dee47f8",
    "state": "alive",
-   "lastSeen": "2026-10-29T14:11:33"
+   "lastSeen": "2026-10-29T14:15:35"
   },
   "aa137e4a-bdda-4fa2-905f-9b5604edb510": {
    "pid": 6948,
@@ -41,36 +38,12 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-72",
    "state": "alive",
-   "lastSeen": "2026-10-29T14:11:33"
-  },
-  "c6c08506-bf1f-40f5-a6cb-90601c5fdd64": {
-   "pid": 24232,
-   "start": "2026-10-28T20:30:02",
-   "shellPid": 24360,
-   "shellStart": "2026-10-28T20:28:28",
-   "type": "tab",
-   "sessionId": "c6c08506-bf1f-40f5-a6cb-90601c5fdd64",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-bb",
-   "state": "alive",
-   "lastSeen": "2026-10-29T14:11:33"
-  },
-  "70f76ebe-4471-4166-b222-82058bf16946": {
-   "pid": 21636,
-   "start": "2026-10-29T13:45:41",
-   "shellPid": 5508,
-   "shellStart": "2026-10-29T13:45:22",
-   "type": "tab",
-   "sessionId": "70f76ebe-4471-4166-b222-82058bf16946",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-54",
-   "state": "alive",
-   "lastSeen": "2026-10-29T14:11:33"
+   "lastSeen": "2026-10-29T14:15:35"
   }
  },
  "history": {
   "OUTCRY": [
-   "2026-10-29T10:02:30"
+   "2026-10-29T14:13:46"
   ],
   "ANVIL": [
    "2026-10-29T13:39:39"
@@ -82,5 +55,5 @@
   "ed79332a-b244-4756-9afe-d1a304e1245a",
   "0620055d-ec87-4724-b0ff-b524801c4e1f"
  ],
- "lastTick": "2026-10-29T14:11:33"
+ "lastTick": "2026-10-29T14:15:35"
 }
