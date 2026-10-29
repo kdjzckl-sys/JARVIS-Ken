@@ -1,6 +1,10 @@
 // Proves the suite can fail: break each invariant (a deliberate mutation of the source or the
 // migration), run the matching tests, expect RED, then restore the original file byte for byte.
-// Every file is restored in a finally block, so an interrupted run leaves the tree as it was.
+//
+// It mutates a THROWAWAY COPY of the project in the OS temp dir, never the working tree: this repo
+// has an auto-commit hook on a timer, and an in-place run once let it commit two mutants
+// (bcd32e9b, 820aad68) before the restore landed. node_modules is linked into the copy as a
+// junction and unlinked (not recursively deleted) before the copy is removed.
 //
 //   npm run test:mutations                 all mutations
 //   npm run test:mutations -- --only=a1,c1 a subset
@@ -8,9 +12,26 @@
 // Exit code 1 if any mutation SURVIVED (tests stayed green) or could not be applied.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
-const ROOT = process.cwd();
+const SOURCE = process.cwd();
+const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "keel-mutants-"));
+for (const d of ["lib", "app", "components", "tests", "supabase"]) {
+  fs.cpSync(path.join(SOURCE, d), path.join(ROOT, d), { recursive: true });
+}
+for (const f of ["vitest.config.ts", "tsconfig.json", "package.json"]) fs.copyFileSync(path.join(SOURCE, f), path.join(ROOT, f));
+const NODE_MODULES_LINK = path.join(ROOT, "node_modules");
+fs.symlinkSync(path.join(SOURCE, "node_modules"), NODE_MODULES_LINK, "junction");
+function cleanup() {
+  try {
+    fs.unlinkSync(NODE_MODULES_LINK); // removes the link only, never the target
+  } catch {
+    /* already gone */
+  }
+  if (!fs.existsSync(NODE_MODULES_LINK)) fs.rmSync(ROOT, { recursive: true, force: true });
+}
+process.on("exit", cleanup);
 const VITEST = path.join(ROOT, "node_modules", "vitest", "vitest.mjs");
 const MIGRATION = "supabase/migrations/20261029000100_keel_core.sql";
 
@@ -279,5 +300,5 @@ for (const m of MUTATIONS.filter((x) => !only || only.includes(x.id))) {
 
 for (const r of results) console.log(`${r.id.padEnd(3)} ${r.verdict.padEnd(17)} ${r.invariant}\n    ${r.detail}`);
 const bad = results.filter((r) => r.verdict !== "RED (caught)");
-console.log(`\n${results.length - bad.length}/${results.length} mutations caught; all files restored.`);
+console.log(`\n${results.length - bad.length}/${results.length} mutations caught (in a temp copy; the working tree was never touched).`);
 process.exit(bad.length ? 1 : 0);
