@@ -1,0 +1,548 @@
+import { BudgetGuard, monthToDateSpendUsd, recordUsage } from "../budget/guard";
+import type { Connector, ConnectorSnapshot } from "../connectors/types";
+import { NUDGE_AFTER_DAYS } from "../connectors/fixture";
+import { type Db, type Queryable, withService, withUser } from "../db/client";
+import { costUsd, estimateMaxCostUsd } from "../model/pricing";
+import {
+  type PromptContext,
+  calendarNoteRequest,
+  nudgeDraftRequest,
+  replyDraftRequest,
+  triageRequest,
+} from "../model/prompts";
+import { DraftOutput, type StructuredResult, TriageOutput, runStructured } from "../model/run";
+import { type ModelProvider, type ModelRequest, TransientModelError } from "../model/types";
+import { type PushSender, draftedPayload } from "../push/sender";
+import {
+  ADDR_MAX,
+  BODY_MAX,
+  EVENT_TEXT_MAX,
+  NAME_MAX,
+  SUBJECT_MAX,
+  cleanOutbound,
+  cleanSingleLine,
+  cleanUntrusted,
+  isPlainEmail,
+} from "../sanitize/untrusted";
+import { formatClock, formatDay, localDecimalHour, relativeAgo } from "../time";
+import type { DayBlock, DecisionContext, DecisionKind, Draft, Party } from "../types";
+import { findConflicts } from "./calendar";
+
+// One worker pass. It reads through a connector, drafts decisions into the queue, and pushes
+// "N decisions drafted, nothing sent". It has NO path to the executor: this module does not
+// import lib/send, and nothing here can create an approval or an execution. Drafting is the most
+// a pass can do, whatever a model or an email says.
+//
+// Idempotency: inbox items are unique per (user, source, external_id); an item is claimed, then
+// marked processed in the same transaction that inserts its decision; decisions are unique per
+// (user, item, kind). A rerun on the same data makes no model calls and drafts nothing.
+
+export interface WorkerDeps {
+  db: Db;
+  provider: ModelProvider;
+  connector: Connector;
+  push: PushSender;
+  now: () => Date;
+  defaultBudgetUsd: number;
+  maxItemsPerPass?: number;
+}
+
+export type RunTrigger = "cron" | "cli" | "dev" | "test";
+
+export interface UserPassResult {
+  userId: string;
+  runId: string;
+  status: "ok" | "paused_budget" | "error";
+  itemsSeen: number;
+  itemsNew: number;
+  decisionsDrafted: number;
+  modelCalls: number;
+  costUsd: number;
+  pushSent: boolean;
+  error?: string;
+}
+
+interface UserRow {
+  id: string;
+  email: string;
+  display_name: string | null;
+  timezone: string;
+  budget: number | null;
+}
+
+interface InboxRow {
+  id: string;
+  kind: "email_in" | "email_awaiting_reply" | "calendar_conflict";
+  external_id: string;
+  occurred_at: Date | string;
+  counterpart_addr: string | null;
+  counterpart_name: string | null;
+  subject: string | null;
+  body_text: string | null;
+  payload: Record<string, unknown>;
+}
+
+interface NewItem {
+  kind: InboxRow["kind"];
+  externalId: string;
+  occurredAt: Date;
+  addr: string | null;
+  name: string | null;
+  subject: string | null;
+  body: string | null;
+  payload: Record<string, unknown>;
+}
+
+const CLAIM_TIMEOUT = "10 minutes";
+
+export async function runWorkerPass(deps: WorkerDeps, trigger: RunTrigger): Promise<UserPassResult[]> {
+  const users = await withService(deps.db, (tx) => tx.query<{ id: string }>("select id from keel.users order by created_at, id"));
+  const out: UserPassResult[] = [];
+  for (const u of users.rows) out.push(await runUserPass(deps, u.id, trigger));
+  return out;
+}
+
+// ---------------------------------------------------------------------------- ingest
+
+function iso(d: Date): string {
+  return d.toISOString();
+}
+
+/** Turn a connector snapshot into sanitized inbox rows. Every untrusted string is cleaned here. */
+export function snapshotToItems(snap: ConnectorSnapshot, user: { email: string; timezone: string }, now: Date): NewItem[] {
+  const items: NewItem[] = [];
+  const self = user.email.toLowerCase();
+
+  for (const m of snap.inbound) {
+    const addr = m.fromAddr.trim().toLowerCase();
+    if (!isPlainEmail(addr) || addr === self) continue;
+    items.push({
+      kind: "email_in",
+      externalId: m.externalId,
+      occurredAt: m.receivedAt,
+      addr,
+      name: cleanSingleLine(m.fromName, NAME_MAX) || null,
+      subject: cleanSingleLine(m.subject, SUBJECT_MAX),
+      body: cleanUntrusted(m.body, BODY_MAX).text,
+      payload: { threadId: cleanSingleLine(m.threadId, 200) },
+    });
+  }
+
+  for (const a of snap.awaiting) {
+    const addr = a.toAddr.trim().toLowerCase();
+    const days = Math.floor((now.getTime() - a.sentAt.getTime()) / 86_400_000);
+    if (!isPlainEmail(addr) || days < NUDGE_AFTER_DAYS) continue;
+    items.push({
+      kind: "email_awaiting_reply",
+      externalId: `nudge:${a.externalId}`,
+      occurredAt: a.sentAt,
+      addr,
+      name: cleanSingleLine(a.toName, NAME_MAX) || null,
+      subject: cleanSingleLine(a.subject, SUBJECT_MAX),
+      body: cleanUntrusted(a.lastBody, BODY_MAX).text,
+      payload: { threadId: cleanSingleLine(a.threadId, 200) },
+    });
+  }
+
+  for (const c of findConflicts(snap.events, user.timezone)) {
+    const ev = c.organized;
+    const attendees: Party[] = ev.attendees
+      .map((p) => ({ email: p.email.trim().toLowerCase(), name: cleanSingleLine(p.name, NAME_MAX) || null }))
+      .filter((p) => isPlainEmail(p.email) && p.email !== self);
+    const day = formatDay(ev.start, user.timezone);
+    items.push({
+      kind: "calendar_conflict",
+      externalId: `conflict:${ev.externalId}:${c.other.externalId}:${ev.start.toISOString().slice(0, 10)}`,
+      occurredAt: now,
+      addr: null,
+      name: null,
+      subject: cleanSingleLine(ev.title, NAME_MAX),
+      body: cleanUntrusted(ev.description, EVENT_TEXT_MAX).text || null,
+      payload: {
+        day,
+        event: { externalId: cleanSingleLine(ev.externalId, 200), title: cleanSingleLine(ev.title, NAME_MAX), start: iso(ev.start), end: iso(ev.end) },
+        other: { title: cleanSingleLine(c.other.title, NAME_MAX), start: iso(c.other.start), end: iso(c.other.end) },
+        proposed: { start: iso(c.proposed.start), end: iso(c.proposed.end) },
+        attendees,
+        dayEvents: c.dayEvents
+          .filter((e) => e.externalId !== ev.externalId)
+          .map((e) => ({ title: cleanSingleLine(e.title, NAME_MAX), start: iso(e.start), end: iso(e.end) })),
+      },
+    });
+  }
+  return items;
+}
+
+async function ingest(tx: Queryable, userId: string, items: NewItem[]): Promise<number> {
+  let inserted = 0;
+  for (const it of items) {
+    const r = await tx.query(
+      `insert into keel.inbox_items
+         (user_id, source, external_id, kind, occurred_at, counterpart_addr, counterpart_name, subject, body_text, payload)
+       values ($1, 'fixture', $2, $3, $4::timestamptz, $5, $6, $7, $8, $9::jsonb)
+       on conflict (user_id, source, external_id) do nothing
+       returning id`,
+      [userId, it.externalId, it.kind, iso(it.occurredAt), it.addr, it.name, it.subject, it.body, JSON.stringify(it.payload)],
+    );
+    inserted += r.rows.length;
+  }
+  return inserted;
+}
+
+// ---------------------------------------------------------------------------- per-user pass
+
+class BudgetPause extends Error {}
+
+export async function runUserPass(deps: WorkerDeps, userId: string, trigger: RunTrigger): Promise<UserPassResult> {
+  const { db, provider } = deps;
+  const now = deps.now();
+  const runId = (
+    await withUser(db, userId, (tx) =>
+      tx.query<{ id: string }>("insert into keel.worker_runs (user_id, trigger, started_at) values ($1, $2, $3::timestamptz) returning id", [
+        userId,
+        trigger,
+        iso(now),
+      ]),
+    )
+  ).rows[0]!.id;
+
+  const result: UserPassResult = {
+    userId,
+    runId,
+    status: "ok",
+    itemsSeen: 0,
+    itemsNew: 0,
+    decisionsDrafted: 0,
+    modelCalls: 0,
+    costUsd: 0,
+    pushSent: false,
+  };
+
+  try {
+    const user = (
+      await withUser(db, userId, (tx) =>
+        tx.query<UserRow>(
+          "select id, email, display_name, timezone, monthly_budget_usd::float8 as budget from keel.users where id = $1",
+          [userId],
+        ),
+      )
+    ).rows[0];
+    if (!user) throw new Error("user not visible");
+
+    const cap = user.budget ?? deps.defaultBudgetUsd;
+    const spent = await withUser(db, userId, (tx) => monthToDateSpendUsd(tx, userId, now));
+    const guard = new BudgetGuard(cap, spent);
+    if (guard.exhausted()) {
+      result.status = "paused_budget";
+      return await finish(deps, result);
+    }
+
+    const snapshot = await deps.connector.fetch({ id: user.id, email: user.email, timezone: user.timezone }, now);
+    const items = snapshotToItems(snapshot, user, now);
+    result.itemsSeen = items.length;
+    result.itemsNew = await withUser(db, userId, (tx) => ingest(tx, userId, items));
+
+    const claimed = await withUser(db, userId, (tx) =>
+      tx.query<InboxRow>(
+        `update keel.inbox_items set claimed_at = $2::timestamptz, claim_run_id = $3
+          where id in (
+            select id from keel.inbox_items
+             where user_id = $1 and processed_at is null
+               and (claimed_at is null or claimed_at < $2::timestamptz - $5::interval)
+             order by occurred_at, id
+             limit $4
+             for update skip locked)
+          returning id, kind, external_id, occurred_at, counterpart_addr, counterpart_name, subject, body_text, payload`,
+        [userId, iso(now), runId, deps.maxItemsPerPass ?? 25, CLAIM_TIMEOUT],
+      ),
+    );
+
+    const ctx: PromptContext = { userName: user.display_name ?? user.email.split("@")[0]!, today: formatDay(now, user.timezone) };
+
+    const call = async <T>(req: ModelRequest, schema: ZodType<T>): Promise<StructuredResult<T>> => {
+      const estimate = estimateMaxCostUsd(provider.price(provider.modelFor(req.task)), req);
+      if (!guard.allows(estimate)) throw new BudgetPause();
+      const res = await runStructured(provider, req, schema);
+      const cost = costUsd(provider.price(res.completion.model), res.completion.usage);
+      guard.record(cost);
+      result.modelCalls++;
+      result.costUsd += cost;
+      await withUser(db, userId, (tx) =>
+        recordUsage(tx, { userId, now, provider: provider.name, model: res.completion.model, usage: res.completion.usage, costUsd: cost }),
+      );
+      return res;
+    };
+
+    const ordered = [...claimed.rows].sort(
+      (a, b) => new Date(a.occurred_at).getTime() - new Date(b.occurred_at).getTime() || a.id.localeCompare(b.id),
+    );
+    for (const item of ordered) {
+      try {
+        const drafted = await processItem(deps, userId, user, item, ctx, now, call);
+        if (drafted) result.decisionsDrafted++;
+      } catch (err) {
+        if (err instanceof BudgetPause) {
+          result.status = "paused_budget";
+          break;
+        }
+        if (err instanceof TransientModelError) {
+          await withUser(db, userId, (tx) =>
+            tx.query("update keel.inbox_items set claimed_at = null, claim_run_id = null where id = $1 and processed_at is null", [item.id]),
+          );
+          continue;
+        }
+        throw err;
+      }
+    }
+
+    // Anything this run claimed but did not finish (budget pause) goes back for the next pass.
+    await withUser(db, userId, (tx) =>
+      tx.query("update keel.inbox_items set claimed_at = null, claim_run_id = null where claim_run_id = $1 and processed_at is null", [runId]),
+    );
+
+    if (result.decisionsDrafted > 0) {
+      try {
+        result.pushSent = (await deps.push.notifyUser(db, userId, draftedPayload(result.decisionsDrafted))) > 0;
+      } catch {
+        result.pushSent = false;
+      }
+    }
+    return await finish(deps, result);
+  } catch (err) {
+    result.status = "error";
+    result.error = (err as Error).message.slice(0, 900);
+    return await finish(deps, result);
+  }
+}
+
+async function finish(deps: WorkerDeps, r: UserPassResult): Promise<UserPassResult> {
+  await withUser(deps.db, r.userId, (tx) =>
+    tx.query(
+      `update keel.worker_runs set finished_at = $2::timestamptz, status = $3, items_seen = $4, items_new = $5,
+         decisions_drafted = $6, model_calls = $7, cost_usd = $8, push_sent = $9, error = $10
+       where id = $1`,
+      [
+        r.runId,
+        iso(deps.now()),
+        r.status,
+        r.itemsSeen,
+        r.itemsNew,
+        r.decisionsDrafted,
+        r.modelCalls,
+        r.costUsd.toFixed(6),
+        r.pushSent,
+        r.error ?? null,
+      ],
+    ),
+  );
+  return r;
+}
+
+// ---------------------------------------------------------------------------- one item
+
+type Caller = <T>(req: ModelRequest, schema: Parameters<typeof runStructured<T>>[2]) => Promise<StructuredResult<T>>;
+
+interface NewDecision {
+  kind: DecisionKind;
+  title: string;
+  who: string;
+  why: string;
+  context: DecisionContext;
+  draft: Draft;
+  model: string;
+}
+
+async function markProcessed(tx: Queryable, itemId: string, outcome: string): Promise<void> {
+  await tx.query("update keel.inbox_items set processed_at = now(), outcome = $2 where id = $1", [itemId, outcome.slice(0, 64)]);
+}
+
+async function settle(deps: WorkerDeps, userId: string, item: InboxRow, outcome: string, decision?: NewDecision): Promise<boolean> {
+  return withUser(deps.db, userId, async (tx) => {
+    let inserted = false;
+    if (decision) {
+      const r = await tx.query(
+        `insert into keel.decisions (user_id, inbox_item_id, kind, title, who, why, context, draft, model)
+         values ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, $9)
+         on conflict (user_id, inbox_item_id, kind) do nothing
+         returning id`,
+        [
+          userId,
+          item.id,
+          decision.kind,
+          decision.title.slice(0, 200),
+          decision.who.slice(0, 400),
+          decision.why.slice(0, 1000),
+          JSON.stringify(decision.context),
+          JSON.stringify(decision.draft),
+          decision.model.slice(0, 120),
+        ],
+      );
+      inserted = r.rows.length > 0;
+    }
+    await markProcessed(tx, item.id, outcome);
+    return inserted;
+  });
+}
+
+function firstNameOf(name: string | null, addr: string): string {
+  const n = (name ?? "").split(/[\s,]+/).filter(Boolean)[0];
+  return n || addr;
+}
+
+function reSubject(subject: string | null): string {
+  const s = cleanSingleLine(subject ?? "", 280) || "(no subject)";
+  return /^re:/i.test(s) ? s : `Re: ${s}`;
+}
+
+function excerpt(text: string | null): string | null {
+  if (!text) return null;
+  const chars = [...text];
+  return chars.length > 600 ? `${chars.slice(0, 597).join("")}...` : text;
+}
+
+async function processItem(
+  deps: WorkerDeps,
+  userId: string,
+  user: UserRow,
+  item: InboxRow,
+  ctx: PromptContext,
+  now: Date,
+  call: Caller,
+): Promise<boolean> {
+  const tz = user.timezone;
+  const providerTag = (model: string) => `${deps.provider.name}:${model}`;
+  const occurred = new Date(item.occurred_at);
+
+  if (item.kind === "email_in") {
+    const addr = item.counterpart_addr ?? "";
+    const input = { fromName: item.counterpart_name, fromAddr: addr, subject: item.subject, body: item.body_text };
+    const triage = await call(triageRequest(input, ctx), TriageOutput);
+    if (!triage.ok) return settle(deps, userId, item, `triage_${triage.reason}`);
+    if (triage.value.action === "none") return settle(deps, userId, item, "triage_none");
+
+    const draft = await call(replyDraftRequest(input, ctx), DraftOutput);
+    if (!draft.ok) return settle(deps, userId, item, `draft_${draft.reason}`);
+    const name = item.counterpart_name;
+    return settle(deps, userId, item, "drafted", {
+      kind: "reply",
+      title: `Reply to ${name ?? addr}`,
+      who: name ? `${name} <${addr}>` : addr,
+      why: `${firstNameOf(name, addr)} wrote ${relativeAgo(occurred, now)} ("${cleanSingleLine(item.subject, 160)}") and has not had a reply.`,
+      context: { excerpt: excerpt(item.body_text), occurredAt: occurred.toISOString(), suspicious: triage.value.suspicious },
+      // Recipients and threading come from the stored headers, never from model output.
+      draft: {
+        kind: "reply",
+        to: [{ email: addr, name }],
+        subject: reSubject(item.subject),
+        body: cleanOutbound(draft.value.body, 6000),
+        inReplyTo: String(item.payload.threadId ?? item.external_id),
+      },
+      model: providerTag(draft.completion.model),
+    });
+  }
+
+  if (item.kind === "email_awaiting_reply") {
+    const addr = item.counterpart_addr ?? "";
+    const days = Math.floor((now.getTime() - occurred.getTime()) / 86_400_000);
+    const sentOn = formatDay(occurred, tz);
+    const draft = await call(
+      nudgeDraftRequest(
+        { toName: item.counterpart_name, toAddr: addr, subject: item.subject, lastMessage: item.body_text, sentOn, daysWaiting: days },
+        ctx,
+      ),
+      DraftOutput,
+    );
+    if (!draft.ok) return settle(deps, userId, item, `draft_${draft.reason}`);
+    const shortName = (item.counterpart_name ?? addr).split(",")[0]!.trim();
+    return settle(deps, userId, item, "drafted", {
+      kind: "nudge",
+      title: `Nudge ${shortName} on "${cleanSingleLine(item.subject, 120)}"`,
+      who: item.counterpart_name ? `${item.counterpart_name} <${addr}>` : addr,
+      why: `You sent "${cleanSingleLine(item.subject, 160)}" on ${sentOn}. That was ${days} days ago and nobody has replied.`,
+      context: {
+        excerpt: excerpt(item.body_text),
+        occurredAt: occurred.toISOString(),
+        suspicious: false,
+        facts: [
+          ["Sent", sentOn],
+          ["Waiting", `${days} days`],
+          ["To", addr],
+        ],
+      },
+      draft: {
+        kind: "nudge",
+        to: [{ email: addr, name: item.counterpart_name }],
+        subject: reSubject(item.subject),
+        body: cleanOutbound(draft.value.body, 6000),
+        inReplyTo: String(item.payload.threadId ?? item.external_id),
+      },
+      model: providerTag(draft.completion.model),
+    });
+  }
+
+  // calendar_conflict
+  const p = item.payload as {
+    day: string;
+    event: { externalId: string; title: string; start: string; end: string };
+    other: { title: string; start: string; end: string };
+    proposed: { start: string; end: string };
+    attendees: Party[];
+    dayEvents: Array<{ title: string; start: string; end: string }>;
+  };
+  const oldTime = formatClock(new Date(p.event.start), tz);
+  const newTime = formatClock(new Date(p.proposed.start), tz);
+  const otherTime = formatClock(new Date(p.other.start), tz);
+  let body = "";
+  let model = "none";
+  if (p.attendees.length > 0) {
+    const draft = await call(
+      calendarNoteRequest(
+        {
+          eventTitle: p.event.title,
+          eventDescription: item.body_text,
+          otherTitle: p.other.title,
+          attendees: p.attendees.map((a) => a.name ?? a.email),
+          day: p.day,
+          oldTime,
+          newTime,
+        },
+        ctx,
+      ),
+      DraftOutput,
+    );
+    if (!draft.ok) return settle(deps, userId, item, `draft_${draft.reason}`);
+    body = cleanOutbound(draft.value.body, 6000);
+    model = providerTag(draft.completion.model);
+  }
+  const blocks: DayBlock[] = [
+    ...p.dayEvents.map((e) => ({
+      label: e.title,
+      start: localDecimalHour(new Date(e.start), tz),
+      end: localDecimalHour(new Date(e.end), tz),
+      role: "other" as const,
+    })),
+    { label: p.event.title, start: localDecimalHour(new Date(p.event.start), tz), end: localDecimalHour(new Date(p.event.end), tz), role: "before" },
+    {
+      label: p.event.title,
+      start: localDecimalHour(new Date(p.proposed.start), tz),
+      end: localDecimalHour(new Date(p.proposed.end), tz),
+      role: "after",
+    },
+  ];
+  const names = p.attendees.map((a) => a.name ?? a.email);
+  return settle(deps, userId, item, "drafted", {
+    kind: "calendar_move",
+    title: `Move ${p.event.title}`,
+    who: names.length ? `With ${names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0]}` : "Only you",
+    why:
+      `${p.other.title} at ${otherTime} overlaps ${p.event.title} at ${oldTime} on ${p.day}. ` +
+      `${newTime} is the next open slot on your calendar that day. Keel can't see the attendees' calendars, so the note asks them.`,
+    context: { excerpt: null, occurredAt: occurred.toISOString(), suspicious: false, day: { label: p.day, blocks } },
+    draft: {
+      kind: "calendar_move",
+      event: { externalId: p.event.externalId, title: p.event.title, from: { start: p.event.start, end: p.event.end }, to: p.proposed },
+      notify: { to: p.attendees, subject: `${cleanSingleLine(p.event.title, 160)} moved to ${newTime}`, body },
+    },
+    model,
+  });
+}
