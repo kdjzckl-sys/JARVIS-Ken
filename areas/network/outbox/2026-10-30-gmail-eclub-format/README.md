@@ -4,7 +4,7 @@
 > Drafts), not Gmail. Send them from Outlook only and do NOT use SEND-GMAIL.html, or people get two emails.** Placed through
 > desktop Outlook COM (save only, never send): 12 created, and 6 older 10-15 drafts to the same people (Gerne, Santangelo,
 > Mittal, Rabe, Gunzberg, Saluzzi) overwritten in place, so there's one draft per person. Each one ends "Best, / Kenneth Lionel"
-> (Outlook adds no signature to these). After sending: `py -3 bin/network/mark_sent.py <ids> --mailbox shu`.
+> (Outlook adds no signature to these). After sending: `py -3 bin/network/mark_sent.py <ids> --mailbox outlook`.
 
 Rebuilt from `send-day/rewrite-queue.json` (35 drafts the batch gate had sent back) under the v2 rules in
 `../2026-10-28-gmail-eclub-format/README.md`: the SAFE intro, a verbatim 5-word fact run from the contact file, a

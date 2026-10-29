@@ -2,7 +2,7 @@
 
 > **OWNER CHANGED 2026-10-27, on Kenneth's ask: all 11 are now drafts in SHU Outlook (kenneth.lionel@student.shu.edu Drafts),
 > signed "Best, / Kenneth Lionel". Send from Outlook only and do NOT use SEND-GMAIL.html. If any of these already went out
-> from kenneth.lionel73@ Gmail, delete that person's Outlook draft. After sending: `py -3 bin/network/mark_sent.py <ids> --mailbox shu`.**
+> from kenneth.lionel73@ Gmail, delete that person's Outlook draft. After sending: `py -3 bin/network/mark_sent.py <ids> --mailbox outlook`.**
 
 ## v2, 2026-10-27 00:30 (OUTCRY). This supersedes the format notes below.
 

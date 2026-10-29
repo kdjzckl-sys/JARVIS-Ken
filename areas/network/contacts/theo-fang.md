@@ -41,3 +41,4 @@ He's warm and has already answered. Lock the chat time, then a thank-you within 
 - 2026-10-20 - Accepted the connection and messaged Kenneth twice (LinkedIn notifications to the SHU inbox).
 - Before 2026-10-28 - Kenneth sent his own DM (the 'USD Rates Vol' note in his template). Exact date NOT on file.
 - 2026-10-28 - Prep packet built by OUTCRY. Chat date/time NOT on the calendar yet. Book it when he answers.
+- 2026-10-29 - **Theo answered.** LinkedIn digest to the SHU inbox, 09:03 ET: "Theo just messaged you - 2 new messages await your response." The text isn't in the digest and LinkedIn wasn't opened from this seat, so the content is unread here. Not logged with mark_reply yet (no ledger row for this id; Theo opened the thread on 10-20). Next: Kenneth reads and answers in LinkedIn and books the chat; prep is in os/career/prep/2026-10-28-theo-fang-bmo*.pdf.

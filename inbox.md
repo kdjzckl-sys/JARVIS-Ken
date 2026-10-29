@@ -257,6 +257,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **Career: NCRAM closes Nov 1 (4 days)** — hunter has packet, 12 min to submit; same day as Alt. Ego raise window. (Chairman 2026-10-28) Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md`
 - [P1] **Career: Pirate Forum follow-up CU (today noon) + Extro 8 S&T moves queued (0 sent all-time)** — send side is the constraint, both manual. (Chairman 2026-10-28) Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md`
 - [P1] **Alt. Ego reel cadence restart: Maybach kill-question Day 3 unanswered** — founder-lane restart yes/no; speedrun Oct 30 in 2 days. Answer at `runtime/agent-replies/20261025-190602-maybach-0.md`. (Chairman 2026-10-28) Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md`
+- **Manual ingest needed: The Agent SDK** — Auto-ingest returned no verdict (CLIP-REVIEW, empty clip); run `/ingest 2026-10-28-the-agent-sdk` manually. File: `queue/clippings/2026-10-28-the-agent-sdk.md`
 
 ---
 
@@ -367,21 +368,3 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-20 15:17 -- "Wait, what do you mean? It's fine. It's not the desktop is not turning down. What's your meaning? It's why it always works. I don't know. I'm trying to." (ambient voice; no work content)
 [?] [2026-10-22 14:41] "I don't know what to say." (ambient voice; no context)
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-10-28): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-10-28 17:57] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-28T17-45-39.log) (turns=13, cost=$1.6909)
-[2026-10-28 18:10] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-28-vc-council-lens-refresh-1.md (turns=45, cost=$2.4139)
-[2026-10-28 18:17] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-10-28-hunter-daily.md (turns=24, cost=$2.4195)
-[2026-10-28 18:18] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7441)
-- [2026-10-28 18:21] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-10-28 18:43] [CLIP-REVIEW] **The Agent SDK** -- auto-ingest returned no verdict (`SKIPPED — empty clipping, no article content captured`), run `/ingest 2026-10-28-the-agent-sdk` manually
-[2026-10-28 19:26] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-28-extro-daily.md (turns=25, cost=$3.8952)
-[2026-10-28 19:29] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-10-28-extro-daily.md at 11/20, retry skipped (cap=2 median=2.93) - weakest: voice_fit (The brief contains no draft text (only a pointer to the drafts file), so Kenneth's voice can't be checked, and it never says outright that Kenneth sends each message himself; 'sent: 0' and 'Kenneth's three moves' only imply it.)
-- [2026-10-28 20:20] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-10-28 20:24] clipping ingested (auto): **Hedge-Bench: Benchmarking Agents on Hard, Realistic Tasks Pertaining to Financial Reasoning**
-[2026-10-28 20:46] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-10-28-pirate-alumni.md (turns=26, cost=$14.1267)
-- [2026-10-28 20:45] clipping ingested (auto): **HOLogicBench: Evaluating Higher-Order Logical Reasoning in LLMs**
-- [2026-10-28 21:00] clipping ingested (auto): **Moderation by Interrogation: Uncovering Concealed Intent in Agent Social Networks**
-- [2026-10-28 21:10] clipping ingested (auto): **ScalableRAG: High-Quality RAG with Exact Corpus Operations at Minimal Ingestion Cost**
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-10-29): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-29)
