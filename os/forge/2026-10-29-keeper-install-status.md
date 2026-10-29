@@ -61,3 +61,21 @@ script's own AST; 4/4 mutants killed. Dry run at -MaxAgeHours 0: spared all 3 ta
 - The 10-28 23:34:46 reaper run has a start line and no done line; the 10-29 09:31 run ended 267014 (terminated)
   with no log. Not investigated.
 - Uninstall: `powershell -NoProfile -ExecutionPolicy Bypass -File os\forge\keeper\install.ps1 -Uninstall`.
+
+## 13:33: this seat died, and the keeper brought it back (first live seat revive, verified from the log)
+
+- keeper.log: RAM-WAIT ANVIL 13:36:45 (435 MB) and 13:37:32 (373 MB), REVIVE 13:39:59 ("exited, died ~13:33",
+  1,536 MB free), BACK pid 24064 at 13:41:58. history: one ANVIL revive. Tabs aa137e4a / fa220b4c / c6c08506
+  are still `alive` and none were revived. The relay on fa220b4c (pid 26544) is still armed, so the double-resume guard
+  has a live case.
+- **Not the agent-reaper.** reap-2026-10-29.log: the 13:21:55 and 13:24:57 passes both ended `killed=0`, with no pass
+  at 13:33. It died under memory pressure (444 MB available at 13:21). The exact killer is unverified.
+- **10:06 to 13:20 silence = the box was asleep.** The hold was released at 19% battery at 10:06:15. The reaper also has no run
+  between 09:42 (my dry run) and 13:21. The AWAKE hold came back on at 13:20:05, and the 13:24+ pulses show no battery
+  field (on AC).
+- **Open: the revive gate is exactly the shared floor, which puts the box straight back into danger.** Revived at 1,536 MB
+  free. The pulse at 13:41:24 read 576 MB free and 97% commit, which is the same band the seat died in. Revives are capped at 3 per hour,
+  then HELD, so the worst case is revive, die, revive, die, revive, HELD, with tabs at risk on each pass. The options are Kenneth's
+  (standing instruction to keep seats alive): (a) keep 1,500; (b) keeper-only gate = floor + seat (~2.9 GB),
+  which on this box (91-97% commit most of the day) means seats stay down for hours; (c) add a commit-% gate.
+  Nothing changed. ram-floor.json carries a kill check of 2026-11-10 and says not to change it without re-measuring.
