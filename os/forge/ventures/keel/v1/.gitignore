@@ -1,0 +1,26 @@
+# Generated: never commit. The repo root does not ignore these, and an
+# auto-commit hook commits the tree, so this file must stay first.
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets and local keys (only .env.example is tracked)
+.env
+.env*.local
+.env.*.local
+
+# Local embedded Postgres (PGlite) data dir and its lock
+.keel-data/
+.keel-data-*/
+
+# Tooling caches
+.vercel/
+.turbo/
+.vitest/
+*.log
+npm-debug.log*

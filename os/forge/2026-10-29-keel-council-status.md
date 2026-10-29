@@ -50,3 +50,13 @@ Disclose this in VERDICT.md.
 - **Google OAuth retry DEFERRED (chair's call):** the client needs the callback path stark defines, and its scope list is ultron's to
   gate. Making the client-secret JSON before that gate would put a secret on disk for a scope set that may change. Order: stark
   report -> ultron gate on scopes -> create the project + client (Kenneth's approval of 15:1x still stands) -> phase 4.
+
+## Seat dispatch template (identical for all 7; only <id> changes). Order: graham thiel bezos jobs andreessen hoffman musk
+> MODE: SEAT <id>. RUN DIR: os/forge/ventures/keel/council/2026-10-29/. ROUND: 1.
+> Prototype: os/forge/ventures/keel/prototype/index.html. Isolation for this run: do not read any r1-*.md, anything under
+> os/forge/ventures/keel/council/.sealed-2026-10-29/, or os/forge/ventures/keel/v1/ (written after the fact pack, not part of the pitch).
+> Tight: lens, PITCH, FACTS, prototype; search only if your vote hinges on a fact FACTS.md doesn't settle. If a write is denied,
+> put the full file text in your reply; never write it any other way.
+- Seal after each seat: sha256 r1-<id>.md, then `mv` into .sealed-2026-10-29/, then sha256 again (must match). Log the hash here.
+- Before tally: every sealed file moves back, the hashes are re-checked, then the restate check (step 5), then `py -3 os/forge/ventures/council/tally.py <run-dir>`.
+- PITCH.md stays as written at 14:18. The v1 build order (Kenneth, after the pitch) goes in VERDICT's opportunity-cost section, not in front of the seats.

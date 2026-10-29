@@ -46,8 +46,9 @@ Not a Seton Hall alum. Three Seton Hall alumni VPs at PGIM Fixed Income (Harnisc
 
 ## Touchpoints
 - 2026-10-18 — Sourced by extro from the public PGIM bio. No contact made.
+- 2026-10-29 — Added to the PGIM credit LinkedIn group (Kenneth's 10-29 ask). The note to send is #4 in areas/network/outbox/2026-10-29-shu-pgim-credit/LINKEDIN.md (178 chars). The 10-18 draft below is SUPERSEDED (278 chars, over the 200 free-account limit). Don't send both.
 
-## Draft - LinkedIn connection request with note (send Tue 2026-11-03)
+## Draft - LinkedIn connection request with note (SUPERSEDED 2026-10-29, see Touchpoints)
 
 > Hey Koushiki, you went from Applied Math and Economics at Brown to PGIM Fixed Income's analysis group to PM on the Multi-Sector Team. I'm a Seton Hall sophomore in Math Finance, a few miles from your Newark desk. What made the analysis group the right first step into a PM seat?
 
