@@ -40,3 +40,13 @@ Disclose this in VERDICT.md.
   (account not yet verified from the session), the extension disconnected twice, and the tab was killed and recreated at 350 MB free /
   98.3% commit / 13% battery. Retry only on AC with RAM: open projectcreate, verify the account chip reads kdjzck.l BEFORE Create,
   and if slot 0 isn't kdjzck.l, take the slot index from the account chooser.
+
+## 15:33 death and resume (ANVIL, reopened by the keeper after the reboot)
+- The box died on battery ~15:33 (rebooted 15:35:15). Nothing was mid-dispatch. The scratchpad watcher died with it and isn't needed now.
+- 15:39: on AC, 5,001 MB free, 51.4% commit, C: 11.6 GB free. Every prerequisite is met.
+- 15:4x: **stark phase 1 DISPATCHED** (one subagent; seats wait for it). Brief adds: a v1/.gitignore before the first build
+  (the repo root does not ignore `.next`), a mutation proof per invariant, deleting tsbuildinfo before the final tsc, and the OAuth callback
+  path + exact scope list in its report.
+- **Google OAuth retry DEFERRED (chair's call):** the client needs the callback path stark defines, and its scope list is ultron's to
+  gate. Making the client-secret JSON before that gate would put a secret on disk for a scope set that may change. Order: stark
+  report -> ultron gate on scopes -> create the project + client (Kenneth's approval of 15:1x still stands) -> phase 4.

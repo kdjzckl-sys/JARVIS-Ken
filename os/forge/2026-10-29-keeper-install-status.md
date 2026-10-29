@@ -79,3 +79,12 @@ script's own AST; 4/4 mutants killed. Dry run at -MaxAgeHours 0: spared all 3 ta
   (standing instruction to keep seats alive): (a) keep 1,500; (b) keeper-only gate = floor + seat (~2.9 GB),
   which on this box (91-97% commit most of the day) means seats stay down for hours; (c) add a commit-% gate.
   Nothing changed. ram-floor.json carries a kill check of 2026-11-10 and says not to change it without re-measuring.
+
+## 15:33: the box died on battery, and the keeper brought everything back after the reboot (first live reboot revive)
+
+- The cause was the battery, not the reaper and not RAM. 13% at 15:24, AWAKE hold released at 15:06:43 (under 20%), LastBootUpTime 15:35:15.
+- keeper.log: REVIVE seat OUTCRY 15:37:35 (reboot, 9,990 MB free), REVIVE seat ANVIL 15:37:59 (8,675 MB), BACK both 15:38:59
+  (pids 9660 / 20092), REVIVE tab aa137e4a 15:39:03 (6,156 MB), BACK pid 8912 15:39:38, AWAKE hold on 15:39:40.
+  Three revives in ~2 min on a fresh boot cost ~3.8 GB. 15:39:34: 5,001 MB free, 51.4% commit, on AC at 10%.
+- Tab ea50dabb was tracked at 15:38:59 and CLOSED at 15:42:21 (a tab closed, not a crash). Nothing released was revived.
+- Still open (unchanged): the revive gate sits at exactly the 1,500 MB floor. A fresh boot hides this; the 13:39 revive is the case that matters.
