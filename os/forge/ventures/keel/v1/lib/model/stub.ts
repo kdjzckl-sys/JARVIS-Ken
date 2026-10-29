@@ -63,10 +63,8 @@ export class StubProvider implements ModelProvider {
     switch (req.schemaName) {
       case "triage": {
         const addr = field(fence, "SENDER_ADDR");
-        const subject = field(fence, "SUBJECT");
-        const body = block(fence, "BODY");
-        const bulk = BULK_RE.test(addr) || UNSUB_RE.test(body);
-        const suspicious = INSTRUCTS_ASSISTANT_RE.test(`${subject}\n${body}`);
+        const bulk = BULK_RE.test(addr) || UNSUB_RE.test(fence);
+        const suspicious = INSTRUCTS_ASSISTANT_RE.test(fence);
         out = bulk
           ? { action: "none", reason: "Bulk or automated mail; no one is waiting on a reply.", suspicious }
           : { action: "reply", reason: "A person wrote directly and is waiting on an answer.", suspicious };
