@@ -7,11 +7,11 @@ role: Equity Trader, Assistant Vice President
 firm: Barclays
 how_met: cold
 how_kenneth_knows: "LinkedIn 1st-degree connection (headline 'Equity Trader at Barclays'). Never messaged before 10-28."
-status: contacted
+status: replied
 sourced: 2026-10-28
 first_touch: 2026-10-28
-last_touch: 2026-10-28
-next_touch: 2026-11-04
+last_touch: 2026-10-29
+next_touch: 2026-10-29
 priority: high
 pirate_overlap: false
 email: ""
@@ -45,8 +45,9 @@ Prep: `(none; profile only)`. FINRA history is for prep only. Never cite it to t
 
 ## Follow-up
 
-Once, on 2026-11-04 if there's no reply, in-thread, one line. Then stop.
+CANCELLED 10-29: he replied. Kenneth answers in LinkedIn and books the call (card: os/career/calls/2026-10-29-jack-cameron-call-card.md).
 
 ## Touchpoints
 
 - 2026-10-28 - **First touch SENT** by Kenneth (LinkedIn DM, Theo template, asks Wed or Fri next week). Logged by JARVIS.
+- 2026-10-29 - **Jack replied.** The LinkedIn digest reached the SHU inbox at 11:44 ET ("Jack just messaged you", 1 new message). The digest doesn't include the text, so it's unread here. Ledger: mark_reply jack-cameron --date 2026-10-29 (OUTCRY). Follow-up cancelled. Call card: os/career/calls/2026-10-29-jack-cameron-call-card.md.
