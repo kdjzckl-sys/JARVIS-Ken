@@ -146,16 +146,6 @@ def single_instance(name: str) -> object | None:
     return h
 
 
-def ps_json(script: str, timeout: int = 60):
-    r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
-                       capture_output=True, text=True, timeout=timeout, creationflags=NO_WINDOW)
-    out = r.stdout.strip()
-    if not out:
-        return []
-    v = json.loads(out)
-    return v if isinstance(v, list) else [v]
-
-
 # The process table comes straight from Win32 (toolhelp snapshot, GetProcessTimes, and the command line
 # from ntdll), not from `powershell Get-CimInstance Win32_Process`. On 10-29 at ~350 MB free / 92 % commit
 # that CIM round trip ran past its 60 s timeout on the very first scheduled tick, so every tick under

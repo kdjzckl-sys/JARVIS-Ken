@@ -261,6 +261,48 @@ class DiscoverSeatSession(unittest.TestCase):
         self.assertIsNone(self.live({})["ANVIL"]["sessionId"])
 
 
+class ProcessTable(unittest.TestCase):
+    """The Win32 process table that replaced `powershell Get-CimInstance` (10-29: the first scheduled tick
+    timed out at 60 s on CIM at ~350 MB free). Reads the real table; touches no process."""
+
+    def test_real_table_has_this_process_with_start_and_parent(self):
+        procs = keeper.processes()
+        me = procs.get(os.getpid())
+        self.assertIsNotNone(me)
+        self.assertTrue(me["name"].lower().startswith("python"))
+        self.assertRegex(me["start"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d$")
+        self.assertIn(me["ppid"], procs)
+
+    def test_command_line_read_for_claude_names_only(self):
+        with mock.patch.object(keeper, "_CMD_FOR", ("python.exe", "pythonw.exe")):
+            me = keeper.processes()[os.getpid()]
+        self.assertIn("test_keeper", me["cmd"] or "")
+        self.assertIsNone(keeper.processes()[os.getpid()]["cmd"])
+
+    def test_snapshot_without_this_process_refuses(self):
+        with mock.patch.object(keeper, "_snapshot", return_value={4: (0, "System")}):
+            with self.assertRaises(OSError):
+                keeper.processes()
+
+    def test_tick_on_a_broken_table_decides_nothing(self):
+        st = {"kept": {SID: dead_tab()}, "history": {}, "released": []}
+        revive = mock.Mock(return_value=None)
+        with mock.patch.object(keeper, "single_instance", return_value=object()), \
+                mock.patch.object(keeper, "load_state", return_value=st), \
+                mock.patch.object(keeper, "save_state") as save, \
+                mock.patch.object(keeper, "_snapshot", side_effect=OSError("snapshot failed")), \
+                mock.patch.object(keeper, "revive", revive):
+            with self.assertRaises(OSError):
+                keeper.tick()
+        revive.assert_not_called()
+        save.assert_not_called()
+
+    def test_boot_time_is_in_the_past(self):
+        b = keeper.boot_time()
+        self.assertIsNotNone(b)
+        self.assertLess(b, dt.datetime.now())
+
+
 class FiletimeBridge(unittest.TestCase):
     def test_round_trip(self):
         t = dt.datetime(2026, 10, 28, 20, 0, 55)
