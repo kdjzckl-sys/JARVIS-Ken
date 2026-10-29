@@ -26,3 +26,10 @@ Disclose this in VERDICT.md.
 - [ ] 7. Only on GREENLIGHT: the lanes Kenneth named that the council doesn't cover. ultron security/compliance gate on the
        v1 plan (Gmail/Calendar restricted scopes, the approval-gate invariant), stark v1 + tests, brand/name clearance.
        Marketing/brand has no agent on ANVIL's roster (aston = TORQUE, ferrari/midas = PRISM). Chair drafts it or routes it.
+       SUPERSEDED for the build by Kenneth's v1 order below: the build runs now, not after the vote.
+
+## v1 build (Kenneth 2026-10-29): os/forge/ventures/keel/v1/BRIEF.md
+- [ ] stark phase 1: PWA + schema + worker on a fake inbox, pluggable model layer. Waiting on the RAM floor.
+- [ ] ultron gate, then vision compliance facts, then Kenneth connects Google.
+- [ ] Ollama: ultron supply-chain review, then a bench, only once the box can hold a model (~5 GB free).
+- OPEN: the model for "while you're away" (Claude API vs laptop Ollama vs a rented server, which needs /board). Asked Kenneth.
