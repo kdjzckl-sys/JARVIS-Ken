@@ -13,7 +13,7 @@
  * opens Keel at a same-origin path, never at a URL taken from the payload.
  */
 
-const VERSION = "keel-v1-1";
+const VERSION = "keel-v1-2";
 const SHELL = "keel-shell-" + VERSION;
 const STATIC = "keel-static-" + VERSION;
 const DATA = "keel-data-v1";
@@ -25,6 +25,8 @@ const SHELL_URLS = [
   "/icons/icon-512.png",
   "/icons/apple-touch-icon.png",
   "/icons/badge-72.png",
+  "/icons/icon.svg",
+  "/icons/favicon-32.png",
 ];
 
 self.addEventListener("install", (event) => {
@@ -190,8 +192,42 @@ self.addEventListener("notificationclick", (event) => {
   );
 });
 
+/* The worker registers AFTER the first page has loaded its chunks and its queue, so nothing from
+ * that first visit passed through it. "keel:warm" hands it the /_next/static URLs the page already
+ * has; it caches those (same-origin, /_next/static/ only, at most 200) and the current queue, so the
+ * very next launch works offline. Without this, an offline launch loads the cached shell and then
+ * fails on every chunk. */
+async function warm(urls) {
+  const cache = await caches.open(STATIC);
+  for (const u of urls.slice(0, 200)) {
+    let url;
+    try {
+      url = new URL(u, self.location.origin);
+    } catch (e) {
+      continue;
+    }
+    if (url.origin !== self.location.origin || !url.pathname.startsWith("/_next/static/")) continue;
+    if (await cache.match(url.href)) continue;
+    try {
+      const res = await fetch(url.href, { credentials: "same-origin" });
+      if (res.ok) await cache.put(url.href, res);
+    } catch (e) {
+      /* offline: the runtime handler fills it later */
+    }
+  }
+  try {
+    const res = await fetch("/api/queue", { credentials: "same-origin", headers: { accept: "application/json" } });
+    if (res.status === 200) await (await caches.open(DATA)).put("/api/queue", res);
+  } catch (e) {
+    /* offline */
+  }
+}
+
 self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "keel:clear") {
+  const d = event.data || {};
+  if (d.type === "keel:clear") {
     event.waitUntil(caches.keys().then((names) => Promise.all(names.filter((n) => n.startsWith("keel-")).map((n) => caches.delete(n)))));
+  } else if (d.type === "keel:warm" && Array.isArray(d.urls)) {
+    event.waitUntil(warm(d.urls.filter((u) => typeof u === "string")));
   }
 });

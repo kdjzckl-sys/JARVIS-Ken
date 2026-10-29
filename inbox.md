@@ -379,3 +379,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-29 16:42] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-29-markets-close.md (turns=13, cost=$1.244)
 [2026-10-29 16:44] bmw FAILED — API max_turns: max_turns
 [2026-10-29 16:51] chairman SKIPPED — daily budget $2 hit (today: $2.0921283)
+- [2026-10-29 17:06] feed-puller dropped 5 new clipping(s) into the triage queue

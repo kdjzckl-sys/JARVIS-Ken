@@ -4,9 +4,21 @@ import { NextResponse } from "next/server";
 // mutation must come from this origin (Origin header, or Sec-Fetch-Site: same-origin) and carry a
 // JSON body, which a cross-site form cannot produce.
 
-export function expectedOrigin(req: Request, env: NodeJS.ProcessEnv = process.env): string {
-  if (env.KEEL_APP_URL) return new URL(env.KEEL_APP_URL).origin;
-  return new URL(req.url).origin;
+/**
+ * The origins this server answers as. With KEEL_APP_URL set (required in production) it is that
+ * one origin. Without it (local runs), both the URL Next reports and the Host the browser used:
+ * behind `next start -H 127.0.0.1`, req.url says localhost while the browser says 127.0.0.1. A
+ * cross-site page controls neither the Origin nor the Host header of the victim's request, so
+ * comparing the two still refuses cross-site writes.
+ */
+export function allowedOrigins(req: Request, env: NodeJS.ProcessEnv = process.env): string[] {
+  if (env.KEEL_APP_URL) return [new URL(env.KEEL_APP_URL).origin];
+  const u = new URL(req.url);
+  const out = [u.origin];
+  const host = req.headers.get("host");
+  const proto = (req.headers.get("x-forwarded-proto") ?? u.protocol.replace(":", "")).split(",")[0]!.trim();
+  if (host && /^[A-Za-z0-9.:[\]-]{1,255}$/.test(host) && (proto === "http" || proto === "https")) out.push(`${proto}://${host}`);
+  return out;
 }
 
 export function isSameOrigin(req: Request, env: NodeJS.ProcessEnv = process.env): boolean {
@@ -14,7 +26,7 @@ export function isSameOrigin(req: Request, env: NodeJS.ProcessEnv = process.env)
   if (site && site !== "same-origin") return false;
   const origin = req.headers.get("origin");
   if (!origin) return site === "same-origin";
-  return origin === expectedOrigin(req, env);
+  return allowedOrigins(req, env).includes(origin);
 }
 
 export function json(data: unknown, status = 200): NextResponse {

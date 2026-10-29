@@ -248,7 +248,7 @@ export async function runUserPass(deps: WorkerDeps, userId: string, trigger: Run
         `update keel.inbox_items set claimed_at = $2::timestamptz, claim_run_id = $3
           where id in (
             select id from keel.inbox_items
-             where user_id = $1
+             where user_id = $1 and processed_at is null
                and (claimed_at is null or claimed_at < $2::timestamptz - $5::interval)
              order by occurred_at, id
              limit $4
@@ -479,7 +479,6 @@ async function processItem(
         facts: [
           ["Sent", sentOn],
           ["Waiting", `${days} days`],
-          ["To", addr],
         ],
       },
       draft: {

@@ -1,6 +1,8 @@
 # The Journey, Nov 9: three-week campaign
 
 > **HOLD 2026-10-29 (OUTCRY): Jeff Thomas is OUT for Nov 9.** Dawn Padilla (Nasdaq EA) wrote to John Gaiters, cc Kenneth, at 13:36 ET: "his schedule for November 9th has unfortunately, changed. He is no longer available to stop at Seton Hall ahead of his business travel for the speaking engagement." The program was Jeff only (10-22). Until Kenneth and Gaiters decide what replaces it, nothing that names Jeff, Nasdaq or the Nov 9 program posts, prints or renders. Source: SHU inbox, subject "UPDATE: November 4th - Seton Hall University x Jeff Thomas Student Program".
+>
+> **Update 10-29 14:23 ET:** Gaiters replied to Dawn, cc Kenneth AND Jeff Thomas (jeff.thomas@nasdaq.com), subject "Seton Hall Visit". He asked for another time on Nov 9 near the original window. Failing that, he asked for later that week or the Thursday or Friday before (Thu 11-05 / Fri 11-06). He noted that participants have bought flights, booked hotels and canceled classes, and asked Dawn to pass that context to Jeff. No Nasdaq answer through 16:30 ET. The HOLD stands. Watch that thread.
 
 Written 2026-10-14. Countdown from today (Wed Oct 14) to the event, **Mon Nov 9, 2026, 10 to 10:45 a.m.,
 South Orange campus**. Every event fact below comes from Unity national's student sheet

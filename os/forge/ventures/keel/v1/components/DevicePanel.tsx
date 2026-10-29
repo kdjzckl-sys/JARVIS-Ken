@@ -64,7 +64,20 @@ export function DevicePanel({
 
   useEffect(() => {
     if (PROD && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => setNote("This browser refused the service worker, so offline and push are off here."));
+      navigator.serviceWorker
+        .register("/sw.js", { scope: "/" })
+        .then(async () => {
+          // Hand the worker what this page already loaded, so the next launch works offline.
+          const reg = await navigator.serviceWorker.ready;
+          const urls = new Set<string>();
+          for (const e of performance.getEntriesByType("resource")) if (e.name.includes("/_next/static/")) urls.add(e.name);
+          document.querySelectorAll<HTMLScriptElement>("script[src]").forEach((s) => s.src.includes("/_next/static/") && urls.add(s.src));
+          document
+            .querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"][href]')
+            .forEach((l) => l.href.includes("/_next/static/") && urls.add(l.href));
+          reg.active?.postMessage({ type: "keel:warm", urls: [...urls] });
+        })
+        .catch(() => setNote("This browser refused the service worker, so offline and push are off here."));
     }
     const onPrompt = (e: Event) => {
       e.preventDefault();

@@ -17,6 +17,7 @@ next-env.d.ts
 # Local embedded Postgres (PGlite) data dir and its lock
 .keel-data/
 .keel-data-*/
+.keel-data*.lock
 
 # Tooling caches
 .vercel/

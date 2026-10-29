@@ -21666,37 +21666,6 @@
   "updated": "2026-10-21"
  },
  {
-  "id": "avatar-securities-llc",
-  "title": "Avatar Securities, LLC",
-  "subtitle": "Omar Kathwari \u00b7 Managing Member / Co-founder",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-23-njny-hedgefund-st",
-  "priority": null,
-  "qual": {
-   "fit": 42,
-   "intent": 0,
-   "score": 42,
-   "band": "warm",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "646-290-7763"
-  },
-  "notes": "Prop BD, 148 Madison Ave 5th Fl NY. Phone = Kathwari's own contact line on FY2025 X-17A-5 (filed 2026-03-02, sec.gov/Archives/edgar/data/1438956/000143895626000002); firm main 212-217-2800. DM 2nd source: Scenic Hudson board bio. Pitch = trade-surveillance / supervisory-review automation under FINRA books-and-records. Settlement date not confirmed (article date used). Kathwari also runs Think Alpha. No email found. \u00b7 Signal: Nasdaq Phlx $100k fine + censure: failure to supervise a trader; supervisory systems not reasonably designed to detect spoofing/layering (2026-09-07) \u00b7 BMW fit 4 / signal 5 / reach 4 \u00b7 New York, NY",
-  "created": "2026-10-24",
-  "updated": "2026-10-24"
- },
- {
   "id": "t3-trading-group-llc",
   "title": "T3 Trading Group, LLC",
   "subtitle": "Garret Marquis \u00b7 Chief Executive Officer",
@@ -21852,99 +21821,6 @@
   "updated": "2026-10-24"
  },
  {
-  "id": "blaylock-van-llc",
-  "title": "Blaylock Van, LLC",
-  "subtitle": "Eric Standifer \u00b7 Founder & CEO",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-23-njny-hedgefund-st",
-  "priority": null,
-  "qual": {
-   "fit": 28,
-   "intent": 0,
-   "score": 28,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "212-715-6600"
-  },
-  "notes": "MBE fixed-income/muni BD, 600 Lexington Ave 3rd Fl NY. DM: CEO signatory on X-17A-5 (sec.gov/Archives/edgar/data/1413391/000141339126000003) + blaylockvan.com/about-us (snippet). Main line from BrokerCheck; X-17A-5 contact Alexander Ciulla at 212-715-6642. Also listed: President Nyagaka Ongeri, COO/CCO Jervis Hough (best ops buyer). Signal month unknown. Confirm it's not a Seaport subsidiary before sequencing. No email found. \u00b7 Signal: Impact report: first MBE-led joint bookrunner (issued via strategic partner Seaport Global) (2025) \u00b7 BMW fit 3 / signal 2 / reach 3 \u00b7 New York, NY",
-  "created": "2026-10-24",
-  "updated": "2026-10-24"
- },
- {
-  "id": "seven-points-capital-llc",
-  "title": "Seven Points Capital, LLC",
-  "subtitle": "Michael Mangieri \u00b7 Managing Partner / Co-founder",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-23-njny-hedgefund-st",
-  "priority": null,
-  "qual": {
-   "fit": 28,
-   "intent": 0,
-   "score": 28,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "646-837-5029"
-  },
-  "notes": "Principal-only prop BD, 150 E 52nd St Ste 3002 NY; clears through outside broker. Phone = Mangieri's own contact line on FY2025 X-17A-5 (sec.gov/Archives/edgar/data/1399880/000139988026000002); firm main 212-760-0760. DM 2nd source: Chat With Traders ep. 184. One podcast listing names a Michael Katz as co-founder - X-17A-5 signatory is Mangieri. No email found. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 4 \u00b7 New York, NY",
-  "created": "2026-10-24",
-  "updated": "2026-10-24"
- },
- {
-  "id": "telsey-advisory-group-llc",
-  "title": "Telsey Advisory Group LLC",
-  "subtitle": "Dana Telsey \u00b7 Chief Executive Officer",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-23-njny-hedgefund-st",
-  "priority": null,
-  "qual": {
-   "fit": 32,
-   "intent": 0,
-   "score": 32,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "212-973-9700"
-  },
-  "notes": "Consumer/retail research + execution + IB, 555 Fifth Ave 7th Fl NY. DM: telseygroup.com/contact + Barron's event listing 2026-06-22 (media appearance - not a buying signal). Ops buyer likely Jeff Rairan, Director, Head of Operations (firm site). No email found. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 New York, NY",
-  "created": "2026-10-24",
-  "updated": "2026-10-24"
- },
- {
   "id": "sidoti-company-llc",
   "title": "Sidoti & Company, LLC",
   "subtitle": "Peter Sidoti \u00b7 Founder, Chairman & CEO",
@@ -21972,37 +21848,6 @@
    "phone": "(212) 297-0001"
   },
   "notes": "Independent small/microcap research, 1177 Ave of the Americas 5th Fl NY. single-source DM (sidoti.com/about). Affiliate Sidoti Events ran its Sept 23-24 2026 virtual conference - recurring event, not a buying signal (conference ops = possible angle). No email found. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 New York, NY",
-  "created": "2026-10-24",
-  "updated": "2026-10-24"
- },
- {
-  "id": "cjs-securities-inc",
-  "title": "CJS Securities, Inc.",
-  "subtitle": "Bob Labick \u00b7 President",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-23-njny-hedgefund-st",
-  "priority": null,
-  "qual": {
-   "fit": 26,
-   "intent": 0,
-   "score": 26,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": false
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "914-287-7600"
-  },
-  "notes": "Independent research, 50 Main St Ste 325 White Plains NY. single-source DM (cjssecurities.com). Recurring New Ideas conferences (Jan 14 + Jul 9 2026 per issuer releases) - not a buying signal. Smallest firm on list. No email found. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 White Plains, NY",
   "created": "2026-10-24",
   "updated": "2026-10-24"
  },
@@ -22098,5 +21943,36 @@
   "notes": "Prop trading BD, 27 Union Sq W 4th Fl NY. single-source DM: CCO/Managing Partner signatory on FY2025 X-17A-5 (sec.gov/Archives/edgar/data/1437487/000143748726000003); no web corroboration found. Main line from BrokerCheck; X-17A-5 contact Robert Peters at 212-668-8700. BrokerCheck disclosure flag Y - check for regulatory events before calling. No email found. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 2 \u00b7 New York, NY",
   "created": "2026-10-24",
   "updated": "2026-10-24"
+ },
+ {
+  "id": "magone-company-pc",
+  "title": "Magone & Company, P.C.",
+  "subtitle": "Nick Magone \u00b7 Managing Partner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-28-njny-accounting",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "973-301-2300"
+  },
+  "notes": "Family-owned, independent; Alliott Global Alliance member (independent network, not a sponsor). Phone + Parsippany HQ (4 Century Dr Ste 260) on firm site magoneadvisors.com (magonecpas.com 301s there). DM 2 sources: franchiseexpo.com speaker profile + Patch release; CPA licensed NJ/NY, CFP. Older listings show Roseland/Florham Park - Parsippany is current per own site. Name collision: a Nicholas Magone at World Investment Advisors (Parsippany) is listed as also a partner here - likely same person, confirm on the call. 'Firm Manager' posting from a prior run NOT confirmed. No email/LinkedIn found -> bosch. \u00b7 Signal: name-only (no signal) - no dated 2026 signal; site now brands as 'Magone Advisors' (rebrand undated); audit-manager and accounting-manager postings seen but undated; last dated event = 2024-05-01 merger with Wurdemann, Pinto & Co. (stale) \u00b7 src: https://www.magoneadvisors.com/ \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Parsippany, NJ",
+  "created": "2026-10-29",
+  "updated": "2026-10-29"
  }
 ]

@@ -119,6 +119,15 @@ describe("request guards and feature gates", () => {
     expect(isSameOrigin(req({ origin: "http://localhost:3070" }), env({ KEEL_APP_URL: "https://keel.example.com" }))).toBe(false);
   });
 
+  it("local runs accept the Host the browser used (next start reports localhost for 127.0.0.1)", () => {
+    const req = (headers: Record<string, string>) => new Request("http://localhost:3070/api/x", { method: "POST", headers });
+    expect(isSameOrigin(req({ host: "127.0.0.1:3070", origin: "http://127.0.0.1:3070" }), env({}))).toBe(true);
+    expect(isSameOrigin(req({ host: "127.0.0.1:3070", origin: "https://evil.example" }), env({}))).toBe(false);
+    expect(isSameOrigin(req({ host: "evil.example", origin: "http://127.0.0.1:3070" }), env({}))).toBe(false);
+    // In production KEEL_APP_URL pins the one origin; the Host header is not consulted.
+    expect(isSameOrigin(req({ host: "evil.example", origin: "https://evil.example" }), env({ KEEL_APP_URL: "https://keel.example.com" }))).toBe(false);
+  });
+
   it("dev sign-in is off by default and never on Vercel; Google sign-in needs every secret", () => {
     expect(devToolsEnabled(env({}))).toBe(false);
     expect(devToolsEnabled(env({ KEEL_DEV_LOGIN: "true" }))).toBe(true);

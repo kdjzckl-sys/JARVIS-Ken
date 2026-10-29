@@ -1,5 +1,14 @@
 # Unity LA Summit — The Journey (Nov 19–20, 2026)
 
+> **HOLD 2026-10-29 (OUTCRY): Lionsgate DECLINED the Nov 20 Soho House event.** Tami Quintero (SVP, Talent
+> Acquisition, Lionsgate) to Gaiters, cc Kenneth and Ricardo Sanchez, 14:19 ET, subject "Re: Reconnecting: John Gaiters
+> x Tami": "Given our existing budget and resource commitments for the remainder of the year, however, we won't be able
+> to participate this time around." She also put a 2027 Lionsgate site visit on hold until there's a defined plan
+> (she wants RSVP visibility and a resume book; their last event drew about half the expected attendance). Both decks
+> still advertise a "Netflix, Lionsgate & Amazon" recruiter panel (deck.tpl.html lines 105 and 207). Don't send or
+> print either PDF until Gaiters confirms the panel lineup. The copy is Unity's, so the fix is his call, then a re-render.
+> No SHU draft names Lionsgate (checked 10-29).
+
 Built 2026-10-11 from copy supplied for Ken. One template, two US Letter decks (sponsor 3 pp, student 2 pp):
 
 | Variant | For | PDF (also copied to `Downloads/`) |

@@ -17,7 +17,7 @@ const MIGRATION = "supabase/migrations/20261029000100_keel_core.sql";
 const MUTATIONS = [
   {
     id: "a1",
-    invariant: "(a) no execution without an approval: app check AND the DB trigger removed",
+    invariant: "(a) no execution without an approval: the app check removed, mutant calls the executor directly",
     tests: ["tests/send-invariant.test.ts"],
     edits: [
       {
