@@ -33,6 +33,10 @@ What a tick does:
      a positional prompt on resume never landed on 10-18.
   3. Ensures the stay-awake holder is running while any claude process is alive.
 
+One reopen per thread: handoff.py (same folder) also reopens dead threads, with `claude --resume`. A thread
+whose handoff relay is alive, or that handoff reopened in the last REVIVE_GRACE_MIN, is left to handoff
+(handoff_owner). Without that, both fire on one crash and two tabs write one transcript (10-28).
+
 Guards (fail closed, never forced):
   - RAM: a revive needs the shared floor free (bin/agents/ram-floor.json, 1500 MB: a seat takes
     ~1.4 GB while it starts); otherwise it waits for the next tick. Was 550 until 10-27. At most
@@ -63,6 +67,7 @@ STATE = RUNTIME / "keeper-state.json"
 LOG = RUNTIME / "keeper.log"
 ROUTE_LOG = REPO / "bin" / "agents" / "route.log.jsonl"
 INBOX = REPO / "inbox.md"
+HANDOFF = RUNTIME / "handoff"   # handoff.py's relay flags (relay-<sid8>.json) and last-open stamp
 SESSIONS = Path.home() / ".claude" / "sessions"
 PROJECTS = Path.home() / ".claude" / "projects"
 WINDOW = "jarvis"
@@ -262,8 +267,11 @@ def discover(procs: dict[int, dict]) -> dict[str, dict]:
                 "shellStart": shell.get("start") if shell else None}
         if seat:
             name = (_arg_after(a, "--name") or seat).upper()
+            # sessionId only when Claude wrote a sessions file: a seat opened from inside another Claude
+            # session has none. Kept so a handoff relay armed in a top-level seat is seen (handoff_owner).
             live[name] = dict(base, type="seat", agent=seat, os=CODENAMES.get(seat),
-                              settings=_arg_after(a, "--settings"), remote="--remote-control" in a)
+                              settings=_arg_after(a, "--settings"), remote="--remote-control" in a,
+                              sessionId=(sess.get(pid) or {}).get("sessionId"))
             continue
         s = sess.get(pid)
         if seat is None and s and s.get("kind") == "interactive" and s.get("entrypoint") == "cli" and s.get("sessionId"):
@@ -288,6 +296,67 @@ def shell_alive(entry: dict, procs: dict[int, dict]) -> bool:
     sp = entry.get("shellPid")
     p = procs.get(int(sp or 0))
     return bool(p and p.get("start") == entry.get("shellStart"))
+
+
+# --- handoff: one reopen per thread ------------------------------------------------------------
+
+RELAY_STARTING_S = 120     # a flag with no relayPid yet: arm() wrote it, the relay has not started
+
+
+def filetime_local(ft) -> dt.datetime | None:
+    """handoff.py records process starts as Windows FILETIME ints (100 ns since 1601 UTC); the process
+    table here has local wall-clock ISO seconds. Same instant, two encodings."""
+    try:
+        u = dt.datetime(1601, 1, 1, tzinfo=dt.timezone.utc) + dt.timedelta(microseconds=int(ft) // 10)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return u.astimezone().replace(tzinfo=None)
+
+
+def same_process(procs: dict[int, dict], pid, filetime) -> bool:
+    """pid is running AND is the process that was recorded (Windows recycles pids). No recorded start
+    trusts the pid, the same rule as handoff.alive."""
+    p = procs.get(int(pid or 0))
+    if not p:
+        return False
+    if filetime in (None, ""):
+        return True
+    a, b = parse(p.get("start")), filetime_local(filetime)
+    return bool(a and b and abs((a - b).total_seconds()) <= 2)
+
+
+def handoff_owner(sid: str | None, procs: dict[int, dict], t: dt.datetime) -> str | None:
+    """Why handoff.py owns this thread's reopen, or None. handoff arms a relay as relay-<sid8>.json and
+    reopens with `claude --resume SID`; a keeper revive of the same sid on the same crash puts two tabs on
+    one transcript. Handoff wins: its brief is fresher, and Kenneth asked for it by name.
+      - a relay flag for this sid whose relay process is alive (crash lifeboat, `open self`, `open --wait`);
+      - a flag arm() just wrote, before the relay has stamped its own pid;
+      - handoff opened this sid within REVIVE_GRACE_MIN: the relay deletes its flag the moment it launches,
+        and the resumed claude takes seconds to register, so without this a tick in between revives it again.
+    """
+    if not sid:
+        return None
+    try:
+        d = json.loads((HANDOFF / ("relay-%s.json" % sid[:8])).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        d = None
+    if isinstance(d, dict) and d.get("sid", sid) == sid:
+        if d.get("relayPid"):
+            if same_process(procs, d["relayPid"], d.get("relayStart")):
+                return "handoff relay pid %s is armed on it" % d["relayPid"]
+        else:
+            armed = parse(d.get("armedAt"))
+            if armed and (t - armed).total_seconds() < RELAY_STARTING_S:
+                return "handoff relay is starting (armed %s)" % armed.strftime("%H:%M:%S")
+    last = HANDOFF / "last-open"
+    try:
+        if last.read_text(encoding="utf-8").strip() == sid:
+            opened = dt.datetime.fromtimestamp(last.stat().st_mtime).replace(microsecond=0)
+            if (t - opened).total_seconds() < REVIVE_GRACE_MIN * 60:
+                return "handoff reopened it at %s" % opened.strftime("%H:%M:%S")
+    except OSError:
+        pass
+    return None
 
 
 # --- revive ----------------------------------------------------------------------------------
@@ -393,6 +462,13 @@ def tick() -> int:
             continue
         if e.get("state") == "held":
             continue
+        owner = handoff_owner(e.get("sessionId"), procs, t)
+        if owner:
+            if e.get("handoff") != owner:
+                log("HANDOFF %s: %s, so the relay reopens it, not the keeper" % (key, owner))
+            e["handoff"] = owner
+            continue
+        e.pop("handoff", None)
         if e.get("state") == "reviving":
             since = parse(e.get("revivedAt"))
             if since and (t - since).total_seconds() < REVIVE_GRACE_MIN * 60:

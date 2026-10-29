@@ -26,6 +26,13 @@
 #     threads (17:29 and 19:22, all 5.3-5.8h old) while the header above
 #     promised otherwise. Headless `claude -p` runs have no such file, or a
 #     non-interactive kind, and stay reapable.
+#   - An OS seat is never a target. A seat that route.py or the keeper opens
+#     from inside another Claude session is a child session and gets NO
+#     sessions/<pid>.json (10-29: ANVIL pid 10428, 10h old, no file, so the
+#     check above would have reaped it). Seats are spared by their command
+#     line instead: `--agent` + `--name` and no -p/--print, the same marker
+#     fleet.open_sessions and keeper.discover use. Headless loops pass --agent
+#     but never --name.
 #   - A fleet shell is spared while it still has a living child, so we never
 #     orphan a claude that is genuinely mid-run.
 #   - -DryRun prints the plan and kills nothing.
@@ -191,10 +198,21 @@ function Test-Interactive([int]$ProcId) {
   return ($s.kind -eq "interactive")
 }
 
+# An OS seat by its command line (see the header). Split and quote-strip the
+# same way keeper._argv does, so the two never disagree on what a seat is.
+function Test-SeatCmd([string]$Cmd) {
+  if (-not $Cmd) { return $false }
+  $a = @($Cmd -split '\s+' | ForEach-Object { $_.Trim('"') })
+  if (($a -contains '-p') -or ($a -contains '--print')) { return $false }
+  return (($a -contains '--agent') -and ($a -contains '--name'))
+}
+
 # --- pass 1: stranded claude processes ---------------------------------------
 foreach ($p in @(Get-Process claude -ErrorAction SilentlyContinue)) {
   if ($protected -contains $p.Id) { $spared++; continue }
   if (Test-Interactive $p.Id) { $spared++; continue }
+  $ci = $cim[[int]$p.Id]
+  if ($ci -and (Test-SeatCmd ([string]$ci.CommandLine))) { $spared++; continue }
   $start = $null
   try { $start = $p.StartTime } catch { $spared++; continue }   # access denied / already gone
   if ($start -gt $cutoff) { $spared++; continue }

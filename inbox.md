@@ -383,3 +383,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-28 21:00] clipping ingested (auto): **Moderation by Interrogation: Uncovering Concealed Intent in Agent Social Networks**
 - [2026-10-28 21:10] clipping ingested (auto): **ScalableRAG: High-Quality RAG with Exact Corpus Operations at Minimal Ingestion Cost**
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-10-29): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-29)
