@@ -13,9 +13,12 @@
  * opens Keel at a same-origin path, never at a URL taken from the payload.
  */
 
-const VERSION = "keel-v1-2";
+const VERSION = "keel-v1-3";
 const SHELL = "keel-shell-" + VERSION;
-const STATIC = "keel-static-" + VERSION;
+// Not versioned: /_next/static files are content-hashed and immutable, so a worker update must
+// not throw them away (that broke the first offline launch after an update). Old hashes linger
+// until sign-out clears every keel-* cache.
+const STATIC = "keel-static";
 const DATA = "keel-data-v1";
 const KEEP = [SHELL, STATIC, DATA];
 const SHELL_URLS = [

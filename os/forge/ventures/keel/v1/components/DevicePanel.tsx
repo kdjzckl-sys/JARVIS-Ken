@@ -63,20 +63,27 @@ export function DevicePanel({
   }, [vapidPublicKey]);
 
   useEffect(() => {
+    // Hand the worker what this page already loaded, so the next launch works offline. Sent when
+    // the worker first becomes ready AND whenever a new worker takes control (an update), because
+    // a message to the outgoing worker is lost with it.
+    const warm = (target: ServiceWorker | null | undefined) => {
+      if (!target) return;
+      const urls = new Set<string>();
+      for (const e of performance.getEntriesByType("resource")) if (e.name.includes("/_next/static/")) urls.add(e.name);
+      document.querySelectorAll<HTMLScriptElement>("script[src]").forEach((s) => {
+        if (s.src.includes("/_next/static/")) urls.add(s.src);
+      });
+      document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"][href]').forEach((l) => {
+        if (l.href.includes("/_next/static/")) urls.add(l.href);
+      });
+      target.postMessage({ type: "keel:warm", urls: [...urls] });
+    };
+    const onControllerChange = () => warm(navigator.serviceWorker.controller);
     if (PROD && "serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
       navigator.serviceWorker
         .register("/sw.js", { scope: "/" })
-        .then(async () => {
-          // Hand the worker what this page already loaded, so the next launch works offline.
-          const reg = await navigator.serviceWorker.ready;
-          const urls = new Set<string>();
-          for (const e of performance.getEntriesByType("resource")) if (e.name.includes("/_next/static/")) urls.add(e.name);
-          document.querySelectorAll<HTMLScriptElement>("script[src]").forEach((s) => s.src.includes("/_next/static/") && urls.add(s.src));
-          document
-            .querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"][href]')
-            .forEach((l) => l.href.includes("/_next/static/") && urls.add(l.href));
-          reg.active?.postMessage({ type: "keel:warm", urls: [...urls] });
-        })
+        .then(async () => warm((await navigator.serviceWorker.ready).active))
         .catch(() => setNote("This browser refused the service worker, so offline and push are off here."));
     }
     const onPrompt = (e: Event) => {
@@ -93,6 +100,7 @@ export function DevicePanel({
     return () => {
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
+      if ("serviceWorker" in navigator) navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
     };
   }, [refresh]);
 
