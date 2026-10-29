@@ -62,6 +62,10 @@ $MaxUsd       = [double](Pick 'maxUsd'       15)
 # The money bound is unchanged: every iteration also gets --max-budget-usd = what is left of maxUsd.
 $MaxTurns     = [int]   (Pick 'maxTurns'     60)
 $TurnCapStop  = [int]   (Pick 'turnCapStop'  2)   # stop after this many max-turns iterations in a row
+# Wall-clock ceiling per iteration. Turns and dollars don't bound time: on 2026-10-28 one
+# iteration ran 131 min on a RAM-starved box, outlived Task Scheduler's limit and left every
+# later goal unrun. The longest successful iteration in the prior 30 days took 42 min.
+$IterTimeoutMin = [int] (Pick 'iterTimeoutMin' 75)
 $StallWindow  = [int]   (Pick 'stallWindow'  3)
 $Model        =          Pick 'model'        'opus'
 $RawPerm      =          Pick 'permissionMode' 'bypassPermissions'
@@ -330,6 +334,19 @@ function Get-Handoff($lines) {
   return ($out -join "`n")
 }
 
+# A hidden helper process that kills this iteration's claude.exe if it is still running at the
+# deadline, after writing $marker so the loop can tell a timeout from a crash. A separate
+# process because the engine can't run a timer while it is blocked on a native pipeline.
+# The command goes in -EncodedCommand so none of it needs quoting.
+function Start-IterWatchdog($parentPid, $seconds, $marker, $procName = 'claude.exe') {
+  $cmd = "Start-Sleep -Seconds $seconds; " +
+         "Get-CimInstance Win32_Process -Filter `"ParentProcessId=$parentPid AND Name='$procName'`" | ForEach-Object { " +
+         "Set-Content -LiteralPath '$marker' -Value `$_.ProcessId; & taskkill.exe /F /T /PID `$_.ProcessId | Out-Null }"
+  $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
+  Start-Process -FilePath powershell.exe -ArgumentList @('-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden', '-EncodedCommand', $enc) `
+    -WindowStyle Hidden -PassThru
+}
+
 function Run-Agent($prompt, $iter, $budgetUsd) {
   $iterLog = Join-Path $logDir "iter-$iter.jsonl"
   $budgetArg = ([math]::Max([double]$budgetUsd, 0.25)).ToString("0.##", [System.Globalization.CultureInfo]::InvariantCulture)
@@ -339,6 +356,12 @@ function Run-Agent($prompt, $iter, $budgetUsd) {
   #  2. Drop to Continue around the call: under $ErrorActionPreference='Stop', that
   #     stderr warning merged via 2>&1 becomes a fatal NativeCommandError that kills
   #     the iteration before the agent does any work (observed 2026-06-27 live test).
+  $timeoutMarker = Join-Path $logDir "iter-$iter.timeout"
+  $watchdog = $null
+  if ($IterTimeoutMin -gt 0) {
+    try { $watchdog = Start-IterWatchdog $PID ($IterTimeoutMin * 60) $timeoutMarker }
+    catch { Write-Host "WARN: iteration watchdog did not start ($($_.Exception.Message)); no wall-clock limit this iteration." }
+  }
   $prevEAP = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
   try {
     $lines = $null | & claude -p $prompt --output-format stream-json --verbose `
@@ -346,7 +369,11 @@ function Run-Agent($prompt, $iter, $budgetUsd) {
               --max-budget-usd $budgetArg `
               --settings $guardSettings `
               2>&1 | Tee-Object -FilePath $iterLog
-  } finally { $ErrorActionPreference = $prevEAP }
+  } finally {
+    $ErrorActionPreference = $prevEAP
+    if ($watchdog -and -not $watchdog.HasExited) { try { $watchdog.Kill() } catch {} }
+  }
+  $script:IterTimedOut = Test-Path $timeoutMarker
   $result = $null
   foreach ($l in $lines) {
     try { $o = $l | ConvertFrom-Json -ErrorAction Stop } catch { continue }
@@ -367,7 +394,7 @@ if ($GitCheckpoint) {
 }
 
 $spent = 0.0; $history = New-Object System.Collections.Generic.List[int]; $status = "running"
-$turnCapStreak = 0; $script:Handoff = $null
+$turnCapStreak = 0; $script:Handoff = $null; $script:IterTimedOut = $false
 Write-Host "`n[$agent] loop  caps: $MaxIters iters / `$$MaxUsd / $MaxTurns turns  perm=$PermMode  gate: $($Checks.Count) checks" -ForegroundColor Green
 
 $gate = Run-Gate 0   # iter 0 = the seed gate, before the agent has touched anything
@@ -398,9 +425,12 @@ for ($iter = 1; $iter -le $MaxIters; $iter++) {
     } else {
       # No result envelope in the stream. Money may well have been spent; record
       # it as unknown rather than not at all.
-      Write-AgentUsage -Agent $agent -Lane "loop" -Status "error" -Reason "no_result_envelope" `
+      $noEnvReason = if ($script:IterTimedOut) { "iter_timeout" } else { "no_result_envelope" }
+      $noEnvDetail = if ($script:IterTimedOut) { "killed by the $IterTimeoutMin-min iteration watchdog; cost UNKNOWN, not zero" }
+                     else { "claude stream carried no type=result line; cost UNKNOWN, not zero" }
+      Write-AgentUsage -Agent $agent -Lane "loop" -Status "error" -Reason $noEnvReason `
         -CostUsd 0 -Extra @{ iter = $iter } -RepoRoot $JarvisRoot `
-        -Detail "claude stream carried no type=result line; cost UNKNOWN, not zero" | Out-Null
+        -Detail $noEnvDetail | Out-Null
     }
   }
 
@@ -414,6 +444,9 @@ for ($iter = 1; $iter -le $MaxIters; $iter++) {
 
   # guardrails
   if ($spent -ge $MaxUsd) { $status = "cost_cap"; break }
+  # A timed-out iteration means the box or the task is too slow tonight. Stop this loop so the
+  # goals queued after it still get their turn inside the Goal-Runner window.
+  if ($script:IterTimedOut) { $status = "iter_timeout"; break }
   if ($r -and $r.subtype -eq "error_max_budget_usd") { $status = "cost_cap"; break }
   if ($r -and $r.is_error -and ($r.subtype -ne "error_max_turns")) { $status = "agent_error"; break }
   # Same task overrunning its turns twice in a row is a task that doesn't fit, not bad luck.
