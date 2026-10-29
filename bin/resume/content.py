@@ -521,6 +521,12 @@ SKILLS_TECHNICAL = ("Technical: ", "Financial statement analysis; valuation (DCF
 # engine went on 2026-09-18. CREDIT is still absent, so one page still holds, but the
 # stated reason is now half stale and should be re-read before the next split.
 SKILLS_BUYSIDE = ("Technical: ", "Equity research and single-name thesis writing; valuation (DCF, comps, precedent transactions); three-statement modeling; sector and macro analysis across equity and rates asset classes; M&A accretion/dilution; Excel; Python; AI prompt engineering and LLM workflow design.")
+# SKILLS_PE -- added 2026-10-29 (OUTCRY) for the BUYSIDE-SELLSIDE (PE) tailoring. NO NEW CLAIM:
+# every item is lifted verbatim from SKILLS_TECHNICAL or SKILLS_BUYSIDE and only reordered so a
+# private-equity reader meets statements, valuation and modeling first. Dropped for this reader:
+# "sector and macro analysis across equity and rates asset classes" (S&T framing) and accounts
+# payable. PowerPoint is NOT on any page and is not claimed here: add it only if Kenneth states it.
+SKILLS_PE = ("Technical: ", "Financial statement analysis; valuation (DCF, comps, precedent transactions); three-statement modeling; M&A accretion/dilution; equity research and single-name thesis writing; Excel; Python; AI prompt engineering and LLM workflow design.")
 SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Python, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
 SKILLS_SALES = ("Sales: ", "Outbound prospecting and list building; decision-maker research and verification; cold email sequencing and call scripts; discovery and qualification; pipeline management and CRM hygiene; positioning, pricing, and proposal writing.")
 SKILLS_SALES_TECH = ("Technical: ", "Excel; CRM and pipeline systems; AI prompt engineering and LLM workflow design; financial statement analysis; Next.js, Node, and Postgres.")
