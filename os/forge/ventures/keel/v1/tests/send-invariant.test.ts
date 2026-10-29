@@ -171,9 +171,9 @@ describe("blocked paths", () => {
 
   it("the flag is on only for the exact string \"true\"", () => {
     for (const v of [undefined, "", "TRUE", "True", "1", "yes", "on", " true", "true "]) {
-      expect(sendEnabled({ KEEL_SEND_ENABLED: v } as NodeJS.ProcessEnv)).toBe(false);
+      expect(sendEnabled({ KEEL_SEND_ENABLED: v } as unknown as NodeJS.ProcessEnv)).toBe(false);
     }
-    expect(sendEnabled({ KEEL_SEND_ENABLED: "true" } as NodeJS.ProcessEnv)).toBe(true);
+    expect(sendEnabled({ KEEL_SEND_ENABLED: "true" } as unknown as NodeJS.ProcessEnv)).toBe(true);
   });
 });
 

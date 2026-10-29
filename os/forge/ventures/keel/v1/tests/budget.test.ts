@@ -27,10 +27,11 @@ async function ledgerTotal(db: Awaited<ReturnType<typeof freshDb>>, userId: stri
 describe("budget guard", () => {
   it("defaults to $25/month and only accepts a sane override", () => {
     expect(DEFAULT_MONTHLY_BUDGET_USD).toBe(25);
-    expect(monthlyBudgetUsd({} as NodeJS.ProcessEnv)).toBe(25);
-    expect(monthlyBudgetUsd({ KEEL_MONTHLY_BUDGET_USD: "40" } as NodeJS.ProcessEnv)).toBe(40);
-    expect(monthlyBudgetUsd({ KEEL_MONTHLY_BUDGET_USD: "abc" } as NodeJS.ProcessEnv)).toBe(25);
-    expect(monthlyBudgetUsd({ KEEL_MONTHLY_BUDGET_USD: "-5" } as NodeJS.ProcessEnv)).toBe(25);
+    const env = (o: Record<string, string>) => o as unknown as NodeJS.ProcessEnv;
+    expect(monthlyBudgetUsd(env({}))).toBe(25);
+    expect(monthlyBudgetUsd(env({ KEEL_MONTHLY_BUDGET_USD: "40" }))).toBe(40);
+    expect(monthlyBudgetUsd(env({ KEEL_MONTHLY_BUDGET_USD: "abc" }))).toBe(25);
+    expect(monthlyBudgetUsd(env({ KEEL_MONTHLY_BUDGET_USD: "-5" }))).toBe(25);
   });
 
   it("pauses at the cap, without ever spending past it", async () => {

@@ -52,4 +52,4 @@ No desk/group is printed for this seat, so there is no basis to carve out an exc
 
 - No hook beyond the connection itself and tenure — nothing is invented. If Kenneth ever has reason to open a second Goldman door, the only honest first line is the plain fact: over a year connected, never spoken.
 - Seat is self-reported on LinkedIn and date-unstamped beyond the export; nothing about products, group, or seniority beyond "Senior Analyst" is known.
-- Sibling candidate found in the same sweep, also missing from the CRM and also Goldman Sachs: Joselito Abarca (Associate, connected 25 Aug 2026, never-messaged). Not entered this pass — one verified increment per pass, and the house is already saturated regardless.
+- Sibling candidate found in the same sweep, also missing from the CRM and also Goldman Sachs: Joselito Abarca (Associate, connected 25 Aug 2026, never-messaged). **Entered later the same day as `joselito-abarca.md`**, also blocked `one-door-per-house` — the house is saturated regardless of who holds the second slot.
