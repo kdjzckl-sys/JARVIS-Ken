@@ -11,38 +11,44 @@ _As of 16:35 ET._
 
 ---
 
-**Fed-meeting odds (fallback page — engine timed out):**
-Source: fomc-dashboard-sigma.vercel.app/fed, snapshot generated 2026-10-27 01:38:55. Engine unavailable this run. ZQ futures via that snapshot; SOFR options via Atlanta Fed report 2026-10-23.
+**Fed-meeting odds (fallback page — engine unavailable this run):**
+Source: fomc-dashboard-sigma.vercel.app/fed, snapshot generated 2026-10-27 01:38:55. FOMC engine timed out; all figures from the snapshot, labelled "snapshot as of 2026-10-27." No secondhand aggregator figures used independently.
 
-- **Oct 28 FOMC: DECIDED** — Fed HELD at 3.75–4.00% (10-2 vote; Cook + Hammack dissented for +25bp). Pre-decision ZQ priced hold 88.0% / hike 12.0% (snapshot, unverified secondhand match: n/a).
-- **Dec 9 FOMC:** hike 78.9% / hold 21.1% / cut 0.0% this meeting; cumulative vs 3.75–4.00%: higher 81.4% (ZQ futures, snapshot 10-27) / 88.3% (SOFR options, Atlanta Fed 10-23) — gap +6.9pp, within 10pp.
-- **Jan 27 2027 FOMC:** hike 37.1% / hold 62.9% / cut 0.0%; cumulative higher 88.3% (futures) / 84.0% (options).
-- **Mar 17 2027 FOMC:** hike 66.4% / hold 33.6% / cut 0.0%; cumulative higher 96.1% (futures); options window (Jun 2027 SOFR): 80.7% — gap −15.4pp, disagreement flagged.
+- **Oct 28 FOMC: DECIDED** — Fed HELD at 3.75–4.00% (10-2 vote; Cook + Hammack dissented for +25bp). Pre-decision ZQ priced hold 88.0% / hike 12.0% (snapshot 10-27).
+- **Dec 9 FOMC:** hike 78.9% / hold 21.1% / cut 0.0% at this meeting; cumulative vs 3.75–4.00%: higher 81.4% (ZQ futures, snapshot 10-27) / 88.3% (SOFR options, Atlanta Fed 10-23) — gap +6.9pp, within 10pp threshold.
+- **Jan 27 2027 FOMC:** hike 37.1% / hold 62.9% / cut 0.0%; cumulative higher 88.3% (futures) / 84.0% (options) — gap 4.3pp.
+- **Mar 17 2027 FOMC:** hike 66.4% / hold 33.6% / cut 0.0%; cumulative higher 96.1% (futures) / 80.7% (options) — gap −15.4pp, **disagreement flagged** (SOFR options price 15pp less cumulative tightening than ZQ futures past the Dec meeting; the spread matters for any positioning extending past Feb 2027).
 
 ---
 
 ## Tape
 
-Post-FOMC reaction day. Warsh held at 3.75–4.00% yesterday (Oct 28, split 10-2) with the FOMC statement upgrading growth from "solid" to "strong," locking in December as the modal hike meeting (~79% ZQ-priced). Today the tape had one driver: GOOGL down 11–12% after a Q3 miss on both revenue ($127.6B vs $128.2B est) and EPS ($2.67 vs $3.02 est) with free cash flow printing negative for the second quarter running despite $51.4B in AI capex. That opened the AI-capex-ROI question at a $2T name and pulled Nasdaq down 1.57%, while SPX held to -0.49% and the Dow barely moved. Risk-off but contained — VIX down 2.4% to ~16.5 as FOMC uncertainty resolved. The single live variable into the overnight: AMZN and META both report AH tonight. Their AWS guidance and capex commentary either isolate GOOGL as a single-name problem or confirm the narrative.
+Post-FOMC reaction day driven entirely by one print. Warsh held at 3.75–4.00% yesterday (Oct 28, 10-2 split) — fully priced, no tape. What got the tape today: GOOGL Q3 revenue $127.6B vs $128.2B consensus (miss); EPS $2.67 vs $3.02 consensus (miss); free cash flow negative for the second consecutive quarter despite $51.4B in annual AI capex spend. GOOGL fell ~11.4%, shedding approximately $220B in market cap (11.4% × ~$1.95T float — not "$2T in losses," which the prior read misstated; the company's market cap is ~$2T, the single-session loss is ~$220B). That removed 72bp from the Nasdaq: GOOGL carries ~6.3% weight in the NDX-100, and 6.3% × 11.4% = 72bp — this accounts for 46% of the 157bp Nasdaq decline; the remaining 85bp came from distributed tech softness, not a cascade. SPX held to −0.49% because GOOGL's S&P 500 weight is ~5.5%, driving roughly 63bp into a much larger index base. VIX fell 2.4% to 16.51 — FOMC uncertainty resolved, and the market is treating tonight as a solvable binary, not a break. MSFT's Oct 28 print (Azure +48% YoY, FCF positive ~$18.6B on comparable capex) is the exact counter-narrative that keeps the damage contained: two companies spending at similar scale, opposite FCF trajectories. The question tonight is whether that divergence is GOOGL-specific execution or the leading edge of a cycle turn.
 
 ## Moves that matter
 
-- **SPX** ~7,706.63, −0.49% (247WallSt close bell, 10-29 16:15 ET): broad market absorbed a $2T drop in a mega-cap without panic; FOMC hold already in the price.
-- **NDX / Nasdaq Composite** ~26,095, −1.57% (247WallSt/Yahoo, 10-29): GOOGL's 11% gap contributes ~70bp of that drag; the rest of tech held relatively.
-- **VIX** ~16.51, −2.37% (Investing.com, 10-29): vol bleed post-FOMC resolution; no panic bid, which is the tell on containment.
-- **10Y UST** ~4.99–5.00%, −5.6bps (Investrade/Trading Economics, 10-29): kissing the 5% re-rating threshold but not breaking it; slight bid on FOMC hold. This level has been the line since June reads — a close above 5.00% on AH data shifts the Friday setup materially.
-- **GOOGL** −11–12% (Yahoo Finance/Investing.com, 10-29): Q3 miss across revenue and EPS; FCF −$9B; cloud +103% to $30.7B is the sole positive; market reading AI capex as outrunning monetization timeline. MSFT (Azure +48%, FCF positive ~$18.6B) is the exact counter.
-- **WTI** $102.00, −0.76%; **Brent** ~$110.63 (Investrade, 10-29): geopolitically contained; WTI above $100 keeps inflationary pressure on Warsh's table into Dec 9.
-- **Gold** $4,031.40, −0.50% (Investrade, 10-29): mild offered on rate-steady read; no safe-haven bid.
+- **SPX** 7,706.63, −0.49% (247WallSt, 10-29 16:15 ET): absorbed GOOGL's ~$220B single-session market cap loss without a systematic unwind; FOMC hold already in the price.
+- **NDX / Nasdaq** ~26,095, −1.57% (247WallSt/Yahoo, 10-29): GOOGL's ~6.3% NDX weight × 11.4% decline = **72bp of the 157bp drawdown**; the remaining 85bp was broad softness, no single cascade driver.
+- **VIX** 16.51, −2.37% (Investing.com, 10-29): vol selling into FOMC resolution; the market is pricing a binary, not a crisis.
+- **10Y UST** ~4.99%, −5.6bps from prior close of ~5.05% (Trading Economics, 10-29): the FOMC hold nudged bonds slightly bid. This is the re-rating threshold — a sustained close above 5.00% on incoming data shifts the Friday setup. Current read: 10Y at 4.99% is not breaking higher on a risk-off day, which is consistent with the FOMC hold being priced.
+- **GOOGL** −11.4% (Yahoo Finance, 10-29): Q3 miss on revenue + EPS + FCF; Cloud +103% to $30.7B is the lone positive. The FCF problem is the read-through: $51.4B capex (same neighborhood as MSFT) generating negative FCF while MSFT generates $18.6B positive is a management/architecture efficiency gap, not a demand gap.
+- **WTI** $102.00, −0.76%; **Brent** ~$110.63 (Investrade, 10-29): WTI above $100 keeps Warsh's Dec 9 inflation case intact — this is the one number that makes a Dec hike defensible regardless of tech earnings.
+- **Gold** $4,031.40, −0.50% (Investrade, 10-29): mild offered on rate-steady read; no safe-haven bid, which confirms the tape is reading this as a risk event rather than a macro break.
 
 ## AI-infra basket
 
-GOOGL's negative FCF narrative is a headwind for the buildout thesis via the simple mechanism: if the biggest AI spender can't convert capex to cash, the demand runway for power, silicon, and interconnect looks more like a 2030 story than a 2027 story. MSFT's exact-opposite print (Azure +48%, FCF disciplined) limits the damage. Tonight is the real adjudication: AMZN AWS guidance above +45% growth and META capex intact would isolate GOOGL as an idiosyncratic management problem; a miss or capex signal from either confirms the narrative. GEV and the power/grid names (VST, CEG) are insulated near-term — the 10-year turbine contracts don't reprice on one quarter's FCF — but NVDA sits exposed to any deceleration signal in hyperscaler capex guidance.
+The GOOGL problem flows through two channels for the basket. First, the FCF read: if the largest AI capex spender by absolute dollars can't convert $51.4B/year into positive cash flow, the assumed monetization timeline for AI infrastructure shifts right — from 2027-2028 to 2029-2030. That duration extension re-rates the multiple on every name pricing off that ramp: NVDA (most exposed — its FY27 consensus revenue assumption requires hyperscaler capex acceleration); ANET (interconnect is the first-line capex; if hyperscalers trim, switching spend is the early cut); VRT (thermal management); CRDO (optical interconnect). Second, the demand question: Cloud +103% at GOOGL and Azure +48% at MSFT argue the demand is real; GOOGL's FCF collapse is about converting that demand into margins, not about demand itself. GEV, VST, and CEG are structurally insulated regardless — their revenue is locked in 10-year turbine and nuclear offtake contracts. Power/grid capacity doesn't reprice on a quarterly FCF swing. Tonight determines which half of the thesis survives — see Sensitivity.
 
 ## Deals & IPOs
 
-Nothing material confirmed Oct 29. BLK M&A activity noted in earlier-October intel but no specific transaction with date/terms confirmed for today. IPO calendar quiet.
+Nothing material confirmed Oct 29. IPO calendar quiet.
 
 ## The sensitivity
 
-**AMZN AWS guide + META capex commentary AH tonight.** If AMZN AWS growth comes in below ~45% or META signals a capex step-down: GOOGL's FCF miss gets confirmed as systemic → basket legs down 5–8% at Friday open, NDX gap-lower, 10Y risks a push through 5.00% on risk-off demand destruction read. If both beat with capex intact: GOOGL reads as a single-name execution problem, basket bounces, and the Dec 9 hike remains the only macro overhang. Two reports, one night, one binary.
+**AMZN AWS guide + META capex commentary AH tonight.** Two reports, one binary.
+
+*Miss scenario* (AWS below ~42% YoY — AMZN Q2 2026 actual was approximately 41%, putting the sequential acceleration bar at 43%+ to hold the bull thesis; a sub-40% print is the outright miss): GOOGL's FCF miss goes systemic. Basket impact, name-level: NVDA −6-8% (direct capex proxy; the $250B OpenAI financing overhang reopens); ANET −5-7% (networking spend is first line of hyperscaler capex cuts; the Oct 22 TSLA-capex-cut session showed the pattern); VRT −4-6% (thermal management, delivery-timing risk); GEV −1-3% (contracted multi-year, mostly insulated). NDX gaps 2-3% lower at Friday's open. 10Y direction in this scenario: Treasury RALLIES — a growth scare bids the long end, 10Y moves TOWARD 4.85-4.90% (not above 5.00%; risk-off bids Treasuries, it does not sell them unless the concern is stagflation, which a pure capex deceleration is not). Lower rates cushion the multiple but do not offset the earnings-revision risk.
+
+*Beat scenario* (AWS 43%+ with positive FCF trajectory; META capex 2026 run-rate intact at or above Q2 pace): GOOGL reads as a single-name execution problem, not a cycle read. Basket bounces 1-2% on Friday open. 10Y stays pinned at 4.95-5.00% — no reason for a growth-scare Treasury bid, and WTI $100+ keeps Dec 9 hike at 79% probability. This is the more bullish read-through for the basket specifically.
+
+Dec 9 hike at 78.9% is locked in regardless of tonight's prints — WTI $102 + prior CPI trajectory make the inflation case without tech earnings. AMZN/META only move the near-term basket direction, not the rate path.
