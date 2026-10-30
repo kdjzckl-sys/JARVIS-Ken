@@ -1,5 +1,6 @@
+import { executedMessage, executorFailedMessage } from "../copy";
 import { type Db, isUuid, withUser } from "../db/client";
-import { type DecisionStatus, type Draft, FILL_IN_RE, draftBody } from "../types";
+import { type DecisionStatus, type Draft, type ExecutorName, FILL_IN_RE, draftBody } from "../types";
 import type { Effect, Executor } from "./fake";
 
 // THE choke point for anything that leaves Keel. An action executes only when ALL hold:
@@ -9,10 +10,13 @@ import type { Effect, Executor } from "./fake";
 //      one attempt, and a replay finds nothing;
 //   3. the decision is still open (pending / held / failed) and its draft_version is the one the
 //      user approved (any edit bumps the version);
-//   4. the draft has no [[fill: ...]] left;
-//   5. the server flag KEEL_SEND_ENABLED is exactly "true".
-// The DB repeats the core of it (see the migration): an execution row needs a consumed approval of
-// the same user and decision, one live execution per decision, executor = 'fake' only.
+//   4. the draft has no [[fill: ...]] left (any "[[ fill" opening, malformed or not);
+//   5. provenance: the decision's inbox item came from the source this executor is allowed to
+//      act on (phase 1: the fake executor runs fixture-born effects and nothing else);
+//   6. the server flag KEEL_SEND_ENABLED is exactly "true".
+// The DB repeats the core of it (see the migrations): an execution row needs a consumed approval
+// of the same user and decision, one live execution per decision, executor = 'fake' only, and an
+// inbox-item source that matches the executor.
 //
 // At-most-once: the approval is consumed and a 'pending' execution row (with the exact effect) is
 // committed BEFORE the executor runs. A crash after that leaves a pending row and no retry.
@@ -34,25 +38,44 @@ export type SendDenial =
   | "decision_invalid"
   | "draft_changed"
   | "needs_fill_in"
+  | "wrong_source"
   | "send_disabled"
   | "executor_failed";
 
+/** Every result names the executor that was wired, so the caller's copy can't claim otherwise. */
 export type SendResult =
+  | { ok: true; executionId: string; ref: string; status: "executed"; message: string; executor: ExecutorName }
+  | { ok: false; code: SendDenial; status: DecisionStatus | null; message: string; executor: ExecutorName };
+
+type Unstamped =
   | { ok: true; executionId: string; ref: string; status: "executed"; message: string }
   | { ok: false; code: SendDenial; status: DecisionStatus | null; message: string };
 
+// Every denial below happens BEFORE the executor runs, so "Nothing was sent" is true for any
+// executor. executor_failed is the exception: its message comes from lib/copy.ts.
 const MESSAGES: Record<SendDenial, string> = {
   no_session: "Sign in again to approve.",
   approval_invalid: "That approval isn't valid. Nothing was sent.",
   decision_invalid: "This decision is no longer open. Nothing was sent.",
   draft_changed: "The draft changed after you approved it. Nothing was sent; review it and approve again.",
   needs_fill_in: "The draft still has a blank to fill in. Nothing was sent.",
+  wrong_source: "This draft didn't come from the account this server sends from. Nothing was sent.",
   send_disabled: "Approved, but sending is switched off on this server. Nothing was sent.",
   executor_failed: "The send failed. Nothing was sent; approve again to retry.",
 };
 
-function deny(code: SendDenial, status: DecisionStatus | null = null): SendResult {
+function deny(code: SendDenial, status: DecisionStatus | null = null): Unstamped {
   return { ok: false, code, status, message: MESSAGES[code] };
+}
+
+/**
+ * Provenance (ultron P3-5 / G4). An executor may only run an effect born from its own source, so a
+ * fixture decision sitting on a real account's queue can never become a real send. Phase 1: the
+ * fake executor runs fixture-born effects and nothing else. A real executor adds its own pair
+ * here AND in keel.executions_insert_guard, in the same reviewed change.
+ */
+export function sourceAllowed(executor: ExecutorName, source: string): boolean {
+  return executor === "fake" && source === "fixture";
 }
 
 export function effectFor(draft: Draft): Effect {
@@ -106,8 +129,12 @@ export async function createApproval(
 }
 
 type Claim =
-  | { go: false; result: SendResult }
+  | { go: false; result: Unstamped }
   | { go: true; executionId: string; effect: Effect };
+
+function stamp(deps: SendDeps, r: Unstamped): SendResult {
+  return { ...r, executor: deps.executor.name };
+}
 
 /** Execute one approved decision. Every path that is not the happy path returns a denial. */
 export async function executeApproval(
@@ -116,6 +143,16 @@ export async function executeApproval(
   decisionId: unknown,
   approvalId: unknown,
 ): Promise<SendResult> {
+  return stamp(deps, await claimAndPerform(deps, ctx, decisionId, approvalId));
+}
+
+// The only code that calls Executor.perform(). Reached only through executeApproval().
+async function claimAndPerform(
+  deps: SendDeps,
+  ctx: SessionCtx | null,
+  decisionId: unknown,
+  approvalId: unknown,
+): Promise<Unstamped> {
   if (!ctx || !isUuid(ctx.userId) || !isUuid(ctx.sessionId)) return deny("no_session");
   if (!isUuid(decisionId) || !isUuid(approvalId)) return deny("approval_invalid");
 
@@ -133,8 +170,12 @@ export async function executeApproval(
     const approval = a.rows[0];
     if (!approval) return { go: false, result: deny("approval_invalid") };
 
-    const d = await tx.query<{ status: DecisionStatus; draft_version: number; draft: Draft }>(
-      "select status, draft_version, draft from keel.decisions where id = $1 and user_id = $2 for update",
+    const d = await tx.query<{ status: DecisionStatus; draft_version: number; draft: Draft; source: string | null }>(
+      `select d.status, d.draft_version, d.draft, i.source
+         from keel.decisions d
+         left join keel.inbox_items i on i.id = d.inbox_item_id and i.user_id = d.user_id
+        where d.id = $1 and d.user_id = $2
+        for update of d`,
       [decisionId, ctx.userId],
     );
     const decision = d.rows[0];
@@ -143,6 +184,7 @@ export async function executeApproval(
     }
     if (decision.draft_version !== approval.draft_version) return { go: false, result: deny("draft_changed", decision.status) };
     if (FILL_IN_RE.test(draftBody(decision.draft))) return { go: false, result: deny("needs_fill_in", decision.status) };
+    if (!sourceAllowed(deps.executor.name, decision.source ?? "")) return { go: false, result: deny("wrong_source", decision.status) };
 
     const effect = effectFor(decision.draft);
     if (!deps.sendEnabled()) {
@@ -177,7 +219,7 @@ export async function executeApproval(
       ]);
       await tx.query("update keel.decisions set status = 'failed' where id = $1", [decisionId]);
     });
-    return deny("executor_failed", "failed");
+    return { ...deny("executor_failed", "failed"), message: executorFailedMessage(deps.executor.name) };
   }
 
   await withUser(deps.db, ctx.userId, async (tx) => {
@@ -192,7 +234,7 @@ export async function executeApproval(
     executionId: claim.executionId,
     ref,
     status: "executed",
-    message: "Approved. The phase-1 fake executor recorded it; nothing actually left Keel.",
+    message: executedMessage(deps.executor.name, claim.effect.type),
   };
 }
 
@@ -204,6 +246,6 @@ export async function approveDecision(
   draftVersion: unknown,
 ): Promise<SendResult> {
   const a = await createApproval(deps.db, ctx, decisionId, draftVersion);
-  if (!a.ok) return deny(a.code);
+  if (!a.ok) return stamp(deps, deny(a.code));
   return executeApproval(deps, ctx, decisionId, a.approvalId);
 }

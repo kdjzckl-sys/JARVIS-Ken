@@ -395,3 +395,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-30 17:57] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-30T17-46-58.log) (turns=12, cost=$0.845)
 [2026-10-30 17:57] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $0.99, turns=19, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-30T17-33-31.log)
 - [2026-10-30 17:58] [CLIP-REVIEW] **Building an AI-native engineering org** -- auto-ingest returned no verdict (`SKIPPED — empty auto-feed capture, no article body`), run `/ingest 2026-10-29-building-an-ai-native-engineering-org` manually
+[2026-10-30 18:15] aston ran — JARVIS/wiki/raw/agents/aston/2026-10-30-nj-hvac-owner-reach-delta.md (turns=21, cost=$2.1729)
+[2026-10-30 18:19] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.7278)

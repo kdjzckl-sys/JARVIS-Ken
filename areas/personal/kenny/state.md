@@ -418,3 +418,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-30 16:31 | close read: INTC -30% Q4 guide disaster + GOOGL $500B cumulative loss rout Nasdaq ~-3%/SPX 7,579 -1.83%/Dow -1.06%; gold -3% deleveraging not fear-bid; WTI $104 loads Nov CPI; Dec9 hike 79% post-FOMC hold; AMD earnings tonight is the basket flip | slug: markets-close
 
 - 2026-10-30 17:47 | postclose read: INTC -28.58%+RDDT -29.22% collapse October; Nasdaq -2.86%/SPX 7,580 -1.82%; 10Y -6bps to 4.929% on growth-fear overriding hot PCE (Core MoM +0.3%); gold -3.63% deleveraging; AMD flat AH, Nov 3 data-center is the basket flip | slug: markets-postclose
+- 2026-10-30 18:15 | podcast read: claim-vs-instrument theme holds — VVV -50%/Binance MiCA/EF treasury opacity; 42nd stale pull, Spotify ceiling ~Jul 2026 | slug: markets-podcast

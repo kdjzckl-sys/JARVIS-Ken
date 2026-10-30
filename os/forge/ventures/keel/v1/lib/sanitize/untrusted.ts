@@ -165,6 +165,15 @@ export function cleanSingleLine(raw: string | null | undefined, limit: number): 
   return cleanUntrusted(raw, limit, { singleLine: true, decode: false }).text;
 }
 
+/**
+ * A display name (From, To, attendee). The sender chooses it, so it must not be able to look like
+ * an address: "Ines <ceo@trusted.example>" becomes "Ines ceo trusted.example". The console also
+ * renders the real address before any name (ultron P2-4).
+ */
+export function cleanName(raw: string | null | undefined, limit: number): string {
+  return cleanSingleLine(raw, limit).replace(/[<>@]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
 // ---------------------------------------------------------------------------- the fence
 
 export interface FencedContent {
