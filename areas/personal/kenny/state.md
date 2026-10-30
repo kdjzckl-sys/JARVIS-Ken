@@ -413,3 +413,4 @@ One line per autonomous run. Newest at bottom.
 
 - 2026-10-29 10:08 | open read: GOOGL -12%/Nasdaq -1.5% on sales miss vs MSFT beat; FOMC hold+2 dissenters → Dec hike 79% priced; WTI -2.1%/$100.61; Russell +1% small-cap divergence | slug: markets-open
 - 2026-10-29 16:35 | close read: SPX -0.49%/NDX -1.57% GOOGL-dragged (6.3% NDX weight × 11.4% = 72bp of 157bp decline), 10Y 4.99% (-5.6bps) Treasury bid not break, VIX -2.4% to 16.5; AMZN+META AH = basket binary; GOOGL -$220B cap loss, not "$2T" | slug: markets-close
+- 2026-10-30 18:15 | podcast read: 41st stale pull confirmed; Jul 6 ceiling unchanged; no new Blockworks episodes; prior window (Venice −50%, Binance MiCA, EF opacity, STRC/Strategy reflexivity) still the live read | slug: markets-podcast

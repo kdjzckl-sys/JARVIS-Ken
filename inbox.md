@@ -372,3 +372,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-30 12:50] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-30T12-40-21.log) (turns=4, cost=$0.8327)
 [2026-10-30 12:51] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-28-vc-council-lens-refresh-1.md (turns=6, cost=$1.193)
 [2026-10-30 12:53] hunter FAILED — API max_turns: max_turns
+[2026-10-30 12:56] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-29-markets-close.md (turns=13, cost=$1.1433)
