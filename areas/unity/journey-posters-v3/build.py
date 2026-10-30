@@ -45,7 +45,7 @@ NAVY, GOLD = "#0E1526", "#FFC426"
 # Posters whose layout is asserted before every render (13 has been re-laid out by hand several times).
 # Every direct child of the poster must sit inside the housing and clear every other child; decoration
 # that is meant to sit under or over everything is listed in DECOR.
-CHECKED = {13: {"housing": (36, 36, 1044, 1314), "role_lines": 2}}
+CHECKED = {13: {"housing": (36, 36, 1044, 1314), "role_lines": 1, "max_right": {"role": 750}}}
 DECOR = re.compile(r"^(housing|bgfx|glare|grain-soft|grain)$")
 MEASURE_JS = """<script>
 document.fonts.ready.then(function () {
@@ -127,6 +127,12 @@ def measure(n, page, scale):
     if spec.get("role_lines") and (lines is None or round(lines) != spec["role_lines"]):
         bad.append("title runs %s lines, want %d" % (lines, spec["role_lines"]))
     report.append("title lines: %s" % (round(lines, 2) if lines else lines))
+    for cls, xmax in spec.get("max_right", {}).items():
+        for it in items:
+            if it["cls"] == cls:
+                report.append("%s spans x %.0f-%.0f (limit %d)" % (cls, it["x0"], it["x1"], xmax))
+                if it["x1"] > xmax:
+                    bad.append("%s ends at x=%.0f, past %d" % (cls, it["x1"], xmax))
     low = max(it["y1"] for it in items)
     report.append("lowest content bottom %.0f, housing bottom %d (slack %.0f)" % (low, hy1, hy1 - low))
     for im in data["imgs"]:

@@ -147,9 +147,10 @@ body.solo { padding: 0; gap: 0; }
 #p13 .mark + .mark { border-left: 1px solid rgba(241,236,224,.14); }
 #p13 .mark img { max-width: 100%; max-height: 116px; object-fit: contain; display: block; }
 #p13 .mark img.wide { max-height: 108px; }
-/* Kenneth 10-30 (r7): Jeff's title bigger. Its own line under the FROM NASDAQ kicker, balanced over two lines. */
-#p13 .role { position: absolute; width: 640px; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: .01em;
-  color: #F1ECE0; text-wrap: balance; z-index: 6; }
+/* Kenneth 10-30 (r7): Jeff's title bigger. One line under the FROM NASDAQ kicker, sized to end before the
+   photo; build.py asserts it stays one line and clears x=750. */
+#p13 .role { position: absolute; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: .01em;
+  color: #F1ECE0; white-space: nowrap; z-index: 6; }
 /* Crisper: less grain over the type and photo. */
 #p13 .grain-soft { opacity: .35; }
 #p13 .bgfx { position: absolute; left: 36px; top: 36px; right: 36px; bottom: 36px; border-radius: 6px; overflow: hidden; pointer-events: none; display: none; }

@@ -390,3 +390,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-30 14:16] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-30-executive-brief.md (turns=25, cost=$1.4006)
 [2026-10-30 15:43] chairman FAILED — API budget_exhausted: budget_exhausted
 [2026-10-30 16:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-30-markets-close.md (turns=29, cost=$1.5713)
+- [P1] auto-commit FAILED at git commit (2026-10-30): fatal: Unable to create 'C:/Users/lionelke/Downloads/JARVIS/.git/index.lock': File exists.. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)

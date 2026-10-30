@@ -64,6 +64,22 @@ def ink_from_white(path, lo=0.04, hi=1.0):
     return one_ink(a)
 
 
+def two_tone_from_white(path, lo=0.06, v0=0.55, v1=0.80):
+    """A navy-plus-accent mark flattened on white (the 2026 Entrepreneurship Club "EC" mark).
+    Coverage comes from un-matting against white; the ink colour is recovered per pixel. Dark ink (navy,
+    max channel below v0) would vanish on the navy board, so it becomes cream; bright ink (the blue arrow
+    and its gold glow, max channel above v1) keeps its own colour. Between the two, a smooth blend."""
+    p = np.asarray(Image.open(path).convert("RGB"), dtype=np.float32)
+    a = 1 - p.min(axis=2) / 255
+    a = np.clip((a - lo) / (1 - lo), 0, 1)
+    a3 = np.maximum(a[..., None], 1e-3)
+    ink = np.clip((p - (1 - a3) * 255) / a3, 0, 255)
+    v = ink.max(axis=2) / 255
+    keep = np.clip((v - v0) / (v1 - v0), 0, 1)[..., None]
+    col = keep * ink + (1 - keep) * CREAM
+    return Image.fromarray(np.dstack([col, a * 255]).astype(np.uint8), "RGBA")
+
+
 def fit_to_box(im, box):
     """Resample to RENDER_SCALE x the size the mark is placed at inside box (contain), premultiplied."""
     bw, bh = box
@@ -131,7 +147,9 @@ JOBS = {
     "hsf": lambda: ink_from_alpha(os.path.join(SRC, "hsf.png")),
     # The serif lettering is thin and an "HFC" watermark sits behind it at ~15% coverage: drop that, firm the strokes.
     "highfinance": lambda: ink_from_white(os.path.join(SRC, "highfinance.png"), lo=0.30, hi=0.72),
-    "eclub": lambda: drop_square(os.path.join(SRC, "eclub.png")),
+    # Kenneth 10-30: the light bulb was the old mark (kept as eclub-old-bulb.png). Current one is the "EC"
+    # wordmark from @setonhallentrepreneurs on Instagram, 1000 px source captured at 900.
+    "eclub": lambda: two_tone_from_white(os.path.join(SRC, "eclub.png")),
     "alpfa": lambda: drop_square(os.path.join(SRC, "alpfa.png")),
 }
 
