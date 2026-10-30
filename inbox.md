@@ -393,3 +393,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit FAILED at git commit (2026-10-30): fatal: Unable to create 'C:/Users/lionelke/Downloads/JARVIS/.git/index.lock': File exists.. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)
 - [2026-10-30 17:56] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-10-30 17:57] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-30T17-46-58.log) (turns=12, cost=$0.845)
+[2026-10-30 17:57] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $0.99, turns=19, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-10-30T17-33-31.log)
