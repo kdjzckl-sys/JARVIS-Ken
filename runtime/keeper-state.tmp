@@ -1,0 +1,62 @@
+{
+ "kept": {
+  "OUTCRY": {
+   "pid": 9660,
+   "start": "2026-10-29T15:37:39",
+   "shellPid": 18964,
+   "shellStart": "2026-10-29T15:37:37",
+   "type": "seat",
+   "agent": "outcry",
+   "os": "career",
+   "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\career\\walls.settings.json",
+   "remote": false,
+   "sessionId": "dd480ca5-d913-45ec-993b-c92b2c3bd3d2",
+   "state": "alive",
+   "lastSeen": "2026-10-30T13:53:27"
+  },
+  "ANVIL": {
+   "pid": 20092,
+   "start": "2026-10-29T15:38:03",
+   "shellPid": 20436,
+   "shellStart": "2026-10-29T15:38:00",
+   "type": "seat",
+   "agent": "anvil",
+   "os": "forge",
+   "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\walls.settings.json",
+   "remote": false,
+   "sessionId": "3543e0ea-4650-4823-82b8-7f77e0ee6d24",
+   "state": "alive",
+   "lastSeen": "2026-10-30T13:53:27"
+  },
+  "aa137e4a-bdda-4fa2-905f-9b5604edb510": {
+   "pid": 8912,
+   "start": "2026-10-29T15:39:07",
+   "shellPid": 12132,
+   "shellStart": "2026-10-29T15:39:04",
+   "type": "tab",
+   "sessionId": "aa137e4a-bdda-4fa2-905f-9b5604edb510",
+   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
+   "name": "jarvis-b1",
+   "state": "alive",
+   "lastSeen": "2026-10-30T13:53:27"
+  }
+ },
+ "history": {
+  "OUTCRY": [
+   "2026-10-29T15:37:34"
+  ],
+  "ANVIL": [
+   "2026-10-29T15:37:34"
+  ],
+  "aa137e4a-bdda-4fa2-905f-9b5604edb510": [
+   "2026-10-29T15:38:59"
+  ]
+ },
+ "released": [
+  "45c1f437-0f87-43a5-85e5-14b7067c6287",
+  "5e19437d-2210-4fd7-832c-d02aefc31a2f",
+  "ed79332a-b244-4756-9afe-d1a304e1245a",
+  "0620055d-ec87-4724-b0ff-b524801c4e1f"
+ ],
+ "lastTick": "2026-10-30T13:53:27"
+}

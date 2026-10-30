@@ -84,3 +84,9 @@ Disclose this in VERDICT.md.
   survived the sleep: goal-runner 15:44 (child 17:03, 17:07), hunter 17:12, kenny 17:30.
 - Next: when RAM clears, resume stark (same agent, context intact) for batch 2+, REPORT.md, the scope list and the callback. Then ANVIL
   reruns test, tsc, build and audit itself. Then the council seats. No subagent until then.
+
+## 10-30 13:35-14:00 (ANVIL, on battery, Kenneth chose "Run tests now on battery" and "Clear npm cache")
+- `npm cache clean --force`: C: 1,889 -> 5,410 MB free. The page file had grown to 15,742 MB at 12:42 during the storm and resets on reboot.
+- ANVIL rerun, not stark's word: `vitest run` (maxWorkers 1, fileParallelism off, stub provider, KEEL_SEND_ENABLED=false) = **8/8 files, 79/79
+  tests, 95.8 s**. `npm run typecheck` with no tsbuildinfo present = exit 0. `npm audit --omit=dev` = **0 vulnerabilities** (next 15.5.28).
+- NOT done (needs AC + RAM): mutation batch 2+ (stark), `next build`, stark's REPORT.md with the scope list and callback path. Battery 29% at ~14:00.
