@@ -16,6 +16,22 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-10-30, stark, 2nd pass)
+Re-checked the checklist's first unchecked item (Postgres parity) and the gate; nothing
+new to check off this pass, re-confirming rather than re-explaining:
+- Re-ran the smoke gate against the isolated worktree (`-AppDir C:\Users\lionelke\Downloads\wso-worktree-stark`,
+  clean, `feat/accounts-connectors` @17640de): **SMOKE GATE: GO**, exit 0, no regression.
+- `mcp__neon__list_projects` (search "wall-street" and "wso", and the full unscoped list)
+  still returns zero matches - only Auctus-Portal / Alt-Ego / auctus-portal-verify /
+  WOW Brand Cockpit / Rev Engine exist. Postgres parity (below) stays blocked exactly as
+  scoped; did not write the migration speculatively, per that item's own reasoning.
+- New finding, strengthens the "needs Kenneth" ask below rather than replacing it: the main
+  checkout now carries a commit (3e0203e, "docs(goal): Kenneth's 2026-10-30 decisions") whose
+  content - SBA-loan-letter outreach, a CT state dataset, mail suppression gates - has nothing
+  to do with this SaaS goal. It lives under `docs/goal-2026-10-28/` on branch
+  `goal/2026-10-28-masterpiece`. This confirms the main checkout isn't just stale/behind - it's
+  the live workspace for a different, unrelated autonomous goal process. Did not touch it.
+
 ## Status note (2026-10-30, stark)
 Main checkout drift is still live and has gotten worse, not better - same shape as
 2026-10-27's note below, re-verified rather than re-explained:
