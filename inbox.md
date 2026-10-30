@@ -378,3 +378,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-30 13:38] autoresearch improved ferrari: 17/20 -> 18/20 (1 iters, $1.43)
 [2026-10-30 13:39] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-30-markets-midday.md (turns=16, cost=$1.2199)
 [2026-10-30 13:57] ferrari FAILED — API max_turns: max_turns
+[2026-10-30 13:59] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-10-30-njny-hedgefund-st.md (turns=30, cost=$3.6845)
+[2026-10-30 13:59] ⚠️ bmw shipped JARVIS/wiki/raw/agents/bmw/2026-10-30-njny-hedgefund-st.md at 10/20, retry skipped (cap=4.32 median=5.91) - weakest: specificity (Only 3 of the target 25 accounts were delivered, none with a LinkedIn URL and two with only a surname-level decision-maker, so the list is far below the 15-25 floor for even a 3.)
