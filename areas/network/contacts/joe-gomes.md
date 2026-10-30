@@ -35,7 +35,8 @@ gmail_draft_at: "2026-09-28"
 crm: st
 verified_on: "2026-10-22"
 verify_note: "noblecapitalmarkets.com/research re-fetched: 'Senior Generalist Equity Analyst', jgomes@ mailto prints, Cornell BS Ag Econ + 25 yrs generalist small-mid cap confirmed. Subject '16-name' book: no count printed anywhere now (coverage moved to Channelchek), dropped from subject"
-hold_claim: "I cover a sector on our student fund and keep defaulting to the momentum version"
+hold_claim_cleared: "I cover a sector on our student fund and keep defaulting to the momentum version"
+hold_claim_note: "Cleared 2026-10-30 by OUTCRY: the held claim lived in the OLD draft. The v2 draft in outbox/2026-11-04-gmail-eclub-format carries no claim about Kenneth (send_day claim detector: None). The claim itself is still unconfirmed, so never reuse it."
 ---
 
 # Joe Gomes, CFA

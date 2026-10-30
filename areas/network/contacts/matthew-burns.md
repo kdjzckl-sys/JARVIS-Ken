@@ -36,7 +36,8 @@ gmail_draft_at: "2026-09-28"
 crm: st
 verified_on: "2026-10-22"
 verify_note: "hamlincm.com/about/team re-fetched: 'Matthew Burns, CFA Fixed Income Analyst', joined June 2024, mburns@hamlincm.com mailto prints (the older Channel section saying Hamlin prints no emails is stale), 5 yrs Deutsche Bank Private Bank confirmed"
-hold_claim: "I sized a 5-name allocation on Seton Hall's student fund and none of it was tax-exempt"
+hold_claim_cleared: "I sized a 5-name allocation on Seton Hall's student fund and none of it was tax-exempt"
+hold_claim_note: "Cleared 2026-10-30 by OUTCRY: the held claim lived in the OLD draft. The v2 draft in outbox/2026-11-04-gmail-eclub-format carries no claim about Kenneth (send_day claim detector: None). The claim itself is still unconfirmed, so never reuse it."
 ---
 
 # Matthew Burns, CFA

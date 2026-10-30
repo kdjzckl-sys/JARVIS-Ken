@@ -12,6 +12,7 @@ Image assets are read from ../journey-posters-v2/assets/ and ../journey-posters/
 import argparse
 import importlib.util
 import os
+import re
 import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -92,6 +93,12 @@ def main():
     open(os.path.join(HERE, "posters.html"), "w", encoding="utf-8").write(rest)
 
     nums = parse_only(a.only)
+    # Chrome renders a missing image as a broken box and still writes the screenshot, so check first.
+    for n in nums:
+        sec = html.split('id="p%d"' % n, 1)[1].split("<section", 1)[0]
+        missing = [s for s in re.findall(r'src="([^":]+)"', sec) if not os.path.exists(os.path.join(HERE, s))]
+        if missing:
+            raise SystemExit("poster %d: missing image(s): %s" % (n, ", ".join(missing)))
     pngs = []
     for n in nums:
         solo = os.path.join(HERE, "_solo.html")

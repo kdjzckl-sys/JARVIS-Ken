@@ -37,7 +37,8 @@ gmail_draft_at: "2026-09-28"
 crm: st
 verified_on: "2026-10-22"
 verify_note: "roberts-ryan.com/gabe-russell re-fetched: 'Analyst', Expertise: Research, grussell@ prints; BrokerCheck current = Roberts & Ryan (reg. 2026-01-27). Body said 'equity research seat', page says only Research: fixed to 'research seat' (body + subject)"
-hold_claim: "I covered 10 names on Seton Hall's student fund this year"
+hold_claim_cleared: "I covered 10 names on Seton Hall's student fund this year"
+hold_claim_note: "Cleared 2026-10-30 by OUTCRY: the held claim lived in the OLD draft. The v2 draft in outbox/2026-11-04-gmail-eclub-format carries no claim about Kenneth (send_day claim detector: None). The claim itself is still unconfirmed, so never reuse it."
 ---
 
 # Gabe Russell

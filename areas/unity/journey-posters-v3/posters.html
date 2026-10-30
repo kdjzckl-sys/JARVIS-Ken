@@ -127,17 +127,26 @@ body.solo { padding: 0; gap: 0; }
 #p13 .lbl.corner { font-size: 25px; letter-spacing: .24em; }
 #p13 .nq { color: #3FC8F4; }
 #p13 .ph { box-shadow: 0 3px 6px rgba(0,0,0,.6), 0 0 0 2px #0B7FC1, 0 0 26px rgba(32,170,235,.35); }
-#p13 .tape { position: absolute; left: 36px; right: 36px; top: 1040px; height: 82px; overflow: hidden; z-index: 4;
+#p13 .tape { position: absolute; left: 36px; right: 36px; top: 1024px; height: 70px; overflow: hidden; z-index: 4;
   background: #02050B; border-top: 2px solid #0B7FC1; border-bottom: 2px solid #0B7FC1;
   box-shadow: 0 0 34px rgba(18,150,225,.28), inset 0 0 24px rgba(0,0,0,.9); }
 #p13 .tape .run { position: absolute; left: -64px; top: 0; height: 100%; display: flex; align-items: center; white-space: nowrap;
-  font-family: 'Source Sans 3', sans-serif; font-weight: 800; font-size: 46px; letter-spacing: .1em; color: #47CFFA;
+  font-family: 'Source Sans 3', sans-serif; font-weight: 800; font-size: 40px; letter-spacing: .1em; color: #47CFFA;
   text-shadow: 0 0 6px rgba(71,207,250,.9), 0 0 18px rgba(16,140,230,.7); }
 #p13 .tape .run b { color: #FFFFFF; font-weight: 800; text-shadow: 0 0 6px rgba(255,255,255,.7), 0 0 16px rgba(71,207,250,.6); }
 #p13 .tape .run i { font-style: normal; color: #1F9BE0; margin: 0 26px; font-size: 30px; }
 #p13 .tape .dots { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle, rgba(0,0,0,0) 0 1.7px, #02050B 2.5px) 0 0 / 6px 6px; }
 #p13 .tape .tag { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, #47CFFA, #0B5FB0); z-index: 1; }
+/* Kenneth 10-30: Nasdaq logo (permission granted), reversed for the dark board: white wordmark, #0090BA mark.
+   Partner clubs sit on white plates, the way airline logos sit on a real departure board; a plate takes
+   any logo file (transparent or white-backed) at full colour. */
+#p13 .nasdaq { position: absolute; right: 76px; top: 242px; width: 236px; }
+#p13 .nasdaq img { display: block; width: 100%; }
+#p13 .partners { position: absolute; left: 76px; right: 76px; top: 1136px; height: 62px; display: flex; gap: 14px; }
+#p13 .plate { flex: 1; background: #FFFFFF; border-radius: 4px; display: flex; align-items: center; justify-content: center; padding: 8px 14px;
+  box-shadow: 0 2px 3px rgba(0,0,0,.6), inset 0 -1px 0 rgba(0,0,0,.12); }
+#p13 .plate img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 #p13 .rsvp { position: absolute; right: 76px; top: 1150px; display: flex; align-items: center; gap: 14px; font-size: 13px; letter-spacing: .2em; font-weight: 700; color: #8B93A6; text-align: right; line-height: 1.5; }
 #p13 .rsvp .qr, #p13 .rsvp .qr-pending { width: 96px; height: 96px; }
 #p13 .rsvp .qr-pending { color: var(--gold); font-size: 9px; }
@@ -725,6 +734,7 @@ body.solo { padding: 0; gap: 0; }
   <text style="font-family:KaushanUT,cursive" x="350" y="262" font-size="96" fill="#FFC426" text-anchor="middle" transform="rotate(-3 350 262)">Trendsetters</text>
 </g>
 </svg></div>
+  <div class="nasdaq"><img src="assets/logos/nasdaq-reversed.svg" alt="Nasdaq"></div>
   <div class="row big" style="left:76px;top:190px" data-flap="JEFF" data-cls="g"></div>
   <div class="row big" style="left:76px;top:330px" data-flap="THOMAS" data-cls="g"></div>
   <div class="lbl" style="left:80px;top:476px;width:640px;line-height:1.7;color:#C9CFDB">FROM <span class="nq">NASDAQ</span> &middot; Chief Revenue Officer &amp; Global Head of Listings</div>
@@ -744,7 +754,14 @@ body.solo { padding: 0; gap: 0; }
   <div class="row sm" style="left:296px;top:954px" data-flap="CLOSE        "></div>
   <div class="row sm" style="left:826px;top:954px" data-flap="     " data-cls="g"></div>
   <div class="tape"><div class="tag"></div><div class="run">ROOM<i>&#9650;</i><b>NASDAQ</b><i>&#9650;</i>JEFF THOMAS<i>&#9650;</i><b>MON 11.09 &middot; 10:00</b><i>&#9650;</i>FIRESIDE CHAT + STUDENT Q&amp;A<i>&#9650;</i>TRADING ROOM</div><div class="dots"></div></div>
-  <div class="lbl corner" style="left:80px;top:1158px;line-height:1.65">SETON HALL<br><span style="color:#C9CFDB">SOUTH ORANGE CAMPUS &middot; TRADING ROOM</span></div>
+  <div class="col-h" style="left:80px;top:1114px">IN PARTNERSHIP WITH</div>
+  <div class="partners">
+    <div class="plate"><img src="assets/logos/hsf.png" alt="Hall Street Fund"></div>
+    <div class="plate"><img src="assets/logos/eclub.png" alt="Seton Hall Entrepreneurship Club"></div>
+    <div class="plate"><img src="assets/logos/highfinance.png" alt="High Finance Club"></div>
+    <div class="plate"><img src="assets/logos/alpfa.png" alt="ALPFA Seton Hall"></div>
+  </div>
+  <div class="lbl corner" style="left:80px;top:1214px;line-height:1.6">SETON HALL<br><span style="color:#C9CFDB">SOUTH ORANGE CAMPUS &middot; TRADING ROOM</span></div>
   <div class="glare"></div>
   <div class="grain-soft"></div>
 </section>

@@ -1,41 +1,37 @@
 {
- "date": "2026-10-29",
- "ready_first_touches": 33,
- "md_gate_held": 10,
+ "date": "2026-10-30",
+ "ready_first_touches": 35,
+ "md_gate_held": 13,
  "small_firm_ready": 24,
- "followups_due_drafted": 9,
- "followups_due_undrafted": [
-  "laurie-mcmullen"
- ],
+ "followups_due_drafted": 10,
+ "followups_due_undrafted": [],
  "skipped": {
   "not verified": 20,
   "already sent": 17,
   "dead address": 2,
   "blocked_by (one door per firm)": 10,
-  "hold_claim (Kenneth must confirm a claim)": 3,
+  "unconfirmed claim about Kenneth": 2,
   "REWRITE: no call ask": 1,
-  "gate REWRITE": 8
+  "gate REWRITE": 4
  },
  "floor": 40,
  "held_claims": [
   {
    "id": "gabe-russell",
-   "claim": "I covered 10 names on Seton Hall's student fund this year"
-  },
-  {
-   "id": "joe-gomes",
-   "claim": "I cover a sector on our student fund and keep defaulting to the momentum version"
+   "claim": "I covered 10 names on Seton Hall's student fund this year."
   },
   {
    "id": "matthew-burns",
-   "claim": "I sized a 5-name allocation on Seton Hall's student fund and none of it was tax-exempt"
+   "claim": "I sized a 5-name allocation on Seton Hall's student fund and none of it was tax-exempt."
   }
  ],
  "gmail_pack_owned": [
   "alan-greco",
   "alex-yelensky",
+  "alexander-fleiss",
   "amy-raymond",
   "andrew-morgan",
+  "azhin-abdulkarim",
   "bill-mingione",
   "breck-masterson",
   "buddy-harding",
@@ -45,6 +41,7 @@
   "dan-davis",
   "dennis-santangelo",
   "fernando-paez-gonzalez",
+  "gabe-russell",
   "gayl-mileszko",
   "gideon-pell",
   "gracie-c-matsuda",
@@ -52,6 +49,7 @@
   "hitesh-mittal",
   "jessica-rabe",
   "jodie-gunzberg",
+  "joe-gomes",
   "jonathan-d-smith",
   "joseph-saluzzi",
   "justin-dillon",
@@ -59,32 +57,38 @@
   "keener-billups",
   "ken-freeman",
   "kevin-mclaverty",
+  "kevin-mcpartland",
   "kiernan-mccloskey",
+  "kimberly-unger",
   "kory-kirshenbaum",
   "kyle-collazo",
   "liam-coohill",
   "loop-capital-recruiting",
   "matt-dunn",
+  "matthew-burns",
   "matthew-casamassima",
   "matthew-kiselica",
   "matthew-raab",
+  "matthew-shea",
   "nico-hasty",
+  "owen-engbretson",
   "pete-koelewyn",
   "petter-kolm",
   "philip-day",
   "phillip-price",
   "rob-fine",
   "ryuta-makino",
+  "sander-gerber",
   "selena-gonzalez",
   "siebert-williams-shank-recruiting",
   "stifel-institutional-recruiting",
   "tom-kerr",
   "trey-valentine",
+  "tyler-gellasch",
   "tyler-jaglowski",
   "yelena-shulyatyeva"
  ],
  "short": [
-  "ready first touches 33 < floor 40",
-  "1 due follow-ups have no draft: laurie-mcmullen"
+  "ready first touches 35 < floor 40"
  ]
 }
