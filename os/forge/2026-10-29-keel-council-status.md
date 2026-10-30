@@ -107,3 +107,20 @@ Disclose this in VERDICT.md.
 - HELD at 15:49: `next build` and the ultron dispatch. 2,299 MB free but commit 91.5% (90% at 15:4x), battery 77% on AC. A build adds ~1-1.5 GB of commit,
   and the seat died at 97% commit on 10-29. A background watcher waits for commit < 85%.
 - Order once clear: next build (ANVIL) -> ultron gate (one subagent) -> council seats graham..musk one at a time (template above) -> tally.
+
+## 10-30 ~16:00-17:20: ultron gate DONE (reordered ahead of the build under RAM pressure; read-only, no runs)
+- **SHIP-WITH-FIXES, 0 P0 / 0 P1, 5 P2, 5 P3**: os/forge/audits/2026-10-30-keel-v1-phase1.md (static read @6ccc6ba5). Phase 1 can't send: only
+  FakeExecutor is wireable, the DB check allows executor 'fake' only, the flag is server-side, and there's no Google API call code.
+- **Ruling 1, scopes APPROVED** for a Testing-mode client with Kenneth as the only test user, so he may create the client now. S1: don't complete consent on a
+  DEPLOYED instance until the real connector's gate (or request `openid email` only until then). S2: Testing-mode refresh tokens expire in 7 days,
+  so plan a re-consent on day 5-6 of the self-test. S3: separate OAuth clients for localhost and production.
+- **Ruling 2, flag flip = YES, conditional**: only after a separate gate on the REAL executor (G1-G15 in the audit). Not cleared now.
+- P2-1 dev-login/run-pass gate rests on one Vercel env var (.env.local has KEEL_DEV_LOGIN=true): blocks the first Vercel deploy. P2-2 pg Pool has no ssl /
+  no dedicated project or role: blocks consent on a deployed instance. P2-3 unaccepted invites count as conflicts + the sender's title reaches attendees:
+  blocks the real Calendar connector. P2-4 the approve UI lets a draft go out unread (bare-key approve + auto-advance): blocks the flip. P2-5 the
+  "nothing left Keel" copy is keyed to the flag, not the executor: blocks the flip.
+- ultron's "tests for ANVIL" are tests to WRITE in the fix pass (P2-1 boundary cases, P3-1 malformed [[ fill ]], concurrent two-session approvals),
+  plus two that need later code (P2-3 connector, P2-2 live pg_stat_ssl). Next: a stark fix pass for P2-1 + P2-4 + P2-5 + P3-1 + those tests, then ANVIL runs them.
+- Ledger lines (audit lines 329-340) are for areas/learning/security-ledger.md. ANVIL is walled out of it (same as 10-03), so Kenneth pastes them.
+- 17:20: on BATTERY 32% (~34 min est), 949 MB free / 93.8% commit. Highlight closed on Kenneth's yes (it relaunches at login): commit 93.8 -> 90.8%.
+  next build and the stark fix pass are held until AC + RAM. Council seats are still pending.
