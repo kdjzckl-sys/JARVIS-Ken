@@ -382,3 +382,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-10-29 17:06] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-10-29 17:21] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-10-29-2106.md (turns=22, cost=$2.289)
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-10-30): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-30)

@@ -6,12 +6,12 @@ role_status: open
 eligible: no
 score: 52
 closes: 2026-11-13
-days_left: 15
+days_left: 14
 apply_url: https://broadridge.wd5.myworkdayjobs.com/Careers/job/New-York-NY/Broadridge-Summer-2027-Business-Internship-Program_JR1085772
 cv_variant: "FINANCE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - FINANCE.pdf"
 source_role_file: areas/career/roles/broadridge-business-internship-summer-2027.md
-generated: 2026-10-29
+generated: 2026-10-30
 review: pending
 reviewed_on: ""
 submitted: ""
