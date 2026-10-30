@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-10-28 18:30 ET (hunter daily pass; queue manifest rebuilt: DB Develop out (no public application, now watch), State Street in (Kenneth's Boston yes 10-28); all five close dates re-read first-party today except Evercore, which is behind a bot wall)
+generated: 2026-10-30 ET (hunter daily pass, catch-up for the failed 10-29 08:00 task; manifest unchanged; Guidepoint BD Intern packeted above the cap on the 09-03 class-year override; NCRAM, State Street, SC, Thrive, SIG Cup and Guidepoint re-read first-party 10-29, Evercore behind a bot wall)
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) - order and cap from bin/career/queue_query.py; the undated section is produced by bin/career/undated.py. Insight programs pass bin/career/track_gate.py (S&T-only rule, 2026-10-11) and every role passes bin/career/seat_gate.py (NY-only seat + insight pay exemption, 2026-10-16) before score is read. The INSIGHT PROGRAMS block is computed from the role files (every live S&T insight program the track gate allows) and sits above the cap on Kenneth's instruction.
 cap: 5
 ---
@@ -21,54 +21,96 @@ thrive-capital-summer-fellowship
 
 ---
 
-# THE COUNTDOWN - 2026-10-28
+# THE COUNTDOWN - 2026-10-30
 
-Days are counted from **10-28**. Where a packet's own wording differs, this table wins.
+Days are counted from **Friday 10-30**. Where a packet's own wording differs, this table wins.
 
 | # | Role | Stated close, first-party | Last safe evening | Days | Mode | Pay |
 |---|---|---|---|---|---|---|
-| 1 | Nomura NCRAM 2027 Summer Analyst (HY credit, buy-side) | "Application Deadline: 1 Nov 2026" (Nomura job board, re-read 10-28) | **Fri 10-31** | **4** | in-person (NYC) | paid ($70k annualized) |
-| 2 | State Street Markets Rising Junior Summer Internship 2027 | Workday endDate 2026-11-06, canApply true (re-read 10-28) | **Thu 11-05** | **9** | in-person (Boston, `housing: self`) | paid ($41,600-65,000 annual) |
-| 3 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (last read 10-22; bot wall on 10-27 and 10-28) | 11-14 | **18** | in-person (NYC) | paid ($115k stated) |
-| 4 | Standard Chartered Spring Insight Programme 2027 - US | "Posting End Date: 15/11/2026", Apply live (re-read 10-28) | 11-14 | **18** | in-person (NYC, 3 days) | unpaid (insight: exempt) |
-| 5 | Thrive Capital Summer Fellowship | "Application Deadline December 11, 2026" (re-read 10-28) | 12-10 | **44** | in-person (NY or SF) | paid (see packet) |
+| ↑ | **Guidepoint Business Development Intern (Class of 2028): above the cap, class-year override** | "The application deadline for this role is November 1, 2026" (Greenhouse, re-read 10-29) | **Sat 10-31** | **2** | hybrid (NYC) | paid ("$25 — $25 USD", no unit stated) |
+| 1 | Nomura NCRAM 2027 Summer Analyst (HY credit, buy-side) | "New York 1 Nov 2026" (Nomura job board list, re-read 10-29) | **Sat 10-31** | **2** | in-person (NYC) | paid ($70k annualized) |
+| 2 | State Street Markets Rising Junior Summer Internship 2027 | Workday endDate 2026-11-06, canApply true (re-read 10-29) | **Thu 11-05** | **7** | in-person (Boston, `housing: self`) | paid ($41,600-65,000 annual) |
+| 3 | Evercore ISI 2028 Equities Sales & Trading (New York) | 11-15 (last read 10-22; Oleeo bot wall 10-27, 10-28, 10-29) | Sat 11-14 | **16** | in-person (NYC) | paid ($115k stated) |
+| 4 | Standard Chartered Spring Insight Programme 2027 - US | "Posting End Date: 15/11/2026" (re-read 10-29) | Sat 11-14 | **16** | in-person (NYC, 3 days) | unpaid (insight: exempt) |
+| 5 | Thrive Capital Summer Fellowship | "Application Deadline December 11, 2026" (re-read 10-29) | Thu 12-10 | **42** | in-person (NY or SF) | paid (see packet) |
 
-**What changed since 10-27.** Deutsche Bank Develop is out of slot 2. JARVIS found 10-28 that it has no public
-application (the IB form is a post-selection RSVP), so it's `watch`, revisit 11-17. State Street moves in: you said yes
-to Boston, so it's a 15-minute Workday submit. Thrive's packet is now inline at #5 instead of pointing at its role file.
+**Also inside 14 days, outside the five.** SIG Predictions Cup: open 79, packet ready. The tournament page read "Ends in 5 d 19 h" at 17:20 on 10-29, so it ends about midday 11-04, **5 days** out. It's held out by the unpaid rule, which has been your call since 10-26. Deutsche Bank Develop: 11-04, **5 days**, `watch` (no public application, revisit 11-17). Morgan Stanley Early Insights closes today; you applied 10-20, so nothing is owed.
 
-**Order of work.** NCRAM by **Friday night** (~20 min; buy-side HY credit research, not a trading seat, and you said
-it's in scope). Then State Street by **Thursday 11-05** (~15 min, Workday). Then Evercore ISI and Standard Chartered
-in one sitting the week of 11-09. Open Evercore's page in a real browser first, because hunter can't get past its bot
-wall to re-confirm the 11-15 date. Thrive's earliest sensible start is the week of 11-16; it needs ~35 min of your own
-voice on A3.
+**Weekday fix.** The 10-28 table said "Fri 10-31", but 10-31 is a **Saturday** (OUTCRY caught it 10-29). NCRAM and Guidepoint both close **Sunday 11-01**, no time stated. Submit both tonight or Saturday.
 
-**Split vs 50/25/25 (paid remote / hybrid / in-person).** The five are 0 remote / 0 hybrid / 4 paid in-person, plus
-Standard Chartered (unpaid insight, exempt). Nothing went wrong to cause that: every dated seat clearing 70 this month
-is in-person, because S&T and fellowship cycles run out of offices. The nearest packets for the other two buckets are
-undated, so the close-date sort can't rank them. They're in the block at the bottom. **Gemini Product Management Intern,
-Winter 2027 (75)** is the one confirmed paid hybrid seat ($45/hr, NY). **Kalshi GTM AI (78)** is remote but states no
-pay, so it doesn't count toward the split. Four more undated packets (Simular 78, Rilla 74, Revise Robotics 74, Auctor 72; Contrary
-closed 10-28, its 09-13 deadline had passed) have **no `work_mode` recorded**. That's a role-file gap, and the next pass owes it.
+**What changed since 10-28: one packet, above the cap.** **Guidepoint BD Intern**, NYC hybrid, paid, closes Sunday. It had sat at `watch` since 08-31 as a class-of-2028 "calendar entry". Your 09-03 rule ("apply to anything regardless of the graduation date") was never applied to it, and no pass caught that until today. The posting's duties are the WOW and Auctus lines on your SALES resume: research target industries, map companies to the right group, prospect by email and phone, book meetings. It scores 49 only because the class-year miss holds eligibility at 0/35. The ≥70 queue query can't see it, so it goes above the cap, the way Blackstone BXPE went out. ~6 min: Greenhouse, no account, no cover letter field. **Its reviewer pass didn't run** (RAM floor, 898 MB free), so read it once before you click. The five-item manifest is unchanged.
 
-**Sweep 10-28: six net-new leads, all six killed, read first-party.** Databricks SWE New Grad 2027 x2 (full-time, "you will
-graduate in fall 2026 or spring 2027"). Engineers Gate QR Intern (Master's/PhD only, Singapore). Keyrock DeFi Quant
-Research and Quant Analyst HFT (six months in Brussels from 1 March 2027, mid-semester). Point72 Quantitative Software
-Developer Intern (systems programming for CS/engineering candidates). The Keyrock HFT seat's nice-to-haves describe your
-order-book simulator almost exactly. Wrong city and wrong semester, though, so it's dead.
+**Order of work.** **Tonight:** Guidepoint (~6 min), then NCRAM (~20 min). Then State Street by **Thu 11-05** (~15 min, Workday). Evercore ISI and Standard Chartered in one sitting the week of 11-09. Open Evercore in a real browser first: hunter has hit its "Quick Check Needed" wall three days running, so 11-15 still rests on the 10-22 read. Thrive the week of 11-16.
 
-**Drift.** Melius SWE Intern is closed (off the Ashby board). Fresh Prints' apply link 404s but the Greenhouse posting is live,
-so it's repointed and stays on watch. Citadel Securities Discover (403) and Valiant x BIG (401, Google sign-in) are both
-walls, not closures. The 15 MOVED rows are 200-redirects, same as the last five sweeps.
+**Split vs 50/25/25.** The five: 0 remote / 0 hybrid / 4 paid in-person, plus Standard Chartered (unpaid insight, exempt). With Guidepoint it's **0 / 1 / 4**, the first dated paid hybrid packet on the board. Remote is still empty: Kalshi GTM AI (78) is remote but states no pay. The undated block at the bottom is unchanged.
 
-**The real number.** 37 packets wait in `areas/career/drafts/`: 0 approved, 0 submitted. Hunter isn't adding inventory until
-that number moves. The two that matter this week are #1 and #2.
+**Sweep 10-29: four net-new, all four killed after a first-party read.** Figma PhD Intern, Security Engineer (2027): "4th or 5th year senior PhD student" only. Garda Software Engineer Intern (C#): Wayzata, MN, in-office tech seat. It fails the NY seat gate, and the S&T "away" amendment doesn't cover a SWE seat. Keyrock DeFi Quant Trader Intern (Credit) and Innovation Quant Developer Intern (DeFi/Corp Dev): six months in Brussels from 1 March 2027, mid-semester, the same kill as 10-28's two Keyrock seats.
+
+**Drift.** 14 lines, nothing new. Three FAILs, all already explained: Citadel Securities Discover (403 wall), Melius SWE (404, closed 10-28), Valiant x BIG (401, Google sign-in). Eleven MOVED are 200-redirects. Old Mission's board was unreachable for a second day (HTTPError), so its role file goes unchecked until the board answers.
+
+**The real number.** 40 packets wait in `areas/career/drafts/`: 0 approved, 0 submitted. The 08:00 hunter task failed on 10-29 (error 0x800710E0), and this pass is its catch-up. Two of those 40 close Sunday.
+
+---
+
+# ABOVE THE CAP: Guidepoint - Business Development Intern (Class of 2028) - closes 11-01, 2 days
+
+*Packet verbatim from `roles/guidepoint-bd-intern-class-2028.md` (## Packet). cv_variant: SALES. Not in the manifest: score 49 (eligibility held at 0/35 on the class-year miss), placed on Kenneth's 2026-09-03 override. Re-verified first-party 10-29.*
+
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+The form has no free-text box for it. The "What work options are you open to?" select carries it
+(pick hybrid). If a recruiter asks: *"The summer is full time and in person; during the academic
+semester I can work hybrid or remote only."*
+
+### Header
+**Guidepoint · Business Development Intern (Class of 2028) · closes 2026-11-01 ("The application deadline for this role is November 1, 2026", Greenhouse, re-read 10-29; no time stated, so submit by Saturday 10-31) · New York City, hybrid, "starting June 7, 2027" · paid, "Compensation $25 — $25 USD" (no unit stated; reads as hourly).**
+**Class year: the posting asks for "graduating in 2028". You're May 2029 and the SALES resume says so.** You're applying on your 09-03 rule. Don't change the date anywhere on the form.
+**Time to submit: ~6 min.** Greenhouse, no account. Upload the PDF, answer the selects below, check the attestation. No cover letter field and no essay questions (form read from Greenhouse's public question list, 10-29).
+
+### Where to apply
+https://job-boards.greenhouse.io/guidepoint/jobs/8716357002, then "Apply".
+
+### CV variant + ATS result
+`C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf`. ATS 2026-10-29: **hard checks pass** (text layer, name reads first, contact block, sections EDUCATION → SALES & BUSINESS DEVELOPMENT → PROFESSIONAL EXPERIENCE → LEADERSHIP → PROJECTS → SKILLS intact). Keyword coverage 40.0% of the posting's top 30 terms. "prospects", "meetings", "industries" and "content" are flagged missing; the page says "outbound contacts", "appointments" and "sourcing" for the same work. That's a wording fact, not a reason to edit the resume.
+
+### Tailored resume bullets (only if you use the paste-resume textarea instead of the PDF; every line is on the attached page)
+- Business Development Intern — Outbound, WOW Brand (Jul 2026 – Present): rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,100+, every record carrying a named owner, a direct phone line and a sourced hook.
+- WOW Brand: built the packaging process behind 1,100+ individually researched outreach packets, each an invite email plus a call script grounded in a specific detail about that owner's business.
+- Founder, Auctus Systems & Ops (Jan 2026 – Present): built the outbound engine end to end (sourcing, decision-maker verification, multi-channel outreach), producing 970+ verified NJ/NY targets and advancing 210+ into active outreach.
+- Financial Services Representative, Primerica (Aug 2026 – Present): run 10–15 appointments per week, generated personally from 100+ outbound contacts per week.
+- Investment Banking Intern — Deal Sourcing, Acquisition Network (Oct 2025 – Mar 2026): screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements; advanced 100+ to the pre-LOI stage.
+
+### Cover letter
+**None. The form has no cover letter field.** Don't paste one into the resume box. The SALES page's top section maps line for line onto the posting's "What You'll Do"; it carries the application on its own.
+
+### Short-answer bank (the form's actual questions, in order)
+- **First / Last name, Email, Phone:** Kenneth / Lionel / lionelke@shu.edu / 917-703-1115 (as on the resume).
+- **Resume/CV:** upload the SALES PDF.
+- **LinkedIn Profile:** linkedin.com/in/kenneth-lionel73
+- **How did you hear about this job?** "Guidepoint careers page."
+- **Legally authorized to work in the United States?** `profile.yml` records authorized: Yes. Confirm it; you attest to it.
+- **Will you now or in the future require visa sponsorship?** `profile.yml` records sponsorship: No. Confirm.
+- **What work options are you open to?** Hybrid (the seat is hybrid, NYC). Add in-office if it's offered; you commute from Hoboken.
+- **What is your desired compensation?** "$25/hour, as posted." The posting gives $25 with no unit. If you'd rather not name a number: "Open; the posted rate works."
+- **What interview modes are you open to?** All offered (video, phone, in person in NYC).
+- **Interview recording consent:** your call. The question is required; a yes is not.
+- **SMS updates from a recruiter:** your call.
+- **Attestation box:** read it and check it yourself.
+- **EEO (voluntary):** yours.
+
+**If a recruiter asks why a 2029 applied to a 2028 req (one line, phone screen):** "Because it's the job I already do. I built the outbound pipeline at WOW and at my own firm this year, and I'd rather be told I'm a year early than not ask."
+
+### Referral path
+None in CRM (see above).
+
+### What's missing: Kenneth must supply
+- The authorization and sponsorship confirmations, the consent and SMS selects, the attestation, EEO. Then submit.
+- **Unreviewed.** The fresh-context reviewer pass did not run: 898 MB free against the 1,500 MB floor on 10-29. Every line above is copied from the SALES PDF or the posting, but read it once before you click.
 
 ---
 
 # INSIGHT PROGRAMS - EVERY LIVE S&T ONE, ABOVE THE CAP (31 rows)
 
-*Days column recomputed from 2026-10-28 by the hunter daily pass.*
+*Days column recomputed from 2026-10-30 by the hunter daily pass.*
 
 **Kenneth 10-26: "add more insight programs for S&T ... fill out as many as you can".** This block lists every live
 S&T / Markets insight, discovery, early-ID or sophomore program on the board, dated ones first by close date, whatever the
@@ -78,13 +120,13 @@ not an insight day. It's listed because it's this sweep's sophomore-cycle S&T se
 
 | Closes | Days | Program | Track applied to | Seat | Role file | Status |
 |---|---|---|---|---|---|---|
-| 2026-10-28 | 0 | TD Securities - 2027 Invest in Success Program (New York) | Global Markets (Fixed Income / U.S. Equities) | nyc | `td-securities-first-look-invest-in-success` | applied 2026-10-26 |
-| 2026-10-30 | 2 | Morgan Stanley - Morgan Stanley 2026 Early Insights Program | Sales & Trading | remote | `morgan-stanley-early-insights` | applied 2026-10-20 |
-| 2026-11-04 | 7 | Deutsche Bank - Develop with Deutsche Bank | Investment Bank division: Fixed Income & Currencies (sales, trading & structuring) | nyc | `deutsche-bank-develop-sophomore-2026` | watch: no public application (JARVIS 10-28), revisit 11-17 |
-| 2026-11-06 | 9 | State Street Corporation (State Street Markets) - State Street - Markets Rising Junior Su... | State Street Markets: Sales, Trading and Research | away | `state-street-markets-rising-junior-summer-2027` | **OPEN, queue #2 (Kenneth: yes to Boston, 10-28)** |
-| 2026-11-15 | 18 | Standard Chartered Bank - Spring Insight Programme 2027 - US | Markets (Sales, Trading & Structuring) | nyc | `standard-chartered-insight-program` | **packet ready** |
-| 2026-12-01 | 34 | Management Leadership for Tomorrow (MLT) - Career Prep — Financial Services Track | Finance track, Sales & Trading specialization | remote | `mlt-career-prep-financial-services-2029` | watch: not open yet |
-| 2027-03-05 | 128 | Citadel Securities - Discover Citadel Securities - US (Dec 2028 - Jun 2030 grads, early April 2027, NYC) | Trading | nyc | `citadel-securities-discover-us-2027` | open it yourself (snippet only, 403) |
+| 2026-10-28 | past | TD Securities - 2027 Invest in Success Program (New York) | Global Markets (Fixed Income / U.S. Equities) | nyc | `td-securities-first-look-invest-in-success` | applied 2026-10-26 |
+| 2026-10-30 | 0 | Morgan Stanley - Morgan Stanley 2026 Early Insights Program | Sales & Trading | remote | `morgan-stanley-early-insights` | applied 2026-10-20 |
+| 2026-11-04 | 5 | Deutsche Bank - Develop with Deutsche Bank | Investment Bank division: Fixed Income & Currencies (sales, trading & structuring) | nyc | `deutsche-bank-develop-sophomore-2026` | watch: no public application (JARVIS 10-28), revisit 11-17 |
+| 2026-11-06 | 7 | State Street Corporation (State Street Markets) - State Street - Markets Rising Junior Su... | State Street Markets: Sales, Trading and Research | away | `state-street-markets-rising-junior-summer-2027` | **OPEN, queue #2 (Kenneth: yes to Boston, 10-28)** |
+| 2026-11-15 | 16 | Standard Chartered Bank - Spring Insight Programme 2027 - US | Markets (Sales, Trading & Structuring) | nyc | `standard-chartered-insight-program` | **packet ready** |
+| 2026-12-01 | 32 | Management Leadership for Tomorrow (MLT) - Career Prep — Financial Services Track | Finance track, Sales & Trading specialization | remote | `mlt-career-prep-financial-services-2029` | watch: not open yet |
+| 2027-03-05 | 126 | Citadel Securities - Discover Citadel Securities - US (Dec 2028 - Jun 2030 grads, early April 2027, NYC) | Trading | nyc | `citadel-securities-discover-us-2027` | open it yourself (snippet only, 403) |
 | none stated | - | Akuna Capital - Expression of Interest: 2027 Trading Sneak Peek Weeks | Trading | away | `akuna-capital-trading-sneak-peek-weeks-2027` | watch: Kenneth's call |
 | none stated | - | BNP Paribas - Open Sophomore Opportunity Summit | Global Markets | remote | `bnp-paribas-open-sophomore-opportunity-summit` | open it yourself (unverified) |
 | none stated | - | Barclays - Barclays Fall Insights Day | Sales & Trading (business area of interest on the form) | remote | `barclays-fall-insights-day-2026` | applied 2026-10-20 |

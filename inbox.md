@@ -368,19 +368,3 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-20 15:17 -- "Wait, what do you mean? It's fine. It's not the desktop is not turning down. What's your meaning? It's why it always works. I don't know. I'm trying to." (ambient voice; no work content)
 [?] [2026-10-22 14:41] "I don't know what to say." (ambient voice; no context)
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
-[2026-10-29 10:12] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-29T09-36-03.log) (turns=7, cost=$0.7992)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-10-29): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-10-29 10:14] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-10-29T09-36-03.log) (turns=14, cost=$0.7978)
-[2026-10-29 10:14] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-29-markets-open.md (turns=20, cost=$0.9243)
-[2026-10-29 10:18] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-27-markets-close.md (turns=10, cost=$1.0125)
-[2026-10-29 16:30] chairman FAILED — API budget_exhausted: budget_exhausted
-[2026-10-29 16:39] Vision->Ultron (Wire 2): config-as-execution-surface-create-only-keys applies to jarvis, alt-ego - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-10-29-config-as-execution-surface-create-only-keys.md
-[2026-10-29 16:41] vision ran — JARVIS/wiki/raw/agents/vision/2026-10-29-config-as-execution-surface-create-only-keys.md (turns=26, cost=$2.2432)
-[2026-10-29 16:42] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-29-markets-close.md (turns=13, cost=$1.244)
-[2026-10-29 16:44] bmw FAILED — API max_turns: max_turns
-[2026-10-29 16:51] chairman SKIPPED — daily budget $2 hit (today: $2.0921283)
-- [2026-10-29 17:06] feed-puller dropped 5 new clipping(s) into the triage queue
-[2026-10-29 17:21] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-10-29-2106.md (turns=22, cost=$2.289)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-10-30): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-10-30)

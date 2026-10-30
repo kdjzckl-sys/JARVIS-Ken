@@ -22,7 +22,7 @@ lead_urls: []
 crm_link: ""
 packet: drafted
 cv_variant: "SALES"
-resume_as_of: RESUME_AS_OF
+resume_as_of: 2026-09-22
 ats: "pass (2026-10-29)"
 reviewed: ""
 sourced: 2026-08-31

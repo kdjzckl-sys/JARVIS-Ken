@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-28
-last_verified: 2026-10-28
-next_pass: 2026-10-29
+last_pass: 2026-10-30
+last_verified: 2026-10-29
+next_pass: 2026-10-31
 board_status: live
-roles_total: 247
+roles_total: 258
 queue_live: 5
 queue_method: "bin/career/queue_query.py --check 2026-10-28: manifest matches the top-5 query (NCRAM 2027, State Street Markets Rising Junior 2027, Evercore ISI 2028, Standard Chartered Spring Insight, Thrive Fellowship). Only FAIL: sig-predictions-cup-2026 (Kenneth 10-26 revival vs the unpaid rule; his call). track_gate 0 violations."
-sweep_status: "2026-10-28: sweep ran 17:56 (55 boards, 6327 postings, 6 net-new, all 6 killed first-party; drift 19: 4 FAIL explained, 15 MOVED benign; Old Mission board unreachable)."
+sweep_status: "2026-10-29: sweep ran 16:56 (55 boards, 6354 postings, 4 net-new, all 4 killed first-party; drift 14: 3 FAIL explained, 11 MOVED benign; Old Mission board unreachable, 2nd day)."
 ---
 
 # Career - opportunity board
@@ -50,6 +50,18 @@ sit outside the split. Whether insight programs are exempt from the paid rule is
 conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hybrid / 12 in-person / 19 unstated.
 
 ---
+
+# 0. HUNTER DAILY, 2026-10-30: GUIDEPOINT PACKETED ABOVE THE CAP (CLOSES SUN 11-01). FOUR SWEEP LEADS KILLED
+
+- **The 08:00 scheduled pass failed on 10-29** (JARVIS-Agent-Hunter, error 0x800710E0, 09:31). This is its catch-up, started 17:19 on 10-29.
+- **Deadlines re-read first-party 10-29.** NCRAM ("New York 1 Nov 2026" on Nomura's own job-board list; the opp page itself carries no date). State Street (Workday endDate 2026-11-06, canApply true). SC ("Posting End Date: 15/11/2026"). Thrive ("December 11, 2026"). SIG Predictions Cup ("Ends in 5 d 19 h", ~11-04). Guidepoint ("November 1, 2026"). **Evercore is not re-read:** the Oleeo "Quick Check Needed" wall is up for a third day, so 11-15 still rests on the 10-22 read.
+- **Days from 10-30:** Guidepoint **2**, NCRAM **2**, SIG Cup ~**5**, DB Develop **5** (watch), State Street **7**, Evercore 16, SC 16, Thrive 42. Weekday fix: 10-31 is a Saturday, not a Friday.
+- **Packet (1): Guidepoint Business Development Intern (Class of 2028).** NYC hybrid, paid "$25 — $25 USD", closes 11-01. It had sat at `watch` since 08-31, and Kenneth's 09-03 class-year override was never applied to it. Now `open`: lane corp-dev → sales, SALES resume, ATS pass, score 49 (eligibility 0/35). It goes **above the cap** because the ≥70 query can't see a class-year-override role. **Reviewer not run: RAM floor, 898 MB free.**
+- **Sweep net-new (4), all killed, role files written.** Figma PhD Security Engineer Intern (PhD-only). Garda SWE Intern C# (Wayzata MN, seat gate). Keyrock DeFi Quant Trader (Credit) and Innovation Quant Dev (DeFi/Corp Dev) (six months in Brussels from 2027-03-01).
+- **Drift:** 14 lines, nothing new (3 FAIL explained, 11 MOVED benign). Old Mission's board unreachable for a second day.
+- **No web sourcing beyond the sweep.** 40 drafted packets / 0 approved / 0 submitted is still the constraint, and two of them close Sunday.
+- **Split:** the queue's five are 0 / 0 / 4 + SC (exempt). With Guidepoint, 0 / 1 / 4.
+- **Rule back-sweep owed.** A rule change only reaches roles sourced after it unless a pass sweeps it back over the board. Guidepoint sat 58 days on the wrong side of 09-03. **16 other `watch` rows carry `eligible: no` with a live or undated close.** Each needs re-reading against the 09-03 rule; the list is in the 10-30 brief.
 
 # 0. HUNTER DAILY, 2026-10-28: QUEUE REBUILT AROUND STATE STREET. SIX SWEEP LEADS KILLED. NO NEW PACKETS
 
