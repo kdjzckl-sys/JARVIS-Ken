@@ -4,7 +4,8 @@ import { resetDbForTests } from "@/lib/db";
 import { pgPoolConfig } from "@/lib/db/client";
 import { checkCronAuth } from "@/lib/http/cron";
 import { isSameOrigin } from "@/lib/http/guard";
-import { assertLoopback, providerFromEnv } from "@/lib/model";
+import { AnthropicProvider, assertLoopback, providerFromEnv } from "@/lib/model";
+import { DEADLINE_MARGIN_MS, deadlineFor } from "@/lib/worker/pass";
 import { PushSubscriptionInput, isAllowedPushEndpoint } from "@/lib/push/validate";
 
 // Edges of the system: the cron secret, push endpoints (SSRF), the Class A model routes, CSRF.
@@ -28,6 +29,17 @@ describe("cron route auth", () => {
     afterEach(async () => {
       process.env = { ...saved };
       await resetDbForTests();
+    });
+
+    // P3-4: one Anthropic call, retries included, ends inside the function, so a pass that starts
+    // a call only when its worst case fits the deadline never dies with a billed call in flight.
+    it("a model call's worst case fits inside the cron function's maxDuration", async () => {
+      const route = await import("@/app/api/cron/worker/route");
+      const provider = new AnthropicProvider({ apiKey: "sk-test-not-real" });
+      const deadline = deadlineFor(route.maxDuration, 0);
+      expect(provider.worstCaseMs).toBeGreaterThan(0);
+      expect(provider.worstCaseMs).toBeLessThan(deadline);
+      expect(deadline).toBe(route.maxDuration * 1000 - DEADLINE_MARGIN_MS);
     });
 
     it("503 unconfigured, 401 wrong secret, 200 with counts only when authorized", async () => {

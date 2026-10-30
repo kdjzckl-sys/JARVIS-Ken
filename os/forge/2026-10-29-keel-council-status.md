@@ -140,3 +140,17 @@ Disclose this in VERDICT.md.
   GOCSPX shape). The scanner FAILs on a planted value (exit 1), so the green can fail.
 - 18:03 **stark fix pass DISPATCHED** (one subagent; brief v1/STARK-FIX-BRIEF.md, HEAD 7f997641). REPORT.md is written incrementally. Then ANVIL reruns
   the full vitest suite + all mutations + build + bundle scan -> ultron re-gate -> council seats.
+
+## 10-30 18:03-18:56 stark fix pass: returned (stark's claims below are UNVERIFIED until ANVIL's rerun)
+- Claims fixed: P2-1 (dev tools off on VERCEL*/OAuth-configured/non-loopback KEEL_APP_URL; no NODE_ENV check because local `next start` is production),
+  P2-2 code half (pgPoolConfig requires KEEL_DB_CA_PEM in prod, rejectUnauthorized, refuses ssl* params in DATABASE_URL), P2-3 (selfResponse; only
+  organized/accepted events force a move; OTHER_EVENT_TITLE removed; a note with a URL/domain/email -> draft_has_link), P2-4 (Shift+A after a 1.5 s dwell, no
+  auto-advance, a second confirm on suspicious, full-text disclosure, unseen-claim highlights in lib/claims.ts, address before name), P2-5 (lib/copy.ts keyed to
+  the wired executor), P3-1 (FILL_IN_RE in lib/types.ts tolerates whitespace after the brackets), P3-2 (link on sub only), P3-4 (unique running index per user +
+  deadline + 25 s / 0 retries), P3-5 (app wrong_source + AFTER INSERT trigger in migration 20261030000100_keel_gate_fixes.sql). P3-3 doc only. Test 3 covered.
+- Claims: 10 files / 109 tests (each file alone), typecheck 0. **24 new mutants written, 0 executed** (x4-x6 t1-t3 a8-a10 p1 p2 u1-u5 k1-k3 o1 w1-w4):
+  Claude Code killed its batch at 0.86 GB free. **REPORT.md NOT written**: the harness blocked the subagent's report-file write. ANVIL did not write it on
+  stark's behalf (that would route around the block); this section is ANVIL's own record. Kenneth told.
+- Not done: Console render / 414x896 / touch-target audit, live pg_stat_ssl, killing fixture-born decisions on real users (part of the swap).
+- ANVIL checks 18:56: no keel-mutants-* left, node_modules intact, no mutant strings in lib/ or app/. 2,443 MB free / 4.2 GB headroom.
+- 18:57 ANVIL rerun started (background): full vitest -> typecheck -> all 41 mutations. Log: session scratchpad keel-verify-1030b.txt. Then build + bundle scan -> ultron re-gate.
