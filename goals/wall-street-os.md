@@ -16,6 +16,26 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-10-30, stark)
+Main checkout drift is still live and has gotten worse, not better - same shape as
+2026-10-27's note below, re-verified rather than re-explained:
+- `C:\Users\lionelke\Downloads\wall-street-os` is now on `goal/2026-10-28-masterpiece`
+  (HEAD 6ae24da, latest commit 2026-10-30 12:52 ET, "goal(r8-produce)" naming its own live
+  bug: "dev server 500s on every route — keep the scheduler import inside the nodejs
+  branch"). That's the same class of instrumentation.ts/scheduler bug this run fixed on
+  `feat/accounts-connectors` below, independently, on a different branch - worth Kenneth
+  knowing both lines hit it. Did not touch that branch or that checkout; still mid-use by
+  whatever process is producing same-day commits.
+- Did the checklist's own work in a separate worktree instead
+  (`C:\Users\lionelke\Downloads\wso-worktree-stark`, already existed, tracking
+  `feat/accounts-connectors`) so the drifting main checkout is never a dependency for this
+  loop. `bin\loops\gates\wall-street-os-smoke.ps1 -AppDir <that worktree>` is how this run's
+  gate passes were actually taken - the default `-AppDir` still resolves to the drifting
+  main checkout and will read whatever branch is checked out there.
+- **Needs Kenneth** (unchanged from 10-27): decide what `goal/2026-10-27/28-masterpiece` is,
+  whether it's sanctioned, and whether the main checkout should be pinned back to
+  `feat/accounts-connectors` so the gate's default `-AppDir` reads the tracked branch again.
+
 ## Status note (2026-10-27, stark)
 Gate run today is a false FAIL, not a regression - verified in an isolated worktree before
 touching anything:
@@ -122,6 +142,11 @@ touching anything:
       Rev Engine only), and `feat/accounts-connectors` still has no `.env.local`. Nothing to do
       here without Kenneth's hands item 4 first - see the status note above for what I verified
       instead this run.
+      **Reconfirmed blocked 2026-10-30 (stark):** `mcp__neon__list_projects` search for
+      "wall-street" still returns zero projects. Still nothing to do here without Kenneth's
+      hands item 4. This run's verified increment landed on the next workable checklist item
+      instead (scheduled reply sync, below) - matching how 10-20's and 10-23's items got done
+      despite this one staying blocked the whole time.
 - [x] **First-run onboarding** - DONE 2026-10-20 (dd85e60). Dismissible checklist on /terminal:
       connect Gmail/Outlook (real signal via connectedSet), invite a teammate (real signal via
       listMembers/listInvites), import a list + open a top-ranked company (action links only - no
@@ -138,8 +163,26 @@ touching anything:
       covers the no-wsoId match-by-name case, so a round-tripped export or a plain name match
       both add contacts without creating a duplicate company. tsc clean, `npm run check:accounts`
       all PASS (new WSO-id mapping assertion), smoke gate GO (exit 0).
-- [ ] **Scheduled reply sync (opt-in per connection)** - a toggle on the Gmail/Outlook card that,
-      while the server runs, syncs every 6h with jitter; capped, logged, off by default.
+- [x] **Scheduled reply sync (opt-in per connection)** - DONE 2026-10-30 (feat/accounts-connectors
+      17640de, on top of the already-committed 197b214 from 2026-10-28 which this run found
+      sitting unverified in `C:\Users\lionelke\Downloads\wso-worktree-stark`). Per-connection
+      toggle on the Connectors page (POST /api/integrations/sync/auto, session + same-origin
+      checked); in-process scheduler (instrumentation.ts -> lib/integrations/scheduler.ts)
+      syncs opted-in connections ~every 6h with deterministic per-connection jitter, capped at
+      20 connections per 15-min tick, off by default, WSO_AUTO_SYNC_SCHEDULER=0 kill switch.
+      197b214's own build had a live regression: it added `webpackIgnore` to the scheduler's
+      dynamic import to stop the edge-runtime compile of instrumentation.ts (forced by
+      middleware.ts) from choking on node:fs/node:path/node:crypto (UnhandledSchemeError) -
+      but that also stopped webpack from ever EMITTING the module, so `next start` threw
+      ERR_MODULE_NOT_FOUND on every request (boot check failed, "did not boot in 45s"). Fixed
+      in next.config.mjs instead: mark the `node:` scheme external for the edge compile only
+      (`nextRuntime === "edge"`) so edge skips resolving those imports rather than inlining
+      them, while the nodejs compile is untouched and bundles the real module (confirmed
+      inlined into `.next/server/instrumentation.js`). webpackIgnore removed, reverted to a
+      plain `import()`. Verified in the isolated worktree: `next build` green, `next start`
+      boots in ~2s, GET /api/health 200, full smoke gate **GO** (exit 0) against
+      `-AppDir wso-worktree-stark`. Not yet merged into the main checkout - see status note
+      below on why that checkout is currently unsafe to touch.
 
 ## Kenneth's hands (the loop never waits on these; it builds around them)
 1. Google Cloud OAuth client (one client for sign-in + Gmail + Sheets) - see the repo's

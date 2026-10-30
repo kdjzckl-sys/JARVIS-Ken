@@ -135,14 +135,45 @@ body.solo { padding: 0; gap: 0; }
   background: radial-gradient(circle, rgba(0,0,0,0) 0 1.7px, #02050B 2.5px) 0 0 / 6px 6px; }
 #p13 .tape .tag { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, #47CFFA, #0B5FB0); z-index: 1; }
 /* Kenneth 10-30: Nasdaq logo (permission granted), reversed for the dark board: white wordmark, #0090BA mark.
-   Partner clubs sit on white plates, the way airline logos sit on a real departure board; a plate takes
-   any logo file (transparent or white-backed) at full colour. */
+   Partner clubs sit straight on the board, no plates ("the logos should blend in no white block"): the
+   marks come from prep_logos.py (assets/logos/dark/), backgrounds removed, single-ink marks in cream. */
 #p13 .nasdaq { position: absolute; right: 76px; top: 242px; width: 236px; }
 #p13 .nasdaq img { display: block; width: 100%; }
-#p13 .partners { position: absolute; left: 76px; right: 76px; top: 1092px; height: 100px; display: flex; gap: 14px; }
-#p13 .plate { flex: 1; background: #FFFFFF; border-radius: 4px; display: flex; align-items: center; justify-content: center; padding: 8px 14px;
-  box-shadow: 0 2px 3px rgba(0,0,0,.6), inset 0 -1px 0 rgba(0,0,0,.12); }
-#p13 .plate img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+#p13 .partners { position: absolute; left: 76px; right: 76px; top: 1092px; height: 104px; display: flex; }
+#p13 .mark { flex: 1; display: flex; align-items: center; justify-content: center; padding: 4px 18px; min-width: 0; }
+#p13 .mark + .mark { border-left: 1px solid rgba(241,236,224,.14); }
+#p13 .mark img { max-width: 100%; max-height: 96px; object-fit: contain; display: block; }
+#p13 .mark img.wide { max-height: 84px; }
+/* Crisper: less grain over the type and photo. */
+#p13 .grain-soft { opacity: .35; }
+#p13 .bgfx { position: absolute; left: 36px; top: 36px; right: 36px; bottom: 36px; border-radius: 6px; overflow: hidden; pointer-events: none; display: none; }
+#p13 .bgfx svg { display: none; }
+
+/* ---- Background variants (Kenneth 10-30: "have variants with a different background design"). ---- */
+/* tower: Nasdaq MarketSite at night, blue light from the top right over an LED dot field. */
+#p13.v-tower { background: #050A14; }
+#p13.v-tower .housing { background: radial-gradient(120% 75% at 88% 0%, #12498C 0%, #0B2350 42%, #070E1E 100%); }
+#p13.v-tower .bgfx { display: block;
+  background:
+    repeating-linear-gradient(90deg, rgba(90,180,255,.05) 0 2px, transparent 2px 132px),
+    radial-gradient(circle, rgba(90,200,250,.22) 0 1.3px, transparent 1.8px) 0 0 / 10px 10px;
+  -webkit-mask-image: radial-gradient(110% 80% at 90% 5%, #000 0%, rgba(0,0,0,.55) 45%, transparent 85%);
+          mask-image: radial-gradient(110% 80% at 90% 5%, #000 0%, rgba(0,0,0,.55) 45%, transparent 85%); }
+/* floor: a graphite trading-floor wall with a faint market chart behind the board (decorative, no numbers). */
+#p13.v-floor { background: #07080B; }
+#p13.v-floor .housing { background: linear-gradient(180deg, #171A20 0%, #0D0F13 100%); }
+#p13.v-floor .bgfx { display: block;
+  background:
+    linear-gradient(rgba(255,196,38,.05) 1px, transparent 1px) 0 0 / 100% 54px,
+    linear-gradient(90deg, rgba(255,196,38,.05) 1px, transparent 1px) 0 0 / 54px 100%; }
+#p13.v-floor .bgfx svg { position: absolute; left: 0; bottom: 120px; width: 100%; height: 760px; opacity: .55; display: block; }
+/* hall: Seton Hall blue with raking light and a low gold glow. */
+#p13.v-hall { background: #03112A; }
+#p13.v-hall .housing { background: linear-gradient(160deg, #0B3C86 0%, #072A62 50%, #041A3C 100%); }
+#p13.v-hall .bgfx { display: block;
+  background:
+    radial-gradient(70% 45% at 8% 100%, rgba(255,196,38,.16) 0%, transparent 70%),
+    repeating-linear-gradient(118deg, rgba(255,255,255,.04) 0 2px, transparent 2px 54px); }
 #p13 .rsvp { position: absolute; right: 76px; top: 1150px; display: flex; align-items: center; gap: 14px; font-size: 13px; letter-spacing: .2em; font-weight: 700; color: #8B93A6; text-align: right; line-height: 1.5; }
 #p13 .rsvp .qr, #p13 .rsvp .qr-pending { width: 96px; height: 96px; }
 #p13 .rsvp .qr-pending { color: var(--gold); font-size: 9px; }
@@ -698,6 +729,12 @@ body.solo { padding: 0; gap: 0; }
 <!-- 13 SPLIT-FLAP -->
 <section class="poster" id="p13">
   <div class="housing"></div>
+  <div class="bgfx"><svg viewBox="0 0 1008 760" preserveAspectRatio="none" aria-hidden="true">
+    <polyline fill="none" stroke="#47CFFA" stroke-width="2.5" stroke-linejoin="round"
+      points="0,650 60,632 110,646 170,600 230,612 290,560 350,575 410,520 470,540 530,470 590,488 650,420 710,436 770,360 830,380 890,300 950,318 1008,250"/>
+    <polygon fill="#47CFFA" fill-opacity=".07"
+      points="0,650 60,632 110,646 170,600 230,612 290,560 350,575 410,520 470,540 530,470 590,488 650,420 710,436 770,360 830,380 890,300 950,318 1008,250 1008,760 0,760"/>
+  </svg></div>
   <div class="screw" style="left:52px;top:52px"></div><div class="screw" style="right:52px;top:52px"></div>
   <div class="screw" style="left:52px;bottom:52px"></div><div class="screw" style="right:52px;bottom:52px"></div>
   <div class="lbl corner" style="left:80px;top:74px">ARRIVALS &middot; SOUTH ORANGE</div>
@@ -725,10 +762,10 @@ body.solo { padding: 0; gap: 0; }
   <div class="tape"><div class="tag"></div><div class="run">ROOM<i>&#9650;</i><b>NASDAQ</b><i>&#9650;</i>JEFF THOMAS<i>&#9650;</i><b>MON 11.09 &middot; 10:00</b><i>&#9650;</i>FIRESIDE CHAT + STUDENT Q&amp;A<i>&#9650;</i>TRADING ROOM</div><div class="dots"></div></div>
   <div class="col-h" style="left:80px;top:1070px">IN PARTNERSHIP WITH</div>
   <div class="partners">
-    <div class="plate"><img src="assets/logos/hsf.png" alt="Hall Street Fund"></div>
-    <div class="plate"><img src="assets/logos/eclub.png" alt="Seton Hall Entrepreneurship Club"></div>
-    <div class="plate"><img src="assets/logos/highfinance.png" alt="High Finance Club"></div>
-    <div class="plate"><img src="assets/logos/alpfa.png" alt="ALPFA Seton Hall"></div>
+    <div class="mark"><img class="wide" src="assets/logos/dark/hsf.png" alt="Hall Street Fund"></div>
+    <div class="mark"><img src="assets/logos/dark/eclub.png" alt="Seton Hall Entrepreneurship Club"></div>
+    <div class="mark"><img src="assets/logos/dark/highfinance.png" alt="High Finance Club"></div>
+    <div class="mark"><img src="assets/logos/dark/alpfa.png" alt="ALPFA Seton Hall"></div>
   </div>
   <div class="lbl corner" style="left:80px;top:1210px;line-height:1.6">SETON HALL<br><span style="color:#C9CFDB">SOUTH ORANGE CAMPUS &middot; TRADING ROOM</span></div>
   <div class="glare"></div>

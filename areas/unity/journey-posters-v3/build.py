@@ -68,6 +68,9 @@ def main():
     ap.add_argument("--rsvp", default="")
     ap.add_argument("--no-ship", action="store_true")
     ap.add_argument("--only", default="", help="e.g. 11-15 or 12,17")
+    ap.add_argument("--variant", default="", help="comma list of background variants, e.g. tower,floor,hall (adds class v-<name>)")
+    ap.add_argument("--scale", type=int, default=2, help="device scale factor: 2 = 2160x2700, 3 = 3240x4050")
+    ap.add_argument("--png", action="store_true", help="keep the lossless PNG next to the JPG")
     a = ap.parse_args()
     if a.rsvp and not a.rsvp.startswith("https://"):
         raise SystemExit("refusing: --rsvp must be an https URL")
@@ -100,17 +103,25 @@ def main():
         if missing:
             raise SystemExit("poster %d: missing image(s): %s" % (n, ", ".join(missing)))
     pngs = []
-    for n in nums:
+    variants = [v.strip() for v in a.variant.split(",") if v.strip()] or [""]
+    for n, var in [(n, v) for n in nums for v in variants]:
         solo = os.path.join(HERE, "_solo.html")
         hide = "<style>.poster{display:none}#p%d{display:block}</style></head>" % n
-        open(solo, "w", encoding="utf-8").write(html.replace("{{BODYCLASS}}", "solo").replace("</head>", hide, 1))
-        png = os.path.join(out, "poster-%02d.png" % n)
+        page = html.replace("{{BODYCLASS}}", "solo").replace("</head>", hide, 1)
+        if var:
+            sec = '<section class="poster" id="p%d">' % n
+            if sec not in page:
+                raise SystemExit("poster %d: cannot apply variant %s" % (n, var))
+            page = page.replace(sec, '<section class="poster v-%s" id="p%d">' % (var, n), 1)
+        open(solo, "w", encoding="utf-8").write(page)
+        tag = "%02d%s" % (n, "-" + var if var else "")
+        png = os.path.join(out, "poster-%s.png" % tag)
         for old in (png, png[:-4] + ".jpg"):
             if os.path.exists(old):
                 os.remove(old)
         # Under memory pressure Chrome sometimes exits leaving a 0-byte PNG; retry those.
         for attempt in range(4):
-            v1.run_chrome(["--force-device-scale-factor=2", "--window-size=1080,1350",
+            v1.run_chrome(["--force-device-scale-factor=%d" % a.scale, "--window-size=1080,1350",
                            "--virtual-time-budget=5000", "--screenshot=" + png, v1.file_url(solo)])
             if os.path.exists(png) and os.path.getsize(png) > 0:
                 break
@@ -120,10 +131,11 @@ def main():
         # C: runs near full on this box, so keep a q93 JPG (~1.3 MB) instead of the 6 MB PNG.
         from PIL import Image
         jpg = png[:-4] + ".jpg"
-        Image.open(png).convert("RGB").save(jpg, quality=93, subsampling=0, optimize=True)
-        os.remove(png)
+        Image.open(png).convert("RGB").save(jpg, quality=95 if a.scale > 2 else 93, subsampling=0, optimize=True)
+        if not a.png:
+            os.remove(png)
         pngs.append(jpg)
-        print("  poster %d -> out/poster-%02d.jpg" % (n, n), flush=True)
+        print("  poster %d -> out/poster-%s.jpg" % (n, tag), flush=True)
     os.remove(os.path.join(HERE, "_solo.html"))
     if a.only:
         sheet(pngs, os.path.join(out, "batch.jpg"), 5)
