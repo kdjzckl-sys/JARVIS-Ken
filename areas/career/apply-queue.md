@@ -50,7 +50,7 @@ Days are counted from **Friday 10-30**. Where a packet's own wording differs, th
 
 **Drift.** 14 lines, nothing new. Three FAILs, all already explained: Citadel Securities Discover (403 wall), Melius SWE (404, closed 10-28), Valiant x BIG (401, Google sign-in). Eleven MOVED are 200-redirects. Old Mission's board was unreachable for a third run (HTTPError), so its role file goes unchecked until the board answers. The 10-30 sweep adds one FAIL: Future Founders Fellowship, RemoteDisconnected (a dropped connection, not a 404; re-check next pass).
 
-**The real number.** 40 packets wait in `areas/career/drafts/`: 0 approved, 0 submitted. The 08:00 hunter task failed on 10-29 (error 0x800710E0), and this pass is its catch-up. Two of those 40 close Sunday.
+**The real number.** 32 packets wait in `areas/career/drafts/`: 0 approved, 0 submitted. The 08:00 hunter task failed on 10-29 (error 0x800710E0), and this pass is its catch-up. Two of those 32 close Sunday.
 
 ---
 

@@ -62,7 +62,7 @@ conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hy
 - **Overdue revisits actioned (4 + 1 due):** Contrary cleared (closed). Maxim and Tulane re-read, held, revisit 11-12. Lazard AM QR re-dated 11-06 without a re-read. SIG Cup revisit set to 11-03; its seat-gate FAIL is Kenneth's call.
 - **Cap:** Fox Ad Sales Intern S2027 (73, closes 2027-01-10) is the sixth qualifier, deferred as the latest close.
 - **Drift:** 14 lines, nothing new (3 FAIL explained, 11 MOVED benign). Old Mission's board unreachable for a second day.
-- **No web sourcing beyond the sweep.** 40 drafted packets / 0 approved / 0 submitted is still the constraint, and two of them close Sunday.
+- **No web sourcing beyond the sweep.** 32 drafted packets / 0 approved / 0 submitted is still the constraint, and two of them close Sunday.
 - **Split:** the queue's five are 0 / 0 / 4 + SC (exempt). With Guidepoint, 0 / 1 / 4.
 - **Rule back-sweep owed.** A rule change only reaches roles sourced after it unless a pass sweeps it back over the board. Guidepoint sat 58 days on the wrong side of 09-03. **16 other `watch` rows carry `eligible: no` with a live or undated close.** Each needs re-reading against the 09-03 rule; the list is in the 10-30 brief.
 
