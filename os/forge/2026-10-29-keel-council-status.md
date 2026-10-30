@@ -128,3 +128,10 @@ Disclose this in VERDICT.md.
   P2-3, P2-2 code half, P3-2/3/4, the concurrent-approval test; mutants via mutation-check.mjs; REPORT.md before reply). A watcher (scratchpad wait-room.ps1)
   waits for AC + >= 2,500 MB free + >= 4 GB commit headroom twice, up to 120 min. The commit-% watcher (85%) timed out at 17:20 without clearing.
   When clear, in this order: next build (ANVIL) -> dispatch stark with STARK-FIX-BRIEF.md -> ANVIL reruns tests + mutations -> ultron re-gate -> council seats.
+- 17:35-17:51 Google OAuth client: Kenneth asked ANVIL to create it ("can you create it for me"). Commit hit 97.5%, and Kenneth OK'd closing Teams, LinkedIn,
+  ChatGPT, Comet, Superhuman and Grammarly: headroom went 1.5 -> 5.7 GB. The browser path FAILED 6x with NOTHING created: the claude-in-chrome extension times out
+  injecting script into accounts.google.com AND console.cloud.google.com (text extract waited 45 s for document_idle; screenshots hit the 5 s injection
+  timeout), even after Kenneth brought the window to the front. CPU 0% and RAM fine, so it's the page or the extension, not the box. The account chip was never read,
+  so nothing acted as any account. Handed to Kenneth as manual steps (project keel-dev; enable Gmail + Calendar APIs; External / Testing; test user kdjzck.l;
+  the 5 scopes; Web client "Keel localhost" with redirect http://localhost:3070/api/auth/google/callback (+127.0.0.1); JSON to Downloads, not the repo).
+  The prod client waits for a domain (S3). Don't wire the secret into .env.local until P2-1 lands. 17:51: build held again (1,879 MB free / 3.1 GB headroom).
