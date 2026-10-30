@@ -129,11 +129,25 @@ def load_state() -> dict:
     return d
 
 
+SAVE_RETRIES = 8  # ~0.2 s apart. 2026-10-30 13:53: one ERROR tick, [WinError 5] on the swap
+
+
 def save_state(d: dict) -> None:
+    """Write-then-swap. The swap gets retried, not given up on the first PermissionError: the
+    state file is git-tracked, so the auto-commit hook (or Defender) can hold it open for the
+    instant of the rename. A swap lost on a REVIVE tick drops the new pid, and the next tick
+    would revive the same thread a second time."""
     RUNTIME.mkdir(exist_ok=True)
     tmp = STATE.with_suffix(".tmp")
     tmp.write_text(json.dumps(d, indent=1), encoding="utf-8")
-    tmp.replace(STATE)
+    for attempt in range(SAVE_RETRIES):
+        try:
+            tmp.replace(STATE)
+            return
+        except PermissionError:
+            if attempt == SAVE_RETRIES - 1:
+                raise
+            time.sleep(0.2)
 
 
 def single_instance(name: str) -> object | None:

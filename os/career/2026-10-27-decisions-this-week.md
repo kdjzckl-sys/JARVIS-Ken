@@ -3,6 +3,29 @@
 Five decisions only you can make. OUTCRY decided none of them. Each one has its fact, its clock and what happens on yes.
 Nothing is submitted, registered or sent until you do it.
 
+## Update Fri 10-30, 15:45 (OUTCRY, fourth restart)
+
+- **Nothing S&T went out today.** The only messages in SHU Sent Items are the two Unity emails (Strawser at 12:41, Schild at 12:49).
+  65 S&T emails are still in SHU Drafts. Send order: Jordan Cila (live thread), then the 4 follow-ups, then 15-20 first emails a day.
+  The 97 stale 10-14 drafts are still mixed in with them (audit: `os/career/outreach/shu-drafts-audit-2026-10-30.md`).
+  Say "move them" and they go to a "Stale S&T" folder. Nothing gets deleted.
+- **Nasdaq flyer: check before you send it.** You told Schild at 12:49 that a Nov 9 Nasdaq flyer is "coming shortly". The last word
+  in SHU is still Dawn's from 10-29 ("no longer available" on Nov 9), plus John asking her on 10-29 for another time. SHU has no reply
+  from Nasdaq since. If Jeff confirmed by phone or text, tell me and I'll lift the HOLD. If he hasn't, a flyer would advertise a
+  speaker who has withdrawn.
+- **You attended the Finance Networking Forum** (12Twenty thank-you, 12:59 today). Send me the names of the people you talked to and
+  I'll draft thank-you notes for each. Those are the cheapest live conversations of the week, and they go cold after about 48 hours.
+- **Winston Roberts** sent a Teams invite at 15:28 for a 15:30-16:00 meeting today.
+- **Schild:** your Unity spring course went to Dr. Alexander on his recommendation. Dr. Alexander decides whether it runs in spring.
+- **Lionsgate** (Tami Quintero) declined the Nov 20 Soho House event. The 2027 site visit is on hold until there's an RSVP process
+  and a resume book. John replied today.
+- **New door: Stephen Colantoni (PGIM) speaks at the SHU Real Estate Club, Mon 11-09, 7-8 PM, Jubilee 5th-floor Trading Room**
+  (you're on the invite). That's an in-person PGIM conversation. Say the word and I'll build a prep card.
+- Clock is unchanged and nothing on it has been submitted yet: **NCRAM closes Sun 11-01** (submit tonight or Sat). **SIG**: register by Tue 11-03.
+  **DB Develop** Wed 11-04. **State Street** Fri 11-06.
+- I still need from you: the date of your LinkedIn DM to Jordan Cila (so I can log his reply), and whether your LinkedIn is free or Premium.
+  On a free account, 18 notes over 200 characters need trimming.
+
 ## Update Thu 10-29 afternoon (OUTCRY, second restart)
 
 - **Jack Cameron (Barclays, Equity Trader) replied on LinkedIn at 11:44** to your 10-28 DM, the one that asked for a call

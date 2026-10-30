@@ -325,5 +325,52 @@ class FiletimeBridge(unittest.TestCase):
         self.assertTrue(keeper.same_process(procs, 7, None))
 
 
+class SaveStateSwap(unittest.TestCase):
+    """Regression for 2026-10-30 13:53: one tick died on [WinError 5] swapping keeper-state.tmp in."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        rt = Path(self.dir.name)
+        self.patches = [
+            mock.patch.object(keeper, "RUNTIME", rt),
+            mock.patch.object(keeper, "STATE", rt / "keeper-state.json"),
+            mock.patch.object(keeper.time, "sleep", lambda s: None),
+        ]
+        for p in self.patches:
+            p.start()
+        (rt / "keeper-state.json").write_text('{"kept": {"OLD": {}}}', encoding="utf-8")
+        self.real_replace = Path.replace
+
+    def tearDown(self):
+        for p in reversed(self.patches):
+            p.stop()
+        self.dir.cleanup()
+
+    def flaky(self, fails):
+        calls = {"n": 0}
+
+        def replace(path_self, target):
+            calls["n"] += 1
+            if calls["n"] <= fails:
+                raise PermissionError(5, "Access is denied")
+            return self.real_replace(path_self, target)
+
+        return replace, calls
+
+    def test_a_held_target_is_retried_and_the_new_state_lands(self):
+        replace, calls = self.flaky(2)
+        with mock.patch.object(Path, "replace", replace):
+            keeper.save_state({"kept": {"ANVIL": {"pid": 5}}})
+        self.assertEqual(calls["n"], 3)
+        self.assertEqual(json.loads(keeper.STATE.read_text(encoding="utf-8"))["kept"], {"ANVIL": {"pid": 5}})
+
+    def test_a_target_held_past_every_retry_still_raises(self):
+        replace, calls = self.flaky(10_000)
+        with mock.patch.object(Path, "replace", replace), self.assertRaises(PermissionError):
+            keeper.save_state({"kept": {}})
+        self.assertEqual(calls["n"], keeper.SAVE_RETRIES)
+        self.assertIn("OLD", keeper.STATE.read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
