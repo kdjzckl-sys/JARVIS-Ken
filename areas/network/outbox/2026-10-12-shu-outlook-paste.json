@@ -556,7 +556,9 @@
    "source": "gmail-draft-unsent",
    "domain_delivered_30d": 1,
    "domain_format": "mixed",
-   "drafted_on": "2026-09-29"
+   "drafted_on": "2026-09-29",
+   "status": "cut-superseded-2026-10-30",
+   "superseded_by": "outbox/2026-11-04-gmail-eclub-format (v2, no claim about Kenneth)"
   },
   {
    "seq": 36,
@@ -631,7 +633,9 @@
    "source": "gmail-draft-unsent",
    "domain_delivered_30d": 0,
    "domain_format": "thin",
-   "drafted_on": "2026-09-29"
+   "drafted_on": "2026-09-29",
+   "status": "cut-superseded-2026-10-30",
+   "superseded_by": "outbox/2026-11-04-gmail-eclub-format (v2, no claim about Kenneth)"
   },
   {
    "seq": 41,
@@ -691,7 +695,9 @@
    "source": "gmail-draft-unsent",
    "domain_delivered_30d": 0,
    "domain_format": "thin",
-   "drafted_on": "2026-09-29"
+   "drafted_on": "2026-09-29",
+   "status": "cut-superseded-2026-10-30",
+   "superseded_by": "outbox/2026-11-04-gmail-eclub-format (v2, no claim about Kenneth)"
   },
   {
    "seq": 45,
@@ -751,7 +757,9 @@
    "source": "gmail-draft-unsent",
    "domain_delivered_30d": 0,
    "domain_format": "thin",
-   "drafted_on": "2026-09-29"
+   "drafted_on": "2026-09-29",
+   "status": "cut-superseded-2026-10-30",
+   "superseded_by": "outbox/2026-11-04-gmail-eclub-format (v2, no claim about Kenneth)"
   },
   {
    "seq": 49,

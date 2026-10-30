@@ -115,10 +115,11 @@
    "email_status": "verified",
    "lane": "s-and-t",
    "campaign": "ask-rewrite-2026-10-22",
-   "status": "draft-not-sent",
+   "status": "cut-superseded-2026-10-30",
    "rewrote_from": "areas\\network\\outbox\\2026-10-12-shu-outlook-paste.json",
    "why": "REWRITE: names a non-M/W/F day",
-   "verify_2026_10_22": "body and subject corrected by verify pass"
+   "verify_2026_10_22": "body and subject corrected by verify pass",
+   "superseded_by": "outbox/2026-11-04-gmail-eclub-format (v2, no claim about Kenneth)"
   },
   {
    "id": "hitesh-mittal",
@@ -181,10 +182,11 @@
    "email_status": "verified",
    "lane": "s-and-t",
    "campaign": "ask-rewrite-2026-10-22",
-   "status": "draft-not-sent",
+   "status": "cut-superseded-2026-10-30",
    "rewrote_from": "areas\\network\\outbox\\2026-10-12-shu-outlook-paste.json",
    "why": "REWRITE: ask doesn't name Mon/Wed/Fri",
-   "verify_2026_10_22": "subject corrected by verify pass"
+   "verify_2026_10_22": "subject corrected by verify pass",
+   "superseded_by": "outbox/2026-11-04-gmail-eclub-format (v2, no claim about Kenneth)"
   },
   {
    "id": "jodie-gunzberg",
@@ -234,9 +236,10 @@
    "email_status": "verified",
    "lane": "s-and-t",
    "campaign": "ask-rewrite-2026-10-22",
-   "status": "draft-not-sent",
+   "status": "cut-superseded-2026-10-30",
    "rewrote_from": "areas\\network\\outbox\\2026-10-12-shu-outlook-paste.json",
-   "why": "REWRITE: ask doesn't name Mon/Wed/Fri"
+   "why": "REWRITE: ask doesn't name Mon/Wed/Fri",
+   "superseded_by": "outbox/2026-11-04-gmail-eclub-format (v2, no claim about Kenneth)"
   },
   {
    "id": "michael-burgio",
@@ -260,9 +263,10 @@
    "email_status": "verified",
    "lane": "s-and-t",
    "campaign": "ask-rewrite-2026-10-22",
-   "status": "draft-not-sent",
+   "status": "cut-superseded-2026-10-30",
    "rewrote_from": "areas\\network\\outbox\\2026-10-12-shu-outlook-paste.json",
-   "why": "REWRITE: ask doesn't name Mon/Wed/Fri"
+   "why": "REWRITE: ask doesn't name Mon/Wed/Fri",
+   "superseded_by": "outbox/2026-11-04-gmail-eclub-format (v2, no claim about Kenneth)"
   },
   {
    "id": "mark-reichman",
@@ -393,9 +397,10 @@
    "email_status": "verified",
    "lane": "s-and-t",
    "campaign": "ask-rewrite-2026-10-22",
-   "status": "draft-not-sent",
+   "status": "cut-superseded-2026-10-30",
    "rewrote_from": "areas\\network\\outbox\\st-emails.json",
-   "why": "REWRITE: no call ask"
+   "why": "REWRITE: no call ask",
+   "superseded_by": "outbox/2026-11-04-gmail-eclub-format (v2, no claim about Kenneth)"
   },
   {
    "id": "liam-coohill",
@@ -541,9 +546,10 @@
    "email_status": "verified",
    "lane": "s-and-t",
    "campaign": "ask-rewrite-2026-10-22",
-   "status": "draft-not-sent",
+   "status": "cut-superseded-2026-10-30",
    "rewrote_from": "areas\\network\\outbox\\st-emails.json",
-   "why": "REWRITE: no call ask"
+   "why": "REWRITE: no call ask",
+   "superseded_by": "outbox/2026-11-04-gmail-eclub-format (v2, no claim about Kenneth)"
   },
   {
    "id": "vineer-bhansali",

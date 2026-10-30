@@ -371,3 +371,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-10-30): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 [2026-10-30 12:50] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-10-30T12-40-21.log) (turns=4, cost=$0.8327)
 [2026-10-30 12:51] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-10-28-vc-council-lens-refresh-1.md (turns=6, cost=$1.193)
+[2026-10-30 12:53] hunter FAILED — API max_turns: max_turns

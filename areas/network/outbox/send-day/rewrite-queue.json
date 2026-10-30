@@ -1,5 +1,75 @@
 [
  {
+  "id": "christopher-gerne",
+  "to": "cgerne@hudsonedgeip.com",
+  "level": "",
+  "small": false,
+  "why": "REWRITE: ask doesn't name Mon/Wed/Fri",
+  "subject": "Short Duration at Hudson Edge: one credit question",
+  "body": "Christopher -\n\nYour bio puts security selection, credit research, trade execution and portfolio implementation for the Short Duration strategy in one seat. At a large manager that is four people. I'm a Seton Hall sophomore, Math Finance '29, a short drive away in New Jersey, and aiming at a markets seat for Summer 2028.\n\nQuestion: inside a short-duration mandate, where does most of the excess return actually come from for you, the credit pick or the execution?\n\nTwo lines is a full answer, or 15 minutes after the close if that's easier.\n\nKenneth",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
+  "id": "dennis-santangelo",
+  "to": "dsantangelo@titanpartnersgrp.com",
+  "level": "vp",
+  "small": false,
+  "why": "REWRITE: no call ask",
+  "subject": "Morgan Stanley, Cantor, Titan: a trader's view",
+  "body": "Dennis -\n\nCold email, no mutual connection. Your Titan bio runs Morgan Stanley, then more than eleven years of institutional equity trading at Cantor, now Director of Trading at a boutique. I'm a Seton Hall sophomore, Math Finance '29, aiming at a sales and trading seat, and most accounts of the job I hear come from people who have only worked at one size of firm.\n\nWhat does a trader see at a boutique that the Cantor desk kept out of view?\n\nTwo sentences whenever you have them. I'm two years from applying, so nothing rides on it.\n\nKenneth",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
+  "id": "gideon-pell",
+  "to": "Gideon.Pell@baruch.cuny.edu",
+  "level": "faculty",
+  "small": false,
+  "why": "REWRITE: ask doesn't name Mon/Wed/Fri",
+  "subject": "Maths degree to chief risk officer",
+  "body": "Gideon -\n\nImperial maths, then building New York Life's enterprise risk programme from nothing, and now writing publicly on Wirecard and Colonial Pipeline rather than retiring quietly.\n\nWhat I want to ask is about the building-from-nothing part. When there was no function yet, what did you measure first - and was it the right thing?\n\nI am a Math Finance sophomore at Seton Hall and I run an AI infrastructure business, so I keep shipping controls after the fact. 15 minutes, or one line.",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
+  "id": "hitesh-mittal",
+  "to": "hitesh@bestexresearch.com",
+  "level": "md",
+  "small": false,
+  "why": "REWRITE: no call ask",
+  "subject": "Computer science first, finance second",
+  "body": "Hitesh -\n\nEngineering degree in computer science, then an NYU finance MBA, then running trading at AQR, then founding BestEx Research. The CS came first and everything after it is downstream of that ordering.\n\nI am doing the reverse - Math Finance at Seton Hall while building and running two AI systems on the side - and I cannot tell whether the sequencing matters or whether I am rationalising.\n\nDid the engineering training do work at AQR that a finance degree would not have? One line is plenty.",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
+  "id": "jessica-rabe",
+  "to": "jessica@datatrekresearch.com",
+  "level": "md",
+  "small": false,
+  "why": "REWRITE: no call ask",
+  "subject": "Risk management at 13,000 feet",
+  "body": "Jessica -\n\nYou wrote that skydiving and investing share the same three things - managing risk, sticking to a process, knowing your limits. I want to push on the third one, because it is the only one a 19-year-old cannot fake.\n\nYou were on a research desk at 19 yourself. How did you know where your limits were before you had been wrong enough times to find out?\n\nSeton Hall, Math Finance, co-VP of our student fund. I read your DataTrek Research career piece first. One line is plenty.",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
+  "id": "jodie-gunzberg",
+  "to": "jodie@infistrategies.com",
+  "level": "md",
+  "small": false,
+  "why": "REWRITE: ask doesn't name Mon/Wed/Fri",
+  "subject": "You built the NJ room - I am in it",
+  "body": "Jodie -\n\nTwo things overlap and neither is a coincidence. You founded CFA Society New York's New Jersey Interest Group because New Jersey finance people deserved their own room. And your undergraduate degree is mathematics, not finance - which is the degree I am taking at Seton Hall.\n\nWould you speak to the Hall Street Fund, our student investment fund? Indexing and commodities are two things our 20 analysts have never heard from a practitioner.\n\nIf not, one line and I will stop.",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
+  "id": "joseph-saluzzi",
+  "to": "jsaluzzi@ThemisTrading.com",
+  "level": "md",
+  "small": false,
+  "why": "REWRITE: ask doesn't name Mon/Wed/Fri",
+  "subject": "Broken Markets, thirteen years on",
+  "body": "Joe -\n\nBroken Markets came out in 2012 and you are still writing Market Structure Thoughts, which means either the argument held or it got more complicated.\n\nI am co-vice president of the Hall Street Fund at Seton Hall, 25 minutes from Chatham. Would you speak to our analysts on what you would revise in that book now? Students get taught the efficient version of this market and never hear from someone who testified about the other one.\n\nYour call on format. If it is a no, one line and I am gone.",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
   "id": "buddy-harding",
   "to": "BHarding@cartyco.com",
   "level": "md",
@@ -10,6 +80,76 @@
   "src": "areas\\network\\outbox\\2026-10-12-st-new-targets.json"
  },
  {
+  "id": "fernando-paez-gonzalez",
+  "to": "fernando.paez@bbva.com",
+  "level": "analyst",
+  "small": false,
+  "why": "REWRITE: names a non-M/W/F day",
+  "subject": "Seton Hall sophomore - G10 FX from the treasury side",
+  "body": "Hey Fernando,\n\nYou came to G10 FX Strategy from the client side: hedging advisory in Deloitte's Corporate Treasury team, then BBVA Research's macro scenarios group, and now co-writing the Global FX Daily.\n\nIn 2025 your team broke into Bloomberg's G10 FX forecast top 3 for the first time, ranking first in EUR/GBP and USD/NOK.\n\nI'm a sophomore studying Mathematical Finance at Seton Hall and co-VP of our student-run fund.\n\nDo you have 15 minutes Thursday 10/29 or Friday 10/30, 9-11am ET?\n\nBest regards,\nKenneth Lionel",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
+  "id": "michalis-onisiforou",
+  "to": "michalis.onisiforou@bbva.com",
+  "level": "vp",
+  "small": false,
+  "why": "REWRITE: names a non-M/W/F day",
+  "subject": "Seton Hall sophomore - flow derivatives at BBVA",
+  "body": "Hey Michalis,\n\nYou went from diversified financials at Credit Suisse and market infrastructure at Barclays to flow derivatives at BBVA, writing the Equity Derivatives Weekly and trade ideas like the FTSE 100 Jan27 10900 calls.\n\nEquity led BBVA CIB's record first half this year, driven by client demand for investment and financing solutions.\n\nI'm a Math Finance sophomore at Seton Hall and co-VP of our student fund.\n\nWould 15 minutes Monday 10/26 or Tuesday 10/27, 9-11am ET, work for you?\n\nBest regards,\nKenneth Lionel",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
+  "id": "pablo-rama-curiel",
+  "to": "pablo.ramacuriel@bbva.com",
+  "level": "analyst",
+  "small": false,
+  "why": "REWRITE: names a non-M/W/F day",
+  "subject": "Seton Hall sophomore - SSAs to Financials credit",
+  "body": "Hey Pablo,\n\nYou started in BBVA fixed income research in 2020, covered French and Italian SSAs on the London Credit Strategy team, and now also write the Financials Credit Review.\n\nBBVA put Credit's strong first quarter down to primary markets in Europe and the US.\n\nI'm a Seton Hall sophomore in Math Finance and help run the Hall Street Fund, our student investment fund.\n\nCould I get 15 minutes Wednesday 10/28 or Thursday 10/29, 9-11am ET (1-3pm London)?\n\nBest regards,\nKenneth Lionel",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
+  "id": "robert-teeter",
+  "to": "rteeter@silvercrestgroup.com",
+  "level": "md",
+  "small": false,
+  "why": "REWRITE: no call ask",
+  "subject": "Your August 2026 Review: +9.1% beats, +2.8% moves",
+  "body": "Robert -\n\nYour August 2026 Economic Review for Silvercrest had tech beating earnings expectations by 9.1% while the stocks moved only 2.8%, and your read was that good news and future expectations were already mostly priced in.\n\nThe part I am trying to learn to see: in a sector with margins already above last year, what tells you the good news is priced before the price does?\n\nI cover one sector for our student fund at Seton Hall, so this is the question I keep running into. Two lines is a complete answer.\n\nKenneth",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
+  "id": "ryuta-makino",
+  "to": "RMakino@gabelli.com",
+  "level": "analyst",
+  "small": false,
+  "why": "REWRITE: no call ask",
+  "subject": "Semis: the capex question",
+  "body": "Ryuta -\n\nYou cover semiconductors and semi cap equipment at Gabelli Funds, which means you have had to price the CHIPS Act twice - once as a subsidy and once as a capacity problem.\n\nThe part I cannot resolve as a student: does domestic fab capacity change the cycle, or just change who owns the bottom of it?\n\nSeton Hall, Math Finance, class of 2029. I backtested a 12-month momentum screen on the SOX this summer and it told me nothing useful, which is why I am asking a person. One line is plenty.",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
+  "id": "tom-kerr",
+  "to": "tkerr@zacks.com",
+  "level": "analyst",
+  "small": false,
+  "why": "REWRITE: no call ask",
+  "subject": "DFNS: a DCF with no history to anchor it",
+  "body": "Tom -\n\nI read your June 24 Zacks initiation on T3 Defense. Every historical growth line and every P/E line in the summary box reads N/A, and the model still lands on $1.50 a share off a DCF.\n\nWith no operating history to anchor on, what do you hold fixed, and how much of the value do you let the acquisition pipeline carry?\n\nI cover a sector on Seton Hall's student-managed fund, so this is the exact problem I'd hit first. Two or three sentences whenever you have them.\n\nKenneth",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
+  "id": "troy-prince",
+  "to": "info@wallstreetbound.org",
+  "level": "md",
+  "small": false,
+  "why": "REWRITE: no call ask",
+  "subject": "Which desks open sophomore pipelines first?",
+  "body": "Mr. Prince and the Wall Street Bound team -\n\nYour organization exists to get college students into markets seats, and your own bio describes twenty-plus years of buy and sell side trading behind it.\n\nI'm a Math Finance sophomore at Seton Hall aiming at the Summer 2028 sales and trading cycle.\n\nWhich desks open their sophomore pipelines first, and how far ahead of the posting does a relationship need to exist? If there's a program I should apply to instead, tell me and I'll apply.\n\nKenneth",
+  "src": "areas\\network\\outbox\\st-emails.json"
+ },
+ {
   "id": "ramirez-co-recruiting",
   "to": "internships@ramirezco.com",
   "level": "recruiter",
@@ -18,35 +158,5 @@
   "subject": "Summer 2027 internship, Class of 2029",
   "body": "Hello,\n\nYour careers page lists fixed income sales and trading among the teams Ramirez is building, and notes the Summer 2026 program is closed. I'm Class of 2029 in Mathematical Finance at Seton Hall, and that desk is where I'm aiming for Summer 2027.\n\nWhen does the 2027 cycle open, and does it place interns with fixed income sales and trading? Would a call next Monday, Wednesday or Friday be possible? I'm happy to work around your schedule. If not, a one-line reply is enough.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
   "src": "areas\\network\\outbox\\2026-10-16-shu\\ramirez-co-recruiting.md"
- },
- {
-  "id": "michalis-onisiforou",
-  "to": "michalis.onisiforou@bbva.com",
-  "level": "vp",
-  "small": false,
-  "why": "REWRITE (gate): ASK, BOILERPLATE, LENGTH (hard fail)",
-  "subject": "Seton Hall sophomore - flow derivatives at BBVA",
-  "body": "Hey Michalis,\n\nYou went from diversified financials at Credit Suisse and market infrastructure at Barclays to flow derivatives at BBVA, writing the Equity Derivatives Weekly and trade ideas like the FTSE 100 Jan27 10900 calls.\n\nEquity led BBVA Global Markets' record first half this year, driven by stronger demand for investment and financing solutions.\n\nI'm a Math Finance sophomore at Seton Hall and co-VP of our student fund.\n\nCould we do a short call on a Monday, Wednesday or Friday? I'll work around your schedule. If that's not possible, a line by email is just as helpful.\n\nBest regards,\nKenneth Lionel",
-  "src": "areas\\network\\outbox\\2026-10-22-ask-rewrites.json"
- },
- {
-  "id": "robert-teeter",
-  "to": "rteeter@silvercrestgroup.com",
-  "level": "md",
-  "small": false,
-  "why": "REWRITE (gate): LENGTH (hard fail)",
-  "subject": "Your August 2026 Review: +9.1% beats, +2.8% moves",
-  "body": "Robert -\n\nYour August 2026 Economic Review for Silvercrest had tech beating earnings expectations by 9.1% while the stocks moved only 2.8%, and your read was that good news and future expectations were already mostly priced in.\n\nThe part I am trying to learn to see: in a sector with margins already above last year, what tells you the good news is priced before the price does?\n\nI cover one sector for our student fund at Seton Hall, so this is the question I keep running into. Two lines is a complete answer.\n\nKenneth\n\nCould we do a short call on a Monday, Wednesday or Friday? I'll work around your schedule. No worries if the week is full; a short reply works too.",
-  "src": "areas\\network\\outbox\\2026-10-22-ask-rewrites.json"
- },
- {
-  "id": "troy-prince",
-  "to": "info@wallstreetbound.org",
-  "level": "md",
-  "small": false,
-  "why": "REWRITE (gate): LENGTH (hard fail)",
-  "subject": "Which desks open sophomore pipelines first?",
-  "body": "Mr. Prince and the Wall Street Bound team -\n\nYour organization exists to get college students into markets seats, and your own bio describes twenty-plus years of buy and sell side trading behind it.\n\nI'm a Math Finance sophomore at Seton Hall aiming at the Summer 2028 sales and trading cycle.\n\nWhich desks open their sophomore pipelines first, and how far ahead of the posting does a relationship need to exist? If there's a program I should apply to instead, tell me and I'll apply.\n\nKenneth\n\nIs there a Monday, Wednesday or Friday when a brief call would fit? I'll work around you. No worries if the week is full; a short reply works too.",
-  "src": "areas\\network\\outbox\\2026-10-22-ask-rewrites.json"
  }
 ]

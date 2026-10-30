@@ -128,19 +128,5 @@
   "note": "src: areas\\network\\outbox\\2026-10-22-followups\\drafts.json",
   "src": "areas\\network\\outbox\\2026-10-22-followups\\drafts.json",
   "batch": "follow-up | analyst"
- },
- {
-  "id": "pablo-rama-curiel",
-  "to": "pablo.ramacuriel@bbva.com",
-  "subject": "Seton Hall sophomore - SSAs to Financials credit",
-  "body": "Hey Pablo,\n\nYou started in BBVA fixed income research in 2020, covered French and Italian SSAs on the London Credit Strategy team, and now also write the Financials Credit Review.\n\nBBVA put Credit's strong first quarter down to primary markets in Europe and the US.\n\nI'm a Seton Hall sophomore in Math Finance and help run the Hall Street Fund, our student investment fund.\n\nWould a quick call on a Monday, Wednesday or Friday work for you? Happy to fit around your calendar. If that's not possible, a line by email is just as helpful.\n\nBest regards,\nKenneth Lionel",
-  "level": "analyst",
-  "campaign": "ask-rewrite-2026-10-22",
-  "kind": "first",
-  "src": "areas\\network\\outbox\\2026-10-22-ask-rewrites.json",
-  "small": false,
-  "verdict": "SEND",
-  "batch": "S&T | analyst",
-  "note": "src: areas\\network\\outbox\\2026-10-22-ask-rewrites.json"
  }
 ]
