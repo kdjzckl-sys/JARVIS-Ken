@@ -40,7 +40,8 @@ Nasdaq verbatim, so this page names him too. Same tokens, type and nav as `index
   next gathering is "in planning". Before promoting `/journey` to production, decide both together:
   confirm Jeff Thomas in writing (gate G1 in `../journey-campaign/CAMPAIGN.md`), then update the home
   page's Events section to link here.
-- Room is "will be announced", as on the sheet.
+- Room is the Trading Room (10-30, to match the #13 flyer and the program sheet), and Jeff's title is Nasdaq's
+  own: "Chief Revenue Officer and Global Head of Listings". The page in `journey/` isn't deployed by this edit.
 
 ## Deliberately NOT on the page
 

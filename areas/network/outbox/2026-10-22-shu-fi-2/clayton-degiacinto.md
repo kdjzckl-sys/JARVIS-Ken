@@ -24,10 +24,18 @@ auto_send: never
 # clayton-degiacinto
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/degiacinto/
-**Length:** 273 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 197 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-10-29 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Clayton, before founding Axonic you led a mortgage trading desk in Goldman's FICC division and built Tower Research's mortgage platform. I study Math Finance at Seton Hall. Free Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Clayton, before founding Axonic you led a mortgage trading desk in Goldman's FICC division and built the mortgage platform at Tower Research. I'm a sophomore in Seton Hall's Math Finance program. Would you take a short call on a Mon, Wed or Fri? If not, no reply needed.

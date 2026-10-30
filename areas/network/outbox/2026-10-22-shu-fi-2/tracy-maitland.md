@@ -24,10 +24,18 @@ auto_send: never
 # tracy-maitland
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/tracy-maitland-90172a126/
-**Length:** 274 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 194 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-11-03 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Tracy, you co-wrote a guide to convertible securities after 13 years in Merrill Lynch's convertibles department, then founded Advent. I study Math Finance at Seton Hall. Free Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Tracy, you co-wrote a complete guide to convertible securities after 13 years in Merrill Lynch's convertibles department, then founded Advent. I study Mathematical Finance at Seton Hall, in my second year. Is a Mon, Wed or Fri call possible for you? If not, totally fine.

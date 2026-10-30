@@ -24,10 +24,18 @@ auto_send: never
 # eric-levine
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/eric-levine-69480ba9/
-**Length:** 286 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 190 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-11-04 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Eric, OpenYield says its bond marketplace runs on 100% firm quotes, built for algorithmic market makers, and you run its trading. I study Math Finance at Seton Hall. Free Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Eric, OpenYield says its bond marketplace runs on 100% firm quotes, on a venue built for algorithmic market makers, and you run its trading. I'm a sophomore at Seton Hall, majoring in Math Finance. Would you take a call on a Mon, Wed or Fri? If someone else is better placed, say so.

@@ -23,10 +23,18 @@ auto_send: never
 # mark-carhart
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/mark-carhart-5b2aa62b1/
-**Length:** 261 characters (LinkedIn limit 300)
+**Length:** 196 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-10-23 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Mark, your 1997 paper found that mutual fund 'hot hands' were mostly the momentum effect, and Kepos now runs systematic macro. I study Math Finance at Seton Hall. Could we talk Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Mark, your 1997 paper found that mutual fund 'hot hands' were mostly the momentum effect, and Kepos now runs systematic macro. I'm a Mathematical Finance sophomore at Seton Hall. Would you take a call on a Monday, Wednesday or Friday? I'll fit your schedule.

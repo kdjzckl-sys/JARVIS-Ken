@@ -24,10 +24,18 @@ auto_send: never
 # kevin-beneventine
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/kevin-beneventine-98a0ab137/
-**Length:** 259 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 193 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-10-26 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Kevin, I'm Ken, a Seton Hall Math Finance sophomore. You went from SHU econ to trading ops at Belle Haven to Assistant PM on the taxable side, and I'd love to hear how. Free Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Kevin, I'm Ken, a Math Finance sophomore at Seton Hall. I see you're a Seton Hall econ grad who went from trading ops at Belle Haven to Assistant PM on the taxable side. Could I call you a Mon, Wed or Fri to hear how that happened? If not, no reply needed.

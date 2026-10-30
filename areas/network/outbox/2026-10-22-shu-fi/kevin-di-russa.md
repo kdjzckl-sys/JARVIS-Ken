@@ -23,10 +23,18 @@ auto_send: never
 # kevin-di-russa
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/kdirussa
-**Length:** 281 characters (LinkedIn limit 300)
+**Length:** 189 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-10-28 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Kevin, you began at Dean Witter and co-headed sales and trading at CastleOak before running Loop's taxable desk. I'm a Seton Hall Math Finance sophomore. Free for a call Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Kevin, you started at Dean Witter, co-headed sales and trading at CastleOak, and now run taxable sales, trading and syndicate at Loop. I'm a Math Finance sophomore at Seton Hall aiming at a fixed income desk. Any Mon, Wed or Fri you could spare for a call? I'll work around you.

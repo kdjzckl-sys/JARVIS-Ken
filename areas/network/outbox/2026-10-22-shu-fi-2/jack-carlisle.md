@@ -24,10 +24,18 @@ auto_send: never
 # jack-carlisle
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/jack-carlisle-8557b315b/
-**Length:** 286 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 194 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-11-02 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Jack, Hildene's careers page says its "One P&L" model has everyone working across every fund, and I'd like to know how that shapes your desk. I'm a Seton Hall sophomore. Free Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Jack, Hildene's careers page says its "One P&L" model has everyone working across every fund and account. How does that shape the desk you run? I'm in my second year of Mathematical Finance at Seton Hall. Would you be open to a call on a Mon, Wed or Fri? If this isn't for you, okay.

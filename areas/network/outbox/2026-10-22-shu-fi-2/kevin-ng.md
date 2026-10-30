@@ -24,10 +24,18 @@ auto_send: never
 # kevin-ng
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/kevin-ng-32645593/
-**Length:** 271 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 190 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-10-29 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Kevin, Tilden Park has a recorded session where you give a 101 on structured credit and how to analyze asset pools. I'm a Seton Hall Math Finance sophomore. Could we talk Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Kevin, Tilden Park has a recorded session where you give a 101 on structured credit and how to analyze asset pools. I'm studying Mathematical Finance at Seton Hall, second year. Are you open to a call on a Mon, Wed or Fri? If you'd rather point me to a teammate, fine.

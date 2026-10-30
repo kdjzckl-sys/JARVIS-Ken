@@ -24,10 +24,18 @@ auto_send: never
 # david-sherr
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/david-sherr-80aaa083/
-**Length:** 291 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 165 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-11-03 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi David, you founded One William Street in 2008 after years as a global head of securitized products. I'm a Seton Hall Math Finance sophomore. Free Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi David, you founded One William Street in 2008 and still head its Investment Steering Team, after years as a global head of securitized products. I'm a Math Finance sophomore at Seton Hall. Would a call on a Mon, Wed or Fri work, any open slot? If this isn't a good month, no reply needed.

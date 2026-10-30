@@ -24,10 +24,18 @@ auto_send: never
 # greg-lippmann
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/greg-lippmann/
-**Length:** 293 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 188 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-11-04 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Greg, LibreMax says most of your 46-person investment team has been there since inception, and I'd like to know why. I study Math Finance at Seton Hall. Free for a call Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Greg, LibreMax's site says most of the 46 investment, quant and risk people you lead have been there since inception. What keeps a team together that long? I'm in Seton Hall's Mathematical Finance program as a sophomore. Could you spare a call some Mon, Wed or Fri? If not, no reply needed.

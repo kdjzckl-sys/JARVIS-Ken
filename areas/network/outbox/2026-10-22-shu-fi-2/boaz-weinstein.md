@@ -24,10 +24,18 @@ auto_send: never
 # boaz-weinstein
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/boazweinstein
-**Length:** 285 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 197 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-11-05 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Boaz, you went from a philosophy BA at Michigan to starting Deutsche Bank's credit prop group, then lifted it out as Saba. I'm a Seton Hall Math Finance sophomore. Could we talk Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Boaz, you went from a philosophy BA at Michigan to starting Deutsche Bank's credit prop group in 1998, then lifted it out as Saba in 2009. I'm a sophomore studying Mathematical Finance at Seton Hall. Would you give me a call slot on a Mon, Wed or Fri? If this isn't a fit, all good.

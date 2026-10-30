@@ -23,10 +23,18 @@ auto_send: never
 # michael-distenfeld
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/michael-distenfeld-9bb25314/
-**Length:** 253 characters (LinkedIn limit 300)
+**Length:** 197 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-10-28 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Michael, you came to Odeon in 2009 to lead its RMBS trading, and I'd like to learn how a mortgage desk like yours works. I'm a Seton Hall Math Finance sophomore. Free for a call Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Michael, you came to Odeon in 2009 to lead its RMBS trading, and you're still on that desk. I'm a Math Finance sophomore at Seton Hall interested in mortgage trading. Do you have time for a call on a Mon, Wed or Fri? I'll work around your desk hours.

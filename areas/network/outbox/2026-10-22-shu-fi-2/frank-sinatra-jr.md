@@ -24,10 +24,18 @@ auto_send: never
 # frank-sinatra-jr
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/frank-sinatra-jr-793ab0338/
-**Length:** 283 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 198 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-10-30 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Frank, you went from credit trading at Spear, Leeds & Kellogg to head IG trader at FTN, and now run Cabrera's taxable desk. Seton Hall Math Finance sophomore here. Any Mon, Wed or Fri for a call?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Frank, you went from credit trading at Spear, Leeds & Kellogg to head IG credit trader at FTN, then Pressprich, and now run Cabrera's taxable desk. I'm a second-year Math Finance student at Seton Hall. Any Mon, Wed or Fri you could spare for a call? If this isn't a fit, all good.

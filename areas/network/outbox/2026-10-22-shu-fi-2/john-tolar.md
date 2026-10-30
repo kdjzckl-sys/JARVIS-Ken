@@ -24,10 +24,18 @@ auto_send: never
 # john-tolar
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/johntolar2017/
-**Length:** 279 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 199 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-11-05 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi John, you went from portfolio manager at SunTrust to sales at Countrywide and FTN, and now run InspereX's institutional sales and trading. I study Math Finance at Seton Hall. Free Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi John, you went from portfolio manager at SunTrust to sales at Countrywide and FTN, and now run InspereX's institutional sales and secondary trading. I'm a Seton Hall sophomore; my major is Mathematical Finance. Could you take a call on a Mon, Wed or Fri? If not, totally fine.

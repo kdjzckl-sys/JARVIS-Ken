@@ -24,10 +24,18 @@ auto_send: never
 # philip-weingord
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/philweingord/
-**Length:** 279 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 189 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-10-30 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Philip, you studied computer science at SUNY-Albany, ran Global Markets Americas at Deutsche Bank, then founded Seer. I study Math Finance at Seton Hall. Free for a call Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Philip, you studied computer science at SUNY-Albany, ran Global Markets Americas at Deutsche Bank, then founded Seer. As a Seton Hall sophomore in Mathematical Finance, I'm curious how that start shaped your trading. Could I call you on a Mon, Wed or Fri? Totally fine if not.

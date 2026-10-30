@@ -74,7 +74,10 @@ Open before either goes out:
       Connections &amp; Departure. **Kenneth 10-22: on hold, he'll come back to it.**
 - [ ] **No RSVP or registration route** in the source, so the student sheet doesn't tell anyone how to attend.
 - [ ] "Watch a Unity Gathering" was dropped from both because there's no link target on disk.
-- [ ] The exact room on campus is TBA. Both pieces say it will be announced.
+- [x] Room: the Trading Room (Kenneth, 10-26). Both pieces carried "will be announced" until 10-30, when
+      Kenneth asked that the agenda match the #13 flyer. Jeff's title was aligned the same day to Nasdaq's
+      own page (nasdaq.com/about/our-people/jeff-thomas): "Chief Revenue Officer and Global Head of Listings",
+      replacing "Global Head of Revenue". Times were already 10:00-10:45 and match the flyer.
 - [x] Mark Schild carries his official title on both pieces: "Associate Dean for Student Success and Instructor
       of Finance". Checked verbatim on shu.edu/profiles/MarkSchild.html on 2026-10-11, per Kenneth's ask.
 - [x] Jeff Thomas / Nasdaq: **confirmed** for Nov 9 (Kenneth, 2026-10-19). The 10-07 sponsor-targets file's "unconfirmed" is superseded.

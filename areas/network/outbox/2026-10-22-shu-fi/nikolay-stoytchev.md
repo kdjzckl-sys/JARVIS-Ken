@@ -23,10 +23,18 @@ auto_send: never
 # nikolay-stoytchev
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/nikolay-stoytchev-7a9006355/
-**Length:** 277 characters (LinkedIn limit 300)
+**Length:** 195 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-10-23 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Nikolay, you wrote your Yale thesis on valuing MBS under Professor Geanakoplos, then built Ellington's prepayment models with him. Seton Hall Math Finance sophomore here. Free Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Nikolay, you wrote your Yale thesis on valuing mortgage-backed securities under Professor Geanakoplos, then built Ellington's prepayment models with him. I'm a Math Finance sophomore at Seton Hall. Could I call you on a Mon, Wed or Fri? Whatever time suits you works for me.

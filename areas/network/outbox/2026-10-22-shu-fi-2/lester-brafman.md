@@ -24,10 +24,18 @@ auto_send: never
 # lester-brafman
 
 **To:** LinkedIn connection note to https://www.linkedin.com/in/lester-brafman-13483972/
-**Length:** 290 characters by len() on 2026-10-22 (LinkedIn limit 300)
+**Length:** 192 characters (free LinkedIn limit 200; trimmed 2026-10-30, /slop 0.0)
 **Proposed send:** 2026-11-02 (Kenneth sends by hand; never scheduled)
 
 ## Body
+
+```
+Hi Lester, before Cohen & Company you were COO of credit and mortgage trading at Goldman and ran HY trading at CSFB. Seton Hall Math Finance sophomore here. Could we talk on a Mon, Wed or Fri?
+```
+
+## Long version (the 10-22 original, before the free-account trim)
+
+If LinkedIn's monthly cap on personalized invites blocks the note, send the invite without a note and send this as a message once they accept. Messages to connections have no 200-character limit.
 
 ```
 Hi Lester, before Cohen & Company you were COO of credit and mortgage trading at Goldman, and earlier ran high yield trading at CSFB. Seton Hall sophomore here, majoring in Mathematical Finance. Would you have time to talk on a Mon, Wed or Fri? I'll fit your calendar. If not, totally fine.
