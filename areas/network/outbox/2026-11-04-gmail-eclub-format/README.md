@@ -17,9 +17,9 @@ no block and no draft yet. Everyone else verified is already sent (48) or alread
 | Azhin Abdulkarim | Wells Fargo Economics, international/FX (ex-IMF) | analyst | send |
 | Sander Gerber | Hudson Bay Capital, CEO/CIO (418 people) | md_small_firm | send |
 | Alexander Fleiss | Rebellion Research, CEO (size tier A) | md_small_firm | send |
-| Kevin McPartland | Coalition Greenwich, Head of Market Structure research | md | **MD GATE - your call** |
-| Kimberly Unger | STANY, CEO / Executive Director | md | **MD GATE - your call** |
-| Tyler Gellasch | Healthy Markets Association, President and CEO | md | **MD GATE - your call** |
+| Kevin McPartland | Coalition Greenwich, Head of Market Structure research | md | **APPROVED by Kenneth 10-30** (MD call ask, one-off) |
+| Kimberly Unger | STANY, CEO / Executive Director | md | **APPROVED by Kenneth 10-30** (MD call ask, one-off) |
+| Tyler Gellasch | Healthy Markets Association, President and CEO | md | **APPROVED by Kenneth 10-30** (MD call ask, one-off) |
 
 | Check | Result |
 |---|---|

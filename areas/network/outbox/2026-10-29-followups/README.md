@@ -10,8 +10,8 @@ No replies from any of the four in SHU through 10-29 16:00 ET (sender + text sea
 | Person | Firm / seat | Level | Address | Note |
 |---|---|---|---|---|
 | Michael Gormally | PGIM, U.S. High Yield PM and trader | vp | pattern, accepted 10-22 | Send with the PGIM credit batch |
-| Matthew Raskin | Deutsche Bank, U.S. Head of Rates Research | md | pattern, accepted | **MD GATE - your call.** Email answer first, call second |
-| Michael Perilli | MacKay Shields, muni PM and trader | md | pattern, accepted | **MD GATE - your call.** Same shape |
+| Matthew Raskin | Deutsche Bank, U.S. Head of Rates Research | md | pattern, accepted | **APPROVED by Kenneth 10-30.** Email answer first, call second |
+| Michael Perilli | MacKay Shields, muni PM and trader | md | pattern, accepted | **APPROVED by Kenneth 10-30.** Same shape |
 | Laurie McMullen | C.L. King, VP fixed income S&T | vp | verified | The original asked for Tue/Wed; this one moves to M/W/F |
 
 | Check | Result |
