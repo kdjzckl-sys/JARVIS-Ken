@@ -2096,3 +2096,55 @@ Pending items carrying forward:
 - 6 LI invites sent 10-20 awaiting acceptance check (Blue Wolf, Stone-Goff, CSG, Clarion, Garnett Station, A Neumann) — 9d since send; check in-app.
 - 5 email addresses permanently suppressed (EXIT Realty Urban Living, Costanza Realtors, Hudson Digs, Hauss & Dwell, Engel & Volkers) — phone-only channel remains.
 - 2026-10-30 14:20 | W44 Day 1 call sheet + board regen. Dial window opens TODAY (Fri Oct 30). Pull t | slug: w44-day-1-call-sheet-board-regen-dial-window-ope
+
+---
+## 2026-10-30 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1428 deals - Sourced 1175, Contacted 250, Lost 3. Active (workable): 250._
+
+**Today is Friday - call block is ACTIVE (decisions/2026-10-07-auctus-free-call-and-reminders.md).**
+
+### 1. Overdue follow-ups (top 10 by actionability x days overdue)
+
+Threshold: contacted deal with `next_touch` date past 2026-10-30 OR implicit callback from notes. Ranked by intent score x days overdue; stage uniform (all contacted).
+
+Active callbacks (not stale-tier):
+
+1. **Ed Ryan Real Estate Group** - 38d overdue (next_touch 2026-09-22). HOT: fit 44 / intent 45, score 89. Call 631-647-4100 (main); Paige Ryan is entry only, navigate to signing DM. No website = pure no-tech account. Qualify Budget + Timeline.
+2. **Librett Real Estate Group** - 52d overdue (next_touch 2026-09-08). Steve Librett 914-636-6100 / Steve@Librett.com. NYS Lead Rental Registry HQ ZIP signal DECAYS TODAY. 3,000-unit book. Keel Phase-0 operator conversation Day 7.
+3. **KeyVest LLC** - 52d overdue (next_touch 2026-09-08). Thomas Santoro 732-597-1840. Long Branch Ord O-16-26 CO angle DECAYS TODAY. Keel Phase-0 Day 7.
+4. **Carollo Management** - 14d overdue (next_touch 2026-10-16). Anthony Carollo 718-366-6636. Multi-borough PM (Queens/Brooklyn/Bronx/Nassau/Suffolk); HPD lapse opener. Two lapsed next_touch dates (10-08 and 10-16).
+5. **TKR Property Services, Inc.** - 7d overdue (next_touch 2026-10-23). Howard Mandel (718) 788-7900 / howard@tkrmgmt.com. Email sent 10-19 (no reply logged). HPD urgency window expired 10-20; MDL s.325 rent-recovery compliance angle still live.
+
+Stale callback tier (5+ consecutive sweeps unchanged; recommend decide: terminal outcome or switch channel):
+
+6. **Blue Wolf Capital Partners LLC** - 63d overdue. Phone (212) 488-1340. LI invite sent 10-20 to Vanessa Generelli (acceptance unknown - check in-app first).
+7. **Stone-Goff Partners** - 63d overdue. Dave DeFelice, dave@stonegoff.com / 215-805-7634. LI invite sent 10-20 (acceptance unknown).
+8. **Atlantic Westchester, Inc.** - 63d overdue. Phone (914) 666-2268. "Bud isn't there anymore" - redirect Thomas J. McCarthy VP Business Operations or close cold.
+9. **The Agency Rutherford** - 61d overdue. Phone (201) 939-7500. Highest non-meeting intent (39) despite low fit (7). Decide: one more call or close cold.
+10. **MidCap Advisors, LLC** - 60d overdue. Phone 212-722-6547 / douglas.hendrickson@midcapadvisors.com. Live pickup confirmed 08-28; no response since.
+
+Total overdue: 20 (5 active-tier + 15 stale-tier).
+
+### 2. Stale deals
+
+Threshold applied: Contacted >14d without any activity log entry = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+246/250 contacted deals stale. Key heads by score:
+- **All Island Property Options**: HOT (fit 44 / intent 32, score 76), 72d stale (last touch 2026-08-19). jason@rentaloptionsmgmt.com / 631-565-7899. GK Mya gave Jason direct email 08-19 ("will call back") - no callback logged 72d later.
+- **Blue Island Homes**: warm (fit 50 / intent 16), 72d stale (last touch 2026-08-19). (646) 678-2875.
+- **Mission Realty**: warm (fit 40 / intent 20), 72d stale (last touch 2026-08-19). 201-359-5843.
+- **June-30 wave cluster** (Platinum Forbes, Hauss & Dwell, Coldwell Banker Hoboken, MIG Real Estate, RHO Residential, CORE Real Estate, Hudson Digs): 122d stale, no next_touch. Note: Hauss & Dwell, Engel & Volkers Hoboken, Hudson Digs emails bounced (suppressed 10-20); phone-only reach now.
+- 220+ additional stale contacted deals (up to 122d). No deal has a next_touch booked.
+
+### 3. Signal changes (since 2026-10-28 sweep)
+
+No new inbound replies, objections, or outcome events logged 2026-10-29 to 2026-10-30.
+
+1. **Dyno routing 2026-10-29** - 8 new leads routed to apex (Prestige Property Group Montclair, Salt + Cedar Properties, Premier Homes, Migrate Realty LLC, Hudson Valley Home Connection LLC, Fahey Realtors, Fortune Realty Group, Whitley Realty). Fragment: "JARVIS/wiki/raw/agents/dyno/routing-2026-10-29-2106.md." Sourcing only - none in active contacted pipeline.
+
+Unresolved signals from prior sweeps:
+- 6 LI invites sent 10-20 (Blue Wolf/Vanessa Generelli, Stone-Goff/Dave DeFelice, CSG/Patrick Fallon, Clarion Capital/Jonathan Haas, Garnett Station/William Gadsden, A Neumann/Achim Neumann) - acceptance unknown. Check in-app before calling.
+- 3 email CDP failures (10-20): Lette Management Group (leads@lettegrp.com), Joseph A. Del Forno Inc (pauldelforno@gmail.com), MIG Real Estate (info@mig.properties) - NOT delivered, re-sends pending.
+- CORE Real Estate apex draft staged 2026-10-26 (areas/auctus/apex/drafts/core-real-estate.md) - pending Kenneth authorization.
+- 5 bounced emails suppressed 10-20: EXIT Realty Urban Living, Costanza Realtors, Hudson Digs Realty, Hauss & Dwell, Engel & Volkers Hoboken.
