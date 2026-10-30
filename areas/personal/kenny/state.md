@@ -412,4 +412,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-10-28 18:15 | podcast read: claim question persists (Venice −50%, Binance MiCA, EF governance/treasury opacity, STRC below par, Strategy insider insulation) — 39th stale pull; Jul 6 ceiling holds; two new title-only episodes (Jun 24/Jun 26) discovered | slug: markets-podcast
 
 - 2026-10-29 10:08 | open read: GOOGL -12%/Nasdaq -1.5% on sales miss vs MSFT beat; FOMC hold+2 dissenters → Dec hike 79% priced; WTI -2.1%/$100.61; Russell +1% small-cap divergence | slug: markets-open
-- 2026-10-29 16:35 | close read: SPX -0.49%/NDX -1.57% GOOGL-dragged, 10Y kissing 5.00% (-5.6bps), VIX -2.4% to 16.5; AMZN+META AH tonight = basket binary | slug: markets-close
+- 2026-10-29 16:35 | close read: SPX -0.49%/NDX -1.57% GOOGL-dragged (6.3% NDX weight × 11.4% = 72bp of 157bp decline), 10Y 4.99% (-5.6bps) Treasury bid not break, VIX -2.4% to 16.5; AMZN+META AH = basket binary; GOOGL -$220B cap loss, not "$2T" | slug: markets-close

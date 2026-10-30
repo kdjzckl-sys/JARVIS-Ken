@@ -6,7 +6,7 @@
      Spotify show URI: spotify:show:538vuul1PuorUDwgkC8JWF
      Kenny OVERWRITES this file each run. Do not hand-edit. -->
 
-**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-10-28 · **Latest episode:** 2026-07-06
+**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-10-30 · **Latest episode:** 2026-07-06
 
 ## The through-line
 
