@@ -3,7 +3,7 @@ import path from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { revokeSession } from "@/lib/auth/session";
 import { sendEnabled } from "@/lib/config";
-import { type Db, withService } from "@/lib/db/client";
+import { type Db, withService, withUser } from "@/lib/db/client";
 import { editDraftBody, killDecision } from "@/lib/queue/repo";
 import { type SendDeps, type SessionCtx, approveDecision, createApproval, executeApproval } from "@/lib/send/executor";
 import { FakeExecutor } from "@/lib/send/fake";
@@ -169,6 +169,36 @@ describe("blocked paths", () => {
     expect(exec.outbox).toHaveLength(0);
   });
 
+  // P3-5: provenance. A non-fixture decision can't be run by the fake executor, so a fixture
+  // decision on a real account can never become a real send after the executor swap either.
+  it("an effect from a source the executor may not act on is refused, with the flag on", async () => {
+    for (const source of ["gmail", "gcal"] as const) {
+      const dec = await seedDecision(db, a.userId, undefined, { source });
+      const r = await approveDecision(deps(true), ctx(a), dec, 1);
+      expect(r).toMatchObject({ ok: false, code: "wrong_source", executor: "fake" });
+      expect(await executions(dec)).toBe(0);
+      expect(await statusOf(dec)).toBe("pending");
+    }
+    expect(exec.outbox).toHaveLength(0);
+  });
+
+  it("the database refuses an execution whose inbox-item source doesn't match the executor", async () => {
+    const dec = await seedDecision(db, a.userId, undefined, { source: "gmail" });
+    await expect(
+      withUser(db, a.userId, async (tx) => {
+        const ap = await tx.query<{ id: string }>(
+          "insert into keel.approvals (user_id, decision_id, session_id, draft_version, expires_at, consumed_at) values ($1, $2, $3, 1, now() + interval '1 minute', now()) returning id",
+          [a.userId, dec, a.sessionId],
+        );
+        await tx.query(
+          "insert into keel.executions (user_id, decision_id, approval_id, status, executor, effect) values ($1, $2, $3, 'pending', 'fake', '{}'::jsonb)",
+          [a.userId, dec, ap.rows[0]!.id],
+        );
+      }),
+    ).rejects.toThrow(/may not run an effect that came from source gmail/);
+    expect(await executions(dec)).toBe(0);
+  });
+
   it("a killed decision cannot be executed", async () => {
     const dec = await seedDecision(db, a.userId);
     await killDecision(db, a.userId, dec, T0);
@@ -224,6 +254,56 @@ describe("happy path", () => {
     expect(exec.outbox).toHaveLength(1);
     expect(await executions(dec, "done")).toBe(1);
   });
+
+  // ultron's test 3: two DIFFERENT approvals of one decision, from two live sessions (say a phone
+  // and a laptop), spent at once.
+  it("two approvals of one decision from two live sessions, spent concurrently, execute once", async () => {
+    const dec = await seedDecision(db, a.userId);
+    const phone = await newSession(db, a.userId);
+    const laptop = await newSession(db, a.userId);
+    const ap1 = await createApproval(db, ctx(a, phone), dec, 1);
+    const ap2 = await createApproval(db, ctx(a, laptop), dec, 1);
+    if (!ap1.ok || !ap2.ok) throw new Error("setup");
+    const results = await Promise.all([
+      executeApproval(deps(true), ctx(a, phone), dec, ap1.approvalId),
+      executeApproval(deps(true), ctx(a, laptop), dec, ap2.approvalId),
+    ]);
+    expect(results.filter((r) => r.ok)).toHaveLength(1);
+    expect(results.filter((r) => !r.ok).map((r) => (r.ok ? null : r.code))).toEqual(["decision_invalid"]);
+    expect(exec.outbox).toHaveLength(1);
+    expect(await executions(dec)).toBe(1);
+    expect(await executions(dec, "done")).toBe(1);
+    expect(await statusOf(dec)).toBe("executed");
+  });
+
+  it("the database allows one live execution per decision, whichever approval it came from", async () => {
+    const dec = await seedDecision(db, a.userId);
+    expect(await approveDecision(deps(true), ctx(a), dec, 1)).toMatchObject({ ok: true });
+    // A second consumed approval, written straight to the DB past every app check.
+    await expect(
+      withUser(db, a.userId, async (tx) => {
+        const ap = await tx.query<{ id: string }>(
+          "insert into keel.approvals (user_id, decision_id, session_id, draft_version, expires_at, consumed_at) values ($1, $2, $3, 1, now() + interval '1 minute', now()) returning id",
+          [a.userId, dec, a.sessionId],
+        );
+        await tx.query(
+          "insert into keel.executions (user_id, decision_id, approval_id, status, executor, effect) values ($1, $2, $3, 'pending', 'fake', '{}'::jsonb)",
+          [a.userId, dec, ap.rows[0]!.id],
+        );
+      }),
+    ).rejects.toThrow(/executions_one_live_per_decision|duplicate key/);
+    expect(await executions(dec)).toBe(1);
+  });
+
+  it("every result names the executor that was wired", async () => {
+    const dec = await seedDecision(db, a.userId);
+    expect(await approveDecision(deps(true), ctx(a), dec, 1)).toMatchObject({
+      ok: true,
+      executor: "fake",
+      message: "Approved. The phase-1 fake executor recorded it; nothing actually left Keel.",
+    });
+    expect(await executeApproval(deps(true), null, dec, "x")).toMatchObject({ ok: false, code: "no_session", executor: "fake" });
+  });
 });
 
 describe("structure", () => {
@@ -231,6 +311,22 @@ describe("structure", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "lib", "worker", "pass.ts"), "utf8");
     expect(src).not.toMatch(/from\s+["'][^"']*send\//);
     expect(src).not.toMatch(/keel\.approvals|keel\.executions/);
+  });
+
+  it("Executor.perform() has exactly one call site, inside the executor module", () => {
+    const sites: string[] = [];
+    const walk = (dir: string) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (/\.tsx?$/.test(e.name)) {
+          const n = (fs.readFileSync(p, "utf8").match(/\.perform\(/g) ?? []).length;
+          for (let i = 0; i < n; i++) sites.push(path.relative(process.cwd(), p).split(path.sep).join("/"));
+        }
+      }
+    };
+    for (const d of ["lib", "app", "components"]) walk(path.join(process.cwd(), d));
+    expect(sites).toEqual(["lib/send/executor.ts"]);
   });
 
   it("only the approve route reaches approveDecision", () => {

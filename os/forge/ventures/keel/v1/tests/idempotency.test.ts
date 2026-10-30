@@ -56,9 +56,71 @@ describe("worker idempotency", () => {
       runUserPass(workerDeps(db, { provider: stub }), u.userId, "test"),
       runUserPass(workerDeps(db, { provider: stub }), u.userId, "test"),
     ]);
+    // P3-4: the second finds the user's running slot taken and does nothing at all.
+    expect([r1.status, r2.status].sort()).toEqual(["busy", "ok"]);
     expect(r1.decisionsDrafted + r2.decisionsDrafted).toBe(EXPECTED_DECISIONS);
     expect(stub.calls).toHaveLength(EXPECTED_CALLS);
     expect(await count(db, "select count(*)::int as n from keel.decisions")).toBe(EXPECTED_DECISIONS);
+    await db.close();
+  });
+
+  // P3-4: one running pass per user, whatever triggered it.
+  it("a pass for a user who already has one running does nothing", async () => {
+    const db = await freshDb();
+    const u = await makeUser(db, "rae@example.com");
+    await withService(db, (tx) =>
+      tx.query("insert into keel.worker_runs (user_id, trigger, started_at) values ($1, 'cron', $2::timestamptz)", [
+        u.userId,
+        new Date(T0.getTime() - 60_000).toISOString(),
+      ]),
+    );
+    const stub = new StubProvider();
+    const r = await runUserPass(workerDeps(db, { provider: stub }), u.userId, "dev");
+    expect(r).toMatchObject({ status: "busy", runId: null, decisionsDrafted: 0, modelCalls: 0 });
+    expect(stub.calls).toHaveLength(0);
+    expect(await count(db, "select count(*)::int as n from keel.inbox_items")).toBe(0);
+    expect(await count(db, "select count(*)::int as n from keel.worker_runs where user_id = $1", [u.userId])).toBe(1);
+    await db.close();
+  });
+
+  it("a pass that died while running is reaped after 10 minutes, then the user runs again", async () => {
+    const db = await freshDb();
+    const u = await makeUser(db, "rae@example.com");
+    const dead = await withService(db, (tx) =>
+      tx.query<{ id: string }>("insert into keel.worker_runs (user_id, trigger, started_at) values ($1, 'cron', $2::timestamptz) returning id", [
+        u.userId,
+        new Date(T0.getTime() - 11 * 60_000).toISOString(),
+      ]),
+    );
+    const r = await runUserPass(workerDeps(db), u.userId, "test");
+    expect(r).toMatchObject({ status: "ok", decisionsDrafted: EXPECTED_DECISIONS });
+    const old = await withService(db, (tx) =>
+      tx.query<{ status: string; error: string | null }>("select status, error from keel.worker_runs where id = $1", [dead.rows[0]!.id]),
+    );
+    expect(old.rows[0]).toMatchObject({ status: "error", error: expect.stringMatching(/abandoned/) });
+    await db.close();
+  });
+
+  it("near its deadline a pass starts no model call and leaves every item for the next pass", async () => {
+    const db = await freshDb();
+    const u = await makeUser(db, "rae@example.com");
+    const stub = new StubProvider();
+    const slow: ModelProvider = {
+      name: "stub",
+      worstCaseMs: 25_000,
+      modelFor: (t) => stub.modelFor(t),
+      price: () => stub.price(),
+      complete: (req) => stub.complete(req),
+    };
+    // 20 s left, but one call can take 25 s: nothing may start.
+    const tight = await runUserPass({ ...workerDeps(db, { provider: slow }), deadlineAt: Date.now() + 20_000 }, u.userId, "test");
+    expect(tight).toMatchObject({ status: "ok", deadlineHit: true, modelCalls: 0, decisionsDrafted: 0 });
+    expect(stub.calls).toHaveLength(0);
+    expect(await count(db, "select count(*)::int as n from keel.inbox_items where processed_at is not null or claimed_at is not null")).toBe(0);
+    // With room, the next pass does the work.
+    const roomy = await runUserPass({ ...workerDeps(db, { provider: slow }), deadlineAt: Date.now() + 3_600_000 }, u.userId, "test");
+    expect(roomy).toMatchObject({ status: "ok", modelCalls: EXPECTED_CALLS, decisionsDrafted: EXPECTED_DECISIONS });
+    expect(roomy.deadlineHit).toBeUndefined();
     await db.close();
   });
 

@@ -89,3 +89,14 @@ In-thread LinkedIn. **Send Mon 2026-10-26.** Ask: Thu 10-29 at 4 (he lives in Ch
 - Gate `--level analyst`: MASS 6.7 / SIGNAL 68.8, SEND (2026-10-04). 79 words, 412 characters.
 
 - 2026-10-04 — Voice rewrite written (extro). Nothing sent. After sending: `py -3 bin/network/mark_sent.py gregg-novek`.
+
+## 2026-10-30 - report-back re-date. LIVE. Supersedes the 2026-10-04 voice rewrite (its call day has passed).
+
+In-thread LinkedIn. **Send Tue 2026-11-03.** Ask: Thu 11/5 at 4 (phone only, he is in Chapel Hill). Follow-up: followup-t1 at +5 business days (11-10), followup-t2 ten business days later, then stop.
+
+> Hey Gregg, back in March you said whatever worked for you, and I never set the time. That's on me. Since then Seton Hall's student fund elected me co-VP, and I built a public model that forecasts the Fed's next rate decision. You offered to mentor students, so I'm asking: where does credit data at S&P Global meet the people trading the bonds? Does Thursday 11/5 at 4 work for a call?
+>
+> Kenneth
+
+- 72 words, 394 characters. Gate `--level analyst`: MASS 7 / SIGNAL 69, SEND.
+- 2026-10-30 - Rewritten by extro (connect queue `report_back`). Nothing sent. After sending: `py -3 bin/network/mark_sent.py gregg-novek`.

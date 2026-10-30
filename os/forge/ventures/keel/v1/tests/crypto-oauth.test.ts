@@ -187,6 +187,30 @@ describe("Google OAuth (offline, injected fetch)", () => {
     });
   });
 
+  // P3-2: `sub` is the only link key. A pre-existing row with the same email is never claimed.
+  it("never attaches a Google identity to an existing row by email", async () => {
+    const pre = await withService(db, (tx) =>
+      tx.query<{ id: string }>("insert into keel.users (email, display_name) values ('kenneth.test@example.com', 'Pre-created') returning id"),
+    );
+    const preId = pre.rows[0]!.id;
+    const s = start();
+    const { fake } = tokenEndpoint(goodClaims(s.nonce));
+    expect(await completeCallback({ db, env, fetch: fake, now }, { code: "c", state: s.state, error: null }, s.cookie)).toEqual({
+      ok: false,
+      code: "account_conflict",
+    });
+    const row = await withService(db, (tx) =>
+      tx.query<{ google_sub: string | null }>("select google_sub from keel.users where id = $1", [preId]),
+    );
+    expect(row.rows[0]!.google_sub).toBeNull();
+    const conns = await withService(db, (tx) =>
+      tx.query<{ n: number }>("select count(*)::int as n from keel.google_connections where user_id = $1", [preId]),
+    );
+    expect(conns.rows[0]!.n).toBe(0);
+    // Clean up so the happy path below starts from no user.
+    await withService(db, (tx) => tx.query("delete from keel.users where id = $1", [preId]));
+  });
+
   it("happy path: PKCE verifier matches, tokens are stored encrypted, and a session is issued", async () => {
     const s = start();
     const { fake, seen } = tokenEndpoint(goodClaims(s.nonce));

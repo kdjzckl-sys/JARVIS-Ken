@@ -21,7 +21,7 @@ afterAll(async () => {
   await db.close();
 });
 
-const opts = { now: T0, sendEnabled: false, devTools: false, defaultBudgetUsd: 25 };
+const opts = { now: T0, sendEnabled: false, executor: "fake" as const, devTools: false, defaultBudgetUsd: 25 };
 
 describe("queue", () => {
   it("lists the six drafted decisions, oldest first, with code-written context", async () => {
@@ -40,6 +40,13 @@ describe("queue", () => {
     expect(injected?.context.suspicious).toBe(true);
     expect(injected?.draft.kind === "reply" && injected.draft.to).toEqual([{ email: "billing-desk@example.com", name: "Accounts Desk" }]);
     expect(q.budget).toEqual({ spentUsd: 0, capUsd: 25, paused: false });
+    // P2-5: the view names the wired executor; P2-4: the address leads the sender line, and the
+    // whole message the model read is available behind "show the full message".
+    expect(q.executor).toBe("fake");
+    expect(injected?.who).toBe("billing-desk@example.com (Accounts Desk)");
+    const ines = q.pending.find((d) => d.title === "Reply to Ines Halvorsen");
+    expect(ines?.fullText).toMatch(/^Hi Rae,[\s\S]*Partner, Fabrikam Capital$/);
+    expect(move?.fullText).toBe("Restock flow, round two. Same room, same link.");
   });
 
   it("hold returns the decision tomorrow at 8:00 am in the user's zone, then it is back", async () => {

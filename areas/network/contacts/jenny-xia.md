@@ -51,3 +51,12 @@ Once, on 2026-11-04 if there's no reply, in-thread, one line. Then stop.
 ## Touchpoints
 
 - 2026-10-28 - **First touch SENT** by Kenneth (LinkedIn DM, Theo template, asks Wed or Fri next week). Logged by JARVIS.
+
+## 2026-10-30 - follow-up draft (send Wed 2026-11-04 ONLY if no reply)
+
+The connect queue asked for `ask_for_intro` via jordan-cila. **Held:** Kenneth already DM'd Jenny directly on 10-28, so an intro ask would be redundant, and Jordan's own scheduling email is still unsent. This is the one-line follow-up this file already scheduled, carrying the `fomc` give. In-thread LinkedIn. After this, stop.
+
+> Hey Jenny, one follow-up: I built a model that puts a probability on the Fed's next rate decision, back-tested on 233 past meetings, and I'd be glad to send it if it's useful from a rates seat. A 15-minute call still works any day next week.
+
+- 46 words, 241 characters. Gate `--level analyst`: MASS 35 / SIGNAL 61, SEND.
+- 2026-10-30 - Drafted by extro. Nothing sent.

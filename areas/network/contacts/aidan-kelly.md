@@ -249,3 +249,13 @@ Hey Aidan, I'm Kenneth, a Seton Hall sophomore in Math Finance and co-VP of the 
 After sending: `py -3 bin/network/mark_sent.py aidan-kelly`. Reply or booked call: `py -3 bin/network/mark_reply.py aidan-kelly [--booked]`.
 
 - 2026-10-18 - Alumni-voice rewrite (OUTCRY, at Kenneth's ask). Nothing sent.
+
+## 2026-10-30 - open_draft review (connect queue `exchange_feature`). Fixed in place; no second draft.
+
+The 2026-10-18 alumni-voice note is still the live send. Only the call days changed: Tue 10/27 and Thu 10/29 have passed. **Send Mon 2026-11-02.** The queue's `exchange_feature` move stays retired. No Stillman Exchange editor has confirmed a slot, and offering a feature Kenneth can't deliver is a fake give. Both before-sending checks still apply: the profile must show both Seton Hall and Goldman, and don't expand XIG.
+
+```
+Hey Aidan, I'm Kenneth, a Seton Hall sophomore in Math Finance and co-VP of the Hall Street Fund. At the April 2025 Buccino panel you were asked how students get a foot in the door. Two years into Goldman, would your answer change? Could I hear it on a call Thu 11/5 or Tue 11/10?
+```
+
+*Length (len()):* 280 characters, 55 words.

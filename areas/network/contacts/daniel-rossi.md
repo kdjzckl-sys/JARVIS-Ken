@@ -60,3 +60,14 @@ In-thread LinkedIn. **Send Thu 2026-10-15.** Ask: Wed 10-21 after 2 (the day he 
 - Gate `--level analyst`: MASS 6.2 / SIGNAL 68.8, SEND (2026-10-04). 78 words, 392 characters.
 
 - 2026-10-04 — Voice rewrite written (extro). Nothing sent. After sending: `py -3 bin/network/mark_sent.py daniel-rossi`.
+
+## 2026-10-30 - report-back re-date. LIVE. Supersedes the 2026-10-04 voice rewrite (its call day has passed).
+
+In-thread LinkedIn. **Send Mon 2026-11-02.** Ask: Wed 11/4 after 2. Follow-up: None: this is Kenneth's third message in a row in this thread. Silent by 2026-11-13 means park until January 2027.
+
+> Hey Daniel, I still owe you the Wednesday call you offered last November. Since then I became co-VP of the Hall Street Fund, and our Merck position came out of a thesis I wrote. I'd like to hear how running HSF carried over once you got to JPMorgan. Would Wednesday 11/4 after 2 work for 10 minutes by phone?
+>
+> Kenneth
+
+- 59 words, 317 characters. Gate `--level analyst`: MASS 31 / SIGNAL 69, SEND.
+- 2026-10-30 - Rewritten by extro (connect queue `report_back`). Nothing sent. After sending: `py -3 bin/network/mark_sent.py daniel-rossi`.

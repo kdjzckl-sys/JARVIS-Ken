@@ -146,7 +146,8 @@ export async function executeApproval(
   return stamp(deps, await claimAndPerform(deps, ctx, decisionId, approvalId));
 }
 
-// The only code that calls Executor.perform(). Reached only through executeApproval().
+// The only code that runs an executor (tests/send-invariant.test.ts counts the call sites).
+// Reached only through executeApproval().
 async function claimAndPerform(
   deps: SendDeps,
   ctx: SessionCtx | null,

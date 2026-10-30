@@ -366,3 +366,7 @@ IN PERSON, Jubilee Hall, **Wed 2026-10-14** (or his first office hour after it).
 - Gate `--level faculty`: MASS 0.0 / SIGNAL 68.8, SEND (2026-10-04). 52 words, 282 characters.
 
 - 2026-10-04 — Voice rewrite written (extro). Nothing sent. After sending: `py -3 bin/network/mark_sent.py chris-droussiotis`.
+
+## 2026-10-30 - open_draft review (connect queue `office_hours`). Fixed in place; no second draft.
+
+The 2026-10-04 card is still the live text and still clean, but its visit date (Wed 10-14) has passed with no touchpoint logged. **Re-dated:** Mon 11-02, call the Finance office (973) 761-9222 for his hours. Wed 11-04 (or his first office hour after it), walk in. Spring registration is the real clock, so this cannot slip again. Before printing the Northrop Grumman page, confirm the fund's first review is still the current artifact. If it was filed or replaced, bring whatever page is current, filed numbers only. The `auctus_build` give stays declined, per this file's standing rule. Text unchanged, gate unchanged (MASS 0 / SIGNAL 68.8).
