@@ -33,6 +33,13 @@ source_urls:
 headline: "Seton Hall '76 to HSBC's markets committee"
 queued_at: "2026-09-28"
 gmail_draft_at: "2026-09-28"
+# SHU C-suite sweep (pirate, 2026-10-30): added fields only; nothing above changed (tier: md left as written, though the seat is Managing Partner)
+crm_secondary: entrepreneurship
+clubs: [hsf, high-finance]
+shu_tie: "B.A. Economics, Seton Hall University, 1976"
+shu_tie_source: "https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf"
+campaign: shu-csuite-2026-10
+location: "Morristown, NJ"
 ---
 
 # Joseph Belfatto
@@ -136,3 +143,44 @@ Hey Joseph, your ADV supplement is how I found you: Seton Hall economics, HSBC's
 *Gate (score.py --level md, 2026-10-15):* MASS 30 / SIGNAL 54 / boilerplate 0% (batch of 24 in this pass: 8%) / REWRITE. HELD by the outreach gate: md call ask (levels.json unratified). Sends only if Kenneth ratifies or uses --no-gate. (Alumni modifier: SHU '76. levels.json treats alumni as a modifier, not a level, so the md rule still applies.)
 
 Call days are tied to send date 2026-10-19. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Follow-up trigger above stands (send-relative).
+
+---
+
+## SHU C-suite profile (pirate, 2026-10-30, campaign shu-csuite-2026-10)
+
+Added in place by the C-suite sweep. Sections above are unchanged. Nothing sent; no new draft.
+
+### Who they are
+
+Managing Partner and equity owner of Simon Quick Advisors, a Morristown, NJ wealth and investment adviser, and a member of its Executive Committee. Before that he had a 23-year Wall Street career ending as Senior Executive Vice President at HSBC, on the Executive Committee for Corporate, Investment Banking and Markets.
+
+### Career
+
+- 23-year Wall Street career before 2007, ending as Senior Executive Vice President at HSBC and a member of its Executive Committee for Corporate, Investment Banking and Markets (earlier employers not named in the supplement).
+- 2007: joined Simon Quick Advisors as a Partner.
+- Current: Managing Partner and equity owner; sits on the firm's Executive Committee; Senior Relationship Manager (pipeline row).
+
+### Education and college
+
+- B.A. Economics, Seton Hall University, 1976.
+- M.B.A. Marketing and Finance, Harvard Business School, 1978.
+- College activities: not found.
+
+### Affiliations
+
+- Not found.
+
+### SHU tie
+
+Alumnus, B.A. Economics 1976, printed in his own Form ADV Part 2B supplement.
+
+### Fit for Kenneth
+
+- **Hall Street Fund:** speaker. He sat on the committee governing a global bank's markets business; 30 minutes from campus.
+- **High Finance:** panel seat on a markets or wealth night.
+- The 10-15 call-ask draft above (send 10-19) is held by the outreach gate and unsent. One ask at a time.
+
+### Sources
+
+- https://simonquickadvisors.com/wp-content/uploads/2026/03/SIMON-QUICK-ADVISORS-LLC-ADV-PART-2B.pdf | SHU 1976 B.A. Economics, HBS 1978, HSBC SEVP, joined 2007, Managing Partner | retrieved 2026-09-08 by extro, not re-fetched 2026-10-30
+- https://simonquickadvisors.com/team/joseph-a-belfatto/ | firm bio | retrieved 2026-09-10 by extro, not re-fetched 2026-10-30

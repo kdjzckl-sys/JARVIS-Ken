@@ -31,6 +31,13 @@ channel_checked: ""
 source_urls:
   - https://www.saphyre.com/news/halloffame
   - https://www.shu.edu/business/news/entrepreneurship-advisory-board-appointments.html
+# SHU C-suite sweep (pirate, 2026-10-30): added fields only; nothing above changed
+tier: c-suite
+crm_secondary: st
+clubs: [eclub, unity, hsf]
+shu_tie: "Seton Hall '98 (Stillman); Center for Entrepreneurial Studies Advisory Board (2020 appointment); Entrepreneur Hall of Fame 2023"
+shu_tie_source: "https://www.shu.edu/business/news/entrepreneurship-advisory-board-appointments.html"
+campaign: shu-csuite-2026-10
 ---
 
 # Gabino Roche Jr.
@@ -219,3 +226,46 @@ higher rate than to anything else.
 ## Channel research (2026-10-20)
 
 No verified personal email (first-party sources only, no broker guesses). No address; saphyre.com/connect is a form. WARM PATH: SHU '98, CES advisory board (2020 appointment), 2023 Stillman Entrepreneur Hall of Fame. Ask Susan Scherreik for the intro.
+
+---
+
+## SHU C-suite profile (pirate, 2026-10-30, campaign shu-csuite-2026-10)
+
+Added in place by the C-suite sweep. Sections above are unchanged. Nothing sent; no new draft.
+
+### Who they are
+
+CEO and Founder of Saphyre, a capital-markets AI company that digitizes pre-trade data and onboarding for brokerages, custodians and asset managers. Seton Hall '98, CES Advisory Board member, and 2023 Entrepreneur Hall of Fame inductee.
+
+### Career
+
+- 2017: co-founded Saphyre; CEO and Founder (saphyre.com newsroom; title confirmed current on saphyre.com/about per the Channel block above).
+- Saphyre named FinTech of the Year by The TRADE (Leaders in Trading New York Awards, 2025), per the existing notes above.
+- Pre-Saphyre career: not found in the sources this file cites.
+
+### Education and college
+
+- Seton Hall University, '98 (Stillman). Degree subject not printed in the cited sources.
+- College activities: not found.
+
+### Affiliations
+
+- Center for Entrepreneurial Studies Advisory Board, Stillman (2020 appointment, three-year term; current membership not stated anywhere).
+- Seton Hall Entrepreneur Hall of Fame, inducted 2023-03-29.
+- Pirates Pitch judge (April 2026, per the E-Club draft section above; source: `areas/network/campaigns/2026-10-eclub-ai-startup-speakers.md`).
+
+### SHU tie
+
+Alumnus '98. Source: https://www.shu.edu/business/news/entrepreneurship-advisory-board-appointments.html
+
+### Fit for Kenneth
+
+- **E-Club:** speaker or judge. The E-Club call ask (Outlook draft, 2026-10-20) is already staged and unsent; that's the one open ask.
+- **Unity Trendsetters:** mentor at a table, only after the E-Club thread resolves.
+- **Hall Street Fund:** pipeline Draft AF (judge ask) exists and is unsent; the judge lane is closed to new asks. Hold.
+- One ask at a time. Routing through Scherreik stays the recommended path.
+
+### Sources
+
+- https://www.saphyre.com/news/halloffame | CEO and Founder title; 2023 Hall of Fame; product | retrieved 2026-08-10 by extro, not re-fetched 2026-10-30
+- https://www.shu.edu/business/news/entrepreneurship-advisory-board-appointments.html | '98; CES advisory board | retrieved 2026-08-10 by extro, not re-fetched 2026-10-30

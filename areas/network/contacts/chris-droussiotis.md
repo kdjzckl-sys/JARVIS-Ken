@@ -31,6 +31,13 @@ source_urls:
   - https://www.shu.edu/finance/faculty.html
   - https://www.shu.edu/profiles/droussch.html
   - https://sps.columbia.edu/person/chris-droussiotis
+# SHU C-suite sweep (pirate, 2026-10-30): added fields only; nothing above changed
+tier: c-suite
+crm: st
+clubs: [hsf, high-finance, unity, eclub]
+shu_tie: "Instructor of Finance, Seton Hall University, Department of Finance (faculty; not an alumnus as far as any file shows)"
+shu_tie_source: "https://www.shu.edu/profiles/droussch.html"
+campaign: shu-csuite-2026-10
 ---
 
 # Christakis "Chris" Droussiotis
@@ -370,3 +377,46 @@ IN PERSON, Jubilee Hall, **Wed 2026-10-14** (or his first office hour after it).
 ## 2026-10-30 - open_draft review (connect queue `office_hours`). Fixed in place; no second draft.
 
 The 2026-10-04 card is still the live text and still clean, but its visit date (Wed 10-14) has passed with no touchpoint logged. **Re-dated:** Mon 11-02, call the Finance office (973) 761-9222 for his hours. Wed 11-04 (or his first office hour after it), walk in. Spring registration is the real clock, so this cannot slip again. Before printing the Northrop Grumman page, confirm the fund's first review is still the current artifact. If it was filed or replaced, bring whatever page is current, filed numbers only. The `auctus_build` give stays declined, per this file's standing rule. Text unchanged, gate unchanged (MASS 0 / SIGNAL 68.8).
+
+---
+
+## SHU C-suite profile (pirate, 2026-10-30, campaign shu-csuite-2026-10)
+
+Added in place by the C-suite sweep. Sections above are unchanged. Nothing sent; no new draft.
+
+### Who they are
+
+Senior Managing Partner of Kinisis Ventures and Instructor of Finance at Seton Hall. Thirty-plus years in leveraged finance, ending as MD and Head of Strategic Credit Products at SMBC, running a book of more than $10B. He was also a guest at Unity's first event, The Journey (per the Unity programme).
+
+### Career
+
+- 30+ years across Bank of America, Merrill Lynch, CIBC Oppenheimer, Mizuho, Bank of Tokyo-Mitsubishi UFJ and SMBC (years not printed in this file's sources).
+- SMBC: Managing Director and Head of Strategic Credit Products, a >$10B large-cap and middle-market leveraged loan book.
+- April 2018 to present: Kinisis Ventures. Deal-flow review, valuation and capital raising across FinTech, CleanTech and HealthTech; Senior Managing Partner.
+- Teaching: Seton Hall (Instructor of Finance), Columbia SPS, Fordham, Baruch.
+
+### Education and college
+
+- Not found in this file's sources. Not re-researched this run.
+
+### Affiliations
+
+- Author or contributor on four finance books, including the "Leveraged Buyouts" chapter in *Mergers and Acquisitions: A Practitioner's Guide to Successful Deals* (World Scientific, 2019).
+
+### SHU tie
+
+Faculty: Instructor of Finance, Department of Finance. Source: https://www.shu.edu/profiles/droussch.html
+
+### Fit for Kenneth
+
+- **Hall Street Fund:** speaker on leveraged loans. He's on campus, so this is the cheapest ask in the file.
+- **High Finance:** credit-markets panel.
+- **Unity Trendsetters:** returning table guest (listed for The Journey; confirm he attended before saying so).
+- **E-Club:** VC perspective from Kinisis.
+- The office-hours visit, re-dated to Mon 11-02 above, is the one open item. Don't stack a club ask on top of it.
+
+### Sources
+
+- https://www.shu.edu/profiles/droussch.html | Instructor of Finance; published email | retrieved 2026-09-17 by extro, not re-fetched 2026-10-30
+- https://sps.columbia.edu/person/chris-droussiotis | career (SMBC, banks, Kinisis), books | retrieved 2026-07-28 by extro, not re-fetched 2026-10-30
+- `os/career/unity-nasdaq-sponsors/2026-10-07-sponsor-targets.md` | listed as a Journey guest on the Unity role page

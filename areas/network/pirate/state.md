@@ -186,3 +186,5 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 
 - 2026-10-28 20:41 | sourced 1 / drafted 2 (CY Cutcliff live, LinkedIn 277/300; CZ Fagan email HELD on class year) | slug: pirate-alumni
 <!-- draft-count: 2 -->
+- 2026-10-30 19:30 | C-suite sweep (campaign shu-csuite-2026-10): 30 new contact files, 3 enriched (Roche, Belfatto, Droussiotis), 14 near-misses to unverified.md; EDGAR DEF 14A/10-K/S-1/424B4 2024+ (383 filings) + Regents pages + CIE board; nothing sent, no drafts | slug: shu-csuite-ties
+<!-- draft-count: 0 -->

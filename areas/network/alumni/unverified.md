@@ -2601,3 +2601,24 @@ so they fail the gate and haven't been chased.
 - CFA Society NJ (find the live URL).
 - MarketScreener education lines.
 - Cantor, Fidus, Kennedy Lewis, R. Seelaus, SMBC Nikko (all need Playwright).
+
+## 2026-10-30 C-suite sweep
+
+C-suite campaign (`shu-csuite-2026-10`). Each name below is one field short: either the C-suite title or the SHU tie is unconfirmed. **None of these went into `contacts/`.** Nothing sent.
+
+| Name | What's confirmed | What's missing | Source |
+|---|---|---|---|
+| John Ryan '91 | B.S. Finance cum laude 1991; Glen Eagle Advisors | Title is "President of the firm's trading division", which is division-level, not firm C-suite | pipeline.md row; firm bio |
+| Joseph W. Ferraro III '94 | MIAX; "President, MIAX Products, LLC" (subsidiary) and SVP/Deputy GC | Subsidiary president, not holding-company C-suite | https://www.miaxglobal.com/ (pipeline.md row) |
+| Henry F. D'Alessandro '85 | Chair, SHU Board of Regents | Professional seat is "Managing Director and Head, Morgan Stanley Credit Partners", not C-suite. Advancement only | https://www.shu.edu/board-affairs-university-strategy/ |
+| Michael Rucker | SHU B.S. (Apollo bio); "CFO & Treasurer, Apollo S3 Private Markets Fund" | The CFO title is a registered-fund officer seat; his day job is MD, Finance | pipeline.md row 2026-10-06 |
+| Leo J. Zatta '78 / M.B.A. '84 / M.S. '86 | Regent; triple alumnus | Board page lists "Chairman, Team Walker, Inc." (a nonprofit). His last executive title (CFO, RD Legal Funding) is from 2015 and unconfirmed | https://www.shu.edu/board-affairs-university-strategy/ |
+| Kevin J. McMahon | Regent; "President, McMahon Advisory Group" (board page) | The firm can't be found anywhere else; career, education and alumnus status not found | https://www.shu.edu/board-affairs-university-strategy/ |
+| Thomas L. Tran '78 | Regent; ex-CFO Molina and WellCare | Board page reads "Retired, Chief Financial Officer, UpStream Healthcare". Retirement date not found, so the two-year window can't be checked | https://www.shu.edu/news/seton-hall-welcomes-new-members-to-board-of-regents.html |
+| Bonnie Evans, M.H.A. '02 | Regent; Alumni Board president | "Recently retired" as CEO of Kessler in Nov 2022, so probably outside the two-year window | https://www.shu.edu/news/seton-hall-university-welcomes-new-members-to-board-of-regents.html |
+| John J. Lehner '93 | Joined FundGuard as President in 2021 | Now listed as Advisor; the date he left the presidency isn't found | pipeline.md row |
+| Frank T. Cannone, J.D. '91 | Seton Hall Law | "Chair of the Corporate Department," FBT Gibbons, is a department chair | pipeline.md row |
+| William Aimetti '66 | Stillman '66 (Many Are One list) | "COO, DTCC" comes from a stale SHU council page; current seat unconfirmed | pipeline/unverified rows 2026-08-05 |
+| Martin Tuchman | M.B.A., Seton Hall (FTAI and Princeton Bancorp proxies); co-founded Interpool and Trac Lease | Current executive title not printed (both proxies list him as a director) | https://www.sec.gov/Archives/edgar/data/1913971/000119312526126059/ |
+| Darlene Flagg '90 / M.A. '98 | Alumni Board; listed as "VP and Chief Marketing Officer, National Life Group" | Article date unknown and title not re-confirmed this run | https://www.shu.edu/alumni/news/alumni-board-of-directors-welcomes-five-new-members.html |
+| Catherine K. Choi | CION director; "Advisory Council Member for the Seton Hall Business School Leadership Program" (CION 2026 proxy) | Not an alumna (NYU MBA, Cornell BA). Her current executive title wasn't read, so C-suite status is unknown | https://www.sec.gov/Archives/edgar/data/1534254/000114036126018322/ny20070284x1_def14a.htm |
