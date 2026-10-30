@@ -36,7 +36,7 @@ behind a server flag that stays OFF until you clear it.
 
 ## Already verified by ANVIL (rerun, not stark's word)
 - 10-30: `vitest run` 8/8 files, 79/79 tests; `typecheck` exit 0 with no tsbuildinfo; npm audit 0.
-- 10-30: mutation results and `next build` are recorded in `os/forge/2026-10-29-keel-council-status.md`.
+- 10-30: mutation-check 17/17 caught (temp copy; ids a1-a7, b1, c1-c4, d1, r1, x1-x3 in scripts/mutation-check.mjs). `next build` NOT run yet (RAM).
 - History note: auto-commit took a send-gate mutant into origin/main on 10-29 (bcd32e9b, reverted by 820aad68 two minutes later).
   The net diff is empty. Mutation testing now runs only in a temp copy.
 
@@ -44,5 +44,6 @@ behind a server flag that stays OFF until you clear it.
 - Read-only on the code. **Never mutate files in place in this repo**: an auto-commit hook commits on a timer. Run any probe
   against a temp copy outside the repo.
 - No real network calls to Google, Anthropic or push services. No real keys. Don't start the dev server against real secrets.
-- RAM floor: run test files one at a time if you run any (`npx vitest run tests/<file>`). Don't run `next build`.
+- **Run no tests and no builds** (box at ~1.1-2.3 GB free / ~90% commit on 10-30 15:55). ANVIL already has the results above.
+  If a finding hinges on a run, name the test file and the expectation in the audit, and ANVIL runs it.
 - Nothing sends, nothing deploys. The verdict stages; Kenneth decides.

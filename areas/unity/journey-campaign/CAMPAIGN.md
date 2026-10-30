@@ -344,3 +344,16 @@ floors the denominator and any single structural feature reads as "heavy". What 
 | All others | 0 | 0 | |
 
 To re-run: split the blocks into files and run `py bin/slop/score.py <files> --fix` from the repo root.
+
+## 2026-10-30: agenda change (Kenneth)
+
+Kenneth, 10-30: "the agenda for the nasdaq event change to Nov 9th 10-11am trading room seton hall university".
+
+- **When:** Mon Nov 9, 10 to 11 a.m. (was 10 to 10:45).
+- **Where:** the Trading Room, Seton Hall University.
+- **What changed:**
+  - FACTS in `../journey-posters/build.py`: `TIME_LONG`, `TIME_NOTE` and `T4` (11:00).
+  - Poster #13 (r6): the big time row reads 10:00-11:00, the Close row 11:00, and the location "Seton Hall University · Trading Room".
+- **Assumption, unconfirmed:** the segment split stays fireside chat at 10:00 and student Q&A at 10:30, with close moving to 11:00.
+- **Not re-rendered:** the other v3 posters have the time set by hand in the template and still say 10:45.
+- **Naming:** "Seton Hall University" is now in the flyer's own words. That is Kenneth's call against G4 above.

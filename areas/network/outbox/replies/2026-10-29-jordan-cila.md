@@ -21,7 +21,12 @@ Hi Jordan,
 
 Thank you for getting back to me on LinkedIn. I'd love 15 minutes to hear how you went from the New York Red Bulls midfield to fixed income sales, and any advice you'd give someone working toward a seat in S&T.
 
-I'm free this Friday (10/30), Monday (11/2) or Wednesday (11/4), and I can work around your schedule, before the open or after the close. Whatever time is easiest for you works for me, and I'm glad to send a calendar invite or call you directly.
+I'm free Monday (11/2), Wednesday (11/4) or Friday (11/6), and I can work around your schedule, before the open or after the close.
+
+> **10-30 16:00 correction (OUTCRY):** the copy in SHU Drafts still says "this Friday (10/30), Monday (11/2) or Wednesday (11/4)".
+> By the time it's sent, 10/30 will have passed. Paste the line above over it before sending. It wasn't edited in Outlook
+> because Outlook wasn't running and opening it costs ~1.2 GB (free RAM was ~2.5 GB, floor 1.5).
+> SHU calendar read 10-30: no conflicts 11-02 through 11-06. Whatever time is easiest for you works for me, and I'm glad to send a calendar invite or call you directly.
 
 Best,
 Kenneth Lionel

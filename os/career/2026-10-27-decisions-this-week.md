@@ -5,6 +5,10 @@ Nothing is submitted, registered or sent until you do it.
 
 ## Update Fri 10-30, 15:45 (OUTCRY, fourth restart)
 
+- **Before you send Jordan Cila's email:** the draft says "I'm free this Friday (10/30), Monday (11/2) or Wednesday (11/4)".
+  Replace it with **"I'm free Monday (11/2), Wednesday (11/4) or Friday (11/6)"**, because today's slot is gone.
+  One more like it: **Jodie Gunzberg** ("Emory math to S&P Dow Jones") asks for a call "on a Monday, Wednesday or Friday
+  **this month**". Change that to "**in the next few weeks**" (the pack copy is fixed; /slop 0.0). No other current draft has a date that will go stale.
 - **Nothing S&T went out today.** The only messages in SHU Sent Items are the two Unity emails (Strawser at 12:41, Schild at 12:49).
   65 S&T emails are still in SHU Drafts. Send order: Jordan Cila (live thread), then the 4 follow-ups, then 15-20 first emails a day.
   The 97 stale 10-14 drafts are still mixed in with them (audit: `os/career/outreach/shu-drafts-audit-2026-10-30.md`).
@@ -13,8 +17,9 @@ Nothing is submitted, registered or sent until you do it.
   in SHU is still Dawn's from 10-29 ("no longer available" on Nov 9), plus John asking her on 10-29 for another time. SHU has no reply
   from Nasdaq since. If Jeff confirmed by phone or text, tell me and I'll lift the HOLD. If he hasn't, a flyer would advertise a
   speaker who has withdrawn.
-- **You attended the Finance Networking Forum** (12Twenty thank-you, 12:59 today). Send me the names of the people you talked to and
-  I'll draft thank-you notes for each. Those are the cheapest live conversations of the week, and they go cold after about 48 hours.
+- **You attended the Finance Networking Forum on Tue 10-27.** The 12Twenty thank-you only arrived today, so the follow-ups are already
+  3 days late. Send me the names of the people you talked to, plus one thing each of them said, and I'll fill the notes from
+  `os/career/calls/2026-10-30-forum-followups.md`. Send them this weekend or Monday at the latest.
 - **Winston Roberts** sent a Teams invite at 15:28 for a 15:30-16:00 meeting today.
 - **Schild:** your Unity spring course went to Dr. Alexander on his recommendation. Dr. Alexander decides whether it runs in spring.
 - **Lionsgate** (Tami Quintero) declined the Nov 20 Soho House event. The 2027 site visit is on hold until there's an RSVP process
