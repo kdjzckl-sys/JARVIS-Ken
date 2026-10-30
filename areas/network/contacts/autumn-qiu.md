@@ -16,7 +16,8 @@ next_touch: 2026-10-20
 crm: st
 priority: high
 pirate_overlap: false
-email: ""
+email: aqiu@nwfinancial.com
+email_status: verified
 email_pattern: "aqiu@nwfinancial.com"
 email_pattern_basis: "nw financial group published format (low confidence), constructed 2026-09-28 by bin/network/email_patterns.py. HYPOTHESIS — never observed."
 linkedin: https://www.linkedin.com/in/autumnqiu/
@@ -26,8 +27,8 @@ channel: linkedin
 channel_source: "Public LinkedIn profile URL returned by web search 2026-09-19 with no login. Result title read verbatim: 'Autumn Qiu - Analyst at NW Financial Group' - name, firm AND rank all match the first-party roster independently."
 channel_verified: verified
 channel_checked: 2026-09-19
-email_source: ""
-email_verified: ""
+email_source: "https://www.nwfinancial.com/about-the-firm/autumn-qiu/ (mailto:aqiu@nwfinancial.com printed under her name and the title Analyst on her own bio page; raw HTML via curl 2026-10-30)"
+email_verified: "2026-10-30"
 source_urls:
   - https://www.nwfinancial.com/about-the-firm/professionals/
 headline: "NJ public finance: what you model by hand"
@@ -116,6 +117,7 @@ Then stop. No third touch on a cold first contact.
 - 2026-09-19 - Sourced from NW Financial's first-party Professionals roster; public LinkedIn URL retrieved by search, no login. Nothing sent.
 - 2026-10-13 - Hoboken pass (geo check). **Not tagged `geo: hoboken`, status UNVERIFIED.** The firm's contact page lists six offices with HQ in Bloomfield; Hoboken (95 River Street) is one of them, and neither the roster nor anything else retrieved says which office she sits in. Her LinkedIn location was not fetched (never is). Both drafts asserted Hoboken and were rewritten to say "New Jersey" (LinkedIn note now 277 chars; email subject and body changed; both SLOP 0.0). **The Gmail draft saved 2026-09-29 to the pattern address aqiu@nwfinancial.com still carries the old "Public finance in Hoboken" text. Kenneth: delete it rather than send it.** Upgrade path: if her profile shows Hoboken as her location, add `geo: hoboken` with that as the basis. Nothing sent.
 - 2026-10-15 - Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Both old drafts retired, not deleted. Send 2026-10-05 -> 2026-10-20. Gate: SEND (analyst). Nothing sent.
+- 2026-10-30 - first-party address search: VERIFIED aqiu@nwfinancial.com, printed as a mailto under her name and 'Analyst' on her own NW Financial bio page (https://www.nwfinancial.com/about-the-firm/autumn-qiu/, raw HTML). Seat re-checked the same day: the Professionals roster still lists her as ANALYST in the Public Finance group. The 09-28 pattern guess happened to match; it is now observed, not constructed. Nothing sent.
 
 ## Notes
 
@@ -168,3 +170,8 @@ Hey Autumn, NW Financial's roster lists you as a Public Finance analyst at a New
 *Gate (score.py --level analyst, 2026-10-15):* MASS 32 / SIGNAL 84 / boilerplate 0% (batch of 24 in this pass: 14%) / SEND.
 
 Call days are tied to send date 2026-10-20. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. Follow-up: 21 days after the note actually goes out (the old 2026-11-16 cap was keyed to a 10-05 send and now moves with the send), the one follow-up above with no re-ask of the call; then stop. The 09-29 Gmail draft to the pattern address must be deleted, not sent.
+
+## First-party facts, re-retrieved 2026-10-30
+
+- Bio page (https://www.nwfinancial.com/about-the-firm/autumn-qiu/, raw HTML 2026-10-30): prints only her name, the title "Analyst", and the mailto aqiu@nwfinancial.com. No narrative bio, tenure or schooling is published, so none is claimed anywhere.
+- Roster (https://www.nwfinancial.com/about-the-firm/professionals/, raw HTML 2026-10-30): NW Financial lists her as an Analyst in the Public Finance group, one of five people printed at ANALYST rank there, under the page heading "Dedicated and Experienced Public Finance Professionals".
