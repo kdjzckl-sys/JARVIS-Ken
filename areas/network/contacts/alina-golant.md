@@ -109,6 +109,7 @@ Call days are tied to send date 2026-10-27. If it goes out later, swap in the ne
 
 - 2026-09-08 - Sourced. All five gate fields read verbatim off a page fetched directly this pass; no search snippet was used as a source. First touch drafted in the same pass - a person sourced with no first-touch draft is an incomplete record, not restraint (READ FIRST 33).
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-27 -> 2026-10-27. Gate: SEND. Nothing sent.
+- 2026-10-30 - first-party address search: none found (checked: https://fiasi.org/2026-2027-board-of-directors-biographies/ and https://fiasi.org/board_of_director/alina-golant-cfa/ raw HTML, the only address on either page is the Cloudflare-protected association inbox nauser@fiasi.org; SMBC publishes no named research or desk-strategist pages; web search found no SMBC-printed address). Seat re-checked the same day on FIASI's NEWER 2026-2027 board bios page: 'Currently, Alina works as a Senior Credit Analyst/Desk Strategist at SMBC.' Note: a search snippet of her individual FIASI page still shows an older UBS bio, but the page itself, fetched raw 2026-10-30, reads SMBC. email stays blank; alina_golant@smbcgroup.com remains an unobserved pattern.
 
 ## Notes
 

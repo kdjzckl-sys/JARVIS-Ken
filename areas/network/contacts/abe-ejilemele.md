@@ -83,6 +83,7 @@ years early, and those are the relationships this CRM has almost none of.
 
 - 2026-08-08 — Sourced by extro from Two Sigma's own article page (title stated in prose, article dated 2026-04-16, his quotes reproduced verbatim). No contact yet.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Both old drafts retired, not deleted. Send 2026-10-20 -> 2026-10-20. Gate: SEND (analyst). Nothing sent.
+- 2026-10-30 - first-party address search: none found (checked: https://www.twosigma.com/articles/how-new-seekers-summit-kick-started-one-quantitative-researchers-career-at-two-sigma/ raw HTML, the only mailto is the page's share link with no address; web search for an MIT thesis or paper under his name returned nothing). Seat re-checked the same day: the Two Sigma article still profiles him by name. email stays blank; abe.ejilemele@twosigma.com remains an unobserved pattern and this file's own rule (do not construct a @twosigma.com address) stands.
 
 ## Draft (retired 2026-10-15, superseded by the call-ask draft below) — first touch (LinkedIn connection note, send 2026-10-20)
 

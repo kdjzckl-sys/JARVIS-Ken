@@ -193,6 +193,7 @@ new contact — **this file already existed and was already overdue (`next_touch
 - 2026-07-28 — Sourced by extro from the SHU Alumni Board roster. No contact yet. First touch staged for 2026-09-14.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. No public first-party document names her; EDGAR 0. firstname.lastname@bofa.com confirmed (BofA Q3-2025 release); whether her group uses bofasecurities.com is unresolved.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-14 -> 2026-10-23. Gate: SEND. Nothing sent.
+- 2026-10-30 - first-party address search: none found (checked: https://advancement.shu.edu/about/alumni-board.html raw HTML, the only address is the Cloudflare-protected board inbox alumniboard@shu.edu; Bank of America prints no named sustainable-banking staff addresses, its sustainable-issuance page gives only the department inbox fixedincomeir@bofa.com; web search found nothing naming her with an address). Seat re-checked the same day: SHU alumni board still reads 'Alison Kruse is a Director at Bank of America in the Sustainable Banking Solutions Group, within the Global Corporate and Investment Bank.' email stays blank; alison.kruse@bofa.com remains an unobserved pattern.
 
 ## ⚠ pirate overlap
 

@@ -95,6 +95,7 @@ exists.
 ## Touchpoints
 - 2026-09-25 — Sourced from her own ladenburg.com bio (seat verbatim, LinkedIn link in the raw HTML). All five gate fields plus channel pass. Connection note drafted, 288 ch by `len()`. Staged 2026-10-19. Nothing sent.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 10/22 or Tue 10/27). Both old drafts retired, not deleted. Send 2026-10-19 -> 2026-10-19. Gate: SEND (vp). Nothing sent.
+- 2026-10-30 - first-party address search: none found (checked: https://www.ladenburg.com/destiny-hance raw HTML, no mailto or data-cfemail; https://www.ladenburg.com/equity-research raw HTML; web search, which returned only aggregators with masked addresses, wiza / fintool / marketscreener, none usable). Seat re-checked the same day: bio still reads 'Ms. Hance currently serves as the Associate Director of Research at Ladenburg Thalmann'; the research-team listing now files her under the Boca Raton location filter, not New York. LEAD, NOT VERIFIED: the Equity Research page's 'Contact Us' button is a Cloudflare-protected mailto that decodes to dbuch@ladenburg.com. That address is printed first-party but is NOT attributed to her or to any named person on the page, and nothing ties the surname Buch to her, so it is recorded here only as a department contact and must not be used as her address. email stays blank.
 
 ## Notes
 - Series 7, 86 and 87; BS Lynn University; MBA University of Florida (same bio page). Do not use these in a message. They are context, not hooks.

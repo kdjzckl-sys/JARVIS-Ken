@@ -119,6 +119,7 @@ to the person whose day the question actually fits.
 ## Touchpoints
 
 - 2026-08-19 — Sourced by extro. Department page then one named bio, both first-party, both retrieved. All five gate fields pass; channel solved twice (direct dial plus firm-published LinkedIn URL). Entered with a draft. **No contact made.**
+- 2026-10-30 - first-party address search: none found (checked: https://firstmanhattan.com/team/pau-dickson raw HTML, no mailto or data-cfemail, contact is a 'Send Message' web form plus the 212.756.3395 dial; the bio's own 'Download vCard' file, fetched 2026-10-30, carries name, title, address and phone but NO EMAIL line; web search for the pattern string returned only aggregators). Seat re-checked the same day: bio still reads 'Dickson Pau is a Research Associate covering the Large-Cap Technology sector.' email stays blank; dpau@firstmanhattan.com remains an unobserved pattern.
 
 ## Draft — first touch (LinkedIn connection request with note)
 

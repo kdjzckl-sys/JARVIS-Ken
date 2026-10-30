@@ -143,6 +143,7 @@ Then stop. No third touch on a cold first contact.
 ## Touchpoints
 - 2026-09-15 — Sourced from STANY's first-party Officers/Directors roster. Nothing sent.
 - 2026-09-19 — **UNBLOCKED.** Public LinkedIn URL retrieved by search, no login. `channel_verified` none → verified; `next_touch` 2027-02-03 → 2026-12-04; chase trigger rewritten relative to the real send. Nothing sent.
+- 2026-10-30 - first-party address search: none found (checked: https://stany.org/board raw HTML, no mailto or data-cfemail for any director; StoneX publishes no broker-dealer-sales staff page; web search found only StoneX support inboxes and other employees' addresses, which show a firstname.lastname format but are not her address). Seat re-checked the same day: STANY's board page still reads 'Aisling Ryan, is a Director, Broker Dealer Sales at StoneX Group Inc in New York.' email stays blank; aisling.ryan@stonex.com remains an unobserved pattern.
 
 ## Notes
 Sourced during the 2026-09-15 daily pass specifically to serve the junior-tier

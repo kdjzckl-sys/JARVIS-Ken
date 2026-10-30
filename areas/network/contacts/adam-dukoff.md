@@ -100,6 +100,7 @@ Then stop.
 
 ## Touchpoints
 - 2026-09-15 — Sourced from Third Avenue's own team page. Nothing sent.
+- 2026-10-30 - first-party address search: none found (checked: https://www.thirdave.com/our-team/adam-dukoff raw HTML, the only addresses are the firm-wide clientservice@thirdave.com mailtos; web search for 'Dukoff' plus thirdave.com returned only an aggregator, fintool). Seat re-checked the same day: bio still reads 'Mr. Dukoff is a Research Analyst on the Third Avenue Real Estate team.' email stays blank; adukoff@thirdave.com remains an unobserved pattern.
 
 ## Notes
 Third Avenue's roster index is at `https://www.thirdave.com/thirdave-team`;
