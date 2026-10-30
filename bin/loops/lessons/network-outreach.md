@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-04-daily-networking-pass.md|14737|20260906010100 -->
+<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md.best.bak|21133|20260906010100 -->
 ## Lessons (newest first)
 - [les-00066] helpful=0 harmful=0 seen=2026-10-30 [2026-10-30] Every follow-up trigger in a draft pairs a dated no-reply window with a narrower second question and an explicit terminal state: the 09-04 brief gives each of the four drafts a follow-up at 14, 21 or 30 days with one reply-in-thread or DM, then a park date with a re-open condition (for example "no earlier than 2027-01-11 and only on a Roberts & Ryan internship posting", or "re-open on a Dimensional launch"), so the next pass can tell when a contact is finished instead of re-queuing it indefinitely.
 - [les-00065] helpful=0 harmful=0 seen=2026-10-30 [2026-10-30] Evidence: the 09-02 pass found that Droussiotis and Wood (both overdue and unblocked) were missing from the 09-01 send queue. It did this by comparing each file's `next_touch` to the queue. It then ran one `grep` for `next_touch:` across all files and found 15 more contacts going overdue between 09-03 and 09-09, with 09-08 the crowded day. That is the same date as the add/drop deadline. A reader can re-run the sweep, and it shows which files will fall through next.
