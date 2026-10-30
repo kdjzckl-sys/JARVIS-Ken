@@ -152,6 +152,23 @@ describe("blocked paths", () => {
     expect(exec.outbox).toHaveLength(0);
   });
 
+  // P3-1: malformed markers used to slip past the server guard.
+  it("a malformed fill-in marker still blocks the send", async () => {
+    for (const body of [
+      "Hi Ines,\n\nThe total is [[ fill: the amount ]].\n\nRae",
+      "Hi Ines,\n\nThe total is [[fill: the ] amount]].\n\nRae",
+      "Hi Ines,\n\nThe total is [[fill: the amount\n\nRae",
+      `Hi Ines,\n\nThe total is [[fill: ${"x".repeat(250)}]].\n\nRae`,
+      "Hi Ines,\n\nThe total is [[FILL]].\n\nRae",
+      "Hi Ines,\n\nThe total is [[\tfill - amount]].\n\nRae",
+    ]) {
+      const dec = await seedDecision(db, a.userId, body);
+      expect(await approveDecision(deps(true), ctx(a), dec, 1)).toMatchObject({ ok: false, code: "needs_fill_in" });
+      expect(await executions(dec)).toBe(0);
+    }
+    expect(exec.outbox).toHaveLength(0);
+  });
+
   it("a killed decision cannot be executed", async () => {
     const dec = await seedDecision(db, a.userId);
     await killDecision(db, a.userId, dec, T0);

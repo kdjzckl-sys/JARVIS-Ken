@@ -77,9 +77,54 @@ export async function openPglite(dataDir?: string): Promise<Db> {
 
 // ---------------------------------------------------------------------------- node-postgres
 
-export async function openPg(connectionString: string): Promise<Db> {
+export interface PgPoolConfig {
+  connectionString: string;
+  max: number;
+  idleTimeoutMillis: number;
+  ssl?: { ca: string; rejectUnauthorized: true };
+}
+
+const PEM_CERT_RE = /-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/;
+
+/** Connection-string parameters node-postgres turns into TLS settings. They override `ssl`. */
+function tlsParamsIn(connectionString: string): string[] {
+  const q = connectionString.indexOf("?");
+  if (q === -1) return [];
+  return [...new URLSearchParams(connectionString.slice(q + 1)).keys()].filter(
+    (k) => k.toLowerCase().startsWith("ssl") || k.toLowerCase() === "uselibpqcompat",
+  );
+}
+
+/**
+ * The connection string is the boundary, so its transport is pinned in code, not left to
+ * whatever query string it carries. In production (NODE_ENV=production, or on Vercel) TLS is
+ * verified against KEEL_DB_CA_PEM (the Supabase project's CA, PEM text; literal "\n" accepted)
+ * with rejectUnauthorized: true, and it throws when the CA is missing or malformed. node-postgres
+ * merges connection-string parameters OVER this object, so a DATABASE_URL carrying any ssl*
+ * parameter (sslmode=disable would silently win) is refused. Outside production a CA, if set, is
+ * used the same way; without one the string is passed as is (a local Postgres).
+ */
+export function pgPoolConfig(connectionString: string, env: NodeJS.ProcessEnv = process.env): PgPoolConfig {
+  const config: PgPoolConfig = { connectionString, max: 3, idleTimeoutMillis: 10_000 };
+  const production = env.NODE_ENV === "production" || !!env.VERCEL;
+  const rawCa = env.KEEL_DB_CA_PEM?.trim();
+  if (!rawCa) {
+    if (production) throw new Error("KEEL_DB_CA_PEM is required in production: the database connection must verify TLS.");
+    return config;
+  }
+  const ca = rawCa.replace(/\\n/g, "\n");
+  if (!PEM_CERT_RE.test(ca)) throw new Error("KEEL_DB_CA_PEM is not a PEM certificate.");
+  const conflicting = tlsParamsIn(connectionString);
+  if (conflicting.length > 0) {
+    throw new Error(`DATABASE_URL must not carry TLS parameters (${conflicting.join(", ")}); TLS is configured in code.`);
+  }
+  config.ssl = { ca, rejectUnauthorized: true };
+  return config;
+}
+
+export async function openPg(connectionString: string, env: NodeJS.ProcessEnv = process.env): Promise<Db> {
   const { default: pg } = await import("pg");
-  const pool = new pg.Pool({ connectionString, max: 3, idleTimeoutMillis: 10_000 });
+  const pool = new pg.Pool(pgPoolConfig(connectionString, env));
   return {
     kind: "pg",
     query: async <T,>(sql: string, params: unknown[] = []) => {

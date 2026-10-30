@@ -16,12 +16,29 @@ export function monthlyBudgetUsd(env: NodeJS.ProcessEnv = process.env): number {
   return Number.isFinite(n) && n >= 0 ? n : DEFAULT_MONTHLY_BUDGET_USD;
 }
 
+const LOOPBACK_APP_HOSTS = new Set(["127.0.0.1", "localhost", "[::1]", "::1"]);
+
 /**
- * Dev sign-in and the "run a pass now" button. Only with KEEL_DEV_LOGIN=true and never on Vercel.
- * It only ever signs in the fixture user (rae@example.com), who has only fixture data.
+ * Dev sign-in and the "run a pass now" button. It only ever signs in the fixture user
+ * (rae@example.com), who has only fixture data. The gate has to PROVE it is local rather than
+ * trust one variable: off unless KEEL_DEV_LOGIN is exactly "true", and off on any sign of a real
+ * deployment (any Vercel system variable, Google sign-in configured, or a non-loopback
+ * KEEL_APP_URL). A real-account deployment never has dev tools. Unparseable KEEL_APP_URL = off.
  */
 export function devToolsEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
-  return env.KEEL_DEV_LOGIN === "true" && env.VERCEL !== "1";
+  if (env.KEEL_DEV_LOGIN !== "true") return false;
+  if (env.VERCEL || env.VERCEL_ENV || env.VERCEL_URL) return false;
+  if (googleOAuthEnabled(env)) return false;
+  if (env.KEEL_APP_URL) {
+    let host: string;
+    try {
+      host = new URL(env.KEEL_APP_URL).hostname;
+    } catch {
+      return false;
+    }
+    if (!LOOPBACK_APP_HOSTS.has(host)) return false;
+  }
+  return true;
 }
 
 /** Google sign-in + connect. Off unless configured AND switched on. */

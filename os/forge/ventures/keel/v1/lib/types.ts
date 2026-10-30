@@ -2,6 +2,12 @@
 // component can use it without pulling a server module across the RSC boundary.
 
 export type DecisionKind = "reply" | "calendar_move" | "nudge";
+/**
+ * Which executor runs an approval. Phase 1 wires only "fake" (the DB CHECK allows nothing else);
+ * the other names exist so every safety string is chosen from the executor actually wired, never
+ * from the send flag (ultron P2-5 / G5).
+ */
+export type ExecutorName = "fake" | "gmail" | "gcal";
 export type DecisionStatus = "pending" | "held" | "killed" | "approved" | "executed" | "blocked" | "failed";
 export type DecideAction = "approve" | "hold" | "kill";
 
@@ -74,6 +80,8 @@ export interface QueueView {
   lastRun: RunView | null;
   budget: { spentUsd: number; capUsd: number; paused: boolean };
   sendEnabled: boolean;
+  /** The executor wired on this server. Every "what happens if you approve" string derives from it. */
+  executor: ExecutorName;
   devTools: boolean;
   fetchedAt: string;
 }
@@ -85,8 +93,15 @@ export interface DecideResponse {
   message: string;
 }
 
-/** A draft that still contains a fill-in can't be approved; the human must finish it. */
-export const FILL_IN_RE = /\[\[fill:[^\]]{0,200}\]\]/i;
+/**
+ * A draft that still contains a fill-in can't be approved; the human must finish it. Matches the
+ * OPENING of a marker only, so a malformed one still blocks: a space after the brackets, a "]"
+ * inside it, no closing brackets, any length, any case. Not global: .test() stays stateless.
+ */
+export const FILL_IN_RE = /\[\[\s*fill\b/i;
+
+/** For highlighting only (the gate is FILL_IN_RE): a marker from its opening to "]]" or line end. */
+export const FILL_IN_SPAN_RE = /(\[\[\s*fill\b[^\n]*?(?:\]\]|$))/gim;
 
 export function draftBody(d: Draft): string {
   return d.kind === "calendar_move" ? d.notify.body : d.body;

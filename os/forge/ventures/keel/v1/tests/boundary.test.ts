@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { devToolsEnabled, googleOAuthEnabled } from "@/lib/config";
 import { resetDbForTests } from "@/lib/db";
+import { pgPoolConfig } from "@/lib/db/client";
 import { checkCronAuth } from "@/lib/http/cron";
 import { isSameOrigin } from "@/lib/http/guard";
 import { assertLoopback, providerFromEnv } from "@/lib/model";
@@ -133,5 +134,63 @@ describe("request guards and feature gates", () => {
     expect(devToolsEnabled(env({ KEEL_DEV_LOGIN: "true" }))).toBe(true);
     expect(devToolsEnabled(env({ KEEL_DEV_LOGIN: "true", VERCEL: "1" }))).toBe(false);
     expect(googleOAuthEnabled(env({ KEEL_GOOGLE_OAUTH_ENABLED: "true" }))).toBe(false);
+  });
+
+  // P2-1: the gate has to prove it is local, not trust one Vercel system variable.
+  it("dev tools stay off on any sign of a real deployment", () => {
+    const on = { KEEL_DEV_LOGIN: "true" };
+    const fullOAuth = {
+      KEEL_GOOGLE_OAUTH_ENABLED: "true",
+      GOOGLE_CLIENT_ID: "test-client.apps.googleusercontent.com",
+      GOOGLE_CLIENT_SECRET: "test-client-secret",
+      KEEL_APP_URL: "http://localhost:3070",
+      KEEL_TOKEN_KEYS: "1:AAAA",
+      KEEL_COOKIE_SECRET: "c".repeat(64),
+    };
+    expect(devToolsEnabled(env({ ...on, VERCEL_ENV: "production" }))).toBe(false);
+    expect(devToolsEnabled(env({ ...on, VERCEL_ENV: "preview" }))).toBe(false);
+    expect(devToolsEnabled(env({ ...on, VERCEL_URL: "keel-abc123.vercel.app" }))).toBe(false);
+    expect(devToolsEnabled(env({ ...on, VERCEL: "true" }))).toBe(false);
+    expect(devToolsEnabled(env({ ...on, KEEL_APP_URL: "https://keel.example.com" }))).toBe(false);
+    expect(devToolsEnabled(env({ ...on, KEEL_APP_URL: "http://127.0.0.1.nip.io:3070" }))).toBe(false);
+    expect(devToolsEnabled(env({ ...on, KEEL_APP_URL: "not a url" }))).toBe(false);
+    expect(devToolsEnabled(env({ ...on, ...fullOAuth }))).toBe(false);
+    // Loopback origins are still local.
+    for (const u of ["http://localhost:3070", "http://127.0.0.1:3070", "http://[::1]:3070"]) {
+      expect(devToolsEnabled(env({ ...on, KEEL_APP_URL: u }))).toBe(true);
+    }
+  });
+});
+
+// P2-2 (code half): the database transport is pinned in code. The live pg_stat_ssl check waits
+// for a real project.
+describe("database TLS", () => {
+  const URL_PLAIN = "postgresql://keel_app:pw@db.abcdefgh.supabase.co:5432/postgres";
+  const CA = "-----BEGIN CERTIFICATE-----\nMIIBnotarealcertificate\n-----END CERTIFICATE-----";
+
+  it("production requires a CA and verifies TLS against it", () => {
+    expect(() => pgPoolConfig(URL_PLAIN, env({ NODE_ENV: "production" }))).toThrow(/KEEL_DB_CA_PEM/);
+    expect(() => pgPoolConfig(URL_PLAIN, env({ VERCEL: "1" }))).toThrow(/KEEL_DB_CA_PEM/);
+    expect(() => pgPoolConfig(URL_PLAIN, env({ NODE_ENV: "production", KEEL_DB_CA_PEM: "not a pem" }))).toThrow(/PEM/);
+    const c = pgPoolConfig(URL_PLAIN, env({ NODE_ENV: "production", KEEL_DB_CA_PEM: CA }));
+    expect(c.ssl).toEqual({ ca: CA, rejectUnauthorized: true });
+    expect(c.connectionString).toBe(URL_PLAIN);
+    // An env var that holds the PEM with literal \n escapes still works.
+    const escaped = pgPoolConfig(URL_PLAIN, env({ NODE_ENV: "production", KEEL_DB_CA_PEM: CA.replace(/\n/g, "\\n") }));
+    expect(escaped.ssl).toEqual({ ca: CA, rejectUnauthorized: true });
+  });
+
+  it("refuses a connection string whose TLS parameters would override the code", () => {
+    for (const q of ["sslmode=disable", "sslmode=require", "sslmode=no-verify", "ssl=false", "sslrootcert=system", "SSLMODE=disable", "uselibpqcompat=true"]) {
+      expect(() => pgPoolConfig(`${URL_PLAIN}?${q}`, env({ NODE_ENV: "production", KEEL_DB_CA_PEM: CA }))).toThrow(/TLS parameters/);
+    }
+    expect(pgPoolConfig(`${URL_PLAIN}?application_name=keel`, env({ NODE_ENV: "production", KEEL_DB_CA_PEM: CA })).ssl).toEqual({
+      ca: CA,
+      rejectUnauthorized: true,
+    });
+  });
+
+  it("outside production, no CA means a plain local connection", () => {
+    expect(pgPoolConfig("postgresql://localhost:5432/keel", env({})).ssl).toBeUndefined();
   });
 });
