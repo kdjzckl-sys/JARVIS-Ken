@@ -177,6 +177,7 @@ said, and do **not** convert the reply into a meeting ask on the spot.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. EDGAR 'Reid Noch' 0. first.last@tdsecurities.com confirmed (Limpert 2026-02-20, Sabnis 2025-06-06).
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-14 -> 2026-10-23. Gate: SEND. Nothing sent.
 - 2026-10-26 — Kenneth APPLIED to TD Securities 2027 Invest in Success (Workday R_1515362), reported 10-26. Role file: areas/career/roles/td-securities-first-look-invest-in-success.md. If he messages Noch now, the angle is "I just applied to Invest in Success". The Tue 10/27 / Thu 10/29 ask in the 10-15 draft is stale: it breaks the Mon/Wed/Fri rule (10-20), so rewrite the ask before sending. Nothing sent.
+- 2026-10-30 - first-party address search: none found (checked: tdsecurities.com/ca/en/bid-out-episode-84 raw HTML - 'Reid Noch, Vice President, Sales & Trading, TD Securities', episode dated Aug. 17, 2026, no address; FINRA BrokerCheck public search - Reid Levi Noch, CRD 6675503, BC Active, TD Securities (USA) LLC, New York (seat current); EDGAR full-text 'Reid Noch' = 0; web search name + TD Securities = no first-party hit). first.last@tdsecurities.com stays a pattern. email left blank. Nothing sent.
 
 ## Notes
 

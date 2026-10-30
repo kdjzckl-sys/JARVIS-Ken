@@ -236,6 +236,7 @@ After sending: `py -3 bin/network/mark_sent.py kristina-ruggeri`. A reply or boo
 - 2026-08-05 — Sourced by extro from Argus Research's own People page (seat, both portfolio mandates, tenure, prior employer, credentials, all verbatim). **Gated on channel. No contact.**
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. Argus OurPeople bio confirms her, no email; EDGAR 0. flast@argusresearch.com (akelleher@, 2021 filing). Login-gated reports not used.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-17 -> 2026-10-22. Gate: SEND. Nothing sent.
+- 2026-10-30 - first-party address search: none found (checked: argusresearch.com/AboutUs/OurPeople.aspx raw HTML - seat still 'Kristina covers Industrial stocks for Argus' + PM of the High-Yield and Mid-Cap theme portfolios, no mailto or cfemail; argusresearch.com SponsoredResearchReports.aspx - no address; Argus ContactUs.aspx returned 404 today; MoneyShow speaker pages (moneyshow.com/expert/a9175233.../kristina-ruggeri and the June 2026 accredited-virtual-expo speaker page) - bio only, MoneyShow's own support@ only; EDGAR full-text 'Kristina Ruggeri' = 0; web search kruggeri@argusresearch.com = 0). Argus reports on Yahoo are login-gated, not used. email left blank. Nothing sent.
 
 ## ⚠ CORRECTION 2026-08-06 — she is NOT peer-tier, and this file said she was
 

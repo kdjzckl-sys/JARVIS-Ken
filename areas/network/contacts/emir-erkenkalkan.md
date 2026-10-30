@@ -104,6 +104,7 @@ Then stop. No third touch on a cold first contact.
 
 ## Touchpoints
 - 2026-09-15 — Sourced from Royce's own bio page. Nothing sent.
+- 2026-10-30 - first-party address search: none found (checked: royceinvest.com/people/emir-erkenkalkan raw HTML - seat still 'Analyst', 'joined Royce in 2026', Small-Cap Quality Value Team; all 8 cfemail tokens decode to the template placeholder name@domain.com, not an address; the page heading prints 'Emir Erkrenkalkan' while the bio body prints 'Erkenkalkan' twice; web search name + Royce = 0 relevant hits; prior EDGAR 'eerkenkalkan' = 0). email left blank. Nothing sent.
 
 ## Notes
 Royce's roster (`https://www.royceinvest.com/people/`) is a good junior-tier

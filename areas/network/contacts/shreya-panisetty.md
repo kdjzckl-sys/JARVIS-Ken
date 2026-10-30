@@ -98,6 +98,7 @@ Then stop. No third touch on a cold first contact.
 
 ## Touchpoints
 - 2026-09-15 — Sourced from Rutgers Business School's dated news page. Nothing sent.
+- 2026-10-30 - first-party address search: none found (checked: business.rutgers.edu rising-stars news page raw HTML - 'Shreya Panisetty, an ICG analyst NAM Fixed Income Credit, Citi Bank, graduated in 2024', only accessibility@rutgers.edu on the page; FINRA BrokerCheck public search 'Shreya Panisetty' = 0 hits; no Citi first-party page names her). Seat NOT re-confirmable first-party beyond the Rutgers page; no move signal found either, so status unchanged. email left blank. Nothing sent.
 
 ## Notes
 **Surface finding worth keeping.** University **"young alumni / rising stars /

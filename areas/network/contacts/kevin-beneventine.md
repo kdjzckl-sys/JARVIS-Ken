@@ -80,6 +80,7 @@ one.** Firm switchboard (914) 816-4633.
 - 2026-10-22 - Door swap (OUTCRY small-firm-2027-fi batch 2): now the Belle Haven door. blocked_by cleared, crm: st, next_touch 2026-10-26, alumni-style LinkedIn note staged. headline retired. Nothing sent.
 
 - 2026-09-02 — Sourced by extro from Belle Haven's own team page and contact page. All five gate fields pass. **Not drafted, not staged — `blocked_by: andres-falcon-gimenez.md` (one door per house).** No contact made.
+- 2026-10-30 - first-party address search: none found (checked: bellehaven.com/team/ raw HTML with cfemail decode - bio present, seat still 'Assistant Portfolio Manager ... a role he stepped into in 2026', taxable strategies, no address; bellehaven.com/contact/, /blog/, /press/, /strategies/ and the site search ?s=Beneventine - only the generic service@bellehaven.com; EDGAR full-text 'Beneventine' = 0 hits; web search name + bellehaven.com = 0). email left blank; beneventinek@ stays a pattern. Door: he IS the Belle Haven door (andres-falcon-gimenez.md and matt-thomas.md carry blocked_by this file) and his LinkedIn note is already staged in outbox/2026-10-22-shu-fi-2/, so no email draft. Nothing sent.
 
 ## Notes
 

@@ -118,6 +118,7 @@ Vehec's low-collision name).
 ## Touchpoints
 
 _(none — never contacted)_
+- 2026-10-30 - first-party address search: none found (checked: EDGAR full-text 'Edward J. Graber' = 3 hits - Columbus McKinnon 8-K EX-10.1 filed 2026-09-22 (signature block 'Senior Vice President', M&T Bank as a Lender, no notice address, no email), Magnetek SC TO-T/A EX-99.B3 2015-09-02 (signature block 'Vice President', no email), Computer Task Group 8-K EX-10.1 2005-04-22 (M&T as Administrative Agent; notice block 'Attention: Mr. Edward J. Graber, Vice President', One Fountain Plaza, Buffalo, telephone and telecopier only, no email; 21 years old, so that phone is NOT recorded as current); web search egraber@mtb.com = no first-party hit). Seat current per the 2026-09-22 signature block. email left blank. Nothing sent.
 
 ## Send date — why 2027-01-07
 
