@@ -44,8 +44,16 @@ export async function newSession(db: Db, userId: string): Promise<string> {
 
 let seq = 0;
 
-/** Insert one inbox item + one pending reply decision for the user, directly (no worker). */
-export async function seedDecision(db: Db, userId: string, body = "Hi Ines,\n\nHere is the data room.\n\nRae"): Promise<string> {
+/**
+ * Insert one inbox item + one pending reply decision for the user, directly (no worker).
+ * `source` is the inbox item's provenance (default 'fixture', the only one the fake executor may run).
+ */
+export async function seedDecision(
+  db: Db,
+  userId: string,
+  body = "Hi Ines,\n\nHere is the data room.\n\nRae",
+  opts: { source?: "fixture" | "gmail" | "gcal" } = {},
+): Promise<string> {
   seq++;
   const draft: Draft = {
     kind: "reply",
@@ -57,8 +65,8 @@ export async function seedDecision(db: Db, userId: string, body = "Hi Ines,\n\nH
   return withUser(db, userId, async (tx) => {
     const item = await tx.query<{ id: string }>(
       `insert into keel.inbox_items (user_id, source, external_id, kind, occurred_at, counterpart_addr, subject, body_text)
-       values ($1, 'fixture', $2, 'email_in', now(), 'ines.halvorsen@example.com', 'Next steps', 'Can you send the data room?') returning id`,
-      [userId, `seed-${seq}`],
+       values ($1, $3, $2, 'email_in', now(), 'ines.halvorsen@example.com', 'Next steps', 'Can you send the data room?') returning id`,
+      [userId, `seed-${seq}`, opts.source ?? "fixture"],
     );
     const d = await tx.query<{ id: string }>(
       `insert into keel.decisions (user_id, inbox_item_id, kind, title, who, why, context, draft, model)

@@ -5,6 +5,10 @@ import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes, ti
 // Token blob layout: [format=1][keyId][iv:12][tag:16][ciphertext]
 // Keys: KEEL_TOKEN_KEYS="1:<base64 32 bytes>,2:<base64 32 bytes>". The highest id encrypts; any
 // listed id decrypts, so rotation is: add a new id, re-encrypt, then drop the old one.
+// Rotation reads the key id from EACH blob (tokenKeyId(blob)), never from
+// google_connections.token_key_id: after a re-consent that returns no new refresh token, the kept
+// refresh blob can be under an older key than the column says (ultron P3-3). No re-encryption
+// script exists yet; write it before the first rotation.
 // AAD binds each blob to its row and column: a ciphertext copied to another user will not open.
 
 const FORMAT = 1;

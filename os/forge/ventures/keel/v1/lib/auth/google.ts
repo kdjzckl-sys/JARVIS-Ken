@@ -214,6 +214,12 @@ export async function completeCallback(
   });
   if (!userId) return { ok: false, code: "account_conflict" };
 
+  // KEY ROTATION (ultron P3-3): token_key_id below records the key that encrypted the ACCESS
+  // token. On a re-consent without a new refresh token, the old refresh blob is kept (coalesce)
+  // and may still be under an older key, so the column can't describe both blobs. Any rotation or
+  // re-encryption must read the key id from EACH blob (tokenKeyId(blob), lib/crypto/tokens.ts),
+  // never from this column, and the re-encryption script has to exist before an old key is
+  // dropped. Dropping a key that a refresh blob still uses fails closed: forced re-consent.
   const ring = parseKeyRing(env.KEEL_TOKEN_KEYS);
   const accessEnc = encryptToken(ring, tok.access_token, tokenAad(userId, "access_token_enc"));
   const refreshEnc = tok.refresh_token ? encryptToken(ring, tok.refresh_token, tokenAad(userId, "refresh_token_enc")) : null;
@@ -230,4 +236,10 @@ export async function completeCallback(
          token_key_id = excluded.token_key_id,
          access_token_expires_at = excluded.access_token_expires_at,
          status = 'active'`,
-      [userId, sub, email
+      [userId, sub, email, [...granted], accessEnc, refreshEnc, ring.current, expiresAt.toISOString()],
+    ),
+  );
+
+  const s = await createSession(deps.db, userId, deps.userAgent ?? null, now);
+  return { ok: true, userId, sessionToken: s.token, expiresAt: s.expiresAt };
+}
