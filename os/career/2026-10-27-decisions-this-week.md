@@ -5,10 +5,9 @@ Nothing is submitted, registered or sent until you do it.
 
 ## Update Fri 10-30, 15:45 (OUTCRY, fourth restart)
 
-- **Before you send Jordan Cila's email:** the draft says "I'm free this Friday (10/30), Monday (11/2) or Wednesday (11/4)".
-  Replace it with **"I'm free Monday (11/2), Wednesday (11/4) or Friday (11/6)"**, because today's slot is gone.
-  One more like it: **Jodie Gunzberg** ("Emory math to S&P Dow Jones") asks for a call "on a Monday, Wednesday or Friday
-  **this month**". Change that to "**in the next few weeks**" (the pack copy is fixed; /slop 0.0). No other current draft has a date that will go stale.
+- **Stale dates: fixed in SHU Drafts at 17:50, so nothing for you to do.** Jordan Cila's draft now offers "Monday (11/2), Wednesday
+  (11/4) or Friday (11/6)" instead of "this Friday (10/30)". Jodie Gunzberg's now asks for a call "in the next few weeks" instead of
+  "this month". No other current draft has a date that will go stale.
 - **Nothing S&T went out today.** The only messages in SHU Sent Items are the two Unity emails (Strawser at 12:41, Schild at 12:49).
   65 S&T emails are still in SHU Drafts. Send order: Jordan Cila (live thread), then the 4 follow-ups, then 15-20 first emails a day.
   The 97 stale 10-14 drafts are still mixed in with them (audit: `os/career/outreach/shu-drafts-audit-2026-10-30.md`).
