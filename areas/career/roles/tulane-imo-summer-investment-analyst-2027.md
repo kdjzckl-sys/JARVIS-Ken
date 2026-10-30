@@ -25,7 +25,7 @@ resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-10-29
+revisit: 2026-11-12
 ---
 
 # Tulane University — Summer Investment Analyst, Investment Management Office (Summer 2027)
@@ -117,3 +117,4 @@ below is used.
 - 2026-09-29 — revisit came due. Oracle REST requisition 1838 (site CX_2) still live, posted 2026-09-02, ExternalPostedEndDate null — no deadline. The open question that caps it at `unverified` (whether a non-Tulane student can apply through Tulane's student portal) is not answerable from the posting; still `unverified`, not promoted. Next revisit 2026-10-13.
 - 2026-10-15 - Overdue revisit actioned: Oracle HCM REST req 1838 still returns HTTP 200 with a body; eligibility question still unresolved first-party. Held unverified, no packet promotion. Revisit 10-29.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=ask (White Plains, NY (Westchester)).
+- 2026-10-30 (hunter daily): overdue revisit actioned. Oracle HCM REST req 1838 HTTP 200: 1 item(s), title 'Summer Investment Analyst - Investment Management Office', ExternalPostedEndDate None. Whether a non-Tulane student can apply is still not answerable first-party; held unverified, no promotion. Revisit 11-12.

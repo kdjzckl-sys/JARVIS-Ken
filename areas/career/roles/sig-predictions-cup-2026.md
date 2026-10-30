@@ -31,7 +31,7 @@ ats: "n/a (2026-10-12) - registration is an account on the platform; no resume u
 reviewed: "2026-10-26 (OUTCRY: rules + register page re-read live; packet final)"
 sourced: 2026-10-12
 applied: ""
-revisit: 2026-10-30
+revisit: 2026-11-03
 program: not-insight
 seat: remote
 seat_note: "Remote (online platform)"
@@ -152,3 +152,4 @@ trade.
   stated) takes the slot instead. Reversible by Kenneth if competitions are outside the rule; the
   ten-minute registration still works without a queue slot.
 - 2026-10-27 (hunter): seat field was missing after the 10-26 revival, so seat_gate --check failed. Set seat=remote from location "Remote (online platform)". No other change.
+- 2026-10-30 (hunter daily): revisit actioned. sig.thesuper.market read 10-29 17:20: 'Midterm Elections Tournament Ends in 5 d 19 h' (~11-04 midday). Still open 79, packet drafted. seat_gate FAIL (unpaid non-insight) stands: Kenneth's 10-26 revival, his call, not hunter's. Revisit 11-03.

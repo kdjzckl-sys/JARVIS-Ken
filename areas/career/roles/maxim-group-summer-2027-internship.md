@@ -29,7 +29,7 @@ ats: "pass (2026-10-15) - S&T page, hard checks pass; 13.3% coverage vs a progra
 reviewed: ""
 sourced: 2026-10-15
 applied: ""
-revisit: 2026-10-29
+revisit: 2026-11-12
 ---
 
 # Maxim Group — Summer 2027 Internship (Not Open)
@@ -76,3 +76,4 @@ are available to attend." Cohort dates are TBD, so the cohort line is his to fil
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Maxim careers API HTTP 200: still "Summer 2027 Internship (Not Open)", "Applications are being accepted through December". Stays watch.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Midtown corporate office).
 - 2026-10-22: Revisit was due today; not re-read this pass (apply URL slug still reads 'not-open'). Pushed to 10-29.
+- 2026-10-30 (hunter daily): overdue revisit actioned. Maxim careers API HTTP 200: id 19 'Summer 2027 Internship (Not Open)'. Not open; held watch. Revisit 11-12.

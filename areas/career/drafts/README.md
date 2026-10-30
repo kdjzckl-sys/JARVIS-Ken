@@ -7,6 +7,7 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-01 | 2 | Nomura Corporate Research and Asset Management Inc. (NCRAM) - 2027 Nomura Corporate Research & Asset Management (NCRAM) Su | yes | 74 | BUYSIDE-SELLSIDE | pending | no | [nomura-ncram-summer-analyst-2027](nomura-ncram-summer-analyst-2027.md) |
+| 2026-11-01 | 2 | Guidepoint - Business Development Intern (Class of 2028) | no | 49 | SALES | pending | no | [guidepoint-bd-intern-class-2028](guidepoint-bd-intern-class-2028.md) |
 | 2026-11-06 | 7 | State Street Corporation (State Street Markets) - State Street - Markets Rising Junior Summer Internship 2027 | yes | 81 | S&T | pending | no | [state-street-markets-rising-junior-summer-2027](state-street-markets-rising-junior-summer-2027.md) |
 | 2026-11-13 | 14 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
 | 2026-11-15 | 16 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
@@ -35,9 +36,12 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | rolling | rolling | Lazard Asset Management LLC - 2027 Portfolio Manager Summer Internship | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [lazard-am-portfolio-manager-summer-internship-2027](lazard-am-portfolio-manager-summer-internship-2027.md) |
 | rolling | rolling | HOF Capital - Venture Capital Investment Intern Fall 2026 | yes | 80 | AI FOUNDER | pending | no | [hof-capital-vc-investment-intern](hof-capital-vc-investment-intern.md) |
 | rolling | rolling | Sponsors for Educational Opportunity (SEO) - SEO Career | yes | 78 | S&T | pending | no | [seo-career-financial-services](seo-career-financial-services.md) |
-| rolling | rolling | Flow Traders - Quantitative Trading Intern Summer 2027 | yes | 75 | S&T | pending | no | [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md) |
 | rolling | rolling | Brownstone Investment Group, LLC - Internships (rolling; resume and cover letter to interns@bro | yes | 70 | S&T | pending | no | [brownstone-investment-group-internship-2027](brownstone-investment-group-internship-2027.md) |
 | rolling | rolling | Capula Investment Management - 2027 Trading and Research Summer Internship | no | 43 | BUYSIDE-SELLSIDE | pending | no | [capula-2027-trading-and-research-summer-internship](capula-2027-trading-and-research-summer-internship.md) |
+
+## Live roles scoring >=70 with NO packet (hunter owes these)
+
+- Flow Traders - Quantitative Trading Intern Summer 2027 (score 75, eligible yes, closes rolling) - `areas/career/roles/flow-traders-quantitative-trading-intern-s2027.md`
 
 ## Live roles with no packet BY DESIGN (score <70 -- ROLE-SPEC gates packets at 70)
 
@@ -77,6 +81,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [dorm-room-fund-investment-partner](dorm-room-fund-investment-partner.md)
 - [dv-trading-fo-trading-analyst-intern-s2027](dv-trading-fo-trading-analyst-intern-s2027.md)
 - [evercore-summer-analyst-2028](evercore-summer-analyst-2028.md)
+- [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md)
 - [garda-credit-trading-analyst-intern-s2027](garda-credit-trading-analyst-intern-s2027.md)
 - [garda-mortgages-trading-analyst-intern-s2027](garda-mortgages-trading-analyst-intern-s2027.md)
 - [garda-rates-trading-analyst-intern-s2027](garda-rates-trading-analyst-intern-s2027.md)

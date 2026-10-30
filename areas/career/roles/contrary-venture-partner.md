@@ -27,7 +27,7 @@ resume_as_of: 2026-09-22
 cv_variant: "AI FOUNDER"
 sourced: 2026-08-05
 applied: ""
-revisit: 2026-10-29
+revisit: ""
 ---
 
 # Contrary (Contrary Capital) — Venture Partner
@@ -329,3 +329,4 @@ relationship.
 - 2026-10-15 - Overdue revisit actioned. Typeform ContraryVP2026 still returns HTTP 200 (JS-rendered, no close text readable by plain HTTP). No close stated anywhere first-party; packet stands. Revisit 10-29.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (remote / on-campus).
 - 2026-10-28 (hunter via JARVIS): CYCLE OVER. contrary.com/blog/venture-partner-apps-2026 still states 'We have a final deadline of Sunday, September 13th at 11:59pm PT', and contrary.com/blog/class-of-2027 (Contrary HQ, dated 2026-10-28) announces the Class of 2027 Venture Partners: 'we received over 1500 applications, of which we ultimately accepted 28.' applications.contrary.com still returns open:true for the program card and the Typeform still renders, but the cohort is picked. closes -> 2026-09-13 (stated), status open -> closed. Revisit for the 2027 cycle (2026's blog went up 2026-08-23).
+- 2026-10-30 (hunter daily): revisit cleared. Status is `closed` (cycle over, 10-28); nothing left to re-check.
