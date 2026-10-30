@@ -21,7 +21,7 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "Quantitative Trading Intern S27", read 2026-09-01)
 crm_link: ""
-packet: drafted
+packet: drafted-stale
 resume_as_of: 2026-10-20
 cv_variant: "S&T"
 ats: "pass (2026-09-03; claims re-checked against bin/resume/content.py 2026-10-20) — hard checks pass; 35.0% keyword coverage, misses are 'flow traders / trading floor / trading simulations' — the posting's nouns, not his claims"
