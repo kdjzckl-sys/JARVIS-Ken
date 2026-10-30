@@ -135,3 +135,8 @@ Disclose this in VERDICT.md.
   so nothing acted as any account. Handed to Kenneth as manual steps (project keel-dev; enable Gmail + Calendar APIs; External / Testing; test user kdjzck.l;
   the 5 scopes; Web client "Keel localhost" with redirect http://localhost:3070/api/auth/google/callback (+127.0.0.1); JSON to Downloads, not the repo).
   The prod client waits for a domain (S3). Don't wire the secret into .env.local until P2-1 lands. 17:51: build held again (1,879 MB free / 3.1 GB headroom).
+- 18:00 **next build exit 0** (Next 15.5.28, compiled 27.2 s, types valid, 14 routes, middleware 34.3 kB) after the watcher cleared (2,932 MB / 5.1 GB headroom).
+  **G14 client-bundle secret scan PASS** (scratchpad bundle-secret-scan.mjs: 30 client files / 829 KB, 0 of 9 .env.local values, no sk-ant / PEM / postgres-URL /
+  GOCSPX shape). The scanner FAILs on a planted value (exit 1), so the green can fail.
+- 18:03 **stark fix pass DISPATCHED** (one subagent; brief v1/STARK-FIX-BRIEF.md, HEAD 7f997641). REPORT.md is written incrementally. Then ANVIL reruns
+  the full vitest suite + all mutations + build + bundle scan -> ultron re-gate -> council seats.
