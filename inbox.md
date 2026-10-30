@@ -389,3 +389,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-30T14:14:22] [P1] chairman escalation — jarvis: Compass refresh 41 days overdue (due 2026-09-18). All three 90d signals at 0. Current milestones are fiction. Run /compass refresh to set real Q4 north-stars.  Brief: JARVIS/wiki/raw/agents/chairman/2026-10-30-executive-brief.md
 [2026-10-30 14:16] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-10-30-executive-brief.md (turns=25, cost=$1.4006)
 [2026-10-30 15:43] chairman FAILED — API budget_exhausted: budget_exhausted
+[2026-10-30 16:38] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-30-markets-close.md (turns=29, cost=$1.5713)
