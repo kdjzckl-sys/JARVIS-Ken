@@ -9,17 +9,27 @@ Kenneth 10-30: "the logos should blend in no white block in the background". Two
   is removed, by flood-filling the background from the edges, so blue fills INSIDE the mark survive.
   The anti-aliased fringe next to the removed area is un-matted against the background colour.
 Every output is cropped to its visible pixels.
+
+r7 (Kenneth 10-30: "make the club sponsors crisper so you can read it clearly and a little bit bigger"):
+- each mark is resampled to exactly 3x the size it is placed at on the board (MARK_BOX, from the #p13 .mark
+  CSS), premultiplied, then lightly sharpened, so a 3x render draws it 1:1. A source smaller than that is
+  left at source size and reported; build.py's layout check flags it as upscaled.
+- single-ink marks get a contrast curve on coverage: faint watermark ink (the "HFC" ghost) drops out and
+  thin serif strokes print solid.
 """
 import os
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "assets", "logos")
 OUT = os.path.join(SRC, "dark")
 CREAM = np.array([241, 236, 224], dtype=np.float32)   # the board's text colour (#F1ECE0)
 NAVY = (14, 18, 28)
+# Placed box per mark in CSS px: (928 / 4 cells) - 2 x 14 padding wide, max-height 116 (108 for .wide).
+MARK_BOX = {"default": (204, 116), "wide": (204, 108)}
+RENDER_SCALE = 3
 
 
 def crop(im, pad=6):
@@ -45,12 +55,33 @@ def ink_from_alpha(path):
     return one_ink(a)
 
 
-def ink_from_white(path):
-    """A dark-ink mark flattened on white: coverage a = 1 - min(channel)/255, then cream ink."""
+def ink_from_white(path, lo=0.04, hi=1.0):
+    """A dark-ink mark flattened on white: coverage a = 1 - min(channel)/255, then cream ink.
+    Coverage below lo drops out (screenshot haze, watermark ghosts); coverage above hi prints solid."""
     p = np.asarray(Image.open(path).convert("RGB"), dtype=np.float32)
     a = 1 - p.min(axis=2) / 255
-    a = np.clip((a - 0.04) / 0.96, 0, 1)                 # drop JPEG/screenshot haze on the white
+    a = np.clip((a - lo) / (hi - lo), 0, 1)
     return one_ink(a)
+
+
+def fit_to_box(im, box):
+    """Resample to RENDER_SCALE x the size the mark is placed at inside box (contain), premultiplied."""
+    bw, bh = box
+    k = min(bw / im.width, bh / im.height)
+    tw, th = round(im.width * k * RENDER_SCALE), round(im.height * k * RENDER_SCALE)
+    if tw > im.width:
+        print("    source %dx%d is smaller than %dx%d: it will be upscaled at %dx" % (
+            im.width, im.height, tw, th, RENDER_SCALE))
+        return im
+    out = im.convert("RGBa").resize((tw, th), Image.LANCZOS).convert("RGBA")
+    a = out.getchannel("A").filter(ImageFilter.UnsharpMask(radius=1.2, percent=70, threshold=1))
+    rgb = out.convert("RGB")
+    # Sharpen colour only inside the mark: transparent pixels carry black RGB, and sharpening across
+    # that edge would ring a light halo onto the board.
+    solid = np.asarray(a)[..., None] > 230
+    sharp = np.asarray(rgb.filter(ImageFilter.UnsharpMask(radius=1.2, percent=50, threshold=2)))
+    rgb = np.where(solid, sharp, np.asarray(rgb))
+    return Image.fromarray(np.dstack([rgb, np.asarray(a)]).astype(np.uint8), "RGBA")
 
 
 def drop_square(path, thresh=48, lo=18.0, hi=120.0):
@@ -95,9 +126,11 @@ def drop_square(path, thresh=48, lo=18.0, hi=120.0):
     return Image.fromarray(out, "RGBA")
 
 
+WIDE = {"hsf"}
 JOBS = {
     "hsf": lambda: ink_from_alpha(os.path.join(SRC, "hsf.png")),
-    "highfinance": lambda: ink_from_white(os.path.join(SRC, "highfinance.png")),
+    # The serif lettering is thin and an "HFC" watermark sits behind it at ~15% coverage: drop that, firm the strokes.
+    "highfinance": lambda: ink_from_white(os.path.join(SRC, "highfinance.png"), lo=0.30, hi=0.72),
     "eclub": lambda: drop_square(os.path.join(SRC, "eclub.png")),
     "alpfa": lambda: drop_square(os.path.join(SRC, "alpfa.png")),
 }
@@ -107,19 +140,17 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     made = []
     for name, job in JOBS.items():
-        im = crop(job())
+        im = fit_to_box(crop(job()), MARK_BOX["wide" if name in WIDE else "default"])
         im.save(os.path.join(OUT, name + ".png"), optimize=True)
         made.append(im)
         print("  assets/logos/dark/%s.png  %dx%d" % (name, im.width, im.height))
-    # Preview on the board's navy, each scaled to 180 px tall, for a quick eyeball.
-    tiles = [m.resize((int(m.width * 180 / m.height), 180), Image.LANCZOS) for m in made]
-    sheet = Image.new("RGB", (sum(t.width for t in tiles) + 40 * (len(tiles) + 1), 260), NAVY)
-    x = 40
-    for t in tiles:
-        sheet.paste(t, (x, 40), t)
-        x += t.width + 40
+    # Proof of the whole set at placed size (3x), one 232 x 124 CSS px cell each, on the board's navy.
+    cw, ch = 232 * RENDER_SCALE, 124 * RENDER_SCALE
+    sheet = Image.new("RGB", (cw * len(made), ch), NAVY)
+    for i, m in enumerate(made):
+        sheet.paste(m, (i * cw + (cw - m.width) // 2, (ch - m.height) // 2), m)
     sheet.save(os.path.join(OUT, "_preview.png"))
-    print("  assets/logos/dark/_preview.png")
+    print("  assets/logos/dark/_preview.png  (placed size, %dx)" % RENDER_SCALE)
 
 
 if __name__ == "__main__":

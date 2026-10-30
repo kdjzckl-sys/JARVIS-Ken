@@ -10,10 +10,14 @@ mark and guilloche generators come from ../journey-posters-v2/build.py. Change F
 Image assets are read from ../journey-posters-v2/assets/ and ../journey-posters/assets/.
 """
 import argparse
+import html as htmllib
 import importlib.util
+import json
 import os
 import re
 import shutil
+import subprocess
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UNITY = os.path.dirname(HERE)
@@ -37,6 +41,34 @@ NAMES = {
     26: "gallery-wall", 27: "envelope", 28: "receipt", 29: "trading-card", 30: "swiss-numerals",
 }
 NAVY, GOLD = "#0E1526", "#FFC426"
+
+# Posters whose layout is asserted before every render (13 has been re-laid out by hand several times).
+# Every direct child of the poster must sit inside the housing and clear every other child; decoration
+# that is meant to sit under or over everything is listed in DECOR.
+CHECKED = {13: {"housing": (36, 36, 1044, 1314), "role_lines": 2}}
+DECOR = re.compile(r"^(housing|bgfx|glare|grain-soft|grain)$")
+MEASURE_JS = """<script>
+document.fonts.ready.then(function () {
+  var sec = document.getElementById('p%d'), o = sec.getBoundingClientRect(), items = [], imgs = [], role = null;
+  Array.prototype.forEach.call(sec.children, function (el, i) {
+    var cls = typeof el.className === 'string' ? el.className : '';
+    if (getComputedStyle(el).display === 'none') return;
+    var r = el.getBoundingClientRect();
+    items.push({i: i, cls: cls, text: (el.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 28),
+                x0: r.left - o.left, y0: r.top - o.top, x1: r.right - o.left, y1: r.bottom - o.top});
+  });
+  sec.querySelectorAll('.mark img').forEach(function (im) {
+    var r = im.getBoundingClientRect();
+    imgs.push({src: im.getAttribute('src'), w: r.width, h: r.height, nw: im.naturalWidth, nh: im.naturalHeight});
+  });
+  var re_ = sec.querySelector('.role');
+  if (re_) role = re_.getBoundingClientRect().height / parseFloat(getComputedStyle(re_).lineHeight);
+  var pre = document.createElement('pre');
+  pre.id = '__measure';
+  pre.textContent = JSON.stringify({items: items, imgs: imgs, role_lines: role});
+  document.body.appendChild(pre);
+});
+</script></body>"""
 
 
 def parse_only(s):
@@ -63,6 +95,51 @@ def sheet(pngs, path, cols):
     s.save(path, quality=90)
 
 
+def measure(n, page, scale):
+    """Lay the poster out in headless Chrome and assert its geometry. Returns the report lines."""
+    spec = CHECKED[n]
+    solo = os.path.join(HERE, "_measure.html")
+    open(solo, "w", encoding="utf-8").write(page.replace("</body>", MEASURE_JS % n, 1))
+    prof = tempfile.mkdtemp(prefix="ut-measure-")
+    try:
+        r = subprocess.run([v1.CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
+                            "--user-data-dir=" + prof, "--window-size=1080,1350", "--virtual-time-budget=5000",
+                            "--dump-dom", v1.file_url(solo)],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+    finally:
+        shutil.rmtree(prof, ignore_errors=True)
+        os.remove(solo)
+    m = re.search(r'<pre id="__measure">(.*?)</pre>', r.stdout, re.S)
+    if not m:
+        raise SystemExit("poster %d: measurement did not run" % n)
+    data = json.loads(htmllib.unescape(m.group(1)))
+    items = [it for it in data["items"] if not DECOR.match(it["cls"])]
+    bad, report = [], []
+    hx0, hy0, hx1, hy1 = spec["housing"]
+    for it in items:
+        if it["x0"] < hx0 - .5 or it["y0"] < hy0 - .5 or it["x1"] > hx1 + .5 or it["y1"] > hy1 + .5:
+            bad.append("outside housing: %s '%s' %s" % (it["cls"], it["text"], [round(it[k]) for k in ("x0", "y0", "x1", "y1")]))
+    for i, a in enumerate(items):
+        for b in items[i + 1:]:
+            if a["x0"] < b["x1"] - .5 and b["x0"] < a["x1"] - .5 and a["y0"] < b["y1"] - .5 and b["y0"] < a["y1"] - .5:
+                bad.append("overlap: %s '%s' x %s '%s'" % (a["cls"], a["text"], b["cls"], b["text"]))
+    lines = data["role_lines"]
+    if spec.get("role_lines") and (lines is None or round(lines) != spec["role_lines"]):
+        bad.append("title runs %s lines, want %d" % (lines, spec["role_lines"]))
+    report.append("title lines: %s" % (round(lines, 2) if lines else lines))
+    low = max(it["y1"] for it in items)
+    report.append("lowest content bottom %.0f, housing bottom %d (slack %.0f)" % (low, hy1, hy1 - low))
+    for im in data["imgs"]:
+        need = (im["w"] * scale, im["h"] * scale)
+        ok = im["nw"] >= need[0] - 1 and im["nh"] >= need[1] - 1
+        report.append("logo %-34s placed %3.0fx%3.0f  source %4dx%4d  %s" % (
+            im["src"].split("/")[-1], im["w"], im["h"], im["nw"], im["nh"],
+            "1:1 or finer at %dx" % scale if ok else "UPSCALED at %dx: needs a bigger source" % scale))
+    if bad:
+        raise SystemExit("poster %d layout check failed:\n  " % n + "\n  ".join(bad + report))
+    return report
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rsvp", default="")
@@ -71,6 +148,7 @@ def main():
     ap.add_argument("--variant", default="", help="comma list of background variants, e.g. tower,floor,hall (adds class v-<name>)")
     ap.add_argument("--scale", type=int, default=2, help="device scale factor: 2 = 2160x2700, 3 = 3240x4050")
     ap.add_argument("--png", action="store_true", help="keep the lossless PNG next to the JPG")
+    ap.add_argument("--measure", action="store_true", help="only run the layout check on the CHECKED posters, render nothing")
     a = ap.parse_args()
     if a.rsvp and not a.rsvp.startswith("https://"):
         raise SystemExit("refusing: --rsvp must be an https URL")
@@ -102,6 +180,14 @@ def main():
         missing = [s for s in re.findall(r'src="([^":]+)"', sec) if not os.path.exists(os.path.join(HERE, s))]
         if missing:
             raise SystemExit("poster %d: missing image(s): %s" % (n, ", ".join(missing)))
+    for n in nums:
+        if n in CHECKED:
+            page = html.replace("{{BODYCLASS}}", "solo").replace(
+                "</head>", "<style>.poster{display:none}#p%d{display:block}</style></head>" % n, 1)
+            for line in measure(n, page, a.scale):
+                print("  poster %d: %s" % (n, line), flush=True)
+    if a.measure:
+        return
     pngs = []
     variants = [v.strip() for v in a.variant.split(",") if v.strip()] or [""]
     for n, var in [(n, v) for n in nums for v in variants]:

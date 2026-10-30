@@ -124,3 +124,7 @@ Disclose this in VERDICT.md.
 - Ledger lines (audit lines 329-340) are for areas/learning/security-ledger.md. ANVIL is walled out of it (same as 10-03), so Kenneth pastes them.
 - 17:20: on BATTERY 32% (~34 min est), 949 MB free / 93.8% commit. Highlight closed on Kenneth's yes (it relaunches at login): commit 93.8 -> 90.8%.
   next build and the stark fix pass are held until AC + RAM. Council seats are still pending.
+- 17:31: back on AC (25%), 621 MB free / 92.5% commit. stark fix brief written: os/forge/ventures/keel/v1/STARK-FIX-BRIEF.md (P2-1, P3-1, P3-5, P2-5, P2-4,
+  P2-3, P2-2 code half, P3-2/3/4, the concurrent-approval test; mutants via mutation-check.mjs; REPORT.md before reply). A watcher (scratchpad wait-room.ps1)
+  waits for AC + >= 2,500 MB free + >= 4 GB commit headroom twice, up to 120 min. The commit-% watcher (85%) timed out at 17:20 without clearing.
+  When clear, in this order: next build (ANVIL) -> dispatch stark with STARK-FIX-BRIEF.md -> ANVIL reruns tests + mutations -> ultron re-gate -> council seats.

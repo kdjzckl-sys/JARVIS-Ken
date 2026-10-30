@@ -123,7 +123,7 @@ body.solo { padding: 0; gap: 0; }
 #p13 .lbl.corner { font-size: 25px; letter-spacing: .24em; }
 #p13 .nq { color: #3FC8F4; }
 #p13 .ph { box-shadow: 0 3px 6px rgba(0,0,0,.6), 0 0 0 2px #0B7FC1, 0 0 26px rgba(32,170,235,.35); }
-#p13 .tape { position: absolute; left: 36px; right: 36px; top: 984px; height: 70px; overflow: hidden; z-index: 4;
+#p13 .tape { position: absolute; left: 36px; right: 36px; top: 978px; height: 70px; overflow: hidden; z-index: 4;
   background: #02050B; border-top: 2px solid #0B7FC1; border-bottom: 2px solid #0B7FC1;
   box-shadow: 0 0 34px rgba(18,150,225,.28), inset 0 0 24px rgba(0,0,0,.9); }
 #p13 .tape .run { position: absolute; left: -64px; top: 0; height: 100%; display: flex; align-items: center; white-space: nowrap;
@@ -139,11 +139,17 @@ body.solo { padding: 0; gap: 0; }
    marks come from prep_logos.py (assets/logos/dark/), backgrounds removed, single-ink marks in cream. */
 #p13 .nasdaq { position: absolute; right: 76px; top: 242px; width: 236px; }
 #p13 .nasdaq img { display: block; width: 100%; }
-#p13 .partners { position: absolute; left: 76px; right: 76px; top: 1092px; height: 104px; display: flex; }
-#p13 .mark { flex: 1; display: flex; align-items: center; justify-content: center; padding: 4px 18px; min-width: 0; }
+/* Kenneth 10-30 (r7): partner marks bigger and crisper. The row sits above the grain and glare (z 6), and
+   prep_logos.py writes each mark at 3x its placed size here, so a 3x render draws it 1:1, never upscaled.
+   Keep MARK_BOX in prep_logos.py in step with these numbers. */
+#p13 .partners { position: absolute; left: 76px; right: 76px; top: 1084px; height: 124px; display: flex; z-index: 6; }
+#p13 .mark { flex: 1; display: flex; align-items: center; justify-content: center; padding: 4px 14px; min-width: 0; }
 #p13 .mark + .mark { border-left: 1px solid rgba(241,236,224,.14); }
-#p13 .mark img { max-width: 100%; max-height: 96px; object-fit: contain; display: block; }
-#p13 .mark img.wide { max-height: 84px; }
+#p13 .mark img { max-width: 100%; max-height: 116px; object-fit: contain; display: block; }
+#p13 .mark img.wide { max-height: 108px; }
+/* Kenneth 10-30 (r7): Jeff's title bigger. Its own line under the FROM NASDAQ kicker, balanced over two lines. */
+#p13 .role { position: absolute; width: 640px; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: .01em;
+  color: #F1ECE0; text-wrap: balance; z-index: 6; }
 /* Crisper: less grain over the type and photo. */
 #p13 .grain-soft { opacity: .35; }
 #p13 .bgfx { position: absolute; left: 36px; top: 36px; right: 36px; bottom: 36px; border-radius: 6px; overflow: hidden; pointer-events: none; display: none; }
@@ -741,13 +747,14 @@ body.solo { padding: 0; gap: 0; }
   <div class="lbl corner" style="left:80px;top:116px;color:var(--gold)">THE JOURNEY</div>
   <div class="logo">{{LOGO_PAPER}}</div>
   <div class="nasdaq"><img src="assets/logos/nasdaq-reversed.svg" alt="Nasdaq"></div>
-  <div class="row big" style="left:76px;top:190px" data-flap="JEFF" data-cls="g"></div>
-  <div class="row big" style="left:76px;top:330px" data-flap="THOMAS" data-cls="g"></div>
-  <div class="lbl" style="left:80px;top:476px;width:640px;line-height:1.7;color:#C9CFDB">FROM <span class="nq">NASDAQ</span> &middot; {{TITLE}}</div>
+  <div class="row big" style="left:76px;top:180px" data-flap="JEFF" data-cls="g"></div>
+  <div class="row big" style="left:76px;top:316px" data-flap="THOMAS" data-cls="g"></div>
+  <div class="lbl" style="left:80px;top:458px;color:#C9CFDB">FROM <span class="nq">NASDAQ</span></div>
+  <div class="role" style="left:80px;top:480px">{{TITLE}}</div>
   <div class="ph plain"><img src="../journey-posters-v2/assets/jeff-print.jpg" alt="Jeff Thomas"></div>
   <div class="row mid" style="left:76px;top:560px" data-flap="MON 11.09"></div>
-  <!-- Kenneth 10-30: the agenda is now Mon Nov 9, 10-11 AM, Trading Room, Seton Hall University. -->
-  <div class="row mid" style="left:76px;top:660px" data-flap="10:00-11:00" data-cls="g"></div>
+  <!-- Kenneth 10-30: Mon Nov 9, 10:00-10:45 AM, Trading Room, Seton Hall University. -->
+  <div class="row mid" style="left:76px;top:660px" data-flap="10:00-10:45" data-cls="g"></div>
   <div class="col-h" style="left:80px;top:760px">TIME</div>
   <div class="col-h" style="left:300px;top:760px">EVENT</div>
   <div class="col-h" style="left:830px;top:760px">STATUS</div>
@@ -757,18 +764,18 @@ body.solo { padding: 0; gap: 0; }
   <div class="row sm" style="left:76px;top:850px" data-flap="10:30"></div>
   <div class="row sm" style="left:296px;top:850px" data-flap="STUDENT Q&amp;A  "></div>
   <div class="row sm" style="left:826px;top:850px" data-flap="YOURS" data-cls="g"></div>
-  <div class="row sm" style="left:76px;top:914px" data-flap="11:00"></div>
+  <div class="row sm" style="left:76px;top:914px" data-flap="10:45"></div>
   <div class="row sm" style="left:296px;top:914px" data-flap="CLOSE        "></div>
   <div class="row sm" style="left:826px;top:914px" data-flap="     " data-cls="g"></div>
-  <div class="tape"><div class="tag"></div><div class="run">ROOM<i>&#9650;</i><b>NASDAQ</b><i>&#9650;</i>JEFF THOMAS<i>&#9650;</i><b>MON 11.09 &middot; 10&ndash;11 AM</b><i>&#9650;</i>FIRESIDE CHAT + STUDENT Q&amp;A<i>&#9650;</i>TRADING ROOM &middot; SETON HALL UNIVERSITY</div><div class="dots"></div></div>
-  <div class="col-h" style="left:80px;top:1070px">IN PARTNERSHIP WITH</div>
+  <div class="tape"><div class="tag"></div><div class="run">ROOM<i>&#9650;</i><b>NASDAQ</b><i>&#9650;</i>JEFF THOMAS<i>&#9650;</i><b>MON 11.09 &middot; 10&ndash;10:45 AM</b><i>&#9650;</i>FIRESIDE CHAT + STUDENT Q&amp;A<i>&#9650;</i>TRADING ROOM &middot; SETON HALL UNIVERSITY</div><div class="dots"></div></div>
+  <div class="col-h" style="left:80px;top:1062px">IN PARTNERSHIP WITH</div>
   <div class="partners">
     <div class="mark"><img class="wide" src="assets/logos/dark/hsf.png" alt="Hall Street Fund"></div>
     <div class="mark"><img src="assets/logos/dark/eclub.png" alt="Seton Hall Entrepreneurship Club"></div>
     <div class="mark"><img src="assets/logos/dark/highfinance.png" alt="High Finance Club"></div>
     <div class="mark"><img src="assets/logos/dark/alpfa.png" alt="ALPFA Seton Hall"></div>
   </div>
-  <div class="lbl corner" style="left:80px;top:1210px;line-height:1.6">SETON HALL UNIVERSITY<br><span style="color:#C9CFDB">TRADING ROOM &middot; SOUTH ORANGE</span></div>
+  <div class="lbl corner" style="left:80px;top:1222px;line-height:1.45">SETON HALL UNIVERSITY<br><span style="color:#C9CFDB">TRADING ROOM &middot; SOUTH ORANGE</span></div>
   <div class="glare"></div>
   <div class="grain-soft"></div>
 </section>

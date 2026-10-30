@@ -33,11 +33,11 @@ FACTS = {
     "DAY_LONG": "Monday, November 9",
     "DAY_SHORT": "MON NOV 9",
     "TIME_SHORT": "10 AM",
-    "TIME_LONG": "10 &ndash; 11 a.m.",          # Kenneth 2026-10-30: 10-11 AM, Trading Room, Seton Hall University
-    "TIME_NOTE": "to 11",
+    "TIME_LONG": "10 &ndash; 10:45 a.m.",       # Kenneth 2026-10-30: "it runs from 10-10:45am", Trading Room, Seton Hall University
+    "TIME_NOTE": "to 10:45",
     "PLACE": "Seton Hall &middot; South Orange campus",
     "PLACE_SHORT": "Seton Hall, South Orange",
-    "T1": "9:30", "T2": "10:00", "T3": "10:30", "T4": "11:00",
+    "T1": "9:30", "T2": "10:00", "T3": "10:30", "T4": "10:45",
 }
 TICKER_WORDS = ["THE JOURNEY", "CAPITAL", "GROWTH", "LEADERSHIP", "MON 11.09",
                 "10 AM", "SETON HALL", "JEFF THOMAS", "UNITY TRENDSETTERS"]

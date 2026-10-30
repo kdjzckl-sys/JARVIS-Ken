@@ -357,3 +357,5 @@ Kenneth, 10-30: "the agenda for the nasdaq event change to Nov 9th 10-11am tradi
 - **Assumption, unconfirmed:** the segment split stays fireside chat at 10:00 and student Q&A at 10:30, with close moving to 11:00.
 - **Not re-rendered:** the other v3 posters have the time set by hand in the template and still say 10:45.
 - **Naming:** "Seton Hall University" is now in the flyer's own words. That is Kenneth's call against G4 above.
+
+**Correction, later 10-30 (Kenneth): "it runs from 10-10:45am".** The end time is 10:45 again, not 11. FACTS are back to the pre-r6 values (`TIME_LONG` 10 to 10:45, `TIME_NOTE` to 10:45, `T4` 10:45), and #13 r7 reads 10:00-10:45, with Close at 10:45. Room and university are unchanged: the Trading Room, Seton Hall University. The split stays fireside chat 10:00, Q&A 10:30, close 10:45. The other v3 posters already said 10:45.
