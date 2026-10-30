@@ -100,16 +100,28 @@ def measure(n, page, scale):
     spec = CHECKED[n]
     solo = os.path.join(HERE, "_measure.html")
     open(solo, "w", encoding="utf-8").write(page.replace("</body>", MEASURE_JS % n, 1))
-    prof = tempfile.mkdtemp(prefix="ut-measure-")
+    m = None
     try:
-        r = subprocess.run([v1.CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
-                            "--user-data-dir=" + prof, "--window-size=1080,1350", "--virtual-time-budget=5000",
-                            "--dump-dom", v1.file_url(solo)],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+        # Under memory pressure a headless Chrome can hang; its child processes then hold stdout open, so a
+        # plain timeout never returns. Kill the whole tree and retry.
+        for attempt in range(3):
+            prof = tempfile.mkdtemp(prefix="ut-measure-")
+            p = subprocess.Popen([v1.CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
+                                  "--user-data-dir=" + prof, "--window-size=1080,1350", "--virtual-time-budget=5000",
+                                  "--dump-dom", v1.file_url(solo)],
+                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace")
+            try:
+                out, _ = p.communicate(timeout=60)
+            except subprocess.TimeoutExpired:
+                subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                out = ""
+            shutil.rmtree(prof, ignore_errors=True)
+            m = re.search(r'<pre id="__measure">(.*?)</pre>', out, re.S)
+            if m:
+                break
+            print("  poster %d: measurement attempt %d got no result, retrying" % (n, attempt + 1), flush=True)
     finally:
-        shutil.rmtree(prof, ignore_errors=True)
         os.remove(solo)
-    m = re.search(r'<pre id="__measure">(.*?)</pre>', r.stdout, re.S)
     if not m:
         raise SystemExit("poster %d: measurement did not run" % n)
     data = json.loads(htmllib.unescape(m.group(1)))

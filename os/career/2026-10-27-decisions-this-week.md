@@ -33,9 +33,11 @@ Nothing is submitted, registered or sent until you do it.
   165-199 characters and score /slop 0.0. Each of the 17 trimmed files keeps its original under "Long version". If LinkedIn
   stops letting you add a note (free accounts get only a few personalized invites a month), send the invite without a note
   and paste the long version as a message once they accept.
-- **"Move the drafts" (you, 10-30): ready, not run yet.** The connector can't move mail (read-only scopes), so the move runs
-  through desktop Outlook, which needs ~1.2 GB. Free RAM was 155 MB at 16:30. The 97 stale 10-14 drafts go to a
-  "Stale S&T" folder the moment memory clears. A dry run comes first, and nothing is deleted.
+- **"Move the drafts" (you, 10-30): done at 17:45.** The 97 stale 10-14 drafts (47 guessed address, 44 blocked by one-door-per-firm,
+  5 to people you'd already emailed, 1 dead address) are now in a new top-level **"Stale S&T"** folder in SHU Outlook. Nothing was
+  deleted or sent. **SHU Drafts now holds 76: the 65 to send, plus your own 11** (7 empty-To AI/founder drafts, Winston Roberts,
+  2 PGIM recruiting, Sirotkin/BNP). Every draft in Drafts is now either current or yours, so you can send straight down the list.
+  To undo, drag any of them back. Don't send from "Stale S&T": those addresses are guessed, blocked or duplicates.
 
 ## Update Thu 10-29 afternoon (OUTCRY, second restart)
 
