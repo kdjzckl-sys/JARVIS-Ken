@@ -2095,3 +2095,4 @@ Pending items carrying forward:
 - 3 cruise send failures pending re-send: Lette Management Group (leads@lettegrp.com), Joseph A. Del Forno (pauldelforno@gmail.com), MIG Real Estate (info@mig.properties) — CDP body-drop failure on 10-20 batch, NOT delivered.
 - 6 LI invites sent 10-20 awaiting acceptance check (Blue Wolf, Stone-Goff, CSG, Clarion, Garnett Station, A Neumann) — 9d since send; check in-app.
 - 5 email addresses permanently suppressed (EXIT Realty Urban Living, Costanza Realtors, Hudson Digs, Hauss & Dwell, Engel & Volkers) — phone-only channel remains.
+- 2026-10-30 14:20 | W44 Day 1 call sheet + board regen. Dial window opens TODAY (Fri Oct 30). Pull t | slug: w44-day-1-call-sheet-board-regen-dial-window-ope
