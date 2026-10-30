@@ -42,8 +42,12 @@ export function assertLoopback(baseUrl: string): URL {
   return url;
 }
 
+/** One local generation, worst case. Local and free, so this only matters under a deadline. */
+const OLLAMA_TIMEOUT_MS = 120_000;
+
 export class OllamaProvider implements ModelProvider {
   readonly name = "ollama" as const;
+  readonly worstCaseMs = OLLAMA_TIMEOUT_MS;
   private readonly endpoint: string;
   private readonly model: string;
   private readonly fetchImpl: typeof fetch;
@@ -73,7 +77,7 @@ export class OllamaProvider implements ModelProvider {
         method: "POST",
         redirect: "error",
         headers: { "content-type": "application/json" },
-        signal: AbortSignal.timeout(120_000),
+        signal: AbortSignal.timeout(OLLAMA_TIMEOUT_MS),
         body: JSON.stringify({
           model: this.model,
           stream: false,

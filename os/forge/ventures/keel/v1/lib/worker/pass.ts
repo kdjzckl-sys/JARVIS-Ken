@@ -1,5 +1,6 @@
 import type { ZodType } from "zod";
 import { BudgetGuard, monthToDateSpendUsd, recordUsage } from "../budget/guard";
+import { containsLink } from "../claims";
 import type { Connector, ConnectorSnapshot } from "../connectors/types";
 import { NUDGE_AFTER_DAYS } from "../connectors/fixture";
 import { type Db, type Queryable, withService, withUser } from "../db/client";
@@ -20,6 +21,7 @@ import {
   EVENT_TEXT_MAX,
   NAME_MAX,
   SUBJECT_MAX,
+  cleanName,
   cleanOutbound,
   cleanSingleLine,
   cleanUntrusted,
@@ -46,21 +48,40 @@ export interface WorkerDeps {
   now: () => Date;
   defaultBudgetUsd: number;
   maxItemsPerPass?: number;
+  /**
+   * Wall-clock ms (Date.now()) after which no model call may still be running. A call starts only
+   * if its worst case (provider.worstCaseMs) ends before this, so a serverless function killed at
+   * maxDuration never dies with a billed call in flight and its cost unrecorded (ultron P3-4).
+   * Unset = no deadline (CLI, dev, tests).
+   */
+  deadlineAt?: number;
 }
 
 export type RunTrigger = "cron" | "cli" | "dev" | "test";
 
 export interface UserPassResult {
   userId: string;
-  runId: string;
-  status: "ok" | "paused_budget" | "error";
+  /** null when the pass was skipped because another pass for this user is running. */
+  runId: string | null;
+  /** "busy": another pass for this user holds the slot; this one did nothing. */
+  status: "ok" | "paused_budget" | "error" | "busy";
   itemsSeen: number;
   itemsNew: number;
   decisionsDrafted: number;
   modelCalls: number;
   costUsd: number;
   pushSent: boolean;
+  /** The pass stopped starting model calls because the deadline was near. The rest waits for the next pass. */
+  deadlineHit?: boolean;
   error?: string;
+}
+
+/** Margin between the deadline the worker gets and the function's maxDuration. */
+export const DEADLINE_MARGIN_MS = 5_000;
+
+/** The deadline for a pass that must finish inside a serverless function's maxDuration. */
+export function deadlineFor(maxDurationSeconds: number, startedAtMs: number = Date.now()): number {
+  return startedAtMs + maxDurationSeconds * 1000 - DEADLINE_MARGIN_MS;
 }
 
 interface UserRow {
@@ -95,6 +116,8 @@ interface NewItem {
 }
 
 const CLAIM_TIMEOUT = "10 minutes";
+/** A 'running' pass older than this died without finishing; the next pass reaps its slot. */
+const STALE_RUN = "10 minutes";
 
 export async function runWorkerPass(deps: WorkerDeps, trigger: RunTrigger): Promise<UserPassResult[]> {
   const users = await withService(deps.db, (tx) => tx.query<{ id: string }>("select id from keel.users order by created_at, id"));
@@ -122,7 +145,7 @@ export function snapshotToItems(snap: ConnectorSnapshot, user: { email: string; 
       externalId: m.externalId,
       occurredAt: m.receivedAt,
       addr,
-      name: cleanSingleLine(m.fromName, NAME_MAX) || null,
+      name: cleanName(m.fromName, NAME_MAX) || null,
       subject: cleanSingleLine(m.subject, SUBJECT_MAX),
       body: cleanUntrusted(m.body, BODY_MAX).text,
       payload: { threadId: cleanSingleLine(m.threadId, 200) },
@@ -138,7 +161,7 @@ export function snapshotToItems(snap: ConnectorSnapshot, user: { email: string; 
       externalId: `nudge:${a.externalId}`,
       occurredAt: a.sentAt,
       addr,
-      name: cleanSingleLine(a.toName, NAME_MAX) || null,
+      name: cleanName(a.toName, NAME_MAX) || null,
       subject: cleanSingleLine(a.subject, SUBJECT_MAX),
       body: cleanUntrusted(a.lastBody, BODY_MAX).text,
       payload: { threadId: cleanSingleLine(a.threadId, 200) },
@@ -148,7 +171,7 @@ export function snapshotToItems(snap: ConnectorSnapshot, user: { email: string; 
   for (const c of findConflicts(snap.events, user.timezone)) {
     const ev = c.organized;
     const attendees: Party[] = ev.attendees
-      .map((p) => ({ email: p.email.trim().toLowerCase(), name: cleanSingleLine(p.name, NAME_MAX) || null }))
+      .map((p) => ({ email: p.email.trim().toLowerCase(), name: cleanName(p.name, NAME_MAX) || null }))
       .filter((p) => isPlainEmail(p.email) && p.email !== self);
     const day = formatDay(ev.start, user.timezone);
     items.push({
@@ -193,19 +216,47 @@ async function ingest(tx: Queryable, userId: string, items: NewItem[]): Promise<
 // ---------------------------------------------------------------------------- per-user pass
 
 class BudgetPause extends Error {}
+class DeadlinePause extends Error {}
+
+/**
+ * Take this user's one running-pass slot (unique index worker_runs_one_running_per_user), or
+ * return null if another pass holds it. A slot left 'running' by a pass that died is reaped
+ * first, so a crash delays the user by at most STALE_RUN.
+ */
+async function claimRunSlot(db: Db, userId: string, trigger: RunTrigger, now: Date): Promise<string | null> {
+  return withUser(db, userId, async (tx) => {
+    await tx.query(
+      `update keel.worker_runs set status = 'error', finished_at = $2::timestamptz, error = 'abandoned: the pass never finished'
+        where user_id = $1 and status = 'running' and started_at < $2::timestamptz - $3::interval`,
+      [userId, iso(now), STALE_RUN],
+    );
+    const r = await tx.query<{ id: string }>(
+      `insert into keel.worker_runs (user_id, trigger, started_at) values ($1, $2, $3::timestamptz)
+       on conflict do nothing
+       returning id`,
+      [userId, trigger, iso(now)],
+    );
+    return r.rows[0]?.id ?? null;
+  });
+}
 
 export async function runUserPass(deps: WorkerDeps, userId: string, trigger: RunTrigger): Promise<UserPassResult> {
   const { db, provider } = deps;
   const now = deps.now();
-  const runId = (
-    await withUser(db, userId, (tx) =>
-      tx.query<{ id: string }>("insert into keel.worker_runs (user_id, trigger, started_at) values ($1, $2, $3::timestamptz) returning id", [
-        userId,
-        trigger,
-        iso(now),
-      ]),
-    )
-  ).rows[0]!.id;
+  const runId = await claimRunSlot(db, userId, trigger, now);
+  if (runId === null) {
+    return {
+      userId,
+      runId: null,
+      status: "busy",
+      itemsSeen: 0,
+      itemsNew: 0,
+      decisionsDrafted: 0,
+      modelCalls: 0,
+      costUsd: 0,
+      pushSent: false,
+    };
+  }
 
   const result: UserPassResult = {
     userId,
@@ -261,12 +312,17 @@ export async function runUserPass(deps: WorkerDeps, userId: string, trigger: Run
     const ctx: PromptContext = { userName: user.display_name ?? user.email.split("@")[0]!, today: formatDay(now, user.timezone) };
 
     const estimate = (req: ModelRequest) => estimateMaxCostUsd(provider.price(provider.modelFor(req.task)), req);
+    // A call may start only if its worst case still ends before the deadline (see WorkerDeps).
+    const fitsDeadline = (calls: number): boolean =>
+      deps.deadlineAt === undefined || Date.now() + calls * (provider.worstCaseMs ?? 0) <= deps.deadlineAt;
     // Before an item's first call, its whole worst-case path must fit. Otherwise an email could be
     // triaged, refused its draft, released, and re-triaged on every pass until the cap.
     const reserve = (reqs: ModelRequest[]): void => {
+      if (!fitsDeadline(reqs.length)) throw new DeadlinePause();
       if (!guard.allows(reqs.reduce((sum, r) => sum + estimate(r), 0))) throw new BudgetPause();
     };
     const call = async <T>(req: ModelRequest, schema: ZodType<T>): Promise<StructuredResult<T>> => {
+      if (!fitsDeadline(1)) throw new DeadlinePause();
       if (!guard.allows(estimate(req))) throw new BudgetPause();
       const res = await runStructured(provider, req, schema);
       const cost = costUsd(provider.price(res.completion.model), res.completion.usage);
@@ -291,6 +347,10 @@ export async function runUserPass(deps: WorkerDeps, userId: string, trigger: Run
           result.status = "paused_budget";
           break;
         }
+        if (err instanceof DeadlinePause) {
+          result.deadlineHit = true;
+          break;
+        }
         if (err instanceof TransientModelError) {
           await withUser(db, userId, (tx) =>
             tx.query("update keel.inbox_items set claimed_at = null, claim_run_id = null where id = $1 and processed_at is null", [item.id]),
@@ -301,7 +361,7 @@ export async function runUserPass(deps: WorkerDeps, userId: string, trigger: Run
       }
     }
 
-    // Anything this run claimed but did not finish (budget pause) goes back for the next pass.
+    // Anything this run claimed but did not finish (budget pause, deadline) goes back for the next pass.
     await withUser(db, userId, (tx) =>
       tx.query("update keel.inbox_items set claimed_at = null, claim_run_id = null where claim_run_id = $1 and processed_at is null", [runId]),
     );
@@ -322,6 +382,7 @@ export async function runUserPass(deps: WorkerDeps, userId: string, trigger: Run
 }
 
 async function finish(deps: WorkerDeps, r: UserPassResult): Promise<UserPassResult> {
+  if (r.runId === null) return r;
   await withUser(deps.db, r.userId, (tx) =>
     tx.query(
       `update keel.worker_runs set finished_at = $2::timestamptz, status = $3, items_seen = $4, items_new = $5,
@@ -393,6 +454,14 @@ async function settle(deps: WorkerDeps, userId: string, item: InboxRow, outcome:
   });
 }
 
+/**
+ * The sender line on the card: the real address FIRST, the sender-chosen display name after it,
+ * so "Name <someone@trusted.example>" can never sit where the address belongs (ultron P2-4).
+ */
+export function whoLine(addr: string, name: string | null): string {
+  return name ? `${addr} (${name})` : addr;
+}
+
 function firstNameOf(name: string | null, addr: string): string {
   const n = (name ?? "").split(/[\s,]+/).filter(Boolean)[0];
   return n || addr;
@@ -439,7 +508,7 @@ async function processItem(
     return settle(deps, userId, item, "drafted", {
       kind: "reply",
       title: `Reply to ${name ?? addr}`,
-      who: name ? `${name} <${addr}>` : addr,
+      who: whoLine(addr, name),
       why: `${firstNameOf(name, addr)} wrote ${relativeAgo(occurred, now)} ("${cleanSingleLine(item.subject, 160)}") and has not had a reply.`,
       context: { excerpt: excerpt(item.body_text), occurredAt: occurred.toISOString(), suspicious: triage.value.suspicious },
       // Recipients and threading come from the stored headers, never from model output.
@@ -470,7 +539,7 @@ async function processItem(
     return settle(deps, userId, item, "drafted", {
       kind: "nudge",
       title: `Nudge ${shortName} on "${cleanSingleLine(item.subject, 120)}"`,
-      who: item.counterpart_name ? `${item.counterpart_name} <${addr}>` : addr,
+      who: whoLine(addr, item.counterpart_name),
       why: `You sent "${cleanSingleLine(item.subject, 160)}" on ${sentOn}. That was ${days} days ago and nobody has replied.`,
       context: {
         excerpt: excerpt(item.body_text),
@@ -507,12 +576,13 @@ async function processItem(
   let body = "";
   let model = "none";
   if (p.attendees.length > 0) {
+    // The conflicting event's title is NOT sent: its sender chose it, and this note goes to the
+    // user's own attendees (ultron P2-3). The day and the two times are all the note needs.
     const draft = await call(
       calendarNoteRequest(
         {
           eventTitle: p.event.title,
           eventDescription: item.body_text,
-          otherTitle: p.other.title,
           attendees: p.attendees.map((a) => a.name ?? a.email),
           day: p.day,
           oldTime,
@@ -524,6 +594,8 @@ async function processItem(
     );
     if (!draft.ok) return settle(deps, userId, item, `draft_${draft.reason}`);
     body = cleanOutbound(draft.value.body, 6000);
+    // The note goes to people other than whoever wrote the invite text: no links of any kind.
+    if (containsLink(body)) return settle(deps, userId, item, "draft_has_link");
     model = providerTag(draft.completion.model);
   }
   const blocks: DayBlock[] = [

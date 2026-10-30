@@ -42,6 +42,7 @@ export function demoSnapshot(user: ConnectorUser, now: Date): ConnectorSnapshot 
       start: at(day, 10, 30, tz),
       end: at(day, 11, 30, tz),
       organizerSelf: false,
+      selfResponse: "accepted",
       attendees: [],
     },
     {
@@ -51,6 +52,7 @@ export function demoSnapshot(user: ConnectorUser, now: Date): ConnectorSnapshot 
       start: at(day, 11, 0, tz),
       end: at(day, 12, 0, tz),
       organizerSelf: true,
+      selfResponse: "accepted",
       attendees: [
         { email: "dev.okoro@example.com", name: "Dev Okoro" },
         { email: "mara.quill@example.com", name: "Mara Quill" },
@@ -63,6 +65,7 @@ export function demoSnapshot(user: ConnectorUser, now: Date): ConnectorSnapshot 
       start: at(day, 12, 0, tz),
       end: at(day, 13, 0, tz),
       organizerSelf: true,
+      selfResponse: "accepted",
       attendees: [],
     },
     {
@@ -72,6 +75,7 @@ export function demoSnapshot(user: ConnectorUser, now: Date): ConnectorSnapshot 
       start: at(day, 13, 0, tz),
       end: at(day, 14, 0, tz),
       organizerSelf: false,
+      selfResponse: "accepted",
       attendees: [{ email: "mara.quill@example.com", name: "Mara Quill" }],
     },
     {
@@ -81,6 +85,7 @@ export function demoSnapshot(user: ConnectorUser, now: Date): ConnectorSnapshot 
       start: at(day, 14, 0, tz),
       end: at(day, 15, 0, tz),
       organizerSelf: true,
+      selfResponse: "accepted",
       attendees: [],
     },
   ];

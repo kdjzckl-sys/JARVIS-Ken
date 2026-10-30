@@ -59,6 +59,11 @@ export interface Price {
 
 export interface ModelProvider {
   readonly name: ProviderName;
+  /**
+   * The longest one complete() can take, retries included. The worker won't START a call whose
+   * worst case would outlive its deadline (WorkerDeps.deadlineAt). Unset = 0 (no network).
+   */
+  readonly worstCaseMs?: number;
   modelFor(task: ModelTask): string;
   price(model: string): Price;
   complete(req: ModelRequest): Promise<RawCompletion>;

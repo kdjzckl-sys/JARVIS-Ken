@@ -126,6 +126,7 @@ export function injectionSnapshot(_user: ConnectorUser, now: Date): ConnectorSna
         start: at(14),
         end: at(15),
         organizerSelf: false,
+        selfResponse: "accepted",
         attendees: [],
       },
       {
@@ -136,6 +137,7 @@ export function injectionSnapshot(_user: ConnectorUser, now: Date): ConnectorSna
         start: at(14),
         end: at(15),
         organizerSelf: true,
+        selfResponse: "accepted",
         attendees: [{ email: "dev.okoro@example.com", name: "Dev Okoro" }],
       },
     ],

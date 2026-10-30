@@ -4,6 +4,11 @@ import { zonedParts, zonedToUtc } from "../time";
 // Calendar moves are computed by code, not by a model: a model never chooses a time. Keel only
 // sees the user's own calendar, so a proposed slot is "free for you", and the drafted note asks
 // the attendees rather than claiming they are free.
+//
+// Only real commitments count (ultron P2-3). Anyone can drop an invite on the calendar, so an
+// unanswered (needsAction) or declined invite is ignored entirely: it can't trigger a move, and
+// it doesn't block a slot. A blocker must be organized by the user or accepted; a tentative event
+// can't trigger a move either, but the slot finder still keeps clear of it.
 
 const STEP_MS = 30 * 60_000;
 const DAY_START_HOUR = 9;
@@ -41,13 +46,23 @@ export function proposeSlot(moving: CalendarEvent, blocker: CalendarEvent, dayEv
   return null;
 }
 
+/** Organized by the user, or accepted. The only events that can force a move. */
+export function isCommitment(e: CalendarEvent): boolean {
+  return e.selfResponse !== "declined" && (e.organizerSelf || e.selfResponse === "accepted");
+}
+
+/** Events the slot finder keeps clear of: commitments plus tentative holds. */
+function holdsTime(e: CalendarEvent): boolean {
+  return isCommitment(e) || e.selfResponse === "tentative";
+}
+
 export function findConflicts(events: CalendarEvent[], tz: string): Conflict[] {
-  const sorted = [...events].sort((a, b) => a.start.getTime() - b.start.getTime());
+  const sorted = events.filter(holdsTime).sort((a, b) => a.start.getTime() - b.start.getTime());
   const out: Conflict[] = [];
   const seen = new Set<string>();
   for (const moving of sorted) {
-    if (!moving.organizerSelf || seen.has(moving.externalId)) continue;
-    const other = sorted.find((e) => e.externalId !== moving.externalId && overlaps(moving, e));
+    if (!moving.organizerSelf || !isCommitment(moving) || seen.has(moving.externalId)) continue;
+    const other = sorted.find((e) => e.externalId !== moving.externalId && isCommitment(e) && overlaps(moving, e));
     if (!other) continue;
     const dayEvents = sorted.filter((e) => sameLocalDay(e.start, moving.start, tz));
     const proposed = proposeSlot(moving, other, dayEvents, tz);

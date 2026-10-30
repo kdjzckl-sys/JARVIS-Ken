@@ -195,8 +195,7 @@ export interface UntrustedField {
     | "LAST_MESSAGE"
     | "EVENT_TITLE"
     | "EVENT_DESCRIPTION"
-    | "ATTENDEES"
-    | "OTHER_EVENT_TITLE";
+    | "ATTENDEES";
   value: string | null | undefined;
   limit: number;
   multiline?: boolean;

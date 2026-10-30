@@ -25,6 +25,9 @@ export interface AwaitingReply {
   lastBody: string;
 }
 
+/** The user's own response to an event (Google: the `self` attendee's responseStatus). */
+export type SelfResponse = "accepted" | "tentative" | "needsAction" | "declined";
+
 export interface CalendarEvent {
   externalId: string;
   title: string;
@@ -32,6 +35,12 @@ export interface CalendarEvent {
   start: Date;
   end: Date;
   organizerSelf: boolean;
+  /**
+   * Anyone can put an invite on the user's calendar (Gmail adds them by default), so an event is
+   * a real commitment only if the user organizes it or accepted it. needsAction and declined
+   * events never count as conflicts (ultron P2-3).
+   */
+  selfResponse: SelfResponse;
   attendees: Party[];
 }
 

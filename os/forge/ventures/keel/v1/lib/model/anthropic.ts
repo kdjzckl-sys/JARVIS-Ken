@@ -31,16 +31,26 @@ export interface AnthropicOptions {
   maxRetries?: number;
 }
 
+// Sized to the cron function's maxDuration (60 s, app/api/cron/worker/route.ts): one call,
+// worst case, is ANTHROPIC_TIMEOUT_MS. No SDK retries: a retry honours the server's retry-after
+// (which can run to a minute) and would blow the bound. A rate limit, 5xx or timeout is a
+// TransientModelError instead, and the worker retries that item on its next pass (ultron P3-4).
+export const ANTHROPIC_TIMEOUT_MS = 25_000;
+export const ANTHROPIC_MAX_RETRIES = 0;
+
 export class AnthropicProvider implements ModelProvider {
   readonly name = "anthropic" as const;
+  readonly worstCaseMs: number;
   private readonly client: Anthropic;
 
   constructor(opts: AnthropicOptions) {
     if (!opts.apiKey) throw new ProviderConfigError("ANTHROPIC_API_KEY is not set");
+    const maxRetries = opts.maxRetries ?? ANTHROPIC_MAX_RETRIES;
+    this.worstCaseMs = ANTHROPIC_TIMEOUT_MS * (maxRetries + 1);
     this.client = new Anthropic({
       apiKey: opts.apiKey,
-      maxRetries: opts.maxRetries ?? 2,
-      timeout: 60_000,
+      maxRetries,
+      timeout: ANTHROPIC_TIMEOUT_MS,
       ...(opts.fetch ? { fetch: opts.fetch } : {}),
     });
   }

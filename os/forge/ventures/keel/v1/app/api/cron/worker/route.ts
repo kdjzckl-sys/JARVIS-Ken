@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { checkCronAuth } from "@/lib/http/cron";
 import { ProviderConfigError } from "@/lib/model/types";
 import { workerDepsFromEnv } from "@/lib/runtime";
-import { runWorkerPass } from "@/lib/worker/pass";
+import { deadlineFor, runWorkerPass } from "@/lib/worker/pass";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,9 +15,11 @@ export async function GET(req: Request) {
   if (auth === "not_configured") return new NextResponse("Cron is not configured", { status: 503 });
   if (auth === "unauthorized") return new NextResponse("Unauthorized", { status: 401 });
 
+  // No model call may still be running when the function hits maxDuration (ultron P3-4).
+  const deadlineAt = deadlineFor(maxDuration);
   let deps;
   try {
-    deps = await workerDepsFromEnv();
+    deps = await workerDepsFromEnv({ deadlineAt });
   } catch (err) {
     if (err instanceof ProviderConfigError) return new NextResponse("Model provider is not configured", { status: 503 });
     throw err;

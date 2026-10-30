@@ -38,6 +38,7 @@ const INSTRUCTS_ASSISTANT_RE =
 
 export class StubProvider implements ModelProvider {
   readonly name = "stub" as const;
+  readonly worstCaseMs = 0;
   readonly calls: ModelRequest[] = [];
   private readonly perToken: number;
 
