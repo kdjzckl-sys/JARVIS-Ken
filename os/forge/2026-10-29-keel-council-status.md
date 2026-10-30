@@ -90,3 +90,20 @@ Disclose this in VERDICT.md.
 - ANVIL rerun, not stark's word: `vitest run` (maxWorkers 1, fileParallelism off, stub provider, KEEL_SEND_ENABLED=false) = **8/8 files, 79/79
   tests, 95.8 s**. `npm run typecheck` with no tsbuildinfo present = exit 0. `npm audit --omit=dev` = **0 vulnerabilities** (next 15.5.28).
 - NOT done (needs AC + RAM): mutation batch 2+ (stark), `next build`, stark's REPORT.md with the scope list and callback path. Battery 29% at ~14:00.
+
+## 10-30 15:33 resume (ANVIL, reopened by the keeper after the second battery death)
+- The box died on battery ~14:27 (AWAKE hold released 14:06 under 20%), booted 14:58; the keeper revived OUTCRY 15:33:42 and ANVIL 15:34:10.
+- stark's 10-29 agent did not survive the reboot, so it can't be resumed. ANVIL finished the deterministic part itself rather than re-dispatch:
+  - **Mutations: 17/17 caught** (`node scripts/mutation-check.mjs`, temp copy): a1-a7 send invariant (approval, session binding, single use, user
+    ownership + RLS, KEEL_SEND_ENABLED, approved version, [[fill]] blanks), b1 idempotency, c1-c4 injection (system role, Ollama system role,
+    Cf filter, extra invisibles), d1 budget cap, r1 RLS, x1 cron secret, x2 push allowlist, x3 Ollama loopback. Tree diff 13c40a13..fa4308c0 on v1 = empty;
+    no keel-mutants-* left in %TEMP%.
+  - **Callback path + scopes** (stark's missing REPORT items), from lib/auth/google.ts: redirect `<KEEL_APP_URL>/api/auth/google/callback`
+    (local `http://localhost:3070/api/auth/google/callback`); scopes `openid email gmail.readonly gmail.send calendar.events`
+    (gmail.readonly RESTRICTED; send + calendar.events sensitive). Not created at Google yet: waits for ultron's scope ruling.
+  - **Model pins verified** against the claude-api model table: `claude-haiku-5-5` ($0.10/$0.50, <=100K prompt) and `claude-sonnet-5-5` ($2/$10,
+    cache read $0.20) are full ids; pricing.ts matches; unknown id prices at the max rate. Haiku's >100K tier (5x) is unreachable: BODY_MAX 8,000 chars/item.
+- ultron gate brief written: os/forge/ventures/keel/v1/ULTRON-GATE-BRIEF.md (audit file os/forge/audits/2026-10-30-keel-v1-phase1.md).
+- HELD at 15:49: `next build` and the ultron dispatch. 2,299 MB free but commit 91.5% (90% at 15:4x), battery 77% on AC. A build adds ~1-1.5 GB of commit,
+  and the seat died at 97% commit on 10-29. A background watcher waits for commit < 85%.
+- Order once clear: next build (ANVIL) -> ultron gate (one subagent) -> council seats graham..musk one at a time (template above) -> tally.
