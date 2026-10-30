@@ -60,3 +60,27 @@ Disclose this in VERDICT.md.
 - Seal after each seat: sha256 r1-<id>.md, then `mv` into .sealed-2026-10-29/, then sha256 again (must match). Log the hash here.
 - Before tally: every sealed file moves back, the hashes are re-checked, then the restate check (step 5), then `py -3 os/forge/ventures/council/tally.py <run-dir>`.
 - PITCH.md stays as written at 14:18. The v1 build order (Kenneth, after the pitch) goes in VERDICT's opportunity-cost section, not in front of the seats.
+
+## 10-30 12:37 resume: stark's phase 1 stalled overnight; state read from disk, nothing run
+- stark's last write was 10-29 17:33 (scripts/mutation-check.mjs). The agent was marked stalled (no progress for 600 s), most
+  likely because the box slept on battery. Its last line: mutation batch 1 "8/8 caught in the temp copy", then "Now batch 2".
+  There is **no REPORT.md**, and batch 2+, the full test run, tsc, next build and npm audit are NOT done.
+- Code on disk (read, not run): app/ API routes (auth google start+callback, dev-login, signout, decisions decide, push
+  subscribe/test, cron worker, queue, dev run-pass), lib/ (db, auth, crypto/tokens, model stub/anthropic/ollama, sanitize, send
+  executor, budget guard, push, worker pass, queue repo), sw.js, Console/DevicePanel UI, 8 test files, migration 22.5 KB.
+- Pre-read for ultron (ANVIL, unverified; not a security sign-off): next pinned **15.5.28** (fixed from 15.5.22). Cron auth fails closed
+  under 32 chars and uses safeEqual. The push endpoint has a host allowlist (fcm, mozilla autopush, web.push.apple, *.notify.windows)
+  with https/443/no-userinfo. The sanitizer does NFKC, then strips Cc/Cf/Cs/Co/Cn, plus an EXTRA_INVISIBLE list (CGJ, variation selectors),
+  then neutralizes fence forgery and uses a per-call 128-bit nonce fence. .env.local holds only init-env.mjs dev values and is ignored
+  (.gitignore:14).
+- **Auto-commit captured two mutants.** An earlier in-place mutation run let the Stop-hook auto-commit take bcd32e9b (16:55:34),
+  `executor.ts` with the approval check removed (a send with no approval row), and 820aad68 (16:57:29) restored it. Net
+  diff bcd32e9b^..HEAD on executor.ts is empty, and `git grep mutant` on HEAD is clean. Both are on origin/main. Undeployed code, so
+  there was no exposure, but the history holds a send-without-approval version for ~2 min. stark moved mutation testing to a temp copy
+  with a node_modules junction that is unlinked, never recursively deleted. No keel-mutants-* dirs are left.
+- Box at 12:37-12:42: 621 MB free, 95.2% commit, on battery 62%, C: 2,890 MB free. The cause was a **wake catch-up storm**: ~12 scheduled
+  tasks started at 12:37 at once (kenny x2, sweep, daily-brief, autoresearch x3, reflect-all, rerender-nightly [PRISM's; has
+  its own commit+disk gate, was at ffprobe], dyno-pass, inbox), with 10 claude processes at 2.6 GB. Stale headless runners from 10-29
+  survived the sleep: goal-runner 15:44 (child 17:03, 17:07), hunter 17:12, kenny 17:30.
+- Next: when RAM clears, resume stark (same agent, context intact) for batch 2+, REPORT.md, the scope list and the callback. Then ANVIL
+  reruns test, tsc, build and audit itself. Then the council seats. No subagent until then.
