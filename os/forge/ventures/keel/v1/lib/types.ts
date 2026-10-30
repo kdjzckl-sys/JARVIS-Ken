@@ -63,6 +63,12 @@ export interface DecisionView {
   decidedAt: string | null;
   /** For decided items: what actually happened (from the executions table). */
   outcome: string | null;
+  /**
+   * Open items only: the whole sanitized source text the model read (the inbound message, the
+   * message you sent, or the event description). The card shows a 600-character excerpt; this is
+   * "show the full message" (ultron P2-4). null for decided items.
+   */
+  fullText: string | null;
 }
 
 export interface RunView {

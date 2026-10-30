@@ -1,4 +1,5 @@
 import { monthToDateSpendUsd } from "../budget/guard";
+import { executedOutcome, failedOutcome } from "../copy";
 import { type Db, isUuid, withUser } from "../db/client";
 import { cleanOutbound } from "../sanitize/untrusted";
 import { addDays, formatClock, formatDay, zonedParts, zonedToUtc } from "../time";
@@ -8,6 +9,7 @@ import {
   type DecisionStatus,
   type DecisionView,
   type Draft,
+  type ExecutorName,
   type QueueView,
   type RunView,
   withDraftBody,
@@ -31,25 +33,31 @@ interface DecisionRow {
   decided_at: Date | string | null;
   exec_status: string | null;
   exec_reason: string | null;
+  exec_executor: ExecutorName | null;
+  full_text: string | null;
 }
 
+// full_text is what the model read (sanitized, up to 8,000 characters for mail): the card shows a
+// 600-character excerpt, and "show the full message" shows this (ultron P2-4).
 const DECISION_COLUMNS = `d.id, d.kind, d.status, d.title, d.who, d.why, d.context, d.draft, d.draft_version, d.model,
-  d.created_at, d.held_until, d.decided_at, x.status as exec_status, x.reason as exec_reason`;
+  d.created_at, d.held_until, d.decided_at, x.status as exec_status, x.reason as exec_reason, x.executor as exec_executor,
+  i.body_text as full_text`;
 
-const LATEST_EXECUTION = `left join lateral (
-  select e.status, e.reason from keel.executions e where e.decision_id = d.id order by e.created_at desc limit 1
-) x on true`;
+const DECISION_JOINS = `left join lateral (
+  select e.status, e.reason, e.executor from keel.executions e where e.decision_id = d.id order by e.created_at desc limit 1
+) x on true
+left join keel.inbox_items i on i.id = d.inbox_item_id and i.user_id = d.user_id`;
 
 function isoOrNull(v: Date | string | null): string | null {
   return v === null ? null : new Date(v).toISOString();
 }
 
+// What happened is described by the executor recorded on the decision's execution row, never by
+// whatever is wired today (ultron P2-5).
 function outcomeText(row: DecisionRow, tz: string): string | null {
   switch (row.status) {
     case "executed":
-      return row.kind === "calendar_move"
-        ? "Approved. The phase-1 fake executor recorded the move; your real calendar was not touched."
-        : "Approved. The phase-1 fake executor recorded it; nothing actually left Keel.";
+      return executedOutcome(row.exec_executor, row.kind);
     case "blocked":
       return "Approved, but sending is switched off on this server. Nothing was sent.";
     case "killed":
@@ -59,7 +67,7 @@ function outcomeText(row: DecisionRow, tz: string): string | null {
         ? `Back in your queue ${formatDay(new Date(row.held_until), tz)}, ${formatClock(new Date(row.held_until), tz)}. Nothing sent.`
         : "Held. Nothing sent.";
     case "failed":
-      return "The send failed, so nothing was sent. Approve again to retry.";
+      return failedOutcome(row.exec_executor);
     case "approved":
       return "Approved and in progress.";
     default:
@@ -67,7 +75,7 @@ function outcomeText(row: DecisionRow, tz: string): string | null {
   }
 }
 
-function toView(row: DecisionRow, tz: string): DecisionView {
+function toView(row: DecisionRow, tz: string, withFullText: boolean): DecisionView {
   return {
     id: row.id,
     kind: row.kind,
@@ -83,12 +91,15 @@ function toView(row: DecisionRow, tz: string): DecisionView {
     heldUntil: isoOrNull(row.held_until),
     decidedAt: isoOrNull(row.decided_at),
     outcome: outcomeText(row, tz),
+    fullText: withFullText ? row.full_text : null,
   };
 }
 
 export interface QueueOptions {
   now: Date;
   sendEnabled: boolean;
+  /** The executor wired on this server (lib/runtime.ts wiredExecutorName()). */
+  executor: ExecutorName;
   devTools: boolean;
   defaultBudgetUsd: number;
 }
@@ -105,13 +116,13 @@ export async function listQueue(db: Db, userId: string, opts: QueueOptions): Pro
     const now = opts.now.toISOString();
 
     const pending = await tx.query<DecisionRow>(
-      `select ${DECISION_COLUMNS} from keel.decisions d ${LATEST_EXECUTION}
+      `select ${DECISION_COLUMNS} from keel.decisions d ${DECISION_JOINS}
         where d.user_id = $1 and (d.status in ('pending', 'failed') or (d.status = 'held' and d.held_until <= $2::timestamptz))
         order by d.created_at, d.id`,
       [userId, now],
     );
     const recent = await tx.query<DecisionRow>(
-      `select ${DECISION_COLUMNS} from keel.decisions d ${LATEST_EXECUTION}
+      `select ${DECISION_COLUMNS} from keel.decisions d ${DECISION_JOINS}
         where d.user_id = $1
           and ((d.status in ('executed', 'blocked', 'killed', 'approved') and d.decided_at > $2::timestamptz - interval '24 hours')
                or (d.status = 'held' and d.held_until > $2::timestamptz))
@@ -136,8 +147,8 @@ export async function listQueue(db: Db, userId: string, opts: QueueOptions): Pro
 
     return {
       user: { displayName: u.display_name, email: u.email },
-      pending: pending.rows.map((r) => toView(r, u.timezone)),
-      recent: recent.rows.map((r) => toView(r, u.timezone)),
+      pending: pending.rows.map((r) => toView(r, u.timezone, true)),
+      recent: recent.rows.map((r) => toView(r, u.timezone, false)),
       lastRun: run
         ? {
             startedAt: new Date(run.started_at).toISOString(),
@@ -149,6 +160,7 @@ export async function listQueue(db: Db, userId: string, opts: QueueOptions): Pro
         : null,
       budget: { spentUsd: Math.round(spent * 1e4) / 1e4, capUsd: cap, paused: spent >= cap },
       sendEnabled: opts.sendEnabled,
+      executor: opts.executor,
       devTools: opts.devTools,
       fetchedAt: now,
     };

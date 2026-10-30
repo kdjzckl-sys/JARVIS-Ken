@@ -4,6 +4,7 @@ import { devToolsEnabled, monthlyBudgetUsd, sendEnabled } from "@/lib/config";
 import { getDb } from "@/lib/db";
 import { json, unauthorized } from "@/lib/http/guard";
 import { listQueue } from "@/lib/queue/repo";
+import { wiredExecutorName } from "@/lib/runtime";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,6 +15,7 @@ export async function GET(req: NextRequest) {
   const view = await listQueue(await getDb(), session.userId, {
     now: new Date(),
     sendEnabled: sendEnabled(),
+    executor: wiredExecutorName(),
     devTools: devToolsEnabled(),
     defaultBudgetUsd: monthlyBudgetUsd(),
   });

@@ -12,6 +12,7 @@ const SIGNIN_ERRORS: Record<string, string> = {
   email_unverified: "That Google account's email isn't verified.",
   missing_scopes: "Keel needs both mail and calendar access. Sign in again and leave every box ticked.",
   not_allowed: "This pilot is limited to invited accounts, and that one isn't on the list.",
+  account_conflict: "That email already belongs to a Keel account that isn't linked to this Google sign-in.",
 };
 
 export function SignIn({ devLogin, google, error }: { devLogin: boolean; google: boolean; error: string | null }) {

@@ -82,7 +82,8 @@ export type CallbackFailure =
   | "id_token_invalid"
   | "email_unverified"
   | "missing_scopes"
-  | "not_allowed";
+  | "not_allowed"
+  | "account_conflict";
 
 export type CallbackResult =
   | { ok: true; userId: string; sessionToken: string; expiresAt: Date }
@@ -191,21 +192,27 @@ export async function completeCallback(
   const allowed = (env.KEEL_ALLOWED_EMAILS ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
   if (!allowed.includes(email)) return { ok: false, code: "not_allowed" };
 
+  // `sub` is the ONLY link key (ultron P3-2). A Google identity is never attached to an existing
+  // row by email: that is the pre-account-takeover pattern, and any future invite or admin flow
+  // that pre-creates users by email would inherit it. An email already held by a row without this
+  // sub is refused, not merged. If an invite flow is ever added, it links only rows an admin
+  // marked invited.
   const sub = claims.sub;
   const userId = await withService(deps.db, async (tx) => {
     const bySub = await tx.query<{ id: string }>("select id from keel.users where google_sub = $1", [sub]);
     if (bySub.rows[0]) return bySub.rows[0].id;
-    const byEmail = await tx.query<{ id: string }>(
-      "update keel.users set google_sub = $2 where email = $1 and google_sub is null returning id",
-      [email, sub],
-    );
-    if (byEmail.rows[0]) return byEmail.rows[0].id;
     const ins = await tx.query<{ id: string }>(
-      "insert into keel.users (email, display_name, google_sub) values ($1, $2, $3) returning id",
+      `insert into keel.users (email, display_name, google_sub) values ($1, $2, $3)
+       on conflict do nothing
+       returning id`,
       [email, email.split("@")[0], sub],
     );
-    return ins.rows[0]!.id;
+    if (ins.rows[0]) return ins.rows[0].id;
+    // A concurrent callback for the same sub may have just inserted it; that row is still ours.
+    const raced = await tx.query<{ id: string }>("select id from keel.users where google_sub = $1", [sub]);
+    return raced.rows[0]?.id ?? null;
   });
+  if (!userId) return { ok: false, code: "account_conflict" };
 
   const ring = parseKeyRing(env.KEEL_TOKEN_KEYS);
   const accessEnc = encryptToken(ring, tok.access_token, tokenAad(userId, "access_token_enc"));
@@ -223,10 +230,4 @@ export async function completeCallback(
          token_key_id = excluded.token_key_id,
          access_token_expires_at = excluded.access_token_expires_at,
          status = 'active'`,
-      [userId, sub, email, [...granted], accessEnc, refreshEnc, ring.current, expiresAt.toISOString()],
-    ),
-  );
-
-  const s = await createSession(deps.db, userId, deps.userAgent ?? null, now);
-  return { ok: true, userId, sessionToken: s.token, expiresAt: s.expiresAt };
-}
+      [userId, sub, email
