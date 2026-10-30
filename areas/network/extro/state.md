@@ -895,3 +895,5 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 - 2026-10-29 (goal-run, 3rd pass) | sourced 0 / drafted 0 | slug: goal-run-no-further-increment (checked connect/queue.json + connect/today.md for a third live move beyond the two the first two passes already took; every remaining item resolves to already-drafted, already-blocked, or requires Kenneth's own account/read; gate still draftsToday=0/2 FAIL, Kenneth's-action, unchanged)
 <!-- draft-count: 0 -->
 <!-- draft-count: 0 -->
+- 2026-10-30 18:29 | sourced 3 / drafted 6 | slug: extro-daily
+<!-- draft-count: 6 -->
