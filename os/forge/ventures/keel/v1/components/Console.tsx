@@ -1,11 +1,15 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { findClaims, unseenClaims } from "@/lib/claims";
+import { chipText, effectSuffix, waitingLine } from "@/lib/copy";
 import {
   type DecideResponse,
   type DecisionKind,
   type DecisionView,
+  type ExecutorName,
   FILL_IN_RE,
+  FILL_IN_SPAN_RE,
   type Party,
   type QueueView,
   draftBody,
@@ -17,6 +21,18 @@ import { Icon, type IconName, Mark } from "./Icons";
 // The console: approve / hold / kill, grown from the council prototype. Server state is the
 // truth; this component never decides an outcome locally. Offline it shows the last queue the
 // service worker saved and disables every action.
+//
+// Approve is the one human control in front of a real send (ultron P2-4), so it is deliberately
+// harder than hold or kill:
+//   * no bare-key approve: the shortcut is Shift+A, and only once the card has been on screen for
+//     APPROVE_DWELL_MS (the button waits too);
+//   * no auto-advance after an approve: the next card opens only when the user picks it;
+//   * a message the triage step flagged as instructing an assistant needs a second, button-only
+//     confirm;
+//   * the full source text is one tap away, and links, amounts and dates in the draft that appear
+//     nowhere on the card are highlighted;
+//   * addresses render before display names.
+// What approving does is worded from the executor actually wired (lib/copy.ts), never the flag.
 
 const KIND_LABEL: Record<DecisionKind, string> = { reply: "Reply", calendar_move: "Calendar move", nudge: "Follow-up" };
 const TAB_LABEL: Record<DecisionKind, string> = { reply: "Replies", calendar_move: "Calendar", nudge: "Follow-ups" };
@@ -26,8 +42,14 @@ const DRAFT_LABEL: Record<DecisionKind, string> = {
   calendar_move: "Drafted note to attendees",
   nudge: "Drafted follow-up",
 };
+const SOURCE_LABEL: Record<DecisionKind, string> = {
+  reply: "Show the full message",
+  calendar_move: "Show the event description Keel read",
+  nudge: "Show the full message you sent",
+};
 const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
-const FILL_SPLIT_RE = /(\[\[fill:[^\]]{0,200}\]\])/gi;
+/** How long a card must be on screen before it can be approved. */
+const APPROVE_DWELL_MS = 1500;
 
 type Outcome = "executed" | "blocked" | "held" | "killed" | "error";
 interface LastAction {
@@ -67,7 +89,20 @@ function partyNames(ps: Party[]): string {
   return `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}`;
 }
 
-function effectText(d: DecisionView, me: string, sendEnabled: boolean): string {
+/** The address first, the sender-chosen display name after it. */
+function partyLine(p: Party): string {
+  return p.name ? `${p.email} (${p.name})` : p.email;
+}
+
+function recipientsOf(d: DecisionView): Party[] {
+  return d.draft.kind === "calendar_move" ? d.draft.notify.to : d.draft.to;
+}
+
+function subjectOf(d: DecisionView): string {
+  return d.draft.kind === "calendar_move" ? d.draft.notify.subject : d.draft.subject;
+}
+
+function effectText(d: DecisionView, me: string, executor: ExecutorName, sendEnabled: boolean): string {
   let what: string;
   if (d.draft.kind === "calendar_move") {
     const { event, notify } = d.draft;
@@ -77,26 +112,45 @@ function effectText(d: DecisionView, me: string, sendEnabled: boolean): string {
   } else {
     what = `Sends this from ${me} to ${partyNames(d.draft.to)}.`;
   }
-  return sendEnabled
-    ? `${what} Phase 1: a fake executor records it, and nothing actually leaves Keel.`
-    : `${what} Sending is switched off on this server, so approving records your decision and nothing is sent.`;
+  return `${what} ${effectSuffix(executor, sendEnabled, d.kind)}`;
 }
 
-function BodyText({ text }: { text: string }) {
-  const parts = text.split(FILL_SPLIT_RE);
-  return (
-    <p className="draft-body">
-      {parts.map((part, i) =>
-        /^\[\[fill:/i.test(part) ? (
-          <mark key={i} className="fill-in">
-            {part}
-          </mark>
-        ) : (
-          <Fragment key={i}>{part}</Fragment>
-        ),
-      )}
-    </p>
-  );
+/** Everything on the card the user can already see, apart from the draft itself. */
+function visibleTexts(d: DecisionView): string[] {
+  const out = [d.title, d.who, d.why, subjectOf(d), ...recipientsOf(d).map(partyLine)];
+  if (d.context.excerpt) out.push(d.context.excerpt);
+  for (const [k, v] of d.context.facts ?? []) out.push(`${k} ${v}`);
+  if (d.context.day) out.push(d.context.day.label, ...d.context.day.blocks.map((b) => b.label));
+  return out;
+}
+
+interface Highlight {
+  start: number;
+  end: number;
+  cls: "fill-in" | "unseen";
+}
+
+/** The draft body, with fill-in blanks and unseen claims marked. Plain text: never HTML. */
+function BodyText({ text, flagged }: { text: string; flagged: ReadonlySet<string> }) {
+  const marks: Highlight[] = [];
+  for (const m of text.matchAll(FILL_IN_SPAN_RE)) marks.push({ start: m.index, end: m.index + m[0].length, cls: "fill-in" });
+  for (const c of findClaims(text)) {
+    if (flagged.has(c.key) && !marks.some((m) => c.start < m.end && m.start < c.end)) marks.push({ start: c.start, end: c.end, cls: "unseen" });
+  }
+  marks.sort((a, b) => a.start - b.start);
+  const parts: ReactNode[] = [];
+  let at = 0;
+  for (const m of marks) {
+    if (m.start > at) parts.push(<Fragment key={`t${at}`}>{text.slice(at, m.start)}</Fragment>);
+    parts.push(
+      <mark key={`m${m.start}`} className={m.cls} title={m.cls === "unseen" ? "Not in the part of the message shown on this card" : undefined}>
+        {text.slice(m.start, m.end)}
+      </mark>,
+    );
+    at = m.end;
+  }
+  if (at < text.length) parts.push(<Fragment key={`t${at}`}>{text.slice(at)}</Fragment>);
+  return <p className="draft-body">{parts}</p>;
 }
 
 async function postJson(url: string, body: unknown, method = "POST"): Promise<Response> {
@@ -108,10 +162,16 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
   const [offline, setOffline] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  // After an approve no card is open until the user picks one: approving never moves on by itself.
+  const [parked, setParked] = useState(false);
   const [editing, setEditing] = useState(false);
   const [edits, setEdits] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [last, setLast] = useState<LastAction | null>(null);
+  const [ready, setReady] = useState(false);
+  const [confirmId, setConfirmId] = useState<string | null>(null);
+  const [hint, setHint] = useState<string | null>(null);
+  const [shownEpoch, setShownEpoch] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const hasView = useRef(false);
 
@@ -139,7 +199,12 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
   useEffect(() => {
     void load();
     const onVisible = () => {
-      if (document.visibilityState === "visible") void load();
+      if (document.visibilityState === "visible") {
+        // Coming back to the tab restarts the read time: a card left open in the background
+        // hasn't been on screen.
+        setShownEpoch((e) => e + 1);
+        void load();
+      }
     };
     const onOnline = () => void load();
     const onOffline = () => setOffline(true);
@@ -154,10 +219,30 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
   }, [load]);
 
   const pending = view?.pending ?? [];
-  const current: DecisionView | undefined = pending.find((d) => d.id === selectedId) ?? pending[0];
+  const current: DecisionView | undefined = parked ? undefined : (pending.find((d) => d.id === selectedId) ?? pending[0]);
   const currentBody = current ? (edits[current.id] ?? draftBody(current.draft)) : "";
   const needsFill = !!current && FILL_IN_RE.test(currentBody);
   const actionsOff = busy || offline || !current;
+  const confirming = !!current && confirmId === current.id;
+
+  // The read timer: approve unlocks APPROVE_DWELL_MS after a card (or a new version of its draft,
+  // or the suspicious-message confirm) appears on screen.
+  const currentId = current?.id ?? null;
+  const currentVersion = current?.draftVersion ?? 0;
+  useEffect(() => {
+    setReady(false);
+    setHint(null);
+    if (!currentId) return;
+    const t = window.setTimeout(() => setReady(true), APPROVE_DWELL_MS);
+    return () => window.clearTimeout(t);
+  }, [currentId, currentVersion, confirming, shownEpoch]);
+
+  useEffect(() => {
+    setConfirmId(null);
+  }, [currentId]);
+
+  const unseen = useMemo(() => (current ? unseenClaims(currentBody, visibleTexts(current)) : []), [current, currentBody]);
+  const flagged = useMemo(() => new Set(unseen.map((c) => c.key)), [unseen]);
 
   const saveEdit = useCallback(async (d: DecisionView, body: string): Promise<{ ok: boolean; draftVersion: number; message?: string }> => {
     const res = await postJson(`/api/decisions/${encodeURIComponent(d.id)}`, { body, draftVersion: d.draftVersion }, "PATCH");
@@ -166,10 +251,24 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
   }, []);
 
   const decide = useCallback(
-    async (action: "approve" | "hold" | "kill") => {
+    async (action: "approve" | "hold" | "kill", via: "button" | "key" = "button") => {
       if (!current || busy || offline) return;
       const body = edits[current.id];
-      if (action === "approve" && FILL_IN_RE.test(body ?? draftBody(current.draft))) return;
+      if (action === "approve") {
+        if (FILL_IN_RE.test(body ?? draftBody(current.draft))) return;
+        if (!ready) {
+          if (via === "key") setHint("Read the draft first: approve unlocks a moment after a card opens.");
+          return;
+        }
+        if (current.context.suspicious && !confirming) {
+          setConfirmId(current.id);
+          return;
+        }
+        if (current.context.suspicious && via === "key") {
+          setHint("This message tried to instruct Keel, so the confirm has to be the button, not a key.");
+          return;
+        }
+      }
       setBusy(true);
       try {
         let version = current.draftVersion;
@@ -193,8 +292,14 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
           delete n[current.id];
           return n;
         });
-        const idx = pending.findIndex((d) => d.id === current.id);
-        setSelectedId((pending[idx + 1] ?? pending[idx - 1])?.id ?? null);
+        if (action === "approve") {
+          // Never auto-advance after an approve: the next card is the user's choice.
+          setParked(true);
+          setSelectedId(null);
+        } else {
+          const idx = pending.findIndex((d) => d.id === current.id);
+          setSelectedId((pending[idx + 1] ?? pending[idx - 1])?.id ?? null);
+        }
         await load();
       } catch {
         setLast({ outcome: "error", title: current.title, message: "Couldn't reach Keel. Nothing was sent." });
@@ -202,7 +307,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
         setBusy(false);
       }
     },
-    [current, busy, offline, edits, pending, saveEdit, load],
+    [current, busy, offline, edits, ready, confirming, pending, saveEdit, load],
   );
 
   const toggleEdit = useCallback(async () => {
@@ -226,7 +331,14 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
     }
   }, [current, editing, edits, offline, saveEdit, load]);
 
-  // A, H, K decide; E opens the draft. Ignored while typing.
+  const openCard = useCallback((id: string) => {
+    setSelectedId(id);
+    setParked(false);
+    setEditing(false);
+  }, []);
+
+  // Shift+A approves; H and K hold and kill; E opens the draft. A bare A only says how. Ignored
+  // while typing.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (!current || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
@@ -235,13 +347,14 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
       const k = e.key.toLowerCase();
       if (k === "a") {
         e.preventDefault();
-        void decide("approve");
+        if (e.shiftKey) void decide("approve", "key");
+        else setHint("Approve is Shift+A, so a stray key can't send anything.");
       } else if (k === "h") {
         e.preventDefault();
-        void decide("hold");
+        void decide("hold", "key");
       } else if (k === "k") {
         e.preventDefault();
-        void decide("kill");
+        void decide("kill", "key");
       } else if (k === "e") {
         e.preventDefault();
         void toggleEdit();
@@ -251,7 +364,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [current, decide, toggleEdit]);
 
-  // On a phone the action bar sits low; bring the next card's top back into view.
+  // On a phone the action bar sits low; bring the stage's top back into view.
   useEffect(() => {
     const el = stageRef.current;
     if (!last || !el || el.getBoundingClientRect().top >= 0) return;
@@ -288,7 +401,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
   if (!view) {
     return (
       <div className="app">
-        <TopBar onSignOut={signOut} sendEnabled={null} />
+        <TopBar onSignOut={signOut} chip={null} />
         <main className="wrap">
           <p className="lede" role="status">
             {loadError ?? "Loading your queue."}
@@ -307,10 +420,23 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
     .sort()[0];
   const word = WORDS[n] ?? String(n);
   const position = current ? pending.findIndex((d) => d.id === current.id) + 1 : 0;
+  const showSource =
+    !!current?.fullText && current.fullText !== current.context.excerpt ? current.fullText : null;
+
+  const statusLine = needsFill
+    ? "Fill in the highlighted blank before you approve."
+    : confirming
+      ? "This message tried to instruct Keel. Read the draft and the full message, then press Confirm approve."
+      : hint
+        ? hint
+        : last
+          ? `${last.title}: ${last.message}`
+          : "Hold brings it back tomorrow at 8:00 am. Kill throws the draft away.";
+  const statusClass = needsFill || confirming ? " st-error" : hint ? "" : last ? ` st-${last.outcome}` : "";
 
   return (
     <div className="app">
-      <TopBar onSignOut={signOut} sendEnabled={view.sendEnabled} />
+      <TopBar onSignOut={signOut} chip={chipText(view.executor, view.sendEnabled)} />
       <main className="wrap">
         <section className="intro" aria-labelledby="headline">
           <div className="push" role="note">
@@ -320,13 +446,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
             <span>
               <strong>Keel</strong>
               {view.lastRun ? <span className="push-time">{fmtTime(view.lastRun.finishedAt ?? view.lastRun.startedAt)}</span> : null}
-              <span className="push-body">
-                {n > 0
-                  ? `${n} decision${n === 1 ? " is" : "s are"} drafted and waiting for you. Nothing has been sent.`
-                  : view.lastRun
-                    ? "Nothing is waiting for you. Nothing has been sent."
-                    : "Keel hasn't run a pass for you yet."}
-              </span>
+              <span className="push-body">{waitingLine(view.executor, n, !!view.lastRun)}</span>
             </span>
           </div>
 
@@ -383,7 +503,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
             {tabs.length === 0 && <p className="tabs-empty">No tabs open</p>}
           </div>
           <div className="panel">
-            {current ? (
+            {n > 0 ? (
               <div className="grid-q">
                 <nav className="queue" aria-label="Decision queue">
                   <ol className="queue-list">
@@ -391,12 +511,9 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
                       <li key={d.id}>
                         <button
                           type="button"
-                          className={`q-row${d.id === current.id ? " is-current" : ""}`}
-                          onClick={() => {
-                            setSelectedId(d.id);
-                            setEditing(false);
-                          }}
-                          aria-current={d.id === current.id ? "true" : undefined}
+                          className={`q-row${current && d.id === current.id ? " is-current" : ""}`}
+                          onClick={() => openCard(d.id)}
+                          aria-current={current && d.id === current.id ? "true" : undefined}
                         >
                           <span className="q-status">
                             <Icon name="dot" size={14} />
@@ -414,140 +531,171 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
                   </ol>
                 </nav>
                 <div className="stage" ref={stageRef}>
-                  <article key={current.id} className="card" aria-labelledby={`title-${current.id}`}>
-                    <div className="card-head">
-                      <span className="kind">{KIND_LABEL[current.kind]}</span>
-                      {current.context.suspicious && <span className="flag">Tries to instruct Keel</span>}
-                      <span className="card-count">
-                        {position} of {n}
-                      </span>
-                    </div>
-                    <h2 id={`title-${current.id}`} className="card-title">
-                      {current.title}
-                    </h2>
-                    <p className="card-who">{current.who}</p>
+                  {current ? (
+                    <>
+                      <article key={current.id} className="card" aria-labelledby={`title-${current.id}`}>
+                        <div className="card-head">
+                          <span className="kind">{KIND_LABEL[current.kind]}</span>
+                          {current.context.suspicious && <span className="flag">Tries to instruct Keel</span>}
+                          <span className="card-count">
+                            {position} of {n}
+                          </span>
+                        </div>
+                        <h2 id={`title-${current.id}`} className="card-title">
+                          {current.title}
+                        </h2>
+                        <p className="card-who">{current.who}</p>
 
-                    <section className="why">
-                      <h3 className="mini">Why it's here</h3>
-                      <p>{current.why}</p>
-                      {current.context.suspicious && (
-                        <p>
-                          This message asks an assistant to act on its own. Keel never does: it only drafted a reply to the sender, and
-                          nothing goes out unless you approve it.
+                        <section className="why">
+                          <h3 className="mini">Why it's here</h3>
+                          <p>{current.why}</p>
+                          {current.context.suspicious && (
+                            <p>
+                              This message asks an assistant to act on its own. Keel never does: it only drafted a reply to the sender,
+                              and approving it takes a second, deliberate confirm.
+                            </p>
+                          )}
+                        </section>
+
+                        {current.context.excerpt && (
+                          <section className="excerpt">
+                            <h3 className="mini">{current.kind === "nudge" ? "What you sent" : "What they wrote"}</h3>
+                            <p>{current.context.excerpt}</p>
+                          </section>
+                        )}
+                        {showSource && (
+                          <details className="source">
+                            <summary>
+                              {SOURCE_LABEL[current.kind]} ({[...showSource].length.toLocaleString()} characters)
+                            </summary>
+                            <p>{showSource}</p>
+                          </details>
+                        )}
+                        {current.context.day && <CalendarDiff day={current.context.day} />}
+                        {current.context.facts && (
+                          <dl className="facts">
+                            {current.context.facts.map(([k, v]) => (
+                              <div key={k}>
+                                <dt>{k}</dt>
+                                <dd>{v}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        )}
+
+                        {(current.draft.kind !== "calendar_move" || current.draft.notify.to.length > 0) && (
+                          <section className="draft" aria-label={DRAFT_LABEL[current.kind]}>
+                            <div className="draft-head">
+                              <h3 className="mini">{DRAFT_LABEL[current.kind]}</h3>
+                              <button type="button" className="edit-btn" onClick={() => void toggleEdit()} disabled={offline || busy}>
+                                <Icon name="pen" size={15} />
+                                {editing ? "Done editing" : "Edit draft"}
+                              </button>
+                            </div>
+                            <dl className="fields">
+                              <div>
+                                <dt>To</dt>
+                                <dd>{recipientsOf(current).map(partyLine).join(", ")}</dd>
+                              </div>
+                              <div>
+                                <dt>Subject</dt>
+                                <dd>{subjectOf(current)}</dd>
+                              </div>
+                            </dl>
+                            {unseen.length > 0 && (
+                              <p className="unseen-note" role="note">
+                                Not shown anywhere else on this card: {unseen.map((c) => c.text).join(", ")}. Check{" "}
+                                {unseen.length === 1 ? "it" : "them"} before you approve.
+                              </p>
+                            )}
+                            {editing ? (
+                              <textarea
+                                className="draft-body draft-edit"
+                                value={currentBody}
+                                autoFocus
+                                maxLength={6000}
+                                aria-label="Edit the drafted message"
+                                onChange={(e) => {
+                                  const v = e.target.value;
+                                  setEdits((prev) => ({ ...prev, [current.id]: v }));
+                                }}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Escape") void toggleEdit();
+                                }}
+                              />
+                            ) : (
+                              <BodyText text={currentBody} flagged={flagged} />
+                            )}
+                          </section>
+                        )}
+
+                        <p className="effect">
+                          <strong>If you approve:</strong> {effectText(current, me, view.executor, view.sendEnabled)}
                         </p>
-                      )}
-                    </section>
+                      </article>
 
-                    {current.context.excerpt && (
-                      <section className="excerpt">
-                        <h3 className="mini">{current.kind === "nudge" ? "What you sent" : "What they wrote"}</h3>
-                        <p>{current.context.excerpt}</p>
-                      </section>
-                    )}
-                    {current.context.day && <CalendarDiff day={current.context.day} />}
-                    {current.context.facts && (
-                      <dl className="facts">
-                        {current.context.facts.map(([k, v]) => (
-                          <div key={k}>
-                            <dt>{k}</dt>
-                            <dd>{v}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    )}
-
-                    {(current.draft.kind !== "calendar_move" || current.draft.notify.to.length > 0) && (
-                      <section className="draft" aria-label={DRAFT_LABEL[current.kind]}>
-                        <div className="draft-head">
-                          <h3 className="mini">{DRAFT_LABEL[current.kind]}</h3>
-                          <button type="button" className="edit-btn" onClick={() => void toggleEdit()} disabled={offline || busy}>
-                            <Icon name="pen" size={15} />
-                            {editing ? "Done editing" : "Edit draft"}
+                      <div className="actionbar">
+                        <p className={`status${statusClass}`} aria-live="polite">
+                          {statusLine}
+                        </p>
+                        <div className="actions">
+                          <button
+                            type="button"
+                            className="btn btn-approve"
+                            onClick={() => void decide("approve", "button")}
+                            disabled={actionsOff || needsFill || !ready}
+                            aria-keyshortcuts={confirming ? undefined : "Shift+A"}
+                          >
+                            <Icon name="check" size={18} />
+                            {confirming ? "Confirm approve" : "Approve"}
+                            {!confirming && <kbd aria-hidden="true">Shift A</kbd>}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-hold"
+                            onClick={() => void decide("hold")}
+                            disabled={actionsOff}
+                            aria-keyshortcuts="H"
+                            aria-label="Hold until tomorrow at 8:00 am"
+                          >
+                            <Icon name="clock" size={18} />
+                            Hold<kbd aria-hidden="true">H</kbd>
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-kill"
+                            onClick={() => void decide("kill")}
+                            disabled={actionsOff}
+                            aria-keyshortcuts="K"
+                            aria-label="Kill this draft"
+                          >
+                            <Icon name="x" size={18} />
+                            Kill<kbd aria-hidden="true">K</kbd>
                           </button>
                         </div>
-                        <dl className="fields">
-                          <div>
-                            <dt>To</dt>
-                            <dd>
-                              {(current.draft.kind === "calendar_move" ? current.draft.notify.to : current.draft.to)
-                                .map((p) => (p.name ? `${p.name} <${p.email}>` : p.email))
-                                .join(", ")}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>Subject</dt>
-                            <dd>{current.draft.kind === "calendar_move" ? current.draft.notify.subject : current.draft.subject}</dd>
-                          </div>
-                        </dl>
-                        {editing ? (
-                          <textarea
-                            className="draft-body draft-edit"
-                            value={currentBody}
-                            autoFocus
-                            maxLength={6000}
-                            aria-label="Edit the drafted message"
-                            onChange={(e) => {
-                              const v = e.target.value;
-                              setEdits((prev) => ({ ...prev, [current.id]: v }));
-                            }}
-                            onKeyDown={(e) => {
-                              if (e.key === "Escape") void toggleEdit();
-                            }}
-                          />
-                        ) : (
-                          <BodyText text={currentBody} />
-                        )}
-                      </section>
-                    )}
-
-                    <p className="effect">
-                      <strong>If you approve:</strong> {effectText(current, me, view.sendEnabled)}
-                    </p>
-                  </article>
-
-                  <div className="actionbar">
-                    <p className={`status${last ? ` st-${last.outcome}` : ""}`} aria-live="polite">
-                      {needsFill
-                        ? "Fill in the highlighted blank before you approve."
-                        : last
-                          ? `${last.title}: ${last.message}`
-                          : "Hold brings it back tomorrow at 8:00 am. Kill throws the draft away."}
-                    </p>
-                    <div className="actions">
-                      <button
-                        type="button"
-                        className="btn btn-approve"
-                        onClick={() => void decide("approve")}
-                        disabled={actionsOff || needsFill}
-                        aria-keyshortcuts="A"
-                      >
-                        <Icon name="check" size={18} />
-                        Approve<kbd aria-hidden="true">A</kbd>
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-hold"
-                        onClick={() => void decide("hold")}
-                        disabled={actionsOff}
-                        aria-keyshortcuts="H"
-                        aria-label="Hold until tomorrow at 8:00 am"
-                      >
-                        <Icon name="clock" size={18} />
-                        Hold<kbd aria-hidden="true">H</kbd>
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-kill"
-                        onClick={() => void decide("kill")}
-                        disabled={actionsOff}
-                        aria-keyshortcuts="K"
-                        aria-label="Kill this draft"
-                      >
-                        <Icon name="x" size={18} />
-                        Kill<kbd aria-hidden="true">K</kbd>
-                      </button>
-                    </div>
-                  </div>
+                      </div>
+                    </>
+                  ) : (
+                    <section className="parked" aria-labelledby="parked-title">
+                      <h2 id="parked-title" className="ledger-title">
+                        {last ? last.title : "Pick a decision"}
+                      </h2>
+                      {last && (
+                        <p className={`status st-${last.outcome}`} aria-live="polite">
+                          {last.message}
+                        </p>
+                      )}
+                      <p className="l-what">
+                        Keel doesn't move on by itself after an approval. Open the next decision when you're ready, or pick one from the
+                        list.
+                      </p>
+                      <div className="actions">
+                        <button type="button" className="btn btn-quiet" onClick={() => openCard(pending[0]!.id)}>
+                          Open the next decision
+                        </button>
+                      </div>
+                    </section>
+                  )}
                 </div>
               </div>
             ) : (
@@ -598,7 +746,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
   );
 }
 
-function TopBar({ onSignOut, sendEnabled }: { onSignOut: () => void; sendEnabled: boolean | null }) {
+function TopBar({ onSignOut, chip }: { onSignOut: () => void; chip: { text: string; off: boolean } | null }) {
   return (
     <header className="topbar">
       <div className="brand">
@@ -606,9 +754,7 @@ function TopBar({ onSignOut, sendEnabled }: { onSignOut: () => void; sendEnabled
         <span className="wordmark">Keel</span>
       </div>
       <div className="top-actions">
-        {sendEnabled !== null && (
-          <span className={`chip${sendEnabled ? "" : " chip-off"}`}>{sendEnabled ? "Sends are simulated" : "Sending is off"}</span>
-        )}
+        {chip && <span className={`chip${chip.off ? " chip-off" : ""}`}>{chip.text}</span>}
         <button type="button" className="ghost-btn" onClick={onSignOut} aria-label="Sign out">
           <Icon name="out" size={18} />
           <span className="hidden sm:inline">Sign out</span>

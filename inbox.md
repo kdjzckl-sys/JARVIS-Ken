@@ -398,3 +398,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-10-30 18:15] aston ran — JARVIS/wiki/raw/agents/aston/2026-10-30-nj-hvac-owner-reach-delta.md (turns=21, cost=$2.1729)
 [2026-10-30 18:19] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.7278)
 [2026-10-30 18:31] extro ran — JARVIS/wiki/raw/agents/extro/2026-10-30-extro-daily.md (turns=21, cost=$2.6161)
+[2026-10-30 18:34] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-10-30-extro-daily.md at 9/20, retry skipped (cap=2 median=3.61) - weakest: novelty (The brief has no 'gone quiet' list at all: its only context-rich insights (Jenny Xia's 10-28 DM making the intro redundant, Mitchell Barnes's dead address) are housekeeping on the send queue, not contacts who have drifted and why.)

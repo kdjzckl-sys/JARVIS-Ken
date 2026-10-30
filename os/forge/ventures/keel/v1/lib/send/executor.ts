@@ -3,7 +3,7 @@ import { type Db, isUuid, withUser } from "../db/client";
 import { type DecisionStatus, type Draft, type ExecutorName, FILL_IN_RE, draftBody } from "../types";
 import type { Effect, Executor } from "./fake";
 
-// THE choke point for anything that leaves Keel. An action executes only when ALL hold:
+// THE choke point for anything that goes out of Keel. An action executes only when ALL hold:
 //   1. a live session for the acting user (not revoked, not expired);
 //   2. an approval row that belongs to that user AND was created by that same session, for this
 //      decision, unexpired and unconsumed. It is consumed atomically here, so one tap is at most
@@ -12,7 +12,7 @@ import type { Effect, Executor } from "./fake";
 //      user approved (any edit bumps the version);
 //   4. the draft has no [[fill: ...]] left (any "[[ fill" opening, malformed or not);
 //   5. provenance: the decision's inbox item came from the source this executor is allowed to
-//      act on (phase 1: the fake executor runs fixture-born effects and nothing else);
+//      act on (phase 1: the "fake" executor runs fixture-born effects and nothing else);
 //   6. the server flag KEEL_SEND_ENABLED is exactly "true".
 // The DB repeats the core of it (see the migrations): an execution row needs a consumed approval
 // of the same user and decision, one live execution per decision, executor = 'fake' only, and an
@@ -71,7 +71,7 @@ function deny(code: SendDenial, status: DecisionStatus | null = null): Unstamped
 /**
  * Provenance (ultron P3-5 / G4). An executor may only run an effect born from its own source, so a
  * fixture decision sitting on a real account's queue can never become a real send. Phase 1: the
- * fake executor runs fixture-born effects and nothing else. A real executor adds its own pair
+ * "fake" executor runs fixture-born effects and nothing else. A real executor adds its own pair
  * here AND in keel.executions_insert_guard, in the same reviewed change.
  */
 export function sourceAllowed(executor: ExecutorName, source: string): boolean {

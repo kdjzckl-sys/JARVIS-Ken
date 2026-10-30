@@ -186,6 +186,29 @@ body {
   font-size: 17px;
 }
 .fill-in { background: rgba(229, 188, 92, 0.18); color: var(--brass); border-radius: 4px; padding: 0 3px; }
+/* A link, amount or date in the draft that appears nowhere else on the card (ultron P2-4). */
+.unseen {
+  background: rgba(239, 140, 134, 0.14); color: var(--foam); border-radius: 4px; padding: 0 3px;
+  box-shadow: inset 0 -1.5px 0 var(--coral);
+}
+.unseen-note { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--coral); max-width: 62ch; overflow-wrap: anywhere; }
+/* "Show the full message": the 48px floor is on the summary, the whole tappable row. */
+.source { margin-top: 10px; max-width: 66ch; }
+.source summary {
+  display: flex; align-items: center; min-height: 48px; cursor: pointer; font-size: 14px; color: var(--brass);
+  list-style-position: inside;
+}
+.source summary::-webkit-details-marker { margin-right: 6px; }
+.source p {
+  margin-top: 4px; padding: 10px 0 10px 14px; border-left: 2px solid var(--rope-2); font-size: 15px; line-height: 1.6;
+  color: var(--mist); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 60vh; overflow-y: auto;
+}
+/* After an approve: no card is open until the user picks one. */
+.parked { padding: 26px 18px 30px; }
+@media (min-width: 768px) { .parked { padding: 34px 36px 38px; } }
+.parked .status { margin-top: 10px; margin-bottom: 0; font-size: 15px; }
+.parked .l-what { margin-top: 10px; }
+.parked .actions { margin-top: 18px; }
 .effect { margin-top: 18px; font-size: 15px; color: var(--mist); max-width: 66ch; }
 .effect strong { color: var(--foam); font-weight: 600; }
 
