@@ -16,6 +16,7 @@ priority: high
 pirate_overlap: false
 # Channel block
 email: christakis.droussiotis@shu.edu
+email_status: verified
 email_source: "https://www.shu.edu/profiles/droussch.html"
 email_verified: 2026-09-17
 email_pattern: ""

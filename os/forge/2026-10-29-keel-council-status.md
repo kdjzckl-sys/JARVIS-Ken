@@ -154,3 +154,7 @@ Disclose this in VERDICT.md.
 - Not done: Console render / 414x896 / touch-target audit, live pg_stat_ssl, killing fixture-born decisions on real users (part of the swap).
 - ANVIL checks 18:56: no keel-mutants-* left, node_modules intact, no mutant strings in lib/ or app/. 2,443 MB free / 4.2 GB headroom.
 - 18:57 ANVIL rerun started (background): full vitest -> typecheck -> all 41 mutations. Log: session scratchpad keel-verify-1030b.txt. Then build + bundle scan -> ultron re-gate.
+- **19:34 ANVIL rerun on stark's tree = ALL GREEN** (HEAD f6bb24ed): vitest 10 files / 109 tests (252 s); typecheck 0 (no tsbuildinfo);
+  mutations 41/41 caught, but across two runs: the full run (19:02-19:31) caught 39 with c3 + a8 TIMEOUT (c3 916 s against a 240 s limit = box starved), and
+  `--only=c3,a8` at 19:33 caught both (18 s, 8 s). next build exit 0 (20.4 s, / route 12.2 kB). Bundle secret scan PASS (840 KB). No keel-mutants-* left.
+- 19:35 ultron RE-GATE dispatched on the v1 diff 6ccc6ba5..f6bb24ed (read-only, no runs). Output: os/forge/audits/2026-10-30-keel-v1-phase1-regate.md.

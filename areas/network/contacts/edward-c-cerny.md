@@ -10,6 +10,7 @@ firm: "Backcast Partners, LLC"
 location: "not printed"
 how_met: none
 status: cold
+blocked_by: "SHU Regent: approach only through University Advancement or an introduction, never a cold note (pirate 2026-10-30)"
 first_touch: ""
 last_touch: ""
 next_touch: ""
