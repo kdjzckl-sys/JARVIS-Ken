@@ -28,8 +28,14 @@ Nothing is submitted, registered or sent until you do it.
   (you're on the invite). That's an in-person PGIM conversation. Say the word and I'll build a prep card.
 - Clock is unchanged and nothing on it has been submitted yet: **NCRAM closes Sun 11-01** (submit tonight or Sat). **SIG**: register by Tue 11-03.
   **DB Develop** Wed 11-04. **State Street** Fri 11-06.
-- I still need from you: the date of your LinkedIn DM to Jordan Cila (so I can log his reply), and whether your LinkedIn is free or Premium.
-  On a free account, 18 notes over 200 characters need trimming.
+- I still need from you: the date of your LinkedIn DM to Jordan Cila (so I can log his reply).
+- **LinkedIn is free (you, 10-30): done.** All 21 connection notes on `areas/network/outbox/send-day/LINKEDIN.html` now run
+  165-199 characters and score /slop 0.0. Each of the 17 trimmed files keeps its original under "Long version". If LinkedIn
+  stops letting you add a note (free accounts get only a few personalized invites a month), send the invite without a note
+  and paste the long version as a message once they accept.
+- **"Move the drafts" (you, 10-30): ready, not run yet.** The connector can't move mail (read-only scopes), so the move runs
+  through desktop Outlook, which needs ~1.2 GB. Free RAM was 155 MB at 16:30. The 97 stale 10-14 drafts go to a
+  "Stale S&T" folder the moment memory clears. A dry run comes first, and nothing is deleted.
 
 ## Update Thu 10-29 afternoon (OUTCRY, second restart)
 
