@@ -59,6 +59,18 @@ ORDER = ["report_back", "ask_for_intro", "office_hours", "exchange_feature", "li
          "affinity_open", "fomc", "hsf_pitch", "hsf_invite"]
 OWNER = {"hsf_invite": "pirate"}
 
+# Gym schedule from training-plan.md (Reactive Rebuild template, bolt-authored).
+# Keyed by weekday int (Mon=0 … Sun=6). Empty string = rest day.
+_GYM_SCHEDULE = {
+    0: "HIGH — gym + jumps + accel",
+    1: "LOW — upper hyp",
+    2: "LOW — extended joint + valve",
+    3: "HIGH — hip thrust + upper + depth jumps",
+    4: "LOW — V-taper hyp",
+    5: "LOW — optional pump + live 5v5",
+    6: "",  # OFF
+}
+
 
 def _rel(p: Path) -> str:
     try:
@@ -203,11 +215,15 @@ def render(q: dict, drafts: dict[str, str]) -> str:
 def daily_block(q: dict, drafts: dict[str, str]) -> str:
     ready = [m for m in q["moves"] if m["id"] in drafts or m["open_draft"]]
     top = ", ".join("%s (%s)" % (m["name"].split(",")[0], m["move"].replace("_", " ")) for m in q["moves"][:4])
+    day_dt = dt.date.fromisoformat(q["date"])
+    gym_label = _GYM_SCHEDULE.get(day_dt.weekday(), "")
     body = ["## Network -- today's sends",
             "",
             "- %d moves queued, %d drafted, %d follow-ups due. Sheet: `areas/network/connect/today.md`"
             % (len(q["moves"]), len(ready), len(q["followups"])),
             "- Warmest first: %s" % (top or "nothing queued")]
+    if gym_label:
+        body.append("- [ ] Train today? %s" % gym_label)
     return "\n".join([START] + body + [END])
 
 

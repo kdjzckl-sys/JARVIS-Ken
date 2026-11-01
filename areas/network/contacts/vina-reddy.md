@@ -12,7 +12,7 @@ sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-10-15
 last_touch: ""
-next_touch: 2026-10-15
+next_touch: 2026-11-02
 crm: st
 priority: high
 pirate_overlap: true
@@ -402,7 +402,7 @@ LinkedIn connection request with note, no sign-off. **Send Wed 2026-10-07.** Mov
 THIS IS THE LIVE SEND. Same move as the 10-04 voice rewrite (Stillman Exchange feature on her Stillman-to-BlackRock path, alumni-board hook, no title named, no sign-off). "Would you do a phone interview this month?" named no length and no day; this names 15 minutes and two days. pirate HSF speaker ask stays out of this 4-week window.
 
 ```
-Hey Vina, you sit on Seton Hall's Alumni Board and went from Stillman '17 to BlackRock. I'm a sophomore staff writer at the Stillman Exchange and want to feature that path in the paper. Could I interview you for 15 minutes by phone Thu 10/22 or Tue 10/27? I can send the questions ahead.
+Hey Vina, you sit on Seton Hall's Alumni Board and went from Stillman '17 to BlackRock. I'm a sophomore staff writer at the Stillman Exchange and want to feature that path in the paper. Could I interview you for 15 minutes by phone Tue 11/10 or Thu 11/12? I can send the questions ahead.
 ```
 
 *Length (len(), 2026-10-15):* 287 characters, 54 words.
@@ -412,3 +412,5 @@ Hey Vina, you sit on Seton Hall's Alumni Board and went from Stillman '17 to Bla
 Call days are tied to send date 2026-10-19. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending. The feature is a real obligation: if she says yes, the Exchange piece has to run. Follow-up: if she accepts and is silent 7 business days after the send, one DM with the three interview questions written out and no re-ask of the slot; then stop.
 
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): the feature ask now names a 15-minute phone interview (Thu 10/22 or Tue 10/27). 10-04 draft retired, not deleted. Send 2026-10-07 -> 2026-10-19. Gate: SEND (associate). Nothing sent.
+
+- 2026-11-01 - Connect queue served `exchange_feature` (open_draft). Reviewed: the live 10-15 note still carries the right move and hook, but its days (Thu 10/22 or Tue 10/27) had passed. Re-dated in place to Tue 11/10 or Thu 11/12. Re-counted with len() against the new string: **287 characters** (limit 300). Send Mon 11-02. Nothing sent (extro-daily).

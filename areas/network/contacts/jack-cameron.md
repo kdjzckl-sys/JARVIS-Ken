@@ -51,3 +51,4 @@ CANCELLED 10-29: he replied. Kenneth answers in LinkedIn and books the call (car
 
 - 2026-10-28 - **First touch SENT** by Kenneth (LinkedIn DM, Theo template, asks Wed or Fri next week). Logged by JARVIS.
 - 2026-10-29 - **Jack replied.** The LinkedIn digest reached the SHU inbox at 11:44 ET ("Jack just messaged you", 1 new message). The digest doesn't include the text, so it's unread here. Ledger: mark_reply jack-cameron --date 2026-10-29 (OUTCRY). Follow-up cancelled. Call card: os/career/calls/2026-10-29-jack-cameron-call-card.md.
+- 2026-11-01 - Connect queue served `report_back`. **Not drafted.** No call has happened yet, and his 10-29 reply text has never been read (only the digest reached the SHU inbox), so there is no advice to report back on and nothing safe to answer blind. Kenneth's move: read his reply in LinkedIn and answer per the call card. (extro-daily)

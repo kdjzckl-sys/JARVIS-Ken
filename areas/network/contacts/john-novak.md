@@ -13,7 +13,7 @@ sourced: 2026-10-02
 first_touch: 2026-03-11
 planned_first_touch: ""
 last_touch: 2026-03-12
-next_touch: 2026-10-15
+next_touch: 2026-11-03
 priority: high
 pirate_overlap: false
 email: ""
@@ -48,7 +48,7 @@ He already gave Kenneth time once, the same day Kenneth asked. An execution-sale
 - 2026-10-15 — Call-push check (OUTCRY dispatch): the 10-04 draft already asked for a call, but on a dead date (Tue 10-13). Re-issued with two days (Thu 10/22 or Tue 10/27, after the close) and "at Matrix Executions" added, because the gate scored the old text ANCHOR hard-fail in file mode. Old draft retired, not deleted. Send 10-06 -> 10-19. Gate analyst: SEND. Nothing sent.
 - 2026-10-15 — Pulled forward from 2026-10-19 into SEND TODAY (`os/career/calls/2026-10-15-call-push.md`); the call days in the 2026-10-15 draft still sit 4+ days out. Nothing sent.
 
-## Draft — re-open (LinkedIn, existing thread, send 2026-10-19)
+## Draft (retired 2026-11-01, superseded by connect/drafts/2026-11-01.md) — re-open (LinkedIn, existing thread, send 2026-10-19)
 
 > Hey John,
 >
@@ -62,6 +62,8 @@ He already gave Kenneth time once, the same day Kenneth asked. An execution-sale
 - 74 words incl. greeting and sign-off. Gate analyst: MASS 34 / SIGNAL 64, SEND.
 - Kenneth fact: co-VP elected 2026-09-01 (`profile.json` kenneth_facts). "Since March" is accurate because the election came after the call.
 - Follow-up trigger: if no reply 10 business days after the send, one followup-t1; then stop.
+
+- 2026-11-01 — Connect queue served `report_back`. Thread re-read via `linkedin_graph.py thread 'John Novak'`: still 5 messages, nothing after 03-12 (the export ends 09-06, so later messages wouldn't show). The 10-15 re-open was never sent. What was said on the March call isn't on file anywhere, so the new draft reports what Kenneth did since and doesn't claim to have acted on advice. Live text: `connect/drafts/2026-11-01.md`. Send Tue 11-03. Nothing sent (extro-daily).
 
 ## Notes
 - He shared a personal email address in the thread. It stays in the export, isn't copied here, and isn't the channel.
