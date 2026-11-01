@@ -158,3 +158,9 @@ Disclose this in VERDICT.md.
   mutations 41/41 caught, but across two runs: the full run (19:02-19:31) caught 39 with c3 + a8 TIMEOUT (c3 916 s against a 240 s limit = box starved), and
   `--only=c3,a8` at 19:33 caught both (18 s, 8 s). next build exit 0 (20.4 s, / route 12.2 kB). Bundle secret scan PASS (840 KB). No keel-mutants-* left.
 - 19:35 ultron RE-GATE dispatched on the v1 diff 6ccc6ba5..f6bb24ed (read-only, no runs). Output: os/forge/audits/2026-10-30-keel-v1-phase1-regate.md.
+
+## 11-01 13:02 resume check (ANVIL)
+- The ultron re-gate STALLED (no progress for 600 s) with NOTHING on disk: no audits/2026-10-30-keel-v1-phase1-regate.md. Its last line: "Now the diff" (early).
+  No reboot since 10-30 14:58; keeper.log is silent after 10-30 18:53, which fits a sleep. The v1 tree is unchanged since f6bb24ed (git status clean).
+- Box 13:02: 508 MB free / 91.3% commit, on BATTERY 61% discharging. Held under the floor. When AC + room: resume the SAME ultron agent (context intact)
+  with "write the regate audit file first, then continue", and don't re-dispatch. Then the council seats.
