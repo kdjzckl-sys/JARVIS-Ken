@@ -2622,3 +2622,39 @@ C-suite campaign (`shu-csuite-2026-10`). Each name below is one field short: eit
 | Martin Tuchman | M.B.A., Seton Hall (FTAI and Princeton Bancorp proxies); co-founded Interpool and Trac Lease | Current executive title not printed (both proxies list him as a director) | https://www.sec.gov/Archives/edgar/data/1913971/000119312526126059/ |
 | Darlene Flagg '90 / M.A. '98 | Alumni Board; listed as "VP and Chief Marketing Officer, National Life Group" | Article date unknown and title not re-confirmed this run | https://www.shu.edu/alumni/news/alumni-board-of-directors-welcomes-five-new-members.html |
 | Catherine K. Choi | CION director; "Advisory Council Member for the Seton Hall Business School Leadership Program" (CION 2026 proxy) | Not an alumna (NYU MBA, Cornell BA). Her current executive title wasn't read, so C-suite status is unknown | https://www.sec.gov/Archives/edgar/data/1534254/000114036126018322/ny20070284x1_def14a.htm |
+
+## 2026-11-01: pirate daily pass. Six near-misses and two updates; none clears the gate (sources read 2026-10-30)
+
+| Name | What's printed | Source | Missing | Next |
+|---|---|---|---|---|
+| **Carole A. Mortensen, B.A. '92** (UPDATE + CORRECTION) | *"Ms. Mortensen received a Bachelor of Arts degree in Political Science from Seton Hall University in 1992."* COO of Sutherland and MD of Waterfall (2018). Toorak MD, Sept 2020; GlobalCapital: head of credit | https://www.sec.gov/Archives/edgar/data/1527590/000155837018003523/def14a.htm · https://www.businesswire.com/news/home/20200925005070/en/Toorak-Capital-Partners-Hires-Two-Managing-Directors-Carole-Mortensen-and-Ketan-Parekh | **Current seat.** Toorak's live About page doesn't name her. "Pin Oak Capital, principal, Feb 2022 on" appears only on aggregators (marketscreener, village.ai), which can't clear the gate. **Correction:** the year is 1992; any earlier arithmetic estimate in this file (~2000) is wrong | Kenneth reads her public LinkedIn by hand → promote → DB goes live. Unread lead: Ready Capital 10-K exhibit 10.2 (2021-03-15) |
+| **John R. Oberkofler, B.S. Finance '82** (NET-NEW) | *"Mr. Oberkofler received a B.S. in Finance from Seton Hall University in 1982."* VP & Director of Trading, Mount Lucas Management (Newtown, PA), 2015 | https://www.sec.gov/Archives/edgar/data/1075058/000114036115006538/form10k.htm | **Current seat.** Listed on the Peak Partners L.P. Form D/As through 2024-01-03; gone from the 2024-01-09, 2025-01-02 and 2026-01-16 filings; absent from the Mount Lucas ADV Schedule A (06/10/2026, CRD 108255). No BrokerCheck record. Likely left or retired in early 2024 | No draft. If a current seat surfaces, he's a trading-desk alum (tier 1) |
+| **Vincent P. Scialli, CFA, B.S. '92** (NET-NEW) | *"Mr. Scialli received a B.S. in Business Administration from Seton Hall University in 1992"* + CFA. Prudential equity research 1992-2000, then Bear Stearns healthcare research | https://www.sec.gov/Archives/edgar/data/886235/000089183609000098/ex_99-2.htm | **Current seat.** Aggregators only: Lord Abbett PM 2001-05, First Manhattan MD 2005-12, Dividend Assets Capital 2014-15. Nothing after 2015; no BrokerCheck record | No draft |
+| **Ian A. DeLisio** ('14 senior, Finance, swimming & diving) (NET-NEW) | "Ian DeLisio, Swimming & Diving, Finance" in the 2014 senior Academic Merit table | https://shupirates.com/news/2014/5/14/Pirate_Blue_Senior_Awards_Banquet · https://api.brokercheck.finra.org/search/individual?query=Ian%20DeLisio&wt=json | **Current seat + identity.** BrokerCheck CRD 6202844: Citizens JMP Securities, NY, 2018-07-26 to 2025-03-28; Series 7, 63, 57 (2021) and 4 (2024); no current registration. BrokerCheck has no education field, so the link between the swimmer and the rep is unproven | If he resurfaces on a desk, he's the closest S&T profile the athletics vein has produced |
+| **Kevin Matthews** ('14 senior, Finance, men's soccer, Ambler PA) (NET-NEW) | 2014 Academic Merit table, plus BIG EAST Scholar-Athlete nominee | https://shupirates.com/news/2014/5/14/Pirate_Blue_Senior_Awards_Banquet | **Identity.** CRD 6351265, "Kevin L Matthews (II)": Edward Jones Astoria 2014 → Capital One Investing → Citigroup Global Markets 2017-18 → IAR at Wealth More Enterprise, Wake Forest NC (Series 65, 2025-09-15). That CRD looks like Kevin L. Matthews II of Raleigh (BuildingBread), and no source ties him to Seton Hall | Merge refused until a source links them |
+| **Matt Toke** ('20, finance, baseball) (NET-NEW) | *"graduated this month with a degree in finance and will be taking graduate courses at Seton Hall this fall"* | https://shupirates.com/news/2020/5/27/baseball-may-senior-spotlight-series-matt-toke | **Any seat.** No BrokerCheck match, no web hit | No draft |
+| **Mark E. Lebida, CFA** (UPDATE) | IAPD CRD 4943261: Wells Fargo Advisors / Wells Fargo Clearing Services, Short Hills NJ, since 7/2025. Before that, Journey Strategic Wealth 4/2021-7/2025 and TIAA 2013-16 | SEC IAPD, CRD 4943261 | **Still no year.** The CFA Society NY bio's "multi-family office" seat is stale. The match rests on the shared TIAA history | Now tier 3 (wealth) |
+| **James Fagan** (UPDATE) | BrokerCheck CRD 203698, James Aloysius Fagan: NW Capital Markets Inc. since 1999-03-31 (Bloomfield NJ branch); first registration Merrill Lynch, 1972-07 | https://api.brokercheck.finra.org/search/individual?query=James%20Fagan&wt=json | **Still no MBA year.** A FINRA date is not a class year | CZ stays HELD |
+
+Unchanged, still no year: DeBellis (no IAPD/FINRA record). Curran: his BrokerCheck namesakes are annuity wholesalers at Lincoln and Equitable, not the Prudential MD, so the match is refused. O'Grady: two inactive records that can't be tied to Palistar.
+
+### Exclusions logged so nobody re-derives them
+
+- **Not markets seats:** Anthony Masherelli '90 (EY assurance partner, audit). John Kelly '63 / M.B.A. '68 (former Pfizer SVP Finance, corporate). Ike Obiagu (went on to an accounting master's).
+- **Not alumni:** Shannon Boyle (Morgan Stanley PWA, 2019 Forum panelist) played golf at North Carolina. Cherie Leanza (GenWealth) has no Seton Hall tie printed.
+- **Different person:** Elizabeth Bond (accounting '12). The only Citi match started in 2026-07, almost certainly a different person, a 2026 graduate.
+- **EDGAR printed-year hits outside the markets band:**
+  - Adam (Xin) He: M.S. Acct 2007, corporate CFO.
+  - Richard Toto: B.A. 1976 / M.B.A. 1979, food company.
+  - Ms. Abenante: B.S. 1992, ProPhase, legal/ad-tech. Already in this file.
+  - Mr. Rowe: B.A. 1971, sports.
+  - Mr. Alleman: B.S. 1978, Keating Capital CFO in 2013; the BDC no longer exists.
+  - Mr. Yannazzo: B.S. 1975, Kenmar CFO in 2003.
+- **Legal flag:** Mr. Fusco (M.B.A. 1996) is flagged in a 2002 filing. Excluded.
+- **Too thin:** Mr. Gill of Eaglesky Acquisition Corp (B.S. Accounting, no year, ex-Banc One Capital Markets; first name not read) doesn't get a row. He is **NOT** Richard J. Gill '92 (FHLB Chicago); no merge.
+
+### Veins closed this run
+
+- SHU Athletics senior-class / banquet articles, **all years 2012-2026**: only 2019 prints employers by name. Closed.
+- EDGAR full-text `"Seton Hall University in"`, 2001-2026: fully enumerated (122 + 51 + 411 hits). Productive for years, but every seat is stale. Closed.
+- MarketScreener (403 / login wall) and The Setonian (JS-only search): closed to automated access.

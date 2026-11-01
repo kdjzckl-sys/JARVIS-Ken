@@ -7142,3 +7142,129 @@ Portfolio Manager & Equity Research Analyst, Hall Street Fund
 ### Long-horizon observation
 
 None. Neither draft names a company of Kenneth's.
+
+## 2026-11-01: ZERO NET-NEW VERIFIED (TWO WORKERS + DIRECT, ~105 CALLS, SOURCES READ 2026-10-30). THE ATHLETICS VEIN IS CLOSED FOR EVERY YEAR. DRAFTS DA (SHU ATHLETICS STUDENT-ATHLETE DEVELOPMENT, LIVE) AND DB (MORTENSEN '92, HELD ON SEAT)
+
+**Mode: source + draft.** **Sourcing failed: 0 net-new verified against a target of 5 to 10.** Two drafts written, one live (DA) and one held (DB). **Sent count is still 0.** CQ (Wed 10-28), CS (Thu 10-29) and CR (Fri 10-30) are all past their send dates, and none is marked `sent`. CT is due Mon 11-02.
+
+### NET-NEW VERIFIED: NONE
+
+Nothing entered the table this run. Every candidate failed on one field, and all are logged in `unverified.md` (2026-11-01 block):
+
+| Candidate | Has | Missing |
+|---|---|---|
+| Carole A. Mortensen, B.A. '92 | Year now **PRINTED** (Sutherland DEF 14A, 2018). Toorak MD / head of credit, 2020 (Business Wire, GlobalCapital) | **Current seat.** Toorak's live page doesn't name her. "Pin Oak Capital, principal, from Feb 2022" appears only on aggregators |
+| John R. Oberkofler, B.S. Finance '82 | Year printed (MLM Index Fund 10-K, 2015). Director of Trading, Mount Lucas | **Current seat.** Off the Form D related-persons list after 2024-01-03 and off the 06/2026 ADV Schedule A |
+| Vincent P. Scialli, CFA, B.S. '92 | Year printed (SEC exhibit, 2009). Healthcare equity research / PM | **Current seat.** Nothing after 2015 |
+| Ian A. DeLisio ('14 senior, Finance, swimming) | BrokerCheck CRD 6202844: Citizens JMP, 2018-07 to 2025-03, Series 7/63/57/4 | **Current seat** (no active registration), and proof the registered rep is the swimmer |
+| Kevin Matthews ('14 senior, Finance, men's soccer) | CRD 6351265's timeline fits | **Identity.** That CRD looks like a different Kevin L. Matthews II, based in Raleigh |
+| Matt Toke ('20, finance, baseball) | Year and degree printed by Athletics | **Any seat** |
+
+### Sourcing: what was tried and what it returned
+
+- **Worker 1, SHU Athletics senior articles (~49 calls). CLOSED for every year.** Read 2012-2017 and 2020-2025. There is no 2018 banquet article, so the commencement, newsletter and internships pieces were read instead. **Only the 2019 article prints employers by name.** The 2012-2014 articles print majors (7 finance, 3 accounting), which produced DeLisio, Matthews and Toke. The 2017 article says seniors are headed to "Ernst & Young and J.P. Morgan", and the 7/11/2018 internships piece says Cantor, Jefferies and SIG; neither names anyone. Hall of Fame 2017-2025, Tranghese awards 2014-2025, Leadership Forums 2016-2022 and the 2024 networking night produced nothing net-new. Already in this file: Richards '97/'99, Wright '89. **Tool note:** https://shupirates.com/sitemap/sitemap_story_1.xml lists all 17,201 story URLs. Article bodies sit in embedded JSON that `json.loads` decodes.
+- **Worker 2, sources that print the year (~46 calls).** EDGAR full-text `"Seton Hall University in"`:
+  - 2020-2026: 122 hits from 23 filers. Dry: the only markets seat was Gonnella, already verified.
+  - 2014-2019: 51 hits. Gave years for Mortensen and Oberkofler.
+  - 2001-2013: 411 hits. Gave Scialli.
+  - **Verdict: productive for class years, but every seat it surfaced is stale.**
+  - Other phrasings: 0, closed.
+  - The Setonian: already worked, and its site search is JavaScript-only. Closed to automated access.
+  - MarketScreener: curl gets 403, WebFetch hits a login wall. Closed.
+  - **New reusable mechanic:** check an old EDGAR seat for currency against Form D related persons and Form ADV Schedule A. That's what showed Oberkofler's seat is stale.
+- **pirate direct (~10 calls).**
+  - TAPinto: one query, 0 hits. The search tool drops quoted ORs, so this vein is **untried at depth, not closed**.
+  - Six firm bios surfaced on a "Seton Hall" query (Zelman, Truist, Invesco, Focus Partners, PineBridge, Baron). curl returned no Seton Hall text, which is **inconclusive**: the pages may be JS-rendered.
+  - Matthew Pranaitis (Focus Partners Wealth, a worker lead): a direct search found no Seton Hall tie. Dropped, not logged.
+
+### Why these two drafts
+
+The athletics vein ends in a wall that the prior run's single hit hid. **Athletics prints counts of alumni in finance, never names**: the 2017 jobs, the 2018 internships, and the 20 alumni at the 2024 networking night. The office has the names; the fund doesn't. So:
+
+1. **DA goes to Nicole Gaudenzi, Associate Athletics Director for Student-Athlete Development.** Her email is printed on the athletics staff directory. It's an institutional ask: forward one paragraph to former student-athletes in markets seats. It costs her one forward, and responders write to Kenneth directly. It's the only draft this run that can produce more than one name. It's internal-facing, in the same class as AU (the Finance department ask), not an alumni first touch.
+2. **DB goes to Carole Mortensen '92.** The class year she lacked for weeks is now printed in an SEC filing. She's **one field short (current seat)**, so **DB is HELD**, following the CZ pattern. It goes out only if Kenneth reads her current seat on her public LinkedIn by hand, or a dated public source prints it.
+
+### DRAFT DA: Nicole Gaudenzi · Seton Hall Athletics, Associate AD for Student-Athlete Development · INSTITUTIONAL ASK (forward) · email · send **Wed 2026-11-04**
+
+- **Ask:** forward a one-paragraph invite to former student-athletes in trading, research, asset management or banking. **The out:** "a one-line no is fine."
+- **Event for responders:** a 30-min Zoom with two analysts, either **Tue 2026-12-08 at 7:30pm ET** (the open B-overflow seat; a warm Forum yes still outranks it) or an evening in **early February 2027** (Spring Zoom 2, Thu 2027-02-04).
+- **Why her:** her title is student-athlete development. Athletics' own stories count alumni in finance and name none.
+- **Guardrails:**
+  - Names no student-athlete.
+  - Asks for no list, contact data or export. She'd be right to refuse, since FERPA and donor rules apply.
+  - No Auctus, no Alt. Ego.
+- **Email:** `nicole.gaudenzi@shu.edu`, **printed on https://shupirates.com/staff-directory** (read 2026-10-30). Not guessed.
+- **Follow-up trigger:**
+  - No reply by **Wed 2026-11-18** → send DA2.
+  - Nothing by **Wed 2026-12-02** → mark `quiet`; next touch spring 2027.
+
+**DA, email:**
+```
+Subject: Hall Street Fund (Seton Hall SMIF): one forward to former student-athletes in finance?
+
+Ms. Gaudenzi,
+
+I'm a Portfolio Manager and Equity Research Analyst at the Hall Street Fund, the student-managed investment fund at the Stillman School of Business. Our analysts run a live equity book. This year we're setting up 30-minute Zooms where one Seton Hall alum in a markets seat walks two of our analysts through their job.
+
+Athletics has the part of the alumni network we can't find. Your stories mention seniors going to J.P. Morgan, interns at Cantor, Jefferies and Susquehanna, and 20 alumni across finance and other fields at the 2024 networking night, and they rightly don't name anyone. Would you forward the paragraph below to former student-athletes you know in trading, research, asset management or banking? Anyone interested writes to me directly, so nothing comes back to your office.
+
+If that isn't something your office does, a one-line no is fine.
+
+---
+The Hall Street Fund, Seton Hall's student-managed investment fund, is looking for alumni in markets seats (trading, research, asset management, banking) for a 30-minute Zoom with two of its analysts: Tuesday, December 8 at 7:30pm ET, or an evening in early February. Twenty minutes on your seat, ten for their questions. If you're open to it, reply to Kenneth Lionel at the address in this thread.
+---
+
+Kenneth Lionel
+Portfolio Manager & Equity Research Analyst, Hall Street Fund
+Stillman School of Business, Seton Hall University
+```
+
+**DA2, follow-up email:**
+```
+Subject: Re: Hall Street Fund (Seton Hall SMIF): one forward to former student-athletes in finance?
+
+Ms. Gaudenzi, one follow-up on forwarding the Hall Street Fund's 30-minute alumni Zoom invite (Tue Dec 8 at 7:30pm ET, or early February) to former student-athletes in finance. If it's not something your office does, no reply needed.
+
+Kenneth Lionel
+Portfolio Manager & Equity Research Analyst, Hall Street Fund
+```
+
+### DRAFT DB: Carole A. Mortensen, B.A. '92 · private credit / securitized lending (current firm UNCONFIRMED) · COLD FIRST TOUCH · LinkedIn · **HELD: send Thu 2026-12-03 only if the row is promoted by then**
+
+- **HELD on one field: current seat.**
+  - Year: *"Ms. Mortensen received a Bachelor of Arts degree in Political Science from Seton Hall University in 1992"* (https://www.sec.gov/Archives/edgar/data/1527590/000155837018003523/def14a.htm).
+  - Last dated seat: Toorak Capital Partners, MD, Sept 2020 (https://www.businesswire.com/news/home/20200925005070/en/Toorak-Capital-Partners-Hires-Two-Managing-Directors-Carole-Mortensen-and-Ketan-Parekh).
+  - Promotion needs a current firm and title from a live public source. Kenneth reading her public LinkedIn by hand counts. If her current seat isn't in credit or markets, void DB.
+- **Event:** 30-min Zoom with two analysts, **Thu 2027-02-04 at 6pm ET** (spring; O'Brien holds 1-28). **Fallback:** 15 min. **The out:** "A no is fine."
+- **Why her:**
+  - COO at Waterfall Asset Management, then hired as MD at Toorak in 2020 (GlobalCapital reported the role as head of credit). Earlier at UBS, Credit Suisse and Société Générale.
+  - Private credit is the fund's tier 4, and nobody on A, B, C or the overflow covers it from the lender's side. Fink (CR) covers compliance.
+- **Guardrails:** the note names no current firm and puts Toorak/Waterfall in the past tense. No class year, no AUM, no deal or fund figures.
+- **Channel:** no published email. Kenneth finds the profile by hand.
+- **Follow-up trigger:**
+  - Accepted but no reply by **Thu 2026-12-17** → send DB2.
+  - Nothing by **Thu 2027-01-14** → mark `quiet`; next touch fall 2027.
+  - Not accepted → no follow-up.
+
+**DB, LinkedIn connection note, 283/300:**
+```
+Ms. Mortensen, I'm a PM at the Hall Street Fund, Seton Hall's student-managed fund. You ran credit at Toorak after ops at Waterfall; two of our analysts want the lender's view of private credit. Would you do a 30-min Zoom, Thu Feb 4 at 6pm ET? 15 min works too. A no is fine. Kenneth
+```
+
+**DB2, LinkedIn message after acceptance, 246 chars:**
+```
+Ms. Mortensen, thanks for connecting. One follow-up on the 30-min Zoom with two Hall Street Fund analysts on private credit from the lender's side: Thu Feb 4 at 6pm ET, or 15 min by phone if easier. If the spring is full, no reply needed. Kenneth
+```
+
+**Weekdays, checked with a script:** Wed 11-04, Wed 11-18, Wed 12-02, Thu 12-03, Tue 12-08, Thu 12-17, Thu 2027-01-14, Thu 2027-02-04. Character counts computed with `len()`.
+
+### Gate questions for Kenneth (carried, plus one)
+
+1. Does a **printed age** count the same as a printed year of birth? (Nigro, Allorto, Hughes.)
+2. Does a **first-ever FINRA registration** count as the class-year anchor? (Gravenhorst; now Fagan too: Merrill Lynch, 1972-07.)
+3. Does a Seton Hall **graduating-senior article** count as degree + year when it doesn't name the degree type? (Cutcliff: pirate said yes.)
+4. **New:** DA asks a university office, not an alum. pirate filed it as an institutional ask (the AU class). If Kenneth would rather approach Athletics through the fund's faculty advisor, change the sender; nothing else changes.
+
+### Long-horizon observation
+
+None. Neither draft names a company of Kenneth's.

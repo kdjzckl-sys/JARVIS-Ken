@@ -17,6 +17,35 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-11-01: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: zero `sent` statuses.** CQ (Wed 10-28), CS (Thu 10-29) and CR (Fri 10-30) are all past due. CT is due Mon 11-02. **No dated event is short on asks.** This run's live draft (DA) is aimed at the one open seat: B overflow, 7:30pm ET.
+
+### What changed on the roster this run
+
+```
+### Zoom evenings B overflow — 2026-12-08 (Tue)   [UPDATED 2026-11-01]
+6:00pm ET: Cutcliff '19 (CY, send Wed 11-04)   [UNCHANGED]
+6:45pm ET: Fagan (CZ, HELD on MBA year)   [UNCHANGED; BrokerCheck confirms NW Capital Markets since 1999, still no year]
+7:30pm ET: open. First claim: a warm Forum yes (CU/CW). Second: a responder to DA (Athletics forward, send Wed 11-04)
+at risk: (1) the send verb; (2) a DA response that lands after a Forum yes has taken 7:30 goes to spring
+
+### Spring Zoom 2 — 2027-02-04 (Thu), 6pm ET   [NEW 2026-11-01]
+format: 30-min Zoom · two Hall Street Fund analysts per alum · 1 seat + DA overflow
+invited (draft, HELD): Mortensen '92, private credit from the lender's side (DB, send Thu 12-03 only if promoted)
+also takes: DA responders beyond the 12-08 seat
+at risk: (1) the send verb; (2) the spring calendar isn't confirmed with the fund (the same open item as O'Brien's 1-28)
+
+### Zoom evenings C — 12-09 / 12-10   [UNCHANGED]
+### Zoom evenings B — 12-01 / 12-03   [UNCHANGED]
+### Zoom evenings A — 11-18 / 11-19   [UNCHANGED]
+### Spring Zoom (O'Brien) — 2027-01-28   [UNCHANGED]
+```
+
+Weekdays checked with a script: Wed 11-04, Wed 11-18, Wed 12-02, Thu 12-03, Tue 12-08, Thu 12-17, Thu 2027-01-14, Thu 2027-02-04.
+
+---
+
 ## 2026-10-28 20:41: THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: zero `sent` statuses.** Due this week: CQ (Wed 10-28), CS (Thu 10-29), CR (Fri 10-30). **No dated event is short on asks.** This run's two drafts go to the B overflow evening, so they don't lengthen A, B or C.
