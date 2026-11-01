@@ -164,3 +164,4 @@ Disclose this in VERDICT.md.
   No reboot since 10-30 14:58; keeper.log is silent after 10-30 18:53, which fits a sleep. The v1 tree is unchanged since f6bb24ed (git status clean).
 - Box 13:02: 508 MB free / 91.3% commit, on BATTERY 61% discharging. Held under the floor. When AC + room: resume the SAME ultron agent (context intact)
   with "write the regate audit file first, then continue", and don't re-dispatch. Then the council seats.
+- 11-01: the room watcher was KILLED by Claude Code (critically low memory while idle; 460 MB free / 93% commit / battery 61%). Per the harness, it is NOT restarted unless Kenneth asks. Resume ultron only when Kenneth says go and the box has room.
