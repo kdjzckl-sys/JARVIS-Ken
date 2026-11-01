@@ -181,3 +181,4 @@ Disclose this in VERDICT.md.
 - 18:48: 1,198 MB free / 88.5% commit / BATTERY 20% discharging. Council seats NOT started (7 subagents need AC + room). Next on AC: seats graham..musk, one at a time, sealed.
 - 11-01 18:52: Kenneth closed apps (Spotify etc.): 1,756 MB free / 85.1% commit / 4.7 GB headroom, on AC. **Seat 1 graham DISPATCHED** (exact template above). Sealing follows each seat: sha256 -> mv into .sealed-2026-10-29/ -> sha256 again.
 - 18:57 SEALED r1-graham.md sha256 459dd0bde24e15687cb8a6771c60479fad79206589756acfc435c20980197207 (pre = post). The vote block is valid (restatement/evidence/falsifier/kill_condition/test present). 18:58 seat 2 thiel dispatched (1,796 MB free, AC).
+- 18:57 SEALED r1-thiel.md sha256 a7e0c35ca59cba6a79842ed6237181ac2dfeaf768938d1f0af943c5de1e02bde (pre = post); vote block valid (PASS, HIGH).
