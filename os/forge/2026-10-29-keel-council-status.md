@@ -166,3 +166,11 @@ Disclose this in VERDICT.md.
   with "write the regate audit file first, then continue", and don't re-dispatch. Then the council seats.
 - 11-01: the room watcher was KILLED by Claude Code (critically low memory while idle; 460 MB free / 93% commit / battery 61%). Per the harness, it is NOT restarted unless Kenneth asks. Resume ultron only when Kenneth says go and the box has room.
 - 11-01 13:43: Kenneth "go". ultron RESUMED (same agent) with a file-first instruction: skeleton audit now, per-finding rows as it rules. Box: 1,993 MB free / 90.3% commit / 3.0 GB headroom, but on BATTERY 33% and discharging ~0.7%/min (61% at 13:02). Kenneth told to plug in.
+- 11-01 ultron re-gate STALLED a second time (the box slept ~13:5x-18:4x), BUT the file-first instruction worked: audits/2026-10-30-keel-v1-phase1-regate.md
+  (13:47) has 10/11 per-finding rows. CLOSED: P2-2 (code half), P2-3, P2-4, P2-5, P3-1, P3-2, P3-3, P3-4 (cron path), P3-5, test 3. PARTIAL: P2-1 (an unset
+  KEEL_APP_URL still passes; ultron calls it a residual P3, not deploy-blocking). No REGRESSED, no OPEN. Residual P3s are named N-1..N-5 (unset-URL gate, CLI/dev
+  pass with no deadline, the word-boundary in the fill regex lets fill_in variants through, link refusal bypassable by non-ASCII dots, unseen-claim check ignores fullText).
+  PENDING in the file: the auto-commit row (its last words: "nothing persisted the intermediate migration"), the New findings and Tests sections, the VERDICT.
+  **No verdict exists. Do not treat this as SHIP.**
+- 18:45: 474 MB free / 96.9% commit / BATTERY 23% discharging. Nothing resumed. Next, on AC + room: SendMessage the same ultron to finish only the 4 PENDING
+  sections (small), then the council seats.
