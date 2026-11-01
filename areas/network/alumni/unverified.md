@@ -2658,3 +2658,16 @@ Unchanged, still no year: DeBellis (no IAPD/FINRA record). Curran: his BrokerChe
 - SHU Athletics senior-class / banquet articles, **all years 2012-2026**: only 2019 prints employers by name. Closed.
 - EDGAR full-text `"Seton Hall University in"`, 2001-2026: fully enumerated (122 + 51 + 411 hits). Productive for years, but every seat is stale. Closed.
 - MarketScreener (403 / login wall) and The Setonian (JS-only search): closed to automated access.
+
+## 2026-11-01: OUTCRY C-suite sweep, batch 2 near-misses (sources read 2026-11-01)
+
+Batch 2 drew on two shu.edu rosters: the Center of Innovation and Entrepreneurship's Council of Advisors (shu.edu/innovation-and-entrepreneurship/advisors.html) and the Stillman Alumni Leaders page (shu.edu/business/alumni-leaders.html, undated). 10 new contact files, campaign shu-csuite-2026-10. These four failed the gate:
+
+| Name | What's known | Missing / conflict | Source |
+|---|---|---|---|
+| **Anthony R. Slimowicz** '87 | Alumni Leaders page lists him as "Executive Vice President and COO, Crum & Forster". | The COO title is not corroborated. The June 2014 press release says he joined C&F as SVP and **Chief Claims Officer**. An Amynta Group bio suggests he has since moved. Only Comparably (an undated aggregator) shows COO. | shu.edu/business/alumni-leaders.html; insurancejournal.com 2014-06-27; amyntagroup.com/?p=1659 |
+| **Sunny Bathla** '00 / M.B.A. '15 | The council page lists him as "SVP and Chief Growth Officer at Sonata Software, Founder of OSB Co." He founded OSB Consulting in 2007 as a Stillman M.B.A. student and sold it to Virtusa in 2013. | Sonata's own site names someone else (Ranga Puranik) as Chief Growth Officer. Unresolved. | shu.edu/innovation-and-entrepreneurship/advisors.html; shu.edu/business/alumni-sunny-bathla.html |
+| **Alissa L. Lopez**, M.B.A. '19 | Council affiliate member: Product Market Manager at PulsePoint; Founder and CEO of Family Balance Planner LLC. | The C-suite title is her own micro-LLC; the main seat is a manager role. Not searched further. | shu.edu/innovation-and-entrepreneurship/advisors.html |
+| **Walter Meyer**, M.B.A. '68 | Founded Eastern Digital Systems in 1982. | **Retired 2004** (his own SHU profile). Fails the 2-year current-title rule. Closed; don't respend. | shu.edu/business/alumni-walter-meyer.html |
+
+Note: the Alumni Leaders entry "Brian Fitzpatrick, M.B.A. '03, President and CEO, Bentley Laboratories" matches the B.S.B. '75 Regent already in contacts (brian-t-fitzpatrick.md). CB Insights and the CIE profile name Brian T. Fitzpatrick as Bentley's CEO; his M.B.A. is from Adelphi. The "M.B.A. '03" tag on that page looks like a CMS error. No new file.

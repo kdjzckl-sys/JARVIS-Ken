@@ -152,6 +152,10 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - Mack: title and SHU physics B.S. corroborated by search; her email couldn't be re-checked because Cloudflare blocks the page.
   - Added blocked_by to the 9 current Regents (approach through Advancement only), so send_day and render skip them.
   - Family-tie rule: count only ties the executive or SHU published, record them as "parent of a current SHU student", and never name the student.
-  - Next run's veins: Stillman Board of Advisers, Buccino mentors, commencement speakers, ROI-NJ/NJBIZ lists, Wikipedia. EDGAR DEF 14A "Seton Hall" = 383 filings, about 3% C-suite yield. Verified overflow waiting: Mouskondis, Flood, Look, Ascolese.
+  - Batch 2 (2026-11-01, OUTCRY inline, no subagent because of the battery and RAM floor): 10 more files, so the roster is 43 with 0 QA flags.
+    - The verified overflow: Mouskondis and Flood (Regents, guarded), Look, Ascolese.
+    - From the shu.edu Center of Innovation and Entrepreneurship Council of Advisors page (current) and the Alumni Leaders page (undated): Buccino and Gerstein (guarded, Advancement route), Manetta, Miu, Aumueller, Peterson.
+    - Near-misses in unverified.md ("2026-11-01 ... batch 2"): Slimowicz (COO unconfirmed), Bathla (Sonata names a different CGO), Lopez, Meyer (retired 2004).
+    - Veins still open: Buccino mentors, commencement speakers, ROI-NJ/NJBIZ lists, Wikipedia. EDGAR DEF 14A "Seton Hall" = 383 filings, about 3% C-suite yield.
   - Collisions: 11 files overlap existing unsent drafts (named in each Fit section). Kasbo held back (active Auctus referrer; Kenneth's call).
   - The auto-mode classifier blocks curl retries with a browser user agent as bot-check circumvention. Don't spoof; use WebSearch.
