@@ -430,3 +430,132 @@ I accepted these from JARVIS without re-running them: vm parity 0 of 80,640; rep
 ### For Vision
 
 None. P3-6 to P3-8 are one-off slips, not missing mental models.
+
+## Re-gate: wheel P3 batch `784bc64` (2026-10-30)
+
+### Verdict: GO. Push `784bc64` to `beta/friends-2026-10-05` as a fast-forward from `cca6aca`.
+
+There is no P0, P1 or P2. P3-7 and P3-8 are closed. P3-6 is half closed. The reveal line can no longer vanish when the map is edited. But two edited maps can still share one fit-check label: that residual is new **P3-9**, caused by the new tag's length.
+
+P3-9 is latent. Production runs the approved map, and its label is byte-identical to live (verified). So this push changes no live label, and changes no live behaviour except a shorter geocode retention. P3-9 must land before anyone edits the wheel map, not before this push.
+
+**Push mechanics.** These are not security conditions, but do them exactly:
+1. Get Kenneth's OK first (SUMMARY.md:37).
+2. Push the SHA: `git -C C:/Users/lionelke/Downloads/altego-wt/rebuild-wheel-on push origin 784bc64:refs/heads/beta/friends-2026-10-05`. Never `--force`.
+3. It fast-forwards. `784bc64` has one parent, `cca6aca`, and a read-only `git ls-remote` (no fetch) shows the remote at `cca6aca`.
+4. No env change. `RESEND_API_KEY` stays unset.
+5. **Live check:** `curl -s https://www.alt-ego.org/app | findstr WHEEL_SIG` prints a line. If it prints nothing, run Render -> Manual Deploy. `/app` and `/api/geocode` are one service, so one deploy carries both.
+
+### Scope
+
+`git diff cca6aca 784bc64` covers 3 files in 1 commit, +31/-7:
+- alt-ego-app.html: the version tag (:8100-8106) and the reveal regex (:12304);
+- geocode.js: the sweep (:44-51);
+- test-intake-client.mjs: the reveal block.
+
+I read them with the code they feed: the fit-check sender (:12374, :13165), events.js `fitCheckProps` (:87), fitcheck-readout.mjs (:73) and privacy.html:108. All reads were read-only, and the worktree was clean before and after. I ran no browser, server or DB.
+
+### Q1. P3-6: half closed
+
+- **Closed: the reveal half.** `/-wheel(0|x\.)/` matches the live `wheel0` tag and any edited-map tag. Mutant M3 (regex back to `/-wheel0-/`) fails the new check.
+- **Closed: V.scoring itself.** Every map now gets its own string: 7 of 7 variants are distinct before the slice.
+- **Open: the label half,** which is the evidence the spec names (SECONDARY-SHADOW-SPEC.md:61).
+  - An edited map makes V.scoring 159-161 chars, and the stored label keeps only the first 40.
+  - So every edit that leaves `innocent` at 0 stores the same label, and λ/μ are cut off. This is P3-9.
+- **Continuity holds.** The real engine lines on `784bc64` and `cca6aca` both give `prior-v1-p1-d4-zscore-wheel0-l1-m0.1`: 36 chars, stored whole. The shipped test does not pin this, because its APPROVED map is a copy in the test, not the app's map.
+
+### Q2. P3-7: closed
+
+- All four reveal cases now start in the opposite of the state they assert.
+- **Mutants against the shipped test.** M1 (never touches the line) fails all 4 reveal checks. M2, my 10-29 mutant that drops both clears, now fails w2 and w3; the cca6aca version of the test passed it.
+- **Nit, not a finding.** The starting state is derived from `/-wheel/` and `startingRead` (:229), not from each case's own assertion. A future case whose expected state disagrees with that heuristic would start in its asserted state again. Passing the expected state per case removes the coupling.
+
+### Q3. P3-8: closed
+
+- **Residence is now in (23 h 50 min, 24 h].** The sweep runs every 10 min and drops anything older than 24 h - 10 min.
+- **Fake-clock run of the real cache block, 207 insertion phases.** The worst case is exactly 24 h on `784bc64`, against 24 h 10 min on `cca6aca`. With 5 ms of timer drift per tick it stays under 24 h.
+- **Serving is unchanged.** `cacheGet` still serves inside 24 h and never past it. The only side effect is an occasional early miss, which re-asks Open-Meteo (keyless, no cost).
+- **The real module** imports, and the process exits on its own in 3.0 s.
+- privacy.html:108 ("up to 24 hours") is now exact.
+
+### Q4. Anything new? One P3. Nothing on security or privacy.
+
+- **The tag holds no user data.** It is built only from config constants: the source literal, or an in-page override, which was ruled out on 10-29 because whoever sets it already owns the page.
+- **The reveal line** is a constant written through `textContent`.
+- **No sensitive file or seam is touched.** There is no auth, sync, claim, env, native or events.js change; events.js is byte-identical. Capacitor: no native change, and R4 applies to the next `cap sync`.
+- **Every new test check can fail:**
+  - M3 fails w4.
+  - M4 fails "own tag".
+  - M5 fails "approved is wheel0".
+  - The cca6aca control fails "derived from the map".
+- **But "own tag" asserts on V.scoring, not on the stored label.** That is why 28/28 passes with P3-9 present.
+
+### Findings
+
+#### [P3-9] An edited wheel's version tag overruns the 40-char fit-check label, so edited wheels merge and λ/μ are dropped
+- **Where:** four places in the label's path:
+  - alt-ego-app.html:8104-8106 builds the tag: `'wheelx.'` + the full signature.
+  - :13165 is the client slice, `String(fc.scoring).slice(0, 40)`.
+  - events.js:87 is the server check, `/^[a-z0-9._-]{1,40}$/i`.
+  - fitcheck-readout.mjs:73 groups rows by the stored label.
+- **What:** an edited map's V.scoring is 159-161 chars, and only the first 40 are stored.
+  - Sage 45, sage 60 and creator 300 all store `prior-v1-p1-d4-zscore-wheelx.innocent0.s`.
+  - λ never makes it into the label. Only an `innocent` edit is told apart.
+  - The comment at :8100-8102 claims the opposite.
+- **Why it matters:** nothing is exposed. But the week-1+ labels, split by `scoring`, are the only evidence the spec names for whether the wheel is right.
+  - After the second map edit, two wheels pool into one row, which is the failure P3-6 was filed for.
+  - It is latent until someone edits the map.
+- **Fix (XS).** Keep `wheel0` for the approved map. Hash map + λ + μ into 8 hex chars for any other map, so the whole label fits. I verified this on a scratch copy.
+  ```js
+  // :8103, before WHEEL_SIG
+  const fnv8 = s => { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 0x01000193); return (x >>> 0).toString(16).padStart(8, '0'); };
+  // :8105
+    ? 'wheel0' : 'wheelx' + fnv8(WHEEL_SIG + '|' + SECONDARY_SHADOW.lambda + '|' + SECONDARY_SHADOW.mu);
+  // :8106
+  if (SECONDARY_SHADOW.mode === 'on') V.scoring += '-' + WHEEL_TAG + (WHEEL_TAG === 'wheel0' ? '-l' + SECONDARY_SHADOW.lambda + '-m' + SECONDARY_SHADOW.mu : '');
+  // :12304
+  const wheel = /-wheel(0-|x)/.test(String((a.versions && a.versions.scoring) || ''));
+  ```
+  - **On the patched copy:**
+    - The live label is unchanged.
+    - Sage 45 and sage 60 store `...-wheelx03b34115` and `...-wheelx18d8080c`, 36 chars each.
+    - λ is told apart.
+    - The reveal shows the line for live, hashed and `784bc64`-format tags, and clears it for wheel-off and no-chart.
+    - Syntax is 8/8.
+  - **Record** the hash -> (map, λ, μ) mapping in the commit that edits the map.
+  - **Test.** Run the whole cut block, from `const SECONDARY_SHADOW` through the `V.scoring +=` line. Then assert through the real slice (:13165) and the server regex (events.js:87):
+    - (a) the app's own map stores the live label;
+    - (b) two edited maps, and two λ under one edited map, store distinct labels;
+    - (c) each stored label equals its V.scoring.
+  - Change `startsWith('wheelx.')` to `'wheelx'`.
+- **Effort:** XS. It rides the next push, and must land before the map is edited.
+
+### Test runs (mine, on `784bc64`)
+
+The DB env was blank, and I ran no browser, server or DB. I checked the RAM floor before every run. It was below at first (1,097 MB, then 820 MB), so I waited, and the runs went at 2,160-3,723 MB.
+
+1. `node check-html-js.mjs <wt>/alt-ego-app.html`: **8/8, exit 0.** Pass the path explicitly: its default is the main repo's file, so with no argument it checks the wrong file and passes.
+2. `node scripts/test-intake-client.mjs`: **28/28, exit 0.**
+3. `node scripts/test-step-telemetry.mjs`: **37/37, exit 0.**
+4. Negative control, the tip test on `cca6aca`'s app: **24/25, exit 1.** The only FAIL is "wheel tag: derived from the map". The other 3 new checks are skipped on the old code, so run 5 shows they can fail.
+5. `ultron-r9-mut.mjs`: **5/5 mutants caught,** each failing exactly its named checks. M1 fails the 4 reveal checks; M2 fails w2 and w3; M3 fails w4; M4 fails "own tag"; M5 fails "approved is wheel0".
+6. `ultron-r9-wheel.mjs`, running real engine lines through the real slice and the real server regex:
+   - continuity 3/3 PASS;
+   - 4 property FAILs, which are P3-9;
+   - the cca6aca control reproduces P3-6.
+7. `ultron-r9-geo.mjs`: **8/8** on `784bc64` (worst exactly 24 h) and **7/8** on `cca6aca` (worst 24 h 10 min).
+8. The real geocode.js imports and exits on its own in 3.0 s.
+9. The proposed P3-9 fix on a scratch copy: `ultron-r9-fixcheck.mjs` **7/7**. The wheel harness on it gives 12/13, and the 1 FAIL is the designed cca6aca control. Syntax is 8/8.
+
+All harnesses are in the session scratchpad under `r9/bin`.
+
+### Not checked
+
+- **Browser suites on `784bc64`** (e2e, shared-device). They are not needed: there is no wipe, sync or auth change, and vm runs plus mutants cover the reveal. e2e still captures only `#reveal-shift`, not `#reveal-secondary-why`, as noted on 10-29.
+- **The `5735eb3` control (20/25).** That is the fixer's number; I did not re-run it.
+- **A fresh `git fetch`.** The remote state comes from a read-only `ls-remote` only.
+- **Render's edge logs for `/api/geocode?q=`.** Unchanged since 10-28.
+
+### For Vision
+
+None. P3-9 is a one-off slip (a longer string fed into an existing fixed-width slot), not a missing mental model.

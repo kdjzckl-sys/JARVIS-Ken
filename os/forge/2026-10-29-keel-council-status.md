@@ -165,3 +165,4 @@ Disclose this in VERDICT.md.
 - Box 13:02: 508 MB free / 91.3% commit, on BATTERY 61% discharging. Held under the floor. When AC + room: resume the SAME ultron agent (context intact)
   with "write the regate audit file first, then continue", and don't re-dispatch. Then the council seats.
 - 11-01: the room watcher was KILLED by Claude Code (critically low memory while idle; 460 MB free / 93% commit / battery 61%). Per the harness, it is NOT restarted unless Kenneth asks. Resume ultron only when Kenneth says go and the box has room.
+- 11-01 13:43: Kenneth "go". ultron RESUMED (same agent) with a file-first instruction: skeleton audit now, per-finding rows as it rules. Box: 1,993 MB free / 90.3% commit / 3.0 GB headroom, but on BATTERY 33% and discharging ~0.7%/min (61% at 13:02). Kenneth told to plug in.
