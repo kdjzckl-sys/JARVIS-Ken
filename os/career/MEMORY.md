@@ -159,3 +159,9 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - Veins still open: Buccino mentors, commencement speakers, ROI-NJ/NJBIZ lists, Wikipedia. EDGAR DEF 14A "Seton Hall" = 383 filings, about 3% C-suite yield.
   - Collisions: 11 files overlap existing unsent drafts (named in each Fit section). Kasbo held back (active Auctus referrer; Kenneth's call).
   - The auto-mode classifier blocks curl retries with a browser user agent as bot-check circumvention. Don't spoof; use WebSearch.
+- 2026-11-01: STARTUP PROGRAMS sweep (Kenneth: "all start up programs with applications that close today and in the near future"): os/career/2026-11-01-startup-programs.md.
+  - Closes now: a16z speedrun SR008 11-01 11:59 PM PT (official); YC W27 11-02; ERA NYC 11-02.
+  - Later: AwardX 11-14; Techstars Spring 2027 11-18; Thrive 12-11; Hult Prize 12-15 (aggregator; the same date as Holdfast's kill).
+  - Unconfirmed: TigerLaunch, Future Founders.
+  - Rolling: Z Fellows, Emergent Ventures, YC Early Decision.
+  - The Alt. Ego application story belongs to PRISM.
