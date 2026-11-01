@@ -179,3 +179,4 @@ Disclose this in VERDICT.md.
   7 new P3s: N-1 (XS: require KEEL_APP_URL present + loopback for dev tools) goes in the FIRST DEPLOY PR. N-3..N-5 fold into the real-executor gate.
   G11/G12 live checks are still owed. ultron's tests 1-5 are tests to WRITE with those fixes (N-1 flips boundary.test.ts:146).
 - 18:48: 1,198 MB free / 88.5% commit / BATTERY 20% discharging. Council seats NOT started (7 subagents need AC + room). Next on AC: seats graham..musk, one at a time, sealed.
+- 11-01 18:52: Kenneth closed apps (Spotify etc.): 1,756 MB free / 85.1% commit / 4.7 GB headroom, on AC. **Seat 1 graham DISPATCHED** (exact template above). Sealing follows each seat: sha256 -> mv into .sealed-2026-10-29/ -> sha256 again.
