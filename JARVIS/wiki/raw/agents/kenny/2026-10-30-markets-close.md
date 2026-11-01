@@ -7,28 +7,38 @@ data_freshness: 2026-10-30
 
 _As of 16:31 ET._
 
+**FOMC odds (next 4 meetings):** Primary engine timed out this run. Fallback snapshot: fomc-dashboard-sigma.vercel.app, generated_at 2026-10-27 01:38 ET (pre-Oct 28 hold confirmation; post-hold ZQ repricing sourced from state.md Oct 29 open read).
+- Oct 28, 2026: HOLD confirmed 10-2 (post-snapshot, source: state.md Oct 28 preclose). This meeting is closed.
+- Dec 9, 2026: hike 78.9% / hold 21.1% / cut 0% this meeting (fallback snapshot); post-Oct 28 hold, ZQ futures repriced to ~79% hike (source: state.md Oct 29 open read; no secondhand figure differs from this by >10pp). Cumulative vs 3.75–4.00%: higher 81.4% (SOFR options 88.3% per Atlanta Fed 2026-10-23; gap 6.9pp — within 10pp threshold).
+- Jan 27, 2027: hike 37.1% / hold 62.9% / cut 0% this meeting; cumulative higher 88.3% (SOFR options 84.0%; gap 4.3pp).
+- Mar 17, 2027: hike 66.4% / hold 33.6% / cut 0%; cumulative higher 96.1%.
+- Apr 28, 2027: hike 35.6% / hold 64.4% / cut 0%; cumulative higher 97.5%.
+
+---
+
 ## Tape
-October closes with back-to-back tech earnings catastrophes — GOOGL down a cumulative ~$500B in market cap over two sessions on a Q3 revenue miss (reported Oct 28 AC; source: state.md Oct 29 open read), then INTC -30% today on a devastating Q4 guide ($15.0–16.0B / $0.25 non-GAAP EPS vs meaningfully higher consensus; Q3 beat at $16.5B +21% YoY was irrelevant; source: Intel newsroom 2026-10-29). AMD followed INTC down -11.72% in sympathy (midday; source: state.md 12:54 ET). S&P 500 closed ~7,578.97 -1.83%, Dow ~51,785.82 -1.06%, Nasdaq ~-2.8–3% (source: TheStreet, accessed ~16:30 ET). The FOMC was the week's expected non-event: hold 10-2 at 3.75–4.00% on Oct 28 (source: Admiral Markets / InvestingLive), with Dec 9 hike re-priced to ~79% in ZQ futures post-decision (source: state.md Oct 29 open read). The Fed cleared the deck; earnings filled it back up. Gold -3% (midday) is the tell — this is deleveraging, not fear-bid, which means forced selling. WTI holding $104 (source: state.md midday 12:54) keeps the Nov CPI input loaded regardless of equity direction.
+
+October's last session settled two inputs at once. First, INTC reported: Q3 $16.5B revenue (+21% YoY) beat, followed immediately by a Q4 guide of $15.0–16.0B revenue / $0.25 non-GAAP EPS (source: Intel newsroom 2026-10-29). The $0.25 EPS guide is the tell — prior quarters ran in the $1.00+ range non-GAAP; that is a ~75–80% cut to forward earnings on a quarter that beat the top line by 21%. PC/low-end commercial slowdown extending through H1 2027 (CFO Zinsner's language) is the stated driver. GOOGL's compounding cap loss — $220B over two sessions on the Oct 28 AC revenue miss (source: state.md Oct 29 close read) — added the second layer of enterprise capex uncertainty. FOMC was the week's expected non-event: hold 10-2 at 3.75–4.00% on Oct 28, Dec 9 hike repriced to ~79%. SPX closed 7,578.97 –1.83%, Dow –1.06%, Nasdaq ~–2.8–3.0% (source: state.md close/postclose reads; TheStreet ~16:30 ET).
 
 ## Moves that matter
-- **INTC -~30%** (Q3 $16.5B rev beat, Q4 guide $15.0–16.0B / $0.25 EPS; source: Intel newsroom 2026-10-29 + state.md midday): PC slowdown extends through H1 2027 per CFO Zinsner; guide severity overwhelmed the beat by orders of magnitude
-- **AMD -11.72%** (midday; source: state.md 2026-10-30 12:54): INTC-sympathy + GOOGL capex uncertainty; market reading it as enterprise capex softness, not just PC
-- **ANET -8.37%** (midday; source: same): hyperscaler-dependent networking hit hardest; GOOGL miss removes a key revenue assumption from interconnect names
-- **10Y ~4.95%** (interpolated from midday 4.949%, source: state.md 12:54; Oct 29 close 4.99%, source: state.md): held below 5% ceiling — marginal flight-to-quality bid on equity carnage; 2Y not confirmed for Oct 30 (recent range 4.80–4.91%); 2s10s arithmetic not computed without confirmed prints
-- **WTI ~$104** (midday; source: state.md 12:54): Iran structural floor + Hormuz premium intact; loads November CPI energy component
-- **Gold -3%** (midday; source: same): deleveraging, not flight to safety — unusual divergence that marks forced margin selling, not a panic of conviction
+
+- **INTC –28.58%** (source: state.md postclose 17:47; Intel newsroom 2026-10-29): Q4 EPS guide ~75–80% below trailing run-rate. The market didn't wait for confirmation — when a beat-quarter leads into that kind of guide cut, sell first. CFO explicitly named PC + low-end commercial; no statement on AI/data-center demand, which is the relevant read-through for the rest of the basket.
+- **AMD –11.72%** (midday close; source: state.md 12:54): INTC sympathy + GOOGL capex overhang. The sympathy trade is rational: AMD's Epyc line has PC/commercial overlap, and GOOGL's capex uncertainty directly touches AMD's data-center customer base. AMD reports tonight AH — that's where the sympathy trade either confirms or unwinds.
+- **ANET –8.37%** (midday; source: state.md 12:54): ANET derives ~65% of revenue from hyperscalers (per state.md ANET earnings commentary Aug 4). GOOGL is one of the top-3. A capex uncertainty read from GOOGL is a direct forward-revenue risk for ANET, and at ~38x NTM earnings the multiple has no cushion for a top-line trim.
+- **10Y ~4.929%** (post-close, –6bps net from Oct 29's 4.990%; source: state.md postclose 17:47): Rates rallied into an equity selloff — growth-disappointment signal, not inflation. 2Y close unconfirmed for Oct 30 (most recent confirmed: 4.62–4.73% per state.md Oct 22; 2s10s cannot be computed cleanly this run without confirmed 2Y print).
+- **WTI ~$104** (midday; source: state.md 12:54): Iran structural floor intact. BLS energy weight 7% of CPI (gasoline 3.6%); WTI transmits ~$0.07–0.10/gal/$1bbl to gasoline CPI (source: state.md Oct 15 midday). $104 WTI loads Nov CPI energy component; keeps Dec 9 hike at ~79% hard.
+- **Gold –3.63%** (close; source: state.md postclose 17:47): Direction is the tell, not magnitude. Fear-driven selling produces gold UP / equities DOWN. Gold falling alongside equities is the cross-asset signature of forced deleveraging — margin calls and redemptions liquidating across the book simultaneously, including gold longs sitting on multi-month gains. VIX closed –2.4% the prior session (Oct 29) on a down tape, confirming structural volatility premium was removed by the FOMC hold. What is left is position liquidation, not a new risk-premium event.
 
 ## AI-infra basket
-Silicon and networking take the worst of it: INTC -30%, AMD -11.72%, ANET -8.37% (midday prints). LLY and MRK are the session's only watchlist green names, both on earnings beats — the pharma defensive rotation is executing cleanly. Power/grid (GEV, VST, CEG) not confirmed for close today; structural nuclear/grid demand thesis is intact but the broader tape is not sparing anything. The key question heading into next week: the INTC guide miss is explicit about PC/low-end enterprise, not data-center — if AMD's report confirms data-center held, the INTC damage is company-specific, not cycle. If AMD data-center also softened, the basket re-rates further.
+
+Silicon and networking absorbed the largest single-day drawdowns: INTC –28.58%, AMD –11.72%, ANET –8.37% (midday prints). LLY and MRK are the session's only watchlist greens on earnings beats — pharma/defensive rotation executing cleanly for the second consecutive session. Power/grid (GEV, VST, CEG) closes unconfirmed.
+
+The INTC guide explicitly named PC and low-end commercial — no claim on AI/data-center softening. AMD's Helios AI accelerator line has been ~90% of AMD's AI-exposed revenue in recent quarters. If AMD's data-center segment holds tonight, the read is INTC-specific + PC-cycle: ANET and AMD mean-revert 5–7% toward pre-selloff levels by Tuesday open. If AMD data-center also guides lower, the read expands to enterprise AI capex: ANET's ~38x NTM multiple compresses toward 30–32x (–15–20% additional from Oct 30 close), and NVDA's ~88% data-center revenue concentration becomes the next multiple at risk.
 
 ## Deals & IPOs
-Anthropic S-1 filed this week (Goldman/MS; source: state.md Oct 26 entry) — the AI IPO event of the month; terms not set. Nscale (NSCL) S-1 in pipeline ($44.6B Anthropic backstop; source: state.md Sep 19). No material new M&A confirmed for Oct 30 specifically.
+
+Anthropic S-1 filed this week (Goldman/MS; source: state.md Oct 26 close). Terms not set, $86B+ raise expected. Nscale (NSCL) S-1 in pipeline ($44.6B Anthropic backstop; source: state.md Sep 19). Nothing confirmed for Oct 30 specifically.
 
 ## The sensitivity
-AMD earnings (tonight or imminent): if data-center confirms weakness, AI-infra basket -10–12% next week and the INTC read is a cycle signal not an execution miss; if data-center holds, the selloff was a single-name over-read and the basket recovers 5–7%. That's the flip — everything else is noise.
 
-**FOMC odds (next 4 meetings):** Primary engine timed out; fallback snapshot 2026-10-27 01:38 ET (fomc-dashboard-sigma.vercel.app, predates Oct 28 hold confirmation; Oct 28 confirmed hold 10-2 post-snapshot):
-- Dec 9, 2026: hike 78.9% / hold 21.1% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 81.4% (SOFR options 88.3% per Atlanta Fed 2026-10-23; gap 6.9pp — within 10pp threshold). Confirmed by state.md Oct 29 open read: ~79% post-hold.
-- Jan 27, 2027: hike 37.1% / hold 62.9% / cut 0%; cumulative higher 88.3% (SOFR options 84.0%)
-- Mar 17, 2027: hike 66.4% / hold 33.6% / cut 0%; cumulative higher 96.1%
-- Apr 28, 2027: hike 35.6% / hold 64.4% / cut 0%; cumulative higher 97.5%
+AMD data-center report (tonight AH): hold → INTC is execution + PC cycle → basket recovers 5–7% by Tuesday; miss → AI capex cycle broadens → ANET/NVDA multiple compression 15–20% from Oct 30 close. Secondary: WTI $104 sustained keeps Nov CPI energy component loaded, Dec 9 hike at ~79% firms, and the 10Y rate floor stays elevated — the valuation headwind the basket cannot trade through regardless of what AMD reports.

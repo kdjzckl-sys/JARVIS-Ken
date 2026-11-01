@@ -403,3 +403,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-01 13:12] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-01-pirate-alumni.md (turns=30, cost=$11.2855)
 [2026-11-01 13:26] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-11-01-weekly-review.md (turns=23, cost=$1.1998)
 [2026-11-01 13:27] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-01-extro-daily.md (turns=29, cost=$2.6377)
+[2026-11-01 13:27] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-01-extro-daily.md at 11/20, retry skipped (cap=2 median=3.61) - weakest: actionability (The brief contains no draft text, only descriptions of drafts that live in a separate file, and one of them is flagged REWRITE. The hooks it names (the Merck one-pager and the FOMC model) are Kenneth's own materials, not recipient-specific hooks like a mutual connection, a shared event or a recent post, so the brief doesn't show that any draft can be sent as-is.)
+[2026-11-01 13:33] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-10-30-markets-close.md (turns=13, cost=$1.1867)
