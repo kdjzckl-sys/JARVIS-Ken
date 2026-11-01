@@ -174,3 +174,8 @@ Disclose this in VERDICT.md.
   **No verdict exists. Do not treat this as SHIP.**
 - 18:45: 474 MB free / 96.9% commit / BATTERY 23% discharging. Nothing resumed. Next, on AC + room: SendMessage the same ultron to finish only the 4 PENDING
   sections (small), then the council seats.
+- **11-01 18:48 ultron RE-GATE = SHIP** (phase 1, fake executor only, at f6bb24ed). File complete (0 PENDING), counts P0 0 / P1 0 / P2 0 / P3 7.
+  All five P2s are closed or reduced to P3. Nothing in the auto-commit history is weakened or deployable (no local DB or Supabase project ever applied the 18:20 migration).
+  7 new P3s: N-1 (XS: require KEEL_APP_URL present + loopback for dev tools) goes in the FIRST DEPLOY PR. N-3..N-5 fold into the real-executor gate.
+  G11/G12 live checks are still owed. ultron's tests 1-5 are tests to WRITE with those fixes (N-1 flips boundary.test.ts:146).
+- 18:48: 1,198 MB free / 88.5% commit / BATTERY 20% discharging. Council seats NOT started (7 subagents need AC + room). Next on AC: seats graham..musk, one at a time, sealed.
