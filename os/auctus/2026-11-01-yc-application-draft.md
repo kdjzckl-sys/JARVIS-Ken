@@ -10,13 +10,21 @@
 
 Every bracket `[K: ...]` in Part 3 depends on one of these.
 
-**Answered by Kenneth, 11-01 (applied below):** the big deal is **$35-50k per month, and the client has heard that number**. The realtor fee is **an estimate only; no realtor has been quoted**. **Stanton never paid** for the 08-24 "won." **No legal entity exists yet.**
+**Answered by Kenneth, 11-01 (applied below):**
+- The big deal is **$35-50k per month, for lead sourcing only, and the client has heard that number**.
+- The realtor fee is **an estimate only; no realtor has been quoted**.
+- **Stanton never paid** for the 08-24 "won."
+- **No legal entity exists yet.**
+- **Batch: Summer 2027** (Early Decision).
+- Hours on Auctus: **15-25 a week**.
+- **No prior YC or accelerator application, no investment taken.**
+- **Also applying to ERA and Techstars.** Drafts are in os/auctus/2026-11-01-era-techstars-drafts.md.
 
-1. **The $35-50k/month deal: be ready to defend it.** It is 14-20x the staged Managed rate ($2.5k/mo), and it's the first thing a partner will ask about. Have one sentence ready on who the client is (a type is enough, no name), what Auctus delivers for that fee, and when it closes. The application says only "in negotiation, unsigned."
+1. **The $35-50k/month deal: be ready to defend it.** It's 14-20x the staged Managed rate ($2.5k/mo), and it's for lead sourcing alone, so it will be the first thing a partner asks about. Have one sentence ready on who the client is (a type, no name), how many leads a month that buys, and when it closes. The application says only "in negotiation, unsigned."
 2. **The three realtors: settled.** The application says "monthly fee set after the free trial," with no figure.
 3. **Stanton: settled.** He never paid, so revenue is $0. The "won" in August was a verbal close that didn't convert. Don't call it a churned client.
 4. **Entity: settled.** The answer is "No."
-5. **Batch and commitment.** Pick "A batch after Winter 2027" and name **Summer 2027** (W27 runs Jan-Mar in person in SF, during your semester). Read this first. YC FAQ: "we expect the founders to commit to working full-time on their company during the batch and afterwards if accepted." Early Decision is built for students who want to finish their degree first ("Apply now, do YC after you graduate"), and it is open to students who aren't in their final year. Summer 2027 followed by sophomore year doesn't meet "and afterwards." Taking a leave is your call, and the S&T track (OUTCRY) has a stake in it. YC invests $500,000 per company (FAQ). The FAQ doesn't state the equity terms.
+5. **Batch: Summer 2027 (your pick). The commitment is still open.** On the form, select "A batch after Winter 2027" and name Summer 2027. Read this before you answer any commitment question. YC FAQ: "we expect the founders to commit to working full-time on their company during the batch and afterwards if accepted." Early Decision is built for students who want to finish their degree first ("Apply now, do YC after you graduate"), and it is open to students who aren't in their final year. Summer 2027 followed by sophomore year doesn't meet "and afterwards." Taking a leave is your call, and the S&T track (OUTCRY) has a stake in it. YC invests $500,000 per company (FAQ). The FAQ doesn't state the equity terms.
 6. **Where do the 10 free leads come from?** On 10-20 you asked for "10 leads ready for 2 people," which turned out to be PropSignal leads. ANVIL's report that day: 44 of PropSignal's 52 leads are synthetic seed data. The only real fast-close lists are the RTXL lists (NYC, Kings/Queens), and Stanton is in Montclair, NJ. If the trial uses PropSignal, the app must not describe a lead engine the trial can't back. If the leads are NJ homeowners, Daniel's Law applies, which is why ANVIL keeps the NJ sheriff-sale feed off. Tell me the source and I'll route the build to ANVIL.
 
 **Not mine to decide, flagged:**
@@ -58,7 +66,7 @@ Hoboken, NJ (New York metro). After YC: `[K: SF or NY metro]`.
 The delivery system is built and runs daily. Sales are early. Since June 2026 the agents have sourced 1,428 businesses with a named decision-maker. I've personally worked 250 of them by phone, email and LinkedIn, and held a handful of sales meetings. Nothing paid has closed yet. Right now I'm negotiating one engagement at $35-50k a month, and I'm starting three independent real-estate brokerages on a free 10-lead trial, with the monthly fee set after the trial. None of it is signed.
 
 **How long have each of you been working on this? How much of that has been full-time?**
-Since June 2026, part-time. I'm a full-time student (Seton Hall, BS Mathematical Finance, class of 2029). Auctus gets my nights and weekends, about `[K: hours]` a week. *(My last plan assumed about 3.5 hours a day. Put the real figure.)*
+Since June 2026, part-time. I'm a full-time student (Seton Hall, BS Mathematical Finance, class of 2029). Auctus gets my nights and weekends, about 20 hours a week. I'm applying for Summer 2027, when school is out.
 
 **What tech stack are you using, or planning to use? Include AI models and AI coding tools.**
 Claude (Opus, Sonnet and Haiku) runs most of the agent fleet, through Claude Code. A few agents run on open models (NVIDIA NIM, Mistral, Gemini) behind a routing table that sets which model gets which job. Python and Node run the pipeline. The lead engine and the client portal are Next.js 15 on Postgres (Neon). Also Supabase, Vercel, Cloudflare, Stripe and Calendly. I write the code myself with Claude Code.
@@ -71,10 +79,10 @@ No. $0 signed or paid revenue to date.
 *Pipeline, unsigned, kept on its own line:* one engagement in negotiation at $35-50k a month, plus three brokerages on a free trial, fee to be set after it.
 
 **If you are applying with the same idea as a previous batch, did anything change?**
-`[K: first application? If yes, answer "N/A." If not, tell me the batch and the idea.]`
+N/A. This is my first application.
 
 **Have you participated in an incubator, accelerator or pre-accelerator?**
-`[K: likely "No." Confirm.]`
+No.
 
 ### Idea
 
@@ -99,8 +107,8 @@ Alt. Ego: an identity-intelligence platform that works out who you really are, t
 ### Equity
 
 **Have you formed ANY legal entity yet?** No.
-**Have you taken any investment yet?** No. `[K: confirm]`
-**Are you currently fundraising?** No. `[K: confirm. Mention ERA or Techstars only if you're filing them too.]`
+**Have you taken any investment yet?** No.
+**Are you currently fundraising?** I'm not raising a round. I'm also applying to two accelerators, ERA in New York and Techstars. `[K: delete whichever one you don't actually submit.]`
 
 ### Curious
 

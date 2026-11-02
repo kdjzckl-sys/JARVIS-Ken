@@ -97,6 +97,8 @@ export interface ConnectorUser {
 export interface FetchOptions {
   /** Wall-clock ms after which no upstream call may still be running (ultron P3-4). */
   deadlineAt?: number;
+  /** Read a few of the user's own sent messages for the writing-style profile (only when it is due). */
+  withStyleSamples?: boolean;
 }
 
 export interface Connector {
@@ -110,6 +112,14 @@ export class ReconsentRequired extends Error {
   constructor() {
     super("google: needs re-consent");
     this.name = "ReconsentRequired";
+  }
+}
+
+/** Google was unreachable or busy (429, 5xx, timeout). No retry inside the pass: the next pass tries again. */
+export class TransientConnectorError extends Error {
+  constructor(what: string) {
+    super(`google: ${what}`);
+    this.name = "TransientConnectorError";
   }
 }
 

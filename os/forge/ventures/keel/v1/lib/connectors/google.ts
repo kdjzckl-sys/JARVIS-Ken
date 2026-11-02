@@ -18,6 +18,7 @@ import {
   type SelfResponse,
   type SentMeta,
   type SentSample,
+  TransientConnectorError,
 } from "./types";
 
 // The user's own Gmail and Calendar, READ-ONLY (gmail.readonly + calendar.readonly), through the
@@ -62,13 +63,6 @@ const RAW_TEXT_MAX = BODY_MAX * 4;
 // ---------------------------------------------------------------------------- HTTP
 
 type Got<T> = { ok: true; data: T } | { ok: false; why: "deadline" | "transient" | "unauthorized" | "missing" | "refused"; status?: number };
-
-export class TransientConnectorError extends Error {
-  constructor(what: string) {
-    super(`google: ${what}`);
-    this.name = "TransientConnectorError";
-  }
-}
 
 class GoogleHttp {
   calls = 0;
@@ -441,7 +435,7 @@ export class GoogleConnector implements Connector {
     const cursorIn = conn.gmail_cursor_ms === null ? null : Number(conn.gmail_cursor_ms);
     const { inbound, cursor } = await this.readInbox(http, self, now, cursorIn);
     const events = await this.readCalendar(http, now);
-    const { awaiting, sentMeta, sentSamples } = await this.readSent(http, self, now);
+    const { awaiting, sentMeta, sentSamples } = await this.readSent(http, self, now, opts.withStyleSamples === true);
 
     if (http.stopped === "unauthorized") {
       // The cached access token was refused: make the next pass refresh it. Not a retry here.
@@ -654,6 +648,7 @@ export class GoogleConnector implements Connector {
     http: GoogleHttp,
     self: string,
     now: Date,
+    withStyleSamples: boolean,
   ): Promise<{ awaiting: AwaitingReply[]; sentMeta: SentMeta[]; sentSamples: SentSample[] }> {
     const empty = { awaiting: [], sentMeta: [], sentSamples: [] };
     const since = Math.floor((now.getTime() - AWAITING_WINDOW_MS) / 1000);
@@ -694,7 +689,7 @@ export class GoogleConnector implements Connector {
     // Bodies: the awaiting messages old enough to nudge, and a few recent sends for the style profile.
     const needBody = new Set<string>();
     for (const c of awaitingCandidates) if (now.getTime() - internalMs(c.last) >= NUDGE_AFTER_DAYS * 86_400_000) needBody.add(c.last.id);
-    const recentSent = [...sentMeta].sort((a, b) => b.sentAt.getTime() - a.sentAt.getTime()).slice(0, STYLE_SAMPLES);
+    const recentSent = withStyleSamples ? [...sentMeta].sort((a, b) => b.sentAt.getTime() - a.sentAt.getTime()).slice(0, STYLE_SAMPLES) : [];
     for (const s of recentSent) needBody.add(s.externalId);
     const bodies = new Map<string, string>();
     await eachLimited(http, [...needBody], async (id) => {
@@ -720,6 +715,4 @@ export class GoogleConnector implements Connector {
     const sentSamples: SentSample[] = recentSent
       .filter((s) => bodies.has(s.externalId))
       .map((s) => ({ externalId: s.externalId, sentAt: s.sentAt, body: bodies.get(s.externalId) as string }));
-    return { awaiting, sentMeta, sentSamples };
-  }
-}
+    return { awaiting, sentMet
