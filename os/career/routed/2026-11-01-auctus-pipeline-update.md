@@ -45,5 +45,12 @@ He chose this himself, without the Board. The staged Board brief (os/career/2026
     - Answer 2 needs a measured figure: Kenneth's hours per 50k batch.
     - Answer 3 is weak as it stands. Being first is not a moat in commercial-lending leads. The case for retention is the client's cost per funded loan compared with his current sources, so plan to measure that in month one.
     - Expect diligence questions on where the data comes from and on outreach compliance (TCPA, CAN-SPAM).
+- **Kenneth on data, compliance and funding (~22:40 ET, verbatim):** "the lead data comes from sec filings, data signals on the web; it does comply with those laws etc; I'm the first to figure out a way to do so with AI in the actual work creating a gaas & i can't do it with the computer i have and have zero funding"
+  - OUTCRY's read:
+    - Source mix: SEC filings cover public companies and private ones raising capital (Form D). Most small businesses that need a loan never file with the SEC, so expect "how do SEC filings produce 50k leads a month?" and have the SEC vs web-signal split ready.
+    - Compliance: needs a one-line "how". Does Auctus deliver data only, or outreach too? Is there a DNC scrub? Claim only what's true.
+    - Drop "the first in the world". Say "the first who could produce this for him" and name the method instead.
+    - Use of funds: compute and data infrastructure (the box is a 16 GB laptop). YC will ask why a $35-50k/mo contract doesn't fund that itself. Answer: speed, and the second and third lender.
+    - Delivery risk: if 50k a month can't be produced on current hardware, don't sign before compute exists. A deposit or the first month paid up front would fund it.
 - **"Other ideas" field:** Alt. Ego, one line. PRISM owns that story, so keep it to a name and a sentence.
 - **Flag for Kenneth, don't decide:** YC expects full-time founders. Whether he would take a leave from school is his call.
