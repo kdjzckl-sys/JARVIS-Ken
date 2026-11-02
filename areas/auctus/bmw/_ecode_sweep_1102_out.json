@@ -1276,5 +1276,316 @@
 }
 ],
 "n_rows": 4
+},
+"Township of Egg Harbor": {
+"code": "EG0915",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Township of Franklin": {
+"code": "FR1054",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of Freehold": {
+"code": "FR2121",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Township of Green": {
+"code": "GR0626",
+"status": 200,
+"hits": [],
+"n_rows": 3
+},
+"Township of Green Brook": {
+"code": "GR1909",
+"status": 200,
+"hits": [],
+"n_rows": 12
+},
+"Township of Hanover": {
+"code": "HA1010",
+"status": 200,
+"hits": [],
+"n_rows": 17
+},
+"Township of Harding": {
+"code": "HA0992",
+"status": 200,
+"hits": [],
+"n_rows": 4
+},
+"Township of Hazlet": {
+"code": "HA0969",
+"status": 200,
+"hits": [],
+"n_rows": 10
+},
+"Township of Hillsborough": {
+"code": "HI0602",
+"status": 200,
+"hits": [],
+"n_rows": 8
+},
+"Township of Hillside": {
+"code": "HI1422",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of Holmdel": {
+"code": "HO0333",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of Howell": {
+"code": "HO2064",
+"status": 200,
+"hits": [],
+"n_rows": 7
+},
+"Township of Irvington": {
+"code": "IR0792",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of Jackson": {
+"code": "JA0364",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of Jefferson": {
+"code": "JE0145",
+"status": 200,
+"hits": [],
+"n_rows": 2
+},
+"Township of Lacey": {
+"code": "LA0472",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of Lakewood": {
+"code": "LA4064",
+"status": 200,
+"hits": [],
+"n_rows": 10
+},
+"Township of Little Egg Harbor": {
+"code": "LI2070",
+"status": 200,
+"hits": [],
+"n_rows": 9
+},
+"Township of Little Falls": {
+"code": "LI2066",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of Livingston": {
+"code": "LI1238",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of Long Beach": {
+"code": "LO1479",
+"status": 200,
+"hits": [],
+"n_rows": 5
+},
+"Township of Long Hill": {
+"code": "PA0262",
+"status": 200,
+"hits": [],
+"n_rows": 9
+},
+"Township of Manalapan": {
+"code": "MA0726",
+"status": 200,
+"hits": [
+{
+"ord": "Ord. No. 2026-13",
+"adopted": "2026-09-09",
+"subject": "Business Insurance Registration Amendment Ch 80"
+}
+],
+"n_rows": 10
+},
+"Township of Manchester": {
+"code": "MA0531",
+"status": 200,
+"hits": [],
+"n_rows": 8
+},
+"Township of Maplewood": {
+"code": "MA1203",
+"status": 200,
+"hits": [],
+"n_rows": 2
+},
+"Township of Marlboro": {
+"code": "MA0373",
+"status": 200,
+"hits": [],
+"n_rows": 2
+},
+"Township of Maurice River": {
+"code": "MA4032",
+"status": 200,
+"hits": [],
+"n_rows": 4
+},
+"Township of Mendham": {
+"code": "ME2252",
+"status": 200,
+"hits": [],
+"n_rows": 11
+},
+"Township of Millburn": {
+"code": "MI4080",
+"status": 200,
+"hits": [],
+"n_rows": 45
+},
+"Township of Millstone": {
+"code": "MI0357",
+"status": 200,
+"hits": [],
+"n_rows": 5
+},
+"Township of Mine Hill": {
+"code": "MI3185",
+"status": 200,
+"hits": [],
+"n_rows": 4
+},
+"Township of Monroe": {
+"code": "MO0544",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of Montclair": {
+"code": "MO0769",
+"status": 200,
+"hits": [
+{
+"ord": "Ord. No. O-26-41",
+"adopted": "2026-09-29",
+"subject": "Affordable Housing Amendment Ch 65"
+},
+{
+"ord": "Ord. No. O-26-47",
+"adopted": "2026-10-20",
+"subject": "Business and Rental Unit Liability Insurance"
+}
+],
+"n_rows": 16
+},
+"Township of Montgomery": {
+"code": "MO4095",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Township of Montville": {
+"code": "MO0752",
+"status": 200,
+"hits": [],
+"n_rows": 22
+},
+"Township of Morris": {
+"code": "MO0306",
+"status": 200,
+"hits": [],
+"n_rows": 13
+},
+"Township of Mount Holly": {
+"code": "MO1235",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Township of Mount Laurel": {
+"code": "MO0794",
+"status": 200,
+"hits": [],
+"n_rows": 6
+},
+"Township of Mount Olive": {
+"code": "MO0360",
+"status": 200,
+"hits": [],
+"n_rows": 12
+},
+"Township of Neptune": {
+"code": "NE0517",
+"status": 200,
+"hits": [],
+"n_rows": 28
+},
+"Township of New Hanover": {
+"code": "NE1374",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of North Brunswick": {
+"code": "NO0467",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of Nutley": {
+"code": "NU0665",
+"status": 200,
+"hits": [],
+"n_rows": 16
+},
+"Township of Ocean": {
+"code": "OC2941",
+"status": 200,
+"hits": [],
+"n_rows": 3
+},
+"Township of Old Bridge": {
+"code": "OL0845",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of Parsippany-Troy Hills": {
+"code": "PA0882",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Township of Pequannock": {
+"code": "PE0939",
+"status": 200,
+"hits": [],
+"n_rows": 14
+},
+"Township of Piscataway": {
+"code": "PI0646",
+"status": 200,
+"hits": [],
+"n_rows": 11
+},
+"Township of Plainsboro": {
+"code": "PL1612",
+"status": 200,
+"hits": [],
+"n_rows": 0
 }
 }
