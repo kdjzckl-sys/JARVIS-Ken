@@ -16,6 +16,18 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-02, stark, 8th pass)
+Delta only, not re-explaining the 7th pass's reasoning from earlier today: the C: drive
+emergency flagged there has resolved on its own - `Get-PSDrive C` now shows **~8.8 GB free**
+(9,442,865,152 bytes), not the ~5.4 MB this morning. Something freed space between passes;
+worth knowing it's no longer a fleet-wide build/npm-install/worktree blocker, but it was never
+this checklist's blocker anyway. The actual blocker is unchanged: `mcp__neon__list_projects`
+(unscoped, 50-limit) still returns exactly the same 5 projects, no wall-street-os. Worktree
+(`wso-worktree-stark`) still clean at `17640de` on `feat/accounts-connectors`. Did not provision
+a Neon project myself - goal file explicitly lists that as Kenneth's hands (item 4, a hosting
+decision), not something to default into unilaterally. Nothing to check off; still blocked on
+Kenneth's hands item 4.
+
 ## Status note (2026-11-02, stark, 7th pass)
 Re-verified, still exactly the same block as the 6th pass a few hours earlier today - nothing to
 check off. `mcp__neon__list_projects` (unscoped, 50-limit): still only Auctus-Portal / Alt-Ego /
