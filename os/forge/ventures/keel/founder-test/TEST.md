@@ -19,7 +19,12 @@ Two things to know before a call:
 ## Before the first call (graham: write the list BEFORE day 1, so you can't pick friendly faces after the fact)
 Fill all 10 rows of the log's `who` column now: founders or solo execs with **no human EA**, **not friends of the project**, and not JARVIS users.
 
-## Each call, about 15 minutes, screen-share of `os/forge/ventures/keel/prototype/index.html`
+## The link (Kenneth chose 2026-11-01: a private link so founders drive it themselves)
+**https://claude.ai/artifact/HRhy8J7MtUWLo4zToJYeGF**: the prototype, unchanged, hosted privately. **Nobody can open it until you share it** from the page's
+Share menu, so share it per call or with one link for the test. Then they open it on their own phone or laptop while sharing their screen with you.
+ANVIL deletes it after the 2026-11-28 kill check unless you say keep it. The local file is the fallback: `os/forge/ventures/keel/prototype/index.html`.
+
+## Each call, about 15 minutes. They drive the link; you watch their screen.
 1. **Ask first, show nothing yet:** "What do you do today for email and calendar?" Write down their tools (Fyxer, Cora, Superhuman, Copilot,
    Gemini, a VA, nothing). This fills PITCH.md's "what they do today" UNKNOWN (bezos).
 2. **Hand it over and say nothing while they use it** (jobs). Note whether they reach the approve/hold/kill ledger without help.
