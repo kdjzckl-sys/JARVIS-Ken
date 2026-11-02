@@ -1,5 +1,59 @@
 # Auctus: speedrun SR008 + TigerLaunch application text (OUTCRY draft, 2026-11-01 ~22:20 ET)
 
+## >>> TIGERLAUNCH = ALT. EGO (Kenneth, 23:20). Paste these and IGNORE the Auctus TL- sections further down <<<
+Facts come only from PRISM's os/altego/vc-playbook/APPLICATION-CORE.md (10-20) and the 10-22 live deploy. PRISM should review these after tonight.
+Deck: os/career/applications/altego-tigerlaunch-deck-2026-11.pptx (8 slides). Upload it to Drive, share as Anyone with the link, and paste the link. Don't use PRISM's 14-slide PDF: it still shows [FILL]s on pages 1, 11 and 14.
+
+**STEP 2, STARTUP:**
+- Name: Alt. Ego
+- Industry: Wellness
+- Founded: January 2026
+- Website: https://www.alt-ego.org
+- Stage: MVP
+- Competitions and awards: leave blank. The 16VC waitlist is NOT a credential.
+
+**AE-DESCRIPTION (max 100 words):**
+Alt. Ego shows you who you are, then builds your plan around it. You answer 36 questions and get a reveal and a card you can share. The app then turns your profile into courses, routines and goals matched to you. Next come small groups that hold each other to the plan, built but not live yet. Personality tests stop at a label, and habit apps give a checklist with no reason behind it; Alt. Ego connects the two. Built solo and live as a free web beta at alt-ego.org since October 4, 2026.
+
+**AE-MARKET (max 100 words):**
+Our first market is U.S. undergraduates: nearly 16 million in fall 2024 (National Student Clearinghouse). The category is mass-market: 16Personalities says nearly 100 million people have taken its test (company claim). Money is moving into it this year. Midjourney bought Co-Star (reported July 24, 2026), Tomo raised a $5M seed for AI accountability (June 2026), and Status raised $17M for gamified identity (May 2026). We don't have a dollar market size we'd stand behind yet. The likely model is a free reveal with a monthly subscription for the plan and coaching, not decided yet.
+
+**AE-COMPETITORS (max 200 words):**
+Three kinds of products touch this, and each stops short. Personality tests such as 16Personalities and Co-Star give you a label, then nothing to do with it. AI accountability apps such as Tomo coach you one to one over text without a read on who you are. Gamified identity apps such as Status are entertainment. None of them turn the read into a plan, and none put a small group behind it. Alt. Ego does all three in one path: Astra (know yourself) feeds Higher-Self (build yourself), which feeds Brotherhood (prove yourself). The reveal ends in a card people share, which is also how new users arrive. Over time our edge is data on what each kind of person actually follows through on, which a test-only app never sees.
+
+**AE-BEACHHEAD (max 50 words):**
+U.S. undergraduates, starting with my own campus and network. They take personality tests already, share results with friends, and are deciding who to become. The shareable reveal card is built for how they pass things around.
+
+**AE-GTM (max 100 words):**
+Founder-led short video on Instagram, plus the reveal card itself: every finished intake produces a card made to be shared, and every link carries its own tracking tag (since October 16), so I can see which posts bring people who finish. Regulatory: Alt. Ego is self-development, not therapy, and makes no health claims. Users can delete their own account (live since October 22), and data stays in our own database.
+
+**AE-TRACTION (max 100 words):**
+In the 30 days to October 18, 2026, 68 people landed, 14 started the intake and 5 finished all 36 answers, me included, nearly all friends I texted. My own tracking showed the drop was the first question, not the length: 11 people saw prompt 1 and 6 submitted it, and everyone past prompt 2 finished. I built the fix, and it went live on October 22.
+- **Current revenue:** $0 (free beta; no price set yet)
+- **Users/customers:** 68 landings, 14 intake starts, 5 finished (30 days to Oct 18, 2026, me included)
+- **LOI:** None.
+- **Fundraising:** Yes. **Investment taken:** No.
+
+**AE-TEAM (max 100 words):**
+Kenneth Lionel, solo founder. Mathematical Finance at Seton Hall University (3.9 GPA, class of 2029). I built and shipped Alt. Ego alone: the intake, reveal and shareable card, course and routine catalogs, Google sign-in and my own event tracking, on Node, Postgres and Render. I also run Auctus Systems & Ops, an AI services firm. The idea came from reading psychology and philosophy; I have no formal psychology training. The gap I'm closing is distribution.
+
+**AE-MILESTONES (max 100 words):**
+January 2026: started Alt. Ego. October 4, 2026: live as a free web beta at alt-ego.org. October 16: per-link tracking on every share. October 18: found from my own data that the first question, not the length, was where people quit. October 22: shipped the fix, guest runs and self-serve account deletion.
+
+**AE-GOALS (max 100 words):**
+In the next two quarters:
+- First finishers from outside my friends.
+- Founder reels on Instagram with tracked links.
+- Turn on the live AI mentor with per-user limits.
+- Open Brotherhood groups.
+- Ship the iPhone and Android apps.
+- Decide pricing.
+
+**AE-PRIZE (max 100 words):**
+Model costs for the live AI mentor, app store developer accounts, and distribution tests on short video. No salaries.
+
+**Travel / Wrap Up / Contact:** same as before. Closest regional New York City (Feb 27, 2027); your airports; how you heard; legal name and address; sophomore; graduating May 2029.
+
 ## SPEEDRUN, CURRENT VERSION (23:18). Paste over what's in the form; it applies the fact-check and VC fixes
 Pitch Deck (PDF, optional upload): os/career/applications/auctus-pitch-deck-2026-11.pdf
 

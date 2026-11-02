@@ -182,6 +182,10 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
   - 23:16: VC panel (5 lenses) and design panel (5 critics) ran as 2 general-purpose agents on Kenneth's explicit "run it anyway". Both panels' edits are applied in os/career/applications/auctus-pitch-deck-2026-11-reviewed.pptx (9 slides, all blocks fit).
     - Rejected the VC tagline "Lead engines, starting with commercial lenders" because it contradicts Kenneth's any-industry positioning. Used "Growth systems, starting with commercial lending".
     - VC flags to prep for: are the leads exclusive (1,000 lenders x 50k = 50M a month vs the 36M universe, so pools overlap)? The services-vs-software read. The part-time solo founder.
+  - Kenneth 23:20 DECIDED: speedrun = Auctus; TigerLaunch = ALT. EGO.
+    - His answers: leads are EXCLUSIVE; Auctus is SERVICES (not software); he delivers with mornings on what moves Auctus and evenings on current projects.
+    - Alt. Ego TL deck: os/career/applications/altego-tigerlaunch-deck-2026-11.pptx (8 slides; facts only from PRISM's APPLICATION-CORE plus the 10-22 deploy). PRISM's own 14-slide PDF has [FILL]s on pp 1, 11, 14, so never submit it as-is.
+    - PRISM should review the AE answers after tonight.
   - Kenneth 23:05, positioning: Auctus targets ANY industry it understands, with projects so far in M&A, real estate and solar. It works only where it can improve the business in the short term, leading into the long term. Commercial lending is the current flagship (largest live deal), not the whole company. These are "projects", never "clients" (0 paying).
   - Kenneth is a SOPHOMORE as of fall 2026 (started Aug 2025, class of 2029). CLAUDE.md's "freshman" is stale; that's kernel, so I can't fix it.
   - Closes now: a16z speedrun SR008 11-01 11:59 PM PT (official); YC W27 11-02; ERA NYC 11-02.
