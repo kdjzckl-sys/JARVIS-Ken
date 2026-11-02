@@ -186,3 +186,10 @@ Disclose this in VERDICT.md.
 - 19:04 SEALED r1-jobs.md sha256 ccbc0b9aa6852fd5e20b517785390b69cf5585f14daf845332731fce011bc8f8 (pre = post); vote block valid (PASS, MEDIUM).
 - 19:06 SEALED r1-andreessen.md sha256 4416dc79432c4bbe0e1f0302e707e1faa8472caa9860b80d40be7f5be961d070 (pre = post); vote block valid (PASS, MEDIUM).
 - 19:09 SEALED r1-hoffman.md sha256 d52464fb6fa3b32e77654904794eb5cf235f059d202c26a4a8376af9fbba9c82 (pre = post); vote block valid (PASS, HIGH).
+- 19:13 SEALED r1-musk.md sha256 200620b989f52b502c334d828d390ea83216cb124f25a6c972786dab7536ba1c (pre = post); vote block valid (PASS, HIGH).
+- 11-01 19:13 UNSEALED 7/7 (every hash equals its seal-time hash). The restate check PASSED (all seven describe the same product). tally.py: **KILL 0-7** (INVEST 0, PASS 7,
+  VOID 0, quorum met; 5 HIGH, 2 MEDIUM); wide split, so no round 2. VERDICT.md written (council/2026-10-29/VERDICT.md): unresolved items first (no founder has seen it;
+  the platform push features are narrower than the votes say; Keel's cost-to-serve is unmeasured; vertical; one-model correlation), the sequential-seal
+  disclosure with hashes, no protected dissent, the opportunity cost, Kill condition 3 of 10 named founders / Kill check 2026-11-28.
+- v1/BRIEF.md corrected: the self-test bar is no longer called the projects/keel.md Phase 1 gate.
+- **tally.py --apply NOT run** (stage research -> parked would collide with Kenneth's 10-29 v1 order). Kenneth decides.

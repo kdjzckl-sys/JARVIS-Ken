@@ -32,7 +32,9 @@ v1 lives here: `os/forge/ventures/keel/v1/`.
 3. **vision (compliance facts):** Google restricted-scope verification and CASA (Testing mode allows up to 100 named test users, which covers the
    pilot), Google API Limited Use, the privacy policy a verified app needs, and Anthropic API data retention.
 4. **Kenneth connects his own Google account** as the only test user, installs on phone, iPad and laptop, and runs 7 days.
-   Gate (Phase 1 in projects/keel.md): opened 5 of 7 mornings without being prompted.
+   Self-test bar: opened 5 of 7 mornings without being prompted. This proves the plumbing and Kenneth's own pull only. It is NOT the
+   projects/keel.md Phase 1 gate, which needs ONE operator who is not Kenneth, 5 of 7 mornings unprompted, for 4 straight weeks
+   (corrected 2026-11-01 after the Pitch Council KILL 0-7; see council/2026-10-29/VERDICT.md).
 
 ## Kenneth's decisions (2026-10-29, AskUserQuestion)
 
