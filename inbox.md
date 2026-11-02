@@ -412,3 +412,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-01 19:00] feed-puller dropped 2 new clipping(s) into the triage queue
 [2026-11-01 19:02] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-01-markets-postclose-2.md (turns=19, cost=$1.5091)
 [2026-11-01 19:06] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-11-01T19-04-11.log) (turns=11, cost=$0.8326)
+[2026-11-01 19:07] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-11-01-record-prints-sold-off-and-three-forcing-functions-tested.md (turns=35, cost=$3.0591)
