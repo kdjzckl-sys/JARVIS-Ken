@@ -210,6 +210,19 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - Built for Advantage Solutions Strategy Consulting Intern 2027: remote, $23/hr, rising juniors; posting in areas/career/postings/advantage-solutions-strategy-consulting-intern-2027.txt.
     - Fit 10.25pt with 0.61" slack. ATS hard checks pass; 30% keyword coverage.
     - New in content.py: WOW_B["closed"] (Kenneth's $3M+) and SKILLS_STRATEGY. P72 is off (adding it back cost a step, down to 9.75pt).
+  - 11-02 Kenneth: "apply to rbc & apply to evercore tailor it to them". Submit stays his click; the gate is unratified.
+    - Tailored pages built:
+      - make_all.rbc_conduit = "S&T (RBC Conduit)", 10.25pt, 0.47" slack. Order: ACQ deep, WOW closed, Auctus, FOMC, TFLOOR two, HSF; SKILLS_FUNDING.
+      - make_all.evercore_isi = "S&T (Evercore ISI)", 9.75pt, 0.75" slack. Order: WOW closed, ACQ, Auctus, HSF, P72, TFLOOR, FOMC two; SKILLS_BUYSIDE.
+    - Both packets (roles + drafts) carry a TAILORED RESUME note.
+    - The Evercore v2 letter and the "Sales or trading" answer now cite WOW $3M+.
+    - SC draft SAVED via the portal's Save button ("The draft application was saved successfully").
+    - RBC Workday: Kenneth created the account (kenneth.lionel73@gmail.com). OUTCRY filled My Information:
+      - source: Corporate Website > RBC Capital Markets Career Site
+      - worked at RBC: No
+      - name, city Hoboken, NJ, 07030, phone
+      - Address Line 1 is BLANK because no street address is on file. Kenneth types it.
+    - Evercore tal.net tab showed "Quick Check Needed" (a bot check). Kenneth clears it; never touch it.
   - OPEN FLAG: ALTEGO_B["short"] says "consumer identity-intelligence platform". PRISM 11-02 says IDENTITY INTELLIGENCE is a registered mark (Reg. 4551031) and banned in public copy. That bullet is on most resume pages, and changing it re-fits all 7. Kenneth's call.
   - 11-02 ~10:00: all 4 portals are staged in Kenneth's Chrome at their sign-in pages, with non-essential cookies declined:
     - State Street: tab 832064599, Workday Sign In

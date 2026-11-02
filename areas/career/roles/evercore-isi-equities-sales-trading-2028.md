@@ -150,6 +150,8 @@ odds better.
 
 ## Packet
 
+> **TAILORED RESUME (OUTCRY 2026-11-02, Kenneth: "apply to evercore tailor it to them"). Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T (Evercore ISI).pdf`, not the generic S&T page.** It leads with WOW Brand ("Closed $3M+ in payment processing", Kenneth's own statement, 11-02), then Acquisition Network. The research block follows: Hall Street Fund, Point72, the Trading Floor sim, and the FOMC engine. Built by make_all.evercore_isi at 9.75pt. The words "sales" and "trading" are now on the page.
+
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
 Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
 
@@ -176,7 +178,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 > Co-Vice President of the Hall Street Fund I oversee the pitch process and authored the thesis behind our 200-share
 > Merck position, so defending a view to people allowed to disagree is something I do every week.
 >
-> I have never traded. What I can offer is the habit of checking my work against the market and saying so when I lose.
+> I have never traded, but I have sold: as a business development intern at WOW Brand from May to August 2026, I closed $3M+ in payment processing. What I can offer a desk is that, plus the habit of checking my work against the market and saying so when I lose.
 >
 > Evercore ISI sells the view itself. That is the standard I want to learn.
 >
@@ -298,7 +300,7 @@ Evercore's own posting.)*
 **Sales or trading - which one, and commit.**
 > Sales. The thing I can already evidence is holding a view and defending it to someone who is
 > allowed to disagree - that is a fund committee twice a semester and a column every week, and it is
-> the sales job in miniature. Trading I would be starting from zero, and I would rather say that than
+> the sales job in miniature, and at WOW Brand this past summer I closed $3M+ in payment processing. Trading I would be starting from zero, and I would rather say that than
 > claim a preference I cannot support. If the rotation shows me I am wrong about myself, that is a
 > good outcome and cheap to find out.
 

@@ -57,6 +57,8 @@ and the form's referral field stays empty. Extro's queue is saturated, so no new
 
 ## Packet
 
+> **TAILORED RESUME (OUTCRY 2026-11-02, Kenneth: "apply to rbc ... tailor it to them"). Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T (RBC Conduit).pdf`, not the generic S&T page.** Acquisition Network (deep), WOW Brand ("Closed $3M+ in payment processing"), Auctus, then FOMC engine first among projects (CP prices off the short end), Trading Floor, Hall Street Fund; skills line puts statements, financial math and programming first. Built by make_all.rbc_conduit at 10.25pt. Research brief: os/career/research/2026-11-02-rbc-delaware-origination.md (verdict APPLY if you will relocate).
+
 **RBC Capital Markets — 2027 Global Markets Summer Analyst, Origination (Delaware) · deadline 2026-11-13, effectively
 11-12 at 11:59 PM ("accepted until 11:59 PM on the day prior") · ~20 minutes**, most of it Workday account setup (your
 click). Req R-0000188791.

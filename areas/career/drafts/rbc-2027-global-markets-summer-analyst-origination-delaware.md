@@ -28,6 +28,8 @@ _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
 
+> **TAILORED RESUME (OUTCRY 2026-11-02, Kenneth: "apply to rbc ... tailor it to them"). Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T (RBC Conduit).pdf`, not the generic S&T page.** Acquisition Network (deep), WOW Brand ("Closed $3M+ in payment processing"), Auctus, then FOMC engine first among projects (CP prices off the short end), Trading Floor, Hall Street Fund; skills line puts statements, financial math and programming first. Built by make_all.rbc_conduit at 10.25pt. Research brief: os/career/research/2026-11-02-rbc-delaware-origination.md (verdict APPLY if you will relocate).
+
 - **S&T** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
 
