@@ -6,6 +6,16 @@ v1 is frozen after phase 2 until this test passes.
 **Pass:** at least **3 of 10** do one of these: ask to keep using it, ask to run it on their own inbox, or offer to pay $20+/mo.
 **Kill:** fewer than 3 of 10, or the 10 names aren't written down by 11-28.
 
+## Instrument check (ANVIL, 2026-11-01)
+The prototype was first rendered 11-01, in headless Chrome at 1280x800 and 390x844. Results:
+- Renders in ~1.3 s. No errors (two expected CDN dev notices only), no failed requests.
+- Approve, H and K all work, and the queue drains to "Clear until tomorrow".
+- Buttons are 48 px tall; no sideways scroll on a phone.
+
+Two things to know before a call:
+- It needs internet (React, Tailwind and framer-motion load from pinned CDNs).
+- On a laptop screen the drafted reply sits below the fold, so watch whether they scroll to read it before deciding. Not reading it is a finding too.
+
 ## Before the first call (graham: write the list BEFORE day 1, so you can't pick friendly faces after the fact)
 Fill all 10 rows of the log's `who` column now: founders or solo execs with **no human EA**, **not friends of the project**, and not JARVIS users.
 

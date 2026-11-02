@@ -1,0 +1,23 @@
+# Auctus pipeline update from Kenneth (relayed by OUTCRY, 2026-11-01 ~21:45 ET)
+
+**Kenneth's words, verbatim:** "I'm trying to close out one deal with a person with a monthly acv of 35-50k, then stanton I'll give him 10 free leads to work with then acv of 3k month and same for 2 other realtors so this is the active hot pipeline"
+
+**Why this reached TORQUE:** It came up while Kenneth was deciding whether to apply to YC W27 with Auctus (deadline Mon 11-02, 8:00 PM PT). TORQUE's MEMORY.md still records "Stanton is LOST, zero paying clients" (10-07) and "0 booked" (10-21). This message changes both.
+
+**What TORQUE should do:**
+1. Update the pipeline record:
+   - One deal at $35-50k. Kenneth said "monthly ACV", and ACV usually means annual, so **confirm with him whether it's per month or per year**.
+   - Stanton reopened on a trial: 10 free leads, then $3k/mo.
+   - Two more realtors on the same terms.
+   - All of it is **unsigned**. Record it as pipeline, not revenue, and leave the ledger alone until something is paid.
+2. If Kenneth files YC for Auctus, the revenue line on the application has to be **signed or paid revenue only**. Pipeline goes in its own line, labeled as pipeline.
+3. Note: real estate stopped being the standing priority on 10-17. Three of these four deals are realtors, so this pipeline cuts against that pivot. That's for Kenneth to decide, not TORQUE.
+
+**Known:** the amounts and terms above, from Kenneth, today.
+**Unknown:**
+- Whether the $35-50k is per month or per year.
+- Who the counterparty is and what Auctus delivers for it.
+- The expected close date.
+- Whether the free leads come from the pipeline engine or by hand.
+
+Nothing was sent or signed.
