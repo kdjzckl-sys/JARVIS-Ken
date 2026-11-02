@@ -424,3 +424,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-01T20:08:43] [P1] chairman escalation — jarvis: Compass refresh 43 days overdue — all 3 north-star signals at 0, milestones are fiction  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md
 [2026-11-01T20:08:43] [P2] chairman escalation — jarvis: UNMAPPED agents spending budget with no OS manifest: reel-studio-judge (4 runs), anvil-probe (2), app-bridge (1)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md
 [2026-11-01 20:09] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md (turns=24, cost=$1.4906)
+[2026-11-01 20:18] chairman FAILED — API budget_exhausted: budget_exhausted

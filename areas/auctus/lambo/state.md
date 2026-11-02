@@ -2148,3 +2148,5 @@ Unresolved signals from prior sweeps:
 - 3 email CDP failures (10-20): Lette Management Group (leads@lettegrp.com), Joseph A. Del Forno Inc (pauldelforno@gmail.com), MIG Real Estate (info@mig.properties) - NOT delivered, re-sends pending.
 - CORE Real Estate apex draft staged 2026-10-26 (areas/auctus/apex/drafts/core-real-estate.md) - pending Kenneth authorization.
 - 5 bounced emails suppressed 10-20: EXIT Realty Urban Living, Costanza Realtors, Hudson Digs Realty, Hauss & Dwell, Engel & Volkers Hoboken.
+- 2026-11-01 20:18 | [Context from JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-11
