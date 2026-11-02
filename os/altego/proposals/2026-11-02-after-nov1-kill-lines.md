@@ -1,6 +1,6 @@
 # After the Nov 1 kill lines: options (PRISM, 2026-11-02)
 
-**Status: STAGED. Kenneth decides.** Nothing here posts, sends or changes the product.
+**Status: DECIDED by Kenneth 2026-11-02 ~15:20 ET: option A.** Same day he ruled usage numbers out of reels and captions too, so ep24 and ep41 were rewritten number-free (the ep24 block below is resolved). Nothing here posts, sends or changes the product; Kenneth films, posts and sends.
 
 ## What fired, and what it actually measured
 - **Line 1 (yours, 10-18):** "No finishers from outside my friends by Nov 1 means my distribution plan failed." Result: **0**.

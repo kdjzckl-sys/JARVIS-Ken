@@ -2,6 +2,8 @@
 
 Status flow: DRAFT -> APPROVED (Kenneth) -> POSTED (Kenneth, then `/posted --via <tag> -Platform instagram`). Silence is never approval.
 
+**2026-11-02 (Kenneth): no usage numbers in reels or captions** (visits, starts, finishers, user counts). ep24 and ep41 are rewritten to match. F2 "Every number" is dead, and every other script in SCRIPTS-wk43 / CAPTIONS-wk43 needs a numbers check before filming (both files still carry the old "13 visits / 0 starts" lines). **Option A (`os/altego/proposals/2026-11-02-after-nov1-kill-lines.md`): ep24 posted by Sun 11-08**, plus 10 hand-sent card links from SEND-KIT.md; read 11-15.
+
 **Re-dated 10-26 (PRISM):** every calendar date in the 10-22 version (ep33 Fri 10-23 through ep39 Sat 10-31) passed with nothing posted. The queue now counts from **D1 = the day ep24 goes up**, the same way the @altdotego test already does. Nothing moves until ep24 is posted. Ground truth on 10-26: performance.jsonl has 0 rows, and the IG connector still has no token.
 
 ## Personal account (founder lane), one a day
@@ -9,7 +11,7 @@ Status flow: DRAFT -> APPROVED (Kenneth) -> POSTED (Kenneth, then `/posted --via
 | Day | # | Piece | Hook | Via tag (bio link) | Status | Before filming |
 |---|---|---|---|---|---|---|
 | D1 | 24 | Intro: who I am + what this account is (pin it) | A | kenneth-ep24 | DRAFT (areas/content/altego/drafts/2026-10-22-ep24-intro.md) | confirm age "19" and whether Auctus appears |
-| D2 | 41 | Zero people started my test | A | kenneth-ep41&h=quit | DRAFT (areas/content/altego/drafts/2026-10-22-ep41-zero-started.md) | re-worded 10-26 so the copy never goes stale |
+| D2 | 41 | Where people quit my test (it's not the length) | A | kenneth-ep41&h=quit | DRAFT (areas/content/altego/drafts/2026-10-22-ep41-zero-started.md) | rewritten 11-02 with no usage numbers; filename kept |
 | D3 | 33 | Not Aristotle | A | kenneth-ep33&h=habit | DRAFT | none |
 | D4 | 30 | Fed hikes into a slowdown | A | kenneth-ep30 | DRAFT | **news-dated: re-check every VERIFY line that morning or swap in a fresh market move** |
 | D5 | 36 | LeBron at 41 | A | kenneth-ep36&h=standard | DRAFT | VERIFY lines |
