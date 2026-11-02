@@ -189,6 +189,8 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - The v6 mentor wording is fixed.
     - The WOW $3M+ is sourced to Kenneth's own statement.
     - C: hit 4 MB at 01:40 and was at 138 MB at 09:28.
+  - 11-02 09:35: State Street Workday (closes 11-06) opened in Kenneth's Chrome, Apply Manually, cookies declined, stopped at "Create Account/Sign In". Kenneth signs in, then OUTCRY fills My Information / Experience / Questions from the drafts packet. Voluntary Disclosures and Submit are his.
+    - Answered PRISM's routed question (open S&T programs) via SendMessage, from hunter's role files.
   - 11-02 01:30: Kenneth asked to "add a permission gate to autoapply". Staged at os/career/proposals/2026-11-02-auto-apply-permission-gate.md, needing a JARVIS decision because it reverses this OS's hard rule.
     - Design: Kenneth signs in; the agent fills, shows a review card, and clicks Submit only on the exact chat phrase "SUBMIT <role-slug>".
     - Limits: no accounts, passwords, IDs or CAPTCHAs; eligible:no never; 5 a day.
