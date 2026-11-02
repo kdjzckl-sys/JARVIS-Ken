@@ -45,7 +45,17 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       to `SIGNAL_TIERS` with a provisional tier flagged for Kenneth. Receipts on the row: document_id, CRFN, lender,
       amount, recorded date, payoff-check timestamp. Offline fixtures; a mutant of each filter clause fails a test.
 - [ ] **LLC -> person via HPD** (existing connector): HeadOfficer / IndividualOwner / Officer / JointOwner with first
-      and last name -> named owner with the registration id as receipt; otherwise "entity only".
+      and last name -> named owner with the registration id as receipt, ONLY when that registration's CorporateOwner
+      is the mortgage borrower (exact normalized match). A lapsed registration is shown with its end date, never as
+      current. A near-match name goes to a human check, never auto-accepted. Otherwise "entity only".
+      (11-02 audit: named 33%, strict tie 17%, live-registration tie 3%; see RELIP-WEDGES.md "Audit".)
+- [ ] **Loan-level payoff and refinance rules** (11-02 audit corrected the lot-level rule, which was wrong 5 of 8
+      times): a satisfaction closes the loan only if it names this loan's lender; a newer MTGE from the same lender
+      is an advance (still open); a DEED or a different lender's MTGE closes it. Fixture tests for all four.
+- [ ] **Second LLC -> person source (research first, no build until a source is measured)**: the strict HPD tie is
+      17%, under the 30% kill bar. Candidates to measure: the ACRIS parties on the borrower's own deed and other
+      recordings, NY DOS filings, other Tri-State registries the Rev playbook measured. Counts only; report the
+      added tie rate on the same 30-row sample.
 - [ ] **Still-true recheck at hand-off**: the existing hand-off gate refuses a bridge row whose lot gained a
       satisfaction since its `checked_at`, alongside the existing listing and DOS-zone rechecks. Test proves it.
 - [ ] **Exclusivity ledger**: key = owner (person when known, else entity) x client x territory, with a window
@@ -57,8 +67,8 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       any row from it goes to a hand-off.
 
 ## Kenneth's hands (the loop builds around these)
-1. ~~Hand-audit 30 bridge rows~~ Kenneth handed the audit to JARVIS 11-02 (decision R3). JARVIS runs it on the
-   research sample first, then re-runs it on the branch's own rows. Kill condition unchanged: under 90%
-   open-confirmed, under 30% named, or the lender says it's the wrong lead.
+1. ~~Hand-audit 30 bridge rows~~ Kenneth handed the audit to JARVIS 11-02 (decision R3). DONE on the research
+   sample 11-02: open (loan-level) 83%, strict tie 17%, deliverable 17% (about 70 a month in NYC). Person tracing
+   FAILS the 30% bar until a second source lands; JARVIS re-runs `research/audit.py` on the branch's own rows.
 2. Ratify: the signal's tier and adding `MTGE` to production doc types. (Exclusivity: ratified, 30 days.)
 3. Tell TORQUE what a lead for the commercial-lender prospect must contain (one of the 5 `[K: ...]` facts).
