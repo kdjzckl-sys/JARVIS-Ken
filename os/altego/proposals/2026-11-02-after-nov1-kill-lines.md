@@ -25,7 +25,7 @@ So both lines fired on a plan that never ran. They can't tell you whether the of
 - **Kill check: 2026-11-15** (PRISM reads `os/altego/beta-launch/step-funnel.mjs` and the per-tag counts that morning).
 
 ## What's ready, and what to check first
-- **ep24 intro** (`areas/content/altego/drafts/2026-10-22-ep24-intro.md`): 3 hooks, ~40s body, shot list, caption, register line. You film it; nothing auto-posts.
+- **ep24 intro** (`areas/content/altego/drafts/2026-10-22-ep24-intro.md`): 3 hooks, ~40s body, shot list, caption, register line. You film it; nothing auto-posts. **Blocked on one call first:** its premise is "every number from building Alt. Ego, good or bad", and it closes on "next: why zero people started my test". If your no-usage-numbers rule covers founder content, ep24 needs a new premise and close, and option A's post becomes a different reel. Also still open in the script: your age ("19" came from another script, not from you) and whether Auctus appears on the creator page.
 - **Send kit** (`os/altego/gtm-2026-10/SEND-KIT.md`): card link `?c=` plus two promise wordings on separate tags.
 - **ep41** (`2026-10-22-ep41-zero-started.md`) shows "13 visits. 0 starts." on screen. That's a usage number in public content. Today you ruled usage numbers out of the ERA form. Say whether the rule covers founder reels before ep41 is filmed.
 - The product side is ready for strangers: no sign-in before the test, easiest-first prompts, early stop, and (since today) no invented progress on Higher-Self. One gap remains: people arriving from Instagram can take the test but can't save it inside Instagram's browser until email sign-in goes on (`97fa102` built, waiting on its security gate and the Resend domain).
