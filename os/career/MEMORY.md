@@ -161,7 +161,7 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
   - The auto-mode classifier blocks curl retries with a browser user agent as bot-check circumvention. Don't spoof; use WebSearch.
 - 2026-11-01: STARTUP PROGRAMS sweep (Kenneth: "all start up programs with applications that close today and in the near future"): os/career/2026-11-01-startup-programs.md.
   - TigerLaunch's site draws its text in JavaScript, so search results and plain fetches show stale dates. The truth is the route bundle (/assets/home-*.js): applications close Nov 1, no product needed, free, regionals Jan-Feb (NYC Feb 27, 2027). Confirmed 21:27 ET 11-01.
-  - YC W27 runs in person in SF Jan-Mar, a semester conflict like ERA's. For Alt. Ego, use YC Early Decision for a later batch (Summer fits school). VC accelerators don't fit Auctus (services); student pitch competitions do.
+  - YC W27 runs in person in SF Jan-Mar, a semester conflict like ERA's. For Alt. Ego, use YC Early Decision for a later batch (Summer fits school). VC accelerators mostly don't fit Auctus (services). YC is the exception: its Spring 2026 wishlist names "AI-native agencies" and its Summer 2026 list names "AI-native service companies" (secondary sources). Auctus's blocker at YC is traction, not the model: TORQUE's record shows 0 paying clients since Stanton was lost on 10-07 and 0 calls booked in the week of 10-21.
   - Closes now: a16z speedrun SR008 11-01 11:59 PM PT (official); YC W27 11-02; ERA NYC 11-02.
   - Later: AwardX 11-14; Techstars Spring 2027 11-18; Thrive 12-11; Hult Prize 12-15 (aggregator; the same date as Holdfast's kill).
   - Unconfirmed: TigerLaunch, Future Founders.

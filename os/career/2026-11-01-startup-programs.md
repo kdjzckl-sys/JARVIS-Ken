@@ -3,7 +3,7 @@
 Kenneth asked for "all start up programs with applications that close today and in the near future". This sweep runs to mid-December 2026.
 Kenneth submits every application himself. Nothing here has been started, registered or sent.
 Dates come from the official page where one was found, otherwise from aggregators, as marked. **Confirm on the official page before you build an application around a date.**
-Venture fit: Alt. Ego is pre-beta with no users yet. Auctus is a services business, and VC accelerators don't fund services. Holdfast is the Hult venture.
+Venture fit: Alt. Ego is pre-beta with no users yet. Auctus is a services business, which most VC accelerators don't fund. YC is the exception: its 2026 wishlists ask for "AI-native agencies" and "AI-native service companies". The catch for Auctus at YC is traction: TORQUE's last record shows 0 paying clients. Holdfast is the Hult venture.
 
 ## Closes today or tomorrow
 
