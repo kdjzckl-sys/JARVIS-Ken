@@ -24,7 +24,7 @@ cv_variant: "AI FOUNDER"
 sourced: 2026-08-11
 applied: ""
 revisit: 2026-11-15
-last_verified: 2026-10-16
+last_verified: 2026-11-01
 ---
 
 # Future Founders — Fellowship
@@ -263,3 +263,4 @@ matches. No ask generated; extro is 23 drafts deep unsent.
 - 2026-10-09 — Sweep flagged 403 again. Plain HTTP read with a browser UA: still 403 (bot wall, same as 10-08). Not evidence of closure (les-00003); stays watch.
 - 2026-10-15 - Sweep drift was a 403 at 06:33; plain HTTP at the pass returned 200 (Gravity Forms interest form, no close date rendered). Bot wall, not a dead URL. Held at watch.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (mostly virtual).
+- 2026-11-01 20:55 hunter-daily: Sweep drift FAIL (RemoteDisconnected, 10-30) cleared: /fellowship-interest/ now returns HTTP 200. It's an interest page with no dates. The site nav leads with middle and high school programs. Held at watch 63.

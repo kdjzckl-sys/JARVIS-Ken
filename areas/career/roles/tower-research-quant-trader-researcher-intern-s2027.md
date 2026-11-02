@@ -29,8 +29,8 @@ ats: "pass (2026-09-03) — hard checks pass; 50.0% keyword coverage, misses are
 reviewed: "2026-09-03"
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-11-01
-last_verified: 2026-10-16
+revisit: 2026-11-15
+last_verified: 2026-11-01
 ---
 
 # Tower Research Capital — Quantitative Trader/Researcher Intern - Summer 2027
@@ -156,3 +156,4 @@ claim.
   a seminar guest, not a path. Not submitted.
 - 2026-09-03 — reviewer: no blocking claims; two soft overstatements fixed — '970+ verified targets' restored to 'NJ/NY targets', and '140 commits behind my consulting practice' corrected (the count includes his own tooling). Linux gap now disclosed alongside C++; simulator/hardware silence named; the generic 'why trading' answer rewritten against Tower's actual responsibilities.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York (also Chicago): select New York).
+- 2026-11-01 20:55 hunter-daily: Greenhouse towerresearchcapital/8024128 re-read: live, 'Quantitative Trader/Researcher Intern - Summer 2027', New York and Chicago, '$3,500-5,700' weekly, unchanged since 2026-08-12. The C++/Linux gap still caps it. Held at watch 68.

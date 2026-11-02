@@ -7,7 +7,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-01 | 0 | Nomura Corporate Research and Asset Management Inc. (NCRAM) - 2027 Nomura Corporate Research & Asset Management (NCRAM) Su | yes | 74 | BUYSIDE-SELLSIDE | pending | no | [nomura-ncram-summer-analyst-2027](nomura-ncram-summer-analyst-2027.md) |
-| 2026-11-01 | 0 | Guidepoint - Business Development Intern (Class of 2028) | no | 49 | SALES | pending | no | [guidepoint-bd-intern-class-2028](guidepoint-bd-intern-class-2028.md) |
 | 2026-11-06 | 5 | State Street Corporation (State Street Markets) - State Street - Markets Rising Junior Summer Internship 2027 | yes | 81 | S&T | pending | no | [state-street-markets-rising-junior-summer-2027](state-street-markets-rising-junior-summer-2027.md) |
 | 2026-11-13 | 12 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
 | 2026-11-15 | 14 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
@@ -88,6 +87,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [gelber-group-discretionary-trading-internship-s2027](gelber-group-discretionary-trading-internship-s2027.md)
 - [goldman-sachs-emerging-leaders-series](goldman-sachs-emerging-leaders-series.md)
 - [group-one-trading-analyst-intern-s2027](group-one-trading-analyst-intern-s2027.md)
+- [guidepoint-bd-intern-class-2028](guidepoint-bd-intern-class-2028.md)
 - [houlihan-lokey-ib-insight-day-2026](houlihan-lokey-ib-insight-day-2026.md)
 - [houlihan-lokey-portfolio-valuation-intern-2027](houlihan-lokey-portfolio-valuation-intern-2027.md)
 - [jpmorganchase-career-edyou-academy](jpmorganchase-career-edyou-academy.md)

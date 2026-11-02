@@ -26,7 +26,8 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-19
 applied: ""
-revisit: 2026-11-01
+revisit: 2026-11-15
+last_verified: 2026-11-01
 ---
 
 # Point72 — 2027 Investment Services Internship (PIPELINE)
@@ -91,3 +92,4 @@ an unverified hypothesis. He is also on the investing side, which is not this po
 - 2026-09-19 — CREATED as `watch`, score 67. Surfaced by today's sweep as net-new; path-exists test run before any scoring. Read first-party via the Greenhouse job API (8811167002, `updated_at` 2026-09-18T17:01:15-04:00 — genuinely posted yesterday). **Recorded specifically so a future pass does not kill it on the title:** the brief's standing heuristic is that a "2027" seat at a major firm is class-of-2028 and therefore `watch`-never-`apply`, and that heuristic is right nine times in ten — but **this posting states no class year whatsoever**, and the gate requires eligibility to be recorded as stated, never inferred. It is a watch because the function is off-compass and he cannot pick his team, **not** because the class year blocks him. `revisit: 2026-11-01`, by which point the dated non-pipeline Investment Services requisitions should have posted and will carry real windows.
 - 2026-09-30 - re-verified: Greenhouse API 8811167002 HTTP 200, live. Sweep TimeoutError was transient.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York or Stamford: select New York).
+- 2026-11-01 20:55 hunter-daily: Greenhouse 8811167002 re-read: live, updated 2026-10-30, 'New York ... Stamford', 'currently pursuing a bachelor's degree', annual base $90,000 prorated. Still no class-year or graduation line. Held at watch 67: a corporate-functions seat, not a desk, so the vector cap stands. Next revisit 11-15.

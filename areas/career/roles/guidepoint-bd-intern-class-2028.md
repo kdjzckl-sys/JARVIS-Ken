@@ -2,7 +2,7 @@
 employer: Guidepoint
 role: Business Development Intern (Class of 2028)
 lane: sales
-status: open
+status: closed
 term: Summer 2027, starting 2027-06-07
 class_years: "\"Pursuing a Bachelors degree, graduating in 2028\""
 eligible: no                      # KENNETH OVERRIDE 2026-09-03 - applying regardless of the stated graduation window
@@ -27,11 +27,12 @@ ats: "pass (2026-10-29)"
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2027-08-01
+revisit: ""
 program: "not-insight"
 pay: "paid"
 pay_note: "\"Compensation $25 — $25 USD\" (the posting states no unit; reads as hourly)"
 work_mode: "hybrid"
+last_verified: 2026-11-01
 ---
 
 # Guidepoint — Business Development Intern (Class of 2028)
@@ -128,3 +129,4 @@ None in CRM (see above).
 - 2026-09-30 - re-verified: Greenhouse API 8716357002 HTTP 200, live. Sweep TimeoutError was transient. Still class of 2028 - watch.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York City, hybrid).
 - 2026-10-30 (hunter daily) - **Routed `open` on Kenneth's 2026-09-03 class-year override**, which postdates the 08-31 filing and had never been applied here. Re-read first-party 10-29: Greenhouse API HTTP 200, updated 2026-09-08, "The application deadline for this role is November 1, 2026", "hybrid role based in our New York City office starting June 7, 2027", "Compensation $25 — $25 USD". Form questions read from the public Greenhouse question list (no cover letter field, no essays). Lane corp-dev → sales (posting: "Sales Development Representative/Business Development Intern"); cv_variant FINANCE → SALES per `profile.yml`. Re-scored 25 → 49, eligibility held at 0. Packet drafted; ATS pass. **reviewer: NOT RUN (RAM floor, 898 MB free).** 2 days on 10-30.
+- 2026-11-01 20:55 hunter-daily: Greenhouse API returned 404 for job 8716357002 at 20:51 ET on the stated close day ('The application deadline for this role is November 1, 2026'). The posting is down. Status set to closed. `applied` stays empty because no submission is on record. If Kenneth submitted during today's sprint, OUTCRY records it from his word and flips this to applied.

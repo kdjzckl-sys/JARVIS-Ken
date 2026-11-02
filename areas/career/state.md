@@ -51,6 +51,19 @@ conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hy
 
 ---
 
+# 0. HUNTER DAILY, 2026-11-01 (20:55 ET): GUIDEPOINT 404 ON ITS CLOSE DAY. THRIVE PACKET RESTORED TO THE QUEUE. ONE SWEEP LEAD KILLED
+
+- **Deadlines first.** First-party re-reads tonight: NCRAM opp page still renders (no closed banner, no date on the page; "1 Nov 2026" rests on the 10-29 list), **0 days**. State Street Workday endDate 2026-11-06, canApply true, **5 days**. Standard Chartered "Posting End Date: 15/11/2026", **14 days**. Thrive "Application Deadline December 11, 2026", **40 days**. SIG Predictions Cup ends 12:00pm ET Wed 11-04, held out by the unpaid rule. **Evercore ISI hit the Oleeo bot wall for the fifth automated read**, so 11-15 (**14 days**) still rests on 10-22. Kenneth opens it in a real browser before the sitting.
+- **Guidepoint BD Intern: Greenhouse API 404 at 20:51 on its stated close day.** Status `closed`. `applied` stays empty because no submission is on record. If he submitted during today's sprint, OUTCRY flips it from his word.
+- **Queue defect fixed.** Since 10-30 the manifest listed Thrive at #5 but `apply-queue.md` carried no Thrive packet. The 11-01 rebuild re-extracts all five packets verbatim from the role files. Manifest unchanged: NCRAM / State Street / Evercore ISI / SC / Thrive. **Fox Ad Sales (73, 2027-01-10) takes slot 5 when NCRAM drops tomorrow**, and it's the only qualifier above the cap.
+- **7 due revisits read, none promoted.** Point72 Investment Services (watch 67: live, $90k prorated, still no class line, corporate functions), Virtu QR (60), Tower QT/QR (68), Two Sigma New Seekers (80, 2027 not posted), JPMC Fellowship (78; the page moved to `/jpmcfellowship`, no dates), 8VC (50; static markup carries both Open/Closed toggles, unreadable without a browser), Santander (closed, revisit cleared). All live ones now revisit 11-15.
+- **Sweep 11-01 20:40: 1 net-new, killed.** Garda Infrastructure Engineer Intern: Wayzata, MN office IT seat, $40/hr, fails the NY seat gate. Role file written so no pass re-sources it. Old Mission board unreachable for a fourth run. The Future Founders drift FAIL cleared (200).
+- **Under-delivered: Flow Traders QT Intern (open 75, rolling) has no live packet.** It has been `drafted-stale` since 10-30 on the "Staff Writer, Stillman Exchange" claim the S&T page doesn't carry. The rebuild is deferred to a pass where the reviewer can run: the box is under the RAM floor (2045 MB at session start) and the seat isn't dated.
+- **Lanes.** S&T/markets: 4 of 5 in the queue. VC/founder-edge: Thrive. Sales: Fox, deferred. Remote and hybrid have **no dated paid packet** now that Guidepoint is gone, so the 50/25/25 split stays unmet on the remote side. Bulge-bracket SA seats remain class-year blocked until the Summer 2028 cycle opens (~early-mid 2027).
+- **Checks.** cv_route check: ok 45 / MISSING 0 / review 1 (Gemini prediction-markets ops, AI FOUNDER on purpose). claims: 2 stale (Citi, Flow Traders), both already `drafted-stale`. prose: 0. track_gate: 0 violations. undated block PASS (22). drafts.py: 31 pending / 0 approved / 0 submitted.
+
+---
+
 # 0. HUNTER DAILY, 2026-10-30: GUIDEPOINT PACKETED ABOVE THE CAP (CLOSES SUN 11-01). FOUR SWEEP LEADS KILLED
 
 - **The 08:00 scheduled pass failed on 10-29** (JARVIS-Agent-Hunter, error 0x800710E0, 09:31). This is its catch-up, started 17:19 on 10-29.

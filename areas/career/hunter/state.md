@@ -258,3 +258,7 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-11-01 | sourced 0 / packets 0 / submitted 0 | slug: ncram-submission-sprint
 <!-- packet-count: 0 -->
   [submission sprint] NCRAM + Guidepoint close TODAY. TD logged: applied 2026-10-26 (first-ever career submission, any lane), outcome unknown, decision by 2027-01-08. No new sourcing. Delivered inline submission walkthrough for NCRAM (12 min, BUYSIDE-SELLSIDE PDF, nomuracampus.tal.net account required) and Guidepoint (~6 min, Greenhouse, SALES PDF). Brief: JARVIS/wiki/raw/agents/hunter/2026-11-01-ncram-submission-sprint.md
+
+- 2026-11-01 20:55 | sourced 1 / packets 0 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 0 -->
+  [daily, evening] Deadlines re-read first-party: NCRAM 0d (closes tonight), State Street 5d, Evercore ISI 14d (bot wall, 5th read), SC 14d, Thrive 40d. Guidepoint Greenhouse 404 on close day -> closed (no submission on record). Queue defect fixed: Thrive packet was missing inline since 10-30; all 5 re-extracted verbatim. Fox Ad Sales takes slot 5 when NCRAM drops. 7 due revisits read, none promoted. Sweep 1 net-new (Garda Infra Eng Intern, Wayzata MN) KILLED. UNDER-DELIVERED: Flow Traders (open 75) still drafted-stale (Stillman Exchange claim), rebuild deferred under RAM floor. cv_route 0 MISSING; claims 2 stale (both flagged); prose 0; track_gate 0; undated PASS. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-01-hunter-daily.md

@@ -29,7 +29,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-08-31
 applied: ""
-revisit: 2026-11-01
+revisit: ""
 ---
 
 # Santander US — CIB Sophomore Summer Analyst Program
@@ -351,3 +351,4 @@ against a programme page that publishes four sentences would be inventing the po
 - 2026-10-08 - workday.py scan 2026-10-08: santander searchText "Sophomore" = 0 reqs; "2027" = 3 Summer ASSOCIATE reqs + 1 Madrid (none his). Still unverified.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Madison Ave, New York City).
 - 2026-10-19 hunter-daily: stated close 2026-10-09 passed (10 days). Was `unverified`, score 66, never promoted, no packet. Closed; not re-sourced.
+- 2026-11-01 20:55 hunter-daily: Due-revisit cleared. The role closed 10-19 on its stated 10-09 window. Nothing to re-read.
