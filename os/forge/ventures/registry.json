@@ -1,6 +1,6 @@
 {
   "_about": "Every startup project and idea Kenneth has, one entry each. The venture wheel (bin/wheel/venture-wheel.ps1) reads this live; /greenlight writes `council` back via tally.py --apply. Facts only: every status line cites its source. Stages: idea, research, prototype, validating, building, beta, live, parked, killed. `owner` is the OS whose console opens when Kenneth enters it from the wheel; a venture another OS owns opens THERE, not in ANVIL. Add one: new entry here + a folder os/forge/ventures/<id>/ (or pick '+ new idea' on the wheel).",
-  "updated": "2026-10-29",
+  "updated": "2026-11-01",
   "ventures": [
     {
       "id": "warrant",
@@ -149,16 +149,24 @@
         "projects/keel.md"
       ],
       "status": {
-        "date": "2026-10-29",
-        "fact": "Moved from auctus to forge as a standalone venture idea on Kenneth's instruction ('keel shouldn't belong to auctus, its a venture idea'). Standing facts: Phase-0 gate failed 0 of 12 (2026-09-14), title-agency vertical killed, next beachhead unconfirmed, nothing built",
-        "source": "ANVIL session 2026-10-29 (Kenneth); projects/keel.md"
+        "date": "2026-11-01",
+        "fact": "Pitch Council KILL 0-7 (votes cast 2026-11-01; 5 HIGH, 2 MEDIUM). Kenneth chose to hold the park and run the founder test. v1 phases 1-2 done (ultron re-gate SHIP at f6bb24ed, fake executor only) and frozen: no Google client, no real executor.",
+        "source": "os/forge/ventures/keel/council/2026-10-29/VERDICT.md; ANVIL session 2026-11-01 (Kenneth)"
       },
       "kill_check": {
         "date": "2026-11-28",
-        "condition": "fewer than 4 of 12 operators accept observation, OR fewer than 5 of 7 morning opens, OR cost above $150/user/mo",
-        "source": "projects/keel.md"
+        "condition": "fewer than 3 of 10 named founders or solo execs with no human EA (not friends of the project), each shown the prototype, ask to keep using it, ask to run it on their own inbox, or offer to pay $20+/mo",
+        "source": "os/forge/ventures/keel/council/2026-10-29/VERDICT.md (replaces the projects/keel.md operator-observation condition for this check)"
       },
-      "council": null
+      "council": {
+        "date": "2026-10-29",
+        "verdict": "KILL",
+        "tally": "0-7",
+        "rounds": 1,
+        "run": "os/forge/ventures/keel/council/2026-10-29",
+        "applied": false,
+        "held": "Kenneth 2026-11-01 (AskUserQuestion): hold, don't park; run the 10-founder prototype walkthrough first. v1 frozen after phase 2."
+      }
     },
     {
       "id": "tempo",

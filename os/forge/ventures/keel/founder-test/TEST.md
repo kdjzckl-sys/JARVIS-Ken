@@ -1,0 +1,39 @@
+# Keel founder test (Kenneth runs it; ANVIL keeps score)
+
+**Why:** Pitch Council KILL 0-7 (council/2026-10-29/VERDICT.md). Kenneth chose 2026-11-01 to hold the park and test first.
+v1 is frozen after phase 2 until this test passes.
+**Kill check: 2026-11-28.** Aim to finish by 2026-11-15 (graham's 14 days).
+**Pass:** at least **3 of 10** do one of these: ask to keep using it, ask to run it on their own inbox, or offer to pay $20+/mo.
+**Kill:** fewer than 3 of 10, or the 10 names aren't written down by 11-28.
+
+## Before the first call (graham: write the list BEFORE day 1, so you can't pick friendly faces after the fact)
+Fill all 10 rows of the log's `who` column now: founders or solo execs with **no human EA**, **not friends of the project**, and not JARVIS users.
+
+## Each call, about 15 minutes, screen-share of `os/forge/ventures/keel/prototype/index.html`
+1. **Ask first, show nothing yet:** "What do you do today for email and calendar?" Write down their tools (Fyxer, Cora, Superhuman, Copilot,
+   Gemini, a VA, nothing). This fills PITCH.md's "what they do today" UNKNOWN (bezos).
+2. **Hand it over and say nothing while they use it** (jobs). Note whether they reach the approve/hold/kill ledger without help.
+3. **Then one open question:** "What would this replace for you, if anything?" Don't pitch, and don't explain features they missed.
+4. **Log the outcome the same day.** Only an ask THEY make counts. "Cool" doesn't.
+
+## Log (one row per person; this file stays in the repo and isn't shared anywhere)
+| # | who (name, role) | date | what they use today | reached ledger alone? | asked to keep / run on own inbox / pay $20+? (exact words) | what they'd stop using | why incumbents fail them (if said) |
+|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | |
+| 2 | | | | | | | |
+| 3 | | | | | | | |
+| 4 | | | | | | | |
+| 5 | | | | | | | |
+| 6 | | | | | | | |
+| 7 | | | | | | | |
+| 8 | | | | | | | |
+| 9 | | | | | | | |
+| 10 | | | | | | | |
+
+**Score:** __ of 10 asked. 3 or more reopens v1 (the Google client, then the real executor and its gate). Fewer than 3 kills Keel, and ANVIL runs `tally.py --apply`.
+
+## The ask (draft, Kenneth sends it himself, keep it short and plain)
+> Hey [name], I'm building a tool for founders without an assistant and I'd value 15 minutes of your honest reaction to a prototype.
+> No pitch, I just want to watch you use it. Any time this week or next work?
+
+Nothing in this test sends anything automatically. Every invite and follow-up is yours to send.

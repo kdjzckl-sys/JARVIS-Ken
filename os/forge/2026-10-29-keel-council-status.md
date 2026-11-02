@@ -193,3 +193,7 @@ Disclose this in VERDICT.md.
   disclosure with hashes, no protected dissent, the opportunity cost, Kill condition 3 of 10 named founders / Kill check 2026-11-28.
 - v1/BRIEF.md corrected: the self-test bar is no longer called the projects/keel.md Phase 1 gate.
 - **tally.py --apply NOT run** (stage research -> parked would collide with Kenneth's 10-29 v1 order). Kenneth decides.
+- **11-01 Kenneth: HOLD, run the founder test** (AskUserQuestion). Registry: keel.council = KILL 0-7 with applied false and the hold reason; status dated 11-01;
+  kill_check 2026-11-28 = 3 of 10 named no-EA founders (only the keel entry changed, diff-checked). Stage stays research. VERDICT.md section 7 records the call.
+  v1/BRIEF.md FROZEN banner (no Google client, no real executor; N-1 + G1-G15 carry over if it reopens). Kit + log: os/forge/ventures/keel/founder-test/TEST.md.
+- THREAD STATE: Keel is waiting on Kenneth's 10 calls. ANVIL's next action is scoring TEST.md when he fills it, or `tally.py --apply` at the 11-28 kill check if under 3.

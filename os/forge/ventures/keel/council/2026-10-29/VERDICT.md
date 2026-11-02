@@ -51,4 +51,6 @@ Drafted 2026-10-29, before any seat voted, from compass.md and FACTS.md §5. Upd
 **Kill condition:** fewer than 3 of 10 named founders or solo execs with no human EA (not friends of the project), each shown the prototype, ask to keep using it, ask to run it on their own inbox, or offer to pay $20+/mo.
 **Kill check:** 2026-11-28
 
-(This lines up with the existing registry kill check of 2026-11-28 in projects/keel.md. Registry stage: `research`. `tally.py --apply` would move it to `parked`; the chair has NOT run it, pending Kenneth's call, because it collides with his 10-29 v1 order.)
+(This lines up with the existing registry kill check of 2026-11-28 in projects/keel.md. Registry stage: `research`. `tally.py --apply` would move it to `parked`; the chair did NOT run it, because it collides with Kenneth's 10-29 v1 order.)
+
+**Kenneth's call, 2026-11-01 (AskUserQuestion): HOLD, run the founder test.** Don't park. v1 is frozen after phase 2: no Google client, no real executor. The verdict is recorded in the registry with `applied: false`, stage stays `research`, and the kill check above replaces the old one. Kit and log: `os/forge/ventures/keel/founder-test/TEST.md`. 3 or more of 10 reopens the build; fewer than 3 by 2026-11-28 means `tally.py --apply` (parked).

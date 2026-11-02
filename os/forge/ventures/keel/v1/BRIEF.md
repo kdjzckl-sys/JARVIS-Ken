@@ -1,5 +1,10 @@
 # Keel v1: installable on every device, does the work while you're away (build brief)
 
+> **FROZEN after phase 2 (Kenneth, 2026-11-01).** Pitch Council KILL 0-7, held, not applied. Nothing more is built (no Google OAuth client, no real
+> executor, no phase 3/4) until the founder test in `../founder-test/TEST.md` passes (3+ of 10 by 2026-11-28). Phases 1-2 are done: ultron re-gate
+> SHIP at f6bb24ed, fake executor only. Carry-overs if it reopens: N-1 (dev tools must need a loopback KEEL_APP_URL, unset included) goes in the first deploy
+> PR; N-3..N-5 plus G1-G15 belong to the real-executor gate (audits/2026-10-30-keel-v1-phase1-regate.md).
+
 **Kenneth, 2026-10-29 (ANVIL session):** "the prototype should be on a phone and can download on latops,ipads etc. I want to test it out on it and we want it to actually do work when you are away"
 
 Council prototype (static, fictional, unchanged; the seats still judge it): `os/forge/ventures/keel/prototype/index.html`.
