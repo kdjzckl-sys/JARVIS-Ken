@@ -416,3 +416,11 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-01 19:48] bmw FAILED — API max_turns: max_turns
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-01)
+[2026-11-01T20:08:43] [P0] chairman escalation — jarvis: Fleet disk-full: 25 loops FAILED, chairman cron self-failing, all OSes have live errors  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md
+[2026-11-01T20:08:43] [P0] chairman escalation — alt-ego: Alt. Ego raise window closes TONIGHT (Nov 1) — MONDAY-CHECKLIST + applications due before midnight  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md
+[2026-11-01T20:08:43] [P0] chairman escalation — career: NCRAM + Guidepoint close TONIGHT (Nov 1) — first-ever career application submissions, packets ready  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md
+[2026-11-01T20:08:43] [P1] chairman escalation — self: Gym 9 consecutive days unconfirmed — non-negotiable structurally missed, burnout risk  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md
+[2026-11-01T20:08:43] [P1] chairman escalation — auctus: physical_address RESOLVED since Oct 19 — 397 staged emails + HVAC chain NOW unblocked, fire cruise  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md
+[2026-11-01T20:08:43] [P1] chairman escalation — jarvis: Compass refresh 43 days overdue — all 3 north-star signals at 0, milestones are fiction  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md
+[2026-11-01T20:08:43] [P2] chairman escalation — jarvis: UNMAPPED agents spending budget with no OS manifest: reel-studio-judge (4 runs), anvil-probe (2), app-bridge (1)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md
+[2026-11-01 20:09] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md (turns=24, cost=$1.4906)
