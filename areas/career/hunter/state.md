@@ -254,3 +254,7 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-10-30 12:53 | sourced 6 / packets 1 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 1 -->
   [daily, catch-up for failed 10-29 08:00 task] Guidepoint BD Intern (Class of 2028, NYC hybrid, paid, closes 11-01) routed watch -> open on the 09-03 class-year override, SALES packet above the cap, ATS pass, reviewer NOT RUN (RAM floor 898 MB). Deadlines re-read: NCRAM 2d, State Street 7d, SC 16d, Thrive 42d; Evercore bot wall day 3. 6 sweep leads killed (Figma PhD sec, Garda SWE C# MN, Keyrock x2 Brussels, Stripe MS/PhD ML). Citi + Flow Traders -> drafted-stale (Stillman Exchange). 4 overdue revisits actioned. 16 watch/eligible:no rows owed a 09-03 back-sweep. Brief: JARVIS/wiki/raw/agents/hunter/2026-10-30-hunter-daily.md
+
+- 2026-11-01 | sourced 0 / packets 0 / submitted 0 | slug: ncram-submission-sprint
+<!-- packet-count: 0 -->
+  [submission sprint] NCRAM + Guidepoint close TODAY. TD logged: applied 2026-10-26 (first-ever career submission, any lane), outcome unknown, decision by 2027-01-08. No new sourcing. Delivered inline submission walkthrough for NCRAM (12 min, BUYSIDE-SELLSIDE PDF, nomuracampus.tal.net account required) and Guidepoint (~6 min, Greenhouse, SALES PDF). Brief: JARVIS/wiki/raw/agents/hunter/2026-11-01-ncram-submission-sprint.md
