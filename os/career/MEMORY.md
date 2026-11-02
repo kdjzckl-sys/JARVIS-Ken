@@ -182,6 +182,9 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
   - 23:16: VC panel (5 lenses) and design panel (5 critics) ran as 2 general-purpose agents on Kenneth's explicit "run it anyway". Both panels' edits are applied in os/career/applications/auctus-pitch-deck-2026-11-reviewed.pptx (9 slides, all blocks fit).
     - Rejected the VC tagline "Lead engines, starting with commercial lenders" because it contradicts Kenneth's any-industry positioning. Used "Growth systems, starting with commercial lending".
     - VC flags to prep for: are the leads exclusive (1,000 lenders x 50k = 50M a month vs the 36M universe, so pools overlap)? The services-vs-software read. The part-time solo founder.
+  - 11-02 00:53: Alt. Ego deck v5 is CURRENT: os/career/applications/altego-deck-v5.pptx + .pdf (script: scratchpad altego_cine_deck.py).
+    - Kenneth wanted it to look different from Auctus. The cinematic layout is centered, with glowing orbs for the 3 worlds, dot timelines, rounded pills and no boxed card grid.
+    - Rule going forward: Auctus = boxed card grid in green; Alt. Ego = centered, cinematic, violet/cyan/gold.
   - 11-02 00:50: Alt. Ego deck v4 = os/career/applications/altego-deck-site-v4.pptx + .pdf (9 slides).
     - Built from the alt-ego.org live CSS and its own copy: h1 "Know yourself. Build yourself. Prove it with others."; h2s "Self-help grows you sideways." / "Three worlds. One you." / "Three steps. Start with the first."
     - The site lede says groups "put the plan in front of people", but Brotherhood isn't live, so the deck says "next".
