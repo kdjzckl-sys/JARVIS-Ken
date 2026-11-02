@@ -233,6 +233,9 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - D&I (4 questions) set to "Prefer not to disclose" (Kenneth may change).
     - External Audit = No. Source = "saw a role advertised online".
     - CV slot STILL EMPTY: the upload opens a native file picker, so Kenneth attaches it. Apply is his click.
+    - UPDATE 11-02 later: Kenneth attached "Lionel, Kenneth Resume - S&T.pdf" and changed the dates to 25/08/2025 and 18/05/2029.
+    - Every required field was verified visually, so the form is complete. NOT yet applied: the page still shows Save/Apply/Delete Application.
+    - The tab title "Applied to ..." is SuccessFactors chrome, not a confirmation.
   - 11-02 RBC Workday step 2 (My Experience):
     - Filled: Seton Hall University, Bachelor Degree, Field "Finance" (single-select, so Mathematics was dropped), GPA 3.9.
     - English, with Listening, Oral, Overall and Reading all Fluent; the "fluent" checkbox was clicked but not verified.
