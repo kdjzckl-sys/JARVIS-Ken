@@ -246,3 +246,6 @@ Disclose this in VERDICT.md.
   .env.local lacked KEEL_APP_URL (written before N-1), so dev login was OFF; ANVIL appended KEEL_APP_URL=http://localhost:3070 (no values printed).
   Live smoke: dev-login 200; DB opened at v1/.keel-data (V11-13 guard passed live; git check-ignore -v = keel .gitignore:18); migration 20261102000100 applied;
   run-pass ok, 6 drafted; /api/queue 200. Opened http://localhost:3070 for Kenneth. The RUN 2 watcher waits for AC + commit < 90%, so it holds while the dev server is up.
+- 11-02 15:2x-15:4x Claude Code's idle memory reaper KILLED the Keel dev server twice (and the RUN 2 watcher once). Kenneth OK'd closing Comet (+1.6 GB);
+  restart worked (data survived: 6 decisions, stale lock reclaimed), then reaped again at commit 99% / battery 36%. Not restarted (reap notice: only on Kenneth's ask).
+  RUN 2 (typecheck + 15 files + 82 mutants on the fix pass) has STILL NOT RUN. The fixes remain written-but-untested except the live smoke.
