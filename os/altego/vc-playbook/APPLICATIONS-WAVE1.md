@@ -1,6 +1,6 @@
 # ERA NYC W27 · Techstars NYC: application drafts
 
-> **2026-11-02:** section 1 (ERA) is superseded by `ERA-W27-2026-11-02.md` (11-02 facts, all counts checked). Section 2 (Techstars, due 11-18) still carries 10-20 facts.
+> **2026-11-02:** section 1 (ERA) is superseded by `ERA-W27-2026-11-02.md` and section 2 (Techstars) by `TECHSTARS-NYC-2026-11-02.md`. Correction: Techstars expects "full exclusivity ... with no other academic or work engagements" if accepted, so it is NOT school-compatible as section 2 below claims.
 
 PRISM (fundraising pass 2), 2026-10-20. **DRAFT ONLY.** Kenneth edits and submits both himself. No form has been opened for writing, nothing has been sent.
 

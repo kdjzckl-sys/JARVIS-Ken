@@ -242,3 +242,7 @@ Disclose this in VERDICT.md.
   V11-8 = privacy.md kept-record wording. T3 (compose URL) added. Mutants v1 v2 q1 q2 m1 m2 z1 added; mutation copy now includes .gitignore.
   NOT done this pass: V11-1, V11-5, V11-6, V11-7, V11-9, V11-10, V11-12 (P3) and T2, T7, T8, T9. Root .gitignore belt is outside ANVIL's walls (Kenneth/JARVIS).
   Next: typecheck + all 15 test files + the 82 mutants, then an ultron re-gate of this diff.
+- 11-02 15:1x Kenneth: "let me test out keel". Local dev server started (next dev 127.0.0.1:3070, fixture user Rae Calder, stub model, KEEL_SEND_ENABLED=false).
+  .env.local lacked KEEL_APP_URL (written before N-1), so dev login was OFF; ANVIL appended KEEL_APP_URL=http://localhost:3070 (no values printed).
+  Live smoke: dev-login 200; DB opened at v1/.keel-data (V11-13 guard passed live; git check-ignore -v = keel .gitignore:18); migration 20261102000100 applied;
+  run-pass ok, 6 drafted; /api/queue 200. Opened http://localhost:3070 for Kenneth. The RUN 2 watcher waits for AC + commit < 90%, so it holds while the dev server is up.
