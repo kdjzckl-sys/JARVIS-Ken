@@ -210,3 +210,13 @@ Disclose this in VERDICT.md.
 - Gate still owed, in order: 13 test files one at a time -> 75 mutants (41 old + 34 new: s1 s2 x7 g1-g7 h1-h6 h8 h9 u6 u7 f1-f5 e1-e3 r2-r4 d2 d3 p3) in a temp copy ->
   next build -> bundle secret scan -> ultron gate (scopes, profile RLS, delete-everything + revoke, hand-off recipient rule, retention) -> vision privacy / Limited Use pass.
 - HELD 11-02: 2,942 MB free / 93.2% commit / battery 56% discharging / **C: 0.9 GB free** (C: hit 0 MB during the build). Needs AC + C: room before the run.
+- 11-02 12:47-13:21 ANVIL GATE RUN on stark's v1.1 tree (on AC after Kenneth OK'd closing Spotify/Comet/Cluely/Copilot/Notion; log: session scratchpad keel-gate-1102.log):
+  tests 12/13 files, 146/147 (send-invariant structure test FAILED: a COMMENT in lib/send/handoff.ts:12 said "Executor.perform()" and the test counts call sites as text;
+  no real second send path). Mutants 72/75: SURVIVED x4 (base env in boundary.test.ts:156 had no KEEL_APP_URL, so N-1 masked the Vercel check),
+  g4 (Gmail cursor break->continue: the only cursor test failed a mid-age message and the 503 stopped everything, so it couldn't tell them apart),
+  e2 (Delete-everything test took its checklist FROM WIPED_TABLES, the code under test; inbox_items has no cascade except from users, which is kept).
+  next build exit 0; bundle scan .next/static 919 KB: 0 pattern hits, 0 .env.local value hits = PASS. 0 temp copies left. stark's "green" report was not true.
+- 11-02 13:22 ANVIL fix pass (tests + one comment, no behaviour change): handoff.ts comment reworded; boundary `on` gets a loopback URL + a positive control;
+  new g4 test fails the OLDEST message (m-ines) with a precondition that newer bulk was read; delete test now derives every keel table with user_id from
+  information_schema (minus usage_ledger) and pre-asserts inbox_items > 0. Retest: send-invariant 24/24, boundary 14/14, google-connector 11/11,
+  personal 13/13, handoff 14/14, typecheck 0. Schema-derived check found NO un-wiped user table. 44 affected mutants rerunning (incl. x4 g4 e2).
