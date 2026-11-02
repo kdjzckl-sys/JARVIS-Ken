@@ -31,7 +31,7 @@ $0 signed revenue today. In negotiation: one commercial-lending contract at $35k
 - Team video and pitch deck (both optional).
 
 ## TigerLaunch (8 steps; the form autosaves; step 2 won't advance without a PUBLIC deck link)
-Deck: os/career/applications/auctus-pitch-deck-2026-11.pptx (8 slides). Upload it to Google Drive, set sharing to "Anyone with the link", and paste the link into "Pitch deck link".
+Deck: os/career/applications/auctus-pitch-deck-2026-11-final.pptx (8 slides, Auctus brand palette; rebuilt by scratchpad make_deck_v2.py with measured layout). Upload it to Google Drive, set sharing to "Anyone with the link", and paste the link into "Pitch deck link".
 Already filled on step 2: startup name, industry (Sales Enablement), founded Jan 2026, LinkedIn, description (97/100 words), stage MVP.
 
 Positioning, per Kenneth 22:20: "we are an AI services firm we speciailize in many things we are growth operators". The commercial-lender lead engine is the flagship engagement, not the whole company.

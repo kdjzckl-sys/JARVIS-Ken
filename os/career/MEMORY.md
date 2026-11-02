@@ -169,7 +169,8 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
   - Kenneth's LinkedIn = linkedin.com/in/kenneth-lionel73. His application email is kenneth.lionel73@gmail.com (he typed it into speedrun himself; don't overwrite it with the resume's lionelke@shu.edu). The speedrun form autosaves across tabs.
   - speedrun Traction section requires a "Product Launch Date". With no launch, keep it CLOSED and put the honest pipeline in "Anything else".
   - TigerLaunch has 8 steps behind Google login (kenneth.lionel73@gmail.com) and autosaves. Step 2 is blocked until there's a PUBLIC pitch-deck link.
-  - Deck built: os/career/applications/auctus-pitch-deck-2026-11.pptx (8 slides, python-pptx). All TL answers are in the applications file, within word limits.
+  - Deck: os/career/applications/auctus-pitch-deck-2026-11-final.pptx, in the Auctus palette (os/auctus/brand-system/palette.json): Ink #0D0D0B, Paper #ECE7DA, Ledger #0D6F3F on Paper, Signal #16B36A ONLY on Ink. Brand fonts Fraunces / Instrument Sans aren't installed, so it uses Georgia / Arial / Consolas. Built with a PIL-measured layout; all 72 blocks fit.
+  - C: drive hit 8 MB free at 22:30 on 11-01. That's why forks failed with 0xC000012D and tool output was lost. Kenneth freed some; C: was at ~260 MB. All TL answers are in the applications file, within word limits.
   - Kenneth is a SOPHOMORE as of fall 2026 (started Aug 2025, class of 2029). CLAUDE.md's "freshman" is stale; that's kernel, so I can't fix it.
   - Closes now: a16z speedrun SR008 11-01 11:59 PM PT (official); YC W27 11-02; ERA NYC 11-02.
   - Later: AwardX 11-14; Techstars Spring 2027 11-18; Thrive 12-11; Hult Prize 12-15 (aggregator; the same date as Holdfast's kill).

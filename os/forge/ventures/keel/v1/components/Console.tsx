@@ -2,7 +2,7 @@
 
 import { Fragment, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { findClaims, unseenClaims } from "@/lib/claims";
-import { chipText, effectSuffix, waitingLine } from "@/lib/copy";
+import { chipText, effectSuffix, handoffChip, handoffEffect, handoffWaitingLine, waitingLine } from "@/lib/copy";
 import {
   type DecideResponse,
   type DecisionKind,
@@ -10,6 +10,7 @@ import {
   type ExecutorName,
   FILL_IN_RE,
   FILL_IN_SPAN_RE,
+  type HandoffLinks,
   type Party,
   type QueueView,
   draftBody,
@@ -33,6 +34,9 @@ import { Icon, type IconName, Mark } from "./Icons";
 //     nowhere on the card are highlighted;
 //   * addresses render before display names.
 // What approving does is worded from the executor actually wired (lib/copy.ts), never the flag.
+// A decision from the user's own Gmail or Calendar is a hand-off: Approve opens it in Gmail (and
+// the event in Google Calendar) and the user sends it there. Keel never sends, and no string here
+// says it did.
 
 const KIND_LABEL: Record<DecisionKind, string> = { reply: "Reply", calendar_move: "Calendar move", nudge: "Follow-up" };
 const TAB_LABEL: Record<DecisionKind, string> = { reply: "Replies", calendar_move: "Calendar", nudge: "Follow-ups" };
@@ -51,17 +55,19 @@ const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eig
 /** How long a card must be on screen before it can be approved. */
 const APPROVE_DWELL_MS = 1500;
 
-type Outcome = "executed" | "blocked" | "held" | "killed" | "error";
+type Outcome = "executed" | "blocked" | "handed_off" | "held" | "killed" | "error";
 interface LastAction {
   outcome: Outcome;
   title: string;
   message: string;
+  handoff?: HandoffLinks | null;
 }
 
 const OUTCOME_ICON: Record<string, IconName> = {
   executed: "check",
   approved: "check",
   blocked: "check",
+  handed_off: "check",
   held: "clock",
   killed: "x",
   failed: "x",
@@ -70,10 +76,48 @@ const OUTCOME_LABEL: Record<string, string> = {
   executed: "Approved",
   approved: "Approved",
   blocked: "Approved",
+  handed_off: "In Gmail",
   held: "Held",
   killed: "Killed",
   failed: "Failed",
 };
+
+/** What Approve handed over: the user sends from Gmail and moves the event in Google Calendar. */
+function HandoffActions({ h }: { h: HandoffLinks }) {
+  const [copied, setCopied] = useState<"no" | "yes" | "failed">("no");
+  const copy = h.copyBody ? (
+    <button
+      type="button"
+      className={`btn ${h.mode === "copy" ? "btn-approve" : "btn-quiet"}`}
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(h.copyBody as string);
+          setCopied("yes");
+        } catch {
+          setCopied("failed");
+        }
+      }}
+    >
+      {copied === "yes" ? "Draft copied" : copied === "failed" ? "Couldn't copy: select the draft and copy it" : "Copy draft"}
+    </button>
+  ) : null;
+  return (
+    <div className="actions handoff-actions">
+      {h.mode === "copy" && copy}
+      {h.composeUrl && (
+        <a className={`btn ${h.mode === "copy" ? "btn-quiet" : "btn-approve"}`} href={h.composeUrl} target="_blank" rel="noopener noreferrer">
+          Open in Gmail
+        </a>
+      )}
+      {h.eventUrl && (
+        <a className="btn btn-quiet" href={h.eventUrl} target="_blank" rel="noopener noreferrer">
+          Open the event in Google Calendar
+        </a>
+      )}
+      {h.mode !== "copy" && copy}
+    </div>
+  );
+}
 
 function fmtTime(iso: string): string {
   return new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date(iso));
@@ -103,6 +147,11 @@ function subjectOf(d: DecisionView): string {
 }
 
 function effectText(d: DecisionView, me: string, executor: ExecutorName, sendEnabled: boolean): string {
+  // The user's own mail or calendar: a hand-off, whatever executor is wired. Keel never sends it.
+  if (d.source !== "fixture") {
+    const hasNote = d.draft.kind !== "calendar_move" || (d.draft.notify.to.length > 0 && !!d.draft.notify.body);
+    return handoffEffect(d.kind, partyNames(recipientsOf(d)), hasNote);
+  }
   let what: string;
   if (d.draft.kind === "calendar_move") {
     const { event, notify } = d.draft;
@@ -284,8 +333,23 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
         const res = await postJson(`/api/decisions/${encodeURIComponent(current.id)}/decide`, { action, draftVersion: version });
         const r = (await res.json()) as DecideResponse;
         const outcome: Outcome =
-          r.status === "executed" ? "executed" : r.status === "blocked" ? "blocked" : r.status === "held" ? "held" : r.status === "killed" ? "killed" : "error";
-        setLast({ outcome, title: current.title, message: r.message });
+          r.status === "executed"
+            ? "executed"
+            : r.status === "blocked"
+              ? "blocked"
+              : r.status === "handed_off"
+                ? "handed_off"
+                : r.status === "held"
+                  ? "held"
+                  : r.status === "killed"
+                    ? "killed"
+                    : "error";
+        setLast({ outcome, title: current.title, message: r.message, handoff: r.handoff ?? null });
+        if (r.status === "handed_off" && r.handoff && r.handoff.mode === "url") {
+          // Best effort while the tap still counts as a user gesture; the buttons below always work.
+          const target = current.kind === "calendar_move" ? (r.handoff.eventUrl ?? r.handoff.composeUrl) : r.handoff.composeUrl;
+          if (target) window.open(target, "_blank", "noopener,noreferrer");
+        }
         setEditing(false);
         setEdits((e) => {
           const n = { ...e };
@@ -413,6 +477,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
 
   const n = pending.length;
   const me = view.user.email;
+  const real = view.account.kind === "google";
   const tabs = TAB_ORDER.map((k) => ({ kind: k, open: pending.filter((d) => d.kind === k).length })).filter((t) => t.open > 0);
   const heldNext = view.recent
     .filter((d) => d.status === "held" && d.heldUntil)
@@ -436,7 +501,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
 
   return (
     <div className="app">
-      <TopBar onSignOut={signOut} chip={chipText(view.executor, view.sendEnabled)} />
+      <TopBar onSignOut={signOut} chip={real ? handoffChip() : chipText(view.executor, view.sendEnabled)} />
       <main className="wrap">
         <section className="intro" aria-labelledby="headline">
           <div className="push" role="note">
@@ -446,7 +511,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
             <span>
               <strong>Keel</strong>
               {view.lastRun ? <span className="push-time">{fmtTime(view.lastRun.finishedAt ?? view.lastRun.startedAt)}</span> : null}
-              <span className="push-body">{waitingLine(view.executor, n, !!view.lastRun)}</span>
+              <span className="push-body">{real ? handoffWaitingLine(n, !!view.lastRun) : waitingLine(view.executor, n, !!view.lastRun)}</span>
             </span>
           </div>
 
@@ -466,10 +531,24 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
           </h1>
           <p className="lede">
             {n > 0
-              ? `Keel read your mail and calendar and drafted the ${n === 1 ? "one" : String(n)} that ${n === 1 ? "needs" : "need"} a yes from you. Approve, hold or kill each one. Nothing goes out until you approve it.`
+              ? real
+                ? `Keel read your mail and calendar and drafted the ${n === 1 ? "one" : String(n)} that ${n === 1 ? "needs" : "need"} you. Approve opens a draft in Gmail for you to send; Keel never sends anything.`
+                : `Keel read your mail and calendar and drafted the ${n === 1 ? "one" : String(n)} that ${n === 1 ? "needs" : "need"} a yes from you. Approve, hold or kill each one. Nothing goes out until you approve it.`
               : "Keel checks your mail and calendar every 15 minutes and pushes when something needs you. Until then it won't ask you for anything."}
           </p>
         </section>
+
+        {view.account.connection === "needs_reconsent" && (
+          <p className="banner banner-warn" role="alert">
+            <span>
+              <strong>Reconnect Google.</strong> Google ended Keel's access (test-mode sign-ins last 7 days), so nothing new is read until you
+              sign in again.{" "}
+              <a className="inline-link" href="/api/auth/google/start">
+                Sign in with Google
+              </a>
+            </span>
+          </p>
+        )}
 
         {offline && (
           <p className="banner banner-offline" role="status">
@@ -570,6 +649,13 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
                             </summary>
                             <p>{showSource}</p>
                           </details>
+                        )}
+                        {!showSource && current.sourceUrl && (
+                          <p className="source-link">
+                            <a className="inline-link" href={current.sourceUrl} target="_blank" rel="noopener noreferrer">
+                              Read the whole message in Gmail
+                            </a>
+                          </p>
                         )}
                         {current.context.day && <CalendarDiff day={current.context.day} />}
                         {current.context.facts && (
@@ -685,6 +771,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
                           {last.message}
                         </p>
                       )}
+                      {last?.handoff && <HandoffActions h={last.handoff} />}
                       <p className="l-what">
                         Keel doesn't move on by itself after an approval. Open the next decision when you're ready, or pick one from the
                         list.
@@ -714,6 +801,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
                         <div>
                           <p className="l-title">{d.title}</p>
                           <p className="l-what">{d.outcome}</p>
+                          {d.handoff && <HandoffActions h={d.handoff} />}
                         </div>
                       </li>
                     ))}
@@ -728,6 +816,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
                     <p className="tally" aria-live="polite">
                       {last.title}: {last.message}
                     </p>
+                    {last.handoff && <HandoffActions h={last.handoff} />}
                   </div>
                 )}
               </section>
@@ -738,8 +827,16 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
         <DevicePanel vapidPublicKey={vapidPublicKey} devTools={view.devTools} onRunPass={runPass} />
 
         <footer className="foot">
-          Keel v1, phase 1. Mail and calendar come from a fixture of invented people at example.com: nothing reads a real inbox
-          yet. Model spend this month: ${view.budget.spentUsd.toFixed(2)} of ${view.budget.capUsd.toFixed(2)}.
+          {real
+            ? `Keel reads ${view.account.googleEmail ?? "your account"} read-only and never sends. `
+            : "Keel v1. The test user's mail and calendar are a fixture of invented people at example.com. "}
+          Model spend this month: ${view.budget.spentUsd.toFixed(2)} of ${view.budget.capUsd.toFixed(2)}.{" "}
+          <a className="inline-link" href="/profile">
+            What Keel knows about you
+          </a>{" "}
+          <a className="inline-link" href="/privacy">
+            Privacy
+          </a>
         </footer>
       </main>
     </div>

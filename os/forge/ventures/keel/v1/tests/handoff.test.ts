@@ -121,7 +121,10 @@ describe("approve = hand-off, never send", () => {
     const r = await approveDecision(deps(false), ctx(), d.id, e.draftVersion);
     if (!r.ok || r.status !== "handed_off") throw new Error("expected a hand-off");
     expect(r.handoff.mode).toBe("copy");
-    expect(r.handoff.copyBody).toBe(long);
+    // Exactly the approved (stored, cleaned) draft: the edit path drops trailing spaces before a newline.
+    const stored = (await decisionTo("mara@team.example")).draft;
+    expect(r.handoff.copyBody).toBe(stored.kind === "reply" ? stored.body : null);
+    expect(r.handoff.copyBody!.length).toBeGreaterThan(2000);
     const url = new URL(r.handoff.composeUrl!);
     expect(r.handoff.composeUrl!.length).toBeLessThanOrEqual(MAX_COMPOSE_URL);
     expect(url.searchParams.has("body")).toBe(false);
