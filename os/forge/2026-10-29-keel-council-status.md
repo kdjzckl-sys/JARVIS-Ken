@@ -223,3 +223,12 @@ Disclose this in VERDICT.md.
 - 11-02 13:41 REMUT 44/44 caught (x4 g4 e2 included), 0 temp copies. v1.1 = 75/75 across the two runs. ULTRON-V11-GATE-BRIEF.md "Already verified" filled.
   13:4x ultron v1.1 gate DISPATCHED (file-first skeleton) -> os/forge/audits/2026-11-02-keel-v11.md. Box at dispatch: 3,363 MB free / 87.3% / AC / C: 8.64 GB.
   If it stalls: resume the SAME agent and tell it to finish only the PENDING rows. Don't re-dispatch.
+- **11-02 14:07 ultron v1.1 gate = SHIP-WITH-FIXES** (os/forge/audits/2026-11-02-keel-v11.md, complete, 0 PENDING). P0 0 / P1 0 / P2 4 / P3 9.
+  Answer to the one question: Kenneth MAY create a localhost-only Testing-mode client and connect his own account read-only AFTER pre-connect C1-C4:
+  C1 = V11-13 (PGlite .keel-data + CLI .env.local resolve from cwd; root .gitignore doesn't cover .keel-data -> auto-commit could put real mail in git;
+  fix = resolve from the app dir in code + v1/.gitignore, verify with git check-ignore; the ROOT .gitignore is outside ANVIL's walls, so the code guard carries it),
+  C2 = self-test on the local DB only (DATABASE_URL unset), C3 = localhost-only client with ONE redirect URI (google.ts:20-22 comment contradicts this: fix it),
+  C4 = V11-2 (self-sent decided by the From header, not Gmail's SENT label, google.ts:671). Before deploy: V11-3 (purge only runs for an active connection),
+  V11-4 (delete-everything doesn't fence an in-flight pass). Tests T1-T9 named in the audit for ANVIL. N-1 closed; N-3..N-5 informational for real sources.
+  NOT done (outside ANVIL's walls): the audit's ledger lines -> areas/learning/security-ledger.md and the "For Vision" lines -> areas/learning/vision/queue.md
+  (no Keel ledger lines from 10-30 / 11-01 were ever pasted either). Box 14:1x: 1,433 MB free / 94% commit: nothing started.
