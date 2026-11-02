@@ -383,3 +383,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-01 23:18] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-11-01-auctus-rollup.md (turns=24, cost=$2.1921)
 
 - [2026-11-01 23:21] keeper HELD TORQUE: revived 3 times in 60 min and it keeps dying. Look at its tab, then `py -3 os/forge/keeper/keeper.py release TORQUE` and reopen by hand.
+[2026-11-01 23:28] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6871)
