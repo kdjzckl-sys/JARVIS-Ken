@@ -1,7 +1,7 @@
 import path from "node:path";
 import { createSession } from "@/lib/auth/session";
 import { FixtureConnector } from "@/lib/connectors/fixture";
-import type { ConnectorSnapshot, ConnectorUser } from "@/lib/connectors/types";
+import type { Connector, ConnectorSnapshot, ConnectorUser } from "@/lib/connectors/types";
 import { type Db, openPglite, withService, withUser } from "@/lib/db/client";
 import { migrate } from "@/lib/db/migrate";
 import type { ModelProvider } from "@/lib/model/types";
@@ -107,13 +107,15 @@ export function workerDeps(
     now?: () => Date;
     budgetUsd?: number;
     transport?: PushTransport;
+    connector?: Connector;
   } = {},
 ): WorkerDeps & { transport: PushTransport } {
   const transport = opts.transport ?? new RecordingTransport();
+  const connector = opts.connector ?? new FixtureConnector(opts.snapshot);
   return {
     db,
     provider: opts.provider ?? new StubProvider(),
-    connector: new FixtureConnector(opts.snapshot),
+    connectorFor: async () => connector,
     push: new PushSender(transport),
     now: opts.now ?? (() => T0),
     defaultBudgetUsd: opts.budgetUsd ?? 25,

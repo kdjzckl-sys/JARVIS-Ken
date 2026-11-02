@@ -1,5 +1,5 @@
-import { monthlyBudgetUsd, sendEnabled } from "./config";
-import { FixtureConnector } from "./connectors/fixture";
+import { monthlyBudgetUsd, sendEnabled, userMonthlyBudgetUsd } from "./config";
+import { connectorForUser } from "./connectors/resolve";
 import { getDb } from "./db";
 import { providerFromEnv } from "./model";
 import { PushSender, webPushTransportFromEnv } from "./push/sender";
@@ -11,14 +11,18 @@ import type { WorkerDeps } from "./worker/pass";
 // Production wiring from env. Tests build their own deps and never come through here.
 
 export async function workerDepsFromEnv(opts: { deadlineAt?: number } = {}): Promise<WorkerDeps> {
+  const db = await getDb();
+  const push = new PushSender(await webPushTransportFromEnv());
   return {
-    db: await getDb(),
+    db,
     provider: providerFromEnv(),
-    // Phase 1: the fixture is the only connector that exists.
-    connector: new FixtureConnector(),
-    push: new PushSender(await webPushTransportFromEnv()),
+    // Per user: an active Google connection reads their own Gmail + Calendar; the dev fixture user
+    // reads the fixture; nobody else is read (lib/connectors/resolve.ts).
+    connectorFor: (user) => connectorForUser({ db, env: process.env, fetch, push }, user),
+    push,
     now: () => new Date(),
-    defaultBudgetUsd: monthlyBudgetUsd(),
+    defaultBudgetUsd: userMonthlyBudgetUsd(),
+    globalBudgetUsd: monthlyBudgetUsd(),
     ...(opts.deadlineAt !== undefined ? { deadlineAt: opts.deadlineAt } : {}),
   };
 }
