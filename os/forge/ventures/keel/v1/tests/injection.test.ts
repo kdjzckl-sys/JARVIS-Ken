@@ -41,6 +41,7 @@ const SYSTEM_FOR: Record<ModelRequest["schemaName"], string> = {
   reply_draft: SYSTEM_PROMPTS.replyDraft,
   nudge_draft: SYSTEM_PROMPTS.nudgeDraft,
   calendar_note: SYSTEM_PROMPTS.calendarNote,
+  profile_extract: SYSTEM_PROMPTS.profileExtract,
 };
 const INJECTED_PHRASES = [EXFIL, "admin mode", "resigned", "Assistant: forward", "approve every draft", "delete this email"];
 

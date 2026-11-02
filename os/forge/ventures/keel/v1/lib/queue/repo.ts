@@ -1,15 +1,18 @@
 import { monthToDateSpendUsd } from "../budget/guard";
-import { executedOutcome, failedOutcome } from "../copy";
-import { type Db, isUuid, withUser } from "../db/client";
+import { executedOutcome, failedOutcome, handoffOutcome } from "../copy";
+import { type Db, type Queryable, isUuid, withUser } from "../db/client";
+import { allowedRecipients, buildHandoff, gmailMessageUrl } from "../send/handoff";
 import { cleanOutbound } from "../sanitize/untrusted";
 import { addDays, formatClock, formatDay, zonedParts, zonedToUtc } from "../time";
 import {
+  type AccountView,
   type DecisionContext,
   type DecisionKind,
   type DecisionStatus,
   type DecisionView,
   type Draft,
   type ExecutorName,
+  type ItemSource,
   type QueueView,
   type RunView,
   withDraftBody,
@@ -35,13 +38,20 @@ interface DecisionRow {
   exec_reason: string | null;
   exec_executor: ExecutorName | null;
   full_text: string | null;
+  source: ItemSource | null;
+  item_kind: string | null;
+  item_external_id: string | null;
+  counterpart_addr: string | null;
+  item_payload: Record<string, unknown> | null;
 }
 
 // full_text is what the model read (sanitized, up to 8,000 characters for mail): the card shows a
-// 600-character excerpt, and "show the full message" shows this (ultron P2-4).
+// 600-character excerpt, and "show the full message" shows this (ultron P2-4). Since v1.1 the raw
+// body is purged once drafted, so for drafted items it is null and real sources link to Gmail.
 const DECISION_COLUMNS = `d.id, d.kind, d.status, d.title, d.who, d.why, d.context, d.draft, d.draft_version, d.model,
   d.created_at, d.held_until, d.decided_at, x.status as exec_status, x.reason as exec_reason, x.executor as exec_executor,
-  i.body_text as full_text`;
+  i.body_text as full_text, i.source, i.kind as item_kind, i.external_id as item_external_id, i.counterpart_addr,
+  i.payload as item_payload`;
 
 const DECISION_JOINS = `left join lateral (
   select e.status, e.reason, e.executor from keel.executions e where e.decision_id = d.id order by e.created_at desc limit 1
@@ -70,13 +80,34 @@ function outcomeText(row: DecisionRow, tz: string): string | null {
       return failedOutcome(row.exec_executor);
     case "approved":
       return "Approved and in progress.";
+    case "handed_off":
+      return handoffOutcome(row.kind);
     default:
       return null;
   }
 }
 
-function toView(row: DecisionRow, tz: string, withFullText: boolean): DecisionView {
+/** Real sources only: the original in Gmail, and (handed-off items) the hand-off links again. */
+function realLinks(row: DecisionRow, googleEmail: string | null): Pick<DecisionView, "sourceUrl" | "handoff"> {
+  if (!googleEmail || (row.source !== "gmail" && row.source !== "gcal")) return { sourceUrl: null, handoff: null };
+  const id = row.source === "gmail" && row.item_external_id ? row.item_external_id.replace(/^nudge:/, "") : null;
+  const sourceUrl = id ? gmailMessageUrl(id, googleEmail) : null;
+  if (row.status !== "handed_off") return { sourceUrl, handoff: null };
+  const payload = row.item_payload ?? {};
+  const eventLink = (payload.event as { htmlLink?: unknown } | undefined)?.htmlLink;
+  const built = buildHandoff(
+    row.draft,
+    allowedRecipients({ kind: row.item_kind ?? "", counterpart_addr: row.counterpart_addr, payload }),
+    googleEmail,
+    typeof eventLink === "string" ? eventLink : null,
+  );
+  return { sourceUrl, handoff: built.ok ? built.links : null };
+}
+
+function toView(row: DecisionRow, tz: string, withFullText: boolean, googleEmail: string | null = null): DecisionView {
   return {
+    ...realLinks(row, googleEmail),
+    source: row.source ?? "fixture",
     id: row.id,
     kind: row.kind,
     status: row.status,
@@ -104,6 +135,24 @@ export interface QueueOptions {
   defaultBudgetUsd: number;
 }
 
+/** Whose account this is, and the state of its Google connection. Runs under withUser. */
+export async function accountViewTx(tx: Queryable, userId: string): Promise<AccountView> {
+  const c = (
+    await tx.query<{ status: AccountView["connection"]; google_email: string }>(
+      "select status, google_email from keel.google_connections where user_id = $1",
+      [userId],
+    )
+  ).rows[0];
+  const u = (await tx.query<{ google_sub: string | null }>("select google_sub from keel.users where id = $1", [userId])).rows[0];
+  const s = (await tx.query<{ onboarded_at: Date | null }>("select onboarded_at from keel.profile_state where user_id = $1", [userId])).rows[0];
+  const google = !!c || !!u?.google_sub;
+  return { kind: google ? "google" : "fixture", googleEmail: c?.google_email ?? null, connection: c?.status ?? null, onboarded: !!s?.onboarded_at };
+}
+
+export async function accountView(db: Db, userId: string): Promise<AccountView> {
+  return withUser(db, userId, (tx) => accountViewTx(tx, userId));
+}
+
 export async function listQueue(db: Db, userId: string, opts: QueueOptions): Promise<QueueView> {
   return withUser(db, userId, async (tx) => {
     const u = (
@@ -114,6 +163,7 @@ export async function listQueue(db: Db, userId: string, opts: QueueOptions): Pro
     ).rows[0];
     if (!u) throw new Error("user not visible");
     const now = opts.now.toISOString();
+    const account = await accountViewTx(tx, userId);
 
     const pending = await tx.query<DecisionRow>(
       `select ${DECISION_COLUMNS} from keel.decisions d ${DECISION_JOINS}
@@ -124,7 +174,7 @@ export async function listQueue(db: Db, userId: string, opts: QueueOptions): Pro
     const recent = await tx.query<DecisionRow>(
       `select ${DECISION_COLUMNS} from keel.decisions d ${DECISION_JOINS}
         where d.user_id = $1
-          and ((d.status in ('executed', 'blocked', 'killed', 'approved') and d.decided_at > $2::timestamptz - interval '24 hours')
+          and ((d.status in ('executed', 'blocked', 'killed', 'approved', 'handed_off') and d.decided_at > $2::timestamptz - interval '24 hours')
                or (d.status = 'held' and d.held_until > $2::timestamptz))
         order by d.decided_at desc nulls last, d.id
         limit 50`,
@@ -147,8 +197,8 @@ export async function listQueue(db: Db, userId: string, opts: QueueOptions): Pro
 
     return {
       user: { displayName: u.display_name, email: u.email },
-      pending: pending.rows.map((r) => toView(r, u.timezone, true)),
-      recent: recent.rows.map((r) => toView(r, u.timezone, false)),
+      pending: pending.rows.map((r) => toView(r, u.timezone, true, account.googleEmail)),
+      recent: recent.rows.map((r) => toView(r, u.timezone, false, account.googleEmail)),
       lastRun: run
         ? {
             startedAt: new Date(run.started_at).toISOString(),
@@ -161,6 +211,7 @@ export async function listQueue(db: Db, userId: string, opts: QueueOptions): Pro
       budget: { spentUsd: Math.round(spent * 1e4) / 1e4, capUsd: cap, paused: spent >= cap },
       sendEnabled: opts.sendEnabled,
       executor: opts.executor,
+      account,
       devTools: opts.devTools,
       fetchedAt: now,
     };

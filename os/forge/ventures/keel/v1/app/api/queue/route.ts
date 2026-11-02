@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { sessionFromRequest } from "@/lib/auth/request";
-import { devToolsEnabled, monthlyBudgetUsd, sendEnabled } from "@/lib/config";
+import { devToolsEnabled, sendEnabled, userMonthlyBudgetUsd } from "@/lib/config";
 import { getDb } from "@/lib/db";
 import { json, unauthorized } from "@/lib/http/guard";
 import { listQueue } from "@/lib/queue/repo";
@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
     sendEnabled: sendEnabled(),
     executor: wiredExecutorName(),
     devTools: devToolsEnabled(),
-    defaultBudgetUsd: monthlyBudgetUsd(),
+    defaultBudgetUsd: userMonthlyBudgetUsd(),
   });
   return json(view);
 }

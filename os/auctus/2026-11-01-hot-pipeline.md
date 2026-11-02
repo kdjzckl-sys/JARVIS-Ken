@@ -4,7 +4,7 @@ Source: Kenneth via OUTCRY, 11-01 ~21:45 and ~22:10 ET (os/career/routed/2026-11
 
 | # | Counterparty | Terms Kenneth gave | Quoted to client? | In deals.json? | Status |
 |---|---|---|---|---|---|
-| 1 | Unnamed ("a person") | **$35-50k per month** (Kenneth confirmed 11-01) | **Yes, the client has heard it** (Kenneth 11-01) | No (no name) | Closing, unsigned |
+| 1 | Unnamed ("a person"), commercial lending | **$35-50k per month for 50,000 leads a month** (~$0.70-1.00/lead); leads = businesses needing capital, sourced from SEC filings + web signals (Kenneth 11-01) | **Yes, the client has heard it** (Kenneth 11-01) | No (no name) | Closing, unsigned. **Can't be delivered on current hardware** (Kenneth); recommend no signature before compute exists, or a deposit / month one up front to fund it |
 | 2 | Stanton Company REALTORS (Richard Stanton, Montclair NJ) | 10 free leads, then a monthly fee: "$3k/mo," then "not fully determined, lets say 5-10k monthly" | **No. Estimate only** (Kenneth 11-01) | **Yes: lost -> proposal, 11-01** (log.csv row, source kenneth) | Trial offer, unsigned |
 | 3 | Unnamed realtor | Same as Stanton | **No. Estimate only** | No (no name) | Trial offer, unsigned |
 | 4 | Unnamed realtor | Same as Stanton | **No. Estimate only** | No (no name) | Trial offer, unsigned |

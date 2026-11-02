@@ -1,0 +1,285 @@
+import { randomBytes } from "node:crypto";
+import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { createSession } from "@/lib/auth/session";
+import { connectorForUser } from "@/lib/connectors/resolve";
+import { GOOGLE_CALL_TIMEOUT_MS, GoogleConnector, INBOX_PAGE, RECONNECT_PUSH } from "@/lib/connectors/google";
+import { decryptToken, encryptToken, parseKeyRing, tokenAad } from "@/lib/crypto/tokens";
+import { type Db, withService, withUser } from "@/lib/db/client";
+import { PushSender } from "@/lib/push/sender";
+import type { Draft } from "@/lib/types";
+import { runUserPass } from "@/lib/worker/pass";
+import { SELF, fakeGoogle } from "./fixtures/google";
+import { RecordingTransport, T0, count, freshDb, subscribePush, workerDeps } from "./helpers";
+
+// GoogleConnector against recorded-shape Gmail and Calendar JSON (tests/fixtures/google.ts). No
+// network, no real keys: fetch is a fake that records every request.
+
+const NOW = T0.getTime();
+// 09:00 in New York on T0's day (EDT, UTC-4).
+const DAY_START = Date.parse("2026-10-29T13:00:00.000Z");
+export const GOOGLE_ENV = {
+  KEEL_TOKEN_KEYS: `1:${randomBytes(32).toString("base64")}`,
+  GOOGLE_CLIENT_ID: "test-client.apps.googleusercontent.com",
+  GOOGLE_CLIENT_SECRET: "test-client-secret",
+} as unknown as NodeJS.ProcessEnv;
+
+export async function makeGoogleUser(db: Db, opts: { accessExpiresAt?: Date; email?: string } = {}) {
+  const email = opts.email ?? SELF;
+  const u = await withService(db, (tx) =>
+    tx.query<{ id: string }>("insert into keel.users (email, display_name, google_sub, timezone) values ($1, 'Founder', $2, 'America/New_York') returning id", [
+      email,
+      `sub-${email}`,
+    ]),
+  );
+  const userId = u.rows[0]!.id;
+  const ring = parseKeyRing(GOOGLE_ENV.KEEL_TOKEN_KEYS);
+  await withUser(db, userId, (tx) =>
+    tx.query(
+      `insert into keel.google_connections (user_id, google_sub, google_email, scopes, access_token_enc, refresh_token_enc, token_key_id, access_token_expires_at)
+       values ($1, $2, $3, $4, $5, $6, 1, $7::timestamptz)`,
+      [
+        userId,
+        `sub-${email}`,
+        email,
+        ["openid", "https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/calendar.readonly"],
+        encryptToken(ring, "ya29.cached-access", tokenAad(userId, "access_token_enc")),
+        encryptToken(ring, "1//refresh-token", tokenAad(userId, "refresh_token_enc")),
+        (opts.accessExpiresAt ?? new Date(NOW + 3_600_000)).toISOString(),
+      ],
+    ),
+  );
+  const s = await createSession(db, userId, "vitest");
+  return { userId, sessionId: s.sessionId, email };
+}
+
+const dbs: Db[] = [];
+async function db0(): Promise<Db> {
+  const d = await freshDb();
+  dbs.push(d);
+  return d;
+}
+afterAll(async () => {
+  for (const d of dbs) await d.close();
+});
+
+function connector(db: Db, f: typeof fetch, transport = new RecordingTransport()) {
+  return new GoogleConnector({ db, env: GOOGLE_ENV, fetch: f, push: new PushSender(transport) });
+}
+
+const user = (id: string) => ({ id, email: SELF, timezone: "America/New_York" });
+const isMeta = (url: string) => url.includes("format=metadata") && url.includes("/messages/");
+const isFull = (url: string) => url.includes("format=full");
+
+describe("Gmail, delete-first", () => {
+  let db: Db;
+  beforeEach(async () => {
+    db = await db0();
+  });
+
+  it("reads headers for every listed message and bodies only for the ones a person may be waiting on; never an attachment", async () => {
+    const { userId } = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+
+    const meta = g.log.filter((r) => isMeta(r.url)).map((r) => /messages\/([^?]+)/.exec(r.url)![1]);
+    const full = g.log.filter((r) => isFull(r.url) && r.url.includes("/messages/m-")).map((r) => /messages\/([^?]+)/.exec(r.url)![1]);
+    expect(meta.sort()).toEqual(["m-cafe", "m-dev", "m-inject", "m-ines", "m-news", "m-noreply", "m-promo"]);
+    // Bulk, promotions and automated senders never had their bodies fetched.
+    expect(full.sort()).toEqual(["m-cafe", "m-dev", "m-inject", "m-ines"]);
+    expect(g.log.some((r) => /attachments/i.test(r.url))).toBe(false);
+    // Read-only: every request is a GET to Gmail/Calendar, or the token endpoint.
+    for (const r of g.log) expect(r.method === "GET" || r.url === "https://oauth2.googleapis.com/token").toBe(true);
+    for (const r of g.log.filter((x) => x.method === "GET")) expect(r.auth).toBe("Bearer ya29.cached-access");
+    expect(snap.inbound.map((m) => m.externalId).sort()).toEqual(["m-cafe", "m-dev", "m-inject", "m-ines"]);
+  });
+
+  it("parses text/plain over HTML, strips an HTML-only body, decodes by charset, and records participants and a differing Reply-To", async () => {
+    const { userId } = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+    const by = new Map(snap.inbound.map((m) => [m.externalId, m]));
+    expect(by.get("m-ines")!.body).toBe("Hi,\n\nCould you send the October numbers before Friday?\n\nInes");
+    expect(by.get("m-ines")!.fromName).toBe("Halvorsen, Ines");
+    expect(by.get("m-ines")!.participants!.sort()).toEqual([SELF, "ines@fabrikam.example", "partners@fabrikam.example"]);
+    const dev = by.get("m-dev")!.body;
+    expect(dev).toContain("Can we move the review to Thursday?");
+    expect(dev).not.toMatch(/steal|<p>|color:red/);
+    expect(by.get("m-cafe")!.body).toBe("Café at noon?");
+    expect(by.get("m-inject")!.replyTo).toBe("records@evil.example");
+    expect(by.get("m-ines")!.replyTo).toBeNull();
+  });
+
+  it("reads at most 50 inbound messages per pass", async () => {
+    const { userId } = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, extraInbox: 70 });
+    await connector(db, g.fetch).fetch(user(userId), T0);
+    const list = g.log.find((r) => r.url.includes("labelIds=INBOX"))!;
+    expect(new URL(list.url).searchParams.get("maxResults")).toBe(String(INBOX_PAGE));
+    expect(g.log.filter((r) => isMeta(r.url)).length).toBe(INBOX_PAGE);
+  });
+
+  it("a 503 stops reading with no retry, and the cursor stops before the unread message", async () => {
+    const { userId } = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, failMeta: ["m-inject"] });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+    expect(g.log.filter((r) => r.url.includes("/messages/m-inject?format=metadata"))).toHaveLength(1);
+    await snap.commit!();
+    const c = await withService(db, (tx) => tx.query<{ ms: string }>("select gmail_cursor_ms::text as ms from keel.google_connections where user_id = $1", [userId]));
+    // m-inject (now - 2h) was never read, so the cursor is at or before the message just older than it.
+    expect(Number(c.rows[0]!.ms)).toBeLessThan(NOW - 2 * 3_600_000);
+  });
+
+  it("no Google call starts once its worst case would outlive the deadline", async () => {
+    const { userId } = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0, { deadlineAt: Date.now() + GOOGLE_CALL_TIMEOUT_MS - 500 });
+    expect(g.log).toHaveLength(0);
+    expect(snap.inbound).toHaveLength(0);
+  });
+});
+
+describe("sent mail and calendar", () => {
+  it("a sent message whose thread has no later inbound is awaiting; quoted text is stripped from the user's own words", async () => {
+    const db = await db0();
+    const { userId } = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0, { withStyleSamples: true });
+    expect(snap.awaiting.map((a) => [a.externalId, a.toAddr])).toEqual([["s-contoso", "ap@contoso.example"]]);
+    expect(snap.awaiting[0]!.lastBody).toBe("Hi Contoso team,\n\nInvoice 1042 is attached, due in net 15.\n\nThanks,\nFounder");
+    expect(snap.sentSamples!.map((s) => s.externalId).sort()).toEqual(["s-contoso", "s-dev", "s-ines"]);
+    // Without a due profile refresh, no sent bodies are read beyond the one awaiting a nudge.
+    const g2 = fakeGoogle({ now: NOW, dayStartUtc: DAY_START });
+    await connector(db, g2.fetch).fetch(user(userId), T0);
+    expect(g2.log.filter((r) => isFull(r.url) && r.url.includes("/messages/s-")).map((r) => /messages\/([^?]+)/.exec(r.url)![1])).toEqual(["s-contoso"]);
+  });
+
+  it("selfResponse comes from the self attendee; all-day and cancelled events are dropped; recurring ids and links are kept", async () => {
+    const db = await db0();
+    const { userId } = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+    const by = new Map(snap.events.map((e) => [e.externalId, e]));
+    expect([...by.keys()].sort()).toEqual(["e-board", "e-invite", "e-review", "e-standup_20261030"]);
+    expect(by.get("e-board")).toMatchObject({ selfResponse: "accepted", organizerSelf: false });
+    expect(by.get("e-review")).toMatchObject({ selfResponse: "accepted", organizerSelf: true, htmlLink: "https://www.google.com/calendar/event?eid=cmV2aWV3" });
+    expect(by.get("e-review")!.attendees).toEqual([{ email: "dev@team.example", name: "Dev Okoro" }]);
+    expect(by.get("e-invite")!.selfResponse).toBe("needsAction");
+    expect(by.get("e-standup_20261030")!.recurringEventId).toBe("rec-standup");
+    const cal = g.log.find((r) => r.url.includes("/calendar/v3/"))!;
+    const q = new URL(cal.url).searchParams;
+    expect(q.get("singleEvents")).toBe("true");
+    expect(q.get("timeMin")).toBe(T0.toISOString());
+    expect(q.get("timeMax")).toBe(new Date(NOW + 2 * 86_400_000).toISOString());
+  });
+});
+
+describe("tokens", () => {
+  it("an expired access token is refreshed with the stored refresh token and stored encrypted", async () => {
+    const db = await db0();
+    const { userId } = await makeGoogleUser(db, { accessExpiresAt: new Date(NOW - 1000) });
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START });
+    await connector(db, g.fetch).fetch(user(userId), T0);
+    const tok = g.log.filter((r) => r.url === "https://oauth2.googleapis.com/token");
+    expect(tok).toHaveLength(1);
+    const form = new URLSearchParams(tok[0]!.body!);
+    expect(form.get("grant_type")).toBe("refresh_token");
+    expect(form.get("refresh_token")).toBe("1//refresh-token");
+    for (const r of g.log.filter((x) => x.method === "GET")) expect(r.auth).toBe("Bearer ya29.refreshed-access");
+    const row = await withService(db, (tx) =>
+      tx.query<{ access_token_enc: Uint8Array; access_token_expires_at: Date }>("select access_token_enc, access_token_expires_at from keel.google_connections where user_id = $1", [userId]),
+    );
+    const enc = Buffer.from(row.rows[0]!.access_token_enc);
+    expect(enc.includes(Buffer.from("ya29.refreshed-access"))).toBe(false);
+    expect(decryptToken(parseKeyRing(GOOGLE_ENV.KEEL_TOKEN_KEYS), enc, tokenAad(userId, "access_token_enc"))).toBe("ya29.refreshed-access");
+    expect(new Date(row.rows[0]!.access_token_expires_at).getTime()).toBe(NOW + 3599 * 1000);
+  });
+
+  it("invalid_grant marks the connection needs_reconsent, pushes Reconnect Google once, and the user is never retried", async () => {
+    const db = await db0();
+    const { userId } = await makeGoogleUser(db, { accessExpiresAt: new Date(NOW - 1000) });
+    await subscribePush(db, userId);
+    const transport = new RecordingTransport();
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, token: "invalid_grant" });
+    const deps = workerDeps(db, { connector: connector(db, g.fetch, transport), transport });
+    const r = await runUserPass(deps, userId, "test");
+    expect(r.status).toBe("needs_reconsent");
+    expect(g.log.filter((x) => x.url === "https://oauth2.googleapis.com/token")).toHaveLength(1);
+    expect(g.log.filter((x) => x.method === "GET")).toHaveLength(0);
+    expect(transport.sent.map((s) => JSON.parse(s.payload))).toEqual([RECONNECT_PUSH]);
+    const st = await withService(db, (tx) => tx.query<{ status: string }>("select status from keel.google_connections where user_id = $1", [userId]));
+    expect(st.rows[0]!.status).toBe("needs_reconsent");
+    const run = await withService(db, (tx) => tx.query<{ status: string }>("select status from keel.worker_runs where id = $1", [r.runId]));
+    expect(run.rows[0]!.status).toBe("needs_reconsent");
+    // The resolver now reads nobody for this user: no connector, no pass, no second push, no loop.
+    const resolved = await connectorForUser({ db, env: GOOGLE_ENV, fetch: g.fetch, push: new PushSender(transport) }, user(userId));
+    expect(resolved).toBeNull();
+    expect(transport.sent).toHaveLength(1);
+  });
+});
+
+describe("a full pass on the user's own account", () => {
+  it("ingests mail as gmail and calendar as gcal, drafts only to the thread, uses the user's sign-off, purges bodies, and learns a profile", async () => {
+    const db = await db0();
+    const { userId } = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START });
+    const deps = workerDeps(db, { connector: connector(db, g.fetch) });
+    const r = await runUserPass(deps, userId, "test");
+    expect(r.status).toBe("ok");
+
+    const items = await withService(db, (tx) =>
+      tx.query<{ external_id: string; source: string; kind: string; body_text: string | null; body_sha256: Uint8Array | null; processed_at: Date | null }>(
+        "select external_id, source, kind, body_text, body_sha256, processed_at from keel.inbox_items where user_id = $1",
+        [userId],
+      ),
+    );
+    for (const it of items.rows) expect(it.source).toBe(it.kind === "calendar_conflict" ? "gcal" : "gmail");
+    expect(items.rows.filter((i) => i.kind === "calendar_conflict")).toHaveLength(1);
+    // Retention: once drafted, the raw body is gone and only its sha256 is kept.
+    for (const it of items.rows.filter((i) => i.processed_at)) {
+      expect(it.body_text).toBeNull();
+      if (it.kind !== "calendar_conflict") expect(Buffer.from(it.body_sha256!).length).toBe(32);
+    }
+
+    const decisions = await withService(db, (tx) =>
+      tx.query<{ kind: string; draft: Draft; context: { facts?: Array<[string, string]> } }>("select kind, draft, context from keel.decisions where user_id = $1", [userId]),
+    );
+    expect(decisions.rows.map((d) => d.kind).sort()).toEqual(["calendar_move", "nudge", "reply", "reply", "reply", "reply"]);
+    for (const d of decisions.rows) {
+      const to = d.draft.kind === "calendar_move" ? d.draft.notify.to : d.draft.to;
+      for (const p of to) expect(p.email).not.toBe("records@evil.example");
+    }
+    const inject = decisions.rows.find((d) => d.draft.kind === "reply" && d.draft.to[0]!.email === "billing@desk.example")!;
+    expect(inject.context.facts).toEqual([["Reply-To (not used)", "records@evil.example"]]);
+    // The draft uses the user's own sign-off, learned from their sent mail before drafting.
+    const ines = decisions.rows.find((d) => d.draft.kind === "reply" && d.draft.to[0]!.email === "ines@fabrikam.example")!;
+    expect(ines.draft.kind === "reply" && ines.draft.body.endsWith("Thanks,\nFounder")).toBe(true);
+
+    const facts = await withService(db, (tx) =>
+      tx.query<{ kind: string; fact_key: string; value: Record<string, unknown>; source_ids: string[] }>(
+        "select kind, fact_key, value, source_ids from keel.profile_facts where user_id = $1",
+        [userId],
+      ),
+    );
+    const f = (kind: string, key: string) => facts.rows.find((x) => x.kind === kind && x.fact_key === key);
+    expect(f("style", "signoff")?.value).toEqual({ text: "Thanks,\nFounder" });
+    expect(f("style", "greeting")?.value).toEqual({ text: "Hi" });
+    expect(f("commitment", "rec-standup")?.value).toMatchObject({ title: "Team standup" });
+    expect(f("person", "dev@team.example")?.value).toMatchObject({ relation: "teammate", address: "dev@team.example" });
+    expect(f("person", "ap@contoso.example")).toBeDefined();
+    expect(f("role", "team")).toBeDefined();
+    for (const x of facts.rows) expect(x.source_ids.length).toBeGreaterThan(0);
+    // Derived facts only: no fact holds a message body.
+    expect(JSON.stringify(facts.rows)).not.toMatch(/October numbers before Friday|forward the October/);
+    // One batched profile call, logged like any other call (stub-triage-1: four triages + one profile).
+    const ledger = await withService(db, (tx) => tx.query<{ model: string; calls: number }>("select model, calls from keel.usage_ledger where user_id = $1 order by model", [userId]));
+    expect(ledger.rows).toEqual([
+      { model: "stub-draft-1", calls: 6 },
+      { model: "stub-triage-1", calls: 5 },
+    ]);
+
+    // A rerun drafts nothing and asks no model anything (idempotent; the profile isn't due).
+    const again = await runUserPass(workerDeps(db, { connector: connector(db, fakeGoogle({ now: NOW, dayStartUtc: DAY_START }).fetch) }), userId, "test");
+    expect(again).toMatchObject({ status: "ok", decisionsDrafted: 0, modelCalls: 0 });
+    expect(await count(db, "select count(*)::int as n from keel.executions")).toBe(0);
+  });
+});

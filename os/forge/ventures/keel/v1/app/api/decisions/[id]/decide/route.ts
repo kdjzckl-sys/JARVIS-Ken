@@ -26,9 +26,17 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const now = new Date();
 
   if (parsed.data.action === "approve") {
-    // The only route that can reach the executor, and only through approveDecision().
+    // The only route that can reach the executor, and only through approveDecision(). A decision
+    // from the user's own Gmail or Calendar never does: it comes back as hand-off links that the
+    // console opens, and the user sends from Gmail.
     const r = await approveDecision(await sendDepsFromEnv(), session, id, parsed.data.draftVersion);
-    const body: DecideResponse = { ok: r.ok, status: r.status, code: r.ok ? null : r.code, message: r.message };
+    const body: DecideResponse = {
+      ok: r.ok,
+      status: r.status,
+      code: r.ok ? null : r.code,
+      message: r.message,
+      handoff: r.ok && r.status === "handed_off" ? r.handoff : null,
+    };
     return json(body, r.ok || r.code === "send_disabled" ? 200 : 409);
   }
 
