@@ -409,3 +409,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-02 13:22] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-11-02-njny-real-estate.md (turns=22, cost=$5.3567)
 [2026-11-02 13:23] ⚠️ bmw shipped JARVIS/wiki/raw/agents/bmw/2026-11-02-njny-real-estate.md at 11/20, retry skipped (cap=2.64 median=4.78) - weakest: actionability (Only Edna Mashaal has a hard dated signal, and it is an 11-month-old press ranking rather than a rubric buying signal (funding, target-role hire, RFP, tech migration); the brief admits 6 of the 8 are name-only or soft-signal, and the ordinance triggers apply only to existing deals, not the 8 shipped leads.)
 [2026-11-02 16:20] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.53, turns=13, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-11-02T15-15-15.log)
+[2026-11-02 17:39] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8956)
