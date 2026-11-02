@@ -182,6 +182,10 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
   - 23:16: VC panel (5 lenses) and design panel (5 critics) ran as 2 general-purpose agents on Kenneth's explicit "run it anyway". Both panels' edits are applied in os/career/applications/auctus-pitch-deck-2026-11-reviewed.pptx (9 slides, all blocks fit).
     - Rejected the VC tagline "Lead engines, starting with commercial lenders" because it contradicts Kenneth's any-industry positioning. Used "Growth systems, starting with commercial lending".
     - VC flags to prep for: are the leads exclusive (1,000 lenders x 50k = 50M a month vs the 36M universe, so pools overlap)? The services-vs-software read. The part-time solo founder.
+  - 11-02 00:50: Alt. Ego deck v4 = os/career/applications/altego-deck-site-v4.pptx + .pdf (9 slides).
+    - Built from the alt-ego.org live CSS and its own copy: h1 "Know yourself. Build yourself. Prove it with others."; h2s "Self-help grows you sideways." / "Three worlds. One you." / "Three steps. Start with the first."
+    - The site lede says groups "put the plan in front of people", but Brotherhood isn't live, so the deck says "next".
+    - Build script: scratchpad altego_site_deck.py. This is the best Alt. Ego deck so far; use it for future programs.
   - 11-02 00:44: Auctus speedrun deck = os/career/applications/auctus-speedrun-deck.pptx + .pdf (9 slides).
     - Styled from the live Auctus site CSS: canvas #0d0d0b, panel #15140f, rule #2a2823, paper #ece7da, signal #16b36a, ledger #0d6f3f, green glow. Fraunces / Instrument Sans aren't installed, so it uses Georgia / Arial / Consolas.
     - Opens with the site hero line, "Take back the hours. Grow the top line."
