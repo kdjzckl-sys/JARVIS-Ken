@@ -182,6 +182,13 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
   - 23:16: VC panel (5 lenses) and design panel (5 critics) ran as 2 general-purpose agents on Kenneth's explicit "run it anyway". Both panels' edits are applied in os/career/applications/auctus-pitch-deck-2026-11-reviewed.pptx (9 slides, all blocks fit).
     - Rejected the VC tagline "Lead engines, starting with commercial lenders" because it contradicts Kenneth's any-industry positioning. Used "Growth systems, starting with commercial lending".
     - VC flags to prep for: are the leads exclusive (1,000 lenders x 50k = 50M a month vs the 36M universe, so pools overlap)? The services-vs-software read. The part-time solo founder.
+  - 11-02 01:30: Kenneth asked to "add a permission gate to autoapply". Staged at os/career/proposals/2026-11-02-auto-apply-permission-gate.md, needing a JARVIS decision because it reverses this OS's hard rule.
+    - Design: Kenneth signs in; the agent fills, shows a review card, and clicks Submit only on the exact chat phrase "SUBMIT <role-slug>".
+    - Limits: no accounts, passwords, IDs or CAPTCHAs; eligible:no never; 5 a day.
+    - Scope A = insight/early-career registrations only (recommended), B = also internships.
+    - Until ratified, the human click stays.
+  - Chrome was restarted by OUTCRY at 01:28 (graceful close, then --restore-last-session). The extension still wasn't connected afterward (list_connected_browsers = []), so Kenneth has to click the extension icon / sign in to claude.ai.
+  - DECLINED to run a user-approved curl that spoofed a Chrome User-Agent to get past Cloudflare on solomonpartners.com. That is bot-check circumvention, which stays prohibited even with user approval. Mack's email stays "Kenneth checks it in his own browser".
   - 11-02 01:22 "up date everything": v6 updated in place to 10 slides (backup scratchpad altego_cine_deck.v6.bak.py).
     - Added the birth-chart starting read and career tracks to the worlds and steps slides.
     - New slide 5, "The profile LinkedIn can't give you.": career tracks, job simulations, Power Hexagon, all LIVE.

@@ -200,3 +200,13 @@ Disclose this in VERDICT.md.
 - 11-01 21:4x prototype INSTRUMENT CHECK (first render ever): headless Chrome via playwright-core + system Chrome (the playwright MCP blocks file: and localhost). Desktop + phone render in ~1.3 s, 0 errors / 0 failed requests, approve/H/K work and the queue drains, 48 px buttons, 0 overflow at 390 px. The dim detail panel in the first shot was the fade-in caught mid-frame (opacity 1 after it settles). The draft sits below the fold at 1280x800. Fit for the calls; recorded in founder-test/TEST.md.
 - 11-01 Kenneth chose a PRIVATE LINK for the founder test. The prototype was read in full (876 lines: invented people, .example addresses, Microsoft sample company names, labelled, no storage or network beyond pinned CDNs) and published unchanged: https://claude.ai/artifact/HRhy8J7MtUWLo4zToJYeGF (private; Kenneth shares via the Share menu). Delete after the 11-28 kill check unless Kenneth says keep. In TEST.md.
 - 11-01 21:5x Kenneth UNFROZE v1 for a drafts-only personalized build (own Gmail + Calendar, scopes narrowed to readonly, Approve = pre-filled Gmail compose, consented profile only); calls continue on the static link. Records updated: registry status, BRIEF banner, VERDICT note. Brief: v1/STARK-V11-BRIEF.md. Kenneth chose 'go now as is' at 903 MB / 95.6% commit / battery 86%; stark dispatched at HEAD c743945a.
+
+## 11-02 resume (ANVIL)
+- stark v1.1 (STARK-V11-BRIEF.md) is on disk and committed: c743945a..6ffb8c16 (11-01 21:54-22:57), 58 files, +4,849/-159, tree clean. BUILDLOG.md logs items 1-7 of 7.
+- stark's FINAL REPLY (= the report, per the brief) is LOST: the session that dispatched it died. So every test count and mutant result in BUILDLOG is stark's claim, UNVERIFIED.
+  Open in BUILDLOG itself: item 2 says the boundary.test.ts rerun was "pending" after a 0.27 GB commit failure; no later line closes it.
+- BUILDLOG stamps for items 3-7 run ~1 h past reality (last entry 23:55, file mtime 22:55, last commit 22:57). Use mtimes/commits.
+- ANVIL verified 11-02: typecheck exit 0 (no tsbuildinfo present = real check). Founder test: 0 of 10 rows logged; kill check 2026-11-28 (3 of 10).
+- Gate still owed, in order: 13 test files one at a time -> 75 mutants (41 old + 34 new: s1 s2 x7 g1-g7 h1-h6 h8 h9 u6 u7 f1-f5 e1-e3 r2-r4 d2 d3 p3) in a temp copy ->
+  next build -> bundle secret scan -> ultron gate (scopes, profile RLS, delete-everything + revoke, hand-off recipient rule, retention) -> vision privacy / Limited Use pass.
+- HELD 11-02: 2,942 MB free / 93.2% commit / battery 56% discharging / **C: 0.9 GB free** (C: hit 0 MB during the build). Needs AC + C: room before the run.

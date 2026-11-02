@@ -1,101 +1,144 @@
 # Alt. Ego application core
 
-PRISM, 2026-10-20. **DRAFT ONLY.** Kenneth edits and submits every application himself. Nothing here has been sent anywhere.
+PRISM, 2026-10-20, **revised 2026-11-02** (OUTCRY's deck findings, routed `os/career/routed/2026-11-02-altego-deck-findings-for-prism.md`, plus PRISM's own live reads that day). **DRAFT ONLY.** Kenneth edits and submits every application himself. Nothing here has been sent anywhere.
 
-Every program's answers are adapted from this one file: `APPLICATIONS-WAVE0.md` (Z Fellows, DRF, Contrary) and `APPLICATIONS-DRAFT.md` (YC, speedrun), plus ERA NYC, Techstars NYC and TigerLaunch when their drafts get written. **When a fact changes, change it here first, then in each draft.** Program answers can be shorter than the core. They can't say more than the core, and they can't use a number the core doesn't carry.
+Every program's answers are adapted from this one file: `APPLICATIONS-WAVE0.md` (Z Fellows, DRF, Contrary) and `APPLICATIONS-DRAFT.md` (YC, speedrun), plus ERA NYC, Techstars NYC and TigerLaunch. **When a fact changes, change it here first, then in each draft.** Program answers can be shorter than the core. They can't say more than the core, and they can't use a number the core doesn't carry. **The drafts still carry 10-20 facts** (prompt fix "ships this week", "freshman", the 10-20 traction line): re-adapt from this file before reusing any of them.
 
-Rules (from `RAISE-PLAYBOOK-research-2026-10-20.md`): the number goes in the first line. Every number carries its date window. Counts, never percentages without a denominator. Identity and behavior lead; personality types and archetypes are the hook, never the thesis. Solo and student are stated plainly, with the defusal right after. No hype words, no em dashes. Never "47 active members". Never describe the logo (it's being redesigned this week).
+Rules (from `RAISE-PLAYBOOK-research-2026-10-20.md`): the number goes in the first line. Every number carries its date window. Counts, never percentages without a denominator. Identity and behavior lead; personality types and archetypes are the hook, never the thesis. Solo and student are stated plainly, with the defusal right after. No hype words, no em dashes. Never "47 active members". Never describe the logo (a new symbol is still being picked). **No beta usage numbers in decks** (Kenneth's rule); a form that asks for traction gets the honest line in section 5.
 
-**16VC (settled 2026-10-20, from OUTCRY reading Kenneth's Gmail):** Kenneth is on the **waitlist** for 16VC Open Pitch (Sat Oct 31, Google Meet, host-approved), not accepted into any 16VC program. It is **not a credential**: never cite it on any form, in the deck, or in "accelerator participation". The waitlist pitch form is drafted in `16VC-OPEN-PITCH-DRAFT.md`. If an approval email arrives, it is an event slot, still not an accelerator.
+**What changed on 11-02:** birth-first flow, guest run, account deletion, receipts, early stop and the secondary/shadow wheel moved to the shipped list; the Nov 1 kill conditions are read (both fired, section 5); founder line corrected (sophomore; the Acquisition Network internship ended March 2026); category phrase rule added (section 1); verified and banned numbers added (section 3a); competitor set added (section 3b).
 
-**Pitch deck (2026-10-20):** 14 slides, built from this file's numbers only. PDF: `C:/Users/lionelke/Downloads/altego-brand/altego-pitch-deck-2026-10-20.pdf` (upload this where a form wants a file). Online deck: https://claude.ai/artifact/Jd3huk8UonUxmXBJKofpLA, **private until Kenneth shares it** from its Share menu, so never paste that link into a form before he does. Open [FILL]s in the deck: email, LinkedIn, raise amount and instrument, price, cohort size, "5 me included" vs "4 besides me".
+**16VC (settled 2026-10-20, from OUTCRY reading Kenneth's Gmail):** Kenneth was on the **waitlist** for 16VC Open Pitch (Sat Oct 31), not accepted into any 16VC program. It is **not a credential**: never cite it on any form, in the deck, or in "accelerator participation".
+
+**Pitch deck (2026-11-02):** the kept deck is OUTCRY's **v6**, `os/career/applications/altego-deck-v6.pptx` (+ `.pdf`), 10 slides, styled from the alt-ego.org CSS. Kenneth submitted it to TigerLaunch just after midnight 11-02. It is OUTCRY's file; PRISM reads it, never edits it. The 10-20 deck (`Downloads/altego-brand/altego-pitch-deck-2026-10-20.pdf`, artifact Jd3huk8UonUxmXBJKofpLA) is **superseded**: its PDF still shows [FILL]s on pp 1, 11 and 14, so never upload it.
 
 ## 1. What it is
 
 **One line (85 characters):** Alt. Ego shows you who you are, then builds your plan around it. Live at alt-ego.org.
 
-**Short (about 300 characters):** Alt. Ego tells you who you are, then builds a plan around it. You answer 36 questions and get a reveal and a card you can share. Then the app turns your profile into courses, routines and goals matched to you. Next are small groups that hold each other to the plan.
+**Short (about 300 characters):** Alt. Ego tells you who you are, then builds a plan around it. You start with your birth date, answer short questions and quick picks, and get a reveal that quotes your own words back, plus a card you can share. The app then matches courses, routines and goals to you. Next are small groups that hold each other to it.
 
 **The problem it answers:** Knowing yourself and acting on it live in different apps, so neither one sticks. Personality tests give you a label and nothing to do with it. Habit apps give you a checklist with no reason behind it. And nobody sees your progress, so it's easy to quit.
 
+**Category phrase: don't use "identity intelligence" publicly.** IDENTITY INTELLIGENCE is a live US registration: Reg. 4551031 (serial 86093227), owner Scott David LLC, registered 2014-06-17, renewed (last status change 2024-08-02), Class 41: "classes, seminars, conferences, workshops and personal coaching in the fields of personal and professional improvement". That is Higher-Self's lane. ESAI also markets "Identity Intelligence(TM)" to Gen Z; no ESAI filing turned up, so its (TM) looks like a common-law claim. Source: gleanmark.com's mirror of USPTO data, read 2026-11-02; confirm on tsdr.uspto.gov (serial 86093227) before relying on it. Not legal advice: counsel decides whether even descriptive use is safe. Until then, describe Alt. Ego with the one-line above. The phrase was in the live /app meta descriptions; a swap is staged (section 4). Deck v6 doesn't use it.
+
 ## 2. The three worlds (state each one as it is today)
 
-| World | Promise | What's true on 2026-10-20 |
+| World | Promise | What's true on 2026-11-02 (live tip `784bc64`, byte-checked against www.alt-ego.org/app) |
 |---|---|---|
-| **Astra** | Know yourself | Live. The intake (8 written prompts, 20 either/or choices, 8 shadow items: 36 answers), the reveal, a shareable card, and a deeper read on your profile. |
-| **Higher-Self** | Build yourself | Live. Courses, routines and goals matched to your profile. The in-app mentor runs on **scripted replies, not a live AI model**, until sign-in and per-user limits on the model endpoint are finished. |
+| **Astra** | Know yourself | Live. Birth date first (time and place optional), then the chart's starting read, then 8 written prompts, up to 20 quick picks (it can stop early at 8, 12 or 16 once the read is settled) and 8 shadow items. The reveal says whether the answers backed the chart or moved the result, quotes the user's own sentences ("receipts"), and gives a shareable card. Inside: Origin Report, Field Map, Daily Insight, Reflection, and a Current Life Phase card. |
+| **Higher-Self** | Build yourself | Live. Courses, gym, hobbies and routines matched to your profile, plus a Trajectory view. The in-app mentor runs on **scripted replies, not a live AI model**: the endpoint now requires sign-in and has per-user and site-wide limits, but no model key is on (`/api/health` hasKey false, 2026-11-02). |
 | **Brotherhood** | Prove yourself | **Screens built, not working yet.** Invites and matching aren't wired, so no group has formed. Say "built but not live", never "live". |
+
+Testing a real user can reach the worlds: anyone can take the test signed out (guest run), but **saving the result needs Google sign-in** (email sign-in is off: `/api/auth/config` email false, 2026-11-02). Google refuses sign-in inside Instagram's in-app browser, so an IG visitor can finish the test but can't save it there.
 
 ## 3. Why now
 
-- AI is now good enough to coach one person at a time, and the money is moving into consumer identity and AI accountability this year. Midjourney bought Co-Star (reported July 24, 2026). Tomo raised a $5M seed led by Bain Capital Ventures (June 2026) on AI accountability over text. Status raised $17M (May 2026) for gamified identity worlds.
+- AI is now good enough to coach one person at a time, and the cost fell fast: GPT-3.5-level inference got **280x cheaper** from Nov 2022 to Oct 2024 (Stanford AI Index 2025). Never write "10x".
+- The money is moving into consumer identity and AI accountability this year. Midjourney bought Co-Star (July 24, 2026). Tomo raised a $5M seed led by Bain Capital Ventures (June 2026) on AI accountability over text. Status raised $17M (May 2026) for gamified identity worlds.
 - What none of them do: turn the read on who you are into a plan, and put a small group behind it. Tomo is 1:1. Status is entertainment. The test apps stop at the label.
 - Use with care: the live model isn't on in Alt. Ego yet. "Why now" is about the market, never a claim about our AI.
 
+### 3a. Numbers
+
+**Safe to reuse** (fact-checked by kenny 11-01 and OUTCRY's research agent 11-02; PRISM has not re-pulled each source, so name the source every time it's used):
+
+| Number | Source |
+|---|---|
+| 16.2M U.S. undergraduates, fall 2025 | National Student Clearinghouse |
+| 200M+ tests taken in the U.S. on 16Personalities' counter | 16Personalities. These are **tests, not people**. |
+| $6.8T global wellness economy, 2024 | Global Wellness Institute |
+| 56% of Class of 2025 seniors pessimistic about their careers | Handshake |
+| 280x cheaper GPT-3.5-level inference, Nov 2022 to Oct 2024 | Stanford AI Index 2025 |
+| Co-Star bought by Midjourney (Jul 24, 2026); Tomo $5M seed, Bain Capital Ventures lead (Jun 2026); Status $17M (May 2026) | as dated |
+
+**Never reuse** (from the April deck and the Feb "Alt. Ego PLAN"):
+- Unsourced: $60B self-help, $457B e-learning, $102B social fitness, "180M men / $1,200", "400M views".
+- Outdated: the $5.6T wellness figure (it's $6.8T, 2024).
+- Understated: "10x cheaper AI" (it's 280x).
+- Fiction about the company: the phantom team, $19/$49 pricing, the $3.5M seed, $1.2M ARR, and the Kafka / agents / vector-store stack. The real stack is in section 4; there is no price and no revenue.
+
+### 3b. Competitors to name, and how
+
+| Company | What it is | How to answer it |
+|---|---|---|
+| Co-Star (Midjourney) / 16Personalities | The label: chart or type, no plan | "They stop at the label." |
+| Archetype: Identity Blueprint (myarchetype.app) | Our exact archetype + shadow mechanic; its reels measured null reach (ferrari, 09-14) | The mechanic isn't the moat; the plan and the group are. |
+| Dimensional | Type result + reveals a partial read mid-test; the competitor account to learn from (ferrari 10-28) | Same: label-first. Funding not yet read (bugatti queue #3). |
+| Purpose (Mark Manson) | AI mentor + Quests, launched 2025-12-04 | Closest "build yourself" rival; 1:1, no group. |
+| TrueYou by Truity | Test + AI coach "Sage" | Test-plus-coach, no group. |
+| Blomma ($5M+ seed) / Pelgo ($5.5M seed) | AI career coaching | Career only; we start from who you are. Rounds per OUTCRY's research agent, unverified by PRISM. |
+| ESAI | Gen Z, NYC; markets "Identity Intelligence(TM)" | Don't fight over the phrase (section 1). Its ~$3M raise is from a weak EIN Presswire source: never cite it. |
+| Tomo / Status / Wishew 4.0 | 1:1 accountability / persona play / "social network for becoming" with peer-awarded points | Tomo is 1:1, Status is entertainment, Wishew has no groups (bugatti 10-21). |
+
 ## 4. What's built
 
-Built and shipped alone, live at www.alt-ego.org since October 4, 2026, as a free web beta:
-- the intake, the reveal and the shareable card
-- course and routine catalogs (Higher-Self)
-- Google sign-in
-- my own event tracking with per-link attribution (every link carries a tag since October 16)
+Built and shipped alone, live at www.alt-ego.org since October 4, 2026, as a free web beta. Live tip `784bc64`:
+- birth date first, with the chart as the starting read that the answers can move (shipped 10-29)
+- the test: 8 written prompts with tap-to-start openers and a skip, up to 20 quick picks with early stop, 8 shadow items, resume on reload (early stop 10-22; openers, skip and resume 10-29)
+- the reveal with receipts (the user's own sentences), a secondary and shadow placed on a wheel of the 12 archetypes (10-29), and the shareable card
+- no sign-in before the test (guest run, 10-22); Google sign-in to save; self-serve account deletion (10-22, needed before either app store)
+- course, gym, hobby and routine catalogs (Higher-Self), fed from three Google Sheets
+- my own event tracking: per-link attribution since October 16, and every screen of the test measured since October 29
+- sign-in required on the AI mentor endpoint, with per-user and site-wide daily limits, so a key can go on safely (10-22)
 
-Stack: Node/Express, a single-page web app, Postgres on Neon, deployed on Render. Code written with AI coding tools, mostly Claude Code; every change reviewed and shipped by Kenneth.
+Stack: Node/Express, a single-page web app, Postgres on Neon, deployed on Render. Code written with AI coding tools, mostly Claude Code; every change reviewed and shipped by Kenneth, and the sign-in, deletion and guest-run changes security-reviewed before they shipped. A few other pushes went out ahead of review on Kenneth's call, so never claim "every change was audited".
 
-**Built and tested, not deployed yet** (beta branch `integ/beta-2026-10-20`, security review passed 2026-10-20, waiting on Kenneth's push and Render deploy):
-- self-serve account deletion (needed before either app store)
-- sign-in required on the AI mentor endpoint, with per-user and site-wide daily limits, so a key can go on safely
-- "receipts" on the reveal: it quotes the user's own sentences that led to the result
-- the prompt-1 fix (opens with a fill-in-the-blank)
-- iPhone fixes (no zoom on text fields, tab bar hides behind the keyboard)
+**Built, not live:**
+- a 6-digit sign-in code, so people in Instagram's browser can save (`97fa102`, waiting on a security gate, then email sign-in needs its sending domain)
+- staged 11-02, unpushed (`fix/forage-copy-2026-11-02` @ `765686a`, worktree `altego-wt/forage`): a Higher-Self module that still named the Deloitte simulation it no longer links to (now PwC, 4-5 hours per Forage; reaches users only after a prod `npm run db:seed`), and the /app meta descriptions without "identity-intelligence"
+- iOS and Android apps (Capacitor): the native sign-in blocker is cleared, no store build yet
 
-How to say it until deployed: "built and tested, shipping this week" (intent), **never "live"**. After the deploy, move each line up to the shipped list.
+**Not built:** the live AI mentor (no key on), Brotherhood invites and matching, any paid tier.
 
-In progress: Capacitor iOS and Android apps. **Not built:** the live AI mentor (no key on), Brotherhood invites and matching, any paid tier.
+How to say it: shipped items are "live"; built-not-live items are "built and tested, not live yet". Never promise a ship date in a form.
 
-## 5. Traction (all from the live funnel API, read by PRISM 2026-10-20)
+Career tracks (demo note): each archetype maps to career areas and four Forage job simulations. The course ids `forage_jpmc_swe`, `forage_deloitte_cyber` and `forage_gs_ib` are titled Walmart, PwC and Bank of America **on purpose**: the 10-13 catalog repair re-pointed dead courses at live ones and kept the ids because modules reference them. Users see the title and the link, which agree. Only the module copy above was wrong.
 
-| Window | Landings | Intake starts | Finished all 36 | Note |
+## 5. Traction (live funnel API, read by PRISM 2026-11-02, distinct browsers)
+
+| Window | Landings | Test starts | Finished | Note |
 |---|---|---|---|---|
-| 30 days to 2026-10-18 | 68 | 14 | 5 | **Kenneth's own run is one of the 5.** Nearly all others were friends he texted. |
-| 7 days to 2026-10-20 | 15 | 0 | 0 | 0 reels posted. The friends wave ended about 10-07. |
+| 30 days to 11-02 | 87 | 19 | 7 | Raw counts. 3 starts and 1 finish are PRISM's own test browsers (10-22), so about **16 starts / 6 finishes** by people. Kenneth's own run is one of the 6; nearly all the rest are friends from 10-05 to 10-08. |
+| 14 days to 11-02 | 17 | 1 | 0 | Test browsers excluded. The one starter left at the second quick pick. |
+| 7 days to 11-02 | 7 | 0 | 0 | 0 reels posted on either account; 0 tagged traffic. |
+| Since the birth-first deploy (10-29) | | 0 | 0 | Nobody has used the current flow yet. |
 
-**Where people drop (30 days to 10-18):** 11 people saw prompt 1 and 6 submitted it. Everyone past prompt 2 finished all 36 answers. The leak is the first question (an open essay), not the length. **The fix** opens with a fill-in-the-blank. It's e2e-verified on Chromium and WebKit and merged into the beta branch, not deployed (cff68d6, in `integ/beta-2026-10-20`).
+**The Nov 1 kill conditions were read on 11-02. Both fired:**
+- "No finishers from outside my friends by Nov 1 means my distribution plan failed": **0** non-friend finishers.
+- VC Council line (unasked starts under 10 AND card finishers under 3, with both fixes live): **0 of 10 and 0 of 3.**
+- The honest reading: the plan wasn't run, so it didn't fail on its merits. The committed inputs (10 reels, 80 tagged sends, 2 event QRs by 10-31) are all at 0. What the kill line prescribes next (change the offer or the hook) is Kenneth's call, not a form answer.
 
-**What changes by the deadline** (only say it if it happened):
-- the prompt-1 fix goes live (needs Kenneth's "push it")
-- the first founder reels go up on Kenneth's personal Instagram
-- the first tracked invites to people outside close friends (`kenneth-ep110`), counted after 10-21
+**Where people drop** (still true, from the 30 days to 10-18): 11 people saw prompt 1 and 6 submitted it; everyone past prompt 2 finished. The fix (easiest prompt first, with openers and a skip) has been live since 10-22, but no real user has reached it at a usable n.
 
-**What we don't have:** revenue, a price, retention numbers (cohort too small), discovery interviews, any finisher from outside friends. Say so.
+**What we don't have:** revenue, a price, retention numbers, discovery interviews, any finisher from outside friends. Say so.
 
-**Kill condition already set:** no finishers from outside my friends by Nov 1 means my distribution plan failed.
+**Paste-ready traction line (forms only, never the deck):** Since launching October 4, about 16 people have started the test and 6 finished it, me included, nearly all friends I texted. I've posted no content yet, so the last two weeks brought 17 visitors and 1 start. My tracking found where people quit (the first written question) and that fix is live; the next test is distribution, not the product.
 
-Caveats to keep out of answers: completes can over-count (audit B6, a new device adds a "complete"), so hand-check the 5 before submitting. Intake time is unmeasured at a usable n [VERIFY: Kenneth's own timing]. [DECIDE: "5, me included" or "4 besides me"; use one everywhere.]
-
-**Paste-ready traction line:** In the 30 days to October 18, 68 people landed, 14 started the intake and 5 finished it, me included, nearly all friends I texted. In the 7 days to October 20: 15 landings, 0 starts. My tracking showed the drop is the first question, not the length, and the fix ships this week.
+Caveats: completes can over-count (audit B6), so hand-check the 6 before quoting them. [DECIDE: "6, me included" or "5 besides me"; use one everywhere.]
 
 ## 6. Founder
 
-**Kenneth Lionel, solo founder.** Freshman at Seton Hall, BS in Mathematical Finance, class of 2029. Also runs Auctus Systems & Ops (AI consulting) and interns in investment banking at Acquisition Network (M&A deal sourcing) [CONFIRM both are current]. Trains 4-5 days a week; reads psychology and philosophy, which is where the idea came from. No formal psychology training.
+**Kenneth Lionel, solo founder.** Sophomore at Seton Hall (started August 2025), BS in Mathematical Finance, class of 2029. Also runs Auctus Systems & Ops (AI consulting). Interned in investment banking at Acquisition Network (M&A deal sourcing) until March 2026: past tense. Trains 4-5 days a week; reads psychology and philosophy, which is where the idea came from. No formal psychology training.
 
 **Solo, stated plainly, then the defusal:**
-- Speed: shipped three product areas and live tracking alone before the beta.
-- Learning: found the real drop-off from his own data when starts went to zero, and built the fix.
-- The gap is named: distribution. The first person he'd add has grown a consumer app on short video, once there's a signal worth scaling. [FILL: an advisor's name, only if real]
+- Speed: shipped the test, the reveal, the catalogs, account deletion, a security-reviewed sign-in and per-screen tracking alone.
+- Learning: found the real drop-off from his own data when starts went to zero, and shipped the fix.
+- The gap is named: distribution. Zero posts so far, and he says so. The first person he'd add has grown a consumer app on short video. [FILL: an advisor's name, only if real]
 
-**Student, stated plainly, then the defusal:** Decided 10-18: if accepted to YC or speedrun, he takes a leave of absence and works on it full-time during the program. Programs that don't need a leave (Z Fellows, DRF, Techstars NYC hybrid) get "I keep building while in school." ERA NYC requires full-time [DECIDE before 11-02 whether the leave covers ERA].
+**Student, stated plainly, then the defusal:** Decided 10-18: if accepted to YC or speedrun, he takes a leave of absence and works on it full-time during the program. Programs that don't need a leave (Z Fellows, DRF, Techstars NYC hybrid) get "I keep building while in school." ERA NYC requires full-time [DECIDE: does the leave cover ERA; its deadline is 11-02].
 
-**Entity:** none today. No stock issued; he'd own 100% at formation. A Delaware C-corp and the 83(b) are filed before any program money moves (he'd take Z Fellows' $10K).
+**Entity:** none on record. No stock issued; he'd own 100% at formation. A Delaware C-corp and the 83(b) are filed before any program money moves (he'd take Z Fellows' $10K).
 
 ## 7. How each program adapts the core
 
-| Program | Lead with | Length | Watch out for |
-|---|---|---|---|
-| Z Fellows | Founder + what's built | 500-char answers | "Technical builders": lead with shipping |
-| Dorm Room Fund | Traction line + the flat week | Unknown (gated) | They track "whether conviction sharpens or softens" |
-| YC (W27 or Early Decision) | Traction line, then the prompt-1 finding | Long form | Best-odds door: most hours here |
-| speedrun SR008 | Founder and team ("most of our time") | 800-1000 chars | Long shot; don't let it crowd out YC |
-| ERA NYC W27 | Traction line + NYC | 500-1,000 chars per field, 31 fields (form read 10-20) | Full-time rule vs school; Team Member 2 is a required field for a solo founder |
-| Techstars NYC | Whatever the mid-November signal is | [VERIFY] | Exclusivity if accepted |
-| TigerLaunch | Problem + what's built | [VERIFY: form JS-only] | **Applications close Oct 25, 2026** (tigerlaunch.com/competitors as indexed by search, plus TigerLaunch's Facebook; the page itself is JS-only and didn't render). Finals April 2027, Princeton. |
+| Program | Status on record (11-02) | Lead with | Length | Watch out for |
+|---|---|---|---|---|
+| TigerLaunch | **Submitted** just after midnight 11-02 with deck v6 (OUTCRY) | Problem + what's built | form | The "closes Oct 25" date in the old row came from a JS-only page as indexed; it was evidently wrong or the form stayed open. Finals April 2027, Princeton. |
+| YC (W27 or Early Decision) | Not recorded as submitted. **On-time deadline today, 11-02, 20:00 PT** | Traction line, then the prompt-1 finding | Long form | Re-adapt `APPLICATIONS-DRAFT.md` A1 from this file first |
+| speedrun SR008 | Window closed Nov 1; not recorded as submitted | Founder and team | 800-1000 chars | |
+| ERA NYC W27 | Deadline 11-02; not recorded | Traction line + NYC | 500-1,000 chars per field, 31 fields | Full-time rule vs school; Team Member 2 is required for a solo founder |
+| Z Fellows | Not recorded as submitted (rolling) | Founder + what's built | 500-char answers | "Technical builders": lead with shipping |
+| Dorm Room Fund | Not recorded | Traction line + the flat weeks, told straight | gated | They track "whether conviction sharpens or softens" |
+| Techstars NYC | 11-18 | Whatever the mid-November signal is | [VERIFY] | Exclusivity if accepted |
+| 16VC Open Pitch | Oct 31 passed; waitlist only | | | Never a credential |
