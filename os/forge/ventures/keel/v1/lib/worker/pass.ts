@@ -250,7 +250,14 @@ export function snapshotToItems(snap: ConnectorSnapshot, user: { email: string; 
       body: cleanUntrusted(ev.description, EVENT_TEXT_MAX).text || null,
       payload: {
         day,
-        event: { externalId: cleanSingleLine(ev.externalId, 200), title: cleanSingleLine(ev.title, NAME_MAX), start: iso(ev.start), end: iso(ev.end) },
+        event: {
+          externalId: cleanSingleLine(ev.externalId, 200),
+          title: cleanSingleLine(ev.title, NAME_MAX),
+          start: iso(ev.start),
+          end: iso(ev.end),
+          // Google's own page for the event; validated again (safeEventLink) before it is ever opened.
+          ...(ev.htmlLink ? { htmlLink: cleanSingleLine(ev.htmlLink, 600) } : {}),
+        },
         other: { title: cleanSingleLine(c.other.title, NAME_MAX), start: iso(c.other.start), end: iso(c.other.end) },
         proposed: { start: iso(c.proposed.start), end: iso(c.proposed.end) },
         attendees,
@@ -263,16 +270,26 @@ export function snapshotToItems(snap: ConnectorSnapshot, user: { email: string; 
   return items;
 }
 
-async function ingest(tx: Queryable, userId: string, items: NewItem[]): Promise<number> {
+/**
+ * Provenance is the connector's, never the data's: the fixture ingests as 'fixture'; a Google
+ * account's mail as 'gmail' and its calendar as 'gcal'. Only 'fixture' can ever reach the (fake)
+ * executor; 'gmail' and 'gcal' can only be handed off (lib/send/handoff.ts).
+ */
+export function itemSource(connector: Connector["source"], kind: NewItem["kind"]): "fixture" | "gmail" | "gcal" {
+  if (connector === "fixture") return "fixture";
+  return kind === "calendar_conflict" ? "gcal" : "gmail";
+}
+
+async function ingest(tx: Queryable, userId: string, items: NewItem[], connector: Connector["source"]): Promise<number> {
   let inserted = 0;
   for (const it of items) {
     const r = await tx.query(
       `insert into keel.inbox_items
          (user_id, source, external_id, kind, occurred_at, counterpart_addr, counterpart_name, subject, body_text, payload)
-       values ($1, 'fixture', $2, $3, $4::timestamptz, $5, $6, $7, $8, $9::jsonb)
+       values ($1, $10, $2, $3, $4::timestamptz, $5, $6, $7, $8, $9::jsonb)
        on conflict (user_id, source, external_id) do nothing
        returning id`,
-      [userId, it.externalId, it.kind, iso(it.occurredAt), it.addr, it.name, it.subject, it.body, JSON.stringify(it.payload)],
+      [userId, it.externalId, it.kind, iso(it.occurredAt), it.addr, it.name, it.subject, it.body, JSON.stringify(it.payload), itemSource(connector, it.kind)],
     );
     inserted += r.rows.length;
   }
@@ -306,23 +323,31 @@ async function claimRunSlot(db: Db, userId: string, trigger: RunTrigger, now: Da
   });
 }
 
-export async function runUserPass(deps: WorkerDeps, userId: string, trigger: RunTrigger): Promise<UserPassResult> {
+function idle(userId: string, status: "busy" | "skipped"): UserPassResult {
+  return { userId, runId: null, status, itemsSeen: 0, itemsNew: 0, decisionsDrafted: 0, modelCalls: 0, costUsd: 0, pushSent: false };
+}
+
+export async function runUserPass(
+  deps: WorkerDeps,
+  userId: string,
+  trigger: RunTrigger,
+  opts: { globalSpentUsd?: number } = {},
+): Promise<UserPassResult> {
   const { db, provider } = deps;
   const now = deps.now();
+  const user = (
+    await withUser(db, userId, (tx) =>
+      tx.query<UserRow>("select id, email, display_name, timezone, monthly_budget_usd::float8 as budget from keel.users where id = $1", [userId]),
+    )
+  ).rows[0];
+  if (!user) return idle(userId, "skipped");
+  const connectorUser: ConnectorUser = { id: user.id, email: user.email, timezone: user.timezone };
+  // Nobody is read without an active connection of their own (or the dev fixture).
+  const connector = await deps.connectorFor(connectorUser);
+  if (!connector) return idle(userId, "skipped");
+
   const runId = await claimRunSlot(db, userId, trigger, now);
-  if (runId === null) {
-    return {
-      userId,
-      runId: null,
-      status: "busy",
-      itemsSeen: 0,
-      itemsNew: 0,
-      decisionsDrafted: 0,
-      modelCalls: 0,
-      costUsd: 0,
-      pushSent: false,
-    };
-  }
+  if (runId === null) return idle(userId, "busy");
 
   const result: UserPassResult = {
     userId,
@@ -337,28 +362,35 @@ export async function runUserPass(deps: WorkerDeps, userId: string, trigger: Run
   };
 
   try {
-    const user = (
-      await withUser(db, userId, (tx) =>
-        tx.query<UserRow>(
-          "select id, email, display_name, timezone, monthly_budget_usd::float8 as budget from keel.users where id = $1",
-          [userId],
-        ),
-      )
-    ).rows[0];
-    if (!user) throw new Error("user not visible");
+    await purgeExpired(db, userId, now);
 
     const cap = user.budget ?? deps.defaultBudgetUsd;
     const spent = await withUser(db, userId, (tx) => monthToDateSpendUsd(tx, userId, now));
-    const guard = new BudgetGuard(cap, spent);
+    const global =
+      deps.globalBudgetUsd === undefined
+        ? undefined
+        : { capUsd: deps.globalBudgetUsd, spentUsd: opts.globalSpentUsd ?? (await globalMonthToDateSpendUsd(db, now)) };
+    const guard = new BudgetGuard(cap, spent, global);
     if (guard.exhausted()) {
       result.status = "paused_budget";
       return await finish(deps, result);
     }
 
-    const snapshot = await deps.connector.fetch({ id: user.id, email: user.email, timezone: user.timezone }, now);
+    const profileDue = await withUser(db, userId, (tx) => refreshDue(tx, userId, now));
+    const firstProfile = profileDue && (await neverRefreshed(db, userId));
+    // Reading gets a share of the deadline; drafting keeps the rest.
+    const fetchDeadline = deps.deadlineAt === undefined ? undefined : Math.min(deps.deadlineAt, Date.now() + CONNECTOR_SHARE_MS);
+    const snapshot = await connector.fetch(connectorUser, now, { deadlineAt: fetchDeadline, withStyleSamples: profileDue });
     const items = snapshotToItems(snapshot, user, now);
     result.itemsSeen = items.length;
-    result.itemsNew = await withUser(db, userId, (tx) => ingest(tx, userId, items));
+    result.itemsNew = await withUser(db, userId, (tx) => ingest(tx, userId, items, connector.source));
+    // Only now that it's stored may the connector move its read cursor past it.
+    await snapshot.commit?.();
+
+    // The code-derived half of the profile (style from the user's own sent mail, key people,
+    // commitments) runs before drafting, so these drafts already use the user's own sign-off.
+    let derived: DerivedProfile | null = null;
+    if (profileDue) derived = await refreshDerived(db, connectorUser, snapshot, now, connector.source);
 
     const claimed = await withUser(db, userId, (tx) =>
       tx.query<InboxRow>(
@@ -401,12 +433,33 @@ export async function runUserPass(deps: WorkerDeps, userId: string, trigger: Run
       return res;
     };
 
+    // The model half of the profile: one batched call, real accounts only (the fixture user's
+    // invented inbox gets the code-derived facts). Budgeted and deadline-checked like any call; a
+    // pause leaves the refresh due for the next pass.
+    const runProfileModel = async (): Promise<void> => {
+      if (!derived) return;
+      if (connector.source !== "google") return markDerivedOnly(db, userId, now);
+      try {
+        await refreshWithModel(db, userId, derived, ctx, now, async (req) => {
+          const r = await call(req, ProfileOutput);
+          return r.ok ? r.value : null;
+        });
+      } catch (err) {
+        if (err instanceof BudgetPause || err instanceof DeadlinePause || err instanceof TransientModelError) return;
+        throw err;
+      }
+    };
+    // The first refresh runs before drafting, so onboarding shows a whole profile; the daily ones
+    // run after, so drafting keeps priority.
+    if (firstProfile) await runProfileModel();
+    const profile = await withUser(db, userId, async (tx) => draftProfile(await listFactsTx(tx, userId)));
+
     const ordered = [...claimed.rows].sort(
       (a, b) => new Date(a.occurred_at).getTime() - new Date(b.occurred_at).getTime() || a.id.localeCompare(b.id),
     );
     for (const item of ordered) {
       try {
-        const drafted = await processItem(deps, userId, user, item, ctx, now, { call, reserve });
+        const drafted = await processItem(deps, userId, user, item, ctx, now, { call, reserve }, profile);
         if (drafted) result.decisionsDrafted++;
       } catch (err) {
         if (err instanceof BudgetPause) {
@@ -432,6 +485,8 @@ export async function runUserPass(deps: WorkerDeps, userId: string, trigger: Run
       tx.query("update keel.inbox_items set claimed_at = null, claim_run_id = null where claim_run_id = $1 and processed_at is null", [runId]),
     );
 
+    if (profileDue && !firstProfile && result.status === "ok" && !result.deadlineHit) await runProfileModel();
+
     if (result.decisionsDrafted > 0) {
       try {
         result.pushSent = (await deps.push.notifyUser(db, userId, draftedPayload(result.decisionsDrafted))) > 0;
@@ -441,8 +496,17 @@ export async function runUserPass(deps: WorkerDeps, userId: string, trigger: Run
     }
     return await finish(deps, result);
   } catch (err) {
+    if (err instanceof ReconsentRequired) {
+      // The connector already marked the connection and pushed "Reconnect Google". No retry: the
+      // resolver skips this user until they sign in again.
+      result.status = "needs_reconsent";
+      result.error = "needs_reconsent";
+      return await finish(deps, result);
+    }
     result.status = "error";
-    result.error = (err as Error).message.slice(0, 900);
+    // Connector errors carry a fixed description only (never a response body or a token).
+    result.error =
+      err instanceof ConnectionUnusable || err instanceof TransientConnectorError ? err.message.slice(0, 200) : (err as Error).message.slice(0, 900);
     return await finish(deps, result);
   }
 }
@@ -490,6 +554,8 @@ interface NewDecision {
 
 async function markProcessed(tx: Queryable, itemId: string, outcome: string): Promise<void> {
   await tx.query("update keel.inbox_items set processed_at = now(), outcome = $2 where id = $1", [itemId, outcome.slice(0, 64)]);
+  // Retention: the raw body goes as soon as the item is settled, drafted or not. A sha256 stays.
+  await tx.query(`update keel.inbox_items set ${PURGE_SET}, purged_at = now() where id = $1 and purged_at is null`, [itemId]);
 }
 
 async function settle(deps: WorkerDeps, userId: string, item: InboxRow, outcome: string, decision?: NewDecision): Promise<boolean> {
@@ -552,6 +618,7 @@ async function processItem(
   ctx: PromptContext,
   now: Date,
   budget: Budgeted,
+  profile: DraftProfile | null,
 ): Promise<boolean> {
   const { call, reserve } = budget;
   const tz = user.timezone;
@@ -562,7 +629,9 @@ async function processItem(
     const addr = item.counterpart_addr ?? "";
     const input = { fromName: item.counterpart_name, fromAddr: addr, subject: item.subject, body: item.body_text };
     const triageReq = triageRequest(input, ctx);
-    const draftReq = replyDraftRequest(input, ctx);
+    // The user's style and who this sender is to them reach the model fenced, as data.
+    const draftReq = replyDraftRequest(input, ctx, hintsFor(profile, addr));
+    const replyTo = typeof item.payload.replyTo === "string" ? item.payload.replyTo : null;
     reserve([triageReq, draftReq]);
     const triage = await call(triageReq, TriageOutput);
     if (!triage.ok) return settle(deps, userId, item, `triage_${triage.reason}`);
@@ -576,7 +645,13 @@ async function processItem(
       title: `Reply to ${name ?? addr}`,
       who: whoLine(addr, name),
       why: `${firstNameOf(name, addr)} wrote ${relativeAgo(occurred, now)} ("${cleanSingleLine(item.subject, 160)}") and has not had a reply.`,
-      context: { excerpt: excerpt(item.body_text), occurredAt: occurred.toISOString(), suspicious: triage.value.suspicious },
+      context: {
+        excerpt: excerpt(item.body_text),
+        occurredAt: occurred.toISOString(),
+        suspicious: triage.value.suspicious,
+        // A Reply-To that differs from From is shown, never silently preferred (ultron G13).
+        ...(replyTo ? { facts: [["Reply-To (not used)", replyTo]] as Array<[string, string]> } : {}),
+      },
       // Recipients and threading come from the stored headers, never from model output.
       draft: {
         kind: "reply",
@@ -597,6 +672,7 @@ async function processItem(
       nudgeDraftRequest(
         { toName: item.counterpart_name, toAddr: addr, subject: item.subject, lastMessage: item.body_text, sentOn, daysWaiting: days },
         ctx,
+        hintsFor(profile, addr),
       ),
       DraftOutput,
     );
@@ -691,4 +767,8 @@ async function processItem(
     draft: {
       kind: "calendar_move",
       event: { externalId: p.event.externalId, title: p.event.title, from: { start: p.event.start, end: p.event.end }, to: p.proposed },
-      notify: { to: p.attendees, subject: `${cleanSingleLine(p.event.title, 160)} 
+      notify: { to: p.attendees, subject: `${cleanSingleLine(p.event.title, 160)} moved to ${newTime}`, body },
+    },
+    model,
+  });
+}

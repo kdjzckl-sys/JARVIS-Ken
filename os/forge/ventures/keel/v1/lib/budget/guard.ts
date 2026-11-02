@@ -1,33 +1,58 @@
-import type { Queryable } from "../db/client";
+import { type Db, type Queryable, withService } from "../db/client";
 import type { ModelUsage, ProviderName } from "../model/types";
 import { utcDay, utcMonthStart } from "../time";
 
-// Per-user monthly model budget. Default $25/mo (KEEL_MONTHLY_BUDGET_USD, or a per-user
-// users.monthly_budget_usd override). The guard checks the WORST-CASE cost of a call before making
-// it, so an allowed call cannot push month-to-date spend past the cap. At the cap the worker
-// pauses that user for the rest of the UTC month. The project kill line is $150/user/mo.
+// Two monthly model budgets, both checked before every call:
+//   * per user: default $5/mo (KEEL_USER_MONTHLY_BUDGET_USD, or users.monthly_budget_usd), so
+//     musk's <= $10/user/mo falsifier is held by the code, not just measured;
+//   * global, all users together: default $25/mo (KEEL_MONTHLY_BUDGET_USD).
+// The guard checks the WORST-CASE cost of a call before making it, so an allowed call cannot push
+// month-to-date spend past either cap. At a cap the worker pauses (that user, or everyone) for the
+// rest of the UTC month. The project kill line is $150/user/mo.
 
 export class BudgetGuard {
+  private globalSpentUsd: number;
+
   constructor(
     readonly capUsd: number,
     private spentUsd: number,
-  ) {}
+    private readonly global?: { capUsd: number; spentUsd: number },
+  ) {
+    this.globalSpentUsd = global?.spentUsd ?? 0;
+  }
 
   get spent(): number {
     return this.spentUsd;
   }
 
   exhausted(): boolean {
+    if (this.global && this.globalSpentUsd >= this.global.capUsd) return true;
     return this.spentUsd >= this.capUsd;
   }
 
+  private globalAllows(estimateUsd: number): boolean {
+    return !this.global || this.globalSpentUsd + estimateUsd <= this.global.capUsd;
+  }
+
   allows(estimateUsd: number): boolean {
+    if (!this.globalAllows(estimateUsd)) return false;
     return this.spentUsd + estimateUsd <= this.capUsd;
   }
 
   record(costUsd: number): void {
     this.spentUsd += costUsd;
+    this.globalSpentUsd += costUsd;
   }
+}
+
+/** Month-to-date spend across every user (UTC month). Service read: no single user's RLS covers it. */
+export async function globalMonthToDateSpendUsd(db: Db, now: Date): Promise<number> {
+  const r = await withService(db, (tx) =>
+    tx.query<{ spent: number | null }>("select coalesce(sum(cost_usd), 0)::float8 as spent from keel.usage_ledger where day >= $1::date", [
+      utcMonthStart(now),
+    ]),
+  );
+  return Number(r.rows[0]?.spent ?? 0);
 }
 
 /** Month-to-date spend for the user, from the ledger (UTC month). Runs under withUser. */
