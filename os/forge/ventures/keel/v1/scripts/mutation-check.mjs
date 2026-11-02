@@ -35,6 +35,9 @@ process.on("exit", cleanup);
 const VITEST = path.join(ROOT, "node_modules", "vitest", "vitest.mjs");
 const MIGRATION = "supabase/migrations/20261029000100_keel_core.sql";
 const FIXES = "supabase/migrations/20261030000100_keel_gate_fixes.sql";
+const V11 = "supabase/migrations/20261101000100_keel_v11_personal.sql";
+const GCONN = "lib/connectors/google.ts";
+const HANDOFF_BRANCH = `  if (isRealSource(a.source)) return { ...(await handOffApproval(deps.db, ctx, decisionId, a.approvalId)), executor: deps.executor.name };`;
 
 const MUTATIONS = [
   {
@@ -525,6 +528,260 @@ const MUTATIONS = [
         replace: `  if (false) {`,
       },
     ],
+  },
+
+  // item 3: GoogleConnector
+  {
+    id: "g1",
+    invariant: "invalid_grant marks the connection needs_reconsent and stops (mutant: treated as transient)",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `      if (body.error === "invalid_grant") {`, replace: `      if (body.error === "never") {` }],
+  },
+  {
+    id: "g2",
+    invariant: "delete-first: a body is fetched only for a header-triaged candidate",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [
+      {
+        file: GCONN,
+        find: `    const candidates = [...metas.values()].filter((m) => internalMs(m) > (cursorIn ?? 0) && triageByMetadata(m, self).candidate);`,
+        replace: `    const candidates = [...metas.values()].filter((m) => internalMs(m) > (cursorIn ?? 0));`,
+      },
+    ],
+  },
+  {
+    id: "g3",
+    invariant: "at most 50 inbound messages per pass",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `    const ids = (list.data.messages ?? []).slice(0, INBOX_PAGE);`, replace: `    const ids = list.data.messages ?? [];` }],
+  },
+  {
+    id: "g4",
+    invariant: "the read cursor never moves past a message that wasn't read",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `      if (!handled(id)) break;`, replace: `      if (!handled(id)) continue;` }],
+  },
+  {
+    id: "g5",
+    invariant: "no Google call starts unless its worst case fits the deadline",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `    return this.deadlineAt === undefined || Date.now() + GOOGLE_CALL_TIMEOUT_MS <= this.deadlineAt;`, replace: `    return true;` }],
+  },
+  {
+    id: "g6",
+    invariant: "selfResponse comes from the self attendee (mutant: attendees[0])",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `  const me = (e.attendees ?? []).find((a) => a.self === true);`, replace: `  const me = (e.attendees ?? [])[0];` }],
+  },
+  {
+    id: "g7",
+    invariant: "a real account's items ingest as gmail / gcal, never as fixture",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [
+      {
+        file: "lib/worker/pass.ts",
+        find: `  if (connector === "fixture") return "fixture";\n  return kind === "calendar_conflict" ? "gcal" : "gmail";`,
+        replace: `  return "fixture";`,
+      },
+    ],
+  },
+
+  // item 4: approve = hand-off, never send
+  {
+    id: "h1",
+    invariant: "a real-source approval is handed to Gmail (mutant: the hand-off branch is gone)",
+    tests: ["tests/handoff.test.ts"],
+    edits: [{ file: "lib/send/executor.ts", find: HANDOFF_BRANCH, replace: `  // mutant: no hand-off branch` }],
+  },
+  {
+    id: "h2",
+    invariant: "a real-source decision never reaches Executor.perform() (mutant: all three layers removed)",
+    tests: ["tests/handoff.test.ts"],
+    edits: [
+      { file: "lib/send/executor.ts", find: HANDOFF_BRANCH, replace: `  // mutant: no hand-off branch` },
+      { file: "lib/send/executor.ts", find: `  return executor === "fake" && source === "fixture";`, replace: `  return executor === "fake";` },
+      { file: FIXES, find: `  if not (new.executor = 'fake' and src = 'fixture') then`, replace: `  if false then` },
+    ],
+  },
+  {
+    id: "h3",
+    invariant: "recipient rule: every To must already be in the thread or on the guest list",
+    tests: ["tests/handoff.test.ts"],
+    edits: [
+      {
+        file: "lib/send/handoff.ts",
+        find: `  if (addrs.some((a) => !isPlainEmail(a) || !allowed.has(a))) return { ok: false, code: "recipient_not_in_thread" };`,
+        replace: `  if (addrs.some((a) => !isPlainEmail(a))) return { ok: false, code: "recipient_not_in_thread" };`,
+      },
+    ],
+  },
+  {
+    id: "h4",
+    invariant: "a sender-set Reply-To is never an allowed recipient",
+    tests: ["tests/handoff.test.ts"],
+    edits: [
+      {
+        file: GCONN,
+        find: `  for (const m of ms) for (const h of ["From", "To", "Cc"]) for (const p of parseAddressList(header(m, h))) set.add(p.email);`,
+        replace: `  for (const m of ms) for (const h of ["From", "To", "Cc", "Reply-To"]) for (const p of parseAddressList(header(m, h))) set.add(p.email);`,
+      },
+    ],
+  },
+  {
+    id: "h5",
+    invariant: "over 1,800 characters the link drops the body and the console offers Copy draft",
+    tests: ["tests/handoff.test.ts"],
+    edits: [{ file: "lib/send/handoff.ts", find: `  if (full.length <= MAX_COMPOSE_URL) return`, replace: `  if (true) return` }],
+  },
+  {
+    id: "h6",
+    invariant: "every compose URL value is percent-encoded",
+    tests: ["tests/handoff.test.ts"],
+    edits: [
+      {
+        file: "lib/send/handoff.ts",
+        find: "  return `${GMAIL_COMPOSE}?${q.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join(\"&\")}`;",
+        replace: "  return `${GMAIL_COMPOSE}?${q.map(([k, v]) => `${k}=${v}`).join(\"&\")}`;",
+      },
+    ],
+  },
+  {
+    id: "h8",
+    invariant: "DB: only a gmail / gcal decision can be handed off",
+    tests: ["tests/handoff.test.ts"],
+    edits: [{ file: V11, find: `  if src is null or src not in ('gmail', 'gcal') then`, replace: `  if false then` }],
+  },
+  {
+    id: "h9",
+    invariant: "DB: a decision becomes handed_off only with a hand-off row",
+    tests: ["tests/handoff.test.ts"],
+    edits: [{ file: V11, find: `    if not exists (select 1 from keel.handoffs h where h.decision_id = new.id) then`, replace: `    if false then` }],
+  },
+  {
+    id: "u6",
+    invariant: "no hand-off string says a real-source item was sent",
+    tests: ["tests/handoff.test.ts"],
+    edits: [{ file: "lib/copy.ts", find: "  return `Addressed to ${to}. Opens in Gmail; you send it.`;", replace: "  return `Approved and sent to ${to}.`;" }],
+  },
+  {
+    id: "u7",
+    invariant: "the console words real-source decisions as a hand-off",
+    tests: ["tests/handoff.test.ts"],
+    edits: [{ file: "components/Console.tsx", find: `  if (d.source !== "fixture") {`, replace: `  if (false) {` }],
+  },
+
+  // item 5: what Keel knows about you
+  {
+    id: "f1",
+    invariant: "profile RLS: a user sees and changes only their own facts",
+    tests: ["tests/personal.test.ts"],
+    edits: [
+      {
+        file: V11,
+        find: `create policy profile_facts_own_all on keel.profile_facts for all to keel_user\n  using (user_id = (select keel.current_user_id()))\n  with check (user_id = (select keel.current_user_id()));`,
+        replace: `create policy profile_facts_own_all on keel.profile_facts for all to keel_user\n  using (true)\n  with check (true);`,
+      },
+    ],
+  },
+  {
+    id: "f2",
+    invariant: "writing style comes from the user's sent mail only (mutant: received mail counts)",
+    tests: ["tests/personal.test.ts"],
+    edits: [
+      {
+        file: "lib/profile/refresh.ts",
+        find: `      ...styleFacts(snap.sentSamples ?? [], mailKind, now),`,
+        replace: `      ...styleFacts([...(snap.sentSamples ?? []), ...snap.inbound.map((m) => ({ externalId: m.externalId, sentAt: m.receivedAt, body: m.body }))], mailKind, now),`,
+      },
+    ],
+  },
+  {
+    id: "f3",
+    invariant: "a deleted fact is never learned back",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/profile/repo.ts", find: "    if (suppressed.has(`${f.kind}:${suppressionKey(f.kind, f.key).toString(\"hex\")}`)) continue;", replace: `    if (false) continue;` }],
+  },
+  {
+    id: "f4",
+    invariant: "a pass never overwrites a fact the user edited",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/profile/repo.ts", find: `       where keel.profile_facts.user_edited = false`, replace: `       where true` }],
+  },
+  {
+    id: "f5",
+    invariant: "the profile reaches the model fenced as data, never in the instructions",
+    tests: ["tests/personal.test.ts"],
+    edits: [
+      {
+        file: "lib/model/prompts.ts",
+        find: "    instructions: `${header(\"reply_draft\", ctx)}\\nDraft the reply to the email below. Respond with JSON only.`,",
+        replace: "    instructions: `${header(\"reply_draft\", ctx)}\\nDraft the reply to the email below. PROFILE ${JSON.stringify(profile ?? {})} Respond with JSON only.`,",
+      },
+    ],
+  },
+
+  // item 6: their data, their control
+  {
+    id: "e1",
+    invariant: "Delete everything revokes the grant at Google",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/account/delete.ts", find: `    revoked = token ? await revokeGoogleToken(deps.fetch, token) : false;`, replace: `    revoked = token ? true : false;` }],
+  },
+  {
+    id: "e2",
+    invariant: "Delete everything wipes every message record",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/account/delete.ts", find: `  "keel.inbox_items",`, replace: `` }],
+  },
+  {
+    id: "e3",
+    invariant: "Delete everything ends every session",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/account/delete.ts", find: `  await withService(db, (tx) => tx.query("delete from keel.sessions where user_id = $1", [userId]));`, replace: `` }],
+  },
+  {
+    id: "r2",
+    invariant: "retention: a raw body is purged once its item is drafted",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [
+      {
+        file: "lib/worker/pass.ts",
+        find: "  await tx.query(`update keel.inbox_items set ${PURGE_SET}, purged_at = now() where id = $1 and purged_at is null`, [itemId]);",
+        replace: ``,
+      },
+    ],
+  },
+  {
+    id: "r3",
+    invariant: "retention: no raw body outlives 24 hours, drafted or not",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/worker/pass.ts", find: `    await purgeExpired(db, userId, now);`, replace: `` }],
+  },
+  {
+    id: "r4",
+    invariant: "DB: a stored body can be purged, never rewritten",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: V11, find: `  if new.body_text is distinct from old.body_text and new.body_text is not null then`, replace: `  if false then` }],
+  },
+  {
+    id: "d2",
+    invariant: "per-user budget defaults to $5/month",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/config.ts", find: `export const DEFAULT_USER_MONTHLY_BUDGET_USD = 5;`, replace: `export const DEFAULT_USER_MONTHLY_BUDGET_USD = 25;` }],
+  },
+  {
+    id: "d3",
+    invariant: "the global budget pauses everyone at its cap",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/budget/guard.ts", find: `    if (this.global && this.globalSpentUsd >= this.global.capUsd) return true;`, replace: `` }],
+  },
+
+  // item 7: the privacy statement states what the code does
+  {
+    id: "p3",
+    invariant: "privacy.md matches the code's retention (mutant: the page says 48 hours)",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "content/privacy.md", find: `within 24 hours of being read`, replace: `within 48 hours of being read` }],
   },
 ];
 

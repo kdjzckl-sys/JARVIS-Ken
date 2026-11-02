@@ -5,6 +5,8 @@ import { defineConfig } from "vitest/config";
 // so files run one at a time to stay inside a small RAM budget.
 export default defineConfig({
   resolve: { alias: { "@": path.resolve(__dirname) } },
+  // The same JSX runtime Next uses, so a test can import a .tsx module (lib/markdown.tsx).
+  esbuild: { jsx: "automatic" },
   test: {
     environment: "node",
     include: ["tests/**/*.test.ts"],

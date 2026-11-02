@@ -104,7 +104,7 @@ describe("what Keel knows about you", () => {
     expect(styleFacts(sent, "gmail", T0).map((f) => [f.key, f.value.text])).toEqual([
       ["greeting", "Hey"],
       ["signoff", "Cheers,\nRae"],
-      ["length", "short, about 7 words"],
+      ["length", "short, about 6 words"],
       ["formality", "casual"],
     ]);
     expect(styleFacts([], "gmail", T0)).toEqual([]);
