@@ -4,23 +4,19 @@ Source: Kenneth via OUTCRY, 11-01 ~21:45 and ~22:10 ET (os/career/routed/2026-11
 
 | # | Counterparty | Terms Kenneth gave | Quoted to client? | In deals.json? | Status |
 |---|---|---|---|---|---|
-| 1 | Unnamed ("a person") | "$35-50k monthly ACV" | Unknown | No (no name) | Closing, unsigned. Per month or per year unconfirmed. |
-| 2 | Stanton Company REALTORS (Richard Stanton, Montclair NJ) | 10 free leads, then a monthly fee: "$3k/mo," then "not fully determined, lets say 5-10k monthly" | $3k was the Aug figure; 5-10k is "lets say" | **Yes: lost -> proposal, 11-01** (log.csv row, source kenneth) | Trial offer, unsigned |
-| 3 | Unnamed realtor | Same as Stanton | Unknown | No (no name) | Trial offer, unsigned |
-| 4 | Unnamed realtor | Same as Stanton | Unknown | No (no name) | Trial offer, unsigned |
+| 1 | Unnamed ("a person") | **$35-50k per month** (Kenneth confirmed 11-01) | **Yes, the client has heard it** (Kenneth 11-01) | No (no name) | Closing, unsigned |
+| 2 | Stanton Company REALTORS (Richard Stanton, Montclair NJ) | 10 free leads, then a monthly fee: "$3k/mo," then "not fully determined, lets say 5-10k monthly" | **No. Estimate only** (Kenneth 11-01) | **Yes: lost -> proposal, 11-01** (log.csv row, source kenneth) | Trial offer, unsigned |
+| 3 | Unnamed realtor | Same as Stanton | **No. Estimate only** | No (no name) | Trial offer, unsigned |
+| 4 | Unnamed realtor | Same as Stanton | **No. Estimate only** | No (no name) | Trial offer, unsigned |
 
-Range Kenneth gave: $5-10k a month for the three realtors. Per realtor or for all three is unconfirmed. Either way, none of it is revenue.
+Quoted pipeline = **$35-50k/mo** (row 1 only). The realtor fees aren't quoted, so they count for $0 until a number is put to them. None of it is revenue.
 
-| Big deal is... | Realtor fee covers all three | Realtor fee is per realtor |
-|---|---|---|
-| Monthly ($35-50k/mo) | $40-60k/mo | $50-80k/mo |
-| Annual (~$2.9-4.2k/mo) | ~$8-14k/mo | ~$18-34k/mo |
+**Settled 11-01 (Kenneth):** Stanton **never paid** on the 08-24 "won $3,000," so it was a verbal close that didn't convert. Auctus has **no legal entity** yet.
 
 ## What the record needs from Kenneth
 
 - Names for rows 1, 3 and 4. Each gets a deals.json row only once it has a name. TORQUE doesn't invent records.
-- For row 1: per month or per year, what Auctus delivers, and the expected close date.
-- Whether Stanton paid anything on the 08-24 "won, $3,000" close. The log shows won 08-24, then lost (Kenneth, 09-28).
+- For row 1: what Auctus delivers for $35-50k/mo, and the expected close date.
 - Where the 10 free leads come from. If PropSignal (forge), ANVIL builds them. On 10-20 the book was 44/52 synthetic, and the only real fast-close lists are NYC RTXL.
 - A written trial scope before the leads go out (policy 10-16: free work only as a disclosed pilot with written scope).
 

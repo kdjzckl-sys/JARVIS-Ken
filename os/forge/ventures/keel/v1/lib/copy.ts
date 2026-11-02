@@ -56,6 +56,52 @@ export function failedOutcome(executor: ExecutorName | null): string {
   return "The send failed, so nothing was sent. Approve again to retry.";
 }
 
+// ---------------------------------------------------------------------------- hand-off mode
+// A decision from the user's own Gmail or Calendar is never sent or moved by Keel. Approve opens it
+// in Gmail (and the event in Google Calendar) and the user presses send there. So no string in
+// this block may say it was sent or moved (tests/console-logic.test.ts holds every one of them to
+// that).
+
+/** The top-bar chip for a real account. */
+export function handoffChip(): { text: string; off: boolean } {
+  return { text: "Keel never sends", off: false };
+}
+
+/** "If you approve: ..." for a real-source decision. */
+export function handoffEffect(kind: DecisionKind, to: string, hasNote: boolean): string {
+  if (kind === "calendar_move") {
+    return hasNote
+      ? `Opens the event in Google Calendar for you to move, plus a note to ${to}. Opens in Gmail; you send it.`
+      : "Opens the event in Google Calendar for you to move. No one else is invited, so there is no note.";
+  }
+  return `Addressed to ${to}. Opens in Gmail; you send it.`;
+}
+
+/** The approve response for a hand-off. */
+export function handoffMessage(kind: DecisionKind, mode: "url" | "copy", hasCompose: boolean): string {
+  if (!hasCompose) return "Opened the event in Google Calendar. Move it there; Keel changes nothing.";
+  if (mode === "copy") {
+    return "Opens in Gmail; you send it. The draft is too long for a link, so copy it and paste it into the Gmail window.";
+  }
+  return kind === "calendar_move"
+    ? "The event opens in Google Calendar for you to move, and the note opens in Gmail; you send it."
+    : "Opens in Gmail; you send it.";
+}
+
+/** The ledger line for a handed-off decision. */
+export function handoffOutcome(kind: DecisionKind): string {
+  return kind === "calendar_move"
+    ? "Opened in Google Calendar and Gmail for you. Keel changes nothing itself."
+    : "Opened in Gmail for you. Keel doesn't send; you do.";
+}
+
+/** The notification-style line for a real account. */
+export function handoffWaitingLine(pending: number, hasRun: boolean): string {
+  if (pending > 0) return `${pending} draft${pending === 1 ? " is" : "s are"} waiting for you. Keel never sends: you do, from Gmail.`;
+  if (!hasRun) return "Keel hasn't read your mail yet.";
+  return "Nothing is waiting for you.";
+}
+
 /** The notification-style line above the headline. */
 export function waitingLine(executor: ExecutorName, pending: number, hasRun: boolean): string {
   if (pending > 0) {

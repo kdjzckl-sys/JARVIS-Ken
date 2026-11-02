@@ -171,10 +171,15 @@ describe("blocked paths", () => {
 
   // P3-5: provenance. A non-fixture decision can't be run by the fake executor, so a fixture
   // decision on a real account can never become a real send after the executor swap either.
+  // v1.1: approveDecision() hands real-source decisions to Gmail (tests/handoff.test.ts), so this
+  // drives the executor layer itself: even an approval that reaches executeApproval() for a gmail
+  // or gcal decision is refused there.
   it("an effect from a source the executor may not act on is refused, with the flag on", async () => {
     for (const source of ["gmail", "gcal"] as const) {
       const dec = await seedDecision(db, a.userId, undefined, { source });
-      const r = await approveDecision(deps(true), ctx(a), dec, 1);
+      const ap = await createApproval(db, ctx(a), dec, 1);
+      if (!ap.ok) throw new Error("setup");
+      const r = await executeApproval(deps(true), ctx(a), dec, ap.approvalId);
       expect(r).toMatchObject({ ok: false, code: "wrong_source", executor: "fake" });
       expect(await executions(dec)).toBe(0);
       expect(await statusOf(dec)).toBe("pending");

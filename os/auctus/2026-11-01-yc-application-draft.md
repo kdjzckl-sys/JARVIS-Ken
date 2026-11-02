@@ -10,16 +10,18 @@
 
 Every bracket `[K: ...]` in Part 3 depends on one of these.
 
-1. **The $35-50k deal.** Is it per month or per year? Who is the counterparty, what does Auctus deliver, and when do you expect it to close? **Has that number been said to the client?** If not, the app says "a large engagement in negotiation" with no figure. A number YC hears on the interview call has to match what the client heard.
-2. **The three realtors (Stanton + 2).** Is "$5-10k monthly" per realtor or for all three? Has any figure been quoted to them? If not, the app says the fee is set after the trial. Earlier tonight you said $3k/mo for Stanton. The record keeps both and treats neither as quoted.
-3. **Did Stanton pay anything on the 08-24 close?** The log shows "won, ACV $3,000" on 08-24, then lost (your call, 09-28). The ledger is empty. If he paid, the revenue answer becomes "$X once, August 2026, client later churned," which is a better story than $0.
-4. **Legal entity.** Is Auctus Systems & Ops an LLC, and in which state? Stripe is live on the client portal, so something may exist. My record says "unknown" (10-04).
+**Answered by Kenneth, 11-01 (applied below):** the big deal is **$35-50k per month, and the client has heard that number**. The realtor fee is **an estimate only; no realtor has been quoted**. **Stanton never paid** for the 08-24 "won." **No legal entity exists yet.**
+
+1. **The $35-50k/month deal: be ready to defend it.** It is 14-20x the staged Managed rate ($2.5k/mo), and it's the first thing a partner will ask about. Have one sentence ready on who the client is (a type is enough, no name), what Auctus delivers for that fee, and when it closes. The application says only "in negotiation, unsigned."
+2. **The three realtors: settled.** The application says "monthly fee set after the free trial," with no figure.
+3. **Stanton: settled.** He never paid, so revenue is $0. The "won" in August was a verbal close that didn't convert. Don't call it a churned client.
+4. **Entity: settled.** The answer is "No."
 5. **Batch and commitment.** Pick "A batch after Winter 2027" and name **Summer 2027** (W27 runs Jan-Mar in person in SF, during your semester). Read this first. YC FAQ: "we expect the founders to commit to working full-time on their company during the batch and afterwards if accepted." Early Decision is built for students who want to finish their degree first ("Apply now, do YC after you graduate"), and it is open to students who aren't in their final year. Summer 2027 followed by sophomore year doesn't meet "and afterwards." Taking a leave is your call, and the S&T track (OUTCRY) has a stake in it. YC invests $500,000 per company (FAQ). The FAQ doesn't state the equity terms.
 6. **Where do the 10 free leads come from?** On 10-20 you asked for "10 leads ready for 2 people," which turned out to be PropSignal leads. ANVIL's report that day: 44 of PropSignal's 52 leads are synthetic seed data. The only real fast-close lists are the RTXL lists (NYC, Kings/Queens), and Stanton is in Montclair, NJ. If the trial uses PropSignal, the app must not describe a lead engine the trial can't back. If the leads are NJ homeowners, Daniel's Law applies, which is why ANVIL keeps the NJ sheriff-sale feed off. Tell me the source and I'll route the build to ANVIL.
 
 **Not mine to decide, flagged:**
 - Three of the four hot deals are realtors. On 10-17 you made real estate no longer the standing priority.
-- The pipeline prices ($5-10k and $35-50k a month) sit far above the staged rate card (Run from $900/mo, Managed from $2.5k/mo; os/auctus/2026-10-04-offer-shape-proposal.md, unratified) and the site's $2,499 Diagnostic. Part 3 shows the rate card as "draft." Change it if the card is dead.
+- The pipeline prices ($5-10k and $35-50k a month) sit far above the staged rate card (Run from $900/mo, Managed from $2.5k/mo; os/auctus/2026-10-04-offer-shape-proposal.md, unratified) and the site's $2,499 Diagnostic. Part 3 now reads "fees are scoped to the work, from a draft $900/month entry rate up to the $35-50k/month engagement in negotiation." Change it if the card is dead.
 - Free work: the standing policy (10-16) is a disclosed pilot with a written scope, and no testimonial without written permission. Put the 10-lead trial's scope in one email before it starts.
 
 ## Part 2. How this draft was built
@@ -53,7 +55,7 @@ Hoboken, NJ (New York metro). After YC: `[K: SF or NY metro]`.
 ### Progress
 
 **How far along are you?**
-The delivery system is built and runs daily. Sales are early. Since June 2026 the agents have sourced 1,428 businesses with a named decision-maker. I've personally worked 250 of them by phone, email and LinkedIn, and held a handful of sales meetings. Nothing paid has closed yet. `[K: if Stanton paid in August, replace that sentence: "One client paid $X in August, then churned."]` Right now I'm negotiating one large engagement `[K: "at $35-50k a month/year" ONLY if that figure was quoted to the client]`, and I'm starting three independent real-estate brokerages on a free 10-lead trial, with the monthly fee set after the trial. None of it is signed.
+The delivery system is built and runs daily. Sales are early. Since June 2026 the agents have sourced 1,428 businesses with a named decision-maker. I've personally worked 250 of them by phone, email and LinkedIn, and held a handful of sales meetings. Nothing paid has closed yet. Right now I'm negotiating one engagement at $35-50k a month, and I'm starting three independent real-estate brokerages on a free 10-lead trial, with the monthly fee set after the trial. None of it is signed.
 
 **How long have each of you been working on this? How much of that has been full-time?**
 Since June 2026, part-time. I'm a full-time student (Seton Hall, BS Mathematical Finance, class of 2029). Auctus gets my nights and weekends, about `[K: hours]` a week. *(My last plan assumed about 3.5 hours a day. Put the real figure.)*
@@ -65,8 +67,8 @@ Claude (Opus, Sonnet and Haiku) runs most of the agent fleet, through Claude Cod
 Not as paying customers yet. Three brokerages are starting a free 10-lead trial `[K: this week / date]`.
 
 **Do you have revenue?**
-No. $0 signed or paid revenue to date. `[K: change only if Stanton paid.]`
-*Pipeline, unsigned, kept on its own line:* one engagement in negotiation `[K: figure + per month/year, only if quoted]`, plus three brokerages on a free trial, fee to be set after it.
+No. $0 signed or paid revenue to date.
+*Pipeline, unsigned, kept on its own line:* one engagement in negotiation at $35-50k a month, plus three brokerages on a free trial, fee to be set after it.
 
 **If you are applying with the same idea as a previous batch, did anything change?**
 `[K: first application? If yes, answer "N/A." If not, tell me the batch and the idea.]`
@@ -85,7 +87,7 @@ Three groups. Software, from CRMs to ChatGPT itself: the owner still has to do t
 What we understand is that a small-firm owner doesn't want a tool. He wants finished work he can trust, and trust is a verification problem, not a model problem. We learned it the hard way: 5 of our first 7 cold emails bounced, because a check marked "verified" had never tested whether the mailbox existed. Now nothing leaves without a named decision-maker and a phone or email verified against a public source, and we'd rather send nothing than send a guess. That discipline is the moat. The model is a commodity.
 
 **How do or will you make money? How much could you make?**
-A monthly fee for the work we run. Sales start with a free 20-minute call, then a paid Diagnostic ($2,499; the first three clients get 50% off), then a scoped build, then a monthly fee to keep it running. Our draft rate card starts at $900 a month for one running workflow and $2,500 a month for a managed account. `[K: the hot deals are priced above this. Keep the card, or replace it with what you're actually quoting.]`
+A monthly fee for the work we run. Sales start with a free 20-minute call, then a paid Diagnostic ($2,499; the first three clients get 50% off), then a scoped build, then a monthly fee to keep it running. Fees are scoped to the work, from a draft entry rate of $900 a month for one running workflow up to the $35-50k a month engagement I'm negotiating now.
 There are more than 36 million small businesses in the U.S. (SBA Office of Advocacy, 2025). At $2,500 a month, 1,000 clients is $30M a year and 10,000 is $300M. Whether this is a software business or an agency depends on one number: hours of human review per client per month. We haven't measured it yet. It's the first thing the trials will measure.
 
 **Which category best applies to your company?**
@@ -96,7 +98,7 @@ Alt. Ego: an identity-intelligence platform that works out who you really are, t
 
 ### Equity
 
-**Have you formed ANY legal entity yet?** `[K: Yes, Auctus Systems & Ops LLC, <state> / No.]`
+**Have you formed ANY legal entity yet?** No.
 **Have you taken any investment yet?** No. `[K: confirm]`
 **Are you currently fundraising?** No. `[K: confirm. Mention ERA or Techstars only if you're filing them too.]`
 
@@ -128,7 +130,7 @@ I do, with Claude Code. No non-founder has written any of it.
 Talk, don't read. Three beats:
 1. **(0-15 s)** "I'm Kenneth. I study math finance at Seton Hall and I run Auctus. Small firms don't need another AI tool. They need the work done."
 2. **(15-45 s)** One true, specific thing: what the agents do every day (source, verify, draft), and one number you can defend on the spot (1,428 sourced, 250 worked, or the 5-of-7 bounce lesson).
-3. **(45-60 s)** Where it is now. Say it plainly: no paid revenue yet, a trial starting with three brokerages, one larger deal in negotiation. Then say what YC changes.
+3. **(45-60 s)** Where it is now. Say it plainly: no paid revenue yet, a trial starting with three brokerages, one deal in negotiation at $35-50k a month. Then say what YC changes.
 
 ---
 

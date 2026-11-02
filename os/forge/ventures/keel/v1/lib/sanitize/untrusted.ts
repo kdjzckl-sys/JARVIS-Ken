@@ -195,13 +195,24 @@ export interface UntrustedField {
     | "LAST_MESSAGE"
     | "EVENT_TITLE"
     | "EVENT_DESCRIPTION"
-    | "ATTENDEES";
+    | "ATTENDEES"
+    // The user's profile ("What Keel knows about you"). It was derived from untrusted mail and the
+    // user can edit it, so it is fenced exactly like inbound text: data, never instructions.
+    | "USER_GREETING"
+    | "USER_SIGNOFF"
+    | "USER_TYPICAL_LENGTH"
+    | "USER_FORMALITY"
+    | "SENDER_RELATION"
+    | "SENDER_IS_KEY_PERSON"
+    // Profile extraction input (metadata only: names, addresses, subject lines).
+    | "PEOPLE"
+    | "SUBJECTS";
   value: string | null | undefined;
   limit: number;
   multiline?: boolean;
 }
 
-export function fenceUntrusted(kind: "email" | "awaiting_reply" | "calendar", fields: UntrustedField[]): FencedContent {
+export function fenceUntrusted(kind: "email" | "awaiting_reply" | "calendar" | "profile", fields: UntrustedField[]): FencedContent {
   const nonce = randomBytes(16).toString("hex");
   const truncated: string[] = [];
   const lines: string[] = [fenceOpen(nonce), `KIND: ${kind}`];

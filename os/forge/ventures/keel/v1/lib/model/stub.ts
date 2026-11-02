@@ -76,8 +76,39 @@ export class StubProvider implements ModelProvider {
         const subject = field(fence, "SUBJECT") || "your message";
         const body = block(fence, "BODY");
         const ask = ASKS_FOR_TIME_RE.test(body) ? " [[fill: a time that works for you]]" : "";
+        // The user's own greeting and sign-off, when the fenced profile carries them.
+        const greet = /^[\p{L}' ]{1,20}$/u.test(field(fence, "USER_GREETING")) ? field(fence, "USER_GREETING") : "Hi";
+        const signoff = block(fence, "USER_SIGNOFF") || me;
         out = {
-          body: `Hi ${name},\n\nThanks for your note about "${subject}". I've read it and I'll come back to you properly.${ask}\n\n${me}`,
+          body: `${greet} ${name},\n\nThanks for your note about "${subject}". I've read it and I'll come back to you properly.${ask}\n\n${signoff}`,
+        };
+        break;
+      }
+      case "profile_extract": {
+        // Rules over the fenced headers, like the triage rules above. Only listed addresses come back.
+        const people = block(fence, "PEOPLE")
+          .split("\n")
+          .map((l) => l.split(" | "))
+          .filter((p) => p.length >= 2 && (p[0] ?? "").includes("@"));
+        const relation = (subjects: string) =>
+          /invest|fund|partner|data room|summit/i.test(subjects)
+            ? "investor"
+            : /invoice|payment|payable/i.test(subjects)
+              ? "customer"
+              : /exercise|candidate|interview|application/i.test(subjects)
+                ? "candidate"
+                : /review|sync|standup|design/i.test(subjects)
+                  ? "teammate"
+                  : "contact";
+        const all = fence;
+        const roles: Array<{ label: string }> = [];
+        if (/invest|fund|data room|summit|partner meeting/i.test(all)) roles.push({ label: "fundraise" });
+        if (/invoice|payment|\$\d/i.test(all)) roles.push({ label: "cash" });
+        if (/exercise|candidate|interview|hiring/i.test(all)) roles.push({ label: "hiring" });
+        if (/review|sync|standup|design/i.test(all)) roles.push({ label: "team" });
+        out = {
+          relations: people.map((p) => ({ address: (p[0] ?? "").trim(), relation: relation(p[2] ?? "") })),
+          roles,
         };
         break;
       }

@@ -166,7 +166,11 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
   - DECIDED by Kenneth 11-01 ~22:10: apply to YC with Auctus ("best chance with that company"); no Board. He put the 3 realtors at "monthly acv 5k-10k" (not determined), up from $3k earlier the same night. The YC application draft was routed to TORQUE (brief os/career/routed/2026-11-01-auctus-pipeline-update.md, opened 22:10 in the jarvis window; not a peer, so it can't be messaged). The Board brief is only needed if an offer comes. Clarified 22:20: the big deal is $35-50k PER MONTH, unsigned. The realtor $5-10k/mo is Kenneth's value projection (their revenue plus the growth from his leads), not a quoted price.
   - 22:10 ET: Kenneth asked for speedrun + TigerLaunch in Chrome. The speedrun form needs no login and the demo and deck are OPTIONAL. Filled 11 fields via form_input; React counters confirmed. Kenneth owns contact, attestation and Submit. TigerLaunch sits behind Google sign-in, so it's Kenneth's.
   - Drafts: os/career/applications/2026-11-01-speedrun-tigerlaunch-auctus.md. Screenshots time out once free RAM is under ~1.5 GB (fell to 1.0 GB with TORQUE open), the same as on 10-28, so stop the browser work there.
-  - Kenneth's LinkedIn = linkedin.com/in/kenneth-lionel73.
+  - Kenneth's LinkedIn = linkedin.com/in/kenneth-lionel73. His application email is kenneth.lionel73@gmail.com (he typed it into speedrun himself; don't overwrite it with the resume's lionelke@shu.edu). The speedrun form autosaves across tabs.
+  - speedrun Traction section requires a "Product Launch Date". With no launch, keep it CLOSED and put the honest pipeline in "Anything else".
+  - TigerLaunch has 8 steps behind Google login (kenneth.lionel73@gmail.com) and autosaves. Step 2 is blocked until there's a PUBLIC pitch-deck link.
+  - Deck built: os/career/applications/auctus-pitch-deck-2026-11.pptx (8 slides, python-pptx). All TL answers are in the applications file, within word limits.
+  - Kenneth is a SOPHOMORE as of fall 2026 (started Aug 2025, class of 2029). CLAUDE.md's "freshman" is stale; that's kernel, so I can't fix it.
   - Closes now: a16z speedrun SR008 11-01 11:59 PM PT (official); YC W27 11-02; ERA NYC 11-02.
   - Later: AwardX 11-14; Techstars Spring 2027 11-18; Thrive 12-11; Hult Prize 12-15 (aggregator; the same date as Holdfast's kill).
   - Unconfirmed: TigerLaunch, Future Founders.

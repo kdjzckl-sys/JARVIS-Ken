@@ -8,8 +8,27 @@ export type DecisionKind = "reply" | "calendar_move" | "nudge";
  * from the send flag (ultron P2-5 / G5).
  */
 export type ExecutorName = "fake" | "gmail" | "gcal";
-export type DecisionStatus = "pending" | "held" | "killed" | "approved" | "executed" | "blocked" | "failed";
+/**
+ * handed_off: a real-source decision the user approved. Keel opened a pre-filled Gmail compose
+ * window (and, for a calendar move, the event in Google Calendar); the user sends or moves it there.
+ * Keel never sends.
+ */
+export type DecisionStatus = "pending" | "held" | "killed" | "approved" | "executed" | "blocked" | "failed" | "handed_off";
 export type DecideAction = "approve" | "hold" | "kill";
+/** Where the decision's inbox item came from. Only "fixture" ever reaches the (fake) executor. */
+export type ItemSource = "fixture" | "gmail" | "gcal";
+
+/** What Approve hands to the user for a real-source decision. Every URL is built by code. */
+export interface HandoffLinks {
+  /** Gmail compose, pre-filled. null for a calendar move with nobody to tell. */
+  composeUrl: string | null;
+  /** "copy": the draft didn't fit in a link, so composeUrl carries To and Subject only and the console offers Copy draft. */
+  mode: "url" | "copy";
+  /** The draft text, only in "copy" mode. */
+  copyBody: string | null;
+  /** Google Calendar's own page for the event (calendar moves): the user moves it there. */
+  eventUrl: string | null;
+}
 
 export interface Party {
   email: string;
@@ -66,9 +85,23 @@ export interface DecisionView {
   /**
    * Open items only: the whole sanitized source text the model read (the inbound message, the
    * message you sent, or the event description). The card shows a 600-character excerpt; this is
-   * "show the full message" (ultron P2-4). null for decided items.
+   * "show the full message" (ultron P2-4). null for decided items, and null once the raw body is
+   * purged (v1.1 retention: once drafted, at the latest 24 h after ingest).
    */
   fullText: string | null;
+  source: ItemSource;
+  /** Real sources: the original message in Gmail, for reading it whole after its body was purged here. */
+  sourceUrl: string | null;
+  /** handed_off items: the links again, rebuilt from the frozen draft, in case the first window was closed. */
+  handoff: HandoffLinks | null;
+}
+
+export interface AccountView {
+  /** "google": a real account, every approval is a hand-off. "fixture": the dev user's invented inbox. */
+  kind: "google" | "fixture";
+  googleEmail: string | null;
+  connection: "active" | "needs_reconsent" | "revoked" | "error" | null;
+  onboarded: boolean;
 }
 
 export interface RunView {
@@ -88,6 +121,7 @@ export interface QueueView {
   sendEnabled: boolean;
   /** The executor wired on this server. Every "what happens if you approve" string derives from it. */
   executor: ExecutorName;
+  account: AccountView;
   devTools: boolean;
   fetchedAt: string;
 }
@@ -97,6 +131,21 @@ export interface DecideResponse {
   status: DecisionStatus | null;
   code: string | null;
   message: string;
+  /** Set when Approve handed a real-source decision to Gmail. */
+  handoff?: HandoffLinks | null;
+}
+
+/** "What Keel knows about you": one derived fact, as the profile page shows it. */
+export type ProfileKind = "person" | "role" | "style" | "commitment";
+export interface ProfileFactView {
+  id: string;
+  kind: ProfileKind;
+  key: string;
+  value: Record<string, unknown>;
+  sourceKind: "gmail" | "gcal" | "fixture" | "user";
+  sourceIds: string[];
+  userEdited: boolean;
+  observedAt: string;
 }
 
 /**

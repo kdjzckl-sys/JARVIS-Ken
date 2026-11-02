@@ -16,6 +16,12 @@ export const DraftOutput = z.strictObject({
 });
 export type DraftOutput = z.infer<typeof DraftOutput>;
 
+export const ProfileOutput = z.strictObject({
+  relations: z.array(z.strictObject({ address: z.string().max(320), relation: z.string().max(120) })).max(30),
+  roles: z.array(z.strictObject({ label: z.string().max(80) })).max(12),
+});
+export type ProfileOutput = z.infer<typeof ProfileOutput>;
+
 export type StructuredResult<T> =
   | { ok: true; value: T; completion: RawCompletion }
   | { ok: false; reason: "refusal" | "truncated" | "invalid_output" | "provider_error"; completion: RawCompletion };

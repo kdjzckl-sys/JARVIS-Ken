@@ -18,7 +18,7 @@ export type ProviderName = "stub" | "anthropic" | "ollama";
 
 export interface ModelRequest {
   readonly task: ModelTask;
-  readonly schemaName: "triage" | "reply_draft" | "nudge_draft" | "calendar_note";
+  readonly schemaName: "triage" | "reply_draft" | "nudge_draft" | "calendar_note" | "profile_extract";
   readonly system: FrozenSystemPrompt;
   readonly instructions: string;
   readonly untrusted: FencedContent;

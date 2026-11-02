@@ -1,7 +1,8 @@
 import { executedMessage, executorFailedMessage } from "../copy";
 import { type Db, isUuid, withUser } from "../db/client";
-import { type DecisionStatus, type Draft, type ExecutorName, FILL_IN_RE, draftBody } from "../types";
+import { type DecisionStatus, type Draft, type ExecutorName, FILL_IN_RE, type HandoffLinks, draftBody } from "../types";
 import type { Effect, Executor } from "./fake";
+import { type HandoffDenial, handOffApproval, isRealSource } from "./handoff";
 
 // THE choke point for anything that goes out of Keel. An action executes only when ALL hold:
 //   1. a live session for the acting user (not revoked, not expired);
@@ -20,6 +21,11 @@ import type { Effect, Executor } from "./fake";
 //
 // At-most-once: the approval is consumed and a 'pending' execution row (with the exact effect) is
 // committed BEFORE the executor runs. A crash after that leaves a pending row and no retry.
+//
+// v1.1: a decision born from the user's own Gmail or Calendar NEVER reaches this executor.
+// approveDecision() hands it to Gmail instead (lib/send/handoff.ts): Keel opens a pre-filled
+// compose window and the user presses send. Three layers keep it that way: the branch in
+// approveDecision, sourceAllowed() below (fake runs fixture only), and the DB provenance trigger.
 
 export interface SessionCtx {
   userId: string;
@@ -45,7 +51,8 @@ export type SendDenial =
 /** Every result names the executor that was wired, so the caller's copy can't claim otherwise. */
 export type SendResult =
   | { ok: true; executionId: string; ref: string; status: "executed"; message: string; executor: ExecutorName }
-  | { ok: false; code: SendDenial; status: DecisionStatus | null; message: string; executor: ExecutorName };
+  | { ok: true; handoffId: string; status: "handed_off"; handoff: HandoffLinks; message: string; executor: ExecutorName }
+  | { ok: false; code: SendDenial | HandoffDenial; status: DecisionStatus | null; message: string; executor: ExecutorName };
 
 type Unstamped =
   | { ok: true; executionId: string; ref: string; status: "executed"; message: string }
@@ -100,7 +107,7 @@ export async function createApproval(
   ctx: SessionCtx | null,
   decisionId: unknown,
   draftVersion: unknown,
-): Promise<{ ok: true; approvalId: string } | { ok: false; code: SendDenial; message: string }> {
+): Promise<{ ok: true; approvalId: string; source: string | null } | { ok: false; code: SendDenial; message: string }> {
   if (!ctx || !isUuid(ctx.userId) || !isUuid(ctx.sessionId)) return { ok: false, code: "no_session", message: MESSAGES.no_session };
   if (!isUuid(decisionId) || !Number.isInteger(draftVersion)) {
     return { ok: false, code: "decision_invalid", message: MESSAGES.decision_invalid };
@@ -108,8 +115,11 @@ export async function createApproval(
   return withUser(db, ctx.userId, async (tx) => {
     const live = await tx.query<{ live: boolean }>("select keel.session_is_live($1) as live", [ctx.sessionId]);
     if (!live.rows[0]?.live) return { ok: false as const, code: "no_session" as const, message: MESSAGES.no_session };
-    const d = await tx.query<{ status: DecisionStatus; draft_version: number }>(
-      "select status, draft_version from keel.decisions where id = $1 and user_id = $2",
+    const d = await tx.query<{ status: DecisionStatus; draft_version: number; source: string | null }>(
+      `select d.status, d.draft_version, i.source
+         from keel.decisions d
+         left join keel.inbox_items i on i.id = d.inbox_item_id and i.user_id = d.user_id
+        where d.id = $1 and d.user_id = $2`,
       [decisionId, ctx.userId],
     );
     const row = d.rows[0];
@@ -124,7 +134,7 @@ export async function createApproval(
        values ($1, $2, $3, $4, now() + $5::interval) returning id`,
       [ctx.userId, decisionId, ctx.sessionId, draftVersion, APPROVAL_TTL],
     );
-    return { ok: true as const, approvalId: a.rows[0]!.id };
+    return { ok: true as const, approvalId: a.rows[0]!.id, source: row.source };
   });
 }
 
@@ -239,7 +249,11 @@ async function claimAndPerform(
   };
 }
 
-/** The approve tap: record the approval for this session, then execute it. */
+/**
+ * The approve tap: record the approval for this session, then spend it. A decision from the user's
+ * own Gmail or Calendar is handed to Gmail and never reaches an executor; only fixture-born
+ * decisions go on to the (fake) executor.
+ */
 export async function approveDecision(
   deps: SendDeps,
   ctx: SessionCtx | null,
@@ -248,5 +262,6 @@ export async function approveDecision(
 ): Promise<SendResult> {
   const a = await createApproval(deps.db, ctx, decisionId, draftVersion);
   if (!a.ok) return stamp(deps, deny(a.code));
+  if (isRealSource(a.source)) return { ...(await handOffApproval(deps.db, ctx, decisionId, a.approvalId)), executor: deps.executor.name };
   return executeApproval(deps, ctx, decisionId, a.approvalId);
 }

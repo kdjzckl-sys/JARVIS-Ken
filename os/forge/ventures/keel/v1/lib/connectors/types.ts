@@ -1,8 +1,9 @@
 import type { Party } from "../types";
 
-// What the worker reads. Phase 1 has exactly one implementation, the fixture. A Gmail/Calendar
-// connector (phase 2, after ultron) implements the same interface with the stored OAuth tokens.
-// Everything a connector returns is UNTRUSTED except ids and timestamps.
+// What the worker reads. Two implementations: the fixture (the dev user's invented inbox) and
+// GoogleConnector (a user's own Gmail and Calendar, read-only). Everything a connector returns is
+// UNTRUSTED except ids and timestamps, and all of it goes through snapshotToItems (the sanitizer)
+// before it is stored or shown to a model.
 
 export interface InboundEmail {
   externalId: string;
@@ -12,6 +13,14 @@ export interface InboundEmail {
   fromName: string | null;
   subject: string;
   body: string;
+  /**
+   * Every address in this message's From / To / Cc / Reply-To headers. The hand-off recipient
+   * rule: a reply may only go to an address that is already in the thread, whatever a model or
+   * the mail says. Optional: the fixture leaves it out and gets the sender only.
+   */
+  participants?: string[];
+  /** A Reply-To that differs from From: shown on the card, never silently preferred. */
+  replyTo?: string | null;
 }
 
 /** A message the user sent that has had no reply. */
@@ -23,6 +32,8 @@ export interface AwaitingReply {
   toName: string | null;
   subject: string;
   lastBody: string;
+  /** Every address in the thread's headers (see InboundEmail.participants). */
+  participants?: string[];
 }
 
 /** The user's own response to an event (Google: the `self` attendee's responseStatus). */
@@ -42,12 +53,39 @@ export interface CalendarEvent {
    */
   selfResponse: SelfResponse;
   attendees: Party[];
+  /** Set on an instance of a recurring event: the series id ("standing commitments"). */
+  recurringEventId?: string | null;
+  /** Google's own link to the event. The hand-off opens it; Keel never moves an event. */
+  htmlLink?: string | null;
+}
+
+/** One message the user sent, for the writing-style profile. Read in memory, never stored. */
+export interface SentSample {
+  externalId: string;
+  sentAt: Date;
+  /** The user's own text, with quoted replies removed. */
+  body: string;
+}
+
+/** Metadata of a message the user sent (no body), for "key people". */
+export interface SentMeta {
+  externalId: string;
+  sentAt: Date;
+  to: Party[];
+  subject: string;
 }
 
 export interface ConnectorSnapshot {
   inbound: InboundEmail[];
   awaiting: AwaitingReply[];
   events: CalendarEvent[];
+  sentSamples?: SentSample[];
+  sentMeta?: SentMeta[];
+  /**
+   * Called once the snapshot is safely ingested (Google: advances the read cursor). A pass that
+   * fails before that leaves the cursor where it was, so nothing is skipped.
+   */
+  commit?: () => Promise<void>;
 }
 
 export interface ConnectorUser {
@@ -56,7 +94,29 @@ export interface ConnectorUser {
   timezone: string;
 }
 
+export interface FetchOptions {
+  /** Wall-clock ms after which no upstream call may still be running (ultron P3-4). */
+  deadlineAt?: number;
+}
+
 export interface Connector {
-  readonly source: "fixture";
-  fetch(user: ConnectorUser, now: Date): Promise<ConnectorSnapshot>;
+  /** "fixture" ingests as source 'fixture'; "google" ingests mail as 'gmail' and calendar as 'gcal'. */
+  readonly source: "fixture" | "google";
+  fetch(user: ConnectorUser, now: Date, opts?: FetchOptions): Promise<ConnectorSnapshot>;
+}
+
+/** The connection needs the user to sign in with Google again (a dead refresh token). */
+export class ReconsentRequired extends Error {
+  constructor() {
+    super("google: needs re-consent");
+    this.name = "ReconsentRequired";
+  }
+}
+
+/** The stored connection can't be used (unknown key id, tampered blob, not active). Never retried. */
+export class ConnectionUnusable extends Error {
+  constructor(reason: string) {
+    super(`google: connection unusable (${reason})`);
+    this.name = "ConnectionUnusable";
+  }
 }
