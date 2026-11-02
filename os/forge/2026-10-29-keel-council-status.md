@@ -183,3 +183,4 @@ Disclose this in VERDICT.md.
 - 18:57 SEALED r1-graham.md sha256 459dd0bde24e15687cb8a6771c60479fad79206589756acfc435c20980197207 (pre = post). The vote block is valid (restatement/evidence/falsifier/kill_condition/test present). 18:58 seat 2 thiel dispatched (1,796 MB free, AC).
 - 18:57 SEALED r1-thiel.md sha256 a7e0c35ca59cba6a79842ed6237181ac2dfeaf768938d1f0af943c5de1e02bde (pre = post); vote block valid (PASS, HIGH).
 - 19:01 SEALED r1-bezos.md sha256 1da9a590e577c81d84875ff2ce42f8fe3d12c63e03b7c430de219b336e9ed3d5 (pre = post); vote block valid (PASS, HIGH).
+- 19:04 SEALED r1-jobs.md sha256 ccbc0b9aa6852fd5e20b517785390b69cf5585f14daf845332731fce011bc8f8 (pre = post); vote block valid (PASS, MEDIUM).
