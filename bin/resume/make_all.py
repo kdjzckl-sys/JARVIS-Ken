@@ -698,9 +698,84 @@ def strategy(pt=FIT_DEFAULT, drop=("p72",)):
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - STRATEGY.docx"))
 
 
+def rbc_conduit(pt=FIT_DEFAULT, drop=("p72", "alt")):
+    """S&T page tailored to RBC Capital Markets' 2027 Global Markets Summer Analyst,
+    Origination (Conduit Finance, Wilmington DE, R-0000188791). Built 2026-11-02, Kenneth:
+    "apply to rbc ... tailor it to them". The posting describes a junior trader on daily
+    ABCP issuance and pricing, plus structuring and research on asset classes and peer issuers.
+
+    Keeps MARKETS' employer-first shape (Kenneth 09-21: don't reverse it without asking).
+    Changes against MARKETS, all using existing approved text:
+      1. The FOMC engine leads the projects. Commercial paper is priced off the short end,
+         and the Fed reaction function is the short end.
+      2. Acquisition Network runs "deep", because customer concentration and earnings
+         durability are how a securitization desk reads the receivables it funds.
+      3. WOW goes on as "closed" (Kenneth's $3M+, 11-02). The seat builds pitch books for
+         origination clients and ABCP investors, so it has a client side.
+      4. SKILLS_FUNDING replaces SKILLS_TECHNICAL. It puts statements, financial math and
+         programming first, matching the posting's nice-to-haves.
+    OFF by default: Point72 and Alt. Ego (equity-research case and consumer app; no funding-desk
+    reader weight), High Finance Club (an M&A retrospective), Primerica, AP, Stillman."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Professional Experience")
+    role(r, C.ACQ, C.ACQ_B["deep"])
+    role(r, C.WOW, C.WOW_B["closed"])
+    role(r, C.AUCTUS, C.AUCTUS_B["short"])
+    if "alt" not in drop:
+        role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    r.section("Extracurricular Activities & Projects")
+    role(r, C.FOMC, C.FOMC_B["full"])
+    role(r, C.TFLOOR, C.TFLOOR_B["two"])
+    role(r, C.HSF, C.HSF_B["markets"])
+    if "p72" not in drop:
+        role(r, C.P72, C.P72_B["short"])
+    skills(r, C.SKILLS_FUNDING)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T (RBC Conduit).docx"))
+
+
+def evercore_isi(pt=FIT_DEFAULT, drop=("alt",)):
+    """S&T page tailored to Evercore ISI's 2028 Equities: Sales & Trading Summer Intern
+    Program (New York). Built 2026-11-02, Kenneth: "apply to evercore tailor it to them".
+    ISI sells independent equity research. The rotation covers Cash, Electronic, Options and
+    Program, and the packet commits to SALES.
+
+    Keeps MARKETS' employer-first shape. Changes against MARKETS, all using existing approved text:
+      1. WOW leads Professional Experience as "closed" (Kenneth's $3M+, 11-02). On a page
+         that commits to sales, a closed number is the one sales fact a desk reads first.
+      2. The equity-research evidence leads the second section: Hall Street Fund
+         (healthcare coverage, Merck thesis, defended to committee), then Point72 (the Li
+         Auto model and Buy-rated pitch). That's ISI's product at a student's scale.
+      3. The Trading Floor sim follows ("two"). Electronic and Program are the systematic
+         half of the rotation, and the order book is the only evidence on any page for them.
+      4. SKILLS_BUYSIDE: equity research leads, and the line names equity and rates.
+    FOMC is ON at "two". Without it the fitter measured 10.25pt with 1.10" of white, so the
+    page was short on content. It's ISI's macro-and-policy beat at a student's scale.
+    OFF by default: Alt. Ego, High Finance Club, Primerica, AP, Stillman."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Professional Experience")
+    role(r, C.WOW, C.WOW_B["closed"])
+    role(r, C.ACQ, C.ACQ_B["deep"])
+    role(r, C.AUCTUS, C.AUCTUS_B["short"])
+    if "alt" not in drop:
+        role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    r.section("Extracurricular Activities & Projects")
+    role(r, C.HSF, C.HSF_B["markets"])
+    role(r, C.P72, C.P72_B["short"])
+    role(r, C.TFLOOR, C.TFLOOR_B["two"])
+    if "fomc" not in drop:
+        role(r, C.FOMC, C.FOMC_B["two"])
+    skills(r, C.SKILLS_BUYSIDE)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T (Evercore ISI).docx"))
+
+
 # Tailored one-off pages. NOT in VARIANTS, so fit.py's standing seven-page run is
 # unchanged; build one with: py -3 bin/resume/fit_one.py buyside_pe
-TAILORED = dict(buyside_pe=buyside_pe, strategy=strategy)
+TAILORED = dict(buyside_pe=buyside_pe, strategy=strategy, rbc_conduit=rbc_conduit,
+                evercore_isi=evercore_isi)
 
 
 # FINANCE stays. It is no longer the markets page or the banking page, but 20 roles

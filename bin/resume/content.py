@@ -543,6 +543,11 @@ SKILLS_PE = ("Technical: ", "Financial statement analysis; valuation (DCF, comps
 # Everything after them is lifted from SKILLS_PE / SKILLS_TECHNICAL. PowerPoint is still NOT
 # claimed (see the SKILLS_PE note): add it only if Kenneth states it.
 SKILLS_STRATEGY = ("Technical: ", "Market, industry, and competitive research; business-model and go-to-market analysis; financial statement analysis; valuation (DCF, comps); three-statement modeling; Excel; Python; AI prompt engineering and LLM workflow design.")
+# SKILLS_FUNDING -- added 2026-11-02 (OUTCRY) for the RBC Conduit Finance tailoring. NO NEW CLAIM:
+# a reselection of SKILLS_PE + SKILLS_BUYSIDE + SKILLS_BUILD ("TypeScript", evidenced on the same
+# page by TFLOOR_B). It is reordered so the posting's nice-to-haves (interpreting financial
+# statements, financial math, programming) read first. Accounts payable and M&A are dropped.
+SKILLS_FUNDING = ("Technical: ", "Financial statement analysis; three-statement modeling; valuation (DCF, comps); sector and macro analysis across equity and rates asset classes; Excel; Python; TypeScript; AI prompt engineering and LLM workflow design.")
 SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Python, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
 SKILLS_SALES = ("Sales: ", "Outbound prospecting and list building; decision-maker research and verification; cold email sequencing and call scripts; discovery and qualification; pipeline management and CRM hygiene; positioning, pricing, and proposal writing.")
 SKILLS_SALES_TECH = ("Technical: ", "Excel; CRM and pipeline systems; AI prompt engineering and LLM workflow design; financial statement analysis; Next.js, Node, and Postgres.")
