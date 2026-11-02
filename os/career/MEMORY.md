@@ -233,6 +233,13 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - D&I (4 questions) set to "Prefer not to disclose" (Kenneth may change).
     - External Audit = No. Source = "saw a role advertised online".
     - CV slot STILL EMPTY: the upload opens a native file picker, so Kenneth attaches it. Apply is his click.
+  - 11-02 RBC Workday step 2 (My Experience):
+    - Filled: Seton Hall University, Bachelor Degree, Field "Finance" (single-select, so Mathematics was dropped), GPA 3.9.
+    - English, with Listening, Oral, Overall and Reading all Fluent; the "fluent" checkbox was clicked but not verified.
+    - Skill: Python (Programming Language).
+    - file_upload is REFUSED for Downloads/resume-2026-08 ("only files this session is allowed to read"). Kenneth attaches the CV, or runs /add-dir on that folder.
+    - Workday type-ahead trap: typing a word into an open select jumps letter by letter. It set Listening to Beginner/Intermediate and Language to "Embu". Type ONE letter ("F") then Enter, or click the option by find-ref, and verify with find.
+    - RAM was ~677 MB at that point: screenshots and zoom time out, and the renderer froze.
   - OPEN FLAG: ALTEGO_B["short"] says "consumer identity-intelligence platform". PRISM 11-02 says IDENTITY INTELLIGENCE is a registered mark (Reg. 4551031) and banned in public copy. That bullet is on most resume pages, and changing it re-fits all 7. Kenneth's call.
   - 11-02 ~10:00: all 4 portals are staged in Kenneth's Chrome at their sign-in pages, with non-essential cookies declined:
     - State Street: tab 832064599, Workday Sign In
