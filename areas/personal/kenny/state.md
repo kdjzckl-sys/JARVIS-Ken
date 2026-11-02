@@ -427,3 +427,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-01 18:15 | podcast read: claim-vs-instrument question persists (VVV -50%, Binance MiCA denial, EF treasury opacity) — 43rd stale pull, index ceiling ~Jul 6 | slug: markets-podcast
 
 - 2026-11-01 18:53 | postclose read: INTC -28.6% + Core PCE +0.3% vs +0.2% cons double-shock, AMD Nov3+midterms co-binary, 10Y -6bps bull flattener (2s10s)/bull steepener (5s10s) | slug: markets-postclose-3
+- 2026-11-02 16:13 | close read: oil -3-7% Qatari Iran mediation lifts Dow +0.8% value/energy, AAPL pre-Q4 + election VIX 19.42 +13% cap Nasdaq -0.8%, 10Y -3bps to 4.89%, CORZ/CoreWeave deal dead, AAPL AH + AMD Nov3 are the binaries | slug: markets-close

@@ -56,7 +56,7 @@ Testing a real user can reach the worlds: anyone can take the test signed out (g
 - Unsourced: $60B self-help, $457B e-learning, $102B social fitness, "180M men / $1,200", "400M views".
 - Outdated: the $5.6T wellness figure (it's $6.8T, 2024).
 - Understated: "10x cheaper AI" (it's 280x).
-- Fiction about the company: the phantom team, $19/$49 pricing, the $3.5M seed, $1.2M ARR, and the Kafka / agents / vector-store stack. The real stack is in section 4; there is no price and no revenue.
+- Fiction about the company: the phantom team, $19/$49 pricing presented as live (on 11-02 Kenneth wrote $19.99 / $49.99 into ERA as his intended, "not set in stone" prices: allowed only in that framing, never as a price that exists), the $3.5M seed, $1.2M ARR, and the Kafka / agents / vector-store stack. The real stack is in section 4; there is no price and no revenue.
 
 ### 3b. Competitors to name, and how
 
