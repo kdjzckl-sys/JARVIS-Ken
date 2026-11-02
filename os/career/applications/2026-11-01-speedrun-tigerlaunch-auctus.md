@@ -31,7 +31,14 @@ $0 signed revenue today. In negotiation: one commercial-lending contract at $35k
 - Team video and pitch deck (both optional).
 
 ## TigerLaunch (8 steps; the form autosaves; step 2 won't advance without a PUBLIC deck link)
-Deck: os/career/applications/auctus-pitch-deck-2026-11-final.pptx (8 slides, Auctus brand palette; rebuilt by scratchpad make_deck_v2.py with measured layout). Upload it to Google Drive, set sharing to "Anyone with the link", and paste the link into "Pitch deck link".
+Deck: os/career/applications/auctus-pitch-deck-2026-11-solo.pptx (9 slides, Auctus brand palette, solo-founder story per Kenneth 22:46; rebuilt by scratchpad make_deck_v2.py with measured layout).
+- Self-check at 22:53 (inline; kenny was refused by the RAM floor at 204 MB free):
+  - 36M+ matches the SBA Advocacy primary page ("exceeds 36 million").
+  - $0.70-$1.00 a lead = 35,000/50,000 to 50,000/50,000. OK.
+  - $420k-$600k a year = x12. OK.
+  - SAM $420M-$600M = 1,000 x that. The math is OK, but **1,000 is an unsourced assumption** (labeled as one).
+  - SOM $4.2M-$6M = 10 x. OK.
+  - Founder facts come from Kenneth's resume and his own statements, so there's no public check. Upload it to Google Drive, set sharing to "Anyone with the link", and paste the link into "Pitch deck link".
 Already filled on step 2: startup name, industry (Sales Enablement), founded Jan 2026, LinkedIn, description (97/100 words), stage MVP.
 
 Positioning, per Kenneth 22:20: "we are an AI services firm we speciailize in many things we are growth operators". The commercial-lender lead engine is the flagship engagement, not the whole company.

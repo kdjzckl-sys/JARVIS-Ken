@@ -40,13 +40,18 @@ describe("queue", () => {
     expect(injected?.context.suspicious).toBe(true);
     expect(injected?.draft.kind === "reply" && injected.draft.to).toEqual([{ email: "billing-desk@example.com", name: "Accounts Desk" }]);
     expect(q.budget).toEqual({ spentUsd: 0, capUsd: 25, paused: false });
-    // P2-5: the view names the wired executor; P2-4: the address leads the sender line, and the
-    // whole message the model read is available behind "show the full message".
+    // P2-5: the view names the wired executor; P2-4: the address leads the sender line.
     expect(q.executor).toBe("fake");
     expect(injected?.who).toBe("billing-desk@example.com (Accounts Desk)");
+    // v1.1 retention: the raw body is purged once drafted, so "show the full message" has nothing
+    // to show here; the card keeps its excerpt (all of Ines's short message). The fixture user's
+    // items say where they came from and have no Gmail original to link to.
     const ines = q.pending.find((d) => d.title === "Reply to Ines Halvorsen");
-    expect(ines?.fullText).toMatch(/^Hi Rae,[\s\S]*Partner, Fabrikam Capital$/);
-    expect(move?.fullText).toBe("Restock flow, round two. Same room, same link.");
+    expect(ines?.fullText).toBeNull();
+    expect(ines?.context.excerpt).toMatch(/^Hi Rae,[\s\S]*Partner, Fabrikam Capital$/);
+    expect(move?.fullText).toBeNull();
+    expect(ines).toMatchObject({ source: "fixture", sourceUrl: null, handoff: null });
+    expect(q.account).toEqual({ kind: "fixture", googleEmail: null, connection: null, onboarded: false });
   });
 
   it("hold returns the decision tomorrow at 8:00 am in the user's zone, then it is back", async () => {
