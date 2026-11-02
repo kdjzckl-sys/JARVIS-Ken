@@ -75,6 +75,13 @@ I find and qualify businesses for a living. At WOW Brand (business development i
 - RELEVANT EXPERIENCE v4 (919): same as v3, but "(business development intern, May to Aug 2026)".
 - TEAM v4 (542): "Right now the team is me. I'm the only founder, and I build, sell and deliver. This summer I closed $3M+ in payment processing at WOW Brand, and before that I screened 300+ acquisition targets in investment banking. I'm a full-time student, so I run Auctus on a fixed split: mornings on what moves the company forward, evenings on delivery for current projects. Auctus is a services firm: AI agents I built do the volume work, which is how one person can carry four projects at once. Funding would go first to compute and data infrastructure."
 
+**TELL US MORE ABOUT THE TEAM v5 (908/1000), 00:27. The last sentence is OUTCRY's suggested plan; Kenneth keeps it only if it's true:**
+It's a team of one founder and the AI agents I built. With no co-founder, decisions take minutes, not meetings. The rest of the team is software: AI agents I built, each with one job (research, lead sourcing, enrichment and verification, outreach drafts, security review), and every client deliverable is checked and shipped by me.
+
+Why this team can win: a lead business needs three skills, and I've done all three. Selling: I closed $3M+ in payment processing at WOW Brand this summer. Judging businesses: in investment banking I screened 300+ acquisition targets and advanced 100+ to pre-LOI. Building: I've shipped 8 working systems, including the lead engine itself, and grew a verified pool of NY small-business owners from 61 to 1,100+.
+
+No formal advisors yet. The first person I'd add is someone from the lending side who has bought leads before, so the engine is tuned to how lenders actually work.
+
 **STARTUP DESCRIPTION v3 (772/800):**
 Auctus is an AI services firm of growth operators, run by a solo founder and the AI agents he built. We build and run AI systems that bring businesses new customers and revenue, priced on output and results, not hours. We enter industries we understand one at a time (projects so far in M&A, real estate and solar), and only where we can improve the business in the short term and compound it. Our flagship is a lead engine for commercial lenders: it scores businesses on public web signals, plus SEC filings where they exist, and delivers exclusive, ranked leads in monthly batches. Four projects are in negotiation, worth about $80k a month combined once finalized; none is signed yet. The limit today is compute: it all runs on one 16 GB laptop with no outside funding.
 
