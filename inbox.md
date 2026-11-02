@@ -379,3 +379,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-01)
 [2026-11-01 20:49] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-01T20-45-33.log) (turns=14, cost=$0.9665)
 [2026-11-01 20:57] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-01-hunter-daily.md (turns=24, cost=$2.4546)
+[2026-11-01 21:08] ford ran — JARVIS/wiki/raw/agents/ford/2026-11-01-munger-misjudgment-audit.md (turns=30, cost=$2.4879)
