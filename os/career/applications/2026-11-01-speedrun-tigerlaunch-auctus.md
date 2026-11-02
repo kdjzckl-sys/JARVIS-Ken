@@ -66,6 +66,11 @@ I'm a Mathematical Finance student at Seton Hall University (3.9 GPA, class of 2
 **ANYTHING ELSE (434/1000):**
 Traction, stated plainly: $0 signed revenue today. In negotiation: one commercial-lending proposal at $35k-$50k a month for 50,000 leads a month (not signed). Pilots: three realtors get 10 free leads each, then pricing tied to the results. Funding history: none; everything so far is self-funded. What funding is for: compute and data infrastructure so the engine can deliver 50,000+ leads a month and serve a second and third lender.
 
+**TEAM DESCRIPTION (replace; includes Kenneth's 23:20 answers):**
+Right now the team is me. I'm the only founder, and I build, sell and deliver. I'm a full-time student, so I run Auctus on a fixed split: mornings on what moves the company forward, evenings on delivery for current projects. Auctus is a services firm: AI agents I built do the volume work, which is how one person can take on a contract this size. Funding would go first to compute and data infrastructure.
+
+**ANYTHING ELSE: add this sentence after the traction line:** Leads are exclusive to each lender.
+
 **Still yours:** Citizenship. Then review and Submit (closes 2:59 AM ET).
 
 Kenneth submits both himself. These drafts use his words from tonight plus repo facts; nothing here is invented. Anything only Kenneth can supply is marked **YOU**.
