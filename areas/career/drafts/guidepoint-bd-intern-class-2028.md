@@ -6,12 +6,12 @@ role_status: open
 eligible: no
 score: 49
 closes: 2026-11-01
-days_left: 2
+days_left: 0
 apply_url: https://job-boards.greenhouse.io/guidepoint/jobs/8716357002
 cv_variant: "SALES"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf"
 source_role_file: areas/career/roles/guidepoint-bd-intern-class-2028.md
-generated: 2026-10-30
+generated: 2026-11-01
 review: pending
 reviewed_on: ""
 submitted: ""

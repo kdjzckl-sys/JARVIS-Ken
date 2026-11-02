@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 81
 closes: 2026-11-06
-days_left: 7
+days_left: 5
 apply_url: https://statestreet.wd1.myworkdayjobs.com/Global/job/Boston-Massachusetts/State-Street---Markets-Rising-Junior-Summer-Internship-2027_R-800244
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/state-street-markets-rising-junior-summer-2027.md
-generated: 2026-10-30
+generated: 2026-11-01
 review: pending
 reviewed_on: ""
 submitted: ""

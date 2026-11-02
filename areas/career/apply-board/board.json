@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-30",
+ "generated": "2026-11-01",
  "dated": [
   {
    "slug": "nomura-ncram-summer-analyst-2027",
@@ -7,7 +7,7 @@
    "role": "2027 Nomura Corporate Research & Asset Management (NCRAM) Summer Analyst Program",
    "closes": "2026-11-01",
    "safe": "2026-10-31",
-   "days": 2,
+   "days": 0,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
@@ -135,7 +135,7 @@
    "role": "State Street - Markets Rising Junior Summer Internship 2027",
    "closes": "2026-11-06",
    "safe": "2026-11-05",
-   "days": 7,
+   "days": 5,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
@@ -273,7 +273,7 @@
    "role": "2028 Equities: Sales & Trading Summer Intern Program - New York",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 16,
+   "days": 14,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
@@ -405,7 +405,7 @@
    "role": "Spring Insight Programme 2027 - US",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 16,
+   "days": 14,
    "work_mode": "in-person",
    "pay": "unpaid",
    "insight": true,
@@ -557,7 +557,7 @@
    "role": "Thrive Capital Summer Fellowship",
    "closes": "2026-12-11",
    "safe": "2026-12-10",
-   "days": 42,
+   "days": 40,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -671,7 +671,7 @@
    "role": "Summer 2027 FOX Corporation Internship Program - Ad Sales",
    "closes": "2027-01-10",
    "safe": "2027-01-09",
-   "days": 72,
+   "days": 70,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -2194,82 +2194,6 @@
    ]
   },
   {
-   "slug": "flow-traders-quantitative-trading-intern-s2027",
-   "employer": "Flow Traders",
-   "role": "Quantitative Trading Intern Summer 2027",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "",
-   "pay": "unverified",
-   "insight": false,
-   "score": 75,
-   "apply_url": "https://job-boards.greenhouse.io/flowtraders/jobs/8047166",
-   "time_to_submit": "~20 minutes",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
-   "file": "areas/career/roles/flow-traders-quantitative-trading-intern-s2027.md",
-   "blocks": [
-    {
-     "title": "Notes",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "Form (Greenhouse, 11 fields, read from the boards API 2026-09-03): First Name · Last Name ·\nEmail · Phone · Resume/CV (required) · Essay (required, 100–250 words, AI-screened) ·\nWhat school do you currently attend? · Expected graduation date · Flow Traders sponsored event\nattended? (opt) · Other active offers / late-stage processes + deadlines? (opt) · Require\nsponsorship now or in the future?\n\nAnswers (profile.yml, verified): Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 ·\nSeton Hall University · May 2029 · Event: leave blank · Other offers: truthfully, blank\nunless something is live · Sponsorship: No.\n\nCV to attach: `Lionel, Kenneth Resume - S&T.pdf` from\n`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`. ATS: hard checks PASS 2026-09-03; 35% coverage,\nmisses are the firm's own nouns."
-      }
-     ]
-    },
-    {
-     "title": "Resume bullets — the S&T PDF carries these; read order for a trading screener",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "- Co-Vice President, Hall Street Fund (student-managed investment fund) — oversee the pitch\n  process; healthcare equity research pitched to the investment committee; authored the thesis\n  behind a 200-share allocation to Merck & Co.\n- Staff Writer, Stillman Exchange — weekly equity and macro research on rate decisions,\n  earnings and policy, on a deadline.\n- Investment Banking Intern — Deal Sourcing, Acquisition Network — screened 300+ lower\n  middle-market targets via CIMs, P&Ls and full financial statements; advanced 100+ to pre-LOI.\n- Founder, Auctus Systems & Ops — AI implementation consultancy; 8 shipped systems on\n  Node, Python and Postgres; outbound engine to 970+ verified targets.\n- 2x High School Chess Champion; still plays competitively (Interests line on the PDF) — the one verifiable competitive-under-a-clock credential on the page.\n- Technical: Excel; Python — the two the posting names.\n- BS Mathematical Finance, Seton Hall University, GPA 3.9/4.0, expected May 2029."
-      }
-     ]
-    },
-    {
-     "title": "The essay — SPINE ONLY. Rewrite in your own words before pasting. 247 words as written — inside the 250 cap with no room to add; cut before you add.",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Trading is the only job I've found where you find out whether you were right the same day.\n\nEverything I do now has a slow feedback loop. On the Hall Street Fund, Seton Hall's student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position; I'll know in years if it was good. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI; I never saw the closes. I run an AI implementation consultancy whose outbound pipeline I built to 970+ verified targets; that compounds over quarters. I like all of that work, but I want the version where the scoreboard updates in seconds.\n\nFlow Traders specifically because you make markets rather than take views, and because the posting describes nine weeks on the New York floor doing it — simulations, projects with traders, a desk to improve — instead of a training class about it. The edge in market making is in pricing, speed and discipline, and that suits how I think: I was a two-time high school chess champion and still play competitively, and what I liked was the compounding of small correct decisions under a clock.\n\nOn the quantitative side, I'm a Mathematical Finance sophomore with a 3.9, Python is my working language, and I'm comfortable in Excel. I know the posting prefers the class of 2028. I'm class of 2029 and applying anyway, because the posting says preferred rather than required, and I'd rather find out."
-      }
-     ]
-    },
-    {
-     "title": "Short answers — superday / phone screen",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Why market making rather than a hedge fund or a bank desk?\nBecause a hedge fund or a bank desk would pay me for a view, and I already have a place to have views — the fund, the Stillman Exchange column. What I don't have anywhere is a seat where the scoreboard is a spread and it updates every second. Your posting says interns work on improving a desk with the traders on it; that's a system-optimisation problem, and building and tuning systems is the thing I've actually done — the outbound engine I built ranks and re-ranks a pipeline on observed signals, which is a slow-motion version of the same job.\n\nMental math — be ready. ⚠ YOURS.\nFlow Traders' process is known for arithmetic and probability under time pressure. The packet cannot practise for you. Twenty minutes a day on timed mental-math drills between now and the first round is the highest-return prep on this page — hand this to `belfort` if it converts.\n\nWhat's a trade you'd put on right now? ⚠ YOURS.\nUse something from the Stillman Exchange work — a rate decision or an earnings print you actually wrote about — and frame it as a market-making question: where is liquidity thin, where is the quote wrong. Do not use Merck here; that is a long-horizon thesis, not a trade."
-      }
-     ]
-    },
-    {
-     "title": "What's missing — you must supply",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "The essay in your own words. The draft above is a spine. The employer screens for AI; this application under your name must be yours."
-      },
-      {
-       "label": "",
-       "text": "Mental-math reps. Not a writing task; the real gate."
-      },
-      {
-       "label": "",
-       "text": "The \"other offers\" answer, truthfully, at the time you submit."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "gemini-product-management-intern-winter-2027",
    "employer": "Gemini",
    "role": "Product Management Intern (Winter 2027)",
@@ -2936,6 +2860,6 @@
   "remote": 2,
   "hybrid": 2,
   "in-person": 11,
-  "unverified-pay": 14
+  "unverified-pay": 13
  }
 }
