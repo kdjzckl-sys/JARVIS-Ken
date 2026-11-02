@@ -223,6 +223,16 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
       - name, city Hoboken, NJ, 07030, phone
       - Address Line 1 is BLANK because no street address is on file. Kenneth types it.
     - Evercore tal.net tab showed "Quick Check Needed" (a bot check). Kenneth clears it; never touch it.
+  - 11-02 Evercore pair chosen (Kenneth: "chose 2 which you think I would like"):
+    - Equities S&T 2028 (3260)
+    - Equities Equity Research 2028 (3262). New role file: areas/career/roles/evercore-isi-equity-research-2028.md, attach BUYSIDE-SELLSIDE.
+    - The posting says verbatim: "Students may submit a maximum of two applications"; a withdrawn one still counts.
+    - ER live posting: grad Dec 2028–Jun 2029, GPA 3.5+, $115k, closes 11-15, no rolling review.
+    - Evercore's tal.net serves an ALTCHA "Quick Check Needed" page to curl and to new tabs. Never bypass it; Kenneth clears it.
+  - 11-02 SC Spring Insight: all questions filled and draft saved.
+    - D&I (4 questions) set to "Prefer not to disclose" (Kenneth may change).
+    - External Audit = No. Source = "saw a role advertised online".
+    - CV slot STILL EMPTY: the upload opens a native file picker, so Kenneth attaches it. Apply is his click.
   - OPEN FLAG: ALTEGO_B["short"] says "consumer identity-intelligence platform". PRISM 11-02 says IDENTITY INTELLIGENCE is a registered mark (Reg. 4551031) and banned in public copy. That bullet is on most resume pages, and changing it re-fits all 7. Kenneth's call.
   - 11-02 ~10:00: all 4 portals are staged in Kenneth's Chrome at their sign-in pages, with non-essential cookies declined:
     - State Street: tab 832064599, Workday Sign In

@@ -1,0 +1,66 @@
+---
+employer: "Evercore Group L.L.C. (Evercore ISI)"
+role: "2028 Equities: Equity Research Summer Intern Program - New York"
+lane: s-and-t
+status: open
+class_years: "Verbatim: \"Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029\""
+eligible: yes
+location: "New York, NY"
+closes: 2026-11-15
+score: 85
+score_note: "Picked by OUTCRY 2026-11-02 as Kenneth's SECOND Evercore application (Kenneth: \"look through evercore and see all the options and chose 2\"). The posting caps students at two applications."
+apply_url: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/candidate/so/pm/1/pl/2/opp/3262-2028-Equities-Equity-Research-Summer-Intern-Program-New-York/en-GB
+pay: "Expected Base Salary Range: $115,000 – $115,000 (verbatim, live posting 2026-11-02)"
+cv_variant: "BUYSIDE-SELLSIDE"
+cv_file: "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
+sourced: 2026-11-02
+applied: ""
+---
+# Evercore ISI: 2028 Equities, Equity Research Summer Intern Program (New York)
+
+## Why this is the second pick
+Evercore allows **two applications per student**. A submitted one counts even if you withdraw it, so the pair has to be chosen deliberately. OUTCRY read the full US board on 2026-11-02, about 30 programs:
+- **#1: Equities Sales & Trading 2028** (score 90, packet in drafts/evercore-isi-equities-sales-trading-2028.md).
+- **#2: this one, Equities Equity Research 2028.** It's the same Evercore ISI equities platform, and research is the product ISI's sales desk sells. Your strongest evidence is research: healthcare coverage at the Hall Street Fund, the Merck thesis, and the Point72 Li Auto model. Healthcare is one of the sectors ISI names. The summer ends in an in-depth stock pitch, which you already do for the fund. Equity research also feeds both of your targets: the S&T sales seat and asset management.
+- **Passed over:**
+  - every M&A / Strategic Advisory analyst program (Kenneth 10-27: "M&A is not a target")
+  - ECM, Private Capital Markets, Structured Capital Solutions, Ratings Advisory, Liability Management & Restructuring, Strategic Defense, Real Estate, Private Capital Advisory / Private Funds (all banking seats)
+  - Wealth Management SA 2027 (eligible: no; the requisition says "Junior (Class of 2028)")
+  - all associate, full-time, and EMEA programs
+
+## Eligibility, from the live posting (2026-11-02)
+- "graduation date between December 2028 and June 2029". You graduate May 2029, so **yes**.
+- "Minimum overall GPA of 3.5". You have 3.9, so **yes**.
+- "Accounting, security analysis, and financial modeling skills". Evidence: Acquisition Network (CIMs, P&Ls, full statements on 300+ companies) and the Point72 three-statement model / DCF / comps.
+- Window: "Applications open September 9, 2026, and close November 15, 2026 ... Applications will not be reviewed on a rolling basis."
+
+## Packet
+
+**Attach:** `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`. It leads with "Investment Experience": the Merck thesis, then Li Auto, so the research is the first thing an ER reader sees. The S&T (Evercore ISI) page leads with sales, which is right for the S&T application and wrong for this one.
+
+### Cover letter / statement of interest (paste)
+> I cover healthcare for the Hall Street Fund, Seton Hall's student-managed investment fund, and I wrote the thesis behind its 200-share Merck & Co. position. I build those views from company filings, sell-side estimates and macro data, then defend them to an investment committee that can vote them down. I want to learn to do that work at the standard of a firm whose research is the product.
+>
+> I am a Mathematical Finance sophomore at Seton Hall with a 3.9, graduating May 2029. On a Point72 equity research case I built the three-statement model, DCF and comparable company analysis behind a Buy-rated pitch on Li Auto. As a deal-sourcing intern at Acquisition Network, I read CIMs, P&Ls and full financial statements on more than 300 lower middle-market companies. Reading a business from its statements is routine for me.
+>
+> I also hold myself to the market. I built a model of the Federal Reserve's reaction function, benchmarked it against the fed funds futures strip, and published that the market beat it. A research view is only worth something if it says what consensus is missing, and I would rather find out early when mine isn't.
+>
+> Evercore ISI's coverage includes healthcare, the sector I already follow. The summer ends in a stock pitch, which is the work I want to be measured on.
+
+*(~230 words. Every figure is on the attached BUYSIDE-SELLSIDE page, which carries Hall Street Fund, Point72, the FOMC engine, Acquisition Network and the 3.9 per bullet_check 2026-11-02.)*
+
+### Short-answer bank
+**Why equity research?**
+> Because the part of the fund work I'd do for free is the research: taking a company apart from its filings and deciding what the market has wrong. A summer assigned to one senior analyst and one sector is the fastest way to learn what that looks like when clients pay for it.
+
+**Why Evercore ISI?**
+> Independence. At ISI the research is the product, not an input to something else being sold, and ISI's coverage includes healthcare, the sector I already cover for our fund.
+
+**Which sector?** Healthcare first: it's the sector you cover and the Merck thesis is real. If they ask for a second, say it only if you can defend it.
+
+**Pitch me a stock.** **YOURS.** The internship ends in one, so prepare it before the interview, not at it. Route it to `belfort` the moment this converts.
+
+### What's missing: you must supply
+1. The Evercore account login (shared with the S&T application).
+2. The final click. Remember the two-application rule: submitting this plus S&T uses both Evercore slots for this cycle.
+3. Transcript, if the form asks.
