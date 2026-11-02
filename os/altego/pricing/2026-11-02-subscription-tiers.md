@@ -14,7 +14,7 @@
 |---|---|---|---|
 | **Free: Reveal** | $0 | The test; the full reveal and the card; compare cards with friends; the Origin Report; Daily Insight; the first week of your plan; a small daily mentor allowance once the model is on | Yes, except the mentor (no model key) and a "first week" limit (no paywall exists) |
 | **Core** | $19.99/mo | The full Higher-Self plan (Pathway, Weekly plan, Trajectory), courses, gym, hobbies and routines matched to your archetype, Astra's deeper tabs (Field Map, Reflection, Life Phase), progress history, **a small matched group that holds you to the plan** (Kenneth, 11-02: the group belongs in Core), the AI mentor at a standard daily allowance | Plan, catalogs and Astra tabs are live. Mentor: limits live, model key off. Group: Brotherhood invites and matching aren't wired |
-| **Circle** | $49.99/mo | **Kenneth's definition, 11-02 ("keep it like that for now"):** everything in Core, plus exclusive courses; choose your own mentors and connect with them; wider access to people beyond your group; post more | **Not yet.** No exclusive-course set, no mentor choice (one scripted mentor today), no community beyond the group |
+| **Circle** | $49.99/mo | **Kenneth's definition, 11-02 ("keep it like that for now"):** everything in Core, plus exclusive courses; choose your own **real** mentors and connect with them (see "Circle with real mentors" below); wider access to people beyond your group; post more | **Not yet.** No exclusive-course set, no mentor choice (one scripted mentor today), no community beyond the group |
 
 ## Other plans
 
@@ -43,5 +43,28 @@
 ## Risks
 - **$19.99 is the top of the band.** It matches Purpose's reported mentor price and sits above Rosebud and Finch. Without the live mentor, Core is a plan and catalogs, so the price test may say lower.
 - **Groups that go quiet churn Core.** A group of strangers that stalls in week two takes the $19.99 tier with it. Run one free pilot group before charging.
-- **"Choose and connect with your mentors" needs one call:** AI mentor personas you pick (cheap, buildable on the existing mentor) or real people you can reach (a staffing and safety job). The answer sets Circle's cost.
+- **Mentors are REAL PEOPLE (Kenneth, 11-02 ~16:10).** His idea: Circle gets a real mentor who guides you, close to a personal advisory board; whether it replaces the AI mentor is open ("it really depends"). See the next section.
+
+## Circle with real mentors (Kenneth's direction, 11-02; shape proposed by PRISM)
+
+**Economics per Circle user per month** (web via Stripe at the standard 2.9% + 30c leaves about $48.24 of $49.99; the App Store at 15% leaves about $42.49). Mentor pay rates are assumptions, not quotes:
+
+| Format | Mentor cost/user at $30/h | at $60/h | Margin left (web) |
+|---|---|---|---|
+| 1:1, 60 min a month | $30.00 | $60.00 | $18.24 / **-$11.76** |
+| 1:1, 30 min a month | $15.00 | $30.00 | $33.24 / $18.24 |
+| Pod of 8: one 60-min group call + 1h async a month | $7.50 | $15.00 | $40.74 / $33.24 |
+
+So $49.99 can't buy an hour a month of a well-paid expert. It does cover a **pod**, or a **short 1:1**.
+
+**Proposed shape:**
+1. **One real mentor per pod of about 8 Circle members**, matched by goal and archetype: a monthly group call plus async check-ins in the app. That's the "advisory board" feel without 1:1 cost.
+2. **Keep the AI mentor in every paid tier, Circle included.** It's there daily and at 2am, which a person isn't. It also prepares the human's sessions: with the member's consent, the AI writes the mentor a one-page brief on progress, so 15 minutes of human time goes a long way.
+3. **The "board" upgrade:** a rotating guest mentor each month (a different lane: career, training, mindset) in the pod call, instead of three 1:1 mentors.
+
+**Supply:** start with 3-5 people Kenneth knows (Seton Hall alumni, his network), paid per session. Later, members who finished a Circle year can become mentors.
+
+**Safety (the age floor is 16):** a 16- or 17-year-old matched with an adult stranger is a child-safety problem. Either Circle is 18+ at launch, or contact with minors stays in-app, logged, and with background-checked mentors only. ultron owns the call. Mentors also need a written scope (not therapy, not financial advice) and a crisis-escalation path.
+
+**Test before building anything:** run Circle by hand. Offer it to finishers; for the first 5 who say yes, Kenneth matches each one to a mentor over email and Calendly. No code, no mentor app. If nobody says yes at $49.99, nothing was built for it.
 - **Every number in this file is a proposal.** No price has been shown to a user.
