@@ -240,6 +240,17 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   (`matthew-casamassima`, `trey-valentine`, `deen-hussain`) were false positives where a draft
   already exists under a heading other than `## Draft` (one of them already sent 10-28). Zero
   genuine non-padding draft today. Full detail in `areas/network/extro/state.md`, 2026-11-02 entry.
+  **Re-confirmed fresh 2026-11-02 (2nd invocation today, goal-run):** did not trust the entry above on
+  faith — re-ran the gate independently (`people=805/20 PASS, draftsToday=0/2 FAIL`, unchanged) and
+  re-parsed `connect/queue.json` (still generated 2026-11-01T21:10, 8 moves, zero `in_crm:false`) with
+  a script rather than reading the prior note's numbers. Confirmed both `open_draft:false` items
+  independently by opening the contact files themselves: `john-novak.md` carries a live dated draft
+  in `connect/drafts/2026-11-01.md` (send 2026-11-03) — stale queue flag, not a gap; `jack-cameron.md`'s
+  only new touchpoint since 10-29 is the LinkedIn reply itself, still unread in this session (digest-only,
+  no LinkedIn connector) — same irreducible Kenneth-read block, not re-derivable by research. Did not
+  re-run the full 34-hit CRM sweep (nothing on disk changed since the first pass today: no new files, no
+  queue regen), since re-running an unchanged sweep for the same answer is the padding this file's own
+  lessons warn against. Zero new increment. No checklist box touched.
   **Re-confirmed fresh 2026-10-29 (3rd invocation today):** the first two goal-runs today already
   took the two live increments available — `jake-meneskie.md` and `joselito-abarca.md`, both
   entered from yesterday's send sheet, both correctly blocked `one-door-per-house` (Goldman Sachs
