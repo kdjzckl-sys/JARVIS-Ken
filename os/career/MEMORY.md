@@ -189,6 +189,12 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - The v6 mentor wording is fixed.
     - The WOW $3M+ is sourced to Kenneth's own statement.
     - C: hit 4 MB at 01:40 and was at 138 MB at 09:28.
+  - 11-02 09:45, deadlines CONFIRMED live:
+    - State Street 11-06 (Workday page)
+    - RBC Global Markets SA Origination DE 11-13 (Workday cxs API endDate, canApply true)
+    - Evercore ISI Equities S&T 2028 11-15 (tal.net text "close November 15, 2026")
+    - Standard Chartered Spring Insight US 15/11/2026
+    - All 4 packets exist in areas/career/drafts. Each portal waits on Kenneth signing in; there is no auto-submit.
   - 11-02 09:35: State Street Workday (closes 11-06) opened in Kenneth's Chrome, Apply Manually, cookies declined, stopped at "Create Account/Sign In". Kenneth signs in, then OUTCRY fills My Information / Experience / Questions from the drafts packet. Voluntary Disclosures and Submit are his.
     - Answered PRISM's routed question (open S&T programs) via SendMessage, from hunter's role files.
   - 11-02 01:30: Kenneth asked to "add a permission gate to autoapply". Staged at os/career/proposals/2026-11-02-auto-apply-permission-gate.md, needing a JARVIS decision because it reverses this OS's hard rule.
