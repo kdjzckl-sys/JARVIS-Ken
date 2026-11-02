@@ -1,141 +1,13 @@
 {
- "generated": "2026-11-01",
+ "generated": "2026-11-02",
  "dated": [
-  {
-   "slug": "nomura-ncram-summer-analyst-2027",
-   "employer": "Nomura Corporate Research and Asset Management Inc. (NCRAM)",
-   "role": "2027 Nomura Corporate Research & Asset Management (NCRAM) Summer Analyst Program",
-   "closes": "2026-11-01",
-   "safe": "2026-10-31",
-   "days": 0,
-   "work_mode": "in-person",
-   "pay": "paid",
-   "insight": false,
-   "score": 74,
-   "apply_url": "https://nomuracampus.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-4/candidate/so/pm/1/pl/1/opp/1570-2027-Nomura-Corporate-Research-Asset-Management-NCRAM-Summer-Analyst-Program/en-GB",
-   "time_to_submit": "~20 min",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
-   "file": "areas/career/roles/nomura-ncram-summer-analyst-2027.md",
-   "blocks": [
-    {
-     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
-      }
-     ]
-    },
-    {
-     "title": "Header",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "Nomura NCRAM · 2027 Nomura Corporate Research & Asset Management (NCRAM) Summer Analyst Program · closes 2026-11-01 (Nomura job board: \"New York 1 Nov 2026\"; no time, so submit by the evening of 10-31) · New York, 10 weeks · paid, \"$70,000 per year\" annualized.\nTime to submit: ~20 min. Create a nomuracampus.tal.net account, upload the BUYSIDE-SELLSIDE PDF, paste the letter, then the standard questions.\n\nThis is buy-side high-yield credit, not bank S&T. It's outside the insight-program brief. Skip it if you only want trading seats. It's here because your graduation date is inside the stated window, which is rare for a Summer 2027 seat."
-      }
-     ]
-    },
-    {
-     "title": "Where to apply",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "https://nomuracampus.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-4/candidate/so/pm/1/pl/1/opp/1570-2027-Nomura-Corporate-Research-Asset-Management-NCRAM-Summer-Analyst-Program/en-GB, then \"Login | Register\" and apply."
-      }
-     ]
-    },
-    {
-     "title": "CV variant + ATS result",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`. ATS 2026-10-27: hard checks pass (text layer, name, email, phone, LinkedIn; sections intact). Keyword coverage is 47%. \"Asset management\" and \"corporate research\" are flagged missing. Nothing to add: there's no credit or asset-management line to claim.\n\nHunter has not read the application form. It's behind the tal.net account wall."
-      }
-     ]
-    },
-    {
-     "title": "Tailored resume bullets: for any free-text \"experience\" box (all are on the attached page)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "- Investment Banking Intern (Deal Sourcing), Acquisition Network, Oct 2025 - Mar 2026: screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements, assessing business quality, earnings durability, customer concentration and acquisition fit; advanced 100+ to the pre-LOI stage.\n- Co-Vice President, Hall Street Fund (student-managed investment fund): produce healthcare-sector equity research and pitch to the investment committee; authored the thesis behind the fund's 200-share Merck & Co. allocation.\n- Point72 Equity Research Case Study, Oct 2025: built a three-statement model, DCF and comparable company analysis on Li Auto in a four-person team; delivered a Buy-rated pitch with sensitivity and an explicit risk/reward case.\n- Held the sector-level view behind sourcing decisions at Acquisition Network: where fragmentation, succession risk and multiple spreads made a vertical worth working."
-      }
-     ]
-    },
-    {
-     "title": "Cover letter: paste or upload as PDF (~200 words)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Dear NCRAM Recruiting Team,\n\nOver six months as a deal-sourcing intern at Acquisition Network, I read more than 300 lower middle-market companies through CIMs, P&Ls and full financial statements. The judgment was on business quality, earnings durability and customer concentration, and more than 100 of them moved forward to the pre-LOI stage. I'm a sophomore in Mathematical Finance at Seton Hall's Stillman School of Business, graduating May 2029 with a 3.9 GPA, and I'm applying to the 2027 NCRAM Summer Analyst Program.\n\nI haven't covered a high-yield issuer. What I have done is the screen that comes before it. I also held the sector-level view behind our sourcing, which is your posting's \"economic and industry trends\": where fragmentation, succession risk and multiple spreads made a vertical worth working. At the Hall Street Fund, our student-managed fund, I write healthcare-sector research for the investment committee, including the thesis behind our 200-share Merck & Co. allocation.\n\nThe step I want to learn is the one NCRAM's analysts take: carrying bottom-up work on an issuer through to a recommendation on its bonds, which is where the posting says research and trading skills meet. A summer covering issuers next to senior analysts and portfolio managers is how I'd learn what a credit view adds to the screen I already know.\n\nThe summer is full time and in person; during the academic semester I can work hybrid or remote only.\n\nKenneth Lionel"
-      }
-     ]
-    },
-    {
-     "title": "Short-answer bank",
-     "kind": "answers",
-     "items": [
-      {
-       "label": "Why NCRAM / why high-yield credit? (≤100 words)",
-       "text": "NCRAM is primarily a manager of US and global high-yield corporate bonds, researched bottom-up. In high yield, a company's earnings durability and customer concentration, the things I judged in deal sourcing, decide whether the issuer can carry its debt. NCRAM's analysts also recommend the securities they cover, so the research ends in a position, not a report. The posting says the program isn't rotational. I'd rather spend a summer on one desk's full process than sample four."
-      },
-      {
-       "label": "Tell us about an investment idea or analysis (≤150 words).",
-       "text": "In a four-person Point72 equity research case study in October 2025, we built a three-statement model, a DCF and a comparable company analysis on Li Auto and delivered a Buy-rated pitch with a sensitivity and an explicit risk/reward case. At the Hall Street Fund I authored the thesis behind the fund's 200-share allocation to Merck & Co. Both are equity work. The credit question I'd add to either one is how much debt the cash flow in that model could actually carry."
-      },
-      {
-       "label": "Organization and time management (if asked, ≤80 words).",
-       "text": "This semester I carry a full Mathematical Finance courseload, serve as Co-Vice President of the Hall Street Fund, and run two companies I founded, Auctus Systems & Ops and Alt. Ego. That only works if I decide each week what matters now and what can wait."
-      },
-      {
-       "label": "",
-       "text": "Expected graduation: May 2029. Major: BS Mathematical Finance, Stillman School of Business, Seton Hall University. GPA: 3.9 / 4.0. Authorized to work in the US for any employer: Yes. Sponsorship now or in the future (including CPT/OPT): No. (`areas/career/profile.yml`: \"US citizen or permanent resident - authorized without sponsorship\". Confirm it, because you attest to it.)"
-      }
-     ]
-    },
-    {
-     "title": "Referral path",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "None at NCRAM. `samir-patel.md` is at Nomura Securities International (the broker-dealer), cold. No ask on a window this short."
-      }
-     ]
-    },
-    {
-     "title": "What's missing: Kenneth must supply",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "The decision: this is buy-side credit research, not a trading seat. Your call whether it fits."
-      },
-      {
-       "label": "",
-       "text": "The tal.net account, the EEO fields and \"how did you hear\". Then submit."
-      },
-      {
-       "label": "",
-       "text": "Possibly an unofficial transcript."
-      }
-     ]
-    }
-   ]
-  },
   {
    "slug": "state-street-markets-rising-junior-summer-2027",
    "employer": "State Street Corporation (State Street Markets)",
    "role": "State Street - Markets Rising Junior Summer Internship 2027",
    "closes": "2026-11-06",
    "safe": "2026-11-05",
-   "days": 5,
+   "days": 4,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
@@ -273,7 +145,7 @@
    "role": "2028 Equities: Sales & Trading Summer Intern Program - New York",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 14,
+   "days": 13,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
@@ -405,7 +277,7 @@
    "role": "Spring Insight Programme 2027 - US",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 14,
+   "days": 13,
    "work_mode": "in-person",
    "pay": "unpaid",
    "insight": true,
@@ -557,7 +429,7 @@
    "role": "Thrive Capital Summer Fellowship",
    "closes": "2026-12-11",
    "safe": "2026-12-10",
-   "days": 40,
+   "days": 39,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -660,6 +532,10 @@
       {
        "label": "",
        "text": "\"Summer in New York\" in A4 assumes you're available June–August 2027. Confirm that before you submit."
+      },
+      {
+       "label": "",
+       "text": "2026-11-01 20:55 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. 40 days. Its packet was missing from apply-queue.md (manifest #5 had no inline section since 10-30); the 11-01 rebuild restores it verbatim."
       }
      ]
     }
@@ -671,7 +547,7 @@
    "role": "Summer 2027 FOX Corporation Internship Program - Ad Sales",
    "closes": "2027-01-10",
    "safe": "2027-01-09",
-   "days": 70,
+   "days": 69,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -2859,7 +2735,7 @@
  "split": {
   "remote": 2,
   "hybrid": 2,
-  "in-person": 11,
+  "in-person": 10,
   "unverified-pay": 13
  }
 }
