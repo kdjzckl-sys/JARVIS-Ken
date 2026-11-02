@@ -16,6 +16,22 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-01, stark, 2nd pass)
+Nothing new to check off - re-verified the blocking condition git-only (no build/npm install
+this pass; this session opened under an active low-memory handoff warning, and a redundant
+worktree build for zero new information isn't worth risking the thread):
+- `mcp__neon__list_projects` (unscoped, 50-limit): still exactly the same 5 projects
+  (Auctus-Portal / Alt-Ego / auctus-portal-verify / WOW Brand Cockpit / Rev Engine) - no
+  wall-street-os project exists. Unchanged from this morning's pass.
+- Main checkout (`C:\Users\lionelke\Downloads\wall-street-os`): still on
+  `goal/2026-10-28-masterpiece`, HEAD still `3b76ef1c` (same commit, same timestamp as this
+  morning's note) - that other autonomous process has not advanced it further since.
+- Worktree (`wso-worktree-stark`): still tracking `feat/accounts-connectors` at `17640de`,
+  unchanged since 10-30. No drift on the tracked branch to re-gate.
+- **Needs Kenneth** (unchanged): provision a Neon (or Supabase) project for wall-street-os
+  and set `DATABASE_URL` + `WSO_ORG_ID`, or name an existing project to use. Nothing in this
+  checklist can move until then.
+
 ## Status note (2026-11-01, stark)
 Re-checked the only remaining unchecked item (Postgres parity) and the gate; still blocked,
 nothing new to check off - re-confirming rather than re-explaining:
