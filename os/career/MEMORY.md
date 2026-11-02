@@ -182,6 +182,13 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
   - 23:16: VC panel (5 lenses) and design panel (5 critics) ran as 2 general-purpose agents on Kenneth's explicit "run it anyway". Both panels' edits are applied in os/career/applications/auctus-pitch-deck-2026-11-reviewed.pptx (9 slides, all blocks fit).
     - Rejected the VC tagline "Lead engines, starting with commercial lenders" because it contradicts Kenneth's any-industry positioning. Used "Growth systems, starting with commercial lending".
     - VC flags to prep for: are the leads exclusive (1,000 lenders x 50k = 50M a month vs the 36M universe, so pools overlap)? The services-vs-software read. The part-time solo founder.
+  - 11-02 01:40 PRISM reply (os/altego/routed/2026-11-02-prism-reply-to-outcry-deck.md):
+    - The Forage "mismatch" is a deliberate alias design (10-13), so my flag was wrong.
+    - IDENTITY INTELLIGENCE is a registered mark (Reg. 4551031), banned in public copy.
+    - The Nov 1 kill lines fired; traction answers use the APPLICATION-CORE section 5 line (forms only).
+    - The v6 mentor wording is fixed.
+    - The WOW $3M+ is sourced to Kenneth's own statement.
+    - C: hit 4 MB at 01:40 and was at 138 MB at 09:28.
   - 11-02 01:30: Kenneth asked to "add a permission gate to autoapply". Staged at os/career/proposals/2026-11-02-auto-apply-permission-gate.md, needing a JARVIS decision because it reverses this OS's hard rule.
     - Design: Kenneth signs in; the agent fills, shows a review card, and clicks Submit only on the exact chat phrase "SUBMIT <role-slug>".
     - Limits: no accounts, passwords, IDs or CAPTCHAs; eligible:no never; 5 a day.
