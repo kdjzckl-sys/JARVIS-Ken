@@ -251,6 +251,18 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   re-run the full 34-hit CRM sweep (nothing on disk changed since the first pass today: no new files, no
   queue regen), since re-running an unchanged sweep for the same answer is the padding this file's own
   lessons warn against. Zero new increment. No checklist box touched.
+  **Re-confirmed fresh 2026-11-02 (3rd invocation today, goal-run):** `connect/queue.json` had
+  regenerated since the last check — timestamp 2026-11-02T10:45:55, replacing the 11-01T21:10 file both
+  earlier passes today read — so this was genuinely new evidence, not a repeat. New file: 7 moves, all
+  `in_crm: true`; three flagged `open_draft: false` (`matthew-a-johnson`, `nicholas-nelson`,
+  `michael-carswell`). Opened all three contact files directly: every one already carries a complete,
+  dated `## Draft` section — same stale-flag pattern as `john-novak` above. Per les-00070/032/056,
+  recomputed each draft's stated character/word count with `len()` against the literal quoted text:
+  Johnson 350/68, Nelson 393/74, Carswell 375/66 — all three match the file's recorded figures, no
+  staleness, no fix needed. Zero genuine gap, zero new increment. Worth flagging: two of the three
+  (Nelson, Carswell) are drafts whose *send* date (10-23, 10-20) is now 13 days overdue — the FAIL stays
+  Kenneth's action, and the unsent backlog he needs to work from is getting older, not shorter. No
+  checklist box touched (none open). Full detail in `areas/network/extro/state.md`, 2026-11-02 entry.
   **Re-confirmed fresh 2026-10-29 (3rd invocation today):** the first two goal-runs today already
   took the two live increments available — `jake-meneskie.md` and `joselito-abarca.md`, both
   entered from yesterday's send sheet, both correctly blocked `one-door-per-house` (Goldman Sachs
