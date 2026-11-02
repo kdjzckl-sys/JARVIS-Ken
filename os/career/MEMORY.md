@@ -189,6 +189,12 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - The v6 mentor wording is fixed.
     - The WOW $3M+ is sourced to Kenneth's own statement.
     - C: hit 4 MB at 01:40 and was at 138 MB at 09:28.
+  - 11-02 ~10:00: all 4 portals are staged in Kenneth's Chrome at their sign-in pages, with non-essential cookies declined:
+    - State Street: tab 832064599, Workday Sign In
+    - RBC: tab 832064605, Workday shows "Create Account" first, so Kenneth may not have an RBC account. The real cutoff is 11-12 11:59 PM ("accepted until 11:59 PM on the day prior").
+    - Evercore ISI: tab 832064620, tal.net with Login | Register
+    - Standard Chartered: tab 832064621, SuccessFactors career2 sign-in
+    - The 4 packets' grad dates all read May 2029, and all are eligible: yes. Nothing filled yet; waiting on Kenneth's sign-in.
   - 11-02 09:45, deadlines CONFIRMED live:
     - State Street 11-06 (Workday page)
     - RBC Global Markets SA Origination DE 11-13 (Workday cxs API endDate, canApply true)
