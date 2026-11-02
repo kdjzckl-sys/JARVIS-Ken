@@ -1,0 +1,644 @@
+{
+"Atlantic City": {
+"code": "AT0848",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Atlantic County": {
+"code": "AT0854",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Borough of Allenhurst": {
+"code": "AL4036",
+"status": 200,
+"hits": [],
+"n_rows": 10
+},
+"Borough of Allentown": {
+"code": "AL0466",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Atlantic Highlands": {
+"code": "AT0153",
+"status": 200,
+"hits": [],
+"n_rows": 15
+},
+"Borough of Barnegat Light": {
+"code": "BA1585",
+"status": 200,
+"hits": [],
+"n_rows": 4
+},
+"Borough of Bay Head": {
+"code": "BA1546",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Beach Haven": {
+"code": "BE0382",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Beachwood": {
+"code": "BE0372",
+"status": 200,
+"hits": [
+{
+"ord": "Ord. No. 2026-20",
+"adopted": "2026-09-16",
+"subject": "Building and Housing Amendment Ch 10"
+}
+],
+"n_rows": 24
+},
+"Borough of Belmar": {
+"code": "BE4028",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Bernardsville": {
+"code": "BE0284",
+"status": 200,
+"hits": [],
+"n_rows": 12
+},
+"Borough of Bloomingdale": {
+"code": "BL0149",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Bound Brook": {
+"code": "BO3867",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Bradley Beach": {
+"code": "BR2100",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Brielle": {
+"code": "BR0342",
+"status": 200,
+"hits": [],
+"n_rows": 6
+},
+"Borough of Caldwell": {
+"code": "CA1417",
+"status": 200,
+"hits": [],
+"n_rows": 4
+},
+"Borough of Cape May Point": {
+"code": "CA0524",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Carteret": {
+"code": "CA1020",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Chatham": {
+"code": "CH0482",
+"status": 200,
+"hits": [],
+"n_rows": 12
+},
+"Borough of Chester": {
+"code": "CH1917",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Cliffside Park": {
+"code": "CL4038",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Deal": {
+"code": "DE4069",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Dunellen": {
+"code": "DU0547",
+"status": 200,
+"hits": [
+{
+"ord": "Ord. No. 2026-18",
+"adopted": "2026-09-08",
+"subject": "Property Maintenance Amendment Ch 217"
+}
+],
+"n_rows": 5
+},
+"Borough of East Newark": {
+"code": "EA4039",
+"status": 200,
+"hits": [],
+"n_rows": 2
+},
+"Borough of East Rutherford": {
+"code": "EA1769",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Eatontown": {
+"code": "EA0040",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Elmwood Park": {
+"code": "EL0259",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Borough of Englishtown": {
+"code": "EN0842",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Borough of Essex Fells": {
+"code": "ES2826",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Fair Haven": {
+"code": "FA4060",
+"status": 200,
+"hits": [
+{
+"ord": "Ord. No. 2026-15",
+"adopted": "2026-10-26",
+"subject": "Property Maintenance Amendment Ch 14"
+}
+],
+"n_rows": 14
+},
+"Borough of Fair Lawn": {
+"code": "FA1754",
+"status": 200,
+"hits": [],
+"n_rows": 45
+},
+"Borough of Fanwood": {
+"code": "FA0422",
+"status": 200,
+"hits": [
+{
+"ord": "Ord. No. 26-13-R",
+"adopted": "2026-10-05",
+"subject": "Parks and Recreation Areas: Facility Rentals; Rules and Regulations Amendment Ch 209 Art II"
+}
+],
+"n_rows": 11
+},
+"Borough of Farmingdale": {
+"code": "FA4091",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Florham Park": {
+"code": "FL0846",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Franklin": {
+"code": "FR1843",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Franklin Lakes": {
+"code": "FR0465",
+"status": 200,
+"hits": [],
+"n_rows": 6
+},
+"Borough of Garwood": {
+"code": "GA1932",
+"status": 200,
+"hits": [],
+"n_rows": 2
+},
+"Borough of Glen Gardner": {
+"code": "GL1524",
+"status": 200,
+"hits": [],
+"n_rows": 2
+},
+"Borough of Glen Rock": {
+"code": "GL0868",
+"status": 200,
+"hits": [],
+"n_rows": 9
+},
+"Borough of Haddon Heights": {
+"code": "HA0470",
+"status": 200,
+"hits": [],
+"n_rows": 5
+},
+"Borough of Haledon": {
+"code": "HA0911",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Harrington Park": {
+"code": "HA0263",
+"status": 200,
+"hits": [],
+"n_rows": 10
+},
+"Borough of Harvey Cedars": {
+"code": "HA6631",
+"status": 200,
+"hits": [],
+"n_rows": 20
+},
+"Borough of Hasbrouck Heights": {
+"code": "HA1233",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Hawthorne": {
+"code": "HA0182",
+"status": 200,
+"hits": [],
+"n_rows": 8
+},
+"Borough of High Bridge": {
+"code": "HI1180",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Borough of Highland Park": {
+"code": "HI2786",
+"status": 200,
+"hits": [],
+"n_rows": 6
+},
+"Borough of Highlands": {
+"code": "HI4100",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Interlaken": {
+"code": "IN4101",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Borough of Island Heights": {
+"code": "IS0521",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Jamesburg": {
+"code": "JA4104",
+"status": 200,
+"hits": [],
+"n_rows": 5
+},
+"Borough of Keansburg": {
+"code": "KE4105",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Kenilworth": {
+"code": "KE0695",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Borough of Keyport": {
+"code": "KE3913",
+"status": 200,
+"hits": [],
+"n_rows": 19
+},
+"Borough of Kinnelon": {
+"code": "KI0423",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Lake Como": {
+"code": "LA4102",
+"status": 200,
+"hits": [],
+"n_rows": 11
+},
+"Borough of Lakehurst": {
+"code": "LA4045",
+"status": 200,
+"hits": [],
+"n_rows": 44
+},
+"Borough of Lavallette": {
+"code": "LA0248",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Lincoln Park": {
+"code": "LI0914",
+"status": 200,
+"hits": [],
+"n_rows": 4
+},
+"Borough of Little Ferry": {
+"code": "LI0718",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Borough of Little Silver": {
+"code": "LI4031",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Madison": {
+"code": "MA0608",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Manasquan": {
+"code": "MA0368",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mantoloking": {
+"code": "MA4063",
+"status": 200,
+"hits": [],
+"n_rows": 3
+},
+"Borough of Manville": {
+"code": "MA4094",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Matawan": {
+"code": "MA1543",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Medford Lakes": {
+"code": "ME1961",
+"status": 200,
+"hits": [
+{
+"ord": "Ord. No. 734",
+"adopted": "2026-10-14",
+"subject": "Certificates of Change in Occupancy/Ownership; Fire Prevention Amendment; Sewers: Rates and Charges Amendment Ch 122 , Ch 190 Art "
+}
+],
+"n_rows": 1
+},
+"Borough of Mendham": {
+"code": "ME0530",
+"status": 200,
+"hits": [],
+"n_rows": 27
+},
+"Borough of Metuchen": {
+"code": "ME1460",
+"status": 200,
+"hits": [],
+"n_rows": 5
+},
+"Borough of Middlesex": {
+"code": "MI0188",
+"status": 200,
+"hits": [],
+"n_rows": 16
+},
+"Borough of Midland Park": {
+"code": "MI0485",
+"status": 200,
+"hits": [],
+"n_rows": 16
+},
+"Borough of Milford": {
+"code": "MI0903",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Millstone": {
+"code": "MI4042",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Milltown": {
+"code": "MI0642",
+"status": 200,
+"hits": [],
+"n_rows": 11
+},
+"Borough of Monmouth Beach": {
+"code": "MO3812",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Morris Plains": {
+"code": "MO0731",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mount Arlington": {
+"code": "MO1481",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mount Ephraim": {
+"code": "MO0405",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Mountain Lakes": {
+"code": "MO1514",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Neptune City": {
+"code": "NE0577",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Borough of Netcong": {
+"code": "NE0413",
+"status": 200,
+"hits": [],
+"n_rows": 3
+},
+"Borough of New Milford": {
+"code": "NE0287",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of New Providence": {
+"code": "NE1158",
+"status": 200,
+"hits": [],
+"n_rows": 8
+},
+"Borough of North Arlington": {
+"code": "NO0519",
+"status": 200,
+"hits": [],
+"n_rows": 8
+},
+"Borough of North Caldwell": {
+"code": "NO0390",
+"status": 200,
+"hits": [],
+"n_rows": 18
+},
+"Borough of North Haledon": {
+"code": "NO1017",
+"status": 200,
+"hits": [],
+"n_rows": 10
+},
+"Borough of North Plainfield": {
+"code": "NO4107",
+"status": 200,
+"hits": [
+{
+"ord": "Ord. No. 26-17",
+"adopted": "2026-10-26",
+"subject": "Building and Housing Amendment Ch 10"
+}
+],
+"n_rows": 5
+},
+"Borough of Ocean Gate": {
+"code": "OC1114",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Oceanport": {
+"code": "OC0304",
+"status": 200,
+"hits": [],
+"n_rows": 11
+},
+"Borough of Old Tappan": {
+"code": "OL1906",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Borough of Palisades Park": {
+"code": "PA1089",
+"status": 200,
+"hits": [],
+"n_rows": 1
+},
+"Borough of Park Ridge": {
+"code": "PA0433",
+"status": 200,
+"hits": [],
+"n_rows": 5
+},
+"Borough of Peapack & Gladstone": {
+"code": "PE4110",
+"status": 200,
+"hits": [],
+"n_rows": 2
+},
+"Borough of Penns Grove": {
+"code": "PE0949",
+"status": 200,
+"hits": [],
+"n_rows": 86
+},
+"Borough of Pine Beach": {
+"code": "PI1165",
+"status": 200,
+"hits": [],
+"n_rows": 4
+},
+"Borough of Pine Hill": {
+"code": "PI4111",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Point Pleasant": {
+"code": "PO0252",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Point Pleasant Beach": {
+"code": "PO4112",
+"status": 200,
+"hits": [],
+"n_rows": 17
+},
+"Borough of Pompton Lakes": {
+"code": "PO0300",
+"status": 200,
+"hits": [],
+"n_rows": 0
+},
+"Borough of Prospect Park": {
+"code": "PR0441",
+"status": 200,
+"hits": [],
+"n_rows": 71
+},
+"Borough of Raritan": {
+"code": "RA0205",
+"status": 200,
+"hits": [],
+"n_rows": 0
+}
+}
