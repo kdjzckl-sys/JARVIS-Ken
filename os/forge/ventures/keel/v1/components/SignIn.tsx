@@ -43,8 +43,8 @@ export function SignIn({ devLogin, google, error }: { devLogin: boolean; google:
         </div>
         <h1>Decisions drafted while you were away.</h1>
         <p>
-          Keel reads your mail and calendar on a schedule, drafts the replies, moves and follow-ups that need you, and pushes when they
-          are ready. You approve, hold or kill each one. Nothing goes out until you approve it.
+          Keel reads your Gmail and Calendar on a schedule, read-only, drafts the replies, moves and follow-ups that need you, and pushes
+          when they are ready. Approve opens a draft in Gmail and you send it there. Keel never sends anything.
         </p>
         <div className="actions">
           {google && (
@@ -59,6 +59,11 @@ export function SignIn({ devLogin, google, error }: { devLogin: boolean; google:
           )}
         </div>
         {!google && !devLogin && <p className="note">Sign-in isn't switched on for this server yet.</p>}
+        <p className="note">
+          <a className="inline-link" href="/privacy">
+            What Keel reads, keeps and deletes
+          </a>
+        </p>
         {devLogin && (
           <p className="note">The test user is Rae Calder, an invented person whose inbox and calendar are a fixture on example.com.</p>
         )}

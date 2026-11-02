@@ -151,6 +151,9 @@ $$;
 alter table keel.worker_runs drop constraint worker_runs_status_check;
 alter table keel.worker_runs add constraint worker_runs_status_check
   check (status in ('running', 'ok', 'paused_budget', 'needs_reconsent', 'error'));
+alter table keel.worker_runs drop constraint worker_runs_trigger_check;
+alter table keel.worker_runs add constraint worker_runs_trigger_check
+  check (trigger in ('cron', 'cli', 'dev', 'test', 'onboarding'));
 grant delete on keel.worker_runs to keel_user;
 
 -- ---------------------------------------------------------------------------- what Keel knows about you

@@ -74,7 +74,7 @@ export interface WorkerDeps {
   deadlineAt?: number;
 }
 
-export type RunTrigger = "cron" | "cli" | "dev" | "test";
+export type RunTrigger = "cron" | "cli" | "dev" | "test" | "onboarding";
 
 export interface UserPassResult {
   userId: string;
