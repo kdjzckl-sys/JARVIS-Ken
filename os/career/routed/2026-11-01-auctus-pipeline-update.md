@@ -39,5 +39,11 @@ He chose this himself, without the Board. The staged Board brief (os/career/2026
 - **Kenneth's clarification (~22:20 ET, verbatim):** "the deal isn't calucated for the realtors (based of the leads i give them and their current revenues and the expected growth i'm providing with the deals is how i calculated the acv) the 35-50k is per month"
   - Big deal: **$35-50k per month** (about $420-600k a year), unsigned.
   - Realtors: the $5-10k/mo is **Kenneth's projection** from the leads he gives them, their current revenue and the growth he expects. **Nothing has been quoted or agreed.** On the application, call it "pilots, with pricing set from results" (outcome-based), not ACV.
+- **Kenneth's answers to the three YC questions (~22:30 ET, verbatim):** "1. the client get 50k leads for commerical lending;finding people who need capital for their business etc. 2. It does most of it, i program it to do it that way; depends on how big the project is. 3. the client won't walk because I'm the first that can produce this for him so far"
+  - OUTCRY's read: position Auctus as AI lead generation sold by vertical (commercial lenders first, realtors second), not as "AI consulting".
+    - Unit price: 50k leads at $35-50k/mo is about $0.70-1.00 a lead.
+    - Answer 2 needs a measured figure: Kenneth's hours per 50k batch.
+    - Answer 3 is weak as it stands. Being first is not a moat in commercial-lending leads. The case for retention is the client's cost per funded loan compared with his current sources, so plan to measure that in month one.
+    - Expect diligence questions on where the data comes from and on outreach compliance (TCPA, CAN-SPAM).
 - **"Other ideas" field:** Alt. Ego, one line. PRISM owns that story, so keep it to a name and a sentence.
 - **Flag for Kenneth, don't decide:** YC expects full-time founders. Whether he would take a leave from school is his call.
