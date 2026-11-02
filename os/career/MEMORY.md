@@ -179,6 +179,7 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - "Stripe live" next to "$0" now says "takes payments; no paying clients yet".
     - $0.70-$1.00 a lead is list-tier pricing (UCC lists sell for $0.05-$0.75), so expect a quality question.
     - Panels 2 and 3 (VC, design) were refused by ram-floor (715 MB). The Chrome extension disconnected at ~22:58.
+  - Kenneth 23:05, positioning: Auctus targets ANY industry it understands, with projects so far in M&A, real estate and solar. It works only where it can improve the business in the short term, leading into the long term. Commercial lending is the current flagship (largest live deal), not the whole company. These are "projects", never "clients" (0 paying).
   - Kenneth is a SOPHOMORE as of fall 2026 (started Aug 2025, class of 2029). CLAUDE.md's "freshman" is stale; that's kernel, so I can't fix it.
   - Closes now: a16z speedrun SR008 11-01 11:59 PM PT (official); YC W27 11-02; ERA NYC 11-02.
   - Later: AwardX 11-14; Techstars Spring 2027 11-18; Thrive 12-11; Hult Prize 12-15 (aggregator; the same date as Holdfast's kill).
