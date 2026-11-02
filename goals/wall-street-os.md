@@ -367,6 +367,11 @@ don't touch that checkout's git). All four are code-only, local backend, no Kenn
 - [ ] **Neutrality check (W1)** - one check that walks every export dataset and both refresh/clone paths and
       proves no private row (`co_imp_*`, imported contacts, stages, activities, outreach, outcomes, the new
       activity log) of workspace A is readable from workspace B. Mutant: dropping the private filter fails it.
+- [ ] **Exclusivity ledger (Kenneth 11-02, decision R2: ON, 30-day window)** - a company a workspace actively
+      works (stage moved past "new", or a cadence started) is held back from every other workspace in the same
+      territory for 30 days. Other workspaces see it as unavailable with no hint of who holds it. Expiry and
+      release are logged in the activity log. Check: workspace B cannot surface, export or start a cadence on a
+      company workspace A holds; it can after the window; a mutant that skips the hold fails.
 
 ## Kenneth's hands (the loop never waits on these; it builds around them)
 1. Google Cloud OAuth client (one client for sign-in + Gmail + Sheets) - see the repo's
@@ -376,3 +381,5 @@ don't touch that checkout's git). All four are code-only, local backend, no Kenn
    WSO_SEC_CONTACT_EMAIL/URL.
 4. Hosting decision (a Node host with a persistent disk -> WSO_STATE_DIR, or Neon + migrations 0005/0006).
 5. Base44: connector needs his own /mcp authentication before any agent can use it.
+6. Success fees (decision R4, 11-02): counsel read on the fee structure (M&A broker / broker-dealer
+   registration) before any fee tied to a closing is offered, priced or coded. The loop builds no billing for it.

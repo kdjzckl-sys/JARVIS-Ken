@@ -49,14 +49,16 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
 - [ ] **Still-true recheck at hand-off**: the existing hand-off gate refuses a bridge row whose lot gained a
       satisfaction since its `checked_at`, alongside the existing listing and DOS-zone rechecks. Test proves it.
 - [ ] **Exclusivity ledger**: key = owner (person when known, else entity) x client x territory, with a window
-      (default 30 days until Kenneth sets it); hand-off refuses a key already handed to another client inside it.
+      (30 days: Kenneth said yes to exclusivity 11-02, decision R2); hand-off refuses a key already handed to
+      another client inside it.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
       any row from it goes to a hand-off.
 
 ## Kenneth's hands (the loop builds around these)
-1. Hand-audit 30 bridge rows (loan still open? named person really the LLC's officer?) -> accuracy with a Wilson
-   95% bound. Kill condition: under 90% open-confirmed, under 30% named, or the lender says it's the wrong lead.
-2. Ratify: the signal's tier, the exclusivity window, and adding `MTGE` to production doc types.
+1. ~~Hand-audit 30 bridge rows~~ Kenneth handed the audit to JARVIS 11-02 (decision R3). JARVIS runs it on the
+   research sample first, then re-runs it on the branch's own rows. Kill condition unchanged: under 90%
+   open-confirmed, under 30% named, or the lender says it's the wrong lead.
+2. Ratify: the signal's tier and adding `MTGE` to production doc types. (Exclusivity: ratified, 30 days.)
 3. Tell TORQUE what a lead for the commercial-lender prospect must contain (one of the 5 `[K: ...]` facts).

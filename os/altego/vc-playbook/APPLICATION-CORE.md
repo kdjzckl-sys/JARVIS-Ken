@@ -87,6 +87,7 @@ Stack: Node/Express, a single-page web app, Postgres on Neon, deployed on Render
 **Built, not live:**
 - a 6-digit sign-in code, so people in Instagram's browser can save (`97fa102`, waiting on a security gate, then email sign-in needs its sending domain)
 - staged 11-02, unpushed (`fix/forage-copy-2026-11-02` @ `765686a`, worktree `altego-wt/forage`): a Higher-Self module that still named the Deloitte simulation it no longer links to (now PwC, 4-5 hours per Forage; reaches users only after a prod `npm run db:seed`), and the /app meta descriptions without "identity-intelligence"
+- staged 11-02, unpushed, stacked on the line above (`fix/seeded-progress-2026-11-02` @ `58380e3`, same worktree): live Higher-Self showed every new user "6 modules completed" and "All gates met" before they'd done anything (3 seeded courses with modules 1-2 pre-marked done). Fixed for new and existing profiles. **Until it ships, never demo or screenshot Higher-Self's Pathway or Trajectory tab.**
 - iOS and Android apps (Capacitor): the native sign-in blocker is cleared, no store build yet
 
 **Not built:** the live AI mentor (no key on), Brotherhood invites and matching, any paid tier.
