@@ -21,3 +21,20 @@
 - Whether the free leads come from the pipeline engine or by hand.
 
 Nothing was sent or signed.
+
+## Update ~22:10 ET: Kenneth's decision and the task
+
+**Kenneth, verbatim:** "I'll apply with Auctus because i think thats what i need right now and i have the best chance with that company and the 3 realtors acv isn't fully determined but lets say monthly acv 5k-10k"
+
+He chose this himself, without the Board. The staged Board brief (os/career/2026-11-01-board-brief-lead-company.md) is now optional; it only matters if YC makes an offer.
+
+**Task for TORQUE: draft the YC application for Auctus**, as a file inside os/auctus/, before **Mon 2026-11-02, 8:00 PM PT (11:00 PM ET)**. Kenneth submits it himself at ycombinator.com/apply.
+- **Batch:** Early Decision for a later batch. W27 runs in person in SF Jan-Mar, during his semester; Summer 2027 fits school. Kenneth makes the final pick.
+- **Framing:** an AI-native service company, where software does the work and margins look like software. This matches YC's 2026 wishlists ("AI-native agencies" in Spring, "AI-native service companies" in Summer; check the wording at ycombinator.com/rfs) and Kenneth's own 10-17 framing, "Service-as-a-Software".
+- **Revenue line:** signed or paid revenue only. As of TORQUE's record that is $0. Pipeline gets its own line, labeled unsigned:
+  - One deal at $35-50k ("monthly ACV"; **confirm per month or per year**).
+  - Three realtors (Stanton + 2) at "$5-10k monthly ACV, not fully determined". This **replaces the $3k/mo he gave earlier tonight**. Confirm whether it's per realtor or combined.
+  - Use only figures that have actually been quoted to the client. "In negotiation" is fine; an estimate presented as a quote is not.
+  - Note the gap with the staged price card (Run from $900/mo, Managed from $2.5k, os/auctus/2026-10-04-offer-shape-proposal.md).
+- **"Other ideas" field:** Alt. Ego, one line. PRISM owns that story, so keep it to a name and a sentence.
+- **Flag for Kenneth, don't decide:** YC expects full-time founders. Whether he would take a leave from school is his call.

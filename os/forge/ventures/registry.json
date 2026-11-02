@@ -150,8 +150,8 @@
       ],
       "status": {
         "date": "2026-11-01",
-        "fact": "Pitch Council KILL 0-7 (votes cast 2026-11-01; 5 HIGH, 2 MEDIUM). Kenneth chose to hold the park and run the founder test. v1 phases 1-2 done (ultron re-gate SHIP at f6bb24ed, fake executor only) and frozen: no Google client, no real executor.",
-        "source": "os/forge/ventures/keel/council/2026-10-29/VERDICT.md; ANVIL session 2026-11-01 (Kenneth)"
+        "fact": "Pitch Council KILL 0-7 held, not applied. Kenneth then unfroze v1 for a DRAFTS-ONLY personalized build: each founder connects their own Gmail + Calendar (Google test mode, <=100 named users), Keel learns them only from what they connect, and nothing ever sends (Approve opens a pre-filled Gmail compose). The 10 founder calls start now on the static private link; the kill check is unchanged.",
+        "source": "ANVIL session 2026-11-01 (Kenneth, AskUserQuestion); os/forge/ventures/keel/v1/STARK-V11-BRIEF.md"
       },
       "kill_check": {
         "date": "2026-11-28",
@@ -165,7 +165,7 @@
         "rounds": 1,
         "run": "os/forge/ventures/keel/council/2026-10-29",
         "applied": false,
-        "held": "Kenneth 2026-11-01 (AskUserQuestion): hold, don't park; run the 10-founder prototype walkthrough first. v1 frozen after phase 2."
+        "held": "Kenneth 2026-11-01: hold, don't park; run the 10-founder test. Same session: v1 unfrozen for a drafts-only personalized build alongside the calls."
       }
     },
     {
