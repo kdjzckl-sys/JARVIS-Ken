@@ -190,7 +190,8 @@
     "auctus-pipeline",
     "auctus-content",
     "auctus-content-quality",
-    "enterprise-fortune-targets"
+    "enterprise-fortune-targets",
+    "propsignal-bridge-radar"
   ],
   "commands": [
     "torque",

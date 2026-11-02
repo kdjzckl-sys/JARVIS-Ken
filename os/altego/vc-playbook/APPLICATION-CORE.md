@@ -10,7 +10,7 @@ Rules (from `RAISE-PLAYBOOK-research-2026-10-20.md`): the number goes in the fir
 
 **16VC (settled 2026-10-20, from OUTCRY reading Kenneth's Gmail):** Kenneth was on the **waitlist** for 16VC Open Pitch (Sat Oct 31), not accepted into any 16VC program. It is **not a credential**: never cite it on any form, in the deck, or in "accelerator participation".
 
-**Pitch deck (2026-11-02):** the kept deck is OUTCRY's **v6**, `os/career/applications/altego-deck-v6.pptx` (+ `.pdf`), 10 slides, styled from the alt-ego.org CSS. Kenneth submitted it to TigerLaunch just after midnight 11-02. It is OUTCRY's file; PRISM reads it, never edits it. The 10-20 deck (`Downloads/altego-brand/altego-pitch-deck-2026-10-20.pdf`, artifact Jd3huk8UonUxmXBJKofpLA) is **superseded**: its PDF still shows [FILL]s on pp 1, 11 and 14, so never upload it.
+**Pitch deck (2026-11-02):** the kept deck is OUTCRY's **v6**, `os/career/applications/altego-deck-v6.pptx` (+ `.pdf`), 10 slides, styled from the alt-ego.org CSS. Kenneth submitted TigerLaunch (as Alt. Ego) just after midnight 11-02, which was before v6 existed (the v6 files are stamped 01:33 ET). So the judges saw an earlier OUTCRY deck, and nobody has recorded whether TigerLaunch's public deck link now serves v6. It is OUTCRY's file; PRISM reads it, never edits it. The 10-20 deck (`Downloads/altego-brand/altego-pitch-deck-2026-10-20.pdf`, artifact Jd3huk8UonUxmXBJKofpLA) is **superseded**: its PDF still shows [FILL]s on pp 1, 11 and 14, so never upload it.
 
 ## 1. What it is
 
@@ -126,17 +126,20 @@ Caveats: completes can over-count (audit B6), so hand-check the 6 before quoting
 - Learning: found the real drop-off from his own data when starts went to zero, and shipped the fix.
 - The gap is named: distribution. Zero posts so far, and he says so. The first person he'd add has grown a consumer app on short video. [FILL: an advisor's name, only if real]
 
-**Student, stated plainly, then the defusal:** Decided 10-18: if accepted to YC or speedrun, he takes a leave of absence and works on it full-time during the program. Programs that don't need a leave (Z Fellows, DRF, Techstars NYC hybrid) get "I keep building while in school." ERA NYC requires full-time [DECIDE: does the leave cover ERA; its deadline is 11-02].
+**Student, stated plainly, then the defusal:** Decided 10-18: if accepted to YC or speedrun, he takes a leave of absence and works on it full-time during the program. (Both of those went to Auctus on 11-01, so for Alt. Ego the leave question now only arises with YC Early Decision or ERA.) Programs that don't need a leave (Z Fellows, DRF, Techstars NYC hybrid) get "I keep building while in school." ERA NYC requires full-time [DECIDE: does the leave cover ERA; its deadline is 11-02].
 
 **Entity:** none on record. No stock issued; he'd own 100% at formation. A Delaware C-corp and the 83(b) are filed before any program money moves (he'd take Z Fellows' $10K).
 
 ## 7. How each program adapts the core
 
+**Which company goes where (Kenneth, 11-01, from OUTCRY's record in `os/career/MEMORY.md`):** YC W27 = **Auctus** ("best chance with that company", ~22:10 ET; TORQUE drafts it). speedrun SR008 = **Auctus** (23:20 ET). TigerLaunch = **Alt. Ego**. Alt. Ego's YC route is **Early Decision** for a later batch (OUTCRY: Summer 2027 fits school; rolling, no deadline tonight). PRISM has not checked YC's rules on two applications from one founder; read ycombinator.com before filing the second.
+
 | Program | Status on record (11-02) | Lead with | Length | Watch out for |
 |---|---|---|---|---|
-| TigerLaunch | **Submitted** just after midnight 11-02 with deck v6 (OUTCRY) | Problem + what's built | form | The "closes Oct 25" date in the old row came from a JS-only page as indexed; it was evidently wrong or the form stayed open. Finals April 2027, Princeton. |
-| YC (W27 or Early Decision) | Not recorded as submitted. **On-time deadline today, 11-02, 20:00 PT** | Traction line, then the prompt-1 finding | Long form | Re-adapt `APPLICATIONS-DRAFT.md` A1 from this file first |
-| speedrun SR008 | Window closed Nov 1; not recorded as submitted | Founder and team | 800-1000 chars | |
+| TigerLaunch | **Submitted as Alt. Ego** just after midnight 11-02, with a deck that predates v6 (see the deck note at the top) | Problem + what's built | form | The "closes Oct 25" date in the old row came from a JS-only page as indexed; the route bundle said Nov 1 (OUTCRY, 11-01). NYC regional Feb 27, 2027. |
+| YC W27 | **Auctus's application, not Alt. Ego's** (due 11-02, 20:00 PT) | n/a here | | Nothing for PRISM to file tonight |
+| YC Early Decision (Alt. Ego) | Not started; rolling | Traction line, then the prompt-1 finding | Long form | `APPLICATIONS-DRAFT.md` A1 still carries 10-20 facts: re-adapt from this file first |
+| speedrun SR008 | Window closed Nov 1. Kenneth chose **Auctus**; OUTCRY filled 11 fields and Kenneth owned Submit (whether he clicked it isn't in PRISM's records) | | | Not an Alt. Ego application |
 | ERA NYC W27 | Deadline 11-02; not recorded | Traction line + NYC | 500-1,000 chars per field, 31 fields | Full-time rule vs school; Team Member 2 is required for a solo founder |
 | Z Fellows | Not recorded as submitted (rolling) | Founder + what's built | 500-char answers | "Technical builders": lead with shipping |
 | Dorm Room Fund | Not recorded | Traction line + the flat weeks, told straight | gated | They track "whether conviction sharpens or softens" |

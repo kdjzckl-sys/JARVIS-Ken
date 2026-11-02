@@ -349,6 +349,25 @@ touching anything:
       `-AppDir wso-worktree-stark`. Not yet merged into the main checkout - see status note
       below on why that checkout is currently unsafe to touch.
 
+### Beat Relip (added 2026-11-02 by JARVIS on Kenneth's instruction: "intergrate what is structurally weak into the other builds like wso, propsignal, etc")
+Spec: `docs/goal-2026-10-28/RELIP-WEDGES.md` in the WSO repo (on the masterpiece checkout; copy it into the worktree,
+don't touch that checkout's git). All four are code-only, local backend, no Kenneth's hands needed. Build on
+`feat/accounts-connectors` in `wso-worktree-stark`, same rules as above.
+- [ ] **Receipted "why now" chips + freshness on company cards (W2)** - each signal on a card renders as a chip
+      naming its source record (URL or record id) and `checked_at`. A signal without a receipt renders no chip.
+      A signal older than its freshness window renders as stale, never as current. A check proves both
+      (a fixture card with an unreceipted signal shows 0 chips; an aged one shows "stale"), and a mutant of each
+      clause fails it.
+- [ ] **Radar settings + activity log per workspace (R1)** - owner-only settings: states, sectors, daily cap on
+      new targets surfaced; an append-only activity log (what the radar surfaced, when, why) readable by members.
+      Session-scoped workspace resolution and crossSiteDenied on the mutating route (hard rules above).
+- [ ] **5-touch / 18-day cadence as DRAFTS (W4, R3)** - a sequence writes up to 5 drafts over 18 days into the
+      user's own connected mailbox via the existing draft path; it stops the moment reply sync records a reply.
+      No send scope, no send endpoint; the existing refusal checks must still pass unchanged.
+- [ ] **Neutrality check (W1)** - one check that walks every export dataset and both refresh/clone paths and
+      proves no private row (`co_imp_*`, imported contacts, stages, activities, outreach, outcomes, the new
+      activity log) of workspace A is readable from workspace B. Mutant: dropping the private filter fails it.
+
 ## Kenneth's hands (the loop never waits on these; it builds around them)
 1. Google Cloud OAuth client (one client for sign-in + Gmail + Sheets) - see the repo's
    docs/SETUP-ACCOUNTS.md. Add himself as a test user until Google verification.

@@ -1,5 +1,7 @@
 # YC W27 + a16z speedrun SR008: application drafts
 
+> **Status 2026-11-02 (PRISM):** YC W27 and speedrun SR008 both went to **Auctus** on Kenneth's 11-01 call (OUTCRY's record), so neither section below is an Alt. Ego filing tonight. A1 is now the starting point for an Alt. Ego **YC Early Decision** application (rolling), and it still carries 10-20 facts: "freshman", the prompt-1 fix "ships this week", 14/5/68, Acquisition Network in the present tense. Re-adapt every answer from `APPLICATION-CORE.md` before pasting. A2 is dead.
+
 bugatti (CSO), 2026-10-18. Saved and checked by PRISM. **DRAFT ONLY.** Kenneth reads, edits and submits every word himself. No form has been opened, nothing has been sent.
 
 ## 2026-10-20 refresh (PRISM)
