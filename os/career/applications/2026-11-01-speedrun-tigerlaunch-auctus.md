@@ -43,20 +43,23 @@ Already filled on step 2: startup name, industry (Sales Enablement), founded Jan
 
 Positioning, per Kenneth 22:20: "we are an AI services firm we speciailize in many things we are growth operators". The commercial-lender lead engine is the flagship engagement, not the whole company.
 
+### TL-DESCRIPTION: REPLACE the step-2 "Describe your startup" text with this (fact-check fix)
+Auctus is an AI services firm of growth operators, built and run by a solo founder and the AI agents he built. We build and run AI systems that bring businesses new customers and revenue, priced on output and results instead of hours. Our flagship engagement is a lead engine for commercial lenders: it scores businesses on public web signals, plus SEC filings where a company has them, to find the ones likely to need financing. The first lender contract, 50,000 leads a month at $35k-$50k a month, is in negotiation and not yet signed.
+
 ### TL-MARKET (max 100 words)
-Our clients are businesses that grow by finding customers. There are more than 36 million U.S. small businesses (SBA Office of Advocacy, 2025), and most buy growth by the hour from agencies and consultants. We start with commercial lenders and loan brokers. Our assumption: 1,000 lenders and brokers at our first contract's price ($420k-$600k a year) is a $420M-$600M annual market, with realtors and other verticals on top. Near-term target: 10 lender clients by the end of 2027, or $4.2M-$6M in annual revenue. The trend: AI now does work that agencies staff with people.
+We score the universe of more than 36 million U.S. small businesses (SBA Office of Advocacy) and sell to the lenders who fund them: 4,336 FDIC-insured banks (FDIC, Q4 2025), about 1,380 certified CDFIs, and non-bank lenders, MCA funders and brokers. Our assumption: 1,000 lenders buying at the price in our first contract under negotiation ($420k-$600k a year) is a $420M-$600M annual market. Near-term target: 10 lender clients by the end of 2027, or $4.2M-$6M in annual revenue. Realtors and other verticals come on top. The trend: AI now does work that agencies staff with people.
 
 ### TL-COMPETITORS (max 200 words)
-Businesses buy growth today from marketing agencies, consultants, lead vendors and general B2B databases such as ZoomInfo and Apollo. Agencies bill for hours and headcount. Lead lists can be stale and shared across buyers. Databases tell you who a business is, not whether it is ready to buy. Auctus is different in how it works and how it charges: we build and run the growth system ourselves, software does most of the work, and we price on output and results instead of hours. For our first lender, that means 50,000 leads a month at about $0.70-$1.00 a lead, at software margins. Our edge today is speed: one founder who builds the systems and sells them. Over time, our moat is outcome data from every engagement (which leads became funded loans or closed deals), fed back into the systems.
+Lenders find borrowers today through loan marketplaces such as Lendio and Nav (businesses that already applied), MCA and business-loan lead vendors, UCC-filing list sellers, and general B2B data platforms such as ZoomInfo and Apollo; other businesses buy growth from agencies that bill for hours. Lists can be stale and shared across buyers. Databases tell you who a business is, not whether it is ready to borrow. Auctus is different in how it works and how it charges: we build and run the growth system ourselves, software does most of the work, and we price on output and results instead of hours. For our first lender, that means 50,000 leads a month at about $0.70-$1.00 a lead, at software margins. Our edge today is speed: one founder who builds the systems and sells them. Over time, our moat is outcome data from every engagement (which leads became funded loans or closed deals), fed back into the systems.
 
 ### TL-BEACHHEAD (max 50 words)
 Commercial lenders and loan brokers who already pay to find businesses that need capital. Our first contract is with one such lender, for 50,000 leads a month. Realtors are our second vertical, starting with three growth pilots.
 
 ### TL-GTM (max 100 words)
-Founder-led sales, one vertical at a time: win a flagship client, prove the results, then ask for introductions inside that client's network, where buyers know each other. Pricing is per output or per result, so a client can start small. Regulatory: we build from public sources (SEC filings and public web data), and outreach rules (TCPA for calls and texts, CAN-SPAM for email) are built into how leads are delivered and used. **YOU: confirm this compliance sentence is true as written.**
+Founder-led sales, one vertical at a time: win a flagship client, prove the results, then ask for introductions inside that client's network, where buyers know each other. Pricing is per output or per result, so a client can start small. Regulatory: we build from public business data (web signals, plus SEC filings where they exist), and outreach rules (TCPA for calls and texts, CAN-SPAM for email) are built into how leads are delivered and used. **YOU: confirm this compliance sentence is true as written.**
 
 ### TL-TRACTION (max 100 words)
-Pre-revenue. One commercial-lending contract is in negotiation: 50,000 leads a month at $35k-$50k a month ($420k-$600k a year), not yet signed. Three realtor pilots are lined up: each gets 10 free leads, then pricing tied to the results. The engine, a client portal with live Stripe billing, and the company itself were built solo and self-funded since January 2026.
+Pre-revenue. One commercial-lending contract is in negotiation: 50,000 leads a month at $35k-$50k a month ($420k-$600k a year), not yet signed. Three unpaid realtor pilots are lined up: each gets 10 free leads, then pricing tied to the results. The engine, a client portal that takes payments through Stripe (no paying clients yet), and the company itself were built solo and self-funded since January 2026.
 
 - **TL-REVENUE:** $0 (pre-revenue). A $35k-$50k/month contract is in negotiation.
 - **TL-USERS:** 0 paying customers. 1 lender in contract negotiation; 3 realtor pilots lined up.
@@ -64,10 +67,10 @@ Pre-revenue. One commercial-lending contract is in negotiation: 50,000 leads a m
 - **Fundraising:** Yes. **Investment taken:** No.
 
 ### TL-TEAM (max 100 words)
-Kenneth Lionel, solo founder. Mathematical Finance at Seton Hall (3.9 GPA, class of 2029). As an investment banking intern at Acquisition Network (Oct 2025 to Mar 2026), I screened 300+ acquisition targets through CIMs and P&Ls and took 100+ to pre-LOI, the same job of finding the right companies. I wrote the lead engine myself and have shipped eight software systems on my own, including a second startup, Alt. Ego.
+Kenneth Lionel, solo founder. Mathematical Finance at Seton Hall (3.9 GPA, class of 2029). As an investment banking intern at Acquisition Network (Oct 2025 to Mar 2026), I screened 300+ acquisition targets through CIMs and P&Ls and advanced 100+ to pre-LOI review, the same job of finding the right companies. I wrote the lead engine myself and have shipped eight software systems on my own, including a second startup, Alt. Ego.
 
 ### TL-MILESTONES (max 100 words)
-January 2026: founded Auctus. 2026: built the lead engine and a client portal with live Stripe billing, solo and self-funded. November 2026: first commercial-lending contract in negotiation (50,000 leads a month at $35k-$50k a month), and three realtor pilots lined up.
+January 2026: founded Auctus. 2026: built the lead engine and a client portal that takes payments through Stripe, solo and self-funded. November 2026: first commercial-lending contract in negotiation (50,000 leads a month at $35k-$50k a month), and three realtor pilots lined up.
 
 ### TL-GOALS (max 100 words)
 In the next two quarters:
