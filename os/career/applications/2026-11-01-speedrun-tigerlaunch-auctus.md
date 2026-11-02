@@ -71,6 +71,10 @@ I find and qualify businesses for a living. At WOW Brand (business development i
 
 **FINAL SET, 00:25. Kenneth confirmed "all of it is true". Paste these four:**
 
+**CORRECTION 00:22: WOW Brand ran May to Aug 2026 (ended). Use these two instead of the matching v3 versions below:**
+- RELEVANT EXPERIENCE v4 (919): same as v3, but "(business development intern, May to Aug 2026)".
+- TEAM v4 (542): "Right now the team is me. I'm the only founder, and I build, sell and deliver. This summer I closed $3M+ in payment processing at WOW Brand, and before that I screened 300+ acquisition targets in investment banking. I'm a full-time student, so I run Auctus on a fixed split: mornings on what moves the company forward, evenings on delivery for current projects. Auctus is a services firm: AI agents I built do the volume work, which is how one person can carry four projects at once. Funding would go first to compute and data infrastructure."
+
 **STARTUP DESCRIPTION v3 (772/800):**
 Auctus is an AI services firm of growth operators, run by a solo founder and the AI agents he built. We build and run AI systems that bring businesses new customers and revenue, priced on output and results, not hours. We enter industries we understand one at a time (projects so far in M&A, real estate and solar), and only where we can improve the business in the short term and compound it. Our flagship is a lead engine for commercial lenders: it scores businesses on public web signals, plus SEC filings where they exist, and delivers exclusive, ranked leads in monthly batches. Four projects are in negotiation, worth about $80k a month combined once finalized; none is signed yet. The limit today is compute: it all runs on one 16 GB laptop with no outside funding.
 

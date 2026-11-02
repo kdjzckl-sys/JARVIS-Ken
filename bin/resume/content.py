@@ -84,7 +84,7 @@ ACQ_B = {
  ],
 }
 
-WOW = dict(left="WOW Brand  |  New York, NY", right="Jul 2026 – Present",
+WOW = dict(left="WOW Brand  |  New York, NY", right="May 2026 – Aug 2026",  # Kenneth 2026-11-02: ended Aug, ran May-Aug
            sub="Business Development Intern — Outbound")
 WOW_B = {
  "full": [

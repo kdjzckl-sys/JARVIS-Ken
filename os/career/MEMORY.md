@@ -182,6 +182,7 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
   - 23:16: VC panel (5 lenses) and design panel (5 critics) ran as 2 general-purpose agents on Kenneth's explicit "run it anyway". Both panels' edits are applied in os/career/applications/auctus-pitch-deck-2026-11-reviewed.pptx (9 slides, all blocks fit).
     - Rejected the VC tagline "Lead engines, starting with commercial lenders" because it contradicts Kenneth's any-industry positioning. Used "Growth systems, starting with commercial lending".
     - VC flags to prep for: are the leads exclusive (1,000 lenders x 50k = 50M a month vs the 36M universe, so pools overlap)? The services-vs-software read. The part-time solo founder.
+  - WOW Brand ran MAY to AUG 2026 and has ENDED (Kenneth 11-02). The resume said "Jul 2026 – Present"; fixed in bin/resume/content.py. Write it in past tense, and never "before Auctus" (Auctus started Jan 2026).
   - Kenneth 11-02 00:20, his own claims (use only as he states them):
     - At WOW Brand he "closed 3M+ in payment processing".
     - Auctus has 4 projects in negotiation worth "upwards of 80k per month" once finalized, by his own calculation. That figure is a projection, never revenue.
