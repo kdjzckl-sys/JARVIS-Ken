@@ -5502,3 +5502,11 @@ The queue was regenerated at 12:16 and carried two moves this morning's pass had
 - **Drafted 4 new texts:** john-novak (report-back), schuville, kilarski, grayer. Re-dated nelson-pena and vina-reddy in place (dead call days).
 - **Kenneth-only blockers:** read Jack Cameron's 10-29 reply and book the call (warmest live thread). Al Savastano's report-back is still unsent, which keeps the Lazard intro route (nelson-pena, sandeep-sadineni) closed.
 - Live text: `areas/network/connect/drafts/2026-11-01.md`. Nothing sent.
+
+
+## 2026-11-02 12:56 — extro daily pass
+- Queue regenerated (`daily.py queue`, 10:45): 8 extro moves + 15 follow-ups. Drafted 3 queue texts (matthew-a-johnson, nicholas-nelson, michael-carswell), fixed 1 open draft in place (pete-desantis), reviewed 2 with no change (michael-waldron, ryan-rudnick), held 2 (nelson-pena: intro route dead; paige-fisher: no published hours). 15 follow-ups: 14 already on file, 1 held (mitchell-barnes).
+- Part A: +4 sourced from the LinkedIn export gap (michelle-tong vp, curtis-langdon recruiter, hasan-choudhry associate, jennifer-lecowitch associate). 0 MD. All four in s-and-t.
+- Part B: 2 re-open drafts (michelle-tong, curtis-langdon).
+- contacts_total (files with `network:`, recounted at write time): 677.
+- Drafts: `connect/drafts/2026-11-02.md`. Nothing sent.

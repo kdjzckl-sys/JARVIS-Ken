@@ -1,6 +1,7 @@
 ---
 name: Matthew A. Johnson
 network: s-and-t
+crm: st
 tier: analyst
 entry: known
 source: kenneth
@@ -71,6 +72,7 @@ Recorded from Kenneth's words only: name, seat, firm, and that they spoke on 202
 - 2026-10-05 — Kenneth supplied the LinkedIn profile URL; recorded in `linkedin`. Not visited or enriched (known-contact rule).
 - 2026-10-05 — Open: what was discussed on 10-04 is still unknown. Kenneth will add it before the 11-01 touch (sticky in `inbox.md`).
 - 2026-10-19 — Connect queue `report_back`: drafted (see Draft section, send Tue 11-03). Thread not in the 09-06 export; call content still not on file, so the draft does not claim to act on advice. next_touch 11-01 -> 11-03. Nothing sent.
+- 2026-11-02 — Queue re-served `report_back`. The 10-19 draft offered Tue 11/3, its own send day, so it is superseded by the live text in `connect/drafts/2026-11-02.md` (call days Thu 11/5 or Tue 11/10, send Tue 11-03). What was discussed on 10-04 is still not on file, so the message claims no advice acted on. Nothing sent.
 
 ## Draft - 2026-10-19 (extro daily pass)
 
