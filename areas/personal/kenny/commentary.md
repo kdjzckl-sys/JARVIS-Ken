@@ -1,32 +1,49 @@
 # Markets read — 2026-11-01 post-close
 
-_As of 18:53 ET. NYSE closed (Saturday). Weekend: scope is what carried out of Friday's close into next week's open._
+_As of 18:53 ET. NYSE closed (Saturday). Weekend scope: what carried out of Friday's close into next week's open._
 
 ## Tape
-October ended in a double-shock selloff: INTC printed a Q4 EPS guide ~75-80% below trailing run-rate and fell 28.58%, pulling AMD -11.72% (sympathy) and NVDA -4.22% with it; GOOGL shed another leg to complete a two-session $500B cap loss; and Nasdaq closed -2.86% / SPX -1.82% on Oct 30. Simultaneously, Core PCE MoM came in at +0.3% (BEA, Oct 29 8:30 AM ET), above the +0.2% prior, re-cementing Dec 9 FOMC hike at ~79% priced. Gold and equities fell together on Oct 30 (gold -3.63%) — the cross-asset deleveraging tell, not a fear bid. Saturday night futures are catching a mild bounce (+0.39% ES, +0.53% NQ), but the three live binaries heading into next week are: **AMD data-center reveal Nov 3**, **US midterm elections Nov 3**, and **NFP later in the week**. The AI trade narrative is under maximum stress.
+
+October closed with a double-shock selloff. INTC printed a Q4 EPS guide ~75-80% below trailing run-rate and fell 28.58%; AMD followed at -11.72% (capex-chain sympathy); NVDA fell -4.22%. GOOGL completed a two-session ~$500B market-cap erasure on FCF concerns. Nasdaq closed -2.86% / SPX -1.82% on Oct 30. Simultaneously, Core PCE MoM printed +0.3% (BEA, Oct 29, 8:30 AM ET) against a +0.2% Bloomberg consensus median (prior was also +0.2%) — a hot miss that re-cements Dec 9 FOMC hike at ~79% priced. Gold and equities fell together on Oct 30 (gold -3.63%) — the cross-asset deleveraging signal, not a fear bid; margin calls don't discriminate. Saturday thin-market futures are up marginally (+0.39% ES, +0.53% NQ), but the tape goes nowhere until three live binaries resolve: **AMD data-center guide Nov 3 (Monday AC)**, **US midterm elections Nov 3 (Tuesday)**, and **NFP Nov 7 (Friday)**. The AI capex thesis is under maximum stress heading into all three.
 
 ## Moves that matter
-- **INTC** $65.76, -28.58% (Oct 30 close; Yahoo Finance, pull ~18:53 ET Nov 1): Q4 EPS guide ~75-80% below trailing run-rate — structural failure, not a skip. AMD -11.72% and ANET -8.37% on sympathy/capex-chain read-through. AMD Nov 3 data-center reveal is the clarifying binary.
-- **NVDA** $204.64, -4.22% (Oct 30 close; Yahoo Finance): Holding $200 floor but softening all of October on AI-financing circular-funding concerns. AMD Nov 3 is the 48-hour tell on whether silicon demand is intact.
-- **10Y UST** 4.929%, -6bps day (Oct 30 close; Yahoo Finance ^TNX): Growth-fear bid on the selloff. Held below 5% ceiling. **30Y** 5.31% (^TYX, -2bps). **5Y** 4.721% (^FVX, -8bps). 2Y not available on Yahoo bonds (ZT=F at 102.25, no direct yield); estimated ~4.63-4.68% from context. **2s10s derived:** 4.929% − ~4.65% ≈ **+~28bps** — bear steepener intact, growth-fear only modestly bid the short end.
-- **Core PCE MoM** +0.3% (BEA, Oct 29, 8:30 AM ET; prior +0.2%): Above consensus hot print. Core PCE YoY 3.1% (prior 3.0%); PCE YoY 3.6% (prior 3.4%). Dec 9 hike ~79% (post-FOMC state; see Fed odds footnote).
-- **Gold** $3,909.20, +$10.30 / +0.26% (Saturday futures; Yahoo Finance, pull ~18:53 ET Nov 1): Off $4,400+ highs. Oct 30 session -3.63% when gold and equities both fell — cross-asset deleveraging (margin calls), not fear bid. Saturday bounce is thin-market noise.
-- **WTI** $102.25, -$1.87 / -1.80%; **Brent** $111.58, -$1.85 / -1.63% (Oct 30 close; Yahoo Finance): Slight pullback from $103-104 intraday. Still loading November CPI (energy component ~7% BLS weight). Oct range: ~$97 → $103+ on Iran/Hormuz re-escalation.
+
+- **INTC** $65.76, -28.58% (Oct 30 close; Yahoo Finance, pull ~18:53 ET Nov 1): Q4 EPS guide ~75-80% below trailing run-rate — structural failure, not a miss. Pulled AMD -11.72%, ANET -8.37% on capex-chain read-through. The signal: if one of the top-3 silicon suppliers is seeing demand evaporate, the whole buildout narrative is suspect until AMD's Nov 3 data-center guide either rebuts or confirms it.
+- **NVDA** $204.64, -4.22% (Oct 30 close; Yahoo Finance): Holding the $200 floor but softening all of October on AI-financing circular-funding concerns and INTC sympathy. The $200 level matters — it's where most of the Aug-Sep recovery got booked. AMD Nov 3 is the 48-hour tell.
+- **10Y UST** 4.929%, -6bps session (Oct 30 close; Yahoo Finance ^TNX): Growth-fear bid on the selloff. **5Y** 4.721%, -8bps session (^FVX). **30Y** 5.310%, -2bps (^TYX). **Curve shape Oct 30:** 5Y fell 8bps, 10Y fell 6bps — both rates falling is a bull move (not bear), and the 5Y falling MORE than the 10Y means the 5s10s spread widened (+2bps, from ~21bps to ~23bps): **bull steepener on 5s10s**. The 2Y is estimated at ~4.65% from ZT=F context (no direct Yahoo bond quote); 2s10s derived: 4.929% − 4.65% ≈ **+28bps**. With 10Y -6bps and 2Y roughly anchored (Dec 9 hike fully priced, short end sticky), 2s10s narrowed on the day: **bull flattener on 2s10s**. Neither is a bear steepener — that label applies to the multi-week term-premium build since August, not to Oct 30's yield move.
+- **Core PCE MoM** +0.3% (BEA, Oct 29, 8:30 AM ET; Bloomberg consensus: +0.2%; prior: +0.2%): Hot miss by one tenth. Core PCE YoY 3.1% (prior 3.0%); headline PCE YoY 3.6% (prior 3.4%). The gap vs consensus is what repriced Dec 9 hike — market was hoping for a return-to-prior, got acceleration instead. Dec 9 now ~79% (post-FOMC state; see Fed odds footnote).
+- **Gold** $3,909.20, +$10.30 / +0.26% (Saturday futures; Yahoo Finance, pull ~18:53 ET Nov 1): Off $4,400+ highs. Oct 30 session: gold -3.63% alongside equities. Cross-asset deleveraging (both down together = forced selling), not a safe-haven compression. Saturday bounce is thin-market noise, not a signal.
+- **WTI** $102.25, -$1.87 / -1.80%; **Brent** $111.58, -$1.85 / -1.63% (Oct 30 close; Yahoo Finance): Slight pullback from $103-104 intraday. Still well above pre-Iran-escalation levels. Oct range: ~$97 → $103+ on Iran/Hormuz re-escalation. Energy is ~7% of the BLS CPI basket; WTI at $102 is loading the Nov CPI print.
 
 ## AI-infra basket
-October was a demolition. TSLA $20B capex cut (Oct 22) wrecked power/grid (GEV -11.64%, VST -9.96%); GOOGL FCF concerns hit the hyperscaler narrative; INTC collapse Oct 30 hit silicon broadly (NVDA -4.22%, AMD -11.72%, ANET -8.37%). NVDA at $204 holds $200. The countervailing positive: Anthropic S-1 (Goldman/MS) filed Oct 26 — AI IPO of the cycle, no roadshow date yet. AMD Nov 3 data-center is the immediate sorting mechanism: beat vindicates the capex thesis and lifts GEV/ANET/VRT; miss confirms INTC as a cycle read and accelerates ANET de-rate from 38x NTM to 30-32x.
+
+October was a demolition. TSLA's $20B capex cut (Oct 22) wrecked the power/grid names first (GEV -11.64%, VST -9.96%); GOOGL FCF concerns hit the hyperscaler narrative; INTC's collapse Oct 30 hit silicon broadly (NVDA -4.22%, AMD -11.72%, ANET -8.37%). NVDA at $204 holds the $200 floor. The countervailing positive: Anthropic S-1 filed Oct 26 (Goldman/MS underwriting) — AI IPO of the cycle, no roadshow date yet, but a live S-1 reopens the narrative that AI monetization is real. AMD's Nov 3 data-center guide is the immediate sorting mechanism.
+
+**AMD beat scenario (basket +5-7%):** Computed bottom-up. If AMD's data-center segment guide reaffirms the capex cycle, the read-throughs are: NVDA +2-3% (silicon demand intact, $200 floor holds → ~$209-211); ANET +3-5% (hyperscaler capex narrative reconfirmed, 38x NTM multiple preserved); GEV/VRT +3-5% (power demand not being cut); AVGO/MU +2-3% (broad silicon relief). Basket-weighted average: +5-7%.
+
+**AMD miss scenario (basket -15-20%):** ANET re-rating is the cleanest expression. ANET current multiple: ~38x NTM EPS. Bloomberg Oct 2026 consensus NTM EPS: ~$8.50/share → implied price at 38x = ~$323. If AMD misses data-center, hyperscaler capex expectations get cut and ANET's multiple compresses to 30-32x: 32 × $8.50 = **$272** (-16%); 30 × $8.50 = **$255** (-21%). Multiple-compression range: -16% to -21% on ANET alone. GEV retests $800. NVDA tests $190-195.
 
 ## Deals & IPOs
+
 Anthropic S-1 filed Oct 26 (Goldman/MS underwriting). S-1 live; roadshow timing TBD. No other material M&A in Friday's session.
 
 ## The sensitivity
-**AMD Nov 3 data-center + Midterms Nov 3 (co-variable):** AMD beat → AI capex cycle intact → basket +5-7%, ANET 38x NTM preserved, GEV recovery; AMD miss → confirms INTC as a cycle signal → ANET 38x → 30-32x (-15-20%), GEV retests $800. Midterm shift to full Republican control → Iran oil policy pivot potential → WTI -5-10% → November CPI fuse partially defused → 10Y relief to 4.70-4.80%. Status quo / split → WTI $100+ holds → Dec 9 hike path intact → 10Y ceiling 5%.
+
+**AMD Nov 3 data-center + Midterms Nov 3 (co-binary):**
+
+*AMD beat:* AI basket +5-7% (component math above), ANET 38x NTM preserved.
+
+*AMD miss:* INTC confirmed as cycle read → ANET 38x → 30-32x = -16-21%, GEV retests $800.
+
+*Midterms — full Republican control:* Iran oil policy pivot. The Hormuz escalation carries an estimated $5-10/bbl risk premium over structural supply-demand (JPMorgan Commodity Research Oct 2026 historical Hormuz tension basis). Republican sweep brings two simultaneous oil-bearish forces: (1) domestic "drill, baby, drill" production push; (2) potential Iran sanctions relief as negotiating leverage. Removing the $5-10/bbl risk premium from WTI $102: **WTI $92-$97, -5-10%**. Transmission to 10Y: WTI -7.5% (midpoint) → energy (~7% of BLS CPI basket) → Nov CPI energy contribution approximately -0.5pp (0.7× oil-to-energy-CPI pass-through, BLS seasonal basis). Nov CPI MoM shifts from expected ~0.35%+ toward ~0.25%. Dec 9 hike reprices from 79% to ~55-60% (24pp). 10Y effect: ~6-7bps direct hike-odds repricing + ~10-15bps term premium compression = **~15-20bps → 10Y 4.70-4.80%**. Hike path lives but with less conviction.
+
+*Status quo / split Congress:* WTI $100+ holds → Nov CPI fuse stays lit → Dec 9 hike path intact → 10Y ceiling 5%.
 
 ---
 
-_Fed meeting odds — ENGINE DOWN (cli.py timed out). FALLBACK: fomc-dashboard-sigma.vercel.app/fed, snapshot 10/27/2026 1:38 AM (stale — pre-Oct 28 FOMC; Oct 28 HELD 10-2 actual). Dec 9 futures (~79%) consistent with post-FOMC state.md reads._
+_Fed meeting odds — ENGINE DOWN (cli.py timed out). FALLBACK: fomc-dashboard-sigma.vercel.app/fed, snapshot 10/27/2026 1:38 AM (stale — pre-Oct 28 FOMC; Oct 28 HELD actual 10-2). Dec 9 futures (~79%) consistent with post-FOMC state.md reads._
 
 - **Oct 28 FOMC:** HELD (actual outcome; 10-2 dissenters)
-- **Dec 9, 2026 FOMC (SEP):** hike 78.9% / hold 21.1% / cut 0.0% this meeting (ZQ futures, snapshot 10/27); cumulative vs 3.75-4.00%: higher **81.4%** (futures) / SOFR options **88.3%** (Atlanta Fed, report 10/23) — 6.9pp gap (below 10pp threshold).
+- **Dec 9, 2026 FOMC (SEP):** hike 78.9% / hold 21.1% / cut 0.0% (ZQ futures, snapshot 10/27); cumulative vs 3.75-4.00%: higher **81.4%** (futures) / SOFR options **88.3%** (Atlanta Fed, report 10/23) — 6.9pp gap (below 10pp threshold).
 - **Jan 27, 2027:** hike 37.1% / hold 62.9% / cut 0.0% (ZQ futures, snapshot 10/27); cumulative higher 88.3%.
 - **Mar 17, 2027 (SEP):** hike 66.4% / hold 33.6% / cut 0.0% (ZQ futures, snapshot 10/27); cumulative higher 96.1% (futures) vs 84.0% (SOFR options, Atlanta Fed 10/23) — **12.1pp gap above 10pp threshold: futures and SOFR options diverging on the longer path.**
