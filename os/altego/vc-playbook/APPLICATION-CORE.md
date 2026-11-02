@@ -119,7 +119,7 @@ Caveats: completes can over-count (audit B6), so hand-check the 6 before quoting
 
 ## 6. Founder
 
-**Kenneth Lionel, solo founder.** Sophomore at Seton Hall (started August 2025), BS in Mathematical Finance, class of 2029. Also runs Auctus Systems & Ops (AI consulting). Interned in investment banking at Acquisition Network (M&A deal sourcing) until March 2026: past tense. Trains 4-5 days a week; reads psychology and philosophy, which is where the idea came from. No formal psychology training.
+**Kenneth Lionel, solo founder.** Sophomore at Seton Hall (started August 2025), BS in Mathematical Finance, class of 2029. Also runs Auctus Systems & Ops (AI consulting). At WOW Brand (May to August 2026, ended) he closed $3M+ in payment processing. **That's Kenneth's own statement** (made to OUTCRY 2026-11-02, about 00:20 ET, and confirmed true at 00:25). No third-party source exists, so it stays a claim in his own voice ("I closed...") and never sits next to a sourced statistic. Interned in investment banking at Acquisition Network (M&A deal sourcing) until March 2026: past tense. Trains 4-5 days a week; reads psychology and philosophy, which is where the idea came from. No formal psychology training.
 
 **Solo, stated plainly, then the defusal:**
 - Speed: shipped the test, the reveal, the catalogs, account deletion, a security-reviewed sign-in and per-screen tracking alone.
