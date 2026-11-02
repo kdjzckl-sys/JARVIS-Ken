@@ -5,9 +5,10 @@ _Generated 2026-11-01 by `bin/lambo-board.py` from deals.json (updated 2026-10-3
 ## Funnel
 * **sourced**: 1175
 * **contacted**: 250
-* **lost**: 3
+* **proposal**: 1
+* **lost**: 2
 
-Active (workable): **250** · Sourced backlog (not yet contacted): **1175**
+Active (workable): **251** · Sourced backlog (not yet contacted): **1175**
 
 ## ⚠ Needs Action
 * **Blue Wolf Capital Partners LLC** — *contacted*, next_touch 2026-08-28 is **65d overdue**. Work / contact
@@ -297,9 +298,11 @@ Not individually listed — BMW-sourced leads awaiting a first touch (they move 
 * **Carolinas Dynamic Realty** — cold (fit 0 / intent 12)
 * **Victor Capital Partners** — cold (fit 0 / intent 0) · phone (212) 202-3340
 
-## Lost (3)
+## Proposal (1)
 * **Stanton Company REALTORS** — hot (fit 44 / intent 50) · email info@stantonrealtors.com · phone (917) 536-8257
-  * CLOSED 2026-08-24. ACV $3,000. First Auctus close. Board write-rename bug logged stage=proposal on 2026-08-28; restored to won by lambo:correction 2026-08-29. Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. Â· Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only Â· src: stantonrealtors.com + njmls.com + Yelp Â· BMW fit 5 / signal 2 / reach 5 Â· Montclair, NJ
+  * REOPENED 2026-11-01 (Kenneth, relayed by OUTCRY): active trial offer, UNSIGNED. Terms as Kenneth stated them: 10 free leads first, then a monthly fee. Fee not settled: he said $3k/mo, then 'not fully determined, lets say 5-10k monthly' for Stanton + 2 other realtors. Nothing paid; ledger untouched. acv field below is the Aug figure, not a new quote. Open: did Stanton pay anything on the 08-24 close; have the trial terms been put to him yet. || CLOSED 2026-08-24. ACV $3,000. First Auctus close. Board write-rename bug logged stage=proposal on 2026-08-28; restored to won by lambo:correction 2026-08-29. Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. Â· Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only Â· src: stantonrealtors.com + njmls.com + Yelp Â· BMW fit 5 / signal 2 / reach 5 Â· Montclair, NJ
+
+## Lost (2)
 * **EFK Group** — DQ (fit 48 / intent 35) · email hello@efkgroup.com · phone 609-393-5838
   * 80 Hamilton Ave Suite 100, Trenton NJ 08611 (also a DC office). Strongest signal in this batch: a named owner-operator who has already spent on AI, measured a return, and is publicly extending it into client delivery - budget precedent exists, and the owner IS the decision seat. Angle: she is productizing her internal win for clients by hand; Auctus sells that build-out layer. Â· Signal: Bought and deployed a customized AI platform holding the agency's knowledge base, workflows, financials and performance data; publicly reported a 20-22% productivity gain and said she is now extending AI-built video, content and social capabilities to clients. Called AI 'the biggest business revolution we have ever seen' on the NJBIZ AI panel. (2026-08-10) Â· BMW fit 5 / signal 5 / reach 4 Â· Trenton, 
 
