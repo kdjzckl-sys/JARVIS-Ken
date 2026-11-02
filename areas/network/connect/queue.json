@@ -1,6 +1,6 @@
 {
  "date": "2026-11-01",
- "generated": "2026-11-01T13:17:23",
+ "generated": "2026-11-01T21:10:32",
  "moves": [
   {
    "id": "john-novak",
@@ -37,21 +37,19 @@
    "open_draft": false
   },
   {
-   "id": "nelson-pena",
-   "name": "Nelson Peña",
-   "firm": "Lazard Asset Management",
-   "role": "Equity Trader, Lazard Asset Management",
+   "id": "darius-grayer",
+   "name": "Darius Grayer",
+   "firm": "Citadel Securities",
+   "role": "Systematic Trading, Citadel Securities",
    "tier": "analyst",
    "lane": "s-and-t",
    "rung": "intro",
    "move": "ask_for_intro",
    "do": "Ask the person you know there for a named, double-opt-in intro. Nothing cold.",
    "owner": "extro",
-   "evidence": "knows: albert-savastano",
+   "evidence": "knows: jordan-cila",
    "hooks": [],
-   "gives": [
-    "hsf_pitch"
-   ],
+   "gives": [],
    "in_crm": true,
    "open_draft": true
   },
@@ -92,6 +90,44 @@
    "open_draft": true
   },
   {
+   "id": "christopher-schuville",
+   "name": "Christopher Schuville",
+   "firm": "Citi",
+   "role": "Credit Trading, Citi",
+   "tier": "analyst",
+   "lane": "s-and-t",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "status: connected",
+   "hooks": [
+    "knows someone at Citi (gideon-zvulon) - a question to them, not an intro"
+   ],
+   "gives": [],
+   "in_crm": true,
+   "open_draft": true
+  },
+  {
+   "id": "courtney-kilarski",
+   "name": "Courtney Kilarski",
+   "firm": "Goldman Sachs",
+   "role": "Equities, Goldman Sachs",
+   "tier": "analyst",
+   "lane": "s-and-t",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat. Lead with the HSF stock pitch (Pitchbook template, NOC first review).",
+   "owner": "extro",
+   "evidence": "status: connected",
+   "hooks": [],
+   "gives": [
+    "hsf_pitch"
+   ],
+   "in_crm": true,
+   "open_draft": true
+  },
+  {
    "id": "john-rohe",
    "name": "John Rohe",
    "firm": "Jefferies",
@@ -109,40 +145,6 @@
    ],
    "in_crm": true,
    "open_draft": true
-  },
-  {
-   "id": "ken-maruri",
-   "name": "Ken Maruri",
-   "firm": "RBC Capital Markets",
-   "role": "Associate - US Cash Management Sales, RBC Capital Markets",
-   "tier": "associate",
-   "lane": "s-and-t",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "status: connected",
-   "hooks": [],
-   "gives": [],
-   "in_crm": true,
-   "open_draft": true
-  },
-  {
-   "id": "li:natalie-chizmadia",
-   "name": "Natalie Chizmadia",
-   "firm": "Blackstone",
-   "role": "Associate",
-   "tier": "associate",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 08 Jan 2026; NEVER-MESSAGED",
-   "hooks": [],
-   "gives": [],
-   "in_crm": false,
-   "open_draft": false
   }
  ],
  "followups": [
