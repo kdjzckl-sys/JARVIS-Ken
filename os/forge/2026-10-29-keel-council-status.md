@@ -184,3 +184,4 @@ Disclose this in VERDICT.md.
 - 18:57 SEALED r1-thiel.md sha256 a7e0c35ca59cba6a79842ed6237181ac2dfeaf768938d1f0af943c5de1e02bde (pre = post); vote block valid (PASS, HIGH).
 - 19:01 SEALED r1-bezos.md sha256 1da9a590e577c81d84875ff2ce42f8fe3d12c63e03b7c430de219b336e9ed3d5 (pre = post); vote block valid (PASS, HIGH).
 - 19:04 SEALED r1-jobs.md sha256 ccbc0b9aa6852fd5e20b517785390b69cf5585f14daf845332731fce011bc8f8 (pre = post); vote block valid (PASS, MEDIUM).
+- 19:06 SEALED r1-andreessen.md sha256 4416dc79432c4bbe0e1f0302e707e1faa8472caa9860b80d40be7f5be961d070 (pre = post); vote block valid (PASS, MEDIUM).
