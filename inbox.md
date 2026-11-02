@@ -403,3 +403,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-02T05:53:02] [P1] chairman escalation — auctus: physical_address confirmed set Oct 19 — HVAC+397 emails unblocked but DMARC check must pass before cruise fires  Brief: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\agents\chairman\2026-11-02-executive-brief.md
 [2026-11-02T05:53:02] [P1] chairman escalation — jarvis: 5 OSes with LIVE errors simultaneously (kernel/auctus/altego/career/forge) + chairman cron self-failing 3/3 in 7d  Brief: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\agents\chairman\2026-11-02-executive-brief.md
 [2026-11-02 05:55] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-02-executive-brief.md (turns=20, cost=$1.4559)
+[2026-11-02 10:44] kenny FAILED — API budget_exhausted: budget_exhausted
