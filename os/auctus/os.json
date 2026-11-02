@@ -191,7 +191,8 @@
     "auctus-content",
     "auctus-content-quality",
     "enterprise-fortune-targets",
-    "propsignal-bridge-radar"
+    "propsignal-bridge-radar",
+    "rev-verified-leads"
   ],
   "commands": [
     "torque",
