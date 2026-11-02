@@ -28,9 +28,9 @@ U.S. undergraduates, starting with my own campus and network. They take personal
 Founder-led short video on Instagram, plus the reveal card itself: every finished intake produces a card made to be shared, and every link carries its own tracking tag (since October 16), so I can see which posts bring people who finish. Regulatory: Alt. Ego is self-development, not therapy, and makes no health claims. Users can delete their own account (live since October 22), and data stays in our own database.
 
 **AE-TRACTION (max 100 words):**
-In the 30 days to October 18, 2026, 68 people landed, 14 started the intake and 5 finished all 36 answers, me included, nearly all friends I texted. My own tracking showed the drop was the first question, not the length: 11 people saw prompt 1 and 6 submitted it, and everyone past prompt 2 finished. I built the fix, and it went live on October 22.
+Built solo and live as a free web beta at alt-ego.org since October 4, 2026. I track every shared link myself. That tracking showed me where people were quitting, and I shipped the fix on October 22, along with guest runs and self-serve account deletion. There's no revenue and no public launch yet; the next milestone is the first users from outside my own network.
 - **Current revenue:** $0 (free beta; no price set yet)
-- **Users/customers:** 68 landings, 14 intake starts, 5 finished (30 days to Oct 18, 2026, me included)
+- **Users/customers:** Free web beta, live since October 4, 2026; no public launch yet.
 - **LOI:** None.
 - **Fundraising:** Yes. **Investment taken:** No.
 
