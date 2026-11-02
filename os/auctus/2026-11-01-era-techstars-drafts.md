@@ -33,7 +33,7 @@
 Auctus is an AI-native service company. AI agents find small firms their next customers, and we sell the finished work, not software.
 
 **What do you do? (short description)**
-Owner-run firms with 2 to 50 people grow by finding their next customer, and it's the job owners have the least time for. Auctus does it for them. Our agents source businesses, find the decision-maker, check every phone number and email against public sources, and draft the first message. I approve everything before it goes out. The client pays a monthly fee for leads and conversations, not for a tool they have to learn.
+Owner-run firms with 2 to 50 people grow by finding their next customer, and it's the job owners have the least time for. Auctus does it for them. Our agents source businesses, find the decision-maker, check every phone number and email against public sources, and draft the first message. I approve everything before it goes out. The client pays a monthly fee for the leads, not for a tool they have to learn.
 
 **Problem:**
 Small firms know they should be using AI, and they don't. In the four brokerage conversations where it came up, all four were using ChatGPT by hand with no automations. The usual fixes don't fit them: lead vendors sell lists nobody has checked, and software still needs someone at the firm to run it every day.

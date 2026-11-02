@@ -715,4 +715,6 @@ export class GoogleConnector implements Connector {
     const sentSamples: SentSample[] = recentSent
       .filter((s) => bodies.has(s.externalId))
       .map((s) => ({ externalId: s.externalId, sentAt: s.sentAt, body: bodies.get(s.externalId) as string }));
-    return { awaiting, sentMet
+    return { awaiting, sentMeta, sentSamples };
+  }
+}
