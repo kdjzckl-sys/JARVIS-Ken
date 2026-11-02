@@ -2,6 +2,18 @@
 
 > One block per weekly steer. Newest on top. What the fleet should produce against next week, and why — grounded in that week's results. Workers read this for intent; the watchlist/queue carry the literal picks.
 
+## 2026-11-01: The build moved and distribution didn't. Second week at zero posts. Keep the fleet bounded, and point it at the first post and the rebuild's Day-0 number.
+
+**Focus.** `areas/content/altego/performance.jsonl` has 0 rows. R1 (10-28) counts 1 real starter and 0 real reveals since the 10-22 deploy. The 10-25 kill question is unanswered after 7 days. Meanwhile Kenneth rebuilt the front door: birth data first, chart as the starting read (P = 1). E1 and E2 are built and unpushed. Two things move the bet this week: post ep24, and ship the rebuild through ultron and read Day-0 completion from the birth step to the Origin preview (Co-Star's 4 screens and the ~80% bar are the benchmarks). The wedge stays **16+ self-development, not companion**. The new drift risk runs toward astrology and entertainment, not companion. Every worker framing a finding should say which side of that line it lands on. The positioning question is with Kenneth.
+
+**Bugatti.** Wed 11-04: Wishew 4.0 post-launch re-check (#1). It now carries the whole Wishew read because ferrari's decode failed; lead with the share-card tripwire. Next: the birth-chart-first cohort's money and positioning (#2), then a Dimensional funding/traction read (#3). Lens refresh #2 drops to #4, funding-pulse half only. First-party or flagged, as always.
+
+**Ferrari.** Mon 11-02: the BOUNDED Wishew read (30 posts per platform, IG + TikTok, no bulk download, state line first). Thu 11-05: Co-Star social decode, same bounds. The 10-30 run spent $2.88 at the turn cap and produced nothing. A short honest result beats a long dead one. Score against the 10-28 lab's per-account-median method so results stack on the 134-reel corpus.
+
+**What midas produces against.** Unchanged: only if dispatched, and only the ep24/ep41 posting packet (cover frame, caption, first comment, `log-post.ps1` line). Output goes in `os/altego/reels/` or `areas/content/altego/drafts/`, never Reel Studio. The gate is still keyed on a dir midas no longer writes to (5th week). ANVIL re-keys it or Kenneth retires the lane.
+
+**What pagani produces against.** Nothing scheduled. If Kenneth asks: one 9:16 cover frame each for ep24 and ep41, honest about the manual step. No new reels while 59 finished or drafted pieces sit unposted.
+
 ## 2026-10-25: The product is fixed and live. Nothing has been posted. The fleet's job is to make the first post count, not to add inventory.
 
 **Focus.** Everything that blocked the funnel last week shipped on 10-22: fabrication stripped, guest run, easiest-first prompt, early stop. Real traffic since then is zero, and 0 of 42 cadence reels have been posted, which trips the 10-08/10-09 kill condition (a) today. Speedrun 10-30, YC 10-31 and ERA 11-02 all ask for traction. The binding constraint is Kenneth's first post (ep24, then ep41). It isn't research, it isn't concepts, and it isn't midas's lockout. The wedge line for the applications gets sharper this week: **human attestation, the kind you can't buy.** Wishew's shipped $1=1RP lets $300 clear its Funds gate with zero Helpful marks. The product floor is now **16+** (Kenneth, 10-18), so "not companion" is a safety boundary as well as positioning.
