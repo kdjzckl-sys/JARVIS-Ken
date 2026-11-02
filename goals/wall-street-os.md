@@ -16,6 +16,15 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-01, stark, 3rd pass)
+Re-confirmed, briefly - same block, nothing new, not re-explaining (see the two notes below for
+full reasoning): `mcp__neon__list_projects` still exactly the same 5 projects, no wall-street-os.
+Worktree (`feat/accounts-connectors`) unchanged at `17640de`. Main checkout now has uncommitted
+changes on `goal/2026-10-28-masterpiece` (sba.ts, registry-lookup.ts, localStore.ts, etc.) -
+confirms that process is actively mid-edit, reinforcing why this loop stays off it. Session
+opened under a low-memory handoff warning; did no build/npm install this pass either. Still
+needs Kenneth's hands item 4 (Neon/Supabase project) before Postgres parity can move.
+
 ## Status note (2026-11-01, stark, 2nd pass)
 Nothing new to check off - re-verified the blocking condition git-only (no build/npm install
 this pass; this session opened under an active low-memory handoff warning, and a redundant
