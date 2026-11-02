@@ -182,6 +182,10 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
   - 23:16: VC panel (5 lenses) and design panel (5 critics) ran as 2 general-purpose agents on Kenneth's explicit "run it anyway". Both panels' edits are applied in os/career/applications/auctus-pitch-deck-2026-11-reviewed.pptx (9 slides, all blocks fit).
     - Rejected the VC tagline "Lead engines, starting with commercial lenders" because it contradicts Kenneth's any-industry positioning. Used "Growth systems, starting with commercial lending".
     - VC flags to prep for: are the leads exclusive (1,000 lenders x 50k = 50M a month vs the 36M universe, so pools overlap)? The services-vs-software read. The part-time solo founder.
+  - 11-02 01:22 "up date everything": v6 updated in place to 10 slides (backup scratchpad altego_cine_deck.v6.bak.py).
+    - Added the birth-chart starting read and career tracks to the worlds and steps slides.
+    - New slide 5, "The profile LinkedIn can't give you.": career tracks, job simulations, Power Hexagon, all LIVE.
+    - PRISM-owned items (stale APPLICATION-CORE, the Forage id/title bug, the ESAI trademark, the competitor set, reusable verified numbers) were routed via os/career/routed/2026-11-02-altego-deck-findings-for-prism.md. PRISM opened at 01:22 in the jarvis window.
   - 11-02 01:12: Kenneth: "v6 is the only one i want to keep". All other Alt. Ego decks I made went to the Recycle Bin (v4, v5, v7, and the tigerlaunch v1-v3 and site versions).
     - The April-deck rebuild (v7) was built and then discarded at his call. Its research findings are still valid:
       - LIVE today: birth-chart starting read, receipts, fit check, early stop, career tracks (12 archetypes x 3, plus job sims), Power Hexagon.

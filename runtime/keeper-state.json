@@ -12,7 +12,7 @@
    "remote": false,
    "sessionId": "d9107712-a149-49be-a87c-c66b9c741002",
    "state": "alive",
-   "lastSeen": "2026-11-02T01:11:35"
+   "lastSeen": "2026-11-02T01:15:32"
   },
   "ANVIL": {
    "pid": 15708,
@@ -47,6 +47,20 @@
    "diedAround": "2026-11-01T23:07:32",
    "cause": "exited",
    "revivedAt": "2026-11-01T23:15:29"
+  },
+  "PRISM": {
+   "pid": 21840,
+   "start": "2026-11-02T01:15:14",
+   "shellPid": null,
+   "shellStart": null,
+   "type": "seat",
+   "agent": "prism",
+   "os": "altego",
+   "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\altego\\walls.settings.json",
+   "remote": false,
+   "sessionId": null,
+   "state": "alive",
+   "lastSeen": "2026-11-02T01:15:32"
   }
  },
  "history": {
@@ -73,5 +87,5 @@
   "ed79332a-b244-4756-9afe-d1a304e1245a",
   "0620055d-ec87-4724-b0ff-b524801c4e1f"
  ],
- "lastTick": "2026-11-02T01:11:35"
+ "lastTick": "2026-11-02T01:15:32"
 }
