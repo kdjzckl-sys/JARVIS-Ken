@@ -245,6 +245,13 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - RAM was ~677 MB at that point: screenshots and zoom time out, and the renderer froze.
     - LATER 11-02: the RBC Workday session expired. The tab reset to "Create Account" after a click in Websites > Add, so step 2 (unsaved) is probably lost.
     - Kenneth must use **Sign In** (top right, the account already exists), not Create Account.
+    - Refilled after re-sign-in (Kenneth: "add Alt. Ego and the executive assistant position add more skills and add the alt ego & auctus website"):
+      - 5 experiences: ACQ 10/25–03/26, WOW 05/26–08/26 ($3M+ line), Auctus current from 01/26, Alt. Ego current from 01/26, Unity/Trendsetters Executive Assistant current from 09/26.
+      - Alt. Ego text drops "identity-intelligence" because of the trademark flag.
+      - 11 skills: Python, Financial Modeling, Excel, Financial Statement Analysis, Equity Research, DCF, TypeScript, SQL, Statistical Models, Macroeconomics, Public Speaking.
+      - 3 websites: LinkedIn, https://auctussystemsops.com, https://alt-ego.org.
+      - The CV still has to be dropped in by Kenneth before Save and Continue.
+      - Workday multi-select trick: click the list icon to open the search, type the term, Enter, then click the first-row checkbox. Clicking an option by ref is unreliable.
     - Lesson: Workday keeps only what "Save and Continue" commits. Upload the CV FIRST, then fill the rest and Save quickly.
   - OPEN FLAG: ALTEGO_B["short"] says "consumer identity-intelligence platform". PRISM 11-02 says IDENTITY INTELLIGENCE is a registered mark (Reg. 4551031) and banned in public copy. That bullet is on most resume pages, and changing it re-fits all 7. Kenneth's call.
   - 11-02 ~10:00: all 4 portals are staged in Kenneth's Chrome at their sign-in pages, with non-essential cookies declined:
