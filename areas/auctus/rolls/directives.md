@@ -1,5 +1,15 @@
 # Rolls -- Auctus directives log
 
+## W44 directive -- 2026-11-01
+
+**This week's Auctus focus: follow the four conversations Kenneth actually has.** On 11-01 the pipeline became one quoted commercial-lending deal ($35-50k/mo for 50k business-capital leads/mo, unsigned, unnamed, not deliverable on current hardware), plus Stanton reopened on a 10-free-lead trial, plus two unnamed realtors. None of it is signed or paid, and none of it is HVAC. The HVAC 10-24 kill check closes killed-by-default (0 dials on tape). Logged calls are still 99 rows, newest 09-16: 11 weeks at zero. Brief: JARVIS/wiki/raw/agents/rolls/2026-11-01-auctus-rollup.md.
+
+**Mercedes:** Monday 11-02 runs the [rolls 2026-11-01] commercial-lender entry in consultant mode: who buys business-capital leads in the Tri-State and at what price, which public signals can produce 50k a month (with honest count math), and the compliance line for data-only vs outreach delivery. No copy, no HVAC. Comment the queue line as consumed the moment the brief lands, not at the end of the run. On 10-27 you died at max_turns between the two, and the line stayed live.
+**BMW:** No Rolls dispatch this week. Your 10-28 kill condition (>=2 api_max_turns in 14 days at 30 turns) tripped on 10-29 and 11-01, and the 10-25 narrow dispatch logged ok while adding nothing to the HVAC CSV. Tuesday's run: if Mercedes's 11-02 brief names lender types, source at most 15 Tri-State commercial-lender decision-makers (named DM + direct phone, same gate) and stop. A short shipped list beats a long dead run. The nightly rotation stays off accounting (chairman HOLD) and off HF/S&T (0 NJ, 3 leads on 10-30).
+**Aston:** HVAC copy is parked as built-untested. Don't re-date it again. Before writing anything for the Stanton trial, flag the conflict between your 10-27 "No pilots" handler and a free 10-lead trial, and let Kenneth pick. Aston drafts. Kenneth posts.
+**Lambo:** Open deal rows the moment Kenneth names the commercial lender and realtors #3/#4. Don't invent placeholders. Log each Stanton trial lead as it's delivered. Lead the sweep with the hot four, above the 246 stale contacted deals. Report the logged-call count first.
+**Everyone:** write the failure line to your own state.md when a run ends in api_max_turns or non-zero, even after a brief has landed. Mercedes 10-27 and bmw 10-28 both wrote briefs and then died silently. Note: no worker prompt reads this file. The steer reaches workers only through queue.md.
+
 ## W43 directive -- 2026-10-25
 
 **This week's Auctus focus: log before you source.** W43 was a dialing plan, and the week ended with zero logged dials. /dial last moved 09-18 and calls.jsonl is still 99 rows. Three kill checks came due 10-24 (HVAC owner pickups, mortgage AI-answer, mortgage licensed-fact) and none can be scored. On 10-31, a kill check with no dial data closes as KILLED, not extended. Four chains are ship-ready (PM, P&C, title+mortgage, HVAC). The fleet does not need a fifth.

@@ -1,5 +1,19 @@
 # Auctus: speedrun SR008 + TigerLaunch application text (OUTCRY draft, 2026-11-01 ~22:20 ET)
 
+## SPEEDRUN, CURRENT VERSION (23:18). Paste over what's in the form; it applies the fact-check and VC fixes
+Pitch Deck (PDF, optional upload): os/career/applications/auctus-pitch-deck-2026-11.pdf
+
+**STARTUP DESCRIPTION (750/800):**
+Auctus is an AI services firm of growth operators, run by a solo founder and the AI agents he built. We build and run AI systems that bring businesses new customers and revenue, priced on output and results, not hours. We enter industries we understand one at a time (projects so far in M&A, real estate and solar), and only where we can improve the business in the short term and compound it. Our current flagship is a lead engine for commercial lenders: it scores businesses on public web signals, plus SEC filings where they exist, and delivers ranked leads in monthly batches. A $35k-$50k a month proposal for 50,000 leads a month is in negotiation, not signed. The limit today is compute: it all runs on one 16 GB laptop with no outside funding.
+
+**RELEVANT EXPERIENCE (579/1000):**
+I'm a Mathematical Finance student at Seton Hall University (3.9 GPA, class of 2029). As an investment banking intern at Acquisition Network (Oct 2025 to Mar 2026), I screened 300+ acquisition targets through CIMs and P&Ls and advanced 100+ to pre-LOI review: the same job of finding the right companies, for buyers instead of lenders. I founded Auctus Systems & Ops in January 2026 and built, solo, its lead engine, the AI agent platform it runs on, and a client portal that takes payments through Stripe (no paying clients yet). Everything so far is self-built and self-funded.
+
+**ANYTHING ELSE (434/1000):**
+Traction, stated plainly: $0 signed revenue today. In negotiation: one commercial-lending proposal at $35k-$50k a month for 50,000 leads a month (not signed). Pilots: three realtors get 10 free leads each, then pricing tied to the results. Funding history: none; everything so far is self-funded. What funding is for: compute and data infrastructure so the engine can deliver 50,000+ leads a month and serve a second and third lender.
+
+**Still yours:** Citizenship. Then review and Submit (closes 2:59 AM ET).
+
 Kenneth submits both himself. These drafts use his words from tonight plus repo facts; nothing here is invented. Anything only Kenneth can supply is marked **YOU**.
 
 ## ONE-LINER (speedrun, max 100)
