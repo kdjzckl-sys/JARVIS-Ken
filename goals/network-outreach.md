@@ -229,6 +229,17 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   Self" / "Startup Grind": zero threads). No connector trail exists. The block is confirmed
   irreducibly Kenneth's own memory of the event, not an unexplored research avenue. Still FAIL,
   still Kenneth's action.
+  **Re-confirmed fresh 2026-11-02:** gate read `people=805/20 PASS, draftsToday=0/2 FAIL`.
+  `connect/queue.json` (generated 11-01 21:10) carries zero `in_crm:false` candidates today.
+  Its two `open_draft:false` report-backs resolve, not gap: `john-novak.md` already has a dated
+  draft queued for 11-03; `jack-cameron.md` is correctly undrafted — he replied 10-29 and that
+  reply has never been read in this session, so there's nothing safe to answer blind. A full
+  CRM sweep (verified + unblocked + no draft) returned 34 hits; all resolve to lane-exclusions,
+  already-drafted-elsewhere, or a standing Kenneth-gated hold (`mark-kuehn`, `matthew-sosland`,
+  `gary-wolf`, `david-stengle` pinned to Nov 6, `michael-formisano` resting to 11-09) — and 3
+  (`matthew-casamassima`, `trey-valentine`, `deen-hussain`) were false positives where a draft
+  already exists under a heading other than `## Draft` (one of them already sent 10-28). Zero
+  genuine non-padding draft today. Full detail in `areas/network/extro/state.md`, 2026-11-02 entry.
   **Re-confirmed fresh 2026-10-29 (3rd invocation today):** the first two goal-runs today already
   took the two live increments available — `jake-meneskie.md` and `joselito-abarca.md`, both
   entered from yesterday's send sheet, both correctly blocked `one-door-per-house` (Goldman Sachs
