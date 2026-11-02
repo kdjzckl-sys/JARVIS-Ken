@@ -386,3 +386,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-01 23:28] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6871)
 
 - [2026-11-01 23:29] keeper HELD ANVIL: revived 3 times in 60 min and it keeps dying. Look at its tab, then `py -3 os/forge/keeper/keeper.py release ANVIL` and reopen by hand.
+- [2026-11-01 23:36] feed-puller dropped 1 new clipping(s) into the triage queue

@@ -186,6 +186,14 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - His answers: leads are EXCLUSIVE; Auctus is SERVICES (not software); he delivers with mornings on what moves Auctus and evenings on current projects.
     - Alt. Ego TL deck: os/career/applications/altego-tigerlaunch-deck-2026-11.pptx (8 slides; facts only from PRISM's APPLICATION-CORE plus the 10-22 deploy). PRISM's own 14-slide PDF has [FILL]s on pp 1, 11, 14, so never submit it as-is.
     - PRISM should review the AE answers after tonight.
+    - 23:36: all three Alt. Ego panels (kenny fact-check, VC, design) were applied to the deck. Kenneth asked for a solo-founder focus with NO beta numbers. Fact-check corrections:
+      - "~100M people" (16Personalities) was WRONG. The site counter says 200M+ U.S. TESTS (1.59B worldwide).
+      - NSC: 16.2M undergraduates in fall 2025.
+      - Status is a gamified AI social app, not "identity".
+      - "36 answers" became "up to 36", because early stop is live.
+      - Competitors give "a label and some tips, not a plan".
+    - PRISM's APPLICATION-CORE is stale: it still lists account deletion and the prompt-1 fix as undeployed. PRISM should update it.
+    - Chrome extension stayed disconnected from ~22:58 on (list_connected_browsers = []). switch_browser found nothing, so it needs chrome://restart.
   - Kenneth 23:05, positioning: Auctus targets ANY industry it understands, with projects so far in M&A, real estate and solar. It works only where it can improve the business in the short term, leading into the long term. Commercial lending is the current flagship (largest live deal), not the whole company. These are "projects", never "clients" (0 paying).
   - Kenneth is a SOPHOMORE as of fall 2026 (started Aug 2025, class of 2029). CLAUDE.md's "freshman" is stale; that's kernel, so I can't fix it.
   - Closes now: a16z speedrun SR008 11-01 11:59 PM PT (official); YC W27 11-02; ERA NYC 11-02.
