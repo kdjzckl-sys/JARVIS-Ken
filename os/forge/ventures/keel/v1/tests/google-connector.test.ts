@@ -6,7 +6,7 @@ import { type Db, withService } from "@/lib/db/client";
 import { PushSender } from "@/lib/push/sender";
 import type { Draft } from "@/lib/types";
 import { runUserPass } from "@/lib/worker/pass";
-import { SELF, fakeGoogle } from "./fixtures/google";
+import { FORGED_TO, SELF, fakeGoogle } from "./fixtures/google";
 import { DAY_START, GOOGLE_ENV, NOW, makeGoogleUser } from "./google-helpers";
 import { RecordingTransport, T0, count, freshDb, subscribePush, workerDeps } from "./helpers";
 
@@ -127,6 +127,32 @@ describe("sent mail and calendar", () => {
     const g2 = fakeGoogle({ now: NOW, dayStartUtc: DAY_START });
     await connector(db, g2.fetch).fetch(user(userId), T0);
     expect(g2.log.filter((r) => isFull(r.url) && r.url.includes("/messages/s-")).map((r) => /messages\/([^?]+)/.exec(r.url)![1])).toEqual(["s-contoso"]);
+  });
+
+  it("authorship is Gmail's SENT label, not the From header: a forged own-address message is never 'the user wrote last' (V11-2, T1)", async () => {
+    const db = await db0();
+    const { userId } = await makeGoogleUser(db);
+    for (const labels of [["INBOX"], ["SPAM"], ["INBOX", "TRASH"]]) {
+      const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, forgedSelfLabels: labels });
+      const snap = await connector(db, g.fetch).fetch(user(userId), T0, { withStyleSamples: true });
+      const tag = labels.join(",");
+      expect(snap.awaiting.map((a) => a.toAddr), tag).not.toContain(FORGED_TO);
+      expect(snap.awaiting.map((a) => a.externalId), tag).not.toContain("f-self");
+      expect((snap.sentSamples ?? []).map((s) => s.externalId), tag).not.toContain("f-self");
+      expect((snap.sentMeta ?? []).map((s) => s.externalId), tag).not.toContain("f-self");
+    }
+    // Control: the same message carrying Gmail's SENT label IS the user's, so the test can tell.
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, forgedSelfLabels: ["SENT"] });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+    expect(snap.awaiting.map((a) => [a.externalId, a.toAddr])).toContainEqual(["f-self", FORGED_TO]);
+  });
+
+  it("spam or trash landing last in a thread doesn't hide that the user is waiting on a reply (V11-2)", async () => {
+    const db = await db0();
+    const { userId } = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, spamLastInContoso: true });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+    expect(snap.awaiting.map((a) => [a.externalId, a.toAddr])).toEqual([["s-contoso", "ap@contoso.example"]]);
   });
 
   it("selfResponse comes from the self attendee; all-day and cancelled events are dropped; recurring ids and links are kept", async () => {

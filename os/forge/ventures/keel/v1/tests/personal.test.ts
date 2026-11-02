@@ -2,7 +2,9 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
-import { WIPED_TABLES, deleteEverything } from "@/lib/account/delete";
+import { PassRunningError, WIPED_TABLES, deleteEverything } from "@/lib/account/delete";
+import { connectorForUser } from "@/lib/connectors/resolve";
+import type { ConnectorUser } from "@/lib/connectors/types";
 import { GOOGLE_SCOPES } from "@/lib/auth/google";
 import { DEFAULT_MONTHLY_BUDGET_USD, DEFAULT_USER_MONTHLY_BUDGET_USD, userMonthlyBudgetUsd } from "@/lib/config";
 import { GoogleConnector, INBOX_PAGE } from "@/lib/connectors/google";
@@ -161,6 +163,21 @@ describe("what Keel knows about you", () => {
   });
 });
 
+/**
+ * Every keel table with a user_id column, read from the schema itself and NOT from WIPED_TABLES: a
+ * checklist taken from the code under test can't fail (mutant e2 dropped inbox_items from the wipe
+ * and survived, 11-02). A table added later without a wipe fails here. Kept by design: the cost
+ * ledger (and keel.users, whose key is id).
+ */
+async function userOwnedTables(db: Db): Promise<string[]> {
+  const owned = await withService(db, (tx) =>
+    tx.query<{ t: string }>(
+      "select distinct table_schema || '.' || table_name as t from information_schema.columns where table_schema = 'keel' and column_name = 'user_id' order by 1",
+    ),
+  );
+  return owned.rows.map((r) => r.t).filter((t) => t !== "keel.usage_ledger");
+}
+
 describe("delete everything", () => {
   it("revokes the Google grant, wipes the user's data, ends their sessions, keeps only the account row and cost counts", async () => {
     const db = await db0();
@@ -176,16 +193,7 @@ describe("delete everything", () => {
     const r = await deleteEverything(db, u.userId, { env: GOOGLE_ENV, fetch: u.google.fetch });
     expect(r).toEqual({ revoked: true });
     expect(u.google.revoked).toEqual(["1//refresh-token"]);
-    // Every keel table with a user_id column, read from the schema itself and NOT from WIPED_TABLES:
-    // a checklist taken from the code under test can't fail (mutant e2 dropped inbox_items from the
-    // wipe and survived, 11-02). A table added later without a wipe fails here. Kept by design: the
-    // cost ledger (and keel.users, whose key is id).
-    const owned = await withService(db, (tx) =>
-      tx.query<{ t: string }>(
-        "select distinct table_schema || '.' || table_name as t from information_schema.columns where table_schema = 'keel' and column_name = 'user_id' order by 1",
-      ),
-    );
-    const mustBeEmpty = owned.rows.map((r) => r.t).filter((t) => t !== "keel.usage_ledger");
+    const mustBeEmpty = await userOwnedTables(db);
     expect(mustBeEmpty).toEqual(expect.arrayContaining([...WIPED_TABLES, "keel.approvals", "keel.executions", "keel.handoffs", "keel.sessions"]));
     for (const t of mustBeEmpty) {
       expect(await count(db, `select count(*)::int as n from ${t} where user_id = $1`, [u.userId]), t).toBe(0);
@@ -287,5 +295,72 @@ describe("onboarding and the privacy statement", () => {
     const nodes = renderMarkdown(src);
     expect(nodes.length).toBeGreaterThan(10);
     expect(JSON.stringify(nodes)).not.toMatch(/dangerouslySetInnerHTML/);
+  });
+});
+
+describe("retention holds without a working connection (ultron V11-3, T4)", () => {
+  it("a user whose connection needs re-consent still has bodies purged at 24 h, and a purged body can't come back", async () => {
+    const db = await db0();
+    const u = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START });
+    await withService(db, (tx) =>
+      tx.query(
+        `insert into keel.inbox_items (user_id, source, external_id, kind, occurred_at, subject, body_text, created_at)
+         values ($1, 'gmail', 'm-unsettled', 'email_in', $2::timestamptz, 'Unsettled', 'a body nobody drafted from', $2::timestamptz)`,
+        [u.userId, T0.toISOString()],
+      ),
+    );
+    await withService(db, (tx) => tx.query("update keel.google_connections set status = 'needs_reconsent' where user_id = $1", [u.userId]));
+    const later = new Date(T0.getTime() + 25 * 3_600_000);
+    // The real resolver: needs_reconsent means no connector, so the pass returns early.
+    const deps = {
+      ...workerDeps(db, { now: () => later }),
+      connectorFor: (cu: ConnectorUser) => connectorForUser({ db, env: GOOGLE_ENV, fetch: g.fetch, push: null }, cu),
+    };
+    expect((await runUserPass(deps, u.userId, "test")).status).toBe("skipped");
+    const row = await withService(db, (tx) =>
+      tx.query<{ body_text: string | null; purged_at: Date | null }>(
+        "select body_text, purged_at from keel.inbox_items where user_id = $1 and external_id = 'm-unsettled'",
+        [u.userId],
+      ),
+    );
+    expect(row.rows[0]!.body_text).toBeNull();
+    expect(row.rows[0]!.purged_at).not.toBeNull();
+    // Once purged, neither the text nor its fingerprint can be written back (migration 20261102000100).
+    const where = "where user_id = $1 and external_id = 'm-unsettled'";
+    await expect(withService(db, (tx) => tx.query(`update keel.inbox_items set body_sha256 = sha256('x'::bytea) ${where}`, [u.userId]))).rejects.toThrow(/fingerprint is fixed/);
+    await expect(withService(db, (tx) => tx.query(`update keel.inbox_items set body_text = 'back' ${where}`, [u.userId]))).rejects.toThrow(/never rewritten/);
+  });
+});
+
+describe("delete everything vs a pass in flight (ultron V11-4, T5)", () => {
+  it("refuses while a pass holds the slot, revokes nothing, and a retry after the pass leaves no user row behind", async () => {
+    const db = await db0();
+    const u = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START });
+    let reached!: () => void;
+    const atLatch = new Promise<void>((r) => (reached = r));
+    let release!: () => void;
+    const latch = new Promise<void>((r) => (release = r));
+    // A pass that has finished its Google reads and is about to write: the window V11-4 is about.
+    class Blocking extends GoogleConnector {
+      override async fetch(...a: Parameters<GoogleConnector["fetch"]>) {
+        const s = await super.fetch(...a);
+        reached();
+        await latch;
+        return s;
+      }
+    }
+    const connector = new Blocking({ db, env: GOOGLE_ENV, fetch: g.fetch, push: new PushSender(new RecordingTransport()) });
+    const pass = runUserPass(workerDeps(db, { connector }), u.userId, "test");
+    await atLatch;
+    await expect(deleteEverything(db, u.userId, { env: GOOGLE_ENV, fetch: g.fetch })).rejects.toBeInstanceOf(PassRunningError);
+    expect(g.revoked).toEqual([]);
+    release();
+    expect((await pass).status).toBe("ok");
+    expect(await deleteEverything(db, u.userId, { env: GOOGLE_ENV, fetch: g.fetch })).toEqual({ revoked: true });
+    for (const t of await userOwnedTables(db)) {
+      expect(await count(db, `select count(*)::int as n from ${t} where user_id = $1`, [u.userId]), t).toBe(0);
+    }
   });
 });

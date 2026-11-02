@@ -656,9 +656,51 @@ def buyside_pe(pt=FIT_DEFAULT, drop=("fomc",)):
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - BUYSIDE-SELLSIDE (PE).docx"))
 
 
+def strategy(pt=FIT_DEFAULT, drop=("p72",)):
+    """Strategy-consulting page. Built 2026-11-02 for Advantage Solutions' "One Advantage
+    Shared Services Summer Internship 2027 - Strategy Consulting" (remote, $23/hr, Growth
+    team). Kenneth: "tailor one of my resumes to this job description". Reusable for any
+    corporate-strategy, growth, or consulting-style internship.
+
+    SAME APPROVED TEXT, NEW READ ORDER, with two exceptions, both commented in content.py:
+    WOW_B["closed"] (Kenneth's $3M+ statement, 11-02) and SKILLS_STRATEGY.
+      1. Consulting first. CYC is the one consulting seat with a client (Cramer Connect),
+         and Crowe is the business-model / go-to-market / $1.1M budget case. Together they
+         cover the posting's "structured analyses, opportunity assessments, business cases".
+      2. Acquisition Network runs "full": 300+ businesses assessed through CIMs and P&Ls for
+         quality and fit. That is "evaluate potential new markets, partnerships, commercial
+         opportunities" in deal language.
+      3. Auctus runs FULL under Founded Companies: gap research across 10+ industries and
+         discovery calls with owner-operators, which match the posting's "market, industry,
+         customer, and competitive research" and "AI-enabled tools" lines.
+      4. WOW runs under Sales & Business Development. Advantage is a sales and marketing
+         agency, so the closed-business line is what this reader recognises.
+    OFF by default: Point72 (the first block to add back with `--add p72` if the fitter
+    reports white). Stillman, Primerica, Accounts Payable, FOMC and Trading Floor are off,
+    because none of them speaks to a growth-strategy reader."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Strategy & Consulting Experience")
+    role(r, C.CYC, C.CYC_B["full"])
+    role(r, C.CROWE, C.CROWE_B["short"])
+    role(r, C.ACQ, C.ACQ_B["full"])
+    if "p72" not in drop:
+        role(r, C.P72, C.P72_B["short"])
+    r.section("Founded Companies")
+    role(r, C.AUCTUS, C.AUCTUS_B["full"])
+    role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    r.section("Sales & Business Development")
+    role(r, C.WOW, C.WOW_B["closed"])
+    r.section("Leadership")
+    role(r, C.HSF, C.HSF_B["short"])
+    skills(r, C.SKILLS_STRATEGY)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - STRATEGY.docx"))
+
+
 # Tailored one-off pages. NOT in VARIANTS, so fit.py's standing seven-page run is
 # unchanged; build one with: py -3 bin/resume/fit_one.py buyside_pe
-TAILORED = dict(buyside_pe=buyside_pe)
+TAILORED = dict(buyside_pe=buyside_pe, strategy=strategy)
 
 
 # FINANCE stays. It is no longer the markets page or the banking page, but 20 roles

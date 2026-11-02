@@ -9,6 +9,18 @@ import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import webpush from "web-push";
 
+// Only inside the keel package, whose .gitignore covers .env*.local (V11-13; mirrors lib/db/datadir.ts).
+let pkgName;
+try {
+  pkgName = JSON.parse(fs.readFileSync("package.json", "utf8")).name;
+} catch {
+  pkgName = undefined;
+}
+if (pkgName !== "keel-v1") {
+  console.error(`Run this from the keel folder (npm run env:init): ${process.cwd()} is not the keel-v1 package.`);
+  process.exit(1);
+}
+
 const FILE = ".env.local";
 if (fs.existsSync(FILE)) {
   console.log(`${FILE} already exists; leaving it alone.`);

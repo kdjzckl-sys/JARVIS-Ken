@@ -306,7 +306,7 @@ class DeadlinePause extends Error {}
  * return null if another pass holds it. A slot left 'running' by a pass that died is reaped
  * first, so a crash delays the user by at most STALE_RUN.
  */
-async function claimRunSlot(db: Db, userId: string, trigger: RunTrigger, now: Date): Promise<string | null> {
+export async function claimRunSlot(db: Db, userId: string, trigger: RunTrigger | "delete", now: Date): Promise<string | null> {
   return withUser(db, userId, async (tx) => {
     await tx.query(
       `update keel.worker_runs set status = 'error', finished_at = $2::timestamptz, error = 'abandoned: the pass never finished'
@@ -341,6 +341,10 @@ export async function runUserPass(
     )
   ).rows[0];
   if (!user) return idle(userId, "skipped");
+  // The 24 h retention bound holds whether or not the user still has a working connection (ultron
+  // V11-3): a dead Testing token, an error or a revoke must not leave bodies at rest with no limit.
+  // So the purge runs for every user on every tick, before anything can return early.
+  await purgeExpired(db, userId, now);
   const connectorUser: ConnectorUser = { id: user.id, email: user.email, timezone: user.timezone };
   // Nobody is read without an active connection of their own (or the dev fixture).
   const connector = await deps.connectorFor(connectorUser);
@@ -362,8 +366,6 @@ export async function runUserPass(
   };
 
   try {
-    await purgeExpired(db, userId, now);
-
     const cap = user.budget ?? deps.defaultBudgetUsd;
     const spent = await withUser(db, userId, (tx) => monthToDateSpendUsd(tx, userId, now));
     const global =

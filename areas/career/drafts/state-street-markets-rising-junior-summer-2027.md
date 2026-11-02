@@ -67,7 +67,7 @@ Completing it leads to "placement into the Rising Senior Intern Platform the fol
 https://statestreet.wd1.myworkdayjobs.com/Global/job/Boston-Massachusetts/State-Street---Markets-Rising-Junior-Summer-Internship-2027_R-800244, then "Apply". Boston is the only listed location.
 
 ### CV variant + ATS result
-`C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`. ATS 2026-10-27: **hard checks pass** (text layer, name, email, phone, LinkedIn; contact block first; sections intact). Keyword coverage is 43%. "Sales", "sales trading" and "data analytics" are flagged missing. They're facts about the posting, not things to add to the page. The S&T page carries no sales line. The field-sales fact (WOW, door to door) comes from hunter's profile table and appears only in the "Why sales and trading" answer. Don't add it to the resume through this packet.
+`C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`. ATS 2026-10-27: **hard checks pass** (text layer, name, email, phone, LinkedIn; contact block first; sections intact). Keyword coverage is 43%. "Sales", "sales trading" and "data analytics" are flagged missing. They're facts about the posting, not things to add to the page. The S&T page carries no sales line. The WOW fact ($3M+ closed in payment processing, Kenneth's own statement 2026-11-02, swapped in on his OK the same day) appears only in the "Why sales and trading" answer. Don't add it to the resume through this packet.
 
 > **Hunter has not read the application form.** Workday campus forms usually take a resume, an optional cover letter, and the questions below.
 
@@ -91,7 +91,7 @@ Kenneth Lionel
 ### Short-answer bank
 **Why State Street Markets? (≤100 words)** State Street Markets covers research, trading and securities lending for one kind of client: owners and managers of institutional assets. The research has to be usable by a portfolio, not just interesting. My Fed model is the kind of macro view a desk like yours turns into client content. I want to learn how. The two-summer structure matters too: a strong first summer leads straight into the Rising Senior platform for 2028.
 
-**Why sales and trading? (≤100 words)** Two reasons. First, both of my models lost to the market somewhere. The futures strip out-predicted my Fed model, and real NASDAQ order flow broke five of my simulator's assumptions. I want to work where that gap is priced every day. Second, I like the client side. I've done direct field sales, door to door, for WOW, and I built Auctus's 970+ target outbound pipeline in-house. Sales and trading is the seat that needs both the market view and the conversation.
+**Why sales and trading? (≤100 words)** Two reasons. First, both of my models lost to the market somewhere. The futures strip out-predicted my Fed model, and real NASDAQ order flow broke five of my simulator's assumptions. I want to work where that gap is priced every day. Second, I like the client side. As a business development intern at WOW Brand (May to August 2026), I closed $3M+ in payment processing, and I built Auctus's 970+ target outbound pipeline in-house. Sales and trading is the seat that needs both the market view and the conversation.
 
 **Anything else? (paste the availability line here)** The summer is full time and in person; during the academic semester I can work hybrid or remote only.
 

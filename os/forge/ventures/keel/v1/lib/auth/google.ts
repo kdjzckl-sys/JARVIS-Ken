@@ -17,9 +17,11 @@ import { createSession } from "./session";
 // secret is set (lib/config.ts). Nothing here has been run against Google; the tests drive it with
 // an injected fetch.
 //
-// For the Google Cloud OAuth client (type: Web application):
-//   Authorized redirect URIs: <KEEL_APP_URL>/api/auth/google/callback
-//     e.g. http://localhost:3070/api/auth/google/callback and https://<prod-domain>/api/auth/google/callback
+// For the Google Cloud OAuth client (type: Web application): ONE CLIENT PER ENVIRONMENT, each with
+// exactly ONE authorized redirect URI and no JavaScript origins (ultron S3 / V11-11):
+//   localhost client:  http://localhost:3070/api/auth/google/callback   (External, Testing, owner as sole test user)
+//   production client: https://<prod-domain>/api/auth/google/callback   (created at the deploy gate, not before)
+// Never list both URIs under one client: a localhost secret must not be able to complete a prod sign-in.
 //   Scopes: GOOGLE_SCOPES below. gmail.readonly is RESTRICTED (verification + CASA before
 //   production; Testing mode allows up to 100 named test users). calendar.readonly is sensitive.
 

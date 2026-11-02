@@ -4,14 +4,18 @@
 // Uses DATABASE_URL if set, else the local PGlite directory (stop `next dev` first: PGlite is
 // single-process, and the lockfile refuses a second opener). Prints counts only, never content.
 import fs from "node:fs";
+import path from "node:path";
 import { ensureFixtureUser } from "../lib/auth/session";
 import { FIXTURE_USER } from "../lib/connectors/fixture";
 import { getDb, withService } from "../lib/db";
+import { keelPackageRoot } from "../lib/db/datadir";
 import { workerDepsFromEnv } from "../lib/runtime";
 import { runWorkerPass } from "../lib/worker/pass";
 
 async function main(): Promise<number> {
-  if (fs.existsSync(".env.local")) process.loadEnvFile(".env.local");
+  // Secrets and data only from inside the keel package (V11-13): refuse any other working directory.
+  const envFile = path.join(keelPackageRoot(), ".env.local");
+  if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
   const db = await getDb();
   try {
     if (process.argv.includes("--seed")) {

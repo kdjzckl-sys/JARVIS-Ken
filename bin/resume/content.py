@@ -91,6 +91,14 @@ WOW_B = {
   "Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,100+ — every record carrying a named owner, a direct phone line, and a sourced hook.",
   "Built the packaging process behind 1,100+ individually researched outreach packets — invite email plus call script, each grounded in a specific detail about that owner's business — replacing the generic-template motion the team ran by hand.",
  ],
+ # "closed" added 2026-11-02 (OUTCRY) for the STRATEGY page only. The $3M+ is Kenneth's own
+ # statement, verbatim: "i closed 3M+ in payment processing for WOW" and "all of it is true",
+ # both on 2026-11-02. Same provenance class as the Acquisition Network 300+/100+ figures. No
+ # repo file backs it. Kept as its own key so no standing page picks it up silently.
+ "closed": [
+  "Closed $3M+ in payment processing.",
+  "Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,100+ — every record carrying a named owner, a direct phone line, and a sourced hook.",
+ ],
  "short": [
   "Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,100+.",
   "Built the packaging behind 1,100+ individually researched outreach packets — invite email plus call script, each grounded in a specific detail about that owner's business.",
@@ -527,6 +535,14 @@ SKILLS_BUYSIDE = ("Technical: ", "Equity research and single-name thesis writing
 # "sector and macro analysis across equity and rates asset classes" (S&T framing) and accounts
 # payable. PowerPoint is NOT on any page and is not claimed here: add it only if Kenneth states it.
 SKILLS_PE = ("Technical: ", "Financial statement analysis; valuation (DCF, comps, precedent transactions); three-statement modeling; M&A accretion/dilution; equity research and single-name thesis writing; Excel; Python; AI prompt engineering and LLM workflow design.")
+# SKILLS_STRATEGY -- added 2026-11-02 (OUTCRY) for the STRATEGY tailoring (Advantage Solutions,
+# Strategy Consulting Intern 2027). The first two items are new wording, and each has evidence on the page:
+#   "market, industry, and competitive research" = Auctus gap research across 10+ industries
+#     (AUCTUS_B full[2]) plus the CYC client analysis.
+#   "business-model and go-to-market analysis" = CROWE_B short[0], verbatim nouns.
+# Everything after them is lifted from SKILLS_PE / SKILLS_TECHNICAL. PowerPoint is still NOT
+# claimed (see the SKILLS_PE note): add it only if Kenneth states it.
+SKILLS_STRATEGY = ("Technical: ", "Market, industry, and competitive research; business-model and go-to-market analysis; financial statement analysis; valuation (DCF, comps); three-statement modeling; Excel; Python; AI prompt engineering and LLM workflow design.")
 SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Python, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
 SKILLS_SALES = ("Sales: ", "Outbound prospecting and list building; decision-maker research and verification; cold email sequencing and call scripts; discovery and qualification; pipeline management and CRM hygiene; positioning, pricing, and proposal writing.")
 SKILLS_SALES_TECH = ("Technical: ", "Excel; CRM and pipeline systems; AI prompt engineering and LLM workflow design; financial statement analysis; Next.js, Node, and Postgres.")

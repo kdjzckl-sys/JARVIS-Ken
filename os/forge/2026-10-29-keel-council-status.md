@@ -232,3 +232,13 @@ Disclose this in VERDICT.md.
   V11-4 (delete-everything doesn't fence an in-flight pass). Tests T1-T9 named in the audit for ANVIL. N-1 closed; N-3..N-5 informational for real sources.
   NOT done (outside ANVIL's walls): the audit's ledger lines -> areas/learning/security-ledger.md and the "For Vision" lines -> areas/learning/vision/queue.md
   (no Keel ledger lines from 10-30 / 11-01 were ever pasted either). Box 14:1x: 1,433 MB free / 94% commit: nothing started.
+- 11-02 14:2x-15:0x ANVIL FIX PASS on ultron's v1.1 findings (Kenneth: "continue and fix the issues"). WRITTEN, NOT YET RUN (box 1,000 MB free / 95.4% commit / battery):
+  V11-13 = lib/db/datadir.ts (keelPackageRoot + resolvePgliteDir: only .keel-data[-name] directly in the keel-v1 package) used by lib/db/index.ts,
+  scripts/worker-once.ts (.env.local from the package root) and scripts/init-env.mjs (refuses outside the package); tests/datadir.test.ts (T6).
+  V11-2 = google.ts readSent: fromSelf needs the SENT label; SPAM/TRASH filtered before "who wrote last"; T1 (+ SENT control) + a spam-last test; fixture
+  options forgedSelfLabels / spamLastInContoso. V11-11 = google.ts client comment (one client per env, one redirect URI). V11-3 = purgeExpired moved
+  before the connector check in runUserPass; migration 20261102000100 (sha256 fixed once purged, check purged=>no body, trigger 'delete'); T4.
+  V11-4 = deleteEverything claims the run slot FIRST (PassRunningError -> route 409, nothing revoked), frees it on failure; claimRunSlot exported; T5.
+  V11-8 = privacy.md kept-record wording. T3 (compose URL) added. Mutants v1 v2 q1 q2 m1 m2 z1 added; mutation copy now includes .gitignore.
+  NOT done this pass: V11-1, V11-5, V11-6, V11-7, V11-9, V11-10, V11-12 (P3) and T2, T7, T8, T9. Root .gitignore belt is outside ANVIL's walls (Kenneth/JARVIS).
+  Next: typecheck + all 15 test files + the 82 mutants, then an ultron re-gate of this diff.

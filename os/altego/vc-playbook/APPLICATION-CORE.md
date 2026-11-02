@@ -4,7 +4,7 @@ PRISM, 2026-10-20, **revised 2026-11-02** (OUTCRY's deck findings, routed `os/ca
 
 Every program's answers are adapted from this one file: `APPLICATIONS-WAVE0.md` (Z Fellows, DRF, Contrary) and `APPLICATIONS-DRAFT.md` (YC, speedrun), plus ERA NYC, Techstars NYC and TigerLaunch. **When a fact changes, change it here first, then in each draft.** Program answers can be shorter than the core. They can't say more than the core, and they can't use a number the core doesn't carry. **The drafts still carry 10-20 facts** (prompt fix "ships this week", "freshman", the 10-20 traction line): re-adapt from this file before reusing any of them.
 
-Rules (from `RAISE-PLAYBOOK-research-2026-10-20.md`): the number goes in the first line. Every number carries its date window. Counts, never percentages without a denominator. Identity and behavior lead; personality types and archetypes are the hook, never the thesis. Solo and student are stated plainly, with the defusal right after. No hype words, no em dashes. Never "47 active members". Never describe the logo (a new symbol is still being picked). **No beta usage numbers in decks** (Kenneth's rule); a form that asks for traction gets the honest line in section 5.
+Rules (from `RAISE-PLAYBOOK-research-2026-10-20.md`): the number goes in the first line. Every number carries its date window. Counts, never percentages without a denominator. Identity and behavior lead; personality types and archetypes are the hook, never the thesis. Solo and student are stated plainly, with the defusal right after. No hype words, no em dashes. Never "47 active members". Never describe the logo (a new symbol is still being picked). **No beta usage numbers in decks** (Kenneth's rule). On 11-02 he extended it to the ERA form ("no traction fields"): traction answers there carry no usage counts, only what stage it's at. Ask before putting section 5's numbers into any other form.
 
 **What changed on 11-02:** birth-first flow, guest run, account deletion, receipts, early stop and the secondary/shadow wheel moved to the shipped list; the Nov 1 kill conditions are read (both fired, section 5); founder line corrected (sophomore; the Acquisition Network internship ended March 2026); category phrase rule added (section 1); verified and banned numbers added (section 3a); competitor set added (section 3b).
 
@@ -86,8 +86,8 @@ Stack: Node/Express, a single-page web app, Postgres on Neon, deployed on Render
 
 **Built, not live:**
 - a 6-digit sign-in code, so people in Instagram's browser can save (`97fa102`, waiting on a security gate, then email sign-in needs its sending domain)
-- staged 11-02, unpushed (`fix/forage-copy-2026-11-02` @ `765686a`, worktree `altego-wt/forage`): a Higher-Self module that still named the Deloitte simulation it no longer links to (now PwC, 4-5 hours per Forage; reaches users only after a prod `npm run db:seed`), and the /app meta descriptions without "identity-intelligence"
-- staged 11-02, unpushed, stacked on the line above (`fix/seeded-progress-2026-11-02` @ `58380e3`, same worktree): live Higher-Self showed every new user "6 modules completed" and "All gates met" before they'd done anything (3 seeded courses with modules 1-2 pre-marked done). Fixed for new and existing profiles. **Until it ships, never demo or screenshot Higher-Self's Pathway or Trajectory tab.**
+- **pushed and LIVE 11-02 14:14 ET (`58380e3`, served /app byte-matches):** the /app meta descriptions without "identity-intelligence", and the Higher-Self fix: new users used to see "6 modules completed" and "All gates met" before doing anything (3 seeded courses with modules 1-2 pre-marked done); fixed for new and existing profiles.
+- **in the repo but NOT in prod yet:** the Higher-Self module that still names the Deloitte simulation it no longer links to (now PwC, 4-5 hours per Forage). Course rows live in the prod DB, so it reaches users only after `npm run db:seed` on Render or an admin `/api/native-courses/save` of that one course. Live API still said Deloitte / 3 hours at 14:2x ET.
 - iOS and Android apps (Capacitor): the native sign-in blocker is cleared, no store build yet
 
 **Not built:** the live AI mentor (no key on), Brotherhood invites and matching, any paid tier.
@@ -138,10 +138,10 @@ Caveats: completes can over-count (audit B6), so hand-check the 6 before quoting
 | Program | Status on record (11-02) | Lead with | Length | Watch out for |
 |---|---|---|---|---|
 | TigerLaunch | **Submitted as Alt. Ego** just after midnight 11-02, with a deck that predates v6 (see the deck note at the top) | Problem + what's built | form | The "closes Oct 25" date in the old row came from a JS-only page as indexed; the route bundle said Nov 1 (OUTCRY, 11-01). NYC regional Feb 27, 2027. |
-| YC W27 | **Auctus's application, not Alt. Ego's** (due 11-02, 20:00 PT) | n/a here | | Nothing for PRISM to file tonight |
+| YC W27 | **Auctus's application, not Alt. Ego's** (due 11-02, 20:00 PT). Kenneth, ~14:30 ET 11-02: not submitted yet | n/a here | | Nothing for PRISM to file tonight |
 | YC Early Decision (Alt. Ego) | Not started; rolling | Traction line, then the prompt-1 finding | Long form | `APPLICATIONS-DRAFT.md` A1 still carries 10-20 facts: re-adapt from this file first |
 | speedrun SR008 | Window closed Nov 1. Kenneth chose **Auctus**; OUTCRY filled 11 fields and Kenneth owned Submit (whether he clicked it isn't in PRISM's records) | | | Not an Alt. Ego application |
-| ERA NYC W27 | Deadline 11-02; not recorded | Traction line + NYC | 500-1,000 chars per field, 31 fields | Full-time rule vs school; Team Member 2 is required for a solo founder |
+| ERA NYC W27 | Deadline 11-02. **Filled by PRISM in Kenneth's Chrome ~14:40 ET 11-02, NOT submitted**: answers in `ERA-W27-2026-11-02.md`. Kenneth's calls: version A (leave covers ERA), no usage numbers, email kenneth.lionel73@gmail.com. Left for him: company email, mobile, runway, "how did you hear", then Submit | Product + NYC, no numbers | 500-1,000 chars per field, 31 fields | Version A says Alt. Ego is the main company: conflicts if YC says yes to Auctus |
 | Z Fellows | Not recorded as submitted (rolling) | Founder + what's built | 500-char answers | "Technical builders": lead with shipping |
 | Dorm Room Fund | Not recorded | Traction line + the flat weeks, told straight | gated | They track "whether conviction sharpens or softens" |
 | Techstars NYC | 11-18 | Whatever the mid-November signal is | [VERIFY] | Exclusivity if accepted |

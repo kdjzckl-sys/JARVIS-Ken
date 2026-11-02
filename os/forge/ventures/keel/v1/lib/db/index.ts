@@ -1,4 +1,5 @@
 import { type Db, openPg, openPglite } from "./client";
+import { resolvePgliteDir } from "./datadir";
 import { acquireDataDirLock } from "./lock";
 import { migrate } from "./migrate";
 
@@ -19,10 +20,11 @@ async function open(): Promise<Db> {
   if (process.env.VERCEL === "1") {
     throw new Error("DATABASE_URL is required on Vercel; PGlite is for local dev and tests only.");
   }
-  const dir = process.env.KEEL_PGLITE_DIR ?? ".keel-data";
-  const memory = dir === "memory://";
-  if (!memory) acquireDataDirLock(dir);
-  const db = await openPglite(memory ? undefined : dir);
+  const raw = process.env.KEEL_PGLITE_DIR ?? ".keel-data";
+  // On disk only inside the keel package, where its .gitignore covers it (lib/db/datadir.ts, V11-13).
+  const dir = raw === "memory://" ? undefined : resolvePgliteDir(raw);
+  if (dir) acquireDataDirLock(dir);
+  const db = await openPglite(dir);
   await migrate(db);
   return db;
 }

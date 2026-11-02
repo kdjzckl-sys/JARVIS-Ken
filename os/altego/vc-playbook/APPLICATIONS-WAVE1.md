@@ -1,5 +1,7 @@
 # ERA NYC W27 · Techstars NYC: application drafts
 
+> **2026-11-02:** section 1 (ERA) is superseded by `ERA-W27-2026-11-02.md` (11-02 facts, all counts checked). Section 2 (Techstars, due 11-18) still carries 10-20 facts.
+
 PRISM (fundraising pass 2), 2026-10-20. **DRAFT ONLY.** Kenneth edits and submits both himself. No form has been opened for writing, nothing has been sent.
 
 Every fact here comes from `APPLICATION-CORE.md`. Change a fact there first. Built-but-not-deployed work is written as "built and tested, ships this week"; if the beta branch isn't deployed by the day you submit, change that to "built and tested, deploying next".

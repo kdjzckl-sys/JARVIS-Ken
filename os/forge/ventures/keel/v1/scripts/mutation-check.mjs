@@ -20,7 +20,8 @@ const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "keel-mutants-"));
 for (const d of ["lib", "app", "components", "tests", "supabase", "content"]) {
   if (fs.existsSync(path.join(SOURCE, d))) fs.cpSync(path.join(SOURCE, d), path.join(ROOT, d), { recursive: true });
 }
-for (const f of ["vitest.config.ts", "tsconfig.json", "package.json"]) fs.copyFileSync(path.join(SOURCE, f), path.join(ROOT, f));
+// .gitignore too: tests/datadir.test.ts reads it, and without it every q-mutant would be "caught" for the wrong reason.
+for (const f of ["vitest.config.ts", "tsconfig.json", "package.json", ".gitignore"]) fs.copyFileSync(path.join(SOURCE, f), path.join(ROOT, f));
 const NODE_MODULES_LINK = path.join(ROOT, "node_modules");
 fs.symlinkSync(path.join(SOURCE, "node_modules"), NODE_MODULES_LINK, "junction");
 function cleanup() {
@@ -782,6 +783,59 @@ const MUTATIONS = [
     invariant: "privacy.md matches the code's retention (mutant: the page says 48 hours)",
     tests: ["tests/personal.test.ts"],
     edits: [{ file: "content/privacy.md", find: `within 24 hours of being read`, replace: `within 48 hours of being read` }],
+  },
+
+  // ultron 2026-11-02 gate fixes (os/forge/audits/2026-11-02-keel-v11.md)
+  {
+    id: "v1",
+    invariant: "V11-2 authorship is Gmail's SENT label (mutant: the From header alone decides)",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `labels(m).includes("SENT") && `, replace: `` }],
+  },
+  {
+    id: "v2",
+    invariant: "V11-2 spam and trash never decide who wrote last (mutant: no filter)",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `.filter((m) => !labels(m).some((l) => l === "SPAM" || l === "TRASH"))`, replace: `` }],
+  },
+  {
+    id: "q1",
+    invariant: "V11-13 the PGlite dir must be .keel-data[-name] directly in the package (mutant: any path)",
+    tests: ["tests/datadir.test.ts"],
+    edits: [{ file: "lib/db/datadir.ts", find: `  if (rel !== path.basename(dir) || !DATA_DIR_NAME.test(rel)) {`, replace: `  if (false) {` }],
+  },
+  {
+    id: "q2",
+    invariant: "V11-13 Keel runs only from its own package folder (mutant: any cwd)",
+    tests: ["tests/datadir.test.ts"],
+    edits: [{ file: "lib/db/datadir.ts", find: `  if (name !== KEEL_PACKAGE_NAME) {`, replace: `  if (false) {` }],
+  },
+  {
+    id: "m1",
+    invariant: "V11-3 the 24 h purge runs even without a working connection (mutant: purge back after the connector check)",
+    tests: ["tests/personal.test.ts"],
+    edits: [
+      { file: "lib/worker/pass.ts", find: `  await purgeExpired(db, userId, now);\n  const connectorUser`, replace: `  const connectorUser` },
+      { file: "lib/worker/pass.ts", find: `  if (runId === null) return idle(userId, "busy");`, replace: `  if (runId === null) return idle(userId, "busy");\n  await purgeExpired(db, userId, now);` },
+    ],
+  },
+  {
+    id: "m2",
+    invariant: "V11-3 a purged body's fingerprint can't be rewritten (mutant: guard clause off)",
+    tests: ["tests/personal.test.ts"],
+    edits: [
+      {
+        file: "supabase/migrations/20261102000100_keel_v11_gate_fixes.sql",
+        find: `  if old.purged_at is not null and new.body_sha256 is distinct from old.body_sha256 then`,
+        replace: `  if false then`,
+      },
+    ],
+  },
+  {
+    id: "z1",
+    invariant: "V11-4 Delete everything refuses while a pass holds the slot (mutant: no check)",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/account/delete.ts", find: `  if (slot === null) throw new PassRunningError();`, replace: `` }],
   },
 ];
 

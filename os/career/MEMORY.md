@@ -189,6 +189,28 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - The v6 mentor wording is fixed.
     - The WOW $3M+ is sourced to Kenneth's own statement.
     - C: hit 4 MB at 01:40 and was at 138 MB at 09:28.
+  - 11-02 Kenneth facts:
+    - He did NOT apply to Nomura NCRAM (closed 11-01, missed).
+    - He DID submit the a16z speedrun (Auctus).
+    - He OK'd the WOW "$3M+ in payment processing" line for State Street's "Why S&T" answer. Done in the role file and the draft. The other packets don't carry WOW.
+  - 11-02 Standard Chartered Spring Insight (SuccessFactors, signed in by Kenneth): OUTCRY filled the profile, preferred name, rehire = No, referral = No, Education Set 1, Language 1 = English, work auth Yes, sponsorship No, and sophomore/grad window Yes.
+    - Education Set 1 values:
+      - Bachelor's
+      - US
+      - Seton Hall University
+      - Major "Finance"; "Mathematical Finance" isn't in the list
+      - Degree "Mathematical and Computational Finance"
+      - Dates 01/08/2025 to 31/05/2029; the day is a placeholder, the month is real
+    - LEFT FOR KENNETH: CV upload (the "Upload a CV" button opened no file input I could reach), D&I, External Audit Declaration, Source, Apply.
+  - 11-02 RBC Delaware research: os/career/research/2026-11-02-rbc-delaware-origination.md. Verdict APPLY if he'll relocate.
+    - The posting must-have reads "(Sophomore status or rising Junior)", so he's eligible.
+    - No pay is posted on this req. Other RBC SA postings say $110k annualized.
+    - The RAM floor blocked the hunter agent at 673 MB, so the research was done inline.
+  - 11-02 New tailored resume: make_all.TAILORED["strategy"], output resume-2026-08/"Lionel, Kenneth Resume - STRATEGY".
+    - Built for Advantage Solutions Strategy Consulting Intern 2027: remote, $23/hr, rising juniors; posting in areas/career/postings/advantage-solutions-strategy-consulting-intern-2027.txt.
+    - Fit 10.25pt with 0.61" slack. ATS hard checks pass; 30% keyword coverage.
+    - New in content.py: WOW_B["closed"] (Kenneth's $3M+) and SKILLS_STRATEGY. P72 is off (adding it back cost a step, down to 9.75pt).
+  - OPEN FLAG: ALTEGO_B["short"] says "consumer identity-intelligence platform". PRISM 11-02 says IDENTITY INTELLIGENCE is a registered mark (Reg. 4551031) and banned in public copy. That bullet is on most resume pages, and changing it re-fits all 7. Kenneth's call.
   - 11-02 ~10:00: all 4 portals are staged in Kenneth's Chrome at their sign-in pages, with non-essential cookies declined:
     - State Street: tab 832064599, Workday Sign In
     - RBC: tab 832064605, Workday shows "Create Account" first, so Kenneth may not have an RBC account. The real cutoff is 11-12 11:59 PM ("accepted until 11:59 PM on the day prior").

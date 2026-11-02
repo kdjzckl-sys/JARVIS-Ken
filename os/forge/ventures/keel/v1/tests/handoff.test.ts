@@ -277,3 +277,18 @@ describe("links are built by code, every value encoded", () => {
     }
   });
 });
+
+describe("the compose URL can't be steered by draft text (ultron T3)", () => {
+  it("subject and body stay values: no extra parameter, no cc/bcc, `to` exactly as passed", () => {
+    const to = ["ines@fabrikam.example", "partners@fabrikam.example"];
+    const subject = "x&bcc=a@b.example&cc=c@d.example#f";
+    const body = "hello\n&to=e@f.example&su=y";
+    const url = new URL(composeUrl({ to, subject, body, authuser: "founder@example.com" }));
+    expect([...url.searchParams.keys()].sort()).toEqual(["authuser", "body", "fs", "su", "to", "view"]);
+    for (const k of ["view", "fs", "to", "su", "body", "authuser"]) expect(url.searchParams.getAll(k), k).toHaveLength(1);
+    expect(url.searchParams.get("to")).toBe(to.join(","));
+    expect(url.searchParams.get("su")).toBe(subject);
+    expect(url.searchParams.get("body")).toBe(body);
+    expect(url.hash).toBe("");
+  });
+});

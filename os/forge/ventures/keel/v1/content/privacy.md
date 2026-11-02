@@ -47,6 +47,6 @@ On "What Keel knows about you", **Delete everything** does three things, in this
 2. Deletes your profile, your queue (drafts, approvals and hand-offs), every message and event record, your push subscriptions, your pass history and your encrypted Google tokens.
 3. Signs you out on every device.
 
-Keel keeps your email address and the daily cost counts (no content), so the pilot's cost per user stays measurable. If Google doesn't confirm the revoke, Keel still deletes everything and tells you; you can also remove Keel yourself at myaccount.google.com/permissions.
+Keel keeps your account record (your email address, Google account ID, display name and time zone, so you can sign in again later) and the daily cost counts (no content), so the pilot's cost per user stays measurable. If Google doesn't confirm the revoke, Keel still deletes everything and tells you; you can also remove Keel yourself at myaccount.google.com/permissions.
 
 If Google ends Keel's access on its own (test sign-ins expire after seven days), Keel stops reading and asks you to reconnect. It doesn't retry.

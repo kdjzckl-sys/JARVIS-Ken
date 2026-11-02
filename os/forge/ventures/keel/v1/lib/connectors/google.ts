@@ -668,11 +668,18 @@ export class GoogleConnector implements Connector {
       if (g.ok) threads.push(g.data);
     });
 
-    const fromSelf = (m: GmailMessage) => parseAddressList(header(m, "From"))[0]?.email === self;
+    // Authorship comes from Gmail's own record that this account sent the message (the SENT label),
+    // never from the From header alone, which the sender controls (ultron V11-2). A message forged
+    // with the user's address must not become "the user wrote last", a style sample, or a key
+    // person's recipient. Spam and trash never count when deciding who wrote last.
+    const labels = (m: GmailMessage) => m.labelIds ?? [];
+    const fromSelf = (m: GmailMessage) => labels(m).includes("SENT") && parseAddressList(header(m, "From"))[0]?.email === self;
     const sentMeta: SentMeta[] = [];
     const awaitingCandidates: Array<{ last: GmailMessage; to: Party; participants: string[] }> = [];
     for (const t of threads) {
-      const ms = [...(t.messages ?? [])].sort((a, b) => internalMs(a) - internalMs(b));
+      const ms = (t.messages ?? [])
+        .filter((m) => !labels(m).some((l) => l === "SPAM" || l === "TRASH"))
+        .sort((a, b) => internalMs(a) - internalMs(b));
       for (const m of ms) {
         if (!fromSelf(m)) continue;
         sentMeta.push({

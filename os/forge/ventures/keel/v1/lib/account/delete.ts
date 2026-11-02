@@ -1,6 +1,7 @@
 import { revokeGoogleToken } from "../auth/google";
 import { decryptToken, parseKeyRing, tokenAad } from "../crypto/tokens";
 import { type Db, isUuid, withService, withUser } from "../db/client";
+import { claimRunSlot } from "../worker/pass";
 
 // "Delete everything": the user's own control, one tap plus a typed confirm.
 //
@@ -31,9 +32,39 @@ export const WIPED_TABLES = [
   "keel.google_connections",
 ] as const;
 
-export async function deleteEverything(db: Db, userId: string, deps: { env: NodeJS.ProcessEnv; fetch: typeof fetch }): Promise<DeleteResult> {
+/** A pass is running for this user. Nothing was revoked or deleted; the route answers 409. */
+export class PassRunningError extends Error {
+  constructor() {
+    super("Keel is reading your account right now. Nothing was deleted; try again in a minute.");
+    this.name = "PassRunningError";
+  }
+}
+
+export async function deleteEverything(
+  db: Db,
+  userId: string,
+  deps: { env: NodeJS.ProcessEnv; fetch: typeof fetch; now?: () => Date },
+): Promise<DeleteResult> {
   if (!isUuid(userId)) throw new Error("deleteEverything: bad user id");
 
+  // 0. Take the user's one running-pass slot FIRST (ultron V11-4). A pass already in flight could
+  //    otherwise write mail, drafts and facts back after the wipe. While Delete holds the slot no
+  //    pass can start; if a pass holds it, refuse before anything is revoked or wiped. The wipe
+  //    below removes the slot row together with every other worker run.
+  const slot = await claimRunSlot(db, userId, "delete", (deps.now ?? (() => new Date()))());
+  if (slot === null) throw new PassRunningError();
+  try {
+    return await revokeAndWipe(db, userId, deps);
+  } catch (err) {
+    // Free the slot so a failed delete doesn't block the user's passes for STALE_RUN.
+    await withUser(db, userId, (tx) =>
+      tx.query("update keel.worker_runs set status = 'error', finished_at = now(), error = 'delete everything failed' where id = $1", [slot]),
+    ).catch(() => undefined);
+    throw err;
+  }
+}
+
+async function revokeAndWipe(db: Db, userId: string, deps: { env: NodeJS.ProcessEnv; fetch: typeof fetch }): Promise<DeleteResult> {
   const conn = await withUser(db, userId, (tx) =>
     tx.query<{ access_token_enc: Uint8Array; refresh_token_enc: Uint8Array | null }>(
       "select access_token_enc, refresh_token_enc from keel.google_connections where user_id = $1",
