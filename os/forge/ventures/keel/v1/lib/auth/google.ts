@@ -10,31 +10,38 @@ import {
 } from "../crypto/tokens";
 import { createSession } from "./session";
 
-// Google sign-in + connect, one consent: identity (openid email) plus the mail and calendar scopes
-// the worker and executor need. OFF unless KEEL_GOOGLE_OAUTH_ENABLED=true and every secret is set
-// (lib/config.ts). Phase 1 never reads mail with these tokens: the only connector is the fixture.
-// Nothing here has been run against Google; the tests drive it with an injected fetch.
+// Google sign-in + connect, one consent: identity (openid email) plus READ-ONLY mail and calendar.
+// Keel never sends and never writes: Approve hands a pre-filled Gmail compose window to the user,
+// who presses send in Gmail (lib/send/handoff.ts). So the token can't send, modify, draft, label or
+// delete mail, and can't create or move events. OFF unless KEEL_GOOGLE_OAUTH_ENABLED=true and every
+// secret is set (lib/config.ts). Nothing here has been run against Google; the tests drive it with
+// an injected fetch.
 //
 // For the Google Cloud OAuth client (type: Web application):
 //   Authorized redirect URIs: <KEEL_APP_URL>/api/auth/google/callback
 //     e.g. http://localhost:3070/api/auth/google/callback and https://<prod-domain>/api/auth/google/callback
 //   Scopes: GOOGLE_SCOPES below. gmail.readonly is RESTRICTED (verification + CASA before
-//   production; Testing mode allows up to 100 named test users). gmail.send and calendar.events
-//   are sensitive.
+//   production; Testing mode allows up to 100 named test users). calendar.readonly is sensitive.
 
 export const GOOGLE_SCOPES = [
   "openid",
   "email",
   "https://www.googleapis.com/auth/gmail.readonly",
-  "https://www.googleapis.com/auth/gmail.send",
-  "https://www.googleapis.com/auth/calendar.events",
+  "https://www.googleapis.com/auth/calendar.readonly",
 ] as const;
 
 const REQUIRED_GRANTED = GOOGLE_SCOPES.filter((s) => s.startsWith("https://"));
+/**
+ * Every scope a token may carry. Google reports `email` back as userinfo.email. Anything else (a
+ * send or write scope left over from an earlier consent, say gmail.send) means the token can do
+ * more than Keel ever uses, so it is revoked and the sign-in refused.
+ */
+const ALLOWED_GRANTED: ReadonlySet<string> = new Set<string>([...GOOGLE_SCOPES, "https://www.googleapis.com/auth/userinfo.email"]);
 
 export const GOOGLE_CALLBACK_PATH = "/api/auth/google/callback";
 export const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 export const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
+export const GOOGLE_REVOKE_URL = "https://oauth2.googleapis.com/revoke";
 export const OAUTH_COOKIE = "keel_oauth";
 const STATE_PURPOSE = "google-oauth-state";
 const STATE_TTL_SECONDS = 600;
@@ -70,7 +77,8 @@ export function buildAuthStart(env: NodeJS.ProcessEnv, now = new Date()): { url:
   url.searchParams.set("code_challenge_method", "S256");
   url.searchParams.set("access_type", "offline");
   url.searchParams.set("prompt", "consent");
-  url.searchParams.set("include_granted_scopes", "true");
+  // No include_granted_scopes: it would fold scopes granted under an earlier client config (say
+  // gmail.send) into this token. The callback refuses any token carrying more than GOOGLE_SCOPES.
   return { url: url.toString(), cookie: sealJson(env.KEEL_COOKIE_SECRET ?? "", STATE_PURPOSE, st, STATE_TTL_SECONDS, now) };
 }
 
@@ -82,6 +90,7 @@ export type CallbackFailure =
   | "id_token_invalid"
   | "email_unverified"
   | "missing_scopes"
+  | "excess_scopes"
   | "not_allowed"
   | "account_conflict";
 
@@ -186,6 +195,11 @@ export async function completeCallback(
 
   const granted = new Set((tok.scope ?? "").split(/\s+/).filter(Boolean));
   if (!REQUIRED_GRANTED.every((s) => granted.has(s))) return { ok: false, code: "missing_scopes" };
+  if ([...granted].some((s) => !ALLOWED_GRANTED.has(s))) {
+    // Don't hold a capability Keel never uses (ultron S1): end the grant, store nothing.
+    await revokeGoogleToken(deps.fetch, tok.refresh_token ?? tok.access_token);
+    return { ok: false, code: "excess_scopes" };
+  }
 
   // Pilot allowlist. Unset means nobody: fail closed.
   const email = claims.email.toLowerCase();
@@ -242,4 +256,24 @@ export async function completeCallback(
 
   const s = await createSession(deps.db, userId, deps.userAgent ?? null, now);
   return { ok: true, userId, sessionToken: s.token, expiresAt: s.expiresAt };
+}
+
+/**
+ * Revoke a Google grant (an access or refresh token; revoking either ends the whole grant). Used
+ * when a token carries more than Keel asked for, and by "Delete everything". Never throws: false
+ * means Google didn't confirm it, and the caller says so.
+ */
+export async function revokeGoogleToken(fetchFn: typeof fetch, token: string): Promise<boolean> {
+  try {
+    const res = await fetchFn(GOOGLE_REVOKE_URL, {
+      method: "POST",
+      redirect: "error",
+      signal: AbortSignal.timeout(10_000),
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token }).toString(),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
 }

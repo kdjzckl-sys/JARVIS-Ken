@@ -17,8 +17,8 @@ import path from "node:path";
 
 const SOURCE = process.cwd();
 const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "keel-mutants-"));
-for (const d of ["lib", "app", "components", "tests", "supabase"]) {
-  fs.cpSync(path.join(SOURCE, d), path.join(ROOT, d), { recursive: true });
+for (const d of ["lib", "app", "components", "tests", "supabase", "content"]) {
+  if (fs.existsSync(path.join(SOURCE, d))) fs.cpSync(path.join(SOURCE, d), path.join(ROOT, d), { recursive: true });
 }
 for (const f of ["vitest.config.ts", "tsconfig.json", "package.json"]) fs.copyFileSync(path.join(SOURCE, f), path.join(ROOT, f));
 const NODE_MODULES_LINK = path.join(ROOT, "node_modules");
@@ -276,7 +276,7 @@ const MUTATIONS = [
     id: "x6",
     invariant: "P2-1 dev tools off when KEEL_APP_URL is not loopback",
     tests: ["tests/boundary.test.ts"],
-    edits: [{ file: "lib/config.ts", find: `    if (!LOOPBACK_APP_HOSTS.has(host)) return false;`, replace: `    if (false) return false;` }],
+    edits: [{ file: "lib/config.ts", find: `  return LOOPBACK_APP_HOSTS.has(host);`, replace: `  return true;` }],
   },
   {
     id: "t1",
@@ -493,6 +493,38 @@ const MUTATIONS = [
     invariant: "P3-4 an Anthropic call's worst case fits inside the cron maxDuration (mutant: the old 60 s timeout)",
     tests: ["tests/boundary.test.ts"],
     edits: [{ file: "lib/model/anthropic.ts", find: `export const ANTHROPIC_TIMEOUT_MS = 25_000;`, replace: `export const ANTHROPIC_TIMEOUT_MS = 60_000;` }],
+  },
+
+  // ---------------------------------------------------------------- v1.1: personalized, drafts-only (2026-11-01)
+  {
+    id: "x7",
+    invariant: "N-1 dev tools need KEEL_APP_URL present (mutant: unset passes, the old behaviour)",
+    tests: ["tests/boundary.test.ts"],
+    edits: [{ file: "lib/config.ts", find: `  if (!env.KEEL_APP_URL) return false;`, replace: `  if (!env.KEEL_APP_URL) return true;` }],
+  },
+  {
+    id: "s1",
+    invariant: "read-only scopes: no send scope is ever requested (mutant: gmail.send is back)",
+    tests: ["tests/crypto-oauth.test.ts"],
+    edits: [
+      {
+        file: "lib/auth/google.ts",
+        find: `  "https://www.googleapis.com/auth/calendar.readonly",\n] as const;`,
+        replace: `  "https://www.googleapis.com/auth/calendar.readonly",\n  "https://www.googleapis.com/auth/gmail.send",\n] as const;`,
+      },
+    ],
+  },
+  {
+    id: "s2",
+    invariant: "a token carrying a scope beyond GOOGLE_SCOPES is refused and revoked",
+    tests: ["tests/crypto-oauth.test.ts"],
+    edits: [
+      {
+        file: "lib/auth/google.ts",
+        find: `  if ([...granted].some((s) => !ALLOWED_GRANTED.has(s))) {`,
+        replace: `  if (false) {`,
+      },
+    ],
   },
 ];
 

@@ -10,7 +10,9 @@ const SIGNIN_ERRORS: Record<string, string> = {
   token_exchange_failed: "Google didn't complete the sign-in. Try again.",
   id_token_invalid: "Google's answer didn't check out. Try again.",
   email_unverified: "That Google account's email isn't verified.",
-  missing_scopes: "Keel needs both mail and calendar access. Sign in again and leave every box ticked.",
+  missing_scopes: "Keel needs read access to both mail and calendar. Sign in again and leave every box ticked.",
+  excess_scopes:
+    "Google gave Keel more access than it asks for (left over from an earlier sign-in), so Keel ended that grant and kept nothing. Sign in again.",
   not_allowed: "This pilot is limited to invited accounts, and that one isn't on the list.",
   account_conflict: "That email already belongs to a Keel account that isn't linked to this Google sign-in.",
 };

@@ -143,7 +143,10 @@ describe("request guards and feature gates", () => {
 
   it("dev sign-in is off by default and never on Vercel; Google sign-in needs every secret", () => {
     expect(devToolsEnabled(env({}))).toBe(false);
-    expect(devToolsEnabled(env({ KEEL_DEV_LOGIN: "true" }))).toBe(true);
+    // N-1: no KEEL_APP_URL is no proof of locality, so dev tools stay off.
+    expect(devToolsEnabled(env({ KEEL_DEV_LOGIN: "true" }))).toBe(false);
+    expect(devToolsEnabled(env({ KEEL_DEV_LOGIN: "true", KEEL_APP_URL: "" }))).toBe(false);
+    expect(devToolsEnabled(env({ KEEL_DEV_LOGIN: "true", KEEL_APP_URL: "http://localhost:3070" }))).toBe(true);
     expect(devToolsEnabled(env({ KEEL_DEV_LOGIN: "true", VERCEL: "1" }))).toBe(false);
     expect(googleOAuthEnabled(env({ KEEL_GOOGLE_OAUTH_ENABLED: "true" }))).toBe(false);
   });

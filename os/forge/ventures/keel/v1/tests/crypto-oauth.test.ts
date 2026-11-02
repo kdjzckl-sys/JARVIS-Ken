@@ -125,14 +125,15 @@ describe("Google OAuth (offline, injected fetch)", () => {
     email_verified: true,
   });
 
-  it("requests exactly the documented scopes, PKCE S256, offline access, and the fixed callback", () => {
+  // v1.1: read-only. Keel never sends or writes, so no gmail.send, gmail.compose or calendar.events.
+  it("requests exactly the documented read-only scopes, PKCE S256, offline access, and the fixed callback", () => {
     expect([...GOOGLE_SCOPES]).toEqual([
       "openid",
       "email",
       "https://www.googleapis.com/auth/gmail.readonly",
-      "https://www.googleapis.com/auth/gmail.send",
-      "https://www.googleapis.com/auth/calendar.events",
+      "https://www.googleapis.com/auth/calendar.readonly",
     ]);
+    expect(GOOGLE_SCOPES.some((s) => /gmail\.(send|compose|modify|insert)|mail\.google\.com|calendar\.events|calendar$/.test(s))).toBe(false);
     expect(GOOGLE_CALLBACK_PATH).toBe("/api/auth/google/callback");
     const { url } = start();
     expect(url.origin + url.pathname).toBe("https://accounts.google.com/o/oauth2/v2/auth");
@@ -140,6 +141,37 @@ describe("Google OAuth (offline, injected fetch)", () => {
     expect(url.searchParams.get("scope")).toBe(GOOGLE_SCOPES.join(" "));
     expect(url.searchParams.get("code_challenge_method")).toBe("S256");
     expect(url.searchParams.get("access_type")).toBe("offline");
+    // Earlier grants (say gmail.send) are never folded into the new token.
+    expect(url.searchParams.has("include_granted_scopes")).toBe(false);
+  });
+
+  it("refuses and revokes a token that carries a send or write scope left over from an earlier consent", async () => {
+    const s = start();
+    const revoked: string[] = [];
+    const fake = (async (url: RequestInfo | URL, init?: RequestInit) => {
+      if (String(url) === "https://oauth2.googleapis.com/revoke") {
+        revoked.push(new URLSearchParams(String(init?.body)).get("token") ?? "");
+        return new Response("", { status: 200 });
+      }
+      return new Response(
+        JSON.stringify({
+          access_token: "ya29.test-access",
+          refresh_token: "1//test-refresh",
+          expires_in: 3599,
+          scope: `${GOOGLE_SCOPES.join(" ")} https://www.googleapis.com/auth/gmail.send`,
+          token_type: "Bearer",
+          id_token: idToken(goodClaims(s.nonce)),
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    }) as typeof fetch;
+    expect(await completeCallback({ db, env, fetch: fake, now }, { code: "c", state: s.state, error: null }, s.cookie)).toEqual({
+      ok: false,
+      code: "excess_scopes",
+    });
+    expect(revoked).toEqual(["1//test-refresh"]);
+    const conns = await withService(db, (tx) => tx.query<{ n: number }>("select count(*)::int as n from keel.google_connections"));
+    expect(conns.rows[0]!.n).toBe(0);
   });
 
   it("refuses a denied consent, a missing or mismatched state", async () => {
