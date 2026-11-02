@@ -54,7 +54,18 @@ Out of scope: the real-executor gate G1-G15 (send stays off, and real sources ne
 
 ## Already verified by ANVIL (rerun, not stark's word)
 - 11-02: `tsc --noEmit` exit 0 with no tsbuildinfo present.
-- 11-02 gate run (log: ANVIL session scratchpad `keel-gate-1102.log`): RESULTS ADDED HERE BEFORE DISPATCH.
+- 11-02 12:47-13:21 gate run on stark's tree (6ffb8c16): 12/13 test files green, 146/147 tests; `next build` exit 0;
+  bundle scan of `.next/static` (919 KB) = 0 secret-pattern hits and 0 hits on any `.env.local` value. Mutants 72/75 caught.
+- The 4 gaps that run found, all fixed by ANVIL in TESTS plus one comment (no behaviour change), committed by 38b8c0cc:
+  (1) `send-invariant` structure test failed on a COMMENT in `lib/send/handoff.ts:12` naming the perform call (no real second
+  call site); comment reworded. (2) x4 survived: the base env in `tests/boundary.test.ts` had no `KEEL_APP_URL`, so N-1 masked the
+  Vercel check; base now loopback + a positive control. (3) g4 survived: the Gmail cursor could move past an unread message
+  undetected; new test fails the OLDEST message's headers, with a precondition that newer mail was handled. (4) e2 survived:
+  the delete-everything test took its table list FROM `WIPED_TABLES` (the code under test); it now derives every `keel` table
+  with a `user_id` column from `information_schema` (minus `usage_ledger`) and pre-asserts inbox rows exist. That check found
+  no un-wiped user table. **Review these four edits too** (`git diff 6ffb8c16 38b8c0cc -- os/forge/ventures/keel/v1`).
+- 11-02 13:23-13:41 after the fixes: those 5 files 76/76 tests, typecheck 0, and the 44 mutants that target the edited files
+  44/44 caught (x4, g4, e2 included). 75/75 across the two runs; 0 temp copies left. stark's BUILDLOG "green" was not true.
 
 ## Rules
 - Read-only on the code. **Never mutate files in place in this repo**: an auto-commit hook commits on a timer. Run any probe

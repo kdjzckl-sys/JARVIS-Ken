@@ -220,3 +220,6 @@ Disclose this in VERDICT.md.
   new g4 test fails the OLDEST message (m-ines) with a precondition that newer bulk was read; delete test now derives every keel table with user_id from
   information_schema (minus usage_ledger) and pre-asserts inbox_items > 0. Retest: send-invariant 24/24, boundary 14/14, google-connector 11/11,
   personal 13/13, handoff 14/14, typecheck 0. Schema-derived check found NO un-wiped user table. 44 affected mutants rerunning (incl. x4 g4 e2).
+- 11-02 13:41 REMUT 44/44 caught (x4 g4 e2 included), 0 temp copies. v1.1 = 75/75 across the two runs. ULTRON-V11-GATE-BRIEF.md "Already verified" filled.
+  13:4x ultron v1.1 gate DISPATCHED (file-first skeleton) -> os/forge/audits/2026-11-02-keel-v11.md. Box at dispatch: 3,363 MB free / 87.3% / AC / C: 8.64 GB.
+  If it stalls: resume the SAME agent and tell it to finish only the PENDING rows. Don't re-dispatch.
