@@ -16,6 +16,33 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-01, stark)
+Re-checked the only remaining unchecked item (Postgres parity) and the gate; still blocked,
+nothing new to check off - re-confirming rather than re-explaining:
+- `mcp__neon__list_projects` (search "wall", search "wso", and the full unscoped 5-project
+  list) still shows zero wall-street-os project - Auctus-Portal / Alt-Ego /
+  auctus-portal-verify / WOW Brand Cockpit / Rev Engine only. Kenneth's hands item 4
+  (hosting/Neon decision) is still outstanding; did not write migration 0008 speculatively,
+  same reasoning as 10-20/10-27/10-30 (a 6-table composite-PK/FK change can't be verified
+  without a real branch to run it against).
+- Main checkout (`C:\Users\lionelke\Downloads\wall-street-os`) is still not on
+  `feat/accounts-connectors` - now on `goal/2026-10-28-masterpiece`, HEAD 3b76ef1c (commit
+  timestamped 2026-11-01 19:09:22, "fix(r9-repair): a phone refusal followed by 'write me'
+  stays an opt-out"). That's a new commit since 10-30's note, confirming the checkout is
+  still live, in active use by that other autonomous process, and still not something this
+  loop should touch or arbitrate between branches on its own.
+- Did this run's verification in the isolated worktree instead (`wso-worktree-stark`,
+  tracking `feat/accounts-connectors`, unchanged at 17640de since 10-30 - no drift on the
+  tracked branch itself). Re-ran `bin/loops/gates/wall-street-os-smoke.ps1 -AppDir
+  C:\Users\lionelke\Downloads\wso-worktree-stark`: **SMOKE GATE: GO**, exit 0, all checks
+  PASS (build, boot, pagination, advisory-parked, login shell, Auth.js providers route).
+- **Needs Kenneth** (unchanged): provision a Neon (or Supabase) project for wall-street-os
+  and set `DATABASE_URL` + `WSO_ORG_ID`, or name an existing Neon project to use - this is
+  the only remaining checklist item and it stays blocked until that exists. Separately,
+  the main checkout's branch situation (now three dated "masterpiece" goal branches'
+  worth of drift, 10-27/28 unreconciled) is worth a decision on its own, independent of
+  this checklist.
+
 ## Status note (2026-10-30, stark, 2nd pass)
 Re-checked the checklist's first unchecked item (Postgres parity) and the gate; nothing
 new to check off this pass, re-confirming rather than re-explaining:
