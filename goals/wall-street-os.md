@@ -16,6 +16,14 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-01, stark, 4th pass)
+Re-confirmed, no change from the 3rd pass a few hours ago - not re-explaining:
+`mcp__neon__list_projects` (unscoped, 50-limit) still exactly the same 5 projects, no
+wall-street-os. Main checkout still `goal/2026-10-28-masterpiece` @ `3b76ef1c` (same commit as
+3rd pass - that other process hasn't advanced it further since). Worktree
+(`feat/accounts-connectors`) still at `17640de`, unchanged since 10-30. Still blocked on
+Kenneth's hands item 4 (Neon/Supabase project) - nothing to check off this pass.
+
 ## Status note (2026-11-01, stark, 3rd pass)
 Re-confirmed, briefly - same block, nothing new, not re-explaining (see the two notes below for
 full reasoning): `mcp__neon__list_projects` still exactly the same 5 projects, no wall-street-os.
