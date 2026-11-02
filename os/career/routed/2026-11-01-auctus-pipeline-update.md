@@ -36,5 +36,8 @@ He chose this himself, without the Board. The staged Board brief (os/career/2026
   - Three realtors (Stanton + 2) at "$5-10k monthly ACV, not fully determined". This **replaces the $3k/mo he gave earlier tonight**. Confirm whether it's per realtor or combined.
   - Use only figures that have actually been quoted to the client. "In negotiation" is fine; an estimate presented as a quote is not.
   - Note the gap with the staged price card (Run from $900/mo, Managed from $2.5k, os/auctus/2026-10-04-offer-shape-proposal.md).
+- **Kenneth's clarification (~22:20 ET, verbatim):** "the deal isn't calucated for the realtors (based of the leads i give them and their current revenues and the expected growth i'm providing with the deals is how i calculated the acv) the 35-50k is per month"
+  - Big deal: **$35-50k per month** (about $420-600k a year), unsigned.
+  - Realtors: the $5-10k/mo is **Kenneth's projection** from the leads he gives them, their current revenue and the growth he expects. **Nothing has been quoted or agreed.** On the application, call it "pilots, with pricing set from results" (outcome-based), not ACV.
 - **"Other ideas" field:** Alt. Ego, one line. PRISM owns that story, so keep it to a name and a sentence.
 - **Flag for Kenneth, don't decide:** YC expects full-time founders. Whether he would take a leave from school is his call.
