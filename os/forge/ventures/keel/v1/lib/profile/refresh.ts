@@ -82,8 +82,6 @@ async function upsertPreservingRelations(tx: Parameters<typeof upsertFacts>[0], 
   await upsertFacts(tx, userId, facts);
 }
 
-export type ExtractOutcome = "done" | "paused" | "skipped";
-
 /**
  * The model half. `extract` is the pass's budgeted call (null = the call ran but its output was
  * unusable; it throws the pass's own pause errors when the budget or deadline says no, which the

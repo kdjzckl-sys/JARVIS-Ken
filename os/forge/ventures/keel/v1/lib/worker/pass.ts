@@ -1,7 +1,14 @@
 import type { ZodType } from "zod";
-import { BudgetGuard, monthToDateSpendUsd, recordUsage } from "../budget/guard";
+import { BudgetGuard, globalMonthToDateSpendUsd, monthToDateSpendUsd, recordUsage } from "../budget/guard";
 import { containsLink } from "../claims";
-import type { Connector, ConnectorSnapshot } from "../connectors/types";
+import {
+  ConnectionUnusable,
+  type Connector,
+  type ConnectorSnapshot,
+  type ConnectorUser,
+  ReconsentRequired,
+  TransientConnectorError,
+} from "../connectors/types";
 import { NUDGE_AFTER_DAYS } from "../connectors/fixture";
 import { type Db, type Queryable, withService, withUser } from "../db/client";
 import { costUsd, estimateMaxCostUsd } from "../model/pricing";
@@ -12,7 +19,9 @@ import {
   replyDraftRequest,
   triageRequest,
 } from "../model/prompts";
-import { DraftOutput, type StructuredResult, TriageOutput, runStructured } from "../model/run";
+import { DraftOutput, ProfileOutput, type StructuredResult, TriageOutput, runStructured } from "../model/run";
+import { type DerivedProfile, markDerivedOnly, neverRefreshed, refreshDerived, refreshWithModel } from "../profile/refresh";
+import { type DraftProfile, draftProfile, hintsFor, listFactsTx, refreshDue } from "../profile/repo";
 import { type ModelProvider, type ModelRequest, TransientModelError } from "../model/types";
 import { type PushSender, draftedPayload } from "../push/sender";
 import {
@@ -43,10 +52,18 @@ import { findConflicts } from "./calendar";
 export interface WorkerDeps {
   db: Db;
   provider: ModelProvider;
-  connector: Connector;
+  /**
+   * The connector for this user, or null to skip them: an active Google connection gets
+   * GoogleConnector, the dev fixture user gets FixtureConnector, anyone else is skipped
+   * (lib/connectors/resolve.ts).
+   */
+  connectorFor: (user: ConnectorUser) => Promise<Connector | null>;
   push: PushSender;
   now: () => Date;
+  /** Per-user monthly cap when the user row has none (KEEL_USER_MONTHLY_BUDGET_USD, default $5). */
   defaultBudgetUsd: number;
+  /** All users together, per UTC month (KEEL_MONTHLY_BUDGET_USD, default $25). Unset = no global cap. */
+  globalBudgetUsd?: number;
   maxItemsPerPass?: number;
   /**
    * Wall-clock ms (Date.now()) after which no model call may still be running. A call starts only
@@ -63,8 +80,12 @@ export interface UserPassResult {
   userId: string;
   /** null when the pass was skipped because another pass for this user is running. */
   runId: string | null;
-  /** "busy": another pass for this user holds the slot; this one did nothing. */
-  status: "ok" | "paused_budget" | "error" | "busy";
+  /**
+   * "busy": another pass for this user holds the slot; this one did nothing. "skipped": nothing to
+   * read for this user (no active connection). "needs_reconsent": the Google grant died; the user
+   * was asked to reconnect and no further pass runs for them until they do.
+   */
+  status: "ok" | "paused_budget" | "needs_reconsent" | "error" | "busy" | "skipped";
   itemsSeen: number;
   itemsNew: number;
   decisionsDrafted: number;
@@ -118,18 +139,58 @@ interface NewItem {
 const CLAIM_TIMEOUT = "10 minutes";
 /** A 'running' pass older than this died without finishing; the next pass reaps its slot. */
 const STALE_RUN = "10 minutes";
+/** Raw bodies never outlive this, drafted or not (v1.1 retention). */
+export const BODY_RETENTION = "24 hours";
+/** The share of a deadline the connector may spend reading, so drafting still gets time. */
+export const CONNECTOR_SHARE_MS = 20_000;
 
 export async function runWorkerPass(deps: WorkerDeps, trigger: RunTrigger): Promise<UserPassResult[]> {
   const users = await withService(deps.db, (tx) => tx.query<{ id: string }>("select id from keel.users order by created_at, id"));
   const out: UserPassResult[] = [];
-  for (const u of users.rows) out.push(await runUserPass(deps, u.id, trigger));
+  // The global cap is read once and carried across users, so one cron pass can't overshoot it.
+  let globalSpent = deps.globalBudgetUsd === undefined ? 0 : await globalMonthToDateSpendUsd(deps.db, deps.now());
+  for (const u of users.rows) {
+    const r = await runUserPass(deps, u.id, trigger, { globalSpentUsd: globalSpent });
+    globalSpent += r.costUsd;
+    out.push(r);
+  }
   return out;
+}
+
+/** Purge a raw body, keeping only its sha256. Shared by "once drafted" and the 24-hour cap. */
+const PURGE_SET = `body_sha256 = case when body_text is null then body_sha256 else sha256(convert_to(body_text, 'UTF8')) end,
+       body_text = null`;
+
+async function purgeExpired(db: Db, userId: string, now: Date): Promise<void> {
+  await withUser(db, userId, (tx) =>
+    tx.query(
+      `update keel.inbox_items
+          set ${PURGE_SET}, purged_at = $2::timestamptz,
+              processed_at = coalesce(processed_at, $2::timestamptz),
+              outcome = coalesce(outcome, 'retention_expired')
+        where user_id = $1 and purged_at is null and created_at < $2::timestamptz - $3::interval`,
+      [userId, iso(now), BODY_RETENTION],
+    ),
+  );
 }
 
 // ---------------------------------------------------------------------------- ingest
 
 function iso(d: Date): string {
   return d.toISOString();
+}
+
+/**
+ * The addresses already in a thread (headers only), for the hand-off recipient rule. The
+ * counterpart is always in it; nothing a model writes can add to it.
+ */
+function threadParticipants(counterpart: string, raw: string[] | undefined): string[] {
+  const set = new Set<string>([counterpart]);
+  for (const a of raw ?? []) {
+    const e = String(a).trim().toLowerCase();
+    if (isPlainEmail(e)) set.add(e);
+  }
+  return [...set].slice(0, 50);
 }
 
 /** Turn a connector snapshot into sanitized inbox rows. Every untrusted string is cleaned here. */
@@ -140,6 +201,7 @@ export function snapshotToItems(snap: ConnectorSnapshot, user: { email: string; 
   for (const m of snap.inbound) {
     const addr = m.fromAddr.trim().toLowerCase();
     if (!isPlainEmail(addr) || addr === self) continue;
+    const replyTo = m.replyTo ? m.replyTo.trim().toLowerCase() : null;
     items.push({
       kind: "email_in",
       externalId: m.externalId,
@@ -148,7 +210,11 @@ export function snapshotToItems(snap: ConnectorSnapshot, user: { email: string; 
       name: cleanName(m.fromName, NAME_MAX) || null,
       subject: cleanSingleLine(m.subject, SUBJECT_MAX),
       body: cleanUntrusted(m.body, BODY_MAX).text,
-      payload: { threadId: cleanSingleLine(m.threadId, 200) },
+      payload: {
+        threadId: cleanSingleLine(m.threadId, 200),
+        participants: threadParticipants(addr, m.participants),
+        ...(replyTo && isPlainEmail(replyTo) && replyTo !== addr ? { replyTo } : {}),
+      },
     });
   }
 
@@ -164,7 +230,7 @@ export function snapshotToItems(snap: ConnectorSnapshot, user: { email: string; 
       name: cleanName(a.toName, NAME_MAX) || null,
       subject: cleanSingleLine(a.subject, SUBJECT_MAX),
       body: cleanUntrusted(a.lastBody, BODY_MAX).text,
-      payload: { threadId: cleanSingleLine(a.threadId, 200) },
+      payload: { threadId: cleanSingleLine(a.threadId, 200), participants: threadParticipants(addr, a.participants) },
     });
   }
 
@@ -625,8 +691,4 @@ async function processItem(
     draft: {
       kind: "calendar_move",
       event: { externalId: p.event.externalId, title: p.event.title, from: { start: p.event.start, end: p.event.end }, to: p.proposed },
-      notify: { to: p.attendees, subject: `${cleanSingleLine(p.event.title, 160)} moved to ${newTime}`, body },
-    },
-    model,
-  });
-}
+      notify: { to: p.attendees, subject: `${cleanSingleLine(p.event.title, 160)} 
