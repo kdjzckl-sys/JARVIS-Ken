@@ -182,6 +182,13 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
   - 23:16: VC panel (5 lenses) and design panel (5 critics) ran as 2 general-purpose agents on Kenneth's explicit "run it anyway". Both panels' edits are applied in os/career/applications/auctus-pitch-deck-2026-11-reviewed.pptx (9 slides, all blocks fit).
     - Rejected the VC tagline "Lead engines, starting with commercial lenders" because it contradicts Kenneth's any-industry positioning. Used "Growth systems, starting with commercial lending".
     - VC flags to prep for: are the leads exclusive (1,000 lenders x 50k = 50M a month vs the 36M universe, so pools overlap)? The services-vs-software read. The part-time solo founder.
+  - 11-02 01:12: Kenneth: "v6 is the only one i want to keep". All other Alt. Ego decks I made went to the Recycle Bin (v4, v5, v7, and the tigerlaunch v1-v3 and site versions).
+    - The April-deck rebuild (v7) was built and then discarded at his call. Its research findings are still valid:
+      - LIVE today: birth-chart starting read, receipts, fit check, early stop, career tracks (12 archetypes x 3, plus job sims), Power Hexagon.
+      - PRISM's APPLICATION-CORE is stale.
+      - ESAI uses "Identity Intelligence(TM) for Gen Z" (trademark check needed).
+      - Forage id/title mismatch at APP L8924/L8926.
+    - Left untouched: his own Downloads/AltEgo_PitchDeck.pptx and PRISM's Downloads/altego-brand decks.
   - 11-02 00:56: Alt. Ego deck v6 is CURRENT (os/career/applications/altego-deck-v6.pptx + .pdf). Kenneth asked for "aligned + more pop".
     - Pop: stronger glows, a glowing violet bar under every headline, solid world pills, 3pt orb rings, filled step nodes, glowing timeline dots, bigger numbers (54/88pt), and a solid gold ask band.
     - Alignment: the founder name is level with the top of the rows, and the list is one column.
