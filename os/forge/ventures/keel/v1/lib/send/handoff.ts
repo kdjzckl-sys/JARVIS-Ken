@@ -9,7 +9,8 @@ import { type DecisionStatus, type Draft, FILL_IN_RE, type HandoffLinks, draftBo
 // compose window for the note to the attendees.
 //
 // This module has no path to an executor: it does not import lib/send/executor.ts or fake.ts, and
-// tests/handoff.test.ts asserts that a real-source approval never reaches Executor.perform().
+// tests/handoff.test.ts asserts that a real-source approval never reaches the executor's perform step.
+// (Don't write the method call in a comment: send-invariant.test.ts counts its call sites as text.)
 //
 // Recipient rule (security): every address in the compose `to` must already appear in that
 // thread's headers or that event's attendee list, as stored at ingest. A model's output never

@@ -406,3 +406,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-02 10:44] kenny FAILED — API budget_exhausted: budget_exhausted
 [2026-11-02 12:57] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-02-daily-networking-pass.md (turns=28, cost=$3.6733)
 [2026-11-02 12:57] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-02-daily-networking-pass.md at 11/20, retry skipped (cap=2 median=3.61) - weakest: novelty (The brief has no real gone-quiet list: the two Part B re-opens are unnamed and only described as lapsed in March, and its one sharp insight is about Kenneth's unsent-draft backlog, not about which contacts went quiet or why.)
+[2026-11-02 13:22] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-11-02-njny-real-estate.md (turns=22, cost=$5.3567)

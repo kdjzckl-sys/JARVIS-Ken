@@ -170,12 +170,25 @@ describe("delete everything", () => {
     await markOnboarded(db, u.userId, T0);
     expect(await count(db, "select count(*)::int as n from keel.profile_facts where user_id = $1", [u.userId])).toBeGreaterThan(0);
     expect(await count(db, "select count(*)::int as n from keel.decisions where user_id = $1", [u.userId])).toBe(6);
+    // Not vacuous: the pass left message records behind for the wipe to remove.
+    expect(await count(db, "select count(*)::int as n from keel.inbox_items where user_id = $1", [u.userId])).toBeGreaterThan(0);
 
     const r = await deleteEverything(db, u.userId, { env: GOOGLE_ENV, fetch: u.google.fetch });
     expect(r).toEqual({ revoked: true });
     expect(u.google.revoked).toEqual(["1//refresh-token"]);
-    for (const t of [...WIPED_TABLES, "keel.approvals", "keel.executions", "keel.handoffs", "keel.sessions"]) {
-      expect(await count(db, `select count(*)::int as n from ${t} where user_id = $1`, [u.userId])).toBe(0);
+    // Every keel table with a user_id column, read from the schema itself and NOT from WIPED_TABLES:
+    // a checklist taken from the code under test can't fail (mutant e2 dropped inbox_items from the
+    // wipe and survived, 11-02). A table added later without a wipe fails here. Kept by design: the
+    // cost ledger (and keel.users, whose key is id).
+    const owned = await withService(db, (tx) =>
+      tx.query<{ t: string }>(
+        "select distinct table_schema || '.' || table_name as t from information_schema.columns where table_schema = 'keel' and column_name = 'user_id' order by 1",
+      ),
+    );
+    const mustBeEmpty = owned.rows.map((r) => r.t).filter((t) => t !== "keel.usage_ledger");
+    expect(mustBeEmpty).toEqual(expect.arrayContaining([...WIPED_TABLES, "keel.approvals", "keel.executions", "keel.handoffs", "keel.sessions"]));
+    for (const t of mustBeEmpty) {
+      expect(await count(db, `select count(*)::int as n from ${t} where user_id = $1`, [u.userId]), t).toBe(0);
     }
     expect(await count(db, "select count(*)::int as n from keel.users where id = $1", [u.userId])).toBe(1);
     expect(await count(db, "select count(*)::int as n from keel.usage_ledger where user_id = $1", [u.userId])).toBeGreaterThan(0);

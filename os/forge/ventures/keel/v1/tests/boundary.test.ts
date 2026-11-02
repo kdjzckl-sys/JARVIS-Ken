@@ -153,7 +153,10 @@ describe("request guards and feature gates", () => {
 
   // P2-1: the gate has to prove it is local, not trust one Vercel system variable.
   it("dev tools stay off on any sign of a real deployment", () => {
-    const on = { KEEL_DEV_LOGIN: "true" };
+    // The base is ON (loopback app URL), so each case below proves its own check. Without the URL,
+    // N-1 alone turned every case off and the Vercel check went untested (mutant x4 survived, 11-02).
+    const on = { KEEL_DEV_LOGIN: "true", KEEL_APP_URL: "http://localhost:3070" };
+    expect(devToolsEnabled(env(on))).toBe(true);
     const fullOAuth = {
       KEEL_GOOGLE_OAUTH_ENABLED: "true",
       GOOGLE_CLIENT_ID: "test-client.apps.googleusercontent.com",

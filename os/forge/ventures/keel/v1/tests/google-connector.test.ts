@@ -91,6 +91,20 @@ describe("Gmail, delete-first", () => {
     expect(Number(c.rows[0]!.ms)).toBeLessThan(NOW - 2 * 3_600_000);
   });
 
+  it("a failed read on the OLDEST message holds the cursor, even when newer mail behind it was handled", async () => {
+    const { userId } = await makeGoogleUser(db);
+    // m-ines (now - 5h) is the oldest listed message and its headers answer 503. Newer bulk mail is
+    // still read and dropped on its headers, so it counts as handled; a cursor that moved past m-ines
+    // to it would skip m-ines forever (mutant g4 survived the 503 test above, 11-02).
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, failMeta: ["m-ines"] });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+    // Precondition: the newer bulk message really was handled, or this test can't tell break from continue.
+    expect(g.log.some((r) => r.url.includes("/messages/m-noreply?format=metadata"))).toBe(true);
+    await snap.commit!();
+    const c = await withService(db, (tx) => tx.query<{ ms: string | null }>("select gmail_cursor_ms::text as ms from keel.google_connections where user_id = $1", [userId]));
+    expect(Number(c.rows[0]?.ms ?? 0)).toBeLessThan(NOW - 5 * 3_600_000);
+  });
+
   it("no Google call starts once its worst case would outlive the deadline", async () => {
     const { userId } = await makeGoogleUser(db);
     const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START });
