@@ -328,9 +328,13 @@ function internalMs(m: GmailMessage): number {
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
+/**
+ * From / To / Cc of the thread. NOT Reply-To: the sender sets it, it is shown on the card when it
+ * differs from From, and it is never a recipient the hand-off allows (ultron G13).
+ */
 function participantsOf(ms: GmailMessage[]): string[] {
   const set = new Set<string>();
-  for (const m of ms) for (const h of ["From", "To", "Cc", "Reply-To"]) for (const p of parseAddressList(header(m, h))) set.add(p.email);
+  for (const m of ms) for (const h of ["From", "To", "Cc"]) for (const p of parseAddressList(header(m, h))) set.add(p.email);
   return [...set].slice(0, 50);
 }
 
@@ -699,6 +703,7 @@ export class GoogleConnector implements Connector {
 
     const awaiting: AwaitingReply[] = [];
     for (const c of awaitingCandidates) {
+      if (now.getTime() - internalMs(c.last) < NUDGE_AFTER_DAYS * 86_400_000) continue;
       const body = bodies.get(c.last.id);
       if (body === undefined) continue;
       awaiting.push({

@@ -1,56 +1,17 @@
-import { randomBytes } from "node:crypto";
-import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { createSession } from "@/lib/auth/session";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { connectorForUser } from "@/lib/connectors/resolve";
 import { GOOGLE_CALL_TIMEOUT_MS, GoogleConnector, INBOX_PAGE, RECONNECT_PUSH } from "@/lib/connectors/google";
-import { decryptToken, encryptToken, parseKeyRing, tokenAad } from "@/lib/crypto/tokens";
-import { type Db, withService, withUser } from "@/lib/db/client";
+import { decryptToken, parseKeyRing, tokenAad } from "@/lib/crypto/tokens";
+import { type Db, withService } from "@/lib/db/client";
 import { PushSender } from "@/lib/push/sender";
 import type { Draft } from "@/lib/types";
 import { runUserPass } from "@/lib/worker/pass";
 import { SELF, fakeGoogle } from "./fixtures/google";
+import { DAY_START, GOOGLE_ENV, NOW, makeGoogleUser } from "./google-helpers";
 import { RecordingTransport, T0, count, freshDb, subscribePush, workerDeps } from "./helpers";
 
 // GoogleConnector against recorded-shape Gmail and Calendar JSON (tests/fixtures/google.ts). No
 // network, no real keys: fetch is a fake that records every request.
-
-const NOW = T0.getTime();
-// 09:00 in New York on T0's day (EDT, UTC-4).
-const DAY_START = Date.parse("2026-10-29T13:00:00.000Z");
-export const GOOGLE_ENV = {
-  KEEL_TOKEN_KEYS: `1:${randomBytes(32).toString("base64")}`,
-  GOOGLE_CLIENT_ID: "test-client.apps.googleusercontent.com",
-  GOOGLE_CLIENT_SECRET: "test-client-secret",
-} as unknown as NodeJS.ProcessEnv;
-
-export async function makeGoogleUser(db: Db, opts: { accessExpiresAt?: Date; email?: string } = {}) {
-  const email = opts.email ?? SELF;
-  const u = await withService(db, (tx) =>
-    tx.query<{ id: string }>("insert into keel.users (email, display_name, google_sub, timezone) values ($1, 'Founder', $2, 'America/New_York') returning id", [
-      email,
-      `sub-${email}`,
-    ]),
-  );
-  const userId = u.rows[0]!.id;
-  const ring = parseKeyRing(GOOGLE_ENV.KEEL_TOKEN_KEYS);
-  await withUser(db, userId, (tx) =>
-    tx.query(
-      `insert into keel.google_connections (user_id, google_sub, google_email, scopes, access_token_enc, refresh_token_enc, token_key_id, access_token_expires_at)
-       values ($1, $2, $3, $4, $5, $6, 1, $7::timestamptz)`,
-      [
-        userId,
-        `sub-${email}`,
-        email,
-        ["openid", "https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/calendar.readonly"],
-        encryptToken(ring, "ya29.cached-access", tokenAad(userId, "access_token_enc")),
-        encryptToken(ring, "1//refresh-token", tokenAad(userId, "refresh_token_enc")),
-        (opts.accessExpiresAt ?? new Date(NOW + 3_600_000)).toISOString(),
-      ],
-    ),
-  );
-  const s = await createSession(db, userId, "vitest");
-  return { userId, sessionId: s.sessionId, email };
-}
 
 const dbs: Db[] = [];
 async function db0(): Promise<Db> {
@@ -58,8 +19,9 @@ async function db0(): Promise<Db> {
   dbs.push(d);
   return d;
 }
-afterAll(async () => {
-  for (const d of dbs) await d.close();
+// One embedded Postgres per test, closed as soon as the test ends (the box has little RAM).
+afterEach(async () => {
+  for (const d of dbs.splice(0)) await d.close();
 });
 
 function connector(db: Db, f: typeof fetch, transport = new RecordingTransport()) {
@@ -83,14 +45,14 @@ describe("Gmail, delete-first", () => {
 
     const meta = g.log.filter((r) => isMeta(r.url)).map((r) => /messages\/([^?]+)/.exec(r.url)![1]);
     const full = g.log.filter((r) => isFull(r.url) && r.url.includes("/messages/m-")).map((r) => /messages\/([^?]+)/.exec(r.url)![1]);
-    expect(meta.sort()).toEqual(["m-cafe", "m-dev", "m-inject", "m-ines", "m-news", "m-noreply", "m-promo"]);
+    expect(meta.sort()).toEqual(["m-cafe", "m-dev", "m-ines", "m-inject", "m-news", "m-noreply", "m-promo"]);
     // Bulk, promotions and automated senders never had their bodies fetched.
-    expect(full.sort()).toEqual(["m-cafe", "m-dev", "m-inject", "m-ines"]);
+    expect(full.sort()).toEqual(["m-cafe", "m-dev", "m-ines", "m-inject"]);
     expect(g.log.some((r) => /attachments/i.test(r.url))).toBe(false);
     // Read-only: every request is a GET to Gmail/Calendar, or the token endpoint.
     for (const r of g.log) expect(r.method === "GET" || r.url === "https://oauth2.googleapis.com/token").toBe(true);
     for (const r of g.log.filter((x) => x.method === "GET")) expect(r.auth).toBe("Bearer ya29.cached-access");
-    expect(snap.inbound.map((m) => m.externalId).sort()).toEqual(["m-cafe", "m-dev", "m-inject", "m-ines"]);
+    expect(snap.inbound.map((m) => m.externalId).sort()).toEqual(["m-cafe", "m-dev", "m-ines", "m-inject"]);
   });
 
   it("parses text/plain over HTML, strips an HTML-only body, decodes by charset, and records participants and a differing Reply-To", async () => {

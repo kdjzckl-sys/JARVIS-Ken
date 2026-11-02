@@ -14,9 +14,9 @@ export interface InboundEmail {
   subject: string;
   body: string;
   /**
-   * Every address in this message's From / To / Cc / Reply-To headers. The hand-off recipient
-   * rule: a reply may only go to an address that is already in the thread, whatever a model or
-   * the mail says. Optional: the fixture leaves it out and gets the sender only.
+   * Every address in this message's From / To / Cc headers. The hand-off recipient rule: a reply
+   * may only go to an address that is already in the thread, whatever a model or the mail says.
+   * Reply-To is deliberately not in it. Optional: the fixture leaves it out and gets the sender.
    */
   participants?: string[];
   /** A Reply-To that differs from From: shown on the card, never silently preferred. */
