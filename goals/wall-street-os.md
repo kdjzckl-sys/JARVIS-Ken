@@ -16,6 +16,19 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-01, stark, 5th pass)
+Re-confirmed, no change from the 4th pass earlier today - not re-explaining: `mcp__neon__list_projects`
+(unscoped, 50-limit) still exactly the same 5 projects (Auctus-Portal / Alt-Ego /
+auctus-portal-verify / WOW Brand Cockpit / Rev Engine), no wall-street-os. Main checkout
+(`C:\Users\lionelke\Downloads\wall-street-os`) still `goal/2026-10-28-masterpiece` @ `3b76ef1c`,
+same commit as the 4th pass - unchanged. Worktree (`wso-worktree-stark`, `feat/accounts-connectors`)
+still at `17640de`, unchanged since 10-30. (Noted in passing, out of scope for this checklist: a
+third worktree now exists in a Temp scratchpad directory, detached HEAD at `e44f1c0` - belongs to
+some other process's "r9r" repair run, not this one; did not touch it.) Session opened under an
+active low-memory handoff warning (1887MB free, floor 1500) - did git-only verification, no
+build/npm install, no new subagents, consistent with the reasoning in the 2nd pass note. Still
+blocked on Kenneth's hands item 4 (Neon/Supabase project) - nothing to check off this pass.
+
 ## Status note (2026-11-01, stark, 4th pass)
 Re-confirmed, no change from the 3rd pass a few hours ago - not re-explaining:
 `mcp__neon__list_projects` (unscoped, 50-limit) still exactly the same 5 projects, no
