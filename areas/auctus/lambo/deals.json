@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-10-30",
+  "updated": "2026-11-03",
   "deals": [
     {
       "id": "bond-new-york",
@@ -44487,6 +44487,38 @@
       "notes": "single-source DM. Agency/execution BD, 12 Broad St 2nd Fl Red Bank (BrokerCheck main office); BrokerCheck disclosure flag = Y (not reviewed). DeRolf is contact + signer as CCO on the FY2025 X-17A-5 (filed 2026-03-02, sec.gov/Archives/edgar/data/792945/000079294526000003/primary_doc.xml) with a Chicago number 312-925-4206 and a Chicago auditor - he may be an outsourced CCO, or ops may run from Chicago. Call the Red Bank main line first and ask who owns operations before pitching him. No email or LinkedIn seen; hands to bosch. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 2 · Red Bank, NJ",
       "created": "2026-10-30",
       "updated": "2026-10-30"
+    },
+    {
+      "id": "unnamed-commercial-capital-lender",
+      "title": "[UNNAMED] Commercial Capital Lender",
+      "subtitle": "[DM unknown — no company identified]",
+      "stage": "proposal",
+      "acv": null,
+      "next_action": "Get company name + DM from Kenneth. Confirm delivery capability (50k leads/mo on current hardware) BEFORE any formal quote. No signature without compute or deposit/month-1 up front.",
+      "next_touch": "2026-11-07",
+      "source": "kenneth-verbal",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 32,
+        "score": 32,
+        "band": "cold",
+        "checklist": {
+          "budget": true,
+          "authority": false,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {
+        "email": null,
+        "phone": null
+      },
+      "notes": "UNSIGNED. NO DEPOSIT. 50k biz-capital leads/mo discussed at 5-50k/mo (~/usr/bin/bash.70-1.00/lead). Client heard number verbally 2026-11-01. No company name, no DM, no signed agreement. DELIVERY BLOCK: Kenneth 11-01 — cannot deliver on current hardware; do not sign or countersign before compute exists or client puts deposit/month-1 down. Fit=0: cannot score without company identity. Intent=32: client initiated with specific scope and heard a price, but nothing locked. No phone. See os/auctus/2026-11-01-hot-pipeline.md. Log row 2026-11-02.",
+      "created": "2026-11-03",
+      "updated": "2026-11-03"
     }
   ]
 }

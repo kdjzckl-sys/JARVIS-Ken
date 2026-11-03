@@ -430,3 +430,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-02 16:13 | close read: oil -3-7% Qatari Iran mediation lifts Dow +0.8% value/energy, AAPL pre-Q4 + election VIX 19.42 +13% cap Nasdaq -0.8%, 10Y -3bps to 4.89%, CORZ/CoreWeave deal dead, AAPL AH + AMD Nov3 are the binaries | slug: markets-close
 - 2026-11-02 18:15 | podcast read: claim-vs-instrument question persists (VVV -50%, Binance MiCA denial, EF treasury opacity) — 44th stale pull, Spotify index ceiling ~Jul 6 | slug: markets-podcast
 - 2026-11-03 18:15 | podcast read: claim-vs-instrument question persists (VVV -50%, Binance MiCA denial, EF treasury opacity) — 45th stale pull, Spotify index ceiling ~Jul 6 | slug: markets-podcast
+- 2026-11-03 14:03 | midday read: chip bounce (AMD +4.84%/NVDA +3.14%) leads NDX off -10.4% correction trough; 10Y 4.935% re-tests 5% ceiling; AMD Q3 AC + election binary overnight | slug: markets-midday
