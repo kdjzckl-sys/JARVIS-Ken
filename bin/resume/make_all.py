@@ -124,6 +124,14 @@ def master(pt=FIT_DEFAULT, drop=("fomc",), hsf="master", auctus="master", wow="m
     # The `drop` tuple still exists so the next forced cut gets measured, not argued.
     # ------------------------------------------------------------------------------
     r = _r(pt)
+    if lean:
+        # 2026-11-03 (Kenneth: "fix the font size"): MASTER was one line short of 9.75pt.
+        # Recovered from rhythm, not content: entry gap 0.38x -> 0.30x body, top/bottom
+        # margin 0.35" -> 0.30" (inside the 0.30-0.40" band the build notes call free).
+        from docx.shared import Inches
+        r.gap_entry = round(pt * 0.30, 2)
+        sec = r.doc.sections[0]
+        sec.top_margin = sec.bottom_margin = Inches(0.30)
     r.header(C.NAME, C.CONTACT)
     education(r, C.EDU_MASTER, split=split)  # GPA 3.7 on MASTER only (Kenneth, 2026-11-03)
     # LEAN (default, 2026-11-03, Kenneth: "get the word count reduced"): every entry reads

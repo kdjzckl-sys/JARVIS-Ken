@@ -733,12 +733,15 @@ ML = dict(
     # description kept.
     # **bold** = each venture's name, so the list scans by name (Kenneth 2026-11-03).
     "Finance and real estate: **Wall Street OS** (M&A deal origination), **Rev Engine** (lead-gen SaaS), **The Student as a Stock** (students valued as securities), **PropSignal** (distressed-property signals), **Tempo** (sales-cycle compression), **ReviveIQ** (dead-lead reactivation), **ListingAI** (property details in; MLS copy, captions, buyer emails out), and **re-lead-ai** (instant AI lead reply and qualification).",
-    "AI tools and social impact: **Keel** (approval-gated AI assistant), **FRIDAY** (live meeting copilot), **WARRANT** (EU Cyber Resilience Act compliance), **Holdfast** (university student-retention platform, Hult Prize 2027 entry), and an **AI-matched dating app** for autistic adults.",
+    "AI and social impact: **Keel** (approval-gated AI assistant), **FRIDAY** (live meeting copilot), **WARRANT** (EU Cyber Resilience Act compliance), **Holdfast** (student-retention platform, possible Hult Prize 2027 entry), and an **AI-matched dating app** for autistic adults.",
   ],
 )
 PITCHES_LEAN = dict(PITCHES, left="Stock Pitches  |  Seton Hall University", sub="6 Equity Pitches")
 VENTURES_LEAN = dict(VENTURES, left="AI Venture Portfolio of Ideas/Prototypes  |  Independent",
                      sub="Concept to Working Build")  # header: Kenneth 2026-11-03
-SKILLS_MASTER_LEAN = ("Technical: ", "Consulting; financial statement analysis; valuation (DCF, comps, precedents); three-statement modeling; equity research; M&A accretion/dilution; Excel; Python; LLM workflow design.")
-CERTS_MASTER_LEAN = ("Certifications: ", "Envestnet On Campus (Envestnet); Strategy Consulting (BCG); Markets & Securities Services (Citi); Forage — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis.")
+# Both cut to ONE line 2026-11-03 for type size (Kenneth: "fix the font size"): Technical drops
+# precedents, M&A accretion/dilution and LLM workflow design; Certifications drops the two
+# Forage programs (Bank of America Global Markets S&T, Citi Markets Quantitative Analysis).
+SKILLS_MASTER_LEAN = ("Technical: ", "Consulting; financial statement analysis; DCF and comps; three-statement modeling; equity research; Excel; Python.")
+CERTS_MASTER_LEAN = ("Certifications: ", "Envestnet On Campus (Envestnet); Strategy Consulting (BCG); Markets & Securities Services (Citi).")
 INTERESTS_LEAN = ("Interests: ", "Basketball, strength training, chess, trumpet, psychology and philosophy, Indian classical dance and music.")
