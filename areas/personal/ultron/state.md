@@ -60,3 +60,4 @@
 - 2026-10-22 13:28 | [audit mode] Mini-audit (Wire 2): the attack class 'overwrite-as-delete-secret-s | slug: audit-mode-mini-audit-wire-2-the-attack-class-ov
 - 2026-10-26 16:07 | [audit mode] Mini-audit (Wire 2): the attack class 'fail-open-guard-hooks-onfail | slug: audit-mode-mini-audit-wire-2-the-attack-class-fa
 - 2026-10-29 16:55 | [audit mode] Mini-audit (Wire 2): the attack class 'config-as-execution-surface- | slug: audit-mode-mini-audit-wire-2-the-attack-class-co
+- 2026-11-03 12:46 | [audit mode] Mini-audit (Wire 2): the attack class 'prototype-pollution-object-m | slug: audit-mode-mini-audit-wire-2-the-attack-class-pr
