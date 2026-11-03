@@ -19,10 +19,11 @@ def _r(pt):
     return Resume(body_pt=pt, name_pt=round(pt * 2.00, 2), head_pt=round(pt * 1.105, 2))
 
 
-def education(r):
+def education(r, edu=None):
+    edu = edu or C.EDU
     r.section("Education")
-    r.entry(C.EDU["left"], C.EDU["right"], C.EDU["sub"])
-    r.line(C.EDU["honors"], lead="Honors & Awards: ")
+    r.entry(edu["left"], edu["right"], edu["sub"])
+    r.line(edu["honors"], lead="Honors & Awards: ")
 
 
 def role(r, meta, bullets):
@@ -93,7 +94,7 @@ def master(pt=FIT_DEFAULT, drop=("prim", "hfc", "crowe", "tfloor", "p72"), cyc="
     # chronological page, so completeness outranks a size step here specifically.
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
-    education(r)
+    education(r, C.EDU_MASTER)  # GPA 3.7 on MASTER only (Kenneth, 2026-11-03)
     r.section("Internships & Part-Time Experience")
     role(r, C.UNITY, C.UNITY_B[unity])
     if "prim" not in drop:

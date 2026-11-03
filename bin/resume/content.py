@@ -17,6 +17,10 @@ EDU = dict(
     sub="Bachelor of Science in Mathematical Finance  |  GPA: 3.9 / 4.0",
     honors="Business and Service Leadership Scholarship; 2x High School Chess Champion",
 )
+# EDU_MASTER -- Kenneth, 2026-11-03: "for my master resume put 3.7 gpa", then "just for the
+# master put 3.7". MASTER ONLY by his instruction; every other variant still reads EDU (3.9).
+# Same character count as the shared line, so it cannot move the fitted size.
+EDU_MASTER = dict(EDU, sub="Bachelor of Science in Mathematical Finance  |  GPA: 3.7 / 4.0")
 
 AUCTUS = dict(left="Auctus Systems & Ops  |  Hoboken, NJ", right="Jan 2026 – Present", sub="Founder")
 # 2026-09-02, Kenneth: "Stanton is lost, I didn't sign my first client yet." The closed-client
