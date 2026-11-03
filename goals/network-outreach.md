@@ -277,6 +277,26 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   account of what happened or his own read of a LinkedIn reply — none is a sourcing task. Zero
   further non-padding drafts exist today. Gate: `draftsToday=0/2`, still FAIL, still Kenneth's
   action — see `areas/network/extro/state.md`, 2026-10-29 entries.
+  **Re-confirmed fresh 2026-11-03 (goal-run):** gate re-run independently, not trusted from the
+  2026-11-02 entries above: `people=809/20 PASS (contacts=677 alumni=132), draftsToday=0/2 FAIL`.
+  Checked for genuinely new evidence before re-sweeping (per les-00071/the 11-02 2nd-invocation
+  rule against re-running an unchanged sweep for the same answer): `connect/queue.json` is still
+  stamped `generated: 2026-11-02T10:45:55` — unchanged since the 3rd 11-02 invocation already
+  fully checked it (all three `open_draft:false` flags resolved as stale — see that entry) — and
+  `find areas/network/contacts -newermt "2026-11-02 16:00"` returns zero files, so no new contact
+  was sourced by any run since the last check. `connect/drafts/2026-11-03.md` and
+  `connect/today.md` (still headed "2026-11-02") confirm the daily sheet-generation script has not
+  fired yet today either. There is no new queue, no new contact, no new draft file to evaluate —
+  re-running yesterday's fully-checked sweep today would be exactly the padding this file warns
+  against, so this pass did not. Separately, `inbox.md` (2026-11-03) carries a `MODEL PIN DEAD`
+  flag naming `extro` among 8 affected Hermes seats; read `runtime/modellab/pin-check.log`
+  directly rather than trusting the inbox line — the underlying cause is `mistral-medium-latest`
+  returning HTTP 429 `rate_limited`, not a dead/removed model id, so this is a transient capacity
+  condition on the scheduled-dispatch profile, not a pin that needs re-pointing. Not actionable by
+  this goal-run (it is the Hermes fleet lane, not the CRM), noted here only because it names this
+  agent and could explain a missed 10:00 daily fire if it persists — worth a look if `extro`'s
+  scheduled pass is still silent tomorrow. No checklist box touched (none open). Full detail in
+  `areas/network/extro/state.md`, 2026-11-03 entry.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is
