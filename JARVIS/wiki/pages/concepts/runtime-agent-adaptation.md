@@ -3,7 +3,7 @@ title: Runtime Agent Adaptation
 type: concept
 created: 2026-06-16
 last_updated: 2026-06-16
-sources: [2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi]
+sources: [2026-06-16-toolself-unifying-task-execution-and-self-reconfiguration-vi, 2026-11-03-lazyagent-demand-driven-materialization-and-physical-optimiz]
 tags: [multi-agent, llm, agentic-systems, runtime-adaptation]
 status: stub
 ---
@@ -36,10 +36,15 @@ Result: 28.8-point average gain over static-configuration baseline after CAT; ze
 
 JARVIS's subagent fleet uses static configurations fixed in `.claude/agents/<agent>.md`. When a dispatch runs into a domain the static config handles poorly, the current recovery is re-dispatch with revised instructions. Runtime adaptation points toward mid-run reconfiguration — the agent updates its own strategy rather than being torn down and rebuilt. Not a near-term JARVIS roadmap item (abstract only, no implementation tested in the JARVIS context), but the design direction is clear.
 
+## Adjacent: demand-driven execution (LazyAgent, arXiv:2609.23058)
+
+ToolSelf addresses *what an agent does during execution* (reconfiguring its own strategy mid-run). LazyAgent addresses *what gets executed at all* — run a step only if the current request demands it, not whenever it becomes ready. The two are orthogonal cost levers: ToolSelf optimizes agent behavior quality; LazyAgent optimizes the execution graph. Second source: (2026-11-03-lazyagent-demand-driven-materialization-and-physical-optimiz). See [[demand-driven-agent-execution]] for the full concept page.
+
 ## Related
 
 - [[jarvis]] — entity running static agent configs across its fleet
 - [[auctus-systems-and-ops]] — multi-agent deliverables face the specialization/generalization tension
+- [[demand-driven-agent-execution]] — adjacent concept (execution scope axis)
 - [[multi-agent-debate]] — sister concept (reasoning homogeneity axis)
 - [[multi-agent-llm-privacy]] — sister concept (inter-agent privacy axis)
 - [[agentic-evaluation]] — sister concept (output evaluation axis)

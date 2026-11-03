@@ -2,7 +2,7 @@
 source_id: 2026-11-03-lazyagent-demand-driven-materialization-and-physical-optimiz
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-03-lazyagent-demand-driven-materialization-and-physical-optimiz.md
 queued: 2026-11-03 12:31:02
-status: pending
+status: ingested
 ---
 
 # Brief: LazyAgent – Demand-Driven Execution for Agent Runtimes
