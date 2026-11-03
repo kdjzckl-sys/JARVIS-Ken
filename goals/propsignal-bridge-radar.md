@@ -29,6 +29,9 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   `project_c_drive_space_map` — iCloud Photos placeholders and an old JARVIS copy holding unique
   keys were the known culprits last time this was mapped) before this loop can safely run `git worktree add`
   or any build step. Re-run this goal once C: has headroom again.
+  **Re-checked 2026-11-03 (stark, later same day):** still ~170 MB free (177,819,648 bytes) — unchanged,
+  still blocked. No checklist item touched. Box was also under RAM pressure this run (2.6 GB free,
+  commit 89%), a second reason not to start a worktree/build right now even if C: clears.
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)
