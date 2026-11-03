@@ -674,6 +674,12 @@ ML = dict(
     # ("make the words more visible"): -"implementation", -"in-house", -"client". No claim lost.
     "Founded an AI consultancy building automations and agent systems for M&A, real estate, capital markets, and consumer firms.",
     "Built a 970+ target outbound pipeline and shipped 8 systems, including deal origination, distress scoring, and a Stripe-billed portal.",
+    # Kenneth 2026-11-03, verbatim: "add for Auctus add upwards of 80k potential acv per month
+    # across 4 clients, projected ARR of 960k". His statement; NO repo file backs it, and the
+    # Auctus ledger read $0 / zero paying clients as of 2026-11-01 (os/auctus/MEMORY.md). So it
+    # ships as PIPELINE with the conditional on the page -- never as signed revenue or bare ARR.
+    # "ACV per month" fixed to "monthly contract value" (ACV is annual by definition).
+    "Developed a 4-client pipeline worth up to $80K/month in potential contract value, a projected $960K ARR if all four close.",
   ],
   altego=[
     "Building a consumer identity-intelligence platform (self-assessment, development, community) toward a 2026 beta.",
