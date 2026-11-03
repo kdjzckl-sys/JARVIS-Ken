@@ -8,7 +8,7 @@ The (b)(4) clock does not. It turns entirely on what counts as actual knowledge,
 
 Traffic citation is defined too, as "a ticket, complaint, or other document charging driving a CMV while under the influence of alcohol or controlled substances." A DUI the driver picked up in his own car on a Saturday is not it. One in a truck is, the day you learn of it.
 
-Direct observation is narrower than any safety manager assumes. The rule says it "means observation of alcohol or controlled substances use and does not include observation of employee behavior or physical characteristics sufficient to warrant reasonable suspicion testing under 382.307." Slurred speech and bloodshot eyes in a dispatch note are grounds to send that driver for a test. They are not a reportable violation.
+Direct observation is narrower than any safety manager assumes. The rule says it "means observation of alcohol or controlled substances use and does not include observation of employee behavior or physical characteristics sufficient to warrant reasonable suspicion testing" under 382.307. Slurred speech and bloodshot eyes in a dispatch note are grounds to send that driver for a test. They are not a reportable violation.
 
 So your system watches test results, because test results arrive as records. This clock runs on paper and conversation: a citation in an envelope, a line in a previous-employer response, a sentence a driver says to a dispatcher at 5 a.m. The thing your compliance calendar tracks and the thing that starts this clock are two different objects.
 
