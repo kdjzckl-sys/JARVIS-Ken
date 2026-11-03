@@ -719,8 +719,10 @@ ML = dict(
     # Kenneth 2026-11-03 tried names-only ("for Balyasny: sterling infra & point 72: li auto"),
     # then: "switch it to how it was before". Back to the detailed lines with targets.
     # Two bullets (Kenneth 2026-11-03): the two external competitions together, then the two funds.
-    "Balyasny: long Sterling Infrastructure (STRL), $645 target (+20.8%).  Point72: Buy on Li Auto (LI), $76.58 DCF target.",
-    "SMIF: BlackRock (BLK), GE Vernova (GEV).  Hall Street Fund: Merck (MRK), Northrop Grumman (NOC).",
+    # **bold** = the venue each pitch was made to (Kenneth 2026-11-03: "bold things in the
+    # projects that are necessary"); targets are already bold by the numbers rule.
+    "**Balyasny:** long Sterling Infrastructure (STRL), $645 target (+20.8%).  **Point72:** Buy on Li Auto (LI), $76.58 DCF target.",
+    "**SMIF:** BlackRock (BLK), GE Vernova (GEV).  **Hall Street Fund:** Merck (MRK), Northrop Grumman (NOC).",
   ],
   # Kenneth 2026-11-03: "give a brief description ... of each idea or prototypes". One short
   # tag per venture, from os/forge/ventures/registry.json one-liners; four one-line bullets.
@@ -729,8 +731,9 @@ ML = dict(
     # (from listing-ai/PLAN.md and re-lead-ai/PLAN.md one-liners); header gained "AI".
     # Two bullets (Kenneth 2026-11-03): five themed bullets merged into two, every venture and
     # description kept.
-    "Finance and real estate: Wall Street OS (M&A deal origination), Rev Engine (lead-gen SaaS), The Student as a Stock (students valued as securities), PropSignal (distressed-property signals), Tempo (sales-cycle compression), ReviveIQ (dead-lead reactivation), ListingAI (property details in; MLS copy, captions, buyer emails out), and re-lead-ai (instant AI lead reply and qualification).",
-    "AI tools and social impact: Keel (approval-gated AI assistant), FRIDAY (live meeting copilot), WARRANT (EU Cyber Resilience Act compliance), Holdfast (university student-retention platform, Hult Prize 2027 entry), and an AI-matched dating app for autistic adults.",
+    # **bold** = each venture's name, so the list scans by name (Kenneth 2026-11-03).
+    "Finance and real estate: **Wall Street OS** (M&A deal origination), **Rev Engine** (lead-gen SaaS), **The Student as a Stock** (students valued as securities), **PropSignal** (distressed-property signals), **Tempo** (sales-cycle compression), **ReviveIQ** (dead-lead reactivation), **ListingAI** (property details in; MLS copy, captions, buyer emails out), and **re-lead-ai** (instant AI lead reply and qualification).",
+    "AI tools and social impact: **Keel** (approval-gated AI assistant), **FRIDAY** (live meeting copilot), **WARRANT** (EU Cyber Resilience Act compliance), **Holdfast** (university student-retention platform, Hult Prize 2027 entry), and an **AI-matched dating app** for autistic adults.",
   ],
 )
 PITCHES_LEAN = dict(PITCHES, left="Stock Pitches  |  Seton Hall University", sub="6 Equity Pitches")

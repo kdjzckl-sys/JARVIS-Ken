@@ -46,8 +46,23 @@ _NUM = re.compile(
 _YEAR = re.compile(r"^(?:19|20)\d\d$")
 
 
+_MARK = re.compile(r"\*\*(.+?)\*\*")
+
+
 def _runs(p, text, size, italic=False):
-    """Emit `text` as runs, bolding every metric token."""
+    """Emit `text` as runs, bolding every metric token. Text wrapped in **double
+    asterisks** is bolded whole (added 2026-11-03 for MASTER's Projects: Kenneth, "bold
+    things in the projects that are necessary"). No other content uses the marker."""
+    if "**" in text:
+        pos = 0
+        for mk in _MARK.finditer(text):
+            if mk.start() > pos:
+                _runs(p, text[pos:mk.start()], size, italic=italic)
+            _set_font(p.add_run(mk.group(1)), size, bold=True, italic=italic)
+            pos = mk.end()
+        if pos < len(text):
+            _runs(p, text[pos:], size, italic=italic)
+        return
     pos = 0
     for mt in _NUM.finditer(text):
         tok = mt.group(0)
