@@ -2,7 +2,7 @@
 source_id: 2026-11-03-from-association-to-causation-improving-retrieval-precision
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-03-from-association-to-causation-improving-retrieval-precision.md
 queued: 2026-11-03 12:23:38
-status: pending
+status: ingested
 ---
 
 # Brief: Causal Relations in RAG Terminal Retrieval
