@@ -25,3 +25,10 @@ test-magic-code 19/19, smoke-auth passed); ANVIL ran nothing.
 (fast-forward over 2764375 and 8c3b0f6 from 58380e3); (3) on Render, confirm `NODE_ENV=production` (on a dev server `_mail.js` prints
 magic-link URLs with the address, PRISM saw it), `TRUST_PROXY_HOPS` correct, and `RESEND_API_KEY` still unset; (4) Resend domain
 verified; (5) only then set `RESEND_API_KEY`.
+
+## Addendum 2026-11-03: P3-2 commit 45069b3 (on 0ea2306)
+(a) `auth.js` magic-request housekeeping: `delete from public.auth_code_guesses where key <> '*' and window_start < now() - interval '2 hours'`,
+the audit's line verbatim. (b) `account.js` deleteFromDb, right after the magic-link delete, same transaction client:
+`if (email) await client.query('delete from public.auth_code_guesses where key = lower($1)', [email]);`, verbatim.
+**MATCHES.** PRISM's T5 (`scripts/test-code-budget-privacy.mjs`, 10/10; fails exactly those two checks at 0ea2306) is as reported; ANVIL ran nothing.
+P3-3 (JS vs Postgres lowercasing) is still open. The push target is now `45069b3` (fast-forward over 0ea2306).
