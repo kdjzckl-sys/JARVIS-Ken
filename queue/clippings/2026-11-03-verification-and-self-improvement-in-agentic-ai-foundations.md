@@ -2,7 +2,7 @@
 source_id: 2026-11-03-verification-and-self-improvement-in-agentic-ai-foundations
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-03-verification-and-self-improvement-in-agentic-ai-foundations.md
 queued: 2026-11-03 12:38:27
-status: pending
+status: ingested
 ---
 
 # Brief: Verification and Self-Improvement in Agentic AI: Foundations and Limits
