@@ -48,6 +48,11 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   wait for a signal that C: has actually been freed (see memory `project_c_drive_space_map`) — five
   identical blocks in one day confirms the condition, it doesn't change it. Needs Kenneth to free C:
   space before this goal can proceed at all.
+  **Re-checked 2026-11-03 (stark, sixth pass):** ~162 MB free (169,558,016 bytes) — effectively flat
+  vs. pass five, still >18x under the 3 GB floor. Still blocked; no worktree, no checklist item, no
+  build step. Not re-logging full detail again — nothing has changed since pass five and repeating
+  the same block six times a day is noise, not signal. Holding until Kenneth frees C: space; do not
+  re-run this goal on a timer in the meantime, only on an actual signal that C: has headroom.
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)
