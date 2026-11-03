@@ -419,3 +419,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-03 12:23] clipping ingested (auto): **From Association to Causation: Improving Retrieval Precision of Retrieval-Augmented Generation via Causal Relations and an Attention Mechanism**
 [2026-11-03 12:35] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-01-markets-postclose-3.md (turns=9, cost=$1.0373)
 - [2026-11-03 12:31] clipping ingested (auto): **LazyAgent: Demand-Driven Materialization and Physical Optimization of Agentic Programs**
+[2026-11-03 12:40] Vision->Ultron (Wire 2): prototype-pollution-object-merging-node applies to jarvis, alt-ego, auctus - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-11-03-prototype-pollution-object-merging-node.md
