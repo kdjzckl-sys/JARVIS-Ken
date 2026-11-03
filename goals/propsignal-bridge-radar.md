@@ -22,6 +22,13 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   hand-off files on `goal/2026-10-28-masterpiece`). Create a worktree `C:\Users\lionelke\Downloads\propsignal-worktree-bridge`
   on a new branch `feat/bridge-radar` from `goal/2026-10-28-masterpiece`. Check `Get-PSDrive C` first: under 3 GB free,
   stop and note it here.
+
+  **BLOCKED 2026-11-03 (stark):** `Get-Volume -DriveLetter C` reports only ~172 MB free
+  (180,494,336 bytes of 255,297,007,616) — far under the 3 GB floor. Did not create the worktree,
+  did not touch any checklist item. This needs Kenneth to free up C: space (see memory:
+  `project_c_drive_space_map` — iCloud Photos placeholders and an old JARVIS copy holding unique
+  keys were the known culprits last time this was mapped) before this loop can safely run `git worktree add`
+  or any build step. Re-run this goal once C: has headroom again.
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)
