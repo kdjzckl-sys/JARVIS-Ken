@@ -150,7 +150,7 @@ def master(pt=FIT_DEFAULT, drop=("fomc",), hsf="master", auctus="master", wow="m
     # Hall Street Fund moved here from Professional Experience (Kenneth, 2026-11-03: "Hall
     # Street should be under Leadership experience"). It leads the section: Co-VP is the
     # most senior seat on the page.
-    rl(r, C.HSF, L["hsf"] if L else (C.HSF_B["full"][:2] if hsf == "two" else C.HSF_B[hsf]))
+    rl(r, C.HSF_MASTER if L else C.HSF, L["hsf"] if L else (C.HSF_B["full"][:2] if hsf == "two" else C.HSF_B[hsf]))
     rl(r, C.ECLUB, L["eclub"] if L else C.ECLUB_B)
     rl(r, C.UNITY_LEAD, L["unity_lead"] if L else C.UNITY_LEAD_B)
     r.section("Projects")

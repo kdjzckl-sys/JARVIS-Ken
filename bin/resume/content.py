@@ -705,7 +705,7 @@ ML = dict(
   ],
   hsf=[
     "Oversee pitches and general meetings, interview analysts alongside the Presidents, and run speaker events and office visits.",
-    "Write healthcare equity research; authored the thesis behind the fund's 200-share Merck allocation.",
+    "Write industrials equity research; authored the thesis behind the fund's 200-share Merck allocation.",
   ],
   eclub=[
     "Built a 69-contact pipeline of founders and operators for the club's AI-for-startups speaker event.",
@@ -744,4 +744,10 @@ VENTURES_LEAN = dict(VENTURES, left="AI Venture Portfolio of Ideas/Prototypes  |
 # Forage programs (Bank of America Global Markets S&T, Citi Markets Quantitative Analysis).
 SKILLS_MASTER_LEAN = ("Technical: ", "Consulting; financial statement analysis; DCF and comps; three-statement modeling; equity research; Excel; Python.")
 CERTS_MASTER_LEAN = ("Certifications: ", "Envestnet On Campus (Envestnet); Strategy Consulting (BCG); Markets & Securities Services (Citi).")
-INTERESTS_LEAN = ("Interests: ", "Basketball, strength training, chess, trumpet, psychology and philosophy, Indian classical dance and music.")
+# Interests expanded 2026-11-03 (Kenneth: "add more interests"). Additions come from JARVIS
+# memory.md (lines 13 and 26): lacrosse, sprint training, music production, cooking, pool.
+INTERESTS_LEAN = ("Interests: ", "Basketball, lacrosse, sprint and strength training, competitive chess, trumpet, music production, cooking, pool, psychology and philosophy, Indian classical dance and music.")
+# Hall Street Fund title on MASTER, 2026-11-03 (Kenneth: "put Senior Equity Research Analyst
+# (Industrials)"). Coverage is industrials, so the research bullet says industrials too; the
+# Merck thesis is kept as written (it is the fund's real 200-share position).
+HSF_MASTER = dict(HSF, sub="Co-Vice President; Senior Equity Research Analyst (Industrials)")
