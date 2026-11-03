@@ -41,5 +41,50 @@ Facts used, all from Kenneth:
   - X handle
   - GitHub (kdjzckl-sys holds only private repos, so it was left blank)
 
+## Company application: filled in by OUTCRY 2026-11-02, saved ("Changes saved"), NOT submitted
+- Batch: **Winter 2027**, consistent with the leave decision. TORQUE's draft said Summer 2027; Kenneth's 11-02 choice supersedes it.
+- 50-char line: "AI growth operators: more revenue and hours back" (48). Positioning follows Kenneth's growth-operator framing; the lender lead engine is the flagship.
+- Facts used:
+  - $0 revenue; 4 projects in negotiation, about $80k/mo by Kenneth's estimate
+  - lender proposal: 50k leads/mo at $35-50k/mo, unsigned
+  - realtor pilots, 10 free leads each
+  - 1,428 businesses sourced and 250 worked (TORQUE, deals.json)
+  - 5 of 7 bounced (TORQUE)
+  - MBA $10,936 / $973 (TORQUE-verified)
+  - 99 call outcomes, 55% dead at a gatekeeper
+  - 15-25 hrs/week (TORQUE record of Kenneth)
+  - no entity, no investment, not fundraising; 100% equity
+  - Alt. Ego listed as the other idea, without the trademarked phrase
+- LEFT FOR KENNETH:
+  - **founder video (required, blocks submit)**
+  - "How did you hear about YC"
+  - "Are you looking for a cofounder"
+  - YC events / who encouraged you (optional addition to "why apply")
+  - demo and product link (optional)
+  - hack story (profile)
+  - Submit
+
+## Proofread pass (OUTCRY, 2026-11-02 evening)
+- Application, SAVED:
+  - "make": restructured, with "short term leading into long term" in Kenneth's words
+  - "why this idea": "both halves" changed to "each part of this job"
+- Profile, typed but NOT confirmed saved, because the Chrome extension disconnected mid-pass:
+  - things built: 970+ updated to "1,428 businesses sourced with a named decision-maker since June 2026"
+  - most impressive: Kenneth's added Juilliard line, spelling fixed and folded to 2 sentences
+  - clubs: Stillman Exchange Staff Writer line split out; High Finance Club "member"
+  - Auctus work entry: description retype with 1,428 was in progress when the extension dropped, so it may be unsaved
+- Kenneth must click Save experience / Save changes, or OUTCRY redoes it after reconnecting.
+
+## Founder video script (tightened from Kenneth's 11-02 draft; ~150 words, ~55 s)
+Hi YC, I'm Kenneth Lionel. I'm 19, a sophomore at Seton Hall studying mathematical finance, and I'm the founder of Auctus.
+
+Auctus is an AI services firm. We go into a business and figure out what it needs, more revenue or more time back, and then our AI agents do that work.
+
+I started with real estate, because every brokerage needs leads and most of the leads they buy aren't good. When I cold-called owners, I found almost none of them use AI for real work. So I built an engine that reads public signals to find who's most likely to buy.
+
+That engine led to our biggest deal: a commercial lender who wants 50,000 leads a month, businesses that need capital, at $35 to 50 thousand a month. It's not signed yet, and we don't have revenue yet.
+
+I'm doing this alone on one laptop. Compute and help scaling it are why I'm applying.
+
 ## Watch for consistency
 On 11-02 you also applied to summer 2027 internships (RBC, State Street). If a YC interviewer asks about your summer, answer the same way you do here.

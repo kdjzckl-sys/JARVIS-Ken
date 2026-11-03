@@ -149,9 +149,9 @@
         "projects/keel.md"
       ],
       "status": {
-        "date": "2026-11-01",
-        "fact": "Pitch Council KILL 0-7 held, not applied. Kenneth then unfroze v1 for a DRAFTS-ONLY personalized build: each founder connects their own Gmail + Calendar (Google test mode, <=100 named users), Keel learns them only from what they connect, and nothing ever sends (Approve opens a pre-filled Gmail compose). The 10 founder calls start now on the static private link; the kill check is unchanged.",
-        "source": "ANVIL session 2026-11-01 (Kenneth, AskUserQuestion); os/forge/ventures/keel/v1/STARK-V11-BRIEF.md"
+        "date": "2026-11-02",
+        "fact": "Kenneth chose a HOSTED web app (Vercel + Supabase, his real Gmail, Google sign-in for him plus named testers; drafts-only, Approve opens Gmail). v1.1 ultron gate SHIP-WITH-FIXES (0 P0/P1); ANVIL fixed V11-1/2/3/4/5/7/8/11/12/13 (written, verification run owed). Deploy needs RUN 2, V11-6/9/10, an ultron re-gate, then Kenneth's Supabase project, production OAuth client and Vercel project. Council KILL 0-7 still held; founder test 0/10, kill check 2026-11-28.",
+        "source": "ANVIL session 2026-11-02 (Kenneth, AskUserQuestion); os/forge/ventures/keel/v1/DEPLOY-PLAN.md; os/forge/audits/2026-11-02-keel-v11.md"
       },
       "kill_check": {
         "date": "2026-11-28",
