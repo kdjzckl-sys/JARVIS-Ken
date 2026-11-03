@@ -249,3 +249,10 @@ Disclose this in VERDICT.md.
 - 11-02 15:2x-15:4x Claude Code's idle memory reaper KILLED the Keel dev server twice (and the RUN 2 watcher once). Kenneth OK'd closing Comet (+1.6 GB);
   restart worked (data survived: 6 decisions, stale lock reclaimed), then reaped again at commit 99% / battery 36%. Not restarted (reap notice: only on Kenneth's ask).
   RUN 2 (typecheck + 15 files + 82 mutants on the fix pass) has STILL NOT RUN. The fixes remain written-but-untested except the live smoke.
+- 11-02 16:xx ANVIL P3 pass (box couldn't run anything: 868 MB free / 95.6% / battery): WRITTEN, NOT RUN.
+  V11-1 = auth/google.ts scopeViolation() shared by the callback (now revokes on missing_scopes too) and the refresh (revoke + markError + ConnectionUnusable);
+  V11-7 = 403 rateLimitExceeded/userRateLimitExceeded stops like 429; invalid_client/unauthorized_client on refresh -> markError; V11-5 = derive.ts cleanRelation
+  (model relations: letters/marks/space/'/- only, <= 6 words, <= 40 chars judged before truncation; user edits keep cleanLabel); V11-12 = client.ts refuses a
+  non-loopback DATABASE_URL without KEEL_DB_CA_PEM in dev too. Tests: T2 (refresh + callback), T7, 403 + invalid_client tests, boundary V11-12 lines.
+  Mutants n1-n7 (find strings have no backslashes: \s/\p collapse inside template literals). Fixture options refreshScope / rateLimitMeta / token invalid_client.
+  LEFT: V11-6 (pagination, S), V11-9 (HMAC fingerprints), V11-10 (onboarding claim-first) + T8, T9. Mutant total now 89. RUN 2 still owed (typecheck first).

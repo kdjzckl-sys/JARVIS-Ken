@@ -104,12 +104,27 @@ function tlsParamsIn(connectionString: string): string[] {
  * parameter (sslmode=disable would silently win) is refused. Outside production a CA, if set, is
  * used the same way; without one the string is passed as is (a local Postgres).
  */
+/** localhost / 127.0.0.1 / ::1 only. Anything unparseable counts as remote (fail closed). */
+function isLoopbackDbUrl(connectionString: string): boolean {
+  try {
+    const host = new URL(connectionString).hostname.replace(/^\[|\]$/g, "");
+    return host === "localhost" || host === "127.0.0.1" || host === "::1";
+  } catch {
+    return false;
+  }
+}
+
 export function pgPoolConfig(connectionString: string, env: NodeJS.ProcessEnv = process.env): PgPoolConfig {
   const config: PgPoolConfig = { connectionString, max: 3, idleTimeoutMillis: 10_000 };
   const production = env.NODE_ENV === "production" || !!env.VERCEL;
   const rawCa = env.KEEL_DB_CA_PEM?.trim();
   if (!rawCa) {
     if (production) throw new Error("KEEL_DB_CA_PEM is required in production: the database connection must verify TLS.");
+    // Outside production only a LOCAL Postgres may go without a verified CA (ultron V11-12): a remote
+    // project would carry real mail rows with no TLS guarantee, whatever NODE_ENV says.
+    if (!isLoopbackDbUrl(connectionString)) {
+      throw new Error("A remote DATABASE_URL needs KEEL_DB_CA_PEM even in development: the connection must verify TLS.");
+    }
     return config;
   }
   const ca = rawCa.replace(/\\n/g, "\n");

@@ -837,6 +837,62 @@ const MUTATIONS = [
     tests: ["tests/personal.test.ts"],
     edits: [{ file: "lib/account/delete.ts", find: `  if (slot === null) throw new PassRunningError();`, replace: `` }],
   },
+  // P3s from the same audit. No backslashes in find strings: inside a template literal \s or \p
+  // silently become s or p, and the find would never match.
+  {
+    id: "n1",
+    invariant: "V11-1 a refresh with a different grant is revoked and stops (mutant: the scope field is ignored)",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `    const violation = body.scope === undefined ? null : scopeViolation(body.scope);`, replace: `    const violation = null;` }],
+  },
+  {
+    id: "n2",
+    invariant: "V11-1 a missing-scope callback also revokes the partial grant (mutant: only excess revokes)",
+    tests: ["tests/crypto-oauth.test.ts"],
+    edits: [
+      {
+        file: "lib/auth/google.ts",
+        find: `    await revokeGoogleToken(deps.fetch, tok.refresh_token ?? tok.access_token);\n    return { ok: false, code: violation };`,
+        replace: `    if (violation === "excess_scopes") await revokeGoogleToken(deps.fetch, tok.refresh_token ?? tok.access_token);\n    return { ok: false, code: violation };`,
+      },
+    ],
+  },
+  {
+    id: "n3",
+    invariant: "V11-7 a Gmail 403 rateLimitExceeded stops the pass (mutant: treated as a plain refusal)",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `      if (reason === "rateLimitExceeded" || reason === "userRateLimitExceeded") {`, replace: `      if (false) {` }],
+  },
+  {
+    id: "n4",
+    invariant: "V11-7 invalid_client marks the connection error (mutant: retried as transient forever)",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `      if (body.error === "invalid_client" || body.error === "unauthorized_client") {`, replace: `      if (false) {` }],
+  },
+  {
+    id: "n5",
+    invariant: "V11-5 a model relation is at most 6 words and 40 chars (mutant: no length or word limit)",
+    tests: ["tests/personal.test.ts"],
+    edits: [
+      {
+        file: "lib/profile/derive.ts",
+        find: `  if (whole.length > RELATION_MAX_CHARS || whole.split(/ +/).length > RELATION_MAX_WORDS) return null;`,
+        replace: ``,
+      },
+    ],
+  },
+  {
+    id: "n6",
+    invariant: "V11-5 a model relation is letters, spaces, apostrophes and hyphens only (mutant: any characters)",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/profile/derive.ts", find: `-]*$/u.test(whole)) return null;`, replace: `-]*$/u.test(whole) && false) return null;` }],
+  },
+  {
+    id: "n7",
+    invariant: "V11-12 a remote DATABASE_URL without a CA is refused in development too (mutant: dev passes it through)",
+    tests: ["tests/boundary.test.ts"],
+    edits: [{ file: "lib/db/client.ts", find: `    if (!isLoopbackDbUrl(connectionString)) {`, replace: `    if (false) {` }],
+  },
 ];
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));

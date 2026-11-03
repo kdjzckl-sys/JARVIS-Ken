@@ -40,6 +40,17 @@ const REQUIRED_GRANTED = GOOGLE_SCOPES.filter((s) => s.startsWith("https://"));
  */
 const ALLOWED_GRANTED: ReadonlySet<string> = new Set<string>([...GOOGLE_SCOPES, "https://www.googleapis.com/auth/userinfo.email"]);
 
+/**
+ * Is a space-separated scope string Google returned exactly the read-only grant? Used at the
+ * callback AND on every token refresh (ultron V11-1), so the two can never drift apart.
+ */
+export function scopeViolation(scope: string | undefined): "missing_scopes" | "excess_scopes" | null {
+  const granted = new Set((scope ?? "").split(/\s+/).filter(Boolean));
+  if (!REQUIRED_GRANTED.every((s) => granted.has(s))) return "missing_scopes";
+  if ([...granted].some((s) => !ALLOWED_GRANTED.has(s))) return "excess_scopes";
+  return null;
+}
+
 export const GOOGLE_CALLBACK_PATH = "/api/auth/google/callback";
 export const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 export const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -195,12 +206,12 @@ export async function completeCallback(
   }
   if (claims.email_verified !== true && claims.email_verified !== "true") return { ok: false, code: "email_unverified" };
 
-  const granted = new Set((tok.scope ?? "").split(/\s+/).filter(Boolean));
-  if (!REQUIRED_GRANTED.every((s) => granted.has(s))) return { ok: false, code: "missing_scopes" };
-  if ([...granted].some((s) => !ALLOWED_GRANTED.has(s))) {
-    // Don't hold a capability Keel never uses (ultron S1): end the grant, store nothing.
+  // Too few or too many scopes: end the grant either way and store nothing. Extra = capability Keel
+  // never uses (ultron S1); missing = a partial grant left live at Google for nothing (V11-1).
+  const violation = scopeViolation(tok.scope);
+  if (violation) {
     await revokeGoogleToken(deps.fetch, tok.refresh_token ?? tok.access_token);
-    return { ok: false, code: "excess_scopes" };
+    return { ok: false, code: violation };
   }
 
   // Pilot allowlist. Unset means nobody: fail closed.

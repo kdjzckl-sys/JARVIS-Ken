@@ -75,11 +75,28 @@ export function cleanLabel(raw: string, max: number): string | null {
   return s;
 }
 
+export const RELATION_MAX_CHARS = 40;
+export const RELATION_MAX_WORDS = 6;
+
+/**
+ * A relation the MODEL derived ("my accountant", "co-founder"). One batched call reads everyone's
+ * headers, so one sender's text could shape another person's standing label, which rides every
+ * draft to them (ultron V11-5). So the shape is enforced in code, not asked for in the prompt:
+ * letters, marks, spaces, apostrophes and hyphens only; at most 6 words and 40 characters, judged
+ * BEFORE any truncation. The user's own edits (repo.ts) keep the looser cleanLabel.
+ */
+export function cleanRelation(raw: string): string | null {
+  const whole = cleanSingleLine(raw, 400).replace(/[<>@"]/g, "").trim();
+  if (whole.length > RELATION_MAX_CHARS || whole.split(/ +/).length > RELATION_MAX_WORDS) return null;
+  if (!/^\p{L}[\p{L}\p{M}' -]*$/u.test(whole)) return null;
+  return cleanLabel(whole, RELATION_MAX_CHARS);
+}
+
 export function personFacts(people: PersonTally[], model: ProfileOutput | null, sourceKind: NewFact["sourceKind"], now: Date): NewFact[] {
   const relations = new Map<string, string>();
   for (const r of model?.relations ?? []) {
     const a = r.address.trim().toLowerCase();
-    const label = cleanLabel(r.relation, 60);
+    const label = cleanRelation(r.relation);
     // Only someone actually in the input can get a relation: the model can't add a person.
     if (label && people.some((p) => p.address === a)) relations.set(a, label);
   }

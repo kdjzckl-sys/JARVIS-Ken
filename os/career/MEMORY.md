@@ -189,6 +189,18 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - The v6 mentor wording is fixed.
     - The WOW $3M+ is sourced to Kenneth's own statement.
     - C: hit 4 MB at 01:40 and was at 138 MB at 09:28.
+  - 11-02 RBC 2027 GM SA Origination DE: **SUBMITTED by Kenneth** (his word, "i submitted rbc").
+    - Role file status: applied. Draft submitted: yes, 2026-11-02.
+    - He did pages 3–6 himself, so the question answers are unknown to OUTCRY.
+  - 11-02 State Street Workday: Kenneth signed in as lionelke@shu.edu and chose source "Campus or University".
+    - OUTCRY filled: worked before = No, name, Hoboken, NJ, 07030, phone.
+    - LEFT FOR KENNETH: Address Line 1 (no street on file) and Phone Device Type (Mobile/Android vs Mobile/Apple iOS, unknown).
+    - The Standard Chartered tab closed; whether Apply was clicked is unknown, so ask.
+    - Page 1 SAVED by Kenneth: address 923 Garden St (matches the Auctus footer address "923 Garden St, Apt 2, Hoboken, NJ 07030").
+    - Page 2 was filled by OUTCRY: 5 jobs, education, 4 skills, 3 websites. The session then DIED ("Something went wrong", then the Sign In page), so page 2 is LOST.
+    - Second Workday loss today. Root cause: the CV upload is the required gate, OUTCRY can't upload, and a session expires while a long page is filled.
+    - FIX: Kenneth runs /add-dir on resume-2026-08 so OUTCRY uploads first and clicks Save and Continue within minutes. Or Kenneth drops the CV and clicks Save right after OUTCRY fills each block.
+    - State Street's Field of Study list does NOT filter (it picked Accounting / Architectural Engineering), so leave it blank; it's optional.
   - 11-02 Kenneth facts:
     - He did NOT apply to Nomura NCRAM (closed 11-01, missed).
     - He DID submit the a16z speedrun (Auctus).

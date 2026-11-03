@@ -176,6 +176,43 @@ describe("sent mail and calendar", () => {
 });
 
 describe("tokens", () => {
+  it("a refresh that comes back with a different grant is revoked, marks the connection, and reads nothing (V11-1, T2)", async () => {
+    const db = await db0();
+    const READ_ONLY = "openid email https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/calendar.readonly";
+    const { userId } = await makeGoogleUser(db, { accessExpiresAt: new Date(NOW - 1000) });
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, refreshScope: `${READ_ONLY} https://www.googleapis.com/auth/gmail.send` });
+    await connector(db, g.fetch).fetch(user(userId), T0).catch(() => undefined);
+    expect(g.revoked).toEqual(["1//refresh-token"]);
+    expect(g.log.filter((r) => r.url.includes("gmail.googleapis.com") || r.url.includes("/calendar/"))).toHaveLength(0);
+    const status = async (id: string) =>
+      (await withService(db, (tx) => tx.query<{ status: string }>("select status from keel.google_connections where user_id = $1", [id]))).rows[0]!.status;
+    expect(await status(userId)).toBe("error");
+    // Control: the exact read-only grant on refresh is accepted and reads mail.
+    const ok = await makeGoogleUser(db, { accessExpiresAt: new Date(NOW - 1000), email: "second@example.com" });
+    const g2 = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, refreshScope: READ_ONLY });
+    await connector(db, g2.fetch).fetch({ id: ok.userId, email: "second@example.com", timezone: "America/New_York" }, T0);
+    expect(g2.revoked).toEqual([]);
+    expect(await status(ok.userId)).toBe("active");
+  });
+
+  it("invalid_client on refresh marks the connection error instead of retrying every pass (V11-7)", async () => {
+    const db = await db0();
+    const { userId } = await makeGoogleUser(db, { accessExpiresAt: new Date(NOW - 1000) });
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, token: "invalid_client" });
+    await connector(db, g.fetch).fetch(user(userId), T0).catch(() => undefined);
+    const c = await withService(db, (tx) => tx.query<{ status: string }>("select status from keel.google_connections where user_id = $1", [userId]));
+    expect(c.rows[0]!.status).toBe("error");
+  });
+
+  it("a Gmail 403 rateLimitExceeded stops the pass like a 429 (V11-7)", async () => {
+    const db = await db0();
+    const { userId } = await makeGoogleUser(db);
+    // m-cafe is the newest listed message, so it is in the first batch; nothing new starts after it.
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, rateLimitMeta: ["m-cafe"] });
+    await connector(db, g.fetch).fetch(user(userId), T0).catch(() => undefined);
+    expect(g.log.filter((r) => isMeta(r.url)).length).toBeLessThan(7);
+  });
+
   it("an expired access token is refreshed with the stored refresh token and stored encrypted", async () => {
     const db = await db0();
     const { userId } = await makeGoogleUser(db, { accessExpiresAt: new Date(NOW - 1000) });

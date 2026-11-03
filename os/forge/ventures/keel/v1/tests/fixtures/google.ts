@@ -146,7 +146,11 @@ export function calendarItems(dayStartUtc: number): GcalEvent[] {
 export interface FakeGoogleOptions {
   now: number;
   dayStartUtc: number;
-  token?: "ok" | "invalid_grant" | "unavailable";
+  token?: "ok" | "invalid_grant" | "unavailable" | "invalid_client";
+  /** V11-1: the `scope` the token endpoint returns on refresh (absent when unset). */
+  refreshScope?: string;
+  /** V11-7: message ids whose metadata call answers 403 rateLimitExceeded. */
+  rateLimitMeta?: string[];
   /** Message ids whose metadata call answers 503. */
   failMeta?: string[];
   /** Extra inbox ids to list (for the 50-per-pass cap). */
@@ -198,7 +202,13 @@ export function fakeGoogle(opts: FakeGoogleOptions): { fetch: typeof fetch; log:
     if (url === "https://oauth2.googleapis.com/token") {
       if (opts.token === "invalid_grant") return json({ error: "invalid_grant", error_description: "Token has been expired or revoked." }, 400);
       if (opts.token === "unavailable") return json({ error: "backend" }, 503);
-      return json({ access_token: "ya29.refreshed-access", expires_in: 3599, token_type: "Bearer" });
+      if (opts.token === "invalid_client") return json({ error: "invalid_client", error_description: "The OAuth client was not found." }, 401);
+      return json({
+        access_token: "ya29.refreshed-access",
+        expires_in: 3599,
+        token_type: "Bearer",
+        ...(opts.refreshScope !== undefined ? { scope: opts.refreshScope } : {}),
+      });
     }
     if (url === "https://oauth2.googleapis.com/revoke") {
       revoked.push(new URLSearchParams(String(init?.body)).get("token") ?? "");
@@ -221,6 +231,7 @@ export function fakeGoogle(opts: FakeGoogleOptions): { fetch: typeof fetch; log:
         if (!m) return json({ error: { code: 404 } }, 404);
         if (u.searchParams.get("format") === "metadata") {
           if (opts.failMeta?.includes(id)) return json({ error: { code: 503 } }, 503);
+          if (opts.rateLimitMeta?.includes(id)) return json({ error: { code: 403, errors: [{ reason: "rateLimitExceeded" }] } }, 403);
           const wanted = new Set(u.searchParams.getAll("metadataHeaders").map((x) => x.toLowerCase()));
           return json({ ...m, payload: { headers: (m.payload?.headers ?? []).filter((x) => wanted.has(x.name.toLowerCase())) } });
         }

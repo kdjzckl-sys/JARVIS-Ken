@@ -14,8 +14,8 @@ source_role_file: areas/career/roles/rbc-2027-global-markets-summer-analyst-orig
 generated: 2026-10-16
 review: pending
 reviewed_on: ""
-submitted: ""
-submitted_on: ""
+submitted: "yes"
+submitted_on: "2026-11-02"
 ---
 
 # RBC Capital Markets - 2027 Global Markets Summer Analyst, Origination - Delaware

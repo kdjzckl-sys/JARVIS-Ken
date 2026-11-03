@@ -204,6 +204,8 @@ describe("Google OAuth (offline, injected fetch)", () => {
       ok: false,
       code: "missing_scopes",
     });
+    // V11-1: the partial grant is ended at Google, not left live.
+    expect(ep.seen.filter((p) => p.has("token")).map((p) => p.get("token"))).toEqual(["1//test-refresh"]);
     s = start();
     ep = tokenEndpoint({ ...goodClaims(s.nonce), email: "stranger@example.com" });
     expect(await completeCallback({ db, env, fetch: ep.fake, now }, { code: "c", state: s.state, error: null }, s.cookie)).toEqual({

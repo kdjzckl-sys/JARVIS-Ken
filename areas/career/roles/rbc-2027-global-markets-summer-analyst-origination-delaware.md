@@ -2,7 +2,7 @@
 employer: RBC Capital Markets
 role: "2027 Global Markets Summer Analyst, Origination - Delaware"
 lane: s-and-t
-status: watch
+status: applied
 program: not-insight
 term: "Summer 2027, 10 weeks"
 class_years: "\"Top grades in a four-year US college or university program (Sophomore status or rising Junior)\""
@@ -31,7 +31,7 @@ cv_variant: "S&T"
 ats: "pass (2026-10-16) - S&T page, 5,692 chars, all contact fields parse; 56.7% coverage, misses are RBC/conduit/ABCP nouns"
 reviewed: "2026-10-16"
 sourced: 2026-10-16
-applied: ""
+applied: "2026-11-02 (Kenneth submitted by hand, told OUTCRY)"
 revisit: ""
 revived: "2026-10-19 S&T-anywhere ruling. Was location (Kenneth 10-16, NY only): seat is Wilmington, DE (2751 Centerville Road)"
 ---

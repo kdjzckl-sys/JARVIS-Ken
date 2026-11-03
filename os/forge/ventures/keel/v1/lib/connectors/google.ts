@@ -1,4 +1,4 @@
-import { GOOGLE_TOKEN_URL } from "../auth/google";
+import { GOOGLE_TOKEN_URL, revokeGoogleToken, scopeViolation } from "../auth/google";
 import { decryptToken, encryptToken, parseKeyRing, tokenAad } from "../crypto/tokens";
 import { type Db, withUser } from "../db/client";
 import type { PushSender } from "../push/sender";
@@ -114,6 +114,20 @@ class GoogleHttp {
     if (res.status === 401) {
       this.stopped = "unauthorized";
       return { ok: false, why: "unauthorized", status: 401 };
+    }
+    if (res.status === 403) {
+      // Gmail also signals rate limits as 403 rateLimitExceeded / userRateLimitExceeded: stop like a
+      // 429 instead of calling on toward the 140-call bound (ultron V11-7).
+      let reason = "";
+      try {
+        reason = ((await res.json()) as { error?: { errors?: Array<{ reason?: string }> } }).error?.errors?.[0]?.reason ?? "";
+      } catch {
+        /* not JSON: a plain refusal */
+      }
+      if (reason === "rateLimitExceeded" || reason === "userRateLimitExceeded") {
+        this.stopped = "transient";
+        return { ok: false, why: "transient", status: 403 };
+      }
     }
     if (res.status === 404) return { ok: false, why: "missing", status: 404 };
     return { ok: false, why: "refused", status: res.status };
@@ -547,7 +561,7 @@ export class GoogleConnector implements Connector {
       throw new TransientConnectorError("token endpoint unreachable");
     }
     if (res.status === 429 || res.status >= 500) throw new TransientConnectorError(`token endpoint ${res.status}`);
-    let body: { access_token?: string; expires_in?: number; error?: string } = {};
+    let body: { access_token?: string; expires_in?: number; error?: string; scope?: string } = {};
     try {
       body = (await res.json()) as typeof body;
     } catch {
@@ -558,9 +572,22 @@ export class GoogleConnector implements Connector {
         await this.markReconsent(userId);
         throw new ReconsentRequired();
       }
+      if (body.error === "invalid_client" || body.error === "unauthorized_client") {
+        // A rotated or deleted OAuth client never heals by retrying every pass (ultron V11-7).
+        await this.markError(userId);
+        throw new ConnectionUnusable(body.error);
+      }
       throw new TransientConnectorError(`token endpoint ${res.status}`);
     }
     if (typeof body.access_token !== "string" || typeof body.expires_in !== "number") throw new TransientConnectorError("token endpoint answer");
+    // The refreshed grant must still be exactly the read-only set (ultron V11-1). Google returns the
+    // granted scopes on refresh; if they ever differ, end the grant, mark the connection, stop reading.
+    const violation = body.scope === undefined ? null : scopeViolation(body.scope);
+    if (violation) {
+      await revokeGoogleToken(this.deps.fetch, refresh);
+      await this.markError(userId);
+      throw new ConnectionUnusable(violation);
+    }
     const enc = encryptToken(ring, body.access_token, tokenAad(userId, "access_token_enc"));
     const expires = new Date(now.getTime() + body.expires_in * 1000);
     await withUser(this.deps.db, userId, (tx) =>

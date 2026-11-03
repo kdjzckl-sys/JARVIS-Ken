@@ -210,5 +210,8 @@ describe("database TLS", () => {
 
   it("outside production, no CA means a plain local connection", () => {
     expect(pgPoolConfig("postgresql://localhost:5432/keel", env({})).ssl).toBeUndefined();
+    // V11-12: outside production, going without a CA is allowed only for a LOCAL Postgres.
+    expect(pgPoolConfig("postgresql://127.0.0.1:5432/keel", env({})).ssl).toBeUndefined();
+    expect(() => pgPoolConfig("postgresql://keel_app:pw@db.abcdefgh.supabase.co:5432/postgres", env({}))).toThrow(/even in development/);
   });
 });
