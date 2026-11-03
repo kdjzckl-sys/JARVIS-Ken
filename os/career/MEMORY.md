@@ -189,6 +189,14 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - The v6 mentor wording is fixed.
     - The WOW $3M+ is sourced to Kenneth's own statement.
     - C: hit 4 MB at 01:40 and was at 138 MB at 09:28.
+  - 11-02 YC W27 founder profile (Auctus) filled, proofed and saved; details in os/career/applications/2026-11-02-yc-w27-auctus-answers.md.
+    - Kenneth's decisions: take a leave of absence, commit exclusively = Yes, 100% equity.
+    - 5 work entries: Unity EA, Auctus "Founder & CEO" with a description rewritten to his AI-services/growth-operator positioning, Alt. Ego, "WOW Brand (NY)", Acquisition Network rewritten with 300+/100+ and the "have gained" tense fixed.
+    - The balancing answer merges Kenneth's own JARVIS multi-OS draft with OUTCRY's mornings/evenings text.
+    - FAILURE + LESSON: typing into YC fields that already held values APPENDED to them ("CEOCEO…", "100100", and text spliced into Kenneth's draft). Caught by read-back and fixed.
+      - ALWAYS ctrl+a before typing into any prefilled web field, and read every value back with JS before saving.
+      - Kenneth's earlier drafts in most-impressive / things-built / awards / clubs may have been overwritten. Unknown, so ask him.
+    - Hack story still says "I haven't done any sort of hacking." That's Kenneth's text and it needs a real story.
   - 11-02 State Street Markets Rising Junior 2027: **SUBMITTED by Kenneth** ("submitted State street"). Role file status applied; draft submitted yes.
   - 11-02 SCORE: submitted today = RBC, State Street (plus a16z speedrun and TigerLaunch on the founder side).
     - Pending: Standard Chartered (form complete; Apply click unconfirmed), Evercore S&T + Equity Research (not started; needs Kenneth's tal.net login), Advantage Solutions Strategy (resume built; LinkedIn Easy Apply is his).
