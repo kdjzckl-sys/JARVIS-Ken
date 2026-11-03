@@ -111,11 +111,14 @@ def master(pt=FIT_DEFAULT, drop=("fomc",), hsf="master", auctus="master", wow="m
     role(r, C.AUCTUS, C.AUCTUS_B[auctus])
     role(r, C.ALTEGO, C.ALTEGO_B[alt])
     role(r, C.UNITY_MASTER, C.UNITY_MASTER_B)
-    role(r, C.HSF, C.HSF_B["full"][:2] if hsf == "two" else C.HSF_B[hsf])
     role(r, C.WOW, C.WOW_B[wow])
     role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
     role(r, C.ACQ, C.ACQ_B[acq])
     r.section("Leadership")
+    # Hall Street Fund moved here from Professional Experience (Kenneth, 2026-11-03: "Hall
+    # Street should be under Leadership experience"). It leads the section: Co-VP is the
+    # most senior seat on the page.
+    role(r, C.HSF, C.HSF_B["full"][:2] if hsf == "two" else C.HSF_B[hsf])
     role(r, C.ECLUB, C.ECLUB_B)
     role(r, C.UNITY_LEAD, C.UNITY_LEAD_B)
     r.section("Projects")
