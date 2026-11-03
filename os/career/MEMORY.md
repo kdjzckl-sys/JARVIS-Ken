@@ -189,6 +189,9 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - The v6 mentor wording is fixed.
     - The WOW $3M+ is sourced to Kenneth's own statement.
     - C: hit 4 MB at 01:40 and was at 138 MB at 09:28.
+  - 11-02 State Street Markets Rising Junior 2027: **SUBMITTED by Kenneth** ("submitted State street"). Role file status applied; draft submitted yes.
+  - 11-02 SCORE: submitted today = RBC, State Street (plus a16z speedrun and TigerLaunch on the founder side).
+    - Pending: Standard Chartered (form complete; Apply click unconfirmed), Evercore S&T + Equity Research (not started; needs Kenneth's tal.net login), Advantage Solutions Strategy (resume built; LinkedIn Easy Apply is his).
   - 11-02 RBC 2027 GM SA Origination DE: **SUBMITTED by Kenneth** (his word, "i submitted rbc").
     - Role file status: applied. Draft submitted: yes, 2026-11-02.
     - He did pages 3–6 himself, so the question answers are unknown to OUTCRY.
@@ -200,6 +203,17 @@ What OUTCRY (the career OS AI) has learned. Written by OUTCRY only; one dated fa
     - Page 2 was filled by OUTCRY: 5 jobs, education, 4 skills, 3 websites. The session then DIED ("Something went wrong", then the Sign In page), so page 2 is LOST.
     - Second Workday loss today. Root cause: the CV upload is the required gate, OUTCRY can't upload, and a session expires while a long page is filled.
     - FIX: Kenneth runs /add-dir on resume-2026-08 so OUTCRY uploads first and clicks Save and Continue within minutes. Or Kenneth drops the CV and clicks Save right after OUTCRY fills each block.
+    - LATER: page 2 refilled; Kenneth uploaded the CV and saved.
+      - Saved: 5 jobs, education, English + Tamil (Fluent in all five), 11 skills.
+      - Websites and the 7 LinkedIn skills were NOT added because RAM was at 523 MB and Chrome froze.
+      - Kenneth's LinkedIn skills (read 11-02): Business Development Support, SEO, Business Development Consultancy, Strategic Business Development, SQL, Sales Operations, Direct Sales, Business Relationship Management, Financial Modeling, DCF Valuation.
+    - Questions page 2, saved by OUTCRY:
+      - notice period None
+      - salary "$65,000 annualized, the top of the posted range, reflecting my financial modeling and programming work and $3M+ closed in business development." (Kenneth chose top of range: "I want to be compensated for my skills")
+      - relocation at own expense = Yes (Kenneth's choice)
+      - no prior employers checked
+    - Now at Voluntary Disclosures (step 5), then Review. Submit is Kenneth's.
+    - Rule kept: answer salary questions inside the posted band, at the top, never above (screen-out risk).
     - State Street's Field of Study list does NOT filter (it picked Accounting / Architectural Engineering), so leave it blank; it's optional.
   - 11-02 Kenneth facts:
     - He did NOT apply to Nomura NCRAM (closed 11-01, missed).

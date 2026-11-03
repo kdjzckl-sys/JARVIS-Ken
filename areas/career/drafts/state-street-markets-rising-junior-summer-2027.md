@@ -14,8 +14,8 @@ source_role_file: areas/career/roles/state-street-markets-rising-junior-summer-2
 generated: 2026-11-01
 review: pending
 reviewed_on: ""
-submitted: ""
-submitted_on: ""
+submitted: "yes"
+submitted_on: "2026-11-02"
 ---
 
 # State Street Corporation (State Street Markets) - State Street - Markets Rising Junior Summer Internship 2027

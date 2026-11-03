@@ -2,7 +2,7 @@
 employer: State Street Corporation (State Street Markets)
 role: "State Street - Markets Rising Junior Summer Internship 2027"
 lane: s-and-t
-status: open
+status: applied
 term: "Summer 2027, 10 weeks; 'two 10-week internships over the course of two consecutive summers'"
 class_years: "stated: none (title says 'Rising Junior'; 'Candidates are required to be pursuing a bachelor's degree'; '3.4 minimum GPA preferred')"
 eligible: "yes"
@@ -29,7 +29,7 @@ cv_variant: "S&T"
 ats: "pass (2026-10-27)"
 reviewed: 2026-10-27
 sourced: 2026-10-27
-applied: ""
+applied: "2026-11-02 (Kenneth submitted by hand, told OUTCRY)"
 revisit: 2026-11-04
 program: not-insight
 track_class: st
