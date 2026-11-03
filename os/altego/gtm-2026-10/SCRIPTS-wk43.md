@@ -4,6 +4,8 @@
 
 **How to use:** film the body once, then record the three hook openers back to back (5 seconds each). Post A as a Trial Reel; post B and C on later days as separate Trial Reels with visibly different first frames. Bio link for the day = `www.alt-ego.org/?via=kenneth-ep<NN>`. Register with `/posted --via kenneth-ep<NN> -Platform instagram`.
 
+**2026-11-03:** no usage numbers (visits, starts, finishers, users) in any reel or caption (Kenneth, 11-02); #41 is rewritten. "19" (in #32, #36, #38, #42) came from a script, not from Kenneth: confirm once before filming any of them.
+
 **Fact rule:** every number below was checked on 2026-10-21. Lines marked **VERIFY** rest on a single source or move daily. Re-check them the morning you film. If a fact can't be confirmed, cut the line, don't soften it.
 
 Pillars: Markets (30-32) · Philosophy (33-35) · Athletics (36-38) · Venture/AI (39-40) · Building in public (41-42).
@@ -50,9 +52,9 @@ Pillars: Markets (30-32) · Philosophy (33-35) · Athletics (36-38) · Venture/A
 - **B** (text: "You're not the customer. You're the means.") "Kant had a test for whether someone's using you."
 - **C** (text: "The rule I'm building my app around") "I'm trying to build an app that passes a test from 1785."
 
-**Body.** Kant, in 1785: treat people always as ends, never merely as means. A feed that keeps you scrolling to sell your attention treats you as a means. Building Alt. Ego, I keep running into this. Fake "active members" counters, fake streak pressure: they work, and they're using people. So we're stripping every made-up number out of the app. If it doesn't help you, it doesn't ship.
+**Body.** Kant, in 1785: treat people always as ends, never merely as means. A feed that keeps you scrolling to sell your attention treats you as a means. Building Alt. Ego, I keep running into this. Fake "active members" counters, fake progress, fake streak pressure: they work, and they're using people. So I took them out of my app: the fake member count, and the progress it showed people before they'd done anything. If it doesn't help you, it doesn't ship.
 **Close.** "Hold me to it."
-**Note:** say "we're stripping", not "we removed": the fabricated-state fix is pushed but its deploy wasn't confirmed live as of 10-19.
+**Note (updated 2026-11-03):** both removals are live: the fabricated member counts since the 10-22 deploy, and the invented Higher-Self progress since 11-02 (58380e3). Don't say "every made-up number": only these two are verified gone.
 
 ## 35 · "Become who you are" is 2,500 years old (Philosophy, 35s)
 - **A** (text: "The oldest self-help line is 2,500 years old") "'Become who you are.' A Greek poet wrote it around 470 BC."
@@ -107,14 +109,15 @@ Pillars: Markets (30-32) · Philosophy (33-35) · Athletics (36-38) · Venture/A
 **Close.** "Take it, then tell me if it's wrong."
 **Sources:** [YourStory summary](https://yourstory.com/ai-story/openai-ai-open-maths-problems-solved) · **VERIFY** against the GitHub repo or Nature before filming.
 
-## 41 · Zero people started my test (Building in public, 35s)
-- **A** (text: "13 people visited. 0 started.") "Thirteen people visited my site in one week. Zero started the test."
-- **B** (text: "My real numbers, no filter") "Here are my startup's real numbers. They're bad."
-- **C** (text: "Where would you quit?") "I need you to take my test and tell me exactly where you'd quit."
+## 41 · Where people quit my test (it's not the length) (Building in public, ~30s)
+**Rewritten 2026-11-03 for Kenneth's 11-02 rule: no usage numbers in reels or captions.** The "13 visits / 0 starts" version is retired. Source of record: `areas/content/altego/drafts/2026-10-22-ep41-zero-started.md` (filename kept).
+- **A** (text: "It's not the length.") "I thought people would quit my test because it's long. They don't."
+- **B** (text: "Where would you quit?") "I built a personality test, and I watched exactly where people quit it."
+- **C** (text: "The first question was the problem.") "The hardest question in my test was the first one. That was a mistake."
 
-**Body.** The week before I fixed it: 13 visits, zero starts, one person finished. You had to sign in before the first question, and the first question was the heaviest one. Both are fixed now: no sign-in, easiest question first. I'm not posting this for sympathy. I'm posting it because you're going to see the number go up, and you'll know it's real.
-**Close.** "Take it, tell me where you'd quit. Link in bio."
-**Rule:** the 13/0/1 is anchored to the 7 days to 10-21 (pre-fix) and stays true. Any post-fix number you add: re-read `scoreboard.mjs` the morning you film, and subtract PRISM's 3 test browsers from 10-22 (test-ep995/997/998). (Re-worded 10-26: "last week" and "I'm moving" went false once the 10-22 fix shipped.)
+**Body.** Almost everyone who quit the questions quit at the very first one: the one that asked you to write about yourself, cold. So I rebuilt the start. Your birthday first. Then one line to fill in: "I feel most like myself when I'm blank." Every written question has a tap-to-start opener, and you can skip any of them.
+**Close.** "Take it, and tell me where you'd quit. Link in bio."
+**Rule:** no counts on camera, on screen or in the caption. The claim is scoped to quits inside the questions (R1 funnel forensics: all but one quit at prompt 1, none after prompt 2; the birthday step also lost people, before any question).
 
 ## 42 · I'm 19. Here's my entire marketing budget (Building in public, 30s)
 - **A** (text: "My marketing budget: $0") "My marketing budget is zero dollars. Here's the whole plan."

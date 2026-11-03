@@ -1,20 +1,20 @@
 {
-  "probed_at": "2026-10-26T20:15:50.906Z",
-  "previous_probed_at": "2026-10-19T18:05:55.511Z",
+  "probed_at": "2026-11-03T17:50:31.564Z",
+  "previous_probed_at": "2026-10-26T20:15:50.906Z",
   "providers": {
     "cerebras": {
       "ok": true,
       "count": 2,
-      "ms": 518,
+      "ms": 254,
       "ids": [
-        "gpt-oss-120b",
-        "qwen-3.8-27b"
+        "qwen-3.8-27b",
+        "gpt-oss-120b"
       ]
     },
     "mistral": {
       "ok": true,
-      "count": 53,
-      "ms": 559,
+      "count": 55,
+      "ms": 341,
       "ids": [
         "codestral-2508",
         "codestral-latest",
@@ -28,6 +28,8 @@
         "ministral-3b-latest",
         "ministral-8b-2512",
         "ministral-8b-latest",
+        "mistral-large-4",
+        "mistral-large-4-0",
         "mistral-medium-latest",
         "mistral-medium",
         "mistral-medium-3-5",
@@ -111,6 +113,7 @@
         "mistralai/mistral-7b-instruct-v0.3",
         "mistralai/mistral-large",
         "mistralai/mistral-large-2-instruct",
+        "mistralai/mistral-large-4-1t-a52b",
         "mistralai/mixtral-8x22b-v0.1",
         "moonshotai/kimi-k2.6",
         "nv-mistralai/mistral-nemo-12b-instruct",
@@ -158,7 +161,6 @@
         "writer/palmyra-fin-70b-32k",
         "writer/palmyra-med-70b",
         "writer/palmyra-med-70b-32k",
-        "z-ai/glm-5.3",
         "z-ai/glm-5.3-flash",
         "zyphra/zamba2-7b-instruct"
       ]
@@ -166,25 +168,25 @@
     "groq": {
       "ok": true,
       "count": 11,
-      "ms": 562,
+      "ms": 202,
       "ids": [
-        "whisper-large-v3-turbo",
-        "canopylabs/orpheus-v1-english",
+        "meta-llama/llama-prompt-guard-2-22m",
+        "openai/gpt-oss-safeguard-20b",
+        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
+        "openai/gpt-oss-20b",
         "canopylabs/orpheus-arabic-saudi",
         "allam-2-7b",
-        "openai/gpt-oss-safeguard-20b",
-        "qwen/qwen3.8-27b",
+        "whisper-large-v3-turbo",
         "meta-llama/llama-prompt-guard-2-86m",
-        "openai/gpt-oss-120b",
-        "openai/gpt-oss-20b",
-        "meta-llama/llama-prompt-guard-2-22m",
+        "canopylabs/orpheus-v1-english",
         "whisper-large-v3"
       ]
     },
     "gemini": {
       "ok": true,
       "count": 60,
-      "ms": 228,
+      "ms": 210,
       "ids": [
         "gemini-2.5-flash",
         "gemini-2.5-pro",
@@ -257,7 +259,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 239,
+      "ms": 247,
       "sample": null,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
       "seats": [
@@ -274,7 +276,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 351,
+      "ms": 318,
       "sample": null,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
       "seats": [
@@ -289,7 +291,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 240,
+      "ms": 4038,
       "sample": null,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}",
       "seats": [
@@ -307,7 +309,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 4264,
+      "ms": 728,
       "sample": "Blue",
       "error": null,
       "seats": [
@@ -324,7 +326,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 546,
+      "ms": 20749,
       "sample": "Blue",
       "error": null,
       "seats": [
@@ -348,7 +350,7 @@
       "ms": 86,
       "sample": null,
       "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "mistral",
@@ -360,7 +362,7 @@
       "ms": 401,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "mistral",
@@ -372,7 +374,7 @@
       "ms": 441,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "mistral",
@@ -384,7 +386,7 @@
       "ms": 612,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "mistral",
@@ -396,7 +398,7 @@
       "ms": 372,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "mistral",
@@ -408,7 +410,7 @@
       "ms": 388,
       "sample": "Blue.",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "mistral",
@@ -420,7 +422,7 @@
       "ms": 477,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "nvidia",
@@ -432,7 +434,7 @@
       "ms": 53,
       "sample": null,
       "error": "{\"status\":429,\"title\":\"Too Many Requests\"}",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "nvidia",
@@ -444,7 +446,7 @@
       "ms": 3199,
       "sample": "blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "nvidia",
@@ -456,7 +458,7 @@
       "ms": 3503,
       "sample": "blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "nvidia",
@@ -468,7 +470,7 @@
       "ms": 213,
       "sample": null,
       "error": "{\"error\":{\"message\":\"Model not found\",\"type\":\"Not Found\",\"code\":404}}",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "nvidia",
@@ -480,7 +482,7 @@
       "ms": 45007,
       "sample": null,
       "error": "no answer in 45000ms",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "nvidia",
@@ -492,7 +494,7 @@
       "ms": 1506,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "nvidia",
@@ -504,7 +506,7 @@
       "ms": 524,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "nvidia",
@@ -516,7 +518,7 @@
       "ms": 45007,
       "sample": null,
       "error": "no answer in 45000ms",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "nvidia",
@@ -528,7 +530,7 @@
       "ms": 115,
       "sample": null,
       "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '00bdd0a7-e38f-4423-9007-c4d8730a3f78': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "nvidia",
@@ -540,7 +542,7 @@
       "ms": 113,
       "sample": null,
       "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '316490c6-f1ed-41f9-9da8-3fa9e885653b': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'\"}",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "nvidia",
@@ -552,7 +554,7 @@
       "ms": 45007,
       "sample": null,
       "error": "no answer in 45000ms",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "nvidia",
@@ -564,7 +566,7 @@
       "ms": 45015,
       "sample": null,
       "error": "no answer in 45000ms",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "gemini",
@@ -576,7 +578,7 @@
       "ms": 45008,
       "sample": null,
       "error": "no answer in 45000ms",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "gemini",
@@ -588,7 +590,7 @@
       "ms": 2254,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "gemini",
@@ -600,7 +602,7 @@
       "ms": 150,
       "sample": null,
       "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "gemini",
@@ -612,7 +614,7 @@
       "ms": 460,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "gemini",
@@ -624,7 +626,7 @@
       "ms": 3455,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "gemini",
@@ -636,7 +638,7 @@
       "ms": 84,
       "sample": null,
       "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-a",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "gemini",
@@ -648,7 +650,7 @@
       "ms": 45006,
       "sample": null,
       "error": "no answer in 45000ms",
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     },
     {
       "provider": "gemini",
@@ -660,7 +662,7 @@
       "ms": 550,
       "sample": "Blue",
       "error": null,
-      "stale_as_of": "2026-10-19T18:05:55.511Z"
+      "stale_as_of": "2026-10-26T20:15:50.906Z"
     }
   ]
 }

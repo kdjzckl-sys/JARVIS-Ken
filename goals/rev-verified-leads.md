@@ -3,8 +3,12 @@ owner: stark
 verify: ultron
 gate: checklist
 require_checklist: true
-status: active
+status: paused
 review: once
+
+**PAUSED 2026-11-03 12:55 by JARVIS:** Kenneth said "implement the plan", so a stark agent is building it NOW from
+session 8887c8b5, in the MAIN checkout on `feat/verified-leads` (C: had 0.6 GB free: the pagefile grew to 22.3 GB,
+so no worktree and no npm install). Do not run this goal until that session sets it back to `active` with a status note.
 
 Opened 2026-11-02 by JARVIS to execute the build half of "Rev Engine: the verified-leads plan" (workflow
 wf_8adf1eee-3a8, 31 agents). Kenneth: "ok continue". The plan, the engineering fix plan and the playbook are in the

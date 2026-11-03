@@ -256,3 +256,5 @@ Disclose this in VERDICT.md.
   non-loopback DATABASE_URL without KEEL_DB_CA_PEM in dev too. Tests: T2 (refresh + callback), T7, 403 + invalid_client tests, boundary V11-12 lines.
   Mutants n1-n7 (find strings have no backslashes: \s/\p collapse inside template literals). Fixture options refreshScope / rateLimitMeta / token invalid_client.
   LEFT: V11-6 (pagination, S), V11-9 (HMAC fingerprints), V11-10 (onboarding claim-first) + T8, T9. Mutant total now 89. RUN 2 still owed (typecheck first).
+- 11-03 PRISM reported the box under the floor; ANVIL re-measured (1,831 MB free / 87.7% / AC / C: 0.58 GB) and DISPATCHED ultron's re-gate of Alt. Ego 8c3b0f6 (+ light look 2e82bac)
+  -> os/forge/audits/2026-11-02-altego-email-code-regate.md (file-first; told class/location/fix only). Opened ECC skills/agents/commands at b38be6a7 on GitHub for Kenneth to pick.
