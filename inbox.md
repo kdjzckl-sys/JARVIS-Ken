@@ -1,4 +1,4 @@
-﻿# Inbox
+# Inbox
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
@@ -411,3 +411,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-02 16:20] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.53, turns=13, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-11-02T15-15-15.log)
 [2026-11-02 17:39] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8956)
 - [2026-11-02 20:56] feed-puller dropped 4 new clipping(s) into the triage queue
+- [2026-11-03 09:02] feed-puller dropped 5 new clipping(s) into the triage queue
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-03)
+- [2026-11-03 09:04] clipping ingested (auto): **Fine-Tuning VLM for Enhancing AI's Spatial Intelligence: Understanding 3D and 2D Rotations**

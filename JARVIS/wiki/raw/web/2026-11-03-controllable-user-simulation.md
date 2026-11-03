@@ -1,0 +1,18 @@
+---
+title: "Controllable User Simulation"
+source: "https://arxiv.org/abs/2605.11519"
+author:
+published:
+created: 2026-11-03
+description:
+tags:
+  - "clippings"
+  - "auto-feed"
+---
+
+## Controllable User Simulation
+
+_Auto-clipped from arXiv cs.AI (ai-research). Source: https://arxiv.org/abs/2605.11519_
+
+arXiv:2605.11519v2 Announce Type: replace 
+Abstract: Using offline datasets to evaluate conversational agents often fails to cover rare scenarios or to support testing new policies. This has motivated the use of controllable user simulators for targeted, counterfactual evaluation, typically implemented by prompting or fine-tuning large language models. In this work, we formalize controllable simulation as a causal inference problem. By bridging natural language evaluation with off-policy evaluation methodology, we show that the standard practice of training simulators via supervised fine-tuning on post-hoc trajectory labels yields a structurally biased model. Specifically, these labels are inextricably coupled to the data-generating behavior policy, injecting a look-ahead bias that breaks causal consistency. Furthermore, we prove that under policy shift this failure causes the variance of evaluation metrics to explode geometrically, a phenomenon we term controllability collapse. To restore causal consistency, we establish theoretical conditions for accurate simulation and propose practical training mitigations: a priori controls, step-wise dynamic controls, and direct policy-conditioned learning. Empirical evaluation confirms that while standard global controls distort conversational distributions and collapse behavioral diversity, our causally grounded simulators eliminate look-ahead bias, preserve natural variance, and exhibit robust zero-shot generalization to unseen agent behaviors.

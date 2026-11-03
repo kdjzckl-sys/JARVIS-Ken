@@ -2,8 +2,8 @@
 title: MLLM Spatial Reasoning
 type: concept
 created: 2026-08-11
-last_updated: 2026-08-19
-sources: [2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason, 2026-08-19-ha-vln-2-0-an-open-benchmark-and-leaderboard-for-human-aware]
+last_updated: 2026-11-03
+sources: [2026-11-03-fine-tuning-vlm-for-enhancing-ais-spatial-intelligence-under, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason, 2026-08-19-ha-vln-2-0-an-open-benchmark-and-leaderboard-for-human-aware]
 tags: [mllm, spatial-reasoning, benchmarking, planning]
 status: stub
 ---
@@ -26,6 +26,18 @@ The convergence of two independent benchmarks across different spatial domains (
 
 Three independent benchmarks across geospatial routing, tabletop assembly, and crowded social navigation now converge on the same finding: MLLM and VLN agent spatial competence degrades under real-world complexity, across different complexity axes (constraint count, dynamic environment, partial observability).
 
+## Remediation: fine-tuning MoE models (2026-11-03)
+
+arXiv:2610.04206 (Google DeepMind Gemma-4 study) adds a remediation path for the rotation sub-task:
+
+- Fine-tuned **Gemma-4 MoE** models significantly outperformed fine-tuned Gemma-4 generalist models on 2D/3D rotation detection (axes + angles).
+- Fine-tuning recovered 2D angle estimation without an explicit coordinate system.
+- Objects with **prominent linear features** (not identifiable objects) drove accuracy gains.
+
+Scope note: This remediation applies specifically to rotation detection, not to multi-step planning or navigation tasks documented in the failure ceiling above. Fine-tuning on task-specific rotation datasets is the mechanism — not zero-shot improvement. The MoE architecture advantage over the generalist is the novel claim.
+
+Source: [[2026-11-03-fine-tuning-vlm-for-enhancing-ais-spatial-intelligence-under]]. See [[google-deepmind]] for the Gemma-4 model family.
+
 ## Connections
 
 - [[agentic-evaluation]] — D14 (NeSy-Route) and D24 (LEGO-Puzzles) are the primary evaluation anchors
@@ -34,3 +46,4 @@ Three independent benchmarks across geospatial routing, tabletop assembly, and c
 - [[auctus-systems-and-ops]] — multi-step workflow sequencing under physical or spatial constraints faces this ceiling
 - [[ha-vln]] — founding entity for D33 (HA-VLN 2.0); VLN benchmark adding social-awareness constraints
 - [[vision-language-navigation]] — concept hub for the VLN domain; social-awareness gap as the third axis of spatial failure
+- [[google-deepmind]] — Gemma-4 MoE as evaluated remediation substrate (rotation sub-task)
