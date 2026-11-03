@@ -53,6 +53,10 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   build step. Not re-logging full detail again — nothing has changed since pass five and repeating
   the same block six times a day is noise, not signal. Holding until Kenneth frees C: space; do not
   re-run this goal on a timer in the meantime, only on an actual signal that C: has headroom.
+  **Re-checked 2026-11-03 (stark, seventh pass):** ~154 MB free (161,316,864 bytes) — still falling,
+  still >20x under the 3 GB floor. Box also under RAM pressure this pass (2.2 GB free, floor 1.5 GB).
+  Still blocked, no checklist item touched. Same condition as passes 5-6; holding, not re-logging
+  further until C: actually clears.
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)
