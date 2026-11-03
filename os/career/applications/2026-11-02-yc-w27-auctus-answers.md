@@ -75,7 +75,21 @@ Facts used, all from Kenneth:
   - Auctus work entry: description retype with 1,428 was in progress when the extension dropped, so it may be unsaved
 - Kenneth must click Save experience / Save changes, or OUTCRY redoes it after reconnecting.
 
-## Founder video script (tightened from Kenneth's 11-02 draft; ~150 words, ~55 s)
+## Founder video script v2: STORY version (Kenneth 11-02: "i want to tell a story"; ~170 words, ~60-65 s)
+The origin uses profile.yml blurbs.auctus_origin (the CYC engagement led to Auctus, "to do that work with software behind it") plus Kenneth's own words: implement AI in businesses, teach owners to use it, AI changed fast, owners don't know what to use it for, consultant/forward-deployed engineer.
+
+Hi YC, I'm Kenneth Lionel. I'm 19, a math finance sophomore at Seton Hall, and the founder of Auctus.
+
+Here's my story. Last year I did a student consulting project for a small business, and I wanted to do that kind of work with software behind it. So I started Auctus to put AI to work inside businesses and teach owners how to use it.
+
+AI has changed a lot since then, but most owners still don't know what to use it for. When I cold-called them, almost none were using it for real work. So I act as their forward-deployed engineer: I learn the business, then build something they understand that grows their revenue or gives them time back.
+
+The first thing I built finds customers, and it led to our biggest deal: a commercial lender who wants 50,000 leads a month at $35 to 50 thousand a month. It's not signed, and we don't have revenue yet.
+
+I'm doing this alone on one laptop, and that's why I'm applying.
+(If a practice take runs over 60 s, cut the "AI has changed a lot" sentence first.)
+
+## Founder video script v1 (superseded; tightened from Kenneth's 11-02 draft; ~150 words, ~55 s)
 Hi YC, I'm Kenneth Lionel. I'm 19, a sophomore at Seton Hall studying mathematical finance, and I'm the founder of Auctus.
 
 Auctus is an AI services firm. We go into a business and figure out what it needs, more revenue or more time back, and then our AI agents do that work.
