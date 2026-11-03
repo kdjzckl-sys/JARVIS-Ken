@@ -670,8 +670,10 @@ INTERESTS = ("Interests: ", "Basketball, strength training, competitive chess, t
 # scheduled-next-touch mechanics, venture one-liners). MASTER only -- no shared list is edited.
 ML = dict(
   auctus=[
-    "Founded an AI implementation consultancy building automations and agent systems for M&A, real estate, capital markets, and consumer firms.",
-    "Built a 970+ target outbound pipeline in-house and shipped 8 systems, including deal origination, distress scoring, and a Stripe-billed client portal.",
+    # Shortened again 2026-11-03 so both stay one line at the larger size Kenneth asked for
+    # ("make the words more visible"): -"implementation", -"in-house", -"client". No claim lost.
+    "Founded an AI consultancy building automations and agent systems for M&A, real estate, capital markets, and consumer firms.",
+    "Built a 970+ target outbound pipeline and shipped 8 systems, including deal origination, distress scoring, and a Stripe-billed portal.",
   ],
   altego=[
     "Building a consumer identity-intelligence platform (self-assessment, development, community) toward a 2026 beta.",
@@ -706,6 +708,8 @@ ML = dict(
     "Designed a six-seat officer board, consolidating eight proposed roles and adding a Head of Communications.",
   ],
   pitches=[
+    # Kenneth 2026-11-03 tried names-only ("for Balyasny: sterling infra & point 72: li auto"),
+    # then: "switch it to how it was before". Back to the detailed lines with targets.
     "Balyasny: long Sterling Infrastructure (STRL), $645 target (+20.8%); built the comps, estimates, and valuation.",
     "Point72: Buy on Li Auto (LI), $76.58 DCF target from a three-statement model and peer comps.",
     "SMIF: BlackRock (BLK), GE Vernova (GEV).  Hall Street Fund: Merck (MRK), Northrop Grumman (NOC).",

@@ -164,6 +164,21 @@ class Resume:
             q = self.doc.add_paragraph(); _tight(q, 0, 0)
             _runs(q, subtitle, self.body_pt, italic=True)   # GPA 3.9 / 4.0 goes bold-italic
 
+    def entry_split(self, org, loc, subtitle, dates):
+        """Banking-template header (MASTER, 2026-11-03, Kenneth: "move the location to far
+        right where the dates are"): org left + location right on line 1, title left + dates
+        right on line 2. Same two lines as entry() with a subtitle, so it costs no height."""
+        p = self.doc.add_paragraph(); _tight(p, self.gap_entry, 0)
+        p.paragraph_format.tab_stops.add_tab_stop(self.right_tab, WD_TAB_ALIGNMENT.RIGHT)
+        _set_font(p.add_run(org), self.body_pt, bold=True)
+        if loc:
+            _set_font(p.add_run("\t" + loc), self.body_pt, bold=True)
+        q = self.doc.add_paragraph(); _tight(q, 0, 0)
+        q.paragraph_format.tab_stops.add_tab_stop(self.right_tab, WD_TAB_ALIGNMENT.RIGHT)
+        _runs(q, subtitle or "", self.body_pt, italic=True)
+        if dates:
+            _set_font(q.add_run("\t" + dates), self.body_pt, bold=True)
+
     def line(self, text, bold=False, italic=False, lead=None):
         p = self.doc.add_paragraph(); _tight(p, 0, 0)
         if lead:
