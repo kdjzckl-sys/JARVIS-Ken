@@ -672,14 +672,15 @@ ML = dict(
   auctus=[
     # Shortened again 2026-11-03 so both stay one line at the larger size Kenneth asked for
     # ("make the words more visible"): -"implementation", -"in-house", -"client". No claim lost.
-    "Founded an AI consultancy building automations and agent systems for M&A, real estate, capital markets, and consumer firms.",
-    "Built a 970+ target outbound pipeline and shipped 8 systems, including deal origination, distress scoring, and a Stripe-billed portal.",
+    # EXACTLY TWO BULLETS PER ENTRY (Kenneth 2026-11-03: "i want the bullet points to be 2 per
+    # headline"). Auctus went 3 -> 2 by merging; every claim and number survives.
+    "Founded an AI consultancy building automations and agent systems for M&A, real estate, capital markets, and consumer firms; shipped 8 systems, including deal origination, distress scoring, and a Stripe-billed portal.",
     # Kenneth 2026-11-03, verbatim: "add for Auctus add upwards of 80k potential acv per month
     # across 4 clients, projected ARR of 960k". His statement; NO repo file backs it, and the
     # Auctus ledger read $0 / zero paying clients as of 2026-11-01 (os/auctus/MEMORY.md). So it
     # ships as PIPELINE with the conditional on the page -- never as signed revenue or bare ARR.
     # "ACV per month" fixed to "monthly contract value" (ACV is annual by definition).
-    "Developed a 4-client pipeline worth up to $80K/month in potential contract value, a projected $960K ARR if all four close.",
+    "Built a 970+ target outbound pipeline and 4 prospective clients worth up to $80K/month ($960K projected ARR if all four close).",
   ],
   altego=[
     "Building a consumer identity-intelligence platform (self-assessment, development, community) toward a 2026 beta.",
@@ -717,8 +718,8 @@ ML = dict(
   pitches=[
     # Kenneth 2026-11-03 tried names-only ("for Balyasny: sterling infra & point 72: li auto"),
     # then: "switch it to how it was before". Back to the detailed lines with targets.
-    "Balyasny: long Sterling Infrastructure (STRL), $645 target (+20.8%); built the comps, estimates, and valuation.",
-    "Point72: Buy on Li Auto (LI), $76.58 DCF target from a three-statement model and peer comps.",
+    # Two bullets (Kenneth 2026-11-03): the two external competitions together, then the two funds.
+    "Balyasny: long Sterling Infrastructure (STRL), $645 target (+20.8%).  Point72: Buy on Li Auto (LI), $76.58 DCF target.",
     "SMIF: BlackRock (BLK), GE Vernova (GEV).  Hall Street Fund: Merck (MRK), Northrop Grumman (NOC).",
   ],
   # Kenneth 2026-11-03: "give a brief description ... of each idea or prototypes". One short
@@ -726,11 +727,10 @@ ML = dict(
   ventures=[
     # Same day: Holdfast reworded; ListingAI and re-lead-ai expanded into their own bullet
     # (from listing-ai/PLAN.md and re-lead-ai/PLAN.md one-liners); header gained "AI".
-    "Finance: Wall Street OS (M&A deal origination), Rev Engine (lead-gen SaaS), The Student as a Stock (students valued as securities).",
-    "Real estate: PropSignal (distressed-property signals), Tempo (sales-cycle compression), ReviveIQ (dead-lead reactivation for agents).",
-    "Brokerage AI: ListingAI (property details in; MLS copy, captions, buyer emails out) and re-lead-ai (instant AI lead reply and qualification).",
-    "AI tools: Keel (approval-gated AI assistant), FRIDAY (live meeting copilot), WARRANT (EU Cyber Resilience Act compliance).",
-    "Social impact: Holdfast (university student-retention platform, Hult Prize 2027 entry) and an AI-matched dating app for autistic adults.",
+    # Two bullets (Kenneth 2026-11-03): five themed bullets merged into two, every venture and
+    # description kept.
+    "Finance and real estate: Wall Street OS (M&A deal origination), Rev Engine (lead-gen SaaS), The Student as a Stock (students valued as securities), PropSignal (distressed-property signals), Tempo (sales-cycle compression), ReviveIQ (dead-lead reactivation), ListingAI (property details in; MLS copy, captions, buyer emails out), and re-lead-ai (instant AI lead reply and qualification).",
+    "AI tools and social impact: Keel (approval-gated AI assistant), FRIDAY (live meeting copilot), WARRANT (EU Cyber Resilience Act compliance), Holdfast (university student-retention platform, Hult Prize 2027 entry), and an AI-matched dating app for autistic adults.",
   ],
 )
 PITCHES_LEAN = dict(PITCHES, left="Stock Pitches  |  Seton Hall University", sub="6 Equity Pitches")
