@@ -1,9 +1,9 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-10-30
-last_verified: 2026-10-29
-next_pass: 2026-10-31
+last_pass: 2026-11-03
+last_verified: 2026-11-03
+next_pass: 2026-11-04
 board_status: live
 roles_total: 258
 queue_live: 5
