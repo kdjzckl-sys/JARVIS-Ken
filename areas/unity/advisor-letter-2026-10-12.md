@@ -29,8 +29,9 @@ confirm that I have agreed to serve as its advisor for the 2026–27 academic ye
 
 I am [full name], [title] in [department or office], and a full-time member of the Seton Hall [faculty / staff].
 
-Unity Trendsetters is the Seton Hall chapter of Unity, a national organization that pairs students one-on-one
-with executives, founders and creatives in entertainment, culture and business. Its format is different from
+Unity Trendsetters is the Seton Hall chapter of Unity, a national organization that helps underrepresented
+students get in front of Fortune 100 and Fortune 500 companies by pairing them one-on-one with executives. Its
+membership is open to every enrolled student. Its format is different from
 the career programming already on campus. Instead of a panel, each student is matched in advance with a
 specific guest and leaves with one concrete next step. [One or two sentences in your own words: why this
 matters for our students, or what you have seen from the group or its president so far.]

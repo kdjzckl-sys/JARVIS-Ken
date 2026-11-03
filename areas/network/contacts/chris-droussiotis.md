@@ -4,9 +4,9 @@ network: faculty
 entry: sourced
 role: Instructor of Finance, Seton Hall University (Dept. of Finance) — concurrently Senior Managing Partner, Kinisis Ventures Ltd.
 firm: Seton Hall University / Kinisis Ventures Ltd.
-how_kenneth_knows: ""
+how_kenneth_knows: "Kenneth did SMIF and more with him; Chris attended Unity's first Journey (Ludlow House, NYC, 2026-09-14) for Kinisis (Kenneth, 2026-11-03). Known relationship, not cold."
 how_met: school
-status: cold
+status: warm  # corrected 2026-11-03: Kenneth knows him from SMIF; 2026-11-03 asking him to advise Unity Trendsetters
 sourced: 2026-07-28
 first_touch: ""
 planned_first_touch: 2026-10-14  # in person; every email draft below is RETIRED
