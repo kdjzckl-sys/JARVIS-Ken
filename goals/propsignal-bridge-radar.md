@@ -39,6 +39,9 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   independent reason to hold. This is now three stop-and-note passes the same day with no change in
   Kenneth's favor; C: needs active cleanup (see memory `project_c_drive_space_map`), not another re-run
   of this loop, before any worktree/build step here is safe.
+  **Re-checked 2026-11-03 (stark, fourth pass):** ~165 MB free (173,428,736 bytes) — still trending
+  down, not up. Fourth identical block today; holding without re-checking again until Kenneth frees
+  C: space. No checklist item touched.
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)

@@ -426,3 +426,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-03 13:23] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-11-03-commercial-lenders-tristate.md (turns=37, cost=$2.8066)
 [2026-11-03 13:25] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-11-03-wishew-40-post-launch-read.md (turns=32, cost=$2.121)
 [2026-11-03 13:27] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7024)
+[2026-11-03T13:58:17] [P1] chairman escalation — self: Gym: 11+ consecutive days unconfirmed — non-negotiable structurally missed, burnout risk on compass's primary failure mode  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-03-executive-brief.md
+[2026-11-03T13:58:21] [P1] chairman escalation — altego: Midas PERM LOCKOUT: autoresearch gate points to dead wiki dir — one Stark fix from content restart; Alt. Ego at 0 reach Day 96  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-03-executive-brief.md
+[2026-11-03T13:58:29] [P1] chairman escalation — career: SIG Predictions Cup closes 11-04 (TOMORROW) + State Street 11-05 — 0 submitted all-time from 37 packets; extro 8 S&T moves queued/0 sent  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-03-executive-brief.md
