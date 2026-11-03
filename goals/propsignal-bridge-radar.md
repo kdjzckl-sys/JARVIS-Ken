@@ -42,6 +42,12 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   **Re-checked 2026-11-03 (stark, fourth pass):** ~165 MB free (173,428,736 bytes) — still trending
   down, not up. Fourth identical block today; holding without re-checking again until Kenneth frees
   C: space. No checklist item touched.
+  **Re-checked 2026-11-03 (stark, fifth pass):** `Get-Volume -DriveLetter C` now reports ~164 MB free
+  (171,556,864 bytes) — still falling, still >18x under the 3 GB floor. No worktree created, no
+  checklist item touched, no build step run. This loop should stop re-running on a fixed interval and
+  wait for a signal that C: has actually been freed (see memory `project_c_drive_space_map`) — five
+  identical blocks in one day confirms the condition, it doesn't change it. Needs Kenneth to free C:
+  space before this goal can proceed at all.
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)
