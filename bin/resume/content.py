@@ -715,13 +715,18 @@ ML = dict(
     "Point72: Buy on Li Auto (LI), $76.58 DCF target from a three-statement model and peer comps.",
     "SMIF: BlackRock (BLK), GE Vernova (GEV).  Hall Street Fund: Merck (MRK), Northrop Grumman (NOC).",
   ],
+  # Kenneth 2026-11-03: "give a brief description ... of each idea or prototypes". One short
+  # tag per venture, from os/forge/ventures/registry.json one-liners; four one-line bullets.
   ventures=[
-    "Fintech and real estate: Wall Street OS, PropSignal, Rev Engine, Tempo, ListingAI, re-lead-ai, ReviveIQ, The Student as a Stock.",
-    "AI and social impact: Keel, FRIDAY, WARRANT, Holdfast (Hult Prize 2027 entry), and a dating app for autistic adults.",
+    "Finance: Wall Street OS (M&A deal origination), Rev Engine (lead-gen SaaS), The Student as a Stock (students valued as securities).",
+    "Real estate: PropSignal (distress signals), Tempo (sales-cycle compression), ListingAI, re-lead-ai, ReviveIQ (brokerage tools).",
+    "AI tools: Keel (approval-gated AI assistant), FRIDAY (live meeting copilot), WARRANT (EU Cyber Resilience Act compliance).",
+    "Social impact: Holdfast (peer pods to retain first-year students; Hult Prize 2027) and an AI-matched dating app for autistic adults.",
   ],
 )
 PITCHES_LEAN = dict(PITCHES, left="Stock Pitches  |  Seton Hall University", sub="6 Equity Pitches")
-VENTURES_LEAN = dict(VENTURES, sub="Concept to Working Build")
+VENTURES_LEAN = dict(VENTURES, left="Venture Portfolio of Ideas/Prototypes  |  Independent",
+                     sub="Concept to Working Build")  # header: Kenneth 2026-11-03
 SKILLS_MASTER_LEAN = ("Technical: ", "Consulting; financial statement analysis; valuation (DCF, comps, precedents); three-statement modeling; equity research; M&A accretion/dilution; Excel; Python; LLM workflow design.")
 CERTS_MASTER_LEAN = ("Certifications: ", "Envestnet On Campus (Envestnet); Strategy Consulting (BCG); Markets & Securities Services (Citi); Forage — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis.")
 INTERESTS_LEAN = ("Interests: ", "Basketball, strength training, chess, trumpet, psychology and philosophy, Indian classical dance and music.")
