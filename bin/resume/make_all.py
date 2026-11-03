@@ -31,16 +31,16 @@ def role(r, meta, bullets):
     r.bullets(bullets)
 
 
-def skills(r, technical, include_interests=True, extra=()):
+def skills(r, technical, include_interests=True, extra=(), certs=None):
     r.section("Skills, Certifications & Interests")
-    rows = [technical] + list(extra) + [C.CERTS, C.LANGS]
+    rows = [technical] + list(extra) + [certs or C.CERTS, C.LANGS]
     for lead, rest in rows + ([C.INTERESTS] if include_interests else []):
         r.line(rest, lead=lead)
 
 
 # ---------------------------------------------------------------- MASTER
-def master(pt=FIT_DEFAULT, drop=("prim", "hfc", "crowe", "tfloor", "p72"), cyc="short", unity="short",
-           hsf="two", auctus="full"):
+def master(pt=FIT_DEFAULT, drop=("fomc",), hsf="master", auctus="master", wow="master",
+           fomc="short", alt="short", acq="master"):
     """TWO-BULLET MINIMUM, 2026-09-21 (Kenneth): "make sure everything I did has 2
     bullet points minimum: this goes for all my resumes not just S&T." Every one-bullet
     set in content.py was split into two, and the one-line PROJ project stub was deleted
@@ -92,9 +92,48 @@ def master(pt=FIT_DEFAULT, drop=("prim", "hfc", "crowe", "tfloor", "p72"), cyc="
     #   drop the Projects block (Point72 + Crowe) -> 9.25pt
     # Both were rejected on 2026-09-01: MASTER's whole job is being the complete,
     # chronological page, so completeness outranks a size step here specifically.
+    # ------------------------------------------------------------------------------
+    # 2026-11-03 RESTRUCTURE (Kenneth). Everything above this line is history.
+    #   * GPA 3.7 on MASTER only (EDU_MASTER).
+    #   * ONE Professional Experience section holds every job, internship and fund seat
+    #     ("put the internship experience and everything else all under professional
+    #     experience"). Founders lead, then reverse-chronological.
+    #   * CYC removed ("remove cyc").
+    #   * Leadership = Entrepreneurship Club + Unity Trendsetters Founding Father.
+    #   * Projects = the six stock pitches + the venture portfolio (+ FOMC if it fits).
+    #   * Skills line adds consulting; certifications lead with Envestnet On Campus.
+    # The `drop` tuple still exists so the next forced cut gets measured, not argued.
+    # ------------------------------------------------------------------------------
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r, C.EDU_MASTER)  # GPA 3.7 on MASTER only (Kenneth, 2026-11-03)
+    r.section("Professional Experience")
+    role(r, C.AUCTUS, C.AUCTUS_B[auctus])
+    role(r, C.ALTEGO, C.ALTEGO_B[alt])
+    role(r, C.UNITY_MASTER, C.UNITY_MASTER_B)
+    role(r, C.HSF, C.HSF_B["full"][:2] if hsf == "two" else C.HSF_B[hsf])
+    role(r, C.WOW, C.WOW_B[wow])
+    role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
+    role(r, C.ACQ, C.ACQ_B[acq])
+    r.section("Leadership")
+    role(r, C.ECLUB, C.ECLUB_B)
+    role(r, C.UNITY_LEAD, C.UNITY_LEAD_B)
+    r.section("Projects")
+    role(r, C.PITCHES, C.PITCHES_B)
+    role(r, C.VENTURES, C.VENTURES_B)
+    if "fomc" not in drop:
+        role(r, C.FOMC, C.FOMC_B[fomc])
+    skills(r, C.SKILLS_MASTER, certs=C.CERTS_MASTER)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - MASTER.docx"))
+
+
+def _master_pre_2026_11_03(pt=FIT_DEFAULT, drop=("prim", "hfc", "crowe", "tfloor", "p72"),
+                           cyc="short", unity="short", hsf="two", auctus="full"):
+    """The MASTER composition as it stood before the 2026-11-03 restructure, kept so the old
+    page can be rebuilt for comparison. Not registered in VARIANTS."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r, C.EDU_MASTER)
     r.section("Internships & Part-Time Experience")
     role(r, C.UNITY, C.UNITY_B[unity])
     if "prim" not in drop:
@@ -106,13 +145,9 @@ def master(pt=FIT_DEFAULT, drop=("prim", "hfc", "crowe", "tfloor", "p72"), cyc="
     role(r, C.AUCTUS, C.AUCTUS_B[auctus])
     role(r, C.ALTEGO, C.ALTEGO_B["short"])
     if "cyc" not in drop:
-        # CYC sits here, not under Leadership: it is the engagement Auctus came out of (Kenneth,
-        # 2026-09-02). Reverse-chronological within the section puts it after Alt. Ego.
         role(r, C.CYC, C.CYC_B[cyc])
     r.section("Leadership")
     role(r, C.HSF, C.HSF_B["full"][:2] if hsf == "two" else C.HSF_B["full"])
-    # High Finance Club added 2026-09-02 (Kenneth). MASTER runs the one-line version because it
-    # is the page with no headroom; the fitter decides whether it costs a step.
     if "hfc" not in drop:
         role(r, C.HFC, C.HFC_B["short"])
     # Stillman Exchange came OFF MASTER 2026-09-01, and it was a forced choice, not a preference:

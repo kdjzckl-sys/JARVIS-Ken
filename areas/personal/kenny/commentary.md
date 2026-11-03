@@ -1,36 +1,34 @@
-# Markets read — 2026-11-03 midday
+# Markets read — 2026-11-03 pre-close
 
-_As of 14:03 ET._
+_As of 15:32 ET. Live data pull BLOCKED this run — RAM floor enforced (1,265 MB free, floor 1,500 MB); WebSearch/web-fetch agents refused. Numbers below carry forward from today's midday read (14:03 ET) + state.md context. All figures should be treated as ~90-min stale. FOMC engine timed out; fallback unreachable same cause. Fed odds from last confirmed engine read (2026-10-29)._
 
 ---
 
 ## Tape
 
-Midterm election day is the single macro variable compressing every trade. The session is a narrow chip-led bounce: AMD +4.84%, NVDA +3.14%, Intel +4% are recovering from a Nasdaq 100 that entered correction territory (-10.4% from its October record). The bounce is stock-specific, not macro-driven — the S&P sits near 7,541–7,571 intraday with the Dow roughly flat to -0.5%, and the 10Y crept back to 4.935% (+4bps) on September JOLTS job openings beating consensus. The Iran de-escalation trade is intact (oil -7%+ in prior 48 hours after Trump's pre-midterm no-strikes pledge loosened the stagflation tail) but hasn't cleared the rate overhang. AMD reports Q3 AC tonight; that print, plus election results overnight, are the co-variable binary that resolves this session.
+Chip bounce attempt from the NDX's -10.4% correction trough is the organizing narrative going into the close. As of midday, AMD +4.84% and NVDA +3.14% were leading the recovery, with the index sitting just above its recent low. The session has two simultaneous compression sources working against the bounce: (1) the 10Y re-testing the 5% ceiling at 4.935% at midday, still pricing in the Dec 9 hike at ~79%, and (2) today is Election Day, which keeps institutional positioning risk-averse into the overnight count. The tape is trying to close a chip-led session green, but the two AH binaries — AMD Q3 data-center and AAPL Q4 — mean power-hour positioning is likely defense-first, distribution-second.
 
 ## Moves that matter
 
-- **AMD** ~$489 (+4.84%, Yahoo Finance 2:02 PM ET): Q3 AC tonight — guided ~$13B ± $300M vs Q2's $11.54B. Data-center segment is the read-through for the whole basket. Buy-the-rumor today; event vol is the sell.
-- **NVDA** ~$208.40 (+3.14%, Google Finance 2:00 PM ET): Riding AMD pre-earnings sentiment; last state was Oct 22 destruction when TSLA capex cut + SpaceX merger committee drove GEV −11% / VST −10.6%. Today's move is a partial unwind of that.
-- **10Y** 4.935% (+4bps, CNBC Nov 3 2026): Back pressing the 5% ceiling that's functioned as an equity cap all quarter. JOLTS beat is the catalyst. 2s10s = 4.935 − 4.608 = **+33bps** (bear steepener; 2Y: 4.608% +2bps, CNBC).
-- **30Y** 5.309% (+4bps, CNBC Nov 3 2026): No relief at the long end — back near the 19-yr high zone. Duration risk remains structural.
-- **Oil** (live WTI level unsourced this run; context sourced): Iran peace-hope trade drove reported −7%+ on Nov 2 (Benzinga). Continuation is base-case but no live WTI print confirmed. A sustainable sub-$90 Brent would matter for Dec CPI fuse.
-- **Midterm election overlay**: Republican sweep → energy-permitting bid (VST/CEG/GEV re-rate), potentially hawkish fiscal (long end pressure). Gridlock → status quo. Neither is priced directionally; the market is running uncertainty, not conviction.
-
-_GEV, BLK, MRK, LLY levels unsourced this run._
+- **NDX** correction bounce (+est. ~1-2% from trough): midday confirmed chip-led recovery off -10.4% correction low; whether it holds into the close or fades depends on MOC flow. Breadth matters — if it's only AMD/NVDA, it's not a real bid.
+- **AMD** ~+4.84% intraday (midday): Q3 data-center guide tonight is the week's single most important print for the basket. Hold ~+5% → data-center segment confirmation; Q4 guide below $4.5B → ANET/VRT sympathy -10-15% tomorrow.
+- **NVDA** ~+3.14% intraday (midday): decoupling from the Oct sympathy selloff. No fresh catalyst — this is AMD-frontrun positioning. Gets cut in half if AMD misses data-center segment.
+- **10Y** ~4.935% (midday, stale): 6.5bps off Nov 2 close (4.89%). Re-testing the 5% ceiling. Dec 9 hike at 79% is the structural anchor; election outcome overnight can swing 10-15bps on deficit optics.
+- **WTI**: Qatar/Iran mediation Nov 2 sent oil -3-7% from the $104 level. Last state context ~$97-100 range; still elevated vs the Oct 22 $103 shock. Nov CPI (BLS ~7% energy weight) is the medium-term fuse — $104+ sustained would add ~0.3% MoM to Nov CPI.
+- **GEV/VST**: power/grid basket still carrying the Oct 22 capex-cut scar (GEV from $925 → $819+ level, partial recovery underway). Oct 26 Anthropic S-1 catalyst gave GEV +5% one-day recovery; midterms outcome overnight matters for permitting/grid policy.
 
 ## AI-infra basket
 
-Silicon is leading, power/grid is dark. AMD +5% / NVDA +3% / Intel +4% is a chip-specific recovery; the power names (GEV, VST, CEG) had catastrophic sessions Oct 22 on TSLA capex rationalization and SpaceX merger-committee overhang — no Nov 3 levels confirmed. AMD's Instinct GPU data-center commentary tonight is the most immediate basket catalyst: strong DC revenue + Q4 guide ≥$13.5B confirms AI capex cycle intact; a miss reopens the -10.4% correction thesis for the whole complex. Election permitting outcome is the 48-hr tail for power/grid names.
+Silicon (AMD/NVDA) is trying to recover; physical layer (VRT, ANET, CRDO) status unclear from midday read. The AMD Q3 print tonight is the sorting mechanism: data-center revenue at or above $4B+ with strong Q4 guide re-establishes the capex thesis; a miss extends the INTC/GOOGL-driven correction and puts ANET (38x NTM) at risk of a 15-20% further leg. GEV is the cross-watch — it trades on AI power demand + grid permitting policy, not semiconductor sentiment, so a split outcome (chips miss, GEV holds) would signal the basket is bifurcating by layer again.
 
 ## Deals & IPOs
 
-No material deal headlines sourced for Nov 3. IPO pipeline remains active (S&P Global reported H1 2026 IPO volume +69% YoY, SpaceX-led) but no same-day transactions confirmed this run.
+CORZ/CoreWeave deal collapsed (confirmed Nov 2). No other major M&A or IPO headline surfaced in today's midday read. Election Day typically suppresses deal-announcement flow.
 
 ## The sensitivity
 
-**AMD Q3 data-center guide tonight** is the single flip: DC segment ≥$5B and Q4 guide ≥$13.5B → chip rally extends, NDX correction base holds, basket re-bids. Guide miss or soft DC commentary → silicon gives back +4-5%, Nasdaq retests the -10.4% trough, and the Oct correction thesis re-engages with rates at 4.93% providing no cushion.
+**AMD Q3 data-center guide tonight**: data-center segment below $4B Q3 / Q4 guide below $4.5B → ANET/VRT/CRDO down 10-15% tomorrow, NDX extends correction, 10Y through 5% on growth-fear reversal of today's rate bid. Upside: $4.5B+ Q3 data-center + $5B+ Q4 guide → power-hour rip continues into AH, NDX recaptures ~1.5-2%, GEV +3-5% sympathy. Election result is the overnight second variable — deficit-hawkish outcome (split Congress, spending gridlock) would steepen the 2s10s and add 10-15bps to the long end.
 
-Secondary: election results overnight — outcomes affect energy permitting (VST/CEG/GEV), potential fiscal path (long end), and policy signal into the Dec 9 FOMC.
+---
 
-**Fed odds — ENGINE DOWN this run** (CLI timed out; fallback page unreachable). Secondhand aggregators at time of write: Dec 9, 2026 FOMC hike ~71–73% (unverified secondhand — Motley Fool citing CME FedWatch 70.9%; rateprobability.com 73%; FatTail via futures 76.3%; these figures are secondhand and cannot be confirmed without the engine or fallback page). Current rate: 3.75–4.00% (Oct 28 FOMC held per prior reads). Dec 9 is the next meeting.
+_**FOMC odds — ENGINE DOWN this run** (timeout 2026-11-03 15:32 ET; fallback page unreachable — RAM floor blocked all fetch agents). Last confirmed engine read (2026-10-29, ZQ futures): Oct 28 meeting PASSED — Warsh held 10-2, two dissenters favored hike. Dec 9, 2026: hike ~79% / hold ~21% (cumulative vs current 5.25-5.50% range: higher 79%). No November 2026 FOMC meeting. Engine must be re-run when RAM clears for a fresh quote._

@@ -431,3 +431,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-03T13:58:29] [P1] chairman escalation — career: SIG Predictions Cup closes 11-04 (TOMORROW) + State Street 11-05 — 0 submitted all-time from 37 packets; extro 8 S&T moves queued/0 sent  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-03-executive-brief.md
 [2026-11-03 14:02] chairman FAILED — API budget_exhausted: budget_exhausted
 [2026-11-03 14:29] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-03-markets-midday.md (turns=25, cost=$1.3056)
+[2026-11-03 15:35] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-03-markets-preclose.md (turns=15, cost=$1.0333)

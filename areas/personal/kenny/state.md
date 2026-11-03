@@ -431,3 +431,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-02 18:15 | podcast read: claim-vs-instrument question persists (VVV -50%, Binance MiCA denial, EF treasury opacity) — 44th stale pull, Spotify index ceiling ~Jul 6 | slug: markets-podcast
 - 2026-11-03 18:15 | podcast read: claim-vs-instrument question persists (VVV -50%, Binance MiCA denial, EF treasury opacity) — 45th stale pull, Spotify index ceiling ~Jul 6 | slug: markets-podcast
 - 2026-11-03 14:03 | midday read: chip bounce (AMD +4.84%/NVDA +3.14%) leads NDX off -10.4% correction trough; 10Y 4.935% re-tests 5% ceiling; AMD Q3 AC + election binary overnight | slug: markets-midday
+- 2026-11-03 15:32 | preclose read: chip bounce attempt from NDX -10.4% trough; 10Y 4.935% re-tests 5% ceiling; AMD Q3 AC + election co-binary; DATA STALE — RAM floor blocked live fetch | slug: markets-preclose

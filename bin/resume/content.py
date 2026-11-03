@@ -139,6 +139,86 @@ UNITY_B = {
  ],
 }
 
+# ---- MASTER restructure, 2026-11-03 (Kenneth) ------------------------------------------
+# Kenneth split the Unity entry in two: the job (Executive Assistant) stays under Professional
+# Experience, and Founding Father moves to Leadership as its own entry.
+# Partnership decks, stated by Kenneth 2026-11-03, verbatim: "2 partnership decks for Fortune
+# 100/500 companies that got closed under Unity". Companies are NOT named (he did not name
+# them). "Fortune 100 and Fortune 500" reads his "100/500" as one of each -- confirm if wrong.
+UNITY_MASTER = dict(UNITY, sub="Executive Assistant")
+UNITY_MASTER_B = [
+  "Built 2 partnership decks for Fortune 100 and Fortune 500 companies; both partnerships closed.",
+  UNITY_B["short"][0],
+]
+# Founding Father, now a Leadership entry. Same date range as the Unity role it came out of.
+# Second bullet: the six-seat board is Kenneth's own 2026-09-17 decision (memory:
+# project_unity_trendsetters, "Unity officer application"). STILL NOT CHARTERED -- keep the
+# in-progress wording until Seton Hall grants it (see the UNITY note above).
+UNITY_LEAD = dict(left="Unity Trendsetters at Seton Hall  |  South Orange, NJ",
+                  right="Sep 2026 – Present", sub="Founding Father")
+UNITY_LEAD_B = [
+  "Founding Father of the Seton Hall chapter, the program's first, and carrying it through the university's chartering process.",
+  "Designed the chapter's six-seat officer board, consolidating eight proposed roles and adding a Head of Communications to own outreach beyond social media.",
+]
+# Entrepreneurship Club. Title as on his LinkedIn headline ("Head of Partnerships &
+# Sponsorship @ Entrepreneurship Club"); start Sep 2026 (Kenneth, 2026-11-03).
+# Numbers trace to the E-Club campaign: 69 contacts with crm: entrepreneurship /
+# campaign: eclub-ai-speakers-2026-10 in areas/network/contacts/, and 45 emails sent from SHU
+# Outlook on 2026-10-20. The event was POSTPONED -- never claim it happened or name a turnout.
+ECLUB = dict(left="Entrepreneurship Club  |  South Orange, NJ", right="Sep 2026 – Present",
+             sub="Head of Partnerships & Sponsorship")
+ECLUB_B = [
+  "Lead the club's partnerships and sponsorship, building a 69-contact pipeline of founders and operators for its AI-for-startups speaker event.",
+  "Run that outreach end to end from a tracked CRM — 45 invitations, follow-ups, and first touches sent, each with a scheduled next touch.",
+]
+# WOW on MASTER leads with the close. $3M+ is Kenneth's statement (2026-11-02, restated
+# 2026-11-03: "Add the 3M+ in payment processing fee closed"). The "by ..." clause is lifted
+# from his own LinkedIn description of the role (identifying prospective clients, presenting
+# WOW Brand's payment solutions, assessing business needs) -- no new claim.
+WOW_B["master"] = [
+  "Closed $3M+ in payment processing by identifying merchants, presenting WOW Brand's payment solutions, and assessing each business's needs.",
+  "Rebuilt guest acquisition into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,100+.",
+]
+# MASTER-only TIGHT bullets, 2026-11-03. The restructure overflowed one page by 4 lines at the
+# 8.75pt floor even with FOMC out. Each bullet below is the shared bullet compressed until its
+# one-or-two-word orphan line goes away -- same claims, same numbers, nothing added or removed.
+# Measured line savings: one each. Shared lists are untouched, so no other page moves.
+AUCTUS_B["master"] = [
+  AUCTUS_B["short"][0],
+  "Shipped 8 working systems — deal origination, distress scoring, a Stripe-billed client portal — on Node and Postgres, scoped from research across 10+ industries.",
+]
+ACQ_B["master"] = [
+  "Screened 300+ lower middle-market targets across manufacturing, automotive, transportation, and legacy industrials via CIMs and financials.",
+  ACQ_B["short"][1],
+]
+# Stock pitches, Kenneth 2026-11-03: "2 stock pitches for SMIF and 2 for Hall Street Fund and 1
+# for Point 72 & 1 for Balyasny"; SMIF = BlackRock + GE Vernova (his words).
+#   Balyasny = the BAM Fall 2026 Stock Pitch: long STRL, model v7 target $645 (+20.8%) on 2027E
+#     P/E, cross-checked by DCF and EV/EBITDA; Kenneth owned slides 9-12 (comps, 2027
+#     estimates, valuation, probability-weighted return). os/career/strl-valuation/.
+#   Point72 = Li Auto, Buy, $76.58 DCF target, peers BYD/NIO/XPeng -- from his LinkedIn project.
+#   Hall Street Fund = Merck (the 200-share allocation) + Northrop Grumman (os/career/hsf, the
+#     NOC first-review deck). SMIF and HSF are DIFFERENT programs per Kenneth.
+PITCHES = dict(left="Equity Research & Stock Pitches  |  Seton Hall University",
+               right="Oct 2025 – Present", sub="6 Pitches — Balyasny, Point72, SMIF, Hall Street Fund")
+PITCHES_B = [
+  "Balyasny Fall 2026 Stock Pitch: long Sterling Infrastructure (STRL), $645 target (+20.8%); built the comps, estimates, and valuation.",
+  "Point72 case study: Buy on Li Auto (LI) with a $76.58 DCF target, built from a three-statement model and peer comps (BYD, NIO, XPeng).",
+  "Pitched BlackRock (BLK) and GE Vernova (GEV) to the Seton Hall SMIF, and Merck & Co. (MRK) and Northrop Grumman (NOC) to the Hall Street Fund.",
+]
+# Ventures, Kenneth 2026-11-03: "Projects you can list all my venture ideas etc." Source:
+# os/forge/ventures/registry.json. Auctus and Alt. Ego are already experience entries; FOMC
+# and Trading Floor have their own entries; Interview Desk, Sales Trainer and the Rate
+# Exposure Diagnostic are personal or Auctus-internal tools, so they are left off.
+# Several are concept-only (Holdfast, the dating app) -- the sub line says "concept to
+# working build" so nothing reads as shipped or as having users. No user or revenue claims.
+VENTURES = dict(left="Venture Portfolio  |  Independent", right="Jan 2026 – Present",
+                sub="Founder-Led Ventures, from Concept to Working Build")
+VENTURES_B = [
+  "Fintech and real estate: Wall Street OS (M&A deal origination), PropSignal (distressed-property signals), Rev Engine (lead-generation SaaS), Tempo (sales-cycle compression), ListingAI, re-lead-ai, and ReviveIQ (brokerage tools), and The Student as a Stock (human-capital valuation).",
+  "AI and impact: Keel (approval-gated AI executive assistant), FRIDAY (live meeting copilot), WARRANT (EU Cyber Resilience Act compliance), Holdfast (first-year retention, Hult Prize 2027 entry), and an AI-matched dating app for autistic adults.",
+]
+
 SHU_FIN = dict(left="Seton Hall University, Accounts Payable  |  South Orange, NJ",
                right="Oct 2025 – Apr 2026",
                sub="Student Intern Worker, Finance Office")
@@ -283,6 +363,12 @@ HSF_B["buyside"] = [
   HSF_B["markets"][0],
   "Produce healthcare-sector equity research and pitch investment ideas to the investment committee; authored the thesis behind a 200-share allocation to Merck & Co. in the fund's portfolio.",
   HSF_B["markets"][2],
+]
+# HSF_B["master"] -- MASTER-only tight version (2026-11-03; see the AUCTUS_B["master"] note).
+# Same claims as full[:2]; "allocation to Merck & Co." -> "Merck allocation" drops the orphan line.
+HSF_B["master"] = [
+  HSF_B["full"][0],
+  "Produce healthcare-sector equity research and pitch ideas to the investment committee; authored the thesis behind a 200-share Merck allocation.",
 ]
 
 
@@ -565,6 +651,12 @@ SKILLS_SALES_TECH = ("Technical: ", "Excel; CRM and pipeline systems; AI prompt 
 # space, never cost a size step; see the SKILLS_TECHNICAL note above for why additions
 # here are expensive and removals are not.
 CERTS = ("Certifications & Training: ", "Strategy Consulting (BCG); Markets & Securities Services (Citi); Envestnet on Campus; Forage virtual programs — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis.")
+# MASTER-only lines, 2026-11-03 (Kenneth): "add consulting to my skills", "add the envestnet
+# program under certifications". Separate constants so the shared wrap-boundary lines (see
+# the SKILLS_TECHNICAL note) cannot move any other page. Envestnet is named as on his
+# LinkedIn ("Envestnet On Campus", issued by Envestnet, Nov 2025) and leads the line.
+SKILLS_MASTER = ("Technical: ", "Consulting; " + SKILLS_TECHNICAL[1][0].lower() + SKILLS_TECHNICAL[1][1:])
+CERTS_MASTER = ("Certifications & Training: ", "Envestnet On Campus (Envestnet); Strategy Consulting (BCG); Markets & Securities Services (Citi); Forage virtual programs — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis.")
 LANGS = ("Languages: ", "English (fluent), Tamil (fluent), Spanish (elementary).")
 # "2x high school champion" was dropped here — it already appears under Honors & Awards.
 INTERESTS = ("Interests: ", "Basketball, strength training, competitive chess, trumpet, reading in psychology and philosophy, Indian classical dance and music.")
