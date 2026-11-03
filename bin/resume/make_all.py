@@ -31,16 +31,16 @@ def role(r, meta, bullets):
     r.bullets(bullets)
 
 
-def skills(r, technical, include_interests=True, extra=(), certs=None):
+def skills(r, technical, include_interests=True, extra=(), certs=None, interests=None):
     r.section("Skills, Certifications & Interests")
     rows = [technical] + list(extra) + [certs or C.CERTS, C.LANGS]
-    for lead, rest in rows + ([C.INTERESTS] if include_interests else []):
+    for lead, rest in rows + ([interests or C.INTERESTS] if include_interests else []):
         r.line(rest, lead=lead)
 
 
 # ---------------------------------------------------------------- MASTER
 def master(pt=FIT_DEFAULT, drop=("fomc",), hsf="master", auctus="master", wow="master",
-           fomc="short", alt="short", acq="master"):
+           fomc="short", alt="short", acq="master", lean=True):
     """TWO-BULLET MINIMUM, 2026-09-21 (Kenneth): "make sure everything I did has 2
     bullet points minimum: this goes for all my resumes not just S&T." Every one-bullet
     set in content.py was split into two, and the one-line PROJ project stub was deleted
@@ -107,26 +107,33 @@ def master(pt=FIT_DEFAULT, drop=("fomc",), hsf="master", auctus="master", wow="m
     r = _r(pt)
     r.header(C.NAME, C.CONTACT)
     education(r, C.EDU_MASTER)  # GPA 3.7 on MASTER only (Kenneth, 2026-11-03)
+    # LEAN (default, 2026-11-03, Kenneth: "get the word count reduced"): every entry reads
+    # from content.ML -- same entries, same numbers, fewer words. lean=False rebuilds the
+    # 820-word version from the per-entry "master" lists for comparison.
+    L = C.ML if lean else None
     r.section("Professional Experience")
-    role(r, C.AUCTUS, C.AUCTUS_B[auctus])
-    role(r, C.ALTEGO, C.ALTEGO_B[alt])
-    role(r, C.UNITY_MASTER, C.UNITY_MASTER_B)
-    role(r, C.WOW, C.WOW_B[wow])
-    role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
-    role(r, C.ACQ, C.ACQ_B[acq])
+    role(r, C.AUCTUS, L["auctus"] if L else C.AUCTUS_B[auctus])
+    role(r, C.ALTEGO, L["altego"] if L else C.ALTEGO_B[alt])
+    role(r, C.UNITY_MASTER, L["unity"] if L else C.UNITY_MASTER_B)
+    role(r, C.WOW, L["wow"] if L else C.WOW_B[wow])
+    role(r, C.SHU_FIN, L["shu_fin"] if L else C.SHU_FIN_B["short"])
+    role(r, C.ACQ, L["acq"] if L else C.ACQ_B[acq])
     r.section("Leadership")
     # Hall Street Fund moved here from Professional Experience (Kenneth, 2026-11-03: "Hall
     # Street should be under Leadership experience"). It leads the section: Co-VP is the
     # most senior seat on the page.
-    role(r, C.HSF, C.HSF_B["full"][:2] if hsf == "two" else C.HSF_B[hsf])
-    role(r, C.ECLUB, C.ECLUB_B)
-    role(r, C.UNITY_LEAD, C.UNITY_LEAD_B)
+    role(r, C.HSF, L["hsf"] if L else (C.HSF_B["full"][:2] if hsf == "two" else C.HSF_B[hsf]))
+    role(r, C.ECLUB, L["eclub"] if L else C.ECLUB_B)
+    role(r, C.UNITY_LEAD, L["unity_lead"] if L else C.UNITY_LEAD_B)
     r.section("Projects")
-    role(r, C.PITCHES, C.PITCHES_B)
-    role(r, C.VENTURES, C.VENTURES_B)
+    role(r, C.PITCHES_LEAN if L else C.PITCHES, L["pitches"] if L else C.PITCHES_B)
+    role(r, C.VENTURES_LEAN if L else C.VENTURES, L["ventures"] if L else C.VENTURES_B)
     if "fomc" not in drop:
         role(r, C.FOMC, C.FOMC_B[fomc])
-    skills(r, C.SKILLS_MASTER, certs=C.CERTS_MASTER)
+    if L:
+        skills(r, C.SKILLS_MASTER_LEAN, certs=C.CERTS_MASTER_LEAN, interests=C.INTERESTS_LEAN)
+    else:
+        skills(r, C.SKILLS_MASTER, certs=C.CERTS_MASTER)
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - MASTER.docx"))
 
 

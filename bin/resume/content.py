@@ -660,3 +660,63 @@ CERTS_MASTER = ("Certifications & Training: ", "Envestnet On Campus (Envestnet);
 LANGS = ("Languages: ", "English (fluent), Tamil (fluent), Spanish (elementary).")
 # "2x high school champion" was dropped here — it already appears under Honors & Awards.
 INTERESTS = ("Interests: ", "Basketball, strength training, competitive chess, trumpet, reading in psychology and philosophy, Indian classical dance and music.")
+
+
+# ==== MASTER LEAN, 2026-11-03 =================================================================
+# Kenneth: "There is a lot on this resume is there anyway we can get the word count reduced."
+# The restructured MASTER ran 820 words. Every entry below is the same entry with fewer words:
+# no entry removed, no number removed, no new claim. What came out is connective wording and
+# detail a reader does not need on a one-page scan (system names, "inbound and outbound",
+# scheduled-next-touch mechanics, venture one-liners). MASTER only -- no shared list is edited.
+ML = dict(
+  auctus=[
+    "Founded an AI implementation consultancy building automations and agent systems for M&A, real estate, capital markets, and consumer firms.",
+    "Built a 970+ target outbound pipeline in-house and shipped 8 systems, including deal origination, distress scoring, and a Stripe-billed client portal.",
+  ],
+  altego=[
+    "Building a consumer identity-intelligence platform (self-assessment, development, community) toward a 2026 beta.",
+    "Own product, AI workflow design, and go-to-market; architected the Node and Postgres stack behind the V1 web app.",
+  ],
+  unity=[
+    "Built 2 partnership decks for Fortune 100 and Fortune 500 companies; both partnerships closed.",
+    "Prioritize the executive task list to focus leadership on expanding into university chartered clubs.",
+  ],
+  wow=[
+    "Closed $3M+ in payment processing by identifying merchants and presenting WOW Brand's payment solutions.",
+    "Systematized guest sourcing, growing the verified pool of NY small-business owners from 61 to 1,100+.",
+  ],
+  shu_fin=[
+    "Processed 70–100 vendor invoices per day in Unimarket and Banner Finance.",
+    "Ran document control for the paperwork behind each payment.",
+  ],
+  acq=[
+    "Screened 300+ lower middle-market targets across industrials, automotive, and transportation via CIMs and financials.",
+    "Advanced 100+ opportunities to the pre-LOI stage against mandate criteria.",
+  ],
+  hsf=[
+    "Oversee pitches and general meetings, interview analysts alongside the Presidents, and run speaker events and office visits.",
+    "Write healthcare equity research; authored the thesis behind the fund's 200-share Merck allocation.",
+  ],
+  eclub=[
+    "Built a 69-contact pipeline of founders and operators for the club's AI-for-startups speaker event.",
+    "Ran the outreach from a tracked CRM: 45 invitations and follow-ups sent.",
+  ],
+  unity_lead=[
+    "Leading the program's first chapter through Seton Hall's chartering process.",
+    "Designed a six-seat officer board, consolidating eight proposed roles and adding a Head of Communications.",
+  ],
+  pitches=[
+    "Balyasny: long Sterling Infrastructure (STRL), $645 target (+20.8%); built the comps, estimates, and valuation.",
+    "Point72: Buy on Li Auto (LI), $76.58 DCF target from a three-statement model and peer comps.",
+    "SMIF: BlackRock (BLK), GE Vernova (GEV).  Hall Street Fund: Merck (MRK), Northrop Grumman (NOC).",
+  ],
+  ventures=[
+    "Fintech and real estate: Wall Street OS, PropSignal, Rev Engine, Tempo, ListingAI, re-lead-ai, ReviveIQ, The Student as a Stock.",
+    "AI and social impact: Keel, FRIDAY, WARRANT, Holdfast (Hult Prize 2027 entry), and a dating app for autistic adults.",
+  ],
+)
+PITCHES_LEAN = dict(PITCHES, left="Stock Pitches  |  Seton Hall University", sub="6 Equity Pitches")
+VENTURES_LEAN = dict(VENTURES, sub="Concept to Working Build")
+SKILLS_MASTER_LEAN = ("Technical: ", "Consulting; financial statement analysis; valuation (DCF, comps, precedents); three-statement modeling; equity research; M&A accretion/dilution; Excel; Python; LLM workflow design.")
+CERTS_MASTER_LEAN = ("Certifications: ", "Envestnet On Campus (Envestnet); Strategy Consulting (BCG); Markets & Securities Services (Citi); Forage — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis.")
+INTERESTS_LEAN = ("Interests: ", "Basketball, strength training, chess, trumpet, psychology and philosophy, Indian classical dance and music.")
