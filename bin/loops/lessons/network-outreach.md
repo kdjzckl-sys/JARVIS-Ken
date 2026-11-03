@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md.best.bak|21133|20260906010100 -->
+<!-- reflect-artifact: 2026-09-02-daily-networking-pass.md|15380|20260906010100 -->
 ## Lessons (newest first)
 - [les-00072] helpful=0 harmful=0 seen=2026-11-02 [2026-11-02] A rollup count (e.g. `contacts_total`) must be re-derived from the directory at the moment it is written, with the gap to the prior claim reconciled by naming each unlogged record: the 09-05 pass found `contacts_total: 156` against 162 `network:`-bearing files, and traced the 6-file gap to the `sourced: 2026-09-04` files (Perilli, Russell, Hannon, Balani, Fard, Fogg) written by a later unlogged run. Only the count taken at write time, plus the named list of files that explain the difference, tells the next pass whether a concurrent writer is adding records.
 - [les-00071] helpful=0 harmful=0 seen=2026-11-02 [2026-11-02] A pass that logs a brief-file anomaly it chose not to repair must state the exact frontmatter fields that prove it, the recovery command, and why it was left alone: the 09-04 pass found `2026-09-01-daily-networking-pass.md` carrying `date: 2026-09-02` and `supersedes: 2026-09-01-daily-networking-pass.md` with no `2026-09-02-*.md` on disk, flagged that `raw/` is immutable, named `git show` as the recovery path, and wrote it down so no later pass rediscovers it.
