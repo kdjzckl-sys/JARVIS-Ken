@@ -1,33 +1,36 @@
-# Markets read — 2026-11-02 close
+# Markets read — 2026-11-03 midday
 
-_As of 16:13 ET._
-
----
-
-**FOMC odds — engine live (ZQZ26 @ 95.99, quote_date 2026-11-02):**
-Dec 9, 2026: hike 73.3% / hold 26.7% / cut 0% this meeting; cumulative vs 375-400: higher 73.3% (SOFR options 88.3%, Atlanta Fed report 2026-10-23 — 15pp gap; instruments disagree). One meeting returned in engine rows[]; subsequent 2027 meetings not in output this run.
-Unverified secondhand (Norada citing CME FedWatch, circulating post-Oct 28 hold): ~85% — 12pp above engine live; do not use standalone.
+_As of 14:03 ET._
 
 ---
 
 ## Tape
-Election Day cross-current: oil took the stage, not the ballot box. WTI dropped -3–7% on Qatari-mediated Iran diplomacy signals, lifting the Dow +0.6–1.0% on a value/energy rotation while the Nasdaq fell -0.5–1.2% as AAPL -1.8% (Q4 earnings tonight AH), AMD -3% (Nov 3 AH setup), and INTC -5% (day 3 of Oct 30 guide disaster) weigh the tech complex. VIX 19.42 +12.9% isn't macro fear — it's AAPL options pricing plus election overnight uncertainty coexisting on top of a mildly constructive tape. The 10Y pulled back ~3bps to ~4.89% on the oil move, breaking below the 4.929% Oct 30 close. Dec 9 FOMC hike remains at 73.3% (engine live); nothing today moved it materially. The risk overlay is "wait for AAPL + election results" — no clean directional conviction by the close.
+
+Midterm election day is the single macro variable compressing every trade. The session is a narrow chip-led bounce: AMD +4.84%, NVDA +3.14%, Intel +4% are recovering from a Nasdaq 100 that entered correction territory (-10.4% from its October record). The bounce is stock-specific, not macro-driven — the S&P sits near 7,541–7,571 intraday with the Dow roughly flat to -0.5%, and the 10Y crept back to 4.935% (+4bps) on September JOLTS job openings beating consensus. The Iran de-escalation trade is intact (oil -7%+ in prior 48 hours after Trump's pre-midterm no-strikes pledge loosened the stagflation tail) but hasn't cleared the rate overhang. AMD reports Q3 AC tonight; that print, plus election results overnight, are the co-variable binary that resolves this session.
 
 ## Moves that matter
-- **Dow** ~+0.8% (~52,200 est., source: Benzinga/247wallst, Nov 2): energy/value rotation on WTI -3-7%; classic oil-drop-benefits-consumer trade. Dow has been the inflation-hedge pocket since June; today it captures the disinflation bid.
-- **Nasdaq** ~-0.8% (~25,350 est., source: Yahoo Finance/Investing.com, Nov 2): AAPL -1.8% pre-earnings, AMD -3% pre-earnings de-risk, INTC -5% guide-disaster contagion (day 3). Event-vol drag is the driver, not macro rotation.
-- **10Y UST** ~4.89%, -3bps (source: CNBC bonds, Nov 2): mild rates rally on oil disinflation. 2Y unconfirmed for today — **2s10s: consensus unsourced** (no confirmed 2Y print pulled this run). Below the 5.0% ceiling that held since Oct 28 FOMC.
-- **WTI** ~$100–101, -3–7% range (source: Benzinga/IndMoney, Nov 2; wide range — multiple timestamps): Qatari mediation signaling Iran flexibility. If this holds sub-$100 into end of week it begins unwinding the Nov CPI energy fuse. The directional call is confirmed; the exact close needs one more source.
-- **DXY** 101.60, -0.37% (source: FXStreet, Nov 2): dollar soft, consistent with oil disinflation + mild long-end rally.
-- **VIX** 19.42, +12.9% (source: Yahoo Finance, Nov 2, date-confirmed): spike is AAPL single-name options event vol + election overnight uncertainty, not broad macro. The 19-handle on a flat-to-down day is a tell — market is pricing uncertainty, not collapse.
-- **AMZN** +4% (source: 247wallst, Nov 2): still carrying first-$200B-quarter momentum; the clean megacap risk-on print of the session.
+
+- **AMD** ~$489 (+4.84%, Yahoo Finance 2:02 PM ET): Q3 AC tonight — guided ~$13B ± $300M vs Q2's $11.54B. Data-center segment is the read-through for the whole basket. Buy-the-rumor today; event vol is the sell.
+- **NVDA** ~$208.40 (+3.14%, Google Finance 2:00 PM ET): Riding AMD pre-earnings sentiment; last state was Oct 22 destruction when TSLA capex cut + SpaceX merger committee drove GEV −11% / VST −10.6%. Today's move is a partial unwind of that.
+- **10Y** 4.935% (+4bps, CNBC Nov 3 2026): Back pressing the 5% ceiling that's functioned as an equity cap all quarter. JOLTS beat is the catalyst. 2s10s = 4.935 − 4.608 = **+33bps** (bear steepener; 2Y: 4.608% +2bps, CNBC).
+- **30Y** 5.309% (+4bps, CNBC Nov 3 2026): No relief at the long end — back near the 19-yr high zone. Duration risk remains structural.
+- **Oil** (live WTI level unsourced this run; context sourced): Iran peace-hope trade drove reported −7%+ on Nov 2 (Benzinga). Continuation is base-case but no live WTI print confirmed. A sustainable sub-$90 Brent would matter for Dec CPI fuse.
+- **Midterm election overlay**: Republican sweep → energy-permitting bid (VST/CEG/GEV re-rate), potentially hawkish fiscal (long end pressure). Gridlock → status quo. Neither is priced directionally; the market is running uncertainty, not conviction.
+
+_GEV, BLK, MRK, LLY levels unsourced this run._
 
 ## AI-infra basket
-NVDA edges higher (source: 247wallst, Nov 2) — holding the October recovery despite the Nasdaq drag. AMD -3% is pre-earnings de-risking ahead of the Nov 3 AH data-center print, not a thesis change; the market is resetting for the binary after INTC's PC-guide disaster. INTC -5% continues but the INTC collapse is scoped to PC/commercial (Ryzen competitive pressure + Gaudi data-center share loss), not the NVDA/AMD AI-accelerator stack — read the two separately. AMZN +4% keeps hyperscaler capex carry alive. Power/grid names (GEV, VST, CEG) still digesting TSLA capex-cut wipe from Oct 22; oil drop is a mild positive for nuclear-contracted names (CEG, VST don't run on crude) but no fresh catalyst today. MSFT, GOOGL, META: no new Nov 2 catalyst; GOOGL still digesting its -11.4% Oct 29 session.
+
+Silicon is leading, power/grid is dark. AMD +5% / NVDA +3% / Intel +4% is a chip-specific recovery; the power names (GEV, VST, CEG) had catastrophic sessions Oct 22 on TSLA capex rationalization and SpaceX merger-committee overhang — no Nov 3 levels confirmed. AMD's Instinct GPU data-center commentary tonight is the most immediate basket catalyst: strong DC revenue + Q4 guide ≥$13.5B confirms AI capex cycle intact; a miss reopens the -10.4% correction thesis for the whole complex. Election permitting outcome is the 48-hr tail for power/grid names.
 
 ## Deals & IPOs
-- **CORZ/CoreWeave terminated**: Core Scientific shareholders rejected the CoreWeave acquisition — deal dead (source: TipRanks AI Daily, Nov 2). Read-through: neocloud M&A at a discount is not palatable to shareholders; confirms the post-July capex-intensity skepticism thesis. CORZ trades on its own power/data-center merit now.
-- Nothing else material today.
+
+No material deal headlines sourced for Nov 3. IPO pipeline remains active (S&P Global reported H1 2026 IPO volume +69% YoY, SpaceX-led) but no same-day transactions confirmed this run.
 
 ## The sensitivity
-AAPL Q4 AH tonight (~5:00 PM ET, first John Ternus CEO call): market is pricing ~$112B Q1 FY27 guide (9–11% revenue growth). A miss or a weak iPhone cycle commentary flips Nasdaq -1.5–2% tomorrow and drags the AI basket on sentiment; a beat + strong services re-rates the tape the other way. Stacked on top: AMD data-center AH Nov 3 ($13B Q3 consensus vs INTC-sympathy-down entry) — hold confirms AI capex cycle intact, miss extends the basket pain. WTI sustained close sub-$100 into Thursday → Nov CPI energy-component softens → Dec 9 hike odds drift below 70% (from 73.3% engine live today). That's the three-variable overnight + next-48hr read.
+
+**AMD Q3 data-center guide tonight** is the single flip: DC segment ≥$5B and Q4 guide ≥$13.5B → chip rally extends, NDX correction base holds, basket re-bids. Guide miss or soft DC commentary → silicon gives back +4-5%, Nasdaq retests the -10.4% trough, and the Oct correction thesis re-engages with rates at 4.93% providing no cushion.
+
+Secondary: election results overnight — outcomes affect energy permitting (VST/CEG/GEV), potential fiscal path (long end), and policy signal into the Dec 9 FOMC.
+
+**Fed odds — ENGINE DOWN this run** (CLI timed out; fallback page unreachable). Secondhand aggregators at time of write: Dec 9, 2026 FOMC hike ~71–73% (unverified secondhand — Motley Fool citing CME FedWatch 70.9%; rateprobability.com 73%; FatTail via futures 76.3%; these figures are secondhand and cannot be confirmed without the engine or fallback page). Current rate: 3.75–4.00% (Oct 28 FOMC held per prior reads). Dec 9 is the next meeting.
