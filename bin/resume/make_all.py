@@ -59,7 +59,7 @@ def skills(r, technical, include_interests=True, extra=(), certs=None, interests
 
 # ---------------------------------------------------------------- MASTER
 def master(pt=FIT_DEFAULT, drop=("fomc",), hsf="master", auctus="master", wow="master",
-           fomc="short", alt="short", acq="master", lean=True, split=True):
+           fomc="short", alt="short", acq="master", lean=True, split=True, vmargin=0.30):
     """TWO-BULLET MINIMUM, 2026-09-21 (Kenneth): "make sure everything I did has 2
     bullet points minimum: this goes for all my resumes not just S&T." Every one-bullet
     set in content.py was split into two, and the one-line PROJ project stub was deleted
@@ -130,8 +130,11 @@ def master(pt=FIT_DEFAULT, drop=("fomc",), hsf="master", auctus="master", wow="m
         # margin 0.35" -> 0.30" (inside the 0.30-0.40" band the build notes call free).
         from docx.shared import Inches
         r.gap_entry = round(pt * 0.30, 2)
+        # Same day, "increase the font size": section gap 0.72x -> 0.55x body buys the last
+        # sliver of height for 10pt without touching content or the margins again.
+        r.gap_section = round(pt * 0.55, 2)
         sec = r.doc.sections[0]
-        sec.top_margin = sec.bottom_margin = Inches(0.30)
+        sec.top_margin = sec.bottom_margin = Inches(vmargin)
     r.header(C.NAME, C.CONTACT)
     education(r, C.EDU_MASTER, split=split)  # GPA 3.7 on MASTER only (Kenneth, 2026-11-03)
     # LEAN (default, 2026-11-03, Kenneth: "get the word count reduced"): every entry reads

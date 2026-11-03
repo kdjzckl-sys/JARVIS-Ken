@@ -746,7 +746,11 @@ SKILLS_MASTER_LEAN = ("Technical: ", "Consulting; financial statement analysis; 
 CERTS_MASTER_LEAN = ("Certifications: ", "Envestnet On Campus (Envestnet); Strategy Consulting (BCG); Markets & Securities Services (Citi).")
 # Interests expanded 2026-11-03 (Kenneth: "add more interests"). Additions come from JARVIS
 # memory.md (lines 13 and 26): lacrosse, sprint training, music production, cooking, pool.
-INTERESTS_LEAN = ("Interests: ", "Basketball, lacrosse, sprint and strength training, competitive chess, trumpet, music production, cooking, pool, psychology and philosophy, Indian classical dance and music.")
+# Same day, Kenneth: "put music production/listening (classical, Funk, Indian, Pop,Country) Add
+# Indian Flimography Add AI". "Indian classical dance and music" -> "Indian classical dance",
+# since Indian music now sits in the listening list.
+INTERESTS_LEAN = ("Interests: ", "Basketball, lacrosse, sprint and strength training, competitive chess, trumpet, music production and listening (classical, funk, Indian, pop, country), Indian filmography, cooking, pool, AI, psychology and philosophy.")
+# "Indian classical dance" removed 2026-11-03 (Kenneth: "removing indian classical dance").
 # Hall Street Fund title on MASTER, 2026-11-03 (Kenneth: "put Senior Equity Research Analyst
 # (Industrials)"). Coverage is industrials, so the research bullet says industrials too; the
 # Merck thesis is kept as written (it is the fund's real 200-share position).
