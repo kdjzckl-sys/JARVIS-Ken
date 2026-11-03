@@ -65,3 +65,16 @@ vite-patterns vue-patterns windows-desktop-e2e workspace-surface-audit x-api
 
 ## rules
 README angular arkts common cpp csharp dart fsharp golang java kotlin nuxt perl php python react-native react ruby rust swift typescript vue web 
+
+## PICK LIST (Kenneth 2026-11-03: "choose the ones you think will be useful"; chosen by ANVIL)
+Skills only, 7. ultron reviews each in full at b38be6a7 before anything lands; JARVIS vendors on Kenneth's word.
+- nextjs-turbopack (Keel, PropSignal, jarvis-ui are Next.js App Router)
+- react-patterns, react-performance (every front end in the stack)
+- typescript-patterns (all of it is TS)
+- postgres-patterns (Supabase for Keel/PropSignal, Neon for Alt. Ego)
+- e2e-testing (Playwright is already the headless browser lane)
+- tdd-workflow (the mutation-tested build style Keel uses)
+OUT on purpose: every agent and command (an owning OS each, and they collide with stark/ultron); security-* (ultron is the gate);
+deployment-patterns, database-migrations, api-design, backend-patterns, frontend-a11y (duplicate the project skills /deploy /migrate
+/endpoint /schema and a11y, and two skills for the same request compete to trigger); react-native-* (Alt. Ego ships through Capacitor);
+hooks, memory/instincts, MCP configs, install scripts (Kenneth, 11-02).
