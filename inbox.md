@@ -424,3 +424,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-03 12:38] clipping ingested (auto): **Verification and Self-Improvement in Agentic AI: Foundations and Limits**- [2026-11-03] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
 [2026-11-03 13:16] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-11-03-sureflow-run13-demarly-clay-decode.md (turns=25, cost=$1.0272)
 [2026-11-03 13:23] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-11-03-commercial-lenders-tristate.md (turns=37, cost=$2.8066)
+[2026-11-03 13:25] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-11-03-wishew-40-post-launch-read.md (turns=32, cost=$2.121)
