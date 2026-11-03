@@ -2203,3 +2203,4 @@ Pending items carrying forward unchanged:
 - 6 LI invites sent 10-20 — acceptance unknown on all (Blue Wolf/Vanessa Generelli, Stone-Goff/Dave DeFelice, CSG/Patrick Fallon, Clarion Capital/Jonathan Haas, Garnett Station/William Gadsden, A Neumann/Achim Neumann). 12d since send; check in-app before any channel attempt on these names.
 - 5 bounced email addresses permanently suppressed: EXIT Realty Urban Living, Costanza Realtors, Hudson Digs Realty, Hauss & Dwell, Engel & Volkers Hoboken — phone-only.
 - CORE Real Estate apex draft staged 2026-10-26 (areas/auctus/apex/drafts/core-real-estate.md) — pending Kenneth authorization.
+- 2026-11-03 14:30 | Daily board regen + intake the unnamed -50k/mo commercial lending deal Kenneth s | slug: daily-board-regen-intake-the-unnamed-50kmo-comme
