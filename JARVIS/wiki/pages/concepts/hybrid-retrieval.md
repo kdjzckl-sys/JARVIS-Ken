@@ -2,8 +2,8 @@
 title: Hybrid Retrieval
 type: concept
 created: 2026-07-30
-last_updated: 2026-07-30
-sources: [2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti]
+last_updated: 2026-11-03
+sources: [2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-11-03-from-association-to-causation-improving-retrieval-precision]
 tags: [rag, retrieval, llm, jarvis]
 status: stub
 ---
@@ -33,5 +33,6 @@ JARVIS's recall system already uses a hybrid architecture (ripgrep lexical searc
 - [[conversational-memory]] — concept hub; hybrid retrieval is the retrieval-phase implementation pattern complementing verbatim chunks / E-mem / GraphRAG
 - [[graphrag]] — orthogonal: GraphRAG builds a knowledge graph and retrieves via graph traversal; hybrid retrieval operates over a flat or lightly structured document index; they address different retrieval failure modes
 - [[privacy-preserving-rag]] — adjacent: privacy-preserving RAG sanitizes retrieved content before it enters the LLM context; hybrid retrieval determines what gets retrieved in the first place
+- [[causal-retrieval-rag]] — the precision layer above hybrid retrieval; addresses the residual failure mode where docs pass the similarity gate but lack the causal link to the ideal answer (arXiv:2608.21702)
 - [[jarvis]] — current hybrid recall architecture; this paper benchmarks the same HNSW + RRF pattern
 - [[auctus-systems-and-ops]] — applies to knowledge-intensive Auctus client RAG builds
