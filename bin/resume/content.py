@@ -681,7 +681,8 @@ ML = dict(
   ],
   unity=[
     "Built 2 partnership decks for Fortune 100 and Fortune 500 companies; both partnerships closed.",
-    "Prioritize the executive task list to focus leadership on expanding into university chartered clubs.",
+    # "and company partnerships" -- Kenneth 2026-11-03: "and company partnerships, etc. for unity as the EA".
+    "Prioritize the executive task list to focus leadership on expanding into university chartered clubs and company partnerships.",
   ],
   wow=[
     "Closed $3M+ in payment processing by identifying merchants and presenting WOW Brand's payment solutions.",
