@@ -32,6 +32,13 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   **Re-checked 2026-11-03 (stark, later same day):** still ~170 MB free (177,819,648 bytes) — unchanged,
   still blocked. No checklist item touched. Box was also under RAM pressure this run (2.6 GB free,
   commit 89%), a second reason not to start a worktree/build right now even if C: clears.
+  **Re-checked 2026-11-03 (stark, third pass):** `Get-Volume -DriveLetter C` now reports ~168 MB free
+  (176,295,936 bytes) — slightly LOWER than the prior two checks, not trending toward recovery. Still
+  >17x under the 3 GB floor. No worktree created, no checklist item touched, no build step run. RAM
+  was also tight this pass (handoff pulse: ~2.66 GB free, floor 1500 MB, commit 89%) — a second
+  independent reason to hold. This is now three stop-and-note passes the same day with no change in
+  Kenneth's favor; C: needs active cleanup (see memory `project_c_drive_space_map`), not another re-run
+  of this loop, before any worktree/build step here is safe.
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)
