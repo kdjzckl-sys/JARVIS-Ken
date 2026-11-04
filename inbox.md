@@ -392,3 +392,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-04 03:48] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-04T03-45-36.log) (turns=12, cost=$0.8293)
 [2026-11-04 03:58] aston ran — JARVIS/wiki/raw/agents/aston/2026-11-04-funder-dialer-line-type.md (turns=28, cost=$2.517)
 [2026-11-04 04:16] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-04-extro-daily.md (turns=25, cost=$2.8936)
+[2026-11-04 04:16] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-04-extro-daily.md at 11/20, retry skipped (cap=2 median=2.91) - weakest: actionability (The brief contains no draft text, only a file pointer, so none of the 8 new drafts can be checked as sendable, and the one named hook (the FOMC P(hike) 90.5% call) is reused across four recipients instead of being tied to each person.)
+[2026-11-04 04:32] chairman FAILED — API budget_exhausted: budget_exhausted
+[2026-11-04 09:47] Vision->Ultron (Wire 2): file-upload-security-sniffing-svg-decoders-origin applies to auctus, alt-ego - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-11-04-file-upload-security-sniffing-svg-decoders-origin.md
+[2026-11-04 04:48] vision ran — JARVIS/wiki/raw/agents/vision/2026-11-04-file-upload-security-sniffing-svg-decoders-origin.md (turns=34, cost=$2.6148)
