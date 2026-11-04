@@ -143,3 +143,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   PRISM acked the P3-3 ruling: fix built at Alt.-Ego- fix/code-issuance-2026-11-04 @02c639d (11/11; control fails 6), unpushed; it routes
   the gate request after the concurrency/privacy re-runs, the NIST per-address cap and render.yaml Node 24. Nothing owed by ANVIL yet.
   Watch re-armed: two reads 30 s apart, both on AC with >1,500 MB free.
+- 17:07 the watch cleared (1,598 then 2,219 MB, AC, battery 11-12%). Re-check 2,238 MB, commit 92.7%. **autism seat 1 graham DISPATCHED**
+  (exact template; the run dir held only PITCH, FACTS and render/). Seal: `py -3 -I <scratchpad>/seal.py seal <run dir> <seat>`.
