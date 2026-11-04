@@ -16,6 +16,24 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-04, stark, 17th pass)
+Re-verified, no change from the 16th pass earlier today - nothing to check off.
+`mcp__neon__list_projects` (unscoped, 50-limit): still exactly the same 5 projects (Auctus-Portal /
+Alt-Ego / auctus-portal-verify / WOW Brand Cockpit / Rev Engine), no wall-street-os - Postgres
+parity stays blocked on Kenneth's hands item 4. Worktree (`wso-worktree-stark`) clean on
+`feat/accounts-connectors` @ `173bc22` (same commit as the 16th pass), unchanged. Main checkout
+still on `goal/2026-10-28-masterpiece` with the same uncommitted `docs/goal-2026-10-28/
+DECISIONS.md` + untracked `RELIP-WEDGES.md` as before - still mid-use by that other process; not
+touched. **New finding: memory is tighter than any prior pass.** Live check via
+`Get-CimInstance Win32_OperatingSystem` showed **998MB free, floor 1500, commit 93.7%** - below
+the 1500 floor outright (the 16th pass's 2106MB already deferred builds; the 13th pass's 1548MB
+was called "tightest yet" before this). Did git-only/MCP-read verification only - no build, no
+npm install, no new subagents, consistent with every prior low-memory pass's reasoning but at a
+more severe margin. **Still leaving the W2 checklist box unchecked** - same three commands still
+pending a pass with real RAM headroom (and the laptop plugged in):
+`npm run check:receipts && npm run typecheck && powershell -File
+bin/loops/gates/wall-street-os-smoke.ps1 -AppDir C:\Users\lionelke\Downloads\wso-worktree-stark`.
+
 ## Status note (2026-11-04, stark, 16th pass)
 Re-verified, no change from the 15th pass earlier today - nothing to check off.
 `mcp__neon__list_projects` (unscoped, 50-limit) still exactly the same 5 projects (Auctus-Portal /

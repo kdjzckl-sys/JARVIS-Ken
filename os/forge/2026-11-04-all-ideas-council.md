@@ -71,3 +71,14 @@ Status values: queued / clerk / seats / tally / verdict / done.
 (One line per venture as it lands: verdict, tally, effect applied, VERDICT.md path.)
 - trading-floor: **KILL 0-7** (4 HIGH / 3 MEDIUM, 1 round). Applied: prototype -> parked. Reopen: at least 3 of 10 hand-delivered S&T candidates come back unprompted or pay; check 2026-12-05. os/forge/ventures/trading-floor/council/2026-11-04/VERDICT.md
 - friday: **KILL 0-7** (7 HIGH, 1 round). Applied: prototype -> parked. Reopen: after ultron clears the inbox.md P0, Kenneth uses a live answer in at least 5 of his next 8 real calls; check 2026-12-04. os/forge/ventures/friday/council/2026-11-04/VERDICT.md
+
+## Resume log
+- 01:47: the seat died (keeper: "exited, died ~01:47"). Its revive at 01:49:33 never came up. The 01:57:29 retry did: pid 26136, BACK 01:59:33.
+  Exactly one ANVIL seat is running (checked by `--name ANVIL` across claude.exe processes). Nothing from the dead session had to be redone.
+- 01:59: **975 MB free, 93.4% commit**, battery 13% charging on AC. PRISM is RAM-WAITing on the keeper (1,167 MB, needs 1,500). No seat dispatched.
+- **Next: warrant round 1, run SEQUENTIALLY with sealed votes** (forge MEMORY 2026-10-29: under the floor, parallel timing gives no isolation).
+  Per seat: dispatch exactly `MODE: SEAT <id>` / `RUN DIR: os/forge/ventures/warrant/council/2026-11-04` / `ROUND: 1`, then
+  sha256 r1-<id>.md, mv it into `os/forge/ventures/warrant/council/.sealed-2026-11-04/`, then sha256 again (must match), and log the hash here.
+  Gate per dispatch: over 1,500 MB free AND on AC, re-read right before each seat. Order: graham thiel bezos jobs andreessen hoffman musk.
+  Before tally: move all seven back, re-check every hash, run the restate check, then tally.
+- After warrant: autism-dating-app. Render prototype/index.html once (it was never rendered) before the clerk. A headless browser costs RAM, so do it only above the floor.
