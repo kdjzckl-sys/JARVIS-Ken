@@ -25,7 +25,10 @@ the outbox and never replays history.
 - **The laptop has to be on**, same as everything else.
 - **Nothing calls `notify` yet** except the end-to-end test. Which events deserve a buzz is Kenneth's call (see below).
 
-Tests: `py -3 -I os/forge/push-relay/test_relay.py`, 14/14. Mutation check owed: C: had 2 MB free at build time.
+Tests: `py -3 -I os/forge/push-relay/test_relay.py`, 14/14. Mutation check 2026-11-04: 10/10 caught against a passing control
+(dedupe, source cap, daily cap, history replay, batch cap, cursor advance, length cap, source check, live-watcher lock,
+newline collapse). One mutant is deliberately not run: swapping the ctypes liveness check for `os.kill(pid, 0)` terminates
+the pid on Windows, and the test probes its parent. `test_pid_check_does_not_kill` covers that property.
 
 ## Candidate sources (none wired; Kenneth picks)
 keeper HELD (a seat stopped reviving after 3 tries), a new command-channel approval waiting, a kill check that came due, a
