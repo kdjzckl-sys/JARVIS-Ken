@@ -19,3 +19,10 @@ Venture id `autism-dating-app`. Stage `idea`, owner forge. Part of Kenneth's all
 **The ask.** Should Kenneth revive this idea and build it? Hours per week: UNKNOWN.
 
 **Prototype.** stark builds one for this run at `os/forge/ventures/autism-dating-app/prototype/index.html`: the first screen, the one action, the result. It is static, with no backend and no real data. The chair records in the verdict whether it shows what this pitch says.
+
+*Chair's note, 2026-11-04 16:05, before the clerk:* stark built it this morning ("Plainly", a working name). The chair rendered it once,
+headless at 414 px: 0 page errors, 0 failed requests. "Show my matches" returns 3 invented matches, each with a side-by-side ledger of
+your answer and theirs marked same / close / different, plus "Write a message", "Set up a call" and "Not for me". Screenshots:
+`render/01-first-screen.png`, `render/02-after-action.png`. It shows the pitch's three parts: profile + location matching, messaging and
+calls, and tokens for another city (1 token, balance shown). One gap against the one-liner: the "AI" match reasons are hand-written in
+the prototype (prototype/BUILD-NOTE.md). No model runs. Judge the matching by its UX, not by any AI.

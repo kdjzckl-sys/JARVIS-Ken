@@ -571,6 +571,21 @@
       },
       "council": null,
       "note": "needs /greenlight. Chosen by JARVIS overnight 2026-10-13 after drone-compliance died 0-7 (council/2026-10-09/VERDICT.md); wedge 2 of wiki/raw/agents/berkshire/2026-10-09-ai-native-defense.md. Name MUSTER is UNVERIFIED for trademark, domain and handles."
+    },
+    {
+      "id": "ai-baby-reels",
+      "name": "AI BABY REELS",
+      "one_liner": "Faceless AI-generated channel (YouTube Shorts + long-form, IG, TikTok, FB) starring AI babies, automated end to end",
+      "owner": "forge",
+      "stage": "research",
+      "home": [
+        "os/forge/ventures/ai-baby-reels/"
+      ],
+      "status": {
+        "date": "2026-11-04",
+        "fact": "Kenneth asked 2026-11-04 for a 7-day launch: 5 research agents -> 5 build agents -> full automation. WF1 (research + Opus synthesis) launched 2026-11-04. Nothing built, no accounts, nothing posted.",
+        "source": "os/forge/ventures/ai-baby-reels/BRIEF.md"
+      }
     }
   ]
 }

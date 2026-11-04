@@ -110,6 +110,9 @@ Status values: queued / clerk / seats / tally / verdict / done.
 - **Interleaved (one subagent at a time):** PRISM asked for ultron's ruling on Alt. Ego P3-3 "closed by evidence"
   (os/altego/routed/2026-11-04-p3-3-closed-by-evidence.md; no code change, nothing blocked). Order: autism render -> autism
   clerk -> **ultron P3-3 ruling** -> autism seats.
+- 16:04 AC registered (battery 13%). 16:05 autism prototype RENDERED: 0 page errors, 0 failed requests; "Show my matches" -> 3 matches
+  with answer ledgers, message/call/not-for-me. Screenshots in the run dir's render/. Chair's note added to PITCH.md (the "AI" reasons
+  are hand-written). 16:07 **autism CLERK DISPATCHED** (1,151 MB free; the ram-floor hook admitted it).
 - After warrant: autism-dating-app. Render prototype/index.html once (it was never rendered) before the clerk. A headless browser costs RAM, so do it only above the floor.
   02:05 static check, no browser: all 5 CDN scripts are exact-pinned; there is no fetch/XHR/beacon. The `data-presets="tsx,react"` tag is NOT a
   blank-page bug. Babel 7.24.7 has no built-in `tsx` (read from the pinned bundle's preset table), but index.html:275 registers it
