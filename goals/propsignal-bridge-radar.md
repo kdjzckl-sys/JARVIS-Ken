@@ -81,6 +81,10 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   **Re-checked 2026-11-04 (stark, fifth pass same day):** ~172.6 MB free — same critical range as every
   pass today, still >17x under the 3 GB floor. RAM fine this pass (2.6 GB free). Unchanged condition;
   still blocked, no checklist item touched. Needs Kenneth to free real C: space before this goal can move.
+  **Re-checked 2026-11-04 (stark, sixth pass same day):** ~162 MB free, unchanged, still >18x under the
+  3 GB floor. No lessons ledgers exist yet for this goal (`propsignal-bridge-radar.md`, `stark-content.md`
+  both absent from `bin/loops/lessons/`). Sixth identical block today — holding per the standing note
+  above; this loop should stop firing on a timer until Kenneth frees C: space.
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)

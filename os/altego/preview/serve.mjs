@@ -64,6 +64,14 @@ http.createServer((req, res) => {
   if (u.pathname === '/__preview' || u.pathname === '/__preview/') {
     return send(res, 200, TYPES['.html'], fs.readFileSync(path.join(here, 'preview.html')));
   }
+  if (u.pathname === '/__preview/reset') {
+    // "Start as new visitor": clear this port's saved progress, then open the page.
+    // Only same-site paths, so this can't be used to redirect anywhere else.
+    const next = u.searchParams.get('next') || '/app';
+    const safe = next.startsWith('/') && !next.startsWith('//') && !next.includes('\\') ? next : '/app';
+    return send(res, 200, TYPES['.html'], '<!doctype html><meta charset="utf-8"><script>' +
+      'try{localStorage.clear();sessionStorage.clear()}catch(e){}location.replace(' + JSON.stringify(safe) + ')</script>');
+  }
   if (u.pathname === '/__preview/state') {
     let log = '';
     try { log = fs.readFileSync(LOG, 'utf8'); } catch { /* none */ }

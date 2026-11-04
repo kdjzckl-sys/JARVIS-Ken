@@ -40,6 +40,11 @@
   <b>Alt. Ego live preview</b>
   <span class="pill live" id="status">watching for changes</span>
   <span class="pill" id="when">no reload yet</span>
+  <select id="version" aria-label="Which version to show">
+    <option value="3098">Today (working copy)</option>
+    <option value="3101">10-15, a little after launch</option>
+    <option value="3102">10-05, launch weekend</option>
+  </select>
   <input id="path" value="/app" aria-label="Page to show in both devices">
   <button id="go">Show</button>
   <button class="ghost" id="fresh" title="Clear this preview's saved test progress and start as a new visitor">Start as new visitor</button>
@@ -74,7 +79,8 @@
     const w = $('laptopScreen').clientWidth;
     $('laptop').style.transform = 'scale(' + (w / 1280) + ')';
   }
-  function show(p) { frames.forEach((f) => { f.src = p; }); }
+  function base() { return 'http://127.0.0.1:' + $('version').value; }
+  function show(p) { frames.forEach((f) => { f.src = base() + p; }); }
   function reloadAll() {
     frames.forEach((f) => { try { f.contentWindow.location.reload(); } catch (e) { f.src = f.src; } });
     const s = $('status'); s.textContent = 'changed, reloaded'; s.classList.add('flash');
@@ -94,9 +100,10 @@
     } catch (e) { $('status').textContent = 'preview server not responding'; }
   }
   $('go').onclick = () => show($('path').value || '/app');
+  $('version').onchange = () => show($('path').value || '/app');
   $('fresh').onclick = () => {
-    try { frames[0].contentWindow.localStorage.clear(); frames[0].contentWindow.sessionStorage.clear(); frames[1].contentWindow.sessionStorage.clear(); } catch (e) {}
-    show($('path').value || '/app');
+    // Each version runs on its own port, so its saved progress lives there.
+    frames.forEach((f) => { f.src = base() + '/__preview/reset?next=' + encodeURIComponent($('path').value || '/app'); });
   };
   window.addEventListener('resize', fitLaptop);
   fitLaptop(); show('/app'); poll(); setInterval(poll, 1000);
