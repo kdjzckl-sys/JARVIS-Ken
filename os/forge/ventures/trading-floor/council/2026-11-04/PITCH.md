@@ -18,4 +18,6 @@ Venture id `trading-floor`. Stage `prototype`, owner forge. Part of Kenneth's al
 
 **The ask.** Should Kenneth spend time beyond his own prep turning Trading Floor into a product other people use and pay for? Hours per week: UNKNOWN.
 
-**Prototype.** The repo `C:/Users/lionelke/Downloads/trading-floor` (README, projects/trading-floor.md, the source under app/ and lib/). It isn't deployed. Seats read the code and docs; nobody runs a server.
+**Prototype.** Live in production since 2026-10-20, on Kenneth's "ship it": https://trading-floor-sim.vercel.app (os/forge/routed/2026-10-20-trading-floor-live.md). It has no analytics and keeps sessions only in the browser, so outside use can't be measured. No outside user is on record (FACTS.md). The source is in `C:/Users/lionelke/Downloads/trading-floor`. Seats read the code and docs; nobody runs a server.
+
+*Chair's correction, 2026-11-04, before round 1:* an earlier draft said "It isn't deployed", copied from a stale registry line. The test count above (345) is the 10-18 figure; the clerk reports 383 on the deployed branch (FACTS.md).
