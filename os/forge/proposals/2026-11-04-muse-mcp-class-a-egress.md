@@ -49,6 +49,20 @@ notes carry other people's names in roughly 1 file in 3. Without the name filter
 burst of more than 20 in an hour.
 **Kill check:** 2026-12-04
 
+## v2 addendum (2026-11-04, same evening): Muse as the remote channel
+Kenneth widened the ask: "i want muse to be the communicator of tasks and etc between me and my jarvis so it works whenever
+i want it to when i don't have my computer." His answers: tasks = capture + status (nothing executes on Muse-borne words);
+approvals = "yes it should everything i should be able to approve like my keel web app". The board now weighs, on top of
+the above:
+- **Inbound:** Kenneth's tasks, as Meta relays them, land in a queue JARVIS routes. A Meta-side compromise could inject a
+  task, but tasks only queue and route. They never execute.
+- **Approvals through Muse:** `approve <hash16> <code>` on the existing command-channel core, approve/reject only, with
+  edits on the cockpit. A compromised Muse can't author content, but it could swap which JARVIS-staged item a code approves.
+  Lane caps, kill switches and the SENT AS YOU brief bound that, and reading the exact bytes on the cockpit closes it.
+- **Outbound digests** (the brief, pending items) are Class A summaries to Meta, through the same filter.
+Design: os/forge/muse-mcp/DESIGN-v2-channel.md. Ultron's A2 carry-overs (NEW-1 verify-only key, NEW-2 enable step-up,
+TOTP seed to DPAPI + rotation) land before any Muse approval surface.
+
 ## Before go-live, whatever the board decides
 - ultron audits os/forge/muse-mcp (stark never self-certifies; neither does ANVIL). Pin server.py + scope.json by sha256.
 - Fact-check Meta's connector-data terms and the 09-22 0-day before ratifying, not after.
