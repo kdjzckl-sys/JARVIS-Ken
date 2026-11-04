@@ -85,8 +85,8 @@ def test_round2_flip_needs_new_evidence(tmp_path):
 def test_apply_parks_idea_kill_but_never_touches_a_live_venture(tmp_path, monkeypatch):
     reg = tmp_path / "registry.json"
     reg.write_text(json.dumps({"ventures": [
-        {"id": "idea-x", "stage": "idea", "council": None},
-        {"id": "live-y", "stage": "live", "council": None}]}), encoding="utf-8")
+        {"id": "idea-x", "stage": "idea", "owner": "forge", "council": None},
+        {"id": "live-y", "stage": "live", "owner": "forge", "council": None}]}), encoding="utf-8")
     monkeypatch.setattr(tally, "REGISTRY", reg)
     monkeypatch.setattr(tally, "REPO", tmp_path)
     d = run_dir(tmp_path, votes(1))
@@ -99,6 +99,29 @@ def test_apply_parks_idea_kill_but_never_touches_a_live_venture(tmp_path, monkey
     out = {v["id"]: v for v in json.loads(reg.read_text(encoding="utf-8"))["ventures"]}
     assert out["idea-x"]["stage"] == "parked" and out["idea-x"]["council"]["verdict"] == "KILL"
     assert out["live-y"]["stage"] == "live" and out["live-y"]["council"]["verdict"] == "KILL"
+
+
+def test_apply_never_moves_another_os_venture(tmp_path, monkeypatch):
+    # Positive control (forge-owned prototype parks) beside the guarded cases, so the
+    # owner check is what keeps the other two in place, not the stage check.
+    reg = tmp_path / "registry.json"
+    reg.write_text(json.dumps({"ventures": [
+        {"id": "forge-p", "stage": "prototype", "owner": "forge", "council": None},
+        {"id": "torque-p", "stage": "prototype", "owner": "auctus", "council": None},
+        {"id": "orphan-p", "stage": "idea", "council": None}]}), encoding="utf-8")
+    monkeypatch.setattr(tally, "REGISTRY", reg)
+    monkeypatch.setattr(tally, "REPO", tmp_path)
+    for vid, n_invest in (("forge-p", 0), ("torque-p", 0), ("orphan-p", 6)):
+        d = tmp_path / "ventures" / vid / "council" / "2026-11-04"
+        d.mkdir(parents=True)
+        for s, text in votes(n_invest).items():
+            (d / f"r1-{s}.md").write_text(text, encoding="utf-8")
+        tally.apply(tally.count(d, COUNCIL), vid, d)
+    out = {v["id"]: v for v in json.loads(reg.read_text(encoding="utf-8"))["ventures"]}
+    assert out["forge-p"]["stage"] == "parked"
+    assert out["torque-p"]["stage"] == "prototype" and "parked_reason" not in out["torque-p"]
+    assert out["torque-p"]["council"]["verdict"] == "KILL"
+    assert out["orphan-p"]["stage"] == "idea" and out["orphan-p"]["council"]["verdict"] == "GREENLIGHT"
 
 
 # -- scheme councils (PRISM's Alt. Ego VC Council: BACK / CHANGE / KILL) --------

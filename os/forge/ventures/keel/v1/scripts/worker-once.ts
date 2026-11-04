@@ -10,7 +10,13 @@ import { FIXTURE_USER } from "../lib/connectors/fixture";
 import { getDb, withService } from "../lib/db";
 import { keelPackageRoot } from "../lib/db/datadir";
 import { workerDepsFromEnv } from "../lib/runtime";
-import { runWorkerPass } from "../lib/worker/pass";
+import { deadlineFor, runWorkerPass } from "../lib/worker/pass";
+
+/**
+ * The CLI pass gets a deadline like every other trigger (ultron N-2). It must end well inside the
+ * pass slot's 10-minute stale window, or a later pass would reap a slot that is still working.
+ */
+export const CLI_MAX_SECONDS = 540;
 
 async function main(): Promise<number> {
   // Secrets and data only from inside the keel package (V11-13): refuse any other working directory.
@@ -22,7 +28,7 @@ async function main(): Promise<number> {
       const n = await withService(db, (tx) => tx.query<{ n: number }>("select count(*)::int as n from keel.users"));
       if (Number(n.rows[0]?.n ?? 0) === 0) await ensureFixtureUser(db, FIXTURE_USER);
     }
-    const results = await runWorkerPass(await workerDepsFromEnv(), "cli");
+    const results = await runWorkerPass(await workerDepsFromEnv({ deadlineAt: deadlineFor(CLI_MAX_SECONDS) }), "cli");
     for (const r of results) {
       console.log(
         JSON.stringify({
@@ -48,7 +54,4 @@ async function main(): Promise<number> {
 main().then(
   (code) => process.exit(code),
   (err) => {
-    console.error((err as Error).message);
-    process.exit(1);
-  },
-);
+    console.error((err as Er

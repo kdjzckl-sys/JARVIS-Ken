@@ -94,14 +94,27 @@ export async function markRefreshed(tx: Queryable, userId: string, now: Date): P
   );
 }
 
-export async function markOnboarded(db: Db, userId: string, now: Date): Promise<void> {
-  await withUser(db, userId, (tx) =>
-    tx.query(
+/**
+ * Claim the one onboarding pass (ultron V11-10). True for exactly one caller per user: the row is
+ * written only while onboarded_at is still null, so a second request, or a retry after the first
+ * one died inside maxDuration, gets false. Claim BEFORE the pass, never after it.
+ */
+export async function claimOnboarding(db: Db, userId: string, now: Date): Promise<boolean> {
+  const r = await withUser(db, userId, (tx) =>
+    tx.query<{ user_id: string }>(
       `insert into keel.profile_state (user_id, onboarded_at) values ($1, $2::timestamptz)
-       on conflict (user_id) do update set onboarded_at = coalesce(keel.profile_state.onboarded_at, excluded.onboarded_at)`,
+       on conflict (user_id) do update set onboarded_at = excluded.onboarded_at
+       where keel.profile_state.onboarded_at is null
+       returning user_id`,
       [userId, now.toISOString()],
     ),
   );
+  return r.rows.length === 1;
+}
+
+/** Mark a user onboarded if not already (first write wins). */
+export async function markOnboarded(db: Db, userId: string, now: Date): Promise<void> {
+  await claimOnboarding(db, userId, now);
 }
 
 /** What a draft may use. Style for every draft; the sender's relation for the draft to them. */

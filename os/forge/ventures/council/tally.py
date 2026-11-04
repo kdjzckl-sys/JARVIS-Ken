@@ -203,7 +203,12 @@ def apply(t: dict, venture: str, run: Path) -> str:
                       "rounds": t["rounds"], "run": t["run"]}
     msg = f"registry: {venture}.council = {t['verdict']} {t['tally']} ({day})"
     stage = hit.get("stage", "")
-    if stage in PARKABLE:
+    owner = hit.get("owner")
+    if owner != "forge":
+        # COUNCIL.md §3: another OS's venture gets an advisory verdict, never a stage change.
+        # A missing owner fails closed the same way.
+        msg += f"; stage {stage!r} untouched (owner {owner or 'unset'}: advisory, that OS decides)"
+    elif stage in PARKABLE:
         if t["verdict"] == "KILL":
             hit["stage"] = "parked"
             hit["parked_reason"] = f"Pitch Council KILL {t['tally']} on {day}"
