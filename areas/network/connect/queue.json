@@ -1,6 +1,6 @@
 {
  "date": "2026-11-04",
- "generated": "2026-11-04T04:00:32",
+ "generated": "2026-11-04T11:49:20",
  "moves": [
   {
    "id": "andrew-youngberg",
@@ -116,6 +116,23 @@
    "open_draft": true
   },
   {
+   "id": "amanda-brogan",
+   "name": "Amanda Brogan",
+   "firm": "Bank of America",
+   "role": "Senior Campus Recruiter, Global Corporate & Investment Banking, Bank of America",
+   "tier": "recruiter",
+   "lane": "s-and-t",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "status: connected",
+   "hooks": [],
+   "gives": [],
+   "in_crm": true,
+   "open_draft": true
+  },
+  {
    "id": "denzel-boateng",
    "name": "Denzel Boateng",
    "firm": "BBVA",
@@ -127,23 +144,6 @@
    "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
    "owner": "extro",
    "evidence": "status: connected-never-messaged",
-   "hooks": [],
-   "gives": [],
-   "in_crm": true,
-   "open_draft": true
-  },
-  {
-   "id": "ken-maruri",
-   "name": "Ken Maruri",
-   "firm": "RBC Capital Markets",
-   "role": "Associate - US Cash Management Sales, RBC Capital Markets",
-   "tier": "associate",
-   "lane": "s-and-t",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "status: connected",
    "hooks": [],
    "gives": [],
    "in_crm": true,
