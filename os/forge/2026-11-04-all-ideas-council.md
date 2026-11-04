@@ -92,6 +92,8 @@ Status values: queued / clerk / seats / tally / verdict / done.
   (evidence x9). ~100k tokens, 4.6 min. 1,714 MB ok, AC 54%: **seat 4 jobs DISPATCHED**.
   02:31 SEALED r1-jobs.md sha256 e75e505ddafce59bbc22354f7a6707c2a6fc7e44468045616dabb173e4b3b52c (pre = post); vote block valid
   (evidence x10). ~84k tokens, 2.6 min. 1,796 MB ok, AC 58%: **seat 5 andreessen DISPATCHED**.
+  02:34 SEALED r1-andreessen.md sha256 1a9c1d27e628cebba8afa355c9d8948912601b63e3d34b5be8a6522ec76c38a6 (pre = post); vote block valid
+  (evidence x8). ~100k tokens, 2.8 min. 1,732 MB ok, AC 62%: **seat 6 hoffman DISPATCHED**.
 - After warrant: autism-dating-app. Render prototype/index.html once (it was never rendered) before the clerk. A headless browser costs RAM, so do it only above the floor.
   02:05 static check, no browser: all 5 CDN scripts are exact-pinned; there is no fetch/XHR/beacon. The `data-presets="tsx,react"` tag is NOT a
   blank-page bug. Babel 7.24.7 has no built-in `tsx` (read from the pinned bundle's preset table), but index.html:275 registers it
