@@ -23,7 +23,13 @@
         "condition": "needs a signed full-time PSIRT/AppSec co-founder AND >=2 of 5 priced LOIs. Tripwire 2026-11-15: no co-founder talk = PARK",
         "source": "decisions/2026-10-04-warrant-kill-condition.md"
       },
-      "council": null
+      "council": {
+        "date": "2026-11-04",
+        "verdict": "KILL",
+        "tally": "0-7",
+        "rounds": 1,
+        "run": "os/forge/ventures/warrant/council/2026-11-04"
+      }
     },
     {
       "id": "holdfast",
