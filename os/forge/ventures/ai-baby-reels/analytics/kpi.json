@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-11-04T18:49:24-05:00",
+  "cumulative_views": 0,
+  "top_reel": null,
+  "reels_live": 0,
+  "platforms_live": 0,
+  "spend_usd": 0,
+  "strikes": 0,
+  "verdicts": {
+    "day7": {
+      "verdict": "NO-READ",
+      "reasons": [
+        "zero posts: no market signal exists yet"
+      ]
+    },
+    "day14": {
+      "verdict": "NO-READ",
+      "reasons": [
+        "zero posts: no market signal exists yet"
+      ]
+    }
+  }
+}

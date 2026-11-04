@@ -1,0 +1,238 @@
+{
+  "generated_at": "2026-11-04T18:49:25-05:00",
+  "mode": "unchanged-insufficient-data",
+  "basis": {
+    "mature_reels": 0,
+    "series_with_n_ge_2": 0,
+    "global_median_24h_views": null,
+    "min_mature": 6
+  },
+  "lifts": {
+    "series": {},
+    "tags": {}
+  },
+  "series_winner": null,
+  "moved": 0,
+  "order": [
+    {
+      "slot": "abr-20261107-01",
+      "slot_date": "2026-11-07",
+      "slot_time_et": "09:00",
+      "reel_id": "abr-20261107-01",
+      "series": "nap-time-pod",
+      "hook": "\"Per my last email\" means I'm furious.",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261107-02",
+      "slot_date": "2026-11-07",
+      "slot_time_et": "18:00",
+      "reel_id": "abr-20261107-02",
+      "series": "diaper-and-co",
+      "hook": "Baby CEO announces forty percent decline",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261108-01",
+      "slot_date": "2026-11-08",
+      "slot_time_et": "09:00",
+      "reel_id": "abr-20261108-01",
+      "series": "nap-time-pod",
+      "hook": "Rent is paying someone to own your nap",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261108-02",
+      "slot_date": "2026-11-08",
+      "slot_time_et": "18:00",
+      "reel_id": "abr-20261108-02",
+      "series": "street-smalls",
+      "hook": "How do I ask for a raise?",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261109-01",
+      "slot_date": "2026-11-09",
+      "slot_time_et": "09:00",
+      "reel_id": "abr-20261109-01",
+      "series": "nap-time-pod",
+      "hook": "LinkedIn is just bragging with a headshot",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261109-02",
+      "slot_date": "2026-11-09",
+      "slot_time_et": "18:00",
+      "reel_id": "abr-20261109-02",
+      "series": "diaper-and-co",
+      "hook": "One copy requested. Four thousand delivered.",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261110-01",
+      "slot_date": "2026-11-10",
+      "slot_time_et": "09:00",
+      "reel_id": "abr-20261110-01",
+      "series": "nap-time-pod",
+      "hook": "Dating apps are just job applications",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261110-02",
+      "slot_date": "2026-11-10",
+      "slot_time_et": "18:00",
+      "reel_id": "abr-20261110-02",
+      "series": "diaper-and-co",
+      "hook": "HR files complaint against sleeping CEO",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261111-01",
+      "slot_date": "2026-11-11",
+      "slot_time_et": "09:00",
+      "reel_id": "abr-20261111-01",
+      "series": "nap-time-pod",
+      "hook": "Exposure doesn't pay for snacks",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261111-02",
+      "slot_date": "2026-11-11",
+      "slot_time_et": "18:00",
+      "reel_id": "abr-20261111-02",
+      "series": "street-smalls",
+      "hook": "Ready to move in together?",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261112-01",
+      "slot_date": "2026-11-12",
+      "slot_time_et": "09:00",
+      "reel_id": "abr-20261112-01",
+      "series": "nap-time-pod",
+      "hook": "This meeting could have been a nap",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261112-02",
+      "slot_date": "2026-11-12",
+      "slot_time_et": "18:00",
+      "reel_id": "abr-20261112-02",
+      "series": "diaper-and-co",
+      "hook": "Intern asked: are you growing?",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261113-01",
+      "slot_date": "2026-11-13",
+      "slot_time_et": "09:00",
+      "reel_id": "abr-20261113-01",
+      "series": "nap-time-pod",
+      "hook": "Waking up at five is not a personality",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261113-02",
+      "slot_date": "2026-11-13",
+      "slot_time_et": "18:00",
+      "reel_id": "abr-20261113-02",
+      "series": "street-smalls",
+      "hook": "Best advice for a first job?",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261114-01",
+      "slot_date": "2026-11-14",
+      "slot_time_et": "09:00",
+      "reel_id": "abr-20261114-01",
+      "series": "nap-time-pod",
+      "hook": "Self-care is naptime with a receipt",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261114-02",
+      "slot_date": "2026-11-14",
+      "slot_time_et": "18:00",
+      "reel_id": "abr-20261114-02",
+      "series": "diaper-and-co",
+      "hook": "CEO investigates theft of one cracker",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261115-01",
+      "slot_date": "2026-11-15",
+      "slot_time_et": "09:00",
+      "reel_id": "abr-20261115-01",
+      "series": "nap-time-pod",
+      "hook": "The group chat has no exit strategy",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261115-02",
+      "slot_date": "2026-11-15",
+      "slot_time_et": "18:00",
+      "reel_id": "abr-20261115-02",
+      "series": "street-smalls",
+      "hook": "Coworker takes credit. What do I do?",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261116-01",
+      "slot_date": "2026-11-16",
+      "slot_time_et": "09:00",
+      "reel_id": "abr-20261116-01",
+      "series": "nap-time-pod",
+      "hook": "Remote work is naps with deniability",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    },
+    {
+      "slot": "abr-20261116-02",
+      "slot_date": "2026-11-16",
+      "slot_time_et": "18:00",
+      "reel_id": "abr-20261116-02",
+      "series": "diaper-and-co",
+      "hook": "Mandatory fun starts at 3:00 p.m.",
+      "score": 1,
+      "frozen": false,
+      "moved": false
+    }
+  ]
+}

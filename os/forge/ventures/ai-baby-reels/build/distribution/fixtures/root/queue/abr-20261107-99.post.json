@@ -1,0 +1,87 @@
+{
+  "manifest_version": "1.0",
+  "reel_id": "abr-20261107-99",
+  "spec_path": "scripts/abr-20261107-99.json",
+  "series": "nap-time-pod",
+  "media": {
+    "local_path": "renders/abr-20261107-99/master.mp4",
+    "thumb_path": "renders/abr-20261107-99/thumb.jpg",
+    "sha256": "b31c7a5655748e62470db09a957a7cab216bd767496a65ababa58ba1741d09e6",
+    "duration_s": 3,
+    "width": 270,
+    "height": 480,
+    "public_url": null,
+    "public_url_expires_at": null
+  },
+  "made_for_kids": false,
+  "disclosure": {
+    "ai_generated": true,
+    "caption_tag": "#AIgenerated",
+    "first_line": "AI-generated comedy. Characters are fictional."
+  },
+  "approved_by": "kenneth",
+  "approved_at": "2026-11-06T20:10:00-05:00",
+  "platforms": {
+    "youtube": {
+      "enabled": true,
+      "schedule_at": "2026-11-07T09:00:00-05:00",
+      "status": "pending",
+      "attempts": 0,
+      "post_id": null,
+      "url": null,
+      "posted_at": null,
+      "error": null,
+      "title": "Baby CEO explains rent #shorts",
+      "description": "AI-generated comedy. Characters are fictional.\nFixture reel for the poster dry-run.\n#AIgenerated #shorts",
+      "tags": [
+        "ai comedy",
+        "baby ceo"
+      ],
+      "category_id": "23",
+      "privacy": "public",
+      "self_declared_made_for_kids": false,
+      "contains_synthetic_media": true
+    },
+    "instagram": {
+      "enabled": true,
+      "schedule_at": "2026-11-07T09:00:00-05:00",
+      "status": "pending",
+      "attempts": 0,
+      "post_id": null,
+      "url": null,
+      "posted_at": null,
+      "error": null,
+      "caption": "AI-generated comedy. Characters are fictional. Baby CEO explains rent. #AIgenerated #comedy",
+      "share_to_feed": true,
+      "ai_label_api_set": false,
+      "ai_label_manual_due": true,
+      "container_id": null
+    },
+    "facebook": {
+      "enabled": true,
+      "schedule_at": "2026-11-07T09:05:00-05:00",
+      "status": "pending",
+      "attempts": 0,
+      "post_id": null,
+      "url": null,
+      "posted_at": null,
+      "error": null,
+      "description": "AI-generated comedy. Characters are fictional. Baby CEO explains rent. #AIgenerated",
+      "is_ai_generated": true
+    },
+    "tiktok": {
+      "enabled": true,
+      "schedule_at": "2026-11-07T09:00:00-05:00",
+      "status": "manual_due",
+      "attempts": 0,
+      "post_id": null,
+      "url": null,
+      "posted_at": null,
+      "error": null,
+      "route": "manual",
+      "caption": "AI-generated comedy. Characters are fictional. Baby CEO explains rent. #AIgenerated #comedy",
+      "aigc_toggle": true,
+      "made_for_kids": false
+    }
+  }
+}

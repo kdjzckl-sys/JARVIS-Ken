@@ -1,0 +1,269 @@
+{
+  "now": "2026-11-07T09:00:00-05:00",
+  "mode": "DRY-RUN",
+  "paused": false,
+  "slot": "09:00",
+  "reels": [
+    {
+      "reel_id": "abr-20261107-99",
+      "file": "queue/abr-20261107-99.post.json",
+      "refused": [],
+      "platforms": {
+        "youtube": {
+          "status_before": "pending",
+          "mode": "DRY-RUN",
+          "action": "WOULD POST",
+          "planned_requests": [
+            {
+              "label": "google oauth refresh",
+              "method": "POST",
+              "url": "https://oauth2.googleapis.com/token",
+              "headers": {
+                "Content-Type": "application/x-www-form-urlencoded"
+              },
+              "body": {
+                "client_id": "***",
+                "client_secret": "***",
+                "refresh_token": "***",
+                "grant_type": "refresh_token"
+              }
+            },
+            {
+              "label": "youtube videos.insert (start resumable session)",
+              "method": "POST",
+              "url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+              "headers": {
+                "Authorization": "Bearer ***",
+                "X-Upload-Content-Length": "55585",
+                "X-Upload-Content-Type": "video/mp4",
+                "Content-Type": "application/json; charset=UTF-8"
+              },
+              "body": {
+                "snippet": {
+                  "title": "Baby CEO explains rent #shorts",
+                  "description": "AI-generated comedy. Characters are fictional.\nFixture reel for the poster dry-run.\n#AIgenerated #shorts",
+                  "tags": [
+                    "ai comedy",
+                    "baby ceo"
+                  ],
+                  "categoryId": "23",
+                  "defaultLanguage": "en"
+                },
+                "status": {
+                  "privacyStatus": "public",
+                  "selfDeclaredMadeForKids": false,
+                  "containsSyntheticMedia": true,
+                  "embeddable": true,
+                  "publicStatsViewable": true
+                }
+              }
+            },
+            {
+              "label": "youtube upload (1 chunk(s) x <=8388608 bytes, PUT, Content-Range)",
+              "method": "PUT",
+              "url": "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&upload_id=***",
+              "headers": {
+                "Authorization": "Bearer ***",
+                "Content-Type": "video/mp4",
+                "Content-Range": "bytes 0-55584/55585"
+              },
+              "body": {
+                "note": "first chunk shown; file 55585 bytes"
+              }
+            },
+            {
+              "label": "youtube thumbnails.set (best effort)",
+              "method": "POST",
+              "url": "https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=DRYRUNVIDEOID&uploadType=media",
+              "headers": {
+                "Authorization": "Bearer ***",
+                "Content-Type": "image/jpeg"
+              },
+              "body": {
+                "binary_bytes": 0,
+                "note": "thumb.jpg"
+              }
+            }
+          ],
+          "notes": [],
+          "creds": {
+            "YT_CLIENT_ID": "UNSET",
+            "YT_CLIENT_SECRET": "UNSET",
+            "YT_REFRESH_TOKEN": "UNSET"
+          },
+          "would_record": {
+            "post_id": "DRYRUNVIDEOID",
+            "url": "https://www.youtube.com/shorts/DRYRUNVIDEOID"
+          }
+        },
+        "instagram": {
+          "status_before": "pending",
+          "mode": "DRY-RUN",
+          "action": "WOULD POST",
+          "planned_requests": [
+            {
+              "label": "vercel-blob PUT (temporary public host)",
+              "method": "PUT",
+              "url": "https://blob.vercel-storage.com/?pathname=naptime%2Fabr-20261107-99.mp4",
+              "headers": {
+                "Authorization": "Bearer ***",
+                "x-api-version": "9",
+                "x-content-type": "video/mp4",
+                "x-add-random-suffix": "1"
+              },
+              "body": {
+                "binary_bytes": 55585,
+                "note": "master.mp4 streamed as-is"
+              }
+            },
+            {
+              "label": "ig create REELS container",
+              "method": "POST",
+              "url": "https://graph.instagram.com/v23.0/<IG_USER_ID>/media",
+              "headers": {
+                "Authorization": "Bearer ***",
+                "Content-Type": "application/x-www-form-urlencoded"
+              },
+              "body": {
+                "media_type": "REELS",
+                "video_url": "https://DRYRUN.public.blob.vercel-storage.com/naptime/abr-20261107-99-RANDOMSUFFIX.mp4",
+                "caption": "AI-generated comedy. Characters are fictional. Baby CEO explains rent. #AIgenerated #comedy",
+                "share_to_feed": "true"
+              }
+            },
+            {
+              "label": "ig poll container status_code",
+              "method": "GET",
+              "url": "https://graph.instagram.com/v23.0/DRYRUN_CONTAINER_ID?fields=status_code,status",
+              "headers": {
+                "Authorization": "Bearer ***"
+              }
+            },
+            {
+              "label": "ig media_publish",
+              "method": "POST",
+              "url": "https://graph.instagram.com/v23.0/<IG_USER_ID>/media_publish",
+              "headers": {
+                "Authorization": "Bearer ***",
+                "Content-Type": "application/x-www-form-urlencoded"
+              },
+              "body": {
+                "creation_id": "DRYRUN_CONTAINER_ID"
+              }
+            },
+            {
+              "label": "ig permalink",
+              "method": "GET",
+              "url": "https://graph.instagram.com/v23.0/DRYRUN_MEDIA_ID?fields=permalink",
+              "headers": {
+                "Authorization": "Bearer ***"
+              }
+            },
+            {
+              "label": "vercel-blob DELETE (cleanup, runs in finally)",
+              "method": "POST",
+              "url": "https://blob.vercel-storage.com/delete",
+              "headers": {
+                "Authorization": "Bearer ***",
+                "x-api-version": "9",
+                "Content-Type": "application/json; charset=UTF-8"
+              },
+              "body": {
+                "urls": [
+                  "https://DRYRUN.public.blob.vercel-storage.com/naptime/abr-20261107-99-RANDOMSUFFIX.mp4"
+                ]
+              }
+            }
+          ],
+          "notes": [
+            "IG AI-info label not settable via API: Kenneth must toggle it by hand (ai_label_manual_due)"
+          ],
+          "would_record": {
+            "post_id": "DRYRUN_MEDIA_ID",
+            "url": "https://www.instagram.com/reel/DRYRUN/"
+          }
+        },
+        "facebook": {
+          "status_before": "pending",
+          "mode": "DRY-RUN",
+          "action": "WOULD POST",
+          "planned_requests": [
+            {
+              "label": "fb video_reels start",
+              "method": "POST",
+              "url": "https://graph.facebook.com/v23.0/<FB_PAGE_ID>/video_reels",
+              "headers": {
+                "Authorization": "Bearer ***",
+                "Content-Type": "application/x-www-form-urlencoded"
+              },
+              "body": {
+                "upload_phase": "start"
+              }
+            },
+            {
+              "label": "fb rupload binary",
+              "method": "POST",
+              "url": "https://rupload.facebook.com/video-upload/v23.0/DRYRUN_VIDEO_ID",
+              "headers": {
+                "Authorization": "OAuth ***",
+                "offset": "0",
+                "file_size": "55585",
+                "Content-Type": "application/octet-stream"
+              },
+              "body": {
+                "binary_bytes": 55585,
+                "note": "master.mp4 raw body"
+              }
+            },
+            {
+              "label": "fb video_reels finish (PUBLISHED)",
+              "method": "POST",
+              "url": "https://graph.facebook.com/v23.0/<FB_PAGE_ID>/video_reels",
+              "headers": {
+                "Authorization": "Bearer ***",
+                "Content-Type": "application/x-www-form-urlencoded"
+              },
+              "body": {
+                "upload_phase": "finish",
+                "video_id": "DRYRUN_VIDEO_ID",
+                "video_state": "PUBLISHED",
+                "description": "AI-generated comedy. Characters are fictional. Baby CEO explains rent. #AIgenerated",
+                "is_ai_generated": "true"
+              }
+            },
+            {
+              "label": "fb permalink",
+              "method": "GET",
+              "url": "https://graph.facebook.com/v23.0/DRYRUN_VIDEO_ID?fields=permalink_url,status",
+              "headers": {
+                "Authorization": "Bearer ***"
+              }
+            }
+          ],
+          "notes": [],
+          "would_record": {
+            "post_id": "DRYRUN_POST_ID",
+            "url": "https://www.facebook.com/reel/DRYRUN"
+          }
+        },
+        "tiktok": {
+          "status_before": "manual_due",
+          "mode": "DRY-RUN",
+          "action": "WOULD write outbox",
+          "outbox": {
+            "dir": "../../tiktok-outbox/abr-20261107-99",
+            "files": [
+              "video.mp4",
+              "caption.txt",
+              "README.txt"
+            ],
+            "aigc_toggle": "ON (Settings > AI-generated content)",
+            "made_for_kids": false,
+            "schedule_at": "2026-11-07T09:00:00-05:00"
+          }
+        }
+      },
+      "moved": false
+    }
+  ]
+}
