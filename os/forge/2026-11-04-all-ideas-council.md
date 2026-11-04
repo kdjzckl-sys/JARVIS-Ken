@@ -145,3 +145,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   Watch re-armed: two reads 30 s apart, both on AC with >1,500 MB free.
 - 17:07 the watch cleared (1,598 then 2,219 MB, AC, battery 11-12%). Re-check 2,238 MB, commit 92.7%. **autism seat 1 graham DISPATCHED**
   (exact template; the run dir held only PITCH, FACTS and render/). Seal: `py -3 -I <scratchpad>/seal.py seal <run dir> <seat>`.
+  17:10 SEALED r1-graham.md sha256 02a29463579ed46888b8a41b0fa238372dce55c8d08b418a371e51bfc0cd1f8d (pre = post); vote block valid
+  (evidence x8). ~65k tokens, 2.3 min. 1,923 MB ok, AC 16%: **seat 2 thiel DISPATCHED**.
