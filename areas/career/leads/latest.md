@@ -1,5 +1,5 @@
 ---
-generated: 2026-11-04 03:25
+generated: 2026-11-04 05:31
 tool: bin/career/sweep.py
 class: C
 ---
@@ -10,7 +10,7 @@ Deterministic, $0. **Hunter: read this before searching anything.** The web sear
 
 | boards | postings | student-relevant | not on board | **net-new today** | URL drift | CV missing | drafts pending | submitted |
 |---|---|---|---|---|---|---|---|---|
-| 55 | 6336 | 174 | 127 | **4** | 17 | 0 | 30 | 0 |
+| 55 | 6338 | 174 | 127 | **4** | 17 | 0 | 30 | 0 |
 
 
 ## 1. Net-new postings since the previous sweep (2026-11-01-boards.json)
@@ -63,6 +63,6 @@ A 403 is usually a bot wall. Open it in a real browser before demoting - the dro
 
 ## 4. Review drafts (`areas/career/drafts/README.md`)
 
-- 30 live roles have a packet -> 30 draft files (30 changed this run)
+- 30 live roles have a packet -> 30 draft files (0 changed this run)
 - review: 30 pending / 0 approved; submitted: 0
 - 13 live roles have NO packet yet - listed at the bottom of the index; hunter owes them

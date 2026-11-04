@@ -385,14 +385,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-20 15:17 -- "Wait, what do you mean? It's fine. It's not the desktop is not turning down. What's your meaning? It's why it always works. I don't know. I'm trying to." (ambient voice; no work content)
 [?] [2026-10-22 14:41] "I don't know what to say." (ambient voice; no context)
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
-[2026-11-04 03:16] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-04T03-10-31.log) (turns=8, cost=$1.3133)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-04): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-04 03:22] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-03-markets-preclose.md (turns=16, cost=$1.1659)
-[2026-11-04 03:37] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-11-04-0334.md (turns=22, cost=$2.3747)
-[2026-11-04 03:48] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-04T03-45-36.log) (turns=12, cost=$0.8293)
-[2026-11-04 03:58] aston ran — JARVIS/wiki/raw/agents/aston/2026-11-04-funder-dialer-line-type.md (turns=28, cost=$2.517)
-[2026-11-04 04:16] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-04-extro-daily.md (turns=25, cost=$2.8936)
-[2026-11-04 04:16] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-04-extro-daily.md at 11/20, retry skipped (cap=2 median=2.91) - weakest: actionability (The brief contains no draft text, only a file pointer, so none of the 8 new drafts can be checked as sendable, and the one named hook (the FOMC P(hike) 90.5% call) is reused across four recipients instead of being tied to each person.)
-[2026-11-04 04:32] chairman FAILED — API budget_exhausted: budget_exhausted
-[2026-11-04 09:47] Vision->Ultron (Wire 2): file-upload-security-sniffing-svg-decoders-origin applies to auctus, alt-ego - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-11-04-file-upload-security-sniffing-svg-decoders-origin.md
-[2026-11-04 04:48] vision ran — JARVIS/wiki/raw/agents/vision/2026-11-04-file-upload-security-sniffing-svg-decoders-origin.md (turns=34, cost=$2.6148)
+[2026-11-04 05:39] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-04T05-22-21.log) (turns=5, cost=$0.8207)
