@@ -137,3 +137,9 @@ Status values: queued / clerk / seats / tally / verdict / done.
   ruling was re-sent to the live PRISM seat [29e87d], whose seat had restarted. Seal helper rewritten as scratchpad seal.py (the old seal.sh
   was lost with the scratchpad). Tested on copies: graham's warrant hash reproduced (6316efd0...), and a wrong-seat file was refused.
   16:4x: **AC Offline, battery 14% and falling, free RAM 1,665 MB.** Autism seats HELD. A watch fires on AC + 1,500 MB. Nothing in flight.
+- 16:50 AC came Online (battery 8-9%). The watch fired at 1,581 MB, but a re-read moments later showed **959 MB free, commit 97.2%**, so the seats
+  are still HELD (the handoff pulse put this thread in DANGER at 315 MB). Load: 5 claude.exe (~620-760 MB each: PRISM 21192, OUTCRY 19048,
+  ANVIL 7716, resume aa61344e 15408, tab c2084db0 22008) + jarvis_voice pythonw 2,146 MB (fresh baseline, not a leak; MEMORY updated).
+  PRISM acked the P3-3 ruling: fix built at Alt.-Ego- fix/code-issuance-2026-11-04 @02c639d (11/11; control fails 6), unpushed; it routes
+  the gate request after the concurrency/privacy re-runs, the NIST per-address cap and render.yaml Node 24. Nothing owed by ANVIL yet.
+  Watch re-armed: two reads 30 s apart, both on AC with >1,500 MB free.
