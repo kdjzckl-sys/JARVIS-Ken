@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plainly prototype</title>
+<meta name="description" content="Prototype for the Pitch Council: a dating app for autistic adults. Choose where to look (near you, or another city or state for 1 token), press one button, and see matches that show your answer and theirs side by side, marked same, close or different. Invented sample data; nothing is sent.">
+<!--
+  PROTOTYPE, forge OS Pitch Council (autism-dating-app, 2026-11-04).
+  "Plainly" is a working name, not a brand.
+  Self-contained: no backend, no storage, no AI, no network calls except the pinned
+  CDN scripts below. Every person, answer and message is invented sample data. The
+  match reasons are written by hand to show what the matchmaking would explain.
+  Type is Bahnschrift and Segoe UI (both ship with Windows) with Apple/system
+  fallbacks, so no font is fetched.
+-->
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Segoe UI Variable Text"', '"Segoe UI"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          display: ['Bahnschrift', '"DIN Alternate"', '"Avenir Next Condensed"', '"Segoe UI"', 'system-ui', 'sans-serif']
+        },
+        colors: {
+          page: 'var(--page)', panel: 'var(--panel)', raised: 'var(--raised)', line: 'var(--line)',
+          ink: 'var(--ink)', ink2: 'var(--ink-2)', ink3: 'var(--ink-3)',
+          you: 'var(--you)', them: 'var(--them)', same: 'var(--same)'
+        }
+      }
+    }
+  };
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #1D1B18;     /* walnut, the page */
+    --panel: #26231F;    /* cards, profile */
+    --raised: #302C27;   /* open panels, chosen option */
+    --line: #3E3933;     /* hairlines */
+    --line-2: #554E45;   /* control borders */
+    --ink: #F1ECE4;      /* text, primary button */
+    --ink-2: #C8C0B4;    /* secondary text */
+    --ink-3: #A39A8D;    /* tertiary text, AA on panel and raised */
+    --you: #9CC3E0;      /* your answers */
+    --them: #E6B98C;     /* their answers */
+    --same: #A8CDA0;     /* "same" marker only */
+    --same-ink: #15200F;
+    --btn-ink: #1D1B18;
+    --display: Bahnschrift, "DIN Alternate", "Avenir Next Condensed", "Segoe UI", system-ui, sans-serif;
+    --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  html body { background: var(--page); color: var(--ink); font-family: var(--sans);
+              -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  #root .boot { padding: 32px 16px; color: #C8C0B4; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+
+  /* Everything is scoped under .app so the Tailwind preflight, injected after this
+     sheet, cannot out-rank it on equal specificity (e.g. [type='button']). */
+  .app { min-height: 100vh; font-size: 16px; line-height: 1.55; overflow-x: clip; }
+  .app :focus-visible { outline: 2px solid var(--you); outline-offset: 3px; border-radius: 6px; }
+  .app [tabindex="-1"]:focus { outline: none; }
+  .app .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* top bar */
+  .app .topbar { border-bottom: 1px solid var(--line); }
+  .app .topbar-in { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+                    max-width: 1080px; margin: 0 auto; padding: 14px 16px;
+                    padding-top: max(14px, env(safe-area-inset-top));
+                    padding-left: max(16px, env(safe-area-inset-left));
+                    padding-right: max(16px, env(safe-area-inset-right)); }
+  .app .brand { display: flex; align-items: center; gap: 12px; }
+  .app .mark { width: 36px; height: 36px; border-radius: 10px; background: var(--same); color: var(--same-ink);
+               display: grid; place-items: center; font-family: var(--display); font-size: 24px; font-weight: 700; line-height: 1; }
+  .app .wordmark { display: block; font-family: var(--display); font-size: 23px; font-weight: 600; line-height: 1.1; letter-spacing: .01em; }
+  .app .tagline { display: block; font-size: 13px; color: var(--ink-2); }
+  .app .top-actions { display: flex; align-items: center; gap: 8px; }
+  .app .tokens { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+                 border: 1px solid var(--line-2); border-radius: 999px; font-size: 14px; color: var(--ink); white-space: nowrap; }
+  .app .chip-btn { min-height: 48px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2);
+                   background: transparent; color: var(--ink-2); font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .app .chip-btn:hover { color: var(--ink); border-color: var(--ink-3); }
+
+  /* page */
+  .app .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px;
+               padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .app .banner { border: 1px dashed var(--line-2); border-radius: 10px; padding: 10px 14px; margin-bottom: 28px;
+                 font-size: 14px; color: var(--ink-2); max-width: 72ch; }
+  .app .layout { display: grid; gap: 32px; }
+  @media (min-width: 960px) {
+    .app .layout { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; gap: 44px; }
+    .app .profile { position: sticky; top: 20px; }
+  }
+  .app .title { font-family: var(--display); font-weight: 600; font-size: 34px; line-height: 1.1; margin: 0 0 10px; }
+  @media (min-width: 600px) { .app .title { font-size: 42px; } }
+  .app .lede { font-size: 17px; color: var(--ink-2); max-width: 60ch; margin: 0 0 26px; }
+
+  /* where to look */
+  .app fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .app .legend { font-family: var(--display); font-size: 19px; font-weight: 600; margin-bottom: 10px; padding: 0; }
+  .app .opts { display: grid; gap: 10px; }
+  .app .opt { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: start;
+              padding: 14px 16px; min-height: 64px; border: 1px solid var(--line); border-radius: 12px;
+              background: var(--panel); cursor: pointer; }
+  .app .opt.on { border-color: var(--ink-2); background: var(--raised); }
+  .app .opt input[type="radio"] { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--ink); cursor: pointer; }
+  .app .opt-title { display: block; font-weight: 600; font-size: 16px; cursor: pointer; }
+  .app .opt-sub { font-size: 14px; color: var(--ink-2); }
+  .app .cost-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px;
+                   border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; }
+  .app .cost-tag.paid { color: var(--ink); border-color: var(--ink-3); }
+  .app .place-select { margin-top: 10px; display: grid; gap: 6px; }
+  .app .place-select label { font-size: 14px; color: var(--ink-2); }
+  .app .sel { min-height: 48px; width: 100%; max-width: 320px; background: var(--page); color: var(--ink);
+              border: 1px solid var(--line-2); border-radius: 10px; padding: 0 12px; font-size: 16px; }
+
+  .app details.explain { margin-top: 10px; }
+  .app details summary { list-style: none; cursor: pointer; min-height: 48px; display: flex; align-items: center; gap: 10px;
+                         color: var(--ink-2); font-size: 15px; }
+  .app details summary::-webkit-details-marker { display: none; }
+  .app details summary::before { content: "+"; font-family: var(--display); font-weight: 700; font-size: 18px;
+                                 width: 18px; text-align: center; color: var(--ink); }
+  .app details[open] > summary::before { content: "\2212"; }
+  .app details summary:hover { color: var(--ink); }
+  .app .explain-body { display: grid; gap: 8px; padding: 0 0 8px 28px; font-size: 15px; color: var(--ink-2); max-width: 62ch; }
+
+  .app .happens { margin-top: 22px; padding: 4px 0 4px 16px; border-left: 2px solid var(--line-2); max-width: 64ch; }
+  .app .happens h2 { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+  .app .happens ol { list-style: decimal; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; color: var(--ink-2); }
+  .app .g { font-family: var(--display); font-weight: 700; color: var(--ink); padding: 0 1px; }
+
+  .app .submit { margin-top: 26px; display: grid; gap: 12px; justify-items: start; }
+  .app .cost { font-size: 15px; color: var(--ink); max-width: 60ch; }
+
+  /* buttons */
+  .app .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px;
+              border-radius: 12px; border: 1px solid transparent; font-size: 16px; font-weight: 600; cursor: pointer;
+              transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .1s ease; }
+  .app .btn:active { transform: translateY(1px); }
+  .app .btn.primary { background: var(--ink); color: var(--btn-ink); font-family: var(--display); font-size: 18px;
+                      min-height: 54px; padding: 0 24px; }
+  .app .btn.primary:hover { background: #FFFFFF; }
+  .app .btn.primary:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  .app .btn.primary.sm { font-size: 16px; min-height: 48px; padding: 0 18px; }
+  .app .btn.secondary { background: transparent; color: var(--ink); border-color: var(--line-2); }
+  .app .btn.secondary:hover { background: var(--raised); border-color: var(--ink-3); }
+  .app .btn.secondary[aria-expanded="true"] { background: var(--raised); border-color: var(--ink-2); }
+  .app .btn.quiet { background: transparent; color: var(--ink-2); padding: 0 12px; }
+  .app .btn.quiet:hover { color: var(--ink); }
+
+  /* your profile */
+  .app .profile { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .app .profile h2 { font-family: var(--display); font-size: 19px; font-weight: 600; margin: 0 0 6px; }
+  .app .sample-tag { display: inline-block; font-size: 12px; color: var(--ink-3); border: 1px dashed var(--line-2);
+                     border-radius: 6px; padding: 1px 8px; }
+  .app .me-name { font-size: 18px; font-weight: 600; margin-top: 12px; }
+  .app .meta { font-size: 14px; color: var(--ink-2); }
+  .app .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+  .app .chip { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--raised); color: var(--ink); }
+  .app .answers { display: grid; gap: 12px; padding: 4px 0 4px; }
+  .app .answers dt, .app .prefs dt { font-size: 13px; color: var(--ink-3); }
+  .app .answers dd, .app .prefs dd { margin: 0; font-size: 15px; }
+
+  /* results */
+  .app .res-head { display: grid; gap: 6px; margin-bottom: 6px; }
+  .app .order { font-size: 15px; color: var(--ink-2); }
+  .app .status { font-size: 15px; padding: 10px 14px; border-radius: 10px; background: var(--raised);
+                 border: 1px solid var(--line-2); max-width: 62ch; margin-top: 6px; }
+  .app .res-tools { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; margin: 10px 0 18px; }
+  .app details.how .explain-body { padding-left: 28px; }
+  .app .matches { display: grid; gap: 16px; }
+
+  .app .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  @media (min-width: 600px) { .app .card { padding: 22px 24px; } }
+  .app .card-head { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: start; }
+  @media (min-width: 600px) { .app .card-head { grid-template-columns: 52px minmax(0, 1fr) auto; } }
+  .app .mono { width: 52px; height: 52px; border-radius: 50%; background: var(--raised); border: 1px solid var(--line-2);
+               display: grid; place-items: center; font-family: var(--display); font-size: 22px; font-weight: 600; color: var(--them); }
+  .app .name { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.15; margin: 0; }
+  .app .name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .app .tally { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+  .app .tally .tg { font-family: var(--display); font-weight: 700; color: var(--ink); margin-right: 5px; }
+  .app .tally .v-same .tg { color: var(--same); }
+  .app .toggle { grid-column: 1 / -1; justify-self: start; }
+  @media (min-width: 600px) { .app .toggle { grid-column: auto; } }
+
+  /* the ledger: your answer, the marker, their answer */
+  .app .ledger { margin-top: 18px; border-top: 1px solid var(--line); }
+  .app .ledger-head { display: none; }
+  .app .rows > li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .app .rows > li:last-child { border-bottom: 0; }
+  .app .topic { font-size: 13px; color: var(--ink-3); margin-bottom: 8px; }
+  .app .cells { display: grid; gap: 8px; }
+  .app .cell { padding-left: 12px; border-left: 2px solid var(--line-2); }
+  .app .cell.you { border-color: var(--you); }
+  .app .cell.them { border-color: var(--them); }
+  .app .who { display: block; font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+  .app .cell.you .who { color: var(--you); }
+  .app .cell.them .who, .app .their-note .who { color: var(--them); }
+  .app .q { font-size: 15px; }
+  .app .verdict { display: flex; align-items: center; gap: 10px; padding-left: 2px; }
+  .app .glyph { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center;
+                font-family: var(--display); font-size: 24px; font-weight: 700; line-height: 1;
+                border: 1.5px solid var(--ink-3); color: var(--ink); }
+  .app .v-same .glyph { background: var(--same); border-color: var(--same); color: var(--same-ink); }
+  .app .v-close .glyph { border-style: dashed; }
+  .app .v-different .glyph { border-color: var(--ink-2); }
+  .app .vword { font-size: 12px; color: var(--ink-2); }
+  .app .v-same .vword { color: var(--same); }
+  .app .rnote { margin-top: 8px; font-size: 14px; color: var(--ink-2); max-width: 64ch; }
+  @media (min-width: 600px) {
+    .app .ledger-head { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); gap: 12px;
+                        padding: 12px 0 2px; font-size: 13px; font-weight: 600; }
+    .app .ledger-head .h-you { color: var(--you); padding-left: 14px; }
+    .app .ledger-head .h-them { color: var(--them); padding-left: 14px; }
+    .app .cells { grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); gap: 12px; align-items: center; }
+    .app .cell .who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .app .verdict { flex-direction: column; gap: 4px; padding-left: 0; }
+    .app .rnote { padding-left: 14px; }
+  }
+  .app .their-note { margin-top: 6px; padding: 12px 14px; background: var(--raised); border-radius: 10px; font-size: 15px; }
+
+  .app .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .app .hide-hint { font-size: 13px; color: var(--ink-3); margin-top: 8px; }
+  .app .panel { margin-top: 14px; padding: 16px; border-radius: 12px; background: var(--raised);
+                border: 1px solid var(--line-2); display: grid; gap: 12px; }
+  .app .panel h3 { font-family: var(--display); font-size: 18px; font-weight: 600; }
+  .app .prefs { display: grid; gap: 8px; }
+  .app .field-label { font-size: 14px; font-weight: 600; }
+  .app .ta { width: 100%; min-height: 110px; background: var(--page); color: var(--ink); border: 1px solid var(--line-2);
+             border-radius: 10px; padding: 10px 12px; font-size: 16px; line-height: 1.5; }
+  .app .count { font-size: 13px; color: var(--ink-3); }
+  .app .panel-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .app .hint { font-size: 14px; color: var(--ink-2); max-width: 62ch; }
+  .app .thread { display: grid; gap: 8px; }
+  .app .bubble { justify-self: end; max-width: 88%; background: var(--panel); border: 1px solid var(--line-2);
+                 border-right: 2px solid var(--you); border-radius: 12px; padding: 10px 12px; font-size: 15px; }
+  .app .bubble-meta { display: block; font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+  .app .radios { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .app .radio { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px;
+                border: 1px solid var(--line-2); border-radius: 10px; cursor: pointer; font-size: 15px; }
+  .app .radio.on { border-color: var(--ink-2); background: var(--panel); }
+  .app .radio input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+  .app .confirm { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--ink-3); background: var(--panel);
+                  font-size: 15px; display: grid; gap: 6px; }
+  .app .confirm strong { font-weight: 600; }
+
+  .app .hidden-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+                     padding: 10px 16px; border: 1px dashed var(--line-2); border-radius: 16px; color: var(--ink-2); font-size: 15px; }
+  .app .empty { padding: 20px; border: 1px dashed var(--line-2); border-radius: 16px; display: grid; gap: 8px; justify-items: start; }
+
+  .app .foot { border-top: 1px solid var(--line); }
+  .app .foot p { max-width: 80ch; margin: 0 auto; padding: 22px 16px; font-size: 13px; color: var(--ink-3);
+                 padding-bottom: max(22px, env(safe-area-inset-bottom)); }
+  .app .foot-in { max-width: 1080px; margin: 0 auto; }
+  .app .foot-in p { margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .app .btn { transition: none; }
+    .app .btn:active { transform: none; }
+  }
+  .app.still .btn { transition: none; }
+  .app.still .btn:active { transform: none; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/framer-motion@10.18.0/dist/framer-motion.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"><p class="boot">Loading the Plainly prototype. It needs the pinned CDN scripts (React, Framer Motion, Babel, Tailwind), so it will not draw offline.</p></div>
+<noscript><p style="padding:24px">This prototype needs JavaScript and the pinned CDN scripts (React, Framer Motion, Babel, Tailwind).</p></noscript>
+<script>
+  Babel.registerPreset('tsx', { presets: [[Babel.availablePresets['typescript'], { allExtensions: true, isTSX: true }]] });
+</script>
+<script type="text/babel" data-presets="tsx,react">
+const { useState, useEffect, useRef } = React;
+const { motion, AnimatePresence, MotionConfig } = (window as any).Motion;
+
+/* ------------------------------------------------------------------ data
+   Everything below is invented sample data. No person here is real. The reasons
+   are written by hand to show what the matchmaking would explain; no AI runs. */
+
+type Verdict = 'same' | 'close' | 'different';
+type PlaceId = 'near' | 'phl' | 'bos' | 'chi' | 'btv';
+
+interface Reason { topic: string; you: string; them: string; verdict: Verdict; note?: string; }
+interface Match {
+  id: string; name: string; age: number; pronouns: string; where: string;
+  talk: string; replies: string; note: string; starter: string; reasons: Reason[];
+}
+interface Place { id: PlaceId; name: string; inLabel: string; paid: boolean; }
+interface Result { place: PlaceId; list: Match[]; spent: boolean; wasPaid: boolean; tokensAfter: number; }
+
+/* One vocabulary for profile fields, used on the profile and in every reason. */
+const F = {
+  looking: "Looking for",
+  interests: "Interests",
+  talk: "Messages and calls",
+  replies: "Reply speed",
+  plans: "Plans",
+  meet: "First meeting",
+  distance: "Distance",
+  children: "Children",
+  note: "Note to matches",
+};
+
+/* Your sample profile. Every "You wrote" quote is taken from these strings, so
+   the ledger can never misquote you. */
+const ME = {
+  name: "Jordan", age: 29, pronouns: "he/him", home: "Montclair, NJ",
+  looking: "A long-term relationship.",
+  birds: "Birdwatching at local parks on weekends.",
+  baking: "Sourdough baking.",
+  games: "Cooperative board games.",
+  films: "Hand-drawn animated films.",
+  talk: "Text first for about a week, then a voice call.",
+  replies: "Once or twice a day.",
+  plans: "Written down: place, time, how long.",
+  meet: "A quiet place, in the daytime, with a clear end time.",
+  distance: "Open to someone farther away if we can meet in person once a month.",
+  children: "Not sure yet.",
+  note: "I mean what I say. If something I write is unclear, please ask me.",
+};
+const MY_CHIPS = ["Birdwatching", "Sourdough baking", "Cooperative board games", "Hand-drawn animated films"];
+const MY_ANSWERS: [string, string][] = [
+  [F.looking, ME.looking],
+  [F.interests, `${ME.birds} ${ME.baking} ${ME.games} ${ME.films}`],
+  [F.talk, ME.talk],
+  [F.replies, ME.replies],
+  [F.plans, ME.plans],
+  [F.meet, ME.meet],
+  [F.distance, ME.distance],
+  [F.children, ME.children],
+  [F.note, ME.note],
+];
+
+const PLACES: Record<PlaceId, Place> = {
+  near: { id: 'near', name: "Montclair, NJ", inLabel: "near Montclair, NJ", paid: false },
+  phl: { id: 'phl', name: "Philadelphia, PA", inLabel: "in Philadelphia, PA", paid: true },
+  bos: { id: 'bos', name: "Boston, MA", inLabel: "in Boston, MA", paid: true },
+  chi: { id: 'chi', name: "Chicago, IL", inLabel: "in Chicago, IL", paid: true },
+  btv: { id: 'btv', name: "Burlington, VT", inLabel: "in Burlington, VT", paid: true },
+};
+const ELSEWHERE: PlaceId[] = ['phl', 'bos', 'chi', 'btv'];
+
+type Base = Omit<Match, 'reasons'>;
+function mk(base: Base, reasons: (m: Base) => Reason[]): Match {
+  return { ...base, reasons: reasons(base) };
+}
+
+const MATCHES: Record<PlaceId, Match[]> = {
+  near: [
+    mk({ id: "riley", name: "Riley", age: 31, pronouns: "she/her", where: "Clifton, NJ, 6 miles from you",
+         talk: "Texting first. Calls after we have talked for a while.",
+         replies: "Most evenings. If I take a day off from my phone, it does not mean I lost interest.",
+         note: "Direct questions are welcome. I will not guess what you meant.",
+         starter: "Hi Riley, I'm Jordan. I read that you keep a list of every bird species you have seen since 2019. What was the last one you added?" },
+      (m) => [
+        { topic: F.interests, you: ME.birds, them: "Birding. I keep a list of every species I have seen since 2019.", verdict: 'same', note: "You both listed birds." },
+        { topic: F.talk, you: ME.talk, them: m.talk, verdict: 'same' },
+        { topic: F.looking, you: ME.looking, them: "Something long-term.", verdict: 'same' },
+        { topic: F.plans, you: ME.plans, them: "I like to know the plan a day ahead.", verdict: 'close', note: "You want plans written down. Riley wants them a day ahead. Both can be done at once." },
+        { topic: F.replies, you: ME.replies, them: m.replies, verdict: 'close', note: "Riley may sometimes take more than a day to reply." },
+        { topic: F.meet, you: ME.meet, them: "Small concerts. Loud rooms are fine for me.", verdict: 'different', note: "You may want to agree on a place before you meet." },
+      ]),
+    mk({ id: "sam", name: "Sam", age: 28, pronouns: "they/them", where: "Hoboken, NJ, 12 miles from you",
+         talk: "Text. Video calls are easier for me than voice calls.",
+         replies: "Within a day, usually at lunch.",
+         note: "I like knowing what to expect. Tell me if plans change.",
+         starter: "Hi Sam, I'm Jordan. I saw you like board games where everyone plays on the same team. Which one do you play most?" },
+      (m) => [
+        { topic: F.interests, you: ME.games, them: "Board games where everyone plays on the same team.", verdict: 'same', note: "You both listed cooperative games." },
+        { topic: F.plans, you: ME.plans, them: "Send me the plan in writing and I will be there.", verdict: 'same' },
+        { topic: F.looking, you: ME.looking, them: "Long-term, at a slow pace.", verdict: 'same' },
+        { topic: F.replies, you: ME.replies, them: m.replies, verdict: 'same' },
+        { topic: F.talk, you: ME.talk, them: m.talk, verdict: 'close', note: "You both want to text first. After that, Sam prefers video and you listed voice." },
+      ]),
+    mk({ id: "alex", name: "Alex", age: 33, pronouns: "he/him", where: "Morristown, NJ, 15 miles from you",
+         talk: "Voice calls. Long texts tire me out.",
+         replies: "Same day for calls. Texts can take longer.",
+         note: "I am clearer on the phone than in writing. If a text of mine reads wrong, call me.",
+         starter: "Hi Alex, I'm Jordan. I bake sourdough too. Six years with the same starter is a long time. What do you feed it?" },
+      (m) => [
+        { topic: F.interests, you: ME.baking, them: "Bread. I have kept the same starter for six years.", verdict: 'same', note: "You both listed baking bread." },
+        { topic: F.meet, you: ME.meet, them: "Morning coffee, one hour.", verdict: 'same' },
+        { topic: F.looking, you: ME.looking, them: "A long-term partner.", verdict: 'same' },
+        { topic: F.talk, you: ME.talk, them: m.talk, verdict: 'different', note: "Alex wants to call sooner than you do. You could agree on how long to text first." },
+      ]),
+  ],
+  phl: [
+    mk({ id: "dana", name: "Dana", age: 30, pronouns: "she/her", where: "Philadelphia, PA, 92 miles from you",
+         talk: "Text, and voice notes.",
+         replies: "Every day, usually in the morning.",
+         note: "I rewatch the same films a lot. Ask me about them any time.",
+         starter: "Hi Dana, I'm Jordan. I like hand-drawn animated films too. Which of your ten would you pick first?" },
+      (m) => [
+        { topic: F.interests, you: ME.films, them: "Old hand-drawn animated films. I rewatch the same ten.", verdict: 'same', note: "You both listed hand-drawn animation." },
+        { topic: F.looking, you: ME.looking, them: "A long-term relationship.", verdict: 'same' },
+        { topic: F.replies, you: ME.replies, them: m.replies, verdict: 'same' },
+        { topic: F.distance, you: ME.distance, them: "I take the train to New York about twice a month.", verdict: 'close', note: "Dana already travels toward your area. You would still need to agree where to meet." },
+        { topic: F.talk, you: ME.talk, them: m.talk, verdict: 'close', note: "You both start with text. Dana also sends voice notes." },
+      ]),
+    mk({ id: "morgan", name: "Morgan", age: 34, pronouns: "he/him", where: "Philadelphia, PA, 95 miles from you",
+         talk: "Text first. I am slow to warm up on calls.",
+         replies: "Once a day, in the evening.",
+         note: "I run a small game night. New players get the rules in writing first.",
+         starter: "Hi Morgan, I'm Jordan. I like cooperative board games too. What does your game night usually play?" },
+      (m) => [
+        { topic: F.interests, you: ME.games, them: "Cooperative board games. I run a small game night.", verdict: 'same', note: "You both listed cooperative games." },
+        { topic: F.plans, you: ME.plans, them: "Everything goes in my calendar. Send me the details and I will add them.", verdict: 'same' },
+        { topic: F.looking, you: ME.looking, them: "Long-term. Also open to starting as friends.", verdict: 'close', note: "Morgan is also open to being friends first." },
+        { topic: F.meet, you: ME.meet, them: "Evenings work best for me.", verdict: 'different', note: "Morgan prefers evenings. You listed daytime." },
+      ]),
+  ],
+  bos: [
+    mk({ id: "noor", name: "Noor", age: 27, pronouns: "she/her", where: "Boston, MA, 215 miles from you",
+         talk: "Text first. Calls once there is a reason to.",
+         replies: "A few times a day.",
+         note: "I ask a lot of questions. It means I am interested.",
+         starter: "Hi Noor, I'm Jordan. I bake sourdough too. What do you usually bake on Sundays?" },
+      (m) => [
+        { topic: F.interests, you: ME.baking, them: "I bake bread every Sunday and give most of it away.", verdict: 'same', note: "You both listed baking bread." },
+        { topic: F.talk, you: ME.talk, them: m.talk, verdict: 'same' },
+        { topic: F.distance, you: ME.distance, them: "Long distance is fine for the first few months.", verdict: 'same' },
+        { topic: F.children, you: ME.children, them: "I want children someday.", verdict: 'different', note: "This is a difference you may want to ask about early." },
+      ]),
+  ],
+  chi: [
+    mk({ id: "casey", name: "Casey", age: 32, pronouns: "they/them", where: "Chicago, IL, 790 miles from you",
+         talk: "Text. Video calls on weekends.",
+         replies: "Every evening.",
+         note: "I count birds for a spring survey. I will tell you all about it if you ask.",
+         starter: "Hi Casey, I'm Jordan. I go birdwatching on weekends. What does the spring survey involve?" },
+      (m) => [
+        { topic: F.interests, you: ME.birds, them: "I volunteer counting birds for a spring survey.", verdict: 'same', note: "You both listed birds." },
+        { topic: F.looking, you: ME.looking, them: "Long-term.", verdict: 'same' },
+        { topic: F.talk, you: ME.talk, them: m.talk, verdict: 'close', note: "You both start with text. Casey prefers video to voice." },
+        { topic: F.distance, you: ME.distance, them: "I can travel a few times a year.", verdict: 'different', note: "Casey can travel a few times a year. You wrote once a month." },
+      ]),
+  ],
+  btv: [],
+};
+
+const V: Record<Verdict, { glyph: string; word: string }> = {
+  same: { glyph: "=", word: "Same" },
+  close: { glyph: "≈", word: "Close" },
+  different: { glyph: "≠", word: "Different" },
+};
+
+function tally(m: Match) {
+  const t: Record<Verdict, number> = { same: 0, close: 0, different: 0 };
+  m.reasons.forEach((r) => { t[r.verdict] += 1; });
+  return t;
+}
+/* Ordered by how many answers are the same, then by how many are close. */
+function sortMatches(list: Match[]) {
+  return [...list].sort((a, b) => {
+    const ta = tally(a), tb = tally(b);
+    return (tb.same - ta.same) || (tb.close - ta.close);
+  });
+}
+const tokenWord = (n: number) => (n === 1 ? "token" : "tokens");
+
+const SLOTS = [
+  { id: "sat", day: "Saturday", start: 14 * 60 },
+  { id: "sun", day: "Sunday", start: 11 * 60 },
+  { id: "tue", day: "Tuesday", start: 19 * 60 },
+];
+function clock(min: number) {
+  const h = Math.floor(min / 60) % 24, mm = min % 60;
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${String(mm).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`;
+}
+
+function prefersReduced() {
+  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/* ------------------------------------------------------------------ small parts */
+
+function Coin() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="8" cy="8" r="2.5" fill="currentColor" />
+    </svg>
+  );
+}
+
+function Tally({ m }: { m: Match }) {
+  const t = tally(m);
+  const keys = (['same', 'close', 'different'] as Verdict[]).filter((k) => t[k] > 0);
+  return (
+    <p className="tally">
+      {keys.map((k, i) => (
+        <span key={k} className={`v-${k}`}>
+          <span className="tg" aria-hidden="true">{V[k].glyph}</span>
+          {t[k]} {V[k].word.toLowerCase()}
+          {i < keys.length - 1 && <span className="sr">, </span>}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+function Ledger({ m }: { m: Match }) {
+  return (
+    <div className="ledger">
+      <div className="ledger-head" aria-hidden="true">
+        <span className="h-you">You wrote</span><span></span><span className="h-them">{m.name} wrote</span>
+      </div>
+      <ul className="rows">
+        {m.reasons.map((r, i) => (
+          <li key={i} className={`v-${r.verdict}`}>
+            <p className="topic">{r.topic}</p>
+            <div className="cells">
+              <div className="cell you">
+                <span className="who">You wrote</span>
+                <p className="q">“{r.you}”</p>
+              </div>
+              <div className="verdict">
+                <span className="glyph" aria-hidden="true">{V[r.verdict].glyph}</span>
+                <span className="vword">{V[r.verdict].word}</span>
+              </div>
+              <div className="cell them">
+                <span className="who">{m.name} wrote</span>
+                <p className="q">“{r.them}”</p>
+              </div>
+            </div>
+            {r.note && <p className="rnote">{r.note}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function MessagePanel({ m }: { m: Match }) {
+  const [text, setText] = useState("");
+  const [sent, setSent] = useState<string[]>([]);
+  const fieldId = `msg-${m.id}`;
+  const send = (e: React.FormEvent) => {
+    e.preventDefault();
+    const v = text.trim();
+    if (!v) return;
+    setSent([...sent, v]);
+    setText("");
+  };
+  return (
+    <form className="panel" onSubmit={send} aria-label={`Message ${m.name}`}>
+      <h3>Message {m.name}</h3>
+      <dl className="prefs">
+        <div><dt>{F.talk}, from {m.name}'s profile</dt><dd>“{m.talk}”</dd></div>
+        <div><dt>{F.replies}, from {m.name}'s profile</dt><dd>“{m.replies}”</dd></div>
+      </dl>
+      {sent.length > 0 && (
+        <ol className="thread" aria-label="Messages you sent">
+          {sent.map((s, i) => (
+            <li key={i} className="bubble">
+              {s}
+              <span className="bubble-meta">Sent. In this prototype it stays on this page.</span>
+            </li>
+          ))}
+        </ol>
+      )}
+      <label className="field-label" htmlFor={fieldId}>Your message</label>
+      <textarea id={fieldId} className="ta" rows={4} maxLength={500} value={text}
+                onChange={(e) => setText(e.target.value)} aria-describedby={`${fieldId}-count ${fieldId}-hint`} />
+      <p className="count" id={`${fieldId}-count`}>{text.length} of 500 characters</p>
+      <div className="panel-actions">
+        <button type="button" className="btn secondary" onClick={() => setText(m.starter)}>Use a suggested first message</button>
+        <button type="submit" className="btn primary sm" disabled={!text.trim()}>Send message</button>
+      </div>
+      <p className="hint" id={`${fieldId}-hint`}>The suggested message uses something you both wrote. You can change any of it before you send it.</p>
+      {sent.length > 0 && (
+        <p className="hint" role="status">A built version would deliver this to {m.name}. {m.name}'s profile says: “{m.replies}”</p>
+      )}
+    </form>
+  );
+}
+
+function CallPanel({ m }: { m: Match }) {
+  const [kind, setKind] = useState<'Voice' | 'Video'>('Voice');
+  const [len, setLen] = useState(15);
+  const [slot, setSlot] = useState("sat");
+  const [req, setReq] = useState<string | null>(null);
+  const s = SLOTS.find((x) => x.id === slot)!;
+  const when = `${s.day}, ${clock(s.start)} to ${clock(s.start + len)}`;
+  const group = `call-${m.id}`;
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setReq(`${kind} call, ${len} minutes, ${when}.`);
+  };
+  return (
+    <form className="panel" onSubmit={submit} aria-label={`Set up a call with ${m.name}`}>
+      <h3>Set up a call with {m.name}</h3>
+      <dl className="prefs">
+        <div><dt>{F.talk}, from {m.name}'s profile</dt><dd>“{m.talk}”</dd></div>
+      </dl>
+      <fieldset>
+        <legend className="field-label">Type of call</legend>
+        <div className="radios">
+          {(['Voice', 'Video'] as const).map((k) => (
+            <label key={k} className={`radio ${kind === k ? "on" : ""}`}>
+              <input type="radio" name={`${group}-kind`} checked={kind === k} onChange={() => { setKind(k); setReq(null); }} />
+              {k}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend className="field-label">Length</legend>
+        <div className="radios">
+          {[15, 30].map((n) => (
+            <label key={n} className={`radio ${len === n ? "on" : ""}`}>
+              <input type="radio" name={`${group}-len`} checked={len === n} onChange={() => { setLen(n); setReq(null); }} />
+              {n} minutes
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend className="field-label">Time</legend>
+        <div className="radios">
+          {SLOTS.map((x) => (
+            <label key={x.id} className={`radio ${slot === x.id ? "on" : ""}`}>
+              <input type="radio" name={`${group}-slot`} checked={slot === x.id} onChange={() => { setSlot(x.id); setReq(null); }} />
+              {x.day}, {clock(x.start)} to {clock(x.start + len)}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="panel-actions">
+        <button type="submit" className="btn primary sm">Send call request</button>
+      </div>
+      {req && (
+        <div className="confirm" role="status">
+          <p><strong>Call request sent:</strong> {req}</p>
+          <p className="hint">A built version would show this to {m.name}, who could accept it, suggest another time, or say no. In this prototype it stays on this page.</p>
+        </div>
+      )}
+    </form>
+  );
+}
+
+const reveal = { duration: 0.24, ease: [0.2, 0.7, 0.2, 1] };
+
+function MatchCard({ m, startOpen, hidden, onHide, onUndo }:
+  { m: Match; startOpen: boolean; hidden: boolean; onHide: () => void; onUndo: () => void }) {
+  const [open, setOpen] = useState(startOpen);
+  const [panel, setPanel] = useState<'none' | 'message' | 'call'>('none');
+  const bodyId = `reasons-${m.id}`;
+
+  if (hidden) {
+    return (
+      <div className="hidden-row" role="status">
+        <p>You hid {m.name} from your matches. {m.name} is not told.</p>
+        <button type="button" className="btn secondary" onClick={onUndo}>Undo</button>
+      </div>
+    );
+  }
+  return (
+    <article className="card" aria-labelledby={`name-${m.id}`}>
+      <div className="card-head">
+        <div className="mono" aria-hidden="true">{m.name[0]}</div>
+        <div>
+          <div className="name-row">
+            <h2 className="name" id={`name-${m.id}`}>{m.name}, {m.age}</h2>
+            <span className="sample-tag">Sample profile</span>
+          </div>
+          <p className="meta">{m.pronouns}. {m.where}.</p>
+          <Tally m={m} />
+        </div>
+        <button type="button" className="btn secondary toggle" aria-expanded={open} aria-controls={bodyId}
+                onClick={() => setOpen(!open)}>
+          {open ? "Hide reasons" : "Show reasons"}
+        </button>
+      </div>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div key="body" id={bodyId} style={{ overflow: "hidden" }}
+                      initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }} transition={reveal}>
+            <Ledger m={m} />
+            <div className="their-note">
+              <span className="who">{F.note}, from {m.name}</span>
+              “{m.note}”
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="actions">
+        <button type="button" className="btn secondary" aria-expanded={panel === 'message'}
+                onClick={() => setPanel(panel === 'message' ? 'none' : 'message')}>Write a message</button>
+        <button type="button" className="btn secondary" aria-expanded={panel === 'call'}
+                onClick={() => setPanel(panel === 'call' ? 'none' : 'call')}>Set up a call</button>
+        <button type="button" className="btn quiet" onClick={onHide} aria-describedby={`hide-${m.id}`}>Not for me</button>
+      </div>
+      <p className="hide-hint" id={`hide-${m.id}`}>Not for me hides {m.name} from this list. {m.name} is not told, and you can undo it.</p>
+
+      <AnimatePresence initial={false} mode="wait">
+        {panel === 'message' && (
+          <motion.div key="msg" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }} transition={reveal} style={{ overflow: "hidden" }}>
+            <MessagePanel m={m} />
+          </motion.div>
+        )}
+        {panel === 'call' && (
+          <motion.div key="call" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }} transition={reveal} style={{ overflow: "hidden" }}>
+            <CallPanel m={m} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </article>
+  );
+}
+
+function Profile() {
+  const [open, setOpen] = useState(() => typeof window.matchMedia === "function" && window.matchMedia("(min-width: 960px)").matches);
+  return (
+    <aside className="profile" aria-labelledby="me-h">
+      <h2 id="me-h">Your profile</h2>
+      <span className="sample-tag">Sample profile. Jordan is invented.</span>
+      <p className="me-name">{ME.name}, {ME.age}</p>
+      <p className="meta">{ME.pronouns}. {ME.home}.</p>
+      <div className="chips" aria-label="Interests">
+        {MY_CHIPS.map((c) => <span key={c} className="chip">{c}</span>)}
+      </div>
+      <details className="mine" open={open} onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
+        <summary>All {MY_ANSWERS.length} answers</summary>
+        <dl className="answers">
+          {MY_ANSWERS.map(([k, v]) => (
+            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </details>
+    </aside>
+  );
+}
+
+/* ------------------------------------------------------------------ app */
+
+function App() {
+  const [motionOn, setMotionOn] = useState(() => !prefersReduced());
+  const [tokens, setTokens] = useState(3);
+  const [unlocked, setUnlocked] = useState<PlaceId[]>([]);
+  const [mode, setMode] = useState<'near' | 'elsewhere'>('near');
+  const [placeId, setPlaceId] = useState<PlaceId>('phl');
+  const [result, setResult] = useState<Result | null>(null);
+  const [hidden, setHidden] = useState<string[]>([]);
+  const resultsRef = useRef<HTMLHeadingElement>(null);
+  const searchRef = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
+
+  useEffect(() => {
+    if (!moved.current) return;
+    if (result) resultsRef.current?.focus();
+    else searchRef.current?.focus();
+  }, [result]);
+
+  const target: PlaceId = mode === 'near' ? 'near' : placeId;
+  const place = PLACES[target];
+  const needsToken = place.paid && !unlocked.includes(target);
+  const blocked = needsToken && tokens < 1;
+
+  let cost: string;
+  if (!needsToken) cost = target === 'near' ? "Included. No tokens are used." : `${place.name} is already unlocked. No tokens are used.`;
+  else if (tokens < 1) cost = "You have 0 tokens, so a new place cannot be unlocked. Searching near you is still included.";
+  else if (tokens === 1) cost = `This uses your last token. If no one in ${place.name} matches, the token is not used.`;
+  else cost = `This uses 1 of your ${tokens} tokens, so you will have ${tokens - 1} left. If no one in ${place.name} matches, the token is not used.`;
+
+  const search = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (blocked) return;
+    const list = sortMatches(MATCHES[target]);
+    const spend = needsToken && list.length > 0;
+    if (spend) {
+      setTokens(tokens - 1);
+      setUnlocked([...unlocked, target]);
+    }
+    moved.current = true;
+    setResult({ place: target, list, spent: spend, wasPaid: needsToken, tokensAfter: spend ? tokens - 1 : tokens });
+  };
+  const change = () => { moved.current = true; setResult(null); };
+
+  const listV = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.04 } } };
+  const itemV = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.32, ease: [0.2, 0.7, 0.2, 1] } } };
+
+  let status: string | null = null;
+  if (result) {
+    const p = PLACES[result.place];
+    if (result.spent) status = `1 token used to unlock ${p.name}. You have ${result.tokensAfter} ${tokenWord(result.tokensAfter)} left.`;
+    else if (p.paid && !result.wasPaid) status = `${p.name} was already unlocked. No token was used.`;
+  }
+
+  return (
+    <MotionConfig reducedMotion={motionOn ? "user" : "always"}>
+      <div className={`app${motionOn ? "" : " still"}`}>
+        <header className="topbar">
+          <div className="topbar-in">
+            <div className="brand">
+              <span className="mark" aria-hidden="true">=</span>
+              <span>
+                <span className="wordmark">Plainly</span>
+                <span className="tagline">Dating for autistic adults</span>
+              </span>
+            </div>
+            <div className="top-actions">
+              <span className="tokens"><Coin /><span className="sr">Token balance: </span>{tokens} {tokenWord(tokens)}</span>
+              <button type="button" className="chip-btn" aria-pressed={motionOn} onClick={() => setMotionOn(!motionOn)}>
+                Motion: {motionOn ? "on" : "off"}
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main className="wrap">
+          <p className="banner">Prototype with sample data. Every person on this page is invented. Nothing you type leaves this page.</p>
+
+          <div className="layout">
+            <div>
+              {!result && (
+                <section aria-labelledby="find-h">
+                  <h1 className="title" id="find-h" tabIndex={-1} ref={searchRef}>Find matches</h1>
+                  <p className="lede">A match is someone whose profile answers line up with yours. For each match you see your answer and theirs side by side, so you can check every reason yourself.</p>
+
+                  <form onSubmit={search}>
+                    <fieldset>
+                      <legend className="legend">Where to look</legend>
+                      <div className="opts">
+                        <label className={`opt ${mode === 'near' ? "on" : ""}`}>
+                          <input type="radio" name="where" checked={mode === 'near'} onChange={() => setMode('near')} />
+                          <span>
+                            <span className="opt-title">Near me</span>
+                            <span className="opt-sub">Up to 25 miles from {ME.home}.</span>
+                          </span>
+                          <span className="cost-tag">Included</span>
+                        </label>
+
+                        <div className={`opt ${mode === 'elsewhere' ? "on" : ""}`} onClick={() => setMode('elsewhere')}>
+                          <input id="opt-else" type="radio" name="where" checked={mode === 'elsewhere'} onChange={() => setMode('elsewhere')} />
+                          <div>
+                            <label htmlFor="opt-else" className="opt-title">Another city or state</label>
+                            <span className="opt-sub">Pick one place. Each new place uses 1 token.</span>
+                            <div className="place-select">
+                              <label htmlFor="place">Place</label>
+                              <select id="place" className="sel" value={placeId}
+                                      onChange={(e) => { setPlaceId(e.target.value as PlaceId); setMode('elsewhere'); }}>
+                                {ELSEWHERE.map((id) => (
+                                  <option key={id} value={id}>{PLACES[id].name}{unlocked.includes(id) ? " (unlocked)" : ""}</option>
+                                ))}
+                              </select>
+                            </div>
+                          </div>
+                          <span className={`cost-tag ${unlocked.includes(placeId) ? "" : "paid"}`}>
+                            {unlocked.includes(placeId) ? "Unlocked" : <><Coin /> 1 token</>}
+                          </span>
+                        </div>
+                      </div>
+                    </fieldset>
+
+                    <details className="explain">
+                      <summary>What is a token?</summary>
+                      <div className="explain-body">
+                        <p>A token unlocks matches in one city or state outside the 25 miles around your home. Searching near you is included.</p>
+                        <p>Once a place is unlocked, you can come back to it without using another token. If no one there matches, the token is not used.</p>
+                        <p>You have {tokens} sample {tokenWord(tokens)}. Buying tokens is not part of this prototype.</p>
+                      </div>
+                    </details>
+
+                    <div className="happens">
+                      <h2>When you press the button</h2>
+                      <ol>
+                        <li>Your answers are compared with profiles in the place you chose.</li>
+                        <li>You see up to 3 people. Each answer is marked <span className="g">=</span> same, <span className="g">{"≈"}</span> close, or <span className="g">{"≠"}</span> different.</li>
+                        <li>No one is told that you searched.</li>
+                      </ol>
+                    </div>
+
+                    <div className="submit">
+                      <p className="cost" id="cost-line" aria-live="polite">{cost}</p>
+                      <button type="submit" className="btn primary" disabled={blocked} aria-describedby="cost-line">
+                        {needsToken ? "Use 1 token and show matches" : "Show my matches"}
+                      </button>
+                    </div>
+                  </form>
+                </section>
+              )}
+
+              {result && (
+                <section aria-labelledby="res-h">
+                  <div className="res-head">
+                    <h1 className="title" id="res-h" tabIndex={-1} ref={resultsRef}>
+                      {result.list.length === 0
+                        ? `No matches ${PLACES[result.place].inLabel}`
+                        : `${result.list.length} ${result.list.length === 1 ? "match" : "matches"} ${PLACES[result.place].inLabel}`}
+                    </h1>
+                    {result.list.length > 0 && <p className="order">Ordered by how many answers are the same.</p>}
+                    {status && <p className="status" role="status">{status}</p>}
+                  </div>
+
+                  <div className="res-tools">
+                    <button type="button" className="btn secondary" onClick={change}>Change where to look</button>
+                    {result.list.length > 0 && (
+                      <details className="how">
+                        <summary>How matching works</summary>
+                        <div className="explain-body">
+                          <p>Matches use two things: the answers on your profile and the place you chose.</p>
+                          <p>Each reason shows your answer and theirs, word for word. <span className="g">=</span> means the answers are the same. <span className="g">{"≈"}</span> means they are close but not the same. <span className="g">{"≠"}</span> means they are different.</p>
+                          <p>Differences are shown on purpose, so you can decide whether they matter to you.</p>
+                          <p>On this sample page, the matches and reasons were written by hand. No AI runs here.</p>
+                        </div>
+                      </details>
+                    )}
+                  </div>
+
+                  {result.list.length === 0 ? (
+                    <div className="empty" role="status">
+                      <p>No one in {PLACES[result.place].name} matches your answers right now.</p>
+                      <p>Your token was not used. You still have {result.tokensAfter} {tokenWord(result.tokensAfter)}.</p>
+                    </div>
+                  ) : (
+                    <motion.ol className="matches" variants={listV} initial={motionOn ? "hidden" : false} animate="show"
+                               aria-label={`Matches ${PLACES[result.place].inLabel}`}>
+                      {result.list.map((m, i) => (
+                        <motion.li key={m.id} variants={itemV}>
+                          <MatchCard m={m} startOpen={i === 0} hidden={hidden.includes(m.id)}
+                                     onHide={() => setHidden([...hidden, m.id])}
+                                     onUndo={() => setHidden(hidden.filter((h) => h !== m.id))} />
+                        </motion.li>
+                      ))}
+                    </motion.ol>
+                  )}
+                </section>
+              )}
+            </div>
+
+            <Profile />
+          </div>
+        </main>
+
+        <footer className="foot">
+          <div className="foot-in">
+            <p>Plainly is a working name for this prototype, built for the forge Pitch Council on 4 November 2026. It is a static page: no server, no AI, no saved data, and no network calls except the pinned scripts it loads. Every person on it is invented.</p>
+          </div>
+        </footer>
+      </div>
+    </MotionConfig>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')!).render(<App />);
+</script>
+</body>
+</html>

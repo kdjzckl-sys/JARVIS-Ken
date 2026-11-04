@@ -20,4 +20,6 @@ Venture id `warrant`. Stage `research`, owner forge. **The verdict is advisory**
 
 **The ask.** Keep WARRANT alive past the 11-15 tripwire?
 
-**Prototype.** Landing page and a working console (policy engine, approval queue, SHA-256 hash chain, evidence report) at os/forge/warrant-site/.
+**Prototype.** The CRA landing page at os/forge/warrant-site/. Its form sends nothing. The console linked from it (policy engine, approval queue, SHA-256 hash chain) is the earlier vessel and AI-agent approval demo from before the CRA pivot, and it has no CRA function (FACTS.md). Judge the CRA offer by the landing page and the R0 kit (21-readiness-review-kit.md).
+
+*Chair's correction, 2026-11-04, before round 1:* an earlier draft listed the console as part of this prototype without saying it predates the CRA wedge.
