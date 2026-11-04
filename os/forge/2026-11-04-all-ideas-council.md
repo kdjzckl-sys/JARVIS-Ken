@@ -39,7 +39,7 @@ Status values: queued / clerk / seats / tally / verdict / done.
 | # | Venture | Owner | Effect | Prototype | Status |
 |---|---|---|---|---|---|
 | 1 | trading-floor | forge | can move | repo build | clerk (dispatched 11-04) |
-| 2 | friday | forge | can move | repo build | clerk (dispatched 11-04) |
+| 2 | friday | forge | can move | repo build | seats next: FACTS.md done 11-04 (42 cites, 5 UNSOURCED); PITCH corrected before round 1 (no real-meeting use on record) |
 | 3 | autism-dating-app | forge | can move | stark builds | queued |
 | 4 | warrant | forge | advisory (ratified) | warrant-site console | queued |
 | 5 | defense-intel | forge | advisory (ratified) | prototype/ | queued |

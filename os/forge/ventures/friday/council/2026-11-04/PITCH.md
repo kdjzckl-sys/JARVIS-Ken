@@ -4,7 +4,7 @@ Venture id `friday`. Stage `prototype`, owner forge. Part of Kenneth's all-ideas
 
 **Problem.** "The expensive part of a meeting is not the meeting — it is that the other seven contexts keep running in his head while he is in it, and that the meeting itself evaporates the moment it ends." (jarvis-friday/README.md)
 
-**Who has it.** People who run back-to-back calls across several roles. Kenneth is the first user. Which outside segment would pay: UNKNOWN.
+**Who has it.** People who run back-to-back calls across several roles. Kenneth built it for himself, but no real-meeting use is on record (see "Why him"). Which outside segment would pay: UNKNOWN.
 
 **What they do today.** UNKNOWN. The README names Cluely as "the same idea".
 
@@ -14,7 +14,9 @@ Venture id `friday`. Stage `prototype`, owner forge. Part of Kenneth's all-ideas
 
 **How it makes money.** UNKNOWN. No price has been named.
 
-**Why him.** He built it and runs it on his own calls. Its edge over a standalone copilot, per the README, is that it reaches his whole connector fleet. Whether that edge survives outside his own setup is UNKNOWN.
+**Why him.** He built it. There is no record of it being used in a real meeting: decisions/2026-09-01-voice-lane-egress-and-guard-reach.md (line 146) records that it had never been run, and an open P0 in inbox.md (line 207) says not to run it in a real meeting until the fast lane's egress is fixed. Its edge over a standalone copilot, per the README, is that it reaches his whole connector fleet. Whether that edge survives outside his own setup is UNKNOWN.
+
+*Chair's correction, 2026-11-04, before round 1:* an earlier draft said he "runs it on his own calls". The clerk's fact pack found no evidence of that, so it was removed.
 
 **The ask.** Should Kenneth turn FRIDAY from a personal tool into a product for other people? Hours per week: UNKNOWN.
 

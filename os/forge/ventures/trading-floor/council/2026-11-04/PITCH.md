@@ -14,7 +14,7 @@ Venture id `trading-floor`. Stage `prototype`, owner forge. Part of Kenneth's al
 
 **How it makes money.** UNKNOWN. No price or payer has been named.
 
-**Why him.** He built it for his own S&T prep and uses it. Realism scored 59/60 against real tape (registry). Whether that transfers to a market is UNKNOWN.
+**Why him.** He built it for his own S&T prep. How often he uses it: UNKNOWN (no session log checked). Realism scored 59/60 against real tape (registry). Whether that transfers to a market is UNKNOWN.
 
 **The ask.** Should Kenneth spend time beyond his own prep turning Trading Floor into a product other people use and pay for? Hours per week: UNKNOWN.
 
