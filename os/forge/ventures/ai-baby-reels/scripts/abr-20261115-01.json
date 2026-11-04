@@ -98,6 +98,36 @@
     },
     {
       "n": 6,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot, headphones around her neck, tilts her head.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Why not leave the chat?",
+      "duration_s": 2.5,
+      "camera": "static_medium",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 7,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry stares at the phone, jaw set, gold watch gleaming.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "They would see that I left. Everyone would see.",
+      "duration_s": 4.1,
+      "camera": "close_up",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 8,
       "shot_type": "hero_clip",
       "shot_prompt": "Margot looks at the camera, Barry stares silently at the glowing phone in his hands.",
       "characters_in_shot": [
@@ -148,7 +178,7 @@
     "gain_db": -22
   },
   "aspect": "9:16",
-  "duration_target_s": 17.8,
+  "duration_target_s": 24.4,
   "target_platforms": [
     "youtube_shorts",
     "tiktok",
@@ -213,18 +243,18 @@
   "status_history": [
     {
       "status": "draft",
-      "at": "2026-11-04T17:23:56-05:00",
+      "at": "2026-11-04T18:47:16-05:00",
       "by": "creative-b1",
       "note": null
     },
     {
       "status": "scripted",
-      "at": "2026-11-04T17:23:56-05:00",
+      "at": "2026-11-04T18:47:16-05:00",
       "by": "creative-b1",
       "note": "Schema-valid; voice_id null until registry lock."
     }
   ],
-  "created_at": "2026-11-04T17:23:56-05:00",
-  "updated_at": "2026-11-04T17:23:56-05:00",
+  "created_at": "2026-11-04T18:47:16-05:00",
+  "updated_at": "2026-11-04T18:47:16-05:00",
   "author": "creative-b1"
 }

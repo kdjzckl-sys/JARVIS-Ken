@@ -51,6 +51,21 @@
     },
     {
       "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry holds up one tiny finger like a senior mentor, park path behind.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Also, nap during the orientation video.",
+      "duration_s": 2.9,
+      "camera": "static_medium",
+      "location": "street_park",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
       "shot_type": "hero_clip",
       "shot_prompt": "Barry nods once, slowly, gold watch catching sunlight, park trees behind.",
       "characters_in_shot": [
@@ -100,7 +115,7 @@
     "gain_db": -22
   },
   "aspect": "9:16",
-  "duration_target_s": 10.3,
+  "duration_target_s": 13.2,
   "target_platforms": [
     "youtube_shorts",
     "tiktok",
@@ -165,18 +180,18 @@
   "status_history": [
     {
       "status": "draft",
-      "at": "2026-11-04T17:23:56-05:00",
+      "at": "2026-11-04T18:47:16-05:00",
       "by": "creative-b1",
       "note": null
     },
     {
       "status": "scripted",
-      "at": "2026-11-04T17:23:56-05:00",
+      "at": "2026-11-04T18:47:16-05:00",
       "by": "creative-b1",
       "note": "Schema-valid; voice_id null until registry lock."
     }
   ],
-  "created_at": "2026-11-04T17:23:56-05:00",
-  "updated_at": "2026-11-04T17:23:56-05:00",
+  "created_at": "2026-11-04T18:47:16-05:00",
+  "updated_at": "2026-11-04T18:47:16-05:00",
   "author": "creative-b1"
 }

@@ -68,6 +68,7 @@ export const REELS = [
     ['S', 'gus', 'I posted: humbled and thrilled.', ['gus'], 'close_up', 'Gus proudly holds up the printed post, hands trembling with excitement.'],
     ['S', 'margot', 'Were you?', ['margot'], 'slow_push_in', 'Slow push-in on Margot, one eyebrow raised.'],
     ['S', 'gus', 'I was confused. Then thrilled. Mostly confused.', ['gus'], 'close_up', 'Gus squints, thinking hard, then smiles anyway.'],
+    ['S', 'gus', 'My mom liked it. And a recruiter named Chad.', ['gus'], 'close_up', 'Gus glows with pride, holding the printed post against his chest.'],
     ['H', 'margot', 'LinkedIn. Bragging with a headshot.', ['margot'], 'close_up', 'Margot looks into the camera, deadpan, headphones around her neck.'],
   ] },
 { date: '20261109', seq: '02', series: 'diaper-and-co', ep: 2, template: 'adult-job', loc: 'diaper_co_office',
@@ -123,6 +124,8 @@ export const REELS = [
     ['S', 'gus', 'The fax machine. Sometimes the stapler.', ['gus'], 'close_up', 'Gus counts on his tiny fingers, proud.'],
     ['S', 'margot', 'And the pay?', ['margot'], 'slow_push_in', 'Slow push-in on Margot, flat and skeptical.'],
     ['S', 'gus', 'Per diem? I barely know them!', ['gus'], 'close_up', 'Gus shrugs with a wide gummy grin.'],
+    ['S', 'margot', 'Have you eaten today, Gus?', ['margot'], 'static_medium', 'Margot, gentle for once, tilts her head toward him.'],
+    ['S', 'gus', 'I had a sticky note. It was very motivating.', ['gus'], 'close_up', 'Gus peels a yellow sticky note off his forehead and holds it up, sincere.'],
     ['H', 'margot', "Exposure doesn't pay for snacks.", ['margot', 'gus'], 'two_shot', 'Margot hands Gus a single cracker; he receives it with enormous gratitude; she looks at the camera, deadpan.'],
   ] },
 { date: '20261111', seq: '02', series: 'street-smalls', ep: 2, template: 'interview', loc: 'street_city',
@@ -133,6 +136,7 @@ export const REELS = [
   beats: [
     ['H', 'margot', 'Can you share a blanket without a speech? Then yes.', ['margot'], 'handheld_interview', 'Margot on a busy daytime sidewalk, deadpan, a plain foam microphone held toward her by an off-camera hand, adult legs and blur behind.', { text: 'Ready to move in together?' }],
     ['S', 'interviewer', 'And if he gives a speech?', ['margot'], 'over_shoulder', 'Over-the-shoulder shot of the interviewer hand holding the foam microphone toward Margot.'],
+    ['S', 'margot', 'Then he lives alone. With his speech.', ['margot'], 'static_medium', 'Margot, glasses low, delivers it flat to the foam microphone.'],
     ['H', 'margot', 'If he narrates the blanket, respectfully? No.', ['margot'], 'close_up', 'Margot slowly shakes her head, tortoiseshell glasses catching the sun, city sidewalk behind.'],
   ] },
 // ---------------- DAY 6 (2026-11-12) ----------------
@@ -161,6 +165,8 @@ export const REELS = [
     ['S', 'barry', 'Metrics?', ['barry'], 'close_up', 'Barry, half-lidded, tilts the bottle he holds like a coffee mug.'],
     ['S', 'gus', 'Two teeth. Fifty percent growth.', ['gus'], 'static_medium', 'Gus holds up two fingers proudly.'],
     ['S', 'lolo', 'That is statistically accurate.', ['lolo'], 'static_medium', 'Lolo adjusts her pearl necklace and writes on her clipboard.'],
+    ['S', 'gus', 'Is there a raise? Or a snack?', ['gus'], 'close_up', 'Gus leans over the huge desk, hopeful, INTERN badge swinging.'],
+    ['S', 'barry', 'Both are Q3 problems. Circle back after my nap.', ['barry'], 'slow_push_in', 'Slow push-in on Barry, half-lidded, gently tapping the bottle he holds like a coffee mug.'],
     ['H', 'barry', 'Congratulations. You are now Associate Intern.', ['barry', 'gus'], 'two_shot', 'Barry slowly extends a tiny hand; Gus shakes it with both of his, overjoyed.'],
   ] },
 // ---------------- DAY 7 (2026-11-13) ----------------
@@ -186,6 +192,7 @@ export const REELS = [
   beats: [
     ['H', 'barry', "Never say you're new. Say you're disrupting onboarding.", ['barry'], 'handheld_interview', 'Barry on a sunny park path in his pinstripe suit jacket, tie flapping slightly, deadpan, a plain foam microphone held toward him by an off-camera hand.', { text: 'Best advice for a first job?' }],
     ['S', 'interviewer', 'Then what?', ['barry'], 'over_shoulder', 'Over-the-shoulder shot of the interviewer hand holding the foam microphone toward Barry.'],
+    ['S', 'barry', 'Also, nap during the orientation video.', ['barry'], 'static_medium', 'Barry holds up one tiny finger like a senior mentor, park path behind.'],
     ['H', 'barry', "Ask where the snacks are. That's where the real decisions get made.", ['barry'], 'close_up', 'Barry nods once, slowly, gold watch catching sunlight, park trees behind.'],
   ] },
 // ---------------- DAY 8 (2026-11-14) ----------------
@@ -201,6 +208,7 @@ export const REELS = [
     ['S', 'gus', 'Linen.', ['gus'], 'close_up', 'Gus inhales deeply, eyes closed in bliss.'],
     ['S', 'margot', 'Like a sheet.', ['margot'], 'slow_push_in', 'Slow push-in on Margot, flat.'],
     ['S', 'gus', 'A sheet that has been to therapy!', ['gus'], 'close_up', 'Gus nods with huge sincerity.'],
+    ['S', 'margot', 'Does it come with a refund policy?', ['margot'], 'static_medium', 'Margot, deadpan, taps the glass jar with one fingernail.'],
     ['H', 'margot', 'Forty dollars for wax with a mortgage.', ['margot'], 'close_up', 'Margot looks into the camera, headphones around her neck, one tired sigh.'],
   ] },
 { date: '20261114', seq: '02', series: 'diaper-and-co', ep: 5, template: 'adult-job', loc: 'diaper_co_breakroom',
@@ -228,6 +236,8 @@ export const REELS = [
     ['S', 'barry', 'Everyone. Dave replied k to my four hundred word update.', ['barry'], 'close_up', 'Barry holds the phone up, sorrowful but dignified.'],
     ['S', 'margot', 'K.', ['margot'], 'close_up', 'Margot, expressionless, nods once.'],
     ['S', 'barry', 'Just k. No period. Cold.', ['barry'], 'slow_push_in', 'Slow push-in on Barry, half-lidded and quietly wounded in a corporate way.'],
+    ['S', 'margot', 'Why not leave the chat?', ['margot'], 'static_medium', 'Margot, headphones around her neck, tilts her head.'],
+    ['S', 'barry', 'They would see that I left. Everyone would see.', ['barry'], 'close_up', 'Barry stares at the phone, jaw set, gold watch gleaming.'],
     ['H', 'margot', 'The group chat has no exit strategy.', ['margot', 'barry'], 'two_shot', 'Margot looks at the camera, Barry stares silently at the glowing phone in his hands.'],
   ] },
 { date: '20261115', seq: '02', series: 'street-smalls', ep: 4, template: 'interview', loc: 'street_city',
@@ -238,6 +248,9 @@ export const REELS = [
   beats: [
     ['H', 'lolo', 'Document everything. Date it. Copy their mother.', ['lolo'], 'handheld_interview', 'Lolo on a busy daytime sidewalk in her lavender blazer, clipboard upright, calm, a plain foam microphone held toward her by an off-camera hand.', { text: 'Coworker takes credit. What do I do?' }],
     ['S', 'interviewer', 'Their mother?', ['lolo'], 'over_shoulder', 'Over-the-shoulder shot of the interviewer hand holding the foam microphone toward Lolo.'],
+    ['S', 'lolo', 'Their mother always gets a copy.', ['lolo'], 'close_up', 'Lolo nods once, pearl necklace catching the light.'],
+    ['S', 'interviewer', 'What if they ignore the email?', ['lolo'], 'over_shoulder', 'Over-the-shoulder shot of the interviewer hand holding the foam microphone toward Lolo.'],
+    ['S', 'lolo', 'Then I send a calendar invite. Titled: Reflections.', ['lolo'], 'close_up', 'Lolo, polite and quietly menacing, tucks the clipboard under one arm.'],
     ['H', 'lolo', 'Kindly. In writing. With a polite subject line.', ['lolo'], 'close_up', 'Lolo smiles politely, pearl necklace catching the light, city sidewalk behind.'],
   ] },
 // ---------------- DAY 10 (2026-11-16) ----------------

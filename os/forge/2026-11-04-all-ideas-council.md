@@ -155,3 +155,7 @@ Status values: queued / clerk / seats / tally / verdict / done.
   **jobs seat STALLED** ("no progress for 600s", stream watchdog didn't recover). It wrote NO file (the run dir holds only PITCH, FACTS and
   render/), so nothing leaked and nothing needs voiding; jobs gets a fresh dispatch. 18:45: 1,024 MB free, commit 94%, battery 25% (pulse
   DANGER). Held on the two-read watch. Sealed so far: graham, thiel, bezos (3/7).
+  Claude Code KILLED both background shells under critical memory pressure while the seat sat idle: the push relay watcher
+  (relay.py wait) and the two-read RAM watch. Per the harness, neither is re-armed without Kenneth's say-so. **Resume point: autism seat 4
+  jobs (fresh dispatch), then andreessen, hoffman, musk; sealed 3/7 (graham, thiel, bezos; ledger .sealed-2026-11-04/hashes.json).**
+  Nothing in flight. Push to the phone is OFF until the relay is re-armed.

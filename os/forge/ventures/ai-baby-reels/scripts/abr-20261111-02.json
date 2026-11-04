@@ -51,6 +51,21 @@
     },
     {
       "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot, glasses low, delivers it flat to the foam microphone.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Then he lives alone. With his speech.",
+      "duration_s": 3.3,
+      "camera": "static_medium",
+      "location": "street_city",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
       "shot_type": "hero_clip",
       "shot_prompt": "Margot slowly shakes her head, tortoiseshell glasses catching the sun, city sidewalk behind.",
       "characters_in_shot": [
@@ -100,7 +115,7 @@
     "gain_db": -22
   },
   "aspect": "9:16",
-  "duration_target_s": 10.7,
+  "duration_target_s": 14,
   "target_platforms": [
     "youtube_shorts",
     "tiktok",
@@ -165,18 +180,18 @@
   "status_history": [
     {
       "status": "draft",
-      "at": "2026-11-04T17:23:56-05:00",
+      "at": "2026-11-04T18:47:16-05:00",
       "by": "creative-b1",
       "note": null
     },
     {
       "status": "scripted",
-      "at": "2026-11-04T17:23:56-05:00",
+      "at": "2026-11-04T18:47:16-05:00",
       "by": "creative-b1",
       "note": "Schema-valid; voice_id null until registry lock."
     }
   ],
-  "created_at": "2026-11-04T17:23:56-05:00",
-  "updated_at": "2026-11-04T17:23:56-05:00",
+  "created_at": "2026-11-04T18:47:16-05:00",
+  "updated_at": "2026-11-04T18:47:16-05:00",
   "author": "creative-b1"
 }
