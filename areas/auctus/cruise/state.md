@@ -28,3 +28,4 @@
 - 2026-10-26 16:01 | Direct cruise dispatch: 9 NJ plumbing/HVAC leads cleared by dyno on 2026-10-22 ( | slug: direct-cruise-dispatch-9-nj-plumbinghvac-leads-c
 - 2026-11-01 20:15 | Fire the HVAC 9-lead batch that has been staged since Oct 26. physical_address i | slug: fire-the-hvac-9-lead-batch-that-has-been-staged
 - 2026-11-03 14:21 | physical_address is confirmed set (Oct 19). Run DMARC check on sending domain fi | slug: physical-address-is-confirmed-set-oct-19-run-dma
+- 2026-11-04 03:41 | Dyno cadence 2026-11-04: 1 cruise lead, ef-hutton-co-llc (Joseph T. Rallo, CEO,  | slug: dyno-cadence-2026-11-04-1-cruise-lead-ef-hutton
