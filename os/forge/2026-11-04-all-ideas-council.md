@@ -113,6 +113,11 @@ Status values: queued / clerk / seats / tally / verdict / done.
 - 16:04 AC registered (battery 13%). 16:05 autism prototype RENDERED: 0 page errors, 0 failed requests; "Show my matches" -> 3 matches
   with answer ledgers, message/call/not-for-me. Screenshots in the run dir's render/. Chair's note added to PITCH.md (the "AI" reasons
   are hand-written). 16:07 **autism CLERK DISPATCHED** (1,151 MB free; the ram-floor hook admitted it).
+- 16:18 autism FACTS.md done (62 cites: 45 web + 17 repo, 13 UNSOURCED; 11.3 min, ~191k tokens). No pitch corrections (its notes only echo
+  the UNKNOWNs). Incumbents: Hiki (2019, ~200k users claimed, Premium $34-44/mo incl. other-city profiles), Wable ($1.5M, US/UK late 2025),
+  Mattr, Atypikoo. Closest failure: Spoony (ND social, shutdown 2026-04).
+- 16:19 **ultron P3-3 ruling DISPATCHED** (2,267 MB, AC 32%) -> os/forge/audits/2026-11-04-altego-p3-3-ruling.md. Then the autism seats,
+  sequential + sealed (seal dir os/forge/ventures/autism-dating-app/council/.sealed-2026-11-04/).
 - After warrant: autism-dating-app. Render prototype/index.html once (it was never rendered) before the clerk. A headless browser costs RAM, so do it only above the floor.
   02:05 static check, no browser: all 5 CDN scripts are exact-pinned; there is no fetch/XHR/beacon. The `data-presets="tsx,react"` tag is NOT a
   blank-page bug. Babel 7.24.7 has no built-in `tsx` (read from the pinned bundle's preset table), but index.html:275 registers it
