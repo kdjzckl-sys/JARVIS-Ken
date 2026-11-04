@@ -10,6 +10,7 @@ import { pcmToMp3, toMp3, probe } from "../lib/media.mjs";
 export const VOICES_FILE = path.join(PIPELINE, "voices.json");
 export const ELEVEN_MODEL = "eleven_multilingual_v2";
 export const GEMINI_TTS_MODEL = "gemini-3.8-flash-tts";
+export const GEMINI_TTS_CHAIN = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"];
 // Rough list price, ElevenLabs Starter-class overage. Used for ESTIMATES only; real spend is logged from the call.
 export const ELEVEN_USD_PER_CHAR = 0.0003;
 
@@ -89,18 +90,33 @@ async function synthGemini({ speaker, text, outPath }, voices) {
   const brief = VOICE_BRIEFS[speaker] || "";
   // Director's-notes style: the style line is kept apart from the transcript so it is not read aloud.
   const prompt = `# AUDIO PROFILE\nA ${brief} voice. Natural adult human delivery.\n\n# TRANSCRIPT\n${text}`;
-  const res = await fetchJson(
-    `https://generativelanguage.googleapis.com/v1beta/models/${g.model}:generateContent`,
-    {
-      method: "POST",
-      headers: { "x-goog-api-key": k.key, "content-type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } } },
-      }),
-    },
-    120000,
-  );
+  // Free tier: ~10 requests/day PER MODEL. Walk the model chain; a short per-minute 429 is waited out,
+  // a per-day 429 (retry hint in hours) moves on to the next model.
+  const chain = g.models || [g.model];
+  let res, usedModel = chain[0];
+  outer: for (const model of chain) {
+    usedModel = model;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      res = await fetchJson(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: { "x-goog-api-key": k.key, "content-type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } } },
+          }),
+        },
+        120000,
+      );
+      if (res.status !== 429) break outer;
+      const msg = res.json?.error?.message || "";
+      const secs = (() => { const m = /retry in (?:(\d+)h)?(?:(\d+)m)?([\d.]+)s/i.exec(msg); return m ? (+(m[1] || 0)) * 3600 + (+(m[2] || 0)) * 60 + Number(m[3]) : 20; })();
+      if (secs > 90 || /per day/i.test(msg)) continue outer;   // daily bucket empty: next model
+      await new Promise((r) => setTimeout(r, (secs + 1) * 1000));
+    }
+  }
+  g.model = usedModel;
   if (!res.ok) throw new Error(`gemini tts ${res.status}: ${(res.json?.error?.message || res.text || "").slice(0, 200)}`);
   const part = res.json?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
   if (!part) throw new Error("gemini tts returned no audio");

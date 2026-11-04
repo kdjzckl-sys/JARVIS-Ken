@@ -1,0 +1,50 @@
+{
+  "barry": {
+    "anchor": null,
+    "anchor_sha256": null,
+    "voice_provider": "gemini-tts",
+    "voice_id": "Charon",
+    "voice_model_id": "gemini-3.8-flash-tts",
+    "locked_at": "2026-11-04T18:56:04-05:00"
+  },
+  "margot": {
+    "anchor": null,
+    "anchor_sha256": null,
+    "voice_provider": "gemini-tts",
+    "voice_id": "Gacrux",
+    "voice_model_id": "gemini-3.8-flash-tts",
+    "locked_at": "2026-11-04T18:56:04-05:00"
+  },
+  "gus": {
+    "anchor": null,
+    "anchor_sha256": null,
+    "voice_provider": "gemini-tts",
+    "voice_id": "Puck",
+    "voice_model_id": "gemini-3.8-flash-tts",
+    "locked_at": "2026-11-04T18:56:04-05:00"
+  },
+  "lolo": {
+    "anchor": null,
+    "anchor_sha256": null,
+    "voice_provider": "gemini-tts",
+    "voice_id": "Kore",
+    "voice_model_id": "gemini-3.8-flash-tts",
+    "locked_at": "2026-11-04T18:56:04-05:00"
+  },
+  "interviewer": {
+    "anchor": null,
+    "anchor_sha256": null,
+    "voice_provider": "gemini-tts",
+    "voice_id": "Achird",
+    "voice_model_id": "gemini-3.8-flash-tts",
+    "locked_at": "2026-11-04T18:56:04-05:00"
+  },
+  "narrator": {
+    "anchor": null,
+    "anchor_sha256": null,
+    "voice_provider": "gemini-tts",
+    "voice_id": "Sadaltager",
+    "voice_model_id": "gemini-3.8-flash-tts",
+    "locked_at": "2026-11-04T18:56:04-05:00"
+  }
+}

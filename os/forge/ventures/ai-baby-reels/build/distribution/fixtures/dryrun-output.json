@@ -81,7 +81,7 @@
               },
               "body": {
                 "binary_bytes": 0,
-                "note": "thumb.jpg"
+                "note": "thumb.jpg raw bytes (size omitted in dry-run)"
               }
             }
           ],

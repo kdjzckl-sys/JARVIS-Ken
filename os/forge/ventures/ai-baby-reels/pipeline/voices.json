@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "gemini-tts": {
+    "model": "gemini-3.8-flash-tts",
+    "models": [
+      "gemini-3.8-flash-tts",
+      "gemini-3.8-flash-lite-tts",
+      "gemini-3.1-flash-tts-preview",
+      "gemini-2.5-flash-preview-tts",
+      "gemini-2.5-pro-preview-tts"
+    ],
+    "cost_usd_per_char": 0,
+    "voices": {
+      "barry": "Charon",
+      "margot": "Gacrux",
+      "gus": "Puck",
+      "lolo": "Kore",
+      "interviewer": "Achird",
+      "narrator": "Sadaltager"
+    }
+  },
+  "elevenlabs": {
+    "model": "eleven_multilingual_v2",
+    "voices": {}
+  },
+  "active_provider": "gemini-tts",
+  "updated_at": "2026-11-04T18:56:04-05:00",
+  "notes": [
+    "ELEVENLABS_API_KEY is not a valid secret key (ElevenLabs says it is a key ID; secret keys start with sk_). Using gemini-tts."
+  ]
+}
