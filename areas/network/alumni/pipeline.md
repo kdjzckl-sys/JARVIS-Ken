@@ -7268,3 +7268,63 @@ Ms. Mortensen, thanks for connecting. One follow-up on the 30-min Zoom with two 
 ### Long-horizon observation
 
 None. Neither draft names a company of Kenneth's.
+
+---
+
+## 2026-11-04: ZERO NET-NEW VERIFIED (~20 PAGES + 8 SEARCHES, DIRECT, NO WORKERS: BOX AT 1.9 GB FREE). DRAFTS DC (CUTCLIFF FOLLOW-UP) AND DD (GAUDENZI FOLLOW-UP), BOTH TIMED TO THE TWO SENDS DUE TODAY
+
+**Mode: source + draft.** **Sourcing failed: 0 net-new verified against a target of 5 to 10.** Two drafts written, both follow-ups. **Sent count is still 0**: `grep -c 'status:[ ]sent'` matches only the 10-21 prose line. **CY (Cutcliff) and DA (Gaudenzi) are both due today, Wed 11-04.** CQ, CR and CS are past due. CV (Dorothy Lee, O'Brien intro) is due Mon 11-09.
+
+### NET-NEW VERIFIED: NONE
+
+Every name this pass surfaced was already in this file, failed on a field, or sat outside the seat tiers. All are logged in `unverified.md` (2026-11-04 block). What was tried:
+
+- **Phrase search, "graduated from Seton Hall University" + "portfolio manager"**: Dinnhaupt (Franklin Mutual, already logged here 2x and 9x in unverified) and John Blaney (Park Avenue Institutional Advisers / Victory, SHU MBA). Blaney's MBA year is still unprinted, and his vcm.com bio is now JS-rendered, so curl returns no text.
+- **TAPinto at depth**: still 0. The search tool won't scope to tapinto.net. **Closed to this tool**, not to a human search.
+- **Stillman "Meet Our Alumni Leaders" page, diffed name by name against the CRM**: the only net-new names were Jonathan Stout '01 (AbilTo, strategy) and Susan Miller '84 (Resources Global, client service). **Both out of tier.**
+- **Advancement Alumni Board page**: Agudelo '07 and Kruse '15 are already here. Dalai Fazio, M.A. '06 (Deloitte) is consulting, so out of tier.
+- **Latino Institute Advisory Council**: Ed Martinez '96 is already here and was disqualified on division 2026-08-15.
+- **Stillman Business Mentorship Program roster**: España, Castaner, McKenna and Lojano are already logged. Benites and Rudnick (Prudential) are finance-ops seats with no class year printed. **The roster is mined.**
+- **"Celebrating the Class of 2026"**: names a 2026 grad joining Morgan Stanley NYC corporate treasury in July. The page text didn't yield the name to curl. Logged as a lead.
+- **Trap refused**: Damian Handzy '86 (Confluence MD) came from **shp.org = Seton Hall Prep**, not the university.
+
+**Verdict on the vein map.** Seton Hall-owned pages that print class years are now exhausted at the top level: alumni leaders, Alumni Board, mentorship, Latino Institute, Athletics, Regents, and the magazine. **What's left is JS-rendered firm bios.** curl can't read them, and only a real browser or a human read can. Next pass: run the playwright MCP **on firm bio pages only** (never LinkedIn), starting with Blaney (vcm.com), Hieken and Conway (Focus Partners), and Sullivan (PGIM PDF).
+
+### Why these two drafts
+
+**No dated event is short on asks; the binding constraint is the send verb.** A new cold first touch would lengthen a queue nobody's sending. So both drafts back up the two sends dated **today**. If CY or DA goes out, its follow-up already exists and is dated, and nothing new needs writing on 11-18. **If CY/DA don't go out today, discard DC/DD**; don't re-date them.
+
+### DRAFT DC: Taylor Beth Cutcliff '19 · Morgan Stanley (Westlake Village, CA) · FOLLOW-UP to CY · LinkedIn message (post-acceptance) · send **Wed 2026-11-18** if CY was accepted and got no reply
+
+- **Precondition:** CY was sent on 11-04 and the connection was accepted. **If not accepted by 11-18, there's no LinkedIn channel**: no DC, mark `quiet` on Wed 12-02, next touch spring 2027.
+- **Ask:** same seat as CY, the 30-min Zoom on **Tue 2026-12-08 at 6:00pm ET** (B overflow), two Hall Street Fund analysts. **Smaller fallback:** the same 30 minutes on **Thu 2027-02-04** (Spring Zoom 2). **Out:** "one line is plenty."
+- **Why her:** Seton Hall Athletics printed her as the 2019 Senior Most Valuable Pirate and SAAC president, and said she'd start as a Morgan Stanley branch analyst that June. FINRA shows her active there since 2019-07-28.
+- **Guardrails:** asserts no title beyond "a Morgan Stanley seat" and no degree or major. No Auctus, no Alt. Ego.
+- **357 / 300 characters** (OVER the 300 connection-note cap, which does not apply here: DC goes only as a message after she accepts, never as a connection note):
+
+> Taylor, thanks for connecting. Following up on the Hall Street Fund ask: 30 minutes on Zoom, Tue Dec 8 at 6pm ET, with two of our analysts. You went from SAAC president to a Morgan Stanley seat straight out of Seton Hall, the jump they're trying to make. If December's bad, Thu Feb 4 works. If it's a no, one line is plenty. Kenneth Lionel, Hall Street Fund
+
+### DRAFT DD: Nicole Gaudenzi · Seton Hall Athletics, Associate AD for Student-Athlete Development · FOLLOW-UP to DA · email · send **Wed 2026-11-18** if no reply to DA
+
+- **To:** `nicole.gaudenzi@shu.edu` (printed on https://shupirates.com/staff-directory, read 2026-10-30; not guessed).
+- **The ask shrinks:** from "forward this" to "name the person who keeps in touch with former student-athletes in finance." It's a staff contact, **not a list, not student or alumni data** (FERPA/donor rules, same guardrail as DA).
+- **Hold rule:** if CV (Dorothy Lee, Mon 11-09) gets a reply that already covers athletics alumni, hold DD.
+- **Then:** no reply by **Wed 2026-12-02** → `quiet`, next touch spring 2027.
+
+> **Subject:** Re: Hall Street Fund: one forward to former student-athletes in finance
+>
+> Ms. Gaudenzi,
+>
+> Following up on my note from November 4, with a smaller ask. Instead of a forward, could you point me to whoever on your team, or in Advancement, stays in touch with former student-athletes who went into trading, research, asset management or banking? I'll write to them directly and keep your office out of the follow-through.
+>
+> The invitation itself hasn't changed: a 30-minute Zoom with two Hall Street Fund analysts, either Tuesday, December 8 at 7:30pm ET or Thursday, February 4, 2027 at 6pm ET. Hall Street Fund is the Stillman School's student-managed investment fund, and the analysts manage a live portfolio.
+>
+> If this doesn't fit your office, a one-line no is fine and I won't follow up again this semester.
+>
+> Kenneth Lionel
+> Equity Research Analyst & Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+### Long-horizon observation
+
+None. Neither draft names a company of Kenneth's.

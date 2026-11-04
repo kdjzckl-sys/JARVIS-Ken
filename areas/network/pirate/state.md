@@ -190,3 +190,5 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 0 -->
 - 2026-11-01 13:10 | sourced 0 / drafted 2 (DA Athletics forward ask to Gaudenzi, email, live Wed 11-04; DB Mortensen '92 LinkedIn 283/300, HELD on current seat) | slug: pirate-alumni
 <!-- draft-count: 2 -->
+- 2026-11-04 05:58 | sourced 0 / drafted 2 | slug: pirate-alumni
+<!-- draft-count: 2 -->

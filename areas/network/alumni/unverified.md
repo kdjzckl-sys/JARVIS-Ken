@@ -7,6 +7,18 @@ source — they never enter `pipeline.md` and are never drafted to.
 **Gate:** full name + current firm + current title/seat + Seton Hall tie (degree +
 approx. class year) + public source URL. All five, or it stays here.
 
+
+## 2026-11-04: seven names logged, none promotable; one trap refused
+
+| Name | Firm / seat | Seton Hall tie | Missing | Source | Cheapest unblock |
+|---|---|---|---|---|---|
+| **John Blaney** (re-surfaced) | Park Avenue Institutional Advisers; co-PM, Victory Floating Rate and High Yield funds (per a search excerpt of the Victory bio) | MBA, Seton Hall (B.S. Finance, Trenton State) | **MBA year.** The bio is JS-rendered, so curl gets no text | https://advisor.vcm.com/investment-franchises/global/john-blaney | Playwright read of the bio, then a Victory SAI/485BPOS for start dates |
+| **Morgan Stanley corporate-treasury hire, Class of 2026** | Morgan Stanley NYC, full-time corporate treasury analyst "this July" (forward-looking as printed) | Class of 2026, printed by SHU | **Name** (not extracted), and confirmation he started | https://www.shu.edu/news/celebrating-the-seton-hall-university-class-of-2026.html | Read the full page by hand; a near-peer, so the cheapest ask in the file if confirmed |
+| **Pravina Raghavan**, M.B.A. | OFN profile: Director, CDFI Fund (US Treasury); SHU news calls her the new CEO of "Locus" (impact finance) | MBA Finance, Seton Hall; SHU prints "M.B.A. '01" | **Current seat is ambiguous** (two sources, two seats), and the seat is tier 5 at best | https://www.ofn.org/cpt_teammembers/pravina-raghavan · https://www.shu.edu/innovation-and-entrepreneurship/news.html | Read the dated SHU article |
+| **Jackie Benites**; **Ryan Rudnick** | Prudential Financial: Senior Finance Associate; Senior Data Analyst | Listed as Stillman Business Mentorship Program mentors; **alumni status and year not printed** | Year, plus a markets seat (both finance-ops) | https://advancement.shu.edu/get-involved/business-mentorship-program.html | None worth the call |
+| **Dalai Fazio**, M.A. '06 | Deloitte, Senior Manager / Global Client Relationship Executive | M.A. '06, printed (Alumni Board) | Out of tier (consulting) | https://advancement.shu.edu/about/alumni-board.html | n/a, excluded |
+| **Jonathan Stout** '01/M.S.P.A. '02; **Susan Miller** '84/M.B.A. '90 | AbilTo, VP Strategy & BD; Resources Global Professionals, MD Client Service | Years printed | Out of tier | https://www.shu.edu/business/alumni-leaders.html | n/a, excluded |
+| ~~Damian Handzy '86~~ | Confluence, MD Analytics | **Seton Hall PREP** (shp.org), not the university | **REFUSED: prep-school trap** | https://www.shp.org/alumni/alumni-overview/notable-alumni | n/a |
 ## 2026-10-27: no rows added; four re-surfaced names logged so nobody re-derives them
 
 Phrase-first search and new site-filtered firm sweeps (muni/MWBE dealers, Federated Hermes / Conning / Voya / Victory / Hartford, Cantor / BTIG / Stifel / Oppenheimer / Mizuho / TD) returned no new Seton Hall names. Re-surfaced, already logged: **Hugo Barth** (row 692; still blocked on a current seat), **Seth Finkel** (held; the Lehigh PDF still has no text layer), and **Matthew Scott** and **Jim O'Brien** (both verified in `pipeline.md`).

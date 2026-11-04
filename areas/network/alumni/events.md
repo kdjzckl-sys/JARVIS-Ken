@@ -17,6 +17,28 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-11-04: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: zero `sent` statuses.** CY (Cutcliff) and DA (Gaudenzi) are due **today, Wed 11-04**. CV (Dorothy Lee) is due Mon 11-09. **No dated event is short on asks**, so this run wrote follow-ups (DC, DD) rather than new first touches.
+
+### What changed on the roster this run
+
+```
+### Zoom evenings B overflow — 2026-12-08 (Tue)   [UPDATED 2026-11-04]
+6:00pm ET: Cutcliff '19 (CY today → DC follow-up Wed 11-18, only if CY accepted)
+6:45pm ET: Fagan (CZ, HELD on MBA year)   [UNCHANGED]
+7:30pm ET: open. Claim order unchanged: warm Forum yes (CU/CW) → DA/DD responder
+at risk: (1) the send verb; (2) if CY/DA don't go today, DC/DD are void, not re-dated
+
+### Spring Zoom 2 — 2027-02-04 (Thu), 6pm ET   [UPDATED 2026-11-04]
+now named as the fallback in both DC and DD
+at risk: spring calendar still unconfirmed with the fund (same open item as O'Brien 1-28)
+
+### Zoom evenings A / B / C, Spring Zoom (O'Brien)   [UNCHANGED]
+```
+
+Weekdays checked with `date`: Wed 11-18, Wed 12-02, Tue 12-08, Thu 2027-02-04.
+
 ## 2026-11-01: THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: zero `sent` statuses.** CQ (Wed 10-28), CS (Thu 10-29) and CR (Fri 10-30) are all past due. CT is due Mon 11-02. **No dated event is short on asks.** This run's live draft (DA) is aimed at the one open seat: B overflow, 7:30pm ET.
