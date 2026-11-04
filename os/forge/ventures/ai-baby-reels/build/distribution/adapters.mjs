@@ -97,7 +97,7 @@ export async function youtube(ctx, m, p, media) {
   if (got && got !== privacy) notes.push(`YT forced privacy ${privacy} -> ${got} (unverified API project: audit needed, see SETUP.md)`);
   // 4) thumbnail, best effort
   if (media.thumb) {
-    const t = await ctx.http({ label: "youtube thumbnails.set (best effort)", method: "POST", url: `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${video.id}&uploadType=media`, headers: { Authorization: auth, "Content-Type": "image/jpeg" }, binary: ctx.dry ? Buffer.alloc(0) : await fsp.readFile(media.thumb), note: "thumb.jpg" });
+    const t = await ctx.http({ label: "youtube thumbnails.set (best effort)", method: "POST", url: `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${video.id}&uploadType=media`, headers: { Authorization: auth, "Content-Type": "image/jpeg" }, binary: ctx.dry ? Buffer.alloc(0) : await fsp.readFile(media.thumb), note: "thumb.jpg raw bytes (size omitted in dry-run)" });
     if (!t.ok) notes.push(`thumbnail not set: ${errText(t)}`);
   }
   return { ok: true, post_id: video.id, url: `https://www.youtube.com/shorts/${video.id}`, notes, creds: ctx.dry ? credStatus(["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"]) : undefined };

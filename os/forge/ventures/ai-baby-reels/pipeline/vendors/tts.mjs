@@ -1,0 +1,129 @@
+// TTS adapters. One interface:
+//   synth({ speaker, text, settings, outPath }) -> { path, duration_s, provider, model, voice_id, usd, chars, words|null, request_id }
+// Providers: elevenlabs (preferred, needs a valid sk_ key + voice ids in voices.json) and
+// gemini-tts (free tier on the existing Gemini key; prebuilt voices steered by a style prefix).
+import fs from "node:fs";
+import path from "node:path";
+import { env, geminiKey, fetchJson, readJson, PIPELINE, VOICE_BRIEFS } from "../lib/common.mjs";
+import { pcmToMp3, toMp3, probe } from "../lib/media.mjs";
+
+export const VOICES_FILE = path.join(PIPELINE, "voices.json");
+export const ELEVEN_MODEL = "eleven_multilingual_v2";
+export const GEMINI_TTS_MODEL = "gemini-3.8-flash-tts";
+// Rough list price, ElevenLabs Starter-class overage. Used for ESTIMATES only; real spend is logged from the call.
+export const ELEVEN_USD_PER_CHAR = 0.0003;
+
+export function loadVoices() {
+  try { return readJson(VOICES_FILE); } catch { return null; }
+}
+
+export function elevenKeyLooksValid() {
+  return /^sk_/.test(env("ELEVENLABS_API_KEY"));
+}
+
+/** Which provider will actually speak for this speaker. */
+export function pickProvider(speaker, voices = loadVoices()) {
+  if (voices?.elevenlabs?.voices?.[speaker]?.voice_id && elevenKeyLooksValid()) return "elevenlabs";
+  if (voices?.["gemini-tts"]?.voices?.[speaker]) return "gemini-tts";
+  return null;
+}
+
+export function estimateTtsUsd(provider, text) {
+  return provider === "elevenlabs" ? text.length * ELEVEN_USD_PER_CHAR : 0;
+}
+
+/** Character-level alignment -> [{w, start, end}] word timings. */
+function wordsFromAlignment(al) {
+  if (!al?.characters) return null;
+  const words = [];
+  let cur = "", s = 0, e = 0;
+  al.characters.forEach((ch, i) => {
+    const st = al.character_start_times_seconds[i], en = al.character_end_times_seconds[i];
+    if (/\s/.test(ch)) {
+      if (cur) { words.push({ w: cur, start: s, end: e }); cur = ""; }
+    } else {
+      if (!cur) s = st;
+      cur += ch; e = en;
+    }
+  });
+  if (cur) words.push({ w: cur, start: s, end: e });
+  return words;
+}
+
+async function synthEleven({ speaker, text, settings = {}, outPath }, voices) {
+  const v = voices.elevenlabs.voices[speaker];
+  const model = v.model_id || ELEVEN_MODEL;
+  const res = await fetchJson(
+    `https://api.elevenlabs.io/v1/text-to-speech/${v.voice_id}/with-timestamps?output_format=mp3_44100_128`,
+    {
+      method: "POST",
+      headers: { "xi-api-key": env("ELEVENLABS_API_KEY"), "content-type": "application/json" },
+      body: JSON.stringify({
+        text, model_id: model,
+        voice_settings: {
+          stability: settings.stability ?? 0.55, similarity_boost: settings.similarity_boost ?? 0.75,
+          style: settings.style ?? 0.2, speed: settings.speed ?? 1.0, use_speaker_boost: true,
+        },
+      }),
+    },
+    120000,
+  );
+  if (!res.ok) throw new Error(`elevenlabs tts ${res.status}: ${(res.json?.detail?.message || res.json?.detail?.status || res.text || "").slice(0, 200)}`);
+  const raw = `${outPath}.src.mp3`;
+  fs.writeFileSync(raw, Buffer.from(res.json.audio_base64, "base64"));
+  toMp3(raw, outPath);
+  fs.unlinkSync(raw);
+  const al = res.json.normalized_alignment || res.json.alignment;
+  return {
+    path: outPath, duration_s: probe(outPath).duration_s, provider: "elevenlabs", model, voice_id: v.voice_id,
+    usd: text.length * ELEVEN_USD_PER_CHAR, chars: text.length, words: wordsFromAlignment(al),
+    request_id: res.headers.get("request-id") || null,
+  };
+}
+
+async function synthGemini({ speaker, text, outPath }, voices) {
+  const g = voices["gemini-tts"];
+  const voiceName = g.voices[speaker];
+  const k = geminiKey();
+  if (!k) throw new Error("no Gemini key");
+  const brief = VOICE_BRIEFS[speaker] || "";
+  // Director's-notes style: the style line is kept apart from the transcript so it is not read aloud.
+  const prompt = `# AUDIO PROFILE\nA ${brief} voice. Natural adult human delivery.\n\n# TRANSCRIPT\n${text}`;
+  const res = await fetchJson(
+    `https://generativelanguage.googleapis.com/v1beta/models/${g.model}:generateContent`,
+    {
+      method: "POST",
+      headers: { "x-goog-api-key": k.key, "content-type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } } },
+      }),
+    },
+    120000,
+  );
+  if (!res.ok) throw new Error(`gemini tts ${res.status}: ${(res.json?.error?.message || res.text || "").slice(0, 200)}`);
+  const part = res.json?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+  if (!part) throw new Error("gemini tts returned no audio");
+  const buf = Buffer.from(part.inlineData.data, "base64");
+  const mime = part.inlineData.mimeType || "";
+  if (/wav|wave/.test(mime)) {
+    const raw = `${outPath}.src.wav`;
+    fs.writeFileSync(raw, buf);
+    toMp3(raw, outPath);
+    fs.unlinkSync(raw);
+  } else {
+    const rate = Number(/rate=(\d+)/.exec(mime)?.[1] || 24000);
+    pcmToMp3(buf, rate, outPath);
+  }
+  return {
+    path: outPath, duration_s: probe(outPath).duration_s, provider: "gemini-tts", model: g.model, voice_id: voiceName,
+    usd: 0, chars: text.length, words: null, request_id: null,
+  };
+}
+
+export async function synth(args) {
+  const voices = loadVoices();
+  const provider = pickProvider(args.speaker, voices);
+  if (!provider) throw new Error(`no voice for speaker "${args.speaker}" (run: node pipeline/voices.mjs)`);
+  return provider === "elevenlabs" ? synthEleven(args, voices) : synthGemini(args, voices);
+}
