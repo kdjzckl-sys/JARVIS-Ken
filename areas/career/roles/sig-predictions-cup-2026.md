@@ -2,7 +2,7 @@
 employer: Susquehanna International Group, LLP (SIG) - "Susquehanna Predictions"
 role: "Predictions Cup"
 lane: s-and-t
-status: open
+status: applied
 revived: "2026-10-26: Kenneth, 'I need to do SIG' (inbox/routed/2026-10-26-kenneth-answers.md). His call overrides the 10-13 paid-rule kill below, which is kept for the record. OUTCRY re-verified the rules and register page live 10-26."
 drop_reason_superseded: "Paid + 50/25/25 rule (Kenneth 2026-10-13): 'do remote and that are paid as a primary ...'. Unpaid roles are excluded from packets. This is a free competition whose only money is three prizes to the top three ('$30,000USD, $5,000USD & $2,500USD'), which is not pay. Killed on 2026-10-13 when PGIM's exit would have promoted it into queue slot 5. Kenneth can reverse this if he rules that competitions sit outside 'applications'."
 term: "2026 Midterm Elections Competition: \"Starts 12:00pm ET on October 1, 2026 and ends 12:00pm ET on November 4, 2026.\" Remote, individual, simulated trading."
@@ -30,7 +30,7 @@ cv_variant: "S&T"
 ats: "n/a (2026-10-12) - registration is an account on the platform; no resume upload is stated in the Official Rules"
 reviewed: "2026-10-26 (OUTCRY: rules + register page re-read live; packet final)"
 sourced: 2026-10-12
-applied: ""
+applied: 2026-11-04
 revisit: ""
 program: not-insight
 seat: remote
@@ -156,3 +156,4 @@ trade.
 - 2026-10-30 (hunter daily): revisit actioned. sig.thesuper.market read 10-29 17:20: 'Midterm Elections Tournament Ends in 5 d 19 h' (~11-04 midday). Still open 79, packet drafted. seat_gate FAIL (unpaid non-insight) stands: Kenneth's 10-26 revival, his call, not hunter's. Revisit 11-03.
 - 2026-11-01 20:55 hunter-daily: Tournament page re-read: 'Starts 12:00pm ET on October 1, 2026 and ends 12:00pm ET on November 4, 2026'. The counter read 'Ends in 2 d 15 h' at 20:52 ET. Still held out of the queue by the unpaid rule (Kenneth 10-26). No revisit after it ends.
 - 2026-11-03 hunter: Kenneth confirmed action — "Submit both immediately — SIG first." Packet presented as go-do. Closes TOMORROW 11-04 12:00pm ET. Registration window open; platform still live. Kenneth registers at sig.thesuper.market and opts in to SIG recruiting contact. No account created by hunter. Log `applied:` when Kenneth confirms registration complete.
+- 2026-11-04 ~02:00-02:25 ET (OUTCRY): Kenneth REGISTERED and logged in himself (100,000 SUSQies, isEnrolled true). On his chat instruction ("make as many trades as you want"; the rules allow bots/API on your one account), OUTCRY traded ONLY markets with an AP call found in headlines, and only at prices with an edge. FILLED: D U.S. House YES 7,364 @0.9155; R U.S. House NO 4,102 @0.978; R U.S. Senate NO 3,000 @0.985; R Texas Sen NO 3,471 @0.965; R Maine Sen NO 4,160 @0.975; R NC Sen NO 2,021 @0.975; R Georgia Sen NO 3,179 @0.97; R SC Sen NO 266 @0.985. RESTING (expire at the 12:00 ET close): BUY YES 2,000 @0.95 each on D SC Sen, D Texas Sen, D Illinois Gov. Cash after: 72,366.83; provisional rank 1,282. Expected gain about +1,130 if every AP call holds. Skipped: Mississippi (D 80% on the book, no general-election call found, rated Safe R as of 10-31) and every uncalled race. Honest line for SIG: "I ran an AI-assisted strategy in SIG's Predictions Cup." Never claim a rank or return beyond the final standing.
