@@ -277,6 +277,29 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   account of what happened or his own read of a LinkedIn reply — none is a sourcing task. Zero
   further non-padding drafts exist today. Gate: `draftsToday=0/2`, still FAIL, still Kenneth's
   action — see `areas/network/extro/state.md`, 2026-10-29 entries.
+  **Re-confirmed fresh 2026-11-04 (goal-run):** no checklist box open (all remain `[x]`). Gate
+  re-run independently: `people=809/20 PASS (contacts=677 alumni=132), draftsToday=0/2 FAIL`.
+  `connect/queue.json` HAD regenerated since the last check — `generated: 2026-11-03T16:13:50`,
+  replacing the 2026-11-02T10:45:55 file every 11-02/11-03 entry above already fully checked —
+  so this was genuinely new evidence, not a repeat. New file: 8 moves, all `in_crm: true`. Checked
+  every move against its contact file rather than trusting the `open_draft` flag (per the
+  recurring stale-flag pattern already logged for `john-novak`/`matthew-a-johnson`/`nicholas-nelson`/
+  `michael-carswell`): `anders-opitz` and `shegufta-tasneem` are `report_back` — Kenneth's own
+  account of what happened, not sourceable; `scott-posner` (`ask_for_intro`) carries
+  `blocked_by: albert-savastano.md` in its own frontmatter, same gate as the `nelson-pea`
+  precedent; `phyllis-hansell` and `henry-steck` already show `open_draft: true`; `hasan-choudhry`
+  and `jennifer-lecowitch` both carry `blocked_by: "no-hook: desk/group unknown"` — correctly
+  undrafted until a hook exists; `grayson-stier` (`open_draft: false`) is the same stale-flag
+  pattern as the others — it already carries a live, dated call-ask draft (written 2026-10-15,
+  send 2026-10-22, now 13 days overdue to *send*, not undrafted). Also checked the two contact
+  files newer than the last check's cutoff: `jordan-cila.md` (call booked Fri 11-06 15:00 ET via
+  Kenneth's own LinkedIn/email thread — log-only, nothing for extro to draft) and
+  `chris-droussiotis.md` (in-person office-hours visit re-dated to today, 11-04 — not an email
+  draft, doesn't count toward `draftsToday`). **Zero genuine non-padding draft exists today.** No
+  contact forced into a draft to move the number. No checklist box touched. Gate FAIL remains
+  Kenneth's action (send from the staged backlog, or supply the two `report_back` accounts), per
+  les-00055/063, unchanged. Files written: `goals/network-outreach.md` (this addendum),
+  `areas/network/extro/state.md`.
   **Re-confirmed fresh 2026-11-03 (goal-run):** gate re-run independently, not trusted from the
   2026-11-02 entries above: `people=809/20 PASS (contacts=677 alumni=132), draftsToday=0/2 FAIL`.
   Checked for genuinely new evidence before re-sweeping (per les-00071/the 11-02 2nd-invocation

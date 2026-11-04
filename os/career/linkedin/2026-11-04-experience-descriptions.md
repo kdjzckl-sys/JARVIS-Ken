@@ -10,7 +10,7 @@ Kept OFF on purpose: the Auctus $80K/$960K pipeline line (Kenneth, 11-03), GPA, 
 
 ## 1. Founder, Auctus Systems & Ops (Jan 2026 – Present)
 
-Auctus is an AI implementation consultancy for owner-operated small and mid-market businesses. We find where a company is losing time or revenue to manual work, then build the software, automations and AI agents that fix it. Engagements start with a fixed-scope $2,499 diagnostic, move to a build, and can continue as a managed monthly retainer. The home market is the NJ/NY Tri-State; clients can be anywhere in the U.S.
+Auctus is an AI implementation consultancy for owner-operated small and mid-market businesses. We find where a company is losing time or revenue to manual work, then build the software, automations and AI agents that fix it. The home market is the NJ/NY Tri-State; clients can be anywhere in the U.S.
 
 What I've built so far:
 • Gap research across 10+ industries (real estate, M&A advisory, capital markets, construction, healthcare and more), mapping where AI saves time, adds revenue, or replaces broken tooling.
@@ -34,12 +34,14 @@ I own product strategy, AI workflow design, and go-to-market. I designed the Nod
 
 ## 3. Executive Assistant, Unity Management Co. / Trendsetters Foundation (Sep 2026 – Present · Remote, Fayetteville, AR)
 
-> ⚠ ORG CONTEXT HELD. A Trendsetters Foundation exists in Arkansas: founded by John Gaiters (University of Arkansas Walton MBA), it runs a motivational speaker series for high-school juniors/seniors and college students. Fayetteville matches, but no source ties it to Unity Management Co. or to Kenneth. If Kenneth confirms it's the same organization, add: *"Trendsetters Foundation empowers students through a speaker series and leadership programming; Unity is expanding it into university chartered clubs."*
+> Identity CONFIRMED by Kenneth, 2026-11-04 ("yes that is it but i focus more on Unity"). The public name is **Unity Brands Management LLC** (CEO John Gaiters), not "Unity Management Co." Flag the org-name field to Kenneth.
 
-Work directly with leadership on the organization's expansion from community programming into chartered university clubs, starting with the Seton Hall chapter.
+Unity Brands Management produces the Unity Conference and the Unity Summit, an annual leadership gathering in Northwest Arkansas founded by CEO John Gaiters. It brings executives from companies such as Walmart, Netflix and Tyson together with students and community leaders. Part of the proceeds support the Trendsetters Foundation, Unity's youth-empowerment foundation. Unity is now expanding into chartered university clubs, starting at Seton Hall.
+
+I work directly with Unity's leadership:
 • Built 2 partnership decks for Fortune 100 and Fortune 500 companies; both partnerships closed.
 • Run the executive task list: decide what leadership acts on now, what can wait, and what blocks the university expansion or new company partnerships.
-• Act as the bridge between the national organization and its first campus chapter.
+• Act as the link between Unity and its first campus chapter at Seton Hall.
 
 ---
 
@@ -81,6 +83,7 @@ Unity Trendsetters at Seton Hall is the organization's first university chapter.
 
 WOW Brand (WOW Payments) is a New York fintech in merchant services. It helps businesses lower their card-processing costs.
 • Closed $3M+ in payment processing by identifying merchants, presenting WOW Brand's payment solutions, and assessing each business's processing needs.
+• Hosted WOW Brand's podcast and handled video production for its content. (Kenneth, 2026-11-04.)
 • Rebuilt guest acquisition from manual prospecting into a systematic sourcing process, growing the verified pool of NY small-business owners from 61 to 1,100+. Every record carries a named owner, a direct phone line, and a researched hook.
 • Built the packaging process behind 1,100+ individually researched outreach packets (invite email plus call script), replacing the generic templates the team had been sending by hand.
 
@@ -116,7 +119,7 @@ Saint David's is an independent Pre-K through Grade 8 boys' school on Manhattan'
 - Entrepreneurship Club / Center for Innovation & Entrepreneurship: https://www.shu.edu/innovation-and-entrepreneurship/student-entrepreneurship-clubs.html, https://www.shu.edu/innovation-and-entrepreneurship/about.html, https://www.thesetonian.com/r/f6ac2c6a15
 - WOW Brand / WOW Payments: https://talents.vaia.com/companies/wow-brand/, https://commercialobserver.com/2024/03/wow-payments-expands-40-exchange-place/
 - Acquisition Network (self-description only): https://www.searchfunder.com/post/lets-help-make-your-small-business-dreams-a-reality, https://searchfunder.com/post/helping-serious-buyers-find-the-right-business-to-acquire-no-broker-fees
-- Trendsetters Foundation (candidate match, NOT confirmed): https://walton.uark.edu/graduate-programs/mba-masters-degree-program/blog/mba-student-john-gaiters-on-the-trendsetters-foundation.php
+- Trendsetters Foundation / Unity Brands Management (confirmed by Kenneth 11-04): https://walton.uark.edu/graduate-programs/mba-masters-degree-program/blog/mba-student-john-gaiters-on-the-trendsetters-foundation.php, https://crystalbridges.org/calendar/unity-summit-2025, https://www.businesswire.com/news/home/20240227603618/en/Atrium-Hospitality-Sponsors-Unity-Conference-in-Arkansas-to-Support-Company%E2%80%99s-Commitment-to-Inspiring-Career-Journeys, https://www.deltaplexnews.com/?p=372121
 - Saint David's School: https://en.wikipedia.org/wiki/Saint_David%27s_School_(New_York_City), https://www.saintdavids.org/admissions/welcome-from-our-admissions-office/
 
 Facts about Kenneth's own work trace to: `bin/resume/content.py` (his stated numbers), `os/forge/ventures/registry.json` (ventures), and auto-memory (HSF officer scope 09-01, E-Club campaign 10-20, Unity board 09-17, Unity brand system, Auctus offer and footprint).
