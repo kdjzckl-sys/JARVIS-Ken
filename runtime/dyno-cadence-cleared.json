@@ -1,1 +1,39 @@
-[]
+[
+ {
+  "id": "ef-hutton-co-llc",
+  "title": "E.F. Hutton & Co. LLC",
+  "subtitle": "Joseph T. Rallo \u00b7 Chief Executive Officer",
+  "stage": "sourced",
+  "source": "bmw:2026-10-30-njny-hedgefund-st",
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "Independent IB + broker-dealer, 745 Fifth Ave NY (BrokerCheck main office); 3 branches, 0 disclosures. Phone and email are Rallo's own contact fields on the FY2025 X-17A-5 cover (filed 2026-04-14, sec.gov/Archives/edgar/data/1938360/000193836026000005/efhaudit25.pdf); firm main line (212) 970-3700. DM 2nd source: the June 2026 GlobeNewswire release quotes him as CEO. New COO Liddy is the ops buyer - ask for him second (no phone/email seen for him). Signal ~5 months old; date taken from a repost because the GlobeNewswire original 403'd. No LinkedIn /in/ seen. \u00b7 Signal: Promoted Geoffrey D. Liddy to COO to build out operations and the compliance framework as part of an expansion push (2026-06-01) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 New York, NY",
+  "channels": {
+   "email": "jrallo@efhutton.com",
+   "phone": "212-970-3707"
+  },
+  "verdicts": {
+   "email": "OK",
+   "linkedin": "absent",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "OK"
+  },
+  "routed_to": [
+   "cruise"
+  ]
+ }
+]

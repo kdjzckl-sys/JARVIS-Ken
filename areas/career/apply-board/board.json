@@ -1,21 +1,21 @@
 {
- "generated": "2026-11-02",
+ "generated": "2026-11-04",
  "dated": [
   {
-   "slug": "state-street-markets-rising-junior-summer-2027",
-   "employer": "State Street Corporation (State Street Markets)",
-   "role": "State Street - Markets Rising Junior Summer Internship 2027",
-   "closes": "2026-11-06",
-   "safe": "2026-11-05",
-   "days": 4,
+   "slug": "evercore-isi-equities-sales-trading-2028",
+   "employer": "Evercore Group L.L.C. (Evercore ISI)",
+   "role": "2028 Equities: Sales & Trading Summer Intern Program - New York",
+   "closes": "2026-11-15",
+   "safe": "2026-11-14",
+   "days": 11,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
-   "score": 81,
-   "apply_url": "https://statestreet.wd1.myworkdayjobs.com/Global/job/Boston-Massachusetts/State-Street---Markets-Rising-Junior-Summer-Internship-2027_R-800244",
-   "time_to_submit": "~15 min",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
-   "file": "areas/career/roles/state-street-markets-rising-junior-summer-2027.md",
+   "score": 90,
+   "apply_url": "https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB",
+   "time_to_submit": "~35 min",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T (Evercore ISI).pdf",
+   "file": "areas/career/roles/evercore-isi-equities-sales-trading-2028.md",
    "blocks": [
     {
      "title": "Notes",
@@ -23,138 +23,10 @@
      "items": [
       {
        "label": "",
-       "text": "Boston: answered yes (Kenneth, 2026-10-28). You cover housing yourself (`housing: self`). Submit from here."
+       "text": "TAILORED RESUME (OUTCRY 2026-11-02, Kenneth: \"apply to evercore tailor it to them\"). Attach `C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T (Evercore ISI).pdf`, not the generic S&T page. It leads with WOW Brand (\"Closed $3M+ in payment processing\", Kenneth's own statement, 11-02), then Acquisition Network. The research block follows: Hall Street Fund, Point72, the Trading Floor sim, and the FOMC engine. Built by make_all.evercore_isi at 9.75pt. The words \"sales\" and \"trading\" are now on the page."
       }
      ]
     },
-    {
-     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
-      }
-     ]
-    },
-    {
-     "title": "Header",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "State Street · Markets Rising Junior Summer Internship 2027 (req R-800244) · closes 2026-11-06 (Workday posting end date; the posting body states no deadline) · Boston, 10 weeks, Summer 2027 · paid, \"$41,600 - $65,000 Annual\".\nCompleting it leads to \"placement into the Rising Senior Intern Platform the following year\", which is Summer 2028.\nTime to submit: ~15 min. Workday account, upload the S&T PDF, paste the letter if there's a field for it, then the standard Workday questions."
-      }
-     ]
-    },
-    {
-     "title": "Where to apply",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "https://statestreet.wd1.myworkdayjobs.com/Global/job/Boston-Massachusetts/State-Street---Markets-Rising-Junior-Summer-Internship-2027_R-800244, then \"Apply\". Boston is the only listed location."
-      }
-     ]
-    },
-    {
-     "title": "CV variant + ATS result",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf`. ATS 2026-10-27: hard checks pass (text layer, name, email, phone, LinkedIn; contact block first; sections intact). Keyword coverage is 43%. \"Sales\", \"sales trading\" and \"data analytics\" are flagged missing. They're facts about the posting, not things to add to the page. The S&T page carries no sales line. The field-sales fact (WOW, door to door) comes from hunter's profile table and appears only in the \"Why sales and trading\" answer. Don't add it to the resume through this packet.\n\nHunter has not read the application form. Workday campus forms usually take a resume, an optional cover letter, and the questions below."
-      }
-     ]
-    },
-    {
-     "title": "Tailored resume bullets: for any free-text \"experience\" box (all are on the attached page)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "- Built a two-sided limit order book simulator in TypeScript, with a market-making seat and an execution seat trading one shared price-time-priority book. Calibrated it against 1.2 million messages of real NASDAQ order-book data: the tape falsified 5 parameters, and the corrected model passes 59 of 60 stylized-fact checks across six names.\n- Built an ordered-logit model of Federal Reserve policy decisions in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Benchmarked it against the fed funds futures strip and published the loss.\n- Investment Banking Intern (Deal Sourcing), Acquisition Network, Oct 2025 - Mar 2026: screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements; advanced 100+ to the pre-LOI stage.\n- Co-Vice President, Hall Street Fund: produce healthcare-sector equity research; authored the thesis behind the fund's 200-share Merck & Co. allocation."
-      }
-     ]
-    },
-    {
-     "title": "Cover letter: paste or upload as PDF (~200 words)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Dear State Street Markets Recruiting Team,\n\nThis fall I built a model of Federal Reserve decisions and lost to the market with it. Fitted on 36 years of FOMC history and scored walk-forward across 233 meetings, it gets 84.6% of directional calls right. Against the fed funds futures strip, the market prices moves 18.5 points better at equal false-alarm cost, and I published that. I'm a sophomore in Mathematical Finance at Seton Hall's Stillman School of Business (3.9 GPA), applying to the Markets Rising Junior Summer Internship.\n\nMy second project fits your \"quantitative research analysis\" line: a limit order book simulator in TypeScript, calibrated against 1.2 million messages of NASDAQ order-book data. The data falsified five of my parameters, and I rebuilt the model against it. The posting also asks interns to help \"drive the adoption of technology to improve productivity\". I founded Auctus Systems & Ops, an AI implementation consultancy, and have shipped eight working systems for it on Node and Postgres.\n\nThe work I haven't done is the client side. A State Street Markets client is an owner or manager of institutional assets who turns to it for research, trading and securities lending. I want to learn how a desk turns a macro or market-structure view into something that client acts on. That's the half my models can't teach me.\n\nKenneth Lionel"
-      }
-     ]
-    },
-    {
-     "title": "Short-answer bank",
-     "kind": "answers",
-     "items": [
-      {
-       "label": "Why State Street Markets? (≤100 words)",
-       "text": "State Street Markets covers research, trading and securities lending for one kind of client: owners and managers of institutional assets. The research has to be usable by a portfolio, not just interesting. My Fed model is the kind of macro view a desk like yours turns into client content. I want to learn how. The two-summer structure matters too: a strong first summer leads straight into the Rising Senior platform for 2028."
-      },
-      {
-       "label": "Why sales and trading? (≤100 words)",
-       "text": "Two reasons. First, both of my models lost to the market somewhere. The futures strip out-predicted my Fed model, and real NASDAQ order flow broke five of my simulator's assumptions. I want to work where that gap is priced every day. Second, I like the client side. I've done direct field sales, door to door, for WOW, and I built Auctus's 970+ target outbound pipeline in-house. Sales and trading is the seat that needs both the market view and the conversation."
-      },
-      {
-       "label": "Anything else? (paste the availability line here)",
-       "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
-      },
-      {
-       "label": "Tell us about a project you're proud of (≤150 words).",
-       "text": "The order book simulator. I built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade the same book. Then, instead of testing it against its own assumptions, I calibrated it against 1.2 million messages of real NASDAQ data across three names. The tape falsified five parameters and showed one mechanism I'd missed. I corrected each one, and the model now passes 59 of 60 stylized-fact checks across six names. I also found my market-impact rule was wrong under order splitting (100 child orders cost ten times one block), so I re-scored the execution seat against Almgren-Chriss benchmarks."
-      },
-      {
-       "label": "",
-       "text": "Expected graduation: May 2029. Major: BS Mathematical Finance. GPA: 3.9 / 4.0. Work authorization: `areas/career/profile.yml` records \"US citizen or permanent resident - authorized without sponsorship\" (authorized: Yes, sponsorship: No). Confirm it, because you attest to it."
-      }
-     ]
-    },
-    {
-     "title": "Referral path",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "`areas/network/contacts/paul-tscherednikov.md`: AVP Derivatives, State Street, cold. If you say yes to Boston, this is the one referral ask worth adding to extro's queue this week. It's handed to extro, not drafted here."
-      }
-     ]
-    },
-    {
-     "title": "What's missing: Kenneth must supply",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "The Workday account, the EEO fields and \"how did you hear\". Then submit."
-      },
-      {
-       "label": "",
-       "text": "Possibly an unofficial transcript, if Workday asks."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "slug": "evercore-isi-equities-sales-trading-2028",
-   "employer": "Evercore Group L.L.C. (Evercore ISI)",
-   "role": "2028 Equities: Sales & Trading Summer Intern Program - New York",
-   "closes": "2026-11-15",
-   "safe": "2026-11-14",
-   "days": 13,
-   "work_mode": "in-person",
-   "pay": "paid",
-   "insight": false,
-   "score": 90,
-   "apply_url": "https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB",
-   "time_to_submit": "~35 min",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
-   "file": "areas/career/roles/evercore-isi-equities-sales-trading-2028.md",
-   "blocks": [
     {
      "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
      "kind": "copy",
@@ -209,7 +81,7 @@
       },
       {
        "label": "Sales or trading - which one, and commit.",
-       "text": "Sales. The thing I can already evidence is holding a view and defending it to someone who is\nallowed to disagree - that is a fund committee twice a semester and a column every week, and it is\nthe sales job in miniature. Trading I would be starting from zero, and I would rather say that than\nclaim a preference I cannot support. If the rotation shows me I am wrong about myself, that is a\ngood outcome and cheap to find out."
+       "text": "Sales. The thing I can already evidence is holding a view and defending it to someone who is\nallowed to disagree - that is a fund committee twice a semester and a column every week, and it is\nthe sales job in miniature, and at WOW Brand this past summer I closed $3M+ in payment processing. Trading I would be starting from zero, and I would rather say that than\nclaim a preference I cannot support. If the rotation shows me I am wrong about myself, that is a\ngood outcome and cheap to find out."
       },
       {
        "label": "",
@@ -277,7 +149,7 @@
    "role": "Spring Insight Programme 2027 - US",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 13,
+   "days": 11,
    "work_mode": "in-person",
    "pay": "unpaid",
    "insight": true,
@@ -429,7 +301,7 @@
    "role": "Thrive Capital Summer Fellowship",
    "closes": "2026-12-11",
    "safe": "2026-12-10",
-   "days": 39,
+   "days": 37,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -547,7 +419,7 @@
    "role": "Summer 2027 FOX Corporation Internship Program - Ad Sales",
    "closes": "2027-01-10",
    "safe": "2027-01-09",
-   "days": 69,
+   "days": 67,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -2735,7 +2607,7 @@
  "split": {
   "remote": 2,
   "hybrid": 2,
-  "in-person": 10,
+  "in-person": 9,
   "unverified-pay": 13
  }
 }

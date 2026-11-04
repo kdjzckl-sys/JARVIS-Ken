@@ -21974,5 +21974,99 @@
   "notes": "Family-owned, independent; Alliott Global Alliance member (independent network, not a sponsor). Phone + Parsippany HQ (4 Century Dr Ste 260) on firm site magoneadvisors.com (magonecpas.com 301s there). DM 2 sources: franchiseexpo.com speaker profile + Patch release; CPA licensed NJ/NY, CFP. Older listings show Roseland/Florham Park - Parsippany is current per own site. Name collision: a Nicholas Magone at World Investment Advisors (Parsippany) is listed as also a partner here - likely same person, confirm on the call. 'Firm Manager' posting from a prior run NOT confirmed. No email/LinkedIn found -> bosch. \u00b7 Signal: name-only (no signal) - no dated 2026 signal; site now brands as 'Magone Advisors' (rebrand undated); audit-manager and accounting-manager postings seen but undated; last dated event = 2024-05-01 merger with Wurdemann, Pinto & Co. (stale) \u00b7 src: https://www.magoneadvisors.com/ \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Parsippany, NJ",
   "created": "2026-10-29",
   "updated": "2026-10-29"
+ },
+ {
+  "id": "ef-hutton-co-llc",
+  "title": "E.F. Hutton & Co. LLC",
+  "subtitle": "Joseph T. Rallo \u00b7 Chief Executive Officer",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-30-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 38,
+   "intent": 0,
+   "score": 38,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "jrallo@efhutton.com",
+   "phone": "212-970-3707"
+  },
+  "notes": "Independent IB + broker-dealer, 745 Fifth Ave NY (BrokerCheck main office); 3 branches, 0 disclosures. Phone and email are Rallo's own contact fields on the FY2025 X-17A-5 cover (filed 2026-04-14, sec.gov/Archives/edgar/data/1938360/000193836026000005/efhaudit25.pdf); firm main line (212) 970-3700. DM 2nd source: the June 2026 GlobeNewswire release quotes him as CEO. New COO Liddy is the ops buyer - ask for him second (no phone/email seen for him). Signal ~5 months old; date taken from a repost because the GlobeNewswire original 403'd. No LinkedIn /in/ seen. \u00b7 Signal: Promoted Geoffrey D. Liddy to COO to build out operations and the compliance framework as part of an expansion push (2026-06-01) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 New York, NY",
+  "created": "2026-10-30",
+  "updated": "2026-10-30"
+ },
+ {
+  "id": "watermill-institutional-trading-llc",
+  "title": "Watermill Institutional Trading LLC",
+  "subtitle": "David J. Dempsey \u00b7 Chief Operating Officer",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-30-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 24,
+   "intent": 0,
+   "score": 24,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "917-621-3829"
+  },
+  "notes": "Institutional agency/execution BD, 111 Town Square Place Ste 1520 Jersey City (BrokerCheck main office); 0 disclosures. DM = oath signer as COO on the FY2025 X-17A-5 (filed 2026-02-27, sec.gov/Archives/edgar/data/1467398/000146739826000001/primary_doc.xml) + advisor.guide firm listing. Phone = BrokerCheck business phone. Cover-page contact Dmitriy Rutitskiy 212-751-4422 is not a DM. A Q2 2026 Rule 606 report on file shows it is operating - not a buying signal. No email or LinkedIn seen; hands to bosch. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 2 \u00b7 Jersey City, NJ",
+  "created": "2026-10-30",
+  "updated": "2026-10-30"
+ },
+ {
+  "id": "acs-execution-services-llc",
+  "title": "ACS Execution Services, LLC",
+  "subtitle": "Mark DeRolf \u00b7 Chief Compliance Officer",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-10-30-njny-hedgefund-st",
+  "priority": null,
+  "qual": {
+   "fit": 24,
+   "intent": 0,
+   "score": 24,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "732-204-8999"
+  },
+  "notes": "single-source DM. Agency/execution BD, 12 Broad St 2nd Fl Red Bank (BrokerCheck main office); BrokerCheck disclosure flag = Y (not reviewed). DeRolf is contact + signer as CCO on the FY2025 X-17A-5 (filed 2026-03-02, sec.gov/Archives/edgar/data/792945/000079294526000003/primary_doc.xml) with a Chicago number 312-925-4206 and a Chicago auditor - he may be an outsourced CCO, or ops may run from Chicago. Call the Red Bank main line first and ask who owns operations before pitching him. No email or LinkedIn seen; hands to bosch. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 2 \u00b7 Red Bank, NJ",
+  "created": "2026-10-30",
+  "updated": "2026-10-30"
  }
 ]

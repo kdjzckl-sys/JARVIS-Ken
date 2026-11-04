@@ -1,18 +1,17 @@
 # Application drafts - review index
 
-Generated 2026-11-01 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-11-04 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-01 | 0 | Nomura Corporate Research and Asset Management Inc. (NCRAM) - 2027 Nomura Corporate Research & Asset Management (NCRAM) Su | yes | 74 | BUYSIDE-SELLSIDE | pending | no | [nomura-ncram-summer-analyst-2027](nomura-ncram-summer-analyst-2027.md) |
-| 2026-11-06 | 5 | State Street Corporation (State Street Markets) - State Street - Markets Rising Junior Summer Internship 2027 | yes | 81 | S&T | pending | no | [state-street-markets-rising-junior-summer-2027](state-street-markets-rising-junior-summer-2027.md) |
-| 2026-11-13 | 12 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
-| 2026-11-15 | 14 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
-| 2026-11-15 | 14 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
-| 2026-12-11 | 40 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
-| 2027-01-10 | 70 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
+| 2026-11-01 | -3 | Nomura Corporate Research and Asset Management Inc. (NCRAM) - 2027 Nomura Corporate Research & Asset Management (NCRAM) Su | yes | 74 | BUYSIDE-SELLSIDE | pending | no | [nomura-ncram-summer-analyst-2027](nomura-ncram-summer-analyst-2027.md) |
+| 2026-11-13 | 9 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
+| 2026-11-15 | 11 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
+| 2026-11-15 | 11 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
+| 2026-12-11 | 37 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
+| 2027-01-10 | 67 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC | yes | 89 | S&T | pending | no | [graham-capital-summer-internship-2027](graham-capital-summer-internship-2027.md) |
 | none | none stated | Loop Capital Markets LLC - Taxable Sales & Trading 2027 Summer Intern | yes | 87 | S&T | pending | no | [loop-capital-taxable-sales-trading-intern-2027](loop-capital-taxable-sales-trading-intern-2027.md) |
@@ -112,6 +111,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [rbc-2027-global-markets-summer-analyst-origination-delaware](rbc-2027-global-markets-summer-analyst-origination-delaware.md)
 - [richmond-fed-summer-2027-internships](richmond-fed-summer-2027-internships.md)
 - [sig-predictions-cup-2026](sig-predictions-cup-2026.md)
+- [state-street-markets-rising-junior-summer-2027](state-street-markets-rising-junior-summer-2027.md)
 - [t-rowe-price-equity-research-intern](t-rowe-price-equity-research-intern.md)
 - [td-securities-first-look-invest-in-success](td-securities-first-look-invest-in-success.md)
 - [tulane-imo-summer-investment-analyst-2027](tulane-imo-summer-investment-analyst-2027.md)

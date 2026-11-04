@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 74
 closes: 2026-11-01
-days_left: 0
+days_left: -3
 apply_url: https://nomuracampus.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-4/candidate/so/pm/1/pl/1/opp/1570-2027-Nomura-Corporate-Research-Asset-Management-NCRAM-Summer-Analyst-Program/en-GB
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/nomura-ncram-summer-analyst-2027.md
-generated: 2026-11-01
+generated: 2026-11-04
 review: pending
 reviewed_on: ""
 submitted: ""

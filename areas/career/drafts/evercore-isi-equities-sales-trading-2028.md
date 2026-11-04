@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 90
 closes: 2026-11-15
-days_left: 14
+days_left: 11
 apply_url: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/evercore-isi-equities-sales-trading-2028.md
-generated: 2026-11-01
+generated: 2026-11-04
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -27,8 +27,6 @@ submitted_on: ""
 _(write here - this section is yours and survives every regeneration)_
 
 ## Attach this resume
-
-> **TAILORED RESUME (OUTCRY 2026-11-02, Kenneth: "apply to evercore tailor it to them"). Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T (Evercore ISI).pdf`, not the generic S&T page.** It leads with WOW Brand ("Closed $3M+ in payment processing", Kenneth's own statement, 11-02), then Acquisition Network. The research block follows: Hall Street Fund, Point72, the Trading Floor sim, and the FOMC engine. Built by make_all.evercore_isi at 9.75pt. The words "sales" and "trading" are now on the page.
 
 - **S&T** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf`
 - Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
@@ -54,6 +52,8 @@ _(write here - this section is yours and survives every regeneration)_
 ## Packet (verbatim from the role file)
 
 ## Packet
+
+> **TAILORED RESUME (OUTCRY 2026-11-02, Kenneth: "apply to evercore tailor it to them"). Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T (Evercore ISI).pdf`, not the generic S&T page.** It leads with WOW Brand ("Closed $3M+ in payment processing", Kenneth's own statement, 11-02), then Acquisition Network. The research block follows: Hall Street Fund, Point72, the Trading Floor sim, and the FOMC engine. Built by make_all.evercore_isi at 9.75pt. The words "sales" and "trading" are now on the page.
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
 Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.

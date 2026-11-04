@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 84
 closes: 2026-12-11
-days_left: 40
+days_left: 37
 apply_url: https://fellows.thrivecap.com/
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/thrive-capital-summer-fellowship.md
-generated: 2026-11-01
+generated: 2026-11-04
 review: pending
 reviewed_on: ""
 submitted: ""

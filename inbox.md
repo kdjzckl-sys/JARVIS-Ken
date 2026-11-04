@@ -388,3 +388,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-04 03:16] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-04T03-10-31.log) (turns=8, cost=$1.3133)
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-04): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 [2026-11-04 03:22] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-03-markets-preclose.md (turns=16, cost=$1.1659)
+[2026-11-04 03:37] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-11-04-0334.md (turns=22, cost=$2.3747)
