@@ -14,13 +14,13 @@ CONTACT = "Hoboken, NJ  |  917-703-1115  |  lionelke@shu.edu  |  linkedin.com/in
 EDU = dict(
     left="Seton Hall University, Stillman School of Business  |  South Orange, NJ",
     right="Expected May 2029",
-    sub="Bachelor of Science in Mathematical Finance  |  GPA: 3.9 / 4.0",
+    sub="Bachelor of Science in Mathematical Finance  |  Expected GPA: 3.8 / 4.0",
     honors="Business and Service Leadership Scholarship; 2x High School Chess Champion",
 )
-# EDU_MASTER -- Kenneth, 2026-11-03: "for my master resume put 3.7 gpa", then "just for the
-# master put 3.7". MASTER ONLY by his instruction; every other variant still reads EDU (3.9).
-# Same character count as the shared line, so it cannot move the fitted size.
-EDU_MASTER = dict(EDU, sub="Bachelor of Science in Mathematical Finance  |  GPA: 3.7 / 4.0")
+# GPA -- Kenneth, 2026-11-04 (OUTCRY seat): "for my resumes all of them put expected gpa of 3.8".
+# ALL variants, MASTER included. Supersedes 2026-11-03 "just for the master put 3.7" and the old
+# 3.9 on every other variant. EDU_MASTER is kept as a name so make_all.py needs no change.
+EDU_MASTER = dict(EDU)
 
 AUCTUS = dict(left="Auctus Systems & Ops  |  Hoboken, NJ", right="Jan 2026 – Present", sub="Founder")
 # 2026-09-02, Kenneth: "Stanton is lost, I didn't sign my first client yet." The closed-client

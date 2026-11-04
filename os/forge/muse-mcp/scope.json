@@ -1,0 +1,9 @@
+{
+  "_why": "What Meta's Muse may read. Kenneth's own notes only. server.py's hard-coded DENY list overrides this file: a root under areas/, os/, bin/, runtime/, inbox/, queue/, memory/, routing/, board/, .claude/, JARVIS/wiki/raw/ or JARVIS/wiki/pages/people/, or any file named like contact/deal/crm/lead/prospect/client/secret/token, makes the server refuse to start. Widening this file is a change ultron re-gates.",
+  "read": [
+    "compass.md",
+    "journal/daily",
+    "journal/weekly",
+    "JARVIS/wiki/pages/concepts"
+  ]
+}
