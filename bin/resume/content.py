@@ -109,7 +109,10 @@ WOW_B = {
  ],
 }
 
-UNITY = dict(left="Unity Management Co. / Trendsetters Foundation  |  Fayetteville, AR (Remote)",
+# Name corrected 2026-11-04: Kenneth confirmed the org is John Gaiters' Unity Brands Management LLC
+# (Unity Conference / Unity Summit, NW Arkansas; proceeds to Trendsetters Foundation). The old
+# "Unity Management Co." was not its real name. Sources: os/career/linkedin/2026-11-04-*.md.
+UNITY = dict(left="Unity Brands Management / Trendsetters Foundation  |  Fayetteville, AR (Remote)",
              right="Sep 2026 – Present",
              sub="Executive Assistant; Founding Father, Unity at Seton Hall")
 # Written from EXACTLY what Kenneth stated (2026-09-01), verbatim: "All I'm doing is just
@@ -155,7 +158,7 @@ UNITY_MASTER_B = [
 # project_unity_trendsetters, "Unity officer application"). STILL NOT CHARTERED -- keep the
 # in-progress wording until Seton Hall grants it (see the UNITY note above).
 UNITY_LEAD = dict(left="Unity Trendsetters at Seton Hall  |  South Orange, NJ",
-                  right="Sep 2026 – Present", sub="Founding Father")
+                  right="Sep 2026 – Present", sub="Founding Father, President")  # title per Kenneth's LinkedIn, 2026-11-04
 UNITY_LEAD_B = [
   "Founding Father of the Seton Hall chapter, the program's first, and carrying it through the university's chartering process.",
   "Designed the chapter's six-seat officer board, consolidating eight proposed roles and adding a Head of Communications to own outreach beyond social media.",
@@ -165,7 +168,7 @@ UNITY_LEAD_B = [
 # Numbers trace to the E-Club campaign: 69 contacts with crm: entrepreneurship /
 # campaign: eclub-ai-speakers-2026-10 in areas/network/contacts/, and 45 emails sent from SHU
 # Outlook on 2026-10-20. The event was POSTPONED -- never claim it happened or name a turnout.
-ECLUB = dict(left="Entrepreneurship Club  |  South Orange, NJ", right="Sep 2026 – Present",
+ECLUB = dict(left="SHU Entrepreneurship Club  |  South Orange, NJ", right="Sep 2026 – Present",  # name per Kenneth's LinkedIn, 2026-11-04
              sub="Head of Partnerships & Sponsorship")
 ECLUB_B = [
   "Lead the club's partnerships and sponsorship, building a 69-contact pipeline of founders and operators for its AI-for-startups speaker event.",

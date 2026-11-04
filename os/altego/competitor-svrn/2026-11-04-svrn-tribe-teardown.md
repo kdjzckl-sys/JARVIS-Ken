@@ -58,4 +58,38 @@ Kenneth: "reverse engineer svrn.tribe because he has things I want to be in my a
 - His user numbers, retention, or whether the Pass price is $9.99.
 - Whether the Replit backend holds up under load.
 
-Next step: once the laptop has restarted, open svrntribe.com in Chrome, walk it for two minutes on laptop and phone size, and record it, so Kenneth and PRISM are looking at the same thing before anything is built.
+Next step (done 01:55, below): open svrntribe.com in Chrome, walk it, and record it, so Kenneth and PRISM are looking at the same thing before anything is built.
+
+## Hands-on as a guest (2026-11-04, ~01:55 ET, laptop Chrome; recording: Downloads/svrn-tribe-guest-walkthrough.gif)
+No account created, nothing posted, nothing bought.
+
+**The flow a guest gets**
+1. A "cockpit" desktop: the app runs inside a phone frame in the middle; around it, SVRN Radio (spinning record, now playing), "Guest / Tribe Pass: Inactive", gold W A S D keycaps, a download-the-beta card, and the community chat ("Be the first to say hello": empty at this hour).
+2. Home inside the phone: 500 coins, 0/400 XP, a speedometer ("0.000 LY/sec"), "Next World: Safari, 2500 LY left", a Level 1 to 2 bar, a 3D isometric island, one big gold INCARNATE button beside your avatar, Sign in / Create account in small type, and an auto-rotating "Ritual Rooms" row of tiny 3D buildings (Gym, Kitchen, Meditation, Circadia, Track and Field, Yoga Studio, The Hive, Med-Spa, Vice Vault, Logos, Kindness).
+3. INCARNATE, then "First Voyage: Choose your character" (2 robed characters), then "Choose your first spirit" (2 companions in crystal orbs: Cleo Patro, Billy Bee).
+4. Then the account wall, personalized: "SVRN. It was about you... Billy Bee", email / username / password, promo opt-in, terms.
+5. Close it, and every room says "The spirit has awakened. Your first spirit is ready to meet you. CONTINUE TO ACCOUNT".
+
+**What he does well**
+- Investment before the ask: you pick a character and a companion, then the sign-up wall names your companion.
+- Every gate is story ("First Voyage", "Incarnate", "The spirit has awakened"), never "sign up to continue".
+- One visual rule: black, one gold, small letter-spaced caps, isometric 3D dioramas, animated gold warp streaks. Very little text on the home screen and one primary button.
+- Progress framed as travel: coins, XP, level, speed, distance to the next world.
+- The desktop gets ambient extras (radio, chat) around a phone-sized app instead of a stretched phone layout.
+
+**Where it's weak**
+- The page says "Click the screen, then use W A S D to explore", but nothing moved for a guest (the row of rooms advanced; the world didn't). A promise the guest can't use.
+- Decorative tiles that look tappable ("Next World") do nothing; Continue needed a second tap.
+- Everything with substance is behind the account; a guest gets no value before the ask.
+- Tiny labels (roughly 8-9 px) inside the phone frame on a laptop.
+- The live chat was empty, so "live" depends entirely on traffic.
+
+**Where Alt. Ego is already ahead**
+A guest gets the whole test and a real read before any ask, and our copy is honest. What we lack is his theatre: the story framing, the single-color discipline, the travel-style progress, and the desktop cockpit.
+
+**Proposals for Alt. Ego** (each becomes a live preview for Kenneth to approve or reject; none built):
+1. Story gate: before "Save your result", let the user claim their archetype, and write the gate in that voice ("The Rebel is waiting. Save it so it's yours.").
+2. Desktop cockpit: on a laptop, show the app phone-sized in the middle with your card and Brotherhood beside it, instead of stretching it.
+3. Higher-Self phases as a journey: XP, level and "next phase" distance, like his travel bar.
+4. Higher-Self rooms as small isometric buildings (needs an art decision: his gold-on-black vs our ratified violet/cyan/gold).
+5. A companion tied to the archetype (the shadow as a character), only if Kenneth wants it.
