@@ -151,3 +151,4 @@ Status values: queued / clerk / seats / tally / verdict / done.
   (evidence x7). ~83k tokens, 1.8 min. 1,975 MB ok, AC 19%: **seat 3 bezos DISPATCHED**.
   17:16 SEALED r1-bezos.md sha256 c19c612105692b484af31d1849ec6e16a8118bf00efad203d1dfb3d031ea12d6 (pre = post); vote block valid
   (evidence x10). ~93k tokens, 2.9 min. Then **1,194 MB free, commit 97.1% (BELOW)**, AC 24%: jobs waits on the two-read watch.
+  17:17 the watch cleared (1,669 then 1,907 MB); check 1,795 MB, commit 96.3%, AC 26%. **seat 4 jobs DISPATCHED**.
