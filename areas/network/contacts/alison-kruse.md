@@ -139,7 +139,7 @@ is claimed in the message; the ask is about her path, not her current seat.
 **Channel:** LinkedIn connection note to linkedin.com/in/alisonkruse. Kenneth sends it by hand.
 
 ```
-Hey Alison, you went from HSBC capital markets to Sustainable Banking Solutions at BofA, the NJ-school-to-markets path I'm trying to walk, and you sit on the SHU Alumni Board. Stillman sophomore, Math Finance. Could I call for 10 minutes Tue 10/27 or Thu 10/29 on how the HSBC years set that up?
+Hey Alison, you went from HSBC capital markets to Sustainable Banking Solutions at BofA, the NJ-school-to-markets path I'm trying to walk, and you sit on the SHU Alumni Board. Stillman sophomore, Math Finance. Could I call for 10 minutes Thu 11/19 or Tue 11/24 on how the HSBC years set that up?
 ```
 
 *Length (len(), 2026-10-15):* 295 characters, 50 words (body, greeting and sign-off excluded).
@@ -192,7 +192,7 @@ new contact — **this file already existed and was already overdue (`next_touch
 - 2026-09-10 — **Dedicated email hunt run and CLOSED NEGATIVE. No address is published anywhere reachable; none constructed.** Identity re-confirmed on two independent signals — SHU Alumni Board (`advancement.shu.edu/about/alumni-board.html`, "Alison Kruse '15 ... Director at Bank of America in the Sustainable Banking Solutions Group") and ICMA's 12th Annual Conference of the Principles speaker listing ("Director, Sustainable Solutions, Bank of America Securities"); FINRA CRD **6564015** resolves to Alison Jeanne Kruse at BofA Securities Inc., New York. **Surfaces checked and empty — do not re-run these:** ICMA both event pages (only `sustainabilitybonds@`/`events@`/`info@`/`education@icmagroup.org`), Future of Sustainable Investing 2023 speakers (`fsicon.com/2023-speakers` — the only address is a `user@domain.com` template placeholder), NYCEDC first-ever Green Bond release (she is quoted, no contacts block), SEC EDGAR full-text (hard zero, verified against a control term). `inbox: alumniboard@shu.edu` remains the only routed path and it reaches SHU, not her. Channel stays LinkedIn. No contact made.
 - 2026-07-28 — Sourced by extro from the SHU Alumni Board roster. No contact yet. First touch staged for 2026-09-14.
 - 2026-10-05 — First-party email retrieval pass (OUTCRY brief): NOTHING FOUND for this person; email: stays empty, email_pattern unchanged and still unverified. No public first-party document names her; EDGAR 0. firstname.lastname@bofa.com confirmed (BofA Q3-2025 release); whether her group uses bofasecurities.com is unresolved.
-- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-09-14 -> 2026-10-23. Gate: SEND. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Thu 11/19 or Tue 11/24). Old draft retired, not deleted. Send 2026-09-14 -> 2026-10-23. Gate: SEND. Nothing sent.
 - 2026-10-30 - first-party address search: none found (checked: https://advancement.shu.edu/about/alumni-board.html raw HTML, the only address is the Cloudflare-protected board inbox alumniboard@shu.edu; Bank of America prints no named sustainable-banking staff addresses, its sustainable-issuance page gives only the department inbox fixedincomeir@bofa.com; web search found nothing naming her with an address). Seat re-checked the same day: SHU alumni board still reads 'Alison Kruse is a Director at Bank of America in the Sustainable Banking Solutions Group, within the Global Corporate and Investment Bank.' email stays blank; alison.kruse@bofa.com remains an unobserved pattern.
 
 ## ⚠ pirate overlap
@@ -231,3 +231,6 @@ Two lines would answer it. I'm not asking for a referral.
 
 Kenneth
 ```
+
+## 2026-11-04 (extro daily)
+- Re-dated in place: call days Tue 10/27 / Thu 10/29 had passed; now Thu 11/19 or Tue 11/24 (same 22 characters, note stays at 295). **Send Tue 11-17.** Nothing sent.

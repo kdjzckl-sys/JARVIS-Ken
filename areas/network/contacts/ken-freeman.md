@@ -242,3 +242,6 @@ He is the contact where lateness costs the most.
   Manager" while his own firm's page says only **Portfolio Manager** — another
   instance of the snippet layer inflating a title. Recoverable if Kenneth ever
   wants a non-local buy-side door.
+
+## 2026-11-04 (extro daily)
+- New text written in `connect/drafts/2026-11-04.md` (section `ken-freeman`); it supersedes any earlier unsent text in this file. Nothing sent.

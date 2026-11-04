@@ -366,3 +366,6 @@ Call days are tied to send date 2026-10-16. If it goes out later, swap in the ne
 After sending: `py -3 bin/network/mark_sent.py albert-savastano` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).
 
 - 2026-10-20: The 10-15 call-ask draft named Tue 10/20 or Wed 10/21, and today is 10/20, so it is stale. Re-dated in `connect/drafts/2026-10-20.md`: the ask now reads "Tue 10/27 or Wed 10/28 at 4". The text is otherwise unchanged. Send Wed 10-21 or Thu 10-22. Nothing sent (extro-daily).
+
+## 2026-11-04 (extro daily)
+- New text written in `connect/drafts/2026-11-04.md` (section `albert-savastano`); it supersedes any earlier unsent text in this file. Nothing sent.

@@ -93,7 +93,7 @@ second ask.
   never messaged). One-door-per-house checked against the whole JPM-tagged set on disk; Gilbert
   Rodriguez (same firm, same queue, same day) deliberately left undrafted. LinkedIn message
   drafted, dated 2026-10-13 after a full JPM-collision sweep. Nothing sent.
-- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 10-13 -> 10-27, behind the four warm JPM threads. Gate associate: SEND. Nothing sent.
+- 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 11/17 or Wed 11/18). Old draft retired, not deleted. Send 10-13 -> 10-27, behind the four warm JPM threads. Gate associate: SEND. Nothing sent.
 
 ## Notes
 
@@ -110,7 +110,7 @@ Hey Anthony,
 
 We've been connected since February and never actually talked. Your profile has you as an Associate at JPMorgan Chase after your MBA.
 
-I'm a Seton Hall sophomore in Math Finance aiming at markets. Could I call you for 10 minutes Wed 11/4 or Thu 11/5 on what the MBA prepared you for, versus what you had to learn on the job?
+I'm a Seton Hall sophomore in Math Finance aiming at markets. Could I call you for 10 minutes Tue 11/17 or Wed 11/18 on what the MBA prepared you for, versus what you had to learn on the job?
 
 Kenneth
 ```
@@ -121,3 +121,6 @@ Call days are tied to send date 2026-10-27. If it goes out later, swap in the ne
 **Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop.
 Seat is LinkedIn-stated only; the draft asserts nothing beyond "Associate at JPMorgan Chase after your MBA" (export).
 After sending: `py -3 bin/network/mark_sent.py anthony-gonzalez` (if the file already carries a `first_touch`, mark_sent reports SKIPPED; log the send as a touchpoint instead).
+
+## 2026-11-04 (extro daily)
+- Re-dated in place: call days were Wed 11/4 / Thu 11/5 (today and tomorrow); now Tue 11/17 or Wed 11/18. **Send Thu 11-12.** Nothing sent.

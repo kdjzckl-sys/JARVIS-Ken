@@ -102,3 +102,10 @@ After sending: `py -3 bin/network/mark_sent.py denzel-boateng` (if the file alre
 
 ## 2026-10-21 (extro daily)
 - Re-dated / rewritten in `connect/drafts/2026-10-21.md` (call days in the 10-15 text had passed or were too close). That section supersedes the 10-15 call-ask here. Nothing sent.
+
+## 2026-11-04 (extro daily)
+- Superseded by the text below (10/28-10/29 call days passed; 'just closed' was stale for a June half-year). **Send Tue 11-10.** Nothing sent.
+
+> Hey Denzel, your profile has you as a Global Markets Summer Analyst at BBVA, the seat I'm chasing for summer 2028, and BBVA CIB posted a record first half. I'm a Math Finance sophomore at Seton Hall. Would a call Thu 11/12 or Tue 11/17 work, to hear how you landed it?
+
+- Gate `--level analyst`: MASS 5 / SIGNAL 59, **REWRITE**. 52 words incl. greeting and sign-off, 268 characters (len()). Only flag is ANCHOR (cannot judge): stdin mode carries no recipient facts; the hook is the fact named in the Channel line.

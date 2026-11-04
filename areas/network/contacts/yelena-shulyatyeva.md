@@ -224,3 +224,6 @@ Call days are tied to send date 2026-10-22. If it goes out later, swap in the ne
 **Follow-up:** If no reply 7 business days after it actually goes out, one in-thread follow-up with new information and no re-ask of the call; then stop. This replaces the absolute-dated trigger in the older section.
 
 After sending: `py -3 bin/network/mark_sent.py yelena-shulyatyeva`. A reply or booked call: `py -3 bin/network/mark_reply.py yelena-shulyatyeva [--booked]`.
+
+## 2026-11-04 (extro daily)
+- New text written in `connect/drafts/2026-11-04.md` (section `yelena-shulyatyeva`); it supersedes any earlier unsent text in this file. Nothing sent.

@@ -5510,3 +5510,8 @@ The queue was regenerated at 12:16 and carried two moves this morning's pass had
 - Part B: 2 re-open drafts (michelle-tong, curtis-langdon).
 - contacts_total (files with `network:`, recounted at write time): 677.
 - Drafts: `connect/drafts/2026-11-02.md`. Nothing sent.
+
+## 2026-11-04 extro daily pass
+- Connect queue: 8 extro moves worked (2 report_back texts, 3 open drafts fixed in place, 3 held with reasons: christine-milano, tessa-benson-greenwald, ken-maruri unchanged/sends today). 23 follow-ups: 4 new texts (deen-hussain, ken-freeman, petter-kolm, yelena-shulyatyeva), 19 already staged.
+- Sourced 2: amanda-brogan, brandon-labanca (1 vp, 1 recruiter). Under target: export's junior markets rows are exhausted; next pass needs a public surface.
+- Drafted 8 new texts in `connect/drafts/2026-11-04.md`. Give: FOMC engine Dec-9 call, P(hike) 90.5%. Nothing sent.
