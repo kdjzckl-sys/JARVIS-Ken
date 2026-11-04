@@ -32,10 +32,14 @@ Resource rule (forge MEMORY 2026-10-12/10-29): seats in parallel only above the 
 with sealed votes. Never during a battery discharge with nobody at the box.
 
 ## Queue
+Step 1 (chair): **all 24 PITCH.md written 2026-11-04**, each at `os/forge/ventures/<id>/council/2026-11-04/PITCH.md`.
+Per venture after that: clerk (FACTS.md) -> 7 seats round 1 -> tally -> round 2 if 3-4 -> VERDICT.md -> tally --apply.
+Status values: queued / clerk / seats / tally / verdict / done.
+
 | # | Venture | Owner | Effect | Prototype | Status |
 |---|---|---|---|---|---|
-| 1 | trading-floor | forge | can move | repo build | queued |
-| 2 | friday | forge | can move | repo build | queued |
+| 1 | trading-floor | forge | can move | repo build | clerk (dispatched 11-04) |
+| 2 | friday | forge | can move | repo build | clerk (dispatched 11-04) |
 | 3 | autism-dating-app | forge | can move | stark builds | queued |
 | 4 | warrant | forge | advisory (ratified) | warrant-site console | queued |
 | 5 | defense-intel | forge | advisory (ratified) | prototype/ | queued |

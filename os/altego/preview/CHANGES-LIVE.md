@@ -1,0 +1,6 @@
+# What PRISM changed, live
+
+One line per change, written the moment it's saved: time, what changed, and why. The preview window shows these newest first, and both devices reload by themselves. Kenneth says "stop" or "undo that" at any point.
+
+- 2026-11-04: preview set up. Showing the working copy feat/price-tap-2026-11-02 (= what is live now, plus the unpushed price card). No product changes made yet.
+- 2026-11-04 01:10: preview layout: laptop and phone side by side so both fit your window. (Preview tool only, not the app.)
