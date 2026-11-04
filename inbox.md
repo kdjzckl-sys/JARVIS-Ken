@@ -433,3 +433,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-03 14:29] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-03-markets-midday.md (turns=25, cost=$1.3056)
 [2026-11-03 15:35] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-03-markets-preclose.md (turns=15, cost=$1.0333)
 - [P1] auto-commit FAILED at git add (2026-11-03): fatal: unable to write loose object file: No space left on device. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)
+- [2026-11-03 19:12] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-11-04 00:21] [CLIP-REVIEW] **Fujifilm to boost tape production 5x as AI fuels archiving demand** -- auto-ingest returned no verdict (`SKIPPED — clipping body empty, no article content captured.`), run `/ingest 2026-11-02-fujifilm-to-boost-tape-production-5x-as-ai-fuels-archiving-d` manually
