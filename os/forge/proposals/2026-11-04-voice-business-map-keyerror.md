@@ -20,7 +20,10 @@ against the map with an AST parse, not by hand.
 - 11-02 05:53 -> 05:55 hunter, "SIG Predictions Cup closes 11-04", KeyError 'hunter'
 - 11-03 13:57 -> 14:00 hunter, "SIG Predictions Cup closes TOMORROW 11-04 (packet ready)", KeyError 'hunter'
 
-All three were deadline walk-throughs, and none of them landed through the bus. The SIG Predictions Cup closes **today, 11-04**.
+All three were deadline walk-throughs, and none of them landed through the bus. The damage was narrower than it looks: OUTCRY
+checked on 11-04 and found that hunter's own run wrote its role file (areas/career/roles/sig-predictions-cup-2026.md, 11-03
+13:58) before the crash. What got lost was the bus brief, the state.md line and a successful dispatch_result. For an agent that
+writes no file of its own, though, the whole response is lost. The fix stands.
 
 ## Patch (two parts; the second one is the fix that matters)
 
