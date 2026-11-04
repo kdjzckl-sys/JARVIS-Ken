@@ -102,6 +102,9 @@ Status values: queued / clerk / seats / tally / verdict / done.
   (evidence x9). ~97k tokens, 2.6 min. 1,884 MB ok, AC 66%: **seat 7 musk DISPATCHED**.
 - 02:39 musk in. Unsealed 6/6 MATCH; restate check passed; tally KILL 0-7; VERDICT.md written; `--apply` wrote the council field, stage untouched.
   02:45: 902 MB free (BELOW), AC 75%. Autism render + clerk wait on the re-armed watch.
+  Later: Claude Code KILLED that RAM watch because the box went critically low on memory while the session sat idle. Per the harness, it is not
+  re-armed without Kenneth's say-so. **Resume point: autism-dating-app.** Render prototype/index.html (headless, above the floor), then the clerk.
+  Nothing is in flight: no seat open, no sealed files outstanding (warrant's .sealed-2026-11-04/ is empty).
 - After warrant: autism-dating-app. Render prototype/index.html once (it was never rendered) before the clerk. A headless browser costs RAM, so do it only above the floor.
   02:05 static check, no browser: all 5 CDN scripts are exact-pinned; there is no fetch/XHR/beacon. The `data-presets="tsx,react"` tag is NOT a
   blank-page bug. Babel 7.24.7 has no built-in `tsx` (read from the pinned bundle's preset table), but index.html:275 registers it
