@@ -11,11 +11,19 @@
 - **WF2, build.** Five parallel Sonnet builders (creative, generation pipeline, channel setup, distribution automation, growth plus analytics) all code against `contracts/`, then one Opus integrator verifies and writes `LAUNCH.md`.
 - **Token discipline.** Finders write their full reports to disk and pass only a dense digest forward. Builders read one strategy file, not five reports. Opus runs only where a stage judges.
 
-## Gates (Kenneth's, not the fleet's)
-- **Accounts.** Kenneth creates the YouTube, IG, TikTok and FB accounts himself, along with their OAuth tokens. The fleet never creates accounts.
-- **Spend on generation.** Kenneth decided on 2026-06-20 to take Higgsfield out of the Alt. Ego stack, so any paid video tier needs his yes.
-- **Never post through Kenneth's existing IG connector token.** It belongs to his own account. This channel gets its own credentials.
-- **Posting.** Kenneth asked for full automation of this channel. The 2026-10-26 proven-template rule covers @altdotego and Auctus only, so it doesn't apply here. The poster ships dry-run by default and goes live once the accounts and tokens exist.
+## Gates. Updated 2026-11-04; see `decisions/2026-11-04-ai-baby-reels-autonomous.md`
+Kenneth's words: *"you can create the accounts, just use claude code, runway etc to creat the videos you post them etc"*
+- **Paid generation is authorized** for this venture: Runway, Veo, Kling, Higgsfield, ElevenLabs. The launch-week cap is $150 and every paid call goes in `spend.log`.
+- **Auto-posting is authorized** on this venture's own accounts.
+- **Kenneth still creates the accounts and does the OAuth consents.** Agents may not create accounts or enter passwords, even with his authorization. Agents prepare every field so his part is paste-only.
+- **Kenneth buys credits.** Agents never enter card details.
+- **Never post through Kenneth's existing IG connector token.** This channel gets its own credentials.
+
+## What's actually on the box (checked 2026-11-04)
+- **Higgsfield** has 1.64 credits on the free plan, which is effectively zero.
+- **No Runway key** exists anywhere.
+- **ElevenLabs and Gemini keys** exist in `jarvis-voice/.env` and the hermes profiles. Whether the Gemini key's billing covers Veo is still unprobed.
+- **No Chrome browser** is connected to the claude-in-chrome extension.
 
 ## Day-7 success = reels live, not briefs written
 This repo's recorded failure mode is building the factory and never shipping: 209 reels produced and 0 posted, plus WARRANT's 0-impression read. The day-7 bar is posts on the platforms with measured views.
