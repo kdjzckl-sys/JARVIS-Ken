@@ -63,6 +63,10 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   checklist item touched. Still waiting on Kenneth to free real C: space (see memory
   `project_c_drive_space_map`) — not re-running this on a timer until there's an actual signal of
   headroom.
+  **Re-checked 2026-11-04 (stark, later same day):** ~189.4 MB free (189,431,808 bytes) — flat, still
+  >15x under the 3 GB floor. RAM also tight this pass (handoff pulse: ~1.78 GB free, floor 1.5 GB).
+  Still blocked, no checklist item touched. Same unresolved condition as every prior pass; holding
+  until Kenneth frees C: space.
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)
