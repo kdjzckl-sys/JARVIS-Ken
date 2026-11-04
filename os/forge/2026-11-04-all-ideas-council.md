@@ -147,3 +147,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   (exact template; the run dir held only PITCH, FACTS and render/). Seal: `py -3 -I <scratchpad>/seal.py seal <run dir> <seat>`.
   17:10 SEALED r1-graham.md sha256 02a29463579ed46888b8a41b0fa238372dce55c8d08b418a371e51bfc0cd1f8d (pre = post); vote block valid
   (evidence x8). ~65k tokens, 2.3 min. 1,923 MB ok, AC 16%: **seat 2 thiel DISPATCHED**.
+  17:12 SEALED r1-thiel.md sha256 9a84d05d804e730d9ee3bd44a57e00553262ee348dd161692be96653daf16699 (pre = post); vote block valid
+  (evidence x7). ~83k tokens, 1.8 min. 1,975 MB ok, AC 19%: **seat 3 bezos DISPATCHED**.
