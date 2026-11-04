@@ -324,7 +324,7 @@
       "name": "FRIDAY",
       "one_liner": "Live meeting copilot: a heads-up overlay hidden from screen capture that hears both sides of a call and answers in under a second",
       "owner": "forge",
-      "stage": "prototype",
+      "stage": "parked",
       "home": [
         "jarvis-friday/ (run-friday.ps1)"
       ],
@@ -334,7 +334,14 @@
         "source": "jarvis-friday/README.md; git log jarvis-friday (added 2026-08-04); os/registry.py who jarvis-friday"
       },
       "kill_check": null,
-      "council": null
+      "council": {
+        "date": "2026-11-04",
+        "verdict": "KILL",
+        "tally": "0-7",
+        "rounds": 1,
+        "run": "os/forge/ventures/friday/council/2026-11-04"
+      },
+      "parked_reason": "Pitch Council KILL 0-7 on 2026-11-04"
     },
     {
       "id": "leadgen-enterprise",

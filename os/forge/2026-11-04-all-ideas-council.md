@@ -39,8 +39,8 @@ Status values: queued / clerk / seats / tally / verdict / done.
 | # | Venture | Owner | Effect | Prototype | Status |
 |---|---|---|---|---|---|
 | 1 | trading-floor | forge | can move | LIVE since 10-20 (trading-floor-sim.vercel.app) | **done**: KILL 0-7, parked (venture only; the live tool is untouched) |
-| 2 | friday | forge | can move | repo build | seats: 7 dispatched in parallel 11-04. FACTS.md 42 cites, 5 UNSOURCED; PITCH corrected before round 1 (no real-meeting use on record) |
-| 3 | autism-dating-app | forge | can move | stark builds | queued |
+| 2 | friday | forge | can move | repo build | **done**: KILL 0-7, parked (venture only; the personal tool and its P0 are unaffected) |
+| 3 | autism-dating-app | forge | can move | stark builds | prototype (stark dispatched 11-04) |
 | 4 | warrant | forge | advisory (ratified) | warrant-site console | clerk (dispatched 11-04) |
 | 5 | defense-intel | forge | advisory (ratified) | prototype/ | queued |
 | 6 | holdfast | forge | advisory (ratified) | none: clean-room rule bars stark (decision 2026-10-07 D2.3) | queued |
@@ -70,3 +70,4 @@ Status values: queued / clerk / seats / tally / verdict / done.
 ## Results
 (One line per venture as it lands: verdict, tally, effect applied, VERDICT.md path.)
 - trading-floor: **KILL 0-7** (4 HIGH / 3 MEDIUM, 1 round). Applied: prototype -> parked. Reopen: at least 3 of 10 hand-delivered S&T candidates come back unprompted or pay; check 2026-12-05. os/forge/ventures/trading-floor/council/2026-11-04/VERDICT.md
+- friday: **KILL 0-7** (7 HIGH, 1 round). Applied: prototype -> parked. Reopen: after ultron clears the inbox.md P0, Kenneth uses a live answer in at least 5 of his next 8 real calls; check 2026-12-04. os/forge/ventures/friday/council/2026-11-04/VERDICT.md
