@@ -1,5 +1,7 @@
 # Unity Trendsetters x Nasdaq - save-the-date flyer
 
+> **MOVED 2026-11-03: the event is now Wed Dec 2, 2:30 PM** (Kenneth + Gaiters). This flyer says Nov 9, so don't use it. See `../journey-campaign/CAMPAIGN.md`.
+>
 > **HOLD 2026-10-29 (OUTCRY): Jeff Thomas (Nasdaq) is OUT for Nov 9.** Nasdaq's EA told Gaiters at 13:36 ET. Don't use this flyer until the replacement is settled. See `../journey-campaign/CAMPAIGN.md`. 14:23 ET: Gaiters asked Nasdaq (cc Jeff) for another Nov 9 slot or Thu 11-05 / Fri 11-06 / later that week. No answer yet.
 
 Built 2026-09-20. A4 portrait, date/place/time all TBA by instruction.
