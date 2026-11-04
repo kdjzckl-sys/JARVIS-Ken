@@ -13,7 +13,7 @@ first size that holds one page is the largest one that does.
     python bin/resume/fit.py            # fit, build, export PDFs, report
     python bin/resume/fit.py --no-pdf   # sizes only, skip the Word PDF export
 """
-import argparse, os, sys
+import argparse, os, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_all as M
@@ -48,20 +48,43 @@ class Word:
         self.app.Visible = False
         self.app.DisplayAlerts = 0
 
+    @staticmethod
+    def _copy(path):
+        # 2026-11-04: when Word dies with a file open (reaper, MemoryError, RPC fault) it
+        # records that PATH under Resiliency\DisabledItems, and every later Open of it stops
+        # on "The last time you opened '<file>', it caused a serious error. Do you still want
+        # to open it?" -- a modal DisplayAlerts=0 does not suppress, so the hidden run hangs
+        # forever. Opening a fresh per-call copy means a crash can only flag a throwaway name.
+        import uuid
+        tmp = os.path.join(os.path.dirname(path), "_fit-%s.docx" % uuid.uuid4().hex[:12])
+        shutil.copyfile(path, tmp)
+        return tmp
+
+    @staticmethod
+    def _drop(tmp):
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+
     def pages(self, path):
-        d = self.app.Documents.Open(path, False, True)
+        tmp = self._copy(path)
+        d = self.app.Documents.Open(tmp, False, True)
         try:
             return int(d.ComputeStatistics(WD_STAT_PAGES))
         finally:
             d.Close(0)
+            self._drop(tmp)
 
     def to_pdf(self, path):
         pdf = os.path.splitext(path)[0] + ".pdf"
-        d = self.app.Documents.Open(path, False, True)
+        tmp = self._copy(path)
+        d = self.app.Documents.Open(tmp, False, True)
         try:
             d.ExportAsFixedFormat(OutputFileName=pdf, ExportFormat=WD_FORMAT_PDF)
         finally:
             d.Close(0)
+            self._drop(tmp)
         return pdf
 
     def quit(self):
