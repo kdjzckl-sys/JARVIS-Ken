@@ -78,6 +78,9 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   (175,751,168 bytes) — still falling, still >17x under the 3 GB floor. This session's RAM pulse was also
   critical (358 MB free, floor 1500 MB, commit 99%, battery 27%) — a third, severe, independent stop condition.
   No worktree created, no checklist item touched, no build step run. Holding; not re-running on a timer.
+  **Re-checked 2026-11-04 (stark, fifth pass same day):** ~172.6 MB free — same critical range as every
+  pass today, still >17x under the 3 GB floor. RAM fine this pass (2.6 GB free). Unchanged condition;
+  still blocked, no checklist item touched. Needs Kenneth to free real C: space before this goal can move.
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)
