@@ -118,8 +118,22 @@ Status values: queued / clerk / seats / tally / verdict / done.
   Mattr, Atypikoo. Closest failure: Spoony (ND social, shutdown 2026-04).
 - 16:19 **ultron P3-3 ruling DISPATCHED** (2,267 MB, AC 32%) -> os/forge/audits/2026-11-04-altego-p3-3-ruling.md. Then the autism seats,
   sequential + sealed (seal dir os/forge/ventures/autism-dating-app/council/.sealed-2026-11-04/).
+- ~16:35 ultron P3-3 ruling DONE: os/forge/audits/2026-11-04-altego-p3-3-ruling.md. **P3-3 STAYS OPEN** (render.yaml at bf11507 pins
+  NODE_VERSION; Node 20 ICU < Unicode 16, so 27 chars fold in PG lower() but not in JS). P3-4 CLOSED (fixed). Two provisional P2s:
+  the code path is guessable with RESEND unset (ANVIL verified at bf11507 server/routes/auth.js: the auth_magic_links row is inserted
+  BEFORE sendMagicLink and the catch swallows the failure); prod Node may be EOL (20). Routed to PRISM: os/forge/routed/2026-11-04-p3-3-ruling-to-prism.md.
+- **Kenneth 16:36: "stop and continue after i restart my computer."** RESUME POINT after the reboot:
+  1. Re-arm push: `py -3 -I os/forge/push-relay/relay.py wait` (background).
+  2. Check PRISM got the ruling brief (routed file above); re-send if its seat restarted.
+  3. Autism seats round 1, sequential + sealed: graham thiel bezos jobs andreessen hoffman musk (PITCH, FACTS and render/ are ready;
+     nothing sealed yet). Then tally, VERDICT, `tally.py --apply` (forge idea-stage: KILL parks, GREENLIGHT -> validating).
+  4. Then queue row 5 (defense-intel).
 - After warrant: autism-dating-app. Render prototype/index.html once (it was never rendered) before the clerk. A headless browser costs RAM, so do it only above the floor.
   02:05 static check, no browser: all 5 CDN scripts are exact-pinned; there is no fetch/XHR/beacon. The `data-presets="tsx,react"` tag is NOT a
   blank-page bug. Babel 7.24.7 has no built-in `tsx` (read from the pinned bundle's preset table), but index.html:275 registers it
   (`typescript` + isTSX/allExtensions) before the babel block runs. Running the pinned Babel on the block in node was blocked by the
   classifier [Code from External], and nothing was routed around it. Still unproven: TS type-strip and runtime errors. Only a render settles those.
+- 16:38 the keeper revived ANVIL after the 16:36 reboot (pid 7716). Resume steps 1-2 done: the push relay watcher is armed, and the P3-3
+  ruling was re-sent to the live PRISM seat [29e87d], whose seat had restarted. Seal helper rewritten as scratchpad seal.py (the old seal.sh
+  was lost with the scratchpad). Tested on copies: graham's warrant hash reproduced (6316efd0...), and a wrong-seat file was refused.
+  16:4x: **AC Offline, battery 14% and falling, free RAM 1,665 MB.** Autism seats HELD. A watch fires on AC + 1,500 MB. Nothing in flight.
