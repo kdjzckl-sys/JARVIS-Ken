@@ -1,6 +1,6 @@
 {
   "_about": "Every startup project and idea Kenneth has, one entry each. The venture wheel (bin/wheel/venture-wheel.ps1) reads this live; /greenlight writes `council` back via tally.py --apply. Facts only: every status line cites its source. Stages: idea, research, prototype, validating, building, beta, live, parked, killed. `owner` is the OS whose console opens when Kenneth enters it from the wheel; a venture another OS owns opens THERE, not in ANVIL. Add one: new entry here + a folder os/forge/ventures/<id>/ (or pick '+ new idea' on the wheel).",
-  "updated": "2026-11-01",
+  "updated": "2026-11-04",
   "ventures": [
     {
       "id": "warrant",
@@ -207,7 +207,7 @@
       "name": "Trading Floor",
       "one_liner": "Paper-trading sim for both sides of a desk: market making and execution on one shared limit order book, calibrated to real tape",
       "owner": "forge",
-      "stage": "prototype",
+      "stage": "parked",
       "home": [
         "C:/Users/lionelke/Downloads/trading-floor (dev :3043)",
         "projects/trading-floor.md"
@@ -218,7 +218,14 @@
         "source": "trading-floor git log 977bc47 + push to origin 2026-10-16; tsc --noEmit --incremental false and vitest run, ANVIL 2026-10-16; projects/trading-floor.md"
       },
       "kill_check": null,
-      "council": null
+      "council": {
+        "date": "2026-11-04",
+        "verdict": "KILL",
+        "tally": "0-7",
+        "rounds": 1,
+        "run": "os/forge/ventures/trading-floor/council/2026-11-04"
+      },
+      "parked_reason": "Pitch Council KILL 0-7 on 2026-11-04"
     },
     {
       "id": "fomc-engine",
