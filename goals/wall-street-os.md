@@ -16,6 +16,24 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-04, stark, 16th pass)
+Re-verified, no change from the 15th pass earlier today - nothing to check off.
+`mcp__neon__list_projects` (unscoped, 50-limit) still exactly the same 5 projects (Auctus-Portal /
+Alt-Ego / auctus-portal-verify / WOW Brand Cockpit / Rev Engine), no wall-street-os - Postgres
+parity stays blocked on Kenneth's hands item 4. Worktree (`wso-worktree-stark`) clean on
+`feat/accounts-connectors` @ `173bc22` (the 15th pass's committed check-signal-receipts.ts fix),
+unchanged. Session opened under a live memory-pressure handoff warning AND 6% battery (a new
+condition, not present in any prior pass's note); live check via `Get-CimInstance
+Win32_OperatingSystem` confirmed **~2106MB free (2,157,364 KB), floor 1500**, commit 84.1% -
+essentially the same margin as the 15th pass's 2097MB, which already deferred `next build` /
+`tsc --noEmit` / the smoke gate to "next pass, with more RAM headroom." This pass has no more
+headroom than that, plus a critical battery level on top of it, so the same deferral applies:
+did git-only/MCP-read verification only, no build, no npm install, no new subagents. **Still
+leaving the W2 checklist box unchecked** pending a pass with genuinely more RAM (and the laptop
+plugged in) to run `npm run check:receipts && npm run typecheck && powershell -File
+bin/loops/gates/wall-street-os-smoke.ps1 -AppDir C:\Users\lionelke\Downloads\wso-worktree-stark`
+and check it off if all three stay green.
+
 ## Status note (2026-11-04, stark, 15th pass)
 Verified increment on W2 (Beat Relip, not the checklist's first item - Postgres parity stays
 blocked exactly as scoped below, re-confirmed read-only this pass: no new Neon project, nothing
