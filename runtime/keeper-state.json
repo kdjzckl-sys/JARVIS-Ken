@@ -12,7 +12,7 @@
    "remote": false,
    "sessionId": "5170f515-51f6-40ec-ab9b-281273303c82",
    "state": "alive",
-   "lastSeen": "2026-11-04T01:47:32"
+   "lastSeen": "2026-11-04T01:51:29"
   },
   "ANVIL": {
    "pid": 12268,
@@ -25,8 +25,11 @@
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\walls.settings.json",
    "remote": true,
    "sessionId": "a2501e0b-0d61-4f2d-834f-d5a4ee0cab05",
-   "state": "alive",
-   "lastSeen": "2026-11-04T01:47:32"
+   "state": "reviving",
+   "lastSeen": "2026-11-04T01:47:32",
+   "diedAround": "2026-11-04T01:47:32",
+   "cause": "exited",
+   "revivedAt": "2026-11-04T01:49:33"
   },
   "TORQUE": {
    "pid": 19696,
@@ -56,32 +59,11 @@
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\altego\\walls.settings.json",
    "remote": false,
    "sessionId": null,
-   "state": "alive",
-   "lastSeen": "2026-11-04T01:47:32"
-  },
-  "9573c6e3-8dcc-470e-b029-0a57c50597f0": {
-   "pid": 22932,
-   "start": "2026-11-03T14:26:22",
-   "shellPid": 664,
-   "shellStart": "2026-11-03T14:26:16",
-   "type": "tab",
-   "sessionId": "9573c6e3-8dcc-470e-b029-0a57c50597f0",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-40",
-   "state": "alive",
-   "lastSeen": "2026-11-04T01:47:32"
-  },
-  "085df994-1495-42da-bb88-3b4ab8466296": {
-   "pid": 3404,
-   "start": "2026-11-03T15:18:42",
-   "shellPid": 3564,
-   "shellStart": "2026-11-03T15:17:50",
-   "type": "tab",
-   "sessionId": "085df994-1495-42da-bb88-3b4ab8466296",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-b5",
-   "state": "alive",
-   "lastSeen": "2026-11-04T01:47:32"
+   "state": "reviving",
+   "lastSeen": "2026-11-04T01:47:32",
+   "diedAround": "2026-11-04T01:47:32",
+   "cause": "exited",
+   "revivedAt": "2026-11-04T01:49:33"
   }
  },
  "history": {
@@ -89,7 +71,7 @@
    "2026-11-04T00:21:31"
   ],
   "ANVIL": [
-   "2026-11-04T00:23:28"
+   "2026-11-04T01:49:33"
   ],
   "aa137e4a-bdda-4fa2-905f-9b5604edb510": [
    "2026-11-01T22:29:30"
@@ -98,6 +80,9 @@
    "2026-11-01T22:29:30",
    "2026-11-01T23:09:27",
    "2026-11-01T23:15:29"
+  ],
+  "PRISM": [
+   "2026-11-04T01:49:33"
   ]
  },
  "released": [
@@ -106,5 +91,5 @@
   "ed79332a-b244-4756-9afe-d1a304e1245a",
   "0620055d-ec87-4724-b0ff-b524801c4e1f"
  ],
- "lastTick": "2026-11-04T01:47:32"
+ "lastTick": "2026-11-04T01:51:29"
 }

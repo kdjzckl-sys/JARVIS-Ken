@@ -16,6 +16,33 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-04, stark, 15th pass)
+Verified increment on W2 (Beat Relip, not the checklist's first item - Postgres parity stays
+blocked exactly as scoped below, re-confirmed read-only this pass: no new Neon project, nothing
+to do without Kenneth's hands item 4). Found uncommitted WIP already sitting in
+`wso-worktree-stark` on `feat/accounts-connectors` (receipted "why now" chips: `lib/signals/receipt.ts`,
+`scripts/check-signal-receipts.ts`, wired into badges.tsx/PipelineBoard.tsx/TerminalTable.tsx/
+company page/localStore/pgStore/types) - not logged in any prior status note, so presumably an
+earlier unlogged pass today. Ran `npx tsx scripts/check-signal-receipts.ts`: **FAILED first run**
+(10/11, "prose evidence with no record pointer returns null" failed) - a real bug, not a flaky
+test: the third RECORD_PATTERNS regex had optional `#`/`:` separators, so plain prose like "State
+filing indicates the entity is exploring a sale process" false-matched "filing" + the next word as
+a receipted record pointer - exactly the false-positive W2 exists to prevent. Fixed by making the
+separator mandatory. Re-ran: **11/11 PASS**. Manually traced every `topSignals` construction site
+(localStore.ts, pgStore.ts) and all 4 `SignalChip` call sites for type consistency with the new
+required `evidence`/`detectedAt` fields - all consistent. Committed (173bc22) on
+`feat/accounts-connectors`.
+**Did NOT run `next build` / `tsc --noEmit` / the smoke gate this pass** - session opened under a
+live memory-pressure handoff warning; `Get-CimInstance Win32_OperatingSystem` confirmed ~2097MB
+free (floor 1500, commit 82%), tighter than the hook's cached 2384MB and consistent with every
+prior pass's reasoning for skipping builds under this condition. **Leaving the W2 checklist box
+unchecked** - every other item on this checklist was only marked DONE after a green `next build`
++ smoke gate, and the offline unit check alone doesn't clear that bar (it doesn't catch a type
+error at the Next.js build boundary, e.g. a server/client component split issue in the new
+`SignalChip` prop wiring). **Next pass, with more RAM headroom:** run
+`npm run check:receipts && npm run typecheck && powershell -File bin/loops/gates/wall-street-os-smoke.ps1 -AppDir C:\Users\lionelke\Downloads\wso-worktree-stark`
+and check the box off if all three stay green.
+
 ## Status note (2026-11-03, stark, 14th pass)
 Re-verified, no change from the 13th pass earlier today - nothing to check off. `mcp__neon__list_projects`
 (unscoped, 50-limit) still exactly the same 5 projects (Auctus-Portal / Alt-Ego /
