@@ -44,4 +44,6 @@ Hand them your phone on alt-ego.org. Say nothing after "take this, I want to wat
 Save rows to `os/altego/csuite/interviews/sit-alongs.md` (PRISM reads them; nothing leaves the box).
 
 ## Read
-`node os/altego/csuite/scoreboard.mjs` shows Asked vs Unasked and the card loop. Per-arm finishers: the CHANNELS rows for ep111/121 (A) vs ep112/122 (B). With 40 sends per arm, treat any difference under 3 finishers as noise.
+`node os/altego/csuite/scoreboard.mjs` shows Asked vs Unasked and the card loop. Per-arm finishers: the CHANNELS rows for ep111/121 (A) vs ep112/122 (B). At 5 sends per arm (option A, 11-02), arm A vs arm B is NOT a readable comparison: any per-arm difference is noise. The 11-15 read is the pooled one: **fewer than 3 of the 10 start -> change the offer**. A per-arm read needs about 40 sends per arm.
+
+**New since 11-04 (live bf11507):** finishers now see a "Coming next" card under Enter Your Worlds (Core $19.99 / Circle $49.99, "nothing is charged"). The kit's messages don't mention price, and shouldn't. The scoreboard's price_view / price_tap counts are a side read on the same 10 sends, not a second kill line.

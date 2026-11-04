@@ -105,6 +105,11 @@ Status values: queued / clerk / seats / tally / verdict / done.
   Later: Claude Code KILLED that RAM watch because the box went critically low on memory while the session sat idle. Per the harness, it is not
   re-armed without Kenneth's say-so. **Resume point: autism-dating-app.** Render prototype/index.html (headless, above the floor), then the clerk.
   Nothing is in flight: no seat open, no sealed files outstanding (warrant's .sealed-2026-11-04/ is empty).
+- ~15:55 Kenneth "plugged in, go", but Windows reads AC **Offline**, battery 19%. A watch starts the autism render on AC + 1,500 MB.
+  Render script: scratchpad/scripts/render-proto.cjs (headless shell 1234, 414 px, screenshots into the run dir's render/).
+- **Interleaved (one subagent at a time):** PRISM asked for ultron's ruling on Alt. Ego P3-3 "closed by evidence"
+  (os/altego/routed/2026-11-04-p3-3-closed-by-evidence.md; no code change, nothing blocked). Order: autism render -> autism
+  clerk -> **ultron P3-3 ruling** -> autism seats.
 - After warrant: autism-dating-app. Render prototype/index.html once (it was never rendered) before the clerk. A headless browser costs RAM, so do it only above the floor.
   02:05 static check, no browser: all 5 CDN scripts are exact-pinned; there is no fetch/XHR/beacon. The `data-presets="tsx,react"` tag is NOT a
   blank-page bug. Babel 7.24.7 has no built-in `tsx` (read from the pinned bundle's preset table), but index.html:275 registers it
