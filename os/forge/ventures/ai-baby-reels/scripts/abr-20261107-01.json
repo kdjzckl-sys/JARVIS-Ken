@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261107-01",
+  "series": "nap-time-pod",
+  "episode": 1,
+  "template": "podcast",
+  "title": "What \"Per My Last Email\" Really Means",
+  "premise": "Margot and Lolo translate passive-aggressive office email phrases into their real meanings.",
+  "premise_key": "translating-passive-aggressive-office-emails",
+  "topic_tags": [
+    "office-email",
+    "workplace"
+  ],
+  "cast": [
+    "margot",
+    "lolo"
+  ],
+  "hook": {
+    "text": "\"Per my last email\" means I'm furious.",
+    "frame1_visual": "Margot mid-sentence at her boom-arm mic, one finger raised, Lolo already nodding gravely beside her, neon NAP TIME POD sign glowing behind."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "hero_clip",
+      "shot_prompt": "Margot at her boom-arm podcast mic mid-sentence with one finger raised; Lolo seated beside her with her clipboard, nodding gravely; neon NAP TIME POD sign behind them.",
+      "characters_in_shot": [
+        "margot",
+        "lolo"
+      ],
+      "speaker": "margot",
+      "dialog": "Per my last email means I'm furious. Lolo, confirm.",
+      "duration_s": 4.1,
+      "camera": "two_shot",
+      "location": "pod_studio",
+      "onscreen_text": "\"Per my last email\" means I'm furious.",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up of Lolo leaning into a tiny podcast mic, clipboard held upright, perfectly calm.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Confirmed. It translates to: you did not read it.",
+      "duration_s": 4.1,
+      "camera": "close_up",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot sips from a sippy cup labeled COLD BREW, eyebrow raised over tortoiseshell glasses.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "What about kind regards?",
+      "duration_s": 2.1,
+      "camera": "static_medium",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo slowly flips a page on her clipboard, a small smile that never reaches her eyes.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "I will remember this. Forever. Alphabetically.",
+      "duration_s": 2.9,
+      "camera": "close_up",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot tilts her head at the camera, deadpan, headphones around her neck.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Happy to help?",
+      "duration_s": 1.7,
+      "camera": "static_medium",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 6,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow push-in on Lolo, unblinking, gavel-shaped rattle resting by her mic.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "I am not.",
+      "duration_s": 1.7,
+      "camera": "slow_push_in",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 7,
+      "shot_type": "hero_clip",
+      "shot_prompt": "Both hosts face the camera, Margot tapping her wrist where no watch is, Lolo tapping her clipboard, shared deadpan.",
+      "characters_in_shot": [
+        "margot",
+        "lolo"
+      ],
+      "speaker": "margot",
+      "dialog": "Per my last email, we're out of time.",
+      "duration_s": 3.7,
+      "camera": "two_shot",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "margot": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    },
+    "lolo": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1
+    }
+  },
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 3,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "onbox_bed",
+    "track": "auctus-bed.mp3",
+    "license": null,
+    "gain_db": -22
+  },
+  "aspect": "9:16",
+  "duration_target_s": 20.3,
+  "target_platforms": [
+    "youtube_shorts",
+    "tiktok",
+    "instagram_reels",
+    "facebook_reels"
+  ],
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#NapTimePod",
+    "#podcastclips",
+    "#officeemail",
+    "#workplace"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nMargot and Lolo translate passive-aggressive office email phrases into their real meanings.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #NapTimePod #podcastclips #officeemail #workplace",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0.025,
+    "similarity_against": [
+      "abr-20261107-02",
+      "abr-20261108-01",
+      "abr-20261108-02",
+      "abr-20261109-01",
+      "abr-20261109-02",
+      "abr-20261110-01",
+      "abr-20261110-02",
+      "abr-20261111-01",
+      "abr-20261111-02",
+      "abr-20261112-01",
+      "abr-20261112-02",
+      "abr-20261113-01",
+      "abr-20261113-02",
+      "abr-20261114-01",
+      "abr-20261114-02",
+      "abr-20261115-01",
+      "abr-20261115-02",
+      "abr-20261116-01",
+      "abr-20261116-02"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: banned-term scan and word-rate check passed (build/creative/validate.mjs). Judgment booleans left null for the gate judge."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-04T17:23:56-05:00",
+      "by": "creative-b1",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-04T17:23:56-05:00",
+      "by": "creative-b1",
+      "note": "Schema-valid; voice_id null until registry lock."
+    }
+  ],
+  "created_at": "2026-11-04T17:23:56-05:00",
+  "updated_at": "2026-11-04T17:23:56-05:00",
+  "author": "creative-b1"
+}

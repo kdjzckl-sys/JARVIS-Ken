@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261107-02",
+  "series": "diaper-and-co",
+  "episode": 1,
+  "template": "adult-job",
+  "title": "Diaper & Co. Ep 1: Q3 Earnings Call",
+  "premise": "Barry delivers a grim quarterly earnings call and discovers Gus personally ate the revenue.",
+  "premise_key": "quarterly-earnings-call-gus-ate-q3",
+  "topic_tags": [
+    "earnings",
+    "boardroom",
+    "finance"
+  ],
+  "cast": [
+    "barry",
+    "gus",
+    "lolo"
+  ],
+  "hook": {
+    "text": "Baby CEO announces forty percent decline",
+    "frame1_visual": "Barry at the head of a giant boardroom table in a tiny leather chair, a towering red downward-sloping chart on the screen behind him, a baby bottle held like a coffee mug."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "hero_clip",
+      "shot_prompt": "Barry at the head of a giant boardroom table in a tiny leather executive chair, a towering red downward-sloping chart on the screen behind him, holding a baby bottle like a coffee mug.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Q3 revenue is down forty percent.",
+      "duration_s": 2.9,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": "Baby CEO announces forty percent decline",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus raises his hand eagerly at the long table, a stack of papers taller than him beside him, sticky note on his forehead.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Is that because we lost the snack budget?",
+      "duration_s": 3.7,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry slowly sets his bottle down, half-lidded, a long unimpressed pause.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "The snack budget is the revenue.",
+      "duration_s": 2.9,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo writes on her clipboard with a fat crayon, expression calm and polite.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "This has been noted. In crayon.",
+      "duration_s": 2.9,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry stares down the table at Gus, who holds up a single empty cracker wrapper.",
+      "characters_in_shot": [
+        "barry",
+        "gus"
+      ],
+      "speaker": "barry",
+      "dialog": "Gus. Where did Q3 go?",
+      "duration_s": 2.5,
+      "camera": "two_shot",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 6,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus beams with cracker crumbs on his onesie, totally sincere.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "I ate Q3. I'll take the L. And a snack.",
+      "duration_s": 4.5,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 7,
+      "shot_type": "hero_clip",
+      "shot_prompt": "Wide shot of the boardroom: Lolo reading from her clipboard, Barry pinching the bridge of his tiny nose, Gus waving happily, red chart glowing behind.",
+      "characters_in_shot": [
+        "lolo",
+        "barry",
+        "gus"
+      ],
+      "speaker": "lolo",
+      "dialog": "Minutes recorded: revenue down forty percent. Gus up one cracker.",
+      "duration_s": 4.5,
+      "camera": "wide_establishing",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "barry": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.9
+    },
+    "gus": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1.08
+    },
+    "lolo": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1
+    }
+  },
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 3,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "onbox_bed",
+    "track": "auctus-bed.mp3",
+    "license": null,
+    "gain_db": -22
+  },
+  "aspect": "9:16",
+  "duration_target_s": 23.9,
+  "target_platforms": [
+    "youtube_shorts",
+    "tiktok",
+    "instagram_reels",
+    "facebook_reels"
+  ],
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#DiaperAndCo",
+    "#officehumor",
+    "#earnings",
+    "#boardroom"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nBarry delivers a grim quarterly earnings call and discovers Gus personally ate the revenue.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #officehumor #earnings #boardroom",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0.055,
+    "similarity_against": [
+      "abr-20261107-01",
+      "abr-20261108-01",
+      "abr-20261108-02",
+      "abr-20261109-01",
+      "abr-20261109-02",
+      "abr-20261110-01",
+      "abr-20261110-02",
+      "abr-20261111-01",
+      "abr-20261111-02",
+      "abr-20261112-01",
+      "abr-20261112-02",
+      "abr-20261113-01",
+      "abr-20261113-02",
+      "abr-20261114-01",
+      "abr-20261114-02",
+      "abr-20261115-01",
+      "abr-20261115-02",
+      "abr-20261116-01",
+      "abr-20261116-02"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: banned-term scan and word-rate check passed (build/creative/validate.mjs). Judgment booleans left null for the gate judge."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-04T17:23:56-05:00",
+      "by": "creative-b1",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-04T17:23:56-05:00",
+      "by": "creative-b1",
+      "note": "Schema-valid; voice_id null until registry lock."
+    }
+  ],
+  "created_at": "2026-11-04T17:23:56-05:00",
+  "updated_at": "2026-11-04T17:23:56-05:00",
+  "author": "creative-b1"
+}

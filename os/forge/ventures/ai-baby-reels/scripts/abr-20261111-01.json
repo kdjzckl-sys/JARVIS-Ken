@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261111-01",
+  "series": "nap-time-pod",
+  "episode": 5,
+  "template": "podcast",
+  "title": "Exposure Doesn't Pay for Snacks",
+  "premise": "Gus explains that his unpaid internship pays in exposure, mostly to the fax machine.",
+  "premise_key": "gus-unpaid-internship-paid-in-exposure",
+  "topic_tags": [
+    "internship",
+    "pay"
+  ],
+  "cast": [
+    "margot",
+    "gus"
+  ],
+  "hook": {
+    "text": "Exposure doesn't pay for snacks",
+    "frame1_visual": "Gus mid-sentence at a podcast mic holding a giant empty snack bowl, Margot staring at him over her glasses."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "hero_clip",
+      "shot_prompt": "Gus mid-sentence at a podcast mic holding a giant empty snack bowl; Margot beside him staring over her glasses; neon NAP TIME POD sign behind.",
+      "characters_in_shot": [
+        "gus",
+        "margot"
+      ],
+      "speaker": "gus",
+      "dialog": "They said it's great exposure! I'm exposed daily!",
+      "duration_s": 3.7,
+      "camera": "two_shot",
+      "location": "pod_studio",
+      "onscreen_text": "Exposure doesn't pay for snacks",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot, headphones around her neck, one eyebrow raised.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Exposure to what, Gus?",
+      "duration_s": 2.1,
+      "camera": "static_medium",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus counts on his tiny fingers, proud.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "The fax machine. Sometimes the stapler.",
+      "duration_s": 2.9,
+      "camera": "close_up",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow push-in on Margot, flat and skeptical.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "And the pay?",
+      "duration_s": 1.7,
+      "camera": "slow_push_in",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus shrugs with a wide gummy grin.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Per diem? I barely know them!",
+      "duration_s": 2.9,
+      "camera": "close_up",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 6,
+      "shot_type": "hero_clip",
+      "shot_prompt": "Margot hands Gus a single cracker; he receives it with enormous gratitude; she looks at the camera, deadpan.",
+      "characters_in_shot": [
+        "margot",
+        "gus"
+      ],
+      "speaker": "margot",
+      "dialog": "Exposure doesn't pay for snacks.",
+      "duration_s": 2.5,
+      "camera": "two_shot",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "gus": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1.08
+    },
+    "margot": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    }
+  },
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 3,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "onbox_bed",
+    "track": "auctus-bed.mp3",
+    "license": null,
+    "gain_db": -22
+  },
+  "aspect": "9:16",
+  "duration_target_s": 15.8,
+  "target_platforms": [
+    "youtube_shorts",
+    "tiktok",
+    "instagram_reels",
+    "facebook_reels"
+  ],
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#NapTimePod",
+    "#podcastclips",
+    "#internship",
+    "#pay"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nGus explains that his unpaid internship pays in exposure, mostly to the fax machine.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #NapTimePod #podcastclips #internship #pay",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0.056,
+    "similarity_against": [
+      "abr-20261107-01",
+      "abr-20261107-02",
+      "abr-20261108-01",
+      "abr-20261108-02",
+      "abr-20261109-01",
+      "abr-20261109-02",
+      "abr-20261110-01",
+      "abr-20261110-02",
+      "abr-20261111-02",
+      "abr-20261112-01",
+      "abr-20261112-02",
+      "abr-20261113-01",
+      "abr-20261113-02",
+      "abr-20261114-01",
+      "abr-20261114-02",
+      "abr-20261115-01",
+      "abr-20261115-02",
+      "abr-20261116-01",
+      "abr-20261116-02"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: banned-term scan and word-rate check passed (build/creative/validate.mjs). Judgment booleans left null for the gate judge."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-04T17:23:56-05:00",
+      "by": "creative-b1",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-04T17:23:56-05:00",
+      "by": "creative-b1",
+      "note": "Schema-valid; voice_id null until registry lock."
+    }
+  ],
+  "created_at": "2026-11-04T17:23:56-05:00",
+  "updated_at": "2026-11-04T17:23:56-05:00",
+  "author": "creative-b1"
+}

@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261108-02",
+  "series": "street-smalls",
+  "episode": 1,
+  "template": "interview",
+  "title": "Street Smalls Ep 1: How to Ask for a Raise",
+  "premise": "On a sunny park path Gus gives a literal, deadpan guide to asking for a raise.",
+  "premise_key": "gus-guide-to-asking-for-a-raise",
+  "topic_tags": [
+    "raise",
+    "career"
+  ],
+  "cast": [
+    "gus"
+  ],
+  "hook": {
+    "text": "How do I ask for a raise?",
+    "frame1_visual": "Gus on a sunny park path, a plain foam microphone held into frame by an off-camera hand; caption of the question at the top of the frame."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "hero_clip",
+      "shot_prompt": "Gus on a sunny park path, wide-eyed and earnest, a plain foam microphone held toward him by an off-camera hand, adults visible only as background blur.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Bring a snack. Hold eye contact. Don't blink until they cave.",
+      "duration_s": 4.9,
+      "camera": "handheld_interview",
+      "location": "street_park",
+      "onscreen_text": "How do I ask for a raise?",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Over-the-shoulder shot of the interviewer hand holding the foam microphone toward Gus.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "interviewer",
+      "dialog": "And if they say no?",
+      "duration_s": 2.5,
+      "camera": "over_shoulder",
+      "location": "street_park",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "hero_clip",
+      "shot_prompt": "Gus nods slowly with gummy smile, lanyard badge swinging, park trees behind.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Then I take the L. And a snack. And I try again at lunch.",
+      "duration_s": 6.1,
+      "camera": "close_up",
+      "location": "street_park",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "gus": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1.08
+    },
+    "interviewer": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1
+    }
+  },
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 3,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "onbox_bed",
+    "track": "auctus-bed.mp3",
+    "license": null,
+    "gain_db": -22
+  },
+  "aspect": "9:16",
+  "duration_target_s": 13.5,
+  "target_platforms": [
+    "youtube_shorts",
+    "tiktok",
+    "instagram_reels",
+    "facebook_reels"
+  ],
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#StreetSmalls",
+    "#streetinterview",
+    "#raise",
+    "#career"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nOn a sunny park path Gus gives a literal, deadpan guide to asking for a raise.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #StreetSmalls #streetinterview #raise #career",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0.055,
+    "similarity_against": [
+      "abr-20261107-01",
+      "abr-20261107-02",
+      "abr-20261108-01",
+      "abr-20261109-01",
+      "abr-20261109-02",
+      "abr-20261110-01",
+      "abr-20261110-02",
+      "abr-20261111-01",
+      "abr-20261111-02",
+      "abr-20261112-01",
+      "abr-20261112-02",
+      "abr-20261113-01",
+      "abr-20261113-02",
+      "abr-20261114-01",
+      "abr-20261114-02",
+      "abr-20261115-01",
+      "abr-20261115-02",
+      "abr-20261116-01",
+      "abr-20261116-02"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: banned-term scan and word-rate check passed (build/creative/validate.mjs). Judgment booleans left null for the gate judge."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-04T17:23:56-05:00",
+      "by": "creative-b1",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-04T17:23:56-05:00",
+      "by": "creative-b1",
+      "note": "Schema-valid; voice_id null until registry lock."
+    }
+  ],
+  "created_at": "2026-11-04T17:23:56-05:00",
+  "updated_at": "2026-11-04T17:23:56-05:00",
+  "author": "creative-b1"
+}

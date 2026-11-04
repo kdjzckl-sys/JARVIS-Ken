@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261112-02",
+  "series": "diaper-and-co",
+  "episode": 4,
+  "template": "adult-job",
+  "title": "Diaper & Co. Ep 4: The Performance Review",
+  "premise": "Barry gives Gus a performance review and Gus answers every growth question literally.",
+  "premise_key": "barry-reviews-gus-growth-opportunities",
+  "topic_tags": [
+    "performance-review",
+    "growth"
+  ],
+  "cast": [
+    "barry",
+    "gus",
+    "lolo"
+  ],
+  "hook": {
+    "text": "Intern asked: are you growing?",
+    "frame1_visual": "Gus on one side of a huge executive desk facing Barry, a giant paper form labeled PERFORMANCE REVIEW between them."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "hero_clip",
+      "shot_prompt": "Gus on one side of a huge executive desk facing Barry in his tiny leather chair, a giant paper form labeled PERFORMANCE REVIEW between them.",
+      "characters_in_shot": [
+        "barry",
+        "gus"
+      ],
+      "speaker": "barry",
+      "dialog": "Gus. Where do you see growth?",
+      "duration_s": 2.9,
+      "camera": "two_shot",
+      "location": "diaper_co_office",
+      "onscreen_text": "Intern asked: are you growing?",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus opens his mouth wide to show two tiny teeth, beaming.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "I got a tooth! Then another tooth!",
+      "duration_s": 3.3,
+      "camera": "close_up",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry, half-lidded, tilts the bottle he holds like a coffee mug.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Metrics?",
+      "duration_s": 0.9,
+      "camera": "close_up",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus holds up two fingers proudly.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Two teeth. Fifty percent growth.",
+      "duration_s": 2.5,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo adjusts her pearl necklace and writes on her clipboard.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "That is statistically accurate.",
+      "duration_s": 2.1,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 6,
+      "shot_type": "hero_clip",
+      "shot_prompt": "Barry slowly extends a tiny hand; Gus shakes it with both of his, overjoyed.",
+      "characters_in_shot": [
+        "barry",
+        "gus"
+      ],
+      "speaker": "barry",
+      "dialog": "Congratulations. You are now Associate Intern.",
+      "duration_s": 2.9,
+      "camera": "two_shot",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "barry": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.9
+    },
+    "gus": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1.08
+    },
+    "lolo": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1
+    }
+  },
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 3,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "onbox_bed",
+    "track": "auctus-bed.mp3",
+    "license": null,
+    "gain_db": -22
+  },
+  "aspect": "9:16",
+  "duration_target_s": 14.6,
+  "target_platforms": [
+    "youtube_shorts",
+    "tiktok",
+    "instagram_reels",
+    "facebook_reels"
+  ],
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#DiaperAndCo",
+    "#officehumor",
+    "#performancereview",
+    "#growth"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nBarry gives Gus a performance review and Gus answers every growth question literally.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #officehumor #performancereview #growth",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0,
+    "similarity_against": [
+      "abr-20261107-01",
+      "abr-20261107-02",
+      "abr-20261108-01",
+      "abr-20261108-02",
+      "abr-20261109-01",
+      "abr-20261109-02",
+      "abr-20261110-01",
+      "abr-20261110-02",
+      "abr-20261111-01",
+      "abr-20261111-02",
+      "abr-20261112-01",
+      "abr-20261113-01",
+      "abr-20261113-02",
+      "abr-20261114-01",
+      "abr-20261114-02",
+      "abr-20261115-01",
+      "abr-20261115-02",
+      "abr-20261116-01",
+      "abr-20261116-02"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: banned-term scan and word-rate check passed (build/creative/validate.mjs). Judgment booleans left null for the gate judge."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-04T17:23:56-05:00",
+      "by": "creative-b1",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-04T17:23:56-05:00",
+      "by": "creative-b1",
+      "note": "Schema-valid; voice_id null until registry lock."
+    }
+  ],
+  "created_at": "2026-11-04T17:23:56-05:00",
+  "updated_at": "2026-11-04T17:23:56-05:00",
+  "author": "creative-b1"
+}
