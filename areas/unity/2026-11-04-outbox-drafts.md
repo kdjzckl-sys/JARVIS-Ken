@@ -1,9 +1,9 @@
 # Unity outbox: three drafts (2026-11-04)
 
-Paste each into SHU Outlook (kenneth.lionel@student.shu.edu) and send yourself. They could not be
-created as Outlook drafts: the M365 connector has no Mail.ReadWrite on the SHU tenant, and the CDP
-drafter (`bin/network/mailbox_cdp.py`) is S&T-lane only and needs the SHU Chrome on port 9223, which
-was not running. Nothing was sent.
+All three are in SHU Outlook Drafts (created 2026-11-04 ~01:05-01:07 ET via Outlook web compose
+deeplinks + Ctrl+S in Kenneth's signed-in Chrome; confirmed in the Drafts folder via the M365 connector).
+Nothing was sent. Kenneth sends each himself. Winston had an out-of-office auto-reply on when drafted.
+Recipe note: the deeplink fills to/subject/body but ignores `cc`; Cc had to be typed in.
 
 Suggested order: #2 first, #1 the next day (or fold #1's answers under #2), #3 any time this week
 after you catch Chris in person.

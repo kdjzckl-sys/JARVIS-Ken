@@ -17,7 +17,9 @@ import path from "node:path";
 
 const SOURCE = process.cwd();
 const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "keel-mutants-"));
-for (const d of ["lib", "app", "components", "tests", "supabase", "content"]) {
+// scripts/ too: tests/idempotency.test.ts reads scripts/worker-once.ts (N-2), and without it every
+// mutant would be "caught" by that test for the wrong reason.
+for (const d of ["lib", "app", "components", "tests", "supabase", "content", "scripts"]) {
   if (fs.existsSync(path.join(SOURCE, d))) fs.cpSync(path.join(SOURCE, d), path.join(ROOT, d), { recursive: true });
 }
 // .gitignore too: tests/datadir.test.ts reads it, and without it every q-mutant would be "caught" for the wrong reason.
@@ -892,6 +894,30 @@ const MUTATIONS = [
     invariant: "V11-12 a remote DATABASE_URL without a CA is refused in development too (mutant: dev passes it through)",
     tests: ["tests/boundary.test.ts"],
     edits: [{ file: "lib/db/client.ts", find: `    if (!isLoopbackDbUrl(connectionString)) {`, replace: `    if (false) {` }],
+  },
+  {
+    id: "j1",
+    invariant: "V11-10 the onboarding claim is taken only while onboarded_at is null (mutant: every claim wins)",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/profile/repo.ts", find: `       where keel.profile_state.onboarded_at is null\n       returning user_id\`,`, replace: `       returning user_id\`,` }],
+  },
+  {
+    id: "j2",
+    invariant: "V11-10 the route claims before the pass (mutant: the claim moves after the pass)",
+    tests: ["tests/personal.test.ts"],
+    edits: [
+      {
+        file: "app/api/onboarding/start/route.ts",
+        find: `  if (!(await claimOnboarding(db, session.userId, new Date()))) {\n    return json({ ok: false, code: "already_onboarded", message: "Keel already ran your first pass." }, 409);\n  }\n  const r = await runUserPass(deps, session.userId, "onboarding");`,
+        replace: `  const r = await runUserPass(deps, session.userId, "onboarding");\n  await claimOnboarding(db, session.userId, new Date());`,
+      },
+    ],
+  },
+  {
+    id: "j3",
+    invariant: "N-2 the CLI pass has a deadline (mutant: no deadline)",
+    tests: ["tests/idempotency.test.ts"],
+    edits: [{ file: "scripts/worker-once.ts", find: `workerDepsFromEnv({ deadlineAt: deadlineFor(CLI_MAX_SECONDS) })`, replace: `workerDepsFromEnv()` }],
   },
 ];
 

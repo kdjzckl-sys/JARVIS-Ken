@@ -204,10 +204,16 @@ def apply(t: dict, venture: str, run: Path) -> str:
     msg = f"registry: {venture}.council = {t['verdict']} {t['tally']} ({day})"
     stage = hit.get("stage", "")
     owner = hit.get("owner")
+    ratified = next((s for s in ((hit.get("kill_check") or {}).get("source", ""),
+                                 (hit.get("status") or {}).get("source", "")) if "decisions/" in str(s)), "")
     if owner != "forge":
         # COUNCIL.md §3: another OS's venture gets an advisory verdict, never a stage change.
         # A missing owner fails closed the same way.
         msg += f"; stage {stage!r} untouched (owner {owner or 'unset'}: advisory, that OS decides)"
+    elif ratified:
+        # A venture standing on a Kenneth decision (a ratified kill check or a decided status) is
+        # moved by /board, not by a tally (the 2026-11-01 Keel hold, made a rule).
+        msg += f"; stage {stage!r} untouched (ratified: {ratified.split(';')[0].strip()}; advisory, /board decides)"
     elif stage in PARKABLE:
         if t["verdict"] == "KILL":
             hit["stage"] = "parked"

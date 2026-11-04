@@ -13,7 +13,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import { SYSTEM_PROMPTS, replyDraftRequest } from "@/lib/model/prompts";
 import { StubProvider } from "@/lib/model/stub";
 import { personFacts, styleFacts } from "@/lib/profile/derive";
-import { deleteFact, editFact, listFacts, markOnboarded, upsertFacts } from "@/lib/profile/repo";
+import { claimOnboarding, deleteFact, editFact, listFacts, markOnboarded, upsertFacts } from "@/lib/profile/repo";
 import { PushSender } from "@/lib/push/sender";
 import { accountView } from "@/lib/queue/repo";
 import { BODY_RETENTION, runUserPass } from "@/lib/worker/pass";
@@ -290,6 +290,33 @@ describe("onboarding and the privacy statement", () => {
     expect((await accountView(db, fx.userId)).kind).toBe("fixture");
   });
 
+  it("the onboarding pass is claimed once, before it runs (ultron V11-10, T9)", async () => {
+    const db = await db0();
+    const a = await makeGoogleUser(db);
+    const b = await makeUser(db, "rae@example.com");
+    expect(await claimOnboarding(db, a.userId, T0)).toBe(true);
+    // The first request's pass then dies (maxDuration). Its claim is already spent: the retry loses.
+    expect(await claimOnboarding(db, a.userId, new Date(T0.getTime() + 60_000))).toBe(false);
+    expect((await accountView(db, a.userId)).onboarded).toBe(true);
+    // Positive control: the claim is per user, so another user still wins theirs.
+    expect(await claimOnboarding(db, b.userId, T0)).toBe(true);
+    // A user whose state row exists from a profile refresh, but not onboarded, can still claim.
+    const c = await makeUser(db, "sam@example.com");
+    await withUser(db, c.userId, (tx) => tx.query("insert into keel.profile_state (user_id, refreshed_at) values ($1, $2::timestamptz)", [c.userId, T0.toISOString()]));
+    expect(await claimOnboarding(db, c.userId, T0)).toBe(true);
+    expect(await claimOnboarding(db, c.userId, T0)).toBe(false);
+  });
+
+  it("the onboarding route takes the claim before the pass and answers 409 when it loses", () => {
+    const src = fs.readFileSync(path.join(process.cwd(), "app", "api", "onboarding", "start", "route.ts"), "utf8");
+    const claimAt = src.indexOf("claimOnboarding(db, session.userId");
+    const passAt = src.indexOf("runUserPass(deps, session.userId");
+    expect(claimAt).toBeGreaterThan(-1);
+    expect(passAt).toBeGreaterThan(claimAt);
+    expect(src.slice(claimAt, passAt)).toMatch(/409/);
+    expect(src.slice(passAt)).not.toMatch(/onboarded_at|markOnboarded|claimOnboarding/);
+  });
+
   it("states what the code does, with no placeholder text", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "content", "privacy.md"), "utf8");
     expect(src).not.toMatch(/TODO|TBD|lorem|\[\[|XXX|placeholder|coming soon/i);
@@ -364,11 +391,14 @@ describe("delete everything vs a pass in flight (ultron V11-4, T5)", () => {
     const connector = new Blocking({ db, env: GOOGLE_ENV, fetch: g.fetch, push: new PushSender(new RecordingTransport()) });
     const pass = runUserPass(workerDeps(db, { connector }), u.userId, "test");
     await atLatch;
-    await expect(deleteEverything(db, u.userId, { env: GOOGLE_ENV, fetch: g.fetch })).rejects.toBeInstanceOf(PassRunningError);
+    // One clock for the pass and the delete, as in production. Without it the delete reads the
+    // wall clock, sees the fixture-clock pass as days old, and reaps it as abandoned.
+    const sameClock = { env: GOOGLE_ENV, fetch: g.fetch, now: () => T0 };
+    await expect(deleteEverything(db, u.userId, sameClock)).rejects.toBeInstanceOf(PassRunningError);
     expect(g.revoked).toEqual([]);
     release();
     expect((await pass).status).toBe("ok");
-    expect(await deleteEverything(db, u.userId, { env: GOOGLE_ENV, fetch: g.fetch })).toEqual({ revoked: true });
+    expect(await deleteEverything(db, u.userId, sameClock)).toEqual({ revoked: true });
     for (const t of await userOwnedTables(db)) {
       expect(await count(db, `select count(*)::int as n from ${t} where user_id = $1`, [u.userId]), t).toBe(0);
     }

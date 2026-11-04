@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { withService } from "@/lib/db/client";
 import { StubProvider } from "@/lib/model/stub";
@@ -166,5 +168,37 @@ describe("worker idempotency", () => {
     expect(stub.calls.length - callsBefore).toBe(2);
     expect(await count(db, "select count(*)::int as n from keel.decisions")).toBe(EXPECTED_DECISIONS);
     await db.close();
+  });
+});
+
+describe("every pass trigger has a deadline (ultron N-2)", () => {
+  // The list of trigger files is found by walking app/ and scripts/, not written down here, so a
+  // new trigger without a deadline fails this test instead of slipping past it.
+  const root = process.cwd();
+  function walk(dir: string): string[] {
+    return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) return e.name === "node_modules" || e.name.startsWith(".") ? [] : walk(p);
+      // .ts/.tsx only: the triggers are TypeScript, and scripts/mutation-check.mjs carries mutant
+      // strings that would otherwise be read as triggers.
+      return /\.tsx?$/.test(e.name) ? [p] : [];
+    });
+  }
+  const calls = ["app", "scripts"].flatMap((d) =>
+    walk(path.join(root, d)).flatMap((file) => {
+      const src = fs.readFileSync(file, "utf8");
+      return [...src.matchAll(/workerDepsFromEnv\(([^)]*)\)/g)].map((m) => ({ file: path.relative(root, file), args: m[1]! }));
+    }),
+  );
+
+  it("finds the triggers it is checking (cron, onboarding, dev run-pass, the CLI)", () => {
+    const files = new Set(calls.map((c) => c.file.split(path.sep).join("/")));
+    for (const f of ["app/api/cron/worker/route.ts", "app/api/onboarding/start/route.ts", "app/api/dev/run-pass/route.ts", "scripts/worker-once.ts"]) {
+      expect(files).toContain(f);
+    }
+  });
+
+  it("each one passes deadlineAt", () => {
+    for (const c of calls) expect({ file: c.file, hasDeadline: /deadlineAt/.test(c.args) }).toEqual({ file: c.file, hasDeadline: true });
   });
 });

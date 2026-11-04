@@ -108,10 +108,14 @@ def test_apply_never_moves_another_os_venture(tmp_path, monkeypatch):
     reg.write_text(json.dumps({"ventures": [
         {"id": "forge-p", "stage": "prototype", "owner": "forge", "council": None},
         {"id": "torque-p", "stage": "prototype", "owner": "auctus", "council": None},
-        {"id": "orphan-p", "stage": "idea", "council": None}]}), encoding="utf-8")
+        {"id": "orphan-p", "stage": "idea", "council": None},
+        {"id": "ratified-r", "stage": "research", "owner": "forge", "council": None,
+         "kill_check": {"date": "2026-12-15", "source": "decisions/2026-10-04-x.md"}},
+        {"id": "decided-p", "stage": "prototype", "owner": "forge", "council": None, "kill_check": None,
+         "status": {"source": "decisions/2026-10-13-y.md; os/forge/z.md"}}]}), encoding="utf-8")
     monkeypatch.setattr(tally, "REGISTRY", reg)
     monkeypatch.setattr(tally, "REPO", tmp_path)
-    for vid, n_invest in (("forge-p", 0), ("torque-p", 0), ("orphan-p", 6)):
+    for vid, n_invest in (("forge-p", 0), ("torque-p", 0), ("orphan-p", 6), ("ratified-r", 0), ("decided-p", 6)):
         d = tmp_path / "ventures" / vid / "council" / "2026-11-04"
         d.mkdir(parents=True)
         for s, text in votes(n_invest).items():
@@ -122,6 +126,8 @@ def test_apply_never_moves_another_os_venture(tmp_path, monkeypatch):
     assert out["torque-p"]["stage"] == "prototype" and "parked_reason" not in out["torque-p"]
     assert out["torque-p"]["council"]["verdict"] == "KILL"
     assert out["orphan-p"]["stage"] == "idea" and out["orphan-p"]["council"]["verdict"] == "GREENLIGHT"
+    assert out["ratified-r"]["stage"] == "research" and out["ratified-r"]["council"]["verdict"] == "KILL"
+    assert out["decided-p"]["stage"] == "prototype" and out["decided-p"]["council"]["verdict"] == "GREENLIGHT"
 
 
 # -- scheme councils (PRISM's Alt. Ego VC Council: BACK / CHANGE / KILL) --------

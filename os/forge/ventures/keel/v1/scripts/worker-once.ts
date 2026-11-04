@@ -16,7 +16,7 @@ import { deadlineFor, runWorkerPass } from "../lib/worker/pass";
  * The CLI pass gets a deadline like every other trigger (ultron N-2). It must end well inside the
  * pass slot's 10-minute stale window, or a later pass would reap a slot that is still working.
  */
-export const CLI_MAX_SECONDS = 540;
+const CLI_MAX_SECONDS = 540;
 
 async function main(): Promise<number> {
   // Secrets and data only from inside the keel package (V11-13): refuse any other working directory.
@@ -54,4 +54,7 @@ async function main(): Promise<number> {
 main().then(
   (code) => process.exit(code),
   (err) => {
-    console.error((err as Er
+    console.error((err as Error).message);
+    process.exit(1);
+  },
+);

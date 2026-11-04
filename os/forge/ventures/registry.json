@@ -15,8 +15,8 @@
       ],
       "status": {
         "date": "2026-10-13",
-        "fact": "Kenneth decided 2026-10-13: distribution-first, public now, from one founder account (X new, LinkedIn, Instagram); no product code until demand passes. Founder launch kit staged, nothing posted: get-notified Tally form spec, 7 WARRANT days in a 14-day plan (10-14 to 10-27), MEASURE wired to berkshire's GO/KILL/NO-READ gate (GO = 10+ maker-side QS, 0.75+ per 1k impressions, 3+ in 50-1,000 staff, 2+ 'yes', 2+ asks; KILL = under 0.20 per 1k or 2 or fewer QS); read 2026-10-28. Still 0 conversations. A GO does not count toward the 12-15 kill; the 11-15 tripwire is unchanged",
-        "source": "decisions/2026-10-13-warrant-muster-distribution-first.md; os/forge/distribution/founder-launch/MEASURE.md; JARVIS/wiki/raw/agents/berkshire/2026-10-13-warrant-demand-backtest.md"
+        "fact": "Kenneth decided 2026-10-13: distribution-first, public now, from one founder account (X new, LinkedIn, Instagram); no product code until demand passes. Founder launch kit staged, nothing posted: get-notified Tally form spec, 7 WARRANT days in a 14-day plan (10-14 to 10-27), MEASURE wired to berkshire's GO/KILL/NO-READ gate (GO = 10+ maker-side QS, 0.75+ per 1k impressions, 3+ in 50-1,000 staff, 2+ 'yes', 2+ asks; KILL = under 0.20 per 1k or 2 or fewer QS); read 2026-10-28. Still 0 conversations. A GO does not count toward the 12-15 kill; the 11-15 tripwire is unchanged. 2026-11-04: the 10-28 read is NO-READ (all 5 launch logs hold 0 rows: 0 impressions, 0 signups, 0 QS). NO-READ is not a KILL; a second window needs a /decide entry naming what changes",
+        "source": "decisions/2026-10-13-warrant-muster-distribution-first.md; os/forge/distribution/founder-launch/MEASURE.md; JARVIS/wiki/raw/agents/berkshire/2026-10-13-warrant-demand-backtest.md; os/forge/distribution/founder-launch/log/scorecard.md (score.py, read 2026-11-04)"
       },
       "kill_check": {
         "date": "2026-12-15",
@@ -541,8 +541,8 @@
       ],
       "status": {
         "date": "2026-10-13",
-        "fact": "Kenneth decided 2026-10-13: distribution-first from one founder account, no product code until demand passes. Founder launch kit staged, nothing posted: weekly-tape Tally form spec, 7 MUSTER days in a 14-day plan (10-14 to 10-27), MEASURE wired to berkshire's gate (GO = 10+ QS, 0.75+ per 1k impressions, 3+ payer-role QS, 3+ already paying for terminal/feed/scraper, 2+ asks; KILL = under 0.20 per 1k, 2 or fewer QS, or 0 payer-role QS); read 2026-10-28. Berkshire event study: no announcement reaction to DoD awards (423 awards of $100M+, mean 2-day abnormal return -11bp, t -1.06). Prototype facts unchanged: 20 tickers, data ~90 days late, $58.0B of $137.4B mapped. 0 customers, 0 conversations",
-        "source": "decisions/2026-10-13-warrant-muster-distribution-first.md; os/forge/distribution/founder-launch/MEASURE.md; JARVIS/wiki/raw/agents/berkshire/2026-10-13-muster-demand-backtest.md; os/forge/ventures/defense-intel/prototype/data/meta.json"
+        "fact": "Kenneth decided 2026-10-13: distribution-first from one founder account, no product code until demand passes. Founder launch kit staged, nothing posted: weekly-tape Tally form spec, 7 MUSTER days in a 14-day plan (10-14 to 10-27), MEASURE wired to berkshire's gate (GO = 10+ QS, 0.75+ per 1k impressions, 3+ payer-role QS, 3+ already paying for terminal/feed/scraper, 2+ asks; KILL = under 0.20 per 1k, 2 or fewer QS, or 0 payer-role QS); read 2026-10-28. Berkshire event study: no announcement reaction to DoD awards (423 awards of $100M+, mean 2-day abnormal return -11bp, t -1.06). Prototype facts unchanged: 20 tickers, data ~90 days late, $58.0B of $137.4B mapped. 0 customers, 0 conversations. 2026-11-04: the 10-28 read is NO-READ (all 5 launch logs hold 0 rows: 0 impressions, 0 signups, 0 QS). NO-READ is not a KILL; a second window needs a /decide entry naming what changes",
+        "source": "decisions/2026-10-13-warrant-muster-distribution-first.md; os/forge/distribution/founder-launch/MEASURE.md; JARVIS/wiki/raw/agents/berkshire/2026-10-13-muster-demand-backtest.md; os/forge/ventures/defense-intel/prototype/data/meta.json; os/forge/distribution/founder-launch/log/scorecard.md (score.py, read 2026-11-04)"
       },
       "kill_check": {
         "date": "2026-12-15",

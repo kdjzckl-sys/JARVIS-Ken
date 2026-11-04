@@ -44,8 +44,13 @@ const ALLOWED_GRANTED: ReadonlySet<string> = new Set<string>([...GOOGLE_SCOPES, 
  * Is a space-separated scope string Google returned exactly the read-only grant? Used at the
  * callback AND on every token refresh (ultron V11-1), so the two can never drift apart.
  */
+/** The distinct scopes in a space-separated scope string, in the order Google listed them. */
+export function grantedScopes(scope: string | undefined): string[] {
+  return [...new Set((scope ?? "").split(/\s+/).filter(Boolean))];
+}
+
 export function scopeViolation(scope: string | undefined): "missing_scopes" | "excess_scopes" | null {
-  const granted = new Set((scope ?? "").split(/\s+/).filter(Boolean));
+  const granted = new Set(grantedScopes(scope));
   if (!REQUIRED_GRANTED.every((s) => granted.has(s))) return "missing_scopes";
   if ([...granted].some((s) => !ALLOWED_GRANTED.has(s))) return "excess_scopes";
   return null;
@@ -263,7 +268,7 @@ export async function completeCallback(
          token_key_id = excluded.token_key_id,
          access_token_expires_at = excluded.access_token_expires_at,
          status = 'active'`,
-      [userId, sub, email, [...granted], accessEnc, refreshEnc, ring.current, expiresAt.toISOString()],
+      [userId, sub, email, grantedScopes(tok.scope), accessEnc, refreshEnc, ring.current, expiresAt.toISOString()],
     ),
   );
 

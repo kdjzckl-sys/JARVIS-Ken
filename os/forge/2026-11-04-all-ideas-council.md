@@ -1,0 +1,67 @@
+# All-ideas Pitch Council run (ANVIL, 2026-11-04)
+
+**Kenneth, 2026-11-04:** "I want you in parallel on the council judging every idea, try every single one of them as a pre-revenue idea."
+
+This file is the queue. The run can die with the box (battery, RAM floor). The next session resumes from the first row
+that is not `done`. Each venture's run dir is `os/forge/ventures/<id>/council/2026-11-04/` (or the date it actually ran).
+
+## Framing every pitch carries
+Judged as a pre-revenue idea. That framing is literally true: no venture on the registry has a paying customer on record.
+A prior build counts as a prototype (evidence that it can be built), not as traction. Sunk build time is not an argument either way.
+
+## What a verdict can do here (computed from the registry by tally.py's own rules, 2026-11-04)
+- **Can move a stage:** trading-floor, friday, autism-dating-app (forge-owned, early stage, no ratified decision). KILL parks; GREENLIGHT -> validating.
+- **Advisory, ratified by a Kenneth decision:** warrant, holdfast, wall-street-os, defense-intel. A KILL goes to /board as an input.
+- **Advisory, built stage:** propsignal.
+- **Advisory, another OS owns it:** 13 TORQUE (auctus, tempo, rate-exposure, sales-trainer, leadgen-enterprise, listing-ai, re-lead-ai,
+  revive-iq, list-iq, lease-reader, lease-concession-optimizer, psie-corcoran, solar-lead-agent) and 3 OUTCRY (fomc-engine,
+  interview-desk, students-as-stocks). The verdict is recorded on the registry; the stage is that OS's call. tally.py now enforces this.
+
+## Not re-run: an earlier KILL with no new evidence (COUNCIL.md §7.6, the chair refuses)
+| Venture | Prior verdict | Why not now | What would reopen it |
+|---|---|---|---|
+| keel | KILL 0-7, 2026-10-29 (held) | Its own convergent test is running: 3 of 10 named no-EA founders by 2026-11-28 | That test's result |
+| alt-ego | KILL 1-6, 2026-10-08 | Kill check 2026-11-06 is two days out; the VC Council (10-22) already re-read GTM | The 11-06 House-of-10 read |
+| drone-compliance | KILL 0-7, 2026-10-09 | Nothing changed: idea only, nothing built, nothing contacted | A named buyer or a changed product |
+| ai-trading-firm | KILL 0-7, 2026-10-09 | Re-open terms were set: outside pull, lawful capital, or a non-published signal | One of those three |
+
+## Mode and cost
+Default mode: existing build = the prototype; stark builds one only for autism-dating-app (holdfast is --no-proto: its clean-room rule bars stark); round 2 only on a 3-4 split.
+Estimate from the Keel run's file sizes on Opus: clerk ~$2-4 plus 7 seats at ~$0.5-1 = **~$7-10 per venture, ~$170-240 for 24**.
+Resource rule (forge MEMORY 2026-10-12/10-29): seats in parallel only above the 1,500 MB floor and on AC; under it, sequential
+with sealed votes. Never during a battery discharge with nobody at the box.
+
+## Queue
+| # | Venture | Owner | Effect | Prototype | Status |
+|---|---|---|---|---|---|
+| 1 | trading-floor | forge | can move | repo build | queued |
+| 2 | friday | forge | can move | repo build | queued |
+| 3 | autism-dating-app | forge | can move | stark builds | queued |
+| 4 | warrant | forge | advisory (ratified) | warrant-site console | queued |
+| 5 | defense-intel | forge | advisory (ratified) | prototype/ | queued |
+| 6 | holdfast | forge | advisory (ratified) | none: clean-room rule bars stark (decision 2026-10-07 D2.3) | queued |
+| 7 | propsignal | forge | advisory | repo build | queued |
+| 8 | wall-street-os | forge | advisory (ratified) | repo build | queued |
+| 9 | auctus | auctus | advisory | client portal + site | queued |
+| 10 | tempo | auctus | advisory | os/auctus/gaas | queued |
+| 11 | rate-exposure | auctus | advisory | os/auctus/rates | queued |
+| 12 | sales-trainer | auctus | advisory | bin/trainer + /trainer | queued |
+| 13 | leadgen-enterprise | auctus | advisory | repo build | queued |
+| 14 | listing-ai | auctus | advisory | repo build | queued |
+| 15 | re-lead-ai | auctus | advisory | repo build | queued |
+| 16 | revive-iq | auctus | advisory | repo build | queued |
+| 17 | list-iq | auctus | advisory | repo build | queued |
+| 18 | lease-reader | auctus | advisory | repo build | queued |
+| 19 | lease-concession-optimizer | auctus | advisory | Streamlit app | queued |
+| 20 | psie-corcoran | auctus | advisory | repo build | queued |
+| 21 | solar-lead-agent | auctus | advisory | repo build | queued |
+| 22 | fomc-engine | career | advisory | deployed dashboard | queued |
+| 23 | interview-desk | career | advisory | /interview | queued |
+| 24 | students-as-stocks | career | advisory | student-stock/index.html | queued |
+
+## Code changes made for this run (2026-11-04)
+- `os/forge/ventures/council/tally.py --apply`: never moves the stage of a venture another OS owns (missing owner fails closed),
+  or of one whose kill check or status stands on `decisions/`. Tests 14/14; both guards proven by a mutant (each caught).
+
+## Results
+(One line per venture as it lands: verdict, tally, effect applied, VERDICT.md path.)
