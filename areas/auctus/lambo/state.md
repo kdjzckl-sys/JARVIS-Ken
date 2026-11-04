@@ -2204,3 +2204,65 @@ Pending items carrying forward unchanged:
 - 5 bounced email addresses permanently suppressed: EXIT Realty Urban Living, Costanza Realtors, Hudson Digs Realty, Hauss & Dwell, Engel & Volkers Hoboken — phone-only.
 - CORE Real Estate apex draft staged 2026-10-26 (areas/auctus/apex/drafts/core-real-estate.md) — pending Kenneth authorization.
 - 2026-11-03 14:30 | Daily board regen + intake the unnamed -50k/mo commercial lending deal Kenneth s | slug: daily-board-regen-intake-the-unnamed-50kmo-comme
+
+---
+## 2026-11-04 | Daily sweep (lambo autonomous)
+
+_Board regenerated: 1429 deals — Sourced 1175, Contacted 250, Proposal 2, Lost 2. Active (workable): 252._
+
+**Today is Wednesday — NOT a call day (Fri+Sat only per decisions/2026-10-07). No cold dials warranted.**
+
+### 1. Overdue follow-ups (top 10 by stage value × days overdue)
+
+Threshold: deal where committed `next_touch` has passed. Stale callback tier = appeared in 5+ consecutive sweeps unchanged (decide, not dial).
+
+**Proposal-stage overdue:**
+
+1. **Stanton Company REALTORS** (proposal) — next_touch 2026-11-03 is **1d overdue**. Trial offer open (10 free leads, monthly fee unsettled at $3–10k). UNSIGNED, nothing paid. Contact: 917-536-8257 (cell) / info@stantonrealtors.com. This is not a cold call — confirm trial terms in writing today regardless of day.
+
+**Stale callback tier (decide, not dial) — all 60+ days overdue, 6+ consecutive sweeps unchanged:**
+
+2. **Blue Wolf Capital Partners LLC** — 68d overdue (next_touch 2026-08-28). LI invite to Vanessa Generelli sent 10-20, acceptance unknown (now 15d). Check LI in-app: if accepted, DM; if not, close cold.
+3. **Stone-Goff Partners** — 68d overdue (next_touch 2026-08-28). dave@stonegoff.com / 215-805-7634. Verified direct email. One terminal email or close cold.
+4. **Atlantic Westchester, Inc.** — 68d overdue (next_touch 2026-08-28). DM changed (Bud gone); redirect to Thomas J. McCarthy VP Biz Ops or close cold.
+5. **The Agency Rutherford** — 66d overdue (next_touch 2026-08-30). Fit 7 / intent 39 — highest non-Ed-Ryan intent. One terminal attempt or close cold.
+6. **O'Neill Logistics** — 65d overdue (next_touch 2026-08-31). sreilly@oneilllogistics.com / 732-340-1200. Never emailed. One email or close cold.
+7. **MidCap Advisors, LLC** — 65d overdue (next_touch 2026-08-31). 212-722-6547 / douglas.hendrickson@midcapadvisors.com. Live pickup confirmed 08-28; 68d no response.
+8. **CSG Partners, LLC** — 64d overdue (next_touch 2026-09-01). LI invite to Patrick Fallon sent 10-20, acceptance unknown (15d). Check LI before any channel.
+9. **Librett Real Estate Group** — 57d overdue (next_touch 2026-09-08). Steve Librett 914-636-6100 / Steve@Librett.com. Keel Phase-0 signal fully decayed. Terminal call or close cold.
+10. **KeyVest LLC** — 57d overdue (next_touch 2026-09-08). Thomas Santoro 732-597-1840. Long Branch Ord signal decayed. Terminal call or close cold.
+
+**Active-call tier (Friday/Saturday):**
+- **Ed Ryan Real Estate Group** — 43d overdue (next_touch 2026-09-22). HOT fit 44 / intent 45 / score 89. 631-647-4100. Navigate past Paige Ryan to signing DM; qualify Budget + Timeline.
+- **Carollo Management** — 19d overdue (next_touch 2026-10-16). Anthony Carollo 718-366-6636. HPD lapse + multi-borough PM angle.
+- **TKR Property Services, Inc.** — 12d overdue (next_touch 2026-10-23). Howard Mandel (718) 788-7900. MDL s.325 rent-recovery angle. Email sent 10-19 unreplied; phone-first this week.
+
+Total with next_touch set: 20. Stale-callback tier: 17. Active-call tier: 3.
+
+### 2. Stale deals
+
+Threshold: Contacted >14d without any log activity = stale.
+
+~246 of 250 contacted deals stale. No log activity in the contacted/proposal pool since 10-26, except the two proposal intakes (11-01, 11-02). Key heads by value:
+
+- **All Island Property Options** — HOT (fit 44 / intent 32, score 76), **77d stale** (last touch 2026-08-19). jason@rentaloptionsmgmt.com / 631-565-7899. DM email verified 08-19; 77d no follow-through.
+- **Blue Island Homes** — warm (fit 50 / intent 16), 77d stale. (646) 678-2875.
+- **Mission Realty** — warm (fit 40 / intent 20), 77d stale. 201-359-5843 / info@myrealestatemission.com.
+- **Henry J. Austin Health Center** — warm (fit 50 / intent 10), 16d stale. channels.email value is pattern string (`first.last@henryjaustin.org`) — NOT a valid mailbox; phone-only reach.
+- **Zufall Health Center** — warm (fit 48 / intent 10), 16d stale. Same pattern-email caveat.
+- June-30 wave (Platinum Forbes, Coldwell Banker Hoboken, MIG Real Estate, CORE Real Estate): 127d stale. Hauss & Dwell, Engel & Volkers, Hudson Digs emails bounced/suppressed 10-20; phone-only.
+
+### 3. Signal changes (since 2026-11-01 sweep)
+
+Two new pipeline signals:
+
+1. **Stanton Company REALTORS** (stage restored to proposal, log 2026-11-01) — fragment: "reopened on a trial — 10 free leads, then a monthly fee not yet set ($3k/mo said, then 5-10k/mo 'not fully determined'). UNSIGNED, nothing paid." Kenneth confirms: Stanton NEVER paid on the 08-24 verbal close. Open question: have trial terms been put to him in writing yet? next_touch was 11-03 (yesterday). Highest urgency deal in the pipeline.
+
+2. **[UNNAMED] Commercial Capital Lender** (new intake, log 2026-11-02) — fragment: "UNSIGNED NO DEPOSIT. Scope: 50k biz-capital leads/mo at $35-50k/mo (~$0.70-1.00/lead). Client heard number 11-01 (Kenneth verbal). No company name no DM no signed agreement. Kenneth: cannot deliver on current hardware; do not sign or countersign before compute exists or client puts deposit/month-1 down." Delivery block is live. No action until compute resolved or deposit received. Fit scored 0 (no company identity).
+
+No new signals in the contacted pool. Pending items from 11-01 carry forward unchanged:
+- 3 cruise CDP send failures (10-20): Lette Management, Joseph A. Del Forno, MIG Real Estate — NOT delivered.
+- 6 LI invites (10-20) — acceptance still unknown (15d). Blue Wolf/Vanessa Generelli, Stone-Goff/Dave DeFelice, CSG/Patrick Fallon, Clarion Capital/Jonathan Haas, Garnett Station/William Gadsden, A Neumann/Achim Neumann.
+- 5 email addresses suppressed (bounced 10-20): EXIT Realty Urban Living, Costanza Realtors, Hudson Digs Realty, Hauss & Dwell, Engel & Volkers Hoboken — phone-only.
+- CORE Real Estate apex draft (areas/auctus/apex/drafts/core-real-estate.md) — pending Kenneth authorization.
+- Whitley Realty + E.F. Hutton & Co. LLC: routed and drafted today (11-04 dyno run) — these are sourced leads in outreach, not yet in contacted pool.
