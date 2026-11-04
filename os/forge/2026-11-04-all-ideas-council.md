@@ -40,7 +40,7 @@ Status values: queued / clerk / seats / tally / verdict / done.
 |---|---|---|---|---|---|
 | 1 | trading-floor | forge | can move | LIVE since 10-20 (trading-floor-sim.vercel.app) | **done**: KILL 0-7, parked (venture only; the live tool is untouched) |
 | 2 | friday | forge | can move | repo build | **done**: KILL 0-7, parked (venture only; the personal tool and its P0 are unaffected) |
-| 3 | autism-dating-app | forge | can move | stark builds | prototype (stark dispatched 11-04) |
+| 3 | autism-dating-app | forge | can move | prototype/index.html (stark 11-04, "Plainly"; NEVER RENDERED: open it once to confirm it draws before the seats judge it) | **clerk next** |
 | 4 | warrant | forge | advisory (ratified) | CRA landing page (the console predates the pivot) | **seats next**: FACTS.md done 11-04 (51 cites, 10 UNSOURCED); PITCH corrected before round 1; round held at battery 13% |
 | 5 | defense-intel | forge | advisory (ratified) | prototype/ | queued |
 | 6 | holdfast | forge | advisory (ratified) | none: clean-room rule bars stark (decision 2026-10-07 D2.3) | queued |

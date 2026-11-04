@@ -1,0 +1,5 @@
+First screen: "Find matches" with a sample profile (Jordan, Montclair NJ) and one choice, where to look: "Near me" (included) or "Another city or state" (1 token, shown with balance and exact cost before the button; token not used if no one matches).
+One action: one button, "Show my matches", which renames itself "Use 1 token and show matches" when the place costs a token.
+Result: up to 3 invented, labelled sample matches, each with a ledger quoting your answer and theirs side by side, marked = same / ≈ close / ≠ different (differences shown on purpose), plus Write a message, Set up a call (type, length, exact start and end time) and Not for me (the person is not told).
+File: index.html is 54,122 bytes, one self-contained page, CDN scripts pinned (tailwind 3.4.16, react/react-dom 18.3.1, framer-motion 10.18.0, @babel/standalone 7.24.7), no other network calls, no storage, system fonts only.
+Could not do: never rendered or run (no browser or build allowed on this box), so it is checked only by read-back, tag/bracket balance and greps; the "AI" reasons are hand-written, "Plainly" is a working name, and token price is not shown because the pitch has none.

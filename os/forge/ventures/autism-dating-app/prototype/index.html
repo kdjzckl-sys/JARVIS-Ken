@@ -167,6 +167,7 @@
   .app .status { font-size: 15px; padding: 10px 14px; border-radius: 10px; background: var(--raised);
                  border: 1px solid var(--line-2); max-width: 62ch; margin-top: 6px; }
   .app .res-tools { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; margin: 10px 0 18px; }
+  .app details.how { flex: 1 1 280px; }
   .app details.how .explain-body { padding-left: 28px; }
   .app .matches { display: grid; gap: 16px; }
 
@@ -559,7 +560,7 @@ function MessagePanel({ m }: { m: Match }) {
           {sent.map((s, i) => (
             <li key={i} className="bubble">
               {s}
-              <span className="bubble-meta">Sent. In this prototype it stays on this page.</span>
+              <span className="bubble-meta">Shown as sent. This prototype keeps it on this page.</span>
             </li>
           ))}
         </ol>
@@ -574,7 +575,7 @@ function MessagePanel({ m }: { m: Match }) {
       </div>
       <p className="hint" id={`${fieldId}-hint`}>The suggested message uses something you both wrote. You can change any of it before you send it.</p>
       {sent.length > 0 && (
-        <p className="hint" role="status">A built version would deliver this to {m.name}. {m.name}'s profile says: “{m.replies}”</p>
+        <p className="hint" role="status">In a built version, {m.name} would get this message. {m.name}'s profile says: “{m.replies}”</p>
       )}
     </form>
   );
@@ -636,27 +637,32 @@ function CallPanel({ m }: { m: Match }) {
       </div>
       {req && (
         <div className="confirm" role="status">
-          <p><strong>Call request sent:</strong> {req}</p>
-          <p className="hint">A built version would show this to {m.name}, who could accept it, suggest another time, or say no. In this prototype it stays on this page.</p>
+          <p><strong>Call request, shown as sent:</strong> {req}</p>
+          <p className="hint">In a built version, {m.name} would see it and could accept it, suggest another time, or say no. This prototype keeps it on this page.</p>
         </div>
       )}
     </form>
   );
 }
 
-const reveal = { duration: 0.24, ease: [0.2, 0.7, 0.2, 1] };
+/* The in-page Motion switch: off means every transition is instant, including the
+   height reveals that MotionConfig's reducedMotion setting would still run. */
+const MotionOn = React.createContext(true);
+const REVEAL = { duration: 0.24, ease: [0.2, 0.7, 0.2, 1] };
+const STILL = { duration: 0 };
 
 function MatchCard({ m, startOpen, hidden, onHide, onUndo }:
   { m: Match; startOpen: boolean; hidden: boolean; onHide: () => void; onUndo: () => void }) {
   const [open, setOpen] = useState(startOpen);
   const [panel, setPanel] = useState<'none' | 'message' | 'call'>('none');
+  const reveal = React.useContext(MotionOn) ? REVEAL : STILL;
   const bodyId = `reasons-${m.id}`;
 
   if (hidden) {
     return (
       <div className="hidden-row" role="status">
         <p>You hid {m.name} from your matches. {m.name} is not told.</p>
-        <button type="button" className="btn secondary" onClick={onUndo}>Undo</button>
+        <button type="button" className="btn secondary" onClick={onUndo} autoFocus>Undo</button>
       </div>
     );
   }
@@ -727,9 +733,9 @@ function Profile() {
       <span className="sample-tag">Sample profile. Jordan is invented.</span>
       <p className="me-name">{ME.name}, {ME.age}</p>
       <p className="meta">{ME.pronouns}. {ME.home}.</p>
-      <div className="chips" aria-label="Interests">
-        {MY_CHIPS.map((c) => <span key={c} className="chip">{c}</span>)}
-      </div>
+      <ul className="chips" aria-label="Interests">
+        {MY_CHIPS.map((c) => <li key={c} className="chip">{c}</li>)}
+      </ul>
       <details className="mine" open={open} onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
         <summary>All {MY_ANSWERS.length} answers</summary>
         <dl className="answers">
@@ -798,6 +804,7 @@ function App() {
   }
 
   return (
+    <MotionOn.Provider value={motionOn}>
     <MotionConfig reducedMotion={motionOn ? "user" : "always"}>
       <div className={`app${motionOn ? "" : " still"}`}>
         <header className="topbar">
@@ -811,8 +818,8 @@ function App() {
             </div>
             <div className="top-actions">
               <span className="tokens"><Coin /><span className="sr">Token balance: </span>{tokens} {tokenWord(tokens)}</span>
-              <button type="button" className="chip-btn" aria-pressed={motionOn} onClick={() => setMotionOn(!motionOn)}>
-                Motion: {motionOn ? "on" : "off"}
+              <button type="button" className="chip-btn" onClick={() => setMotionOn(!motionOn)}>
+                {motionOn ? "Turn motion off" : "Turn motion on"}
               </button>
             </div>
           </div>
@@ -910,7 +917,7 @@ function App() {
                         <summary>How matching works</summary>
                         <div className="explain-body">
                           <p>Matches use two things: the answers on your profile and the place you chose.</p>
-                          <p>Each reason shows your answer and theirs, word for word. <span className="g">=</span> means the answers are the same. <span className="g">{"≈"}</span> means they are close but not the same. <span className="g">{"≠"}</span> means they are different.</p>
+                          <p>Each reason shows your answer and theirs, word for word. <span className="g">=</span> means the two answers say the same thing, even when the words are different. <span className="g">{"≈"}</span> means they are close but not the same. <span className="g">{"≠"}</span> means they are different.</p>
                           <p>Differences are shown on purpose, so you can decide whether they matter to you.</p>
                           <p>On this sample page, the matches and reasons were written by hand. No AI runs here.</p>
                         </div>
@@ -950,6 +957,7 @@ function App() {
         </footer>
       </div>
     </MotionConfig>
+    </MotionOn.Provider>
   );
 }
 
