@@ -159,3 +159,7 @@ Status values: queued / clerk / seats / tally / verdict / done.
   (relay.py wait) and the two-read RAM watch. Per the harness, neither is re-armed without Kenneth's say-so. **Resume point: autism seat 4
   jobs (fresh dispatch), then andreessen, hoffman, musk; sealed 3/7 (graham, thiel, bezos; ledger .sealed-2026-11-04/hashes.json).**
   Nothing in flight. Push to the phone is OFF until the relay is re-armed.
+- 18:50 PRISM asked for an ultron gate (os/altego/routed/2026-11-04-code-issuance-cap-for-gate.md: 02c639d + d8b6043 + 6bd07d2 read).
+  ultron brief staged: os/forge/routed/2026-11-04-ultron-altego-code-issuance-gate.md (audit skeleton-first ->
+  os/forge/audits/2026-11-04-altego-code-issuance-gate.md). **Order when the box clears: ultron gate FIRST (live auth hole), then autism
+  jobs (fresh) -> andreessen -> hoffman -> musk.** 18:50 read: 106 MB free, commit 96.8%, AC OFFLINE 21%. Nothing dispatched.

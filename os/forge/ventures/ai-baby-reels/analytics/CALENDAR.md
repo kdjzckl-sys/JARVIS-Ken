@@ -1,6 +1,6 @@
 # Calendar: 2026-11-05 to 2026-11-11
 
-Generated 2026-11-04T18:49:26-05:00 by build/growth/calendar.mjs from analytics/queue-order.json (learning rule output). All times ET. Re-run after learn.mjs.
+Generated 2026-11-04T18:50:41-05:00 by build/growth/calendar.mjs from analytics/queue-order.json (mode unchanged-insufficient-data). All times ET. Re-run after learn.mjs.
 
 Posting is 2 per day per platform at 09:00 and 18:00 (FB +5 min). Script order is the position in the queue, 1 = first to post. 09:00 slots are `nap-time-pod`; 18:00 slots rotate `diaper-and-co` / `street-smalls`.
 
