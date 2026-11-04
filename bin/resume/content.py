@@ -662,7 +662,10 @@ SKILLS_MASTER = ("Technical: ", "Consulting; " + SKILLS_TECHNICAL[1][0].lower() 
 CERTS_MASTER = ("Certifications & Training: ", "Envestnet On Campus (Envestnet); Strategy Consulting (BCG); Markets & Securities Services (Citi); Forage virtual programs — Bank of America Global Markets S&T, Citi Markets Quantitative Analysis.")
 LANGS = ("Languages: ", "English (fluent), Tamil (fluent), Spanish (elementary).")
 # "2x high school champion" was dropped here — it already appears under Honors & Awards.
-INTERESTS = ("Interests: ", "Basketball, strength training, competitive chess, trumpet, reading in psychology and philosophy, Indian classical dance and music.")
+# 2026-11-04, Kenneth (OUTCRY seat): "Put Basketball (UHouston/Timberwolves fan), Indian flimography/music,
+# Philiosophy/pyschology, sprint/strength training, Competitive Chess on all my resumes". His order and
+# words; spelling fixed only. ONE line for every variant: INTERESTS_LEAN (master) points here too.
+INTERESTS = ("Interests: ", "Basketball (UHouston/Timberwolves fan), Indian filmography/music, philosophy/psychology, sprint/strength training, competitive chess.")
 
 
 # ==== MASTER LEAN, 2026-11-03 =================================================================
@@ -752,7 +755,8 @@ CERTS_MASTER_LEAN = ("Certifications: ", "Envestnet On Campus (Envestnet); Strat
 # Same day, Kenneth: "put music production/listening (classical, Funk, Indian, Pop,Country) Add
 # Indian Flimography Add AI". "Indian classical dance and music" -> "Indian classical dance",
 # since Indian music now sits in the listening list.
-INTERESTS_LEAN = ("Interests: ", "Basketball, lacrosse, sprint and strength training, competitive chess, trumpet, music production and listening (classical, funk, Indian, pop, country), Indian filmography, cooking, pool, AI, psychology and philosophy.")
+# Superseded 2026-11-04 by Kenneth's five-item list (see INTERESTS). Kept as a name for make_all.py.
+INTERESTS_LEAN = INTERESTS
 # "Indian classical dance" removed 2026-11-03 (Kenneth: "removing indian classical dance").
 # Hall Street Fund title on MASTER, 2026-11-03 (Kenneth: "put Senior Equity Research Analyst
 # (Industrials)"). Coverage is industrials, so the research bullet says industrials too; the
