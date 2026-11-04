@@ -1,0 +1,9 @@
+# Media never enters git (oversized blobs block push). Bucket + renders/ on disk are the copies.
+renders/
+*.mp4
+*.mov
+*.mp3
+*.wav
+# Secrets live in %LOCALAPPDATA%/jarvis/ai-baby-reels/, never here.
+secrets*.env
+!channel/secrets.env.example

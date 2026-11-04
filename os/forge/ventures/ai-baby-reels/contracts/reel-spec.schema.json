@@ -1,0 +1,284 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "ai-baby-reels/contracts/reel-spec.schema.json",
+  "title": "ReelSpec",
+  "description": "One reel (or one long-form episode) for Nap Time Network. File: scripts/<id>.json. Creative writes it at status 'scripted'; the pipeline advances it through 'rendered'; distribution advances it to 'posted'. See contracts/queue.md for lifecycle and gates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "series", "episode", "template", "title", "premise", "premise_key",
+    "cast", "hook", "beats", "voice", "captions", "music", "aspect", "duration_target_s",
+    "target_platforms", "disclosure", "made_for_kids", "hashtags", "description",
+    "compliance", "status", "status_history", "created_at", "author"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": {
+      "type": "string",
+      "pattern": "^abr-[0-9]{8}-L?[0-9]{2}$",
+      "description": "abr-<YYYYMMDD planned first-post ET date>-<NN seq>; long-form uses L prefix on seq, e.g. abr-20261118-L01."
+    },
+    "series": { "enum": ["nap-time-pod", "diaper-and-co", "street-smalls", "diaper-and-co-longform"] },
+    "episode": { "type": "integer", "minimum": 1, "description": "Per-series running number, never reused." },
+    "template": { "enum": ["podcast", "adult-job", "interview", "longform-episode"] },
+    "title": { "type": "string", "minLength": 5, "maxLength": 90 },
+    "premise": { "type": "string", "minLength": 10, "maxLength": 240, "description": "One sentence: who, adult situation, the twist." },
+    "premise_key": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+){1,7}$",
+      "description": "Normalized slug of the premise (e.g. 'barry-explains-rent-to-landlord'). Must not equal the premise_key of any of the last 30 specs."
+    },
+    "topic_tags": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]{2,30}$" }, "maxItems": 6, "uniqueItems": true },
+    "cast": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/babyId" },
+      "minItems": 1, "maxItems": 3, "uniqueItems": true,
+      "description": "On-screen babies. The off-camera interviewer is not cast."
+    },
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "frame1_visual"],
+      "properties": {
+        "text": { "type": "string", "minLength": 3, "maxLength": 60, "description": "On-screen hook, 8 words or fewer (word count enforced by the gate)." },
+        "frame1_visual": { "type": "string", "minLength": 10, "maxLength": 300, "description": "What is visible in frame 1: baby mid-speech or the visual contradiction." }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 60,
+      "items": { "$ref": "#/definitions/beat" },
+      "description": "Ordered shots. Shorts: at most 2 beats with shot_type 'hero_clip' (gate-enforced). Sum of duration_s must be within 15% of duration_target_s."
+    },
+    "voice": {
+      "type": "object",
+      "description": "Keyed by speaker id. Every speaker used in beats must have an entry.",
+      "propertyNames": { "$ref": "#/definitions/speakerId" },
+      "additionalProperties": { "$ref": "#/definitions/voice" },
+      "minProperties": 1
+    },
+    "captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["burn_in", "style", "source", "max_words_per_line", "position"],
+      "properties": {
+        "burn_in": { "const": true },
+        "style": { "enum": ["nap-bold"] },
+        "source": { "enum": ["dialog"], "description": "Captions are generated from beats[].dialog with TTS word timings." },
+        "max_words_per_line": { "type": "integer", "minimum": 2, "maximum": 6 },
+        "position": { "enum": ["lower_third", "center"] },
+        "generator_captions_disabled": { "type": "boolean", "default": true }
+      }
+    },
+    "music": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": { "enum": ["none", "onbox_bed", "licensed"] },
+        "track": { "type": ["string", "null"], "description": "Bed file name under jarvis-reels/public/audio or a licensed track id." },
+        "license": { "type": ["string", "null"], "description": "Required (non-null) when mode = licensed." },
+        "gain_db": { "type": "number", "minimum": -40, "maximum": 0, "default": -18 }
+      }
+    },
+    "aspect": { "enum": ["9:16", "16:9"] },
+    "duration_target_s": { "type": "number", "minimum": 10, "maximum": 600 },
+    "target_platforms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["youtube_shorts", "youtube_longform", "tiktok", "instagram_reels", "facebook_reels"] }
+    },
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ai_generated", "youtube_altered_synthetic", "tiktok_aigc", "meta_ai_info", "facebook_is_ai_generated", "caption_tag"],
+      "properties": {
+        "ai_generated": { "const": true },
+        "youtube_altered_synthetic": { "const": true },
+        "tiktok_aigc": { "const": true },
+        "meta_ai_info": { "const": true },
+        "facebook_is_ai_generated": { "const": true },
+        "caption_tag": { "const": "#AIgenerated" }
+      }
+    },
+    "made_for_kids": { "const": false },
+    "hashtags": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "contains": { "const": "#AIgenerated" },
+      "items": {
+        "type": "string",
+        "pattern": "^#[A-Za-z0-9_]{2,40}$",
+        "not": { "enum": ["#kids", "#forkids", "#kidsvideo", "#nursery", "#nurseryrhymes", "#babysong", "#babysongs", "#toddler", "#toddlers", "#children", "#cocomelon"] }
+      }
+    },
+    "description": { "type": "string", "maxLength": 2000, "description": "Base description; distribution derives per-platform text from it. First line must state AI-generated." },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["no_peril", "no_sexualization", "fully_clothed", "no_real_person_likeness", "no_celebrity_audio", "adult_audience", "stylized_not_photoreal", "no_sensitive_topics", "similarity_max", "similarity_against", "reviewed_by", "reviewed_at"],
+      "properties": {
+        "no_peril": { "type": ["boolean", "null"] },
+        "no_sexualization": { "type": ["boolean", "null"] },
+        "fully_clothed": { "type": ["boolean", "null"] },
+        "no_real_person_likeness": { "type": ["boolean", "null"] },
+        "no_celebrity_audio": { "type": ["boolean", "null"] },
+        "adult_audience": { "type": ["boolean", "null"] },
+        "stylized_not_photoreal": { "type": ["boolean", "null"] },
+        "no_sensitive_topics": { "type": ["boolean", "null"], "description": "No politics, religion, alcohol, drugs, weapons, illness, begging." },
+        "similarity_max": { "type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Max word-3-gram Jaccard of dialog vs last 20 gated specs." },
+        "similarity_against": { "type": "array", "items": { "type": "string" }, "maxItems": 20 },
+        "reviewed_by": { "enum": ["kenneth", "auto-gate", null], "description": "First 20 reels require 'kenneth' before status 'approved'." },
+        "reviewed_at": { "type": ["string", "null"], "format": "date-time" },
+        "notes": { "type": ["string", "null"], "maxLength": 500 }
+      }
+    },
+    "status": {
+      "enum": ["draft", "scripted", "gated", "rendering", "rendered", "approved", "queued", "posted", "held", "rejected", "failed"]
+    },
+    "status_history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "at", "by"],
+        "properties": {
+          "status": { "type": "string" },
+          "at": { "type": "string", "format": "date-time" },
+          "by": { "type": "string", "description": "lane or agent id, or 'kenneth'" },
+          "note": { "type": ["string", "null"], "maxLength": 300 }
+        }
+      }
+    },
+    "render": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["master_path", "duration_s", "width", "height", "sha256", "rendered_at", "generators"],
+      "properties": {
+        "master_path": { "type": "string", "description": "Relative to venture root: renders/<id>/master.mp4" },
+        "thumb_path": { "type": ["string", "null"] },
+        "duration_s": { "type": "number", "minimum": 1 },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "rendered_at": { "type": "string", "format": "date-time" },
+        "generators": { "type": "array", "items": { "type": "string" }, "description": "Pinned model ids actually used, e.g. 'gemini-omni-1.1-flash', 'elevenlabs:eleven_multilingual_v2'." }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "usd": { "type": "number", "minimum": 0, "maximum": 3.0, "description": "Sum of spend.log rows with this reel_id. Shorts ceiling $3.00; long-form specs may override via cost_ceiling_usd." },
+        "cost_ceiling_usd": { "type": "number", "minimum": 0, "maximum": 15 },
+        "spend_request_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "author": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "enum": ["gated", "rendering", "rendered", "approved", "queued", "posted"] } } },
+      "then": {
+        "properties": {
+          "compliance": {
+            "properties": {
+              "no_peril": { "const": true },
+              "no_sexualization": { "const": true },
+              "fully_clothed": { "const": true },
+              "no_real_person_likeness": { "const": true },
+              "no_celebrity_audio": { "const": true },
+              "adult_audience": { "const": true },
+              "stylized_not_photoreal": { "const": true },
+              "no_sensitive_topics": { "const": true },
+              "similarity_max": { "type": "number", "maximum": 0.3 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "enum": ["rendered", "approved", "queued", "posted"] } } },
+      "then": { "required": ["render"], "properties": { "render": { "type": "object" } } }
+    },
+    {
+      "if": { "properties": { "status": { "enum": ["approved", "queued", "posted"] } } },
+      "then": {
+        "properties": {
+          "compliance": {
+            "properties": {
+              "reviewed_by": { "enum": ["kenneth", "auto-gate"] },
+              "reviewed_at": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "aspect": { "const": "9:16" } } },
+      "then": { "properties": { "duration_target_s": { "maximum": 60 }, "target_platforms": { "items": { "not": { "const": "youtube_longform" } } } } }
+    },
+    {
+      "if": { "properties": { "template": { "const": "longform-episode" } } },
+      "then": { "properties": { "aspect": { "const": "16:9" }, "series": { "const": "diaper-and-co-longform" }, "id": { "pattern": "^abr-[0-9]{8}-L[0-9]{2}$" } } }
+    },
+    {
+      "if": { "properties": { "music": { "properties": { "mode": { "const": "licensed" } } } } },
+      "then": { "properties": { "music": { "required": ["license"], "properties": { "license": { "type": "string" } } } } }
+    }
+  ],
+  "definitions": {
+    "babyId": { "enum": ["barry", "margot", "gus", "lolo"] },
+    "speakerId": { "enum": ["barry", "margot", "gus", "lolo", "interviewer", "narrator"] },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "voice_id"],
+      "properties": {
+        "provider": { "enum": ["elevenlabs", "native_generator"] },
+        "voice_id": { "type": ["string", "null"], "description": "Copied from characters/registry.json. Null only while status is draft/scripted; pipeline resolves it." },
+        "model_id": { "type": ["string", "null"] },
+        "stability": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.55 },
+        "similarity_boost": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.75 },
+        "style": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.2 },
+        "speed": { "type": "number", "minimum": 0.7, "maximum": 1.2, "default": 1.0 }
+      }
+    },
+    "beat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "shot_type", "shot_prompt", "characters_in_shot", "speaker", "dialog", "duration_s", "camera", "location"],
+      "properties": {
+        "n": { "type": "integer", "minimum": 1 },
+        "shot_type": {
+          "enum": ["hero_clip", "still_motion", "title_card"],
+          "description": "hero_clip = paid lip-synced/animated clip; still_motion = anchor still with Remotion Ken-Burns; title_card = text only."
+        },
+        "shot_prompt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 900,
+          "description": "Scene/action only. Pipeline prepends each character's verbatim look prompt from characters.md and the global style line; do not restate looks here."
+        },
+        "characters_in_shot": { "type": "array", "items": { "$ref": "#/definitions/babyId" }, "maxItems": 3, "uniqueItems": true },
+        "speaker": { "anyOf": [{ "$ref": "#/definitions/speakerId" }, { "const": "none" }] },
+        "dialog": { "type": "string", "maxLength": 240, "description": "Exact spoken line; empty string when speaker is 'none'." },
+        "duration_s": { "type": "number", "minimum": 0.5, "maximum": 12 },
+        "camera": {
+          "enum": ["static_medium", "close_up", "two_shot", "slow_push_in", "slow_pull_out", "over_shoulder", "wide_establishing", "handheld_interview", "insert_object"]
+        },
+        "location": { "enum": ["pod_studio", "diaper_co_office", "diaper_co_boardroom", "diaper_co_breakroom", "street_park", "street_city", "news_desk", "other"] },
+        "onscreen_text": { "type": ["string", "null"], "maxLength": 80 },
+        "sfx": { "type": ["string", "null"], "maxLength": 80 },
+        "generator": { "type": ["string", "null"], "description": "Filled by pipeline: pinned model id used for this beat." },
+        "asset_path": { "type": ["string", "null"], "description": "Filled by pipeline: renders/<id>/clips/<n>.mp4 or .png" }
+      }
+    }
+  }
+}
