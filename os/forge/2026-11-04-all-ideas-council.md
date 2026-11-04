@@ -86,6 +86,8 @@ Status values: queued / clerk / seats / tally / verdict / done.
   02:18 SEALED r1-graham.md sha256 6316efd0ccbc8a426a9ef661a4dda61163df407b4b72ca8987490aaf18ec7cdf (pre = post). The vote block is valid
   (restatement/evidence x9/falsifier/kill_condition/test present). ~93k tokens, 2.6 min. Then 1,463 MB free (BELOW), AC 36%: thiel waits on the watch.
   02:20 the watch cleared (1,633 MB); check 1,672 MB ok, AC 42%. **seat 2 thiel DISPATCHED** (run dir held only PITCH + FACTS).
+  02:23 SEALED r1-thiel.md sha256 37db2382325fd81ae848f7c5807d1e1cbd44ab1ee1337d9a5d9409f17baeb91d (pre = post); vote block valid
+  (evidence x8). ~81k tokens, 2.0 min. 1,760 MB ok, AC 46%: **seat 3 bezos DISPATCHED**. Seal helper: scratchpad seal.sh (validate, hash, mv, re-hash).
 - After warrant: autism-dating-app. Render prototype/index.html once (it was never rendered) before the clerk. A headless browser costs RAM, so do it only above the floor.
   02:05 static check, no browser: all 5 CDN scripts are exact-pinned; there is no fetch/XHR/beacon. The `data-presets="tsx,react"` tag is NOT a
   blank-page bug. Babel 7.24.7 has no built-in `tsx` (read from the pinned bundle's preset table), but index.html:275 registers it
