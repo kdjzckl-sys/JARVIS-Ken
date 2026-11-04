@@ -25,11 +25,12 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-11-03"
+revisit: "2026-11-17"
 program: "not-insight"
 track_class: "st"
 pay: "$300,000/year base, prorated (stated)"
 work_mode: "in-person"
+last_verified: 2026-11-04
 ---
 
 # Jump Trading — Campus Quantitative Trader (Intern)
@@ -48,3 +49,4 @@ None (status watch).
 
 ## Log
 - 2026-10-20 — Sourced and verified first-party (Greenhouse 7848371). Watch 62.
+- 2026-11-04 hunter-daily: Overdue revisit: Greenhouse jumptrading/7848371 live (Chicago; New York, updated 08-08). Watch 62 unchanged. Re-dated 11-17.

@@ -2,7 +2,7 @@
 employer: "Ramp"
 role: "Customer Experience Associate"
 lane: "ai"
-status: "watch"
+status: "closed"
 term: "Full-time, set 40-hour shift between 7:00 AM and 11:00 PM"
 class_years: "stated: none ('You actively use AI tools ... This is a hard requirement.')"
 eligible: "yes"
@@ -25,11 +25,12 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-11-03"
+revisit: ""
 program: "not-insight"
 pay: "$60,000-$65,000 (outside NYC/SF) (stated)"
 work_mode: "remote"
 job_type: "full-time"
+last_verified: 2026-11-04
 ---
 
 # Ramp — Customer Experience Associate
@@ -48,3 +49,4 @@ None (status watch).
 
 ## Log
 - 2026-10-20 — Sourced (lane 3) and verified first-party (Ashby). Watch 66.
+- 2026-11-04 hunter-daily: Overdue revisit actioned. Posting d64609dd is no longer on the Ashby ramp job board (API read 11-04). Closed.

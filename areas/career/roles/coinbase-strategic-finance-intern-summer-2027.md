@@ -2,7 +2,7 @@
 employer: "Coinbase"
 role: "Strategic Finance Intern"
 lane: "corp-dev"
-status: "watch"
+status: "closed"
 term: "Summer 2027"
 class_years: "stated: 'Currently pursuing a degree or certificate in Finance, Economics, Business Administration, Data Science, or a related quantitative discipline'"
 eligible: "yes"
@@ -25,10 +25,11 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-11-03"
+revisit: ""
 program: "not-insight"
 pay: "$40/hr (stated)"
 work_mode: "hybrid"
+last_verified: 2026-11-04
 ---
 
 # Coinbase — Strategic Finance Intern
@@ -47,3 +48,4 @@ None (status watch).
 
 ## Log
 - 2026-10-20 — Sourced and verified first-party (Greenhouse 8175438). Watch 64.
+- 2026-11-04 hunter-daily: Overdue revisit actioned. Greenhouse API coinbase/8175438 returns 404. Closed.

@@ -1,14 +1,14 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-11-03
-last_verified: 2026-11-03
-next_pass: 2026-11-04
+last_pass: 2026-11-04
+last_verified: 2026-11-04
+next_pass: 2026-11-05
 board_status: live
-roles_total: 258
+roles_total: 266
 queue_live: 5
-queue_method: "bin/career/queue_query.py --check 2026-10-28: manifest matches the top-5 query (NCRAM 2027, State Street Markets Rising Junior 2027, Evercore ISI 2028, Standard Chartered Spring Insight, Thrive Fellowship). Only FAIL: sig-predictions-cup-2026 (Kenneth 10-26 revival vs the unpaid rule; his call). track_gate 0 violations."
-sweep_status: "2026-10-29: sweep ran 16:56 (55 boards, 6354 postings, 4 net-new, all 4 killed first-party; drift 14: 3 FAIL explained, 11 MOVED benign; Old Mission board unreachable, 2nd day)."
+queue_method: "bin/career/queue_query.py 2026-11-04: 4 dated qualifiers (Evercore ISI 11-15, Standard Chartered 11-15, Thrive 12-11, Fox 01-10) + Graham Capital 89 from the undated set in slot 5. NCRAM closed (date passed, no submission on record), State Street applied 11-02."
+sweep_status: "2026-11-04: sweep ran 05:31 (55 boards, 6338 postings, 4 net-new, all 4 killed first-party; drift 17: 8 rows closed, 6 MOVED benign, 3 FAIL known; Old Mission unreachable)."
 ---
 
 # Career - opportunity board
@@ -48,6 +48,20 @@ conflicts: `ROLE-SPEC.md` "Pay + work-mode split". **Every pass reports the queu
 0 hybrid / 1 in-person (Evercore ISI, "$115,000" base).** Citi, TD and MS state no pay, so they are `unverified` and
 sit outside the split. Whether insight programs are exempt from the paid rule is Kenneth's call (ROLE-SPEC open
 conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hybrid / 12 in-person / 19 unstated.
+
+---
+
+# 0. HUNTER DAILY, 2026-11-04 (07:32 ET): NCRAM CLOSED, GRAHAM TO SLOT 5. FOUR SWEEP LEADS KILLED, EIGHT DRIFTED ROWS CLOSED
+
+**Queue (5):** Evercore ISI 2028 Equities S&T (90, 11-15, **11d**, bot wall 6th miss) / Standard Chartered Spring Insight (82, 11-15, **11d**) / Thrive Fellowship (84, 12-11, 37d) / Fox Ad Sales (73, 01-10, 67d) / Graham Capital 2027 Summer Internship (89, no close date). Two items within 14 days: both close 11-15, 11 days out.
+
+**(A) Re-verified first-party:** SC "Posting End Date: 15/11/2026"; Thrive "Application Deadline December 11, 2026"; Fox "General Application Deadline: Sunday, January 10, 2027"; Graham, Flow Traders, Gemini x2, Point72 QD, Point72 Academy, Trillium, GitLab and Jump all live on their APIs. **Closed:** NCRAM (1 Nov passed, no submission on record), Quantbot x2, Geneva Quant Trading, Maven, Virtu QR, Coinbase Strategic Finance, Ramp CX. 10 overdue revisits plus 1 due today, all actioned or re-dated.
+
+**(B) Sourced:** 4 sweep net-new, all killed with role files (Anthropic Frontier Academy Marketing Lead, Geneva C++ Dev Intern, Vatic AI Research, Voleon Research). No web sourcing this pass. The box was under memory pressure, so no subagents ran, and the four dated lanes were already covered.
+
+**(C) Packets:** 0 new. No `open` score>=70 role is missing a packet. Under-delivered: Flow Traders (75) is still `drafted-stale` (the Stillman Exchange line isn't placed on any variant in content.py). Point72 Academy 2028 (watch 80) is Kenneth-written by rule (GenAI ban) and flagged in the countdown.
+
+**Lanes this month:** S&T is the only lane with dated work (2 insight/SA seats inside 14 days). `ai` and `founder-edge` have no dated items. Their qualifiers are undated (Quadrillion 91, Kalshi 78, Simular 78, Emergent Ventures 81). `pe-vc` is Thrive alone. `sales` is Fox alone. Remote is empty.
 
 ---
 

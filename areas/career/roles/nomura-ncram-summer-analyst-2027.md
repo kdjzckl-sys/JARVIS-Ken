@@ -2,7 +2,7 @@
 employer: Nomura Corporate Research and Asset Management Inc. (NCRAM)
 role: "2027 Nomura Corporate Research & Asset Management (NCRAM) Summer Analyst Program"
 lane: s-and-t
-status: open
+status: closed
 term: "Summer 2027, 10 weeks"
 class_years: "stated: 'Graduating between December 2027 and June 2029 at a college/university in the United States'; 'GPA: 3.5+'"
 eligible: "yes"
@@ -30,7 +30,7 @@ sourced: 2026-10-27
 applied: ""
 revisit: ""
 program: not-insight
-last_verified: 2026-11-01
+last_verified: 2026-11-04
 ---
 
 # Nomura NCRAM - 2027 Summer Analyst Program (New York)
@@ -120,3 +120,4 @@ None at NCRAM. `samir-patel.md` is at Nomura Securities International (the broke
 - 2026-10-28 - Re-verified first-party (hunter daily): Nomura job board lists '2027 Nomura Corporate Research & Asset Management (NCRAM) Summer Analyst Program, Location: New York, Application Deadline: 1 Nov 2026'; the opp page renders (no bot wall). **4 days.** Submit by Fri 10-31 night.
 - 2026-10-29 - OUTCRY: **weekday correction.** The two lines above say "Fri 10-31" and "Sat 11-01"; 2026-10-31 is a SATURDAY and 2026-11-01 a SUNDAY. Deadline stays 1 Nov 2026 (no time stated). Safe plan: submit Fri 10-30 or Sat 10-31 evening; Sunday is the risk day. `applied:` still empty as of 10-29.
 - 2026-11-01 20:55 hunter-daily: tal.net opp page 1570 renders HTTP 200 at 20:52 ET with the full job description and no closed banner. The page carries no date. The 'New York 1 Nov 2026' close rests on the 10-29 job-board list read. 0 days: closes tonight, time not stated.
+- 2026-11-04 hunter-daily: Stated close 'New York 1 Nov 2026' has passed. The opp page still renders 11-04 with no closed banner, but the date is the rule. No submission on record (applied: empty). If Kenneth submitted on 11-01, tell OUTCRY and this flips to applied.

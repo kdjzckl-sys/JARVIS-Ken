@@ -29,6 +29,7 @@ revisit: ""
 program: not-insight
 pay: "$45/hr (stated: 'The hourly pay rate for this role is $45/hour in the State of New York.')"
 work_mode: hybrid
+last_verified: 2026-11-04
 ---
 
 # Gemini — Product Management Intern (Winter 2027, NYC hybrid)
@@ -106,3 +107,4 @@ deterministic evidence gate that filters every lead before it can be contacted.
   $45/hr, hybrid Jan-Apr 2027). Score 75, packet drafted.
 - 2026-10-20 — reviewer: BLOCKED, fixed. Cut three unsupported process claims ("written spec I handed to AI coding tools", "writing it down clearly enough", "I build gates" plural); opening now quotes the posting's own ask; added the Hall Street Fund meeting/agenda evidence for the stakeholder-meeting requirement; crypto interest left unaddressed because nothing on file supports it.
 - 2026-10-28 (hunter via JARVIS): LIVE. boards-api.greenhouse.io/v1/boards/gemini/jobs/8214332 returns 200, 'Product Management Intern (Winter 2027)', first_published 2026-09-18, updated_at 2026-10-02. No close date in the content; closes stays blank. Packet now names the CV PDF (AI FOUNDER) so the board can attach it.
+- 2026-11-04 hunter-daily: Greenhouse 8214332 live via API (sweep MOVED = embed redirect).

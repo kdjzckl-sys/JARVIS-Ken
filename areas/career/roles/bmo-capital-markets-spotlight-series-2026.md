@@ -24,7 +24,7 @@ ats: "n/a — event registration, not a parsed application. A keyword score agai
 reviewed: "n/a — registration form only; no persuasive claim for a reviewer to falsify"
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-11-02
+revisit: ""
 ---
 
 # BMO Capital Markets — Fall 2026 Virtual Spotlight Series
@@ -171,3 +171,4 @@ what he takes out of it.**
   **Verification did not complete this pass. Recorded as UNRESOLVED rather than guessed in either
   direction.** If it is live it is a ~3-minute registration; the next pass owes it a browser render.
 - 2026-09-29 — revisit came due. BMO's US student-events page (HTTP 200) no longer lists any second-year / Summer 2028 Spotlight session. Stays `closed`; revisit 2026-11-02 for the next series.
+- 2026-11-04 hunter-daily: Overdue revisit cleared: status already closed (09-09). Nothing to check.

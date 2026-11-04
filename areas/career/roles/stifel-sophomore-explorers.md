@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-09-07
 applied: ""
-revisit: "2026-11-03"
+revisit: "2026-11-17"
 program: insight
 track_class: unconfirmed
 ---
@@ -94,3 +94,4 @@ future pass reads it as current.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (only the 2024 edition exists; tracks unknown). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).
 - 2026-10-20 — re-checked by search: only the 2025 Sophomore Explorers iCIMS req (5081) and expired 2026 bridge programs surface; no 2026-27 edition posted. Re-dated 11-03.
+- 2026-11-04 hunter-daily: Overdue revisit: no first-party URL on file, none surfaced this pass. Stays watch 52. Re-dated 11-17.

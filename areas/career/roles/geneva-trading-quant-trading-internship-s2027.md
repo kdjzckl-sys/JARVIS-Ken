@@ -2,7 +2,7 @@
 employer: Geneva Trading
 role: "Quantitative Trading Internship – Summer 2027"
 lane: s-and-t
-status: watch
+status: closed
 term: "Summer 2027 (10 weeks, June 2027 start)"
 class_years: '"Graduation Dates: December 2027 – June 2028"'
 eligible: no
@@ -30,6 +30,7 @@ sourced: 2026-10-09
 applied: ""
 revisit: ""
 revived: "2026-10-19 S&T-anywhere ruling. Was location (Kenneth 10-16, NY only): seat is Chicago, IL"
+last_verified: 2026-11-04
 ---
 
 # Geneva Trading — Quantitative Trading Internship – Summer 2027
@@ -56,3 +57,4 @@ None this pass. The small-firm-2027 run built packets only for the eligible-as-w
 - 2026-10-15 - Re-verified via Greenhouse API: "Application expected to close: 12/23/2026"; graduation dates December 2027 - June 2028 (class-year miss stands).
 - 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.
 - 2026-10-19 - revived to watch (JARVIS): Kenneth amended the NY-only rule, verbatim "S&T can be anywhere if they giving housing stipend or I can afford housing in that area". seat away, housing unverified; housing not stated: Kenneth's affordability call. Re-verify the posting is live before open.
+- 2026-11-04 hunter-daily: Greenhouse API genevatrading/5232641007 returns 404 (sweep MOVED 200 = the closed-job redirect). Closed before its stated 12-23 date.

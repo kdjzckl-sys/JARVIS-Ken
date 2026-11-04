@@ -2,7 +2,7 @@
 employer: Quantbot Technologies
 role: "Data Trading Analyst Summer Internship - 2027 [New York]"
 lane: ai
-status: watch
+status: closed
 term: "Summer 2027, 10-12 weeks June-August"
 class_years: "Enrollment in a Bachelor's or Master's program in Computer Science or Data Science-related field. Juniors and seniors encouraged to apply."
 eligible: unclear
@@ -30,6 +30,7 @@ sourced: 2026-10-16
 applied: ""
 headcount: "87 (ADV 5A, per firms.md)"
 revisit: ""
+last_verified: 2026-11-04
 ---
 
 # Quantbot Technologies — Data Trading Analyst Summer Internship - 2027 [New York]
@@ -49,3 +50,4 @@ areas/network/contacts/paul-white.md
 - 2026-10-18 (hunter daily): Greenhouse API quantbot-technologies 4299767009 live (updated 2026-08-11). Sweep MOVED flag = careers page strips the path; its 'Summer 2026 closed' banner is a stale JS fallback, not this req.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch): sourced first-party today; watch at 64. Eligibility 15/35: CS/Data Science field is the stated bar and Math Finance is adjacent at best; juniors/seniors 'encouraged', not required; 2029 is a form option. Edge 16/25: alt-data signal screenin
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York).
+- 2026-11-04 hunter-daily: gh_jid now redirects to quantbot.com/careers/, which lists no openings and reads 'Recruitment for Summer 2026 internships is now closed. Please check back in August for 2027 openings.' Posting gone. Closed. (Sweep drift MOVED 200 = this redirect.)

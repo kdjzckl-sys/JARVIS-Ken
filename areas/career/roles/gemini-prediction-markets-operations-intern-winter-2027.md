@@ -29,6 +29,7 @@ revisit: ""
 program: not-insight
 pay: "$40/hr (stated: 'The hourly pay rate for this role is $40/hour in the State of New York.')"
 work_mode: hybrid
+last_verified: 2026-11-04
 ---
 
 # Gemini — Prediction Markets Operations Intern (Winter 2027, NYC hybrid)
@@ -129,3 +130,4 @@ verified escalation example on file. Do not use the Fed-model loss here: publish
   intermeeting and reschedule rules); CV moved to AI FOUNDER so every cited line is on the attached page; added the AP
   invoice work (70-100/day) and WOW verified records the posting's process emphasis asked for.
 - 2026-10-28 (hunter via JARVIS): live. boards-api.greenhouse.io/v1/boards/gemini/jobs/8240204 HTTP 200, "Prediction Markets Operations Intern (Winter 2027)", first_published 2026-10-02, "January to April 2027", 3 days/week NYC; no deadline stated. Start is ~9 weeks out, so selection likely runs through November.
+- 2026-11-04 hunter-daily: Greenhouse 8240204 live via API (sweep MOVED = embed redirect).

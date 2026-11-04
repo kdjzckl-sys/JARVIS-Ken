@@ -6,7 +6,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-01 | -3 | Nomura Corporate Research and Asset Management Inc. (NCRAM) - 2027 Nomura Corporate Research & Asset Management (NCRAM) Su | yes | 74 | BUYSIDE-SELLSIDE | pending | no | [nomura-ncram-summer-analyst-2027](nomura-ncram-summer-analyst-2027.md) |
 | 2026-11-13 | 9 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
 | 2026-11-15 | 11 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
 | 2026-11-15 | 11 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
@@ -39,6 +38,7 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 ## Live roles scoring >=70 with NO packet (hunter owes these)
 
+- Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New Y (score 85, eligible yes, closes 2026-11-15) - `areas/career/roles/evercore-isi-equity-research-2028.md`
 - Flow Traders - Quantitative Trading Intern Summer 2027 (score 75, eligible yes, closes rolling) - `areas/career/roles/flow-traders-quantitative-trading-intern-s2027.md`
 
 ## Live roles with no packet BY DESIGN (score <70 -- ROLE-SPEC gates packets at 70)
@@ -99,6 +99,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [munich-re-sldp-underwriting-intern-2027](munich-re-sldp-underwriting-intern-2027.md)
 - [nea-undergraduate-fellowship](nea-undergraduate-fellowship.md)
 - [newform-bd-intern](newform-bd-intern.md)
+- [nomura-ncram-summer-analyst-2027](nomura-ncram-summer-analyst-2027.md)
 - [ny-fed-sophomore-career-exploration](ny-fed-sophomore-career-exploration.md)
 - [optiver-quantitative-intern-s2027](optiver-quantitative-intern-s2027.md)
 - [pgim-credit-sophomore-externship-2027](pgim-credit-sophomore-externship-2027.md)

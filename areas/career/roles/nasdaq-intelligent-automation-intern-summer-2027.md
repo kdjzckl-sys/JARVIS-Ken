@@ -25,7 +25,7 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-11-03"
+revisit: "2026-11-11"
 program: "not-insight"
 pay: "unverified (not stated in the posting)"
 work_mode: "hybrid"
@@ -47,3 +47,4 @@ None. HELD on unstated pay. If Kenneth accepts 'Nasdaq interns are paid' without
 
 ## Log
 - 2026-10-20 — Sourced and verified first-party (Workday R0027113, posted ~6 days ago). Watch 70, held on pay.
+- 2026-11-04 hunter-daily: Overdue revisit: Workday CXS returned 403 to the automated read; pay still unconfirmed, so the $20/hr-floor hold stands at watch 70. Kenneth: one look in a real browser settles pay. Re-dated 11-11.

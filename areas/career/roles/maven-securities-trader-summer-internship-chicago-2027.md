@@ -2,7 +2,7 @@
 employer: Maven Securities
 role: "Trader Summer Internship Chicago 2027"
 lane: s-and-t
-status: watch
+status: closed
 term: "Summer 2027 (9 weeks, June start)"
 class_years: '"You must be a penultimate-year undergraduate or master''s student"'
 eligible: no
@@ -31,6 +31,7 @@ sourced: 2026-10-09
 applied: ""
 revisit: ""
 revived: "2026-10-19 S&T-anywhere ruling. Was location (Kenneth 10-16, NY only): seat is Chicago, IL"
+last_verified: 2026-11-04
 ---
 
 # Maven Securities — Trader Summer Internship Chicago 2027
@@ -56,3 +57,4 @@ None this pass. The small-firm-2027 run built packets only for the eligible-as-w
 - 2026-10-09 — Sourced in the OUTCRY small-firm-2027 sweep (Greenhouse mavensecuritiesholdingltd 8051937, first-party; the Ashby 'maven' board is a different company). Score 31.
 - 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.
 - 2026-10-19 - revived to watch (JARVIS): Kenneth amended the NY-only rule, verbatim "S&T can be anywhere if they giving housing stipend or I can afford housing in that area". seat away, housing unverified; housing not stated: Kenneth's affordability call. Re-verify the posting is live before open.
+- 2026-11-04 hunter-daily: Greenhouse API mavensecuritiesholdingltd/8051937 returns 404. Closed.

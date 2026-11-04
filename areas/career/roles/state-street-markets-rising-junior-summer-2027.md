@@ -30,7 +30,7 @@ ats: "pass (2026-10-27)"
 reviewed: 2026-10-27
 sourced: 2026-10-27
 applied: "2026-11-02 (Kenneth submitted by hand, told OUTCRY)"
-revisit: 2026-11-04
+revisit: 2026-11-18
 program: not-insight
 track_class: st
 st_track: "State Street Markets: Sales, Trading and Research"
@@ -132,3 +132,4 @@ Kenneth Lionel
 - 2026-10-28 - **Kenneth: yes to Boston** (JARVIS /outcry session: "fill State Street Markets (11-06)"). `status: watch -> open`. JARVIS pre-fills the Workday form in Chrome under the 10-23 TD precedent; Kenneth owns the account, EEO, attestation and Submit.
 - 2026-10-28 - Re-verified first-party (hunter daily, after Kenneth's Boston yes): Workday CXS R-800244 HTTP 200, endDate 2026-11-06, canApply true, 'Posted 2 Days Ago'. **9 days; last safe evening 11-05.** Queue slot 2.
 - 2026-11-01 20:55 hunter-daily: Workday CXS re-read first-party: title unchanged, R-800244, startDate 2026-10-26, endDate 2026-11-06, canApply true. 5 days. Last safe evening Thu 11-05.
+- 2026-11-04 hunter-daily: Due revisit: applied 11-02, no outcome on record yet. Re-dated 11-18.

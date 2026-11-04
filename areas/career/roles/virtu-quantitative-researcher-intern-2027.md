@@ -2,7 +2,7 @@
 employer: Virtu Financial
 role: 2027 Internship - Quantitative Researcher (Undergrad)
 lane: s-and-t
-status: watch
+status: closed
 term: Summer 2027 — "10 week program, starting June 7th, 2027 - August 13th, 2027 (with flexibility if needed)"
 class_years: "stated: none — this requisition states no class year or graduation window, but see the eligibility note: Virtu's sibling SWE requisition DOES state one"
 eligible: unclear
@@ -23,8 +23,8 @@ packet: none
 cv_variant: "S&T"
 sourced: 2026-08-11
 applied: ""
-revisit: 2026-11-15
-last_verified: 2026-11-01
+revisit: ""
+last_verified: 2026-11-04
 ---
 
 # Virtu Financial — 2027 Internship - Quantitative Researcher (Undergrad)
@@ -107,3 +107,4 @@ saturated at 23 drafts unsent.
 - 2026-10-01 — revisit: **class-year line still absent from the req text — but the form tightens the read; held at `watch`, trimmed 65 → 60.** Greenhouse posting re-fetched first-party and live: *"2027 Internship - Quantitative Researcher (Undergrad)"*, *"10 week program, starting June 7th, 2027 - August 13th, 2027 (with flexibility if needed)"*, *"$5,000 - $5,800 weekly"*, then *"an online programming test will be emailed to you via Hackerrank"*; no deadline. No class year in the description. **The application form**, though, asks *"What is your expected graduation year (of the degree you're currently pursuing)?"* (options 2026–2030) and, as a required question, *"Will you be ready for full-time employment in 2028?"* — a June 2029 graduate answers **No**. A class-of-2028 signal in the form, not a stated bar, so per the prior rule it is not killed; it does lower the odds the silence is an invitation. Still conditional on C++/probability prep with `belfort`. `revisit: 2026-10-15`.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York on-site).
 - 2026-11-01 20:55 hunter-daily: Greenhouse 8142539002 re-read: live, unchanged since 2026-07-28 ('June 7th, 2027 - August 13th, 2027', '$5,000 - $5,800 weekly'). The 2028-readiness form question still governs. Held at watch 60.
+- 2026-11-04 hunter-daily: Greenhouse API virtu/8142539002 returns 404 (sweep MOVED 200 = closed-job redirect). Closed.

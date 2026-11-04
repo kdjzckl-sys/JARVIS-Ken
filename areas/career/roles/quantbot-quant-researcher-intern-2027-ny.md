@@ -2,7 +2,7 @@
 employer: Quantbot Technologies
 role: "Quantitative Researcher Internship - 2027 [New York]"
 lane: ai
-status: watch
+status: closed
 term: "Summer 2027, June-August"
 class_years: "Bachelor's, Master's, or PhD... STEM... ideally with one year left"
 eligible: unclear
@@ -28,6 +28,7 @@ reviewed: ""
 sourced: 2026-10-16
 applied: ""
 revisit: ""
+last_verified: 2026-11-04
 ---
 
 # Quantbot Technologies — Quantitative Researcher Internship - 2027 [New York]
@@ -47,3 +48,4 @@ areas/network/contacts/paul-white.md
 - 2026-10-18 (hunter daily): Greenhouse API quantbot-technologies 4299496009 live (updated 2026-08-12). Sweep MOVED flag benign (same redirect).
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch): sourced first-party today; watch at 46. Eligibility 15/35 ('ideally with one year left'; he has two). Edge 8/25: a research seat priced for MS/PhD-level candidates. Vector 12/20. Timing 9/10. Logistics 2/10 placeholder for mode unstated. Re
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York).
+- 2026-11-04 hunter-daily: gh_jid now redirects to quantbot.com/careers/, which lists no openings and reads 'Recruitment for Summer 2026 internships is now closed. Please check back in August for 2027 openings.' Posting gone. Closed. (Sweep drift MOVED 200 = this redirect.)

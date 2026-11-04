@@ -5,6 +5,7 @@ lane: s-and-t
 status: open
 class_years: "Verbatim: \"Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029\""
 eligible: yes
+seat: nyc
 location: "New York, NY"
 closes: 2026-11-15
 score: 85
@@ -64,3 +65,4 @@ Evercore allows **two applications per student**. A submitted one counts even if
 1. The Evercore account login (shared with the S&T application).
 2. The final click. Remember the two-application rule: submitting this plus S&T uses both Evercore slots for this cycle.
 3. Transcript, if the form asks.
+- 2026-11-04 hunter-daily: seat-gate FAIL fixed. Location already reads New York, so seat set to nyc. No other change.

@@ -27,6 +27,7 @@ sourced: 2026-10-12
 applied: ""
 revisit: "2026-11-15"
 resume_as_of: 2026-10-13
+last_verified: 2026-11-04
 ---
 
 # Fox Corporation — Summer 2027 Internship Program, Ad Sales
@@ -148,3 +149,4 @@ talent" as a top-candidate trait. Answer from what you actually watch.
 - 2026-10-13 - reviewer: no unsupported claims. Fixed: letter named no FOX property and its opener mixed pricing into prospecting; added the Hall Street Fund events line (executive-facing demeanor) and a Crowe team answer; the "did they buy?" follow-up is flagged for Kenneth because hunter has no close count.
 - 2026-10-15 - Re-verified first-party foxcareers.com R50034000: "General Application Deadline: Sunday, January 10, 2027"; class standing sophomore stated.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY on-site).
+- 2026-11-04 hunter-daily: Re-read first-party: 'General Application Deadline: Sunday, January 10, 2027'. 67 days. Queue slot 4.

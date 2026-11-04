@@ -31,7 +31,7 @@ packet: drafted
 cv_variant: "S&T"
 sourced: 2026-08-01
 applied: 2026-10-20
-revisit: 2026-11-02
+revisit: 2026-11-18
 ats: "pass (2026-10-10)"
 reviewed: "2026-10-10"
 resume_as_of: 2026-09-22
@@ -290,3 +290,4 @@ None usable. `areas/network/contacts/cheryl-glory.md` (Morgan Stanley & Co. LLC,
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual).
 - 2026-10-19 hunter-daily: opp 22166 renders (HTTP 200), sessions "November 2nd and November 5th, 5:30pm ET, Virtual". Still no close stated on the posting. 10-30 is the 10-16 MS-feed read: 11 days, submit by 10-29.
 - 2026-10-27 (hunter): applied 10-20; revisit moved to the first session (Nov 2, 5:30pm ET, virtual). Watch the inbox for the session confirmation; no other action owed.
+- 2026-11-04 hunter-daily: Overdue revisit: no outcome on record for the 10-20 application. Re-dated to 11-18 for an outcome check. Kenneth: if MS wrote back, tell OUTCRY.

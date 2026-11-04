@@ -27,7 +27,7 @@ reviewed: 2026-10-27
 sourced: 2026-08-09
 applied: ""
 revisit: 2026-11-10
-last_verified: 2026-11-01
+last_verified: 2026-11-04
 ---
 
 # Thrive Capital — Thrive Capital Summer Fellowship
@@ -170,3 +170,4 @@ Name · `lionelke@shu.edu` · 917-703-1115 · Seton Hall University · Mathemati
 4. **Check the actual form prompts** before pasting. The bank above is anticipated, not quoted.
 5. **"Summer in New York"** in A4 assumes you're available June–August 2027. Confirm that before you submit.
 - 2026-11-01 20:55 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. 40 days. Its packet was missing from apply-queue.md (manifest #5 had no inline section since 10-30); the 11-01 rebuild restores it verbatim.
+- 2026-11-04 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', interviews begin January 2027. 37 days.

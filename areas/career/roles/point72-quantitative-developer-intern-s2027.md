@@ -27,7 +27,7 @@ reviewed: ""
 sourced: 2026-10-20
 applied: ""
 revisit: ""
-last_verified: 2026-10-20
+last_verified: 2026-11-04
 ---
 
 # Point72 — Quantitative Developer Intern (Summer 2027, New York)
@@ -52,3 +52,4 @@ seat takes non-CS profiles. Neither exists today.
 - 2026-10-20 — Sourced from the 13:40 sweep net-new list. First-party: boards-api.greenhouse.io
   point72 job 7609197002 (HTTP 200, updated 2026-10-20T09:24). Class year: none stated. Scored 46,
   watch. CRM: not checked for a packet (below the packet gate). Not submitted.
+- 2026-11-04 hunter-daily: Greenhouse point72/7609197002 live (updated 10-30). Watch 46 unchanged.

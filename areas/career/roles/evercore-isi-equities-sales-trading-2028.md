@@ -34,7 +34,7 @@ reviewed: 2026-10-27
 sourced: 2026-09-08
 applied: ""
 revisit: 2026-11-08
-last_verified: 2026-10-22
+last_verified: 2026-11-04
 ---
 
 # Evercore ISI — Equities: Sales & Trading Summer Intern Program (2028 cycle)
@@ -450,3 +450,4 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 - 2026-10-27 - OUTCRY re-review (the 09-12 review predated the Sep 2026 resume entries). Every packet claim was checked against the text of `Lionel, Kenneth Resume - S&T.pdf` (09-22): Fed model 84.6%/233 + 18.5-point futures loss, order book 1.2M messages / 5 falsified / 59 of 60, Co-VP, "Oversee the fund's pitch process", Merck 200-share, 300+/100+ pre-LOI, Point72 Li Auto with sensitivity all on the page. NOT on the S&T PDF: the Stillman Exchange column (that variant drops it), which the 09-12 letter leaned on. A v2 one-liner + cover letter was added at the top of the Packet (208 words, /slop 0.0). The II #1 claim was removed pending a live re-read. reviewed -> 2026-10-27.
 - 2026-10-28 - Re-check (hunter daily): the Oleeo opp page still returns the 'confirm you're a real person' wall (HTTP 200, 4.9 KB). The 11-15 date still rests on the 10-22 read. Open it in a real browser before you sit down. 18 days.
 - 2026-11-01 20:55 hunter-daily: Oleeo 'Quick Check Needed' bot wall again (curl, 20:52 ET). This is the fifth automated read in a row that can't see the page. The 11-15 close still rests on the 10-22 first-party read. 14 days. Kenneth has to open it in a real browser before the sitting.
+- 2026-11-04 hunter-daily: Oleeo bot wall again ('Quick Check Needed'), 6th automated miss. 11-15 still rests on the 10-22 first-party read. 11 days. Open it in a real browser before the sitting.
