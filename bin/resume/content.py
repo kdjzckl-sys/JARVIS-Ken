@@ -738,8 +738,11 @@ ML = dict(
     # Two bullets (Kenneth 2026-11-03): five themed bullets merged into two, every venture and
     # description kept.
     # **bold** = each venture's name, so the list scans by name (Kenneth 2026-11-03).
-    "Finance and real estate: **Wall Street OS** (M&A deal origination), **Rev Engine** (lead-gen SaaS), **The Student as a Stock** (students valued as securities), **PropSignal** (distressed-property signals), **Tempo** (sales-cycle compression), **ReviveIQ** (dead-lead reactivation), **ListingAI** (property details in; MLS copy, captions, buyer emails out), and **re-lead-ai** (instant AI lead reply and qualification).",
-    "AI and social impact: **Keel** (approval-gated AI assistant), **FRIDAY** (live meeting copilot), **WARRANT** (EU Cyber Resilience Act compliance), **Holdfast** (student-retention platform, possible Hult Prize 2027 entry), and an **AI-matched dating app** for autistic adults.",
+    "Finance and real estate: **Wall Street OS** (M&A deal origination), **Rev Engine** (lead-gen SaaS), **The Student as a Stock** (students valued as securities), **PropSignal** (distressed-property signals), **Tempo** (sales-cycle compression), **ReviveIQ** (dead-lead reactivation), **ListingAI** (AI listing copy), and **re-lead-ai** (AI lead response).",
+    # 2026-11-04 (Kenneth: "make the font bigger", master only, "cut lines to reach 10pt"): ListingAI,
+    # re-lead-ai and Holdfast descriptions shortened; "possible Hult Prize 2027 entry" dropped. Every
+    # venture is still named.
+    "AI and social impact: **Keel** (approval-gated AI assistant), **FRIDAY** (live meeting copilot), **WARRANT** (EU Cyber Resilience Act compliance), **Holdfast** (student retention), and an **AI-matched dating app** for autistic adults.",
   ],
 )
 PITCHES_LEAN = dict(PITCHES, left="Stock Pitches  |  Seton Hall University", sub="6 Equity Pitches")
