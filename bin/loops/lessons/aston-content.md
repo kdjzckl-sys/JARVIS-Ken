@@ -16,7 +16,7 @@ draft, run `log-post.ps1 register`; a few days later `log-post.ps1 outcome -Id <
 reminds you which posts still need an outcome logged. No [GT] lessons yet - the log
 is empty until you post + log the first ones.
 
-<!-- reflect-artifact: post.md|3537|20261102001612 -->
+<!-- reflect-artifact: post.md|3845|20261103184704 -->
 <!-- mkt-tier-note -->
 [MKT] lessons come from gated market labs (other accounts' posts, reach measured against each account's own median), written only by bin/loops/reflect-mkt.ps1. Precedence: [GT] (our own posts) > [MKT] > judge-taste. Apply an [MKT] lesson as a hard constraint within the scope it states; its evidence is inline. At most 4 [MKT] lessons are active here, so craft lessons keep the other slots. Market rules that conflict with Kenneth's standing preferences are held for him, not written here.
 
