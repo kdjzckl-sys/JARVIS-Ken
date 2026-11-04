@@ -45,6 +45,16 @@ class Word:
     def __init__(self):
         import win32com.client
         self.app = win32com.client.Dispatch("Word.Application")
+        # Word's COM server is multi-use: Dispatch ATTACHES to any Word already running. A
+        # leftover from a reaped run sits behind a hidden modal with its doc half-open, and
+        # every call on it fails with a junk "Open.Close" AttributeError. A fresh automation
+        # Word has zero documents, so any open document means a reused instance: stop loudly.
+        n = self.app.Documents.Count
+        if n:
+            raise SystemExit(
+                "fit: attached to an already-running Word with %d document(s) open -- likely a "
+                "leftover from a killed run, stuck on a dialog. Close Word (answer any dialog, "
+                "or end WINWORD.EXE in Task Manager) and rerun." % n)
         self.app.Visible = False
         self.app.DisplayAlerts = 0
 
@@ -69,21 +79,25 @@ class Word:
 
     def pages(self, path):
         tmp = self._copy(path)
-        d = self.app.Documents.Open(tmp, False, True)
         try:
-            return int(d.ComputeStatistics(WD_STAT_PAGES))
+            d = self.app.Documents.Open(tmp, False, True)
+            try:
+                return int(d.ComputeStatistics(WD_STAT_PAGES))
+            finally:
+                d.Close(0)
         finally:
-            d.Close(0)
             self._drop(tmp)
 
     def to_pdf(self, path):
         pdf = os.path.splitext(path)[0] + ".pdf"
         tmp = self._copy(path)
-        d = self.app.Documents.Open(tmp, False, True)
         try:
-            d.ExportAsFixedFormat(OutputFileName=pdf, ExportFormat=WD_FORMAT_PDF)
+            d = self.app.Documents.Open(tmp, False, True)
+            try:
+                d.ExportAsFixedFormat(OutputFileName=pdf, ExportFormat=WD_FORMAT_PDF)
+            finally:
+                d.Close(0)
         finally:
-            d.Close(0)
             self._drop(tmp)
         return pdf
 
