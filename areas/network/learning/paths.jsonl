@@ -24,3 +24,4 @@
 {"id": "loop-capital-recruiting", "rung": "institution", "move": "exchange_feature", "hooks": [], "frozen_at": "2026-10-27"}
 {"id": "siebert-williams-shank-recruiting", "rung": "institution", "move": "exchange_feature", "hooks": [], "frozen_at": "2026-10-27"}
 {"id": "stifel-institutional-recruiting", "rung": "institution", "move": "exchange_feature", "hooks": [], "frozen_at": "2026-10-27"}
+{"id": "jordan-cila", "rung": "known", "move": "report_back", "hooks": [], "frozen_at": "2026-11-01"}

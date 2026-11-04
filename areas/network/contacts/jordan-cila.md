@@ -9,9 +9,9 @@ role: "Fixed Income Sales (Kenneth's message: Head of Fixed Income Sales; earlie
 firm: Citadel Securities
 how_met: cold
 status: replied
-first_touch: ""
+first_touch: 2026-11-01
 first_touch_note: "Kenneth's LinkedIn DM ('Hey Jordan, I'll keep it short...') was sent at 3:56 PM on a day BEFORE Wed 10-28. The exact date is unknown, so it isn't on the ledger until Kenneth gives it."
-last_touch: 2026-10-28
+last_touch: 2026-11-01
 next_touch: ""
 email: jordan.cila@citadelsecurities.com
 email_status: verified
@@ -20,6 +20,7 @@ email_verified: 2026-10-28
 linkedin: ""
 channel: linkedin
 blocked_by: ""
+first_touch_mailbox: outlook
 ---
 
 # Jordan Cila
@@ -32,10 +33,18 @@ blocked_by: ""
 
 ## Touchpoints
 
+- 2026-11-01 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - (date unknown, before 10-28) Kenneth sent a LinkedIn DM: soccer-to-sales story plus S&T advice, asking for 15 minutes by phone, Wed/Fri.
 - 2026-10-28 20:38: Jordan REPLIED on LinkedIn (three emoji reactions, then "Please send me an email at Jordan.cila@citadelsecurities.com and we can get time scheduled. Thanks").
 - 2026-10-29 17:20: The scheduling email was written into Kenneth's own empty SHU draft (subject "Scheduling a call - Kenneth Lionel (Seton Hall)"). It offers Fri 10/30, Mon 11/2 or Wed 11/4, before the open or after the close. NOT SENT. Copy in outbox/replies/2026-10-29-jordan-cila.md.
 
+- 2026-11-01 13:38 ET: the scheduling email went out from SHU (Mon 11/2, Wed 11/4 or Fri 11/6; SHU Sent Items). The ledger's first_touch = 11-01 is this email; the true first touch was the earlier LinkedIn DM, date still unknown.
+- 2026-11-03 08:07 ET: Jordan replied: "sure we can work on getting a 15 min call scheduled. This week will be tough, as I am traveling."
+- 2026-11-03 12:57 ET: Maggie Ajello (Citadel Securities, Maggie.Ajello@citadelsecurities.com, B: +1 212-220-1134) offered "this Friday at 3pm", otherwise next Friday.
+- 2026-11-03 13:05 ET: Kenneth accepted from his phone ("This Friday at 3pm works for me."). **CALL BOOKED: Fri 2026-11-06, 15:00 ET, 15 min.** Ledger: mark_reply --date 2026-11-03 --booked (logged 11-04).
+
 ## Next
 
-When he picks a time, OUTCRY builds a one-page call card (6-8 questions, story under 20 seconds, verify his seat first).
+- Call Fri 11-06 15:00 ET. Card: os/career/calls/2026-11-06-jordan-cila-call-card.md.
+- OPEN: who dials and on what number. Maggie's note names no medium. If no invite lands by Thu 11-05, Kenneth asks Maggie in the same thread.
+- After the call: same-day thank-you, then `mark_reply` is already done; log the call in Touchpoints.
