@@ -67,6 +67,13 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   >15x under the 3 GB floor. RAM also tight this pass (handoff pulse: ~1.78 GB free, floor 1.5 GB).
   Still blocked, no checklist item touched. Same unresolved condition as every prior pass; holding
   until Kenneth frees C: space.
+  **Re-checked 2026-11-04 (stark, third pass same day):** `Get-Volume -DriveLetter C` reports ~182.3 MB
+  free (182,300,672 bytes) — still falling, still >16x under the 3 GB floor. RAM is now also BELOW its
+  own floor: 1,221,376 KB (~1.19 GB) free of 16,197,056 KB total, against a 1.5 GB floor — worse than
+  the prior pass's 1.78 GB. Two independent stop conditions now, both trending the wrong way. No
+  worktree created, no checklist item touched, no build step run. Not re-running this on a timer;
+  needs Kenneth to free real C: space (see memory `project_c_drive_space_map`) before this goal can
+  move at all.
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)
