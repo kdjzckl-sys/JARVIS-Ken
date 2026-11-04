@@ -136,4 +136,4 @@ Not found by the clerk:
 - Whether naming real banks and funds as seats is acceptable on a commercial product (README calls the profiles "flavour"; no legal review on file).
 - Whether the YC W27 application was submitted after 11-02.
 
-Sources: 60 cited, 7 UNSOURCED.
+Sources: 60 cited, 10 UNSOURCED.

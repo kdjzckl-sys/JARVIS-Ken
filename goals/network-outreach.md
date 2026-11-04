@@ -320,6 +320,26 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   agent and could explain a missed 10:00 daily fire if it persists — worth a look if `extro`'s
   scheduled pass is still silent tomorrow. No checklist box touched (none open). Full detail in
   `areas/network/extro/state.md`, 2026-11-03 entry.
+  **Correction, 2026-11-04 (goal-run, 01:14 ET) — root cause of the silent daily fire was RAM
+  floor, not the Mistral pin.** The entry above flagged the `mistral-medium-latest` 429 as a
+  possible, unconfirmed explanation if the scheduled pass stayed silent. It did stay silent, and
+  `runtime/agent-usage.log` names the real cause directly:
+  `2026-11-03T12:36:39 agent=extro status=deferred reason=ram_floor free=1347 floor=1500` — the
+  dispatcher declined to run extro's daily pass because free RAM (1347 MB) was under the 1500 MB
+  floor, the same guard this goal-run session is itself currently operating under (1202 MB free
+  per this session's own handoff-pulse warning). The Mistral 429 is a real, separate, transient
+  Hermes-profile condition but was not what blocked the 11-03 fire — verified by reading the log
+  line directly rather than carrying the 11-03 guess forward. Practical effect: `connect/today.md`
+  is still headed "2026-11-03" and `connect/drafts/` has no `2026-11-03.md` or `2026-11-04.md`
+  file as of this check (01:14 ET 11-04) — the daily sheet has not regenerated in two calendar
+  days. `JARVIS-Agent-Extro`'s Task Scheduler entry shows `LastTaskResult=0` for its 11-03 09:15
+  ET run (the launcher succeeded) — it is the in-process RAM guard inside the dispatch, not the
+  scheduled task itself, that deferred the work. **This is Kenneth's action, not a file fix:** the
+  box needs headroom above 1500 MB free at the daily fire window (~9:00-10:00 ET) for extro's main
+  pass to run; if it stays this tight into today's fire, expect a third consecutive
+  `status=deferred reason=ram_floor` day with no new sheet. No checklist box touched (none open —
+  a live-gate finding, not a checklist objective). Full detail in `areas/network/extro/state.md`,
+  2026-11-04 entry.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is
