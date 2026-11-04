@@ -57,6 +57,12 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   still >20x under the 3 GB floor. Box also under RAM pressure this pass (2.2 GB free, floor 1.5 GB).
   Still blocked, no checklist item touched. Same condition as passes 5-6; holding, not re-logging
   further until C: actually clears.
+  **Re-checked 2026-11-04 (stark):** `Get-Volume -DriveLetter C` reports ~187.7 MB free (196,804,608
+  bytes) — a slight tick up from yesterday's low (~154 MB) but still >17x under the 3 GB floor, nowhere
+  near enough to run `git worktree add`. RAM is fine (3.4 GB free). Still blocked; no worktree, no
+  checklist item touched. Still waiting on Kenneth to free real C: space (see memory
+  `project_c_drive_space_map`) — not re-running this on a timer until there's an actual signal of
+  headroom.
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)
