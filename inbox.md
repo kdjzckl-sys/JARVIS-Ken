@@ -263,6 +263,16 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **Auctus: physical_address RESOLVED since Oct 19 — fire cruise now, 397 staged drafts + HVAC chain unblocked** (Chairman 2026-11-01) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md`
 - [P1] **Self: Gym 9 consecutive days unconfirmed — non-negotiable structurally missed, burnout risk** (Chairman 2026-11-01) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md`
 - **Manual ingest needed: Building an AI-native engineering org** — Auto-ingest no verdict (CLIP-REVIEW); run `/ingest 2026-10-29-building-an-ai-native-engineering-org` manually. File: `queue/clippings/2026-10-29-building-an-ai-native-engineering-org.md`
+- [P0] **MODEL PIN DEAD (2026-11-03)** — 8 seats: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt. Run `/models probe` then `/models bench`. Detail: `runtime/modellab/pin-check.log`
+- [P0] **SIG Predictions Cup closes TODAY 11-04 + State Street Markets Rising Junior closes 11-05 (2026-11-02)** — 0 submitted all-time from 37 packets. Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-02-executive-brief.md`
+- [P1] **Keeper HELD TORQUE (2026-11-01)** — revived 3 times in 60 min and keeps dying. Run `py -3 os/forge/keeper/keeper.py release TORQUE` and reopen by hand.
+- [P1] **Keeper HELD ANVIL (2026-11-01)** — revived 3 times in 60 min and keeps dying. Run `py -3 os/forge/keeper/keeper.py release ANVIL` and reopen by hand.
+- [P1] **Auctus: commercial lending deal ~$50k/mo surfaced (2026-11-02)** — counterparty name + deliverable spec + deposit needed before signing. Brief: `JARVIS/wiki/raw/agents/rolls/2026-11-01-auctus-rollup.md`
+- [P1] **Auctus: BMW kill condition tripped — decisions/2026-10-28-bmw-maxturns-30.md (2026-11-02)** — api_max_turns fired on 10-29 + 11-01; revert to 20 turns, Kenneth ratifies. Brief: `JARVIS/wiki/raw/agents/rolls/2026-11-01-auctus-rollup.md`
+- [P1] **Auctus: DMARC check must pass before cruise fires (2026-11-02)** — physical_address confirmed set Oct 19; HVAC + 397 emails unblocked pending DMARC verification. Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-02-executive-brief.md`
+- [P2] **Vision->Ultron Wire 2: prototype-pollution-object-merging-node (2026-11-03)** — applies to jarvis, alt-ego, auctus; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-11-03-prototype-pollution-object-merging-node.md`
+- **Manual ingest needed: Fujifilm tape production 5x (2026-11-04)** — Auto-ingest SKIPPED (empty body); run `/ingest 2026-11-02-fujifilm-to-boost-tape-production-5x-as-ai-fuels-archiving-d` manually. File: `queue/clippings/2026-11-02-fujifilm-to-boost-tape-production-5x-as-ai-fuels-archiving-d.md`
+- **Manual ingest needed: The Little Book of Generative AI Foundations (2026-11-04)** — Re-clip from arxiv.org/abs/2605.29713, then run `/ingest 2026-11-03-the-little-book-of-generative-ai-foundations-an-intuitive-ma` manually.
 
 ---
 
@@ -315,6 +325,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [DECIDE] **Alt. Ego age floor: 16+ as positioning or legal-only floor?** — Maybach (2026-10-18): Kenneth set the age floor to 16 on 10-18. Is 16+ now the pitch, Brotherhood rules, and application copy positioning, or is 16 only the legal minimum while marketing and the wedge stay 18+? Answer at `runtime/agent-replies/20261018-185253-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-10-18-altego-rollup.md`
 
 [DECIDE] **Alt. Ego reel cadence: restart founder lane only? (Maybach 2026-10-25)** — 42-reel cadence hit its own kill condition today (0 of 42 posted); Maybach proposes restart with founder lane only (ep24 then ep41 on personal IG, D2C and meme lanes shelved until that holds for a week), yes or no? Answer at `runtime/agent-replies/20261025-190602-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-10-25-altego-rollup.md`
+
+[DECIDE] **Alt. Ego birth chart: astrology-led vs. self-development-led? (Maybach 2026-11-01)** — Since 10-28 the birth chart is Alt. Ego's starting read (P=1): is the positioning astrology-led (chart says who you are, answers refine it) or self-development-led with the chart as one input? If astrology-led, run `/compass refresh` so the fleet steers against it. Answer at `runtime/agent-replies/20261101-234127-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-11-01-altego-rollup.md`
 
 ---
 
@@ -373,72 +385,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-20 15:17 -- "Wait, what do you mean? It's fine. It's not the desktop is not turning down. What's your meaning? It's why it always works. I don't know. I'm trying to." (ambient voice; no work content)
 [?] [2026-10-22 14:41] "I don't know what to say." (ambient voice; no context)
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
-[2026-11-01 20:30] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-01T20-21-02.log) (turns=17, cost=$1.7419)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-01): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-01)
-[2026-11-01 20:49] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-01T20-45-33.log) (turns=14, cost=$0.9665)
-[2026-11-01 20:57] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-01-hunter-daily.md (turns=24, cost=$2.4546)
-[2026-11-01 21:08] ford ran — JARVIS/wiki/raw/agents/ford/2026-11-01-munger-misjudgment-audit.md (turns=30, cost=$2.4879)
-[2026-11-01 23:18] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-11-01-auctus-rollup.md (turns=24, cost=$2.1921)
-
-- [2026-11-01 23:21] keeper HELD TORQUE: revived 3 times in 60 min and it keeps dying. Look at its tab, then `py -3 os/forge/keeper/keeper.py release TORQUE` and reopen by hand.
-[2026-11-01 23:28] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.6871)
-
-- [2026-11-01 23:29] keeper HELD ANVIL: revived 3 times in 60 min and it keeps dying. Look at its tab, then `py -3 os/forge/keeper/keeper.py release ANVIL` and reopen by hand.
-- [2026-11-01 23:36] feed-puller dropped 1 new clipping(s) into the triage queue
-[2026-11-01T23:41:27] [QUESTION from maybach] Since 10-28 the birth chart is Alt. Ego's starting read (P = 1): is the positioning astrology-led (the chart says who you are, answers refine it) or self-development-led with the chart as one input? If astrology-led, run /compass refresh so the fleet steers against it.  (id: 20261101-234127-maybach-0 — answer via dashboard or: write reply to runtime/agent-replies/20261101-234127-maybach-0.md)  Brief: JARVIS/wiki/raw/agents/maybach/2026-11-01-altego-rollup.md
-[2026-11-01 23:41] maybach ran — JARVIS/wiki/raw/agents/maybach/2026-11-01-altego-rollup.md (turns=20, cost=$2.309)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-01)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-02): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-02 01:06] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-01-markets-postclose-3.md (turns=9, cost=$1.0852)
-- [P1] auto-commit FAILED at git add (2026-11-02): fatal: sha1 file 'C:/Users/lionelke/Downloads/JARVIS/.git/index.lock' write error. Out of diskspace. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)
-[2026-11-02T05:53:02] [P0] chairman escalation — jarvis: Disk full again — auto-commit git-add failed 11-02 01:06 (sha1/diskspace); 18 loops down; TORQUE+ANVIL seats HELD  Brief: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\agents\chairman\2026-11-02-executive-brief.md
-[2026-11-02T05:53:02] [P1] chairman escalation — self: Gym 10d unconfirmed (last logged 10-22) — non-negotiable 3+ days missed triggers P1  Brief: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\agents\chairman\2026-11-02-executive-brief.md
-[2026-11-02T05:53:02] [P1] chairman escalation — auctus: Commercial lending deal \-50k/mo surfaced — needs counterparty name + deliverable spec + deposit before signing  Brief: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\agents\rolls\2026-11-01-auctus-rollup.md
-[2026-11-02T05:53:02] [P1] chairman escalation — auctus: BMW kill condition tripped (decisions/2026-10-28-bmw-maxturns-30.md): api_max_turns on 10-29 + 11-01 — revert to 20 turns, Kenneth ratifies  Brief: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\agents\rolls\2026-11-01-auctus-rollup.md
-[2026-11-02T05:53:02] [P1] chairman escalation — alt-ego: Maybach asks: is the birth chart Alt.Ego's front door (astrology category) or one input (self-dev category)? Answer determines compass + fleet steer.  Brief: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\agents\maybach\2026-11-01-altego-rollup.md
-[2026-11-02T05:53:02] [P1] chairman escalation — jarvis: State Street Markets Rising Junior closes 11-05 (3d). SIG Predictions Cup closes 11-04 (2d). Both have packets; neither submitted.  Brief: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\agents\hunter\2026-11-01-hunter-daily.md
-[2026-11-02T05:53:02] [P1] chairman escalation — auctus: physical_address confirmed set Oct 19 — HVAC+397 emails unblocked but DMARC check must pass before cruise fires  Brief: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\agents\chairman\2026-11-02-executive-brief.md
-[2026-11-02T05:53:02] [P1] chairman escalation — jarvis: 5 OSes with LIVE errors simultaneously (kernel/auctus/altego/career/forge) + chairman cron self-failing 3/3 in 7d  Brief: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\agents\chairman\2026-11-02-executive-brief.md
-[2026-11-02 05:55] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-02-executive-brief.md (turns=20, cost=$1.4559)
-[2026-11-02 10:44] kenny FAILED — API budget_exhausted: budget_exhausted
-[2026-11-02 12:57] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-02-daily-networking-pass.md (turns=28, cost=$3.6733)
-[2026-11-02 12:57] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-02-daily-networking-pass.md at 11/20, retry skipped (cap=2 median=3.61) - weakest: novelty (The brief has no real gone-quiet list: the two Part B re-opens are unnamed and only described as lapsed in March, and its one sharp insight is about Kenneth's unsent-draft backlog, not about which contacts went quiet or why.)
-[2026-11-02 13:22] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-11-02-njny-real-estate.md (turns=22, cost=$5.3567)
-[2026-11-02 13:23] ⚠️ bmw shipped JARVIS/wiki/raw/agents/bmw/2026-11-02-njny-real-estate.md at 11/20, retry skipped (cap=2.64 median=4.78) - weakest: actionability (Only Edna Mashaal has a hard dated signal, and it is an 11-month-old press ranking rather than a rubric buying signal (funding, target-role hire, RFP, tech migration); the brief admits 6 of the 8 are name-only or soft-signal, and the ordinance triggers apply only to existing deals, not the 8 shipped leads.)
-[2026-11-02 16:20] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.53, turns=13, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-11-02T15-15-15.log)
-[2026-11-02 17:39] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8956)
-- [2026-11-02 20:56] feed-puller dropped 4 new clipping(s) into the triage queue
-- [2026-11-03 09:02] feed-puller dropped 5 new clipping(s) into the triage queue
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-03)
-- [2026-11-03 09:04] clipping ingested (auto): **Fine-Tuning VLM for Enhancing AI's Spatial Intelligence: Understanding 3D and 2D Rotations**
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-03): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-- [2026-11-03 12:23] clipping ingested (auto): **From Association to Causation: Improving Retrieval Precision of Retrieval-Augmented Generation via Causal Relations and an Attention Mechanism**
-[2026-11-03 12:35] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-01-markets-postclose-3.md (turns=9, cost=$1.0373)
-- [2026-11-03 12:31] clipping ingested (auto): **LazyAgent: Demand-Driven Materialization and Physical Optimization of Agentic Programs**
-[2026-11-03 12:40] Vision->Ultron (Wire 2): prototype-pollution-object-merging-node applies to jarvis, alt-ego, auctus - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-11-03-prototype-pollution-object-merging-node.md
-[2026-11-03 12:41] vision ran — JARVIS/wiki/raw/agents/vision/2026-11-03-prototype-pollution-object-merging-node.md (turns=31, cost=$2.9245)
-- [2026-11-03 12:38] clipping ingested (auto): **Verification and Self-Improvement in Agentic AI: Foundations and Limits**- [2026-11-03] **MODEL PIN DEAD.** DEAD SEATS: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt - these Hermes seats have no working model. Run /models probe then /models bench. Detail: runtime/modellab/pin-check.log
-[2026-11-03 13:16] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-11-03-sureflow-run13-demarly-clay-decode.md (turns=25, cost=$1.0272)
-[2026-11-03 13:23] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-11-03-commercial-lenders-tristate.md (turns=37, cost=$2.8066)
-[2026-11-03 13:25] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-11-03-wishew-40-post-launch-read.md (turns=32, cost=$2.121)
-[2026-11-03 13:27] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7024)
-[2026-11-03T13:58:17] [P1] chairman escalation — self: Gym: 11+ consecutive days unconfirmed — non-negotiable structurally missed, burnout risk on compass's primary failure mode  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-03-executive-brief.md
-[2026-11-03T13:58:21] [P1] chairman escalation — altego: Midas PERM LOCKOUT: autoresearch gate points to dead wiki dir — one Stark fix from content restart; Alt. Ego at 0 reach Day 96  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-03-executive-brief.md
-[2026-11-03T13:58:29] [P1] chairman escalation — career: SIG Predictions Cup closes 11-04 (TOMORROW) + State Street 11-05 — 0 submitted all-time from 37 packets; extro 8 S&T moves queued/0 sent  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-03-executive-brief.md
-[2026-11-03 14:02] chairman FAILED — API budget_exhausted: budget_exhausted
-[2026-11-03 14:29] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-03-markets-midday.md (turns=25, cost=$1.3056)
-[2026-11-03 15:35] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-03-markets-preclose.md (turns=15, cost=$1.0333)
-- [P1] auto-commit FAILED at git add (2026-11-03): fatal: unable to write loose object file: No space left on device. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)
-- [2026-11-03 19:12] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-11-04 00:21] [CLIP-REVIEW] **Fujifilm to boost tape production 5x as AI fuels archiving demand** -- auto-ingest returned no verdict (`SKIPPED — clipping body empty, no article content captured.`), run `/ingest 2026-11-02-fujifilm-to-boost-tape-production-5x-as-ai-fuels-archiving-d` manually
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-04): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-- [2026-11-04 00:27] [CLIP-REVIEW] **The Little Book of Generative AI Foundations: An Intuitive Mathematical Primer** -- auto-ingest returned no verdict (`SKIPPED — HN web clipper only captured the page title + "Comments" heading; no article content to ingest. Skip entry appended to `log.md`. To get actual content, re-clip directly from the arxiv abstract page (arxiv.org/abs/2605.29713).`), run `/ingest 2026-11-03-the-little-book-of-generative-ai-foundations-an-intuitive-ma` manually- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-04.md — overnight fleet rollup
-[2026-11-04 01:54] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-04.md (turns=15, cost=$0.8456)
-[2026-11-04 02:26] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-11-04-nj-hvac-owner-reach.md (turns=42, cost=$3.0634)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-04)
-[2026-11-04 02:56] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-11-04-nj-hvac-owner-reach.md (turns=34, cost=$3.1357)
+[2026-11-04 03:16] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-04T03-10-31.log) (turns=8, cost=$1.3133)
