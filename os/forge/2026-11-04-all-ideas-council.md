@@ -149,3 +149,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   (evidence x8). ~65k tokens, 2.3 min. 1,923 MB ok, AC 16%: **seat 2 thiel DISPATCHED**.
   17:12 SEALED r1-thiel.md sha256 9a84d05d804e730d9ee3bd44a57e00553262ee348dd161692be96653daf16699 (pre = post); vote block valid
   (evidence x7). ~83k tokens, 1.8 min. 1,975 MB ok, AC 19%: **seat 3 bezos DISPATCHED**.
+  17:16 SEALED r1-bezos.md sha256 c19c612105692b484af31d1849ec6e16a8118bf00efad203d1dfb3d031ea12d6 (pre = post); vote block valid
+  (evidence x10). ~93k tokens, 2.9 min. Then **1,194 MB free, commit 97.1% (BELOW)**, AC 24%: jobs waits on the two-read watch.
