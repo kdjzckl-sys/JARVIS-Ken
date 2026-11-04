@@ -82,3 +82,7 @@ Status values: queued / clerk / seats / tally / verdict / done.
   Gate per dispatch: over 1,500 MB free AND on AC, re-read right before each seat. Order: graham thiel bezos jobs andreessen hoffman musk.
   Before tally: move all seven back, re-check every hash, run the restate check, then tally.
 - After warrant: autism-dating-app. Render prototype/index.html once (it was never rendered) before the clerk. A headless browser costs RAM, so do it only above the floor.
+  02:05 static check, no browser: all 5 CDN scripts are exact-pinned; there is no fetch/XHR/beacon. The `data-presets="tsx,react"` tag is NOT a
+  blank-page bug. Babel 7.24.7 has no built-in `tsx` (read from the pinned bundle's preset table), but index.html:275 registers it
+  (`typescript` + isTSX/allExtensions) before the babel block runs. Running the pinned Babel on the block in node was blocked by the
+  classifier [Code from External], and nothing was routed around it. Still unproven: TS type-strip and runtime errors. Only a render settles those.
