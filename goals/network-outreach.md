@@ -424,6 +424,27 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
   `compass.md`/`memory.md`/`decisions/` untouched. Files written: `ashley-stamboulian.md`,
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-05 (goal-run, 4th invocation today).** Extended the actionability
+  sweep CRM-wide rather than re-checking the unchanged gate/queue (les-00071): `grep -n "^Pre-send:"
+  areas/network/contacts/*.md | grep -vi NONE` found three files the earlier judge and sweeps never
+  reviewed — `anders-opitz.md`, `marcelo-espana.md`, `shegufta-tasneem.md` — carrying the same
+  banned "check X first" pattern as `ashley-stamboulian.md`, and each draft asserts the recipient's
+  employer by name, so the check is real, not dead weight. Tried the method that resolved Ashley's
+  (FINRA BrokerCheck) plus a public WebSearch per name: no BrokerCheck record exists for any of the
+  three (none of the roles — bank associate, credit-manager business-development associate,
+  consulting associate — require FINRA registration), and WebSearch surfaced no public profile for
+  any of them either. Unlike Ashley's, **these three are not resolvable by extro from a public
+  source** — only Kenneth opening each LinkedIn profile clears them, the same irreducible gate
+  already standing on `jack-cameron`/`gary-wolf`/`natalie-chizmadia`/`samuel-w` (CLAUDE.md §6,
+  no logged-in scraping). Did not rewrite or delete the Pre-send lines — asserting currency extro
+  cannot back would be dishonest, and stripping the check would be regressive. Separately noted:
+  Opitz and Tasneem were already flagged `report_back` in the 11-03/11-04 queue generations (did
+  the 10-22/10-26 calls these drafts proposed actually happen) — a different, already-logged
+  Kenneth's-action item, not in conflict with this finding. A genuine verification pass with a
+  documented negative result, not a new checklist box (none open) and not a new draft
+  (`draftsToday` still 0/2 — no file was rewritten). Nothing sent, queued, scheduled, or automated
+  on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched.
+  Files written: `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is

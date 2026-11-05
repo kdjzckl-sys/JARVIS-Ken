@@ -1014,3 +1014,32 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   `compass.md`/`memory.md`/`decisions/` untouched. Files written: `ashley-stamboulian.md`,
   `goals/network-outreach.md` (addendum), this file.
 <!-- draft-count: 0 -->
+
+- 2026-11-05 (goal-run, 4th invocation today) — Extended the actionability sweep from the 3rd
+  invocation CRM-wide instead of re-checking the unchanged gate/queue (les-00071): ran
+  `grep -n "^Pre-send:" areas/network/contacts/*.md | grep -vi NONE` across the full CRM, not just
+  this week's sourced files. Found three the earlier judge and sweeps never reviewed —
+  `anders-opitz.md`, `marcelo-espana.md`, `shegufta-tasneem.md` — each carrying the same banned
+  "check X first" pattern as `ashley-stamboulian.md` ("Pre-send: profile still shows [firm]; if it
+  shows [new firm], [fix/hold]"), and each one's draft message asserts the employer by name
+  (Opitz "your seat at Regions", España "GoldenTree raises capital", Tasneem "EYP scope[s]"), so the
+  check is not dead weight — it genuinely guards against a wrong-employer send. **Tried the same
+  resolution method that worked on Ashley (FINRA BrokerCheck) plus a public web search for each
+  name:** no BrokerCheck record exists for any of the three (none of the three roles — bank
+  associate, business-development associate at a credit manager, consulting associate — require
+  FINRA registration), and WebSearch surfaced no public profile or press mention for any of them
+  either. **Unlike Ashley's, these three are not resolvable by extro from a public source** — the
+  only thing that clears them is Kenneth opening each LinkedIn profile himself, the same irreducible
+  gate already standing on `jack-cameron`, `gary-wolf`, `natalie-chizmadia` and `samuel-w` (the
+  CLAUDE.md §6 no-logged-in-scraping rule). **Did not rewrite or delete the Pre-send lines** — doing
+  so would either assert a currency claim extro cannot back (dishonest) or strip a check this file
+  genuinely still needs (regressive); both would be worse than the status quo. Also note: Opitz and
+  Tasneem were separately flagged `report_back` in the 2026-11-03/11-04 queue generations (did the
+  10-22/10-26 calls these very drafts proposed actually happen, and what was said) — a different,
+  already-logged Kenneth's-action item, not in conflict with this finding. This is a genuine
+  verification pass with a documented negative result (per les-00071's pattern: state what was
+  checked and why nothing was changed), not a new checklist box (none open) and not a new draft
+  (`draftsToday` still 0/2 — no file was rewritten). Nothing sent, queued, scheduled, or automated
+  on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched.
+  Files written: `goals/network-outreach.md` (addendum), this file.
+<!-- draft-count: 0 -->
