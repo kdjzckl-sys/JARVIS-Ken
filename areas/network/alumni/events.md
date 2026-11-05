@@ -17,6 +17,27 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-11-05: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb, now mailbox-confirmed: DA (Gaudenzi) was NOT sent on 11-04.** SHU Outlook and Gmail sent both show 0. DD is void. **No dated event is short on asks.** This pass re-dated two lapsed asks once each instead of adding names.
+
+```
+### Zoom evenings C — 2026-12-09 (Wed) 6pm ET   [UPDATED 2026-11-05]
+Glory: CS lapsed → DE (LinkedIn 295/300), send Tue 11-10 (Tue 11-17 if CY/MS goes the week of 11-09)
+Reddy (CT): UNCHANGED
+at risk: the send verb; MS same-week collision with CY
+
+### Zoom evenings B overflow — 2026-12-08 (Tue)   [UPDATED 2026-11-05]
+7:30pm ET: still open. DF (Gaudenzi re-date, send Thu 11-12) names it; DD VOID
+6:00pm Cutcliff (CY status UNKNOWN; LinkedIn sends leave no mail trace) · 6:45pm Fagan (CZ HELD)   [UNCHANGED]
+
+### Spring Zoom 2 — 2027-02-04 (Thu), 6pm ET   [UPDATED 2026-11-05]
+named as the fallback in DE and DF. Spring calendar still unconfirmed with the fund
+```
+
+Weekdays checked with Python datetime: Tue 11-10, Thu 11-12, Tue 11-17, Tue 11-24, Wed 12-02, Tue 12-08, Wed 12-09, Thu 2027-02-04.
+
+
 ## 2026-11-04: THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: zero `sent` statuses.** CY (Cutcliff) and DA (Gaudenzi) are due **today, Wed 11-04**. CV (Dorothy Lee) is due Mon 11-09. **No dated event is short on asks**, so this run wrote follow-ups (DC, DD) rather than new first touches.

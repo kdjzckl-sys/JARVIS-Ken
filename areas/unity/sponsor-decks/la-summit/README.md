@@ -1,4 +1,18 @@
-# Unity LA Summit — The Journey (Nov 19–20, 2026)
+# Unity LA Summit — The Journey (Thu Nov 19, 2026, 6–9 p.m., Soho House West Hollywood)
+
+> **MERGED 2026-11-05 (Kenneth): everything moves to Nov 19, "6-9pm the hollywood soho house dinner".** The Thu
+> dinner (was 6:30–8:30, Location TBD) and the Fri Nov 20 morning summit (Soho House) are now one evening. The deck
+> runs it in two parts on p1: Part One, the Fundraising Dinner (5:30 recruiter setup, 6:00–7:40), and Part Two, the
+> Career Summit (7:40–9:00). **Every segment is Unity's. The times are ours, and so are three folds:** the two
+> arrivals became one, the two welcomes became one, and the Pathway to Greatness Workshop plus At the Table became
+> one 20-minute "Pathway to Greatness: At the Table". Closing Connections &amp; Commitments folded into the final
+> close. **John confirms the run-of-show.** Copy moved from "two days" to "one evening": the sponsor intro, the
+> Presenting/Premier/Career Pathways tiers, and the p3 matrix groups ("Across the evening", "Part one", "Part two",
+> "Summit only", "After the event"). The student p1 filler photo was dropped because the columns are now
+> near-equal and it got 26 px of a 90 px floor. The invitation (`invitation/`) now reads 6:00–9:00 p.m. at
+> Soho House, West Hollywood. All three rebuilt green and copied to Downloads. Amazon Studios is still named as
+> dinner host; that wasn't re-confirmed for the new venue. The Lionsgate HOLD below still applies, and the Fogelson
+> keynote and the recruiter panel are both still on the page.
 
 > **HOLD 2026-10-29 (OUTCRY): Lionsgate DECLINED the Nov 20 Soho House event.** Tami Quintero (SVP, Talent
 > Acquisition, Lionsgate) to Gaiters, cc Kenneth and Ricardo Sanchez, 14:19 ET, subject "Re: Reconnecting: John Gaiters
@@ -93,6 +107,8 @@ The supplied copy is used verbatim. Only case and list punctuation were restyled
       beat them; swap them in `prep_photos.py`.
 - [ ] Every tier description says "proposed … recognition". That's verbatim, but it reads like a
       draft. Confirm Unity wants "proposed" in front of sponsors.
-- [ ] Thursday's venue is still "Location TBD".
+- [x] Venue: Soho House, West Hollywood, for the whole evening (Kenneth, 2026-11-05). The dinner's "Location TBD" is gone.
+- [ ] **John confirms the merged 6–9 run-of-show** (times and the three folds are ours) and that Amazon Studios
+      still hosts the dinner at Soho House.
 - [ ] Neither deck has a contact, RSVP or registration line, because the copy doesn't include one.
       The student deck in particular may need a way to sign up.

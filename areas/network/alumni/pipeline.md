@@ -7328,3 +7328,63 @@ Every name this pass surfaced was already in this file, failed on a field, or sa
 ### Long-horizon observation
 
 None. Neither draft names a company of Kenneth's.
+
+
+## 2026-11-05: ZERO NET-NEW VERIFIED (~10 SEARCHES + 9 PAGE READS, DIRECT, NO WORKERS: BOX AT ~2.1 GB FREE). DA DID NOT GO OUT (MAILBOX-CHECKED), SO DD IS VOID. DRAFTS DE (GLORY, WARM, SINGLE RE-DATE OF CS) AND DF (GAUDENZI, SINGLE RE-DATE OF DA, SMALLER ASK FOLDED IN)
+
+**Mode: source + draft.** **Sourcing failed: 0 net-new verified against a target of 5 to 10.** Two drafts written. Both are rewrites of lapsed asks, not new first touches. **Sent count is still 0** (`grep -c 'status:[ ]sent'` = 1, and that one hit is the 10-21 prose line).
+
+### Send-verb check, run against the mailboxes for the first time (not inferred)
+
+- **DA (Gaudenzi, due Wed 11-04): NOT SENT.** SHU Outlook, `recipient: nicole.gaudenzi@shu.edu`, all folders: 0 messages. Gmail `in:sent ("Hall Street Fund" OR gaudenzi) after:2026/10/25`: 0 threads. **Per the 11-04 rule, DD is VOID and isn't re-dated.** DA gets its one permitted re-date as **DF** below; there won't be a second.
+- **CY (Cutcliff, LinkedIn, due Wed 11-04): UNKNOWN.** LinkedIn doesn't email the sender when an invite goes out. The two acceptances in the SHU inbox on 11-04 (Munch, Pandya) aren't Cutcliff. **DC stays conditional, as written.**
+
+### NET-NEW VERIFIED: NONE
+
+What was tried, so no future run re-derives it:
+- **Ratings agencies (Moody's, S&P Global Ratings), never searched before:** 0 alumni in analyst seats. The only SHU-tied name was Elizabeth M. O'Melia (S&P Global Ratings, finance/CFO seat, per the MarketScreener aggregator), which is out of tier and has no year. Logged to `unverified.md`.
+- **"Stillman" plus sales-trader / head-of-trading / fixed-income-trader titles:** 0. The search returned firm bios for DiVittorio (Barings), Rapp (Truist), Zage (Sterling) and Gormley (Victory/Pioneer), plus Philipp (Diamond Hill). **curl on each: none prints "Seton Hall" or "Stillman", or the page is JS-rendered.** None is logged as a lead, since nothing ties them to Seton Hall.
+- **SHU Math, Economics and Honors pages, never mined before:** 0 in tier. Rubino '64 (actuary, deceased, estate gift), Williams '89 (retired, Alumni Board), Santore '17 (Lockheed, out of tier), Sumereau '21 (already logged).
+- **Celebrating the Class of 2026, re-read:** the unnamed "MS corporate treasury hire" in the 11-04 `unverified.md` row is **Michael J. Carswell '26, already verified in this file** (FINRA CRD 8054112, recruiting lane). The duplicate lead is resolved and not counted as a source.
+- **Colloquium bios PDF (18th, Feb 11 2026):** already mined on 07-30. Re-read only to confirm Glory's place on the program for DE.
+
+**Vein map, updated:** ratings agencies, trading-title phrase search, and the Math/Econ/Honors pages are now **closed**. What's left is unchanged: JS-rendered firm bios through playwright, firm pages only and never LinkedIn. **Skipped again this pass because the box is under the RAM floor guidance.** Order when it clears: Blaney (vcm.com), then Hieken/Conway (Focus Partners), then Sullivan (PGIM PDF).
+
+### Why these two drafts
+
+**Warm before cold.** Glory is the warmest unsent markets name with a lapsed draft: she was on the program at Stillman's own O'Brien Colloquium in February, so she already gives Seton Hall time. **Gaudenzi is the only institutional door with a mailbox-confirmed non-send**, so her re-date is backed by evidence, not assumed. Neither draft adds a name to the queue. Each one **supersedes** a dead draft (CS → DE, DA+DD → DF), so the live queue gets shorter.
+
+### DRAFT DE: Cheryl Glory · Morgan Stanley, MD, Structured Products Group · WARM (O'Brien Colloquium program, Feb 11 2026) · LinkedIn connection note · send **Tue 2026-11-10** · SUPERSEDES CS (single re-date; CS lapsed Thu 10-29 unsent)
+
+- **Ask:** Zoom evenings C, **Wed 2026-12-09, 6:00pm ET, 30 minutes, two Hall Street Fund analysts.** **Fallback:** 15 minutes on **Thu 2027-02-04** (Spring Zoom 2). **Out:** "A no is fine."
+- **Why her:** she was on the 18th O'Brien Capital Markets Colloquium program (https://www.shu.edu/documents/jim-judy-o-brien-capital-markets-colloquium-bios.pdf), and she sits on a structured-products desk. Nobody else on the A/B/C rosters covers securitized products.
+- **Guardrails:** **no class year** (SHU has printed both '87 and '91 for her), no deal names, no Auctus, no Alt. Ego. **Morgan Stanley collision rule:** if CY (Cutcliff, also MS) goes out the week of 11-09, move DE to **Tue 11-17**.
+- **Follow-up trigger:** accepted with no reply by **Tue 11-24** → one-line nudge offering the Feb 4 slot. Not accepted by **Wed 12-02** → `quiet`, next touch spring 2027. **No third date.**
+- **295 / 300 characters:**
+
+> Ms. Glory, I'm with Hall Street Fund, Stillman's student-managed fund. You were on the O'Brien Colloquium program in February. Could two of our analysts get 30 min on Zoom, Wed Dec 9 at 6pm ET, on how mortgage risk gets packaged and sold? 15 min Thu Feb 4 works too. A no is fine. Kenneth Lionel
+
+### DRAFT DF: Nicole Gaudenzi · Seton Hall Athletics, Associate AD for Student-Athlete Development · INSTITUTIONAL ASK · email · send **Thu 2026-11-12** · SUPERSEDES DA (single re-date) AND DD (void)
+
+- **To:** `nicole.gaudenzi@shu.edu` (printed on https://shupirates.com/staff-directory, read 2026-10-30; not guessed).
+- **Why Thu 11-12 and not Mon 11-09:** CV (Dorothy Lee, Advancement) goes Mon 11-09. Two SHU offices shouldn't get the same ask on the same morning. **Hold rule carried over from DD:** if CV gets a reply that already covers athletics alumni before 11-12, hold DF.
+- **The ask:** a forward to former student-athletes now in markets seats. **The smaller yes is built in:** the name of the staff contact instead. That's a contact, **not a list, and not student or alumni data** (FERPA/donor guardrail, same as DA).
+- **Then:** no reply by **Wed 2026-12-02** → `quiet`, next touch spring 2027. **No re-date.**
+
+> **Subject:** Hall Street Fund: one forward to former student-athletes in finance
+>
+> Ms. Gaudenzi,
+>
+> I'm an equity research analyst and portfolio manager with Hall Street Fund, the Stillman School's student-managed investment fund. Our analysts manage a live portfolio, and we're setting up 30-minute Zoom conversations with Seton Hall alumni who now work in trading, research, asset management or banking.
+>
+> Athletics' senior-class features already follow student-athletes into firms like Morgan Stanley, which is why I'm writing to your office. Would you forward a short note from me to any former student-athletes you know in those fields? Two open times: Tuesday, December 8 at 7:30pm ET, or Thursday, February 4, 2027 at 6pm ET. Two of our analysts would be on the call.
+>
+> If forwarding isn't something your office does, the name of whoever stays in touch with former student-athletes would help just as much, and I'll take it from there. If neither fits, a one-line no is fine and I won't follow up again this semester.
+>
+> Kenneth Lionel
+> Equity Research Analyst & Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+### Long-horizon observation
+
+None. Neither draft names a company of Kenneth's.

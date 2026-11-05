@@ -192,3 +192,5 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 2 -->
 - 2026-11-04 05:58 | sourced 0 / drafted 2 | slug: pirate-alumni
 <!-- draft-count: 2 -->
+- 2026-11-05 12:04 | sourced 0 / drafted 2 (DE Glory warm re-date of CS, LinkedIn 295/300, send Tue 11-10; DF Gaudenzi re-date of DA, email, send Thu 11-12; DA mailbox-confirmed UNSENT so DD void) | slug: pirate-alumni
+<!-- draft-count: 2 -->

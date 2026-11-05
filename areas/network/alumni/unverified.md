@@ -8,6 +8,15 @@ source — they never enter `pipeline.md` and are never drafted to.
 approx. class year) + public source URL. All five, or it stays here.
 
 
+## 2026-11-05: one name logged, one 11-04 row resolved as a duplicate
+
+| Name | Firm / seat | Seton Hall tie | Missing | Source | Cheapest unblock |
+|---|---|---|---|---|---|
+| **Elizabeth M. O'Melia** | S&P Global Ratings: Director of Finance / CFO-type seat (aggregator wording) | MBA (Finance), Seton Hall, **per aggregator only** | **Year; a primary source; and the seat is finance-control, out of tier** (the SIFMA-controllers rule) | https://in.marketscreener.com/insider/ELIZABETH-M-OMELIA-A1EBUO | n/a unless an S&P ratings-analyst seat surfaces |
+| ~~Morgan Stanley corporate-treasury hire, Class of 2026~~ (11-04 row) | **RESOLVED 2026-11-05: this is Michael J. Carswell '26, already verified in `pipeline.md`** (FINRA CRD 8054112, MS & Co. LLC, recruiting lane) | — | — | https://www.shu.edu/news/celebrating-the-seton-hall-university-class-of-2026.html | none; it's a duplicate, so don't re-log it |
+
+Veins closed this pass (0 SHU ties found): Moody's / S&P ratings analysts; "Stillman" + trading-title phrase search (DiVittorio/Barings, Rapp/Truist, Zage/Sterling, Gormley/Victory, Philipp/Diamond Hill: no SHU string on the page, or JS-rendered); SHU Math / Economics / Honors pages.
+
 ## 2026-11-04: seven names logged, none promotable; one trap refused
 
 | Name | Firm / seat | Seton Hall tie | Missing | Source | Cheapest unblock |
