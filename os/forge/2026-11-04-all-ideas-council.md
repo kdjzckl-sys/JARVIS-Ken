@@ -197,3 +197,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   (commit 88%, battery 21%). Clerk STILL HELD at the 20%-on-battery line. Watch re-armed to require AC + >=1,500 MB twice.
   17:33 battery 14% on battery (3,109 MB free). Pushed Kenneth to plug in. Clerk held; watch re-armed (AC + >=1,500 MB twice). If the box
   dies, the resume point is unchanged: **defense-intel CLERK** (PITCH.md ready, nothing in flight, no sealed files open).
+  After 17:33 Claude Code's low-memory reaper KILLED both background shells while the seat sat idle (push relay watcher + the AC-gated watch).
+  Not re-armed without Kenneth's say-so. Phone push is OFF. **Resume point: defense-intel CLERK**, dispatch on Kenneth's "go" once on AC + >=1,500 MB.
