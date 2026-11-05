@@ -66,7 +66,7 @@ function gate() {
 }
 const gateFails = gate();
 if (gateFails.length) { console.error("GATE FAIL:\n  " + gateFails.join("\n  ")); process.exit(2); }
-if (!["gated", "rendering", "failed"].includes(spec.status)) {
+if (!["gated", "rendering", "failed"].includes(spec.status) && !(DRY && spec.status === "scripted")) {
   console.error(`status is "${spec.status}": the pipeline renders only gated specs (contracts/queue.md section 3)`);
   process.exit(2);
 }
