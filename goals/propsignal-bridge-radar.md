@@ -259,7 +259,7 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       hand-off"), a separate increment. C: still thin (~2.15 GB, unchanged by this pass -- the new files are a
       few KB) -- re-check before any future step heavier than a pure module (anything touching `node_modules`
       or a build step). No Ultron audit run yet -- that's the standing last checklist item.
-- [ ] **Second LLC -> person source (research first, no build until a source is measured)**: the strict HPD tie is
+- [x] **Second LLC -> person source (research first, no build until a source is measured)**: the strict HPD tie is
       17%, under the 30% kill bar. Candidates to measure: the ACRIS parties on the borrower's own deed and other
       recordings, NY DOS filings, other Tri-State registries the Rev playbook measured. Counts only; report the
       added tie rate on the same 30-row sample.
@@ -320,6 +320,39 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       Kenneth: the 17% HPD tie may be close to the real ceiling for free registry-based LLC->person tracing here
       -- a licensed data vendor (OpenCorporates etc., a paid call out of scope without ratification) is the more
       realistic next lever than a third free-registry search.
+      **MEASURED 2026-11-05 (stark), candidate 3 of 3, REJECTED -- all candidates now exhausted:** pre-flight ok
+      (RAM 3220 MB free, floor 1500; C: ~2.13 GB free -- thin, under the 3 GB worktree-creation floor, but
+      consistent with the standing note that items 4+ are pure-research/module work and safe under disk
+      pressure; no worktree created this pass, the existing one was reused). Web search found NJ has no bulk/open
+      data or API for its Division of Revenue business-entity search (confirms the prior pass's quick check) --
+      not a measurable candidate. CT does have a real, confirmed-live, keyless Socrata bulk API at `data.ct.gov`:
+      five linked datasets (Business Master `n7gp-d28j`, Principal Details `ka36-64k6`, Agent Details, Business
+      Filing Details, Business Name History). Probed live: unlike NY DOS's `chairman_name` (candidate 2, empty
+      for every LLC), CT's Principal Details carries real structured `firstname`/`lastname` fields, confirmed
+      populated with genuine individual names on real `business_id`s -- the best-shaped candidate of the three on
+      paper. Wrote `research/second_source_ct.py` (regenerated the same 30-row sample via `acris_maturity.py`
+      from a scratch dir -- reproduced 279/1500 = 18.6% non-bank entity lenders, 252/279 = 90.3% entity borrowers,
+      matching every prior pass): exact-name lookup against CT Business Master, then CT Principal Details by
+      `business_id` on any match. Stated the hypothesis before running (NYC borrowers are overwhelmingly
+      NY-registered single-asset LLCs, so a CT-filing match should be near-zero) and measured anyway rather than
+      assuming it -- per the checklist's own "no build until a source is measured." Result: 0/30 borrowers even
+      matched CT's Business Master by exact name -- the dataset's real person-level fields never got a chance to
+      apply; confirms the hypothesis directly. **Verdict: candidate 3 (CT business registry) REJECTED** -- not a
+      data-quality failure (the best of the three on field shape) but a population mismatch: this cohort simply
+      isn't CT-registered. All three enumerated candidates are now measured and rejected (ACRIS cross-recordings
+      0/30 after filtering a structural confound; NY DOS 0/30, the field doesn't exist for LLCs; CT 0/30, wrong
+      jurisdiction for this cohort); NJ has no bulk data to even attempt a fourth; no further candidate is named
+      anywhere in the goal file, `RELIP-WEDGES.md`, or `project_rev_engine` memory. Full writeup appended to
+      worktree `docs/goal-2026-10-28/research/SECOND-SOURCE-FINDINGS.md` ("Candidate 3" + "Conclusion" sections).
+      Committed on `feat/bridge-radar` (`85542dc`, worktree only -- main checkout at `Prop-Signal-AI` confirmed
+      still on `goal/2026-10-28-masterpiece` via `git worktree list`, its modified/untracked
+      `DECISIONS.md`/`RELIP-WEDGES.md`/`research/` working-tree files are Kenneth's own pre-existing hand-off
+      artifacts, read-only this pass, never written; push, merge and send all untouched). **Checking this item
+      off**: the checklist's deliverable was research -- measure the named candidates and report the added tie
+      rate -- not a working source; that research is now complete and exhaustive, with a clear negative result.
+      The strict HPD tie (17%, Wilson 7-34%) stands as the ceiling for free, registry-based LLC->person tracing
+      in this market. Kenneth: if 17% deliverable isn't acceptable, a licensed data vendor (OpenCorporates etc.,
+      paid, out of scope without ratification) is the realistic next lever -- not another free registry search.
 - [ ] **Still-true recheck at hand-off**: the existing hand-off gate refuses a bridge row whose lot gained a
       satisfaction since its `checked_at`, alongside the existing listing and DOS-zone rechecks. Test proves it.
 - [ ] **Exclusivity ledger**: key = owner (person when known, else entity) x client x territory, with a window
