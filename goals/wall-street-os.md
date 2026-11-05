@@ -16,6 +16,23 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-04, stark, 18th pass)
+Re-verified, no change from the 17th pass earlier today - nothing to check off.
+`mcp__neon__list_projects` (unscoped, 50-limit): still exactly the same 5 projects (Auctus-Portal /
+Alt-Ego / auctus-portal-verify / WOW Brand Cockpit / Rev Engine), no wall-street-os - Postgres
+parity stays blocked on Kenneth's hands item 4. Worktree (`wso-worktree-stark`) clean on
+`feat/accounts-connectors` @ `173bc22`, same commit as the 17th pass, unchanged. Session opened
+under a severe memory-pressure handoff warning (1031MB free, floor 1500, commit 99%, battery 35%)
+- even a plain glob over `bin/loops/lessons/` timed out this pass, a new and more severe signal
+than any prior RAM note. Did git-only/MCP-read verification only - no build, no npm install, no
+new subagents, no filesystem scan beyond the two targeted checks above. The two lessons ledgers
+named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
+do not exist at those paths - nothing to apply, consistent with every prior pass's note never
+mentioning them either. **Still leaving the W2 checklist box unchecked** - same three commands
+still pending a pass with real RAM headroom (and the laptop plugged in):
+`npm run check:receipts && npm run typecheck && powershell -File
+bin/loops/gates/wall-street-os-smoke.ps1 -AppDir C:\Users\lionelke\Downloads\wso-worktree-stark`.
+
 ## Status note (2026-11-04, stark, 17th pass)
 Re-verified, no change from the 16th pass earlier today - nothing to check off.
 `mcp__neon__list_projects` (unscoped, 50-limit): still exactly the same 5 projects (Auctus-Portal /
