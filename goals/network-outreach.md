@@ -445,6 +445,29 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   (`draftsToday` still 0/2 — no file was rewritten). Nothing sent, queued, scheduled, or automated
   on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched.
   Files written: `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-05 (goal-run, 5th invocation today, 02:37 ET).** No checklist box
+  open. Avoided re-sweeping unchanged state (`connect/queue.json` and the CRM-wide Pre-send sweep
+  were both already fully checked by the 1st/4th invocations today — les-00071 bans re-running an
+  unchanged sweep for the same answer) and instead did genuinely new sourcing, the lane's core
+  mandate. Picked the thinnest lane (`alt-ego`, 26 files vs 420/71/55/50/39 in the others),
+  WebSearched for an identity/self-knowledge founder not already on the roster, and sourced
+  **Molly Owens, Founder and CEO of Truity** (personality-assessment platform — Enneagram, 16
+  Types, Big Five, Career Aptitude, Emotional Intelligence), verified first-party against
+  `truity.com/team` (exact title and career-path bio quoted). Checked `truity.com/contact`
+  (redirects to a Zendesk support portal, not a personal channel) and searched for a personal
+  LinkedIn (none found) — channel correctly logged `channel_verified: none`, no email guessed,
+  Kenneth must find her profile himself before any send. Checked for a house collision (clean, no
+  other Truity employee in CRM). Wrote `molly-owens.md` as `entry: sourced`, all five gate fields
+  passing, **deliberately not drafted** — `blocked_by: alt-ego-lane-throughput`, the same precedent
+  as `amy-jo-kim.md`: the alt-ego lane already holds five contacts on the identical throughput rule
+  with CRM-wide `sends_ever: 0`, so a sixth drafted-but-unsent message would be exactly the padding
+  this file's "Kenneth's hands" section warns against. Gate re-run independently after the write:
+  `people=815/20 PASS (contacts=683 alumni=132), draftsToday=0/2 FAIL` — count moved 814→815,
+  confirming a genuine new increment, not a re-count. No checklist box touched (none open — this is
+  lane-growth sourcing, the goal's standing mandate, not a one-time checklist item). Nothing sent,
+  queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `molly-owens.md`,
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is
