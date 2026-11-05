@@ -253,3 +253,19 @@ After sending: `py -3 bin/network/mark_sent.py anthony-rizzo` (if the file alrea
 
 ## 2026-10-21 (extro daily)
 - Re-dated / rewritten in `connect/drafts/2026-10-21.md` (call days in the 10-15 text had passed or were too close). That section supersedes the 10-15 call-ask here. Nothing sent.
+
+## Draft — 2026-11-05 report-back (LinkedIn in-thread; supersedes the 10-15 call-push text, whose Tue 10/20 / Wed 10/21 days passed unsent)
+
+> Hey Anthony,
+>
+> Last November you offered me a Friday call, and I cancelled the morning of and never sent the times I promised. That one is on me.
+>
+> Since then the Hall Street Fund elected me co-VP, and I built a Fed model that has a 25bp hike on December 9 as the likely outcome. How does a cross-asset derivatives desk position into a meeting like that? Could I call you Wed 11/11 or Thu 11/12 at 11?
+>
+> Kenneth
+
+- 79 words incl. greeting and sign-off, 408 characters. In-thread, so no 300 cap. Gate `--level vp`: MASS 9 / SIGNAL 69, **SEND**. No flags.
+- Thread read 2026-11-05 (`linkedin_graph.py thread "Anthony Rizzo"`, 8 messages): he offered "give me a ring on Friday", 11am was agreed for 2025-11-28, Kenneth cancelled at 16:12 UTC that morning and promised time slots that never went out; the 02-28 templated check-in got no reply. "At 11" mirrors the slot he picked.
+- Claims bounded: co-VP is Kenneth-confirmed (`profile.json` hsf_covp); the hike call is Kenneth's own FOMC engine run of 2026-11-04 (P(hike) 90.5%, hike25 85.6%), labelled as his model.
+- **Send Fri 11-06.** JPM house: cold JPM doors already dated 11-10 (pani) and 11-12 (anthony-gonzalez); the warm door goes first. **Follow-up: none.** One message is the whole entitlement after a cancellation.
+

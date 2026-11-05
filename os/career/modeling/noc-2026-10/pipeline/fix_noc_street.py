@@ -216,6 +216,12 @@ for i, (t, f) in enumerate(lines, start=25):
 C["A25"] = "x"
 C["A25"].font = copy.copy(C["A5"].font)
 
+# ---- the DCF tab's price is the valuation-date close (one-date rule); the latest close lives on the Street tab and Summary
+rows = [r for r in range(1, D.max_row + 1) if D[f"B{r}"].value == "Current share price"]
+assert len(rows) == 1 and D[f"B{rows[0] + 1}"].value == "Upside / (downside)", rows
+D[f"B{rows[0]}"] = "Share price on the valuation date (3 Nov 2026 close)"
+D[f"B{rows[0] + 1}"] = "Upside / (downside) vs the 3 Nov price"
+
 wb.calculation.fullCalcOnLoad = True
 wb.save(OUT)
 print(OUT)

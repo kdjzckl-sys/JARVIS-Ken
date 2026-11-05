@@ -54,3 +54,15 @@ A Director at Morgan Stanley who already gave Kenneth time. She is not on a desk
 - **Pre-send check:** the thread never confirms the 3/6 call actually ran (she was joining late; Kenneth's camera was off). If it didn't happen, change the first sentence to "You offered me a Zoom on March 6..." before sending.
 - Not in pirate's alumni CRM (grep of areas/network/ for her name, 2026-11-02). No Hall Street Fund ask attached.
 - Morgan Stanley order: daniel-hoffman 11-04, michael-carswell 11-10, then this 11-16.
+
+## Draft (2026-11-02, LinkedIn in-thread, send Mon 2026-11-16): copied from `connect/drafts/2026-11-02.md` on 2026-11-05 so the connect queue sees it as open. One text, not two.
+
+> Hey Michelle,
+>
+> You made time for a Zoom with me on March 6, when I was a freshman, and I never followed up after it. In the months since, I was elected co-VP of the Hall Street Fund and wrote the thesis behind its Merck position.
+>
+> You described your team as the forecasting and budgeting side of Morgan Stanley's wealth business. How do those numbers end up shaping what the business decides? Could I call you Thu 11/19 or Fri 11/20 to hear it?
+>
+> Kenneth
+
+- Gate `--level vp` (11-02): MASS 8 / SIGNAL 59, REWRITE (ANCHOR only). Call days Thu 11/19 / Fri 11/20 still ahead. Pre-send: if the 3/6 Zoom never ran, open with "You offered me a Zoom on March 6...".

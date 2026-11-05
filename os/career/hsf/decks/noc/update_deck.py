@@ -134,7 +134,7 @@ para_lead(rep[3], "Cash flow: ", "Q3 free cash flow of $1.8B included a ~$0.4B o
 mk = paras(shape(s, "TextBox 19").text_frame)
 assert len(mk) == 3, len(mk)
 new_mk = ("Analysts: Bloomberg shows 16 Buy, 9 Hold and 1 Sell (Oct 20). After Q3, six broker targets range from $430 to $698; the median of $627 is about 19% above $525.",
-          "Stock price: $525.35 on Nov 4, down 7.9% YTD vs. the S&P 500 (SPY) up 12.5%; 32% below the 52-week high of $774 and 12% above the low of $470.",
+          "Stock price: $525.35 on Nov 4, down 7.9% YTD vs. the S&P 500 (SPY) up 12.4%; 32% below the 52-week high of $774 and 12% above the low of $470.",
           "Valuation: 17.8x the midpoint of 2026 EPS guidance and 13.8x FY26E EV/EBITDA, down from ~20x EPS in January. Peer forward P/Es as of Sept 30: "
           "GD ~19.9x, RTX ~26.1x; S&P 500 ~20x.")
 for p, t in zip(mk, new_mk):
