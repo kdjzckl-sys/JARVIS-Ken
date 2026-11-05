@@ -390,6 +390,46 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
 - [ ] **Exclusivity ledger**: key = owner (person when known, else entity) x client x territory, with a window
       (30 days: Kenneth said yes to exclusivity 11-02, decision R2); hand-off refuses a key already handed to
       another client inside it.
+      **PARTIAL 2026-11-05 (stark):** pre-flight: RAM ok (2765 MB free, floor 1500); C: ~1.86 GB free -- under
+      the 3 GB worktree-creation floor, but pure-module work (no worktree/build step, a few KB of new files),
+      consistent with the standing note that items 4+ are safe under disk pressure; no new worktree created,
+      the existing one reused. Wrote `exclusivity_ledger.py` (pure, no network/IO -- ledger state passed in
+      and out, persistence left to the caller, same split `bridge_recheck.py` draws for lot_documents).
+      `owner_key()` implements RELIP-WEDGES.md's "person when known, else entity" rule with a PERSON:/ENTITY:
+      prefix so the two namespaces can never collide; a person needs BOTH first and last name or it falls
+      back to entity (same discipline `llc_to_person._named_owners` applies). `owner_key_from_llc_trace()`
+      wires it to `llc_to_person.trace()`'s REAL output shape: NAMED picks the first match deterministically
+      by `registration_id`; ENTITY_ONLY and NEEDS_HUMAN_CHECK both fall back to the entity -- a near match is
+      never promoted to a person, mirroring `trace()`'s own refusal. `check()` implements decision R2's
+      30-day window: blocked while `(now - handed_at).days < 30`; the SAME client re-appearing for its own
+      owner x territory is never a conflict; territory scopes independently of owner; an unparseable
+      `handed_at` on an existing ledger entry is held FOREVER (fails closed) rather than ignored; among
+      several conflicts the most protective one is reported. `reserve()` is a pure, append-only ledger
+      writer (never mutates its input). Verified myself: `scripts/test_exclusivity_ledger.py` (29 checks --
+      every clause, the window boundary at exactly day 29/30, territory and owner scoping, the undated-hold
+      fail-closed case, multi-conflict precedence, and four load-bearing mutants) passes both as
+      `python -m scripts.test_exclusivity_ledger` and `python -m pytest`; re-ran the full prior suite
+      (`test_loan_status`, `test_bridge_signal`, `test_lender_classify`, `test_llc_to_person`,
+      `test_bridge_recheck`, `test_bridge_recheck_gate`) alongside it -- all 7 suites green together.
+      Committed on `feat/bridge-radar` (`4ad0a56`, worktree only -- main checkout at `Prop-Signal-AI`
+      confirmed still on `goal/2026-10-28-masterpiece` via `git worktree list`, its modified/untracked
+      `DECISIONS.md`/`RELIP-WEDGES.md`/`research/` files are Kenneth's own pre-existing hand-off artifacts,
+      untouched by this pass; push, merge and send all untouched).
+      **Deliberately NOT wired into `scripts/verify_rtxl_handoff.py::gate_check()` this pass, so the box
+      stays unchecked** -- the item's own text says hand-off must REFUSE a conflicting key, and that gate's
+      CSV rows carry no owner-identity field for a "Private Loan Maturing" row yet: `bridge_signal.evaluate()`'s
+      receipt deliberately omits the borrower name (see that module's RECEIPTS note -- "no person or borrower
+      name is a receipt here"), and no code anywhere merges it with `llc_to_person.trace()`'s result into one
+      hand-off row with a `client`/`territory` column the gate could check. Wiring the gate against a field
+      nothing populates would be inventing a column, not verifying one -- the same discipline this goal
+      applies everywhere else ("Never guess a person", "No fabrication"). What a real next pass needs before
+      the gate wiring is honest: (1) a hand-off row that carries the resolved owner identity (the merge of
+      `bridge_signal` + `llc_to_person` that doesn't exist yet), and (2) a `client` identifier -- most
+      naturally a run-level argument to the gate (the CLI already runs one hand-off batch per invocation,
+      e.g. `propsignal_LIST_A_*.csv` for one client), not a new CSV column per row. `territory` can reuse the
+      BBL's borough digit already on every row. Kenneth: this is real, tested, verified work (the decision
+      logic the gate will need), but the checklist's "hand-off refuses" promise is not kept yet -- leaving
+      this unchecked rather than claiming it is.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
