@@ -16,6 +16,24 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-04, stark, 20th pass)
+Re-verified, no change from the 19th pass earlier today - nothing to check off. Session opened
+under the handoff pulse hook's low-memory warning again (hook's cached figure: 2124MB free, floor
+1500, commit 95%, battery 30%); live-checked rather than trusting the cache - `Get-CimInstance
+Win32_OperatingSystem` showed **~2355MB free (2,411,416 KB)** and `Get-Counter '\Memory\Available
+MBytes'` agreed at 2454MB. That sits in the same unsafe band as the 15th/16th/19th passes
+(2097MB/2106MB/2209MB), all of which deferred `next build`/`tsc --noEmit`/the smoke gate for the
+same reason - did the same here: no build, no npm install, no new subagents (also instructed
+explicitly this pass by the pulse hook itself). Worktree (`wso-worktree-stark`) confirmed clean on
+`feat/accounts-connectors` @ `173bc22` via `git status --short -b` + `git log -1`, same commit as
+the 15th-19th passes, unchanged. `mcp__neon__list_projects` (unscoped, limit 50): still exactly
+the same 5 projects (Auctus-Portal / Alt-Ego / auctus-portal-verify / WOW Brand Cockpit / Rev
+Engine), no wall-street-os project - Postgres parity stays blocked on Kenneth's hands item 4.
+**Still leaving the W2 checklist box unchecked** - same three commands still pending a pass with
+real RAM headroom (and the laptop plugged in): `npm run check:receipts && npm run typecheck &&
+powershell -File bin/loops/gates/wall-street-os-smoke.ps1 -AppDir
+C:\Users\lionelke\Downloads\wso-worktree-stark`.
+
 ## Status note (2026-11-04, stark, 19th pass)
 Re-verified, no change from the 18th pass earlier today - nothing to check off. Live-checked RAM
 rather than trusting the hook's cached number (it said 2455MB free; `Get-CimInstance
