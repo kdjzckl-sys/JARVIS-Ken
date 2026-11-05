@@ -230,9 +230,35 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       absent — none to apply. Holding; not re-running on a timer, only on a signal that RAM/C: have
       actually recovered. Kenneth: this box still needs real headroom freed (RAM and C:) before this
       goal can move past item 3 — see memory `project_c_drive_space_map`.
-- [ ] **Loan-level payoff and refinance rules** (11-02 audit corrected the lot-level rule, which was wrong 5 of 8
+- [x] **Loan-level payoff and refinance rules** (11-02 audit corrected the lot-level rule, which was wrong 5 of 8
       times): a satisfaction closes the loan only if it names this loan's lender; a newer MTGE from the same lender
       is an advance (still open); a DEED or a different lender's MTGE closes it. Fixture tests for all four.
+      **DONE 2026-11-05 (stark):** Pre-flight: RAM ok (2291 MB free, floor 1500) but `Get-Volume -DriveLetter C`
+      ~2.15 GB free -- under the goal's 3 GB worktree-creation floor. Proceeded anyway per checklist item 3's own
+      note that items 4-7 are pure-module work and "likely fine" even under disk pressure (no node_modules, no
+      build step, a few KB of new files) -- unlike the earlier HELD passes, which were gating a heavier step.
+      Wrote `loan_status.py` (pure, no network/IO, mirrors `bridge_signal.py`'s shape) with `closes_loan()` and
+      `still_open()`. `closes_loan()` fixes the exact bug the 2026-11-02 audit found: a lot-level SAT/SATI/PSAT
+      closed the loan unconditionally, but 5 of 8 audited lot-level satisfactions actually paid off a
+      DIFFERENT, earlier loan on the same lot. Now a satisfaction closes THIS loan only on an exact normalized
+      lender-name match (same discipline as `llc_to_person.py`'s borrower tie -- never a near-match); a newer
+      MTGE from the same lender is an advance (still open); a DEED closes it; a newer MTGE from a different
+      lender closes it (refinance); anything else, or an unparseable/missing recorded_datetime, fails closed
+      (never closes, never counted as "after"). `still_open()` walks `lot_documents` applying `closes_loan()` to
+      every document on/after the loan's own MTGE date. Verified myself: `scripts/test_loan_status.py` (17
+      checks: a fixture plus a load-bearing mutant for each of the four named rules, the audit's actual bug case
+      -- a different-lender SAT must NOT close the loan -- a before-the-MTGE document never closing it, a
+      missing/unparseable date failing closed, an unrecognized doc_type never closing it, and an empty lot
+      staying open) passes both as `python -m scripts.test_loan_status` and `python -m pytest
+      scripts/test_loan_status.py`; re-ran all four suites together via pytest (`test_loan_status.py`,
+      `test_bridge_signal.py`, `test_lender_classify.py`, `test_llc_to_person.py`) -- all green. Committed on
+      `feat/bridge-radar` (`6324dea`, worktree only -- main checkout at `Prop-Signal-AI` confirmed still on
+      `goal/2026-10-28-masterpiece` via `git worktree list`, its modified/untracked files are Kenneth's own
+      pre-existing hand-off work, untouched by this pass; push, merge and send all untouched). Deliberately NOT
+      wired into `bridge_signal.py` or the hand-off gate -- that is checklist item 5 ("Still-true recheck at
+      hand-off"), a separate increment. C: still thin (~2.15 GB, unchanged by this pass -- the new files are a
+      few KB) -- re-check before any future step heavier than a pure module (anything touching `node_modules`
+      or a build step). No Ultron audit run yet -- that's the standing last checklist item.
 - [ ] **Second LLC -> person source (research first, no build until a source is measured)**: the strict HPD tie is
       17%, under the 30% kill bar. Candidates to measure: the ACRIS parties on the borrower's own deed and other
       recordings, NY DOS filings, other Tri-State registries the Rev playbook measured. Counts only; report the
