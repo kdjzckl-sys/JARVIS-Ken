@@ -399,3 +399,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-05 00:26] clipping ingested (auto): **A Roadmap to Impactful Pluralistic Alignment Research**
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-05)
 - [2026-11-05 00:35] clipping ingested (auto): **KV-PRM: Efficient Process Reward Modeling via KV-Cache Transfer for Multi-Agent Test-Time Scaling**
+- [2026-11-05 00:44] clipping ingested (auto): **OTAP: Structure-Aware Optimal Transport for Evaluating Planning and Execution in Agent Trajectories**
