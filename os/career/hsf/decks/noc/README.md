@@ -29,6 +29,18 @@ Numbers come from `facts.json`, which `../../../modeling/noc-2026-10/pipeline/ve
     Every number comes from the workbook's Pitch DCF tab. `check_deck_v2.py <deck> <facts.json> <pitch.xlsx>` then traces each one (111 values).
     The Q&A matching this deck is `../../../modeling/noc-2026-10/pipeline/build_qa.py`, checked by `check_qa_claims.py`.
 12. `py -I split_cr.py <in.pptx> <out.pptx>` splits Catalysts and Risks into two full-width slides (10 slides in total).
+13. `py graphics_live.py [slide ...]` (Nov 5, "more graphic, not plain") edits `NOC_Pitch_Simple.pptx` live in the running PowerPoint over COM and saves after each slide.
+    It adds exhibits in one hue (deck navy plus tints):
+    - 3: 12-month price line against the 52-week high, from `noc_prices.json` (Yahoo daily prices), plus backlog bars
+    - 4: catalyst timeline
+    - 5: charges against the $500M sell line, and model revenue growth against the 5-7% guide
+    - 7: segment-mix bar
+    - 8: peer revenue as in-table bars, plus a customer-mix bar
+    - 9: football field of value against price, target and DCF value
+    - 10: heat map of the sensitivity grid
+    Each charted number is read from the deck and asserted. Rerunning is safe because added shapes are named `GFX*` and get redrawn.
+    The pre-pass copy is `Downloads/NOC_Pitch_Simple_pre-graphics.pptx`.
+    When commit charge is near 96%, PowerPoint dies mid-run; it isn't the reaper, it's failed allocations. If that happens, rerun the slides that are missing.
 
 Design rules are in `../../learning/pitchbook/RULES.md`. The logo is Wikimedia Commons "Northrop Grumman logo blue-on-clear 2020": a public-domain text logo, but trademarked, so use it for identification only.
 The photos are reused from the deck and are public domain (USAF, USN, NASA).
