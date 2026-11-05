@@ -153,7 +153,7 @@ What PRISM (the altego OS AI) has learned. Written by PRISM only; one dated fact
   - Account-exempt 90-day purge.
   - Tests: new test-auth-boot.mjs 9/9 (it spawns server.js itself; control fails 6); cap 23/23 (control fails only the account case); issuance/magic-code/concurrency/privacy green.
   - After any push: /api/auth/config must still show email:false while RESEND is unset.
-  - ANVIL CLEARED bc43909 (os/forge/audits/2026-11-05-altego-auth-followups-snippet-check.md): matches the snippets, the `ready` catch was correct, the 5 s first run was accepted, suites not rerun (RAM). Unverified: that Render sets RENDER (if not, the guard is inert, never a false refusal). The push is Kenneth's.
+  - ANVIL CLEARED bc43909 (os/forge/audits/2026-11-05-altego-auth-followups-snippet-check.md): matches the snippets, the `ready` catch was correct, the 5 s first run was accepted, suites not rerun (RAM). Unverified: that Render sets RENDER (if not, the guard is inert, never a false refusal). PUSHED 11-05 15:07 ET on Kenneth's 'Push bc43909': beta/friends 6bd07d2..bc43909, LIVE 15:07:42 ET. /privacy byte-match (sha 58bf0384), /app unchanged (ff883007), /api/auth/config email:false + ready:true (google true), health ok. The server booted, so the RENDER guard did not refuse.
 - 2026-11-05: FERRARI max_turns ROOT CAUSE (10-30 + 11-05, $5.28, 0 briefs):
   - It improvised IG/TikTok scrapers (6 throwaway scripts on 11-05, ~25 of 31 turns), and the brief was written only at the end.
   - Maybach's 'comment the entry BEFORE the long step' steer silently lost Co-Star.
