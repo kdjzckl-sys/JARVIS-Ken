@@ -1,0 +1,30 @@
+{
+  "batch_id": "2026-11-05-njny-boutique-re-batch",
+  "from": "kenneth@auctussystemsops.com",
+  "built": "2026-11-05",
+  "status": "HELD - DO NOT SEND: Chairman 11-05 P1 — 11-03 batch outcome and DMARC unconfirmed. Staged for Kenneth's review only. Kenneth must authorize and run bin/outbound/auctus_autosend.py to execute send gate. Day/time asks are forward-looking from send date: nearest Friday 2026-11-07 / Saturday 2026-11-08.",
+  "upstream": "wiki/raw/agents/dyno/routing-2026-11-05-0648.md",
+  "messages": [
+    {
+      "lead_slug": "silversons-realty-llc",
+      "to": "michele@silversons.com",
+      "subject": "Twenty years and still the last desk",
+      "body": "Michele,\n\nRunning Silversons independently since 2005 means every systems decision, every compliance update, and every admin gap lands on you personally. No franchise infrastructure behind it. That's the tradeoff boutique independence makes, and it's manageable until it isn't.\n\nWe build the AI layer that handles the recurring operational work so you're not the last stop on everything.\n\nAre you free Friday at 10 or Saturday at 2?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "indie-ops-no-backup"
+    },
+    {
+      "lead_slug": "homes-by-mara-realty",
+      "to": "mara@homesbymara.com",
+      "subject": "Still running your own back office",
+      "body": "Mara,\n\nHomes By Mara has been running since 2010. When a founder-led brokerage adds agents without adding admin support, the transaction coordination and client follow-up keep landing in the same inbox.\n\nWe put AI systems on that layer so the volume doesn't require your personal time each time.\n\nAre you free Friday at 11 or Saturday at 3?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "founder-volume-no-admin-scale"
+    },
+    {
+      "lead_slug": "john-savoretti-realty",
+      "to": "JohnSavoretti@optonline.net",
+      "subject": "Two offices and one broker running both",
+      "body": "John,\n\nRunning two offices in Franklin Square and Smithtown as the broker-owner means the coordination work for both locations falls on the same desk. Transaction chasing, agent support, and documentation requests don't scale the same way the second location does.\n\nWe handle that layer for independent brokers so the second office doesn't cost twice the time.\n\nCan you do Friday at 10 or Saturday at 1?\n\nKenneth Lionel\nAuctus Systems & Ops",
+      "template": "two-office-one-broker"
+    }
+  ]
+}

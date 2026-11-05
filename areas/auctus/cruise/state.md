@@ -29,3 +29,4 @@
 - 2026-11-01 20:15 | Fire the HVAC 9-lead batch that has been staged since Oct 26. physical_address i | slug: fire-the-hvac-9-lead-batch-that-has-been-staged
 - 2026-11-03 14:21 | physical_address is confirmed set (Oct 19). Run DMARC check on sending domain fi | slug: physical-address-is-confirmed-set-oct-19-run-dma
 - 2026-11-04 03:41 | Dyno cadence 2026-11-04: 1 cruise lead, ef-hutton-co-llc (Joseph T. Rallo, CEO,  | slug: dyno-cadence-2026-11-04-1-cruise-lead-ef-hutton
+- 2026-11-05 06:58 | Dyno cadence 2026-11-05: 3 cruise leads from bmw:2026-11-02-njny-real-estate - s | slug: dyno-cadence-2026-11-05-3-cruise-leads-from-bmw2
