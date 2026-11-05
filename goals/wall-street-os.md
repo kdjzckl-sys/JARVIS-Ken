@@ -16,6 +16,30 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-05, stark, 24th pass)
+**Verified increment: checked off W2 (Beat Relip).** Live RAM check first (`Get-CimInstance
+Win32_OperatingSystem`): **3191MB free, floor 1500, commit 79.8%** - meaningfully looser than the
+85-99% commit band 15-23 (passes 15th-23rd) treated as unsafe for a build, and battery reads
+100%/charging (`Win32_Battery` status 2), satisfying the "laptop plugged in" condition the 22nd
+pass's note was waiting on. This is the first pass since the 15th with real headroom, so ran the
+three commands every pass since has deferred, against the untouched worktree (`wso-worktree-stark`
+@ `173bc22` on `feat/accounts-connectors`, unchanged - confirmed via `git status --short -b` +
+`git log -1` before touching anything):
+1. `npx tsx scripts/check-signal-receipts.ts` - **PASS, 11 assertions, 0 failures** (same result as
+   the 15th pass's re-run after its regex fix).
+2. `npm run typecheck` (`tsc --noEmit`) - **exit 0**, no errors.
+3. Re-checked RAM immediately before the build step (3128MB free, holding steady) then ran
+   `powershell -File bin/loops/gates/wall-street-os-smoke.ps1 -AppDir C:\Users\lionelke\Downloads\wso-worktree-stark`:
+   **SMOKE GATE: GO, exit 0** - build green (including the new SignalChip wiring across
+   badges.tsx/PipelineBoard.tsx/TerminalTable.tsx/company page), boot ~1s, pagination, advisory-
+   parked 404, login shell, Auth.js providers route all PASS.
+All three green, matching the bar every other DONE item on this checklist was held to (no
+unverified green). **Checked the W2 box off.** No code change this pass - the 15th pass's fix was
+already correct; this pass only supplied the RAM headroom to confirm it. Did not touch Postgres
+parity (still blocked on Kenneth's hands item 4 - `mcp__neon__list_projects` not re-checked this
+pass, no reason to expect it changed) or the other four Beat Relip items (R1/W4/W1/R2), per the
+instruction to make ONE verified increment and stop.
+
 ## Status note (2026-11-04, stark, 23rd pass)
 No change from the 22nd pass a short time earlier - nothing to check off. Live RAM check
 (`Get-CimInstance Win32_OperatingSystem`): **2286MB free, floor 1500**, commit 85.5% - same unsafe
@@ -545,11 +569,12 @@ touching anything:
 Spec: `docs/goal-2026-10-28/RELIP-WEDGES.md` in the WSO repo (on the masterpiece checkout; copy it into the worktree,
 don't touch that checkout's git). All four are code-only, local backend, no Kenneth's hands needed. Build on
 `feat/accounts-connectors` in `wso-worktree-stark`, same rules as above.
-- [ ] **Receipted "why now" chips + freshness on company cards (W2)** - each signal on a card renders as a chip
+- [x] **Receipted "why now" chips + freshness on company cards (W2)** - each signal on a card renders as a chip
       naming its source record (URL or record id) and `checked_at`. A signal without a receipt renders no chip.
       A signal older than its freshness window renders as stale, never as current. A check proves both
       (a fixture card with an unreceipted signal shows 0 chips; an aged one shows "stale"), and a mutant of each
-      clause fails it.
+      clause fails it. DONE 2026-11-05 (code landed 173bc22 on the 15th pass 2026-11-04; this pass ran the
+      three commands 8 passes had deferred for lack of RAM headroom - see 24th pass status note).
 - [ ] **Radar settings + activity log per workspace (R1)** - owner-only settings: states, sectors, daily cap on
       new targets surfaced; an append-only activity log (what the radar surfaced, when, why) readable by members.
       Session-scoped workspace resolution and crossSiteDenied on the mutating route (hard rules above).
