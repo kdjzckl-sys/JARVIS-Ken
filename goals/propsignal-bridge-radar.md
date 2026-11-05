@@ -263,6 +263,34 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       17%, under the 30% kill bar. Candidates to measure: the ACRIS parties on the borrower's own deed and other
       recordings, NY DOS filings, other Tri-State registries the Rev playbook measured. Counts only; report the
       added tie rate on the same 30-row sample.
+      **MEASURED 2026-11-05 (stark), candidate 1 of 3, REJECTED:** pre-flight ok (C: ~2.15 GB free -- thin but
+      pure-research, no build/node_modules, consistent with the standing note that items 4+ are safe under disk
+      pressure; RAM 2377 MB free, floor 1500). Regenerated the 30-row sample (reran `research/acris_maturity.py`
+      from a scratch dir -- the 252-id May-2025 cohort reproduced the original counts almost exactly: 279/1500 =
+      18.6% non-bank entity lenders, 252/279 = 90.3% entity borrowers, matching the 2026-11-02 numbers in
+      RELIP-WEDGES.md; the sha1-order selection of the same 30 rows depends only on those static ids, so it's
+      the identical sample `audit.py` used). Measured candidate 1, "ACRIS parties on the borrower's own deed and
+      other recordings": wrote `research/second_source_acris.py` (Class A -- counts and (doc_type, party_type)
+      pairs only, no names printed) which finds every OTHER ACRIS document where the borrower entity is
+      party_type=1, pulls every co-party on those documents, and flags any individual-shaped name. Raw result:
+      8/30 = 26.7% (Wilson 14.2-44.4%) -- on the surface beats the 17% HPD baseline. But the (doc_type,
+      party_type) breakdown of WHERE each hit landed --
+      `[('CORRD','2'),('DECL','1'),('DECL','2'),('DEED','2'),('MTGE','2'),('RPTT&RET','2'),('SAT','1')]` -- shows
+      every single hit is a counterparty in an unrelated transaction (the buyer on a different sale, an
+      individual lender on a different loan), never the LLC's own officer or guarantor; zero hits landed on
+      `AGMT`/`ASST`/`MLEA`/`SAGE`, the document types where a personal guarantor would actually show up, even
+      though those types exist in the borrowers' other-recordings set. **Verdict: candidate 1 REJECTED** --
+      filtered to the only party_type that could mean "this LLC's own co-signer," the added rate is 0/30, not
+      26.7%. Do not wire this into `llc_to_person.py`. Full writeup: worktree
+      `docs/goal-2026-10-28/research/SECOND-SOURCE-FINDINGS.md`. Committed on `feat/bridge-radar` (`4b06f7e`,
+      worktree only -- main checkout at `Prop-Signal-AI` untouched, still on `goal/2026-10-28-masterpiece`, its
+      uncommitted `RELIP-WEDGES.md`/`DECISIONS.md`/`research/` working-tree files are Kenneth's own hand-off
+      artifacts and were read-only this pass, never written). Two candidates remain unmeasured: NY DOS
+      Corporation and Business Entity Database (no bulk/open-data API found -- it's a form-based search tool at
+      `apps.dos.ny.gov/publicInquiry`, would need per-entity scraping, not a bulk SODA-style query like ACRIS/
+      HPD) and "other Tri-State registries the Rev playbook measured" (not yet located -- needs a follow-up
+      pass to find what Rev's own LLC->person work used). Item stays unchecked: one real candidate measured and
+      ruled out with evidence is the verified increment this pass, not a finished item.
 - [ ] **Still-true recheck at hand-off**: the existing hand-off gate refuses a bridge row whose lot gained a
       satisfaction since its `checked_at`, alongside the existing listing and DOS-zone rechecks. Test proves it.
 - [ ] **Exclusivity ledger**: key = owner (person when known, else entity) x client x territory, with a window
