@@ -5,10 +5,10 @@ last_pass: 2026-11-04
 last_verified: 2026-11-04
 next_pass: 2026-11-05
 board_status: live
-roles_total: 266
+roles_total: 268
 queue_live: 5
 queue_method: "bin/career/queue_query.py 2026-11-04: 4 dated qualifiers (Evercore ISI 11-15, Standard Chartered 11-15, Thrive 12-11, Fox 01-10) + Graham Capital 89 from the undated set in slot 5. NCRAM closed (date passed, no submission on record), State Street applied 11-02."
-sweep_status: "2026-11-04: sweep ran 05:31 (55 boards, 6338 postings, 4 net-new, all 4 killed first-party; drift 17: 8 rows closed, 6 MOVED benign, 3 FAIL known; Old Mission unreachable)."
+sweep_status: "2026-11-04 23:25: sweep re-ran (55 boards, 6351 postings, 2 net-new: IMC Research Analyst Intern -> open 49 packet drafted (class-year miss, housing provided); Figma PhD Interaction Design killed. Drift 12, all known; Old Mission unreachable)."
 ---
 
 # Career - opportunity board
@@ -48,6 +48,20 @@ conflicts: `ROLE-SPEC.md` "Pay + work-mode split". **Every pass reports the queu
 0 hybrid / 1 in-person (Evercore ISI, "$115,000" base).** Citi, TD and MS state no pay, so they are `unverified` and
 sit outside the split. Whether insight programs are exempt from the paid rule is Kenneth's call (ROLE-SPEC open
 conflict 1). Hybrid is empty. His own fall LinkedIn sends split 3 remote / 11 hybrid / 12 in-person / 19 unstated.
+
+---
+
+# 0. HUNTER DAILY, 2026-11-04 (23:45 ET, late re-fire): EVERCORE 11-15 CONFIRMED FIRST-PARTY. IMC RA INTERN PACKET ABOVE THE CAP. FIGMA PHD KILLED
+
+**Queue (5, unchanged):** Evercore ISI (90, 11-15, **11d**) / Standard Chartered (82, 11-15, **11d**) / Thrive (84, 12-11, 37d) / Fox (73, 01-10, 67d) / Graham Capital (89, undated).
+
+**(A) Re-verified first-party tonight:** Evercore ISI Oleeo page rendered on the 7th automated try, "close November 15, 2026" (first fresh read since 10-22). SC "Posting End Date: 15/11/2026". Thrive "Application Deadline December 11, 2026". Fox "General Application Deadline: Sunday, January 10, 2027". Graham Greenhouse API 200. Drift (12) is all lines the 07:32 pass already actioned: Melius 404 closed, Citadel Securities 403 and Valiant 401 still need a real browser, the MOVED rows are benign redirects.
+
+**(B) Sourced:** 2 sweep net-new, both decided first-party. IMC Research Analyst Intern Summer 2027 (Chicago, "accommodations included", "Base Salary: $165,000"): grads Sept 2027-July 2028, class-year miss, so `open` with a packet under the class-year rule, eligibility 0, score 49, `seat: away` + `housing: provided`. Figma PhD Intern SWE Interaction Design: killed (senior PhD only). No web sourcing: both empty-lane gaps (remote, ai dated) are unchanged since 07:32 and the box ran one pass already today.
+
+**(C) Packets:** 1 (IMC; form answers for all 21 fields, no essay; HS year and SAT/ACT are Kenneth's to supply). Above the cap, not queued. Still owed: Flow Traders (75) `drafted-stale` on the Stillman Exchange line.
+
+**Claims sweep (23:50):** every resume variant now prints "Expected GPA: 3.8 / 4.0" (Kenneth 11-04 via OUTCRY; `bin/resume/content.py` line 20). `cv_route.py claims` still can't load `bin/resume`, so hunter grepped the packets directly: 23 live packets cite 3.9 -> `drafted-stale` (anthelion-capital-quant-dev-research-intern-2026-2027, auctor-swe-intern, brownstone-investment-group-internship-2027, capula-2027-trading-and-research-summer-internship, deutsche-bank-develop-sophomore-2026, evercore-isi-equities-sales-trading-2028, fox-ad-sales-intern-s2027, gelber-group-discretionary-trading-internship-s2027, graham-capital-summer-internship-2027, group-one-trading-analyst-intern-s2027, hof-capital-vc-investment-intern, loop-capital-municipal-sales-trading-intern-2027, loop-capital-taxable-sales-trading-intern-2027, quadrillion-labs-swe-intern-s2027, rilla-generalist-intern-2027, seo-career-financial-services, sig-discovery-event-virtual-2026, sig-discovery-program, standard-chartered-insight-program, tower-research-quant-trader-researcher-intern-s2027, trillium-summer-2027-equity-trader-internship-nyc, tulane-imo-summer-investment-analyst-2027, xai-business-operations-intern-s2027). **UNDER-DELIVERED:** Evercore ISI 2028 Equity Research (open 85, 11-15, 11d) has no packet; it became queue-eligible when the 07:32 pass fixed its seat tag, and queue_query now ranks it into the five ahead of Graham. It's first thing on the next pass, together with the GPA rebuilds and Flow Traders.
 
 ---
 

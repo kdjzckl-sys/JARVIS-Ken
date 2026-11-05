@@ -21,7 +21,7 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/view/quant-developer-quant-research-intern-2026-2027-at-anthelion-capital-4444768852
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 resume_as_of: 2026-09-22
 cv_variant: "S&T"
 ats: "pass (2026-09-03) — hard checks pass on both variants; AI FOUNDER 55.0% vs FINANCE 60.0% coverage, but the S&T PDF is the only one carrying the Python/Node/Postgres stack line and the evidence-gate bullet the posting is asking for — attach that one"
@@ -157,3 +157,4 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
   2026-07-23.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY (Midtown)).
 - 2026-10-28 (hunter via JARVIS): LIVE. api.ashbyhq.com/posting-api/job-board/anthelioncap (curl, HTTP 200) still lists 'Quant Developer / Quant Research Intern - 2026/2027' (id 5e2ea37b...), the board's only job, isListed true, OnSite NYC, publishedAt 2026-07-23. No close date stated; closes stays blank.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

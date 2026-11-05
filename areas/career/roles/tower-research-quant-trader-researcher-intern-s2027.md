@@ -22,7 +22,7 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "Quant Trader/Researcher Intern S27", read 2026-09-01)
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 resume_as_of: 2026-09-22
 cv_variant: "S&T"
 ats: "pass (2026-09-03) — hard checks pass; 50.0% keyword coverage, misses are 'tower / trading / machine learning / engineering talent' — the firm's nouns, plus ML which he does not claim formally"
@@ -157,3 +157,4 @@ claim.
 - 2026-09-03 — reviewer: no blocking claims; two soft overstatements fixed — '970+ verified targets' restored to 'NJ/NY targets', and '140 commits behind my consulting practice' corrected (the count includes his own tooling). Linux gap now disclosed alongside C++; simulator/hardware silence named; the generic 'why trading' answer rewritten against Tower's actual responsibilities.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York (also Chicago): select New York).
 - 2026-11-01 20:55 hunter-daily: Greenhouse towerresearchcapital/8024128 re-read: live, 'Quantitative Trader/Researcher Intern - Summer 2027', New York and Chicago, '$3,500-5,700' weekly, unchanged since 2026-08-12. The C++/Linux gap still caps it. Held at watch 68.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

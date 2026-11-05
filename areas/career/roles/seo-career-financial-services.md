@@ -23,7 +23,7 @@ source_urls:
 lead_urls:
   - https://prospectrockpartners.com/early-insight-programs-for-2027/
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 cv_variant: "S&T"
 ats: "pass (2026-10-27)"
 reviewed: 2026-10-27
@@ -108,3 +108,4 @@ and a 20-30 minute welcome call later. The form's first page has no essay prompt
   ITCH Data"; phone 917-703-1115 from CONTACT. No claim rounds past the resume. reviewed set to 2026-10-27. Still Kenneth's:
   date of birth, which email, confirm work authorization.
 - 2026-10-28 (hunter via JARVIS): LIVE. forms.seo-usa.org/4937761 serves the live application form (12 tfa_ fields: First Name, Last Name, Date of Birth...). career.seo-usa.org/apply-faq/ still says 'Applications are reviewed on a rolling basis year-round' and partners review 'October through April'; 'Our Success Class typically closes in mid-April' is a habit, not a date, so closes stays rolling.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

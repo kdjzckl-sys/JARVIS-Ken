@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-11-04 07:32 ET (hunter daily pass. NCRAM closed, State Street applied 11-02; Fox to slot 4, Graham Capital to slot 5. SC, Thrive, Fox, Graham re-read first-party 11-04; Evercore bot wall 6th miss. 4 sweep leads killed; 8 drifted rows closed.)
+generated: 2026-11-04 23:45 ET (hunter daily, late re-fire. Manifest unchanged. Evercore ISI 11-15 confirmed first-party for the first time since 10-22; SC, Thrive, Fox, Graham re-read again. Sweep 23:25: IMC Research Analyst Intern packet drafted above the cap (49, class-year miss); Figma PhD killed.)
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) by the 11-04 pass - dated order from bin/career/queue_query.py (4 dated qualifiers), slot 5 from the undated set (Graham Capital 89, chosen over Quadrillion 91 on S&T vector and a no-essay form). Undated section produced by bin/career/undated.py. Insight programs pass bin/career/track_gate.py; every role passes bin/career/seat_gate.py.
 cap: 5
 ---
@@ -31,6 +31,10 @@ Days are counted from **Wednesday 11-04**. Where a packet's own wording differs,
 | 3 | Thrive Capital - Thrive Capital Summer Fellowship | 2026-12-11 | Thu 12-10 | **37** | in-person | see packet | AI FOUNDER | ~35 min |
 | 4 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | 2027-01-10 | Sat 01-09 | **67** | in-person | see packet | SALES | ~15 min |
 | 5 | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC | none stated | rolling: no date | **-** | in-person | $40-55/hr (stated) | S&T | ~15 min |
+
+**⚠ GPA, read before you paste anything (23:50).** You told OUTCRY today that every resume says "Expected GPA: 3.8", and the PDFs regenerated 11-04 print "Expected GPA: 3.8 / 4.0". 4 of the five queued packets still say 3.9: `evercore-isi-equities-sales-trading-2028`, `standard-chartered-insight-program`, `fox-ad-sales-intern-s2027`, `graham-capital-summer-internship-2027`. 23 live packets in total are now `drafted-stale` for this one number. Wherever a packet below says 3.9, write 3.8, and pick the 3.71-3.8 band on any GPA dropdown. Also owed: **Evercore ISI 2028 Equity Research** (open 85, closes 11-15, NYC) has no packet. queue_query now ranks it above Standard Chartered, so it takes Graham's slot once its packet is written.
+
+**Evening re-check, 23:45.** All five re-read first-party tonight, nothing moved. **Evercore ISI finally rendered** (seventh automated try): "Applications open September 9, 2026, and close November 15, 2026". So 11-15 is now a fresh read, not the 10-22 one. Evercore and Standard Chartered: **11 days**, last safe evening Sat 11-14. New tonight, outside the cap: **IMC Research Analyst Intern, Summer 2027** (49, Chicago, accommodations included, $165,000 base stated). The window is grads Sept 2027-July 2028, so it's a class-year reach. The form takes ~10 minutes with no essay, but it needs your high-school year and an SAT/ACT score. Packet in `areas/career/roles/imc-research-analyst-intern-s2027.md`. Figma PhD Interaction Design was killed (senior PhD only).
 
 **Two off since Sunday.** State Street went in 11-02. NCRAM's stated close (1 Nov) has passed and there is no submission on record. If you sent it Sunday night, tell OUTCRY and it gets logged as applied. Fox (73, Jan 10) moves up to slot 4 and Graham Capital (89, no close date, ~10-min form, no essays) takes slot 5.
 

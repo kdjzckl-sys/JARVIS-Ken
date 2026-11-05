@@ -19,7 +19,7 @@ source_urls:
   - https://www.foxcareers.com/Search/JobDetail/R50034000/summer-2027-fox-corporation-internship-program-ad-sales-fox-corporation?pageLanguage=en-US
 lead_urls: []
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 cv_variant: SALES
 ats: "pass (2026-10-13)"
 reviewed: "2026-10-13"
@@ -150,3 +150,4 @@ talent" as a top-candidate trait. Answer from what you actually watch.
 - 2026-10-15 - Re-verified first-party foxcareers.com R50034000: "General Application Deadline: Sunday, January 10, 2027"; class standing sophomore stated.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY on-site).
 - 2026-11-04 hunter-daily: Re-read first-party: 'General Application Deadline: Sunday, January 10, 2027'. 67 days. Queue slot 4.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

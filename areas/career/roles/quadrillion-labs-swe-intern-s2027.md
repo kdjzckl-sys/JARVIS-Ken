@@ -20,7 +20,7 @@ source_urls:
   - https://api.ashbyhq.com/posting-api/job-board/quadrillion-labs
 lead_urls: []
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 resume_as_of: 2026-09-22
 sourced: 2026-08-09
 applied: ""
@@ -363,3 +363,4 @@ nobody tells you.** Live since **2026-07-24 — 38 days.**
 - 2026-10-01 — liveness spot-check: Ashby posting-api job-board/quadrillion-labs still lists a4acc44c… "Software Engineering Intern (Summer 2027)", isListed true. Live; no close date published.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Midtown Manhattan).
 - 2026-10-28 (hunter via JARVIS): live. api.ashbyhq.com/posting-api/job-board/quadrillion-labs HTTP 200 (answered this time, no 403), a4acc44c "Software Engineering Intern (Summer 2027)" isListed true, published 2026-07-24; description states no close date. closes stays blank.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

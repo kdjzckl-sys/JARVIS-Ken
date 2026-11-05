@@ -23,7 +23,7 @@ source_urls:
   - https://careers.sig.com/jobs/11264?lang=en-us
 lead_urls: []
 crm_link: "areas/network/contacts/devang-patel.md"
-packet: drafted
+packet: "drafted-stale"
 resume_as_of: 2026-10-01
 cv_variant: "S&T"
 ats: "pass (2026-10-14) - exit 0, hard checks pass on S&T PDF vs live 11259 text; 36.7% coverage, misses are posting nouns plus sales"
@@ -213,3 +213,4 @@ Still on file, all cold and not SIG employees: `joseph-sellitto.md` (Global Exec
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:40 ET re-verify): careers.sig.com/api/jobs HTTP 200. 11259 Capital Markets live, applyable true, "planning to graduate in the winter of 2028 or the spring of 2029", still no stated close. 11148 QT live. Siblings 11150/11491 "Applications will close November 16, 2026". Added to the 10-16 apply board (it was missing from the 10-15 board).
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Capital Markets 11259 and Quant Trading 11148 are New York. Do not pick the Operations track (Bala Cynwyd, PA)).
 - 2026-10-28 (hunter via JARVIS): live. careers.sig.com/api/jobs?keywords=discovery HTTP 200: req 11259 "Discovery Program: Capital Markets (On-site)", posted 2026-08-06, updated 2026-10-06, "In Spring 2027", "graduate in the winter of 2028 or the spring of 2029"; no deadline stated. closes stays blank.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

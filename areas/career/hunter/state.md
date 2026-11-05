@@ -270,3 +270,7 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-11-04 07:32 | sourced 4 / packets 0 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 0 -->
   [daily] Queue: Evercore ISI 11d / SC 11d / Thrive 37d / Fox 67d / Graham (undated, slot 5). NCRAM closed (no submission on record); State Street applied 11-02. SC, Thrive, Fox re-read first-party; Evercore bot wall 6th. Sweep 4 net-new all KILLED with role files. Drift: 8 rows closed (NCRAM, Quantbot x2, Geneva QT, Maven, Virtu, Coinbase SF, Ramp CX). 11 revisits actioned. No open >=70 without packet. UNDER-DELIVERED: Flow Traders still drafted-stale (STILLMAN unplaced in content.py). Point72 Academy 2028 (watch 80) flagged: Kenneth-written, capacity-filled. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-04-hunter-daily.md
+
+- 2026-11-04 23:50 | sourced 2 / packets 1 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 1 -->
+  [daily, late re-fire] Queue unchanged: Evercore ISI 11d (11-15 now CONFIRMED first-party, Oleeo rendered on 7th try) / SC 11d / Thrive 37d / Fox 67d / Graham undated. Sweep 2 net-new: IMC Research Analyst Intern open 49 (class-year miss, housing provided) packet drafted above cap; Figma PhD killed. GPA drift: resumes now 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04) -> 23 live packets citing 3.9 set drafted-stale. UNDER-DELIVERED: Evercore ISI Equity Research (open 85, 11-15) has no packet; Flow Traders still stale. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-04-hunter-daily-late.md

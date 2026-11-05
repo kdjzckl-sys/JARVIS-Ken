@@ -24,7 +24,7 @@ source_urls:
 lead_urls:
   - https://www.tradermath.org/firms/trillium-trading/jobs/summer-2027-equity-trader-internship-in-nyc-351058
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 cv_variant: "S&T"
 ats: "pass (2026-10-16) - S&T page, 5,692 chars, all contact fields parse; 23.3% coverage"
 reviewed: "2026-10-16"
@@ -105,3 +105,4 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 - 2026-10-16 - ATS gate pass; fresh-context reviewer: no blocking claim in the application text. One unsupported line in the internal header ('expected to be filled by January 2027', from an aggregator-relayed page that 404s) was REMOVED. Letter rewritten once: the opener misread the program (interns make simulated decisions), it no longer repeats the essay's simulator paragraph, the checklist sentence is gone, and it's now tied to Trillium's in-house tech, mentor and trade review. The essay's macro paragraph (18.5 had no usable unit for an equities shop) was replaced with team and committee work (Point72 four-person case, Hall Street committee).
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (NYC req 5076003007 only (Chicago and Miami reqs are separate)).
 - 2026-11-04 hunter-daily: Greenhouse trillium/5076003007 live ('Summer 2027 Discretionary Trading Internship', NYC, updated 10-22).
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

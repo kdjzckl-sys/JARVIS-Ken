@@ -25,7 +25,7 @@ source_urls:
   - https://group1.com/
 lead_urls: []
 crm_link: "areas/network/contacts/john-kinahan.md"
-packet: drafted
+packet: "drafted-stale"
 resume_as_of: 2026-10-11
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "PASS 2026-10-11 (exit 0)"
@@ -114,3 +114,4 @@ At Acquisition Network I screened 300+ lower middle-market companies through CIM
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): ApplicantPro 4192883 HTTP 200: live, "Summer Internship, June - August 2027 (Must be an active college student during Fall 2027)", Chicago.
 - 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL (CBOE floor). The firm's NY office is not this seat per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.
 - 2026-10-19 - revived to watch (JARVIS): Kenneth amended the NY-only rule, verbatim "S&T can be anywhere if they giving housing stipend or I can afford housing in that area". seat away, housing unverified; housing not stated: Kenneth's affordability call. Re-verify the posting is live before open.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

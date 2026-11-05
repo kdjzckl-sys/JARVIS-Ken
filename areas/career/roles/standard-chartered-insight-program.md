@@ -22,7 +22,7 @@ lead_urls:
   - https://careeredge.bentley.edu/blog/2025/10/23/hot-opportunity-alert-standard-chartered-bank-insight-program-2026/
   - https://careers.rutgers.edu/event/2026-sophomore-insight-program-new-york-day-3-3
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 cv_variant: "S&T"
 sourced: 2026-08-08
 last_verified: 2026-11-04
@@ -170,3 +170,4 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 - 2026-10-28 - Re-verified first-party (hunter daily): req 63952, 'Posting Start Date: 16/10/2026 Posting End Date: 15/11/2026', 'Apply now' live. 18 days.
 - 2026-11-01 20:55 hunter-daily: Re-read first-party: 'Posting Start Date: 16/10/2026 Posting End Date: 15/11/2026', 'designed for sophomore students', 'Eligibility Any degree discipline Sophomore students'. 14 days. Last safe evening Sat 11-14.
 - 2026-11-04 hunter-daily: Re-read first-party: 'Posting End Date: 15/11/2026'. 11 days.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

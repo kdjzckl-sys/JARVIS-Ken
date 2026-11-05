@@ -26,7 +26,7 @@ source_urls:
   - https://evercore.tal.net/vx/lang-en-GB/mobile-0/channel-1/appcentre-ext/brand-6/candidate/jobboard/vacancy/2/adv/
 lead_urls: []
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 resume_as_of: 2026-09-22
 cv_variant: "S&T"
 ats: "pass (2026-09-12)"
@@ -451,3 +451,5 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 - 2026-10-28 - Re-check (hunter daily): the Oleeo opp page still returns the 'confirm you're a real person' wall (HTTP 200, 4.9 KB). The 11-15 date still rests on the 10-22 read. Open it in a real browser before you sit down. 18 days.
 - 2026-11-01 20:55 hunter-daily: Oleeo 'Quick Check Needed' bot wall again (curl, 20:52 ET). This is the fifth automated read in a row that can't see the page. The 11-15 close still rests on the 10-22 first-party read. 14 days. Kenneth has to open it in a real browser before the sitting.
 - 2026-11-04 hunter-daily: Oleeo bot wall again ('Quick Check Needed'), 6th automated miss. 11-15 still rests on the 10-22 first-party read. 11 days. Open it in a real browser before the sitting.
+- 2026-11-04 23:45 hunter-daily late re-fire: Oleeo page RENDERED first-party (7th attempt, first success since 10-22): 'Applications open September 9, 2026, and close November 15, 2026'. 11-15 confirmed; 11 days.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

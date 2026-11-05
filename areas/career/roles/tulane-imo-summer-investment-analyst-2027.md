@@ -20,7 +20,7 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/view/4461332739/
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 resume_as_of: 2026-09-22
 cv_variant: "BUYSIDE-SELLSIDE"
 sourced: 2026-09-03
@@ -118,3 +118,4 @@ below is used.
 - 2026-10-15 - Overdue revisit actioned: Oracle HCM REST req 1838 still returns HTTP 200 with a body; eligibility question still unresolved first-party. Held unverified, no packet promotion. Revisit 10-29.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=ask (White Plains, NY (Westchester)).
 - 2026-10-30 (hunter daily): overdue revisit actioned. Oracle HCM REST req 1838 HTTP 200: 1 item(s), title 'Summer Investment Analyst - Investment Management Office', ExternalPostedEndDate None. Whether a non-Tulane student can apply is still not answerable first-party; held unverified, no promotion. Revisit 11-12.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

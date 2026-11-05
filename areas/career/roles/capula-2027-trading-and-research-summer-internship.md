@@ -25,7 +25,7 @@ lead_urls:
   - https://careerservices.upenn.edu/jobs/capula-investment-management-llp-2027-trading-and-research-summer-internship/
   - https://www.reveliolabs.com/companies/capula-investment-mgmt/employees/
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-10-16) - BUYSIDE-SELLSIDE page, 5,490 chars, all contact fields parse; 26.7% coverage"
 reviewed: "2026-10-16"
@@ -112,3 +112,4 @@ mostly the form's eight short fields. Workable form, no account. No cover-letter
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch): sourced first-party via Workable API (HTTP 200, shortcode A15A62A8BE, published 2026-04-30). 2027/2028 grads, so eligible: no. Routed to open with a packet under the class-year rule. Headcount borderline, recorded both ways. Packet drafted.
 - 2026-10-16 - ATS gate pass; fresh-context reviewer: BLOCKED. (1) 'the market I've spent the most time trying to understand is how rates get priced' overstated an equity-heavy record. Rewritten to 'my most recent research project ended with the rates market beating me'. (2) 'refit at every walk-forward step' and 'baselines fixed' were flagged as not on the attached BUYSIDE page. Both ARE on the S&T page ('walk-forward refitting at every step, and baselines fixed before the result'), so they were kept with that wording. Also: the Hall Street paragraph was replaced by tooling, the 59/60 outcome was added, the May 2029 closer was cut, and eligibility is now framed as an apply-anyway seat, not a dropdown question.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (one req across London / New York / Singapore / Hong Kong: select New York).
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

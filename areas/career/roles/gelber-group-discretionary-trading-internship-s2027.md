@@ -27,7 +27,7 @@ source_urls:
   - https://www.gelbergroup.com/about/
 lead_urls: []
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 cv_variant: "S&T"
 ats: "pass (2026-10-15) - S&T page, 5,692 chars, all contact fields parse; 36.7% coverage, misses are Gelber nouns plus discretionary, trading desk, full-time"
 reviewed: "2026-10-15"
@@ -146,3 +146,4 @@ ATS: see `ats:` in the frontmatter and the Log.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Greenhouse API 4716779006 HTTP 200: live, "graduating in 2027 or 2028" (so eligible stays unclear/no as written), "$35/hr", Chicago.
 - 2026-10-16 - killed: location (Kenneth 10-16, NY only). Seat is Chicago, IL (River North) per the posting. Kenneth ruled 'ok I'm only looking at NY'. Packet and file kept as history; do not re-source.
 - 2026-10-19 - revived to watch (JARVIS): Kenneth amended the NY-only rule, verbatim "S&T can be anywhere if they giving housing stipend or I can afford housing in that area". seat away, housing none; no housing: Kenneth's affordability call. Re-verify the posting is live before open.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

@@ -22,7 +22,7 @@ source_urls:
   - https://reports.adviserinfo.sec.gov/reports/ADV/43098/PDF/43098.pdf
 lead_urls: []
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 cv_variant: "S&T"
 ats: "pass (2026-10-09) — hard checks pass; 30.0% keyword coverage, misses are fixed income / sales / Loop nouns — not claimed beyond what he has done"
 reviewed: "2026-10-09"
@@ -152,3 +152,4 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Paycor Job Id 415 HTTP 200: live, "$22.00 - $30.00 per hour", program June 7 - Aug 13 2027, no close stated.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting body: 'Location: New York, NY').
 - 2026-10-28 (hunter via JARVIS): live. recruitingbypaycor.com JobIntroduction id 8a7887a19fd3ba9001a01ae5c98413e5 HTTP 200, "Taxable Sales & Trading 2027 Summer Intern", Job Id 415, 1 opening, $22-$30/hr; no deadline stated. loopcapital.com/careers/internships/ HTTP 200 still says Summer 2027 program in Chicago, NY, Miami. closes stays blank.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

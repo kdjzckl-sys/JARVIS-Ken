@@ -19,7 +19,7 @@ source_urls:
   - https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/venture-capital-investment-intern-fall-2026-66411a4b
 lead_urls: []
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 resume_as_of: 2026-09-22
 sourced: 2026-08-11
 applied: ""
@@ -330,3 +330,4 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
   not rediscover them and mis-read them as a closure.)*
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (1/2 Bond St, New York (or remote)).
 - 2026-10-28 (hunter via JARVIS): live. workstream.us HOF Capital "Venture Capital Investment Intern Fall 2026" HTTP 200, Apply button present, $1,000-6,000/month, New York / Remote; no deadline stated. The title is Fall 2026 and we are in late fall, so the seat can be filled at any time.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

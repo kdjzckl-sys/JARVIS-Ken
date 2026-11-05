@@ -20,7 +20,7 @@ source_urls:
   - https://jobs.ashbyhq.com/rilla/450c6d61-15d8-40b8-8f72-bfbe49935831
 lead_urls: []
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 ats: "pass (2026-10-01) - exit 0, 5/5 hard checks green (4,850 chars, 1 page, contact block readable); coverage 23.3%, no keyword added"
 reviewed: "2026-10-01 (self-review by hunter, not a fresh-context reviewer - coordinator instruction this pass)"
 sourced: 2026-09-29
@@ -138,3 +138,4 @@ None. No contact in the CRM is at Rilla or one step from it. The two "Bessemer" 
 - 2026-10-01 — reviewer (self, one pass): 'rising sophomore' -> 'sophomore' (fall term has started); removed 'multi-agent' and 'Next.js' from the hard-thing answer. Every number checked against the SALES PDF: 970+, 210+, 10-15/wk, 100+/wk, 61->1,100+, 300+, 3.9 all present. '8 working systems' and the lost-deal line are content.py-only and labelled so. Not a fresh-context review; a second reader should check before submit.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York City in person).
 - 2026-10-28 (hunter via JARVIS): LIVE. api.ashbyhq.com/posting-api/job-board/rilla (curl, HTTP 200) still lists 'Generalist Intern, 2027' (id 450c6d61...), isListed true, OnSite NYC, publishedAt 2026-03-19. No close date stated; closes stays blank.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

@@ -22,7 +22,7 @@ source_urls:
   - https://reports.adviserinfo.sec.gov/reports/ADV/160925/PDF/160925.pdf
 lead_urls: []
 crm_link: "areas/network/contacts/jens-foehrenbach.md (cold, unsent; also thomas-feng, barry-fox)"
-packet: drafted
+packet: "drafted-stale"
 cv_variant: "S&T"
 ats: "pass (2026-10-09) — hard checks pass; 40.0% keyword coverage; misses are Graham's nouns plus discretionary, alpha, risk management, investment management, technology, analytical"
 reviewed: "2026-10-09"
@@ -162,3 +162,4 @@ and the non-investment departments.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting: 'indicate their preferred office location (Rowayton, CT or New York, NY)': select New York. Graham assigns the office).
 - 2026-10-28 (hunter via JARVIS): live. boards-api.greenhouse.io/v1/boards/grahamcapitalmanagement/jobs/4721074005 HTTP 200, "2027 Graham Capital Summer Internship - CT / NYC", first_published 2026-09-14, updated 2026-09-24; posting body states no deadline and no rolling language. closes stays blank. 44 days live undated: decay risk is real.
 - 2026-11-04 hunter-daily: Greenhouse 4721074005 live (updated 09-24), no close date. Takes queue slot 5 now that NCRAM and State Street are off it.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

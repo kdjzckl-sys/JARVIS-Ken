@@ -23,7 +23,7 @@ source_urls:
   - https://reports.adviserinfo.sec.gov/reports/ADV/43098/PDF/43098.pdf
 lead_urls: []
 crm_link: ""
-packet: drafted
+packet: "drafted-stale"
 cv_variant: "S&T"
 ats: "pass (2026-10-15) - S&T page, 5,692 chars, all contact fields parse; 23.3% coverage, misses are municipal, fixed income, bond, sales and Loop nouns; none added (not on the page)"
 reviewed: "2026-10-15"
@@ -130,3 +130,4 @@ Expect Paycor's standard fields:
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): Paycor Job Id 417 HTTP 200: live, "$22.00 - $30.00 per hour", program June 7 - Aug 13 2027, no close stated.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting lists Chicago and New York: select New York).
 - 2026-10-28 (hunter via JARVIS): LIVE. recruitingbypaycor.com JobIntroduction (id 8a7887a19fd3ba9001a01add43940fbc) returns 200 with 'Municipal Sales & Trading 2027 Summer Intern', Job Id 417, 1 opening, program June 7 - August 13, 2027. No close date stated; closes stays blank.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.

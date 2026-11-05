@@ -22,7 +22,7 @@ source_urls:
   - https://careers-sig.icims.com/jobs/11571/job?in_iframe=1
 lead_urls: []
 crm_link: "areas/network/contacts/devang-patel.md"
-packet: drafted
+packet: "drafted-stale"
 cv_variant: "S&T"
 ats: "pass (2026-10-27)"
 reviewed: 2026-10-27
@@ -103,3 +103,4 @@ https://careers-sig.icims.com/jobs/11571/discovery-event%3a--high-school-%2b-fir
 - 2026-10-27 - Sourced (hunter, S&T insight sweep, prop-firm agent) and re-read first-party by hunter: careers-sig.icims.com/jobs/11571 HTTP 200. Body: "first + second year college students", "offered in December 2026 and May 2027", "Students applying for the December 2026 session will hear from us in fall 2026 with next steps." No close date stated. Score 80, open.
 - 2026-10-27 - Packet built (S&T PDF, ATS hard checks pass, 33% keyword coverage). reviewer: one blocking item, work authorization pre-filled without a source; now cites profile.yml and asks Kenneth to confirm. Also added the 18.5-point figure to "published the loss", replaced the Co-VP bullet with the chess line (the posting sells "split-second decision-making"), and rewrote the generic "options market making at scale" sentence into the posting's own words plus what he wants after the event.
 - 2026-10-28 (hunter via JARVIS): live. careers.sig.com/api/jobs?keywords=discovery HTTP 200: req 11571 "Discovery Event: High School + First Year College Students (Virtual)", posted 2026-10-05; "offered in December 2026 and May 2027. Students applying for the December 2026 session will hear from us in fall 2026". No close date stated; the December session needs the application in now. careers-sig.icims.com/jobs/11571/job?in_iframe=1 also HTTP 200.
+- 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
