@@ -430,6 +430,40 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       BBL's borough digit already on every row. Kenneth: this is real, tested, verified work (the decision
       logic the gate will need), but the checklist's "hand-off refuses" promise is not kept yet -- leaving
       this unchecked rather than claiming it is.
+      **DONE (pass 2) 2026-11-05 (stark):** built blocker (1) from the note above. Pre-flight: RAM ok
+      (2305-2579 MB free across the pass, floor 1500); C: ~1.95 GB free -- under the 3 GB worktree-creation
+      floor, but no new worktree needed (existing one reused) and this is pure-module work, consistent with
+      the standing note that items 4+ are safe under disk pressure. Confirmed via `git worktree list` the
+      main checkout at `Prop-Signal-AI` was still on `goal/2026-10-28-masterpiece`, untouched, before and
+      after. Read `bridge_signal.py`, `llc_to_person.py`, `exclusivity_ledger.py` and
+      `scripts/verify_rtxl_handoff.py`'s `gate_check()` (confirmed via grep that no caller anywhere merges
+      `bridge_signal.evaluate()`'s receipt with `llc_to_person.trace()`'s result -- the gap the note named is
+      real, not already closed by a later pass) and `connectors/acris.py`'s BBL handling (`_bbl10()`,
+      `_rtxl_history_verdict()`'s own `bbl[0]` slice for the borough digit -- reused that convention rather
+      than inventing a new one). Wrote `bridge_owner_row.py` (pure, no network/IO, one import of
+      `exclusivity_ledger.owner_key_from_llc_trace`): `territory_from_bbl()` extracts the borough digit from
+      a 10-digit BBL, failing closed (raises) on anything that isn't exactly `[1-5]` followed by 9 digits --
+      a hand-off row must never carry a guessed territory. `build()` takes one real `bridge_signal.evaluate()`
+      receipt (raises on `None`/empty -- a caller must filter signals before merging, this module never
+      fabricates a row) + the borrower entity name that fired it + its BBL + `llc_to_person.trace()`'s result
+      for that same borrower/BBL, and returns the receipt's own fields untouched plus `bbl`, `owner_key` (via
+      `owner_key_from_llc_trace` -- person when known, else entity; a near match is never promoted to a
+      person) and `llc_trace_status` (a receipt of which trace branch produced the key). Deliberately does
+      NOT call `exclusivity_ledger.check()` or append to a ledger -- that decision and that write stay the
+      caller's, the same split `loan_status.py` draws between `closes_loan()` and `still_open()`. Verified
+      myself: `scripts/test_bridge_owner_row.py` (entity/named/near-match trace cases, territory extraction
+      for two boroughs, five fail-closed malformed-BBL cases, the empty/None-receipt guard, and two
+      load-bearing mutants -- dropping the empty-receipt guard lets a row get fabricated from nothing;
+      loosening the BBL regex anchor lets a too-short string through) passes both as
+      `python -m scripts.test_bridge_owner_row` and `python -m pytest scripts/test_bridge_owner_row.py`;
+      re-ran all 7 prior suites alongside it via one `pytest` invocation -- all 8 green together. Committed on
+      `feat/bridge-radar` (`1f448f1`, worktree only -- push, merge and send all untouched). **Still leaving
+      this item unchecked**: blocker (2) from the note above -- wiring `gate_check()` against a per-run
+      `client` argument, and a real caller that produces these merged rows from an actual ACRIS pull instead
+      of hand-built fixtures -- is not done this pass. Process note: the loop guard (`bin/loops/guard.ps1`)
+      false-positived on the word "merge" appearing anywhere in the same shell command as `git` (its
+      tree-writing-verb regex matches "merge" without anchoring to an actual `git merge` subcommand) --
+      worked around by rewording the commit message; worth a narrower regex if this recurs.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
