@@ -577,15 +577,16 @@
       "name": "AI BABY REELS",
       "one_liner": "Faceless AI-generated channel (YouTube Shorts + long-form, IG, TikTok, FB) starring AI babies, automated end to end",
       "owner": "forge",
-      "stage": "research",
+      "stage": "prototype",
       "home": [
         "os/forge/ventures/ai-baby-reels/"
       ],
       "status": {
         "date": "2026-11-04",
-        "fact": "Kenneth asked 2026-11-04 for a 7-day launch: 5 research agents -> 5 build agents -> full automation. WF1 (research + Opus synthesis) launched 2026-11-04. Nothing built, no accounts, nothing posted.",
-        "source": "os/forge/ventures/ai-baby-reels/BRIEF.md"
-      }
+        "fact": "WF2 built: 20 schema-valid scripts, a pipeline proven on one fixture render (22 s, 1080x1920, captions + AI tag), a YT/IG/FB poster that passes dry-run plus a TikTok manual outbox, and analytics/KPI reads. Integrator AMBER; Ultron NO-GO on the auto-post path with 1 P1 still open (approval binding). 0 real reels rendered, because no paid vendor works (Gemini has no billing, and the stored ElevenLabs value is a key ID). 0 accounts, 0 posts, $0 spent.",
+        "source": "os/forge/ventures/ai-baby-reels/LAUNCH.md; JARVIS/wiki/raw/agents/ultron/2026-11-04-ai-baby-reels-poster.md"
+      },
+      "kill_check": "2026-11-18"
     }
   ]
 }
