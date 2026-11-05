@@ -3,10 +3,10 @@ title: Conversational Memory
 type: concept
 created: 2026-06-15
 last_updated: 2026-08-06
-sources: [2026-10-27-ngm-a-plug-and-play-training-free-memory-module-for-llms, 2026-10-19-when-should-agents-check-external-state-budgeting-observatio, 2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle, 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr, 2026-08-21-the-first-drop-of-ink-nonlinear-impact-of-distracting-inform, 2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret, 2026-09-17-mirage-how-conversation-state-shapes-historical-evidence-use, 2026-10-15-agents-dont-just-agree-they-remember-benchmarking-persistent, 2026-10-15-pro-long-programmatic-memory-enables-long-horizon-reasoning]
+sources: [2026-11-05-learning-to-learn-from-multimodal-experience, 2026-10-27-ngm-a-plug-and-play-training-free-memory-module-for-llms, 2026-10-19-when-should-agents-check-external-state-budgeting-observatio, 2026-06-15-verbatim-chunks-beat-extracted-artifacts, 2026-06-16-e-mem-multi-agent-based-episodic-context-reconstruction-for, 2026-06-30-optimization-dynamics-imprint-semantic-specificity-in-contra, 2026-07-14-ragu-a-multi-step-graphrag-engine-with-a-compact-domain-adap, 2026-07-30-ai-assisted-knowledge-access-for-legacy-enterprise-asset-man, 2026-07-30-multimodal-hybrid-retrieval-augmented-generation-for-scienti, 2026-07-30-retrieval-augmented-generation-in-llms-for-mental-health-qua, 2026-07-30-three-sides-of-retrieval-factorial-evidence-for-document-sid, 2026-07-30-when-thinking-before-retrieval-hurts-tracebound-diagnostics, 2026-08-06-contextual-agentic-memory-is-a-memo-not-true-memory, 2026-08-06-memfly-on-the-fly-memory-optimization-via-information-bottle, 2026-08-06-cognifold-always-on-proactive-memory-via-cognitive-folding, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-when-context-misleads-intent-guided-decoding-for-robust-retr, 2026-08-21-the-first-drop-of-ink-nonlinear-impact-of-distracting-inform, 2026-09-02-retrieved-but-not-ranked-surface-form-bias-in-structural-ret, 2026-09-17-mirage-how-conversation-state-shapes-historical-evidence-use, 2026-10-15-agents-dont-just-agree-they-remember-benchmarking-persistent, 2026-10-15-pro-long-programmatic-memory-enables-long-horizon-reasoning]
 tags: [llm, retrieval, memory, jarvis]
 status: stub
-last_updated: 2026-10-27
+last_updated: 2026-11-05
 ---
 
 # Conversational Memory
@@ -334,12 +334,29 @@ arXiv:2605.16893 (NGM — N-gram Memory). Two components:
 
 **Application to Auctus:** for Auctus client builds deploying open-weight LLMs that need memory augmentation without infrastructure complexity (no vector database, no retrieval pipeline, no fine-tuning budget), NGM is a validated plug-and-play option. The no-training-required property makes it viable in air-gapped or resource-constrained deployments. Validate on the specific backbone and task mix — results vary per backbone. See [[ngm-memory-module]].
 
+## Adaptive memory design via memo-program search: AutoMMemo (2026-11-05-learning-to-learn-from-multimodal-experience)
+
+A twenty-first dimension, orthogonal to all twenty prior axes: **automatically searching the program space to find the optimal memory mechanism for the task**, rather than manually designing or fixing one upfront. All prior axes document specific memory architectures (what to store, how to retrieve, how to compress, how to route, how to rank, how to arbitrate trust, how to survive session boundaries, how to guard write paths). This axis documents a meta-level problem: when an agent operates in a multimodal environment (GUI interaction, visual reasoning, web navigation), which memory design is correct — and can the agent discover that itself?
+
+arXiv:2605.16857 (AutoMMemo): represents each memory mechanism as an **executable memo program** — code that defines how past episodes are stored, organized, and retrieved. Discovers effective programs through three iterative steps: (1) update-then-retrieve evaluation (test whether a memo program improves performance on the retrieval task), (2) reflection-guided mutation (a reflection step proposes modifications based on observed failure modes), (3) budget-aware tree search (explores the program space under a compute budget). Benchmarks: GUI/Web navigation + multimodal visual reasoning. Abstract only; no numerical results in clip.
+
+The core diagnosis: "manually designed memory schemas" fail on multimodal experience because they cannot compose heterogeneous signals across modalities, temporal scales, and abstraction levels. AutoMMemo's search-based approach transfers across task classes (transfer analysis confirms learned memory designs capture reusable experience structures).
+
+**Relationship to axis 18 (programmatic memory / PRO-LONG):** PRO-LONG uses a fixed design — complete structured interaction log + programmatic search tools. AutoMMemo searches for which memo program to use in the first place. These are complementary: AutoMMemo would search for the optimal memo program in a multimodal setting; a PRO-LONG-style complete log could be one candidate program in that search space. AutoMMemo is the meta-layer above axes 1–18, applied to the multimodal case where no manually designed schema is a reliable starting point.
+
+**Relationship to axes 1–17:** all prior axes improve retrieval quality under a fixed storage design. AutoMMemo relaxes the fixed-design assumption. The two are orthogonal: within any memo program AutoMMemo selects, the prior axes' optimizations (verbatim storage, norm calibration, ToC indexing, compaction survival, write-gate sycophancy control) remain applicable.
+
+**Application to JARVIS:** JARVIS subagents currently use fixed memory schemas — the wiki ingest pipeline (verbatim chunks + fastembed + RRF) is a fixed design. For JARVIS subagents that operate in multimodal contexts (screen-aware GUI agents, visual-reasoning dispatch loops, agents reading document images), AutoMMemo's search-based approach is the design direction for finding the optimal per-domain memory program. Deployment gate: full-paper results needed before operationalizing. See [[autommemo]], [[programmatic-memory-agents]].
+
+**Application to Auctus:** for Auctus client builds deploying multimodal agents over rich operational environments (GUI automation, document-image workflows, mixed-modality data pipelines), the fixed-schema assumption is the first bottleneck to audit. AutoMMemo's memo-program search is the architecture to scope when manual schema design has failed or when the task domain is too heterogeneous to design by hand. See [[autommemo]].
+
 ## TODO sources
 
 - Primary benchmarks: LoCoMo and LongMemEval-S papers (for benchmark methodology).
 - Concurrent work on "near-verbatim, provenance-preserving units" mentioned in abstract.
 - Full text of arXiv:2606.30625 — abstract only ingested; analytic formula derivation needed.
 - CogniFold full paper (arXiv:2605.13438) — full-paper verification of the three-layer CLS implementation before treating as a genuine beyond-lookup architecture.
+- AutoMMemo full paper (arXiv:2605.16857) — numerical benchmark results on GUI/Web navigation and multimodal visual reasoning tasks needed before operationalizing.
 
 ## Related
 

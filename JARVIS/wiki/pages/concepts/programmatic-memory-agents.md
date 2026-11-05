@@ -2,8 +2,8 @@
 title: Programmatic Memory Agents
 type: concept
 created: 2026-10-15
-last_updated: 2026-10-15
-sources: [2026-10-15-pro-long-programmatic-memory-enables-long-horizon-reasoning]
+last_updated: 2026-11-05
+sources: [2026-11-05-learning-to-learn-from-multimodal-experience, 2026-10-15-pro-long-programmatic-memory-enables-long-horizon-reasoning]
 tags: [llm-agents, context-management, memory, long-horizon]
 status: stub
 ---
@@ -32,10 +32,15 @@ The 18 axes in [[conversational-memory]] address different layers of the retriev
 
 JARVIS faces context compaction at long sessions. Programmatic memory is a candidate design for JARVIS session continuity: instead of relying on compaction to preserve the most relevant prior state, a complete structured interaction log with programmatic tools would allow any prior event to be retrieved deterministically. The token cost tradeoff (full log is large) is balanced against PRO-LONG's finding that specialized harnesses use 4.2–5.8x more tokens anyway.
 
+## Multimodal extension: AutoMMemo (2026-11-05-learning-to-learn-from-multimodal-experience)
+
+PRO-LONG fixes the memory design as a complete structured log with programmatic search tools. AutoMMemo (arXiv:2605.16857) addresses the upstream question: *which* memo program is correct for a multimodal setting? It represents each memory mechanism as an executable memo program and searches the program space iteratively (update-then-retrieve evaluation → reflection-guided mutation → budget-aware tree search). The two are complementary: a PRO-LONG-style complete log could be one candidate memo program in AutoMMemo's search space. AutoMMemo is the meta-layer for cases where the multimodal context makes manual schema design unreliable. See [[autommemo]], [[conversational-memory]] (21st axis).
+
 ## Connections
 
-- [[auctus-systems-and-ops]] — Auctus delivery surface #93
+- [[auctus-systems-and-ops]] — Auctus delivery surface #93 (PRO-LONG) / #131 (AutoMMemo multimodal extension)
 - [[jarvis]] — primary architectural relevance
-- [[conversational-memory]] — 18th axis
+- [[autommemo]] — multimodal extension of this paradigm
+- [[conversational-memory]] — 18th axis (PRO-LONG) / 21st axis (AutoMMemo adaptive design)
 - [[agentic-evaluation]] — D86 (NetHack + ARC-AGI-3 evaluation)
 - [[eval-safety-gap]] — 44th instance
