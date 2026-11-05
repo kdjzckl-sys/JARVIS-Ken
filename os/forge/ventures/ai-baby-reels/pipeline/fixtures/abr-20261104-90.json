@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261104-90",
+  "series": "nap-time-pod",
+  "episode": 90,
+  "template": "podcast",
+  "title": "LinkedIn Is Dating For Blazer Owners",
+  "premise": "Margot and Barry roast LinkedIn etiquette at the Nap Time Pod mics, ending on Barry's pigeon connection request.",
+  "premise_key": "fixture-linkedin-dating-for-blazer-owners",
+  "topic_tags": ["linkedin", "workplace"],
+  "cast": ["margot", "barry"],
+  "hook": {
+    "text": "LinkedIn is dating for blazer owners.",
+    "frame1_visual": "Margot mid-sentence at her boom-arm mic, one finger raised, Barry beside her in his tiny pinstripe suit."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "hero_clip",
+      "shot_prompt": "Margot at her boom-arm podcast mic mid-sentence with one finger raised; Barry seated beside her holding his baby bottle like a coffee mug; neon NAP TIME POD sign behind them.",
+      "characters_in_shot": ["margot", "barry"],
+      "speaker": "margot",
+      "dialog": "Hot take: LinkedIn is just dating for people who own blazers.",
+      "duration_s": 4.0,
+      "camera": "two_shot",
+      "location": "pod_studio",
+      "onscreen_text": "LinkedIn is dating for blazer owners.",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up of Barry leaning into a tiny podcast mic, deadpan, gold wristwatch visible.",
+      "characters_in_shot": ["barry"],
+      "speaker": "barry",
+      "dialog": "I got a connection request from a pigeon. We are synergizing.",
+      "duration_s": 3.5,
+      "camera": "close_up",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot sips from a sippy cup labeled COLD BREW, eyebrow raised over tortoiseshell glasses.",
+      "characters_in_shot": ["margot"],
+      "speaker": "margot",
+      "dialog": "Respectfully? No.",
+      "duration_s": 1.8,
+      "camera": "static_medium",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow push-in on Barry, unimpressed, resting his chin on his fist at the mic.",
+      "characters_in_shot": ["barry"],
+      "speaker": "barry",
+      "dialog": "That's a Q3 problem.",
+      "duration_s": 2.2,
+      "camera": "slow_push_in",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "hero_clip",
+      "shot_prompt": "Both hosts face the camera, Margot tapping her wrist where no watch is, Barry checking his gold watch, shared deadpan.",
+      "characters_in_shot": ["margot", "barry"],
+      "speaker": "margot",
+      "dialog": "Smash that like button. Gently. I'm tired.",
+      "duration_s": 3.5,
+      "camera": "two_shot",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "margot": { "provider": "elevenlabs", "voice_id": null, "model_id": null, "stability": 0.55, "similarity_boost": 0.75, "style": 0.2, "speed": 0.95 },
+    "barry": { "provider": "elevenlabs", "voice_id": null, "model_id": null, "stability": 0.55, "similarity_boost": 0.75, "style": 0.2, "speed": 0.9 }
+  },
+  "captions": { "burn_in": true, "style": "nap-bold", "source": "dialog", "max_words_per_line": 4, "position": "lower_third", "generator_captions_disabled": true },
+  "music": { "mode": "onbox_bed", "track": "auctus-bed.mp3", "license": null, "gain_db": -22 },
+  "aspect": "9:16",
+  "duration_target_s": 16,
+  "target_platforms": ["youtube_shorts", "tiktok", "instagram_reels", "facebook_reels"],
+  "disclosure": { "ai_generated": true, "youtube_altered_synthetic": true, "tiktok_aigc": true, "meta_ai_info": true, "facebook_is_ai_generated": true, "caption_tag": "#AIgenerated" },
+  "made_for_kids": false,
+  "hashtags": ["#AIgenerated", "#podcast", "#comedy", "#linkedin"],
+  "description": "AI-generated comedy. Characters are fictional.\nMargot and Barry review LinkedIn etiquette.\n#AIgenerated #podcast #comedy",
+  "compliance": {
+    "no_peril": true, "no_sexualization": true, "fully_clothed": true, "no_real_person_likeness": true, "no_celebrity_audio": true,
+    "adult_audience": true, "stylized_not_photoreal": true, "no_sensitive_topics": true,
+    "similarity_max": 0, "similarity_against": [], "reviewed_by": null, "reviewed_at": null, "notes": "pipeline test fixture; never posted"
+  },
+  "status": "gated",
+  "status_history": [
+    { "status": "scripted", "at": "2026-11-04T18:00:00-05:00", "by": "pipeline-fixture", "note": null },
+    { "status": "gated", "at": "2026-11-04T18:01:00-05:00", "by": "pipeline-fixture", "note": "fixture; LLM judge not run" }
+  ],
+  "created_at": "2026-11-04T18:00:00-05:00",
+  "author": "pipeline-fixture"
+}

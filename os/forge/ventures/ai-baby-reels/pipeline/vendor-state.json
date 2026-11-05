@@ -1,0 +1,8 @@
+{
+  "gemini-omni-1.1-flash": {
+    "blocked": true,
+    "reason": "no billing: Gemini free tier limit 0 for this model",
+    "at": "2026-11-04T19:03:41-05:00",
+    "at_ms": 1793837021469
+  }
+}

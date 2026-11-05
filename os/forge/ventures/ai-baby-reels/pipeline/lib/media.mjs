@@ -34,17 +34,20 @@ export function probe(file) {
 }
 
 /** Raw 16-bit mono PCM (Gemini TTS L16) -> mp3. */
-export function pcmToMp3(pcmBuf, rate, out) {
+const SIL = "silenceremove=start_periods=1:start_threshold=-50dB:detection=peak";
+/** Trim leading and trailing silence so caption timing can be derived from clip length. */
+export const TRIM = `${SIL},areverse,${SIL},areverse`;
+export function pcmToMp3(pcmBuf, rate, out, trim = true) {
   const tmp = `${out}.pcm`;
   fs.writeFileSync(tmp, pcmBuf);
   try {
-    ffmpeg(["-f", "s16le", "-ar", String(rate), "-ac", "1", "-i", tmp, "-ar", "48000", "-ac", "2", "-b:a", "128k", out]);
+    ffmpeg(["-f", "s16le", "-ar", String(rate), "-ac", "1", "-i", tmp, ...(trim ? ["-af", TRIM] : []), "-ar", "48000", "-ac", "2", "-b:a", "128k", out]);
   } finally {
     try { fs.unlinkSync(tmp); } catch {}
   }
 }
 
 /** Any audio buffer on disk -> 48k stereo mp3. */
-export function toMp3(inFile, out) {
-  ffmpeg(["-i", inFile, "-ar", "48000", "-ac", "2", "-b:a", "128k", out]);
+export function toMp3(inFile, out, trim = true) {
+  ffmpeg(["-i", inFile, ...(trim ? ["-af", TRIM] : []), "-ar", "48000", "-ac", "2", "-b:a", "128k", out]);
 }

@@ -72,7 +72,7 @@ async function synthEleven({ speaker, text, settings = {}, outPath }, voices) {
   if (!res.ok) throw new Error(`elevenlabs tts ${res.status}: ${(res.json?.detail?.message || res.json?.detail?.status || res.text || "").slice(0, 200)}`);
   const raw = `${outPath}.src.mp3`;
   fs.writeFileSync(raw, Buffer.from(res.json.audio_base64, "base64"));
-  toMp3(raw, outPath);
+  toMp3(raw, outPath, false); // keep alignment timings valid: no trim
   fs.unlinkSync(raw);
   const al = res.json.normalized_alignment || res.json.alignment;
   return {

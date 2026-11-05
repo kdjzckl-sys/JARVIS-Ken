@@ -63,7 +63,7 @@ export async function guardedSpend({ reelId, vendor, model, purpose, estUsd }, f
   }
   const usd = Number(res.usd ?? estUsd) || 0;
   if (usd > 0) {
-    appendSpend({ vendor, model, reel_id: reelId, purpose, units: res.units ?? "", usd: Number(usd.toFixed(4)), request_id: res.request_id ?? null });
+    appendSpend({ vendor: res.provider ?? vendor, model: res.model ?? model, reel_id: reelId, purpose, units: res.units ?? "", usd: Number(usd.toFixed(4)), request_id: res.request_id ?? null });
   }
   return res;
 }
