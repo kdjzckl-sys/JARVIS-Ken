@@ -1,0 +1,80 @@
+"""Independent recompute of the pitch workbook's Scenarios/Summary from its typed inputs; dumps facts.json for the Q&A PDF."""
+import sys, json
+from datetime import date
+import openpyxl
+
+SCR = sys.argv[1]
+F = SCR + "/out/NOC_Valuation_Pitch_2026-11-04.xlsx"
+lay = json.load(open(SCR + "/out/pitch_layout.json"))
+wv = openpyxl.load_workbook(F, data_only=True)
+S, M, D, I, W, X = wv["Scenarios"], wv["Summary"], wv["DCF"], wv["Inputs"], wv["Street"], wv["Sensitivity"]
+
+rf, erp, kd, tm = I["D24"].value, I["D25"].value, I["D27"].value, I["D28"].value
+px0, sh, debt, cash = I["D18"].value, I["D19"].value, I["D20"].value, I["D21"].value
+tg = I["D40"].value
+stub = (date(2026, 12, 31) - date(2026, 11, 3)).days / 365
+E = px0 * sh; we = E / (E + debt)
+pnow, dps, thr = W["D30"].value, W["D31"].value, S["D13"].value
+
+
+def wacc(b):
+    return we * (rf + b * erp) + (1 - we) * kd * (1 - tm)
+
+
+def dcf(sc, b):
+    w = wacc(b); rev = 41954; pv = 0
+    for i in range(11):
+        r = rev * (1 + sc["g"][i]); ebit = r * sc["m"][i]
+        ufcf = ebit * (1 - sc["t"][i]) + r * lay["DA"][i] - r * sc["cx"][i] - r * .0028 - (r - rev) * .05
+        ebitda = ebit + r * lay["DA"][i]
+        pv += ufcf * (stub if i == 0 else 1) / (1 + w) ** (stub / 2 if i == 0 else stub + i - .5)
+        rev = r
+    tv = ufcf * (1 + tg) / (w - tg)
+    pvtv = tv / (1 + w) ** (stub + 10)
+    return dict(vps=(pv + pvtv - debt + cash) / sh, xm=tv / ebitda, tvp=pvtv / (pv + pvtv), rev36=rev, ebitda36=ebitda)
+
+
+betas = {"D": .75, "E": .85, "F": 1.00}
+facts = {"scen": {}, "weighted": {}, "pt": {}, "tsr": {}, "rating": {}, "wacc": {}, "ke": {}}
+bad = 0
+for name, sc in lay["scen"].items():
+    blk = lay["blocks"][name]
+    facts["scen"][name] = {}
+    for col, b in betas.items():
+        mine = dcf(sc, b)
+        xl = S[f"{col}{blk['vps']}"].value
+        ok = abs(mine["vps"] - xl) < 0.005
+        bad += not ok
+        facts["scen"][name][str(b)] = dict(vps=xl, up=xl / pnow - 1, xm=S[f"{col}{blk['xm']}"].value, tvp=S[f"{col}{blk['tvp']}"].value)
+        print(f"{name:9s} beta {b:.2f}: excel ${xl:8.2f}  python ${mine['vps']:8.2f}  {'OK' if ok else 'MISMATCH'}  exit-x {mine['xm']:.1f}  TV% {mine['tvp']:.0%}")
+W8 = lay["wr"]
+w = {k: S[f"D{W8[k]}"].value for k in ("bear", "base", "buy")}
+for col, b in betas.items():
+    ke = rf + b * erp
+    wvps = w["bear"] * dcf(lay["scen"]["Bear"], b)["vps"] + w["base"] * dcf(lay["scen"]["Base"], b)["vps"] + w["buy"] * dcf(lay["scen"]["Buy case"], b)["vps"]
+    pt = wvps * (1 + ke) - dps
+    tsr = (pt + dps) / pnow - 1
+    upv = wvps / pnow - 1
+    rating = "BUY" if upv >= thr else ("SELL" if upv <= -thr else "HOLD")
+    o = lay["out"]
+    xl = (S[f"{col}{o['wv']}"].value, S[f"{col}{o['pt']}"].value, S[f"{col}{o['tsr']}"].value, S[f"{col}{o['rating']}"].value)
+    ok = abs(xl[0] - wvps) < .005 and abs(xl[1] - pt) < .005 and abs(xl[2] - tsr) < 1e-6 and xl[3] == rating
+    bad += not ok
+    facts["weighted"][str(b)], facts["pt"][str(b)], facts["tsr"][str(b)], facts["rating"][str(b)] = xl
+    facts["wacc"][str(b)], facts["ke"][str(b)] = wacc(b), ke
+    print(f"beta {b:.2f}: weighted ${xl[0]:.2f} (py {wvps:.2f}) PT ${xl[1]:.2f} (py {pt:.2f}) TSR {xl[2]:+.2%} {xl[3]}  {'OK' if ok else 'MISMATCH'}  WACC {wacc(b):.2%}")
+summ = {M[f"B{r}"].value: M[f"C{r}"].value for r in range(6, 30) if M[f"B{r}"].value}
+vt = {M[f"B{r}"].value: [M[f"{c}{r}"].value for c in "CDEF"] for r in range(33, 39)}
+facts["summary"], facts["valtable"] = summ, vt
+facts["dcf5"] = dict(perp=D["D58"].value, exit=D["E58"].value, wacc=D["D43"].value, impl_g=D["E63"].value, impl_x=D["D62"].value,
+                     tvp_p=D["D61"].value, tvp_x=D["E61"].value, per_wacc_pt=X["D25"].value,
+                     perp_g2=X["F12"].value, perp_g3=X["F14"].value, exit135=X["F20"].value, exit155=X["F22"].value,
+                     perp_w_lo=X["E13"].value, perp_w_hi=X["G13"].value, exit_w_lo=X["E21"].value, exit_w_hi=X["G21"].value)
+facts["street"] = {W[f"B{r}"].value: W[f"D{r}"].value for r in list(range(5, 13)) + list(range(30, 44)) if W[f"B{r}"].value}
+facts["pnow"], facts["px0"], facts["dps"] = pnow, px0, dps
+for k, v in summ.items():
+    print(f"  {k}: {v}")
+for k, v in vt.items():
+    print(f"  {k}: " + ", ".join(f"{x:.2f}" if isinstance(x, (int, float)) else str(x) for x in v))
+json.dump(facts, open(SCR + "/out/facts.json", "w"), indent=1, default=str)
+print("MISMATCHES:", bad)
