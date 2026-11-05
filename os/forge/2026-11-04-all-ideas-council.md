@@ -184,3 +184,6 @@ Status values: queued / clerk / seats / tally / verdict / done.
   (byte-identical round-trip guard). **Next: queue row 5 defense-intel** (advisory, ratified): pitch is written; clerk next.
   ~15:0x Claude Code KILLED both background shells again under critical memory pressure (push relay watcher + the two-read RAM watch).
   Not re-armed without Kenneth's say-so. **Resume point: defense-intel CLERK** (PITCH.md written; nothing in flight; no sealed files open).
+- 11-05 15:00 Kenneth "continue". 504 MB free (Highlight/Comet/Cluely still open), so the defense-intel clerk is HELD; push relay re-armed.
+  Interleaved inline (no subagent): snippet check of PRISM's bc43909 = MATCHES (os/forge/audits/2026-11-05-altego-auth-followups-snippet-check.md).
+  15:02: 808 MB. **Resume point unchanged: defense-intel CLERK.**
