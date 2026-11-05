@@ -187,3 +187,9 @@ Status values: queued / clerk / seats / tally / verdict / done.
 - 11-05 15:00 Kenneth "continue". 504 MB free (Highlight/Comet/Cluely still open), so the defense-intel clerk is HELD; push relay re-armed.
   Interleaved inline (no subagent): snippet check of PRISM's bc43909 = MATCHES (os/forge/audits/2026-11-05-altego-auth-followups-snippet-check.md).
   15:02: 808 MB. **Resume point unchanged: defense-intel CLERK.**
+- 11-05 17:04 Kenneth restarted the box from the Start menu (System event 1074, StartMenuExperienceHost, "Other (Unplanned)"). The keeper revived
+  OUTCRY, ANVIL (pid 21232), PRISM and tab 0453253e by 17:11. 17:14: 1,557 MB free, commit 72%, battery 30% on battery, C: 10.7 GB free (the
+  reboot shrank the pagefile). Freshness check: nothing in defense-intel/, distribution/, routed/ or decisions/ is newer than the 11-04 PITCH.md.
+  Push relay re-armed (open ritual). 17:17-17:18: **440 then 409 MB free, commit 92.3%, battery 27%**: post-boot apps reloaded (msedge
+  1,279 + 569 MB, Highlight 965, pythonw 1,196 + 556, 4 claude.exe ~650-710 each). **defense-intel CLERK HELD**; two-read watch armed
+  (>=1,500 MB twice, 30 s apart, and AC or battery >=20%; exits LOW under 15% on battery). **Resume point unchanged: defense-intel CLERK.**
