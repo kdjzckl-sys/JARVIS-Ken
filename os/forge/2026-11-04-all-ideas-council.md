@@ -182,3 +182,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   14:53 musk in. Unsealed 6/6 MATCH; restate check passed (7 same-product restatements); tally KILL 0-7; VERDICT.md written; `--apply`:
   idea -> parked (registry backup os/forge/backups/registry.json.2026-11-05-autism.bak); status fact refreshed by scratch set_status.py
   (byte-identical round-trip guard). **Next: queue row 5 defense-intel** (advisory, ratified): pitch is written; clerk next.
+  ~15:0x Claude Code KILLED both background shells again under critical memory pressure (push relay watcher + the two-read RAM watch).
+  Not re-armed without Kenneth's say-so. **Resume point: defense-intel CLERK** (PITCH.md written; nothing in flight; no sealed files open).
