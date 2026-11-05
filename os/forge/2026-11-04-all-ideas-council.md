@@ -199,3 +199,8 @@ Status values: queued / clerk / seats / tally / verdict / done.
   dies, the resume point is unchanged: **defense-intel CLERK** (PITCH.md ready, nothing in flight, no sealed files open).
   After 17:33 Claude Code's low-memory reaper KILLED both background shells while the seat sat idle (push relay watcher + the AC-gated watch).
   Not re-armed without Kenneth's say-so. Phone push is OFF. **Resume point: defense-intel CLERK**, dispatch on Kenneth's "go" once on AC + >=1,500 MB.
+- 11-05 ~18:22 the box died (keeper: "reboot, died ~18:22"; battery was 14% on battery at 17:33). Keeper REVIVEd OUTCRY/ANVIL 18:35-18:36,
+  but neither came up; its 6-min SLOW retry at 18:43 produced exactly ONE of each (ANVIL pid 23020, OUTCRY 22380; checked by `--name`
+  across claude.exe; the 18:36 pids 19108/5580 are gone). The defense-intel clerk was never dispatched (run dir still holds only PITCH.md).
+  18:49: **AC Online, battery 12%, 909-1,261 MB free, commit 72-76%** (pulse DANGER). Clerk HELD. Push relay re-armed (open ritual);
+  two-read watch armed (AC + >=1,500 MB twice, 30 s apart, 90-min cap). **Resume point unchanged: defense-intel CLERK.**
