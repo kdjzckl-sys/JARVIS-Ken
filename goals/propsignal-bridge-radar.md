@@ -291,6 +291,35 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       HPD) and "other Tri-State registries the Rev playbook measured" (not yet located -- needs a follow-up
       pass to find what Rev's own LLC->person work used). Item stays unchecked: one real candidate measured and
       ruled out with evidence is the verified increment this pass, not a finished item.
+      **MEASURED 2026-11-05 (stark), candidate 2 of 3, REJECTED:** pre-flight ok (RAM 3196 MB free; C: ~2.13 GB,
+      thin but pure-research, consistent with the standing note on items 4+). The note directly above was WRONG:
+      a bulk, keyless SODA API for the NY DOS corporate database does exist (`data.ny.gov/resource/n9v6-gdp6.json`,
+      "Active Corporations: Beginning 1800", ~4.3M rows, no key) -- found via web search, confirmed live via
+      direct query. Wrote `research/second_source_ny_dos.py`: regenerated the same 30-row sample (`targets.json`
+      from `acris_maturity.py`, identical sha1 order), looked up each borrower's own ACRIS party name (an entity
+      name already public on the filed mortgage, same Class A pattern candidate 1 used) against DOS's
+      `current_entity_name` via exact normalized match (mirrors `llc_to_person.py`'s `_norm`/`_base` two-tier
+      design -- a suffix-stripped near match is tracked, never auto-accepted). Result: 23/30 (77%) resolve to a
+      DOS record on an exact name match -- the identity bridge itself works well -- but `chairman_name` (the only
+      individual-owner field in the dataset) is empty for all 23. Checked dataset-wide to rule out a parsing bug:
+      `chairman_name` is populated for 471,704/4,311,290 rows total, but 0 of 2,072,997 DOMESTIC LLC rows and only
+      1 of the FOREIGN LLC rows -- it is a structural fact of NY filings (corporation types only ever disclose a
+      chairman/CEO; LLCs never do), not a bug, and this borrower cohort is 90.3% LLC. Also checked
+      `registered_agent_name` (578,052/2,072,997 LLCs populated) -- a 10-row sample is placeholder junk (".", "..",
+      "103 04") or the LLC's own name again, not an individual; matches the same pattern HPD's "Agent" contact
+      type already gets excluded for in `llc_to_person.py`. **Verdict: candidate 2 REJECTED** -- the bulk API is
+      real but the field this borrower population needs does not exist in it. Corrected the false "no API found"
+      claim in `docs/goal-2026-10-28/research/SECOND-SOURCE-FINDINGS.md` with the evidence above. Also checked
+      memory (`project_rev_engine`) for "the Rev playbook" named in the remaining candidate: Rev Engine's
+      owner-find is AI-grounded-in-crawled-website, not a registry-based LLC->person trace -- there is no NJ/CT
+      registry precedent there to reuse. Quick web search for NJ: no bulk/open data or API for the Division of
+      Revenue business-entity search, only a capped HTML form; CT unchecked. Committed on `feat/bridge-radar`
+      (`4232db4`, worktree only -- main checkout at `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece`
+      via `git worktree list`; push, merge and send all untouched). Item stays unchecked: two candidates now
+      measured and ruled out with evidence, one avenue left (NJ/CT registries) and it does not look promising.
+      Kenneth: the 17% HPD tie may be close to the real ceiling for free registry-based LLC->person tracing here
+      -- a licensed data vendor (OpenCorporates etc., a paid call out of scope without ratification) is the more
+      realistic next lever than a third free-registry search.
 - [ ] **Still-true recheck at hand-off**: the existing hand-off gate refuses a bridge row whose lot gained a
       satisfaction since its `checked_at`, alongside the existing listing and DOS-zone rechecks. Test proves it.
 - [ ] **Exclusivity ledger**: key = owner (person when known, else entity) x client x territory, with a window
