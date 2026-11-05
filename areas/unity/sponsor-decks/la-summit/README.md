@@ -1,4 +1,18 @@
-# Unity Student Leadership Gathering — The Journey (Thu Nov 19, 2026, doors 6:30 p.m., Soho House West Hollywood)
+# Unity Student Leadership Gathering — The Journey (Thu Nov 19, 2026, 6:30–9:30 p.m., Soho House West Hollywood)
+
+> **SUPERSEDES the times in the second pass below. 2026-11-05, third pass (Kenneth):** "put everything for LA from
+> 6:30 to 9:30pm" and "put the your next move and executive panel into 1 with a live coaching session." The evening
+> now ends at **9:30**. Run-of-show: 6:30 doors · 7:00 welcome 10 · **7:10–8:00 Your Next Move: Executive Panel &
+> Live Coaching** (50, one segment: executives share their turning points, then coach students live through the
+> one-minute introduction) · **8:00–8:45 keynote** (back in Kenneth's original slot; 30 min chat + 15 Q&A, the top
+> of his 20–30 range) · 8:45 ask 15 · 9:00–9:30 networking (still the last 30). **Ours:** the 50-minute merged slot,
+> the 30-minute chat, the 15-minute ask, and the segment title. p1 right column: the steps are now Hear (the panel) →
+> Write (Imagine folded in) → Deliver → Coach (replaces Respond) → Leave with. The sponsor copy changed in three
+> places: the Career Pathways tier now supports "the live coaching session", the p3 Recognition cell reads "Named on
+> the live coaching", and the row reads "Executives invited to coach in the live coaching session". Leadership
+> keeps "Named on the Executive Panel", so **two tiers are now named on one segment** and John has to bless that.
+> The student fill photo is dropped again: the columns came out near-equal and it measured 4 px of a 70 px floor.
+> The invitation now reads 6:30–9:30 p.m. All three were rebuilt green and copied to Downloads.
 
 > **SUPERSEDES the merge note below. 2026-11-05, second pass (Kenneth, from his call with John):** it's one event, the
 > **Unity Student Leadership Gathering**, hosted by Soho House West Hollywood. Run-of-show: doors at 6:30, program at 7:00,
@@ -127,7 +141,8 @@ The supplied copy is used verbatim. Only case and list punctuation were restyled
 - [ ] Every tier description says "proposed … recognition". That's verbatim, but it reads like a
       draft. Confirm Unity wants "proposed" in front of sponsors.
 - [x] Venue: Soho House, West Hollywood, for the whole evening (Kenneth, 2026-11-05). The dinner's "Location TBD" is gone.
-- [ ] **John confirms the merged 6–9 run-of-show** (times and the three folds are ours) and that Amazon Studios
-      still hosts the dinner at Soho House.
+- [ ] **John confirms the 6:30–9:30 run-of-show** (the times and the panel + coaching merge are ours), that the
+      Leadership and Career Pathways tiers can both be named on the one merged segment, and that Fogelson can do
+      a 30-minute chat.
 - [ ] Neither deck has a contact, RSVP or registration line, because the copy doesn't include one.
       The student deck in particular may need a way to sign up.
