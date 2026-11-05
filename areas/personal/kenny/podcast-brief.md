@@ -6,7 +6,7 @@
      Spotify show URI: spotify:show:538vuul1PuorUDwgkC8JWF
      Kenny OVERWRITES this file each run. Do not hand-edit. -->
 
-**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-11-04 · **Latest episode:** 2026-07-06
+**Source:** The Breakdown (Blockworks · David Canellis) · **Pulled:** 2026-11-05 · **Latest episode:** 2026-07-06
 
 ## The through-line
 
@@ -44,7 +44,7 @@ Two episodes in this batch have equity/AI crossover that holds in the November t
 
 ## Gaps / honesty
 
-- **47th consecutive stale pull.** Confirmed: two differently-phrased Spotify searches on 2026-11-04 returned no The Breakdown episodes past 2026-07-06. Show URI spotify:show:538vuul1PuorUDwgkC8JWF is correct — all first-search results confirmed under that show. The Spotify MCP index appears to have a ceiling near early July 2026 for this show; the gap is now ~4 months as of today.
+- **48th consecutive stale pull.** Confirmed: two differently-phrased Spotify searches on 2026-11-05 returned no The Breakdown episodes past 2026-07-06. Show URI spotify:show:538vuul1PuorUDwgkC8JWF is correct — all first-search results confirmed under that show. The Spotify MCP index appears to have a hard ceiling near early July 2026 for this show; the gap is now ~4 months as of today and has persisted across 48 daily pulls.
 - **Two episodes remain title-only.** "Searching for the Ethereum Foundation's Remaining Cash" (2026-06-24) and "How Strategy Insiders Insulated Themselves From the Crash" (2026-06-26) returned no description text from Spotify. Signal derived from titles alone is flagged explicitly.
 - **~33% Binance spot share figure is prior-pull data.** That figure was sourced from Spotify's description field in an earlier run. Not re-attributed in this run's What Moved section.
 - **Attribution standard:** every number and quote appears here only if it was stated in a description. Claims marked `[description, ListenNotes]` mean the claim appears in the ListenNotes episode summary sourced in a prior run. Read-throughs applied to the November equity tape are explicitly labeled as my read-through. Title-only episodes are marked `[title only, Spotify]` — no analysis is presented as sourced from description text.

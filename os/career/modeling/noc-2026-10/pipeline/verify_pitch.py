@@ -63,6 +63,41 @@ for col, b in betas.items():
     facts["weighted"][str(b)], facts["pt"][str(b)], facts["tsr"][str(b)], facts["rating"][str(b)] = xl
     facts["wacc"][str(b)], facts["ke"][str(b)] = wacc(b), ke
     print(f"beta {b:.2f}: weighted ${xl[0]:.2f} (py {wvps:.2f}) PT ${xl[1]:.2f} (py {pt:.2f}) TSR {xl[2]:+.2%} {xl[3]}  {'OK' if ok else 'MISMATCH'}  WACC {wacc(b):.2%}")
+# ---- sensitivity block: recompute every case independently
+def dcfw(sc, w, g, wcp):
+    rev = 41954; pv = 0
+    for i in range(11):
+        r = rev * (1 + sc["g"][i]); ebit = r * sc["m"][i]
+        ufcf = ebit * (1 - sc["t"][i]) + r * lay["DA"][i] - r * sc["cx"][i] - r * .0028 - (r - rev) * wcp
+        pv += ufcf * (stub if i == 0 else 1) / (1 + w) ** (stub / 2 if i == 0 else stub + i - .5)
+        rev = r
+    tv = ufcf * (1 + g) / (w - g)
+    return (pv + tv / (1 + w) ** (stub + 10) - debt + cash) / sh
+
+
+def wsum(w, g, wcp=.05):
+    weights = {"Bear": S[f"D{W8['bear']}"].value, "Base": S[f"D{W8['base']}"].value, "Buy case": S[f"D{W8['buy']}"].value}
+    return sum(wt * dcfw(lay["scen"][n], w, g, wcp) for n, wt in weights.items())
+
+
+w75 = wacc(.75)
+E0 = px0 * sh; we0 = E0 / (E0 + debt)
+w_oct = we0 * (.0524 + .75 * erp) + (1 - we0) * .0619 * (1 - tm)
+expect = {
+    "Base (should equal the weighted value above)": wsum(w75, tg),
+    "WACC -50bp": wsum(w75 - .005, tg), "WACC +50bp": wsum(w75 + .005, tg),
+    "Perpetual growth, low case": wsum(w75, .02), "Perpetual growth, high case": wsum(w75, .03),
+    "Working capital at the alternative %": wsum(w75, tg, .39),
+    "Rates as of Oct 1, 2026 (first review)": wsum(w_oct, tg),
+}
+facts["sens"] = {}
+for lab, row in lay["sens_rows"].items():
+    xl = S[f"D{row}"].value
+    ok = abs(xl - expect[lab]) < .005
+    bad += not ok
+    facts["sens"][lab] = xl
+    print(f"sens {lab[:40]:40s} excel ${xl:8.2f}  python ${expect[lab]:8.2f}  {'OK' if ok else 'MISMATCH'}")
+
 summ = {M[f"B{r}"].value: M[f"C{r}"].value for r in range(6, 30) if M[f"B{r}"].value}
 vt = {M[f"B{r}"].value: [M[f"{c}{r}"].value for c in "CDEF"] for r in range(33, 39)}
 facts["summary"], facts["valtable"] = summ, vt

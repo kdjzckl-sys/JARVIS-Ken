@@ -136,12 +136,14 @@ SCEN = {
         note="As Base, but 6% growth held through FY32 (B-21 capacity +25%, Sentinel to IOC early 2030s, NATO 5% by 2035, FY27 request +28% discretionary), then fades to 2.5% by FY36"),
 }
 blocks = {}
+frows = {}
 r = HR + 5
 for name, sc in SCEN.items():
     band(S, r, f"{name} case", "B", "P")
     put(S, f"P{r + 1}", sc["note"], font=F(color=GREY, size=9), align=Alignment(wrap_text=True, vertical="top"))
     rows = dict(g=r + 1, m=r + 2, da=r + 3, cx=r + 4, t=r + 5, rev=r + 6, ebit=r + 7, nopat=r + 8, dna=r + 9, cap=r + 10,
                 sbc=r + 11, wc=r + 12, fcf=r + 13, ebitda=r + 14, pv1=r + 15, pv2=r + 16, pv3=r + 17)
+    frows[name] = rows
     labels = [("g", "Revenue growth", "%"), ("m", "EBIT margin", "% rev"), ("da", "D&A", "% rev"), ("cx", "Capex", "% rev"),
               ("t", "Tax rate on EBIT", "%"), ("rev", "Revenue", "$mm"), ("ebit", "EBIT", "$mm"), ("nopat", "NOPAT", "$mm"),
               ("dna", "Plus: D&A", "$mm"), ("cap", "Less: capex", "$mm"), ("sbc", "Less: stock-based compensation", "$mm"),
@@ -223,6 +225,63 @@ for c in "DEF":
     put(S, f"{c}{out['ptup']}", f"={c}{out['pt']}/$D$11-1", PCT)
     put(S, f"{c}{out['tsr']}", f"=({c}{out['pt']}+$D$12)/$D$11-1", PCT)
     put(S, f"{c}{out['rating']}", f'=IF({c}{out["up"]}>=$D$13,"BUY",IF({c}{out["up"]}<=-$D$13,"SELL","HOLD"))', None, F(bold=True), align=Alignment(horizontal="right"))
+# ---- sensitivity of the probability-weighted value (beta 0.75), live formulas: every case re-runs all three scenarios
+sr = h + 9
+band(S, sr, "Sensitivity of the probability-weighted value (beta 0.75)", "B", "P")
+si = dict(shift=sr + 1, glo=sr + 2, ghi=sr + 3, wcalt=sr + 4, rf_oct=sr + 5, kd_oct=sr + 6, w_oct=sr + 7)
+for k, lab, v, fmt, note in (
+        ("shift", "WACC shift", 0.005, '0.00%', "+/- 50bp"),
+        ("glo", "Perpetual growth, low case", 0.02, '0.0%', ""),
+        ("ghi", "Perpetual growth, high case", 0.03, '0.0%', ""),
+        ("wcalt", "Working-capital investment, alternative (% of revenue increase)", 0.39, '0.0%', "FY24-25 cash-flow average; see Inputs M36"),
+        ("rf_oct", "10-year Treasury on Oct 1, 2026 (first-review date)", 0.0524, '0.00%', "FRED DGS10, 2026-10-01"),
+        ("kd_oct", "BBB yield on Oct 1, 2026", 0.0619, '0.00%', "FRED BAMLC0A4CBBBEY, 2026-10-01")):
+    put(S, f"B{si[k]}", lab); inp(S, f"D{si[k]}", v, fmt)
+    if note:
+        put(S, f"P{si[k]}", note, font=F(color=GREY, size=9))
+put(S, f"B{si['w_oct']}", "WACC at Oct 1 rates (beta 0.75, same weights)")
+put(S, f"D{si['w_oct']}", f"=DCF!$D$41*($D${si['rf_oct']}+$D$6*Inputs!$D$25)+DCF!$D$42*$D${si['kd_oct']}*(1-Inputs!$D$28)", '0.00%')
+STUB, NIDX = "$D$9", f"$N${HR + 1}"
+PER, FRAC = f"$D${HR + 2}:$N${HR + 2}", f"$D${HR + 3}:$N${HR + 3}"
+
+
+def vps(name, w, g, kmult):
+    fr = frows[name]
+    fcf = f"($D${fr['fcf']}:$N${fr['fcf']}+$D${fr['wc']}:$N${fr['wc']}*{kmult})"
+    last = f"($N${fr['fcf']}+$N${fr['wc']}*{kmult})"
+    return (f"((SUMPRODUCT({fcf},{FRAC},1/(1+{w})^{PER})+{last}*(1+{g})/({w}-{g})/(1+{w})^({STUB}+{NIDX})"
+            f"-Inputs!$D$20+Inputs!$D$21)/Inputs!$D$19)")
+
+
+def wtd(w, g, kmult="0"):
+    return (f"=$D${wr['bear']}*{vps('Bear', w, g, kmult)}+$D${wr['base']}*{vps('Base', w, g, kmult)}"
+            f"+$D${wr['buy']}*{vps('Buy case', w, g, kmult)}")
+
+
+sh_ = sr + 9
+for c, hh in zip("BCDE", ["Case", "WACC", "Weighted value", "vs. current price"]):
+    put(S, f"{c}{sh_}", hh, font=F(bold=True))
+KW = f"($D${si['wcalt']}/Inputs!$K$36-1)"
+cases = [
+    ("Base (should equal the weighted value above)", "$D$8", "$D$10", "0"),
+    ("WACC -50bp", f"($D$8-$D${si['shift']})", "$D$10", "0"),
+    ("WACC +50bp", f"($D$8+$D${si['shift']})", "$D$10", "0"),
+    ("Perpetual growth, low case", "$D$8", f"$D${si['glo']}", "0"),
+    ("Perpetual growth, high case", "$D$8", f"$D${si['ghi']}", "0"),
+    ("Working capital at the alternative %", "$D$8", "$D$10", KW),
+    ("Rates as of Oct 1, 2026 (first review)", f"$D${si['w_oct']}", "$D$10", "0"),
+]
+sens_rows = {}
+for i, (lab, w, g, k) in enumerate(cases, start=sh_ + 1):
+    put(S, f"B{i}", lab)
+    put(S, f"C{i}", f"={w}", '0.00%')
+    put(S, f"D{i}", wtd(w, g, k), USD, F(bold=(i == sh_ + 1)))
+    put(S, f"E{i}", f"=D{i}/$D$11-1", PCT)
+    sens_rows[lab] = i
+chk = sh_ + len(cases) + 1
+put(S, f"B{chk}", "check: base case equals the weighted value (should be 0)")
+put(S, f"D{chk}", f"=ROUND(D{sh_ + 1}-D{out['wv']},6)", USD)
+
 for col, wd in {"A": 2, "B": 62, "C": 8, "P": 95}.items():
     S.column_dimensions[col].width = wd
 for c in COLS:
@@ -429,6 +488,6 @@ wb.active = 0
 wb.calculation.fullCalcOnLoad = True
 wb.save(OUT)
 import json
-json.dump({"blocks": blocks, "out": out, "wr": wr, "HR": HR, "scen": {k: {kk: vv for kk, vv in v.items() if kk != "note"} for k, v in SCEN.items()}, "DA": DA},
+json.dump({"blocks": blocks, "out": out, "wr": wr, "HR": HR, "sens_rows": sens_rows, "scen": {k: {kk: vv for kk, vv in v.items() if kk != "note"} for k, v in SCEN.items()}, "DA": DA},
           open(SCR + "/out/pitch_layout.json", "w"), indent=1)
 print(OUT)
