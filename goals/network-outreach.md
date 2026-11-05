@@ -398,6 +398,32 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched.
   Files written: `joe-meyers.md`, `soeun-nam.md`, `goals/network-outreach.md` (this addendum),
   `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-05 (goal-run, 3rd invocation today).** Applied les-00078 (employer
+  first-party page overrides a conflicting third-party hook) as the lens this pass: swept drafted-
+  but-unsent files sourced this week for the same "check X before sending" defect class the
+  actionability judge caught on `joe-meyers.md`/`soeun-nam.md`, since that batch was the 2026-11-04
+  refire and other recent drafts had never been judged. Found one, independently, outside that batch:
+  `ashley-stamboulian.md` (sourced 2026-11-04 from the SHU colloquium bios PDF, not the refire) carried
+  "Pre-send: title is from a February 2026 PDF; if the profile shows a new seat, fix the last
+  sentence." -- the exact "check X first" prerequisite the 2026-08-02 standing definition-of-done rule
+  bans, missed until now because no judge run had scored this file. Resolved with a real verification
+  rather than deleting the clause: pulled her FINRA BrokerCheck record directly
+  (`api.brokercheck.finra.org/search/individual/7599289`, CRD found via a public advisor-directory
+  listing, cross-checked) -- active registration at BLACKROCK INVESTMENTS, LLC / BLACKROCK INVESTMENT
+  MANAGEMENT, LLC, Princeton NJ, beginning 2024-06-28/07-01, zero disclosures, prior employer
+  J.P. MORGAN SECURITIES LLC 2022-09-17 to 2024-05-30 -- matching the bios-PDF career path exactly and
+  confirming the firm is current today, not just as of February. Separately, the draft's own message
+  text never asserts her live title (it asks about a documented past transition), so the pre-send
+  check was unnecessary friction even before the BrokerCheck pull -- rewrote `Pre-send:` to `NONE`
+  with the verification cited inline, logged in `## Touchpoints`. Checked the other two
+  `open_draft: true` queue entries (`ken-maruri.md`, `fanli-jia.md`) for the same clause: neither
+  carries a conditional pre-send dependency; both already read clean (checked in the first 2026-11-05
+  entry above). **This is a real verified increment -- a defect fix on an already-drafted file outside
+  the previously-judged batch -- not a new checklist box (none open) and not a new draft
+  (`draftsToday` still 0/2, unchanged -- a repair, not a new send-ready message).** Nothing sent,
+  queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `ashley-stamboulian.md`,
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is

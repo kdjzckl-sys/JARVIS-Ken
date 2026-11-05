@@ -41,12 +41,13 @@ source_retrieved: 2026-11-04
 > Ashley Stamboulian, Associate, is a Model Portfolio Specialist within BlackRock's US Wealth Advisory (USWA) business. She supports the adoption of BlackRock's Model Portfolios across the Independent, Wirehouse, and RIA segments. She also serves as Co Execution Lead for USWA WIN Wealth.
 > Ashley previously served as a Senior Market Sales Partner supporting advisors across Maryland, Washington, D.C., and Virginia. Before joining BlackRock, she began her career at J.P. Morgan Private Bank as an Investment Analyst in the Family Wealth Group.
 
-## Draft (first touch, 2026-11-04, extro re-fire)
+## Draft (first touch, 2026-11-04, extro re-fire; pre-send dependency cleared 2026-11-05)
 **Channel:** LinkedIn connection note (not connected). Hook rung 2/3: the Seton Hall event she presented at (Kenneth's attendance is NOT on file, so the note does not claim he was in the room). 293 characters (len()), limit 300.
 
 > Hey Ashley, you and Vina Reddy ran the Women in Wealth session at Seton Hall's Capital Markets Colloquium in February. I'm a Math Finance sophomore there. I'd like to hear how you went from Senior Market Sales Partner to model portfolios at BlackRock. Would you share what made that move work?
 
-**Send:** Thu 2026-11-12. **Pre-send:** title is from a February 2026 PDF; if the profile shows a new seat, fix the last sentence. **Follow-up trigger:** accept with no reply in 7 days = one DM with new information, then stop. Recruiting cadence 4-8 weeks after that.
+**Send:** Thu 2026-11-12. **Pre-send:** NONE — the ask names a documented past transition (Senior Market Sales Partner → model portfolios), not her live title, so it doesn't decay; re-verified 2026-11-05 via FINRA BrokerCheck (CRD 7599289, `api.brokercheck.finra.org`): `currentEmployments`/`currentIAEmployments` both show active registration at BLACKROCK INVESTMENTS, LLC / BLACKROCK INVESTMENT MANAGEMENT, LLC, Princeton NJ, beginning 2024-06-28/2024-07-01, no disclosures; `previousEmployments` confirms J.P. MORGAN SECURITIES LLC, New York, 2022-09-17 to 2024-05-30 — matches the bios-PDF career path exactly. Firm is current; BrokerCheck doesn't carry desk-level title, but the draft never asserts one. The original 2026-11-04 "if the profile shows a new seat, fix the last sentence" clause is the same "check X first" prerequisite banned by the 2026-08-02 standing definition-of-done rule — removed, not deferred. **Follow-up trigger:** accept with no reply in 7 days = one DM with new information, then stop. Recruiting cadence 4-8 weeks after that.
 
 ## Touchpoints
 - 2026-11-04: sourced. Nothing sent.
+- 2026-11-05: re-verified current firm via FINRA BrokerCheck (CRD 7599289) and cleared the draft's "check profile before sending" pre-send dependency per the standing definition-of-done rule — same defect class the actionability judge flagged on `joe-meyers.md`/`soeun-nam.md` from the 2026-11-04 refire, caught independently here since this file wasn't in that batch. Nothing sent.

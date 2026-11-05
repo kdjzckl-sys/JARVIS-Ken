@@ -992,3 +992,25 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   `compass.md`/`memory.md`/`decisions/` untouched. Files written: `joe-meyers.md`, `soeun-nam.md`,
   `goals/network-outreach.md` (addendum), this file.
 <!-- draft-count: 0 -->
+- 2026-11-05 (goal-run, 3rd invocation today) — No checklist box open. Applied les-00078 as the lens:
+  swept drafted-but-unsent files sourced this week for the "check X before sending" defect class the
+  actionability judge caught on `joe-meyers.md`/`soeun-nam.md` (the 2026-11-04 refire batch), since
+  other recent drafts had never been judged. Found one independently, outside that batch:
+  `ashley-stamboulian.md` (sourced 2026-11-04, SHU colloquium bios PDF) carried a "Pre-send: ... if the
+  profile shows a new seat, fix the last sentence" clause — the banned "check X first" prerequisite
+  from the 2026-08-02 standing definition-of-done rule. Resolved with a real verification, not a
+  deletion: pulled FINRA BrokerCheck directly (`api.brokercheck.finra.org/search/individual/7599289`)
+  — active at BLACKROCK INVESTMENTS, LLC / BLACKROCK INVESTMENT MANAGEMENT, LLC, Princeton NJ since
+  2024-06-28/07-01, zero disclosures, prior firm J.P. MORGAN SECURITIES LLC 2022-09-17 to 2024-05-30,
+  matching the bios-PDF career path exactly and confirming the firm is current today. Also noted the
+  draft's message text never asserted her live title in the first place (it asks about a documented
+  past transition), so the pre-send check was unneeded friction independent of the BrokerCheck pull.
+  Rewrote `Pre-send:` to `NONE` with the verification cited inline; logged in `## Touchpoints`.
+  Checked `ken-maruri.md`/`fanli-jia.md` (the other two `open_draft: true` queue entries) for the same
+  clause — both clean, no fix needed. Real verified increment (defect fix outside the previously-
+  judged batch), not a new checklist box (none open) and not a new draft (`draftsToday` still 0/2 —
+  this is a repair on a 2026-11-04 draft, not a new send-ready message). Nothing sent, queued,
+  scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `ashley-stamboulian.md`,
+  `goals/network-outreach.md` (addendum), this file.
+<!-- draft-count: 0 -->
