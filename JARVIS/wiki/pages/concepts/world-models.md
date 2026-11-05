@@ -3,7 +3,7 @@ title: World Models
 type: concept
 created: 2026-10-19
 last_updated: 2026-11-05
-sources: [2026-11-05-baba-in-wonderland-online-self-supervised-dynamics-discovery, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go, 2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin]
+sources: [2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital, 2026-11-05-baba-in-wonderland-online-self-supervised-dynamics-discovery, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go, 2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin]
 tags: [world-models, planning, deep-learning, jepa, agents]
 status: stub
 ---
@@ -27,6 +27,7 @@ Metro-WM resolves (2) by replacing latent sub-goal *generation* with *retrieval*
 - [[text-based-world-modeling]] — text-based RL world modeling formalized as steerable transition-dynamics (MDLM axis, arXiv:2607.16204)
 - JEPA-based visual world models — this page (Metro-WM axis, arXiv:2609.31868; LAGO language-grounded variant, arXiv:2606.20627)
 - Executable/program-based online world models — this page (Baba in Wonderland / Alice axis, arXiv:2605.16725; see [[prior-misaligned-world-modeling]])
+- GUI world-model-based training — this page (RL-GUI survey axis, arXiv:2604.27955v2; latency-driven motivation distinct from accuracy-driven variants above)
 
 ## LAGO: language-grounded JEPA planning (2026-10-27)
 
@@ -46,9 +47,19 @@ Structural position: distinct from JEPA (latent representations) and from langua
 
 (2026-11-05-baba-in-wonderland-online-self-supervised-dynamics-discovery; abstract only)
 
+## GUI world-model-based training (2026-11-05)
+
+A distinct motivation for world models in GUI agents: **I/O latency**. GUI environments impose a structural bottleneck that most other RL training domains do not face — after issuing an action (click, keystroke, form submit), the agent must wait for the screen to redraw before observing the result. At training scale, this latency compounds across millions of interactions and makes online RL against the real GUI interface prohibitively slow. World-model-based training sidesteps this by training against simulated screen-state transitions rather than live GUI responses.
+
+The RL-GUI survey (arXiv:2604.27955v2) identifies this as an emerging trend that "can yield substantial performance gains" — framing GUI I/O latency as a primary driver of world-model adoption, distinct from the accuracy motivation driving JEPA and text-based approaches.
+
+**Position in variants table**: a fifth variant alongside code-based, text-based, JEPA-based, and executable/program-based. Founding source for this axis: abstract only — no specific architecture named; the claim is trend-level, not method-specific.
+
+(2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital)
+
 ## TODO: source needed
 
-More primary sources on world model architectures (Dreamer, RSSM, JEPA paper itself) needed to mature this page.
+More primary sources on world model architectures (Dreamer, RSSM, JEPA paper itself) needed to mature this page. For GUI world models specifically: specific architecture papers (e.g., OSWorld-RL, GUI-World) needed to validate and extend the RL-GUI survey trend claim.
 
 ## Related
 

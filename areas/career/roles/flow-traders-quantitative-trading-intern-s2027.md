@@ -21,10 +21,10 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "Quantitative Trading Intern S27", read 2026-09-01)
 crm_link: ""
-packet: drafted-stale
-resume_as_of: 2026-10-20
+packet: drafted
+resume_as_of: 2026-11-05
 cv_variant: "S&T"
-ats: "pass (2026-09-03; claims re-checked against bin/resume/content.py 2026-10-20) — hard checks pass; 35.0% keyword coverage, misses are 'flow traders / trading floor / trading simulations' — the posting's nouns, not his claims"
+ats: "pass (2026-11-05) - exit 0, hard checks pass on S&T PDF vs live 8047166 text; 33.3% coverage"
 reviewed: "2026-10-20"
 sourced: 2026-09-03
 applied: ""
@@ -90,44 +90,40 @@ Seton Hall University · **May 2029** · Event: leave blank · Other offers: tru
 unless something is live · Sponsorship: **No**.
 
 **CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from
-`C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-09-03; 35% coverage,
+`C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-11-05 (exit 0, regenerated S&T PDF vs live 8047166 text); 33.3% coverage,
 misses are the firm's own nouns.
 
-### Resume bullets — the S&T PDF carries these; read order for a trading screener
+### Resume bullets — the S&T PDF carries these; read order for a market-making screener
 
-- **Co-Vice President, Hall Street Fund** (student-managed investment fund) — oversee the pitch
-  process; healthcare equity research pitched to the investment committee; authored the thesis
-  behind a **200-share allocation to Merck & Co.**
-- **Staff Writer, Stillman Exchange** — weekly equity and macro research on rate decisions,
-  earnings and policy, on a deadline.
-- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** lower
-  middle-market targets via CIMs, P&Ls and full financial statements; advanced **100+** to pre-LOI.
-- **Founder, Auctus Systems & Ops** — AI implementation consultancy; **8 shipped systems** on
-  Node, Python and Postgres; outbound engine to **970+ verified targets**.
-- **2x High School Chess Champion**; still plays competitively (Interests line on the PDF) — the one verifiable competitive-under-a-clock credential on the page.
+- **Trading Floor (Independent Research)** — built a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared price-time-priority book; calibrated against **1.2 million** messages of real NASDAQ order-book data; the tape falsified **5** parameters and **1** missing mechanism, and the corrected model passes **59 of 60** stylized-fact checks across six names.
+- **FOMC Reaction-Function Engine (Independent Research)** — ordered-logit model of the Fed’s reaction function in dependency-free Python, scored walk-forward across **233** scheduled meetings: **84.6%** directional accuracy against a **68.7%** always-hold baseline; benchmarked against the fed funds futures strip and published the loss (the market prices moves **18.5** points better at equal false-alarm cost).
+- **Co-Vice President, Hall Street Fund** (student-managed investment fund) — oversee the pitch process; healthcare equity research pitched to the investment committee; authored the thesis behind a **200-share allocation to Merck & Co.**
+- **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** lower middle-market targets via CIMs, P&Ls and full financial statements; advanced **100+** to pre-LOI.
+- **Founder, Auctus Systems & Ops** — AI implementation consultancy; shipped **8** working systems on Node and Postgres backends; built a **970+** target outbound pipeline in-house.
+- **2x High School Chess Champion**; competitive chess on the Interests line — the one competitive-under-a-clock credential on the page.
 - **Technical:** Excel; Python — the two the posting names.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.8/4.0**, expected May 2029.
+- **BS Mathematical Finance, Seton Hall University**, Expected GPA **3.8 / 4.0**, expected May 2029.
 
-### The essay — SPINE ONLY. Rewrite in your own words before pasting. 247 words as written — inside the 250 cap with no room to add; cut before you add.
+### The essay — SPINE ONLY. Rewrite in your own words before pasting. 233 words as written, inside the 100-250 window; cut before you add.
 
-> Trading is the only job I've found where you find out whether you were right the same day.
+> Trading is the only job I’ve found where you find out whether you were right the same day.
 >
-> Everything I do now has a slow feedback loop. On the Hall Street Fund, Seton Hall's student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position; I'll know in years if it was good. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI; I never saw the closes. I run an AI implementation consultancy whose outbound pipeline I built to 970+ verified targets; that compounds over quarters. I like all of that work, but I want the version where the scoreboard updates in seconds.
+> Most of my work has slow feedback. On the Hall Street Fund, Seton Hall’s student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position; I’ll know in years if it was good. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI; I never saw the closes.
 >
-> Flow Traders specifically because you make markets rather than take views, and because the posting describes nine weeks on the New York floor doing it — simulations, projects with traders, a desk to improve — instead of a training class about it. The edge in market making is in pricing, speed and discipline, and that suits how I think: I was a two-time high school chess champion and still play competitively, and what I liked was the compounding of small correct decisions under a clock.
+> So this fall I built the fast version. Trading Floor is a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared book. I calibrated it against 1.2 million messages of real NASDAQ order-book data, and the tape falsified five of my parameters and one missing mechanism. The corrected model passes 59 of 60 stylized-fact checks across six names. That project is why I want Flow Traders specifically: you make markets rather than take views, and the posting puts interns on the New York floor, with simulations, projects with traders and a desk to improve, instead of a training class about it.
 >
-> On the quantitative side, I'm a Mathematical Finance sophomore with a 3.8, Python is my working language, and I'm comfortable in Excel. I know the posting prefers the class of 2028. I'm class of 2029 and applying anyway, because the posting says preferred rather than required, and I'd rather find out.
+> I’m a Mathematical Finance sophomore with a 3.8, I work in Python and Excel, and I was a two-time high school chess champion; what I liked was compounding small correct decisions under a clock. The posting prefers the class of 2028. I’m class of 2029 and applying anyway, because preferred isn’t required.
 
 ### Short answers — superday / phone screen
 
 **Why market making rather than a hedge fund or a bank desk?**
-> Because a hedge fund or a bank desk would pay me for a view, and I already have a place to have views — the fund, the Stillman Exchange column. What I don't have anywhere is a seat where the scoreboard is a spread and it updates every second. Your posting says interns work on improving a desk with the traders on it; that's a system-optimisation problem, and building and tuning systems is the thing I've actually done — the outbound engine I built ranks and re-ranks a pipeline on observed signals, which is a slow-motion version of the same job.
+> Because a hedge fund or a bank desk pays for a view, and I already have places to form views: the Hall Street Fund, and a Fed reaction-function model I scored walk-forward across 233 meetings. What I don’t have is a seat where the scoreboard is a spread and it updates every second. The closest I’ve come is the market-making seat in my own order book simulator, and the most useful thing it did was prove me wrong: calibrated against 1.2 million real NASDAQ messages, the tape falsified five of my parameters. Your posting says interns work on improving a desk with the traders on it. Build it, test it against real data, fix what breaks: that’s the work I’ve actually done.
 
 **Mental math — be ready.** ⚠ **YOURS.**
 > Flow Traders' process is known for arithmetic and probability under time pressure. The packet cannot practise for you. Twenty minutes a day on timed mental-math drills between now and the first round is the highest-return prep on this page — hand this to `belfort` if it converts.
 
-**What's a trade you'd put on right now?** ⚠ **YOURS.**
-> Use something from the Stillman Exchange work — a rate decision or an earnings print you actually wrote about — and frame it as a market-making question: where is liquidity thin, where is the quote wrong. Do not use Merck here; that is a long-horizon thesis, not a trade.
+**What’s a trade you’d put on right now?** ⚠ **YOURS.**
+> Use the FOMC work, not Merck. Take the next scheduled meeting, say what the fed funds futures strip prices and what your reaction-function model says, and turn the gap into a market-making question: which way would you lean your quote, and what print would make you wrong. Your own benchmark found the market priced moves 18.5 points better than the model at equal false-alarm cost, so open with that. Merck is a long-horizon thesis, not a trade.
 
 ### What's missing — you must supply
 
@@ -167,3 +163,4 @@ misses are the firm's own nouns.
 - 2026-10-28 (hunter via JARVIS): LIVE. boards-api.greenhouse.io/v1/boards/flowtraders/jobs/8047166 returns 200, 'Quantitative Trading Intern Summer 2027', updated_at 2026-10-13. Still 'once all positions are filled, the recruitment process will close'; no date. closes stays rolling.
 - 2026-11-04 hunter-daily: Greenhouse 8047166 live (updated 10-13).
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines). Stays drafted-stale: still cites Stillman Exchange (not on the attached page).
+- 2026-11-05 08:50 hunter re-fire: Greenhouse 8047166 re-read first-party (live, New York, updated 2026-10-13; "Class of 2028, preferred"; prorated base $150,000; rolling "once all positions are filled"). Packet REBUILT against the 11-04 S&T PDF: Stillman Exchange bullet and both Stillman references removed (not on any PDF); Auctus line corrected to the PDF wording ("8 working systems on Node and Postgres backends", "970+ target outbound pipeline" - "Python" and "verified" were not on the page); Trading Floor and FOMC Engine bullets added and lead the read order; essay spine rewritten around the order-book simulator (233 words); "why market making" and "trade" answers rewritten. ATS exit 0. drafted-stale -> drafted, resume_as_of 2026-11-05.

@@ -23,8 +23,8 @@ source_urls:
   - https://careers.sig.com/jobs/11264?lang=en-us
 lead_urls: []
 crm_link: "areas/network/contacts/devang-patel.md"
-packet: "drafted-stale"
-resume_as_of: 2026-10-01
+packet: "drafted"
+resume_as_of: 2026-11-05
 cv_variant: "S&T"
 ats: "pass (2026-10-14) - exit 0, hard checks pass on S&T PDF vs live 11259 text; 36.7% coverage, misses are posting nouns plus sales"
 reviewed: "2026-10-14"
@@ -128,7 +128,7 @@ Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`);
 > At Acquisition Network I screened 300+ companies and moved 100+ to pre-LOI, and whether I was right showed up months later, if ever. When I built a model of the Fed's reaction function, I could score it walk-forward against every one of 233 meetings, and against the fed funds futures strip, which beat it by 18.5 points at equal false-alarm cost. I published that loss instead of picking a baseline I could beat. That difference in feedback speed is the reason: a price tells you whether your view was any good while you can still act on it. I built a limit order book simulator with a market-making seat for the same reason, to find out where my assumptions broke against 1.2 million real NASDAQ messages. The tape falsified five parameters and one missing mechanism.
 
 **Why derivatives / ETF sales?** *(if asked)*
-> The closest thing I've built is an order book where a market-making seat quotes on the same book an execution seat trades against. Its stylized-fact checks run across six names, and one of them is SPY. The execution seat only started behaving once I fixed a market-impact rule that made 100 child orders cost ten times one block, and then scored it against Almgren-Chriss implementation shortfall. An ETF salesperson is selling that same thing to a client, the cost of getting size done. I have no derivatives or ETF desk experience. I want to hear how SIG's teams explain a price to a client who has to trade on it.
+> The closest thing I've built is an order book where a market-making seat quotes on the same book an execution seat trades against. Its stylized-fact checks run across six names. The execution seat only started behaving once I fixed a market-impact rule that made 100 child orders cost ten times one block, and then scored it against Almgren-Chriss implementation shortfall. An ETF salesperson is selling that same thing to a client, the cost of getting size done. I have no derivatives or ETF desk experience. I want to hear how SIG's teams explain a price to a client who has to trade on it.
 
 **A decision you made under uncertainty.**
 > Choosing the benchmark for my Fed model before I knew the result. The easy comparison was a 68.7% always-hold baseline, which the model beat with 84.6% directional accuracy across 233 meetings. The honest comparison was the fed funds futures strip, the market's own forecast, and I didn't know whether I'd beat it. I fixed the baselines before running the result, used point-in-time ALFRED vintages filtered on publication date, and refit walk-forward at every step — closing the three leaks that inflate published Fed-prediction accuracy. The market priced moves 18.5 points better at equal false-alarm cost. I published that. The decision cost me the headline number and bought me a result I can defend to anyone who checks it.
@@ -215,3 +215,4 @@ Still on file, all cold and not SIG employees: `joseph-sellitto.md` (Global Exec
 - 2026-10-28 (hunter via JARVIS): live. careers.sig.com/api/jobs?keywords=discovery HTTP 200: req 11259 "Discovery Program: Capital Markets (On-site)", posted 2026-08-06, updated 2026-10-06, "In Spring 2027", "graduate in the winter of 2028 or the spring of 2029"; no deadline stated. closes stays blank.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines). Stays drafted-stale: other stale reason on file: - 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached S&T .
+- 2026-11-05 08:50 hunter re-fire: req 11259 re-read on careers.sig.com/api/jobs - live, applyable true; 11148 (S&T sibling) also live. Packet re-checked line by line against the 11-04 S&T PDF: the Stillman Exchange claim that set drafted-stale on 09-29 is no longer in the packet (cleared by the 10-14 rebuild; the stale flag was carried forward by the 11-05 08:30 GPA pass reading this log, not the packet). GPA reads 3.8. One claim REMOVED: "and one of them is SPY" - the PDF says six names, not which. drafted-stale -> drafted, resume_as_of 2026-11-05. ATS hard checks PASS 2026-11-05 on the regenerated S&T PDF; coverage figure from the 10-14 read stands (single-job API 404s, list API live). Enters the queue: working bar is the 11148 sibling close, 2026-11-16 (11 days); own requisition undated.

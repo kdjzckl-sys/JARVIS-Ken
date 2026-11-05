@@ -3,10 +3,10 @@ title: GUI Agent Domain Bias
 type: concept
 created: 2026-07-01
 last_updated: 2026-07-01
-sources: [2026-07-01-guide-resolving-domain-bias-in-gui-agents-through-real-time, 2026-10-05-whats-missing-in-screen-to-action-towards-a-ui-in-the-loop-p]
+sources: [2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital, 2026-07-01-guide-resolving-domain-bias-in-gui-agents-through-real-time, 2026-10-05-whats-missing-in-screen-to-action-towards-a-ui-in-the-loop-p]
 tags: [gui-agents, domain-adaptation, computer-use, rag]
 status: stub
-last_updated: 2026-10-05
+last_updated: 2026-11-05
 ---
 
 # GUI Agent Domain Bias
@@ -18,6 +18,14 @@ Two manifestations:
 2. **Grounding bias** — unfamiliarity with specific UI element layouts and interaction patterns of a given application.
 
 GUIDE (arXiv:2603.26266) is the founding source: a training-free, plug-and-play Video-RAG pipeline that resolves both manifestations at inference time by retrieving domain-relevant tutorial videos (three-stage subtitle-driven retrieval: domain classification → topic extraction → relevance matching) and injecting inferred planning/grounding knowledge into agent modules via an inverse-dynamics annotation paradigm. Consistently >5% improvement on OSWorld, no parameter modification, architecture-agnostic.
+
+## RL training gap (2026-11-05)
+
+The RL-GUI survey (arXiv:2604.27955v2) adds a structural lens to the bias problem: domain bias in GUI agents is not merely a data coverage failure, it reflects three deeper challenges that SFT-pretrained models cannot resolve at all — long-horizon credit assignment across GUI interaction sequences, distribution shifts when the agent encounters UI layouts not represented in training data, and the impossibility of safe exploration in irreversible environments (a GUI action that closes a dialog, submits a form, or deletes a record cannot be undone). These are RL-shaped problems, not data-augmentation problems.
+
+**Implication for the existing GUIDE remediation**: GUIDE's training-free Video-RAG approach resolves bias at the *knowledge retrieval* layer — it surfaces domain-relevant procedural knowledge at inference time. The RL-GUI survey points to a complementary *training-time* gap that remains even when domain knowledge is available: the model still cannot learn reliably from long interaction sequences where the reward signal is delayed many steps (GUI workflows rarely give immediate feedback on whether an action will ultimately succeed).
+
+(2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital; abstract only)
 
 ## Connections
 

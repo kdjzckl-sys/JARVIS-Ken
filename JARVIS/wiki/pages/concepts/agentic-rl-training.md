@@ -3,10 +3,10 @@ title: Agentic RL Training
 type: concept
 created: 2026-07-01
 last_updated: 2026-09-04
-sources: [2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age, 2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb, 2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr, 2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
+sources: [2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital, 2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age, 2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb, 2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr, 2026-07-01-literesearcher-a-scalable-agentic-rl-training-framework-for, 2026-08-03-role-agent-bootstrapping-llm-agents-via-dual-role-evolution, 2026-08-11-acevo-adversarial-co-evolution-of-problem-distributions-and, 2026-08-12-cusearch-curriculum-rollout-sampling-via-search-depth-for-ag, 2026-08-12-memory-augmented-reinforcement-learning-agent-for-cad-genera, 2026-08-18-listen-reason-and-segment-aligning-lalms-with-editorial-judg, 2026-08-25-reinforcing-the-worlds-edge-a-continual-learning-problem-in, 2026-09-04-coral-towards-autonomous-multi-agent-evolution-for-open-ende, 2026-09-07-a-verifier-guided-explainable-reasoning-framework-with-gold, 2026-10-01-skillmaster-toward-autonomous-skill-mastery-in-llm-agents, 2026-10-01-survival-is-the-only-reward-sustainable-self-training-throug, 2026-10-09-masked-diffusion-language-models-are-strong-and-steerable-te, 2026-10-19-contractrl-shielded-group-relative-policy-optimization-for-a, 2026-10-19-r-2-flow-recursive-self-improvement-via-recursive-skill-evol, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go]
 tags: [reinforcement-learning, llm-agents, deep-research, training-paradigm]
 status: stub
-last_updated: 2026-10-21
+last_updated: 2026-11-05
 ---
 
 # Agentic RL Training
@@ -235,6 +235,7 @@ Abstract only — one source. See [[terminus-4b]] for the entity and [[subagent-
 
 ## Sources
 
+- [[2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital]] — 19th (survey); RL for GUI agents; Offline/Online/Hybrid taxonomy; three trends: composite multi-tier reward, world-model-based training (GUI I/O latency driver), spontaneous System-2 deliberation; roadmap: process rewards, continual RL, cognitive architectures, safe deployment; abstract only
 - [[2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age]] — 18th axis; SFT+RL post-training of Qwen3-4B for terminal execution subagents; ~30% main-agent token reduction at zero SWE-Bench Pro performance cost; matches/exceeds Claude Sonnet/Opus/GPT-5.3-Codex on terminal execution; founding [[terminus-4b]] entity + [[subagent-context-isolation]] concept; abstract only
 - [[2026-10-21-rewards-for-budget-aware-multi-turn-agents-that-adapt-to-arb]] — 17th axis; budget-aware multi-turn RL; 11 reward objectives compared; sigmoid penalty → highest within-budget success; fixed negative → strongest natural compliance; combined frequency+magnitude → most robust; generalizes to unseen budgets + zero-shot shifted distribution; Qwen3.5 4B/9B on AppWorld + BabyAI; abstract only
 - [[2026-10-19-oscc-certified-observation-safe-coupling-optimization-for-gr]] — OSCC; certified observation-safe counterfactual coupling; 55.87% return-contrast variance reduction on Leduc; gradient-aware coupling criterion (policy-Jacobian-weighted off-diagonal covariance); OSCC-Select calibration-only selector; abstract only
@@ -375,6 +376,32 @@ This axis diverges from all fourteen prior axes in its core planning mechanism: 
 **Implication for this cluster**: the unrealisability finding casts doubt on any hierarchical approach that generates latent sub-goals without a grounding constraint, regardless of training quality. The "quality of learned world model" variable that axes 8 and 12 optimize may be avoidable for sub-goal selection when a graph of observed states is available.
 
 Abstract only — one source. See [[hierarchical-planning]] for the concept hub and [[world-models]] for the broader world model landscape.
+
+## Nineteenth: GUI RL Survey — Taxonomy and Emerging Trends (2026-11-05)
+
+This entry diverges from the prior eighteen axes (each a primary research paper on a specific RL technique) in format: it is the first **survey-level** addition to this cluster. Its contribution is not a new training algorithm but a principled taxonomy and three cross-cutting trend observations specific to the GUI domain.
+
+**Why GUI is a distinct RL training domain** (survey's core argument): SFT-pretrained models face three structural gaps in GUI automation that no amount of pretraining data resolves:
+
+1. **Long-horizon credit assignment** — a GUI workflow that spans 50 interactions before producing a success signal cannot be reliably learned from supervised imitation alone; the credit signal is too sparse for SFT.
+2. **Distribution shifts** — real GUI environments drift as applications update, layouts change, and user-specific configurations vary; a frozen SFT model cannot adapt.
+3. **Safe exploration in irreversible environments** — a sent message, completed purchase, or deleted record cannot be undone; the standard RL exploration-exploitation tradeoff requires a safety constraint layer specific to GUI irreversibility (see [[mobile-gui-agent-safety]] for SeerGuard's pre-execution approach).
+
+**Taxonomy** (Offline RL / Online RL / Hybrid Strategies): Standard RL taxonomy applied to GUI agents specifically. Offline learns from logged interaction data without environment access; Online trains through live GUI interaction; Hybrid combines both. The survey organizes prior art into these three classes.
+
+**Three emerging trends**:
+
+1. **Composite multi-tier reward architectures**: Reliability demands fine-grained process rewards (was each intermediate GUI state correct?); scalability demands coarse outcome rewards (did the task succeed?). Neither alone is sufficient. The emerging solution is layered reward structures — see [[reward-model-variants]] for the broader reward architecture cluster.
+
+2. **World-model-based training for GUI**: GUI I/O latency — waiting for screen redraw after every action — is a bottleneck that makes online RL against real GUI interfaces prohibitively expensive at training scale. World models allow training against simulated GUI transitions, "yielding substantial performance gains" (abstract). See [[world-models]] — this is the fifth variant in the JARVIS cluster (GUI-latency-driven, distinct from accuracy-driven JEPA/text/code variants).
+
+3. **Spontaneous System-2 deliberation**: Explicit reasoning supervision is not required when reward signals are sufficiently rich — structured deliberate reasoning emerges from RL training. Consistent with the CORAL axis (inference-time evolution from rich environment interaction) and NSL axis (meta-learning without explicit instruction under selection pressure).
+
+**Roadmap targets**: process rewards, continual RL, cognitive architectures, safe deployment.
+
+**Implications for JARVIS and Auctus**: JARVIS's playwright MCP and computer-use agents operate in GUI environments — the three structural gaps (credit assignment, distribution shift, irreversibility) define the capability ceiling for those agents under a pure SFT/prompting approach. For Auctus GUI automation proposals: when a client's workflow is long-horizon, involves irreversible actions, or requires adaptation to a customized UI, RL-trained agents are structurally required, not optional.
+
+Abstract only — survey; treat all trend claims as preliminary pending individual primary-source verification. One source: (2026-11-05-reinforcement-learning-in-gui-agents-a-survey-toward-digital).
 
 ## Related
 
