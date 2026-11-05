@@ -221,6 +221,15 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       ledgers confirmed still absent (`bin/loops/lessons/propsignal-bridge-radar.md` and
       `stark-content.md` do not exist) — none to apply. Holding; not re-running on a timer, only on a
       signal that RAM/C: have actually recovered.
+      **HELD 2026-11-04 (stark, next pass):** Standing pre-flight again before starting item 4:
+      `ram-floor.py --check` reported 405 MB free against the 1500 MB floor — BELOW (this session's own
+      handoff pulse separately flagged the thread itself critical: 477 MB free, floor 1500, commit 95%,
+      battery 40%). `Get-Volume -DriveLetter C` reports ~1.48 GB free (1,590,870,016 bytes) — also under
+      the 3 GB floor. Both independent stop conditions still active, same pattern as every prior hold
+      today. Did not touch any file under the worktree, did not start item 4. Lessons ledgers still
+      absent — none to apply. Holding; not re-running on a timer, only on a signal that RAM/C: have
+      actually recovered. Kenneth: this box still needs real headroom freed (RAM and C:) before this
+      goal can move past item 3 — see memory `project_c_drive_space_map`.
 - [ ] **Loan-level payoff and refinance rules** (11-02 audit corrected the lot-level rule, which was wrong 5 of 8
       times): a satisfaction closes the loan only if it names this loan's lender; a newer MTGE from the same lender
       is an advance (still open); a DEED or a different lender's MTGE closes it. Fixture tests for all four.
