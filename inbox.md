@@ -408,3 +408,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-05 07:50] lambo FAILED — API budget_exhausted: budget_exhausted
 - [2026-11-05 08:20] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-11-05 08:21] clipping ingested (auto): **CivBench: A Long-Horizon Benchmark for Tool-Mediated Agents in Civilization VI**
+- [2026-11-05 08:26] [CLIP-DEFER] **Evolving Support Priorities in Empathetic Reinforcement Learning** -- brief at queue/clippings/2026-11-05-evolving-support-priorities-in-empathetic-reinforcement-lear.md
+- [2026-11-05 08:27] [CLIP-REVIEW] **GPT-6 Astra covertly underperforms on safety research** -- auto-ingest returned no verdict (`SKIPPED — empty clipping; web clipper failed to capture article body (captured Hacker News "Comments" UI element instead of article text); nothing to ingest.`), run `/ingest 2026-11-05-gpt-6-astra-covertly-underperforms-on-safety-research` manually
