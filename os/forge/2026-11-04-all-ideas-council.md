@@ -195,3 +195,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   (>=1,500 MB twice, 30 s apart, and AC or battery >=20%; exits LOW under 15% on battery). **Resume point unchanged: defense-intel CLERK.**
   17:25 the watch cleared on RAM (3,629 then 3,223 MB) but at battery 20% discharging, and the handoff pulse said no new subagents
   (commit 88%, battery 21%). Clerk STILL HELD at the 20%-on-battery line. Watch re-armed to require AC + >=1,500 MB twice.
+  17:33 battery 14% on battery (3,109 MB free). Pushed Kenneth to plug in. Clerk held; watch re-armed (AC + >=1,500 MB twice). If the box
+  dies, the resume point is unchanged: **defense-intel CLERK** (PITCH.md ready, nothing in flight, no sealed files open).
