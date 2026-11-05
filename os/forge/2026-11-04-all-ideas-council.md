@@ -166,3 +166,7 @@ Status values: queued / clerk / seats / tally / verdict / done.
 - 11-05 14:05 Kenneth "continue". Box: AC offline 31%, 1,468 MB, commit 81%, 3 claude.exe (he closed tabs). Push relay re-armed. The first ultron
   dispatch was REFUSED by the ram-floor hook (1,088 MB). Kenneth chose to close apps himself. Re-check 1,691 MB: **ultron code-issuance
   gate DISPATCHED** (battery 23%, on battery with Kenneth present). Then autism jobs (fresh) -> andreessen -> hoffman -> musk.
+- 11-05 ~14:30 ultron code-issuance gate DONE (os/forge/audits/2026-11-04-altego-code-issuance-gate.md, 0 P0/P1): 02c639d SHIP; through d8b6043
+  SHIP-WITH-FIXES (push cleared); 6bd07d2 SHIP after Kenneth's Render check; purge ACCEPTABLE-WITH-CONDITION; P2-1 = NODE_ENV-only guards.
+  ANVIL verified live /api/auth/config email:false (NODE_ENV=production holds today). Routed: os/forge/routed/2026-11-05-code-issuance-gate-to-prism.md.
+  14:38: AC 49%, 2,167 MB, commit 86.5%. **autism seat 4 jobs RE-DISPATCHED (fresh)**.
