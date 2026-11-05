@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-11-04",
+  "updated": "2026-11-05",
   "deals": [
     {
       "id": "bond-new-york",
@@ -15345,7 +15345,7 @@
       "stage": "proposal",
       "acv": 3000,
       "next_action": "Run the 10-lead trial; set and quote the monthly fee in writing (disclosed pilot, written scope)",
-      "next_touch": "2026-11-03",
+      "next_touch": "2026-11-07",
       "source": "bmw:2026-06-06-nj-nymetro-re-expansion-dated-signals-50",
       "priority": null,
       "qual": {
@@ -15368,7 +15368,7 @@
       },
       "notes": "REOPENED 2026-11-01 (Kenneth, relayed by OUTCRY): active trial offer, UNSIGNED. Terms as Kenneth stated them: 10 free leads first, then a monthly fee. Fee not settled: he said $3k/mo, then 'not fully determined, lets say 5-10k monthly' for Stanton + 2 other realtors. Nothing paid; ledger untouched. acv field below is the Aug figure, not a new quote. Kenneth 11-01: Stanton NEVER PAID on the 08-24 close (verbal close, never converted); no fee quoted yet (estimate only). Open: have the trial terms been put to him yet. || CLOSED 2026-08-24. ACV $3,000. First Auctus close. Board write-rename bug logged stage=proposal on 2026-08-28; restored to won by lambo:correction 2026-08-29. Independent since 1922. Office 973-746-1313; cell 917-536-8257=direct. Multi-source. Essex=master-light. NAME-ONLY (no firm-specific dated trigger). Net-new vs master. Â· Signal: name-only (no signal) - NAR/CPEA buyer-rep mandate (NJ eff Aug-2024) segment tailwind only Â· src: stantonrealtors.com + njmls.com + Yelp Â· BMW fit 5 / signal 2 / reach 5 Â· Montclair, NJ",
       "created": "2026-06-30",
-      "updated": "2026-11-01"
+      "updated": "2026-11-05"
     },
     {
       "id": "christina-gibbons-group",
@@ -45184,6 +45184,64 @@
       "notes": "DOS broker of record Diaz Gregory A; Staten Island Chamber member listing (since 2023) names Gregory Diaz at 62 Seguine Ave with 718-667-6400; licensee.io lists him Corporate Broker; RateMyAgent shows 22 active/9 sold. Older blog lists 718-408-1499 (not used). No firm site found, no email, no LinkedIn. Chamber listing says 3007 Arthur Kill Rd for one entry - DOS shows 2 offices. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 1 · Staten Island, NY",
       "created": "2026-11-04",
       "updated": "2026-11-04"
+    },
+    {
+      "id": "unnamed-realtor-3-stanton-pilot",
+      "title": "[UNNAMED] Realtor 3 (Stanton-pilot verbal)",
+      "subtitle": "[DM unknown — no company identified]",
+      "stage": "proposal",
+      "acv": null,
+      "next_action": "Get company name + contact from Kenneth. No scope goes out without a name.",
+      "next_touch": "2026-11-07",
+      "source": "kenneth-verbal",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 20,
+        "score": 20,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {},
+      "notes": "UNNAMED. UNSIGNED. Kenneth verbal 2026-11-01: one of two unnamed realtors offered the same 10-free-leads Stanton pilot (10 leads free, then monthly fee range -10k/mo not set). Fit=0: cannot score without company identity. Intent=20: heard the offer verbally same session as Stanton. No phone. See os/auctus/2026-11-01-hot-pipeline.md.",
+      "created": "2026-11-05",
+      "updated": "2026-11-05"
+    },
+    {
+      "id": "unnamed-realtor-4-stanton-pilot",
+      "title": "[UNNAMED] Realtor 4 (Stanton-pilot verbal)",
+      "subtitle": "[DM unknown — no company identified]",
+      "stage": "proposal",
+      "acv": null,
+      "next_action": "Get company name + contact from Kenneth. No scope goes out without a name.",
+      "next_touch": "2026-11-07",
+      "source": "kenneth-verbal",
+      "priority": null,
+      "qual": {
+        "fit": 0,
+        "intent": 20,
+        "score": 20,
+        "band": "cold",
+        "checklist": {
+          "budget": false,
+          "authority": false,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {},
+      "notes": "UNNAMED. UNSIGNED. Kenneth verbal 2026-11-01: one of two unnamed realtors offered the same 10-free-leads Stanton pilot (10 leads free, then monthly fee range -10k/mo not set). Fit=0: cannot score without company identity. Intent=20: heard the offer verbally same session as Stanton. No phone. See os/auctus/2026-11-01-hot-pipeline.md.",
+      "created": "2026-11-05",
+      "updated": "2026-11-05"
     }
   ]
 }
