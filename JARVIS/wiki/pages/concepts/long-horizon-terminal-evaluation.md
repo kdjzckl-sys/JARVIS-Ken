@@ -3,10 +3,10 @@ title: Long-Horizon Terminal Evaluation
 type: concept
 created: 2026-10-15
 last_updated: 2026-10-15
-sources: [2026-10-15-long-horizon-terminal-bench-testing-the-limits-of-agents-on, 2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip]
+sources: [2026-10-15-long-horizon-terminal-bench-testing-the-limits-of-agents-on, 2026-10-23-rocketagent-a-long-horizon-engineering-agent-for-multidiscip, 2026-11-05-civbench-a-long-horizon-benchmark-for-tool-mediated-agents-i]
 tags: [ai-evaluation, benchmarking, long-horizon, dense-rewards, terminal-agents]
 status: stub
-last_updated: 2026-10-23
+last_updated: 2026-11-05
 ---
 
 # Long-Horizon Terminal Evaluation
@@ -29,9 +29,13 @@ Engineering-domain execution (not a benchmark). RocketAgent demonstrates sustain
 
 See [[rocketagent]], [[hierarchical-planning]].
 
+## CivBench: game-environment long-horizon MCP evaluation (arXiv:2609.02459)
+
+A game-simulation long-horizon benchmark rather than a terminal execution benchmark. Civilization VI as the environment; 76 MCP tools; episodes spanning 300+ turns; partial observability. CivBench introduces two metrics that prior long-horizon benchmarks (including Long-Horizon-Terminal-Bench and RocketAgent) do not measure: **PMR** (whether agents proactively query available strategic state) and **RAG@10** (whether agents execute their own stated near-term commitments within 10 turns). Both failures occur "despite tool access and explicit guidance" — framed as deviations under instruction. See [[civbench]]. (arXiv:2609.02459v2, abstract only)
+
 ## Connections
 
-[[agentic-evaluation]], [[eval-safety-gap]], [[auctus-systems-and-ops]]
+[[agentic-evaluation]], [[eval-safety-gap]], [[auctus-systems-and-ops]], [[mcp-agent-evaluation]], [[civbench]]
 
 # TODO: source needed
 

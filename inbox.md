@@ -405,3 +405,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-05 07:26] clipping ingested (auto): **Learning to Learn from Multimodal Experience**
 - [2026-11-05 07:31] clipping ingested (auto): **Using profiles of cognitive capability to assess AI suitability for workplace tasks**
 [2026-11-05 07:49] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.34, turns=20, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-11-05T07-45-40.log)
+[2026-11-05 07:50] lambo FAILED — API budget_exhausted: budget_exhausted
+- [2026-11-05 08:20] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-11-05 08:21] clipping ingested (auto): **CivBench: A Long-Horizon Benchmark for Tool-Mediated Agents in Civilization VI**

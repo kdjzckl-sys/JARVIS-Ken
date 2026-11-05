@@ -3,10 +3,10 @@ title: MCP Agent Evaluation
 type: concept
 created: 2026-09-01
 last_updated: 2026-09-15
-sources: [2026-10-23-interface-induced-trajectory-censoring, 2026-09-01-dynamicmcpbench-a-trace-grounded-effect-scored-benchmark-for, 2026-09-15-mcpagentbench-a-real-world-task-benchmark-for-evaluating-llm]
+sources: [2026-11-05-civbench-a-long-horizon-benchmark-for-tool-mediated-agents-i, 2026-10-23-interface-induced-trajectory-censoring, 2026-09-01-dynamicmcpbench-a-trace-grounded-effect-scored-benchmark-for, 2026-09-15-mcpagentbench-a-real-world-task-benchmark-for-evaluating-llm]
 tags: [mcp, agentic-evaluation, benchmarking, tool-use, serving-stack]
 status: stub
-last_updated: 2026-10-23
+last_updated: 2026-11-05
 ---
 
 # MCP Agent Evaluation
@@ -55,10 +55,30 @@ The three axes form a diagnostic stack for MCP agent evaluation:
 
 A model can fail D99 while passing D50 and D62 (if a different serving stack was used for each), yielding incomparable scores.
 
+## CivBench: Long-horizon commitment execution and proactive monitoring (arXiv:2609.02459)
+
+A fourth structural axis, orthogonal to all three above. The prior axes measure: did the right effect occur (D50), did the agent select the right tool (D62), did the stack register the calls (D99). This axis asks: does the agent execute the plans it stated, and does it monitor available strategic state proactively?
+
+[[civbench]] (arXiv:2609.02459v2) benchmarks agents in Civilization VI across 76 MCP tools, with episodes spanning 300+ turns and thousands of tool calls. Two new metrics:
+
+- **PMR (Proactive Monitoring Rate)**: fraction of turns where the agent actively queries latent strategic state that is available but not surfaced unprompted. Finding: despite guidance to query victory progress every 20 turns, agents query only every 30–75 turns across runs; in 8 of 20 detectable defeats, no query occurred within the 20-turn warning window before game end.
+- **RAG@10**: fraction of near-term commitments stated in planning reflections that are executed within 10 subsequent turns. Finding: 48.2%–65.8% across models — agents fail to execute 34–52% of their own stated plans.
+
+The paper frames both as "deviations under instruction rather than absences of capability." Pilot scale (23 admissible runs, 4 model families); not a model ranking.
+
+**Applied constraints for JARVIS and Auctus**: Planning reflections or scratchpad commitments do not guarantee execution — 34–52% of stated next steps fail to run within 10 turns even with tool access and explicit guidance. For any Auctus multi-step agent build: implement an external commitment-tracking layer rather than relying on the agent's own plan adherence. For JARVIS multi-turn dispatches: a stated plan in a system prompt is not a contract — verification requires monitoring commitment execution independently of the agent's self-report.
+
+The four axes now form a complete MCP agent diagnostic stack:
+1. **D50 (DynamicMCPBench)** — did the right state change occur?
+2. **D62 (MCPAgentBench)** — did the agent pick the right tool under distractor pressure?
+3. **D99** — did the stack register what the model emitted?
+4. **D121 (CivBench)** — did the agent execute its stated plans and query available state?
+
 ## Related
 
-- [[agentic-evaluation]] — D50 (DynamicMCPBench), D62 (MCPAgentBench), and D99 (interface-induced censoring) in the evaluation hierarchy
-- [[eval-safety-gap]] — two proxy-target divergence instances: D50 (fixed-tool-list scoring = proxy; effect reproduction = target; fourteenth instance) and D62 (difficulty-unaware evaluation = proxy; distractor-tested discrimination = target; twenty-second instance); D99 adds a third (call-count score = proxy; model emission = target)
+- [[agentic-evaluation]] — D50 (DynamicMCPBench), D62 (MCPAgentBench), D99 (interface-induced censoring), and D121 (CivBench) in the evaluation hierarchy
+- [[eval-safety-gap]] — proxy-target divergence instances: D50 (fixed-tool-list scoring = proxy; effect reproduction = target), D62 (difficulty-unaware evaluation = proxy; distractor-tested discrimination = target), D99 (call-count score = proxy; model emission = target), D121 (planning-reflection stated = proxy; execution within 10 turns = target; PMR stated = proxy; actual query rate = target)
 - [[interface-induced-trajectory-censoring]] — third structural axis; founding source arXiv:2609.03966; BFCL v4 subsets
-- [[jarvis]] — JARVIS MCP stack is directly subject to the tool-chain-length collapse finding (D50), the tool-selection-under-distractor + execution-efficiency findings (D62), and the serving-conformance gap (D99)
-- [[auctus-systems-and-ops]] — Auctus delivery checklist surface #41 (DynamicMCPBench), #61 (MCPAgentBench), and #107 (interface-induced censoring; add serving-conformance check at QA)
+- [[civbench]] — fourth structural axis; founding source arXiv:2609.02459; CivBench 76-tool MCP environment
+- [[jarvis]] — JARVIS MCP stack is directly subject to the tool-chain-length collapse finding (D50), the tool-selection-under-distractor + execution-efficiency findings (D62), the serving-conformance gap (D99), and the commitment-execution gap (D121)
+- [[auctus-systems-and-ops]] — Auctus delivery checklist surfaces #41 (DynamicMCPBench), #61 (MCPAgentBench), #107 (interface-induced censoring), #133 (CivBench commitment-tracking design rule)
