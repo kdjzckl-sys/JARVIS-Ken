@@ -40,7 +40,7 @@ Status values: queued / clerk / seats / tally / verdict / done.
 |---|---|---|---|---|---|
 | 1 | trading-floor | forge | can move | LIVE since 10-20 (trading-floor-sim.vercel.app) | **done**: KILL 0-7, parked (venture only; the live tool is untouched) |
 | 2 | friday | forge | can move | repo build | **done**: KILL 0-7, parked (venture only; the personal tool and its P0 are unaffected) |
-| 3 | autism-dating-app | forge | can move | prototype/index.html (stark 11-04, "Plainly"; NEVER RENDERED: open it once to confirm it draws before the seats judge it) | **clerk next** |
+| 3 | autism-dating-app | forge | can move | prototype/index.html (stark 11-04, "Plainly"; rendered 11-04 16:05, 0 errors) | **done**: KILL 0-7, parked |
 | 4 | warrant | forge | advisory (ratified) | CRA landing page (the console predates the pivot) | **done**: KILL 0-7 (7 HIGH, sequential + sealed), advisory; stage untouched |
 | 5 | defense-intel | forge | advisory (ratified) | prototype/ | queued |
 | 6 | holdfast | forge | advisory (ratified) | none: clean-room rule bars stark (decision 2026-10-07 D2.3) | queued |
@@ -75,6 +75,9 @@ Status values: queued / clerk / seats / tally / verdict / done.
   stage `research` untouched (tally.py's ratified-venture guard held live). Goes to /board as an input; the ratified 11-15 tripwire and 12-15 kill
   check still govern. Chair-verified finding for Kenneth: warrant-site/index.html has 3x "Request a readiness review" CTAs vs the 10-13 decision's
   "get notified, not request a review", plus a nav link to the pre-pivot console. Not fixed (his page to show). os/forge/ventures/warrant/council/2026-11-04/VERDICT.md
+- autism-dating-app: **KILL 0-7** (6 HIGH / 1 MEDIUM, 1 round, seats sequential + sealed across a reboot, 6/6 hashes matched at unseal).
+  Applied: idea -> parked; registry status fact refreshed (prototype built 11-04). Reopen: a named, reachable group of 10+ autistic adults in
+  one 25-mile radius plus a passed concierge test; check 2026-12-05. os/forge/ventures/autism-dating-app/council/2026-11-04/VERDICT.md
 
 ## Resume log
 - 01:47: the seat died (keeper: "exited, died ~01:47"). Its revive at 01:49:33 never came up. The 01:57:29 retry did: pid 26136, BACK 01:59:33.
@@ -176,3 +179,6 @@ Status values: queued / clerk / seats / tally / verdict / done.
   (evidence x9). ~93k tokens, 3.8 min. 1,554 MB ok, AC 57%: **seat 6 hoffman DISPATCHED** (the ram-floor hook gates it).
   14:49 SEALED r1-hoffman.md sha256 9eb14013fe6ec9c2668a0d55d2a47cd9a269698f818ec2a61b381ca1d9d8c2b6 (pre = post); vote block valid
   (evidence x10). ~69k tokens, 2.9 min. 1,709 MB ok, AC 61%: **seat 7 musk DISPATCHED**.
+  14:53 musk in. Unsealed 6/6 MATCH; restate check passed (7 same-product restatements); tally KILL 0-7; VERDICT.md written; `--apply`:
+  idea -> parked (registry backup os/forge/backups/registry.json.2026-11-05-autism.bak); status fact refreshed by scratch set_status.py
+  (byte-identical round-trip guard). **Next: queue row 5 defense-intel** (advisory, ratified): pitch is written; clerk next.

@@ -142,6 +142,8 @@ body.solo { padding: 0; gap: 0; }
 /* Kenneth 10-30 (r7): partner marks bigger and crisper. The row sits above the grain and glare (z 6), and
    prep_logos.py writes each mark at 3x its placed size here, so a 3x render draws it 1:1, never upscaled.
    Keep MARK_BOX in prep_logos.py in step with these numbers. */
+#p13 .qr13 { position: absolute; left: 872px; top: 648px; width: 132px; height: 132px; padding: 10px; box-sizing: border-box; background: #F1ECE0; border-radius: 6px; z-index: 6; box-shadow: 0 3px 6px rgba(0,0,0,.6); }
+#p13 .qr13 img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
 #p13 .partners { position: absolute; left: 76px; right: 76px; top: 1084px; height: 124px; display: flex; z-index: 6; }
 #p13 .mark { flex: 1; display: flex; align-items: center; justify-content: center; padding: 4px 14px; min-width: 0; }
 #p13 .mark + .mark { border-left: 1px solid rgba(241,236,224,.14); }
@@ -744,31 +746,33 @@ body.solo { padding: 0; gap: 0; }
   </svg></div>
   <div class="screw" style="left:52px;top:52px"></div><div class="screw" style="right:52px;top:52px"></div>
   <div class="screw" style="left:52px;bottom:52px"></div><div class="screw" style="right:52px;bottom:52px"></div>
-  <div class="lbl corner" style="left:80px;top:74px">ARRIVALS &middot; SOUTH ORANGE</div>
-  <div class="lbl corner" style="left:80px;top:116px;color:var(--gold)">THE JOURNEY</div>
+  <!-- r8, Kenneth 11-05: "Its SHU x Nasdaq x Unity Trendsetters". Two lines: one line would run into the Unity logo. -->
+  <div class="lbl corner" style="left:80px;top:74px">SHU &times; NASDAQ</div>
+  <div class="lbl corner" style="left:80px;top:116px;color:var(--gold)">&times; UNITY TRENDSETTERS</div>
   <div class="logo">{{LOGO_PAPER}}</div>
   <div class="nasdaq"><img src="assets/logos/nasdaq-reversed.svg" alt="Nasdaq"></div>
   <div class="row big" style="left:76px;top:190px" data-flap="JEFF" data-cls="g"></div>
   <div class="row big" style="left:76px;top:330px" data-flap="THOMAS" data-cls="g"></div>
   <div class="lbl" style="left:80px;top:474px;color:#C9CFDB">FROM <span class="nq">NASDAQ</span></div>
-  <div class="role" style="left:80px;top:496px">{{TITLE}}</div>
+  <!-- r8: Jeff's title as Nasdaq's Erica Bartsch (VP Corporate Communications) wrote it 11-04, not v1 FACTS. -->
+  <div class="role" style="left:80px;top:496px">EVP &amp; Global Head of Listings</div>
   <div class="ph plain"><img src="../journey-posters-v2/assets/jeff-print.jpg" alt="Jeff Thomas"></div>
-  <div class="row mid" style="left:76px;top:560px" data-flap="MON 11.09"></div>
-  <!-- Kenneth 10-30: Mon Nov 9, 10:00-10:45 AM, Trading Room, Seton Hall University. -->
-  <div class="row mid" style="left:76px;top:660px" data-flap="10:00-10:45" data-cls="g"></div>
-  <div class="col-h" style="left:80px;top:760px">TIME</div>
-  <div class="col-h" style="left:300px;top:760px">EVENT</div>
-  <div class="col-h" style="left:830px;top:760px">STATUS</div>
-  <div class="row sm" style="left:76px;top:786px" data-flap="10:00"></div>
-  <div class="row sm" style="left:296px;top:786px" data-flap="FIRESIDE CHAT"></div>
-  <div class="row sm" style="left:826px;top:786px" data-flap="ON   " data-cls="g"></div>
-  <div class="row sm" style="left:76px;top:850px" data-flap="10:30"></div>
-  <div class="row sm" style="left:296px;top:850px" data-flap="STUDENT Q&amp;A  "></div>
-  <div class="row sm" style="left:826px;top:850px" data-flap="YOURS" data-cls="g"></div>
-  <div class="row sm" style="left:76px;top:914px" data-flap="10:45"></div>
-  <div class="row sm" style="left:296px;top:914px" data-flap="CLOSE        "></div>
-  <div class="row sm" style="left:826px;top:914px" data-flap="     " data-cls="g"></div>
-  <div class="tape"><div class="tag"></div><div class="run">ROOM<i>&#9650;</i><b>NASDAQ</b><i>&#9650;</i>JEFF THOMAS<i>&#9650;</i><b>MON 11.09 &middot; 10&ndash;10:45 AM</b><i>&#9650;</i>FIRESIDE CHAT + STUDENT Q&amp;A<i>&#9650;</i>TRADING ROOM &middot; SETON HALL UNIVERSITY</div><div class="dots"></div></div>
+  <!-- r8, Kenneth 11-05: Wed Dec 2, 2:30-5:00 PM. NO location anywhere on this poster, and never the word "MarketSite". -->
+  <div class="row mid" style="left:76px;top:560px" data-flap="WED 12.02"></div>
+  <div class="row mid" style="left:76px;top:660px" data-flap="2:30-5:00 PM" data-cls="g"></div>
+  <!-- r8: QR to the application form (forms.cloud.microsoft/r/yhc58yDeh2, make_qr.py). Cream plate = quiet zone. -->
+  <div class="qr13"><img src="assets/qr-apply.svg" alt="Scan to apply"></div>
+  <!-- r8, Kenneth 11-05 "put jeff and other executives": the board lists the named guests from Erica's 11-04 email.
+       Her fourth guest ("one additional Nasdaq executive") is unnamed, so the tape says "+ SENIOR NASDAQ EXECUTIVES". -->
+  <div class="col-h" style="left:80px;top:760px">GUEST</div>
+  <div class="col-h" style="left:716px;top:760px">FROM</div>
+  <div class="row sm" style="left:76px;top:786px" data-flap="JEFF THOMAS     "></div>
+  <div class="row sm" style="left:712px;top:786px" data-flap="NASDAQ" data-cls="g"></div>
+  <div class="row sm" style="left:76px;top:850px" data-flap="BRANDIS DESIMONE"></div>
+  <div class="row sm" style="left:712px;top:850px" data-flap="NASDAQ" data-cls="g"></div>
+  <div class="row sm" style="left:76px;top:914px" data-flap="JOHN GAITERS    "></div>
+  <div class="row sm" style="left:712px;top:914px" data-flap="UNITY " data-cls="g"></div>
+  <div class="tape"><div class="tag"></div><div class="run">CLOSING BELL<i>&#9650;</i><b>SHU &times; NASDAQ &times; UNITY TRENDSETTERS</b><i>&#9650;</i><b>WED 12.02 &middot; 2:30&ndash;5:00 PM</b><i>&#9650;</i>JEFF THOMAS<i>&#9650;</i>BRANDIS DESIMONE<i>&#9650;</i>JOHN GAITERS<i>&#9650;</i>+ SENIOR NASDAQ EXECUTIVES<i>&#9650;</i>GUIDED TOUR + LIVE CLOSING BELL<i>&#9650;</i><b>APPLY BY TUE 11.10</b></div><div class="dots"></div></div>
   <div class="col-h" style="left:80px;top:1062px">IN PARTNERSHIP WITH</div>
   <div class="partners">
     <div class="mark"><img class="wide" src="assets/logos/dark/hsf.png" alt="Hall Street Fund"></div>
@@ -776,7 +780,7 @@ body.solo { padding: 0; gap: 0; }
     <div class="mark"><img src="assets/logos/dark/highfinance.png" alt="High Finance Club"></div>
     <div class="mark"><img src="assets/logos/dark/alpfa.png" alt="ALPFA Seton Hall"></div>
   </div>
-  <div class="lbl corner" style="left:80px;top:1222px;line-height:1.45">SETON HALL UNIVERSITY<br><span style="color:#C9CFDB">TRADING ROOM &middot; SOUTH ORANGE</span></div>
+  <div class="lbl corner" style="left:80px;top:1222px;line-height:1.45">LIMITED SEATS &middot; APPLY BY TUE 11.10<br><span style="color:#C9CFDB">SCAN THE CODE TO APPLY</span></div>
   <div class="glare"></div>
   <div class="grain-soft"></div>
 </section>

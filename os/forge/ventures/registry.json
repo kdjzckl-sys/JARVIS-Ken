@@ -1,6 +1,6 @@
 {
   "_about": "Every startup project and idea Kenneth has, one entry each. The venture wheel (bin/wheel/venture-wheel.ps1) reads this live; /greenlight writes `council` back via tally.py --apply. Facts only: every status line cites its source. Stages: idea, research, prototype, validating, building, beta, live, parked, killed. `owner` is the OS whose console opens when Kenneth enters it from the wheel; a venture another OS owns opens THERE, not in ANVIL. Add one: new entry here + a folder os/forge/ventures/<id>/ (or pick '+ new idea' on the wheel).",
-  "updated": "2026-11-04",
+  "updated": "2026-11-05",
   "ventures": [
     {
       "id": "warrant",
@@ -313,17 +313,24 @@
       "name": "Autism Dating App",
       "one_liner": "Dating app for autistic adults: AI matchmaking on profile and location, messaging and calls, tokens to match outside your city or state",
       "owner": "forge",
-      "stage": "idea",
+      "stage": "parked",
       "home": [
         "JARVIS/wiki/pages/entities/autism-dating-app.md"
       ],
       "status": {
-        "date": "2026-06-16",
-        "fact": "Jan 2026 concept; a requirements doc and flowchart were asked for. No build found in the repo or Downloads. Dormant since Q1 2026",
-        "source": "JARVIS/wiki/pages/entities/autism-dating-app.md (ChatGPT memory export, confirmed by Kenneth 2026-06-16)"
+        "date": "2026-11-04",
+        "fact": "Static prototype 'Plainly' built by stark 2026-11-04 (no backend, never deployed, nobody contacted); rendered 0 page errors. The 'AI' match reasons are hand-written. Pitch Council KILL 0-7, parked.",
+        "source": "os/forge/ventures/autism-dating-app/prototype/BUILD-NOTE.md; council/2026-11-04/render/; council/2026-11-04/VERDICT.md"
       },
       "kill_check": null,
-      "council": null
+      "council": {
+        "date": "2026-11-04",
+        "verdict": "KILL",
+        "tally": "0-7",
+        "rounds": 1,
+        "run": "os/forge/ventures/autism-dating-app/council/2026-11-04"
+      },
+      "parked_reason": "Pitch Council KILL 0-7 on 2026-11-04"
     },
     {
       "id": "friday",

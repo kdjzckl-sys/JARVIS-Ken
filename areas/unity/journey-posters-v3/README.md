@@ -1,5 +1,13 @@
 # The Journey (Mon Nov 9): posters v3, twenty more directions (11-30)
 
+> **#13 r8, 2026-11-05 (Kenneth): re-pointed at the Dec 2 Nasdaq visit. TEMPLATE EDITED, NOT RENDERED YET** (RAM 0.9 GB / C: 1.5 GB free; this build needs 2 GB of each).
+> - Lockup "SHU × NASDAQ / × UNITY TRENDSETTERS" (top-left, two lines: one line hits the Unity logo). "THE JOURNEY" is gone.
+> - Flaps WED 12.02 / 2:30-5:00 PM. Guest board: JEFF THOMAS, BRANDIS DESIMONE (NASDAQ), JOHN GAITERS (UNITY), from Erica Bartsch's 11-04 email. Her unnamed fourth executive appears in the tape as "+ SENIOR NASDAQ EXECUTIVES". Jeff's role reads "EVP & Global Head of Listings" (Erica's wording; v1 FACTS still says CRO).
+> - **No location anywhere and never the word "MarketSite"** (Kenneth 11-05). The tape and the bottom label no longer name a room, campus or address. The bottom label reads LIMITED SEATS · APPLY BY TUE 11.10 / SCAN THE CODE TO APPLY.
+> - QR (`make_qr.py` -> `assets/qr-apply.svg`, segno 1.6.1, v3-M) to the application form's short link `https://forms.cloud.microsoft/r/yhc58yDeh2`, on a cream plate under Jeff's photo.
+> - Partners = the co-sponsor clubs. **Black Men of Standard is still missing**: its logo is `BMSlogo.JPG` on Mazaiah Brown-Height's 11-03 reply in SHU Outlook. Save it as `assets/logos/bms.jpg`, add a `prep_logos.py` entry (dark version) and a fifth `.mark`, then render.
+> - Render when RAM and C: are both >= 2 GB: `py build.py --only 13 --scale 3 --png`, then `py build.py --only 13 --scale 3 --png --variant tower,floor,hall`. Ship by hand as `Downloads/Unity-Journey-Posters/v3/journey-13-split-flap-r8[-tower|-floor|-hall].{jpg,png}`. The r7 files stay.
+
 > **MOVED 2026-11-03: the event is now Wed Dec 2, 2:30 PM** (Kenneth to the cabinet, cc Gaiters). Every poster here hand-sets "11.09", so all 20 are dead as they stand. Re-render only after the Dec 2 speaker and room are confirmed in writing, and not while C: is under 2 GB free or RAM under 2 GB. See `../journey-campaign/CAMPAIGN.md`.
 >
 > **HOLD 2026-10-29 (OUTCRY): Jeff Thomas is OUT for Nov 9** (Dawn Padilla, Nasdaq, 13:36 ET: "He is no longer available to stop at Seton Hall"). Every poster here names Jeff, including #13, which was re-rendered 10-29 13:53 with no flap split, no 09:30 row and no QR placeholder. Don't post, print or re-render any of them until Kenneth and Gaiters settle the replacement. See `../journey-campaign/CAMPAIGN.md`.
