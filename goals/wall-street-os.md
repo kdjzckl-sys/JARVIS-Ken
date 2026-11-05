@@ -16,6 +16,25 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-04, stark, 21st pass)
+Re-verified, no change from the 20th pass earlier today - nothing to check off. Lessons ledgers
+named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
+still do not exist at those paths, consistent with every prior pass. `mcp__neon__list_projects`
+(unscoped, limit 50): still exactly the same 5 projects (Auctus-Portal / Alt-Ego /
+auctus-portal-verify / WOW Brand Cockpit / Rev Engine), no wall-street-os project - Postgres
+parity stays blocked on Kenneth's hands item 4. Worktree (`wso-worktree-stark`) confirmed clean on
+`feat/accounts-connectors` @ `173bc22` via `git status --short -b` + `git log -1`, same commit as
+the 20th pass, unchanged. Session opened under the handoff pulse hook's low-memory warning again
+(hook's cached figure: 2091MB free, floor 1500, commit 93%, battery 27%); live-checked rather than
+trusting the cache - `Get-CimInstance Win32_OperatingSystem` showed **1537MB free, commit 90.3%** -
+only a ~37MB margin over the 1500 floor, one of the tightest readings on record (behind only the
+17th pass's 998MB and close to the 13th pass's 1548MB "tightest yet" note). Did git-only/MCP-read
+verification only - no build, no npm install, no new subagents (the pulse hook also explicitly
+instructed no subagents/workflows/renders this pass). **Still leaving the W2 checklist box
+unchecked** - same three commands still pending a pass with real RAM headroom (and the laptop
+plugged in): `npm run check:receipts && npm run typecheck && powershell -File
+bin/loops/gates/wall-street-os-smoke.ps1 -AppDir C:\Users\lionelke\Downloads\wso-worktree-stark`.
+
 ## Status note (2026-11-04, stark, 20th pass)
 Re-verified, no change from the 19th pass earlier today - nothing to check off. Session opened
 under the handoff pulse hook's low-memory warning again (hook's cached figure: 2124MB free, floor
