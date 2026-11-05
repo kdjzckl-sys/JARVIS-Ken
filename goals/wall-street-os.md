@@ -16,6 +16,46 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-05, stark, 27th pass)
+**Verified increment: checked off W4/R3 (5-touch/18-day cadence as drafts, Beat Relip).**
+Lessons ledgers named in this run's brief (`bin/loops/lessons/wall-street-os.md`,
+`bin/loops/lessons/stark-content.md`) still do not exist at those paths. Live RAM check first:
+~2822MB free, floor 1500, commit 82.2%, battery 100%/charging - a safe band, same as the
+24th/25th passes' readings. Worktree (`wso-worktree-stark`) confirmed clean on
+`feat/accounts-connectors` @ `bfd7884` (the 26th pass's commit) before touching anything.
+Picked up exactly where the 26th pass left off: its code (`lib/outreach/cadence.ts`,
+`lib/integrations/cadence-scheduler.ts`, the three `/api/outreach/cadence/...` routes) had a
+clean `tsc --noEmit` but no offline test and no smoke-gate confirmation, left unchecked per this
+project's no-unverified-green rule. Wrote `scripts/check-cadence.ts` (new `check:cadence` script,
+same shape as `check-radar.ts`): pure-function coverage of `computeTouches` (day 0/4/9/13/18
+spacing), `hasReplySince` (a reply before the cadence started never blocks it; one at/after the
+start does), and `decideTouch` (a stopped cadence never fires even with a past-due touch, a null
+activity log returns `no-company`, a reply wins over a due touch, a drafted touch is skipped in
+favor of the next one, every-touch-drafted returns `no-due-touch` rather than re-firing) - plus
+CRUD + workspace-isolation assertions on `startCadence`/`stopCadence` using a seeded connector
+grant (`saveConnection` with a far-future `expiresAt`, and `AUTH_SECRET` set before import so the
+token vault is ready) so `accessToken()` resolves locally and never reaches the OAuth refresh
+path: no connector grant throws `NotConnectedError` without writing a record, an invalid
+recipient is rejected before any state is written, a second start on an already-active company
+409s, stopping 404s when there's nothing active, a stopped company can be restarted, and two
+workspaces starting a cadence on the identical company id never collide or leak into each other.
+34/34 PASS. Deliberately did NOT test `runDueTouch` itself (the only path that calls
+`gmailCreateDraft`/`outlookCreateDraft`) - that needs a live mailbox and is out of scope for an
+offline check; its effect is exercised in production by the existing single-draft route's own
+test coverage of those same two adapters.
+Re-ran the three pre-existing offline suites for regressions: `check:accounts` 18/18 PASS,
+`check:radar` 22/22 PASS, `check:receipts` 11/11 PASS - all unchanged. `npm run typecheck`: exit
+0. Re-checked RAM immediately before the build (2908MB free, holding steady, commit 81.6%) then
+ran `powershell -File bin/loops/gates/wall-street-os-smoke.ps1 -AppDir C:\Users\lionelke\Downloads\wso-worktree-stark`:
+**SMOKE GATE: GO, exit 0** - build green with all three new cadence routes listed in the route
+table, boot ~1s, pagination, advisory-parked 404, login shell, Auth.js providers route all PASS.
+Committed (8552d93) on `feat/accounts-connectors`; not pushed. **Checked the W4/R3 box off** -
+code + offline test + typecheck + smoke gate all green, matching the bar every other DONE item on
+this checklist was held to. Did not touch Postgres parity (still blocked on Kenneth's hands item
+4 - not re-checked this pass, no reason to expect it changed) or the other two Beat Relip items
+(W1 neutrality check, R2 exclusivity ledger), per the instruction to make ONE verified increment
+and stop.
+
 ## Status note (2026-11-05, stark, 26th pass)
 **Not checked off yet — code landed, verification incomplete this pass (ran out of session
 budget).** RAM healthy (~3289MB free, floor 1500, battery 100%/charging). Re-confirmed
@@ -664,9 +704,25 @@ don't touch that checkout's git). All four are code-only, local backend, no Kenn
       directions, log append + per-workspace cap). check:accounts re-run: 18/18 still PASS (no
       regression). tsc clean. Smoke gate GO (exit 0, build green including the new /api/radar route,
       boot, pagination, advisory-parked, login, Auth.js providers).
-- [ ] **5-touch / 18-day cadence as DRAFTS (W4, R3)** - a sequence writes up to 5 drafts over 18 days into the
-      user's own connected mailbox via the existing draft path; it stops the moment reply sync records a reply.
-      No send scope, no send endpoint; the existing refusal checks must still pass unchanged.
+- [x] **5-touch / 18-day cadence as DRAFTS (W4, R3)** - DONE 2026-11-05 (feat/accounts-connectors
+      8552d93, wso-worktree-stark; built on top of bfd7884 from the prior pass same day). A
+      sequence writes up to 5 drafts over 18 days into the user's own connected mailbox via the
+      existing draft path; it stops the moment reply sync records a reply. No send scope, no send
+      endpoint; the existing refusal checks pass unchanged. This pass added the piece the prior
+      pass left pending: `scripts/check-cadence.ts` (new `check:cadence` script, 34/34 offline
+      assertions, no network) covering `computeTouches`/`hasReplySince`/`decideTouch` as pure
+      functions (day-0/4/9/13/18 spacing, a pre-start reply never blocking, a stopped cadence
+      never re-firing, a drafted touch never re-drafted) plus CRUD + workspace-isolation on
+      `startCadence`/`stopCadence` via a seeded connector grant (`saveConnection` with a
+      far-future `expiresAt`) so `accessToken()` never reaches the network - no draft is ever
+      actually created in this check, since `runDueTouch` (the only path that calls
+      `gmailCreateDraft`/`outlookCreateDraft`) needs a live mailbox and is out of scope for an
+      offline test. Re-ran `check:accounts` (18/18), `check:radar` (22/22), `check:receipts`
+      (11/11) - no regressions. `npm run typecheck`: exit 0. Smoke gate: **GO**, exit 0 - build
+      green with all three new routes listed (`/api/outreach/cadence/[companyId]`,
+      `.../start`, `.../stop`), boot ~1s, pagination, advisory-parked 404, login shell, Auth.js
+      providers all PASS. RAM checked live before the build (2908MB free, floor 1500, commit
+      81.6%, battery 100%/charging) - safe band, consistent with the 24th/25th passes.
 - [ ] **Neutrality check (W1)** - one check that walks every export dataset and both refresh/clone paths and
       proves no private row (`co_imp_*`, imported contacts, stages, activities, outreach, outcomes, the new
       activity log) of workspace A is readable from workspace B. Mutant: dropping the private filter fails it.
