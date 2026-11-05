@@ -438,3 +438,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-04 18:15 | podcast read: claim-vs-instrument question persists (VVV -50%, Binance MiCA denial, EF treasury opacity) — 46th stale pull; GEV -9% Texas moratorium is today's live equity parallel | slug: markets-podcast
 - 2026-11-04 18:16 | podcast read: 47th consecutive stale pull confirmed (2nd invocation today) — Spotify index ceiling ~Jul 6 unchanged; claim-vs-instrument + GEV regulatory parallel to Binance MiCA | slug: markets-podcast
 - 2026-11-05 18:15 | podcast read: 48th consecutive stale pull — Spotify index ceiling ~Jul 6 unchanged; claim-vs-instrument persists; no new episodes since 2026-07-06 | slug: markets-podcast
+- 2026-11-05 07:45 | premarket read: post-Dem-sweep digestion, futs flat ES ~7,735 +0.19%, Nasdaq lags chips/AI-infra, GEV -10.6% Wed pressure no recovery, Brent +1% partial bounce, 10Y 4.894%, claims 08:30 ET is the morning catalyst | slug: markets-premarket

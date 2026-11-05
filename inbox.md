@@ -404,3 +404,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-05 07:18] clipping ingested (auto): **Designing Benchmarks for Knowledge Work**
 - [2026-11-05 07:26] clipping ingested (auto): **Learning to Learn from Multimodal Experience**
 - [2026-11-05 07:31] clipping ingested (auto): **Using profiles of cognitive capability to assess AI suitability for workplace tasks**
+[2026-11-05 07:49] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.34, turns=20, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-11-05T07-45-40.log)
