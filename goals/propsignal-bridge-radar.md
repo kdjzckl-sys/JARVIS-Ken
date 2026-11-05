@@ -464,6 +464,48 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       false-positived on the word "merge" appearing anywhere in the same shell command as `git` (its
       tree-writing-verb regex matches "merge" without anchoring to an actual `git merge` subcommand) --
       worked around by rewording the commit message; worth a narrower regex if this recurs.
+      **DONE (pass 3) 2026-11-05 (stark):** blocker (1) from the note above, now that `bridge_owner_row.py`
+      (pass 2) supplies real `owner_key`/`territory` fields to merge onto a row. Pre-flight: RAM ok (1967-2993
+      MB free across the pass, floor 1500); C: ~1.84-1.98 GB free throughout -- under the 3 GB
+      worktree-creation floor, but no new worktree needed (reused the existing one) and this is pure-module
+      plus one shared-file wiring change, consistent with the standing note that items 4+ are safe under disk
+      pressure. Confirmed via `git worktree list` the main checkout at `Prop-Signal-AI` stayed on
+      `goal/2026-10-28-masterpiece`, untouched, before and after. Wrote `exclusivity_store.py` (new, IMPURE by
+      design -- the local var/ JSONL persistence behind `exclusivity_ledger.py`'s pure `check()`/`reserve()`,
+      same reasoning `connectors/rentcast_budget.py` already documents for its own ledger: a local file needs
+      no credentials/network and fails closed, not open, when absent; `var/` is already gitignored so nothing
+      leaks). Wired `scripts/verify_rtxl_handoff.py::gate_check()` (kept PURE per its own docstring -- it now
+      takes `client`/`exclusivity_rows` as plain arguments, never reads a file itself) with a new
+      `bridge_exclusivity_problems()` clause mirroring checklist item 6's `bridge_recheck_*` pattern exactly:
+      a "Private Loan Maturing" row with no `owner_key`/`territory` -> `bridge_exclusivity_missing`; with
+      those fields but no `--client` given -> `bridge_exclusivity_no_client`; checked against the ledger via
+      `exclusivity_ledger.check()` (unchanged) -> `bridge_exclusivity_blocked` on a conflict. `run_gate()`
+      (the impure CLI wrapper, where file I/O already lived) now loads the ledger via
+      `exclusivity_store.load()`, and on a clean PASS reserves every keyed bridge row against `--client` via
+      `exclusivity_store.append()` -- a row that doesn't ship must not consume another client's window, so a
+      dirty gate reserves nothing. Added `--client NAME` to `main()`. Verified myself:
+      `scripts/test_exclusivity_store.py` (7 checks: absent-file-is-empty, append/load round-trip, two rows
+      don't clobber, a torn line is skipped not raised, and append()'s row shape matches
+      `exclusivity_ledger.reserve()`'s own shape bit-for-bit) and `scripts/test_bridge_exclusivity_gate.py`
+      (14 checks: non-bridge row untouched, missing-fields case, no-client case, empty-ledger ALLOWED,
+      same-client no-conflict, different-client-in-window BLOCKED, different-territory no-conflict,
+      expired-window ALLOWED-again, a load-bearing mutant removing the gate clause, and a `run_gate()`-level
+      check with `gate_check` monkeypatched clean/dirty proving the reservation only fires on a true PASS)
+      both pass as `python -m scripts.test_*` and `python -m pytest`. Re-ran all 10 bridge-radar suites
+      together via one `pytest` invocation (adding these two to the 8 from pass 2) -- all green; also ran
+      `scripts/test_verify_rtxl_handoff.py` (the large existing suite for the file I edited) and the broader
+      `pytest scripts/` (excluding the same pre-existing pandas-import-error modules checklist item 6 already
+      named) -- 161 passed, the same single pre-existing `test_signal_provenance.py` failure (unrelated,
+      predates this branch) and nothing new broken. Committed on `feat/bridge-radar` (`26db1e6`, worktree
+      only -- main checkout at `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece`; push, merge
+      and send all untouched). **Still leaving this item unchecked**: blocker (2) -- a real caller that
+      produces these merged rows from an actual ACRIS pull instead of hand-built fixtures, so a live
+      "Private Loan Maturing" row would ever actually carry `owner_key`/`territory` on a real hand-off CSV --
+      is not done this pass. That caller does not exist anywhere yet (there is no live discovery/build script
+      that calls `bridge_signal.evaluate()` against a real ACRIS pull at all; the signal is still only
+      exercised by fixture tests, same as every bridge-radar module so far). Until it exists, every real
+      "Private Loan Maturing" row the gate ever sees will correctly fail `bridge_exclusivity_missing` -- that
+      is the honest state, not a bug.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before

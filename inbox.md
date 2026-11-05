@@ -407,3 +407,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-05)
 [2026-11-05 02:51] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-04-markets-preclose.md (turns=15, cost=$1.7347)
 [2026-11-05 03:04] bmw ran — JARVIS/wiki/raw/agents/bmw/2026-11-05-njny-ib-pe.md (turns=23, cost=$4.7489)
+[2026-11-05 03:05] ⚠️ bmw shipped JARVIS/wiki/raw/agents/bmw/2026-11-05-njny-ib-pe.md at 11/20, retry skipped (cap=3.25 median=4.47) - weakest: specificity (Only 6 accounts were delivered, against 15 requested and the rubric's 25. HQ, headcount and a fit line are given for each, but none of the decision-makers has a LinkedIn URL, and the Safanad CFO is contested, so the list falls below the 15-company floor for a 3.)
