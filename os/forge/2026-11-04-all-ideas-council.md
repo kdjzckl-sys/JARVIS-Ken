@@ -163,3 +163,6 @@ Status values: queued / clerk / seats / tally / verdict / done.
   ultron brief staged: os/forge/routed/2026-11-04-ultron-altego-code-issuance-gate.md (audit skeleton-first ->
   os/forge/audits/2026-11-04-altego-code-issuance-gate.md). **Order when the box clears: ultron gate FIRST (live auth hole), then autism
   jobs (fresh) -> andreessen -> hoffman -> musk.** 18:50 read: 106 MB free, commit 96.8%, AC OFFLINE 21%. Nothing dispatched.
+- 11-05 14:05 Kenneth "continue". Box: AC offline 31%, 1,468 MB, commit 81%, 3 claude.exe (he closed tabs). Push relay re-armed. The first ultron
+  dispatch was REFUSED by the ram-floor hook (1,088 MB). Kenneth chose to close apps himself. Re-check 1,691 MB: **ultron code-issuance
+  gate DISPATCHED** (battery 23%, on battery with Kenneth present). Then autism jobs (fresh) -> andreessen -> hoffman -> musk.

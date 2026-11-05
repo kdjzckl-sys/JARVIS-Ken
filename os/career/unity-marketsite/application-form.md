@@ -23,6 +23,7 @@ Built 2026-11-05 at Kenneth's request. This is the source of truth for the live 
 - Held distribution email: `distribution-draft.md`.
 
 ## Rules the copy follows
+- **No location, and never the word "MarketSite"** (Kenneth, 11-05 PM). Applied to the live form (title + description, plain and rich-text fields, API-verified: 0 matches across the form and all 18 questions) and to `distribution-draft.md`. The OneDrive résumé folder Forms created still carries the old title; applicants never see it.
 - The form names no Nasdaq executive. Erica's email carries a Nasdaq internal-use footer, so the public copy says "senior Nasdaq executives."
 - No Nasdaq logo, wordmark or colour (Unity rule).
 - The resume upload forces the form to "Only people in my organization can respond." That's fine, because every partner club is SHU. Files land in Kenneth's SHU OneDrive under `Apps/Microsoft Forms/<form title>/`.
@@ -34,10 +35,10 @@ Built 2026-11-05 at Kenneth's request. This is the source of truth for the live 
 - Thank-you message: "Thanks for applying. We'll email everyone by Friday, November 13."
 
 ## Title
-Nasdaq MarketSite Visit: Student Application
+Nasdaq Visit: Student Application
 
 ## Description
-Unity Trendsetters is bringing a group of Seton Hall students to Nasdaq MarketSite at 4 Times Square on Wednesday, December 2, 2026, from 2:30 to 5:00 p.m. The afternoon includes a conversation with Unity founder John Gaiters and senior Nasdaq executives, a guided tour of MarketSite, and the live closing bell.
+Unity Trendsetters is bringing a group of Seton Hall students to Nasdaq on Wednesday, December 2, 2026, from 2:30 to 5:00 p.m. The afternoon includes a conversation with Unity founder John Gaiters and senior Nasdaq executives, a guided tour, and the live closing bell.
 
 Please note: there is a select number of seats for this visit. Applying does not guarantee a spot. We'll choose a small group from everyone who applies.
 

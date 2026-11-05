@@ -1,4 +1,4 @@
-# Distribution email: Nasdaq MarketSite application (HELD, draft only)
+# Distribution email: Nasdaq visit application (HELD, draft only)
 
 Drafted 2026-11-05 by OUTCRY. Kenneth sends it himself from SHU Outlook. **Do not send until Dean Schild has confirmed Dec 2 with Erica Bartsch.**
 
@@ -7,14 +7,15 @@ Drafted 2026-11-05 by OUTCRY. Kenneth sends it himself from SHU Outlook. **Do no
 - Entrepreneurship Club: Kenneth is its Head of Partnerships, so he posts it there himself.
 - Cc'ing Schild keeps the dean inside the process he told Erica he'd coordinate ("Let me coordinate with the club leaders").
 - Link: the long form below works. For a group chat, the short link from the designer's **Collect responses > Copy link** reads cleaner. It's the same form.
+- RULE (Kenneth, 11-05): no location and never the word "MarketSite" in anything public.
 
 ---
 
-**Subject:** Nasdaq MarketSite visit: student application (closes Nov 10)
+**Subject:** Nasdaq visit: student application (closes Nov 10)
 
 Hi all,
 
-Nasdaq is hosting our group at MarketSite in Times Square on Wednesday, December 2, from 2:30 to 5:00 p.m. Students will hear from John Gaiters and senior Nasdaq executives, tour MarketSite, and watch the closing bell live.
+Nasdaq is hosting our group on Wednesday, December 2, from 2:30 to 5:00 p.m. Students will hear from John Gaiters and senior Nasdaq executives, take a guided tour, and watch the closing bell live.
 
 Seats are limited, so we're filling them through a short application instead of first come, first served. Could you share it with your members?
 
