@@ -15,6 +15,13 @@ Built 2026-11-05 at Kenneth's request. This is the source of truth for the live 
 - A limited-seats disclaimer goes in the description.
 - More get-to-know questions, because there are no interviews.
 
+## Kenneth's calls (2026-11-05, afternoon)
+- **Résumés are for selection only.** No opt-in to share them with the co-sponsors, even though the 11-03 "Next Steps" email to Jabarin/Stanway/Boateng floated one. Never pass a résumé to a club.
+- **Entrepreneurship Club** is added to Q5.
+- **Unity banner on.** Style = layout "Centered Box with Minimal Text" (API `SmallCard`), custom image `areas/unity/form-header-1600x400.png`, so the wordmark sits as a header on the card and the title is beneath. Forms set the accent to #131313 (black buttons). "Paper" stretched the banner across the whole background and hid it behind the card; "Stacked Card" covered it with a grey title box. Both were rejected.
+- Pre-send checks closed: "Black Men of Standard" is the club's own spelling (Brown-Height's 11-03 thread, plus SHU's Campus Belonging & Community Committee mailing of 11-04). Nov 10 / Nov 13 conflict with nothing Kenneth told Schild (his 09:32 reply names no date). STILL OPEN: Schild confirming Dec 2 with Erica (his last word was 11-05 07:32, "Let me coordinate with the club leaders and get back to you").
+- Held distribution email: `distribution-draft.md`.
+
 ## Rules the copy follows
 - The form names no Nasdaq executive. Erica's email carries a Nasdaq internal-use footer, so the public copy says "senior Nasdaq executives."
 - No Nasdaq logo, wordmark or colour (Unity rule).
@@ -45,7 +52,7 @@ Applications close Tuesday, November 10 at 11:59 p.m. We'll email everyone by Fr
 2. **Cell phone number** (R, text)
 3. **Class year** (R, choice): Freshman / Sophomore / Junior / Senior / Graduate student
 4. **Major(s) and minor(s)** (R, text)
-5. **Which of these organizations are you part of? Select all that apply.** (R, multi-select): Unity Trendsetters / High Finance Club / Hall Street Fund / ALPFA / Black Men of Standard / None of these, plus an Other option
+5. **Which of these organizations are you part of? Select all that apply.** (R, multi-select): Unity Trendsetters / High Finance Club / Hall Street Fund / ALPFA / Black Men of Standard / Entrepreneurship Club / None of these, plus an Other option. (Entrepreneurship Club added 11-05 PM, Kenneth: it co-sponsored the original Nov 9 plan.)
 6. **Do you hold an officer or leadership role in any student organization? If so, which one and what role?** (optional, text)
 7. **Upload your resume** (R, file upload, 1 file, 10 MB, Word or PDF). Subtitle: "PDF preferred."
 8. **LinkedIn profile URL** (optional, text)
