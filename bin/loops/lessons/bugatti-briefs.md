@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-10-28-vc-council-lens-refresh-1.md|22186|20261030165104 -->
+<!-- reflect-artifact: test-write.txt|61|20261104121433 -->
 ## Lessons (newest first)
 - [les-00018] helpful=0 harmful=0 seen=2026-10-30 [2026-10-30] When a dated item decides whether a source counts as "in window" or "stale", take its date from the body, byline or a primary listing rather than page metadata, and mark any date you could not confirm that way as unverified in the line itself and in the VERIFY line. In this artifact, Sequoia's essay shows 2026-10-21 in its metadata but is really 2026-03-05. Foundation Capital's page shows 2026-10-28, which looks like a re-render, so its publish date is recorded as "unconfirmed". The Andreessen video date of 2026-10-22 comes from a search listing only, so it is flagged "date unverified". Without these checks, three out-of-window items would have counted as fresh and changed the seat-staleness verdicts.
 - [les-00017] helpful=0 harmful=0 seen=2026-10-29 [2026-10-29] When a quoted statistic is the load-bearing line of downstream content, read the source page first-hand and report whether it cites any underlying source. Then recompute the figure under the competing definitions of its terms, and give the fix as attribution or a sourced replacement. In the artifact, "6:1" is verbatim in Sequoia's essay but uncited. Gartner's IT-only cut gives about 1.1-1.3:1. The brief tells Script 39 to attribute it to Sequoia or swap to a16z's sourced $300B vs $13T pair.
