@@ -741,7 +741,8 @@ ML = dict(
     "Finance and real estate: **Wall Street OS** (M&A deal origination), **Rev Engine** (lead-gen SaaS), **The Student as a Stock** (students valued as securities), **PropSignal** (distressed-property signals), **Tempo** (sales-cycle compression), **ReviveIQ** (dead-lead reactivation), **ListingAI** (AI listing copy), and **re-lead-ai** (AI lead response).",
     # 2026-11-04 (Kenneth: "make the font bigger", master only, "cut lines to reach 10pt"): ListingAI,
     # re-lead-ai and Holdfast descriptions shortened; "possible Hult Prize 2027 entry" dropped. Every
-    # venture is still named.
+    # venture is still named. Measured: these bought 0.03" only (MASTER stays 9.75pt, 0.43"); 10pt
+    # needed 3 more lines of content cuts, and Kenneth chose "Keep 9.75pt" (2026-11-04).
     "AI and social impact: **Keel** (approval-gated AI assistant), **FRIDAY** (live meeting copilot), **WARRANT** (EU Cyber Resilience Act compliance), **Holdfast** (student retention), and an **AI-matched dating app** for autistic adults.",
   ],
 )
