@@ -288,6 +288,69 @@ for c in COLS:
     S.column_dimensions[c].width = 11
 S.freeze_panes = "D16"
 
+# ------------------------------------------------------------------ DCF tab: bridge from the 5-year DCF to the 11-year scenarios (live)
+DC = wb["DCF"]
+b0 = 67
+band(DC, b0, "Bridge: 5-year DCF to the 11-year scenario value (same FY26-30 cash flows)", "B", "M")
+for c, hh in zip("BCDEFG", ["Step", "WACC", "Terminal value at end-FY30 ($mm)", "Value per share", "Implied exit multiple (x FY30 EBITDA)",
+                            "Implied perpetual growth"]):
+    put(DC, f"{c}{b0 + 1}", hh, font=F(bold=True))
+W1, W75 = "$D$43", "Scenarios!$D$8"
+N_, U30, E30, G_, EXITM = "$D$50", "$K$24", "$K$25", "Inputs!$D$40", "Inputs!$D$41"
+BR = "-Inputs!$D$20+Inputs!$D$21"
+pv5 = lambda w: f"SUMPRODUCT($G$31:$K$31,1/(1+{w})^$G$32:$K$32)"
+fb = frows["Base"]
+idx = f"Scenarios!$I${HR + 1}:$N${HR + 1}"
+tv30_base = (f"SUMPRODUCT(Scenarios!$I${fb['fcf']}:$N${fb['fcf']},1/(1+{W75})^({idx}-($K$30+0.5)))"
+             f"+Scenarios!$D${blocks['Base']['tv']}/(1+{W75})^(Scenarios!$N${HR + 1}-$K$30)")
+steps = [
+    ("1. 5-year DCF as built, perpetuity growth (beta 1.00)", W1, f"{U30}*(1+{G_})/({W1}-{G_})", "Matches DCF!D58"),
+    ("1. 5-year DCF as built, exit multiple (beta 1.00)", W1, f"{E30}*{EXITM}", "Matches DCF!E58"),
+    ("2. Same, discount rate at beta 0.75: perpetuity growth", W75, f"{U30}*(1+{G_})/({W75}-{G_})", "Only the WACC changes"),
+    ("2. Same, discount rate at beta 0.75: exit multiple", W75, f"{E30}*{EXITM}", "Only the WACC changes"),
+    ("3. Terminal value = 11-year Base's FY31-36 cash flows + FY36 terminal value", W75, tv30_base, "Equals the 11-year Base scenario"),
+    ("4. Add the bear (25%) and buy-case (25%) paths: probability-weighted", W75,
+     f"(Scenarios!$D${out['wv']}*Inputs!$D$19+Inputs!$D$20-Inputs!$D$21-{pv5(W75)})*(1+{W75})^{N_}", "Equals the 11-year weighted value"),
+]
+brow = {}
+for i, (lab, w, tv, note) in enumerate(steps, start=b0 + 2):
+    put(DC, f"B{i}", lab, font=F(bold=i >= b0 + 6))
+    put(DC, f"C{i}", f"={w}", '0.00%')
+    put(DC, f"D{i}", f"={tv}", MM)
+    put(DC, f"E{i}", f"=({pv5(w)}+D{i}/(1+C{i})^{N_}{BR})/Inputs!$D$19", USD, F(bold=i >= b0 + 6))
+    put(DC, f"F{i}", f"=D{i}/{E30}", MULT)
+    put(DC, f"G{i}", f"=(D{i}*C{i}-{U30})/(D{i}+{U30})", '0.00%')
+    put(DC, f"M{i}", note, font=F(color=GREY, size=9))
+    brow[i - b0 - 1] = i
+c0 = b0 + 9
+for j, (lab, f) in enumerate((
+        ("check: step 1 perpetuity equals DCF!D58 (should be 0)", f"=ROUND(E{brow[1]}-$D$58,6)"),
+        ("check: step 1 exit multiple equals DCF!E58 (should be 0)", f"=ROUND(E{brow[2]}-$E$58,6)"),
+        ("check: step 3 equals the 11-year Base value (should be 0)", f"=ROUND(E{brow[5]}-Scenarios!$D${blocks['Base']['vps']},6)"),
+        ("check: step 4 equals the 11-year weighted value (should be 0)", f"=ROUND(E{brow[6]}-Scenarios!$D${out['wv']},6)"))):
+    put(DC, f"B{c0 + j}", lab)
+    put(DC, f"E{c0 + j}", f, USD)
+put(DC, f"B{c0 + 5}", "Reading it: the 11-year scenarios are equivalent to a 5-year DCF at the beta-0.75 WACC with a terminal value of the implied multiple "
+                      "and growth shown in step 4. The rest of the gap to the as-built 5-year DCF is the discount rate (step 2).", font=F(color=GREY, size=9))
+
+# ---- separate check: perpetual growth starting after FY2025 (single stage, no FY26-30 forecast)
+g0 = c0 + 7
+band(DC, g0, "Check: perpetual growth from FY2025 (single stage, no FY26-30 forecast)", "B", "M")
+for c, hh in zip("BCDEFG", ["Case", "WACC", "Enterprise value ($mm)", "Value per share", "EV / FY26E EBITDA", "Perpetual growth"]):
+    put(DC, f"{c}{g0 + 1}", hh, font=F(bold=True))
+U26, STB = "$G$24", "$D$29"
+gordon_rows = {}
+for j, (lab, w) in enumerate((("Beta 1.00 (as-built WACC)", W1), ("Beta 0.75 (the recommendation's WACC)", W75)), start=g0 + 2):
+    put(DC, f"B{j}", lab)
+    put(DC, f"C{j}", f"={w}", '0.00%')
+    put(DC, f"G{j}", f"={G_}", '0.0%')
+    put(DC, f"D{j}", f"={U26}*{STB}/(1+C{j})^({STB}*0.5)+{U26}*(1+G{j})/(C{j}-G{j})/(1+C{j})^({STB}-0.5)", MM)
+    put(DC, f"E{j}", f"=(D{j}{BR})/Inputs!$D$19", USD, F(bold=True))
+    put(DC, f"F{j}", f"=D{j}/$G$25", MULT)
+    gordon_rows[lab] = j
+put(DC, f"B{g0 + 5}", "FY26E unlevered FCF grows at the perpetual rate from FY2027; only the part of FY26 after the valuation date is counted. "
+                      "It ignores the FY27-30 ramp, so treat it as a floor-type check, not a target.", font=F(color=GREY, size=9))
+
 # ------------------------------------------------------------------ Summary
 M = wb.create_sheet("Summary", 0)
 put(M, "B2", "Northrop Grumman (NYSE: NOC)", font=F(bold=True, size=20, color=NAVY))
@@ -488,6 +551,6 @@ wb.active = 0
 wb.calculation.fullCalcOnLoad = True
 wb.save(OUT)
 import json
-json.dump({"blocks": blocks, "out": out, "wr": wr, "HR": HR, "sens_rows": sens_rows, "scen": {k: {kk: vv for kk, vv in v.items() if kk != "note"} for k, v in SCEN.items()}, "DA": DA},
+json.dump({"blocks": blocks, "out": out, "wr": wr, "HR": HR, "sens_rows": sens_rows, "gordon_rows": gordon_rows, "scen": {k: {kk: vv for kk, vv in v.items() if kk != "note"} for k, v in SCEN.items()}, "DA": DA},
           open(SCR + "/out/pitch_layout.json", "w"), indent=1)
 print(OUT)

@@ -98,6 +98,19 @@ for lab, row in lay["sens_rows"].items():
     facts["sens"][lab] = xl
     print(f"sens {lab[:40]:40s} excel ${xl:8.2f}  python ${expect[lab]:8.2f}  {'OK' if ok else 'MISMATCH'}")
 
+# ---- single-stage check: perpetual growth from FY2025
+u26 = D["G24"].value
+facts["gordon"] = {}
+for lab, row in lay["gordon_rows"].items():
+    w = wacc(1.0) if lab.startswith("Beta 1.00") else wacc(.75)
+    ev = u26 * stub / (1 + w) ** (stub / 2) + u26 * (1 + tg) / (w - tg) / (1 + w) ** (stub - .5)
+    mine = (ev - debt + cash) / sh
+    xl = D[f"E{row}"].value
+    ok = abs(mine - xl) < .005
+    bad += not ok
+    facts["gordon"][lab] = xl
+    print(f"gordon {lab:40s} excel ${xl:8.2f}  python ${mine:8.2f}  {'OK' if ok else 'MISMATCH'}")
+
 summ = {M[f"B{r}"].value: M[f"C{r}"].value for r in range(6, 30) if M[f"B{r}"].value}
 vt = {M[f"B{r}"].value: [M[f"{c}{r}"].value for c in "CDEF"] for r in range(33, 39)}
 facts["summary"], facts["valtable"] = summ, vt

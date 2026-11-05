@@ -394,3 +394,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-04 23:57] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-04-extro-daily-refire.md (turns=31, cost=$2.7093)
 [2026-11-04 23:58] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-04-extro-daily-refire.md at 11/20, retry skipped (cap=2 median=2.89) - weakest: actionability (The brief only describes the three drafts and never shows their text, so none can be checked as sendable; also, Joe's draft needs the FOMC model re-run before sending, Ashley's channel is unverified, and the Soeun and Joe hooks are about Kenneth's projects rather than tied to the recipient.)
 [2026-11-05 00:21] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.688)
+- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-05): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+- [2026-11-05 00:25] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-11-05 00:26] clipping ingested (auto): **A Roadmap to Impactful Pluralistic Alignment Research**

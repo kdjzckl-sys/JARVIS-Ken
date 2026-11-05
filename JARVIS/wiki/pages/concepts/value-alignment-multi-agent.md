@@ -2,8 +2,8 @@
 title: Value Alignment in Multi-Agent Systems
 type: concept
 created: 2026-06-30
-last_updated: 2026-06-30
-sources: [2026-06-30-modelling-human-values-for-value-aware-multi-agent-systems]
+last_updated: 2026-11-05
+sources: [2026-11-05-a-roadmap-to-impactful-pluralistic-alignment-research, 2026-06-30-modelling-human-values-for-value-aware-multi-agent-systems]
 tags: [value-alignment, multi-agent, social-psychology, formal-model]
 status: stub
 ---
@@ -21,6 +21,10 @@ The discipline of designing and evaluating multi-agent systems so that agent beh
 3. **Computational semantics** — formal definitions enabling machine reasoning about values, not merely descriptive taxonomies.
 
 Demonstrated on a real-world scenario. Roadmap for "values as first-class constructs" frames this as foundational infrastructure for value-aware planning, negotiation, and accountability.
+
+## Deployment gap
+
+As of 2026-07, no frontier lab has publicly shipped pluralistic alignment in training or evaluation (2026-11-05-a-roadmap-to-impactful-pluralistic-alignment-research). This is the specialization called [[pluralistic-alignment]]: while this page covers the formal MAS value-modeling problem, pluralistic alignment addresses the cross-user diversity problem in deployed LLMs — whose values should the system serve? The audit finding is market-level evidence that formal value alignment research has not yet reached production.
 
 ## Relationship to adjacent concepts
 
