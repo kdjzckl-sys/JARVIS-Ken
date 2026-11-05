@@ -193,3 +193,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   Push relay re-armed (open ritual). 17:17-17:18: **440 then 409 MB free, commit 92.3%, battery 27%**: post-boot apps reloaded (msedge
   1,279 + 569 MB, Highlight 965, pythonw 1,196 + 556, 4 claude.exe ~650-710 each). **defense-intel CLERK HELD**; two-read watch armed
   (>=1,500 MB twice, 30 s apart, and AC or battery >=20%; exits LOW under 15% on battery). **Resume point unchanged: defense-intel CLERK.**
+  17:25 the watch cleared on RAM (3,629 then 3,223 MB) but at battery 20% discharging, and the handoff pulse said no new subagents
+  (commit 88%, battery 21%). Clerk STILL HELD at the 20%-on-battery line. Watch re-armed to require AC + >=1,500 MB twice.
