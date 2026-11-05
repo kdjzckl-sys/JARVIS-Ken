@@ -11,7 +11,11 @@ Numbers come from `facts.json`, which `../../../modeling/noc-2026-10/pipeline/ve
    - adds the valuation appendix
    - sets pitch order and renumbers
    - makes every font Arial
-4. `render_all.ps1 -Path <out.pptx> -OutDir <dir>` writes one PNG per slide for review. It quits PowerPoint only if it started it.
+4. `py -I update_deck.py <out.pptx> <current.pptx>` brings the team slides up to Q3 2026 and the Nov 4, 2026 price.
+   Every edit is asserted, and the script fails if any known stale string ("Q2 2026 Margin", "[•]", the old price) remains.
+5. `py -I add_changes_slide.py <current.pptx> <final.pptx>` inserts "What Changed Since Our First Review" (Oct 1 to Nov 4, 2026) after slide 6 and renumbers.
+   It takes Oct 1 baselines from Yahoo (price $482.00) and FRED (10-yr 5.24%, BBB 6.19%). The rate effect (+$33/share) comes from `pipeline/rate_effect.py`.
+6. `render_all.ps1 -Path <out.pptx> -OutDir <dir>` writes one PNG per slide for review. It quits PowerPoint only if it started it.
 
 Design rules are in `../../learning/pitchbook/RULES.md`. The logo is Wikimedia Commons "Northrop Grumman logo blue-on-clear 2020": a public-domain text logo, but trademarked, so use it for identification only.
 The photos are reused from the deck and are public domain (USAF, USN, NASA).

@@ -401,3 +401,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-04 19:02] feed-puller dropped 5 new clipping(s) into the triage queue
 [2026-11-04T19:25:51] [P1] ultron escalation — other: Nap Time poster: IG posts manifest public_url verbatim, bypassing the sha256-pinned master; spend cap fails open 11-12; gen on fleet keys. NO-GO for live.  Brief: JARVIS/wiki/raw/agents/ultron/2026-11-04-ai-baby-reels-poster.md
 [2026-11-04 23:00] chairman SKIPPED — daily budget $2 hit (today: $2.10277755)
+[2026-11-04 23:15] chairman SKIPPED — daily budget $2 hit (today: $2.10277755)
+[2026-11-04 23:17] Vision->Ultron (Wire 2): email-sender-auth-spf-dkim-dmarc-arc applies to auctus, jarvis - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-11-04-email-sender-auth-spf-dkim-dmarc-arc.md
+[2026-11-04 23:18] Vision->Ultron (Wire 2b): bus dispatch for email-sender-auth-spf-dkim-dmarc-arc was DENIED by the permission layer - not sent. Ultron mini-audit needs a manual kick (start at bin/outbound/auctus_autosend.py:292-356, open P2-4).
+[2026-11-04 23:18] vision ran — JARVIS/wiki/raw/agents/vision/2026-11-04-email-sender-auth-spf-dkim-dmarc-arc.md (turns=31, cost=$3.0287)

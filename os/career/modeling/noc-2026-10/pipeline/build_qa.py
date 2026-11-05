@@ -132,6 +132,10 @@ q("What's the upside versus the downside?",
 q("Why now?",
   f"The price fell {N['hi52'].lstrip('-')} from the high while fundamentals improved: Q3 beat, 2026 EBIT and EPS guidance raised, record backlog of $109.6bn, book-to-bill of 1.5x. "
   "In the next 12 months the catalysts are FY27 appropriations after the midterms, Sentinel Milestone B, and B-21 entering service in 2027.")
+q("What changed since your October 1 first review?",
+  f"Five things. The stock is up 9% ($482.00 to {N['P']}), including 4.6% on Q3 day. Q3 beat on margins (segment 12.1%), backlog hit a record $109.6B, and 2026 EPS guidance was "
+  "raised for the second time this year. NOC gave a first 2027 outlook of 5% to 7% sales growth with 2028 accelerating. The 10-year fell from 5.24% to 4.95%. And the FY27 budget "
+  "was pushed past the midterms. Be upfront that about $33 of our value comes from lower rates: at October 1 rates the weighted value would be $557, which is a Hold.")
 q("Why not just use the Street median?",
   f"Price targets aren't a valuation, they're opinions about multiples. Five of the six brokers use forward FCF or EBITDA multiples and one uses P/E. None of them uses a perpetuity DCF. "
   f"We built cash flows from sources and then checked our answer against them. The fact that we land near the {N['med']} median is a cross-check, not the method.")
