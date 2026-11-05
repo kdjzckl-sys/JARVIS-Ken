@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-02-daily-networking-pass.md|15380|20260906010100 -->
+<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md|21133|20260906010100 -->
 ## Lessons (newest first)
 - [les-00077] helpful=0 harmful=0 seen=2026-11-04 [2026-11-04] Before listing a "surprising quiet contacts" table, prove each contact's absence from the prior queue by name, and state the structural cause. The 09-02 pass checked all seven overdue-and-unblocked contacts against the 09-01 send queue. It found Droussiotis (same 09-08 add/drop fuse as the queue's #1, Xu) and Wood both missing. It tied the cause to partial enumerations, not draft decay, and it recorded that the two missed files carried the hardest external clocks.
 - [les-00076] helpful=0 harmful=0 seen=2026-11-04 [2026-11-04] When a pass brings in a batch of net-new contacts that share a strategy or role type (e.g., two merger-arb PMs, two research/strategy heads), check the batch for look-alike pairs before assigning send dates. Space each pair at least 10 days apart. Give each a different, contact-specific question, not a name-swapped template, and write the gap and the reasoning into the brief. In the 09-05 pass, Tan (Westchester) and Zoellner (Alpine) were both merger-arb seats. They were set 29 days apart, 10-08 and 11-06, with different questions: "what priced arb spreads" versus "what research taught the desk". Tchir and Rabe, both research/strategy, were set 10 days apart.
