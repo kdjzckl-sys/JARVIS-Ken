@@ -16,6 +16,40 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-05, stark, 26th pass)
+**Not checked off yet — code landed, verification incomplete this pass (ran out of session
+budget).** RAM healthy (~3289MB free, floor 1500, battery 100%/charging). Re-confirmed
+`mcp__neon__list_projects` (unscoped, 50): still the same 5 projects, no wall-street-os -
+Postgres parity (checklist's literal first unchecked item) stays blocked on Kenneth's hands
+item 4. Worked the next workable item instead: **W4/R3 (5-touch / 18-day cadence as drafts)**.
+Read `docs/goal-2026-10-28/RELIP-WEDGES.md` from the main checkout (read-only) for the spec,
+then the existing single-draft route (`app/api/outreach/draft/[companyId]/route.ts`),
+reply-sync (`lib/integrations/sync.ts`), and auto-sync scheduler (`lib/integrations/
+scheduler.ts`) to reuse their exact patterns rather than inventing new ones.
+Built `lib/outreach/cadence.ts` (CadenceRecord keyed by workspace+company via the same
+docstore CAS primitive as radar/accounts; `computeTouches` = 5 touches at day 0/4/9/13/18;
+`hasReplySince`/`decideTouch` as pure, offline-testable scheduling logic separated from the
+I/O in `runDueTouch`; `startCadence`/`stopCadence`/`getCadence`), `lib/integrations/
+cadence-scheduler.ts` (15-min tick, 20-cadence cap, same shape as the auto-sync scheduler),
+wired into `instrumentation.ts` behind a `WSO_CADENCE_SCHEDULER=0` kill switch (mirroring
+`WSO_AUTO_SYNC_SCHEDULER`), and three routes: `POST /api/outreach/cadence/<id>/start` (drafts
+touch 1 immediately, same connector/CSRF/rate-limit checks as the single-draft route),
+`POST .../stop` (manual stop), `GET .../<id>` (read state). Every touch reuses
+`gmailCreateDraft`/`outlookCreateDraft` unchanged - no new send surface, no new mail
+transport; `lib/integrations/http.ts`'s send refusal is untouched.
+`npx tsc --noEmit`: **exit 0, clean.** **Did NOT run `scripts/check-cadence.ts` (not yet
+written), `next build`, or the smoke gate this pass** - ran out of session budget right after
+typecheck. Per this project's own no-unverified-green rule (every other DONE item on this
+checklist required a green build + smoke gate, not just a clean typecheck), **leaving the
+W4/R3 checklist box unchecked**. Committed (bfd7884) on `feat/accounts-connectors`
+(`wso-worktree-stark`); not pushed. **Next pass:** write the offline test (pure-function
+coverage of `computeTouches`/`hasReplySince`/`decideTouch`, plus CRUD/workspace-isolation
+assertions on `startCadence`/`stopCadence` using a seeded fake connector grant so
+`accessToken()` never hits the network - same harness shape as `check-radar.ts`), run
+`npm run typecheck && powershell -File bin/loops/gates/wall-street-os-smoke.ps1 -AppDir
+C:\Users\lionelke\Downloads\wso-worktree-stark`, and check the box off only if both stay
+green. Did not touch Postgres parity or the other two Beat Relip items (W1, R2).
+
 ## Status note (2026-11-05, stark, 25th pass)
 **Verified increment: checked off R1 (Radar settings + activity log per workspace).** Live RAM
 check first: ~3721MB free, floor 1500, battery 100%/charging - real headroom, same condition as
