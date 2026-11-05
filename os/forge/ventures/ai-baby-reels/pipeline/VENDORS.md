@@ -34,7 +34,7 @@ The acceptance test therefore ran on the free path and produced **no paid clip**
 
 ## (c) Free stills
 
-- `~/.cf_account` and `~/.cf_token` exist; `stills.mjs` works (20 candidate stills + 5 fixture stills generated, $0).
+- `~/.cf_account` and `~/.cf_token` exist; `stills.mjs` works (19 candidate stills + 5 fixture stills generated, $0).
 - Pollinations is licence-rejected in this repo (2026-08-22); not used.
 - FLUX.1-schnell via this path is **text-only, 1024x1024, no seed, no reference image**. Character consistency comes from the verbatim look prompts only, and `styled()` in `stills.mjs` appends `cinematic, dark, minimal, high contrast, premium` to every prompt.
 
