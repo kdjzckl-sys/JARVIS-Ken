@@ -397,3 +397,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-05): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 [2026-11-05 06:43] lambo FAILED — API max_turns: max_turns
 [2026-11-05 06:52] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-11-05-0648.md (turns=27, cost=$2.5153)
+- [2026-11-05 07:05] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-11-05 07:06] clipping ingested (auto): **Agent Gym: A Framework for Continuous Evaluation and Evolution of LLM Agents Through Human-in-the-Loop Feedback**

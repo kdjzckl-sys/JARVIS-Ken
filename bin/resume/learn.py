@@ -331,6 +331,10 @@ class TextResume(object):
 
     def __init__(self, **kw):
         self.parts = []
+        # make_all.master(lean=True) sets page margins on r.doc.sections[0] (2026-11-03).
+        # A text stand-in has no page; give it a sink so claims/prose compose instead of crashing.
+        import types
+        self.doc = types.SimpleNamespace(sections=[types.SimpleNamespace()])
 
     def header(self, name, contact):
         self.parts += [name, contact]
@@ -349,6 +353,24 @@ class TextResume(object):
 
     def bullets_lead(self, pairs):
         self.parts += [a + " " + b for a, b in pairs]
+
+    def __getattr__(self, name):
+        # Any Resume method this stand-in doesn't mirror (entry_split, role_split, ...):
+        # keep every string argument as text so the composed variant stays complete.
+        if name.startswith("_"):
+            raise AttributeError(name)
+
+        def _sink(*a, **kw):
+            for v in list(a) + list(kw.values()):
+                if isinstance(v, str):
+                    self.parts.append(v)
+                elif isinstance(v, (list, tuple)):
+                    for x in v:
+                        if isinstance(x, str):
+                            self.parts.append(x)
+                        elif isinstance(x, (list, tuple)):
+                            self.parts.append(" ".join(y for y in x if isinstance(y, str)))
+        return _sink
 
     def save(self, path):
         return "\n".join(self.parts)
