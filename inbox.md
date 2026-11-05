@@ -397,3 +397,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-05): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 - [2026-11-05 00:25] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-11-05 00:26] clipping ingested (auto): **A Roadmap to Impactful Pluralistic Alignment Research**
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-05)
+- [2026-11-05 00:35] clipping ingested (auto): **KV-PRM: Efficient Process Reward Modeling via KV-Cache Transfer for Multi-Agent Test-Time Scaling**
