@@ -15,7 +15,14 @@ Numbers come from `facts.json`, which `../../../modeling/noc-2026-10/pipeline/ve
    Every edit is asserted, and the script fails if any known stale string ("Q2 2026 Margin", "[•]", the old price) remains.
 5. `py -I add_changes_slide.py <current.pptx> <final.pptx>` inserts "What Changed Since Our First Review" (Oct 1 to Nov 4, 2026) after slide 6 and renumbers.
    It takes Oct 1 baselines from Yahoo (price $482.00) and FRED (10-yr 5.24%, BBB 6.19%). The rate effect (+$33/share) comes from `pipeline/rate_effect.py`.
-6. `render_all.ps1 -Path <out.pptx> -OutDir <dir>` writes one PNG per slide for review. It quits PowerPoint only if it started it.
+6. `readable.py` and `respace.py` enlarge fonts and fix spacing (12-slide readable deck, Nov 5).
+7. `py -I fix_spy.py <in.pptx> <out.pptx>` corrects the S&P 500 YTD figure on Where We Differ: SPY 681.92 to 766.81 is +12.4%.
+8. `py -I add_updated_look.py <in.pptx> <out.pptx>` brings in the team's new online slide "The Defense Industry: Updated Look" (SharePoint version of Nov 5, 2026, 09:13 ET).
+   It rebuilds the slide in house style after The Defense Industry, sets the Q3 EPS consensus to $7.16 (Bloomberg) and renumbers to 13 slides.
+   Before replacing the online file, re-read it: teammates edit it, and a replace drops anything added after that version.
+9. `py -I trim_words.py <in.pptx> <out.pptx>` cuts filler words (about 6% of the deck) and relabels the scenario DCF as 11-yr (FY26-36, matching the model and Q&A).
+   Each edit asserts the old text first, and the script reports any number that disappears from a slide. `dump_deck.py <deck> [slides]` prints every run for review.
+10. `render_all.ps1 -Path <out.pptx> -OutDir <dir>` writes one PNG per slide for review. It quits PowerPoint only if it started it.
 
 Design rules are in `../../learning/pitchbook/RULES.md`. The logo is Wikimedia Commons "Northrop Grumman logo blue-on-clear 2020": a public-domain text logo, but trademarked, so use it for identification only.
 The photos are reused from the deck and are public domain (USAF, USN, NASA).

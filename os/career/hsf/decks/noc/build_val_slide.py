@@ -84,8 +84,8 @@ def rect(x, y, w, h, fill, line=None):
 # ---------------- football field
 VT = fx["valtable"]
 rows = [
-    ("10-yr DCF scenarios", "Bear / Base / Buy case, beta 0.75", VT["10-yr DCF scenarios, beta 0.75"]),
-    ("10-yr DCF, probability-weighted", "Beta 1.00 / 0.85 / 0.75", VT["10-yr DCF, probability-weighted"]),
+    ("11-yr DCF scenarios", "Bear / Base / Buy case, beta 0.75", VT["11-yr DCF scenarios, beta 0.75"]),
+    ("11-yr DCF, probability-weighted", "Beta 1.00 / 0.85 / 0.75", VT["11-yr DCF, probability-weighted"]),
     ("5-yr DCF, exit multiple", "13.5x / 14.5x / 15.5x FY30 EBITDA, beta 1.00", VT["5-yr DCF, exit multiple (beta 1.00)"]),
     ("5-yr DCF, perpetuity growth", "2.0% / 2.5% / 3.0% growth, beta 1.00", VT["5-yr DCF, perpetuity growth (beta 1.00)"]),
     ("Broker price targets", "Barclays / median of 6 / UBS", VT["Broker 12-month price targets"]),

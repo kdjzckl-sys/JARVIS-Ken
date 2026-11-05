@@ -398,8 +398,8 @@ band(M, 31, "Valuation summary ($ per share)", "B", "G")
 for c, hh in zip("BCDEFG", ["Method", "Low", "Mid", "High", "Mid vs price", "What sets low / mid / high"]):
     put(M, f"{c}32", hh, font=F(bold=True), border=BOX, align=Alignment(horizontal="left" if c in "BG" else "right"))
 vs = [
-    ("10-yr DCF scenarios, beta 0.75", f"=Scenarios!D{bb['vps']}", f"=Scenarios!D{bm['vps']}", f"=Scenarios!D{bu['vps']}", "Bear / Base / Buy case"),
-    ("10-yr DCF, probability-weighted", f"=Scenarios!F{out['wv']}", f"=Scenarios!E{out['wv']}", f"=Scenarios!D{out['wv']}", "Beta 1.00 / 0.85 / 0.75"),
+    ("11-yr DCF scenarios, beta 0.75", f"=Scenarios!D{bb['vps']}", f"=Scenarios!D{bm['vps']}", f"=Scenarios!D{bu['vps']}", "Bear / Base / Buy case"),
+    ("11-yr DCF, probability-weighted", f"=Scenarios!F{out['wv']}", f"=Scenarios!E{out['wv']}", f"=Scenarios!D{out['wv']}", "Beta 1.00 / 0.85 / 0.75"),
     ("5-yr DCF, exit multiple (beta 1.00)", "=Sensitivity!F20", "=DCF!E58", "=Sensitivity!F22", "13.5x / 14.5x / 15.5x FY30 EBITDA"),
     ("5-yr DCF, perpetuity growth (beta 1.00)", "=Sensitivity!F12", "=DCF!D58", "=Sensitivity!F14", "2.0% / 2.5% / 3.0% perpetual growth"),
     ("Broker 12-month price targets", "=MIN(Street!D5:D10)", "=Street!D11", "=MAX(Street!D5:D10)", "Barclays (UW) / median / UBS (Buy)"),
@@ -415,7 +415,7 @@ for i, (lab, lo, mid, hi, basis) in enumerate(vs):
     put(M, f"K{rr}", f"=C{rr}", USD, F(color="A6A6A6", size=8))
     put(M, f"L{rr}", f"=E{rr}-C{rr}", USD, F(color="A6A6A6", size=8))
 put(M, "K32", "chart: low", font=F(color="A6A6A6", size=8)); put(M, "L32", "chart: range", font=F(color="A6A6A6", size=8))
-put(M, "B39", "The 5-yr DCF rows use beta 1.00 and stop explicit growth in FY30; the 10-yr rows extend the B-21 / Sentinel ramp. Current price $525.35.",
+put(M, "B39", "The 5-yr DCF rows use beta 1.00 and stop explicit growth in FY30; the 11-yr rows extend the B-21 / Sentinel ramp. Current price $525.35.",
     font=F(color=GREY, size=9))
 
 ch = BarChart()
