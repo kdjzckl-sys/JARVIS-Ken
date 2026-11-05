@@ -401,3 +401,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-05 00:35] clipping ingested (auto): **KV-PRM: Efficient Process Reward Modeling via KV-Cache Transfer for Multi-Agent Test-Time Scaling**
 - [2026-11-05 00:44] clipping ingested (auto): **OTAP: Structure-Aware Optimal Transport for Evaluating Planning and Execution in Agent Trajectories**
 - [2026-11-05 00:53] clipping ingested (auto): **Safety, or Just Capability? A Validity Audit of Agent-Safety Benchmarks**
+- [2026-11-05 01:02] clipping ingested (auto): **TraceCAD: Trace-Guided Repair for Agentic CAD Generation**
