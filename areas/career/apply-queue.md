@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-11-05 08:40 ET (hunter daily. Manifest unchanged. GPA rebuilt to 3.8 across 19 packets; Broadridge close moved 11-13 -> 11-27; SC/Thrive/Fox/Graham re-read first-party; Evercore bot-walled, 11-04 23:45 read stands. Sweep 0 net-new.)
+generated: 2026-11-05 08:40 ET (hunter daily. Manifest unchanged. GPA rebuilt to 3.8 across 21 packets; Broadridge close moved 11-13 -> 11-27; SC/Thrive/Fox/Graham re-read first-party; Evercore bot-walled, 11-04 23:45 read stands. Sweep 0 net-new.)
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) by the 11-04 pass - dated order from bin/career/queue_query.py (4 dated qualifiers), slot 5 from the undated set (Graham Capital 89, chosen over Quadrillion 91 on S&T vector and a no-essay form). Undated section produced by bin/career/undated.py. Insight programs pass bin/career/track_gate.py; every role passes bin/career/seat_gate.py.
 cap: 5
 ---
@@ -32,7 +32,7 @@ Days are counted from **Thursday 11-05**. Where a packet's own wording differs, 
 | 4 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | 2027-01-10 | Sat 01-09 | **66** | in-person | see packet | SALES | ~15 min |
 | 5 | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship - CT / NYC | none stated | rolling: no date | **-** | in-person | $40-55/hr (stated) | S&T | ~15 min |
 
-**GPA: fixed (08:20).** Every packet below now says **3.8**, matching the PDFs regenerated 11-04 ("Expected GPA: 3.8 / 4.0", `bin/resume/content.py` line 17). 19 packets across the board were rebuilt this pass and are back to `drafted`. If a form asks for *cumulative GPA from your transcript*, type what the transcript says. The packet matches the resume, and the transcript wins on a form field.
+**GPA: fixed (08:20).** Every packet below now says **3.8**, matching the PDFs regenerated 11-04 ("Expected GPA: 3.8 / 4.0", `bin/resume/content.py` line 17). 21 packets across the board were rebuilt this pass and are back to `drafted`. If a form asks for *cumulative GPA from your transcript*, type what the transcript says. The packet matches the resume, and the transcript wins on a form field.
 
 **Re-verified this morning, first-party.** Standard Chartered req 63952 is live, Posting End Date 15/11/2026, so **10 days**. Thrive says "December 11, 2026", so 36 days. Fox says "January 10, 2027", so 66 days. Graham's Greenhouse job 4721074005 is live and rolling with the 3.5 GPA floor unchanged. Evercore ISI still gives automation the Oleeo "Quick Check Needed" wall. Its 11-15 close comes from last night's 23:45 first-party read, so **10 days**. Open it in a real browser.
 

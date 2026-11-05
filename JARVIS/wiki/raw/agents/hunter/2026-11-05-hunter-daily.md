@@ -4,7 +4,7 @@ date: 2026-11-05
 mode: scan
 slug: hunter-daily
 sourced: 0
-packets: 19
+packets: 21
 submitted: 0
 ---
 
@@ -12,7 +12,7 @@ submitted: 0
 
 [scan mode]
 
-**Bottom line:** No new roles today. The work was repair. On 11-04 every resume PDF was regenerated to "Expected GPA: 3.8 / 4.0", but 22 open packets still said 3.9. That would have put a number on an application that doesn't match the attached resume. I rebuilt 19 of them and they're back to `drafted`. Three stay stale for other reasons, listed below.
+**Bottom line:** No new roles today. The work was repair. On 11-04 every resume PDF was regenerated to "Expected GPA: 3.8 / 4.0", but 24 open packets still said 3.9. That would have put a number on an application that doesn't match the attached resume. I rebuilt 21 of them and they're back to `drafted`. Three stay stale for other reasons, listed below.
 
 ## Deadlines (re-verified before sourcing)
 
