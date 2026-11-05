@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 82
 closes: 2026-11-15
-days_left: 11
+days_left: 10
 apply_url: https://jobs.standardchartered.com/job/Spring-Insight-Programme-2027-US/63952-en_GB
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/standard-chartered-insight-program.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -93,7 +93,7 @@ Standard Chartered makes that question harder in the way I want. My model sees o
 
 **Describe a market or economic topic you have been following (≤100 words).** What a rules-based model of the Fed can and cannot see. I fitted one to 36 years of FOMC decisions. Scored walk-forward across 233 meetings, it gets 84.6% of directional calls right, against 68.7% for always predicting a hold. The fed funds futures strip still beats it by 18.5 points at equal false-alarm cost. I don't yet know what the market is pricing that the model misses. That is the first thing I would ask a rates trader.
 
-**Expected graduation:** May 2029. **Major:** BS Mathematical Finance, Stillman School of Business, Seton Hall University. **GPA:** 3.9 / 4.0.
+**Expected graduation:** May 2029. **Major:** BS Mathematical Finance, Stillman School of Business, Seton Hall University. **GPA:** 3.8 / 4.0.
 
 **How did you hear about the program?** Answer this one yourself, honestly. Hunter can't know it.
 

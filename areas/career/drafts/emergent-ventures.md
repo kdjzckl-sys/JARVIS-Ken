@@ -95,7 +95,7 @@ it is a business, and EV does not fund businesses that already have a revenue me
 Ego is the emergent venture**: a consumer identity-intelligence platform, pre-beta, with no
 revenue and no outside capital, built by one person. That is the shape EV funds. And EV states
 *"we probably don't care much about your formal education, credentials, or awards"* —
-**so the 3.9 and the Seton Hall line lead nothing here.** What he built leads.
+**so the 3.8 and the Seton Hall line lead nothing here.** What he built leads.
 
 ### "How do you describe your idea in a tweet?" — paste
 

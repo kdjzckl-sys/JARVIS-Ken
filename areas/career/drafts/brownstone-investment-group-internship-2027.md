@@ -11,7 +11,7 @@ apply_url: mailto:interns@brownstone.com
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/brownstone-investment-group-internship-2027.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -76,7 +76,7 @@ and the cover letter below saved as `Lionel, Kenneth - Cover Letter - Brownstone
 
 > Hello,
 >
-> I'd like to be considered for a Summer 2027 internship on your fixed income or equities desk. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business (GPA 3.9, graduating May 2029), based in Hoboken. My resume and a cover letter are attached.
+> I'd like to be considered for a Summer 2027 internship on your fixed income or equities desk. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business (GPA 3.8, graduating May 2029), based in Hoboken. My resume and a cover letter are attached.
 >
 > Thank you,
 > Kenneth Lionel

@@ -122,7 +122,7 @@ it is a business, and EV does not fund businesses that already have a revenue me
 Ego is the emergent venture**: a consumer identity-intelligence platform, pre-beta, with no
 revenue and no outside capital, built by one person. That is the shape EV funds. And EV states
 *"we probably don't care much about your formal education, credentials, or awards"* —
-**so the 3.9 and the Seton Hall line lead nothing here.** What he built leads.
+**so the 3.8 and the Seton Hall line lead nothing here.** What he built leads.
 
 ### "How do you describe your idea in a tweet?" — paste
 
@@ -301,3 +301,4 @@ a large round one.**
   with nothing inferred in either direction. 22 days stale before this check.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (global / remote).
 - 2026-10-28 (hunter via JARVIS): live. mercatus.tfaforms.net/5099527 HTTP 200, grant application form renders, no deadline, rolling. New line on the form: "Emergent Ventures no longer accepts AI-written applications. We will test all submissions and reject those using AI for anything other than proofreading." The drafted proposal must be rewritten in his own words before submitting. www.mercatus.org/emergent-ventures returned HTTP 403 (not retried).
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines). Stays drafted: other stale reason on file: packet field drafted.

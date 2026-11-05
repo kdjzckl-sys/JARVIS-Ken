@@ -11,7 +11,7 @@ apply_url: https://www.workstream.us/j/b3ae1199/hof-capital/new-york-27646/ventu
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/hof-capital-vc-investment-intern.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -112,7 +112,7 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
 - **Co-Vice President, Hall Street Fund** — healthcare equity research
   pitched to the investment committee; authored the thesis behind a 200-share allocation to
   Merck & Co.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.8/4.0**, expected May 2029.
 
 ### Cover note — paste
 
@@ -187,4 +187,4 @@ and retrieval layer"* and *"Built the agent and retrieval layers myself"* (no re
    public, that is now the third role file recording the same gap — **it is costing you in the
    `ai` lane specifically.**
 4. **Expected graduation and current enrollment** — trivial, but pre-fill it: May 2029,
-   Seton Hall University, GPA 3.9.
+   Seton Hall University, GPA 3.8.

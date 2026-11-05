@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 73
 closes: 2027-01-10
-days_left: 67
+days_left: 66
 apply_url: https://www.foxcareers.com/Search/JobDetail/R50034000/summer-2027-fox-corporation-internship-program-ad-sales-fox-corporation?pageLanguage=en-US
 cv_variant: "SALES"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf"
 source_role_file: areas/career/roles/fox-ad-sales-intern-s2027.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -97,7 +97,7 @@ name, the session dates and media vocabulary he doesn't have, so nothing gets ad
 > pitch: finding the right buyer and earning the meeting. The part I haven't done is pricing and selling inventory
 > at the scale of FOX Sports, FOX News and Tubi, and that is what I want to learn next summer.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. At Auctus Systems & Ops, the AI consultancy I
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8. At Auctus Systems & Ops, the AI consultancy I
 > founded, I own every stage of the sale, from positioning and pricing through discovery calls and proposals. As a
 > business development intern at WOW Brand in New York, I rebuilt the team's prospecting into a systematic process
 > and grew its verified pool of small-business owners from 61 to more than 1,100. As Co-Vice President of our

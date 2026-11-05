@@ -11,7 +11,7 @@ apply_url: https://apply.workable.com/capula-investment-management-ltd/j/A15A62A
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/capula-2027-trading-and-research-summer-internship.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -74,14 +74,14 @@ mostly the form's eight short fields. Workable form, no account. No cover-letter
 | Degree level | Bachelor's |
 | Broad subject | Finance (or Mathematics, whichever the list offers; the degree is a BS in Mathematical Finance) |
 | Specific degree | BS Mathematical Finance, Stillman School of Business |
-| Expected grade/GPA | 3.9 / 4.0 |
+| Expected grade/GPA | 3.8 / 4.0 |
 | Expected graduation year | **2029.** The posting asks for 2027 or 2028 graduates, so this is an apply-anyway seat whatever the dropdown offers. If 2029 isn't in the list, you can't answer truthfully, so stop. |
 | Top office | New York |
 | Other offices | **Your call.** "None" is honest if you would only do New York. |
 | Gender | You answer |
 | Python proficiency | **Your call.** You built the Fed model in dependency-free Python; pick the level you'd defend in a live coding challenge. |
 | Other languages | TypeScript (order-book simulator), JavaScript/Node (Auctus systems). **You set the levels.** Don't list SQL unless it's true. |
-| Positions / awards | Co-Vice President, Hall Street Fund (Seton Hall's student-managed investment fund) · Founder, Auctus Systems & Ops (AI implementation consultancy) and Alt. Ego · Business and Service Leadership Scholarship · 2x High School Chess Champion · GPA 3.9 |
+| Positions / awards | Co-Vice President, Hall Street Fund (Seton Hall's student-managed investment fund) · Founder, Auctus Systems & Ops (AI implementation consultancy) and Alt. Ego · Business and Service Leadership Scholarship · 2x High School Chess Champion · GPA 3.8 |
 | Nationality / visas | **You supply** |
 | Referred by | Leave blank |
 | How did you hear | You choose the true one |

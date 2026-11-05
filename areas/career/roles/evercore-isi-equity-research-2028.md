@@ -16,6 +16,8 @@ cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 sourced: 2026-11-02
 applied: ""
+resume_as_of: 2026-11-04
+packet: drafted
 ---
 # Evercore ISI: 2028 Equities, Equity Research Summer Intern Program (New York)
 
@@ -31,7 +33,7 @@ Evercore allows **two applications per student**. A submitted one counts even if
 
 ## Eligibility, from the live posting (2026-11-02)
 - "graduation date between December 2028 and June 2029". You graduate May 2029, so **yes**.
-- "Minimum overall GPA of 3.5". You have 3.9, so **yes**.
+- "Minimum overall GPA of 3.5". You have 3.8, so **yes**.
 - "Accounting, security analysis, and financial modeling skills". Evidence: Acquisition Network (CIMs, P&Ls, full statements on 300+ companies) and the Point72 three-statement model / DCF / comps.
 - Window: "Applications open September 9, 2026, and close November 15, 2026 ... Applications will not be reviewed on a rolling basis."
 
@@ -42,13 +44,13 @@ Evercore allows **two applications per student**. A submitted one counts even if
 ### Cover letter / statement of interest (paste)
 > I cover healthcare for the Hall Street Fund, Seton Hall's student-managed investment fund, and I wrote the thesis behind its 200-share Merck & Co. position. I build those views from company filings, sell-side estimates and macro data, then defend them to an investment committee that can vote them down. I want to learn to do that work at the standard of a firm whose research is the product.
 >
-> I am a Mathematical Finance sophomore at Seton Hall with a 3.9, graduating May 2029. On a Point72 equity research case I built the three-statement model, DCF and comparable company analysis behind a Buy-rated pitch on Li Auto. As a deal-sourcing intern at Acquisition Network, I read CIMs, P&Ls and full financial statements on more than 300 lower middle-market companies. Reading a business from its statements is routine for me.
+> I am a Mathematical Finance sophomore at Seton Hall with a 3.8, graduating May 2029. On a Point72 equity research case I built the three-statement model, DCF and comparable company analysis behind a Buy-rated pitch on Li Auto. As a deal-sourcing intern at Acquisition Network, I read CIMs, P&Ls and full financial statements on more than 300 lower middle-market companies. Reading a business from its statements is routine for me.
 >
 > I also hold myself to the market. I built a model of the Federal Reserve's reaction function, benchmarked it against the fed funds futures strip, and published that the market beat it. A research view is only worth something if it says what consensus is missing, and I would rather find out early when mine isn't.
 >
 > Evercore ISI's coverage includes healthcare, the sector I already follow. The summer ends in a stock pitch, which is the work I want to be measured on.
 
-*(~230 words. Every figure is on the attached BUYSIDE-SELLSIDE page, which carries Hall Street Fund, Point72, the FOMC engine, Acquisition Network and the 3.9 per bullet_check 2026-11-02.)*
+*(~230 words. Every figure is on the attached BUYSIDE-SELLSIDE page, which carries Hall Street Fund, Point72, the FOMC engine, Acquisition Network and the 3.8 per bullet_check 2026-11-02.)*
 
 ### Short-answer bank
 **Why equity research?**
@@ -66,3 +68,6 @@ Evercore allows **two applications per student**. A submitted one counts even if
 2. The final click. Remember the two-application rule: submitting this plus S&T uses both Evercore slots for this cycle.
 3. Transcript, if the form asks.
 - 2026-11-04 hunter-daily: seat-gate FAIL fixed. Location already reads New York, so seat set to nyc. No other change.
+- 2026-11-05 08:20 hunter daily: GPA rebuilt 3.9 -> 3.8 (3 packet lines) to match every regenerated PDF ("Expected GPA: 3.8 / 4.0", bin/resume/content.py line 17). packet -> drafted, resume_as_of 2026-11-04. cv_route claims clean for this file.
+- 2026-11-05 08:30 hunter daily: Re-check: Oleeo "Quick Check Needed" (bot wall). 11-15 close carried from the last first-party read. 10 days remaining.
+- 2026-11-05 08:40 hunter daily: packet field was empty on an open 85 role whose ## Packet section is complete in-file; set packet: drafted (GPA already rebuilt to 3.8).

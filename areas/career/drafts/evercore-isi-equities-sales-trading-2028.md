@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 90
 closes: 2026-11-15
-days_left: 11
+days_left: 10
 apply_url: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/evercore-isi-equities-sales-trading-2028.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -65,7 +65,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 > against the text of `Lionel, Kenneth Resume - S&T.pdf` (09-22). The 09-12 short-answer bank still holds, except: leave
 > out the "column every week" phrase there too.
 >
-> **One-liner:** Class of 2029, BS Mathematical Finance, 3.9. I build models, then test them against what the market
+> **One-liner:** Class of 2029, BS Mathematical Finance, 3.8. I build models, then test them against what the market
 > actually priced: my Fed reaction-function model lost to the fed funds futures strip by 18.5 points, and I published
 > that. What I have never done is say a view to someone who can trade against it.
 >
@@ -75,7 +75,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 > 18.5 points better. I published the loss. That result is why I want a Sales and Trading seat: the useful question was
 > never whether my view was clever, but whether it beat what was already priced.
 >
-> I am a Mathematical Finance sophomore at Seton Hall, 3.9, graduating May 2029. I also built a two-sided limit order
+> I am a Mathematical Finance sophomore at Seton Hall, 3.8, graduating May 2029. I also built a two-sided limit order
 > book with a market-making seat and an execution seat, then calibrated it against 1.2 million messages of real Nasdaq
 > data. The tape falsified five of my parameters before the corrected model passed 59 of 60 stylized-fact checks. As
 > Co-Vice President of the Hall Street Fund I oversee the pitch process and authored the thesis behind our 200-share
@@ -121,7 +121,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 
 #### The one-liner to lead with
 
-> Class of 2029, BS Mathematical Finance, 3.9. I write the research and I run the room it gets
+> Class of 2029, BS Mathematical Finance, 3.8. I write the research and I run the room it gets
 > presented in - Co-VP of Seton Hall's student-managed fund, covering healthcare, and a weekly
 > macro and policy column. What I have never done is say a view to someone who can trade against it.
 
@@ -152,7 +152,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
   Postgres backends. *(Named deliberately and narrowly. The trading rotation covers **Cash,
   Electronic, Options and Program** - two of those four are systematic, and this is the only line on
   the page that reads on them. **He has never traded. Do not let this bullet imply he has.**)*
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA 3.9/4.0**,
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA 3.8/4.0**,
   expected **May 2029.**
 
 > **CUT from the first draft and staying cut: the High Finance Club Exxon/Pioneer bullet.** It is the
@@ -166,7 +166,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 > done is say a view out loud to someone who can trade against it in the next minute. That gap is why
 > I want a Sales and Trading seat, and why I want it at a research firm rather than a bank.
 >
-> I am a Mathematical Finance sophomore at Seton Hall, 3.9, graduating May 2029. As Co-Vice President
+> I am a Mathematical Finance sophomore at Seton Hall, 3.8, graduating May 2029. As Co-Vice President
 > of the Hall Street Fund I cover healthcare, authored the thesis behind our 200-share Merck
 > position, and build sector views out of filings, sell-side estimates and macro data that I then
 > have to hold under challenge. I also run the fund's pitch process and its external programming -

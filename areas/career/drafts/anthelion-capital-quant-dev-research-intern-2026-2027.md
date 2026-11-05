@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/anthelioncap/5e2ea37b-2369-474e-b717-c24c609
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/anthelion-capital-quant-dev-research-intern-2026-2027.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -91,7 +91,7 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
   **200-share allocation to Merck & Co.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** targets;
   **100+** to pre-LOI.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.8/4.0**, expected May 2029.
 
 ### Cover note — paste into Ashby's free-text field if one exists
 
@@ -99,7 +99,7 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
 >
 > The outbound engine behind my AI implementation consultancy is a multi-agent sourcing, verification and routing pipeline on Node, Python and Postgres. The piece I'd defend in an interview is a deterministic evidence gate: nothing downstream can act on a record unless a specific, checkable piece of evidence exists for it, because agent output is plausible whether or not it is correct. Behind it is an intent layer that re-ranks the pipeline on observed signals rather than static attributes, and a retrieval layer that fuses keyword and embedding search. Eight systems shipped in total, including an M&A deal-origination platform and a real-estate distress-scoring engine.
 >
-> On the domain you say you'll teach: I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, Co-Vice President of our student-managed fund, where I wrote the thesis behind our 200-share Merck position, and I screened 300+ lower middle-market companies through their financial statements at Acquisition Network.
+> On the domain you say you'll teach: I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, Co-Vice President of our student-managed fund, where I wrote the thesis behind our 200-share Merck position, and I screened 300+ lower middle-market companies through their financial statements at Acquisition Network.
 >
 > Your posting is open to graduates of December 2026 through Summer 2028. I graduate in May 2029. I'm applying for Summer 2027 anyway; if the window is firm, I'd like to be on file for the year it isn't. No C++ or Rust yet, no Dagster, Prefect or Azure, and no formal ML coursework — I'd rather say so than imply it.
 

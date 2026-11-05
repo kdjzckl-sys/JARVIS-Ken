@@ -2,8 +2,8 @@
 title: World Models
 type: concept
 created: 2026-10-19
-last_updated: 2026-10-27
-sources: [2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go, 2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin]
+last_updated: 2026-11-05
+sources: [2026-11-05-baba-in-wonderland-online-self-supervised-dynamics-discovery, 2026-10-19-metro-wm-long-horizon-latent-planning-with-realisable-sub-go, 2026-10-27-latent-goal-prediction-from-language-for-model-based-plannin]
 tags: [world-models, planning, deep-learning, jepa, agents]
 status: stub
 ---
@@ -26,6 +26,7 @@ Metro-WM resolves (2) by replacing latent sub-goal *generation* with *retrieval*
 - [[code-based-world-models]] — code-based multi-agent world simulators (ChronoAgentic axis)
 - [[text-based-world-modeling]] — text-based RL world modeling formalized as steerable transition-dynamics (MDLM axis, arXiv:2607.16204)
 - JEPA-based visual world models — this page (Metro-WM axis, arXiv:2609.31868; LAGO language-grounded variant, arXiv:2606.20627)
+- Executable/program-based online world models — this page (Baba in Wonderland / Alice axis, arXiv:2605.16725; see [[prior-misaligned-world-modeling]])
 
 ## LAGO: language-grounded JEPA planning (2026-10-27)
 
@@ -34,6 +35,16 @@ LAGO (arXiv:2606.20627) is a third JEPA world model variant that grounds languag
 Relation to Metro-WM's unrealisability finding: Metro-WM showed *unconstrained* latent subgoal generation fails; LAGO resolves this via *language-constrained* generation rather than retrieval. Complementary, not contradictory — each is appropriate when the other's prerequisite (offline demo graph vs. language spec) is unavailable.
 
 See [[lago]], [[hierarchical-planning]].
+
+## Alice / Baba in Wonderland axis (2026-11-05)
+
+Alice (arXiv:2605.16725, NeurIPS 2026) is a closed-loop system for online executable world-model learning under **prior misalignment** — no rule descriptions, no reward signals, no trustworthy lexical priors. The agent must induce state-dependent dynamics from interaction evidence alone. Evaluated on Baba in Wonderland, a modified Baba Is You with scrambled rule-property labels (simulator dynamics preserved, vocabulary severed).
+
+Core mechanism: **preservation conflicts** — when a candidate update explains a new transition but loses previously explained ones — are treated as structural signals revealing conflated dynamics classes, not as noise to discard. Alice uses them to refine hypothesis classes and guide exploration toward underrepresented transitions.
+
+Structural position: distinct from JEPA (latent representations) and from language-grounded planning (requires a language spec). The prior-misalignment regime applies when neither a demonstration graph nor a language spec is available — the agent has only raw interaction evidence. See [[prior-misaligned-world-modeling]] and [[baba-in-wonderland]].
+
+(2026-11-05-baba-in-wonderland-online-self-supervised-dynamics-discovery; abstract only)
 
 ## TODO: source needed
 

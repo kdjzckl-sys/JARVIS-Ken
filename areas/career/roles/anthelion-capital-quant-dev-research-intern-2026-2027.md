@@ -21,8 +21,8 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/view/quant-developer-quant-research-intern-2026-2027-at-anthelion-capital-4444768852
 crm_link: ""
-packet: "drafted-stale"
-resume_as_of: 2026-09-22
+packet: drafted
+resume_as_of: 2026-11-04
 cv_variant: "S&T"
 ats: "pass (2026-09-03) — hard checks pass on both variants; AI FOUNDER 55.0% vs FINANCE 60.0% coverage, but the S&T PDF is the only one carrying the Python/Node/Postgres stack line and the evidence-gate bullet the posting is asking for — attach that one"
 reviewed: "2026-09-03"
@@ -109,7 +109,7 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
   **200-share allocation to Merck & Co.**
 - **Investment Banking Intern — Deal Sourcing, Acquisition Network** — screened **300+** targets;
   **100+** to pre-LOI.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.8/4.0**, expected May 2029.
 
 ### Cover note — paste into Ashby's free-text field if one exists
 
@@ -117,7 +117,7 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
 >
 > The outbound engine behind my AI implementation consultancy is a multi-agent sourcing, verification and routing pipeline on Node, Python and Postgres. The piece I'd defend in an interview is a deterministic evidence gate: nothing downstream can act on a record unless a specific, checkable piece of evidence exists for it, because agent output is plausible whether or not it is correct. Behind it is an intent layer that re-ranks the pipeline on observed signals rather than static attributes, and a retrieval layer that fuses keyword and embedding search. Eight systems shipped in total, including an M&A deal-origination platform and a real-estate distress-scoring engine.
 >
-> On the domain you say you'll teach: I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, Co-Vice President of our student-managed fund, where I wrote the thesis behind our 200-share Merck position, and I screened 300+ lower middle-market companies through their financial statements at Acquisition Network.
+> On the domain you say you'll teach: I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, Co-Vice President of our student-managed fund, where I wrote the thesis behind our 200-share Merck position, and I screened 300+ lower middle-market companies through their financial statements at Acquisition Network.
 >
 > Your posting is open to graduates of December 2026 through Summer 2028. I graduate in May 2029. I'm applying for Summer 2027 anyway; if the window is firm, I'd like to be on file for the year it isn't. No C++ or Rust yet, no Dagster, Prefect or Azure, and no formal ML coursework — I'd rather say so than imply it.
 
@@ -158,3 +158,4 @@ and "capital"; that is vocabulary, not evidence. **Attach `Lionel, Kenneth Resum
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY (Midtown)).
 - 2026-10-28 (hunter via JARVIS): LIVE. api.ashbyhq.com/posting-api/job-board/anthelioncap (curl, HTTP 200) still lists 'Quant Developer / Quant Research Intern - 2026/2027' (id 5e2ea37b...), the board's only job, isListed true, OnSite NYC, publishedAt 2026-07-23. No close date stated; closes stays blank.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.

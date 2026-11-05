@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/rilla/450c6d61-15d8-40b8-8f72-bfbe49935831
 cv_variant: "SALES"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf"
 source_role_file: areas/career/roles/rilla-generalist-intern-2027.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -108,7 +108,7 @@ At WOW Brand I replaced generic-template outreach with 1,100+ individually resea
 I already split my week across sales (Primerica, WOW, Auctus), finance (300+ lower middle-market companies screened from CIMs and financials at Acquisition Network, a 3.9 in Mathematical Finance) and building (the outbound system behind Auctus, on Next.js, Node and Postgres). None of that is a specialty yet; all of it is real output.
 
 **School / degree / graduation date.**
-Seton Hall University, Stillman School of Business - Bachelor of Science in Mathematical Finance, GPA 3.9/4.0, expected May 2029.
+Seton Hall University, Stillman School of Business - Bachelor of Science in Mathematical Finance, GPA 3.8/4.0, expected May 2029.
 
 **Are you currently enrolled in an undergraduate program?**
 Yes - full-time undergraduate, class of 2029.

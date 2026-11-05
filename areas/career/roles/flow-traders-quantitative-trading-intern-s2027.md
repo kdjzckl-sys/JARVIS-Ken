@@ -106,7 +106,7 @@ misses are the firm's own nouns.
   Node, Python and Postgres; outbound engine to **970+ verified targets**.
 - **2x High School Chess Champion**; still plays competitively (Interests line on the PDF) — the one verifiable competitive-under-a-clock credential on the page.
 - **Technical:** Excel; Python — the two the posting names.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029.
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.8/4.0**, expected May 2029.
 
 ### The essay — SPINE ONLY. Rewrite in your own words before pasting. 247 words as written — inside the 250 cap with no room to add; cut before you add.
 
@@ -116,7 +116,7 @@ misses are the firm's own nouns.
 >
 > Flow Traders specifically because you make markets rather than take views, and because the posting describes nine weeks on the New York floor doing it — simulations, projects with traders, a desk to improve — instead of a training class about it. The edge in market making is in pricing, speed and discipline, and that suits how I think: I was a two-time high school chess champion and still play competitively, and what I liked was the compounding of small correct decisions under a clock.
 >
-> On the quantitative side, I'm a Mathematical Finance sophomore with a 3.9, Python is my working language, and I'm comfortable in Excel. I know the posting prefers the class of 2028. I'm class of 2029 and applying anyway, because the posting says preferred rather than required, and I'd rather find out.
+> On the quantitative side, I'm a Mathematical Finance sophomore with a 3.8, Python is my working language, and I'm comfortable in Excel. I know the posting prefers the class of 2028. I'm class of 2029 and applying anyway, because the posting says preferred rather than required, and I'd rather find out.
 
 ### Short answers — superday / phone screen
 
@@ -166,3 +166,4 @@ misses are the firm's own nouns.
 - 2026-10-20 (hunter daily re-fire) — Greenhouse 8047166 re-read first-party: live, New York, updated 2026-10-13; 'Class of 2028, preferred' unchanged; prorated base $150,000 still stated; 11 form questions unchanged. Packet promoted none -> drafted against bin/resume/content.py as of 2026-10-20 (S&T PDF). Every number re-checked (Co-VP Hall Street Fund, 200-share Merck, 300+/100+, 8 shipped systems, 970+, 3.9, 2x chess, Staff Writer Stillman Exchange): all match. One claim REMOVED: the essay said the Auctus pipeline had 'no signed client yet' — not on the resume and not verifiable from the record, so it is cut; the sentence now ends on the 970+ figure. Essay 247 words. Rolling close: submit this week — 'once all positions are filled, the recruitment process will close'. CRM re-grep: no path. Not submitted.
 - 2026-10-28 (hunter via JARVIS): LIVE. boards-api.greenhouse.io/v1/boards/flowtraders/jobs/8047166 returns 200, 'Quantitative Trading Intern Summer 2027', updated_at 2026-10-13. Still 'once all positions are filled, the recruitment process will close'; no date. closes stays rolling.
 - 2026-11-04 hunter-daily: Greenhouse 8047166 live (updated 10-13).
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines). Stays drafted-stale: still cites Stillman Exchange (not on the attached page).

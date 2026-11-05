@@ -99,7 +99,7 @@ Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`);
 
 **Eligibility, verbatim, re-read 2026-10-01:** *"This opportunity is open to students who are planning to graduate in the winter of 2028 or the spring of 2029."* He graduates May 2029. Clears. Field list: *"Finance Economics Math/Applied Math Statistics Computer Science Engineering"* — Mathematical Finance sits inside it.
 
-**Form answers (from `profile.yml`):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 · Hoboken, NJ, United States · https://linkedin.com/in/kenneth-lionel73 · Seton Hall University, Stillman School of Business · Bachelor of Science, Mathematical Finance · GPA 3.9 / 4.0 · Expected graduation **May 2029** · Authorized to work in the US: **Yes** · Sponsorship now or future: **No** · EEO self-identification, date of birth: **his to enter** (`kenneth_only`).
+**Form answers (from `profile.yml`):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 · Hoboken, NJ, United States · https://linkedin.com/in/kenneth-lionel73 · Seton Hall University, Stillman School of Business · Bachelor of Science, Mathematical Finance · GPA 3.8 / 4.0 · Expected graduation **May 2029** · Authorized to work in the US: **Yes** · Sponsorship now or future: **No** · EEO self-identification, date of birth: **his to enter** (`kenneth_only`).
 
 ### Resume bullets — already on the S&T PDF, listed so he can see what the reader sees
 
@@ -111,7 +111,7 @@ Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`);
 
 ### Statement of interest — ~200 words, for a "why SIG / additional information" field if the form has one; otherwise it is the cover note
 
-> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages; the tape falsified five of my parameters. I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. I'm a Mathematical Finance sophomore at Seton Hall, 3.9 GPA, graduating May 2029.
+> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages; the tape falsified five of my parameters. I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 GPA, graduating May 2029.
 >
 > Most of what I've built points at markets. I also wrote an ordered-logit model of the Fed's reaction function in Python and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss: the market priced moves 18.5 points better at equal false-alarm cost.
 >
@@ -214,3 +214,4 @@ Still on file, all cold and not SIG employees: `joseph-sellitto.md` (Global Exec
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Capital Markets 11259 and Quant Trading 11148 are New York. Do not pick the Operations track (Bala Cynwyd, PA)).
 - 2026-10-28 (hunter via JARVIS): live. careers.sig.com/api/jobs?keywords=discovery HTTP 200: req 11259 "Discovery Program: Capital Markets (On-site)", posted 2026-08-06, updated 2026-10-06, "In Spring 2027", "graduate in the winter of 2028 or the spring of 2029"; no deadline stated. closes stays blank.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines). Stays drafted-stale: other stale reason on file: - 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached S&T .

@@ -399,3 +399,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-05 06:52] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-11-05-0648.md (turns=27, cost=$2.5153)
 - [2026-11-05 07:05] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-11-05 07:06] clipping ingested (auto): **Agent Gym: A Framework for Continuous Evaluation and Evolution of LLM Agents Through Human-in-the-Loop Feedback**
+- [2026-11-05 07:12] clipping ingested (auto): **Baba in Wonderland: Online Self-Supervised Dynamics Discovery for Executable World Models**

@@ -274,3 +274,6 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-11-04 23:50 | sourced 2 / packets 1 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 1 -->
   [daily, late re-fire] Queue unchanged: Evercore ISI 11d (11-15 now CONFIRMED first-party, Oleeo rendered on 7th try) / SC 11d / Thrive 37d / Fox 67d / Graham undated. Sweep 2 net-new: IMC Research Analyst Intern open 49 (class-year miss, housing provided) packet drafted above cap; Figma PhD killed. GPA drift: resumes now 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04) -> 23 live packets citing 3.9 set drafted-stale. UNDER-DELIVERED: Evercore ISI Equity Research (open 85, 11-15) has no packet; Flow Traders still stale. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-04-hunter-daily-late.md
+
+- 2026-11-05 08:40 | sourced 0 / packets 19 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 19 -->

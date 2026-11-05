@@ -23,13 +23,14 @@ source_urls:
   - https://reports.adviserinfo.sec.gov/reports/ADV/43098/PDF/43098.pdf
 lead_urls: []
 crm_link: ""
-packet: "drafted-stale"
+packet: drafted
 cv_variant: "S&T"
 ats: "pass (2026-10-15) - S&T page, 5,692 chars, all contact fields parse; 23.3% coverage, misses are municipal, fixed income, bond, sales and Loop nouns; none added (not on the page)"
 reviewed: "2026-10-15"
 sourced: 2026-10-09
 applied: ""
 revisit: ""
+resume_as_of: 2026-11-04
 ---
 
 # Loop Capital Markets LLC — Municipal Sales & Trading 2027 Summer Intern
@@ -80,7 +81,7 @@ Expect Paycor's standard fields:
 | Email / Phone | lionelke@shu.edu / 917-703-1115 |
 | LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
 | School / degree / major | Seton Hall University, Stillman School of Business · BS · Mathematical Finance |
-| GPA | 3.9 |
+| GPA | 3.8 |
 | Expected graduation | **May 2029** |
 | Authorized to work in the US? | **Yes** (`profile.yml`) |
 | Require sponsorship? | **No** (`profile.yml`) |
@@ -100,7 +101,7 @@ Expect Paycor's standard fields:
 >
 > I'm used to daily market reading. As a Stillman Exchange staff writer I publish macro and equity analysis that carries an explicit view, and I pitch investment ideas to the Hall Street Fund's investment committee.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, a rising junior next summer.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, a rising junior next summer.
 >
 > Sincerely,
 > Kenneth Lionel
@@ -131,3 +132,4 @@ Expect Paycor's standard fields:
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting lists Chicago and New York: select New York).
 - 2026-10-28 (hunter via JARVIS): LIVE. recruitingbypaycor.com JobIntroduction (id 8a7887a19fd3ba9001a01add43940fbc) returns 200 with 'Municipal Sales & Trading 2027 Summer Intern', Job Id 417, 1 opening, program June 7 - August 13, 2027. No close date stated; closes stays blank.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.

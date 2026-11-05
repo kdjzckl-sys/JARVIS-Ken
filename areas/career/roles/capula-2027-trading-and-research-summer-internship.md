@@ -25,7 +25,7 @@ lead_urls:
   - https://careerservices.upenn.edu/jobs/capula-investment-management-llp-2027-trading-and-research-summer-internship/
   - https://www.reveliolabs.com/companies/capula-investment-mgmt/employees/
 crm_link: ""
-packet: "drafted-stale"
+packet: drafted
 cv_variant: "BUYSIDE-SELLSIDE"
 ats: "pass (2026-10-16) - BUYSIDE-SELLSIDE page, 5,490 chars, all contact fields parse; 26.7% coverage"
 reviewed: "2026-10-16"
@@ -33,6 +33,7 @@ sourced: 2026-10-16
 applied: ""
 revisit: ""
 headcount: "borderline: 245 (2025 filing, via press = lead) vs ~505 (Revelio = estimated)"
+resume_as_of: 2026-11-04
 ---
 
 # Capula Investment Management — 2027 Trading and Research Summer Internship
@@ -72,14 +73,14 @@ mostly the form's eight short fields. Workable form, no account. No cover-letter
 | Degree level | Bachelor's |
 | Broad subject | Finance (or Mathematics, whichever the list offers; the degree is a BS in Mathematical Finance) |
 | Specific degree | BS Mathematical Finance, Stillman School of Business |
-| Expected grade/GPA | 3.9 / 4.0 |
+| Expected grade/GPA | 3.8 / 4.0 |
 | Expected graduation year | **2029.** The posting asks for 2027 or 2028 graduates, so this is an apply-anyway seat whatever the dropdown offers. If 2029 isn't in the list, you can't answer truthfully, so stop. |
 | Top office | New York |
 | Other offices | **Your call.** "None" is honest if you would only do New York. |
 | Gender | You answer |
 | Python proficiency | **Your call.** You built the Fed model in dependency-free Python; pick the level you'd defend in a live coding challenge. |
 | Other languages | TypeScript (order-book simulator), JavaScript/Node (Auctus systems). **You set the levels.** Don't list SQL unless it's true. |
-| Positions / awards | Co-Vice President, Hall Street Fund (Seton Hall's student-managed investment fund) · Founder, Auctus Systems & Ops (AI implementation consultancy) and Alt. Ego · Business and Service Leadership Scholarship · 2x High School Chess Champion · GPA 3.9 |
+| Positions / awards | Co-Vice President, Hall Street Fund (Seton Hall's student-managed investment fund) · Founder, Auctus Systems & Ops (AI implementation consultancy) and Alt. Ego · Business and Service Leadership Scholarship · 2x High School Chess Champion · GPA 3.8 |
 | Nationality / visas | **You supply** |
 | Referred by | Leave blank |
 | How did you hear | You choose the true one |
@@ -113,3 +114,4 @@ mostly the form's eight short fields. Workable form, no account. No cover-letter
 - 2026-10-16 - ATS gate pass; fresh-context reviewer: BLOCKED. (1) 'the market I've spent the most time trying to understand is how rates get priced' overstated an equity-heavy record. Rewritten to 'my most recent research project ended with the rates market beating me'. (2) 'refit at every walk-forward step' and 'baselines fixed' were flagged as not on the attached BUYSIDE page. Both ARE on the S&T page ('walk-forward refitting at every step, and baselines fixed before the result'), so they were kept with that wording. Also: the Hall Street paragraph was replaced by tooling, the 59/60 outcome was added, the May 2029 closer was cut, and eligibility is now framed as an apply-anyway seat, not a dropdown question.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (one req across London / New York / Singapore / Hong Kong: select New York).
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.

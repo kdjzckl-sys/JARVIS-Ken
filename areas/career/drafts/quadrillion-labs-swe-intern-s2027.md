@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/quadrillion-labs/a4acc44c-31ce-41a0-ab44-250
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/quadrillion-labs-swe-intern-s2027.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -121,7 +121,7 @@ below. **Read this version only.**
 - **Co-Vice President, Hall Street Fund** — healthcare equity research
   pitched to the investment committee; authored the thesis behind a 200-share allocation to
   Merck & Co.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029 —
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.8/4.0**, expected May 2029 —
   **currently a sophomore at a US university**, and **based in Hoboken, one PATH stop from
   Midtown.**
 

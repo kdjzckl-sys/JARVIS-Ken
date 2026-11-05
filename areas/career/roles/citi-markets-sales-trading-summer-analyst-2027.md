@@ -56,7 +56,7 @@ lottery ticket; Early ID is the door with his name on it.
 | Field | Posting says | Kenneth | Verdict |
 |---|---|---|---|
 | Class year | "graduating in Fall 2027 or Spring 2028" | May 2029 (sophomore Fall 2026) | **no** — override applies |
-| GPA | "3.3 or above" | 3.9 | yes |
+| GPA | "3.3 or above" | 3.8 | yes |
 | Degree | "currently pursuing a Bachelor's degree" | BS Mathematical Finance | yes |
 | Location | New York office | Hoboken | yes |
 | Work auth | not stated on the page; Workday will ask | Authorized yes / sponsorship no (profile.yml) | yes |
@@ -120,7 +120,7 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 
 > I'm applying a year early, and I'd rather say so in the first line than have you find it on the transcript.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, graduating May 2029. Your posting asks for Fall 2027 or Spring 2028 graduates. I'm applying anyway because the work described — rotating across products, pitching trade ideas, the research and marketing of securities to institutional clients — is the work I already choose to do, and I'd rather be told no by Citi than wait a year to find out.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, graduating May 2029. Your posting asks for Fall 2027 or Spring 2028 graduates. I'm applying anyway because the work described — rotating across products, pitching trade ideas, the research and marketing of securities to institutional clients — is the work I already choose to do, and I'd rather be told no by Citi than wait a year to find out.
 >
 > At the Stillman Exchange I publish equity and macro research on rate decisions, earnings and policy on a weekly deadline. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share Merck position, then defended it to a committee whose job was to find the hole. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to pre-LOI. I've also completed Citi's Markets & Securities Services programme and the Citi Markets Quantitative Analysis virtual programme, so I know what the floor is asking for before I get there.
 >
@@ -161,3 +161,4 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 - 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached S&T page does not carry (Stillman came off S&T by Kenneth's instruction 2026-09-21, bin/resume/README.md; the fitter does not ship it on BUYSIDE-SELLSIDE either). packet -> `drafted-stale` (Stillman cited in bullets and/or short answers; rebuild needed, not a one-line cut). Undated and not in the live queue, so no deadline is lost.
 - 2026-10-08 - packet: drafted-stale (cv_route claims: cites Stillman Exchange, not on the S&T page). Score 46, not queue-eligible; not rebuilt.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York office).
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines). Stays drafted-stale: still cites Stillman Exchange (not on the attached page).

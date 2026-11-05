@@ -1,17 +1,21 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-11-04
-last_verified: 2026-11-04
-next_pass: 2026-11-05
+last_pass: 2026-11-05
+last_verified: 2026-11-05
+next_pass: 2026-11-06
 board_status: live
 roles_total: 268
 queue_live: 5
-queue_method: "bin/career/queue_query.py 2026-11-04: 4 dated qualifiers (Evercore ISI 11-15, Standard Chartered 11-15, Thrive 12-11, Fox 01-10) + Graham Capital 89 from the undated set in slot 5. NCRAM closed (date passed, no submission on record), State Street applied 11-02."
-sweep_status: "2026-11-04 23:25: sweep re-ran (55 boards, 6351 postings, 2 net-new: IMC Research Analyst Intern -> open 49 packet drafted (class-year miss, housing provided); Figma PhD Interaction Design killed. Drift 12, all known; Old Mission unreachable)."
+queue_method: "2026-11-05: manifest unchanged (Evercore ISI 11-15, Standard Chartered 11-15, Thrive 12-11, Fox 01-10, Graham rolling). 19 packets rebuilt GPA 3.9 -> 3.8 and returned to drafted; Flow Traders + Citi Markets stay drafted-stale (Stillman Exchange not on any PDF)."
+sweep_status: "2026-11-05 06:40: 55 boards, 6349 postings, 0 net-new. Drift 12, all known (Old Mission unreachable). Broadridge close moved 11-13 -> 11-27 (Workday first-party)."
 ---
 
 # Career - opportunity board
+
+## Pass 2026-11-05 (hunter daily)
+
+0 sourced, 19 packets rebuilt, 0 submitted. GPA 3.9 -> 3.8 across every open packet that cited it, to match the 11-04 PDFs. Broadridge close moved 11-13 -> 11-27. Standard Chartered 11-15, Thrive 12-11, Fox 01-10 and Graham (rolling) were re-read first-party. Evercore is bot-walled; the 11-04 23:45 read stands. Lanes: S&T insight is the only lane with dated work this month (Evercore ISI, SC). AI and founder-edge are rolling (Quadrillion 91, xAI 81, Emergent Ventures 81). pe-vc is Thrive 12-11. Sales is Fox 01-10. No new remote seat cleared.
 
 Hunter owns openings. Extro owns people. `belfort` owns interview prep once something converts.
 

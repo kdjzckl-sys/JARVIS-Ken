@@ -11,7 +11,7 @@ apply_url: https://recruitingbypaycor.com/career/JobIntroduction.action?clientId
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/loop-capital-taxable-sales-trading-intern-2027.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -88,7 +88,7 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
 >
 > The sales half of the seat isn't abstract to me either. I've carried a quota in door-to-door field sales. And at Acquisition Network I read CIMs, P&Ls and full financial statements for more than 300 lower middle-market companies, which is the same statement work a view on an issuer starts from.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and I'll be a rising junior next summer.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and I'll be a rising junior next summer.
 >
 > Sincerely,
 > Kenneth Lionel

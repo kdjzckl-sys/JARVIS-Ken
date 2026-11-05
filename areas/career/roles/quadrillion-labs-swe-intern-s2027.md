@@ -20,8 +20,8 @@ source_urls:
   - https://api.ashbyhq.com/posting-api/job-board/quadrillion-labs
 lead_urls: []
 crm_link: ""
-packet: "drafted-stale"
-resume_as_of: 2026-09-22
+packet: drafted
+resume_as_of: 2026-11-04
 sourced: 2026-08-09
 applied: ""
 revisit: ""
@@ -177,7 +177,7 @@ below. **Read this version only.**
 - **Co-Vice President, Hall Street Fund** — healthcare equity research
   pitched to the investment committee; authored the thesis behind a 200-share allocation to
   Merck & Co.
-- **BS Mathematical Finance, Seton Hall University**, GPA **3.9/4.0**, expected May 2029 —
+- **BS Mathematical Finance, Seton Hall University**, GPA **3.8/4.0**, expected May 2029 —
   **currently a sophomore at a US university**, and **based in Hoboken, one PATH stop from
   Midtown.**
 
@@ -364,3 +364,4 @@ nobody tells you.** Live since **2026-07-24 — 38 days.**
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (Midtown Manhattan).
 - 2026-10-28 (hunter via JARVIS): live. api.ashbyhq.com/posting-api/job-board/quadrillion-labs HTTP 200 (answered this time, no 403), a4acc44c "Software Engineering Intern (Summer 2027)" isListed true, published 2026-07-24; description states no close date. closes stays blank.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.

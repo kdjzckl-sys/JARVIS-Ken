@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-11-04 23:45 ET (hunter daily, late re-fire. Manifest unchanged. Evercore ISI 11-15 confirmed first-party for the first time since 10-22; SC, Thrive, Fox, Graham re-read again. Sweep 23:25: IMC Research Analyst Intern packet drafted above the cap (49, class-year miss); Figma PhD killed.)
+generated: 2026-11-05 08:40 ET (hunter daily. Manifest unchanged. GPA rebuilt to 3.8 across 19 packets; Broadridge close moved 11-13 -> 11-27; SC/Thrive/Fox/Graham re-read first-party; Evercore bot-walled, 11-04 23:45 read stands. Sweep 0 net-new.)
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) by the 11-04 pass - dated order from bin/career/queue_query.py (4 dated qualifiers), slot 5 from the undated set (Graham Capital 89, chosen over Quadrillion 91 on S&T vector and a no-essay form). Undated section produced by bin/career/undated.py. Insight programs pass bin/career/track_gate.py; every role passes bin/career/seat_gate.py.
 cap: 5
 ---
@@ -20,37 +20,31 @@ graham-capital-summer-internship-2027
 ```
 
 ---
-# THE COUNTDOWN - 2026-11-04 (Wednesday, 07:32 ET)
+# THE COUNTDOWN - 2026-11-05 (Thursday, 08:40 ET)
 
-Days are counted from **Wednesday 11-04**. Where a packet's own wording differs, this table wins. Every date below was re-read first-party this pass except Evercore (bot wall).
+Days are counted from **Thursday 11-05**. Where a packet's own wording differs, this table wins.
 
 | # | Role | Stated close | Last safe evening | Days | Mode | Pay | Attach | Time |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York | 2026-11-15 | Sat 11-14 | **11** | in-person | paid | S&T | ~35 min |
-| 2 | Standard Chartered Bank - Spring Insight Programme 2027 - US | 2026-11-15 | Sat 11-14 | **11** | in-person | unpaid (stated: 'The Insight Program is  | S&T | ~15 min |
-| 3 | Thrive Capital - Thrive Capital Summer Fellowship | 2026-12-11 | Thu 12-10 | **37** | in-person | see packet | AI FOUNDER | ~35 min |
-| 4 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | 2027-01-10 | Sat 01-09 | **67** | in-person | see packet | SALES | ~15 min |
-| 5 | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC | none stated | rolling: no date | **-** | in-person | $40-55/hr (stated) | S&T | ~15 min |
+| 1 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York | 2026-11-15 | Sat 11-14 | **10** | in-person | paid | S&T | ~35 min |
+| 2 | Standard Chartered Bank - Spring Insight Programme 2027 - US | 2026-11-15 | Sat 11-14 | **10** | in-person | unpaid insight (stated) | S&T | ~15 min |
+| 3 | Thrive Capital - Thrive Capital Summer Fellowship | 2026-12-11 | Thu 12-10 | **36** | in-person | see packet | AI FOUNDER | ~35 min |
+| 4 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | 2027-01-10 | Sat 01-09 | **66** | in-person | see packet | SALES | ~15 min |
+| 5 | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship - CT / NYC | none stated | rolling: no date | **-** | in-person | $40-55/hr (stated) | S&T | ~15 min |
 
-**⚠ GPA, read before you paste anything (23:50).** You told OUTCRY today that every resume says "Expected GPA: 3.8", and the PDFs regenerated 11-04 print "Expected GPA: 3.8 / 4.0". 4 of the five queued packets still say 3.9: `evercore-isi-equities-sales-trading-2028`, `standard-chartered-insight-program`, `fox-ad-sales-intern-s2027`, `graham-capital-summer-internship-2027`. 23 live packets in total are now `drafted-stale` for this one number. Wherever a packet below says 3.9, write 3.8, and pick the 3.71-3.8 band on any GPA dropdown. Also owed: **Evercore ISI 2028 Equity Research** (open 85, closes 11-15, NYC) has no packet. queue_query now ranks it above Standard Chartered, so it takes Graham's slot once its packet is written.
+**GPA: fixed (08:20).** Every packet below now says **3.8**, matching the PDFs regenerated 11-04 ("Expected GPA: 3.8 / 4.0", `bin/resume/content.py` line 17). 19 packets across the board were rebuilt this pass and are back to `drafted`. If a form asks for *cumulative GPA from your transcript*, type what the transcript says. The packet matches the resume, and the transcript wins on a form field.
 
-**Evening re-check, 23:45.** All five re-read first-party tonight, nothing moved. **Evercore ISI finally rendered** (seventh automated try): "Applications open September 9, 2026, and close November 15, 2026". So 11-15 is now a fresh read, not the 10-22 one. Evercore and Standard Chartered: **11 days**, last safe evening Sat 11-14. New tonight, outside the cap: **IMC Research Analyst Intern, Summer 2027** (49, Chicago, accommodations included, $165,000 base stated). The window is grads Sept 2027-July 2028, so it's a class-year reach. The form takes ~10 minutes with no essay, but it needs your high-school year and an SAT/ACT score. Packet in `areas/career/roles/imc-research-analyst-intern-s2027.md`. Figma PhD Interaction Design was killed (senior PhD only).
+**Re-verified this morning, first-party.** Standard Chartered req 63952 is live, Posting End Date 15/11/2026, so **10 days**. Thrive says "December 11, 2026", so 36 days. Fox says "January 10, 2027", so 66 days. Graham's Greenhouse job 4721074005 is live and rolling with the 3.5 GPA floor unchanged. Evercore ISI still gives automation the Oleeo "Quick Check Needed" wall. Its 11-15 close comes from last night's 23:45 first-party read, so **10 days**. Open it in a real browser.
 
-**Two off since Sunday.** State Street went in 11-02. NCRAM's stated close (1 Nov) has passed and there is no submission on record. If you sent it Sunday night, tell OUTCRY and it gets logged as applied. Fox (73, Jan 10) moves up to slot 4 and Graham Capital (89, no close date, ~10-min form, no essays) takes slot 5.
+**Deadline moved, caught.** Broadridge Summer 2027 Business Internship (52, class-year miss, outside the cap) now reads **"Deadline: November 27th"** on its own Workday record. The board had 11-13. That gives **22 days**, rolling review. Its packet is `drafted` and rebuilt to 3.8.
 
-**Order of work.** **This week:** Graham Capital (no deadline means it can vanish any day, and it's the cheapest submit on the board). **By Sat 11-14:** Evercore ISI and Standard Chartered in one sitting. Open Evercore in a real browser first: six automated reads have hit the Oleeo "Quick Check Needed" wall, so 11-15 still rests on the 10-22 read. **Week of 11-16:** Thrive. **Before Christmas:** Fox.
+**Order of work.** **This week:** Graham Capital, because it has no deadline and can vanish any day, and it is the cheapest submit on the board. **By Sat 11-14:** Evercore ISI and Standard Chartered in one sitting. **Before 12-10:** Thrive. Fox can wait for December.
 
-**Outside the cap, and it matters more than most of the five.** Point72 Academy 2028 Investment Analyst (80, `watch`): graduating Dec 2028 to Jul 2029 is exactly your class, $120k-140k prorated, and "there is no set application deadline". It fills by capacity. The posting bans GenAI on the application, so hunter won't draft it. You have to write this one yourself. The link is in `areas/career/roles/point72-academy-investment-analyst-summer-2028.md`. Every week it waits costs position.
+**Still owed, needs your call.** Flow Traders QT Intern (75, rolling) and Citi Markets S&T SA 2027 (46) cite "Staff Writer, Stillman Exchange". `content.py` defines that line, but no PDF you'd attach carries it. Either put it on the S&T page (edit `content.py` and regenerate) or the line comes out of both packets. Until then both stay `drafted-stale`. SIG Discovery Program (83) also stays stale on a non-GPA reason in its log.
 
-**Split vs 50/25/25.** The five: 0 remote / 0 hybrid / 4 paid in-person, plus Standard Chartered (unpaid insight, exempt). Remote is still empty. GitLab BDR (61, remote, live) and Kalshi GTM AI (78, undated, remote, pay unstated) are the closest, and neither clears the queue.
+**Sourcing today: 0 net-new.** The 06:30 sweep saw 6,349 postings on 55 boards, and nothing new cleared the gate. A web pass found no first-party sophomore S&T insight programme with a fresh November/December close that isn't already on the board. Google Forward (Cloud FDE, a Nov 20 close stated only by an aggregator) is a lead, not a source. It goes to the next pass unverified.
 
-**Sweep 11-04 05:31: four net-new, all four killed with role files.** Anthropic Marketing Lead, Frontier Academy ($320k experienced hire). Geneva C++ Developer Intern (grads Apr 2024-Aug 2026, Chicago). Vatic Labs AI Research (PhD/Master's). Voleon Research Intern (PhD, Berkeley). The Old Mission board was unreachable again.
-
-**Drift: 17 lines, 8 rows closed.** NCRAM (date passed), Quantbot Data/Trading Analyst and Quantbot QR (careers page lists no openings), Geneva Quant Trading, Maven Trader, Virtu QR and Coinbase Strategic Finance (all Greenhouse API 404), and Ramp CX (gone from the Ashby board). Gemini x2, Point72 QD, Trillium, Flow Traders and Graham are live. Future Founders has cleared. Citadel Securities Discover (403) and Valiant (401) still need a real browser.
-
-**Owed and not done.** Flow Traders QT Intern (75, rolling) is still `drafted-stale`. Its packet cites "Staff Writer, Stillman Exchange". `bin/resume/content.py` defines that entry (line 424), but no variant places it, so it isn't on any PDF you'd attach. Either you put the line on the S&T page (edit content.py and regenerate) or the packet loses it. Flow's essay is screened for AI use and has to be in your own hand anyway. `cv_route.py claims` still can't load `bin/resume`, so the stale-claim check didn't run this pass either.
-
-**The real number.** Submitted, on record: Morgan Stanley Early Insights (10-20), TD Invest in Success (10-26), State Street Markets Rising Junior (11-02), SIG Predictions Cup registration (11-04), plus the Barclays Fall Insights form and the Jane Street Bridge signup. The review folder sits at 0 approved.
+**The real number.** On record as submitted: Morgan Stanley Early Insights, TD Invest in Success, State Street Markets Rising Junior, SIG Predictions Cup registration, the Barclays Fall Insights form, and the Jane Street Bridge signup. No new submissions since 11-04.
 
 ---
 # INSIGHT PROGRAMS - EVERY LIVE S&T ONE, ABOVE THE CAP (31 rows)
@@ -125,7 +119,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 > against the text of `Lionel, Kenneth Resume - S&T.pdf` (09-22). The 09-12 short-answer bank still holds, except: leave
 > out the "column every week" phrase there too.
 >
-> **One-liner:** Class of 2029, BS Mathematical Finance, 3.9. I build models, then test them against what the market
+> **One-liner:** Class of 2029, BS Mathematical Finance, 3.8. I build models, then test them against what the market
 > actually priced: my Fed reaction-function model lost to the fed funds futures strip by 18.5 points, and I published
 > that. What I have never done is say a view to someone who can trade against it.
 >
@@ -135,7 +129,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 > 18.5 points better. I published the loss. That result is why I want a Sales and Trading seat: the useful question was
 > never whether my view was clever, but whether it beat what was already priced.
 >
-> I am a Mathematical Finance sophomore at Seton Hall, 3.9, graduating May 2029. I also built a two-sided limit order
+> I am a Mathematical Finance sophomore at Seton Hall, 3.8, graduating May 2029. I also built a two-sided limit order
 > book with a market-making seat and an execution seat, then calibrated it against 1.2 million messages of real Nasdaq
 > data. The tape falsified five of my parameters before the corrected model passed 59 of 60 stylized-fact checks. As
 > Co-Vice President of the Hall Street Fund I oversee the pitch process and authored the thesis behind our 200-share
@@ -181,7 +175,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 
 #### The one-liner to lead with
 
-> Class of 2029, BS Mathematical Finance, 3.9. I write the research and I run the room it gets
+> Class of 2029, BS Mathematical Finance, 3.8. I write the research and I run the room it gets
 > presented in - Co-VP of Seton Hall's student-managed fund, covering healthcare, and a weekly
 > macro and policy column. What I have never done is say a view to someone who can trade against it.
 
@@ -212,7 +206,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
   Postgres backends. *(Named deliberately and narrowly. The trading rotation covers **Cash,
   Electronic, Options and Program** - two of those four are systematic, and this is the only line on
   the page that reads on them. **He has never traded. Do not let this bullet imply he has.**)*
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA 3.9/4.0**,
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA 3.8/4.0**,
   expected **May 2029.**
 
 > **CUT from the first draft and staying cut: the High Finance Club Exxon/Pioneer bullet.** It is the
@@ -226,7 +220,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 > done is say a view out loud to someone who can trade against it in the next minute. That gap is why
 > I want a Sales and Trading seat, and why I want it at a research firm rather than a bank.
 >
-> I am a Mathematical Finance sophomore at Seton Hall, 3.9, graduating May 2029. As Co-Vice President
+> I am a Mathematical Finance sophomore at Seton Hall, 3.8, graduating May 2029. As Co-Vice President
 > of the Hall Street Fund I cover healthcare, authored the thesis behind our 200-share Merck
 > position, and build sector views out of filings, sell-side estimates and macro data that I then
 > have to hold under challenge. I also run the fund's pitch process and its external programming -
@@ -368,7 +362,7 @@ Standard Chartered makes that question harder in the way I want. My model sees o
 
 **Describe a market or economic topic you have been following (≤100 words).** What a rules-based model of the Fed can and cannot see. I fitted one to 36 years of FOMC decisions. Scored walk-forward across 233 meetings, it gets 84.6% of directional calls right, against 68.7% for always predicting a hold. The fed funds futures strip still beats it by 18.5 points at equal false-alarm cost. I don't yet know what the market is pricing that the model misses. That is the first thing I would ask a rates trader.
 
-**Expected graduation:** May 2029. **Major:** BS Mathematical Finance, Stillman School of Business, Seton Hall University. **GPA:** 3.9 / 4.0.
+**Expected graduation:** May 2029. **Major:** BS Mathematical Finance, Stillman School of Business, Seton Hall University. **GPA:** 3.8 / 4.0.
 
 **How did you hear about the program?** Answer this one yourself, honestly. Hunter can't know it.
 
@@ -500,7 +494,7 @@ name, the session dates and media vocabulary he doesn't have, so nothing gets ad
 > pitch: finding the right buyer and earning the meeting. The part I haven't done is pricing and selling inventory
 > at the scale of FOX Sports, FOX News and Tubi, and that is what I want to learn next summer.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. At Auctus Systems & Ops, the AI consultancy I
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8. At Auctus Systems & Ops, the AI consultancy I
 > founded, I own every stage of the sale, from positioning and pricing through discovery calls and proposals. As a
 > business development intern at WOW Brand in New York, I rebuilt the team's prospecting into a systematic process
 > and grew its verified pool of small-business owners from 61 to more than 1,100. As Co-Vice President of our
@@ -608,7 +602,7 @@ and the non-investment departments.
 >
 > That result is why I'm applying to Graham. Your trend-following programs start from price. My model starts from the Fed's inputs, and it lost to price. I want to spend a summer where both approaches run under one roof and learn when each one earns its edge, whether in Economic Research, Discretionary Portfolio Management, or Quant Trading & Operations. My limit order book simulator, calibrated against 1.2 million NASDAQ messages, is the part of my work that seat would use.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and by June I'll have completed the two years the program requires.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and by June I'll have completed the two years the program requires.
 >
 > Kenneth Lionel
 

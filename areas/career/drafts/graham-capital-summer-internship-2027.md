@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/graham-capital-summer-internship-2027.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -99,7 +99,7 @@ and the non-investment departments.
 >
 > That result is why I'm applying to Graham. Your trend-following programs start from price. My model starts from the Fed's inputs, and it lost to price. I want to spend a summer where both approaches run under one roof and learn when each one earns its edge, whether in Economic Research, Discretionary Portfolio Management, or Quant Trading & Operations. My limit order book simulator, calibrated against 1.2 million NASDAQ messages, is the part of my work that seat would use.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and by June I'll have completed the two years the program requires.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and by June I'll have completed the two years the program requires.
 >
 > Kenneth Lionel
 

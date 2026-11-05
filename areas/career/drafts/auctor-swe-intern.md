@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/auctor/9d67c881-3ca7-4616-a059-e94c03e19607/
 cv_variant: "AI FOUNDER"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - AI FOUNDER.pdf"
 source_role_file: areas/career/roles/auctor-swe-intern.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -74,7 +74,7 @@ CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`
 - **Direct field sales, WOW** — carried a quota door to door. Comfortable owning the explanation
   when a skeptical buyer wants to know why the thing works.
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
-  2029 — 3.9 GPA.
+  2029 — 3.8 GPA.
 
 ### Cover letter — paste
 

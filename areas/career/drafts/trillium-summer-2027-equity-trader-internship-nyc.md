@@ -11,7 +11,7 @@ apply_url: https://www.trlm.com/apply/5076003007?gh_jid=5076003007
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/trillium-summer-2027-equity-trader-internship-nyc.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -70,7 +70,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 |---|---|
 | Name / email / phone | Kenneth Lionel · lionelke@shu.edu · 917-703-1115 |
 | High school and location | **You supply.** |
-| Cumulative GPA | 3.9 |
+| Cumulative GPA | 3.8 |
 | Authorized to work in US | Yes |
 | Sponsorship | No |
 | How did you hear about us | **You choose the true one** (Search Engine is likely) |
@@ -86,7 +86,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 
 > Trillium builds its trading technology in-house and pairs every intern with a trader mentor for daily trade review. I build my own tools too, and I want my decisions reviewed by someone who trades for a living.
 >
-> I study Mathematical Finance at Seton Hall with a 3.9. My simulator taught me how little a model knows until real flow checks it. What I don't have yet is the other half: making the call quickly, then having someone with a P&L take it apart afterwards. That is what a keyboard platform and a mentor would give me, and it is why I'm applying to a prop desk rather than to a research seat.
+> I study Mathematical Finance at Seton Hall with a 3.8. My simulator taught me how little a model knows until real flow checks it. What I don't have yet is the other half: making the call quickly, then having someone with a P&L take it apart afterwards. That is what a keyboard platform and a mentor would give me, and it is why I'm applying to a prop desk rather than to a research seat.
 >
 > On competitiveness and an entrepreneurial streak: I founded two companies this year. Auctus Systems & Ops, an AI implementation consultancy, has shipped eight working systems and runs on an outbound pipeline of 970+ targets I built from nothing. Alt. Ego is a consumer platform heading to beta. Before either, I was a two-time high school chess champion. Chess is a decision under a clock that you review afterwards, which is the closest thing I've done to your six weeks.
 >

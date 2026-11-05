@@ -20,11 +20,11 @@ source_urls:
   - https://job-boards.greenhouse.io/xai/jobs/5255116007
 lead_urls: []
 crm_link: ""
-packet: "drafted-stale"
+packet: drafted
 cv_variant: "AI FOUNDER"
 ats: "pass (2026-10-12)"
 reviewed: "2026-10-12"
-resume_as_of: 2026-10-12
+resume_as_of: 2026-11-04
 sourced: 2026-10-12
 applied: ""
 revisit: ""
@@ -52,7 +52,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 
 **CV to attach:** `Lionel, Kenneth Resume - AI FOUNDER.pdf` (`C:/Users/lionelke/Downloads/resume-2026-08/`). ATS 2026-10-12: hard checks PASS (5,562 chars; name, email, phone, LinkedIn parse).
 
-**Form answers:** Kenneth / Lionel · lionelke@shu.edu · 917-703-1115 · LinkedIn https://linkedin.com/in/kenneth-lionel73 · Full legal name: **ASK_KENNETH** · Full legal name in native language (required): **ASK_KENNETH**, repeat the English name if there is no other script · Start month: **May or June 2027, pick from your spring exam calendar** · GPA 3.9 · SAT: **ASK_KENNETH** · ACT: **ASK_KENNETH** (both marked required) · Location: Hoboken, NJ · Preferred location: New York, NY · Sponsorship: No · Worked with us before: No · How did you hear: SpaceXAI careers page.
+**Form answers:** Kenneth / Lionel · lionelke@shu.edu · 917-703-1115 · LinkedIn https://linkedin.com/in/kenneth-lionel73 · Full legal name: **ASK_KENNETH** · Full legal name in native language (required): **ASK_KENNETH**, repeat the English name if there is no other script · Start month: **May or June 2027, pick from your spring exam calendar** · GPA 3.8 · SAT: **ASK_KENNETH** · ACT: **ASK_KENNETH** (both marked required) · Location: Hoboken, NJ · Preferred location: New York, NY · Sponsorship: No · Worked with us before: No · How did you hear: SpaceXAI careers page.
 
 **Top two exceptional accomplishments (required) — paste:**
 > 1. A model of how the Federal Reserve decides (Sep 2026). I built an ordered-logit model of the Fed's reaction function in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline, 0.494 log loss and 6.76 bp mean absolute error. I closed the three leaks that inflate published Fed-prediction accuracy: point-in-time ALFRED vintages filtered on publication date, walk-forward refitting at every step, and baselines fixed before the result. Then I benchmarked it against the fed funds futures strip rather than a baseline it could beat, and published where it lost.
@@ -62,7 +62,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 **Cover letter (optional field) — paste:**
 > My work outside class is business operations built in code. At WOW Brand, as a business development intern, I rebuilt guest acquisition from manual prospecting into a systematic sourcing process and took the verified pool of New York small-business owners from 61 to 1,100+. At Auctus Systems & Ops, my AI consultancy, I do the same for operators: find the step a team runs by hand and build the system that replaces it.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. I've done the analytical side of business work at Acquisition Network, screening 300+ lower middle-market companies through CIMs, P&Ls and full financial statements, and the team side at the Hall Street Fund, where I oversee the pitch process and interview incoming analysts alongside the Presidents. I can work full time, on site in New York, for 12 consecutive weeks from May or June 2027.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8. I've done the analytical side of business work at Acquisition Network, screening 300+ lower middle-market companies through CIMs, P&Ls and full financial statements, and the team side at the Hall Street Fund, where I oversee the pitch process and interview incoming analysts alongside the Presidents. I can work full time, on site in New York, for 12 consecutive weeks from May or June 2027.
 
 **Referral path:** none in CRM.
 
@@ -73,3 +73,4 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York (Palo Alto also offered): select New York).
 - 2026-10-28 (hunter via JARVIS): live. boards-api.greenhouse.io/v1/boards/xai/jobs/5255116007 HTTP 200, "Summer 2027 Business Operations Internship/Co-op", company_name "SpaceXSI", Palo Alto CA; New York NY, first_published 2026-10-02, updated today 2026-10-28; no deadline stated.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.

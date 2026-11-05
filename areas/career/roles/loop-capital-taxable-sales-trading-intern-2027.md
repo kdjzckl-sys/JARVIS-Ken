@@ -22,13 +22,14 @@ source_urls:
   - https://reports.adviserinfo.sec.gov/reports/ADV/43098/PDF/43098.pdf
 lead_urls: []
 crm_link: ""
-packet: "drafted-stale"
+packet: drafted
 cv_variant: "S&T"
 ats: "pass (2026-10-09) — hard checks pass; 30.0% keyword coverage, misses are fixed income / sales / Loop nouns — not claimed beyond what he has done"
 reviewed: "2026-10-09"
 sourced: 2026-10-09
 applied: ""
 revisit: ""
+resume_as_of: 2026-11-04
 ---
 
 # Loop Capital Markets — Taxable Sales & Trading 2027 Summer Intern
@@ -56,7 +57,7 @@ The honest limits:
 |---|---|---|---|
 | Year | "rising college Junior or Senior in Summer of 2027" | Finishes sophomore year spring 2027, so a rising junior in Summer 2027 | **yes** |
 | First apply screen | "Will you be a rising undergraduate junior or senior during summer 2027?" | | **Yes**, truthfully |
-| Academics | "record of high academic achievement" | GPA 3.9 | **yes** |
+| Academics | "record of high academic achievement" | GPA 3.8 | **yes** |
 | Skills | "Fundamental research, math, accounting and Bloomberg skills"; Microsoft Office | research, math, accounting (CIMs/P&Ls), Excel; **no Bloomberg** | partial |
 | Location | New York, NY | Hoboken | **yes** |
 
@@ -106,7 +107,7 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
 >
 > The sales half of the seat isn't abstract to me either. I've carried a quota in door-to-door field sales. And at Acquisition Network I read CIMs, P&Ls and full financial statements for more than 300 lower middle-market companies, which is the same statement work a view on an issuer starts from.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and I'll be a rising junior next summer.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and I'll be a rising junior next summer.
 >
 > Sincerely,
 > Kenneth Lionel
@@ -153,3 +154,4 @@ page. If the form doesn't ask for a cover letter, attach it anyway wherever it t
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (posting body: 'Location: New York, NY').
 - 2026-10-28 (hunter via JARVIS): live. recruitingbypaycor.com JobIntroduction id 8a7887a19fd3ba9001a01ae5c98413e5 HTTP 200, "Taxable Sales & Trading 2027 Summer Intern", Job Id 415, 1 opening, $22-$30/hr; no deadline stated. loopcapital.com/careers/internships/ HTTP 200 still says Summer 2027 program in Chicago, NY, Miami. closes stays blank.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.

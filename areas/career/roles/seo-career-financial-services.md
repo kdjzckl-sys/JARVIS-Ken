@@ -23,7 +23,7 @@ source_urls:
 lead_urls:
   - https://prospectrockpartners.com/early-insight-programs-for-2027/
 crm_link: ""
-packet: "drafted-stale"
+packet: drafted
 cv_variant: "S&T"
 ats: "pass (2026-10-27)"
 reviewed: 2026-10-27
@@ -33,6 +33,7 @@ revisit: "2026-11-10"
 program: insight
 track_class: st
 st_track: "Markets (placements named: Sales and Trading, Wealth Management, Investment Management, Investment Research)"
+resume_as_of: 2026-11-04
 ---
 # Sponsors for Educational Opportunity (SEO) — SEO Career — Financial Services
 
@@ -72,7 +73,7 @@ and a 20-30 minute welcome call later. The form's first page has no essay prompt
   SEO is a multi-year program.
 - Mobile: 917-703-1115
 - Current school: Seton Hall University (pick it from the dropdown; if it's missing, type it in "List your school")
-- If asked: class year Sophomore, expected graduation May 2029, major Mathematical Finance, GPA 3.9, work authorized in
+- If asked: class year Sophomore, expected graduation May 2029, major Mathematical Finance, GPA 3.8, work authorized in
   the U.S. (`profile.yml`: "US citizen or permanent resident - authorized without sponsorship". Confirm before you submit.)
 
 ### Welcome-call prep (two answers, ~45 seconds each)
@@ -109,3 +110,4 @@ and a 20-30 minute welcome call later. The form's first page has no essay prompt
   date of birth, which email, confirm work authorization.
 - 2026-10-28 (hunter via JARVIS): LIVE. forms.seo-usa.org/4937761 serves the live application form (12 tfa_ fields: First Name, Last Name, Date of Birth...). career.seo-usa.org/apply-faq/ still says 'Applications are reviewed on a rolling basis year-round' and partners review 'October through April'; 'Our Success Class typically closes in mid-April' is a habit, not a date, so closes stays rolling.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.

@@ -22,7 +22,7 @@ source_urls:
   - https://reports.adviserinfo.sec.gov/reports/ADV/160925/PDF/160925.pdf
 lead_urls: []
 crm_link: "areas/network/contacts/jens-foehrenbach.md (cold, unsent; also thomas-feng, barry-fox)"
-packet: "drafted-stale"
+packet: drafted
 cv_variant: "S&T"
 ats: "pass (2026-10-09) — hard checks pass; 40.0% keyword coverage; misses are Graham's nouns plus discretionary, alpha, risk management, investment management, technology, analytical"
 reviewed: "2026-10-09"
@@ -30,6 +30,7 @@ sourced: 2026-10-09
 applied: ""
 revisit: ""
 last_verified: 2026-11-04
+resume_as_of: 2026-11-04
 ---
 
 # Graham Capital Management — 2027 Graham Capital Summer Internship – CT / NYC
@@ -53,7 +54,7 @@ sophomore quota.
 | Field | Posting says | Kenneth | Verdict |
 |---|---|---|---|
 | Years completed | "you must have completed at least two (2) years of undergraduate studies" before the internship starts | Completes sophomore year spring 2027, before a June start | **yes** |
-| GPA | "A minimum cumulative GPA of 3.5" | 3.9 | **yes** |
+| GPA | "A minimum cumulative GPA of 3.5" | 3.8 | **yes** |
 | Degree | "Bachelors, Masters, or PhD candidate" | BS Mathematical Finance, exp. May 2029 | **yes** |
 | Quant roles | "Working towards a degree in a quantitative field ... Programming skills" | Math Finance; Python | **yes** |
 | Grad-date field | dropdown includes "Spring 2029" | May 2029 | answer honestly: **Spring 2029** |
@@ -119,7 +120,7 @@ and the non-investment departments.
 >
 > That result is why I'm applying to Graham. Your trend-following programs start from price. My model starts from the Fed's inputs, and it lost to price. I want to spend a summer where both approaches run under one roof and learn when each one earns its edge, whether in Economic Research, Discretionary Portfolio Management, or Quant Trading & Operations. My limit order book simulator, calibrated against 1.2 million NASDAQ messages, is the part of my work that seat would use.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, and by June I'll have completed the two years the program requires.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and by June I'll have completed the two years the program requires.
 >
 > Kenneth Lionel
 
@@ -163,3 +164,5 @@ and the non-investment departments.
 - 2026-10-28 (hunter via JARVIS): live. boards-api.greenhouse.io/v1/boards/grahamcapitalmanagement/jobs/4721074005 HTTP 200, "2027 Graham Capital Summer Internship - CT / NYC", first_published 2026-09-14, updated 2026-09-24; posting body states no deadline and no rolling language. closes stays blank. 44 days live undated: decay risk is real.
 - 2026-11-04 hunter-daily: Greenhouse 4721074005 live (updated 09-24), no close date. Takes queue slot 5 now that NCRAM and State Street are off it.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
+- 2026-11-05 08:20 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 packet lines) to match every regenerated PDF ("Expected GPA: 3.8 / 4.0", bin/resume/content.py line 17). packet -> drafted, resume_as_of 2026-11-04. cv_route claims clean for this file.
+- 2026-11-05 08:30 hunter daily: Re-verified: Greenhouse API job 4721074005 live, title unchanged, deadline null (rolling), "minimum cumulative GPA of 3.5" unchanged.

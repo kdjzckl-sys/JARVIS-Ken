@@ -11,7 +11,7 @@ apply_url: https://recruitingbypaycor.com/career/JobIntroduction.action?clientId
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/loop-capital-municipal-sales-trading-intern-2027.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -82,7 +82,7 @@ Expect Paycor's standard fields:
 | Email / Phone | lionelke@shu.edu / 917-703-1115 |
 | LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
 | School / degree / major | Seton Hall University, Stillman School of Business · BS · Mathematical Finance |
-| GPA | 3.9 |
+| GPA | 3.8 |
 | Expected graduation | **May 2029** |
 | Authorized to work in the US? | **Yes** (`profile.yml`) |
 | Require sponsorship? | **No** (`profile.yml`) |
@@ -102,7 +102,7 @@ Expect Paycor's standard fields:
 >
 > I'm used to daily market reading. As a Stillman Exchange staff writer I publish macro and equity analysis that carries an explicit view, and I pitch investment ideas to the Hall Street Fund's investment committee.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9, a rising junior next summer.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, a rising junior next summer.
 >
 > Sincerely,
 > Kenneth Lionel

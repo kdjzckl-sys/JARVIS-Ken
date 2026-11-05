@@ -24,7 +24,7 @@ source_urls:
 lead_urls:
   - https://www.tradermath.org/firms/trillium-trading/jobs/summer-2027-equity-trader-internship-in-nyc-351058
 crm_link: ""
-packet: "drafted-stale"
+packet: drafted
 cv_variant: "S&T"
 ats: "pass (2026-10-16) - S&T page, 5,692 chars, all contact fields parse; 23.3% coverage"
 reviewed: "2026-10-16"
@@ -33,6 +33,7 @@ applied: ""
 revisit: ""
 headcount: "unsourced (aggregator band 201-500 = estimated)"
 last_verified: 2026-11-04
+resume_as_of: 2026-11-04
 ---
 
 # Trillium Trading — Summer 2027 Equity Trader Internship (NYC)
@@ -69,7 +70,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 |---|---|
 | Name / email / phone | Kenneth Lionel · lionelke@shu.edu · 917-703-1115 |
 | High school and location | **You supply.** |
-| Cumulative GPA | 3.9 |
+| Cumulative GPA | 3.8 |
 | Authorized to work in US | Yes |
 | Sponsorship | No |
 | How did you hear about us | **You choose the true one** (Search Engine is likely) |
@@ -85,7 +86,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 
 > Trillium builds its trading technology in-house and pairs every intern with a trader mentor for daily trade review. I build my own tools too, and I want my decisions reviewed by someone who trades for a living.
 >
-> I study Mathematical Finance at Seton Hall with a 3.9. My simulator taught me how little a model knows until real flow checks it. What I don't have yet is the other half: making the call quickly, then having someone with a P&L take it apart afterwards. That is what a keyboard platform and a mentor would give me, and it is why I'm applying to a prop desk rather than to a research seat.
+> I study Mathematical Finance at Seton Hall with a 3.8. My simulator taught me how little a model knows until real flow checks it. What I don't have yet is the other half: making the call quickly, then having someone with a P&L take it apart afterwards. That is what a keyboard platform and a mentor would give me, and it is why I'm applying to a prop desk rather than to a research seat.
 >
 > On competitiveness and an entrepreneurial streak: I founded two companies this year. Auctus Systems & Ops, an AI implementation consultancy, has shipped eight working systems and runs on an outbound pipeline of 970+ targets I built from nothing. Alt. Ego is a consumer platform heading to beta. Before either, I was a two-time high school chess champion. Chess is a decision under a clock that you review afterwards, which is the closest thing I've done to your six weeks.
 >
@@ -106,3 +107,4 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (NYC req 5076003007 only (Chicago and Miami reqs are separate)).
 - 2026-11-04 hunter-daily: Greenhouse trillium/5076003007 live ('Summer 2027 Discretionary Trading Internship', NYC, updated 10-22).
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.

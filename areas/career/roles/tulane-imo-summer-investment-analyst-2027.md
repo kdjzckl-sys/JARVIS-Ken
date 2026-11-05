@@ -20,8 +20,8 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/view/4461332739/
 crm_link: ""
-packet: "drafted-stale"
-resume_as_of: 2026-09-22
+packet: drafted
+resume_as_of: 2026-11-04
 cv_variant: "BUYSIDE-SELLSIDE"
 sourced: 2026-09-03
 applied: ""
@@ -88,7 +88,7 @@ below is used.
 
 > The job is to recommend an investment to a team that can say no. That is the part of investing I've actually done, and I'd like to do it where the pool is a $2.7 billion endowment instead of a student fund.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.9. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share position in Merck, then defended it in committee. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to the pre-LOI stage — diligence at volume, on a clock, on businesses rather than managers, which is the half of your process I haven't seen yet.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share position in Merck, then defended it in committee. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to the pre-LOI stage — diligence at volume, on a clock, on businesses rather than managers, which is the half of your process I haven't seen yet.
 >
 > On the data side of the role: I run an AI implementation consultancy and built its pipeline myself — 970+ verified targets on a Node, Python and Postgres backend, with an evidence gate that scores every record before it moves. Maintaining an investment database and pulling what the team needs out of it is work I already do daily.
 >
@@ -119,3 +119,4 @@ below is used.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=ask (White Plains, NY (Westchester)).
 - 2026-10-30 (hunter daily): overdue revisit actioned. Oracle HCM REST req 1838 HTTP 200: 1 item(s), title 'Summer Investment Analyst - Investment Management Office', ExternalPostedEndDate None. Whether a non-Tulane student can apply is still not answerable first-party; held unverified, no promotion. Revisit 11-12.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
+- 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.

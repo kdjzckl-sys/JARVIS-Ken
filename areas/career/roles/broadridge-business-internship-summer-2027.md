@@ -10,7 +10,7 @@ location: New York, NY (also Edgewood, NY and Newark, NJ; Workday remoteType Non
 seat: nyc
 seat_note: "Workday JR1085772 locations 'New York, NY; Edgewood, NY; Newark, NJ': select New York, NY (Newark is closest to SHU but is outside the NYC-metro list in seat_gate, so pick New York)"
 opens: 2026-09-09
-closes: 2026-11-13
+closes: 2026-11-27
 date_confidence: stated
 score: 52
 score_note: "Eligibility 0/35: the window is Fall 2027-Spring 2028 grads and he is May 2029 (class-year rule 09-03: routed open with a packet; score left honest so real-cycle seats sort first). Edge 17/25: the posting wants 'Generative AI concepts ... prompt based workflows' plus leadership and initiative; two founded AI companies are a strong answer. Vector 8/20: fintech infrastructure that runs proxy and post-trade for the Street, a business seat not a trading one. Timing 10/10: 24 days, ~20 min. Logistics 7/10: NYC in person at $25-35/hr (flag: $25+)."
@@ -29,6 +29,7 @@ revisit: ""
 program: not-insight
 pay: "$25-35/hr (stated: 'The hourly range for this position is between $25-$35 per hour')"
 work_mode: in-person
+resume_as_of: 2026-11-04
 ---
 
 # Broadridge — Summer 2027 Business Internship Program (NYC)
@@ -40,7 +41,7 @@ is finance-adjacent, not markets. The class window (Fall 2027 to Spring 2028 gra
 09-03 rule he applies anyway, with May 2029 entered honestly. Expect the window to be the reason if it is a no.
 
 ## Eligibility check
-Stated: graduation Fall 2027 through Spring 2028, GPA 3.2+. He is May 2029 and 3.9. `eligible: no`. Never change the
+Stated: graduation Fall 2027 through Spring 2028, GPA 3.2+. He is May 2029 and 3.8. `eligible: no`. Never change the
 graduation date on the form.
 
 ## Referral path
@@ -110,3 +111,5 @@ systems. I have not used Power BI or Tableau; I'd learn whichever the team uses.
 - 2026-10-20 — Sourced and verified first-party (Workday CXS JR1085772: canApply true, posted 2026-09-09, deadline
   "November 13th" in the body, $25-35/hr). Class-year miss: routed open with a packet per the 09-03 rule, score 52.
 - 2026-10-20 — reviewer: no blocking claim; not eligible as written (disclosed). Fixed: letter no longer opens on the disqualifying grad date (still entered honestly, last paragraph and form); chronology fixed (no "before that"); added teamwork (Point72 Li Auto case, team of four) and detail work (AP, 70-100 invoices/day), both on the attached FINANCE page; cut the generic capstone line.
+- 2026-11-05 08:20 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 packet lines) to match every regenerated PDF ("Expected GPA: 3.8 / 4.0", bin/resume/content.py line 17). packet -> drafted, resume_as_of 2026-11-04. cv_route claims clean for this file.
+- 2026-11-05 08:30 hunter daily: DEADLINE MOVED 11-13 -> 11-27. Workday CXS JSON for JR1085772 (first-party) reads "Deadline: November 27th." and endDate 2026-11-27, "Applications will be reviewed on a rolling basis", posted 8 days ago. 22 days remaining. Still eligible: no (grad Fall 2027-Spring 2028 stated); stays open 52 per class-year rule.
