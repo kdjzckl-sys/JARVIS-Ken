@@ -174,3 +174,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   (evidence x8). ~90k tokens, 2.6 min. 1,933 MB ok, AC 52%: **seat 5 andreessen DISPATCHED**.
   14:45 SEALED r1-andreessen.md sha256 099969d07578e7710c7896b2604249378479dd1651257081c2a348bff3753965 (pre = post); vote block valid
   (evidence x9). ~93k tokens, 3.8 min. 1,554 MB ok, AC 57%: **seat 6 hoffman DISPATCHED** (the ram-floor hook gates it).
+  14:49 SEALED r1-hoffman.md sha256 9eb14013fe6ec9c2668a0d55d2a47cd9a269698f818ec2a61b381ca1d9d8c2b6 (pre = post); vote block valid
+  (evidence x10). ~69k tokens, 2.9 min. 1,709 MB ok, AC 61%: **seat 7 musk DISPATCHED**.
