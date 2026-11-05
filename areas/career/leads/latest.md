@@ -1,5 +1,5 @@
 ---
-generated: 2026-11-05 05:31
+generated: 2026-11-05 06:40
 tool: bin/career/sweep.py
 class: C
 ---
@@ -51,6 +51,6 @@ A 403 is usually a bot wall. Open it in a real browser before demoting - the dro
 
 ## 4. Review drafts (`areas/career/drafts/README.md`)
 
-- 12 live roles have a packet -> 12 draft files (12 changed this run)
+- 12 live roles have a packet -> 12 draft files (0 changed this run)
 - review: 12 pending / 0 approved; submitted: 0
 - 32 live roles have NO packet yet - listed at the bottom of the index; hunter owes them

@@ -21945,45 +21945,14 @@
   "updated": "2026-10-24"
  },
  {
-  "id": "magone-company-pc",
-  "title": "Magone & Company, P.C.",
-  "subtitle": "Nick Magone \u00b7 Managing Partner",
+  "id": "mastropiero-plumbing-heating-corp",
+  "title": "Mastropiero Plumbing & Heating Corp.",
+  "subtitle": "Michael R. Mastropiero \u00b7 Owner; qualifying Master Plumber + Master HVACR for the firm",
   "stage": "sourced",
   "acv": null,
   "next_action": "Work / contact",
   "next_touch": "",
-  "source": "bmw:2026-10-28-njny-accounting",
-  "priority": null,
-  "qual": {
-   "fit": 26,
-   "intent": 0,
-   "score": 26,
-   "band": "cold",
-   "checklist": {
-    "budget": false,
-    "authority": true,
-    "need": true,
-    "timeline": true
-   },
-   "disqualified": false,
-   "reason": ""
-  },
-  "channels": {
-   "phone": "973-301-2300"
-  },
-  "notes": "Family-owned, independent; Alliott Global Alliance member (independent network, not a sponsor). Phone + Parsippany HQ (4 Century Dr Ste 260) on firm site magoneadvisors.com (magonecpas.com 301s there). DM 2 sources: franchiseexpo.com speaker profile + Patch release; CPA licensed NJ/NY, CFP. Older listings show Roseland/Florham Park - Parsippany is current per own site. Name collision: a Nicholas Magone at World Investment Advisors (Parsippany) is listed as also a partner here - likely same person, confirm on the call. 'Firm Manager' posting from a prior run NOT confirmed. No email/LinkedIn found -> bosch. \u00b7 Signal: name-only (no signal) - no dated 2026 signal; site now brands as 'Magone Advisors' (rebrand undated); audit-manager and accounting-manager postings seen but undated; last dated event = 2024-05-01 merger with Wurdemann, Pinto & Co. (stale) \u00b7 src: https://www.magoneadvisors.com/ \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Parsippany, NJ",
-  "created": "2026-10-29",
-  "updated": "2026-10-29"
- },
- {
-  "id": "ef-hutton-co-llc",
-  "title": "E.F. Hutton & Co. LLC",
-  "subtitle": "Joseph T. Rallo \u00b7 Chief Executive Officer",
-  "stage": "sourced",
-  "acv": null,
-  "next_action": "Work / contact",
-  "next_touch": "",
-  "source": "bmw:2026-10-30-njny-hedgefund-st",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
   "priority": null,
   "qual": {
    "fit": 38,
@@ -22000,27 +21969,27 @@
    "reason": ""
   },
   "channels": {
-   "email": "jrallo@efhutton.com",
-   "phone": "212-970-3707"
+   "email": "(no email found)",
+   "phone": "(732) 566-4091"
   },
-  "notes": "Independent IB + broker-dealer, 745 Fifth Ave NY (BrokerCheck main office); 3 branches, 0 disclosures. Phone and email are Rallo's own contact fields on the FY2025 X-17A-5 cover (filed 2026-04-14, sec.gov/Archives/edgar/data/1938360/000193836026000005/efhaudit25.pdf); firm main line (212) 970-3700. DM 2nd source: the June 2026 GlobeNewswire release quotes him as CEO. New COO Liddy is the ops buyer - ask for him second (no phone/email seen for him). Signal ~5 months old; date taken from a repost because the GlobeNewswire original 403'd. No LinkedIn /in/ seen. \u00b7 Signal: Promoted Geoffrey D. Liddy to COO to build out operations and the compliance framework as part of an expansion push (2026-06-01) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 New York, NY",
-  "created": "2026-10-30",
-  "updated": "2026-10-30"
+  "notes": "Monmouth County, 122 County Rte 520. DM confirmed by license link: the site footer prints NJ Plumbing Lic #9209 and HVACR Lic #120, which NJ DCA resolves to MICHAEL R MASTROPIERO, 36BI00920900 and 19HC00012000, both Active, Englishtown. A 2nd family licensee, Anthony J. Mastropiero (36BI01330100 / 19HC00064200, Active, Englishtown), is probably the next-gen operator, so ask for either. Above the 3-7 tech band: this is a TRACK B (staffed desk, paid $2,499 Diagnostic) lead, not an owner-pickup row. Toll-free (888) 979-4091 also published. Opener: 'Saw you're hiring a call-center rep. Do you know how many calls rang out last month before that seat is filled?' \u00b7 Signal: Careers page live on 2026-11-04 lists 6 open roles, including Call Center Representative (plus HVAC Installer, HVAC Service Tech, Service Plumber, Gas Plumber, Plumber Apprentice). Separate Tallo posting for an Assistant Manager to run dispatch and customer service under the office manager (undated). Also runs a Florida service area with its own line (239) 922-1630. (2026-11-04) \u00b7 BMW fit 4 / signal 4 / reach 3 \u00b7 Marlboro Twp (Englishtown), NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
  },
  {
-  "id": "watermill-institutional-trading-llc",
-  "title": "Watermill Institutional Trading LLC",
-  "subtitle": "David J. Dempsey \u00b7 Chief Operating Officer",
+  "id": "ra-nichols-home-services-ra-nichols-plumbing-heating-cooling",
+  "title": "R.A. Nichols Home Services (R.A. Nichols Plumbing, Heating, Cooling & Drain Cleaning LLC)",
+  "subtitle": "Robert A. Nichols \u00b7 Owner (namesake; holds both firm licenses)",
   "stage": "sourced",
   "acv": null,
   "next_action": "Work / contact",
   "next_touch": "",
-  "source": "bmw:2026-10-30-njny-hedgefund-st",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
   "priority": null,
   "qual": {
-   "fit": 24,
+   "fit": 38,
    "intent": 0,
-   "score": 24,
+   "score": 38,
    "band": "cold",
    "checklist": {
     "budget": false,
@@ -22032,26 +22001,91 @@
    "reason": ""
   },
   "channels": {
-   "phone": "917-621-3829"
+   "email": "(no email found)",
+   "phone": "(609) 640-3394"
   },
-  "notes": "Institutional agency/execution BD, 111 Town Square Place Ste 1520 Jersey City (BrokerCheck main office); 0 disclosures. DM = oath signer as COO on the FY2025 X-17A-5 (filed 2026-02-27, sec.gov/Archives/edgar/data/1467398/000146739826000001/primary_doc.xml) + advisor.guide firm listing. Phone = BrokerCheck business phone. Cover-page contact Dmitriy Rutitskiy 212-751-4422 is not a DM. A Q2 2026 Rule 606 report on file shows it is operating - not a buying signal. No email or LinkedIn seen; hands to bosch. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 2 \u00b7 Jersey City, NJ",
-  "created": "2026-10-30",
-  "updated": "2026-10-30"
+  "notes": "Middlesex County, 13 Lake Ave. DM confirmed by license link: the site footer prints NJ Plumbing #11691 and HVAC #19HC00263900, which NJ DCA resolves to ROBERT A NICHOLS, Master Plumber 36BI01169100 (Cranbury) and Master HVACR 19HC00263900 (Helmetta), both Active. Title is an inference from namesake plus both qualifying licenses. In business since 2007. Sells membership plans and financing (Optimus, GreenSky). The phone is the one on its own site (a 609 number for a 732 town, probably a tracking line). Alt (732) 927-1945 per a directory, unverified. TRACK B. The desk answers, so ask for Rob's callback time. Don't name staff on the call. \u00b7 Signal: Homepage 'We're Hiring!' banner live on 2026-11-04. EnergyHire lists a Dispatcher / Customer Service role in Helmetta at $41,600-$54,080 (post date not readable). The Teal CSR posting the 06:00 run queued now returns HTTP 410, so the seat was filled or pulled. Dated reviews on its site: 2026-10-13 a Saturday emergency call was answered by 'on-call manager Dan Motola', and 2026-10-07 a customer followed an HVAC tech 'now employed with this company' (a fall tech hire). (2026-11-04) \u00b7 BMW fit 4 / signal 4 / reach 3 \u00b7 Helmetta, NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
  },
  {
-  "id": "acs-execution-services-llc",
-  "title": "ACS Execution Services, LLC",
-  "subtitle": "Mark DeRolf \u00b7 Chief Compliance Officer",
+  "id": "anton-plumbing-heating-cooling-anton-hvac-mechanical-llc",
+  "title": "Anton Plumbing Heating & Cooling (Anton HVAC & Mechanical LLC)",
+  "subtitle": "George A. Sidhom \u00b7 Founder & CEO (site names 'George Anton S.')",
   "stage": "sourced",
   "acv": null,
   "next_action": "Work / contact",
   "next_touch": "",
-  "source": "bmw:2026-10-30-njny-hedgefund-st",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
   "priority": null,
   "qual": {
-   "fit": 24,
+   "fit": 36,
    "intent": 0,
-   "score": 24,
+   "score": 36,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "(no email found)",
+   "phone": "(732) 771-4771"
+  },
+  "notes": "Middlesex County. The site's About page names 'Company Founder & CEO George Anton S., a licensed Master Plumber and HVACR specialist'. NJ DCA has GEORGE A SIDHOM, Master Plumber 36BI01335200, Active, Old Bridge. Surname match is an inference (first name + middle initial A + surname initial S + town), so confirm on the dial: 'Is George around?' Family-operated, 28 yrs. The Jersey City site is in Hudson, outside the 8-county frame, but HQ is Old Bridge. TRACK B. Pitch angle: one missed-call count across three numbers. \u00b7 Signal: Three locations, each with its own published number: Old Bridge (732) 771-4771, East Brunswick 758 NJ-18 Ste 105 (929) 920-1919, Jersey City (201) 293-8809. Three lines are three places for a call to ring out. Tallo listing for an 'Experienced Customer Service / Office Admin (HVAC/Plumbing)' in East Brunswick, about $65.5k with dispatch software (undated; page 403 today). CareerPlug board live, with an HVAC Service/Installation Technician posted 2025-03-20. (2025-03-20) \u00b7 BMW fit 4 / signal 3 / reach 3 \u00b7 Old Bridge, NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "bill-leary-air-conditioning-heating",
+  "title": "Bill Leary Air Conditioning & Heating",
+  "subtitle": "William H. Leary IV (Bill) \u00b7 Owner (BBB); Master HVACR 19HC00528800",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
+  "priority": null,
+  "qual": {
+   "fit": 30,
+   "intent": 0,
+   "score": 30,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "(no email found)",
+   "phone": "(732) 494-9200"
+  },
+  "notes": "Middlesex County, 6 Green St. DM upgraded this pass: BBB 'Bill Leary, Owner' matches NJ DCA WILLIAM H LEARY IV, Master HVACR 19HC00528800, Active, Metuchen. Tracey A. Leary holds the adjacent license 19HC00529200 (Metuchen), so the two are probably co-principals. Started 1989; 1,362 Birdeye reviews, likely above band. TRACK B. Ask the dispatcher for Bill's callback time, not a transfer. \u00b7 Signal: Two desk roles on job boards: ZipRecruiter HVAC Dispatcher ($30k-$50k, phones plus customer-management software) and a Vaia Inside Sales Associate. The Vaia 'HVAC Customer Service & Sales' listing now returns 404 (closed). The latest dated post is an HVAC Service Technician on SeasonalJobs, 2025-11-05. A dispatcher seat means calls already route through a person. (2025-11-05) \u00b7 BMW fit 3 / signal 3 / reach 3 \u00b7 Metuchen, NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "windheim-plumbing-heating-co-econo-rooter",
+  "title": "Windheim Plumbing & Heating Co. (Econo-Rooter)",
+  "subtitle": "Fred T. Windheim III \u00b7 Owner, 3rd generation (inferred); qualifying Master Plumber + Master HVACR",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
    "band": "cold",
    "checklist": {
     "budget": false,
@@ -22063,10 +22097,487 @@
    "reason": ""
   },
   "channels": {
-   "phone": "732-204-8999"
+   "email": "info@windheimplumbing.com",
+   "phone": "(973) 667-6886"
   },
-  "notes": "single-source DM. Agency/execution BD, 12 Broad St 2nd Fl Red Bank (BrokerCheck main office); BrokerCheck disclosure flag = Y (not reviewed). DeRolf is contact + signer as CCO on the FY2025 X-17A-5 (filed 2026-03-02, sec.gov/Archives/edgar/data/792945/000079294526000003/primary_doc.xml) with a Chicago number 312-925-4206 and a Chicago auditor - he may be an outsourced CCO, or ops may run from Chicago. Call the Red Bank main line first and ask who owns operations before pitching him. No email or LinkedIn seen; hands to bosch. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 2 \u00b7 Red Bank, NJ",
-  "created": "2026-10-30",
-  "updated": "2026-10-30"
+  "notes": "Essex County, 420 Franklin Ave. DM confirmed by license link: the site prints 'Master Plumber Licenses #143 & #10985'. NJ DCA: #143 = FRED T WINDHEIM (Deceased), #10985 = FRED T WINDHEIM III, Master Plumber 36BI01098500 plus Master HVACR 19HC00416900, Active, Nutley. That is the third generation the site claims. Family firm since 1911. The apprenticeship listing gives wph1911@yahoo.com for Fred (personal-looking; use the info@ address for cold email). In band: TRACK A, a wireline owner-reach row. It's open Saturday, so dial Sat 11-07 8-9 ET. \u00b7 Signal: Careers page live on 2026-11-04: 'currently searching for an experienced plumber for an immediate start.' Registered apprenticeship sponsor. Hours Mon-Fri 8-6 and Sat 8-4:30, so every call after 6 weekdays and all day Sunday hits a closed office. (2026-11-04) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 Nutley, NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "h-b-service-plumbing-and-heating-llc",
+  "title": "H B Service Plumbing and Heating, LLC",
+  "subtitle": "Michael Boud \u00b7 Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "(no email found)",
+   "phone": "(973) 934-2134"
+  },
+  "notes": "Morris County. BBB Business Management lists Boud as Owner and sole principal contact; business started 2020-04-01. DM single-source (BBB). The published line sits in a Verizon Wireless block, so it may be the owner's cell (inference; porting can move numbers). TRACK A: dial before 8 or after 5 Fri, or Sat morning. No email or LinkedIn found, so it goes to the bosch queue. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 4 \u00b7 Randolph, NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "cool-heatings-hvac-llc",
+  "title": "Cool Heatings HVAC LLC",
+  "subtitle": "Christopher Cseh \u00b7 Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "(no email found)",
+   "phone": "(732) 718-5635"
+  },
+  "notes": "Monmouth County. BBB lists Cseh as Owner and sole principal contact; business started 2014-07-12. DM single-source (BBB). Published line in a Verizon Wireless block, possibly the owner's cell (inference). TRACK A. No email or LinkedIn found, so it goes to the bosch queue. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 4 \u00b7 Howell, NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "v-a-air-llc",
+  "title": "V & A Air, LLC",
+  "subtitle": "Andriy Romanishyn \u00b7 Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "(no email found)",
+   "phone": "(908) 330-7097"
+  },
+  "notes": "Monmouth County (Marlboro Twp). BBB lists Romanishyn as Owner and sole principal contact; business started 2010-05-19. DM single-source (BBB). Published line in an AT&T Wireless (New Cingular) block, possibly the owner's cell (inference). TRACK A. No email or LinkedIn found, so it goes to the bosch queue. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 4 \u00b7 Morganville, NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "c-d-cooling-heating-co-inc",
+  "title": "C & D Cooling & Heating Co, Inc.",
+  "subtitle": "Steve Smits \u00b7 President",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
+  "priority": null,
+  "qual": {
+   "fit": 32,
+   "intent": 0,
+   "score": 32,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "(no email found)",
+   "phone": "(908) 647-1696"
+  },
+  "notes": "Morris County (Long Hill Twp), 239 Morristown Rd. BBB lists Smits as President; founded 1969. DM single-source (BBB). Carrier dealer (the Carrier locator lists alt line (908) 649-0449). Sells an annual maintenance program. Verizon NJ wireline. TRACK A. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 Gillette, NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "morin-plumbing-heating-inc",
+  "title": "Morin Plumbing & Heating, Inc.",
+  "subtitle": "Steven Morin \u00b7 President/Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
+  "priority": null,
+  "qual": {
+   "fit": 32,
+   "intent": 0,
+   "score": 32,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "(no email found)",
+   "phone": "(201) 941-7455"
+  },
+  "notes": "Bergen County. BBB lists Morin as President/Owner; business started 1992; BBB A+ and accredited. Address conflict: Edgewater 07020 on BBB vs Cliffside Park on directories, both in Bergen. DM single-source (BBB). Verizon NJ wireline. TRACK A. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 Edgewater, NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "air-heat-specialists-of-nj",
+  "title": "Air & Heat Specialists of NJ",
+  "subtitle": "Evan Ferrier \u00b7 CEO",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "(no email found)",
+   "phone": "(908) 477-4131"
+  },
+  "notes": "Monmouth County. BBB lists Ferrier as CEO; business started 2014-12-22. LIVENESS UNVERIFIED: newest reviews are from 2017 and no website was found, so confirm the shop is operating before spending a dial slot. Verizon Wireless block, possibly the owner's cell (inference). TRACK A. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Tinton Falls, NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "residential-air-systems-inc",
+  "title": "Residential Air Systems Inc.",
+  "subtitle": "Edward Mann \u00b7 President",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "(no email found)",
+   "phone": "(973) 227-3343"
+  },
+  "notes": "Essex County, 59 Village Park Rd. BBB lists Mann as President; business started 1987. DM single-source (BBB). Trane dealer, heat-pump focus. 435 reviews, possibly above band. Verizon NJ wireline. TRACK A. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 3 \u00b7 Cedar Grove, NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "wickersheim-sons-inc",
+  "title": "Wickersheim & Sons, Inc.",
+  "subtitle": "Robert Wickersheim \u00b7 President",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
+  "priority": null,
+  "qual": {
+   "fit": 30,
+   "intent": 0,
+   "score": 30,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "(no email found)",
+   "phone": "(201) 343-4157"
+  },
+  "notes": "Bergen County, 92 Fairmount Ave. Family-run since 1926. BBB lists Robert Wickersheim (President), Scott Wickersheim (VP) and Sarah Siber (Office Manager). With an office manager in front, ask 'Is Rob around, or on a job?' and get a callback time. Same town as Lanzo (10-20 #1). Verizon NJ wireline. TRACK A. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 2 \u00b7 Hackensack, NJ",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "edna-mashaal-realty-llc",
+  "title": "Edna Mashaal Realty LLC",
+  "subtitle": "Edna Mashaal \u00b7 Broker/Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-02-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "516-504-8884"
+  },
+  "notes": "DOS broker of record Mashaal Edna; LI Press 2025-12 profile confirms founder/owner (est. 2002, 38 Middle Neck Rd). Phone from LI Board of REALTORS agent entry + Prospeo, office line only. No published email or LinkedIn found. Independent, no franchise seen. Agent count reported 23-50 by various sources. \u00b7 Signal: Ranked #1 residential brokerage in Great Neck for 2025 and top Nassau pending sales despite boutique size; volume-heavy office with no named ops hire (2025-12-15) \u00b7 BMW fit 4 / signal 3 / reach 2 \u00b7 Great Neck, NY",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "nextstopny-next-stop-ny",
+  "title": "NextStopNY (NEXT STOP NY)",
+  "subtitle": "Craig Roth \u00b7 Founder / Principal (DOS broker of record)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-02-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "LetsMeet@NextStopNY.com",
+   "phone": "212-319-1668"
+  },
+  "notes": "SOFT signal (founder volume profile + agent recruiting, not an ops hire). Residential co-op/condo sales+rentals since 2004, REBNY member, no franchise. Corroboration: NY DOS + nextstopny.com contact page + CityRealty brokerage page + StreetEasy license 49RO1064284 (via search snippet). Signal is soft (podcast/volume + agent recruiting, not an ops hire). Email is the firm's generic inbox. LinkedIn not found. Email: GENERIC firm inbox, not the DM personal address. \u00b7 Signal: Founder profiled on Talking Manhattan podcast as closing 150+ deals/yr; firm careers page recruiting 'fastest growing' with two storefront offices (Midtown East, UES) (2026-04-09) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 New York, NY",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "silversons-realty-llc",
+  "title": "Silversons Realty LLC",
+  "subtitle": "Michele Silverman Bedell \u00b7 Broker / Owner",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-02-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "michele@silversons.com",
+   "phone": "(914) 906-4376"
+  },
+  "notes": "Independent since 2005, Scarsdale. Corroboration: NY DOS roster (broker of record) + silversons.com/agents (title BROKER OWNER, email, direct phone published 2026-11-02) + Homes.com/LoopNet profile. No franchise marks on site. Firm main (914) 725-9344. No dated signal found; Scarsdale/Westchester rental-registry search found nothing for Scarsdale (Croton-on-Hudson only). Careers page exists but no postings. LinkedIn /in/ not identity-matched. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 4 \u00b7 Scarsdale, NY",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "homes-by-mara-realty",
+  "title": "Homes By Mara Realty",
+  "subtitle": "Mara Navaretta \u00b7 Broker/Owner (Founder)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-02-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 32,
+   "intent": 0,
+   "score": 32,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "email": "mara@homesbymara.com",
+   "phone": "516-364-2500"
+  },
+  "notes": "DOS broker of record Navaretta Mara D; firm site homesbymara.com names Mara Navaretta founder (est. 2010) + OneKey MLS profile. Independent boutique; shares office with law firm Navaretta & Howard. Latest agent-welcome press found is undated Patch items (Lara Raifman, Linda Li) and 2022 LI Press; nothing dated 2026. One unverified negative Birdeye review. Email: Address published (obfuscated) on homesbymara.com. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 Syosset, NY",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "the-bouklis-group-inc",
+  "title": "The Bouklis Group Inc",
+  "subtitle": "Tom (Athanasios) Bouklis \u00b7 Principal Broker (DOS broker of record)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-02-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-402-7855"
+  },
+  "notes": "Corroboration: NY DOS + bouklisgroup.com + LoopNet/StreetEasy/Realty.com profiles (Principal Broker, caps offices ~40 associates). Astoria office 718-685-2775. No published email, no LinkedIn matched. Signal = rental-book volume snapshot not a hiring/event signal. Athens, Greece office - HQ stays NY. No FARE Act change documented by firm. \u00b7 Signal: 113 active Astoria rental listings on firm site (rental-book volume); second NY office (Astoria) plus Athens office; no-fee luxury rental model (2026-11-02) \u00b7 src: https://www.bouklisgroup.com/ \u00b7 BMW fit 3 / signal 2 / reach 2 \u00b7 New York, NY",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "station-cities",
+  "title": "Station Cities",
+  "subtitle": "Ben O'Connell \u00b7 Director, Operations (HQ NY)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-02-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 26,
+   "intent": 0,
+   "score": 26,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": true
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "212-768-7272"
+  },
+  "notes": "single-source DM. DOS broker of record is Pamela Roman, but site lists her as NJ Principal Broker; the HQ ops seat is Ben O'Connell (title family match) per stationcities.com/the-station-cities-leadership-team/. Multi-market (NY/NJ/CT/Chicago, 4 offices) - borderline vs NJ/NY-only; HQ 135 Madison Ave 5th Fl. Single-source on O'Connell (firm site only). No email published ([email protected] obfuscated on contact form), no LinkedIn matched. \u00b7 Signal: Careers page: 'growing team' hiring across NYC/NJ/CT/Chicago for relocation-heavy brokerage; relocation ops load. Undated. (2026-11-02) \u00b7 src: https://stationcities.com/careers \u00b7 BMW fit 3 / signal 2 / reach 2 \u00b7 New York, NY",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
+ },
+ {
+  "id": "si-premiere-properties",
+  "title": "S.I. Premiere Properties",
+  "subtitle": "Gregory Diaz \u00b7 Broker/Owner (Corporate Broker)",
+  "stage": "sourced",
+  "acv": null,
+  "next_action": "Work / contact",
+  "next_touch": "",
+  "source": "bmw:2026-11-02-njny-real-estate",
+  "priority": null,
+  "qual": {
+   "fit": 22,
+   "intent": 0,
+   "score": 22,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "channels": {
+   "phone": "718-667-6400"
+  },
+  "notes": "DOS broker of record Diaz Gregory A; Staten Island Chamber member listing (since 2023) names Gregory Diaz at 62 Seguine Ave with 718-667-6400; licensee.io lists him Corporate Broker; RateMyAgent shows 22 active/9 sold. Older blog lists 718-408-1499 (not used). No firm site found, no email, no LinkedIn. Chamber listing says 3007 Arthur Kill Rd for one entry - DOS shows 2 offices. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 3 / signal 1 / reach 1 \u00b7 Staten Island, NY",
+  "created": "2026-11-04",
+  "updated": "2026-11-04"
  }
 ]

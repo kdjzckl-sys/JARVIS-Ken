@@ -1,28 +1,139 @@
 [
  {
-  "id": "ef-hutton-co-llc",
-  "title": "E.F. Hutton & Co. LLC",
-  "subtitle": "Joseph T. Rallo \u00b7 Chief Executive Officer",
+  "id": "windheim-plumbing-heating-co-econo-rooter",
+  "title": "Windheim Plumbing & Heating Co. (Econo-Rooter)",
+  "subtitle": "Fred T. Windheim III \u00b7 Owner, 3rd generation (inferred); qualifying Master Plumber + Master HVACR",
   "stage": "sourced",
-  "source": "bmw:2026-10-30-njny-hedgefund-st",
+  "source": "bmw:2026-11-04-nj-hvac-owner-reach",
   "qual": {
-   "fit": 38,
+   "fit": 34,
    "intent": 0,
-   "score": 38,
+   "score": 34,
    "band": "cold",
    "checklist": {
     "budget": false,
     "authority": true,
     "need": true,
-    "timeline": true
+    "timeline": false
    },
    "disqualified": false,
    "reason": ""
   },
-  "notes": "Independent IB + broker-dealer, 745 Fifth Ave NY (BrokerCheck main office); 3 branches, 0 disclosures. Phone and email are Rallo's own contact fields on the FY2025 X-17A-5 cover (filed 2026-04-14, sec.gov/Archives/edgar/data/1938360/000193836026000005/efhaudit25.pdf); firm main line (212) 970-3700. DM 2nd source: the June 2026 GlobeNewswire release quotes him as CEO. New COO Liddy is the ops buyer - ask for him second (no phone/email seen for him). Signal ~5 months old; date taken from a repost because the GlobeNewswire original 403'd. No LinkedIn /in/ seen. \u00b7 Signal: Promoted Geoffrey D. Liddy to COO to build out operations and the compliance framework as part of an expansion push (2026-06-01) \u00b7 BMW fit 4 / signal 3 / reach 4 \u00b7 New York, NY",
+  "notes": "Essex County, 420 Franklin Ave. DM confirmed by license link: the site prints 'Master Plumber Licenses #143 & #10985'. NJ DCA: #143 = FRED T WINDHEIM (Deceased), #10985 = FRED T WINDHEIM III, Master Plumber 36BI01098500 plus Master HVACR 19HC00416900, Active, Nutley. That is the third generation the site claims. Family firm since 1911. The apprenticeship listing gives wph1911@yahoo.com for Fred (personal-looking; use the info@ address for cold email). In band: TRACK A, a wireline owner-reach row. It's open Saturday, so dial Sat 11-07 8-9 ET. \u00b7 Signal: Careers page live on 2026-11-04: 'currently searching for an experienced plumber for an immediate start.' Registered apprenticeship sponsor. Hours Mon-Fri 8-6 and Sat 8-4:30, so every call after 6 weekdays and all day Sunday hits a closed office. (2026-11-04) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 Nutley, NJ",
   "channels": {
-   "email": "jrallo@efhutton.com",
-   "phone": "212-970-3707"
+   "email": "info@windheimplumbing.com",
+   "phone": "(973) 667-6886"
+  },
+  "verdicts": {
+   "email": "OK",
+   "linkedin": "absent",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "OK"
+  },
+  "routed_to": [
+   "cruise"
+  ]
+ },
+ {
+  "id": "nextstopny-next-stop-ny",
+  "title": "NextStopNY (NEXT STOP NY)",
+  "subtitle": "Craig Roth \u00b7 Founder / Principal (DOS broker of record)",
+  "stage": "sourced",
+  "source": "bmw:2026-11-02-njny-real-estate",
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "SOFT signal (founder volume profile + agent recruiting, not an ops hire). Residential co-op/condo sales+rentals since 2004, REBNY member, no franchise. Corroboration: NY DOS + nextstopny.com contact page + CityRealty brokerage page + StreetEasy license 49RO1064284 (via search snippet). Signal is soft (podcast/volume + agent recruiting, not an ops hire). Email is the firm's generic inbox. LinkedIn not found. Email: GENERIC firm inbox, not the DM personal address. \u00b7 Signal: Founder profiled on Talking Manhattan podcast as closing 150+ deals/yr; firm careers page recruiting 'fastest growing' with two storefront offices (Midtown East, UES) (2026-04-09) \u00b7 BMW fit 4 / signal 2 / reach 3 \u00b7 New York, NY",
+  "channels": {
+   "email": "LetsMeet@NextStopNY.com",
+   "phone": "212-319-1668"
+  },
+  "verdicts": {
+   "email": "OK",
+   "linkedin": "absent",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "OK"
+  },
+  "routed_to": [
+   "cruise"
+  ]
+ },
+ {
+  "id": "silversons-realty-llc",
+  "title": "Silversons Realty LLC",
+  "subtitle": "Michele Silverman Bedell \u00b7 Broker / Owner",
+  "stage": "sourced",
+  "source": "bmw:2026-11-02-njny-real-estate",
+  "qual": {
+   "fit": 34,
+   "intent": 0,
+   "score": 34,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "Independent since 2005, Scarsdale. Corroboration: NY DOS roster (broker of record) + silversons.com/agents (title BROKER OWNER, email, direct phone published 2026-11-02) + Homes.com/LoopNet profile. No franchise marks on site. Firm main (914) 725-9344. No dated signal found; Scarsdale/Westchester rental-registry search found nothing for Scarsdale (Croton-on-Hudson only). Careers page exists but no postings. LinkedIn /in/ not identity-matched. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 4 \u00b7 Scarsdale, NY",
+  "channels": {
+   "email": "michele@silversons.com",
+   "phone": "(914) 906-4376"
+  },
+  "verdicts": {
+   "email": "OK",
+   "linkedin": "absent",
+   "instagram": "absent",
+   "twitter": "absent",
+   "referral": "absent",
+   "phone": "OK"
+  },
+  "routed_to": [
+   "cruise"
+  ]
+ },
+ {
+  "id": "homes-by-mara-realty",
+  "title": "Homes By Mara Realty",
+  "subtitle": "Mara Navaretta \u00b7 Broker/Owner (Founder)",
+  "stage": "sourced",
+  "source": "bmw:2026-11-02-njny-real-estate",
+  "qual": {
+   "fit": 32,
+   "intent": 0,
+   "score": 32,
+   "band": "cold",
+   "checklist": {
+    "budget": false,
+    "authority": true,
+    "need": true,
+    "timeline": false
+   },
+   "disqualified": false,
+   "reason": ""
+  },
+  "notes": "DOS broker of record Navaretta Mara D; firm site homesbymara.com names Mara Navaretta founder (est. 2010) + OneKey MLS profile. Independent boutique; shares office with law firm Navaretta & Howard. Latest agent-welcome press found is undated Patch items (Lara Raifman, Linda Li) and 2022 LI Press; nothing dated 2026. One unverified negative Birdeye review. Email: Address published (obfuscated) on homesbymara.com. \u00b7 Signal: name-only (no signal) \u00b7 BMW fit 4 / signal 1 / reach 3 \u00b7 Syosset, NY",
+  "channels": {
+   "email": "mara@homesbymara.com",
+   "phone": "516-364-2500"
   },
   "verdicts": {
    "email": "OK",
