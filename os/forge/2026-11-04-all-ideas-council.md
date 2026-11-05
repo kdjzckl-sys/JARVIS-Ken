@@ -170,3 +170,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   SHIP-WITH-FIXES (push cleared); 6bd07d2 SHIP after Kenneth's Render check; purge ACCEPTABLE-WITH-CONDITION; P2-1 = NODE_ENV-only guards.
   ANVIL verified live /api/auth/config email:false (NODE_ENV=production holds today). Routed: os/forge/routed/2026-11-05-code-issuance-gate-to-prism.md.
   14:38: AC 49%, 2,167 MB, commit 86.5%. **autism seat 4 jobs RE-DISPATCHED (fresh)**.
+  14:41 SEALED r1-jobs.md sha256 30dc2841c5fe68367bb416b468fb69b8eeae4b2af74e022e4c739d6610df3433 (pre = post); vote block valid
+  (evidence x8). ~90k tokens, 2.6 min. 1,933 MB ok, AC 52%: **seat 5 andreessen DISPATCHED**.
