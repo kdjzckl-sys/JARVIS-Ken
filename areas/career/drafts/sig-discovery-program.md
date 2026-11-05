@@ -11,7 +11,7 @@ apply_url: https://careers-sig.icims.com/jobs/11259/login
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/sig-discovery-program.md
-generated: 2026-11-04
+generated: 2026-11-05
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -64,7 +64,7 @@ Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`);
 
 **Eligibility, verbatim, re-read 2026-10-01:** *"This opportunity is open to students who are planning to graduate in the winter of 2028 or the spring of 2029."* He graduates May 2029. Clears. Field list: *"Finance Economics Math/Applied Math Statistics Computer Science Engineering"* — Mathematical Finance sits inside it.
 
-**Form answers (from `profile.yml`):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 · Hoboken, NJ, United States · https://linkedin.com/in/kenneth-lionel73 · Seton Hall University, Stillman School of Business · Bachelor of Science, Mathematical Finance · GPA 3.9 / 4.0 · Expected graduation **May 2029** · Authorized to work in the US: **Yes** · Sponsorship now or future: **No** · EEO self-identification, date of birth: **his to enter** (`kenneth_only`).
+**Form answers (from `profile.yml`):** Kenneth · Lionel · lionelke@shu.edu · 917-703-1115 · Hoboken, NJ, United States · https://linkedin.com/in/kenneth-lionel73 · Seton Hall University, Stillman School of Business · Bachelor of Science, Mathematical Finance · GPA 3.8 / 4.0 · Expected graduation **May 2029** · Authorized to work in the US: **Yes** · Sponsorship now or future: **No** · EEO self-identification, date of birth: **his to enter** (`kenneth_only`).
 
 ### Resume bullets — already on the S&T PDF, listed so he can see what the reader sees
 
@@ -76,7 +76,7 @@ Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`);
 
 ### Statement of interest — ~200 words, for a "why SIG / additional information" field if the form has one; otherwise it is the cover note
 
-> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages; the tape falsified five of my parameters. I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. I'm a Mathematical Finance sophomore at Seton Hall, 3.9 GPA, graduating May 2029.
+> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages; the tape falsified five of my parameters. I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 GPA, graduating May 2029.
 >
 > Most of what I've built points at markets. I also wrote an ordered-logit model of the Fed's reaction function in Python and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss: the market priced moves 18.5 points better at equal false-alarm cost.
 >
@@ -93,7 +93,7 @@ Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`);
 > At Acquisition Network I screened 300+ companies and moved 100+ to pre-LOI, and whether I was right showed up months later, if ever. When I built a model of the Fed's reaction function, I could score it walk-forward against every one of 233 meetings, and against the fed funds futures strip, which beat it by 18.5 points at equal false-alarm cost. I published that loss instead of picking a baseline I could beat. That difference in feedback speed is the reason: a price tells you whether your view was any good while you can still act on it. I built a limit order book simulator with a market-making seat for the same reason, to find out where my assumptions broke against 1.2 million real NASDAQ messages. The tape falsified five parameters and one missing mechanism.
 
 **Why derivatives / ETF sales?** *(if asked)*
-> The closest thing I've built is an order book where a market-making seat quotes on the same book an execution seat trades against. Its stylized-fact checks run across six names, and one of them is SPY. The execution seat only started behaving once I fixed a market-impact rule that made 100 child orders cost ten times one block, and then scored it against Almgren-Chriss implementation shortfall. An ETF salesperson is selling that same thing to a client, the cost of getting size done. I have no derivatives or ETF desk experience. I want to hear how SIG's teams explain a price to a client who has to trade on it.
+> The closest thing I've built is an order book where a market-making seat quotes on the same book an execution seat trades against. Its stylized-fact checks run across six names. The execution seat only started behaving once I fixed a market-impact rule that made 100 child orders cost ten times one block, and then scored it against Almgren-Chriss implementation shortfall. An ETF salesperson is selling that same thing to a client, the cost of getting size done. I have no derivatives or ETF desk experience. I want to hear how SIG's teams explain a price to a client who has to trade on it.
 
 **A decision you made under uncertainty.**
 > Choosing the benchmark for my Fed model before I knew the result. The easy comparison was a 68.7% always-hold baseline, which the model beat with 84.6% directional accuracy across 233 meetings. The honest comparison was the fed funds futures strip, the market's own forecast, and I didn't know whether I'd beat it. I fixed the baselines before running the result, used point-in-time ALFRED vintages filtered on publication date, and refit walk-forward at every step — closing the three leaks that inflate published Fed-prediction accuracy. The market priced moves 18.5 points better at equal false-alarm cost. I published that. The decision cost me the headline number and bought me a result I can defend to anyone who checks it.

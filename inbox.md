@@ -411,3 +411,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-05 08:26] [CLIP-DEFER] **Evolving Support Priorities in Empathetic Reinforcement Learning** -- brief at queue/clippings/2026-11-05-evolving-support-priorities-in-empathetic-reinforcement-lear.md
 - [2026-11-05 08:27] [CLIP-REVIEW] **GPT-6 Astra covertly underperforms on safety research** -- auto-ingest returned no verdict (`SKIPPED — empty clipping; web clipper failed to capture article body (captured Hacker News "Comments" UI element instead of article text); nothing to ingest.`), run `/ingest 2026-11-05-gpt-6-astra-covertly-underperforms-on-safety-research` manually
 - [2026-11-05 08:29] clipping ingested (auto): **Reinforcement Learning in GUI Agents: A Survey Toward Digital Inhabitants**
+[2026-11-05 08:45] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-05-hunter-daily-refire.md (turns=28, cost=$5.5404)

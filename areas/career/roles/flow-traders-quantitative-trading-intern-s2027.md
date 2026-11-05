@@ -91,7 +91,7 @@ unless something is live · Sponsorship: **No**.
 
 **CV to attach:** `Lionel, Kenneth Resume - S&T.pdf` from
 `C:\Users\lionelke\Downloads\resume-2026-08\`. ATS: hard checks PASS 2026-11-05 (exit 0, regenerated S&T PDF vs live 8047166 text); 33.3% coverage,
-misses are the firm's own nouns.
+misses include arbitrage, strategies, mental math and programming: reported, not added (none is on the page).
 
 ### Resume bullets — the S&T PDF carries these; read order for a market-making screener
 
@@ -104,20 +104,20 @@ misses are the firm's own nouns.
 - **Technical:** Excel; Python — the two the posting names.
 - **BS Mathematical Finance, Seton Hall University**, Expected GPA **3.8 / 4.0**, expected May 2029.
 
-### The essay — SPINE ONLY. Rewrite in your own words before pasting. 233 words as written, inside the 100-250 window; cut before you add.
+### The essay — SPINE ONLY. Rewrite in your own words before pasting. 239 words as written, inside the 100-250 window; cut before you add.
 
-> Trading is the only job I’ve found where you find out whether you were right the same day.
+> Trading is the only job I’ve found where the scoreboard updates the same day.
 >
-> Most of my work has slow feedback. On the Hall Street Fund, Seton Hall’s student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position; I’ll know in years if it was good. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI; I never saw the closes.
+> Most of my work has slow feedback. On the Hall Street Fund, Seton Hall’s student-managed fund, I cover healthcare and wrote the thesis behind our 200-share Merck position, which I defended against investment committee challenge; I’ll know in years if it was right. At Acquisition Network I screened 300+ lower middle-market companies and moved 100+ to pre-LOI.
 >
-> So this fall I built the fast version. Trading Floor is a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared book. I calibrated it against 1.2 million messages of real NASDAQ order-book data, and the tape falsified five of my parameters and one missing mechanism. The corrected model passes 59 of 60 stylized-fact checks across six names. That project is why I want Flow Traders specifically: you make markets rather than take views, and the posting puts interns on the New York floor, with simulations, projects with traders and a desk to improve, instead of a training class about it.
+> So this fall I built the fast version. Trading Floor is a two-sided limit order book in TypeScript where a market-making seat and an execution seat trade one shared book. I calibrated it against 1.2 million messages of real NASDAQ order-book data, and the tape falsified five of my parameters and one missing mechanism. The corrected model passes 59 of 60 stylized-fact checks across six names. Quoting from the market-making seat on that book is the closest I’ve come to your traders’ work, and I want to see the real version: how they seize arbitrage opportunities and work together to optimize and improve their desk.
 >
-> I’m a Mathematical Finance sophomore with a 3.8, I work in Python and Excel, and I was a two-time high school chess champion; what I liked was compounding small correct decisions under a clock. The posting prefers the class of 2028. I’m class of 2029 and applying anyway, because preferred isn’t required.
+> I’m a Mathematical Finance sophomore with a 3.8 expected GPA. I also founded an AI implementation consultancy and shipped 8 working systems for it, so I’m used to building something, testing it and fixing what breaks. I was a two-time high school chess champion. The posting prefers the class of 2028; I’m class of 2029 and would rather be measured now than wait.
 
 ### Short answers — superday / phone screen
 
 **Why market making rather than a hedge fund or a bank desk?**
-> Because a hedge fund or a bank desk pays for a view, and I already have places to form views: the Hall Street Fund, and a Fed reaction-function model I scored walk-forward across 233 meetings. What I don’t have is a seat where the scoreboard is a spread and it updates every second. The closest I’ve come is the market-making seat in my own order book simulator, and the most useful thing it did was prove me wrong: calibrated against 1.2 million real NASDAQ messages, the tape falsified five of my parameters. Your posting says interns work on improving a desk with the traders on it. Build it, test it against real data, fix what breaks: that’s the work I’ve actually done.
+> Because a hedge fund or a bank desk pays for a view, and I already have places to form views: the Hall Street Fund, and a Fed reaction-function model I scored walk-forward across 233 meetings. What I don’t have is a seat where the scoreboard is a spread and it updates every second. The closest I’ve come is the market-making seat in my own order book simulator, and the most useful thing it did was prove me wrong: calibrated against 1.2 million real NASDAQ messages, the tape falsified five of my parameters. Your posting says interns see how your traders work together to optimize and improve their desk. Build it, test it against real data, fix what breaks: that’s the work I’ve actually done.
 
 **Mental math — be ready.** ⚠ **YOURS.**
 > Flow Traders' process is known for arithmetic and probability under time pressure. The packet cannot practise for you. Twenty minutes a day on timed mental-math drills between now and the first round is the highest-return prep on this page — hand this to `belfort` if it converts.
@@ -131,6 +131,8 @@ misses are the firm's own nouns.
    application under your name must be yours.
 2. **Mental-math reps.** Not a writing task; the real gate.
 3. **The "other offers" answer**, truthfully, at the time you submit.
+
+4. **The essay prompt.** The API lists the field as "Essay (required, 100-250 words)" but not its question. Read the prompt at the keyboard and confirm the essay answers it.
 
 **Time to submit: ~20 minutes** (10 of them rewriting the essay).
 
@@ -164,3 +166,4 @@ misses are the firm's own nouns.
 - 2026-11-04 hunter-daily: Greenhouse 8047166 live (updated 10-13).
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines). Stays drafted-stale: still cites Stillman Exchange (not on the attached page).
 - 2026-11-05 08:50 hunter re-fire: Greenhouse 8047166 re-read first-party (live, New York, updated 2026-10-13; "Class of 2028, preferred"; prorated base $150,000; rolling "once all positions are filled"). Packet REBUILT against the 11-04 S&T PDF: Stillman Exchange bullet and both Stillman references removed (not on any PDF); Auctus line corrected to the PDF wording ("8 working systems on Node and Postgres backends", "970+ target outbound pipeline" - "Python" and "verified" were not on the page); Trading Floor and FOMC Engine bullets added and lead the read order; essay spine rewritten around the order-book simulator (233 words); "why market making" and "trade" answers rewritten. ATS exit 0. drafted-stale -> drafted, resume_as_of 2026-11-05.
+- 2026-11-05 09:00 reviewer (fresh context): no unsupported numbers. Blocking items fixed: "3.8" now "3.8 expected GPA" (PDF wording); misquotes of the posting fixed ("desk to improve" -> traders "work together to optimize and improve their desk"; "instead of a training class" cut, because the posting lists structured educational courses); "I never saw the closes" cut (unverifiable); the ATS note no longer calls the misses firm nouns. Also addressed: the opener no longer frames trading as taking a view; the essay now uses the posting’s "arbitrage" and "entrepreneurial" (founder line); essay prompt added to What’s missing. Left alone: the Auctus bullet counts inputs because the PDF states no client or revenue figure. Essay 239 words. One revision round, shipped.

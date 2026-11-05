@@ -277,3 +277,7 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 
 - 2026-11-05 08:40 | sourced 0 / packets 21 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 21 -->
+
+- 2026-11-05 09:15 | sourced 1 / packets 3 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 3 -->
+  [daily, re-fire] Dow Jones B2B Sales Intern sourced first-party (Workday, closes 11-13, 8d, $28.00, hybrid NYC, Dec 2027-July 2029 grads): open 82, SALES packet, ATS run, reviewer NOT RUN. Flow Traders rebuilt (Stillman gone, reviewer ran, revised once) and SIG Capital Markets rebuilt (stale flag was a carried log line; SPY clause cut): both drafted. Queue = DJ / Evercore ISI S&T / Evercore ISI ER / SC / SIG, all <=11d; Thrive, Fox, Graham deferred. 8 kills + 2 watch + 1 unverified written from the sourcing subagent. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-05-hunter-daily-refire.md

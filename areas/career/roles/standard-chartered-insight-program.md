@@ -173,4 +173,4 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 - 2026-11-04 hunter-daily: Re-read first-party: 'Posting End Date: 15/11/2026'. 11 days.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:20 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 packet lines) to match every regenerated PDF ("Expected GPA: 3.8 / 4.0", bin/resume/content.py line 17). packet -> drafted, resume_as_of 2026-11-04. cv_route claims clean for this file.
-- 2026-11-05 08:30 hunter daily: Re-verified: jobs.standardchartered.com req 63952 returns 200, title "Spring Insight Programme 2027 - US", unpaid workshop line present. Close 2026-11-15 (Posting End Date 15/11/2026) holds. 10 days remaining.
+- 2026-11-05 08:30 hunter daily: Re-verified: jobs.standardchartered.com req 63952 returns 200, title "Spring Insight Programme 2027 - US", unpaid workshop line present. Close 2026-11-15 (Posting End Date 15/11/2026) holds. closes 2026-11-15.

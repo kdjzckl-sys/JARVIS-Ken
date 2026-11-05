@@ -5,13 +5,17 @@ last_pass: 2026-11-05
 last_verified: 2026-11-05
 next_pass: 2026-11-06
 board_status: live
-roles_total: 268
+roles_total: 280
 queue_live: 5
-queue_method: "2026-11-05: manifest unchanged (Evercore ISI 11-15, Standard Chartered 11-15, Thrive 12-11, Fox 01-10, Graham rolling). 21 packets rebuilt GPA 3.9 -> 3.8 and returned to drafted; Flow Traders + Citi Markets stay drafted-stale (Stillman Exchange not on any PDF)."
+queue_method: "2026-11-05 09:15 re-fire: queue reordered on deadlines. Dow Jones B2B Sales 11-13 (new), Evercore ISI S&T 11-15, Evercore ISI ER 11-15, Standard Chartered 11-15, SIG Capital Markets (11148 sibling bar 11-16). Thrive/Fox/Graham deferred, not killed."
 sweep_status: "2026-11-05 06:40: 55 boards, 6349 postings, 0 net-new. Drift 12, all known (Old Mission unreachable). Broadridge close moved 11-13 -> 11-27 (Workday first-party)."
 ---
 
 # Career - opportunity board
+
+## Pass 2026-11-05 09:15 (hunter re-fire)
+
+1 sourced with a packet (Dow Jones B2B Sales Intern, 82, closes 11-13, paid $28.00, hybrid NYC). 2 stale packets rebuilt: Flow Traders (75) and SIG Discovery Capital Markets (83). Both are back to `drafted`, and **no open score>=70 role is left without a current packet.** 0 submitted. Queue: all five slots close inside 11 days (DJ 8d, Evercore ISI x2 10d, SC 10d, SIG 11d). Thrive, Fox and Graham are deferred. Sourcing subagent: 0 verified net-new in S&T insight (the board already holds nearly every live markets programme; the next wave is Feb-Mar 2027), 0 in VC, 8 killed with role files (PEAK6 Bootcamp, Optiver FutureFocus, Jane Street INSIGHT, Jane Street FTTP, HRT WiTTI, Virtu Winternship, Lincoln shadow, Cantor Haverford), 2 Jane Street watch rows (Preview, SEE: no dates), 1 unverified (New York Life BS&O). Flow Traders reviewer finding that applies board-wide: packets saying "3.8" or "3.8 GPA" should say "3.8 expected GPA", the PDF’s wording. Only Flow Traders is fixed so far.
 
 ## Pass 2026-11-05 (hunter daily)
 
