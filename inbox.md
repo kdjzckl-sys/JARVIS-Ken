@@ -418,3 +418,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-05 10:44] pirate FAILED — API unknown: API Error: Can't reach the API server ΓÇö check your internet or DNS (ENOTFOUND)
 [2026-11-05 11:42] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-05-markets-open.md (turns=16, cost=$1.9354)
 [2026-11-05 12:04] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-05-pirate-alumni.md (turns=33, cost=$2.6456)
+[2026-11-05 14:04] kenny FAILED — API budget_exhausted: budget_exhausted

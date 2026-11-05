@@ -111,6 +111,49 @@ for lab, row in lay["gordon_rows"].items():
     facts["gordon"][lab] = xl
     print(f"gordon {lab:40s} excel ${xl:8.2f}  python ${mine:8.2f}  {'OK' if ok else 'MISMATCH'}")
 
+# ---- Pitch DCF tab: the 5-year DCF the deck shows. Recomputed from the base-case FY26-30 path and the python weighted value.
+P = wv["Pitch DCF"]
+bs = lay["scen"]["Base"]; rev = 41954; cf, per, ufs = [], [], []
+for i in range(5):
+    r = rev * (1 + bs["g"][i]); ebit = r * bs["m"][i]
+    u = ebit * (1 - bs["t"][i]) + r * lay["DA"][i] - r * bs["cx"][i] - r * .0028 - (r - rev) * .05
+    ufs.append(u); cf.append(u * (stub if i == 0 else 1)); per.append(stub / 2 if i == 0 else stub + i - .5)
+    ebitda30, u30, rev = r * (bs["m"][i] + lay["DA"][i]), u, r
+N30 = stub + 4
+pvw = lambda w: sum(c / (1 + w) ** p for c, p in zip(cf, per))
+w75, wv75 = wacc(.75), facts["weighted"]["0.75"]
+pv5 = pvw(w75)
+tv30 = (wv75 * sh + debt - cash - pv5) * (1 + w75) ** N30
+g_star = (tv30 * w75 - u30) / (tv30 + u30)
+gv = lambda w, g: (pvw(w) + u30 * (1 + g) / (w - g) / (1 + w) ** N30 - debt + cash) / sh
+ke75 = rf + .75 * erp
+pt5 = wv75 * (1 + ke75) - dps
+tv_be = (pnow * (1 + thr) * sh + debt - cash - pv5) * (1 + w75) ** N30
+mine = {"D25": pv5, "D26": tv30, "D27": g_star, "D28": tv30 / ebitda30, "D30": tv30 / (1 + w75) ** N30, "D31": pv5 + tv30 / (1 + w75) ** N30,
+        "D37": wv75, "D41": pt5, "D45": wv75 / (1 + thr), "D46": (tv_be * w75 - u30) / (tv_be + u30), "I16": u30, "I8": ebitda30}
+for k, lab in zip(("E50", "E51", "E52"), ("b85", "b100", "oct")):
+    mine[k] = gv({"b85": wacc(.85), "b100": wacc(1.0), "oct": w_oct}[lab], g_star)
+for r, w in zip((57, 58, 59), (w75 - .005, w75, w75 + .005)):
+    for c, g in zip("EFG", (g_star - .005, g_star, g_star + .005)):
+        mine[f"{c}{r}"] = gv(w, g)
+pbad = 0
+for k, v in mine.items():
+    xl = P[k].value
+    ok = abs(xl - v) < (1e-6 if abs(v) < 1 else .005)
+    pbad += not ok
+    if not ok:
+        print(f"pitch {k}: excel {xl} python {v} MISMATCH")
+pbad += P["D44"].value != ("BUY" if wv75 / pnow - 1 >= thr else "HOLD")
+bad += pbad
+print(f"pitch DCF: {len(mine) + 1} cells checked, mismatches {pbad}; value ${P['D37'].value:.2f} TV ${P['D26'].value:,.0f} = {P['D28'].value:.2f}x / {P['D27'].value:.2%}, "
+      f"beta1.00 ${P['E51'].value:.2f}, Oct-1 ${P['E52'].value:.2f}, breakeven g {P['D46'].value:.2%}")
+facts["pitch"] = {"rows": {f"{c}{r}": P[f"{c}{r}"].value for r in range(6, 21) for c in "DEFGHI" if P[f"{c}{r}"].value is not None},
+                  "val": {r: P[f"D{r}"].value for r in range(23, 47)},
+                  "alt": {P[f"B{r}"].value: [P[f"D{r}"].value, P[f"E{r}"].value, P[f"F{r}"].value] for r in (50, 51, 52)},
+                  "grid": {"wacc": [P[f"D{r}"].value for r in (57, 58, 59)], "g": [P[f"{c}56"].value for c in "EFG"],
+                           "v": [[P[f"{c}{r}"].value for c in "EFG"] for r in (57, 58, 59)]},
+                  "checks": [P[f"D{r}"].value for r in range(61, 66)]}
+
 summ = {M[f"B{r}"].value: M[f"C{r}"].value for r in range(6, 30) if M[f"B{r}"].value}
 vt = {M[f"B{r}"].value: [M[f"{c}{r}"].value for c in "CDEF"] for r in range(33, 39)}
 facts["summary"], facts["valtable"] = summ, vt

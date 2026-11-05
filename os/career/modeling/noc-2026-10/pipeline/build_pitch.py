@@ -532,10 +532,104 @@ N.column_dimensions["B"].width = 160
 I_ = wb["Inputs"]
 I_["B2"] = "Every typed number is blue on yellow; its source and any change made on 2026-11-04 is in column M."
 
+# ------------------------------------------------------------------ Pitch DCF: the 5-year DCF the deck shows (beta 0.75), all live
+P5 = wb.create_sheet("Pitch DCF")
+put(P5, "B2", "Pitch DCF: the 5-year DCF in the deck (beta 0.75 WACC)", font=F(bold=True, size=14, color=NAVY))
+put(P5, "B3", "Same FY26-30 cash flows as the DCF tab, discounted at the beta-0.75 WACC. Terminal value = the value at end-FY30 of our FY31-36 bear / base / buy "
+              "scenarios (DCF tab bridge, step 4), shown as perpetual growth and as an exit multiple. Black = formula, green = link.", font=F(color=GREY, size=9))
+for c, h in zip("BCDEFGHI", ["Line", "Units", "FY2025A", "FY2026E", "FY2027E", "FY2028E", "FY2029E", "FY2030E"]):
+    put(P5, f"{c}5", h, font=F(bold=True, color="FFFFFF"), fill=NAVY, align=Alignment(horizontal="left" if c in "BC" else "right"))
+put(P5, "K5", "Notes / Source", font=F(bold=True))
+SRCOL = dict(zip("DEFGHI", "FGHIJK"))
+prev = dict(zip("EFGHI", "DEFGH"))
+P5L = [(6, "Revenue", "$mm", 15, MM, True), (7, "Revenue growth", "%", None, PCT, False), (8, "EBITDA", "$mm", 25, MM, True),
+       (9, "EBIT", "$mm", 16, MM, True), (10, "EBIT margin", "%", None, PCT, True), (11, "Less: taxes on EBIT", "$mm", 18, MM, False),
+       (12, "Plus: D&A", "$mm", 20, MM, False), (13, "Less: capex", "$mm", 21, MM, False), (14, "Less: stock-based compensation", "$mm", 22, MM, False),
+       (15, "Less: increase in working capital", "$mm", 23, MM, False), (16, "Unlevered free cash flow", "$mm", None, MM, False),
+       (17, "Cash flow counted (FY26: only the part after 3 Nov)", "$mm", 31, MM, False), (18, "Discount period (mid-year)", "years", 32, '0.000', False),
+       (19, "Discount factor at the WACC (row 24)", "x", None, '0.000', False), (20, "PV of cash flow", "$mm", None, MM, False)]
+for r, lab, u, drow, fmt, fy25 in P5L:
+    put(P5, f"B{r}", lab, font=F(bold=r in (16, 20)))
+    put(P5, f"C{r}", u, font=F(color=GREY))
+    for c in "DEFGHI":
+        if c == "D" and not fy25:
+            continue
+        if drow:
+            f, fo = f"=DCF!{SRCOL[c]}{drow}", F(color=GREENT)
+        else:
+            f = {7: f"={c}6/{prev.get(c, 'D')}6-1", 10: f"={c}9/{c}6", 16: f"={c}9+{c}11+{c}12+{c}13+{c}14+{c}15",
+                 19: f"=1/(1+$D$24)^{c}18", 20: f"={c}17*{c}19"}[r]
+            fo = F(bold=r in (16, 20))
+        put(P5, f"{c}{r}", f, fmt, fo)
+band(P5, 22, "Valuation (beta 0.75)", "B", "I")
+T_BE = "((D38*(1+Scenarios!$D$13)*D36-D33-D34-D25)*(1+D24)^D29)"
+P5V = [(23, "Cost of equity (CAPM, beta 0.75)", "=Scenarios!$D$7", '0.00%', GREENT),
+       (24, "WACC (beta 0.75, market-value weights)", "=Scenarios!$D$8", '0.00%', GREENT),
+       (25, "Sum of PV of FY2026-30 cash flows", "=SUM(E20:I20)", MM, None),
+       (26, "Terminal value at end-FY2030 (value of the FY31-36 scenarios)", "=DCF!$D$74", MM, GREENT),
+       (27, "  = perpetual growth after FY2030", "=(D26*D24-I16)/(D26+I16)", '0.00%', None),
+       (28, "  = exit multiple of FY2030 EBITDA", "=D26/I8", '0.00"x"', None),
+       (29, "Years from valuation date to end-FY2030", "=DCF!$D$50", '0.000', GREENT),
+       (30, "PV of terminal value", "=D26/(1+D24)^D29", MM, None),
+       (31, "Enterprise value", "=D25+D30", MM, None),
+       (32, "Terminal value as % of EV", "=D30/D31", PCT, None),
+       (33, "Less: debt (30 Sep 2026)", "=-Inputs!$D$20", MM, GREENT),
+       (34, "Plus: cash (30 Sep 2026)", "=Inputs!$D$21", MM, GREENT),
+       (35, "Equity value", "=D31+D33+D34", MM, None),
+       (36, "Diluted shares (mm)", "=Inputs!$D$19", '0.0', GREENT),
+       (37, "Value per share", "=D35/D36", USD, None),
+       (38, "Current share price (4 Nov 2026)", "=Street!$D$30", USD, GREENT),
+       (39, "Upside / (downside)", "=D37/D38-1", PCT, None),
+       (40, "Next-12-month dividends per share", "=Street!$D$31", USD, GREENT),
+       (41, "12-month price target (value x (1 + cost of equity) - dividends)", "=D37*(1+D23)-D40", USD, None),
+       (42, "Upside to target", "=D41/D38-1", PCT, None),
+       (43, "Expected 12-month total return (incl. dividends)", "=(D41+D40)/D38-1", PCT, None),
+       (44, "Rating (BUY if value is 10%+ above price)", '=IF(D39>=Scenarios!$D$13,"BUY",IF(D39<=-Scenarios!$D$13,"SELL","HOLD"))', None, None),
+       (45, "Price above which the rating becomes HOLD", "=D37/(1+Scenarios!$D$13)", USD, None),
+       (46, "Perpetual growth at which value is exactly 10% above price", f"=({T_BE}*D24-I16)/({T_BE}+I16)", '0.00%', None)]
+for r, lab, f, fmt, col in P5V:
+    put(P5, f"B{r}", lab, font=F(bold=r in (31, 35, 37, 41, 44)))
+    put(P5, f"D{r}", f, fmt, F(bold=r in (31, 35, 37, 41, 44), color=col or "000000"))
+gval = lambda w: f"(SUMPRODUCT($E$17:$I$17,1/(1+{w})^$E$18:$I$18)+$I$16*(1+$D$27)/({w}-$D$27)/(1+{w})^$D$29+$D$33+$D$34)/$D$36"
+band(P5, 48, "Value at other discount rates (terminal growth held at row 27)", "B", "I")
+for c, h in zip("BDEF", ["Case", "WACC", "Value per share", "Upside"]):
+    put(P5, f"{c}49", h, font=F(bold=True))
+P5ALT = {}
+for r, (lab, w) in enumerate((("Beta 0.85", "Scenarios!$E$8"), ("Beta 1.00 (Damodaran industry beta)", "Scenarios!$F$8"),
+                               ("Rates as of 1 Oct 2026 (first review), beta 0.75", f"Scenarios!$D${si['w_oct']}")), start=50):
+    put(P5, f"B{r}", lab)
+    put(P5, f"D{r}", f"={w}", '0.00%', F(color=GREENT))
+    put(P5, f"E{r}", f"={gval(f'D{r}')}", USD)
+    put(P5, f"F{r}", f"=E{r}/$D$38-1", PCT)
+    P5ALT[lab] = r
+band(P5, 54, "Sensitivity: value per share, WACC (rows) x perpetual growth after FY2030 (columns); base case in the centre", "B", "I")
+put(P5, "B55", "Step for both axes"); inp(P5, "D55", 0.005, '0.00%')
+put(P5, "K55", "JARVIS choice: +/-50bp on WACC and on terminal growth", font=F(color=GREY, size=9))
+put(P5, "B56", "WACC  \\  perpetual growth", font=F(bold=True))
+for c, f in zip("EFG", ("=$D$27-$D$55", "=$D$27", "=$D$27+$D$55")):
+    put(P5, f"{c}56", f, '0.00%', F(bold=True))
+for r, f in zip((57, 58, 59), ("=$D$24-$D$55", "=$D$24", "=$D$24+$D$55")):
+    put(P5, f"D{r}", f, '0.00%', F(bold=True))
+    for c in "EFG":
+        put(P5, f"{c}{r}", f"=(SUMPRODUCT($E$17:$I$17,1/(1+$D{r})^$E$18:$I$18)+$I$16*(1+{c}$56)/($D{r}-{c}$56)/(1+$D{r})^$D$29+$D$33+$D$34)/$D$36", USD)
+for j, (lab, f) in enumerate((("check: value equals the DCF-tab bridge, step 4 (should be 0)", "=ROUND(D37-DCF!$E$74,6)"),
+                              ("check: value equals the Summary intrinsic value (should be 0)", "=ROUND(D37-Summary!$C$8,6)"),
+                              ("check: target equals the Summary target (should be 0)", "=ROUND(D41-Summary!$C$7,6)"),
+                              ("check: free cash flow equals the DCF tab (should be 0)", "=ROUND(SUM(E16:I16)-SUM(DCF!$G$24:$K$24),6)"),
+                              ("check: grid centre equals the value (should be 0)", "=ROUND(F58-D37,6)")), start=61):
+    put(P5, f"B{j}", lab)
+    put(P5, f"D{j}", f, USD)
+for col, wd in {"A": 2, "B": 62, "C": 8, "D": 13, "E": 13, "F": 13, "G": 13, "H": 13, "I": 13, "K": 50}.items():
+    P5.column_dimensions[col].width = wd
+PITCH = {"alt": P5ALT, "grid_rows": [57, 58, 59], "grid_cols": ["E", "F", "G"]}
+notes.append(("12. ADDED 2026-11-05: Pitch DCF tab, the 5-year DCF the deck shows. Beta-0.75 WACC; terminal value = value at end-FY30 of the FY31-36 "
+              "scenarios (= 12.5x FY30 EBITDA, 3.05% perpetual growth). Equals the Summary value by construction (check rows 61-65).", False))
+put(N, f"B{4 + len(notes) - 1}", notes[-1][0])
+
 # ------------------------------------------------------------------ order, fonts, view
-order = ["Summary", "Inputs", "DCF", "Scenarios", "Sensitivity", "Street", "Sources", "Notes"]
+order = ["Summary", "Pitch DCF", "Inputs", "DCF", "Scenarios", "Sensitivity", "Street", "Sources", "Notes"]
 wb._sheets = [wb[n] for n in order]
-tabs = {"Summary": NAVY, "Inputs": "BF8F00", "DCF": "2F5597", "Scenarios": "2F5597", "Sensitivity": "2F5597", "Street": "548235", "Sources": "7F7F7F", "Notes": "7F7F7F"}
+tabs = {"Summary": NAVY, "Pitch DCF": NAVY, "Inputs": "BF8F00", "DCF": "2F5597", "Scenarios": "2F5597", "Sensitivity": "2F5597", "Street": "548235", "Sources": "7F7F7F", "Notes": "7F7F7F"}
 for ws in wb.worksheets:
     ws.sheet_properties.tabColor = tabs[ws.title]
     ws.sheet_view.showGridLines = False
@@ -551,6 +645,6 @@ wb.active = 0
 wb.calculation.fullCalcOnLoad = True
 wb.save(OUT)
 import json
-json.dump({"blocks": blocks, "out": out, "wr": wr, "HR": HR, "sens_rows": sens_rows, "gordon_rows": gordon_rows, "scen": {k: {kk: vv for kk, vv in v.items() if kk != "note"} for k, v in SCEN.items()}, "DA": DA},
+json.dump({"blocks": blocks, "out": out, "wr": wr, "HR": HR, "sens_rows": sens_rows, "gordon_rows": gordon_rows, "pitch": PITCH, "scen": {k: {kk: vv for kk, vv in v.items() if kk != "note"} for k, v in SCEN.items()}, "DA": DA},
           open(SCR + "/out/pitch_layout.json", "w"), indent=1)
 print(OUT)

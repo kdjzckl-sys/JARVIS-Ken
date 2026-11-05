@@ -1,4 +1,23 @@
-# Unity LA Summit — The Journey (Thu Nov 19, 2026, 6–9 p.m., Soho House West Hollywood)
+# Unity Student Leadership Gathering — The Journey (Thu Nov 19, 2026, doors 6:30 p.m., Soho House West Hollywood)
+
+> **SUPERSEDES the merge note below. 2026-11-05, second pass (Kenneth, from his call with John):** it's one event, the
+> **Unity Student Leadership Gathering**, hosted by Soho House West Hollywood. Run-of-show: doors at 6:30, program at 7:00,
+> John's welcome, then **Your Next Move: The Career Readiness Challenge** (a one-minute-introduction exercise, written up
+> in p1's right column from John's description), the Executive Panel (*The Doors That Changed Our Lives*, panelists
+> TBD), the keynote (Adam Fogelson fireside chat, 20–30 min plus 15 min of Q&A), the fundraising ask, and the last
+> 30 minutes for networking. **Everything has to fit 6–9 p.m.** (Kenneth, a follow-up the same day), so the program
+> runs 7:00 welcome 10 · 7:10 Challenge 20 · 7:30 Panel 15 · **7:45–8:20 keynote** (20 min chat + 15 Q&A) · 8:20 ask 10 ·
+> 8:30–9:00 networking. **Moved:** the keynote, from Kenneth's 8:00–8:45 to 7:45–8:20. That was the only way to keep
+> 30 minutes of networking and still end at 9. **Ours:** every split except the keynote's 15-minute Q&A and the
+> networking's 30. The invitation says 6:30–9:00. Page 1's right column got a fill photo, so the goal box no longer
+> sits under an empty gap: mentor-table on the sponsor deck, the Unity Soho House panel on the student deck.
+> **Dropped on the call:** the recruiter setup and the Netflix/Lionsgate/Amazon recruiter panel (which also clears
+> the Lionsgate-decline conflict in the HOLD below), the student reflection/panel, Pathway to Greatness, At the Table,
+> the Executive Conversation, and "Hosted by Amazon Studios". The deck's event name moved from "Unity Los Angeles
+> Summit" to the new name everywhere; the PDF filenames didn't change. p3 matrix: one "At the gathering" group, with
+> the recruiting-table and At-the-Table rows replaced by a proposed "Executives invited to give feedback in the
+> Career Readiness Challenge" row. Slot times drop "p.m." because it wrapped every time in the 62 px column.
+> **Fogelson is still on the page.** Tami's decline didn't name him, so confirm he's still in.
 
 > **MERGED 2026-11-05 (Kenneth): everything moves to Nov 19, "6-9pm the hollywood soho house dinner".** The Thu
 > dinner (was 6:30–8:30, Location TBD) and the Fri Nov 20 morning summit (Soho House) are now one evening. The deck

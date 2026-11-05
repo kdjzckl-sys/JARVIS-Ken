@@ -23,6 +23,12 @@ Numbers come from `facts.json`, which `../../../modeling/noc-2026-10/pipeline/ve
 9. `py -I trim_words.py <in.pptx> <out.pptx>` cuts filler words (about 6% of the deck) and relabels the scenario DCF as 11-yr (FY26-36, matching the model and Q&A).
    Each edit asserts the old text first, and the script reports any number that disappears from a slide. `dump_deck.py <deck> [slides]` prints every run for review.
 10. `render_all.ps1 -Path <out.pptx> -OutDir <dir>` writes one PNG per slide for review. It quits PowerPoint only if it started it.
+11. `py -I restructure_deck.py <in.pptx> <out.pptx> <facts.json> <pitch.xlsx>` (Nov 5) cuts the deck to 9 slides around the 5-year DCF:
+    Cover, Executive Summary, Our Thesis (Early View + Where We Differ), Catalysts and Risks, What Has Changed, Why Northrop and What It Does,
+    The Defense Industry, Valuation: 5-Year DCF (no broker targets), and a clean appendix (FCF table, WACC build, WACC x growth grid).
+    Every number comes from the workbook's Pitch DCF tab. `check_deck_v2.py <deck> <facts.json> <pitch.xlsx>` then traces each one (111 values).
+    The Q&A matching this deck is `../../../modeling/noc-2026-10/pipeline/build_qa.py`, checked by `check_qa_claims.py`.
+12. `py -I split_cr.py <in.pptx> <out.pptx>` splits Catalysts and Risks into two full-width slides (10 slides in total).
 
 Design rules are in `../../learning/pitchbook/RULES.md`. The logo is Wikimedia Commons "Northrop Grumman logo blue-on-clear 2020": a public-domain text logo, but trademarked, so use it for identification only.
 The photos are reused from the deck and are public domain (USAF, USN, NASA).
