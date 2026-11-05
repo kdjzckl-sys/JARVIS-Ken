@@ -1,21 +1,25 @@
-A driver's verified positive drug test does not start your three-business-day Clearinghouse clock. A DUI ticket a driver hands you Monday morning does, and it starts the day the paper reaches your desk.
+# Auctus post draft
 
-The split is who reports what. Under 49 CFR 382.705(a)(1), the Medical Review Officer reports "Verified positive, adulterated, or substituted controlled substances test results" within 2 business days. That one is off your desk. Your clock is 382.705(b)(4): on-duty, pre-duty and post-accident alcohol use and controlled substance use get reported "by the close of the third business day following the date on which the employer obtains actual knowledge."
+**Platform:** LinkedIn
+**Date:** 2026-11-04
+**CTA keyword:** ONE-DAY
 
-You do also carry (b)(1), which puts an alcohol confirmation of 0.04 or greater, a refusal, and a negative return-to-duty result on the same three-day timer. Those arrive as test results, so they land in a system someone is watching.
+---
 
-The (b)(4) clock does not. It turns entirely on what counts as actual knowledge, and 382.107 names four sources, only four: your own direct observation, information from the driver's previous employer, a traffic citation for driving a CMV under the influence, or the driver's own admission. No lab appears in any of them.
+A business can push $3 million of payroll through a quarter and never move a single deposit deadline. It can cross $100,000 of accumulated employment tax on one ordinary Thursday and owe the money by the close of Friday, then lose its monthly deposit schedule for the rest of this year and all of next.
 
-Traffic citation is defined too, as "a ticket, complaint, or other document charging driving a CMV while under the influence of alcohol or controlled substances." A DUI the driver picked up in his own car on a Saturday is not it. One in a truck is, the day you learn of it.
+Same rule. 26 CFR 31.6302-1.
 
-Direct observation is narrower than any safety manager assumes. The rule says it "means observation of alcohol or controlled substances use and does not include observation of employee behavior or physical characteristics sufficient to warrant reasonable suspicion testing" under 382.307. Slurred speech and bloodshot eyes in a dispatch note are grounds to send that driver for a test. They are not a reportable violation.
+The size of your payroll sets your schedule once a year. A single day's accumulation overrides it. Paragraph (c)(3): "if on any day within a deposit period (monthly or semi-weekly) an employer has accumulated $100,000 or more of employment taxes, those taxes must be deposited by electronic funds transfer in time to satisfy the tax obligation by the close of the next day."
 
-So your system watches test results, because test results arrive as records. This clock runs on paper and conversation: a citation in an envelope, a line in a previous-employer response, a sentence a driver says to a dispatcher at 5 a.m. The thing your compliance calendar tracks and the thing that starts this clock are two different objects.
+The part finance teams don't see coming is (b)(2)(ii). An employer that trips the One-Day rule "immediately becomes a semi-weekly depositor for the remainder of the calendar year and for the following calendar year." One bonus run in November can reset every deposit date through the end of next December.
 
-This is the kind of check we build agents to run: read safety email, dispatch notes, driver-qualification files and previous-employer responses against 382.107, open a candidate three-business-day clock the moment a record describes one of those four knowledge sources, and timestamp it from the date the document arrived rather than the date someone got around to deciding it was credible.
+Your payroll system is watching the wrong object. It watches a depositor status set in January off the lookback period, the twelve months ended the preceding June 30, with $50,000 as the line under (b)(2)(i) and (b)(3). The rule tests a running accumulation inside the current deposit period. One is a flag set once a year. The other moves every time you pay someone.
 
-Illustrative: say the check reads a month of safety traffic and opens one candidate clock, on a CMV DUI citation a terminal manager forwarded and nobody logged. It stays quiet on the dispatcher's note about slurred speech, because the rule excludes behavior and physical characteristics from direct observation. It also stays quiet on an admission made inside a written voluntary self-identification program, which 382.107 carves out by pointing at 382.121.
+And (c)(3) is narrower than most people assume, in a way that cuts both directions. A semi-weekly depositor "takes into account only those employment taxes accumulated in the Wednesday-Friday or Saturday-Tuesday semi-weekly period in which the day occurs." So $190,000 split across a Friday and the following Monday is two periods, and neither one triggers anything.
 
-One more deadline, shorter than the famous one, that no three-day tracker catches. Under 382.701(b) you query the Clearinghouse "at least once per year" on every driver. Run the cheap limited query, and if it comes back showing information exists, (b)(3) gives you 24 hours to run the full one. Miss that and you "must not allow the driver to continue to perform any safety-sensitive function" until the full query comes back clean. The three-day clock costs you a violation. The 24-hour one parks a truck.
+Illustrative: an agent that reads the payroll register the moment it posts, carries the running total against the correct period window, and flags the day it crosses $100,000. Before the deposit gets scheduled, not after a notice arrives. On that $190,000 straddle it stays quiet, because the regulation puts the two days in different periods.
 
-Reply CITATION and I will send the trigger map: the four knowledge sources that start the three-business-day clock, the two things direct observation explicitly excludes, and the 24-hour full-query rule. One page, no call.
+The deadline most trackers miss is the make-up date. Under-deposit by a small amount and (f)(1) forgives it, as long as the shortfall is no more than "the greater of $100 or 2 percent" and you fix it by the shortfall make-up date. For a monthly depositor, (f)(3)(i) sets that date at the quarterly return due date. For a semi-weekly or One-Day deposit, (f)(3)(ii) sets it at "the first Wednesday or Friday (whichever is earlier), falling on or after the 15th day of the month following the month in which the deposit was required to be made." A tracker pointed at the quarterly return misses that by weeks, and the safe harbor goes with it. The regulation's own example sends you to the failure-to-deposit penalty under section 6656.
+
+Comment ONE-DAY and I'll send the one-page version: the two accumulation windows, the status change, and the make-up date.
