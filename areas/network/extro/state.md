@@ -965,3 +965,30 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/`
   untouched. Files written: `goals/network-outreach.md` (addendum), this file.
 <!-- draft-count: 0 -->
+
+- **2026-11-05 (goal-run, 2nd invocation today — repaired a real defect instead of re-sweeping an
+  unchanged gate).** `connect/queue.json` and the gate were unchanged from the entry above
+  (`generated: 2026-11-05T00:10:38`, `people=814/20 PASS, draftsToday=0/2 FAIL`), so per les-00071
+  this invocation did not re-run that sweep. Checked `runtime/agent-usage.log` / `inbox.md` for
+  anything new instead and found it: the **2026-11-04 23:57 refire** (joe-meyers, soeun-nam,
+  ashley-stamboulian — already logged above as `sourced 3 / drafted 3`) shipped a brief that
+  **failed its own actionability quality gate** (11/20, cap=2 retries, `inbox.md` 2026-11-04 23:58),
+  naming three defects no prior entry had addressed: Joe's draft required a same-day
+  `fomc-engine` re-run before sending — a "check X first" prerequisite banned by the CRM's
+  2026-08-02 standing definition-of-done rule; Soeun's and Joe's hooks opened with Kenneth's own
+  history/project before the recipient's seat; Ashley's channel is unverified (judged weak, but
+  matches established precedent — Kenneth locating her profile himself before sending, the same
+  pattern as Silber/Patel and the `jack-cameron`/`gary-wolf` class of blocks — left as-is, not a
+  defect). **Fixed the two real defects.** `joe-meyers.md`: dropped the decaying Fed-model
+  probability and the pre-send recompute step (`Pre-send: NONE`, was "re-run `cli.py predict` the
+  morning of the send"), rewrote to lead with his seat instead of Kenneth's model. `soeun-nam.md`:
+  rewrote to open with her AVP/Jefferies title instead of Kenneth's connection history and intern
+  role; the substantive ask (already recipient-tied) is unchanged. Both rewrites machine-counted
+  with PowerShell `.Length`/`-split -split '\s+'`, not eyeballed: Joe 443 chars/78 words, Soeun
+  382 chars/69 words. Both files' `## Touchpoints` log the rewrite and why. This is a defect
+  repair on already-shipped drafts, not a new checklist box (none open) and not a new draft forced
+  to move `draftsToday` (still 0/2 — these are 2026-11-04 drafts repaired in place). Nothing sent,
+  queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `joe-meyers.md`, `soeun-nam.md`,
+  `goals/network-outreach.md` (addendum), this file.
+<!-- draft-count: 0 -->

@@ -35,19 +35,20 @@ source_retrieved: 2026-11-04
 - **Why them:** VP in Citi's Financial Institutions Group, a 1st-degree connection since March 2026 that Kenneth never messaged. FIG is the sector where Kenneth's FOMC engine (../fomc-engine) is a real give: the rate path drives bank-client economics.
 - **Source:** https://www.linkedin.com/in/joemeyers8
 
-## Draft (first touch, 2026-11-04, extro re-fire)
-**Channel:** LinkedIn DM (1st-degree, never messaged). Hook rung 4: his seat (VP, Financial Institutions Group) plus a give, Kenneth's FOMC model, which is directly relevant to a bank-coverage seat. 73 body words / 429 characters.
+## Draft (first touch, rewritten 2026-11-05 — original 2026-11-04 refire draft failed the actionability quality gate: it led with Kenneth's project instead of Joe's seat, and named a numeric Fed-model probability that required a same-day model re-run before sending, a "check X first" prerequisite the CRM's standing definition-of-done bans. Rewritten to lead with his seat, ask about his own experience, and drop the decaying number entirely — no pre-send dependency left.)
+**Channel:** LinkedIn DM (1st-degree, never messaged). Hook rung 4: his seat (VP, Financial Institutions Group); the ask is about his own coverage experience, not a pitch of Kenneth's model. 443 characters / 78 words (machine-counted).
 
 > Hey Joe,
 >
-> You're a VP in Citi's Financial Institutions Group, which is the one sector where my Fed model has a direct read: it puts about 90% on a hike at the December 9 meeting. I'm a sophomore at Seton Hall majoring in Mathematical Finance.
+> We connected back in March and I never followed up, so fixing that now. I'm a sophomore at Seton Hall majoring in Mathematical Finance, and I build rate-path models on the side, which is part of why FIG caught my eye.
 >
-> I'd love to hear how your FIG team reads the rate path when it works with bank clients. Would a short call some afternoon next week work for you?
+> What's it like covering bank clients through a hiking cycle, does the rate outlook actually change how those conversations go? Would a short call some afternoon next week work for you?
 >
 > Best regards,
 > Kenneth Lionel
 
-**Send:** Wed 2026-11-11. **Pre-send:** re-run `../fomc-engine` `cli.py predict` the morning of the send and update the probability (11-04 run: P(hike) 90.5% for 2026-12-09). It is Kenneth's model, and the message labels it that way. **Follow-up trigger:** silent 7 business days = one in-thread note with new information (followup-t1), then stop.
+**Send:** Wed 2026-11-11. **Pre-send:** NONE. **Follow-up trigger:** silent 7 business days = one in-thread note with new information (followup-t1), then stop.
 
 ## Touchpoints
 - 2026-11-04: entered from the export. Nothing sent.
+- 2026-11-05: draft rewritten to clear the 2026-11-04 refire's actionability failure (Kenneth-centric hook + a recompute-dependent FOMC number). Nothing sent.

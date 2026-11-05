@@ -35,14 +35,14 @@ source_retrieved: 2026-11-04
 - **Why them:** AVP in Investment Banking at Jefferies, a 1st-degree connection since May 2026 that Kenneth never messaged. Kenneth sources M&A deals at Acquisition Network, so he has a real question for a banker one rung above analyst: what makes a coverage team take an inbound deal seriously.
 - **Source:** https://www.linkedin.com/in/soeun-n-1aa8a57
 
-## Draft (first touch, 2026-11-04, extro re-fire)
-**Channel:** LinkedIn DM (1st-degree, never messaged). Hook rung 4: her seat as printed in the export (group not on file, so the note names none). 69 body words / 422 characters.
+## Draft (first touch, rewritten 2026-11-05 — original 2026-11-04 refire draft failed the actionability quality gate: it opened with Kenneth's own connection history and intern role before ever naming her seat. Rewritten to lead with her title; the substantive ask was already tied to her, unchanged.)
+**Channel:** LinkedIn DM (1st-degree, never messaged). Hook rung 4: her seat as printed in the export (group not on file, so the note names none), led first. 382 characters / 69 words (machine-counted).
 
 > Hey Soeun,
 >
-> We connected in May and I never wrote, which I'm fixing now. I'm a sophomore at Seton Hall majoring in Mathematical Finance, and I source M&A deals as an intern at Acquisition Network.
+> You're an AVP in IB at Jefferies, and I'm a sophomore at Seton Hall sourcing M&A deals as an intern at Acquisition Network. I'd like to ask someone a rung above analyst: what makes a coverage team take an inbound deal seriously, and what kills one early?
 >
-> I'd like to hear what makes a Jefferies banking team take a deal seriously, and what kills one early. Could you do a short phone call next week? Tuesday through Thursday works on my end.
+> Could you do a short phone call next week? Tuesday through Thursday works on my end.
 >
 > Best regards,
 > Kenneth Lionel
@@ -51,3 +51,4 @@ source_retrieved: 2026-11-04
 
 ## Touchpoints
 - 2026-11-04: entered from the export. Nothing sent.
+- 2026-11-05: draft rewritten to lead with her seat instead of Kenneth's own history, clearing the 2026-11-04 refire's actionability failure. Nothing sent.

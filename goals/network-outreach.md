@@ -372,6 +372,32 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
   `compass.md`/`memory.md`/`decisions/` untouched. Files written: `goals/network-outreach.md` (this
   addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-05 (goal-run, 2nd invocation today).** Gate and `connect/queue.json`
+  unchanged from the entry above (same `generated: 2026-11-05T00:10:38`, same 8 moves, already fully
+  checked) — re-sweeping it again would be the exact padding les-00071 bans, so this invocation
+  checked `runtime/agent-usage.log`/`inbox.md` for anything genuinely new instead, and found it: the
+  **2026-11-04 23:57 extro refire** (`joe-meyers.md`, `soeun-nam.md`, `ashley-stamboulian.md`, already
+  logged as `sourced 3 / drafted 3` in state.md) shipped a brief that **failed its own actionability
+  quality gate** (11/20, cap=2 retries, logged in `inbox.md` 2026-11-04 23:58) — not yet addressed by
+  any entry above. The judge named three concrete defects: Joe's draft required a same-day
+  `fomc-engine` re-run before sending (a "check X first" prerequisite, banned by the CRM's 2026-08-02
+  standing definition-of-done rule); Soeun's and Joe's hooks opened with Kenneth's own history/project
+  before ever naming the recipient's seat; Ashley's channel is unverified (judged weak, though this
+  one matches established precedent — Kenneth locating a profile himself before sending, same pattern
+  as Silber/Patel/the `jack-cameron`/`gary-wolf` class of blocks — so left as-is, not a defect).
+  **Fixed the two real defects, not the accepted-precedent one:** rewrote `joe-meyers.md` to drop the
+  decaying Fed-model probability and the pre-send recompute step entirely (`Pre-send: NONE` now, was
+  "re-run `cli.py predict` the morning of the send") and to lead with his seat instead of Kenneth's
+  model; rewrote `soeun-nam.md` to open with her AVP/Jefferies title instead of Kenneth's connection
+  history and intern role, keeping the substantive ask (already recipient-tied) unchanged. Both
+  rewrites machine-counted with PowerShell `.Length`/`-split`, not eyeballed: Joe 443 chars/78 words,
+  Soeun 382 chars/69 words. Both files' `## Touchpoints` sections log the 2026-11-05 rewrite and why.
+  **This is a real verified increment — a defect fix on already-shipped drafts — not a new checklist
+  box (none open) and not a new draft forced to move `draftsToday` (still 0/2, unchanged; these are
+  2026-11-04 drafts repaired in place, not new ones).** Nothing sent, queued, scheduled, or automated
+  on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched.
+  Files written: `joe-meyers.md`, `soeun-nam.md`, `goals/network-outreach.md` (this addendum),
+  `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is
