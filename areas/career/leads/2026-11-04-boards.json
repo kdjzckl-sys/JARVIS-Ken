@@ -1,9 +1,9 @@
 {
   "generated": "2026-11-04",
   "boards_swept": 55,
-  "postings_seen": 6338,
-  "student_relevant": 174,
-  "not_yet_on_board": 127,
+  "postings_seen": 6351,
+  "student_relevant": 175,
+  "not_yet_on_board": 124,
   "rows": [
     {
       "employer": "Affirm",
@@ -22,15 +22,6 @@
       "location": "San Francisco, California, United States",
       "url": "https://job-boards.greenhouse.io/affirm/jobs/8010617003",
       "updated": "2026-11-03T16:50:28-05:00"
-    },
-    {
-      "employer": "Anthropic",
-      "board": "greenhouse",
-      "token": "anthropic",
-      "title": "Marketing Lead, Claude Frontier Academy",
-      "location": "San Francisco, CA | New York City, NY",
-      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5467561008",
-      "updated": "2026-11-02T18:14:42-05:00"
     },
     {
       "employer": "Aquatic Capital Management",
@@ -324,6 +315,15 @@
       "employer": "Figma",
       "board": "greenhouse",
       "token": "figma",
+      "title": "PhD Intern, Software Engineer - Interaction Design (2027)",
+      "location": "San Francisco, CA \u2022 New York, NY",
+      "url": "https://boards.greenhouse.io/figma/jobs/6241542004?gh_jid=6241542004",
+      "updated": "2026-11-04T11:53:19-05:00"
+    },
+    {
+      "employer": "Figma",
+      "board": "greenhouse",
+      "token": "figma",
       "title": "Product Design Intern (2027)",
       "location": "San Francisco, CA \u2022 New York, NY",
       "url": "https://boards.greenhouse.io/figma/jobs/6180005004?gh_jid=6180005004",
@@ -382,15 +382,6 @@
       "location": "Geneva, Geneva, Switzerland",
       "url": "https://job-boards.greenhouse.io/gardacp/jobs/6180020004",
       "updated": "2026-09-14T15:31:18-04:00"
-    },
-    {
-      "employer": "Geneva Trading",
-      "board": "greenhouse",
-      "token": "genevatrading",
-      "title": "C++ Developer (Intern) ",
-      "location": "Chicago Office",
-      "url": "https://job-boards.greenhouse.io/genevatrading/jobs/5242063007",
-      "updated": "2026-11-03T16:15:14-05:00"
     },
     {
       "employer": "Geneva Trading",
@@ -477,15 +468,6 @@
       "employer": "IMC Trading",
       "board": "greenhouse",
       "token": "imc",
-      "title": "Quant Performance Engineer Intern - Summer 2027",
-      "location": "Chicago, United States",
-      "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4842595101",
-      "updated": "2026-10-30T10:45:00-04:00"
-    },
-    {
-      "employer": "IMC Trading",
-      "board": "greenhouse",
-      "token": "imc",
       "title": "Quantitative Research Intern (BS/MS) - Summer 2027",
       "location": "Chicago, United States",
       "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4907399101",
@@ -508,6 +490,15 @@
       "location": "Chicago, United States",
       "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4823923101",
       "updated": "2026-10-30T10:43:45-04:00"
+    },
+    {
+      "employer": "IMC Trading",
+      "board": "greenhouse",
+      "token": "imc",
+      "title": "Research Analyst Intern - Summer 2027",
+      "location": "Chicago, United States",
+      "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4823946101",
+      "updated": "2026-11-04T14:39:52-05:00"
     },
     {
       "employer": "IMC Trading",
@@ -732,7 +723,7 @@
       "title": "2027 Summer Internship - Investment Services",
       "location": "New York, New York, United States, Stamford, Connecticut, United States",
       "url": "https://boards.greenhouse.io/point72/jobs/8811167002?gh_jid=8811167002",
-      "updated": "2026-10-30T17:12:32-04:00"
+      "updated": "2026-11-04T19:22:55-05:00"
     },
     {
       "employer": "Point72",
@@ -768,7 +759,7 @@
       "title": "2028 Point72 Academy Investment Analyst Summer Internship Program - US",
       "location": "United States",
       "url": "https://boards.greenhouse.io/point72/jobs/8876354002?gh_jid=8876354002",
-      "updated": "2026-10-30T17:12:32-04:00"
+      "updated": "2026-11-04T12:53:24-05:00"
     },
     {
       "employer": "Point72",
@@ -964,8 +955,8 @@
       "board": "greenhouse",
       "token": "scaleai",
       "title": "Software Engineer - New Grad",
-      "location": "Doha, Qatar ",
-      "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
+      "location": "San Francisco, CA",
+      "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730836005",
       "updated": "2026-10-22T14:10:38-04:00"
     },
     {
@@ -973,8 +964,8 @@
       "board": "greenhouse",
       "token": "scaleai",
       "title": "Software Engineer - New Grad",
-      "location": "San Francisco, CA",
-      "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730836005",
+      "location": "Doha, Qatar ",
+      "url": "https://job-boards.greenhouse.io/scaleai/jobs/4730851005",
       "updated": "2026-10-22T14:10:38-04:00"
     },
     {
@@ -1104,15 +1095,6 @@
       "updated": "2026-08-19T13:25:43-04:00"
     },
     {
-      "employer": "Vatic Labs",
-      "board": "greenhouse",
-      "token": "vaticlabs",
-      "title": "AI Research Internship (Summer 2027)",
-      "location": "New York",
-      "url": "https://job-boards.greenhouse.io/vaticlabs/jobs/7205954",
-      "updated": "2026-11-03T14:42:01-05:00"
-    },
-    {
       "employer": "Voleon",
       "board": "ashby",
       "token": "voleon",
@@ -1120,15 +1102,6 @@
       "location": "Berkeley, CA",
       "url": "https://jobs.ashbyhq.com/voleon/6953e829-c69d-43dc-9b39-49ab1b487b2d",
       "updated": "2026-08-21T16:10:00.981+00:00"
-    },
-    {
-      "employer": "Voleon",
-      "board": "ashby",
-      "token": "voleon",
-      "title": "Research Intern",
-      "location": "Berkeley, CA",
-      "url": "https://jobs.ashbyhq.com/voleon/e182a100-56cb-4949-9f33-3c26786b41d9",
-      "updated": "2026-08-07T21:53:23.410+00:00"
     },
     {
       "employer": "Voleon",

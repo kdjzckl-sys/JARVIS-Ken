@@ -251,7 +251,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **auto-commit FAILED: Out of memory, malloc failed at git commit (2026-10-26)** — Nothing commits until fixed. Run `powershell -File .claude/hooks/auto-commit.ps1 -Worker` to diagnose. (memory: `project_autocommit_stop_hook`, `project_c_drive_space_map`)
 - [P1] **auto-commit FAILED: unable to create threaded lstat: Invalid argument at git add (2026-10-26)** — Run `powershell -File .claude/hooks/auto-commit.ps1 -Worker` to diagnose.
 - **Ferrari markets fact-check: 3 unverified claims in Kenny 10-25 brief** — TSLA 20B capex CUT (reporting shows RAISING), WTI 103 (no settle found), META Q3 FCF negative (single source). Route to kenny re-verify before drafting off that tape. (2026-10-26)
-- **Vision topic deferred: 2026-10-27 run stopped without deliverable** — Topic was 'configuration as execution surface' (Ultron jarvis 2026-10-19 P1). Kenneth to decide: rescope or skip. Queue line left uncommented in vision daily. (2026-10-27)
 - [P1] **auto-commit blocked: `JARVIS/wiki/log.md` control-byte (2026-10-28)** — held on both 10-27 and 10-28; repair per memory `project_shell_patch_escape_collapse`, then re-run `powershell -File .claude/hooks/auto-commit.ps1 -Worker`.
 - [P1] **auto-commit blocked: `os/altego/benchmark/r3sim.mjs` reserved Windows name (2026-10-28)** — git cannot index this file; rename or delete it. Details: `runtime/auto-commit.log`.
 - [P1] **Disk-full / iCloud Photos 93.6 GB on C: (2026-10-28)** — 10+ loops failing, midas PERM LOCKOUT, stark blocked; clear C: drive (memory: `project_c_drive_space_map`). (Chairman 2026-10-28) Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-28-executive-brief.md`
@@ -273,6 +272,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P2] **Vision->Ultron Wire 2: prototype-pollution-object-merging-node (2026-11-03)** — applies to jarvis, alt-ego, auctus; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-11-03-prototype-pollution-object-merging-node.md`
 - **Manual ingest needed: Fujifilm tape production 5x (2026-11-04)** — Auto-ingest SKIPPED (empty body); run `/ingest 2026-11-02-fujifilm-to-boost-tape-production-5x-as-ai-fuels-archiving-d` manually. File: `queue/clippings/2026-11-02-fujifilm-to-boost-tape-production-5x-as-ai-fuels-archiving-d.md`
 - **Manual ingest needed: The Little Book of Generative AI Foundations (2026-11-04)** — Re-clip from arxiv.org/abs/2605.29713, then run `/ingest 2026-11-03-the-little-book-of-generative-ai-foundations-an-intuitive-ma` manually.
+- [P1] **Nap Time poster: IG manifest exposes public_url verbatim (Ultron 2026-11-04)** — bypasses sha256-pinned master; spend cap fails open at lines 11–12; gen runs on fleet keys. NO-GO for live until fixed. Brief: `JARVIS/wiki/raw/agents/ultron/2026-11-04-ai-baby-reels-poster.md`
 
 ---
 
@@ -327,6 +327,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [DECIDE] **Alt. Ego reel cadence: restart founder lane only? (Maybach 2026-10-25)** — 42-reel cadence hit its own kill condition today (0 of 42 posted); Maybach proposes restart with founder lane only (ep24 then ep41 on personal IG, D2C and meme lanes shelved until that holds for a week), yes or no? Answer at `runtime/agent-replies/20261025-190602-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-10-25-altego-rollup.md`
 
 [DECIDE] **Alt. Ego birth chart: astrology-led vs. self-development-led? (Maybach 2026-11-01)** — Since 10-28 the birth chart is Alt. Ego's starting read (P=1): is the positioning astrology-led (chart says who you are, answers refine it) or self-development-led with the chart as one input? If astrology-led, run `/compass refresh` so the fleet steers against it. Answer at `runtime/agent-replies/20261101-234127-maybach-0.md`. Brief: `JARVIS/wiki/raw/agents/maybach/2026-11-01-altego-rollup.md`
+
+[DECIDE] **Vision topic 'configuration as execution surface': rescope or skip?** — 2026-10-27 vision run stopped without deliverable; source is Ultron jarvis 2026-10-19 P1. Queue line left uncommented in vision daily. Kenneth's call.
 
 ---
 
@@ -385,23 +387,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-20 15:17 -- "Wait, what do you mean? It's fine. It's not the desktop is not turning down. What's your meaning? It's why it always works. I don't know. I'm trying to." (ambient voice; no work content)
 [?] [2026-10-22 14:41] "I don't know what to say." (ambient voice; no context)
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
-[2026-11-04 05:39] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-04T05-22-21.log) (turns=5, cost=$0.8207)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-04): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-04 05:59] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-04-pirate-alumni.md (turns=32, cost=$2.5868)
-[2026-11-04 06:05] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-03-markets-preclose.md (turns=11, cost=$1.0024)
-[2026-11-04 07:01] lambo FAILED — API budget_exhausted: budget_exhausted
-- [2026-11-04 07:06] feed-puller dropped 2 new clipping(s) into the triage queue
-[2026-11-04 07:33] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-04-hunter-daily.md (turns=23, cost=$2.4383)
-[2026-11-04 07:39] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-11-04-wishew-40-post-launch-recheck.md (turns=31, cost=$2.5629)
-[2026-11-04 08:07] kenny FAILED — API max_turns: max_turns
-- [P1] auto-commit FAILED at git add (2026-11-04): fatal: unable to write loose object file: No space left on device. Nothing commits until this is fixed. Run ``powershell -File .claude/hooks/auto-commit.ps1 -Worker`` to see it. (memory project_autocommit_stop_hook)
-[2026-11-04 15:53] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-04-markets-preclose.md (turns=12, cost=$0.9711)
-[2026-11-04 16:44] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.854)
-[2026-11-04 18:56] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.8781)
-- [2026-11-04 19:02] feed-puller dropped 5 new clipping(s) into the triage queue
-[2026-11-04T19:25:51] [P1] ultron escalation — other: Nap Time poster: IG posts manifest public_url verbatim, bypassing the sha256-pinned master; spend cap fails open 11-12; gen on fleet keys. NO-GO for live.  Brief: JARVIS/wiki/raw/agents/ultron/2026-11-04-ai-baby-reels-poster.md
-[2026-11-04 23:00] chairman SKIPPED — daily budget $2 hit (today: $2.10277755)
-[2026-11-04 23:15] chairman SKIPPED — daily budget $2 hit (today: $2.10277755)
-[2026-11-04 23:17] Vision->Ultron (Wire 2): email-sender-auth-spf-dkim-dmarc-arc applies to auctus, jarvis - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-11-04-email-sender-auth-spf-dkim-dmarc-arc.md
-[2026-11-04 23:18] Vision->Ultron (Wire 2b): bus dispatch for email-sender-auth-spf-dkim-dmarc-arc was DENIED by the permission layer - not sent. Ultron mini-audit needs a manual kick (start at bin/outbound/auctus_autosend.py:292-356, open P2-4).
-[2026-11-04 23:18] vision ran — JARVIS/wiki/raw/agents/vision/2026-11-04-email-sender-auth-spf-dkim-dmarc-arc.md (turns=31, cost=$3.0287)
+[2026-11-04 23:27] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-04T23-20-39.log) (turns=7, cost=$1.2604)
