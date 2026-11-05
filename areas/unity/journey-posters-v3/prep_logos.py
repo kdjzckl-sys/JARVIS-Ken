@@ -28,7 +28,10 @@ OUT = os.path.join(SRC, "dark")
 CREAM = np.array([241, 236, 224], dtype=np.float32)   # the board's text colour (#F1ECE0)
 NAVY = (14, 18, 28)
 # Placed box per mark in CSS px: (928 / 4 cells) - 2 x 14 padding wide, max-height 116 (108 for .wide).
-MARK_BOX = {"default": (204, 116), "wide": (204, 108)}
+# Content box of one #p13 .mark: partners row 928 px (left/right 76) split over N flex marks, minus 1 px
+# divider and 2 x 14 px padding. r7 had 4 marks -> 204 wide. r8 (2026-11-05) has 5 -> (928 - 4) / 5 - 28 = 156.
+MARK_BOX = {"default": (156, 116), "wide": (156, 108)}
+CELL_W = 186   # one mark's full cell in CSS px, for the _preview sheet
 RENDER_SCALE = 3
 
 
@@ -78,6 +81,24 @@ def two_tone_from_white(path, lo=0.06, v0=0.55, v1=0.80):
     keep = np.clip((v - v0) / (v1 - v0), 0, 1)[..., None]
     col = keep * ink + (1 - keep) * CREAM
     return Image.fromarray(np.dstack([col, a * 255]).astype(np.uint8), "RGBA")
+
+
+def ink_from_badge(path, lo=0.15, hi=0.75, inset=4, margin=12):
+    """A round badge: dark ink printed on a white disc that sits on a dark square (Black Men of Standard,
+    BMSlogo.JPG from Mazaiah Brown-Height's 11-03 co-sponsor reply). The ink inside the disc becomes cream
+    and both the disc and the square drop out, so no white block reaches the board (Kenneth 10-30).
+    The disc is found from its white pixels (ignoring a frame `margin`), and the mask is pulled in by
+    `inset` px so the disc's anti-aliased rim against the black square doesn't print as a ring."""
+    g = np.asarray(Image.open(path).convert("L"), dtype=np.float32)
+    h, w = g.shape
+    ys, xs = np.nonzero(g[margin:h - margin, margin:w - margin] > 200)
+    cx, cy = (xs.min() + xs.max()) / 2 + margin, (ys.min() + ys.max()) / 2 + margin
+    r = ((xs.max() - xs.min()) + (ys.max() - ys.min())) / 4 - inset
+    print("    badge disc: centre (%.0f, %.0f), radius %.0f px in a %dx%d source" % (cx, cy, r, w, h))
+    yy, xx = np.mgrid[0:h, 0:w]
+    inside = (xx - cx) ** 2 + (yy - cy) ** 2 <= r * r
+    a = np.clip(((1 - g / 255) - lo) / (hi - lo), 0, 1) * inside
+    return one_ink(a)
 
 
 def fit_to_box(im, box):
@@ -151,6 +172,9 @@ JOBS = {
     # wordmark from @setonhallentrepreneurs on Instagram, 1000 px source captured at 900.
     "eclub": lambda: two_tone_from_white(os.path.join(SRC, "eclub.png")),
     "alpfa": lambda: drop_square(os.path.join(SRC, "alpfa.png")),
+    # r8, 2026-11-05: Black Men of Standard, the fifth co-sponsor (Kenneth: "we are using the clubs that we
+    # were suppose to cosponsor the event for marketing"). 768 px JPG, saved by Kenneth from the 11-03 email.
+    "bms": lambda: ink_from_badge(os.path.join(SRC, "bms.jpg")),
 }
 
 
@@ -162,8 +186,8 @@ def main():
         im.save(os.path.join(OUT, name + ".png"), optimize=True)
         made.append(im)
         print("  assets/logos/dark/%s.png  %dx%d" % (name, im.width, im.height))
-    # Proof of the whole set at placed size (3x), one 232 x 124 CSS px cell each, on the board's navy.
-    cw, ch = 232 * RENDER_SCALE, 124 * RENDER_SCALE
+    # Proof of the whole set at placed size (3x), one CELL_W x 124 CSS px cell each, on the board's navy.
+    cw, ch = CELL_W * RENDER_SCALE, 124 * RENDER_SCALE
     sheet = Image.new("RGB", (cw * len(made), ch), NAVY)
     for i, m in enumerate(made):
         sheet.paste(m, (i * cw + (cw - m.width) // 2, (ch - m.height) // 2), m)
