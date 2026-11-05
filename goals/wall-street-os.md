@@ -16,6 +16,30 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-05, stark, 28th pass)
+Nothing checked off this pass - stopped early on session USD budget, not on a technical block.
+Lessons ledgers named in this run's brief (`bin/loops/lessons/wall-street-os.md`,
+`bin/loops/lessons/stark-content.md`) still do not exist at those paths. Live RAM check:
+~3131MB free, floor 1500, battery not re-checked - safe band, consistent with recent passes.
+Worktree (`wso-worktree-stark`) confirmed clean on `feat/accounts-connectors` @ `da7e71a` (the
+27th pass's commit) before touching anything. Postgres parity (checklist's literal first
+unchecked item) stays blocked on Kenneth's hands item 4 - not re-checked via Neon this pass
+(no reason to expect it changed since the 27th pass). Next workable item is **Exclusivity
+ledger (R2)** - confirmed `docs/goal-2026-10-28/RELIP-WEDGES.md` (read from the main checkout,
+read-only) adds no detail beyond the checklist line itself, and confirmed the worktree has no
+`lib/exclusivity/` yet. Did not start the implementation: this session's USD budget ($0.71) was
+already down to ~$0.19 after RAM/worktree/spec verification alone, and R2 needs a new lib module,
+hook points in at least sourcing/export/cadence-start (which first requires reading
+lib/db/localStore.ts + pgStore.ts + the relevant routes to find every surface point), an offline
+check script, a typecheck, and a smoke-gate run - that's the same shape of work W1/W4/R1/R3 each
+took a full pass to land. Starting it with this little budget left risked running out mid-build
+and leaving uncommitted, unverified code, which is worse than leaving the checklist untouched.
+Stopping here rather than that. Next pass: implement R2 per the checklist line verbatim (company
+held back from other workspaces in-territory for 30 days once stage moves past "new" or a cadence
+starts; release/expiry logged to the radar activity log; check that workspace B can't surface/
+export/start-cadence on a held company, can after the window, and a mutant that skips the hold
+fails) - same local-backend-only, no-Kenneth's-hands scope as the other three Beat Relip items.
+
 ## Status note (2026-11-05, stark, 27th pass)
 **Verified increment: checked off W4/R3 (5-touch/18-day cadence as drafts, Beat Relip).**
 Lessons ledgers named in this run's brief (`bin/loops/lessons/wall-street-os.md`,
@@ -723,9 +747,25 @@ don't touch that checkout's git). All four are code-only, local backend, no Kenn
       `.../start`, `.../stop`), boot ~1s, pagination, advisory-parked 404, login shell, Auth.js
       providers all PASS. RAM checked live before the build (2908MB free, floor 1500, commit
       81.6%, battery 100%/charging) - safe band, consistent with the 24th/25th passes.
-- [ ] **Neutrality check (W1)** - one check that walks every export dataset and both refresh/clone paths and
-      proves no private row (`co_imp_*`, imported contacts, stages, activities, outreach, outcomes, the new
-      activity log) of workspace A is readable from workspace B. Mutant: dropping the private filter fails it.
+- [x] **Neutrality check (W1)** - DONE 2026-11-05 (feat/accounts-connectors da7e71a, wso-worktree-stark).
+      `scripts/check-neutrality.ts` (new `check:neutrality` script, 32/32 offline assertions, no network):
+      a primary-workspace fixture builds a private import (`co_imp_*` + its contact) and a worked public
+      company (stage moved, activity note, outreach pack via `generateOutreach` which also snapshots, a
+      recorded outcome), then walks both paths that move rows between workspaces - creation-time clone
+      (`new LocalOriginationStore(wsId)` -> `load()` -> `cloneMarketBook`) and the owner-triggered
+      `refreshMarketBook()` pull - plus all four export datasets (book/pipeline/buyers/contacts via
+      `buildExport`), asserting none of the private row types in the checklist line (the import, its
+      contact, the stage, the activity, the outreach pack, the outcome/snapshot, a radar log entry) ever
+      becomes readable from the other workspace, with a sanity assertion that the PUBLIC company IS
+      exported so the negatives aren't vacuous. Verified the check has real teeth, not just happy-path
+      coverage: temporarily dropped the company-level `isPublic` filter in `cloneMarketBook`
+      (`lib/db/localStore.ts`) to simulate the mutant the checklist names, re-ran `check:neutrality`,
+      got 5 real FAILs (export/refresh assertions catching the leaked private company), then reverted
+      the mutation and reconfirmed 32/32 PASS. Re-ran all four pre-existing offline suites for
+      regressions: `check:accounts` 18/18, `check:radar` 22/22, `check:receipts` 11/11, `check:cadence`
+      34/34 - all unchanged. `npm run typecheck`: exit 0. RAM checked live before the build (3274MB
+      free, floor 1500, commit 79.3%, battery 100%/charging - safe band). Smoke gate: **GO**, exit 0 -
+      build green, boot ~1s, pagination, advisory-parked 404, login shell, Auth.js providers all PASS.
 - [ ] **Exclusivity ledger (Kenneth 11-02, decision R2: ON, 30-day window)** - a company a workspace actively
       works (stage moved past "new", or a cadence started) is held back from every other workspace in the same
       territory for 30 days. Other workspaces see it as unavailable with no hint of who holds it. Expiry and
