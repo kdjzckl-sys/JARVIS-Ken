@@ -2,7 +2,7 @@
 source_id: 2026-11-05-designing-benchmarks-for-knowledge-work
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-05-designing-benchmarks-for-knowledge-work.md
 queued: 2026-11-05 07:18:57
-status: pending
+status: ingested
 ---
 
 # Brief: Designing Benchmarks for Knowledge Work
