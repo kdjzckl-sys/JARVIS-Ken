@@ -172,3 +172,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   14:38: AC 49%, 2,167 MB, commit 86.5%. **autism seat 4 jobs RE-DISPATCHED (fresh)**.
   14:41 SEALED r1-jobs.md sha256 30dc2841c5fe68367bb416b468fb69b8eeae4b2af74e022e4c739d6610df3433 (pre = post); vote block valid
   (evidence x8). ~90k tokens, 2.6 min. 1,933 MB ok, AC 52%: **seat 5 andreessen DISPATCHED**.
+  14:45 SEALED r1-andreessen.md sha256 099969d07578e7710c7896b2604249378479dd1651257081c2a348bff3753965 (pre = post); vote block valid
+  (evidence x9). ~93k tokens, 3.8 min. 1,554 MB ok, AC 57%: **seat 6 hoffman DISPATCHED** (the ram-floor hook gates it).
