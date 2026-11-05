@@ -3,7 +3,7 @@ title: Knowledge Work Benchmark Design
 type: concept
 created: 2026-11-05
 last_updated: 2026-11-05
-sources: [2026-11-05-designing-benchmarks-for-knowledge-work]
+sources: [2026-11-05-designing-benchmarks-for-knowledge-work, 2026-11-05-using-profiles-of-cognitive-capability-to-assess-ai-suitabil]
 tags: [benchmarking, knowledge-work, methodology, onet, validity]
 status: stub
 ---
@@ -43,3 +43,4 @@ Across GDPval, OfficeQA Pro, and APEX-SWE: "the scope covered by the evaluated r
 - [[apex-swe]] — benchmark entity with the strongest empirical finding (13/25 task audit)
 - [[officeqa-pro]] — benchmark entity analyzed using this framework
 - [[agents-last-exam]] — uses O*NET/SOC taxonomy from a different angle (task grounding vs. reporting vocabulary)
+- [[cognitive-capability-profiling]] — adjacent pipeline: KWBD is about designing benchmarks to validly measure knowledge work; cognitive capability profiling is about using benchmark results to match AI capabilities against task requirements; complementary stages of the same deployment workflow

@@ -3,7 +3,7 @@ title: Human Task Horizon
 type: concept
 created: 2026-07-03
 last_updated: 2026-07-03
-sources: [2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf]
+sources: [2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf, 2026-11-05-using-profiles-of-cognitive-capability-to-assess-ai-suitabil]
 tags: [ai-evaluation, capability-scaling, psychometrics, irt, benchmarking, metr]
 status: stub
 ---
@@ -35,7 +35,9 @@ METR's original analysis: the 50% solvable task horizon doubles approximately ev
 - [[jarvis]] — capability planning context; BRIDGE is paper #30 in JARVIS multi-agent cluster
 - [[auctus-systems-and-ops]] — capability timeline framing for client deliverables
 - [[agentic-evaluation]] — BRIDGE adds psychometric calibration as an 8th evaluation dimension (human-time anchor, distinct from the 7 prior quality/fairness/capability layers)
+- [[cognitive-capability-profiling]] — complementary approach (arXiv:2608.25623): where HTH measures AI capability as a human-time horizon, cognitive capability profiling measures it as a vector of cognitive dimension scores matched against task requirements; both answer "what can AI handle" but at different granularities and for different use cases (scaling/planning vs. deployment scoping)
 - [[2026-07-03-bridge-predicting-human-task-completion-time-from-model-perf]] — founding source
+- [[2026-11-05-using-profiles-of-cognitive-capability-to-assess-ai-suitabil]] — complementary source
 
 # TODO: source needed
 METR's original 50% solvable task horizon report (the study BRIDGE independently reproduces). Worth a direct ingest once captured.

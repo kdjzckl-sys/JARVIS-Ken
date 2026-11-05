@@ -403,3 +403,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-05 07:19] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-05-hunter-daily.md (turns=26, cost=$2.2732)
 - [2026-11-05 07:18] clipping ingested (auto): **Designing Benchmarks for Knowledge Work**
 - [2026-11-05 07:26] clipping ingested (auto): **Learning to Learn from Multimodal Experience**
+- [2026-11-05 07:31] clipping ingested (auto): **Using profiles of cognitive capability to assess AI suitability for workplace tasks**
