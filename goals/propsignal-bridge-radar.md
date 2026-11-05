@@ -353,8 +353,40 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       The strict HPD tie (17%, Wilson 7-34%) stands as the ceiling for free, registry-based LLC->person tracing
       in this market. Kenneth: if 17% deliverable isn't acceptable, a licensed data vendor (OpenCorporates etc.,
       paid, out of scope without ratification) is the realistic next lever -- not another free registry search.
-- [ ] **Still-true recheck at hand-off**: the existing hand-off gate refuses a bridge row whose lot gained a
+- [x] **Still-true recheck at hand-off**: the existing hand-off gate refuses a bridge row whose lot gained a
       satisfaction since its `checked_at`, alongside the existing listing and DOS-zone rechecks. Test proves it.
+      **DONE (stark, found already-committed 2026-11-05 01:54:40, verified this pass):** this increment was built
+      and committed on `feat/bridge-radar` (`38359b8`, "checklist item 5" in the commit message — a numbering slip,
+      the content matches checklist item 6 exactly) by an earlier pass that never updated this file. Pre-flight
+      this pass: RAM ok (2591 MB free, floor 1500); C: ~1.86 GB free (2,000,936,960 bytes) — under the 3 GB
+      worktree-creation floor, but no worktree/build step needed since one already exists and this was pure
+      verification. Read `bridge_recheck.py` (pure, no network/IO, one import of `loan_status.closes_loan` —
+      deliberately does NOT reuse `bridge_signal.py`'s cruder `lot_has_satisfaction_after()`, the lot-level filter
+      checklist item 4's audit found wrong 5/8 times): `recheck()` walks `lot_documents` fetched fresh at
+      hand-off time, applies `loan_status.closes_loan()` per document on/after the receipt's own
+      `recorded_datetime`, and returns CLEAN or a receipted `KILL:<DOC_TYPE>@<date>` label; an unparseable/missing
+      receipt date fails closed to `KILL:UNPARSEABLE_RECORDED_DATE`, never CLEAN. Read the gate wiring in
+      `scripts/verify_rtxl_handoff.py::gate_check()`: imports `bridge_signal.SIGNAL_NAME` (confirmed it exists,
+      `"Private Loan Maturing"`) and adds two new reasons — `bridge_recheck_missing` (a bridge row with no
+      `bridge_recheck_status`/`_source`/`_checked_at`) and `bridge_recheck_kill` (status starts with `KILL`) —
+      alongside the existing `post_rtxl_status`/`post_signal_status` listing/DOS-zone rechecks, gated only on rows
+      where `signal_literal == SIGNAL_NAME` so non-bridge rows are untouched. Verified myself: ran
+      `scripts/test_bridge_recheck.py` and `scripts/test_bridge_recheck_gate.py` both as `python -m pytest` (2
+      passed) and as their own `python -m scripts.test_*` self-test mode (all named cases green, including the
+      load-bearing mutants: removing the receipt-date fail-closed check breaks two ways, removing the date floor
+      lets a prior document wrongly close a loan, removing the new gate clause lets a receipt-less or KILL bridge
+      row pass — each mutant test asserts the original clean test would now fail). Re-ran the full prior suite
+      (`test_loan_status`, `test_bridge_signal`, `test_lender_classify`, `test_llc_to_person`) alongside it — all
+      green. Ran the repo's broader `pytest scripts/` to check for regressions from this wiring: 157 passed, 1
+      pre-existing failure (`test_signal_provenance.py`, NJ sheriff-sale/Daniel's-Law gate — last touched by
+      commits `35a34c4`/`4b2ca66`, long before this branch existed, unrelated to bridge-radar) and 4 pre-existing
+      collection errors (`pandas` missing — `test_groq_smoke.py` etc., unrelated files, consistent with this
+      goal's own hard rule that `pandas` is unsafe on this box). Nothing in this item's scope regressed. No new
+      commit needed — `38359b8` already captures the verified work; main checkout at `Prop-Signal-AI` confirmed
+      untouched, still on `goal/2026-10-28-masterpiece`. No Ultron audit run yet — that's the standing last
+      checklist item. **Process note for Kenneth:** this goal file went stale by one full checklist item — a prior
+      pass did real, verified, committed work and stopped without recording it here. Worth checking whether that
+      pass's write to this file failed/raced, since the same gap could recur on the next item.
 - [ ] **Exclusivity ledger**: key = owner (person when known, else entity) x client x territory, with a window
       (30 days: Kenneth said yes to exclusivity 11-02, decision R2); hand-off refuses a key already handed to
       another client inside it.
