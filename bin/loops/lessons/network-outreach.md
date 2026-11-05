@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md|21133|20260906010100 -->
+<!-- reflect-artifact: 2026-09-02-daily-networking-pass.md|15380|20260906010100 -->
 ## Lessons (newest first)
 - [les-00078] helpful=0 harmful=0 seen=2026-11-04 [2026-11-04] When a draft's hook comes from a third-party source that conflicts with the contact's own employer page, the employer page wins and the conflict must be written into the brief. Re-open the employer's first-party page for title, location and seat before drafting, and drop any geographic or title hook the first-party page contradicts. The 09-05 pass found NJBIA's event page titled Van Ter Sluis "VP for Strategic Partnerships & Entrepreneurship" while NJII's own page prints "Vice President, Entrepreneurship," so it used the latter. It found third-party sources placing Alpine Associates in Hackensack NJ while its contact page prints Palm Beach, FL. It discarded the NJ hook and cut Zoellner from `high` to `medium` priority.
 - [les-00077] helpful=0 harmful=0 seen=2026-11-04 [2026-11-04] Before listing a "surprising quiet contacts" table, prove each contact's absence from the prior queue by name, and state the structural cause. The 09-02 pass checked all seven overdue-and-unblocked contacts against the 09-01 send queue. It found Droussiotis (same 09-08 add/drop fuse as the queue's #1, Xu) and Wood both missing. It tied the cause to partial enumerations, not draft decay, and it recorded that the two missed files carried the hardest external clocks.
