@@ -202,6 +202,25 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       conditions still active, same pattern as every prior hold today. Did not touch any file under the
       worktree, did not start item 4. Lessons ledgers still absent — none to apply. Holding; not re-running
       on a timer, only on a signal that RAM/C: have actually recovered.
+      **HELD 2026-11-04 (stark, next pass):** Standing pre-flight again before starting item 4:
+      `ram-floor.py --check` reported 975 MB free against the 1500 MB floor — BELOW (this session's own
+      handoff pulse separately flagged 959 MB free, critical). `Get-Volume -DriveLetter C` reports ~1.98 GB
+      free (2,127,933,440 bytes) — also under the 3 GB floor again. Both independent stop conditions still
+      active, third consecutive hold on item 4 today for the same reason. Did not touch any file under the
+      worktree, did not start item 4. Lessons ledgers still absent — none to apply (confirmed again:
+      `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md` do not exist). Holding; not
+      re-running on a timer, only on a signal that RAM/C: have actually recovered. Kenneth: this box needs
+      real headroom freed (RAM and C:) before this goal can move past item 3 — see memory
+      `project_c_drive_space_map`.
+      **HELD 2026-11-04 (stark, next pass):** Standing pre-flight again before starting item 4:
+      `ram-floor.py --check` reported 280 MB free against the 1500 MB floor — BELOW, the worst reading
+      yet (this session's own handoff pulse separately flagged the thread itself at critical RAM,
+      437 MB free, commit 96%, battery 42%, warning it may be killed). `Get-Volume -DriveLetter C`
+      reports ~1.50 GB free (1,607,237,632 bytes) — also under the 3 GB floor. Both independent stop
+      conditions still active. Did not touch any file under the worktree, did not start item 4. Lessons
+      ledgers confirmed still absent (`bin/loops/lessons/propsignal-bridge-radar.md` and
+      `stark-content.md` do not exist) — none to apply. Holding; not re-running on a timer, only on a
+      signal that RAM/C: have actually recovered.
 - [ ] **Loan-level payoff and refinance rules** (11-02 audit corrected the lot-level rule, which was wrong 5 of 8
       times): a satisfaction closes the loan only if it names this loan's lender; a newer MTGE from the same lender
       is an advance (still open); a DEED or a different lender's MTGE closes it. Fixture tests for all four.
