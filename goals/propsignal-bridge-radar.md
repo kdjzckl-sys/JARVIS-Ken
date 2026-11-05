@@ -130,10 +130,30 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       `python -m pytest scripts/test_lender_classify.py`. Committed on `feat/bridge-radar`
       (`746d980`, worktree only — main checkout, push, merge and send all untouched). No Ultron audit run yet —
       that's the standing last checklist item, gating hand-off, not this module in isolation.
-- [ ] **Bridge signal behind the flag**: ACRIS `MTGE` from a private/bridge lender to an entity borrower, recorded
+- [x] **Bridge signal behind the flag**: ACRIS `MTGE` from a private/bridge lender to an entity borrower, recorded
       9-24 months before the run day, no `SAT`/`SATI`/`PSAT` on the lot after it -> `"Private Loan Maturing"`, added
       to `SIGNAL_TIERS` with a provisional tier flagged for Kenneth. Receipts on the row: document_id, CRFN, lender,
       amount, recorded date, payoff-check timestamp. Offline fixtures; a mutant of each filter clause fails a test.
+      **DONE 2026-11-04 (stark):** RAM recovered (1873 MB free, floor 1500) and C: held ~3.0 GB free (right at the
+      3 GB floor — thin margin, re-check before any future heavy step). Wrote `bridge_signal.py` (pure, no network;
+      one local import of `signals.SIGNAL_TIERS` inside `evaluate()`, mirroring `connectors/acris.py`'s own pattern
+      so the tier has exactly one source of truth instead of a second copy that could drift). `evaluate()` fails
+      closed on seven independent clauses: flag off (`PROPSIGNAL_BRIDGE_SIGNAL`, default off), `doc_type != "MTGE"`,
+      lender not `lender_classify.PRIVATE_BRIDGE`, borrower has no entity suffix, `recorded_datetime` missing or
+      unparseable, outside the 9-24 month window, or a `SAT`/`SATI`/`PSAT` recorded on the LOT on or after the MTGE
+      (deliberately lot-level only — checklist item 1's simpler read; the loan-level refinement the 11-02 audit
+      proved necessary is checklist item 4, not this one). Added `"Private Loan Maturing": 3` to `signals.SIGNAL_TIERS`
+      with a comment marking it PROVISIONAL pending Kenneth's ratification; `connectors.acris.PRODUCTION_DOC_TYPES`
+      is untouched (asserted by a regression check in the test). Verified myself: `scripts/test_bridge_signal.py`
+      (34 checks: the flag default-off case, a direct case plus a load-bearing mutant for each of the six
+      evaluate()-level filter clauses, inclusive window-boundary cases at exactly 9.0 and 24.0 months, all three
+      satisfaction codes at same-day and day-after, the receipt shape, the SIGNAL_TIERS consistency invariant, and
+      the PRODUCTION_DOC_TYPES regression check) passes both as `python -m scripts.test_bridge_signal` and
+      `python -m pytest scripts/test_bridge_signal.py`; re-ran `scripts/test_lender_classify.py` alongside it to
+      confirm checklist item 1 is still green. Committed on `feat/bridge-radar` (`3f6a100`, worktree only — main
+      checkout at `C:\Users\lionelke\Downloads\Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece` via
+      `git worktree list`; push, merge and send all untouched). No Ultron audit run yet — that's the standing last
+      checklist item.
 - [ ] **LLC -> person via HPD** (existing connector): HeadOfficer / IndividualOwner / Officer / JointOwner with first
       and last name -> named owner with the registration id as receipt, ONLY when that registration's CorporateOwner
       is the mortgage borrower (exact normalized match). A lapsed registration is shown with its end date, never as
