@@ -16,6 +16,45 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-05, stark, 25th pass)
+**Verified increment: checked off R1 (Radar settings + activity log per workspace).** Live RAM
+check first: ~3721MB free, floor 1500, battery 100%/charging - real headroom, same condition as
+the 24th pass a short time earlier. Confirmed via `mcp__neon__list_projects` (unscoped, 50) that
+Postgres parity (the checklist's literal first unchecked item) is still blocked on Kenneth's hands
+item 4 - still only the same 5 projects, no wall-street-os - so, consistent with how 10-20/10-23/
+10-30's increments landed (the next workable item when the first one is blocked), worked the next
+item in order: R1 under Beat Relip. Worktree (`wso-worktree-stark`) confirmed clean on
+`feat/accounts-connectors` @ 173bc22 before touching anything (same commit the 24th pass left it
+at). Read `docs/goal-2026-10-28/RELIP-WEDGES.md` from the main checkout (read-only; did not touch
+that checkout's git) for R1's exact spec, then the existing account/workspace layer
+(`lib/accounts/*`, `app/api/workspace/*`) to match its session-scoping and docstore-CAS pattern
+exactly rather than inventing a new one.
+Built `lib/radar/{types,index}.ts` (settings CRUD + append-only activity log, same `updateDoc`/
+`readDoc` primitive as accounts), `app/api/radar/route.ts` (GET any member, PATCH owner-only +
+crossSiteDenied), and a Radar panel on `/settings` (owner-editable states/sectors/dailyCap, an
+activity feed visible to all members). Exported `US_STATE_CODES` from `lib/files/importMap.ts` so
+state validation reuses the repo's one canonical USPS list instead of a second copy. Wrote
+`scripts/check-radar.ts` (new `check:radar` script) - 22/22 assertions PASS covering defaults,
+owner-only enforcement (a member's PATCH is refused), validation (a full state name like "New
+Jersey" is rejected rather than silently normalized, dailyCap bounds, a blank sector), workspace
+isolation both directions, and the log's per-workspace 500-entry cap (oldest dropped, not newest;
+a second workspace's log survives the first's overflow). Re-ran `npm run check:accounts`: 18/18
+still PASS, no regression. `npm run typecheck`: exit 0. Re-checked RAM immediately before the
+build (3003MB free, holding steady, same safe band) then ran the smoke gate against the worktree:
+**SMOKE GATE: GO, exit 0** - build green (new `/api/radar` route listed in the route table), boot
+~1s, pagination, advisory-parked 404, login shell, Auth.js providers all PASS.
+**Scope note, stated plainly so it isn't mistaken for more than it is:** this increment is the
+settings + activity-log PRIMITIVE only. No code in the sourcing pipeline (`lib/sourcing`,
+`scripts/loop.ts`) reads a workspace's states/sectors/dailyCap to filter anything yet, and nothing
+writes to the log yet - so every workspace's Radar panel will show an empty activity feed until a
+producer is wired in, which is a separate, larger increment (touching the live sourcing engine,
+which per this project's own rule needs its own real-wire verification, not a speculative change
+in the same pass as the primitive). Checked the R1 box off because that is exactly its stated
+scope in the checklist line itself ("owner-only settings... and an append-only activity log...
+readable by members") - not because the radar is live. Committed (1223e80) on
+`feat/accounts-connectors`; not pushed. Did not touch Postgres parity, nor the other three Beat
+Relip items (W4/R3, W1, R2), per the instruction to make ONE verified increment and stop.
+
 ## Status note (2026-11-05, stark, 24th pass)
 **Verified increment: checked off W2 (Beat Relip).** Live RAM check first (`Get-CimInstance
 Win32_OperatingSystem`): **3191MB free, floor 1500, commit 79.8%** - meaningfully looser than the
@@ -575,9 +614,22 @@ don't touch that checkout's git). All four are code-only, local backend, no Kenn
       (a fixture card with an unreceipted signal shows 0 chips; an aged one shows "stale"), and a mutant of each
       clause fails it. DONE 2026-11-05 (code landed 173bc22 on the 15th pass 2026-11-04; this pass ran the
       three commands 8 passes had deferred for lack of RAM headroom - see 24th pass status note).
-- [ ] **Radar settings + activity log per workspace (R1)** - owner-only settings: states, sectors, daily cap on
-      new targets surfaced; an append-only activity log (what the radar surfaced, when, why) readable by members.
-      Session-scoped workspace resolution and crossSiteDenied on the mutating route (hard rules above).
+- [x] **Radar settings + activity log per workspace (R1)** - DONE 2026-11-05 (feat/accounts-connectors
+      1223e80, wso-worktree-stark). `lib/radar/{types,index}.ts`: owner-only settings (states validated
+      against the existing USPS set now exported as `US_STATE_CODES` from lib/files/importMap.ts;
+      sectors free-text, trimmed/deduped/capped at 25; dailyCap integer 1-500) + an append-only
+      activity log, bounded at 500 entries/workspace (oldest dropped first), readable by any member.
+      `app/api/radar/route.ts`: GET (any member) / PATCH (owner-only, crossSiteDenied first,
+      requireAuth({owner:true}), workspace resolved from ctx.workspaceId only). Settings page gets a
+      Radar panel (states/sectors/cap inputs + Save for owners, an activity feed for everyone).
+      **Scope note:** this is the settings + log primitive only - nothing in the sourcing pipeline
+      reads these settings to filter what it surfaces yet, and nothing writes to the log yet; an
+      empty log for an unconfigured workspace is the honest state, not a stub. Wiring a real producer
+      is a separate increment. scripts/check-radar.ts: 22/22 new offline assertions (defaults,
+      owner-only enforcement, validation incl. rejecting a full state name, workspace isolation both
+      directions, log append + per-workspace cap). check:accounts re-run: 18/18 still PASS (no
+      regression). tsc clean. Smoke gate GO (exit 0, build green including the new /api/radar route,
+      boot, pagination, advisory-parked, login, Auth.js providers).
 - [ ] **5-touch / 18-day cadence as DRAFTS (W4, R3)** - a sequence writes up to 5 drafts over 18 days into the
       user's own connected mailbox via the existing draft path; it stops the moment reply sync records a reply.
       No send scope, no send endpoint; the existing refusal checks must still pass unchanged.
