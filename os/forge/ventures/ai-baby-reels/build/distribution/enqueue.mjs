@@ -32,7 +32,7 @@ const r = spec.render;
 if (!r?.master_path || !r?.sha256) die("spec.render missing (not rendered)");
 if (r.master_path !== `renders/${id}/master.mp4`) die("render.master_path must be renders/<id>/master.mp4");
 const abs = (await safeResolve(r.master_path, ["renders"], { exts: [".mp4"] })).abs;
-if (sha256File(abs) !== r.sha256) die("sha256 of master != spec.render.sha256 (master changed after approval)");
+if ((await sha256File(abs)) !== r.sha256) die("sha256 of master != spec.render.sha256 (master changed after approval)");
 if (r.height > r.width && r.duration_s > 60) die("9:16 master longer than 60 s");
 const out = path.join(ROOT, "queue", `${id}.post.json`);
 if (fs.existsSync(out) || fs.existsSync(path.join(ROOT, "posted", `${id}.post.json`))) die("manifest already exists (ids are never re-queued)");

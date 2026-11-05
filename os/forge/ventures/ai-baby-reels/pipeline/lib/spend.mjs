@@ -1,6 +1,7 @@
 // Spend guard. spend.log = JSONL, append-only (contracts/queue.md section 7).
 // Every paid call goes through guardedSpend(): precheck BEFORE the call, append AFTER it.
 import fs from "node:fs";
+import path from "node:path";
 import { SPEND_LOG, etNow } from "./common.mjs";
 
 export const CAP_TOTAL_USD = 150.0;        // launch-week cap
@@ -29,6 +30,13 @@ export function reelUsd(reelId, rows = readSpend()) {
 
 /** Throws with a plain reason if spending `estUsd` more would break either cap. */
 export function precheck(reelId, estUsd, { reelCap = CAP_REEL_USD } = {}) {
+  // Fail closed (Ultron P1): past the cap window totalUsd() stops counting, so no total cap would apply.
+  // Paid calls stay refused until a new decision sets a new window and cap here.
+  if (estUsd > 0 && Date.now() >= Date.parse(CAP_WINDOW_END))
+    throw new Error(`SPEND GUARD: cap window ended ${CAP_WINDOW_END}; paid calls refused until a new cap window is ratified`);
+  // Kill switches (queue.md s3 "any -> held"): PAUSE or PAUSE.spend stops all paid generation.
+  for (const k of ["PAUSE", "PAUSE.spend"]) if (estUsd > 0 && fs.existsSync(path.join(path.dirname(SPEND_LOG), "queue", k)))
+    throw new Error(`SPEND GUARD: queue/${k} present; paid generation paused`);
   const rows = readSpend();
   const total = totalUsd(rows);
   const reel = reelUsd(reelId, rows);

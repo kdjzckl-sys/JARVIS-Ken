@@ -206,7 +206,8 @@ try {
       } else if (b.shot_type === "hero_clip" && speaks && !o.audio) {
         // no vendor at all: voice still needed
         const f2 = path.join(rdir, "audio", `${b.n}.mp3`);
-        const t = await synth({ speaker: b.speaker, text: b.dialog, settings: spec.voice[b.speaker], outPath: f2 });
+        const t = await guardedSpend({ reelId: id, vendor: "tts", model: "tts", purpose: "tts", estUsd: estimateTtsUsd(pickProvider(b.speaker, voices), b.dialog) },
+          () => synth({ speaker: b.speaker, text: b.dialog, settings: spec.voice[b.speaker], outPath: f2 }));
         o.audio = f2; o.audioDur = t.duration_s; o.words = t.words;
         generators.add(`${t.provider}:${t.model}`);
       }

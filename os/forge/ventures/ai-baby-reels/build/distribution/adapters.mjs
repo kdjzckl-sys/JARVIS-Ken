@@ -110,7 +110,10 @@ export async function instagram(ctx, m, p, media, io) {
   const auth = `Bearer ${secret("IG_ACCESS_TOKEN") || "<IG_ACCESS_TOKEN>"}`;
   const base = `https://graph.instagram.com/${IG_VER}`;
   const uid = secret("IG_USER_ID") || "<IG_USER_ID>";
-  let url = m.media.public_url || null, blobUrl = url;
+  // Reuse a public_url only if it is this reel's own unexpired Vercel Blob upload from a prior attempt (Ultron P1:
+  // a hand-written public_url must never be published in place of the sha256-pinned master). Else re-upload.
+  const ownBlob = (u) => { try { const x = new URL(u); return x.protocol === "https:" && /\.public\.blob\.vercel-storage\.com$/.test(x.hostname) && x.pathname.includes(m.reel_id) && Date.parse(m.media.public_url_expires_at || "") > Date.now(); } catch { return false; } };
+  let url = m.media.public_url && ownBlob(m.media.public_url) ? m.media.public_url : null, blobUrl = url;
   let container = p.container_id || null;
   let settled = false; // true once the container reached a terminal state, so the blob can go
   try {

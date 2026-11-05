@@ -7,3 +7,6 @@ renders/
 # Secrets live in %LOCALAPPDATA%/jarvis/ai-baby-reels/, never here.
 secrets*.env
 !channel/secrets.env.example
+# Poster runtime: lock + temp writes never enter git (Ultron P2).
+queue/.poster.lock
+*.tmp
