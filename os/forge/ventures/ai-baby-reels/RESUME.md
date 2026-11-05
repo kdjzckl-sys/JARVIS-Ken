@@ -9,14 +9,24 @@
 - Don't launch writes until C: has at least 5 GB free. Check with `Get-PSDrive C`.
 - The biggest safe win is the 12.4 GB at `C:/Windows/SoftwareDistribution/Download`. Clear it with Settings → Storage → Temporary files → Windows Update Cleanup.
 
-**Next step: launch WF2, the build.**
-- **Five Sonnet builders run in parallel.** Each reads `STRATEGY.md` and `contracts/` only:
-  - **B1, creative.** The first 20 scripts as reel-spec JSON in `scripts/`. Medium effort.
-  - **B2, generation pipeline.** Probe the Gemini key for video models, using a header and never a URL query. Then run the vendor acceptance test for $10 or less, build the stills → voices → hero clips → Remotion pipeline, and render the first 3 reels. Every paid call goes in `spend.log`. High effort.
-  - **B3, channel pack.** Profile pictures, banners, bios, settings, and the account sheet for Kenneth. Low effort.
-  - **B4, poster.** YouTube Data API, IG Login, the FB Page, and TikTok through a scheduler. It runs in dry-run mode until tokens exist and never touches `mcp__instagram`. Medium effort.
-  - **B5, growth and analytics.** The analytics pull, the KPI board, the day-7 and day-14 reads, and the comment playbook. Medium effort.
-- **Then one Opus integrator at high effort.** It verifies every contract, runs the pipeline dry, and writes `LAUNCH.md`.
+**Next step (as of 2026-11-04, after WF2 + integrator; full detail in `LAUNCH.md`, status AMBER, $0 spent):**
+- **Kenneth first.** Do LAUNCH.md actions 1-4:
+  - Free C: to 5 GB or more.
+  - Re-style Barry and file a decision note. He reads as a studio-franchise lookalike.
+  - Buy one vendor through a NEW GCP project with a quota cap, or through fal. Never turn on billing for the Mercedes key.
+  - Buy ElevenLabs Starter and add its `sk_` key to the venture `secrets.env`.
+- **Then WF3, the fix + gate pass.** It needs Kenneth's purchases first:
+  - **Gate lane:** write `build/gate/`, the Sonnet compliance judge that moves scripted → gated.
+  - **Vendor acceptance test:** `node pipeline/acceptance.mjs`, $10 or less.
+  - **Characters and creative:** re-anchor Barry, swap `auctus-bed.mp3` for a venture music bed, and trim dialog to the measured 1.8 words/s.
+  - **Ultron fix pass:**
+    - P1: bind approval to the spec. This needs a `contracts/queue.md` §4 change.
+    - P2: an ambiguous final upload step holds instead of re-posting.
+    - P2: move the ledger to `%LOCALAPPDATA%`.
+    - P2: the live switch can only be thrown from `secrets.env`.
+    - P2: a separate read-only token for analytics.
+  - **Then Ultron re-audits.**
+- **Then render 6, Kenneth reviews, and the first posts go out by hand.** Approved reels go out through `node build/distribution/enqueue.mjs <id>`, then YouTube private-only first.
 
 **Open asks to Kenneth:**
 1. Free up C:.

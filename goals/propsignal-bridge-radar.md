@@ -85,6 +85,16 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
   3 GB floor. No lessons ledgers exist yet for this goal (`propsignal-bridge-radar.md`, `stark-content.md`
   both absent from `bin/loops/lessons/`). Sixth identical block today — holding per the standing note
   above; this loop should stop firing on a timer until Kenneth frees C: space.
+  **UNBLOCKED 2026-11-04 (stark, seventh pass same day):** `Get-Volume -DriveLetter C` now reports
+  ~3.31 GB free (3,306,258,432 bytes) — cleared the 3 GB floor for the first time since this goal opened
+  (prior low was ~154 MB). RAM also fine (2.27 GB free, floor 1.5 GB; `ram-floor.py --check` confirmed
+  ok). Worktree created: `git worktree add ../propsignal-worktree-bridge -b feat/bridge-radar
+  goal/2026-10-28-masterpiece`, run from the main checkout but not switching its branch (confirmed
+  `git worktree list` shows the main checkout still on `goal/2026-10-28-masterpiece`, untouched). Free
+  space after the worktree checkout was still ~3.31 GB — worktrees share the object store, so the
+  checkout itself cost almost nothing. Checklist item 1 done this pass (see above). Margin above the
+  floor is thin (~300 MB) — re-check `Get-Volume -DriveLetter C` before any future pass that might add
+  real weight (anything that touches `node_modules` or a build step).
 - Commit each verified increment locally on `feat/bridge-radar`. Never push, merge, deploy or send anything.
 
 ## Hard rules (Ultron gates these)
@@ -98,11 +108,28 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
 - RAM: run `py -3 -I C:/Users/lionelke/Downloads/JARVIS/bin/agents/ram-floor.py --check` before any heavy process.
 
 ## Checklist
-- [ ] **Curated lender classifier** (pure module, tested): bank/GSE, MERS nominee, residential non-bank or public
+- [x] **Curated lender classifier** (pure module, tested): bank/GSE, MERS nominee, residential non-bank or public
       agency, private/bridge non-bank entity, individual. Seed the private list from the 11-02 sample (Broadview
       Capital, States Capital, Essencap Funding, Fairbridge Credit, Five Towns Funding, Manhattan Bridge Capital, BPL
       Mortgage, Emigrant Funding) and the exclusions that broke the regex (MERS short forms, United Wholesale, ICE
       Lender, FM Home Loans, HDC). Tests include each exclusion.
+      **DONE 2026-11-04 (stark):** C: finally cleared the 3 GB floor (~3.31 GB free, up from ~162 MB this
+      morning) and RAM was fine (2.27 GB free) — `git worktree add ../propsignal-worktree-bridge -b
+      feat/bridge-radar goal/2026-10-28-masterpiece` ran clean from `C:\Users\lionelke\Downloads\Prop-Signal-AI`
+      (main checkout untouched, still on `goal/2026-10-28-masterpiece` with Kenneth's hand-off files intact).
+      Wrote `lender_classify.py` (pure, no network, no I/O — zero imports beyond `re`) with
+      `classify_lender`/`classify_parties`. Design: PRIVATE_BRIDGE is a closed-world curated allow-list seeded
+      from the 8 named lenders (never inferred from an entity suffix — that was the original bug); the 4 named
+      exclusions (HDC, United Wholesale, ICE Lender, FM Home Loans) plus MERS short forms are curated into
+      RESIDENTIAL_OR_PUBLIC / MERS_NOMINEE so they can never be promoted to PRIVATE_BRIDGE; bank/GSE stays
+      pattern-matched (safe direction — missing one only loses a true positive, never fabricates a signal); any
+      other entity-suffixed name fails closed to UNCLASSIFIED_ENTITY. Verified myself: `scripts/test_lender_classify.py`
+      (31 checks — every seed name, every named exclusion, bank/GSE, individual, the unseen-entity fail-closed
+      case, `classify_parties` co-party precedence, and a mutant that empties the curated RESIDENTIAL_OR_PUBLIC
+      set to prove the check is load-bearing) passes both as `python -m scripts.test_lender_classify` and
+      `python -m pytest scripts/test_lender_classify.py`. Committed on `feat/bridge-radar`
+      (`746d980`, worktree only — main checkout, push, merge and send all untouched). No Ultron audit run yet —
+      that's the standing last checklist item, gating hand-off, not this module in isolation.
 - [ ] **Bridge signal behind the flag**: ACRIS `MTGE` from a private/bridge lender to an entity borrower, recorded
       9-24 months before the run day, no `SAT`/`SATI`/`PSAT` on the lot after it -> `"Private Loan Maturing"`, added
       to `SIGNAL_TIERS` with a provisional tier flagged for Kenneth. Receipts on the row: document_id, CRFN, lender,
