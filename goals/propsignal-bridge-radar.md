@@ -154,11 +154,39 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       checkout at `C:\Users\lionelke\Downloads\Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece` via
       `git worktree list`; push, merge and send all untouched). No Ultron audit run yet — that's the standing last
       checklist item.
-- [ ] **LLC -> person via HPD** (existing connector): HeadOfficer / IndividualOwner / Officer / JointOwner with first
+- [x] **LLC -> person via HPD** (existing connector): HeadOfficer / IndividualOwner / Officer / JointOwner with first
       and last name -> named owner with the registration id as receipt, ONLY when that registration's CorporateOwner
       is the mortgage borrower (exact normalized match). A lapsed registration is shown with its end date, never as
       current. A near-match name goes to a human check, never auto-accepted. Otherwise "entity only".
       (11-02 audit: named 33%, strict tie 17%, live-registration tie 3%; see RELIP-WEDGES.md "Audit".)
+      **DONE 2026-11-04 (stark):** RAM ok (2092 MB free, floor 1500) and C: ~3.03 GB free (thin, right at the
+      3 GB floor) at the start of this pass. Wrote `llc_to_person.py` (pure, no network/IO beyond an optional
+      clock read — mirrors `bridge_signal.py`'s shape), built on `connectors/nyc_hpd_registrations.py`'s
+      `fetch_snapshot()` output (reused, not forked). `trace()`: a registration ties to the borrower ONLY on an
+      exact normalized match (`_norm`: uppercase, periods/commas dropped, whitespace collapsed) between a
+      borrower name and one of that registration's CorporateOwner contacts; a "near match" (same base once the
+      legal-entity suffix is stripped via `_base`, e.g. "123 Main St LLC" vs "123 Main St Corp") is NEVER
+      auto-accepted as a tie — it returns `near_match_needs_human_check` with the registration id and candidate
+      name instead. On a tied registration, a HeadOfficer/IndividualOwner/Officer/JointOwner contact with BOTH a
+      first and last name is the named owner, receipted by `registration_id`; a tie with no such contact still
+      reads `entity_only` (a tie alone is not a person). Each named match carries its own `registration_status`
+      (CURRENT/LAPSED/UNKNOWN from `registrationenddate` vs `today`) and `registration_end_date` — a missing end
+      date is UNKNOWN, never defaulted to CURRENT, and a past end date is LAPSED with its date shown, never
+      CURRENT. Verified myself: `scripts/test_llc_to_person.py` (24 checks: exact tie + named officer,
+      punctuation/case/whitespace normalization, a tie with no named-type contact, the near-match path, no tie,
+      empty snapshot, no borrower names given, all three registration-status branches, an end-to-end
+      lapsed-and-named case, first-name-only/last-name-only rejected, a non-named contact type (Agent) on a tie
+      rejected, two registrations on one BBL judged independently, a co-borrower list, plus two load-bearing
+      mutants — emptying the suffix-strip collapses the near-match path, and removing the first+last check lets
+      a bare contact through as named) passes both as `python -m scripts.test_llc_to_person` and
+      `python -m pytest scripts/test_llc_to_person.py`; re-ran `test_lender_classify.py` and `test_bridge_signal.py`
+      alongside it via pytest — all 3 suites green together. Committed on `feat/bridge-radar` (`55c4d8e`, worktree
+      only — main checkout at `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece` via
+      `git worktree list`, its modified/untracked files are Kenneth's own pre-existing hand-off work, untouched by
+      this pass; push, merge and send all untouched). By the end of this pass RAM had dropped sharply (597 MB
+      free, BELOW the 1500 MB floor) and C: was back down to ~2.03 GB (under the 3 GB floor) — re-check both
+      before any future heavy step (checklist items 4-7 are all pure-module work like this one, so likely fine,
+      but check first). No Ultron audit run yet — that's the standing last checklist item.
 - [ ] **Loan-level payoff and refinance rules** (11-02 audit corrected the lot-level rule, which was wrong 5 of 8
       times): a satisfaction closes the loan only if it names this loan's lender; a newer MTGE from the same lender
       is an advance (still open); a DEED or a different lender's MTGE closes it. Fixture tests for all four.
