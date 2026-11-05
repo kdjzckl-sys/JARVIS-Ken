@@ -16,6 +16,26 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-04, stark, 22nd pass)
+Re-verified, no change from the 21st pass earlier today - nothing to check off. Session opened
+under the handoff pulse hook's low-memory warning again (hook's cached figure: 2363MB free, floor
+1500, commit 94%, battery 24%); live-checked rather than trusting the cache -
+`Get-CimInstance Win32_OperatingSystem` showed **~2764MB free (2,830,428 KB)**, `Get-Counter
+'\Memory\Available MBytes'` agreed at 2760MB - looser than the 21st pass's 1537MB but still inside
+the same band (2097-2454MB) every recent pass treated as unsafe for `npm`/`next build`/the smoke
+gate, and this turn's pulse hook explicitly instructed no subagents/workflows/renders. Did
+git-only/MCP-read verification only: worktree (`wso-worktree-stark`) confirmed clean on
+`feat/accounts-connectors` @ `173bc22` via `git status --short -b` + `git log -1`, same commit as
+the 15th-21st passes, unchanged. `mcp__neon__list_projects` (unscoped, limit 50): still exactly
+the same 5 projects (Auctus-Portal / Alt-Ego / auctus-portal-verify / WOW Brand Cockpit / Rev
+Engine), no wall-street-os project - Postgres parity stays blocked on Kenneth's hands item 4.
+Lessons ledgers named in this run's brief (`bin/loops/lessons/wall-street-os.md`,
+`bin/loops/lessons/stark-content.md`) still do not exist at those paths, consistent with every
+prior pass. **Still leaving the W2 checklist box unchecked** - same three commands still pending a
+pass with real RAM headroom (and the laptop plugged in): `npm run check:receipts && npm run
+typecheck && powershell -File bin/loops/gates/wall-street-os-smoke.ps1 -AppDir
+C:\Users\lionelke\Downloads\wso-worktree-stark`.
+
 ## Status note (2026-11-04, stark, 21st pass)
 Re-verified, no change from the 20th pass earlier today - nothing to check off. Lessons ledgers
 named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
