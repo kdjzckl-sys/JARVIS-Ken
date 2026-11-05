@@ -187,6 +187,14 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       free, BELOW the 1500 MB floor) and C: was back down to ~2.03 GB (under the 3 GB floor) — re-check both
       before any future heavy step (checklist items 4-7 are all pure-module work like this one, so likely fine,
       but check first). No Ultron audit run yet — that's the standing last checklist item.
+      **HELD 2026-11-04 (stark, next pass):** Before starting checklist item 4 (loan-level payoff/refinance
+      rules), ran the standing pre-flight: `ram-floor.py --check` reported 836 MB free against the 1500 MB
+      floor — BELOW, same stop condition this goal has hit repeatedly on the C: side. `Get-Volume -DriveLetter C`
+      also back down to ~2.01 GB free (2,160,738,304 bytes) — under the 3 GB floor again too. Two independent
+      stop conditions. This session's own handoff pulse separately flagged critical RAM for the thread itself.
+      Did not touch any file under the worktree, did not start item 4. No lessons ledgers exist yet for this
+      goal (`bin/loops/lessons/propsignal-bridge-radar.md` / `stark-content.md` both still absent) — none to
+      apply. Holding; not re-running on a timer, only on a signal that RAM/C: have actually recovered.
 - [ ] **Loan-level payoff and refinance rules** (11-02 audit corrected the lot-level rule, which was wrong 5 of 8
       times): a satisfaction closes the loan only if it names this loan's lender; a newer MTGE from the same lender
       is an advance (still open); a DEED or a different lender's MTGE closes it. Fixture tests for all four.

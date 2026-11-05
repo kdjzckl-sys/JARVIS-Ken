@@ -28,7 +28,21 @@
   - **Then Ultron re-audits.**
 - **Then render 6, Kenneth reviews, and the first posts go out by hand.** Approved reels go out through `node build/distribution/enqueue.mjs <id>`, then YouTube private-only first.
 
+**Posting route: Kenneth picked B, one scheduler for all four platforms (2026-11-04).**
+- **Leading candidate: Upload-Post.** Its docs map one `is_ai_generated` flag to TikTok `is_aigc` and YouTube `containsSyntheticMedia`, which covers our AI-label compliance rule natively. Paid plans start around $24/mo (around $16/mo billed annually) with unlimited API uploads and per-account daily caps, for example 15/day on TikTok. The free tier gets a 403 on TikTok.
+- **Fallback: Publer Business.** About $21/mo for 3 accounts plus $7 per extra account, so about $28/mo for 4. The API covers YT, TikTok, IG and FB Reels. The AI-label fields are UNCONFIRMED.
+- **Rejected: Metricool.** Its API needs the Advanced plan, at about $118–147/mo.
+- **Before Kenneth pays:**
+  - Confirm on upload-post.com/pricing that the plan covers all 4 platforms plus TikTok direct-post.
+  - Ultron audits the integration (CLAUDE.md §6).
+- **Effect on WF3:**
+  - **Poster:** gets an `upload-post` adapter. The YT/IG/FB direct adapters stay as a dormant fallback.
+  - **Ultron findings that no longer matter:** IG Blob hosting, YT private-only, Meta app. The approval-binding P1, the ledger location and the live-switch P2s still apply.
+
 **Open asks to Kenneth:**
-1. Free up C:.
-2. Create the 4 accounts: Nap Time Network, `@naptimenetwork`.
-3. Yes or no on Buffer for TikTok auto-posting, at about $5 per channel per month, after an Ultron check.
+1. Buy ElevenLabs Starter ($5/mo) and $10–20 of video credits (new GCP project with a quota cap, or fal.ai).
+2. Create the 4 accounts per `channel/ACCOUNT-SHEET.md`. The YouTube handle is `@naptimenetworktv`.
+3. Free C: back to 5 GB or more. It was 3.1 GB.
+4. Approve the Upload-Post purchase once Ultron clears it.
+
+**WF3 is held** until free RAM is at least 1.5 GB (it was 945 MB at 46% battery) and items 1 and 2 are done.
