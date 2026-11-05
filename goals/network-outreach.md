@@ -340,6 +340,38 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   `status=deferred reason=ram_floor` day with no new sheet. No checklist box touched (none open —
   a live-gate finding, not a checklist objective). Full detail in `areas/network/extro/state.md`,
   2026-11-04 entry.
+  **Re-confirmed fresh 2026-11-05 (goal-run).** Applied les-00078 first (employer first-party page
+  overrides a conflicting third-party hook) — no draft written today, so nothing to apply it to;
+  noted for the next drafting pass. No checklist box open (12/12 `[x]`). Gate re-run independently:
+  `people=814/20 PASS (contacts=682 alumni=132), draftsToday=0/2 FAIL`. `connect/queue.json`
+  regenerated since the last check (`generated: 2026-11-05T00:10:38`, vs the 2026-11-03T16:13:50
+  file the 11-04 entries fully checked) — genuinely new evidence, 8 moves. Checked every move
+  against its own contact file rather than trusting the `open_draft` flag: `anthony-rizzo` and
+  `michelle-tong` are `report_back` — Kenneth's own account of what happened, not sourceable;
+  `thomas-dillmann` (`ask_for_intro` via `albert-savastano`) is correctly held — `thomas-dillmann.md`
+  itself names the block (Al's own report-back is still unsent per `albert-savastano.md`'s
+  2026-11-04 touchpoint, and Al's one live intro slot is reserved for Nelson Peña), unchanged since
+  2026-10-21; `fanli-jia`, `john-panin`, `ken-maruri` show `open_draft: true` and genuinely have a
+  live draft in-file — flags correct. **One stale flag found:** `natalie-chizmadia` also shows
+  `open_draft: true`, but the file's own `## Draft` section reads "**None. No hook on file**" —
+  the export gives only "Associate" at Blackstone with no group, and the file says Kenneth must
+  open her profile and read the group off the headline before extro can write anything
+  kenneth-t1-ladder-compliant. Logged the stale flag; not fixed in `queue.json` (generated file,
+  not hand-maintained) and not actionable regardless, since the underlying block is the same
+  Kenneth's-own-LinkedIn-read gate as `jack-cameron`/`gary-wolf` above, not a sourcing task. The
+  8th move, `li:samuel-w` (`in_crm: false`), is a **standing gate since 2026-10-18** — re-verified
+  via `graph-gap.csv`: the LinkedIn export gives only "Samuel W.", TD Securities, Business Systems
+  Analyst, connected 14 Mar 2026, 0 messages; the profile URL slug (`samuelwweber`) suggests a
+  surname, but per the CRM's own no-fabricated-people rule ("Full name...or the name does not
+  enter the pipeline") an inferred surname from a URL slug is not a confirmed full name — unchanged
+  from the 2026-10-18 pass that first gated it. **Zero genuine non-padding draft exists today.** No
+  contact was forced into a draft to move the gate number. No checklist box touched (none open).
+  Gate FAIL remains Kenneth's action — send from the staged backlog, supply the Rizzo/Tong
+  report-back accounts, send Al's own overdue report-back to unblock Dillmann, or open
+  Samuel W.'s/Natalie's LinkedIn profiles himself — per les-00055/063/078, unchanged. Nothing sent,
+  queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `goals/network-outreach.md` (this
+  addendum), `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is

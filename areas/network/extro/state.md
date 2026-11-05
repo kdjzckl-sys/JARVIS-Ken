@@ -933,3 +933,35 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 
 - 2026-11-04 23:59 | sourced 3 / drafted 3 | slug: extro-daily
 <!-- draft-count: 3 -->
+
+- **2026-11-05 (goal-run, daily maintenance — all checklist items in `goals/network-outreach.md`
+  already `[x]`, no unchecked objective).** Read `bin/loops/lessons/network-outreach.md` first
+  (les-00078 — employer first-party page overrides a conflicting third-party hook; no draft
+  written today so nothing to apply it to). Gate re-run independently:
+  `people=814/20 PASS (contacts=682 alumni=132), draftsToday=0/2 FAIL`. `connect/queue.json`
+  regenerated since the last check (`generated: 2026-11-05T00:10:38`, vs the 2026-11-03T16:13:50
+  file the 11-04 entries fully checked) — genuinely new evidence, 8 moves, all `in_crm: true`
+  except one. Checked every move against its own contact file rather than the `open_draft` flag:
+  `anthony-rizzo`/`michelle-tong` are `report_back` — Kenneth's own account, not sourceable;
+  `thomas-dillmann` (`ask_for_intro` via `albert-savastano`) stays held — `thomas-dillmann.md`
+  names the block itself (Al's own report-back is still unsent per `albert-savastano.md`'s
+  2026-11-04 touchpoint, and Al's one live intro slot is reserved for Nelson Peña), unchanged
+  since 2026-10-21; `fanli-jia`/`john-panin`/`ken-maruri` show `open_draft: true` and genuinely
+  carry a live draft in-file. **One stale flag:** `natalie-chizmadia` also shows
+  `open_draft: true`, but her file's `## Draft` section reads "None. No hook on file" — the
+  export gives only "Associate" at Blackstone with no group, and extro can't write a
+  kenneth-t1-ladder-compliant note until Kenneth opens her profile and reads the group off the
+  headline. Logged, not fixed (the queue file is generated, not hand-maintained) and not
+  actionable regardless — same Kenneth's-own-LinkedIn-read gate as `jack-cameron`/`gary-wolf`.
+  The 8th move, `li:samuel-w` (`in_crm: false`), is a standing gate since 2026-10-18 — re-verified
+  against `graph-gap.csv`: the export gives only "Samuel W.", TD Securities, Business Systems
+  Analyst, connected 14 Mar 2026, 0 messages; the profile URL slug (`samuelwweber`) suggests a
+  surname but is an inference, not a confirmed full name, so the CRM's own no-fabricated-people
+  rule keeps it gated — unchanged. **Zero genuine non-padding draft exists today.** No contact
+  was forced into a draft to move the gate number. No checklist box touched. Gate FAIL remains
+  Kenneth's action — send from the staged backlog, supply the Rizzo/Tong report-back accounts,
+  send Al's own overdue report-back to unblock Dillmann, or open Samuel W.'s/Natalie's LinkedIn
+  profiles himself — per les-00055/063/078, unchanged. Nothing sent, queued, scheduled, or
+  automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/`
+  untouched. Files written: `goals/network-outreach.md` (addendum), this file.
+<!-- draft-count: 0 -->
