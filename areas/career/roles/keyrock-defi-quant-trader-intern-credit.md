@@ -43,3 +43,4 @@ stated: none (degree-agnostic quantitative profile)
 ## Log
 
 - 2026-10-29 - Sourced from the sweep (net-new on the first-party board) and read first-party via the board API by the hunter daily pass. Score 18. **Killed:** Six months in Brussels (London possible) from 1 March 2027, during his spring semester. Same kill as the two Keyrock seats on 10-28. Do not re-source.
+- 2026-11-06 - Re-surfaced by the 17:10 sweep as net-new (a re-post on the first-party board, same title). Kill stands; not re-scored.

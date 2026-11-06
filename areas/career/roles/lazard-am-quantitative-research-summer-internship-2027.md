@@ -24,7 +24,7 @@ packet: none
 sourced: 2026-09-29
 applied: ""
 cv_variant: ""
-revisit: 2026-11-06
+revisit: 2026-12-04
 ---
 
 # Lazard Asset Management - 2027 Quantitative Research Summer Internship
@@ -40,3 +40,4 @@ Verbatim: *"open to rising undergraduate juniors only. You must be graduating in
 - 2026-10-15 - Overdue revisit actioned via Oracle HCM REST (req 6612): live. Eligibility verbatim "open to rising undergraduate juniors only ... You must be graduating in 2029!" - his class year matches; June 7 - August 13, 2027 NYC. Score 64 stands (quant-research seat wants ML/NLP he has not shipped). Watch; revisit 10-29.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York, NY).
 - 2026-10-30 (hunter daily): revisit came due on the day the 08:00 task failed. Rolling, watch 64; not re-read this pass (deadline work and the Guidepoint packet came first). Re-dated 11-06.
+- 2026-11-06 - Revisit actioned. Re-read first-party (Oracle REST): still live, 'This program is open to rising undergraduate juniors only. You must be graduating in 2029!' He is eligible. Score holds at 64: edge stays capped by the ML/NLP research ask. Stays watch; the sibling Portfolio Manager seat (open 82, rolling, drafted) is the Lazard application. Next revisit 2026-12-04.

@@ -5,8 +5,8 @@ lane: s-and-t
 role_status: open
 eligible: yes
 score: 83
-closes: ""
-days_left: none stated
+closes: 2026-11-16
+days_left: 10
 apply_url: https://careers-sig.icims.com/jobs/11259/login
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
@@ -76,7 +76,7 @@ Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`);
 
 ### Statement of interest — ~200 words, for a "why SIG / additional information" field if the form has one; otherwise it is the cover note
 
-> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages; the tape falsified five of my parameters. I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 GPA, graduating May 2029.
+> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages; the tape falsified five of my parameters. I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029.
 >
 > Most of what I've built points at markets. I also wrote an ordered-logit model of the Fed's reaction function in Python and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss: the market priced moves 18.5 points better at equal false-alarm cost.
 >

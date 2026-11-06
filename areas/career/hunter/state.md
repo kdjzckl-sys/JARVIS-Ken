@@ -281,3 +281,7 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-11-05 09:15 | sourced 1 / packets 3 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 3 -->
   [daily, re-fire] Dow Jones B2B Sales Intern sourced first-party (Workday, closes 11-13, 8d, $28.00, hybrid NYC, Dec 2027-July 2029 grads): open 82, SALES packet, ATS run, reviewer NOT RUN. Flow Traders rebuilt (Stillman gone, reviewer ran, revised once) and SIG Capital Markets rebuilt (stale flag was a carried log line; SPY clause cut): both drafted. Queue = DJ / Evercore ISI S&T / Evercore ISI ER / SC / SIG, all <=11d; Thrive, Fox, Graham deferred. 8 kills + 2 watch + 1 unverified written from the sourcing subagent. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-05-hunter-daily-refire.md
+
+- 2026-11-06 17:40 | sourced 13 / packets 0 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 0 -->
+  [daily] Queue unchanged, clock moved: DJ 7d / Evercore ISI S&T 9d / Evercore ISI ER 9d / SC 9d / SIG 10d (11259 close ESTIMATED from sibling 11148's stated 11-16). All five closes re-read first-party today, Evercore rendered first try. Sweep 13 net-new all KILLED (6 new files, 7 re-posts of existing kills). No web sourcing: 33 drafted / 0 submitted. 4 queue packets GPA-aligned to 'Expected GPA: 3.8 / 4.0'. Lazard QR revisit actioned (watch 64, next 12-04). Reviewer NOT run (RAM floor); Dow Jones never reviewed. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-06-hunter-daily.md

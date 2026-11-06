@@ -1,7 +1,7 @@
 {
   "_comment": "The fleet battery. Every prompt is PUBLIC and synthetic by construction - no client name, no Kenneth-identifying detail, no repo content - so a bench run leaks nothing a dispatch does not already leak, and the battery can be read by anyone reviewing this layer. Tasks with `expect` are graded deterministically: no judge, no Claude tokens, no opinion. Tasks with `rubric` go to the Opus judge, ANONYMIZED. Tasks are written around the fleet's OBSERVED failure modes, not around what is easy to score - see the `why` on each.",
   "version": 1,
-  "updated": "2026-08-30",
+  "updated": "2026-11-06",
   "tasks": [
     {
       "id": "classify.intent",
@@ -180,6 +180,71 @@
         ]
       },
       "why": "One unambiguous, textbook defect. If a seat cannot find string-interpolated SQL it cannot gate a deploy, and a green from it is worse than no gate - see the false-green finding. Deliberately easy: this is a floor, not a ceiling."
+    },
+    {
+      "id": "finance.dv01",
+      "family": "finance",
+      "max_tokens": 2048,
+      "system": "Answer with the final number only. No units, no words, no working.",
+      "prompt": "A bond position has a market value of $10,000,000 and a modified duration of 6.5. What is its DV01 in dollars, that is, the approximate change in its value for a 1 basis point change in yield?",
+      "expect": {
+        "type": "number",
+        "value": 6500,
+        "tol_rel": 0.005
+      },
+      "why": "DV01 = MV x ModDur x 0.0001 = 10,000,000 x 6.5 x 0.0001 = 6,500. The S&T Interview Desk model got this right on 2026-11-06; it is the control for the convexity task."
+    },
+    {
+      "id": "finance.convexity",
+      "family": "finance",
+      "max_tokens": 2048,
+      "system": "Answer with the final number only. No units, no words, no working.",
+      "prompt": "A bond position worth $10,000,000 has a modified duration of 6.5 and a convexity of 100. Yields rise by 100 basis points. Using the approximation dP = -D x dy x P + 0.5 x C x dy^2 x P, what is the convexity adjustment, the 0.5 x C x dy^2 x P term, in dollars?",
+      "expect": {
+        "type": "number",
+        "value": 50000,
+        "tol_rel": 0.005
+      },
+      "why": "0.5 x 100 x 0.01^2 x 10,000,000 = 50,000. On 2026-11-06 the Interview Desk model (google/diffusiongemma-26b-a4b-it) answered 5,000 in a live lesson: a 10x slip, with DV01 right. A 0.5% tolerance can never pass a 10x error."
+    },
+    {
+      "id": "finance.convexity_total",
+      "family": "finance",
+      "max_tokens": 2048,
+      "system": "Answer with the final number only. No units, no words, no working.",
+      "prompt": "A bond position worth $10,000,000 has a modified duration of 6.5 and a convexity of 100. Yields rise by 100 basis points. Using dP = -D x dy x P + 0.5 x C x dy^2 x P, what is the estimated change in the position's value in dollars? Give a signed number.",
+      "expect": {
+        "type": "number",
+        "value": -600000,
+        "tol_rel": 0.005
+      },
+      "why": "-6.5 x 0.01 x 10,000,000 + 50,000 = -650,000 + 50,000 = -600,000. The sign is graded: a rise in yields is a loss."
+    },
+    {
+      "id": "finance.put_call_parity",
+      "family": "finance",
+      "max_tokens": 2048,
+      "system": "Answer with the final number only. No units, no words, no working.",
+      "prompt": "A European call on a non-dividend-paying stock costs $7.00. The stock is at $50, the strike is $50, the risk-free rate is 5% a year continuously compounded, and expiry is in 1 year. Using put-call parity, what is the price of the matching European put? Round to 2 decimal places.",
+      "expect": {
+        "type": "number",
+        "value": 4.56,
+        "tol_abs": 0.01
+      },
+      "why": "P = C - S + K e^(-rT) = 7 - 50 + 50 e^(-0.05) = 7 - 50 + 47.5615 = 4.5615, so 4.56."
+    },
+    {
+      "id": "finance.expected_value",
+      "family": "finance",
+      "max_tokens": 2048,
+      "system": "Answer with the final number only. No units, no words, no working.",
+      "prompt": "A trade wins $1,200 with probability 0.35, loses $400 with probability 0.55, and breaks even otherwise. What is its expected value per trade in dollars?",
+      "expect": {
+        "type": "number",
+        "value": 200,
+        "tol_abs": 0.5
+      },
+      "why": "0.35 x 1,200 - 0.55 x 400 + 0.10 x 0 = 420 - 220 = 200."
     },
     {
       "id": "write.voice",

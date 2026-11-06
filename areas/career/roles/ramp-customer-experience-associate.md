@@ -2,7 +2,7 @@
 employer: "Ramp"
 role: "Customer Experience Associate"
 lane: "ai"
-status: "closed"
+status: "killed"
 term: "Full-time, set 40-hour shift between 7:00 AM and 11:00 PM"
 class_years: "stated: none ('You actively use AI tools ... This is a hard requirement.')"
 eligible: "yes"
@@ -50,3 +50,4 @@ None (status watch).
 ## Log
 - 2026-10-20 — Sourced (lane 3) and verified first-party (Ashby). Watch 66.
 - 2026-11-04 hunter-daily: Overdue revisit actioned. Posting d64609dd is no longer on the Ashby ramp job board (API read 11-04). Closed.
+- 2026-11-06 - Re-posted on Ashby as 'University Grad | Customer Experience Associate' (fc971889, published 2026-11-06, NYC HQ, 'For candidates located in NYC or SF, the pay range for this role is $65,000-$70,000'). Full-time new-grad seat; he is enrolled through May 2029. **Killed**, not a class-year-only miss: it is a full-time job. Do not re-source.

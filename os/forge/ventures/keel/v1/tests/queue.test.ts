@@ -51,7 +51,19 @@ describe("queue", () => {
     expect(ines?.context.excerpt).toMatch(/^Hi Rae,[\s\S]*Partner, Fabrikam Capital$/);
     expect(move?.fullText).toBeNull();
     expect(ines).toMatchObject({ source: "fixture", sourceUrl: null, handoff: null });
-    expect(q.account).toEqual({ kind: "fixture", googleEmail: null, connection: null, onboarded: false, skippedMailBefore: null, reconsentBy: null });
+    expect(q.account).toEqual({
+      kind: "fixture",
+      googleEmail: null,
+      connection: null,
+      onboarded: false,
+      skippedMailBefore: null,
+      reconsentBy: null,
+      grant: null,
+      sentByKeel: 0,
+    });
+    // The fixture user has no roles yet: the strip falls back to tabs by kind, and covers every decision.
+    expect(q.loops.reduce((s, t) => s + t.count, 0)).toBe(q.pending.length);
+    expect(q.loops.every((t) => t.key.startsWith("kind:"))).toBe(true);
   });
 
   it("hold returns the decision tomorrow at 8:00 am in the user's zone, then it is back", async () => {

@@ -28,11 +28,9 @@ function firstJson(raw) {
  */
 function lastNumber(text) {
   const t = String(text || '').replace(/[−‒–—]/g, '-').replace(/(\d),(?=\d{3}\b)/g, '$1');
-  const all = [...t.matchAll(/(-?)\s*\$?\s*(\d+(?:\.\d+)?)\s*([kKmM])?(?![\w.]*\d)/g)];
   const re = /(-?)\s*\$?\s*(\d+(?:\.\d+)?)\s*([kKmM]\b)?/g;
   let m, last = null;
   while ((m = re.exec(t)) !== null) last = m;
-  void all;
   if (!last) return null;
   let v = Number(last[2]);
   if (last[3]) v *= /k/i.test(last[3]) ? 1e3 : 1e6;

@@ -120,7 +120,7 @@ Standard Chartered makes that question harder in the way I want. My model sees o
 
 **Describe a market or economic topic you have been following (≤100 words).** What a rules-based model of the Fed can and cannot see. I fitted one to 36 years of FOMC decisions. Scored walk-forward across 233 meetings, it gets 84.6% of directional calls right, against 68.7% for always predicting a hold. The fed funds futures strip still beats it by 18.5 points at equal false-alarm cost. I don't yet know what the market is pricing that the model misses. That is the first thing I would ask a rates trader.
 
-**Expected graduation:** May 2029. **Major:** BS Mathematical Finance, Stillman School of Business, Seton Hall University. **GPA:** 3.8 / 4.0.
+**Expected graduation:** May 2029. **Major:** BS Mathematical Finance, Stillman School of Business, Seton Hall University. **Expected GPA:** 3.8 / 4.0.
 
 **How did you hear about the program?** Answer this one yourself, honestly. Hunter can't know it.
 
@@ -174,3 +174,5 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:20 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 packet lines) to match every regenerated PDF ("Expected GPA: 3.8 / 4.0", bin/resume/content.py line 17). packet -> drafted, resume_as_of 2026-11-04. cv_route claims clean for this file.
 - 2026-11-05 08:30 hunter daily: Re-verified: jobs.standardchartered.com req 63952 returns 200, title "Spring Insight Programme 2027 - US", unpaid workshop line present. Close 2026-11-15 (Posting End Date 15/11/2026) holds. closes 2026-11-15.
+- 2026-11-06 - Re-verified first-party: 'Posting Start Date: 16/10/2026 Posting End Date: 15/11/2026', req 63952, New York. 9 days.
+- 2026-11-06 - GPA wording aligned to the PDF ('Expected GPA: 3.8 / 4.0'): every packet '3.8' now reads 'expected'. No other text changed.

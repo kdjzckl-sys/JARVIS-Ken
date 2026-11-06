@@ -58,7 +58,7 @@ _(write here - this section is yours and survives every regeneration)_
 ### Cover letter / statement of interest (paste)
 > I cover healthcare for the Hall Street Fund, Seton Hall's student-managed investment fund, and I wrote the thesis behind its 200-share Merck & Co. position. I build those views from company filings, sell-side estimates and macro data, then defend them to an investment committee that can vote them down. I want to learn to do that work at the standard of a firm whose research is the product.
 >
-> I am a Mathematical Finance sophomore at Seton Hall with a 3.8, graduating May 2029. On a Point72 equity research case I built the three-statement model, DCF and comparable company analysis behind a Buy-rated pitch on Li Auto. As a deal-sourcing intern at Acquisition Network, I read CIMs, P&Ls and full financial statements on more than 300 lower middle-market companies. Reading a business from its statements is routine for me.
+> I am a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, graduating May 2029. On a Point72 equity research case I built the three-statement model, DCF and comparable company analysis behind a Buy-rated pitch on Li Auto. As a deal-sourcing intern at Acquisition Network, I read CIMs, P&Ls and full financial statements on more than 300 lower middle-market companies. Reading a business from its statements is routine for me.
 >
 > I also hold myself to the market. I built a model of the Federal Reserve's reaction function, benchmarked it against the fed funds futures strip, and published that the market beat it. A research view is only worth something if it says what consensus is missing, and I would rather find out early when mine isn't.
 >
@@ -85,3 +85,5 @@ _(write here - this section is yours and survives every regeneration)_
 - 2026-11-05 08:20 hunter daily: GPA rebuilt 3.9 -> 3.8 (3 packet lines) to match every regenerated PDF ("Expected GPA: 3.8 / 4.0", bin/resume/content.py line 17). packet -> drafted, resume_as_of 2026-11-04. cv_route claims clean for this file.
 - 2026-11-05 08:30 hunter daily: Re-check: Oleeo "Quick Check Needed" (bot wall). 11-15 close carried from the last first-party read. closes 2026-11-15.
 - 2026-11-05 08:40 hunter daily: packet field was empty on an open 85 role whose ## Packet section is complete in-file; set packet: drafted (GPA already rebuilt to 3.8).
+- 2026-11-06 - Re-verified first-party (Oleeo page rendered): 'Applications open September 9, 2026, and close November 15, 2026'. 9 days.
+- 2026-11-06 - GPA wording aligned to the PDF ('Expected GPA: 3.8 / 4.0'): every packet '3.8' now reads 'expected'. No other text changed.

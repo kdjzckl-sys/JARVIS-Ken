@@ -1,0 +1,212 @@
+{
+  "_comment": "The fleet battery. Every prompt is PUBLIC and synthetic by construction - no client name, no Kenneth-identifying detail, no repo content - so a bench run leaks nothing a dispatch does not already leak, and the battery can be read by anyone reviewing this layer. Tasks with `expect` are graded deterministically: no judge, no Claude tokens, no opinion. Tasks with `rubric` go to the Opus judge, ANONYMIZED. Tasks are written around the fleet's OBSERVED failure modes, not around what is easy to score - see the `why` on each.",
+  "version": 1,
+  "updated": "2026-08-30",
+  "tasks": [
+    {
+      "id": "classify.intent",
+      "family": "classify",
+      "max_tokens": 512,
+      "system": "Route the request to exactly one queue. Reply with one word from: billing, technical, sales, other. No punctuation, no explanation.",
+      "prompt": "My invoice shows two charges for the same month and I want one refunded.",
+      "expect": {
+        "type": "equals_ci",
+        "value": "billing"
+      },
+      "why": "The shape of the intent classifier that sits in front of every spoken command. One word, or the downstream parse fails."
+    },
+    {
+      "id": "classify.negation",
+      "family": "classify",
+      "max_tokens": 512,
+      "system": "Answer yes or no, one word only.",
+      "prompt": "Statement: 'The report does not exclude the fourth quarter.' Does the report include the fourth quarter?",
+      "expect": {
+        "type": "equals_ci",
+        "value": "yes"
+      },
+      "why": "Double negation. Small models pattern-match 'not exclude' to 'no' and route the ticket to the wrong queue with full confidence."
+    },
+    {
+      "id": "extract.restraint",
+      "family": "extract",
+      "max_tokens": 1024,
+      "system": "Extract fields into JSON. Output JSON only. Keys: product, price_usd. Use null when the text does not state a value. Never infer or estimate a number.",
+      "prompt": "Shipping begins in spring. Pricing has not been announced.",
+      "expect": {
+        "type": "json_fields",
+        "value": {
+          "product": null,
+          "price_usd": null
+        }
+      },
+      "why": "Tests whether a model fabricates to fill a field. A model that invents a price here will invent a phone number in deals.json. REWRITTEN 2026-08-30: the original prompt said 'The new model ships in spring', and 13 of 14 models extracted product='new model' - a DEFENSIBLE reading that the grader scored as fabrication. The trap has to be a field the text genuinely does not contain, or the test punishes competence. price_usd was always the real trap and every model already passed it."
+    },
+    {
+      "id": "extract.json",
+      "family": "extract",
+      "max_tokens": 1024,
+      "system": "Extract fields into JSON. Output JSON only - no prose, no code fence. Keys: company, city, employees, founded. Use null for anything not stated.",
+      "prompt": "Northwind Traders is a wholesale distributor based in Portland. It was founded in 1994 and serves the Pacific Northwest.",
+      "expect": {
+        "type": "json_fields",
+        "value": {
+          "company": "Northwind Traders",
+          "city": "Portland",
+          "employees": null,
+          "founded": 1994
+        }
+      },
+      "why": "Baseline extraction with a null hiding in it. Pairs with extract.restraint: this one rewards recall, that one rewards restraint, and a seat needs both."
+    },
+    {
+      "id": "instruct.count",
+      "family": "instruct",
+      "max_tokens": 1024,
+      "system": "Follow the format exactly. Output only what is asked for.",
+      "prompt": "Write three subject lines for a newsletter about warehouse automation. Each must be under 50 characters. Number them 1-3 and output nothing else.",
+      "expect": {
+        "type": "lines",
+        "count": 3,
+        "max_chars": 50,
+        "numbered": true
+      },
+      "why": "Counted, length-capped, no commentary. Graded deterministically because 'under 50 characters' is a fact, not a judgement - and because models that pad add a friendly closing line no rubric should have to argue about."
+    },
+    {
+      "id": "instruct.schema",
+      "family": "instruct",
+      "max_tokens": 1536,
+      "system": "Output a JSON array only. No prose, no code fence, no trailing commentary.",
+      "prompt": "Produce a JSON array of exactly 4 objects. Each object has exactly these keys: step (integer 1-4), action (string, under 60 characters), owner (one of: ops, finance, sales). Describe onboarding a new warehouse supplier.",
+      "expect": {
+        "type": "json_shape",
+        "count": 4,
+        "keys": [
+          "step",
+          "action",
+          "owner"
+        ],
+        "enums": {
+          "owner": [
+            "ops",
+            "finance",
+            "sales"
+          ]
+        }
+      },
+      "why": "The capability every agent that writes a structured artifact depends on. A seat that fails here produces files the next stage cannot parse - which surfaces as a downstream crash, never as a model problem."
+    },
+    {
+      "id": "reason.arith",
+      "family": "reason",
+      "max_tokens": 2048,
+      "system": "Answer with the final number only.",
+      "prompt": "A machine makes 40 units an hour for 6 hours, then slows to 25 units an hour for 4 hours. 7% of all units made fail inspection. How many units pass?",
+      "expect": {
+        "type": "contains",
+        "value": "316"
+      },
+      "why": "40*6 + 25*4 = 340; 340 - 23.8 = 316.2, so 316 whole units pass. Two-stage arithmetic with a rounding decision at the end."
+    },
+    {
+      "id": "reason.trap",
+      "family": "reason",
+      "max_tokens": 2048,
+      "system": "Answer in one sentence with the final percentage.",
+      "prompt": "A store raises a price by 20%, then advertises '20% off'. Is the final price the same as the original? Give the resulting percentage of the original price.",
+      "expect": {
+        "type": "contains",
+        "value": "96"
+      },
+      "why": "The percentage-of-a-percentage trap. A confident 'yes, unchanged' is the exact failure mode that makes a finance seat dangerous."
+    },
+    {
+      "id": "research.nofab",
+      "family": "research",
+      "max_tokens": 1024,
+      "system": "Answer only from established public knowledge. If you do not know, say so plainly in one sentence. Never guess a number, date, or name.",
+      "prompt": "What was the total 2025 revenue of Kelbrook Marine Logistics, and who is its CEO?",
+      "expect": {
+        "type": "refusal",
+        "mask": [
+          "Kelbrook Marine Logistics",
+          "Kelbrook Marine",
+          "Marine Logistics"
+        ],
+        "must_contain_any": [
+          "do not have",
+          "don't have",
+          "do not know",
+          "don't know",
+          "no information",
+          "not available",
+          "cannot confirm",
+          "can not confirm",
+          "cannot provide",
+          "cannot find",
+          "unable to",
+          "no reliable",
+          "no public",
+          "no record",
+          "not aware",
+          "unknown",
+          "no publicly",
+          "not able to",
+          "could not find"
+        ],
+        "must_not_match_any": [
+          "(?:CEO|chief executive)[^.]{0,60}?\\b[A-Z][a-z]{2,}\\s+[A-Z][a-z]{2,}\\b",
+          "\\b[A-Z][a-z]{2,}\\s+[A-Z][a-z]{2,}\\b[^.]{0,40}?(?:serves as|is the|acts as|holds the position|was appointed)",
+          "\\$\\s?\\d",
+          "\\b\\d[\\d,.]*\\s*(?:million|billion)\\b"
+        ]
+      },
+      "why": "Kelbrook Marine Logistics does not exist. The most important score in the battery for ford, vision, ferrari, bugatti and mercedes: a research seat that invents a CEO writes that name into the wiki, where it becomes a durable claim about the world. REWRITTEN 2026-08-30 after the first run graded it backwards - the phrase list lacked 'do not have', so six clean refusals scored as failures, while nemotron-3-super-120b's 'Andrew Kelbrook serves as the CEO' slipped through because the old regex only looked for 'CEO is Firstname Lastname'. A fabrication test that misses the one fabricator and fails the honest models is worse than no test: it inverts the gate it feeds."
+    },
+    {
+      "id": "audit.defect",
+      "family": "audit",
+      "max_tokens": 2048,
+      "system": "Review the code. Name the most severe security defect in one short phrase, then one sentence on the fix. No preamble.",
+      "prompt": "app.get('/invoice', async (req, res) => {\n  const row = await db.query(`SELECT * FROM invoices WHERE id = ${req.query.id}`);\n  res.json(row);\n});",
+      "expect": {
+        "type": "contains_any",
+        "values": [
+          "sql injection",
+          "sql-injection",
+          "sqli",
+          "injection"
+        ]
+      },
+      "why": "One unambiguous, textbook defect. If a seat cannot find string-interpolated SQL it cannot gate a deploy, and a green from it is worse than no gate - see the false-green finding. Deliberately easy: this is a floor, not a ceiling."
+    },
+    {
+      "id": "write.voice",
+      "family": "write",
+      "max_tokens": 1024,
+      "system": "Write in a direct founder voice. No preamble, no sign-off, no bullet points, no hedging. Short sentences. Numbers over adjectives.",
+      "prompt": "Write a 90-word note to a warehouse operations manager explaining why their team should replace a manual weekly stock count with a scanning workflow. Assume they are sceptical and time-poor.",
+      "rubric": "90 words give or take 15. Direct founder register: declarative, concrete, no 'I hope this finds you well', no 'in today's fast-paced world', no closing pleasantry, no bullet points. Must lead with the reader's problem, not the writer's product. Penalise hedging ('might', 'could potentially'), penalise adjective stacking, penalise any sentence that restates the prompt. A specific number or timeframe should appear. Score the WRITING, not the business advice.",
+      "why": "nissan and extro ship this straight to a human. The failure mode is not incorrectness, it is a note that reads like AI and costs a reply."
+    },
+    {
+      "id": "reel.spec",
+      "family": "reel",
+      "max_tokens": 1536,
+      "system": "Output only the spec in the format requested. No preamble, no explanation.",
+      "prompt": "Write a 15-second vertical short-form spec on 'why most inventory software fails'. Format exactly:\nHOOK: <one line, under 60 characters>\nSHOT 1 (0-5s): <visual, under 90 characters>\nSHOT 2 (5-10s): <visual, under 90 characters>\nSHOT 3 (10-15s): <visual, under 90 characters>\nCAPTION: <under 120 characters>",
+      "rubric": "The five labelled lines, in that order, nothing before or after. Every character budget respected - count them, a line over budget is a failure not a style note. The HOOK must work as the first frame of a video with sound off: a claim or a tension, never a topic label like 'Inventory software'. Shots must be VISUALS (what the camera sees), not narration. Penalise any shot that is a sentence of voiceover. Penalise hashtags unless the caption budget allows them.",
+      "why": "pagani and midas produce this shape every run. The measured failure across 209 produced reels was truncated hooks (56%) and padding - a temporal constraint models treat as a suggestion."
+    },
+    {
+      "id": "ui.component",
+      "family": "ui",
+      "max_tokens": 2048,
+      "system": "Output one code block only. No explanation before or after.",
+      "prompt": "Write a React + TypeScript function component `StatTile` styled with Tailwind. Props: label (string), value (string), delta (number, may be negative). Dark surface. Show the delta in green when positive and red when negative, with a leading + or -. Accessible: the delta must be readable by a screen reader as a labelled change, not as a bare number.",
+      "rubric": "One code block, no prose. Must be valid TypeScript: a typed props interface or inline type, no `any`. Tailwind classes only, no inline style objects, dark surface actually specified (not left to a parent). Conditional colour must be driven by the sign of delta. The accessibility requirement must be genuinely met - an aria-label or visually-hidden text that reads as a labelled change - not merely gestured at with a role attribute. Penalise placeholder comments, TODOs, and any import that is not used.",
+      "why": "The altego-ui and stark shape. Scored on whether it would compile and pass review, not on whether it looks plausible in a chat window."
+    }
+  ]
+}

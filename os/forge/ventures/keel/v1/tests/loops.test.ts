@@ -199,7 +199,8 @@ describe("the fallback rides the existing triage call, fenced", () => {
     expect(provider.calls.filter((c) => c.schemaName === "profile_extract")).toHaveLength(0);
     expect(triage.length).toBeGreaterThan(0);
     for (const c of triage) {
-      expect(c.untrusted.text).toContain("USER_AREAS:\n1. Fundraise\n2. Hiring\n3. Cash\n4. Panel talks");
+      // Profile order is the repo's (listFactsTx orders by key), so the numbering is deterministic.
+      expect(c.untrusted.text).toContain("USER_AREAS:\n1. Cash\n2. Fundraise\n3. Hiring\n4. Panel talks");
       expect(c.instructions).not.toContain("Panel talks");
     }
     expect(replies.length).toBeLessThanOrEqual(triage.length);

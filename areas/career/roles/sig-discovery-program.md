@@ -10,8 +10,9 @@ location: New York (Operations track is Bala Cynwyd, PA)
 seat: nyc
 seat_note: "Capital Markets 11259 and Quant Trading 11148 are New York. Do not pick the Operations track (Bala Cynwyd, PA)"
 opens: 2026-08-06
-closes: ""
-date_confidence: stated
+closes: 2026-11-16
+closes_note: "ESTIMATED from sibling req 11148, which states Applications will close November 16, 2026. Req 11259 itself states no date."
+date_confidence: estimated
 score: 83
 score_note: Exact class-year match, stated verbatim, at a top-tier markets firm in New York - and it is explicitly the on-ramp to the Summer 2028 cycle, which IS his flagship. Capped only by "invitation-only" on the Quant Trading track (11148 - the phrase is NOT on Capital Markets, corrected 2026-09-03) and by the fact that Capital Markets publishes no deadline while its siblings close 2026-11-16.
 apply_url: https://careers-sig.icims.com/jobs/11259/login
@@ -111,7 +112,7 @@ Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`);
 
 ### Statement of interest — ~200 words, for a "why SIG / additional information" field if the form has one; otherwise it is the cover note
 
-> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages; the tape falsified five of my parameters. I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 GPA, graduating May 2029.
+> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages; the tape falsified five of my parameters. I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029.
 >
 > Most of what I've built points at markets. I also wrote an ordered-logit model of the Fed's reaction function in Python and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss: the market priced moves 18.5 points better at equal false-alarm cost.
 >
@@ -216,3 +217,5 @@ Still on file, all cold and not SIG employees: `joseph-sellitto.md` (Global Exec
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines). Stays drafted-stale: other stale reason on file: - 2026-09-29 — cv_route.py claims: packet cites Stillman Exchange, which the attached S&T .
 - 2026-11-05 08:50 hunter re-fire: req 11259 re-read on careers.sig.com/api/jobs - live, applyable true; 11148 (S&T sibling) also live. Packet re-checked line by line against the 11-04 S&T PDF: the Stillman Exchange claim that set drafted-stale on 09-29 is no longer in the packet (cleared by the 10-14 rebuild; the stale flag was carried forward by the 11-05 08:30 GPA pass reading this log, not the packet). GPA reads 3.8. One claim REMOVED: "and one of them is SPY" - the PDF says six names, not which. drafted-stale -> drafted, resume_as_of 2026-11-05. ATS hard checks PASS 2026-11-05 on the regenerated S&T PDF; coverage figure from the 10-14 read stands (single-job API 404s, list API live). Enters the queue: working bar is the 11148 sibling close, 2026-11-16 (11 days); own requisition undated.
+- 2026-11-06 - Re-read first-party on careers.sig.com/api/jobs: req 11259 still live, still states no close date. Sibling 11148 states 'Applications will close November 16, 2026.' closes set to 2026-11-16 as an ESTIMATE (date_confidence: estimated) so the queue sorts it by the sibling's stated close; the earlier date is the safe assumption. 10 days.
+- 2026-11-06 - GPA wording aligned to the PDF ('Expected GPA: 3.8 / 4.0'): every packet '3.8' now reads 'expected'. No other text changed.

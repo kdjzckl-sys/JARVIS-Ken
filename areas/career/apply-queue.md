@@ -1,13 +1,13 @@
 ---
 area: career
 owner: hunter
-generated: 2026-11-05 09:15 ET (hunter re-fire. Queue reordered on deadlines: Dow Jones B2B Sales (11-13, new) and SIG Capital Markets (sibling bar 11-16) in; Evercore ISI Equity Research (11-15) in; Thrive, Fox and Graham deferred until the 11-15/16 closes free slots.)
-method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) by the 11-05 09:15 re-fire. Every slot closes within 14 days, ordered by close date; SIG 11259 is undated and sits at its 11148 sibling close (2026-11-16). Insight programs pass bin/career/track_gate.py.
+generated: 2026-11-06 17:40 ET (hunter daily pass. Same five as 11-05; every close re-read first-party today. Countdown recomputed from Friday 11-06.)
+method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) by build_queue.py on 2026-11-06. Order = close date. SIG 11259 carries an ESTIMATED close (its sibling 11148's stated 2026-11-16), labelled in the role file.
 cap: 5
 ---
 # Apply queue
 
-**Five live items. Packets inline and complete. All five close within 11 days, ordered by close date.**
+**Five live items. Packets inline and complete. All five close within 10 days, ordered by close date.**
 Kenneth submits every one of these himself. Nothing here has been or will be auto-submitted.
 
 ```queue-manifest
@@ -19,86 +19,31 @@ sig-discovery-program
 ```
 
 ---
-# THE COUNTDOWN - 2026-11-05 (Thursday, 09:15 ET)
+# THE COUNTDOWN - 2026-11-06 (Friday)
 
-Days are counted from **Thursday 11-05**. Where a packet’s own wording differs, this table wins.
+Days are counted from **Friday 11-06**. Where a packet's own wording differs, this table wins. Every close below was re-read on the employer's own page today.
 
-| # | Role | Stated close | Last safe evening | Days | Mode | Pay | Attach | Time |
+| # | Role | Close | Last safe evening | Days | Mode | Pay | Attach | Time |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Dow Jones & Company - Summer 2027 Internship Program - B2B Sales Intern (req 55863, Risk Sales) - NYC | 2026-11-13 (rolling review) | Thu 11-12 | **8** | hybrid | $28.00 (stated) | SALES | ~20 min |
-| 2 | Evercore ISI - 2028 Equities: Sales & Trading Summer Intern Program - New York | 2026-11-15 | Sat 11-14 | **10** | in-person | paid | S&T | ~35 min |
-| 3 | Evercore ISI - 2028 Equity Research Summer Intern Program | 2026-11-15 | Sat 11-14 | **10** | in-person | see packet | BUYSIDE-SELLSIDE | see packet |
-| 4 | Standard Chartered Bank - Spring Insight Programme 2027 - US | 2026-11-15 | Sat 11-14 | **10** | in-person | unpaid insight (stated) | S&T | ~15 min |
-| 5 | SIG - Discovery Program: Capital Markets (On-site), NY (req 11259) | none on 11259; S&T sibling 11148 closes 2026-11-16 | Mon 11-09 (revisit) | **11** | in-person | insight | S&T | ~15 min |
+| 1 | Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern | 2026-11-13 (rolling review; stated deadline) | Thu 11-12 | **7** | hybrid | paid | SALES | ~20 min |
+| 2 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York | 2026-11-15 (stated) | Sat 11-14 | **9** | in-person | paid | S&T | see packet |
+| 3 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York | 2026-11-15 (stated) | Sat 11-14 | **9** | - | Expected Base Salary Range: $115,000 – $ | BUYSIDE-SELLSIDE | see packet |
+| 4 | Standard Chartered Bank - Spring Insight Programme 2027 - US | 2026-11-15 (stated (Posting End Date 15/11/2026)) | Sat 11-14 | **9** | in-person | unpaid (stated: 'The Insight Program is  | S&T | ~15 min |
+| 5 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | 2026-11-16 (ESTIMATED: 11259 states none; sibling 11148 stated) | Mon 11-09 (revisit) | **10** | - | - | S&T | ~15 min |
 
-**Why the queue changed at 09:15.** All five slots now close inside 11 days. "Deadlines are sacred" outranks the undated slot, so the 08:40 lineup (Thrive, Fox, Graham) is deferred, not killed. **Thrive** (12-11, 36 days), **Fox** (01-10, 66 days) and **Graham** (rolling, 89) re-enter when Evercore, SC and SIG close on 11-15/16. Graham is the one deferral that carries risk, because a rolling seat can fill without notice. If you have a spare 15 minutes this week, Graham is the next submit after these five (packet in `areas/career/roles/graham-capital-summer-internship-2027.md`).
+**Total: ~50 minutes of stated submit time across the five** (items without a stated estimate excluded). That is one evening. Nothing on this list has been submitted yet, and 0 of 33 drafted packets on the board have been submitted.
 
-**New today: Dow Jones B2B Sales Intern.** It was read first-party on Dow Jones’s own Workday: deadline "November 13, 2026", graduating "Dec 2027 - July 2029", "Base Pay Range: $28.00 - $28.00", hybrid NYC. It is the only paid hybrid seat on the board and fills the empty hybrid bucket. **Reviewer NOT run on this packet**, so read it once before you paste.
+**What changed since 11-05.** Nothing in the lineup; only the clock. Evercore's Oleeo pages rendered on the first try today and both state "close November 15, 2026". Standard Chartered states "Posting End Date: 15/11/2026". Dow Jones still states "Application Deadline: November 13, 2026". SIG req 11259 still states no date; it now sorts on its sibling's stated 11-16 close, labelled as an estimate. The earlier date is the safe one.
 
-**SIG back in the queue.** The packet was marked drafted-stale on a log line from 09-29, but the Stillman claim had already been removed on 10-14. One unsupported clause ("one of them is SPY") is now cut. Req 11259 is live and applyable on SIG’s API. Submit by your 11-09 revisit; the S&T sibling 11148 closes 11-16.
+**Packets with no fresh-context reviewer date:** Dow Jones & Company (dow-jones-b2b-sales-intern-s2027), Evercore Group L.L.C. (Evercore ISI) (evercore-isi-equity-research-2028). The reviewer could not run this pass either: the box is under its RAM floor. Read those once before you paste.
 
-**Split vs 50/25/25 (paid and counted):** remote 0 / hybrid 1 (Dow Jones) / in-person 1 (Evercore ISI S&T, stated base). SC and SIG are insight programs, outside the split; Evercore ER pay is per its packet. No paid remote seat cleared the gate this pass.
-
----
-# INSIGHT PROGRAMS - EVERY LIVE S&T ONE, ABOVE THE CAP (31 rows)
-
-*Days column recomputed 2026-11-04 for the dated rows. State Street submitted 11-02; DB Develop closes today and stays `watch` (no public application).*
-
-**Kenneth 10-26: "add more insight programs for S&T ... fill out as many as you can".** This block lists every live
-S&T / Markets insight, discovery, early-ID or sophomore program on the board, dated ones first by close date, whatever the
-cap. Rows marked **packet ready** have a complete, reviewed packet in their role file
-(`areas/career/roles/<slug>.md`) and a review draft in `areas/career/drafts/`. The State Street row is a summer internship,
-not an insight day. It's listed because it's this sweep's sophomore-cycle S&T seat.
-
-| Closes | Days | Program | Track applied to | Seat | Role file | Status |
-|---|---|---|---|---|---|---|
-| 2026-10-28 | past | TD Securities - 2027 Invest in Success Program (New York) | Global Markets (Fixed Income / U.S. Equities) | nyc | `td-securities-first-look-invest-in-success` | applied 2026-10-26 |
-| 2026-10-30 | past | Morgan Stanley - Morgan Stanley 2026 Early Insights Program | Sales & Trading | remote | `morgan-stanley-early-insights` | applied 2026-10-20 |
-| 2026-11-04 | 0 | Deutsche Bank - Develop with Deutsche Bank | Investment Bank division: Fixed Income & Currencies (sales, trading & structuring) | nyc | `deutsche-bank-develop-sophomore-2026` | watch: no public application (JARVIS 10-28), revisit 11-17 |
-| 2026-11-06 | 2 | State Street Corporation (State Street Markets) - State Street - Markets Rising Junior Su... | State Street Markets: Sales, Trading and Research | away | `state-street-markets-rising-junior-summer-2027` | applied 2026-11-02 |
-| 2026-11-15 | 11 | Standard Chartered Bank - Spring Insight Programme 2027 - US | Markets (Sales, Trading & Structuring) | nyc | `standard-chartered-insight-program` | **packet ready** |
-| 2026-12-01 | 27 | Management Leadership for Tomorrow (MLT) - Career Prep — Financial Services Track | Finance track, Sales & Trading specialization | remote | `mlt-career-prep-financial-services-2029` | watch: not open yet |
-| 2027-03-05 | 121 | Citadel Securities - Discover Citadel Securities - US (Dec 2028 - Jun 2030 grads, early April 2027, NYC) | Trading | nyc | `citadel-securities-discover-us-2027` | open it yourself (snippet only, 403) |
-| none stated | - | Akuna Capital - Expression of Interest: 2027 Trading Sneak Peek Weeks | Trading | away | `akuna-capital-trading-sneak-peek-weeks-2027` | watch: Kenneth's call |
-| none stated | - | BNP Paribas - Open Sophomore Opportunity Summit | Global Markets | remote | `bnp-paribas-open-sophomore-opportunity-summit` | open it yourself (unverified) |
-| none stated | - | Barclays - Barclays Fall Insights Day | Sales & Trading (business area of interest on the form) | remote | `barclays-fall-insights-day-2026` | applied 2026-10-20 |
-| none stated | - | Barclays - Discovery Program | unconfirmed | remote | `barclays-discovery-program-americas` | watch: not open yet |
-| none stated | - | Citadel - Discover Citadel | Trading / Citadel Securities if a track is offered | nyc | `citadel-discover` | watch: 2027 cycle in first-party snippet (deadline 3-05), buy-side track call owed |
-| none stated | - | Citadel Securities - The Trading Invitational | Trading | nyc | `citadel-securities-trading-invitational` | open it yourself (unverified) |
-| none stated | - | Five Rings LLC - LINK 2027: Software Development Intensive Program | Quantitative Trading (department of interest on the form) | nyc | `five-rings-link` | **packet ready** |
-| none stated | - | Hudson River Trading - Inside HRT | Trading | nyc | `hudson-river-trading-inside-hrt` | watch: not open yet |
-| none stated | - | IMC Trading - IMC Launchpad | Trading | away | `imc-launchpad` | watch: Kenneth's call |
-| none stated | - | JPMorganChase - JPMorganChase Fellowship Program | unconfirmed | unverified | `jpmorganchase-fellowship-program` | watch: not open yet |
-| none stated | - | MUFG - Discover MUFG Global Markets: Summer Intern Program | Global Markets | remote | `mufg-discover-global-markets-sophomore` | open it yourself (unverified) |
-| none stated | - | Macquarie Group - 2026 Macquarie Insight Days - New York | unconfirmed | nyc | `macquarie-insight-days-new-york-2026` | watch: not open yet |
-| none stated | - | MetLife Investment Management (MIM) - MetLife Investments Future Leaders Externship | buy-side | remote | `metlife-investments-future-leaders-externship` | watch: not open yet |
-| none stated | - | Nomura Holdings, Inc. (Nomura Americas) - Explore Nomura Freshman & Sophomore Program | Global Markets | nyc | `nomura-explore-freshman-sophomore` | open it yourself (unverified) |
-| none stated | - | RBC Capital Markets - RBC Capital Markets Early Insight Programs for Sophomores | unconfirmed | unverified | `rbc-capital-markets-sophomore-insights` | watch: not open yet |
-| none stated | - | Raymond James - Sophomore Opportunities | unconfirmed | unverified | `raymond-james-sophomore-opportunities` | watch: not open yet |
-| none stated | - | Robert W. Baird & Co. - Institutional Equities Sales & Trading Shadow Week (May 2027) – N... | st | nyc | `baird-institutional-equities-st-shadow-week-may-2027` | **packet ready** |
-| none stated | - | SMBC Americas - SMBC Launch - Sophomore Program | Global Markets Americas | remote | `smbc-launch-sophomore-program` | watch: not open yet |
-| none stated | - | Stifel Financial Corp. (Stifel, Nicolaus & Company, Incorporated) - Stifel's Sophomore Ex... | unconfirmed | nyc | `stifel-sophomore-explorers` | watch: not open yet |
-| none stated | - | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | Capital Markets (req 11259) or Quantitative Trading | nyc | `sig-discovery-program` | **packet ready** |
-| none stated | - | Susquehanna International Group, LLP (SIG) - Discovery Event:  High School + First Year C... | Quantitative Trading + Strategy | remote | `sig-discovery-event-virtual-2026` | **packet ready** |
-| none stated | - | Two Sigma - New Seekers Summit | Quantitative research (systematic trading) | nyc | `two-sigma-new-seekers-summit` | watch: not open yet |
-| none stated | - | UBS - Tomorrow's Talent Program - Investment Banking Insights Day - NY | Global Markets | nyc | `ubs-tomorrows-talent-ib-insights-day-ny` | watch: not open yet |
-| rolling | - | Sponsors for Educational Opportunity (SEO) - SEO Career | Markets (Sales and Trading placements) | nyc | `seo-career-financial-services` | **open 78, packet drafted, reviewer pending** |
-
-**Open it yourself (no first-party read was possible):** Citadel Securities Discover US and the Trading Invitational
-(citadelsecurities.com 403s to a fetch; the Discover dates come from first-party search snippets); BNP Paribas Open
-Sophomore Opportunity Summit (403 + captcha).
-
-**Removed 10-27 evening:** JPM IB & Markets Insights is closed (a lead gives the deadline as Oct 15; open the Yello link
-once if you want to be sure). Jefferies is killed: its own events board says "no active events", and the class-of-2029 day
-was IB-only, closed Oct 2. The Mizuho sophomore GM SA is killed because the text was SocGen's.
+**Deferred above the cap, not killed.** Thrive Capital Summer Fellowship (84, closes 2026-12-11, 35 days, re-verified today). Fox Ad Sales (73, closes 2027-01-10, 65 days). Graham Capital (89, rolling, re-verified live today; a rolling seat can fill without notice, so it is the first submit after these five). 19 more undated open roles scoring 70 or higher carry finished packets in `areas/career/drafts/`. They re-enter as slots free on 11-13, 11-15 and 11-16.
 
 ---
 
----
+## 1. Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern
 
----
-
-# 1. Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern
+**Closes 2026-11-13 (rolling review; stated deadline) - 7 days. Last safe evening Thu 11-12. Attach: SALES. Apply: https://dowjones.wd1.myworkdayjobs.com/Dow_Jones_Career/job/NYC---1211-Ave-of-the-Americas/Summer-2027-Internship-Program---B2B-Sales-Intern_Job_Req_55863**
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
 The posting fixes the summer: *"You must be available to work full-time, in-office during this period"* (June 7 – August 13, 2027). Last line of the cover letter: *"I'm available full time and in office June 7 to August 13, 2027."*
@@ -162,7 +107,9 @@ The posting fixes the summer: *"You must be available to work full-time, in-offi
 
 ---
 
-# 2. Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York
+## 2. Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York
+
+**Closes 2026-11-15 (stated) - 9 days. Last safe evening Sat 11-14. Attach: S&T. Apply: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB**
 
 > **TAILORED RESUME (OUTCRY 2026-11-02, Kenneth: "apply to evercore tailor it to them"). Attach `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T (Evercore ISI).pdf`, not the generic S&T page.** It leads with WOW Brand ("Closed $3M+ in payment processing", Kenneth's own statement, 11-02), then Acquisition Network. The research block follows: Hall Street Fund, Point72, the Trading Floor sim, and the FOMC engine. Built by make_all.evercore_isi at 9.75pt. The words "sales" and "trading" are now on the page.
 
@@ -176,7 +123,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 > against the text of `Lionel, Kenneth Resume - S&T.pdf` (09-22). The 09-12 short-answer bank still holds, except: leave
 > out the "column every week" phrase there too.
 >
-> **One-liner:** Class of 2029, BS Mathematical Finance, 3.8. I build models, then test them against what the market
+> **One-liner:** Class of 2029, BS Mathematical Finance, 3.8 expected GPA. I build models, then test them against what the market
 > actually priced: my Fed reaction-function model lost to the fed funds futures strip by 18.5 points, and I published
 > that. What I have never done is say a view to someone who can trade against it.
 >
@@ -186,7 +133,7 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 > 18.5 points better. I published the loss. That result is why I want a Sales and Trading seat: the useful question was
 > never whether my view was clever, but whether it beat what was already priced.
 >
-> I am a Mathematical Finance sophomore at Seton Hall, 3.8, graduating May 2029. I also built a two-sided limit order
+> I am a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029. I also built a two-sided limit order
 > book with a market-making seat and an execution seat, then calibrated it against 1.2 million messages of real Nasdaq
 > data. The tape falsified five of my parameters before the corrected model passed 59 of 60 stylized-fact checks. As
 > Co-Vice President of the Hall Street Fund I oversee the pitch process and authored the thesis behind our 200-share
@@ -232,7 +179,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 
 #### The one-liner to lead with
 
-> Class of 2029, BS Mathematical Finance, 3.8. I write the research and I run the room it gets
+> Class of 2029, BS Mathematical Finance, 3.8 expected GPA. I write the research and I run the room it gets
 > presented in - Co-VP of Seton Hall's student-managed fund, covering healthcare, and a weekly
 > macro and policy column. What I have never done is say a view to someone who can trade against it.
 
@@ -263,7 +210,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
   Postgres backends. *(Named deliberately and narrowly. The trading rotation covers **Cash,
   Electronic, Options and Program** - two of those four are systematic, and this is the only line on
   the page that reads on them. **He has never traded. Do not let this bullet imply he has.**)*
-- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **GPA 3.8/4.0**,
+- **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), **Expected GPA 3.8/4.0**,
   expected **May 2029.**
 
 > **CUT from the first draft and staying cut: the High Finance Club Exxon/Pioneer bullet.** It is the
@@ -277,7 +224,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 > done is say a view out loud to someone who can trade against it in the next minute. That gap is why
 > I want a Sales and Trading seat, and why I want it at a research firm rather than a bank.
 >
-> I am a Mathematical Finance sophomore at Seton Hall, 3.8, graduating May 2029. As Co-Vice President
+> I am a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029. As Co-Vice President
 > of the Hall Street Fund I cover healthcare, authored the thesis behind our 200-share Merck
 > position, and build sector views out of filings, sell-side estimates and macro data that I then
 > have to hold under challenge. I also run the fund's pitch process and its external programming -
@@ -375,14 +322,16 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 
 ---
 
-# 3. Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York
+## 3. Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York
+
+**Closes 2026-11-15 (stated) - 9 days. Last safe evening Sat 11-14. Attach: BUYSIDE-SELLSIDE. Apply: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/candidate/so/pm/1/pl/2/opp/3262-2028-Equities-Equity-Research-Summer-Intern-Program-New-York/en-GB**
 
 **Attach:** `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`. It leads with "Investment Experience": the Merck thesis, then Li Auto, so the research is the first thing an ER reader sees. The S&T (Evercore ISI) page leads with sales, which is right for the S&T application and wrong for this one.
 
 ### Cover letter / statement of interest (paste)
 > I cover healthcare for the Hall Street Fund, Seton Hall's student-managed investment fund, and I wrote the thesis behind its 200-share Merck & Co. position. I build those views from company filings, sell-side estimates and macro data, then defend them to an investment committee that can vote them down. I want to learn to do that work at the standard of a firm whose research is the product.
 >
-> I am a Mathematical Finance sophomore at Seton Hall with a 3.8, graduating May 2029. On a Point72 equity research case I built the three-statement model, DCF and comparable company analysis behind a Buy-rated pitch on Li Auto. As a deal-sourcing intern at Acquisition Network, I read CIMs, P&Ls and full financial statements on more than 300 lower middle-market companies. Reading a business from its statements is routine for me.
+> I am a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, graduating May 2029. On a Point72 equity research case I built the three-statement model, DCF and comparable company analysis behind a Buy-rated pitch on Li Auto. As a deal-sourcing intern at Acquisition Network, I read CIMs, P&Ls and full financial statements on more than 300 lower middle-market companies. Reading a business from its statements is routine for me.
 >
 > I also hold myself to the market. I built a model of the Federal Reserve's reaction function, benchmarked it against the fed funds futures strip, and published that the market beat it. A research view is only worth something if it says what consensus is missing, and I would rather find out early when mine isn't.
 >
@@ -409,10 +358,14 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 - 2026-11-05 08:20 hunter daily: GPA rebuilt 3.9 -> 3.8 (3 packet lines) to match every regenerated PDF ("Expected GPA: 3.8 / 4.0", bin/resume/content.py line 17). packet -> drafted, resume_as_of 2026-11-04. cv_route claims clean for this file.
 - 2026-11-05 08:30 hunter daily: Re-check: Oleeo "Quick Check Needed" (bot wall). 11-15 close carried from the last first-party read. closes 2026-11-15.
 - 2026-11-05 08:40 hunter daily: packet field was empty on an open 85 role whose ## Packet section is complete in-file; set packet: drafted (GPA already rebuilt to 3.8).
+- 2026-11-06 - Re-verified first-party (Oleeo page rendered): 'Applications open September 9, 2026, and close November 15, 2026'. 9 days.
+- 2026-11-06 - GPA wording aligned to the PDF ('Expected GPA: 3.8 / 4.0'): every packet '3.8' now reads 'expected'. No other text changed.
 
 ---
 
-# 4. Standard Chartered Bank - Spring Insight Programme 2027 - US
+## 4. Standard Chartered Bank - Spring Insight Programme 2027 - US
+
+**Closes 2026-11-15 (stated (Posting End Date 15/11/2026)) - 9 days. Last safe evening Sat 11-14. Attach: S&T. Apply: https://jobs.standardchartered.com/job/Spring-Insight-Programme-2027-US/63952-en_GB**
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
 Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
@@ -454,7 +407,7 @@ Standard Chartered makes that question harder in the way I want. My model sees o
 
 **Describe a market or economic topic you have been following (≤100 words).** What a rules-based model of the Fed can and cannot see. I fitted one to 36 years of FOMC decisions. Scored walk-forward across 233 meetings, it gets 84.6% of directional calls right, against 68.7% for always predicting a hold. The fed funds futures strip still beats it by 18.5 points at equal false-alarm cost. I don't yet know what the market is pricing that the model misses. That is the first thing I would ask a rates trader.
 
-**Expected graduation:** May 2029. **Major:** BS Mathematical Finance, Stillman School of Business, Seton Hall University. **GPA:** 3.8 / 4.0.
+**Expected graduation:** May 2029. **Major:** BS Mathematical Finance, Stillman School of Business, Seton Hall University. **Expected GPA:** 3.8 / 4.0.
 
 **How did you hear about the program?** Answer this one yourself, honestly. Hunter can't know it.
 
@@ -472,7 +425,9 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 
 ---
 
-# 5. Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site)
+## 5. Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site)
+
+**Closes 2026-11-16 (ESTIMATED: 11259 states none; sibling 11148 stated) - 10 days. Last safe evening Mon 11-09 (revisit). Attach: S&T. Apply: https://careers-sig.icims.com/jobs/11259/login**
 
 ### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
 Paste as the last line of the cover letter or the "anything else" box. Summer seat: *"The summer is full time and in person; during the academic semester I can work hybrid or remote only."* In-semester seat: *"During the academic semester I can work hybrid or remote only."* Insight day or one-week program: skip it unless the form asks about availability.
@@ -497,7 +452,7 @@ Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`);
 
 ### Statement of interest — ~200 words, for a "why SIG / additional information" field if the form has one; otherwise it is the cover note
 
-> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages; the tape falsified five of my parameters. I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 GPA, graduating May 2029.
+> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages; the tape falsified five of my parameters. I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029.
 >
 > Most of what I've built points at markets. I also wrote an ordered-logit model of the Fed's reaction function in Python and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss: the market priced moves 18.5 points better at equal false-alarm cost.
 >
@@ -549,5 +504,3 @@ Still on file, all cold and not SIG employees: `joseph-sellitto.md` (Global Exec
 - **Ignore 11203** (QT & QSD Discovery *Programme*): it is the Dublin edition, not New York.
 - **Spring 2027 on-site attendance in New York** is assumed; no date is published. Confirm you can travel in before you apply.
 - **A correction to carry:** the 11259 text read 2026-10-01 does not mention Summer 2028 internships. The packet does not claim the program is a pipeline into one, and no answer should.
-
----

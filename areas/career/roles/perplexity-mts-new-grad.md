@@ -39,3 +39,4 @@ Not checked — killed before packet stage.
 
 ## Log
 - 2026-09-29 — sourced from sweep.py net-new row; read first-party via Perplexity's Ashby posting API; killed (full-time new grad, final-year only).
+- 2026-11-06 - Re-surfaced by the 17:10 sweep as net-new (a re-post on the first-party board, same title). Kill stands; not re-scored.

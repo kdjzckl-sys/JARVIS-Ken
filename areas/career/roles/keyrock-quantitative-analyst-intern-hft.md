@@ -43,3 +43,4 @@ stated: 'You are pursuing or recently completed a degree in mathematics, compute
 ## Log
 
 - 2026-10-28 - Sourced from the 06:30 sweep (net-new on the first-party board) and read first-party via the board API by the hunter daily pass. Score 20. **Killed:** Best skill match of today's leads (the posting's nice-to-haves describe his order-book simulator), but it's six months in Brussels from 1 March 2027, mid-semester. Fails the seat gate and his enrollment. Do not re-source. Keyrock has a New York hub: if a NY summer seat ever posts, that one is worth a look.
+- 2026-11-06 - Re-surfaced by the 17:10 sweep as net-new (a re-post on the first-party board, same title). Kill stands; not re-scored.

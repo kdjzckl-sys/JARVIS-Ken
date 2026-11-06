@@ -43,3 +43,4 @@ stated: none (Rust/Solidity/EVM familiarity a nice-to-have)
 ## Log
 
 - 2026-10-29 - Sourced from the sweep (net-new on the first-party board) and read first-party via the board API by the hunter daily pass. Score 15. **Killed:** Six months in Brussels (London possible) from 1 March 2027, during his spring semester; corp-dev, not an S&T seat, so seat gate out. Do not re-source.
+- 2026-11-06 - Re-surfaced by the 17:10 sweep as net-new (a re-post on the first-party board, same title). Kill stands; not re-scored.

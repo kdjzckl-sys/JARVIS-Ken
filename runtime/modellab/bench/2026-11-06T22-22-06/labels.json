@@ -1,0 +1,10 @@
+{
+  "nvidia:google/diffusiongemma-26b-a4b-it": "A",
+  "nvidia:mistralai/mistral-large-4-1t-a52b": "B",
+  "nvidia:nvidia/nemotron-3-ultra-550b-a55b": "C",
+  "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b": "D",
+  "gemini:gemini-3.5-flash-lite": "E",
+  "gemini:gemini-3.5-flash": "F",
+  "gemini:gemini-2.5-flash": "G",
+  "mistral:ministral-14b-latest": "H"
+}

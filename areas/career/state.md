@@ -1,17 +1,25 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-11-05
-last_verified: 2026-11-05
-next_pass: 2026-11-06
+last_pass: 2026-11-06
+last_verified: 2026-11-06
+next_pass: 2026-11-07
 board_status: live
-roles_total: 280
+roles_total: 286
 queue_live: 5
-queue_method: "2026-11-05 09:15 re-fire: queue reordered on deadlines. Dow Jones B2B Sales 11-13 (new), Evercore ISI S&T 11-15, Evercore ISI ER 11-15, Standard Chartered 11-15, SIG Capital Markets (11148 sibling bar 11-16). Thrive/Fox/Graham deferred, not killed."
-sweep_status: "2026-11-05 06:40: 55 boards, 6349 postings, 0 net-new. Drift 12, all known (Old Mission unreachable). Broadridge close moved 11-13 -> 11-27 (Workday first-party)."
+queue_method: "2026-11-06 17:40 daily: same five, every close re-read first-party. DJ 11-13 (7d), Evercore ISI S&T + ER 11-15 (9d), SC 11-15 (9d), SIG 11259 11-16 ESTIMATED from sibling 11148 (10d). Thrive/Fox/Graham deferred, not killed."
+sweep_status: "2026-11-06 17:10: 55 boards, 6344 postings, 13 net-new (all killed: 6 new kill files, 7 re-posts of existing kills). Drift 12, all known. Old Mission unreachable."
 ---
 
 # Career - opportunity board
+
+## Pass 2026-11-06 17:40 (hunter daily)
+
+**(A) Deadlines, re-read first-party before anything else.** Dow Jones B2B Sales "Application Deadline: November 13, 2026" (7 days). Evercore ISI S&T and Equity Research, "close November 15, 2026": the Oleeo pages rendered on the first try today (9 days). Standard Chartered "Posting End Date: 15/11/2026" (9 days). SIG 11148 "Applications will close November 16, 2026"; 11259 Capital Markets still states no date, so its close is set to 11-16 as a labelled ESTIMATE (10 days). Thrive "Application Deadline December 11, 2026" (35 days). Graham live on Greenhouse, rolling. Lazard AM Quant Research revisit actioned: live, eligible ("graduating in 2029"), stays watch 64 on edge, next revisit 12-04. Sweep drift: 12 lines, all previously known (Melius already closed; Citadel Securities Discover still unverified behind a 403).
+
+**(B) Sourcing.** 13 sweep net-new read first-party, 13 killed. 6 new kill files: IMC Quant Performance Engineer (Chicago, perf-eng), Notion SWE Frontend and iOS ("Must graduate before Summer 2028", CS track), Perplexity Research Fellowship (needs a 1-year leave of absence), Stripe Controllership (master's only), Stripe Product Design (design degree and portfolio). 7 were re-posts of roles already killed (Keyrock x4, Perplexity MTS x2, Ramp CX, a full-time $65-70k new-grad job). **No open-web sourcing this pass, on purpose:** 33 packets are drafted, 0 are submitted, the queue is full with five closes inside 10 days, and 19 more 70+ roles with packets sit above the cap. More inventory would repeat extro's failure.
+
+**(C) Packets.** 0 new. 4 queue packets (Evercore ISI S&T, Evercore ISI ER, SC, SIG) had their GPA aligned to the PDF wording ("Expected GPA: 3.8 / 4.0"). apply-queue.md rebuilt from the role files verbatim, countdown recomputed from Friday 11-06. No open role scoring 70+ is missing a packet. The reviewer pass did not run (box below its RAM floor); Dow Jones has never had one. CRM: no contact at Dow Jones, Evercore, Standard Chartered or SIG.
 
 ## Pass 2026-11-05 09:15 (hunter re-fire)
 

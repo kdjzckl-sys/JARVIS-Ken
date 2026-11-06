@@ -69,3 +69,4 @@ None in CRM.
 
 ## Log
 - 2026-09-19 — KILLED on first read, first-party. Surfaced by the 09-19 sweep as net-new; path-exists test run first (`ls roles/ | grep -i perplex` → no file), so this is genuinely new and not a re-surfaced kill. Recorded so no future pass re-sources it: **an "Early Career" title at an AI lab is not a student seat — Perplexity states a 1+ year professional-experience floor and explicitly excludes internships from counting toward it.**
+- 2026-11-06 - Re-surfaced by the 17:10 sweep as net-new (a re-post on the first-party board, same title). Kill stands; not re-scored.

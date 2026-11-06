@@ -113,3 +113,4 @@ Name · `lionelke@shu.edu` · 917-703-1115 · Seton Hall University · Mathemati
 - 2026-11-01 20:55 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. 40 days. Its packet was missing from apply-queue.md (manifest #5 had no inline section since 10-30); the 11-01 rebuild restores it verbatim.
 - 2026-11-04 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', interviews begin January 2027. 37 days.
 - 2026-11-05 08:30 hunter daily: Re-verified first-party: fellows.thrivecap.com "Deadline ... December 11, 2026". 36 days remaining.
+- 2026-11-06 - Re-verified first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027'. 35 days. Deferred above the cap behind five closes inside 10 days.
