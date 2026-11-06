@@ -156,7 +156,9 @@ describe("budget guard", () => {
       const prefixTokens = Buffer.byteLength(req.system, "utf8") + 1_000;
       const userTokens = Buffer.byteLength(`${req.instructions}\n\n${req.untrusted.text}`, "utf8");
       const allWrite = costUsd(p, { inputTokens: userTokens, outputTokens: req.maxOutputTokens, cacheReadTokens: 0, cacheWriteTokens: prefixTokens });
-      expect(estimateMaxCostUsd(p, req), model).toBeGreaterThanOrEqual(allWrite);
+      // The bound is exactly tight here (same terms, summed in another order), so compare with a
+      // 1e-12 relative float tolerance; pricing the prefix at plain input (mutant y5) is 20% lower.
+      expect(estimateMaxCostUsd(p, req), model).toBeGreaterThanOrEqual(allWrite * (1 - 1e-12));
     }
   });
 

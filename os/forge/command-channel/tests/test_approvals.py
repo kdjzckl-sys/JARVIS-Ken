@@ -540,7 +540,30 @@ class TestForgery(Base):
              "totp_step": step, "evidence": evidence}), "utf-8")
         if bind and step is not None:
             (self.state() / "approvals" / "steps").mkdir(parents=True, exist_ok=True)
-            (self.state() / "approvals" / "steps" / f"{step}.step").write_text(it["id"], "ascii")
+            (self.state() / "approvals" / "steps" / f"{step}.step").write_text(
+                f"{it['id']}:{it['sha256']}", "ascii")
+
+    def rebind(self, step, text):
+        (self.state() / "approvals" / "steps" / f"{step}.step").write_text(text, "ascii")
+
+    def test_spent_step_records_id_and_sha256(self):
+        """Fix 3 (decision 2026-11-06 condition 2): the spent step names the bytes, not just the id."""
+        it = self.stage_email()
+        r = self.decide(it)
+        bound = (self.state() / "approvals" / "steps" / f"{r['totp_step']}.step").read_text("ascii")
+        self.assertEqual(bound, f"{it['id']}:{it['sha256']}")
+
+    def test_step_bound_to_this_id_but_other_bytes_refused(self):
+        it = self.stage_email()
+        r = self.decide(it)
+        self.rebind(r["totp_step"], f"{it['id']}:{'0' * 64}")
+        self.assertClaimRefused(it, "not bound to this item and these bytes")
+
+    def test_legacy_id_only_binding_refused(self):
+        it = self.stage_email()
+        r = self.decide(it)
+        self.rebind(r["totp_step"], it["id"])
+        self.assertClaimRefused(it, "not bound to this item and these bytes")
 
     def assertClaimRefused(self, it, fragment):
         with self.assertRaises(ap.Refused) as cm:
@@ -675,6 +698,18 @@ class TestDecideByPrefix(Base):
         self.assertRefusedAndRecorded(
             lambda: ap.decide_by_prefix(it["sha256"][:16], "approve", APPROVER, TENANT, "teams", step_up=self.code()),
             "hash mismatch")
+
+    def test_muse_surface_never_reaches_the_core(self):
+        """Option B: Muse approvals stage drafts in the gateway; none reaches a sending lane."""
+        it = self.stage_email()
+        for surface in ("muse", "MUSE", " muse "):
+            self.assertRefusedAndRecorded(
+                lambda s=surface: ap.decide_by_prefix(it["sha256"][:16], "approve", APPROVER, TENANT, s,
+                                                      step_up=self.code()),
+                "Muse approvals never reach")
+        self.assertRefusedAndRecorded(lambda: self.decide(it, surface="muse"), "surface must be one of")
+        item = json.loads((self.state() / "approvals" / "items" / f"{it['id']}.json").read_text("utf-8"))
+        self.assertEqual(item["status"], "pending")
 
 
 # ---------------------------------------------------------------------------- P1-2

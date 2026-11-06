@@ -1,42 +1,70 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { renderMarkdownSafe } from "../../lib/markdown.mjs";
 import { cockpitFetch } from "@/lib/cockpitFetch";
 
 /**
- * Jordan Belfort's interview console — the interactive core of the Interview
- * Desk dashboard. Two modes:
- *   - Drill: pick a category, Belfort fires ONE question, you answer, he grades
- *     it hard and hands back the model answer + the follow-up. Then "next".
- *   - Mock:  a full superday — N questions in sequence with NO mid-interview
- *     feedback, then a scored hire / no-hire debrief at the end.
+ * Belfort's S&T Interview Desk console. Three modes, in the order you should use them:
+ *   - Learn: pick a topic, Belfort TEACHES it (idea, worked number, how desks use it, how it's really
+ *     asked, the trap), then checks you with one question and coaches the answer.
+ *   - Quiz:  real S&T interview questions from the 390-question bank (each reported by public sources),
+ *     filtered by topic / type / desk. A hint if you're stuck; then a grade to the desk bar. Every graded
+ *     rep lands on your spaced-rep deck, so misses come back (the same deck /learn drills).
+ *   - Mock:  a full S&T superday with no feedback until the end, then an offer / no-offer debrief.
  *
- * Every call POSTs to /api/interview/prep and streams plain text; each chunk
- * re-renders as markdown via renderMarkdownSafe — the same XSS-safe path as the
- * markets read panel, so no raw model HTML reaches the DOM.
+ * Every call POSTs to /api/interview/prep. Streamed text re-renders through renderMarkdownSafe (the
+ * XSS-safe path), so no raw model HTML reaches the DOM. This file must not import lib/stDesk.mjs: it
+ * loads node:fs, and a Node builtin in a client bundle breaks the build (the 2026-09-17 incident).
  */
 
 const ENDPOINT = "/api/interview/prep";
-
-const CATEGORIES = [
-  { key: "random", label: "random" },
-  { key: "technicals", label: "technicals" },
-  { key: "fit", label: "fit" },
-  { key: "brainteaser", label: "teaser" },
-  { key: "markets", label: "markets" },
-] as const;
-
-type CatKey = (typeof CATEGORIES)[number]["key"];
-type MockEntry = { question: string; answer: string };
-
 const MOCK_TARGET = 5;
 
-// Shared markdown class list (matches the markets read panel's rendered article).
-const PROSE =
-  "text-[13px] leading-relaxed text-[var(--text)] [&_h1]:mt-2 [&_h1]:mb-1 [&_h1]:text-[15px] [&_h1]:font-semibold [&_h2]:mt-3 [&_h2]:mb-1 [&_h2]:text-[12px] [&_h2]:font-semibold [&_h2]:uppercase [&_h2]:tracking-wide2 [&_h2]:text-[var(--text-dim)] [&_p]:my-1.5 [&_ul]:my-1.5 [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:my-1.5 [&_ol]:list-decimal [&_ol]:pl-4 [&_li]:my-0.5 [&_a]:text-accent [&_a]:underline [&_strong]:text-[var(--text)] [&_code]:rounded [&_code]:bg-white/10 [&_code]:px-1 [&_table]:my-2 [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-white/10 [&_th]:px-2 [&_th]:py-0.5 [&_th]:text-left [&_td]:border [&_td]:border-white/10 [&_td]:px-2 [&_td]:py-0.5";
+type Topic = { key: string; name: string; desk: string; questions: number; due: number };
+type Question = {
+  id: string;
+  q: string;
+  topic: string;
+  topicName: string;
+  desk: string | null;
+  category: string | null;
+  sources: number;
+  fromDeck: boolean;
+  misses?: number;
+  poolSize?: number;
+};
+type MockEntry = { question: string; answer: string };
 
-/** Read a streaming text response body into `onChunk`, accumulating. */
+const CATEGORIES: { key: string; label: string }[] = [
+  { key: "", label: "any" },
+  { key: "technical", label: "technical" },
+  { key: "markets", label: "markets" },
+  { key: "desk-scenario", label: "desk scenario" },
+  { key: "trade-pitch", label: "trade pitch" },
+  { key: "math", label: "math" },
+  { key: "brainteaser", label: "teaser" },
+  { key: "fit", label: "fit" },
+];
+const DESKS: { key: string; label: string }[] = [
+  { key: "", label: "any desk" },
+  { key: "rates", label: "rates" },
+  { key: "equity-derivatives", label: "eq derivs" },
+  { key: "cash-equities", label: "cash eq" },
+  { key: "delta-one", label: "delta one" },
+  { key: "commodities", label: "commods" },
+  { key: "general-markets", label: "general" },
+];
+
+const PROSE =
+  "text-[13px] leading-relaxed text-[var(--text)] [&_h1]:mt-2 [&_h1]:mb-1 [&_h1]:text-[15px] [&_h1]:font-semibold [&_h2]:mt-3 [&_h2]:mb-1 [&_h2]:text-[12px] [&_h2]:font-semibold [&_h2]:uppercase [&_h2]:tracking-wide2 [&_h2]:text-[var(--text-dim)] [&_p]:my-1.5 [&_ul]:my-1.5 [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:my-1.5 [&_ol]:list-decimal [&_ol]:pl-4 [&_li]:my-0.5 [&_a]:text-accent [&_a]:underline [&_strong]:text-[var(--text)] [&_code]:rounded [&_code]:bg-white/10 [&_code]:px-1 [&_em]:text-[var(--text-dim)] [&_hr]:my-2 [&_hr]:border-white/10 [&_table]:my-2 [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-white/10 [&_th]:px-2 [&_th]:py-0.5 [&_th]:text-left [&_td]:border [&_td]:border-white/10 [&_td]:px-2 [&_td]:py-0.5";
+
+/** The lesson's closing "**Check:** ..." line. (Client-side twin of stDesk.parseCheck; see header.) */
+function parseCheck(lesson: string): string {
+  const m = lesson.match(/\*\*\s*Check\s*:?\s*\*\*\s*:?\s*([\s\S]+?)\s*$/i);
+  return m ? m[1].trim().slice(0, 600) : "";
+}
+
 async function streamInto(r: Response, onChunk: (acc: string) => void): Promise<string> {
   const reader = r.body?.getReader();
   if (!reader) throw new Error("no-stream");
@@ -51,14 +79,19 @@ async function streamInto(r: Response, onChunk: (acc: string) => void): Promise<
   return acc;
 }
 
-type StreamResult = { ok: true; text: string } | { ok: false; error: string };
+type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
-/** POST a body, stream the answer into `onChunk`. Errors come back as JSON. */
-async function postStream(
-  body: unknown,
-  onChunk: (acc: string) => void,
-  signal: AbortSignal,
-): Promise<StreamResult> {
+async function readError(r: Response): Promise<string> {
+  try {
+    const j = (await r.json()) as { error?: string };
+    if (j.error) return j.error;
+  } catch {
+    /* keep default */
+  }
+  return `Belfort couldn't respond (${r.status}).`;
+}
+
+async function postStream(body: unknown, onChunk: (acc: string) => void, signal: AbortSignal): Promise<Result<string>> {
   const r = await cockpitFetch(ENDPOINT, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -66,19 +99,34 @@ async function postStream(
     signal,
   });
   const ctype = r.headers.get("content-type") ?? "";
-  if (!r.ok || ctype.includes("application/json")) {
-    let error = `Belfort couldn't respond (${r.status}).`;
-    try {
-      const j = (await r.json()) as { error?: string };
-      if (j.error) error = j.error;
-    } catch {
-      /* keep default */
-    }
-    return { ok: false, error };
-  }
+  if (!r.ok || ctype.includes("application/json")) return { ok: false, error: await readError(r) };
   const text = await streamInto(r, onChunk);
-  if (!text.trim()) return { ok: false, error: "Belfort came back empty — try again." };
-  return { ok: true, text };
+  if (!text.trim()) return { ok: false, error: "Belfort came back empty. Try again." };
+  return { ok: true, data: text };
+}
+
+async function postJson<T>(body: unknown, signal?: AbortSignal): Promise<Result<T>> {
+  const r = await cockpitFetch(ENDPOINT, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
+  if (!r.ok) return { ok: false, error: await readError(r) };
+  return { ok: true, data: (await r.json()) as T };
+}
+
+const isAbort = (e: unknown) => (e as { name?: string }).name === "AbortError";
+
+function useAbort() {
+  const ref = useRef<AbortController | null>(null);
+  useEffect(() => () => ref.current?.abort(), []);
+  return () => {
+    ref.current?.abort();
+    const c = new AbortController();
+    ref.current = c;
+    return c.signal;
+  };
 }
 
 function Article({ md }: { md: string }) {
@@ -92,67 +140,156 @@ function Article({ md }: { md: string }) {
   );
 }
 
-/* ------------------------------- Drill mode ------------------------------- */
+function Chip({ on, onClick, disabled, children }: { on: boolean; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className="rounded px-2.5 py-1 text-[11px] uppercase tracking-wide2 transition-opacity disabled:opacity-40"
+      style={
+        on
+          ? { background: "var(--accent)", color: "var(--bg)" }
+          : { background: "var(--bg-raised)", color: "var(--text-dim)", border: "1px solid var(--accent-edge)" }
+      }
+    >
+      {children}
+    </button>
+  );
+}
 
-function DrillPane() {
-  const [category, setCategory] = useState<CatKey>("random");
-  const [question, setQuestion] = useState("");
+function Primary({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className="self-start rounded-md px-4 py-2 text-[13px] font-medium text-[var(--bg)] transition-opacity disabled:opacity-40"
+      style={{ background: "var(--accent)" }}
+    >
+      {children}
+    </button>
+  );
+}
+
+function Secondary({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className="self-start rounded-md border px-3 py-2 text-[12px] text-[var(--text-dim)] transition-opacity hover:text-accent disabled:opacity-40"
+      style={{ borderColor: "var(--accent-edge)" }}
+    >
+      {children}
+    </button>
+  );
+}
+
+function AnswerBox({
+  value,
+  onChange,
+  onSubmit,
+  disabled,
+  placeholder,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  onSubmit: () => void;
+  disabled?: boolean;
+  placeholder: string;
+}) {
+  return (
+    <textarea
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+          e.preventDefault();
+          onSubmit();
+        }
+      }}
+      placeholder={placeholder}
+      disabled={disabled}
+      rows={5}
+      className="w-full resize-y rounded-md border bg-transparent px-3 py-2 text-[13px] text-[var(--text)] outline-none placeholder:text-[var(--text-faint)] disabled:opacity-60"
+      style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)" }}
+    />
+  );
+}
+
+function Section({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1 border-t pt-3" style={{ borderColor: "var(--accent-edge)" }}>
+      <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+const Faint = ({ children }: { children: React.ReactNode }) => <p className="text-[12px] text-[var(--text-faint)]">{children}</p>;
+const Err = ({ msg }: { msg: string | null }) => (msg ? <p className="text-[12px] text-red-400">{msg}</p> : null);
+
+/* --------------------------------- Learn ---------------------------------- */
+
+function LearnPane({ topics, onQuiz, refresh }: { topics: Topic[]; onQuiz: (topic: string) => void; refresh: () => void }) {
+  const [topic, setTopic] = useState("");
+  const [lesson, setLesson] = useState("");
+  const [check, setCheck] = useState("");
   const [answer, setAnswer] = useState("");
-  const [grade, setGrade] = useState("");
-  const [phase, setPhase] = useState<"idle" | "asking" | "answering" | "grading" | "graded">("idle");
+  const [feedback, setFeedback] = useState("");
+  const [phase, setPhase] = useState<"idle" | "teaching" | "answering" | "checking" | "checked">("idle");
   const [error, setError] = useState<string | null>(null);
-  const abortRef = useRef<AbortController | null>(null);
-  const busy = phase === "asking" || phase === "grading";
+  const fresh = useAbort();
+  const busy = phase === "teaching" || phase === "checking";
+  const name = topics.find((t) => t.key === topic)?.name ?? "";
 
-  const fresh = () => {
-    abortRef.current?.abort();
-    const ctrl = new AbortController();
-    abortRef.current = ctrl;
-    return ctrl.signal;
-  };
-
-  const newQuestion = async () => {
-    if (busy) return;
+  const teach = async (key: string) => {
+    if (busy || !key) return;
     const signal = fresh();
-    setQuestion("");
+    setTopic(key);
+    setLesson("");
+    setCheck("");
     setAnswer("");
-    setGrade("");
+    setFeedback("");
     setError(null);
-    setPhase("asking");
+    setPhase("teaching");
     try {
-      const res = await postStream({ intent: "ask", category }, setQuestion, signal);
+      const res = await postStream({ intent: "learn", topic: key }, setLesson, signal);
       if (!res.ok) {
         setError(res.error);
         setPhase("idle");
         return;
       }
-      setPhase("answering");
+      const c = parseCheck(res.data);
+      setCheck(c);
+      setPhase(c ? "answering" : "checked");
+      if (!c) setError("The lesson came back without a check question. Quiz yourself on this topic instead.");
     } catch (e) {
-      if ((e as { name?: string }).name !== "AbortError") {
+      if (!isAbort(e)) {
         setError("Lost the connection to Belfort. Try again.");
         setPhase("idle");
       }
     }
   };
 
-  const gradeAnswer = async () => {
-    if (busy || phase !== "answering") return;
-    const a = answer.trim();
-    if (!a) return;
+  const submit = async () => {
+    if (phase !== "answering" || !answer.trim()) return;
     const signal = fresh();
-    setGrade("");
+    setFeedback("");
     setError(null);
-    setPhase("grading");
+    setPhase("checking");
     try {
-      const res = await postStream({ intent: "grade", category, question, answer: a }, setGrade, signal);
+      const res = await postStream({ intent: "check", topic, question: check, answer: answer.trim() }, setFeedback, signal);
       if (!res.ok) {
         setError(res.error);
         setPhase("answering");
         return;
       }
-      setPhase("graded");
+      setPhase("checked");
+      refresh();
     } catch (e) {
-      if ((e as { name?: string }).name !== "AbortError") {
+      if (!isAbort(e)) {
         setError("Lost the connection to Belfort. Try again.");
         setPhase("answering");
       }
@@ -161,95 +298,242 @@ function DrillPane() {
 
   return (
     <div className="flex flex-col gap-3">
+      <Faint>Pick a topic. Belfort teaches it first, then checks you with one question and coaches the answer.</Faint>
       <div className="flex flex-wrap gap-1.5">
-        {CATEGORIES.map((c) => (
-          <button
-            key={c.key}
-            type="button"
-            onClick={() => setCategory(c.key)}
-            disabled={busy}
-            className="rounded px-2.5 py-1 text-[11px] uppercase tracking-wide2 transition-opacity disabled:opacity-40"
-            style={
-              category === c.key
-                ? { background: "var(--accent)", color: "var(--bg)" }
-                : { background: "var(--bg-raised)", color: "var(--text-dim)", border: "1px solid var(--accent-edge)" }
-            }
-          >
-            {c.label}
-          </button>
+        {topics.map((t) => (
+          <Chip key={t.key} on={topic === t.key} onClick={() => teach(t.key)} disabled={busy}>
+            {t.name}
+            {t.due ? <span className="ml-1 opacity-70">· {t.due} due</span> : null}
+          </Chip>
         ))}
       </div>
+      {!topics.length ? <Faint>Loading topics…</Faint> : null}
+      <Err msg={error} />
 
-      <button
-        type="button"
-        onClick={newQuestion}
-        disabled={busy}
-        className="self-start rounded-md px-4 py-2 text-[13px] font-medium text-[var(--bg)] transition-opacity disabled:opacity-40"
-        style={{ background: "var(--accent)" }}
-      >
-        {phase === "asking" ? "pulling…" : phase === "idle" ? "start drill" : "next question"}
-      </button>
-
-      {error ? <p className="text-[12px] text-red-400">{error}</p> : null}
-
-      {question ? (
-        <div className="flex flex-col gap-1 border-t pt-3" style={{ borderColor: "var(--accent-edge)" }}>
-          <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">question</span>
-          <Article md={question} />
-        </div>
-      ) : phase === "asking" ? (
-        <p className="text-[12px] text-[var(--text-faint)]">Belfort is writing a question…</p>
-      ) : phase === "idle" ? (
-        <p className="text-[12px] text-[var(--text-faint)]">
-          Pick a category and start the drill — Belfort fires a desk-realistic question, then grades your answer hard.
-        </p>
+      {lesson ? (
+        <Section label={`lesson · ${name}`}>
+          <Article md={lesson} />
+        </Section>
+      ) : phase === "teaching" ? (
+        <Faint>Belfort is writing the lesson…</Faint>
       ) : null}
 
-      {(phase === "answering" || phase === "grading" || phase === "graded") && question ? (
+      {(phase === "answering" || phase === "checking" || phase === "checked") && check ? (
         <div className="flex flex-col gap-2">
-          <textarea
+          <AnswerBox
             value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                e.preventDefault();
-                gradeAnswer();
-              }
-            }}
-            placeholder="answer out loud — type the walk, the number, the why…"
-            disabled={phase === "grading" || phase === "graded"}
-            rows={5}
-            className="w-full resize-y rounded-md border bg-transparent px-3 py-2 text-[13px] text-[var(--text)] outline-none placeholder:text-[var(--text-faint)] disabled:opacity-60"
-            style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)" }}
+            onChange={setAnswer}
+            onSubmit={submit}
+            disabled={phase !== "answering"}
+            placeholder="answer the check: the idea, the number, the direction…"
           />
           {phase === "answering" ? (
-            <button
-              type="button"
-              onClick={gradeAnswer}
-              disabled={!answer.trim()}
-              className="self-start rounded-md px-4 py-2 text-[13px] font-medium text-[var(--bg)] transition-opacity disabled:opacity-40"
-              style={{ background: "var(--accent)" }}
-            >
-              grade me ⌘⏎
-            </button>
+            <Primary onClick={submit} disabled={!answer.trim()}>
+              check me ⌘⏎
+            </Primary>
           ) : null}
         </div>
       ) : null}
 
-      {phase === "grading" && !grade ? (
-        <p className="text-[12px] text-[var(--text-faint)]">Belfort is grading…</p>
+      {phase === "checking" && !feedback ? <Faint>Belfort is reading your answer…</Faint> : null}
+      {feedback ? (
+        <Section label="coaching">
+          <Article md={feedback} />
+        </Section>
       ) : null}
-      {grade ? (
-        <div className="flex flex-col gap-1 border-t pt-3" style={{ borderColor: "var(--accent-edge)" }}>
-          <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">grade</span>
-          <Article md={grade} />
+
+      {phase === "checked" && topic ? (
+        <div className="flex flex-wrap gap-2">
+          <Primary onClick={() => onQuiz(topic)}>quiz me on real {name} questions</Primary>
+          <Secondary onClick={() => teach(topic)}>teach it again</Secondary>
         </div>
       ) : null}
     </div>
   );
 }
 
-/* -------------------------------- Mock mode -------------------------------- */
+/* ---------------------------------- Quiz ---------------------------------- */
+
+function QuizPane({
+  topics,
+  topic,
+  setTopic,
+  dueCount,
+  refresh,
+}: {
+  topics: Topic[];
+  topic: string;
+  setTopic: (t: string) => void;
+  dueCount: number;
+  refresh: () => void;
+}) {
+  const [category, setCategory] = useState("");
+  const [desk, setDesk] = useState("");
+  const [dueFirst, setDueFirst] = useState(true);
+  const [question, setQuestion] = useState<Question | null>(null);
+  const [answer, setAnswer] = useState("");
+  const [hint, setHint] = useState("");
+  const [grade, setGrade] = useState("");
+  const [phase, setPhase] = useState<"idle" | "loading" | "answering" | "hinting" | "grading" | "graded">("idle");
+  const [error, setError] = useState<string | null>(null);
+  const [seen, setSeen] = useState<string[]>([]);
+  const fresh = useAbort();
+  const busy = phase === "loading" || phase === "grading" || phase === "hinting";
+
+  const next = async () => {
+    if (busy) return;
+    const signal = fresh();
+    setAnswer("");
+    setHint("");
+    setGrade("");
+    setError(null);
+    setPhase("loading");
+    try {
+      const res = await postJson<{ ok: boolean; question: Question; due: number }>(
+        { intent: "ask", topic: topic || undefined, category: category || undefined, desk: desk || undefined, exclude: seen, due: dueFirst && dueCount > 0 },
+        signal,
+      );
+      if (!res.ok) {
+        setError(res.error);
+        setPhase(question ? "graded" : "idle");
+        return;
+      }
+      setQuestion(res.data.question);
+      setSeen((s) => [...s.slice(-50), res.data.question.id]);
+      setPhase("answering");
+    } catch (e) {
+      if (!isAbort(e)) {
+        setError("Lost the connection to Belfort. Try again.");
+        setPhase("idle");
+      }
+    }
+  };
+
+  const askHint = async () => {
+    if (!question || phase !== "answering") return;
+    const signal = fresh();
+    setHint("");
+    setPhase("hinting");
+    try {
+      const res = await postStream({ intent: "hint", qid: question.id, question: question.q }, setHint, signal);
+      if (!res.ok) setError(res.error);
+    } catch (e) {
+      if (!isAbort(e)) setError("Lost the connection to Belfort. Try again.");
+    }
+    setPhase("answering");
+  };
+
+  const submit = async () => {
+    if (!question || phase !== "answering" || !answer.trim()) return;
+    const signal = fresh();
+    setGrade("");
+    setError(null);
+    setPhase("grading");
+    try {
+      const res = await postStream({ intent: "grade", qid: question.id, question: question.q, answer: answer.trim() }, setGrade, signal);
+      if (!res.ok) {
+        setError(res.error);
+        setPhase("answering");
+        return;
+      }
+      setPhase("graded");
+      refresh();
+    } catch (e) {
+      if (!isAbort(e)) {
+        setError("Lost the connection to Belfort. Try again.");
+        setPhase("answering");
+      }
+    }
+  };
+
+  const meta = question
+    ? question.fromDeck
+      ? `from your deck · ${question.topicName}${question.misses ? ` · missed ${question.misses}× before` : ""}`
+      : `real question · reported by ${question.sources || 1} public source${question.sources === 1 ? "" : "s"} · ${question.topicName}${question.desk ? ` · ${question.desk}` : ""}${question.category ? ` · ${question.category}` : ""}`
+    : "";
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-1.5">
+        <Chip on={!topic} onClick={() => setTopic("")} disabled={busy}>
+          any topic
+        </Chip>
+        {topics.map((t) => (
+          <Chip key={t.key} on={topic === t.key} onClick={() => setTopic(t.key)} disabled={busy}>
+            {t.name}
+          </Chip>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        {CATEGORIES.map((c) => (
+          <Chip key={c.key || "any"} on={category === c.key} onClick={() => setCategory(c.key)} disabled={busy}>
+            {c.label}
+          </Chip>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-center gap-1.5">
+        {DESKS.map((d) => (
+          <Chip key={d.key || "any"} on={desk === d.key} onClick={() => setDesk(d.key)} disabled={busy}>
+            {d.label}
+          </Chip>
+        ))}
+        <label className="ml-2 flex items-center gap-1.5 text-[11px] uppercase tracking-wide2 text-[var(--text-dim)]">
+          <input type="checkbox" checked={dueFirst} onChange={(e) => setDueFirst(e.target.checked)} disabled={busy} />
+          due cards first ({dueCount})
+        </label>
+      </div>
+
+      <Primary onClick={next} disabled={busy}>
+        {phase === "loading" ? "pulling…" : question ? "next question" : "start quiz"}
+      </Primary>
+      <Err msg={error} />
+
+      {question ? (
+        <Section label={meta}>
+          <Article md={question.q} />
+        </Section>
+      ) : phase === "idle" ? (
+        <Faint>Real S&T interview questions, each one reported by public sources. Answer, get graded, and misses come back on your deck.</Faint>
+      ) : null}
+
+      {question && phase !== "loading" ? (
+        <div className="flex flex-col gap-2">
+          <AnswerBox
+            value={answer}
+            onChange={setAnswer}
+            onSubmit={submit}
+            disabled={phase === "grading" || phase === "graded"}
+            placeholder="answer like you're on the desk: the number, the direction, your view…"
+          />
+          {phase === "answering" || phase === "hinting" ? (
+            <div className="flex flex-wrap gap-2">
+              <Primary onClick={submit} disabled={!answer.trim() || phase === "hinting"}>
+                grade me ⌘⏎
+              </Primary>
+              <Secondary onClick={askHint} disabled={phase === "hinting" || !!hint}>
+                {phase === "hinting" ? "thinking…" : hint ? "hint given" : "hint"}
+              </Secondary>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {hint ? (
+        <Section label="hint">
+          <Article md={hint} />
+        </Section>
+      ) : null}
+      {phase === "grading" && !grade ? <Faint>Belfort is grading…</Faint> : null}
+      {grade ? (
+        <Section label="grade">
+          <Article md={grade} />
+        </Section>
+      ) : null}
+    </div>
+  );
+}
+
+/* ---------------------------------- Mock ---------------------------------- */
 
 function MockPane() {
   const [phase, setPhase] = useState<"idle" | "asking" | "answering" | "debriefing" | "done">("idle");
@@ -258,26 +542,15 @@ function MockPane() {
   const [answer, setAnswer] = useState("");
   const [debrief, setDebrief] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const abortRef = useRef<AbortController | null>(null);
+  const fresh = useAbort();
   const busy = phase === "asking" || phase === "debriefing";
   const asked = transcript.length;
-
-  const fresh = () => {
-    abortRef.current?.abort();
-    const ctrl = new AbortController();
-    abortRef.current = ctrl;
-    return ctrl.signal;
-  };
 
   const askNext = async (history: MockEntry[], signal: AbortSignal) => {
     setQuestion("");
     setAnswer("");
     setPhase("asking");
-    const res = await postStream(
-      { intent: "mock_next", transcript: history, target: MOCK_TARGET },
-      setQuestion,
-      signal,
-    );
+    const res = await postStream({ intent: "mock_next", transcript: history, target: MOCK_TARGET }, setQuestion, signal);
     if (!res.ok) {
       setError(res.error);
       setPhase(history.length === 0 ? "idle" : "answering");
@@ -295,7 +568,7 @@ function MockPane() {
     try {
       await askNext([], signal);
     } catch (e) {
-      if ((e as { name?: string }).name !== "AbortError") {
+      if (!isAbort(e)) {
         setError("Lost the connection to Belfort. Try again.");
         setPhase("idle");
       }
@@ -303,11 +576,9 @@ function MockPane() {
   };
 
   const submit = async () => {
-    if (phase !== "answering") return;
-    const a = answer.trim();
-    if (!a) return;
+    if (phase !== "answering" || !answer.trim()) return;
     const signal = fresh();
-    const next = [...transcript, { question, answer: a }];
+    const next = [...transcript, { question, answer: answer.trim() }];
     setTranscript(next);
     setError(null);
     try {
@@ -316,20 +587,12 @@ function MockPane() {
       } else {
         setPhase("debriefing");
         setDebrief("");
-        const res = await postStream(
-          { intent: "mock_debrief", transcript: next, target: MOCK_TARGET },
-          setDebrief,
-          signal,
-        );
-        if (!res.ok) {
-          setError(res.error);
-          setPhase("done");
-          return;
-        }
+        const res = await postStream({ intent: "mock_debrief", transcript: next, target: MOCK_TARGET }, setDebrief, signal);
+        if (!res.ok) setError(res.error);
         setPhase("done");
       }
     } catch (e) {
-      if ((e as { name?: string }).name !== "AbortError") {
+      if (!isAbort(e)) {
         setError("Lost the connection to Belfort. Try again.");
         setPhase(next.length >= MOCK_TARGET ? "done" : "answering");
       }
@@ -340,25 +603,16 @@ function MockPane() {
     <div className="flex flex-col gap-3">
       {phase === "idle" ? (
         <>
-          <p className="text-[12px] text-[var(--text-faint)]">
-            A full superday — {MOCK_TARGET} questions across the canon, no feedback until the end, then a scored
-            hire / no-hire debrief.
-          </p>
-          <button
-            type="button"
-            onClick={start}
-            className="self-start rounded-md px-4 py-2 text-[13px] font-medium text-[var(--bg)]"
-            style={{ background: "var(--accent)" }}
-          >
-            start mock interview
-          </button>
+          <Faint>
+            A full S&T superday: {MOCK_TARGET} questions (a markets view, a desk technical, mental math, a trade pitch, fit), no
+            feedback until the end, then an offer / no-offer debrief. Use it once Learn and Quiz feel solid.
+          </Faint>
+          <Primary onClick={start}>start superday</Primary>
         </>
       ) : (
         <div className="flex items-center justify-between">
           <span className="text-[11px] uppercase tracking-wide2 text-[var(--text-faint)]">
-            {phase === "done" || phase === "debriefing"
-              ? "debrief"
-              : `question ${Math.min(asked + 1, MOCK_TARGET)} of ${MOCK_TARGET}`}
+            {phase === "done" || phase === "debriefing" ? "debrief" : `question ${Math.min(asked + 1, MOCK_TARGET)} of ${MOCK_TARGET}`}
           </span>
           {phase !== "debriefing" ? (
             <button
@@ -372,63 +626,31 @@ function MockPane() {
           ) : null}
         </div>
       )}
+      <Err msg={error} />
 
-      {error ? <p className="text-[12px] text-red-400">{error}</p> : null}
-
-      {/* Current question (hidden once we're on the debrief) */}
       {phase !== "idle" && phase !== "debriefing" && phase !== "done" && question ? (
-        <div className="flex flex-col gap-1 border-t pt-3" style={{ borderColor: "var(--accent-edge)" }}>
+        <Section label="interviewer">
           <Article md={question} />
-        </div>
+        </Section>
       ) : phase === "asking" && !question ? (
-        <p className="text-[12px] text-[var(--text-faint)]">Belfort is asking…</p>
+        <Faint>The interviewer is thinking…</Faint>
       ) : null}
 
       {phase === "answering" && question ? (
         <div className="flex flex-col gap-2">
-          <textarea
-            value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                e.preventDefault();
-                submit();
-              }
-            }}
-            placeholder="answer — no feedback till the end, just like the real thing…"
-            rows={5}
-            className="w-full resize-y rounded-md border bg-transparent px-3 py-2 text-[13px] text-[var(--text)] outline-none placeholder:text-[var(--text-faint)]"
-            style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)" }}
-          />
-          <button
-            type="button"
-            onClick={submit}
-            disabled={!answer.trim()}
-            className="self-start rounded-md px-4 py-2 text-[13px] font-medium text-[var(--bg)] transition-opacity disabled:opacity-40"
-            style={{ background: "var(--accent)" }}
-          >
+          <AnswerBox value={answer} onChange={setAnswer} onSubmit={submit} placeholder="answer: no feedback till the end, just like the real thing…" />
+          <Primary onClick={submit} disabled={!answer.trim()}>
             {asked + 1 >= MOCK_TARGET ? "finish & get graded ⌘⏎" : "next ⌘⏎"}
-          </button>
+          </Primary>
         </div>
       ) : null}
 
-      {phase === "debriefing" && !debrief ? (
-        <p className="text-[12px] text-[var(--text-faint)]">Belfort is scoring the interview…</p>
-      ) : null}
+      {phase === "debriefing" && !debrief ? <Faint>Belfort is scoring the superday…</Faint> : null}
       {debrief ? (
-        <div className="flex flex-col gap-2 border-t pt-3" style={{ borderColor: "var(--accent-edge)" }}>
+        <Section label="debrief">
           <Article md={debrief} />
-          {phase === "done" ? (
-            <button
-              type="button"
-              onClick={start}
-              className="mt-1 self-start rounded-md px-4 py-2 text-[13px] font-medium text-[var(--bg)]"
-              style={{ background: "var(--accent)" }}
-            >
-              run another
-            </button>
-          ) : null}
-        </div>
+          {phase === "done" ? <Primary onClick={start}>run another</Primary> : null}
+        </Section>
       ) : null}
     </div>
   );
@@ -436,30 +658,66 @@ function MockPane() {
 
 /* --------------------------------- Shell ---------------------------------- */
 
+type Mode = "learn" | "quiz" | "mock";
+const MODES: { key: Mode; label: string }[] = [
+  { key: "learn", label: "learn · teach + check" },
+  { key: "quiz", label: "quiz · real questions" },
+  { key: "mock", label: "mock · full superday" },
+];
+
 export function InterviewConsole() {
-  const [mode, setMode] = useState<"drill" | "mock">("drill");
+  const [mode, setMode] = useState<Mode>("learn");
+  const [topics, setTopics] = useState<Topic[]>([]);
+  const [due, setDue] = useState(0);
+  const [quizTopic, setQuizTopic] = useState("");
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  const refresh = useCallback(() => {
+    postJson<{ ok: boolean; topics: Topic[]; due: number }>({ intent: "topics" })
+      .then((r) => {
+        if (r.ok) {
+          setTopics(r.data.topics);
+          setDue(r.data.due);
+          setLoadError(null);
+        } else {
+          setLoadError(r.error);
+        }
+      })
+      .catch(() => setLoadError("Couldn't load the S&T topics."));
+  }, []);
+
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-1.5">
-        {(["drill", "mock"] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            onClick={() => setMode(m)}
-            className="rounded px-3 py-1 text-[11px] uppercase tracking-wide2 transition-opacity"
-            style={
-              mode === m
-                ? { background: "var(--accent)", color: "var(--bg)" }
-                : { background: "var(--bg-raised)", color: "var(--text-dim)", border: "1px solid var(--accent-edge)" }
-            }
-          >
-            {m === "drill" ? "drill · one rep" : "mock · full superday"}
-          </button>
+      <div className="flex flex-wrap items-center gap-1.5">
+        {MODES.map((m) => (
+          <Chip key={m.key} on={mode === m.key} onClick={() => setMode(m.key)}>
+            {m.label}
+          </Chip>
         ))}
+        <span className="ml-auto text-[11px] uppercase tracking-wide2 text-[var(--text-faint)]">
+          {due ? `${due} due on your deck today` : "deck clear today"}
+        </span>
       </div>
+      <Err msg={loadError} />
 
-      {mode === "drill" ? <DrillPane /> : <MockPane />}
+      {mode === "learn" ? (
+        <LearnPane
+          topics={topics}
+          refresh={refresh}
+          onQuiz={(t) => {
+            setQuizTopic(t);
+            setMode("quiz");
+          }}
+        />
+      ) : mode === "quiz" ? (
+        <QuizPane topics={topics} topic={quizTopic} setTopic={setQuizTopic} dueCount={due} refresh={refresh} />
+      ) : (
+        <MockPane />
+      )}
     </div>
   );
 }

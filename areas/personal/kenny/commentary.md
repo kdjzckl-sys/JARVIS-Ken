@@ -1,37 +1,41 @@
-# Markets read — 2026-11-06 midday
+# Markets read — 2026-11-06 pre-close
 
-_As of 11:48 ET._
+_As of 15:31 ET._
 
-> **Fed-meeting odds** — engine timed out this run; fallback used: fomc-dashboard-sigma.vercel.app/fed, data snapshot 10/27/2026 1:38:55 AM (stale 10 days). Post-snap events not reflected: Oct 28 FOMC result, today's NFP 165K beat, Democratic election sweep. All odds ZQ futures via snapshot; SOFR options cross-check Atlanta Fed report 10/23/2026.
-> - **Dec 9, 2026 FOMC:** hike 78.9% / hold 21.1% / cut 0.0% this meeting; cumulative above 375–400 by Dec 9: futures 81.4%, SOFR options 88.3% — no material gap.
-> - **Jan 27, 2027 FOMC:** hike 37.1% / hold 62.9% / cut 0.0% this meeting; cumulative above 375–400: futures 88.3%, SOFR options 84.0% — 4.3pp gap, within tolerance.
-> - **Mar 17, 2027 FOMC:** hike 66.4% / hold 33.6% / cut 0.0% this meeting; cumulative above 375–400: futures 96.1%.
-> - **Apr 28, 2027 FOMC:** hike 35.6% / hold 64.4% / cut 0.0% this meeting; cumulative above 375–400: futures 97.5%.
-> Current range 375–400, EFFR 3.880% (10-day median). Warning: today's NFP 165K vs 29K prior is unambiguously hawkish and likely pushed Dec 9 hike odds above 78.9% — treat snapshot figure as a floor.
+---
+
+**Fed-meeting odds** (fallback snapshot 2026-10-27, FOMC engine exit non-zero this run; Oct 28 FOMC is past):
+- **Dec 9, 2026 (next):** hike 78.9% / hold 21.1% / cut 0% this meeting; cumulative vs 3.75–4.00%: higher 78.9% (SOFR options 88.3% for the Dec window, Atlanta Fed tracker report 2026-10-23 — 9.4pp gap, within 10pp threshold)
+- **Jan 27, 2027:** hike 37.1% / hold 62.9% / cut 0%; cumulative vs 3.75–4.00%: higher ~87% (1 − [0.211 × 0.629])
+- **Mar 17, 2027 (SEP):** hike 66.4% / hold 33.6% / cut 0%; cumulative: higher >90%
+- **Apr 28, 2027:** hike 35.6% / hold 64.4% / cut 0%; cumulative: higher >93%
+- _Source: fomc-dashboard-sigma.vercel.app/fed snapshot, engine data 2026-10-27; ZQ futures strip. Snapshot stale by 10 days — treat as directional, not point estimates._
 
 ---
 
 ## Tape
 
-Tech is buying back yesterday's AI-moratorium ditch. Nasdaq +1.60% at 24,703 leads a broad but shallow recovery — Dow +0.08% confirms this is a silicon/growth bid, not cyclical rotation. VIX -15.54% to 23.81 unwinds most of yesterday's panic. The dual macro print this morning complicates the read: NFP +165K (prior 29K per bond calendar on Yahoo Finance; consensus unsourced this run) reversed the recent labor weakness trend, and UMich prelim ticked to 51 (prior 48). Both argue for a Fed that holds its line into December and raises the Dec 9 hike odds above what the stale snapshot shows. The Democratic sweep confirmed overnight is the structural overlay — markets are rallying on political certainty while simultaneously pricing a fiscal expansion premium into the long end (10Y +2bps to 4.86%) and digesting the existential regulatory tail on the AI buildout (Sanders/AOC AI Data Center Moratorium Act). Those two forces are in direct tension: relief bid today, duration pain and regulatory overhang into next week.
+NFP bounce-back session trying to close out Thursday's AI moratorium wreckage. October payrolls printed 165K — blowout vs the collapsed 29K prior — which killed the safe-haven bid (gold sliding toward $4,050, 10Y re-stiffening to 4.86–4.88%), put the DXY back above 102, and gave equities permission to bounce. Nasdaq leads (+1.5–2%), the Russell reversed from -4.5% Thursday to +0.9%, and S&P is up ~0.4%. The Dow is flattish to slightly lower. The structural overhang — Sanders/AOC AI Data Center Moratorium Act, the detonator on Thursday's worst tape since the April 2025 tariff crash — hasn't gone anywhere. Power hour will determine whether dip buyers hold the morning gains or sellers use the gap-up to distribute into the close.
 
 ## Moves that matter
 
-- **Nasdaq 24,703 (+1.60%)** / **S&P 7,420 (+0.90%)**: Tech recovery after CNBC flagged "worst rout in 19 months." NVDA +3.92% to $188.71 and INTC +6.95% to $55.88 lead. Read-through: yesterday was regulatory-shock repricing on the moratorium news, not demand destruction. Source: Yahoo Finance ^COMP/^GSPC, as of 11:49–11:50 ET.
-- **VIX 23.81 (−4.37, −15.54%)**: Fear unwind. Still above 20 — not complacent, just normalizing from yesterday's spike. Source: Yahoo Finance ^VIX, ~11:50 ET.
-- **10Y 4.86% (+0.02, +0.45%) / 30Y 5.26% (+0.00, +0.08%) / 5Y 4.65% (+0.04, +0.91%)**: Hot NFP lifting yields even on a risk-on day. 5s10s = 4.86% − 4.65% = +21bps (computed from ^TNX and ^FVX, Yahoo Finance, ~11:45 ET). 2Y not directly sourced this run; ZT Dec-26 futures at 102.39. DXY/FX not sourced this run. Dec 9 FOMC hike odds in the stale snapshot sit at 78.9% ZQ futures — today's NFP beat likely lifts that figure, naming the meeting: Dec 9, 2026. Source: Yahoo Finance bonds page, ~11:45 ET.
-- **GEV 778.88 (+1.09%, +$8.36)**: Opened $797.23, hit $821.50 intraday, now fading to $778.88. The fade from the open is the tell — AI power/grid can't hold gains under the moratorium narrative. 52-week high $1,195.94; current price is a heavy discount already. Source: Yahoo Finance GEV, as of 11:49:37 ET.
-- **Gold $4,066 (−1.15%, −$47.30)**: Safe-haven unwind on risk-on day — consistent with VIX coming off. Source: Yahoo Finance, ~11:50 ET.
-- **WTI $90.44 (−0.09%)**: Effectively flat. Democratic sweep doesn't directly move the energy variable; Hormuz/Iran backdrop unchanged. Source: Yahoo Finance crude Dec-26, ~11:50 ET.
+- **S&P 500** ~+0.4% (~7,760–7,780): partial recovery from Thursday's >4% rout; breadth improving but split — tech/Nasdaq leading, Dow/value lagging.
+- **Nasdaq 100** ~+2% (~27,160): chip/AI partial rebound; regulatory risk not repriced out, just paused. AMD recovering from -12.25% Thursday open but not fully healed.
+- **10Y UST** ~4.86–4.88% (+2–4bps day): NFP 165K stiffened the long end; December hike at 78.9% (ZQ futures, 10/27 snapshot). **2Y** ~4.53%; **2s10s** ≈ +33bps (4.86% − 4.53% = +0.33%). Bear steepener: the short end pinned by hike odds, the long end bid slightly by fiscal risk and energy/oil inflation fuse. Direction today: short-side steepener (long end +2–4bps on hot NFP, 2Y roughly flat).
+- **VIX** ~23–24 (from 28.18 Thursday close, FRED 2026-11-05): panic abating but still elevated; not complacency.
+- **DXY** ~102.22 (+0.62%): dollar bid post-NFP, December hike re-priced. Headwind for EM, gold, commodities.
+- **Gold** ~$4,050–4,100 (from pre-NFP ~$4,100–4,107): rate-sensitive safe-haven unwind on strong payrolls + DXY surge. Source: FXStreet/ZeroHedge intraday, accessed 15:31 ET.
+- **WTI** ~$91 / **Brent** ~$98: energy holding Iran premium; not driving the tape today but re-loading the December CPI energy component on each week Hormuz stays contested.
+- **GEV** ~$778 (fading from $821 open): power/grid names bear the structural moratorium risk — the Act targets large-scale AI data center power draw. Source: state.md midday 11:48 ET.
 
 ## AI-infra basket
 
-Recovery is tactical, not conviction. NVDA +3.92% and INTC +6.95% are bounce-after-gap trades. GEV opened +3.5% from yesterday's close ($770.51) but has already faded to $778.88 and failing to hold $800 — the market is not willing to carry AI power/grid through a Democratic-controlled Congress. The Sanders/AOC AI Data Center Moratorium Act is now a live legislative threat with committee leverage. OpenAI's statement that it will "keep investing in AI data centers despite the election results" (CNBC, Nov 6) is corporate signaling, not a bill killer. The watch level into the afternoon: GEV defending $770 (prior close). A close below that turns today's bounce into a dead-cat print.
+Partial bounce, with internal bifurcation. AMD recovering from Thursday's -12.25% regulatory detonation but hasn't reclaimed losses; GEV opened at $821 and has been fading toward $778 — the moratorium specifically threatens contracted power load from AI campuses, making GEV/VST/CEG the highest-risk names. APP +22% (Thursday overnight/pre-market) was the outlier, decoupled from AI infrastructure power exposure. QCOM -11% from Thursday not yet recovered. The basket is trading on a regulatory re-pricing event, not demand destruction: HBM orders, hyperscaler capex, and silicon fab schedules haven't changed. Until the Act reaches committee markup or dies in committee, power and grid names stay structurally capped even on market-wide bounces.
 
 ## Deals & IPOs
 
-Nothing material sourced this run. SpaceX declining on Democratic government concerns (CNBC, Nov 5–6) is the notable private-market read-through — Musk's political exposure now has an institutional valuation consequence. No confirmed M&A or IPO headlines in live feed.
+Nothing material crossing this session. No new M&A of consequence. IPO calendar clean today.
 
 ## The sensitivity
 
-The structural flip: AI Data Center Moratorium Act advances in a Democratic-controlled Congress. If it clears committee markup, GEV/VST/CEG/PWR/ETN re-rate −15–25% and NVDA loses its domestic-demand narrative overnight. Near-term trigger: 10Y breaks 5.00% on hot NFP + Democratic fiscal expansion tail. Current 4.86% is 14bps from that floor. Above 5.00% → basket −4–6% intraday and the Dec 9 hike becomes near-certain (from an already elevated 78.9% stale snapshot).
+**Moratorium Act committee schedule.** If the Sanders/AOC bill gets fast-tracked to a Senate Energy Committee markup within the next 2–4 weeks, GEV/VST/CEG and large-campus data center REITs (DLR, EQIX) reprice -15–20% regardless of fundamentals — the market will treat it as existential for the contracted-power AI buildout thesis. The bull flip: the Act dies in committee or gets narrowed to exclude existing contracted capacity, and the power/grid basket rips +20–30% from current beaten levels. Secondary risk layer: 10Y breaking 5.00% on November CPI (est. Nov 13) — if core comes in hot on energy pass-through, tech multiples compress for a second leg down. Dec 9 hike at 78.9% (ZQ futures, 10/27 snapshot) is now the base case; a 25bp hike landing on top of a hot CPI print is the double-trigger scenario.

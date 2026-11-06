@@ -3,9 +3,9 @@ import { InterviewDesk } from "@/components/interview/InterviewDesk";
 export const dynamic = "force-dynamic";
 
 /**
- * /interview — Jordan Belfort's Interview Desk. A standalone IB interview-prep
- * dashboard (separate from the /markets terminal). All state is client-side and
- * streams from /api/interview/prep, so the page is a thin shell over the desk.
+ * /interview: Belfort's S&T Interview Desk. Sales & Trading prep: learn a topic, quiz on real reported
+ * questions (graded reps land on the shared /learn deck), then a mock superday. Separate from the
+ * /markets terminal. The page is a thin shell; everything streams from /api/interview/prep.
  */
 export default function InterviewPage() {
   return <InterviewDesk />;

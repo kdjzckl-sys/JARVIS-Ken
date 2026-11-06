@@ -42,7 +42,7 @@
     },
     {
       "id": "belfort",
-      "role": "IB interview prep -- technicals, fit, brainteasers, markets; powers the Interview Desk",
+      "role": "S&T interview coach (not IB) -- teaches a topic, then quizzes on real reported questions (os/career/interview-lab/bank.json), then mock superdays; graded reps go on the shared /learn deck (track st-interview); powers the S&T Interview Desk",
       "interactive": true,
       "interactive_why": "Inline output by default; also powers the /interview dashboard, which does not write to the usage log."
     },

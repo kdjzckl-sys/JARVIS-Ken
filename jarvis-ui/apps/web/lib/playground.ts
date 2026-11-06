@@ -2,6 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { getVaultPath } from "./vault";
 import { etToday, shiftDay } from "./day.mjs";
+import { mutateDeck, applyGrade } from "./deckStore.mjs";
 
 export type Card = {
   id: string;
@@ -431,29 +432,19 @@ export async function getPlaygroundState(requestedTrack?: string): Promise<Playg
  * same misses come back sooner.
  */
 export async function gradeCard(id: string, correct: boolean): Promise<Card | null> {
-  const deck = await readDeck();
-  const card = deck.find((c) => c.id === id);
+  // The deck has two writers now (this HUD and the S&T Interview Desk), so every mutation goes through
+  // lib/deckStore.mjs: one lock, a fresh read inside it, an atomic temp+rename, malformed lines kept.
+  // The old in-place fs.writeFile could tear the deck, and it silently dropped unparseable lines.
+  // The schedule (applyGrade) is the same rule as before, as calendar arithmetic on the ET day: the
+  // original bug here mixed local getters with toISOString(), so a card graded after 20:00 ET came due
+  // a day late.
+  const card = await mutateDeck(playgroundDir(), (cards) => {
+    const c = cards.find((x) => x.id === id);
+    if (!c) return null;
+    applyGrade(c, correct, todayStr());
+    return { ...c } as Card;
+  });
   if (!card) return null;
-
-  // Compute the due date as CALENDAR arithmetic on the ET day, not by mutating
-  // an instant. The old form read the day with local getters, shifted it, then
-  // serialized with `toISOString()` - two different clocks on one value, so a
-  // card graded after 20:00 ET came due a day late. Every other date in this
-  // file is an ET day string, and `due` is compared against them directly.
-  let days: number;
-  if (correct) {
-    card.reps += 1;
-    card.ease = Math.min(3.0, card.ease + 0.1);
-    days = Math.max(1, Math.round(card.reps * card.ease));
-  } else {
-    card.misses += 1;
-    card.ease = Math.max(1.3, card.ease - 0.2);
-    days = 1;
-  }
-  card.due = shiftDay(todayStr(), days);
-
-  const out = deck.map((c) => JSON.stringify(c)).join("\n") + "\n";
-  await fs.writeFile(path.join(playgroundDir(), "deck.jsonl"), out, "utf8");
   await bumpStreak();
   return card;
 }

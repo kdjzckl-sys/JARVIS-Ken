@@ -135,6 +135,11 @@ def _step_file(step: int) -> Path:
     return c.sub("approvals") / "steps" / f"{int(step)}.step"
 
 
+def _step_binding(item_id: str, sha256: str) -> bytes:
+    """What a spent step file holds: the item id AND the sha256 of the bytes approved."""
+    return f"{item_id}:{sha256}".encode("ascii")
+
+
 def load_config() -> dict:
     p = c.state_dir() / "config.json"
     if not p.exists():
@@ -561,11 +566,13 @@ def decide(item_id: str, sha256: str, decision: str, approver_id: str, tenant_id
     # would be refused anyway. Refusals here count toward the shared Locked tally.
     step: Optional[int] = None
     if decision in STEPUP_DECISIONS or builtin_refused:
+        # The spend names the item's sha256, and the spent step is bound to id AND sha256
+        # (decision 2026-11-06 condition 2, ultron): claim refuses if either moved.
         try:
-            step = lanes.spend_stepup(step_up, f"decide {decision}")
+            step = lanes.spend_stepup(step_up, f"decide {decision} {actual[:16]}")
         except stepup.StepUpRefused as exc:
             _refuse(f"step-up refused ({exc.outcome}): {exc}", **ctx)
-        if not c.create_exclusive(_step_file(step), item["id"].encode("ascii")):
+        if not c.create_exclusive(_step_file(step), _step_binding(item["id"], actual)):
             _refuse("step-up step already bound to another decision", **ctx)
     mac = None
     if step is not None:
@@ -601,6 +608,11 @@ def decide_by_prefix(prefix: str, decision: str, approver_id: str, tenant_id: st
     p = str(prefix or "").strip().lower()
     ctx = {"id": f"prefix:{p[:64]}", "decision": str(decision)[:16], "approver": str(approver_id)[:80],
            "tenant": str(tenant_id)[:80], "surface": str(surface)[:16], "submitted_sha256": p[:64]}
+    if str(surface).strip().lower() == "muse":
+        # Option B (Kenneth, 2026-11-06): a Muse approval only STAGES a draft inside the Muse
+        # gateway (os/forge/muse-mcp). It never reaches this core, whose lanes send.
+        _refuse("Muse approvals never reach the command-channel core: they stage drafts only "
+                "(decision 2026-11-06 condition 1, option B)", **ctx)
     if not _PREFIX.match(p):
         _refuse(f"hash prefix must be {MIN_PREFIX_HEX}-64 hex characters", **ctx)
     now = c.now_utc()
@@ -680,8 +692,8 @@ def _verify_evidence(item: dict, mk: dict, actual: str) -> Optional[str]:
         bound = _step_file(step).read_text(encoding="ascii").strip()
     except OSError:
         bound = ""
-    if bound != item["id"]:
-        return "approval step is not bound to this item (reused or forged step)"
+    if bound != _step_binding(item["id"], actual).decode("ascii"):
+        return "approval step is not bound to this item and these bytes (reused or forged step)"
     return None
 
 

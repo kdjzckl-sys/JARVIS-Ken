@@ -216,5 +216,119 @@
         "hardest": false
       }
     ]
+  },
+  {
+    "track": "st-interview",
+    "title": "S&T Interview",
+    "status": "active",
+    "created": "2026-11-06",
+    "skills": [
+      {
+        "key": "options-greeks",
+        "name": "Options & the greeks",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "vol-skew",
+        "name": "Volatility & skew",
+        "prereqs": [
+          "options-greeks"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "put-call-parity",
+        "name": "Put-call parity & synthetics",
+        "prereqs": [
+          "options-greeks"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "market-making",
+        "name": "Market making & the bid-ask",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "delta-one-etf",
+        "name": "Delta one, ETFs & program trading",
+        "prereqs": [
+          "market-making"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "duration-dv01",
+        "name": "Duration, DV01 & convexity",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "curve-fed",
+        "name": "The curve & the Fed",
+        "prereqs": [
+          "duration-dv01"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "swaps",
+        "name": "Swaps",
+        "prereqs": [
+          "duration-dv01"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "futures-basis",
+        "name": "Futures, basis & carry",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "fx-drivers",
+        "name": "FX drivers & carry",
+        "prereqs": [
+          "curve-fed"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "expected-value",
+        "name": "Expected value, odds & mental math",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "pitch-a-trade",
+        "name": "Pitching a trade or a stock",
+        "prereqs": [
+          "curve-fed"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "why-st",
+        "name": "Why S&T, why this desk, your story",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "sales-vs-trading",
+        "name": "Sales vs trading",
+        "prereqs": [
+          "why-st"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "general",
+        "name": "General markets questions",
+        "prereqs": [],
+        "hardest": false
+      }
+    ]
   }
 ]

@@ -1,0 +1,151 @@
+"""Mutation check for os/forge/muse-mcp/server.py: delete one check at a time and show test_server.py fails.
+
+    py -3 -I os/forge/muse-mcp/mutants.py                 # control + every mutant
+    py -3 -I os/forge/muse-mcp/mutants.py f1a c07         # some
+    py -3 -I os/forge/muse-mcp/mutants.py --check         # every FIND occurs exactly once; no suite runs
+    py -3 -I os/forge/muse-mcp/mutants.py --jobs 3        # parallel (each run is one stdlib unittest process)
+
+Each mutant is applied to a TEMP copy (never in place) with one exact-once replacement, and the suite runs against
+it via MUSE_MCP_SERVER_PY. CAUGHT = the suite failed. SURVIVED = a check can be deleted without a test noticing.
+Exit 0 only if the control passes and every selected mutant is caught.
+"""
+import concurrent.futures as cf
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+TIMEOUT_S = 300
+
+MUTANTS = [
+    # fix 1: search without an oracle (decision 2026-11-06 condition 2)
+    ("f1a", "search matches the raw line", "if ql in shown.lower():", "if ql in line.lower():"),
+    ("f1b", "credential lines not skipped",
+     "                    if shown is None:\n                        skipped += 1\n                        continue\n",
+     "                    if shown is None:\n                        shown = line\n"),
+    ("f1c", "no uniform fallback for search", '                if name == "search_notes":\n', "                if False:\n"),
+    ("f1d", "identity regex not passed to search",
+     "raw, is_err = run_tool(name, args, self.scope, self.root, self.ident_rx, meta)",
+     "raw, is_err = run_tool(name, args, self.scope, self.root, None, meta)"),
+    # fix 2 + the Phase 2 deadline: public-endpoint hardening
+    ("f2a", "no socket timeout", "timeout = SOCKET_TIMEOUT_S  #", "timeout = None  #"),
+    ("f2b", "no connection cap", "if not self._slots.acquire(blocking=False):", "if False:"),
+    ("f2c", "pre-auth audit uncapped", "if len(self._pre_calls) >= self.preauth_audit_rate:", "if False:"),
+    ("f2d", "suppressed count dropped",
+     'audit({**entry, "suppressed_since_last": sup} if sup else entry)', "audit(entry)"),
+    ("f2e", "401 bypasses the cap", 'gw.preauth_audit({"status": 401, "why": "auth"})', 'audit({"status": 401, "why": "auth"})'),
+    ("f2f", "no total per-connection deadline",
+     "stale = [s for s, t0 in self._live.items() if now - t0 > self._deadline]", "stale = []"),
+    # v3 intake: Muse-borne text is untrusted data (condition 3)
+    ("c01", "zero-width / bidi kept", 't = _ZW_BIDI.sub("", t)', "t = t"),
+    ("c02", "fence forgery not neutralized", 't = _FENCE_FORGERY.sub("[fence-marker-removed]", t)', "t = t"),
+    ("c03", "no datamarking", 'return re.sub(r"[ \\t]+", DATAMARK, text)', "return text"),
+    ("c04", "control characters kept",
+     't = "".join(ch for ch in t if ch in "\\n\\t" or not (ord(ch) < 0x20 or 0x7F <= ord(ch) <= 0x9F))', "t = t"),
+    ("c05", "no cap on open tasks", "if open_n >= MAX_OPEN_TASKS:", "if False:"),
+    ("c06", "a task can claim a drafting lane", 'if lane not in (None, "kernel"):', "if False:"),
+    ("c07", "any seat drains any lane", 'if by != rec.get("seat"):', "if False:"),
+    ("c08", "allowed names uncapped", "allow = allow[:MAX_ALLOW_TERMS]", "allow = allow"),
+    ("c09", "get_draft shows every name", "if m.group(0).lower() in keep:", "if True:"),
+    ("c10", "recipient not let through", "if lit in text:", "if False:"),
+    ("c41", "over-long text silently truncated", "if len(text) > TEXT_MAX:", "if False:"),
+    # v3 drafts: what is decided is what is on file
+    ("c11", "email bytes not re-hashed", 'if sha256_hex(canonical(rec)) != d["sha256"]:', "if False:"),
+    ("c12", "proposal bytes not re-hashed",
+     'if text_sha != pr["text_sha256"] or sha256_hex(canonical(rec)) != d["sha256"]:', "if False:"),
+    ("c13", "store's own sha trusted", 'if r.get("sha256") != actual:', "if False:"),
+    ("c14", "short hash prefix accepted", 'PREFIX_RX = re.compile(r"^[0-9a-f]{16,64}$")',
+     'PREFIX_RX = re.compile(r"^[0-9a-f]{1,64}$")'),
+    ("c15", "prefix may match several drafts", "if len(hits) != 1:", "if not hits:"),
+    ("c30", "get_draft over-redacts (allow list dropped)", 'meta["_allow"] = (terms, lits)', 'meta["_allow"] = ((), ())'),
+    ("c31", "drafts never expire", 'if kind == "draft" and st == "pending" and now > rec.get("expires_at", 0):', "if False:"),
+    ("c32", "tasks never expire",
+     'if kind == "task" and st in ("queued", "claimed") and now > rec.get("created_at", 0) + TASK_TTL_S:', "if False:"),
+    ("c34", "recipients unchecked",
+     "if not rcpts or len(rcpts) > MAX_RECIPIENTS or not all(EMAIL_RX.match(a) for a in rcpts):", "if False:"),
+    ("c35", "claim re-opens a decided task", 'if t.get("status") not in ("queued", "claimed"):', "if False:"),
+    ("c36", "submit without a claim", 'if t.get("status") not in ("claimed", "drafted"):', "if False:"),
+    ("c40", "`done` closes a drafting task", 'if status == "done" and t.get("kind") not in ("task", "note"):', "if False:"),
+    # v3 decide / release / staged: option B binding
+    ("c16", "approve after the task closed", 'if t.get("draft") != d["sha256"] or t.get("status") != "drafted":', "if False:"),
+    ("c17", "no step-up on approve", "step = self.spend(code, f\"muse approve {d['sha256'][:16]}\")", "step = 1"),
+    ("c18", "spent step not bound to the draft",
+     '                if not _create_exclusive(self.state / "steps" / f"{int(step)}.step",',
+     '                if False and _create_exclusive(self.state / "steps" / f"{int(step)}.step",'),
+    ("c19", "code spent before the decided check", "            if marker.exists():\n", "            if False:\n"),
+    ("c20", "approval MAC not checked",
+     'if not isinstance(mk.get("mac"), str) or not hmac.compare_digest(self._mac(fields), mk["mac"]):', "if False:"),
+    ("c21", "step binding not checked at release", "if bound != f\"draft:{d['sha256']}\":", "if False:"),
+    ("c22", "marker of another draft accepted",
+     'if fields["decision"] != "approve" or fields["sha256"] != d["sha256"] or fields["task_id"] != d["task_id"]:',
+     "if False:"),
+    ("c25", "gmail draft id unchecked",
+     "if not isinstance(gmail_draft_id, str) or not GMAIL_ID_RX.match(gmail_draft_id):", "if False:"),
+    ("c26", "staged without re-verifying",
+     '            self._seat_ok(d, by)\n            self._verify_approval(d)\n            d["status"] = "staged"\n',
+     '            self._seat_ok(d, by)\n            d["status"] = "staged"\n'),
+    ("c33", "proposal store loaded from anywhere",
+     'if home not in p.parents or p.suffix != ".py" or not p.is_file():', "if False:"),
+    # v3 audit: never relayed text, never the code
+    ("c27", "step-up code audited", 'if k == "code":', "if False:"),
+    ("c28", "relayed text audited verbatim", "elif k in _AUDIT_VERBATIM and isinstance(v, str) and len(v) <= 80:",
+     "elif True:"),
+    ("c29", "raw args audited", "info.update(tool=name, args=audit_args(name, args))", "info.update(tool=name, args=args)"),
+]
+
+
+def run(code: str) -> tuple[int, str]:
+    with tempfile.TemporaryDirectory(prefix="muse-mut-") as d:
+        sp = Path(d) / "a" / "b" / "server.py"
+        sp.parent.mkdir(parents=True)
+        sp.write_text(code, encoding="utf-8")
+        env = dict(os.environ, MUSE_MCP_SERVER_PY=str(sp),
+                   MUSE_MCP_DENYLIST_MJS=str(REPO / "bin" / "revolver" / "lib" / "denylist.mjs"))
+        try:
+            r = subprocess.run([sys.executable, "-I", str(HERE / "test_server.py")], env=env,
+                               capture_output=True, text=True, timeout=TIMEOUT_S)
+        except subprocess.TimeoutExpired:
+            return -1, "TIMEOUT"
+        tail = [ln for ln in (r.stdout + r.stderr).splitlines() if ln.startswith(("FAIL:", "ERROR:", "Ran ", "OK", "FAILED"))]
+        return r.returncode, " | ".join(tail[-3:])
+
+
+def main(argv: list[str]) -> int:
+    jobs = 1
+    if "--jobs" in argv:
+        i = argv.index("--jobs")
+        jobs = max(1, int(argv[i + 1]))
+        argv = argv[:i] + argv[i + 2:]
+    src = (HERE / "server.py").read_text(encoding="utf-8")
+    only = {a for a in argv if not a.startswith("--")}
+    todo = [m for m in MUTANTS if not only or m[0] in only]
+    bad = [(m[0], src.count(m[2])) for m in todo if src.count(m[2]) != 1]
+    if bad:
+        print("anchors not unique / missing:", bad)
+        return 2
+    if "--check" in argv:
+        print(f"{len(todo)}/{len(todo)} mutants apply exactly once")
+        return 0
+    rc, tail = run(src)
+    print(f"control  {'PASS' if rc == 0 else 'FAIL'}  {tail}", flush=True)
+    if rc != 0:
+        print("control failed: the harness or the suite is broken, not the mutants")
+        return 2
+    caught = 0
+    with cf.ThreadPoolExecutor(max_workers=jobs) as ex:
+        futs = {ex.submit(run, src.replace(old, new)): (mid, name) for mid, name, old, new in todo}
+        for f in cf.as_completed(futs):
+            mid, name = futs[f]
+            rc, tail = f.result()
+            ok = rc not in (0, -1)
+            caught += ok
+            print(f"{mid:5} {'CAUGHT  ' if ok else ('TIMEOUT ' if rc == -1 else 'SURVIVED')} {name}  [{tail}]", flush=True)
+    print(f"{caught}/{len(todo)} caught")
+    return 0 if caught == len(todo) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
