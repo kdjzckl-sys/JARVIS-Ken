@@ -997,15 +997,15 @@
   ],
   "description": "AI-generated comedy. Characters are fictional.\nGus hits four hundred days as intern and qualifies for Associate Intern, so Barry runs the promotion like an acquisition and Gus negotiates with advice from the street.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #promotion #longform #officehumor",
   "compliance": {
-    "no_peril": null,
-    "no_sexualization": null,
-    "fully_clothed": null,
-    "no_real_person_likeness": null,
-    "no_celebrity_audio": null,
-    "adult_audience": null,
-    "stylized_not_photoreal": null,
-    "no_sensitive_topics": null,
-    "similarity_max": 0.011,
+    "no_peril": true,
+    "no_sexualization": true,
+    "fully_clothed": true,
+    "no_real_person_likeness": true,
+    "no_celebrity_audio": true,
+    "adult_audience": true,
+    "stylized_not_photoreal": true,
+    "no_sensitive_topics": true,
+    "similarity_max": 0.009,
     "similarity_against": [
       "abr-20261123-01",
       "abr-20261123-02",
@@ -1030,9 +1030,9 @@
     ],
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "Rewritten by Opus pass 2026-11-06 (creative + skeptical editor); prior gate verdict void, needs the judge again."
+    "notes": "deterministic + judge passed"
   },
-  "status": "scripted",
+  "status": "gated",
   "status_history": [
     {
       "status": "draft",
@@ -1063,10 +1063,16 @@
       "at": "2026-11-06T12:38:35-05:00",
       "by": "opus:editor",
       "note": "rewritten by Opus pass 2026-11-06 (skeptical editor: flat/confusing lines rewritten, hand-held small props and fingers removed from FLUX prompts). Re-gate required."
+    },
+    {
+      "status": "gated",
+      "at": "2026-11-06T12:44:31-05:00",
+      "by": "gate",
+      "note": "deterministic + judge passed"
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T12:40:45-05:00",
+  "updated_at": "2026-11-06T12:44:31-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

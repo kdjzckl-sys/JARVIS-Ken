@@ -8,11 +8,13 @@ A numbered "special" of Diaper & Co. Series `diaper-and-co-longform`, template `
 
 | Ep | Spec | Plan date (Wed) | Title | Cast | Length | Beats |
 |---|---|---|---|---|---|---|
-| 1 | `abr-20261118-L01` | 2026-11-18 | The Q4 Reckoning | barry, gus, lolo | 6:43 | 60 |
-| 2 | `abr-20261125-L02` | 2026-11-25 | Margot Visits the Office | margot, barry, gus | 6:06 | 60 |
-| 3 | `abr-20261202-L03` | 2026-12-02 | The Rebrand | barry, gus, lolo | 6:16 | 57 |
-| 4 | `abr-20261209-L04` | 2026-12-09 | Gus's Big Promotion | gus, barry, lolo | 6:16 | 60 |
-| 5 | `abr-20261216-L05` | 2026-12-16 | The Year in Review | barry, margot, lolo | 6:08 | 60 |
+| 1 | `abr-20261118-L01` | 2026-11-18 | The Q4 Reckoning | barry, gus, lolo | 6:41 | 60 |
+| 2 | `abr-20261125-L02` | 2026-11-25 | Margot Visits the Office | margot, barry, gus | 6:07 | 60 |
+| 3 | `abr-20261202-L03` | 2026-12-02 | The Rebrand | barry, gus, lolo | 6:13 | 57 |
+| 4 | `abr-20261209-L04` | 2026-12-09 | Gus's Big Promotion | gus, barry, lolo | 6:15 | 60 |
+| 5 | `abr-20261216-L05` | 2026-12-16 | The Year in Review | barry, margot, lolo | 6:09 | 60 |
+
+**Editor pass 2026-11-06 (Opus), then gated.** 77 beats were touched across the five. Shot prompts that put a small prop or fingers in the hands (bottle sips, sippy cups, cards, crayons in a fist, finger counts, thumbs up, stamping) now set the prop on the table or show a face or arm pose instead. Flat or confusing lines were rewritten: L01's copier math is now $12 against $600, L02's cold-open narrator no longer repeats the L01 tag, L03's tagline is now "In seven words" (it is seven words, and it calls back to "seven"), L04's 400 days replaces "eleven months", L05's Margot is no longer "the only guest", and L05 says "Respectfully?" once fewer. On L01's first run the judge flagged peril ("HR hearing", "quietly menacing", "I was nervous") and manipulation (hiding costs from the audit, "Do not ask seven what"). Those were rewritten in all five specs: a performance review, "They were for morale", "I feel very strongly about seven" and "Tell them the truth". After that, all five passed `build/gate/gate.mjs` (Opus judge) and are `gated`.
 
 Plan dates are the first-post slot if the gate below is open that week. A missed week slides the whole queue by a week; episodes never post back to back to catch up.
 

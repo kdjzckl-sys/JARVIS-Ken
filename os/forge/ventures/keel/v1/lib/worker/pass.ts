@@ -22,7 +22,7 @@ import {
 import { DraftOutput, ProfileOutput, type StructuredResult, TriageOutput, runStructured } from "../model/run";
 import { type DerivedProfile, markDerivedOnly, neverRefreshed, refreshDerived, refreshWithModel } from "../profile/refresh";
 import { type DraftProfile, draftProfile, hintsFor, listFactsTx, refreshDue } from "../profile/repo";
-import { type ModelProvider, type ModelRequest, TransientModelError } from "../model/types";
+import { type ModelProvider, type ModelRequest, type ModelUsage, TransientModelError, ZERO_USAGE } from "../model/types";
 import { type PushSender, draftedPayload } from "../push/sender";
 import {
   ADDR_MAX,
@@ -96,6 +96,8 @@ export interface UserPassResult {
   decisionsDrafted: number;
   modelCalls: number;
   costUsd: number;
+  /** Tokens this pass spent, cache reads and writes split out; stored on its worker_runs row for the weekly receipt. */
+  usage: ModelUsage;
   pushSent: boolean;
   /** The pass stopped starting model calls because the deadline was near. The rest waits for the next pass. */
   deadlineHit?: boolean;
@@ -340,7 +342,7 @@ export async function claimRunSlot(db: Db, userId: string, trigger: RunTrigger |
 }
 
 function idle(userId: string, status: "busy" | "skipped"): UserPassResult {
-  return { userId, runId: null, status, itemsSeen: 0, itemsNew: 0, decisionsDrafted: 0, modelCalls: 0, costUsd: 0, pushSent: false };
+  return { userId, runId: null, status, itemsSeen: 0, itemsNew: 0, decisionsDrafted: 0, modelCalls: 0, costUsd: 0, usage: { ...ZERO_USAGE }, pushSent: false };
 }
 
 export async function runUserPass(
@@ -378,6 +380,7 @@ export async function runUserPass(
     decisionsDrafted: 0,
     modelCalls: 0,
     costUsd: 0,
+    usage: { ...ZERO_USAGE },
     pushSent: false,
   };
 
@@ -445,6 +448,11 @@ export async function runUserPass(
       guard.record(cost);
       result.modelCalls++;
       result.costUsd += cost;
+      const u = res.completion.usage;
+      result.usage.inputTokens += u.inputTokens;
+      result.usage.outputTokens += u.outputTokens;
+      result.usage.cacheReadTokens += u.cacheReadTokens;
+      result.usage.cacheWriteTokens += u.cacheWriteTokens;
       await withUser(db, userId, (tx) =>
         recordUsage(tx, { userId, now, provider: provider.name, model: res.completion.model, usage: res.completion.usage, costUsd: cost }),
       );
@@ -534,7 +542,8 @@ async function finish(deps: WorkerDeps, r: UserPassResult): Promise<UserPassResu
   await withUser(deps.db, r.userId, (tx) =>
     tx.query(
       `update keel.worker_runs set finished_at = $2::timestamptz, status = $3, items_seen = $4, items_new = $5,
-         decisions_drafted = $6, model_calls = $7, cost_usd = $8, push_sent = $9, error = $10
+         decisions_drafted = $6, model_calls = $7, cost_usd = $8, push_sent = $9, error = $10,
+         input_tokens = $11, output_tokens = $12, cache_read_tokens = $13, cache_write_tokens = $14
        where id = $1`,
       [
         r.runId,
@@ -547,6 +556,10 @@ async function finish(deps: WorkerDeps, r: UserPassResult): Promise<UserPassResu
         r.costUsd.toFixed(6),
         r.pushSent,
         r.error ?? null,
+        r.usage.inputTokens,
+        r.usage.outputTokens,
+        r.usage.cacheReadTokens,
+        r.usage.cacheWriteTokens,
       ],
     ),
   );

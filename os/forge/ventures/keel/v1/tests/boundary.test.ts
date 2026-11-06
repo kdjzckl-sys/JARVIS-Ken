@@ -1,12 +1,15 @@
+import { NextRequest } from "next/server";
 import { afterEach, describe, expect, it } from "vitest";
+import { sessionCookieName } from "@/lib/auth/session";
 import { devToolsEnabled, googleOAuthEnabled } from "@/lib/config";
-import { resetDbForTests } from "@/lib/db";
+import { getDb, resetDbForTests, withService } from "@/lib/db";
 import { pgPoolConfig } from "@/lib/db/client";
 import { checkCronAuth } from "@/lib/http/cron";
 import { isSameOrigin } from "@/lib/http/guard";
 import { AnthropicProvider, assertLoopback, providerFromEnv } from "@/lib/model";
 import { DEADLINE_MARGIN_MS, deadlineFor } from "@/lib/worker/pass";
 import { PushSubscriptionInput, isAllowedPushEndpoint } from "@/lib/push/validate";
+import { count, makeUser } from "./helpers";
 
 // Edges of the system: the cron secret, push endpoints (SSRF), the Class A model routes, CSRF.
 
@@ -50,13 +53,70 @@ describe("cron route auth", () => {
       expect((await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: "Bearer nope" } }))).status).toBe(401);
       process.env.KEEL_PGLITE_DIR = "memory://";
       process.env.KEEL_MODEL_PROVIDER = "stub";
-      // Fails closed (V11-9): without KEEL_COOKIE_SECRET there is no fingerprint key, so no pass runs.
+      // Fails closed (V11-9): without a fingerprint secret there is no fingerprint key, so no pass runs.
       delete process.env.KEEL_COOKIE_SECRET;
+      delete process.env.KEEL_FINGERPRINT_SECRET;
       expect((await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: `Bearer ${SECRET}` } }))).status).toBe(503);
       process.env.KEEL_COOKIE_SECRET = "c".repeat(64);
       const ok = await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: `Bearer ${SECRET}` } }));
       expect(ok.status).toBe(200);
       expect(await ok.json()).toEqual({ ok: true, users: 0, drafted: 0, paused: 0, errors: 0 });
+    });
+
+    // ultron R-2 (b): a missing fingerprint secret stops the worker, but never the 24 h body purge.
+    it("with no fingerprint secret the cron still purges expired bodies for every user, then answers 503", async () => {
+      const { GET } = await import("@/app/api/cron/worker/route");
+      process.env.CRON_SECRET = SECRET;
+      process.env.KEEL_PGLITE_DIR = "memory://";
+      process.env.KEEL_MODEL_PROVIDER = "stub";
+      (process.env as Record<string, string>).NODE_ENV = "production"; // production: no fallback to the cookie secret
+      process.env.KEEL_COOKIE_SECRET = "c".repeat(64);
+      delete process.env.KEEL_FINGERPRINT_SECRET;
+      const db = await getDb();
+      const ids: string[] = [];
+      for (const email of ["a@example.com", "b@example.com"]) {
+        const u = await makeUser(db, email);
+        ids.push(u.userId);
+        await withService(db, (tx) =>
+          tx.query(
+            `insert into keel.inbox_items (user_id, source, external_id, kind, occurred_at, subject, body_text, created_at)
+             values ($1, 'gmail', 'old', 'email_in', now() - interval '30 hours', 's', 'a body past 24 h', now() - interval '30 hours'),
+                    ($1, 'gmail', 'new', 'email_in', now(), 's', 'a fresh body', now())`,
+            [u.userId],
+          ),
+        );
+      }
+      const res = await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: `Bearer ${SECRET}` } }));
+      expect(res.status).toBe(503);
+      expect(await res.text()).toMatch(/KEEL_FINGERPRINT_SECRET.*purged/);
+      const rows = await withService(db, (tx) =>
+        tx.query<{ user_id: string; external_id: string; body_text: string | null }>("select user_id, external_id, body_text from keel.inbox_items order by external_id"),
+      );
+      for (const id of ids) {
+        expect(rows.rows.find((r) => r.user_id === id && r.external_id === "old")!.body_text).toBeNull();
+        // Positive control: the sweep is the 24 h bound, not a wipe.
+        expect(rows.rows.find((r) => r.user_id === id && r.external_id === "new")!.body_text).toBe("a fresh body");
+      }
+      // No pass ran: the sweep needs no key and claims no run slot.
+      expect(await count(db, "select count(*)::int as n from keel.worker_runs")).toBe(0);
+    });
+
+    it("the profile DELETE answers 503, not a 500, with no fingerprint secret, and deletes nothing", async () => {
+      const { DELETE } = await import("@/app/api/profile/[id]/route");
+      process.env.KEEL_PGLITE_DIR = "memory://";
+      (process.env as Record<string, string>).NODE_ENV = "production";
+      process.env.KEEL_COOKIE_SECRET = "c".repeat(64);
+      delete process.env.KEEL_FINGERPRINT_SECRET;
+      const db = await getDb();
+      const u = await makeUser(db, "rae@example.com");
+      const id = "00000000-0000-4000-8000-000000000001";
+      const req = new NextRequest(`http://localhost/api/profile/${id}`, {
+        method: "DELETE",
+        headers: { "sec-fetch-site": "same-origin", cookie: `${sessionCookieName()}=${u.token}` },
+      });
+      const res = await DELETE(req, { params: Promise.resolve({ id }) });
+      expect(res.status).toBe(503);
+      expect(await res.json()).toMatchObject({ ok: false, code: "not_configured" });
     });
   });
 });

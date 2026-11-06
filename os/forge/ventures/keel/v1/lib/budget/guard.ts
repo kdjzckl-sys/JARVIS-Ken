@@ -64,6 +64,47 @@ export async function monthToDateSpendUsd(tx: Queryable, userId: string, now: Da
   return Number(r.rows[0]?.spent ?? 0);
 }
 
+export interface PassCostSummary {
+  passes: number;
+  modelCalls: number;
+  costUsd: number;
+  inputTokens: number;
+  outputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+}
+
+/**
+ * The user's model cost over [from, to), summed from the per-pass worker_runs rows: what the weekly
+ * receipt reports (ANGLE 11-06 item 3, musk's <= $10/user/mo falsifier). Finished passes only, so a
+ * pass still running is not half-counted. Runs under withUser.
+ */
+export async function passCostSummary(tx: Queryable, userId: string, from: Date, to: Date): Promise<PassCostSummary> {
+  const r = await tx.query<Record<keyof PassCostSummary, number | string | null>>(
+    `select count(*)::int as passes,
+            coalesce(sum(model_calls), 0)::int as "modelCalls",
+            coalesce(sum(cost_usd), 0)::float8 as "costUsd",
+            coalesce(sum(input_tokens), 0)::float8 as "inputTokens",
+            coalesce(sum(output_tokens), 0)::float8 as "outputTokens",
+            coalesce(sum(cache_read_tokens), 0)::float8 as "cacheReadTokens",
+            coalesce(sum(cache_write_tokens), 0)::float8 as "cacheWriteTokens"
+       from keel.worker_runs
+      where user_id = $1 and status <> 'running' and started_at >= $2::timestamptz and started_at < $3::timestamptz`,
+    [userId, from.toISOString(), to.toISOString()],
+  );
+  const row = r.rows[0];
+  const n = (k: keyof PassCostSummary) => Number(row?.[k] ?? 0);
+  return {
+    passes: n("passes"),
+    modelCalls: n("modelCalls"),
+    costUsd: n("costUsd"),
+    inputTokens: n("inputTokens"),
+    outputTokens: n("outputTokens"),
+    cacheReadTokens: n("cacheReadTokens"),
+    cacheWriteTokens: n("cacheWriteTokens"),
+  };
+}
+
 export interface UsageEntry {
   userId: string;
   now: Date;

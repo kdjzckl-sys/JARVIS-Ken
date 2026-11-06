@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { connectorForUser } from "@/lib/connectors/resolve";
-import { GOOGLE_CALL_TIMEOUT_MS, GoogleConnector, INBOX_PAGE, MAX_LIST_PAGES, RECONNECT_PUSH } from "@/lib/connectors/google";
+import { FIRST_PASS_LOOKBACK_MS, GOOGLE_CALL_TIMEOUT_MS, GoogleConnector, INBOX_PAGE, LIST_PAGE, MAX_LIST_PAGES, RECONNECT_PUSH } from "@/lib/connectors/google";
+import { accountView } from "@/lib/queue/repo";
 import { decryptToken, parseKeyRing, tokenAad } from "@/lib/crypto/tokens";
 import { type Db, withService } from "@/lib/db/client";
 import { PushSender } from "@/lib/push/sender";
@@ -76,7 +77,9 @@ describe("Gmail, delete-first", () => {
     const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, extraInbox: 70 });
     await connector(db, g.fetch).fetch(user(userId), T0);
     const list = g.log.find((r) => r.url.includes("labelIds=INBOX"))!;
-    expect(new URL(list.url).searchParams.get("maxResults")).toBe(String(INBOX_PAGE));
+    // Listing asks for Gmail's maximum page (R-1); reading stays at INBOX_PAGE.
+    expect(new URL(list.url).searchParams.get("maxResults")).toBe(String(LIST_PAGE));
+    expect(LIST_PAGE).toBe(500);
     expect(g.log.filter((r) => isMeta(r.url)).length).toBe(INBOX_PAGE);
   });
 
@@ -158,6 +161,92 @@ describe("Gmail, delete-first", () => {
     await snap.commit!();
     const c = await withService(db, (tx) => tx.query<{ ms: string | null }>("select gmail_cursor_ms::text as ms from keel.google_connections where user_id = $1", [userId]));
     expect(Number(c.rows[0]?.ms ?? 0)).toBeLessThan(NOW - 5 * 3_600_000);
+  });
+
+  // T10 (ultron R-1). The 11-06 wedge: more than 200 INBOX messages newer than the cursor, real
+  // people the newest. With 50-id pages the 4-page walk listed 200, held the cursor, and re-read the
+  // same window forever. Gmail's 500-id pages list it all, so the walk drains oldest first.
+  const setCursor = (userId: string, ms: number) =>
+    withService(db, (tx) => tx.query("update keel.google_connections set gmail_cursor_ms = $2 where user_id = $1", [userId, ms]));
+  const skippedOf = async (userId: string) =>
+    (await withService(db, (tx) => tx.query<{ ms: string | null }>("select skipped_before_ms::text as ms from keel.google_connections where user_id = $1", [userId]))).rows[0]?.ms ?? null;
+
+  it("T10: 250 bulk messages newer than the cursor: pass 1 reads the oldest (x249) first and the cursor moves; the real people surface by pass 6", async () => {
+    const { userId } = await makeGoogleUser(db);
+    await setCursor(userId, NOW - 7 * 3_600_000);
+    const seen: string[] = [];
+    let last = await cursorOf(userId);
+    for (let pass = 1; pass <= 6; pass++) {
+      const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, extraInbox: 250 });
+      const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+      await snap.commit!();
+      // Positive control: every pass really listed and read (one page holds all 257 ids).
+      expect(listCalls(g), `pass ${pass}`).toHaveLength(1);
+      expect(g.log.filter((r) => isMeta(r.url) && r.url.includes("/messages/m-")).length, `pass ${pass}`).toBe(pass < 6 ? INBOX_PAGE : 7);
+      if (pass === 1) {
+        expect(g.log.some((r) => r.url.includes("/messages/m-x249?"))).toBe(true);
+        expect(g.log.some((r) => r.url.includes("/messages/m-x199?"))).toBe(false);
+      }
+      const now = await cursorOf(userId);
+      expect(now, `pass ${pass}: the cursor moves`).toBeGreaterThan(last);
+      last = now;
+      seen.push(...snap.inbound.map((m) => m.externalId));
+    }
+    expect(seen.sort()).toEqual(["m-cafe", "m-dev", "m-ines", "m-inject"]);
+    expect(await skippedOf(userId)).toBeNull();
+  });
+
+  it("T10: more than 2,000 newer messages behind an old cursor: one bounded catch-up to the 3-day horizon, recorded and shown; the next pass drains normally", async () => {
+    const { userId } = await makeGoogleUser(db);
+    const horizon = NOW - FIRST_PASS_LOOKBACK_MS;
+    await setCursor(userId, NOW - 5 * 86_400_000);
+    // 2,100 bulk messages 3 minutes apart: x0 is 6 h old, x2099 about 4.6 days old; with the 7 base
+    // messages, 2,107 are newer than the cursor and the 4 x 500 walk is cut by its bound.
+    const opts = { now: NOW, dayStartUtc: DAY_START, extraInbox: 2100, extraSpacingMs: 180_000 };
+    const g = fakeGoogle(opts);
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+    await snap.commit!();
+    expect(listCalls(g)).toHaveLength(MAX_LIST_PAGES);
+    expect(g.log.filter((r) => isMeta(r.url) && r.url.includes("/messages/m-")).length).toBe(INBOX_PAGE);
+    // Re-anchored at the horizon (the oldest listed message is older than it), and the skip is recorded.
+    expect(snap.skippedBefore?.getTime()).toBe(horizon);
+    expect(await cursorOf(userId)).toBe(horizon);
+    expect(Number(await skippedOf(userId))).toBe(horizon);
+    expect((await accountView(db, userId, T0)).skippedMailBefore).toBe(new Date(horizon).toISOString());
+    // A week later the line is gone from the console.
+    expect((await accountView(db, userId, new Date(NOW + 8 * 86_400_000))).skippedMailBefore).toBeNull();
+
+    // Pass 2: everything after the horizon fits the walk; it reads the oldest 50 of it and moves on.
+    const g2 = fakeGoogle(opts);
+    const snap2 = await connector(db, g2.fetch).fetch(user(userId), T0);
+    await snap2.commit!();
+    expect(listCalls(g2).length).toBeLessThan(MAX_LIST_PAGES);
+    expect(snap2.skippedBefore).toBeUndefined();
+    expect(await cursorOf(userId)).toBeGreaterThan(horizon);
+    expect(Number(await skippedOf(userId))).toBe(horizon);
+  });
+
+  it("T10: a first pass cut by the bound anchors the cursor at its own horizon, skipping nothing", async () => {
+    const { userId } = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, extraInbox: 60, pageCap: 10 });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+    await snap.commit!();
+    expect(listCalls(g)).toHaveLength(MAX_LIST_PAGES);
+    expect(await cursorOf(userId)).toBe(NOW - FIRST_PASS_LOOKBACK_MS);
+    expect(snap.skippedBefore).toBeUndefined();
+    expect(await skippedOf(userId)).toBeNull();
+  });
+
+  it("T10 control: a list page that fails mid-walk holds the cursor and skips nothing, even behind an old cursor", async () => {
+    const { userId } = await makeGoogleUser(db);
+    const old = NOW - 5 * 86_400_000;
+    await setCursor(userId, old);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, extraInbox: 60, pageCap: 10, failListPage: 2 });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+    await snap.commit!();
+    expect(listCalls(g)).toHaveLength(2);
+    expect(await cursorOf(userId)).toBe(old);
+    expect(await skippedOf(userId)).toBeNull();
   });
 
   it("no Google call starts once its worst case would outlive the deadline", async () => {

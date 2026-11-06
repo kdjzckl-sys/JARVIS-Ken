@@ -7,7 +7,7 @@ import { connectorForUser } from "@/lib/connectors/resolve";
 import type { ConnectorUser } from "@/lib/connectors/types";
 import { GOOGLE_SCOPES } from "@/lib/auth/google";
 import { DEFAULT_MONTHLY_BUDGET_USD, DEFAULT_USER_MONTHLY_BUDGET_USD, userMonthlyBudgetUsd } from "@/lib/config";
-import { GoogleConnector, INBOX_PAGE } from "@/lib/connectors/google";
+import { GoogleConnector, INBOX_PAGE, LIST_PAGE, MAX_LIST_PAGES } from "@/lib/connectors/google";
 import { type Db, withService, withUser } from "@/lib/db/client";
 import { renderMarkdown } from "@/lib/markdown";
 import { SYSTEM_PROMPTS, replyDraftRequest } from "@/lib/model/prompts";
@@ -20,7 +20,7 @@ import { BODY_RETENTION, runUserPass } from "@/lib/worker/pass";
 import { fakeGoogle } from "./fixtures/google";
 import { DAY_START, GOOGLE_ENV, NOW, makeGoogleUser } from "./google-helpers";
 import { RecordingTransport, T0, TEST_FINGERPRINT_KEY as FP, count, freshDb, makeUser, subscribePush, workerDeps } from "./helpers";
-import { fingerprint, fingerprintKey } from "@/lib/crypto/tokens";
+import { FingerprintKeyError, fingerprint, fingerprintKey, fingerprintKeyFromEnv, fingerprintSecret } from "@/lib/crypto/tokens";
 
 // Items 5-7: what Keel knows about you (derived only from the user's own data, visible, editable,
 // deletable), the user's controls (delete everything, retention, budgets) and the privacy statement.
@@ -134,8 +134,28 @@ describe("what Keel knows about you", () => {
     expect(() => fingerprint(Buffer.alloc(8), "person", "x")).toThrow(/32 bytes/);
     // The delete route computes the key before it deletes anything, so a missing secret deletes nothing.
     const src = fs.readFileSync(path.join(process.cwd(), "app", "api", "profile", "[id]", "route.ts"), "utf8");
-    expect(src.indexOf("fingerprintKey(process.env.KEEL_COOKIE_SECRET)")).toBeGreaterThan(-1);
-    expect(src.indexOf("fingerprintKey(process.env.KEEL_COOKIE_SECRET)")).toBeLessThan(src.indexOf("await deleteFact("));
+    expect(src.indexOf("fingerprintKeyFromEnv(process.env)")).toBeGreaterThan(-1);
+    expect(src.indexOf("fingerprintKeyFromEnv(process.env)")).toBeLessThan(src.indexOf("await deleteFact("));
+  });
+
+  // ultron R-2 (a): the fingerprint key has its own secret, so rotating the cookie secret can't
+  // re-key the suppressions and bring deleted facts back.
+  it("the fingerprint key comes from KEEL_FINGERPRINT_SECRET; rotating the cookie secret leaves it unchanged; production never falls back", () => {
+    const env = (o: Record<string, string>) => o as unknown as NodeJS.ProcessEnv;
+    const F = "f".repeat(64);
+    const before = fingerprintKeyFromEnv(env({ KEEL_FINGERPRINT_SECRET: F, KEEL_COOKIE_SECRET: "c".repeat(64), NODE_ENV: "production" }));
+    const rotated = fingerprintKeyFromEnv(env({ KEEL_FINGERPRINT_SECRET: F, KEEL_COOKIE_SECRET: "d".repeat(64), NODE_ENV: "production" }));
+    expect(rotated.equals(before)).toBe(true);
+    expect(before.equals(fingerprintKey(F))).toBe(true);
+    // Production: the cookie secret is never used for it.
+    expect(() => fingerprintKeyFromEnv(env({ KEEL_COOKIE_SECRET: "c".repeat(64), NODE_ENV: "production" }))).toThrow(FingerprintKeyError);
+    expect(fingerprintSecret(env({ KEEL_COOKIE_SECRET: "c".repeat(64), NODE_ENV: "production" }))).toBeUndefined();
+    // Outside production only, an unset KEEL_FINGERPRINT_SECRET falls back, so local data keeps its suppressions.
+    expect(fingerprintKeyFromEnv(env({ KEEL_COOKIE_SECRET: "c".repeat(64) })).equals(fingerprintKey("c".repeat(64)))).toBe(true);
+    // The runtime wiring reads it through fingerprintKeyFromEnv, not the cookie secret directly.
+    const runtime = fs.readFileSync(path.join(process.cwd(), "lib", "runtime.ts"), "utf8");
+    expect(runtime).toContain("fingerprintKey: fingerprintKeyFromEnv(process.env)");
+    expect(runtime).not.toContain("KEEL_COOKIE_SECRET)");
   });
 
   it("writing style comes from the user's SENT mail only, never from mail they received", () => {
@@ -363,6 +383,11 @@ describe("onboarding and the privacy statement", () => {
     expect(src).toMatch(/never sends anything/i);
     expect(src).toContain("within 24 hours");
     expect(src).toContain(`up to ${INBOX_PAGE} new messages`);
+    // R-1: the bounded catch-up is disclosed, with the numbers the code uses.
+    expect(src).toContain(`up to ${(LIST_PAGE * MAX_LIST_PAGES).toLocaleString("en-US")} new messages`);
+    expect(src).toMatch(/older than three days/);
+    expect(src).toMatch(/console tells you from when it skipped/);
+    expect(src).not.toMatch(/the rest wait for the next pass\.\s+Keel first/);
     expect(src).toContain("last 14 days");
     expect(src).toContain(`$${DEFAULT_USER_MONTHLY_BUDGET_USD}`);
     expect(src).toContain(`$${DEFAULT_MONTHLY_BUDGET_USD}`);

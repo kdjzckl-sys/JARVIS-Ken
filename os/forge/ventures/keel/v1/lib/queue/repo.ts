@@ -136,13 +136,13 @@ export interface QueueOptions {
 }
 
 /** Whose account this is, and the state of its Google connection. Runs under withUser. */
-export async function accountViewTx(tx: Queryable, userId: string): Promise<AccountView> {
+export async function accountViewTx(tx: Queryable, userId: string, now: Date = new Date()): Promise<AccountView> {
   const c = (
     await tx.query<{ status: AccountView["connection"]; google_email: string; skipped_before_ms: string | null }>(
       `select status, google_email,
-              case when skipped_at > now() - interval '7 days' then skipped_before_ms::text end as skipped_before_ms
+              case when skipped_at > $2::timestamptz - interval '7 days' then skipped_before_ms::text end as skipped_before_ms
          from keel.google_connections where user_id = $1`,
-      [userId],
+      [userId, now.toISOString()],
     )
   ).rows[0];
   const u = (await tx.query<{ google_sub: string | null }>("select google_sub from keel.users where id = $1", [userId])).rows[0];
@@ -158,8 +158,8 @@ export async function accountViewTx(tx: Queryable, userId: string): Promise<Acco
   };
 }
 
-export async function accountView(db: Db, userId: string): Promise<AccountView> {
-  return withUser(db, userId, (tx) => accountViewTx(tx, userId));
+export async function accountView(db: Db, userId: string, now: Date = new Date()): Promise<AccountView> {
+  return withUser(db, userId, (tx) => accountViewTx(tx, userId, now));
 }
 
 export async function listQueue(db: Db, userId: string, opts: QueueOptions): Promise<QueueView> {
@@ -172,7 +172,7 @@ export async function listQueue(db: Db, userId: string, opts: QueueOptions): Pro
     ).rows[0];
     if (!u) throw new Error("user not visible");
     const now = opts.now.toISOString();
-    const account = await accountViewTx(tx, userId);
+    const account = await accountViewTx(tx, userId, opts.now);
 
     const pending = await tx.query<DecisionRow>(
       `select ${DECISION_COLUMNS} from keel.decisions d ${DECISION_JOINS}

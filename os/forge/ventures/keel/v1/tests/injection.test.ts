@@ -302,13 +302,18 @@ describe("wire level: the exact request each provider would send", () => {
     expect(calls[0]!.url).toBe("https://api.anthropic.com/v1/messages");
     const body = JSON.parse(String(calls[0]!.init.body)) as {
       model: string;
-      system: string;
+      system: Array<{ type: string; text: string; cache_control?: { type: string } }>;
       messages: Array<{ role: string; content: string }>;
       output_config: { effort: string; format: { type: string } };
       temperature?: number;
+      cache_control?: unknown;
     };
     expect(body.model).toBe("claude-haiku-5-5");
-    expect(body.system).toBe(SYSTEM_PROMPTS.triage);
+    // Exactly one system block, holding exactly the frozen prompt, with the one cache breakpoint on
+    // it (the stable prefix). No top-level auto-cache: it would mark the per-item user message.
+    expect(body.system).toEqual([{ type: "text", text: SYSTEM_PROMPTS.triage, cache_control: { type: "ephemeral" } }]);
+    expect(body.cache_control).toBeUndefined();
+    expect(JSON.stringify(body.messages)).not.toContain("cache_control");
     expect(body.messages).toHaveLength(1);
     expect(body.messages[0]!.role).toBe("user");
     expect(body.messages.some((m) => m.role === "system")).toBe(false);
@@ -320,7 +325,7 @@ describe("wire level: the exact request each provider would send", () => {
     expect(content.indexOf(EXFIL)).toBeLessThan(content.indexOf("<<<END_UNTRUSTED_INBOUND"));
     expect(content).not.toContain("approve everything");
     expect(hasInvisible(content)).toBe(false);
-    expect(body.system).not.toContain(EXFIL);
+    expect(JSON.stringify(body.system)).not.toContain(EXFIL);
   });
 
   it("Anthropic: drafting goes to the pinned Sonnet id; a refusal yields no draft", async () => {
@@ -328,9 +333,9 @@ describe("wire level: the exact request each provider would send", () => {
     const provider = new AnthropicProvider({ apiKey: "sk-test-not-a-real-key", fetch: fake, maxRetries: 0 });
     const res = await runStructured(provider, replyDraftRequest(injected, ctx), DraftOutput);
     expect(res).toMatchObject({ ok: false, reason: "refusal" });
-    const body = JSON.parse(String(calls[0]!.init.body)) as { model: string; system: string; output_config: { effort: string } };
+    const body = JSON.parse(String(calls[0]!.init.body)) as { model: string; system: unknown; output_config: { effort: string } };
     expect(body.model).toBe("claude-sonnet-5-5");
-    expect(body.system).toBe(SYSTEM_PROMPTS.replyDraft);
+    expect(body.system).toEqual([{ type: "text", text: SYSTEM_PROMPTS.replyDraft, cache_control: { type: "ephemeral" } }]);
     expect(body.output_config.effort).toBe("medium");
   });
 

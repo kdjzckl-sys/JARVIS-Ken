@@ -155,6 +155,10 @@ export interface FakeGoogleOptions {
   failMeta?: string[];
   /** Extra inbox ids to list (for the 50-per-pass cap). */
   extraInbox?: number;
+  /** R-1: the Nth INBOX list call (1-based) answers 503. */
+  failListPage?: number;
+  /** R-1: ms between consecutive extra messages (default 1 s), m-x0 being the newest at now - 6 h. */
+  extraSpacingMs?: number;
   /** V11-6: the server returns at most this many ids per list page, whatever maxResults asks for. */
   pageCap?: number;
   /**
@@ -179,9 +183,10 @@ export interface Recorded {
 export function fakeGoogle(opts: FakeGoogleOptions): { fetch: typeof fetch; log: Recorded[]; revoked: string[] } {
   const log: Recorded[] = [];
   const revoked: string[] = [];
+  let listCallNo = 0;
   const inbox = inboxMessages(opts.now);
   const extra = Array.from({ length: opts.extraInbox ?? 0 }, (_, i) =>
-    msg(`m-x${i}`, `t-x${i}`, opts.now - 6 * HOUR - i * 1000, ["INBOX", "CATEGORY_PROMOTIONS"], [h("From", "x@bulk.example"), h("Subject", "x")], text("x")),
+    msg(`m-x${i}`, `t-x${i}`, opts.now - 6 * HOUR - i * (opts.extraSpacingMs ?? 1000),["INBOX", "CATEGORY_PROMOTIONS"], [h("From", "x@bulk.example"), h("Subject", "x")], text("x")),
   );
   const allInbox = [...inbox, ...extra];
   const sent = sentThreads(opts.now);
@@ -219,6 +224,8 @@ export function fakeGoogle(opts: FakeGoogleOptions): { fetch: typeof fetch; log:
     if (u.hostname === "gmail.googleapis.com") {
       const path = u.pathname.replace("/gmail/v1/users/me", "");
       if (path === "/messages" && u.searchParams.get("labelIds") === "INBOX") {
+        listCallNo++;
+        if (opts.failListPage === listCallNo) return json({ error: { code: 503 } }, 503);
         // Newest first, like Gmail.
         // Real paging (V11-6): a page holds at most maxResults (and at most opts.pageCap), the token is the offset.
         const afterSec = Number(/after:(\d+)/.exec(u.searchParams.get("q") ?? "")?.[1] ?? 0);
