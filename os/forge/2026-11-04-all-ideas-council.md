@@ -214,3 +214,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   session's scratchpad/scripts/. Push relay NOT re-armed: the dead seat's watcher (pid 3760, owner claude 23020 gone) still holds the lock,
   and stopping it was blocked by the classifier. It frees itself after the next notify line (that one line is lost), or Kenneth stops pid 3760.
   **Resume point unchanged: defense-intel CLERK.**
+  19:22:37 the watch CLEARED (1,550 MB, AC). 19:22:51 re-check 1,814 MB, commit 87.1%, battery 33% on AC: **defense-intel CLERK RE-DISPATCHED
+  (fresh)**, exact template. If it dies with no FACTS.md, re-dispatch fresh; delete a partial FACTS.md first.
