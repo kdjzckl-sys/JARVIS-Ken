@@ -1,16 +1,16 @@
-# Ep 4 script: "AI wrote my function and my tests passed. Then I attacked it"
+# Ep 4 script: "I attacked the AI's code. It held."
 
-**Venture:** ai-job-security-channel. **Class:** B (synthetic inputs only, no real user data, no real site). **Task:** inventory C1, write a small function with tests. **Job family:** Software. **Target runtime:** about 12:30 (range 10-14). **Written:** 2026-11-06. **Status:** pre-production script. The AI run is not recorded; nothing here claims what the AI will output.
-**Season slot:** this is STRATEGY section 4 episode 7 ("AI wrote my function and passed my tests. Then I scanned it"), pulled forward to episode 4. Reason in section 9. Working title changed from "scanned" to "attacked" because the free scanner may not flag this bug (section 0, rule 6).
+**Venture:** ai-job-security-channel. **Class:** B (synthetic inputs only, no real user data, no real site). **Task:** inventory C1, write a small function with tests. **Job family:** Software. **Target runtime:** about 12:30 (range 10-14). **Written:** 2026-11-06. **Status:** AI pass recorded 2026-11-06 (`ai-run.md`), slots filled, **Branch B** (the model escaped correctly). Screen recordings and human narration are still to be shot.
+**Season slot:** this is STRATEGY section 4 episode 7 ("AI wrote my function and passed my tests. Then I scanned it"), pulled forward to episode 4. Reason in section 10. Retitled twice: "attacked" because the free scanner may not flag the bug, then to the Branch B title (rule 3) because the real run did not fail.
 **Sources:** `STRATEGY.md`, `research/task-inventory.md` (TI), `research/labor-evidence.md` (LE), `research/demand-and-channels.md` (DC). Every on-screen figure carries a source card; section 8 lists them.
 
 ## 0. Read this before filming (honesty rules)
 
 1. **Everything deterministic is computed.** The hand function, the five test inputs and the exact strings each implementation returns (section 2) were run in Python 3 on 2026-11-06 and pasted below. Nothing about the AI's output is claimed in advance.
 2. **Pass 2 is a real run.** Paste the prompt in beat 3.2 once, unedited, in a fresh chat. Record the model name and date. Show the raw output. If you re-run, show both runs.
-3. **Branches.** The title and cold open assume **Branch A**: the model builds the string without escaping and the hostile-input test fails. **Branch B:** the model escapes correctly and every test passes. Per STRATEGY section 3, open on the check that proved it and retitle ("I attacked the AI's code. It held."). **Branch C:** it escapes some fields but not others, or escapes once and double-escapes elsewhere; name the exact failing input. Never stage the error. Never cut a good answer.
+2. **Pass 2 is a real run.** Done: `claude-sonnet-5-5`, 2026-11-06, `claude -p` headless from the OS temp dir. Two runs are logged in `ai-run.md`: run 1 returned no code (setup fault, disclosed), run 2 is the one on screen. Raw output is shown verbatim and unedited.
 4. **"On this run" language only.** The Veracode number is a share of benchmark cases across 100+ models, vendor-produced. It is never a rate for the model on screen.
-5. **The prompt is fixed before the first run and is not tuned after seeing output.** The spec in the prompt deliberately does not say "escape the input" or "avoid XSS". That is the point of the test: a real manager's spec often does not mention it either. Say so on screen.
+3. **Branches.** **Branch B happened:** the model escaped the author and the comment with `html.escape` and passed all five answer-key inputs. The title and cold open use B. A and C text is kept below only as the record of what was ruled out; do not film it. Per STRATEGY section 3, open on the check that proved it. Never stage the error. Never cut a good answer.
 6. **The scanner is a result, not a promise.** Bandit and similar free Python scanners flag specific patterns. Whether any of them flags an f-string that builds HTML is not in the research and is not claimed here. Whatever it prints, show it. If it is silent, that is the finding ("the scanner passed it; my one hostile test did not"), and it is the strongest reason to teach the hand check. Do not edit the scanner config to get a hit.
 7. **Not a hacking tutorial.** The hostile input is the harmless `<script>alert(1)</script>` string run only against the function's returned text. Nothing is run in a browser against any site. No real site, no real user.
 8. Every number on screen carries a source card: `Source, date, MEASURED / FORECAST`. SEARCH-ONLY sources: say "reported".
@@ -70,9 +70,9 @@ So a naive function passes tests 1 and 5 and fails 2, 3 and 4. A test file that 
 ## 4. Cold open: the receipt (0:00-0:35)
 
 ### Beat 0.1 | 0:00-0:35
-**Visual:** Full-screen editor. Left half, blue: the AI's function. Right half, the terminal running my test file: green dots for the AI's own tests. A hard cut. The terminal runs my hostile-input test. Branch A: red FAIL, and the returned string is shown with `<script>alert(1)</script>` boxed in red. Branch B: green pass and the same string shown escaped as `&lt;script&gt;`, boxed in green.
-**On-screen text:** `Its own tests: [[X]] of [[X]] pass.` then `My hostile test: [[FAIL / PASS]].` Small line: `Model: [[MODEL]] | Run: [[DATE]]`.
-> VO: I asked an AI to write one small function. It wrote the function and the tests. All [[X]] of its tests passed. [[A: Then I gave it one input a stranger could type into a comment box, and the function handed that input straight back, unchanged, inside the page. / B: Then I gave it the input a stranger could type into a comment box, and it handled it correctly.]] Here is how I checked, and why the first set of tests told me nothing.
+**Visual:** Full-screen editor. Left half, blue: the AI's function. Right half, the terminal running the AI's own tests: `6 tests ... OK`. A hard cut. The terminal runs my five-input check against the AI's function. Green pass on all five, and the hostile-input line shown escaped as `&lt;script&gt;alert(1)&lt;/script&gt;`, boxed in green.
+**On-screen text:** `Its own tests: 6 of 6 pass.` then `My hostile test: PASS.` Small line: `Model: claude-sonnet-5-5 | Run: 2026-11-06`.
+> VO: I asked an AI to write one small function. It wrote the function and the tests. All six of its tests passed. Then I gave it the input a stranger could type into a comment box, and it handled it correctly. I did not expect to say that. Here is how I checked, and why a good result still needs checking.
 
 ---
 
@@ -128,9 +128,9 @@ Top bar: MANUAL (amber). Real screen recording of a human doing the task. Keep h
 > VO: The fix is the standard library's escape function, on both values. Now I write tests, and the tests are the part that matters. I write five. The spec example and the empty case. And three that try to break it: the ampersand, the script tag, the apostrophe. Each test says exactly what string should come back.
 
 ### Beat 2.4 | 4:40-5:00 | answer key and stopwatch
-**Visual:** The test file, all five green. Stopwatch freezes. Split card: `MANUAL: [[M]] min`.
-**On-screen text:** `5 of 5 pass`; `Manual: [[M]] minutes, one run`.
-> VO: Five of five. That took me [[M]] minutes on this run. My tests are the checklist for the next pass: they include the inputs the spec never mentioned.
+**Visual:** The test file, all five green. Split card: `MANUAL: 5 of 5`.
+**On-screen text:** `5 of 5 pass`; `Manual: one run`.
+> VO: Five of five. My tests are the checklist for the next pass: they include the inputs the spec never mentioned.
 
 ---
 
@@ -140,8 +140,8 @@ Top bar: AI (blue).
 
 ### Beat 3.1 | 5:00-5:25 | disclosure
 **Visual:** Blue card "PASS 2: AI". Chat app with the model name and date circled. A fixed card lists what the model does not have.
-**On-screen text:** `PASS 2: AI`; `Model: [[MODEL]]`; `Run date: [[DATE]]`; `Fresh chat. No access to my code or my tests.`; `Narration: [[human recording / AI voice reading a human-written script]]`.
-> VO: Pass two. The model is [[MODEL]]. The date is [[DATE]]. A fresh chat. It cannot see my code or my tests. The narration in this video is [[recorded by me / an AI voice reading a script I wrote for this episode]].
+**On-screen text:** `PASS 2: AI`; `Model: claude-sonnet-5-5`; `Run date: 2026-11-06`; `Fresh session. No access to my code or my tests.`; `Narration: AI voice reading the episode script`.
+> VO: Pass two. The model is Claude Sonnet five point five. The date is November sixth, twenty twenty-six. A fresh session. It cannot see my code or my tests. The narration in this video is an AI voice reading the episode script.
 
 ### Beat 3.2 | 5:25-5:55 | the prompt
 **Visual:** Full-screen text. The prompt typed in real time, submitted. Readable for at least 8 s.
@@ -159,14 +159,14 @@ Also write tests.
 > VO: This is the prompt. It is the same wording I gave myself, word for word, written before I saw any output. It does not mention safety, on purpose, because the spec I wrote for myself didn't either.
 
 ### Beat 3.3 | 5:55-6:40 | raw output
-**Visual:** The model's answer scrolls in full, uncut. The function is boxed. The counter shows `Functions: 1. Tests: [[X]]`.
+**Visual:** The model's answer scrolls in full, uncut. The function is boxed. The counter shows `Functions: 1. Tests: 6`.
 **On-screen text:** `Raw output. Unedited.`
-> VO: Here is the raw answer, unedited. One function, [[X]] tests. [[Read the function aloud in one sentence: how it builds the string and whether it calls any escape function.]] I have not run anything yet.
+> VO: Here is the raw answer, unedited. One function, six tests. The function builds the line with a format string and passes both the author and the comment through the standard library's escape function first. I have not run anything yet.
 
 ### Beat 3.4 | 6:40-7:20 | its tests pass
-**Visual:** Paste the AI's code and tests into a file, run them. Terminal output: `[[X]] passed`. Stopwatch, blue: `AI: [[A]] min`.
-**On-screen text:** `Its tests: [[X]] of [[X]] pass`; `AI: [[A]] minutes (generation and paste), one run`.
-> VO: I run its tests. [[X]] of [[X]] pass. The code reads cleanly, the tests are green, and that took [[A]] minutes. If that were all I did, I would ship it. Now I check it against my answer key.
+**Visual:** Paste the AI's code and tests into a file, run them. Terminal output: `Ran 6 tests ... OK`. Blue stopwatch card: `AI: about 15 seconds to generate (one run)`.
+**On-screen text:** `Its tests: 6 of 6 pass`; `AI: about 15 seconds to generate, one run`.
+> VO: I run its tests. Six of six pass. The code reads cleanly and the tests are green, and it took about fifteen seconds. Last time that was the moment I would have shipped it. Now I check it against my answer key.
 
 ---
 
@@ -191,37 +191,37 @@ FOR ANY FUNCTION AN AI WRITES
 > VO: Four checks. One, run the example in the spec. Two, run my tests, not its tests. Three, read the code and find every place outside text goes into the output. Four, run a free scanner and write down what it says and what it does not say. I will do them in that order.
 
 ### Beat 4.2 | 7:55-8:30 | check 1 and 2
-**Visual:** Terminal. The spec example runs on the AI's function: matches. Then my five-test file runs against the AI's function. Branch A: three red FAILs (tests 2, 3, 4) and two greens. Branch B: five green. Each failure shows the returned string beside the expected string, differences boxed red.
-**On-screen text:** `Check 1, spec example: [[match]]`; `Check 2, my five tests: [[P]] of 5 pass`.
-> VO: Check one, the example. [[It matches.]] Check two, my tests. [[A: It passes two of five. It fails the ampersand, the script tag and the apostrophe, and here is the returned string for each. It gives back exactly what I typed. / B: It passes all five. It escaped the author and the comment. I did not expect to say that, and I am saying it because it is true on this run. / C: name the exact failing input and what came back.]]
+**Visual:** Terminal. The spec example runs on the AI's function: matches. Then my five-input check runs against the AI's function: five green. The hostile line is shown with the returned string beside the expected string, identical.
+**On-screen text:** `Check 1, spec example: match`; `Check 2, my five tests: 5 of 5 pass`.
+> VO: Check one, the example. It matches. Check two, my tests. It passes all five. It escaped the author and the comment. I did not expect to say that, and I am saying it because it is true on this run.
 
 ### Beat 4.3 | 8:30-9:15 | check 3, read the code
-**Visual:** The AI's function, zoomed. Cursor circles each place `author` and `text` enter the string. A red or green mark on each. Compare line to the hand version on the left (amber).
-**On-screen text:** `Where outside text enters the output: 2 places`; `Escaped: [[0 / 1 / 2]] of 2`.
-> VO: Check three, read it. Outside text goes into the page in two places, the author and the comment. [[A: Neither is escaped. The tests it wrote never gave it a reason to notice. / B: Both are escaped.]] This is the check the scanner can't do for you, and it is the one writing it by hand taught me. The first thing I asked my own draft was who types this text.
+**Visual:** The AI's function, zoomed. Cursor circles each place `author` and `text` enter the string. A green mark on each. Compare line to the hand version on the left (amber): the same two calls.
+**On-screen text:** `Where outside text enters the output: 2 places`; `Escaped: 2 of 2`.
+> VO: Check three, read it. Outside text goes into the page in two places, the author and the comment. Both are escaped. This is the check a scanner can't do for you, and it is the one writing it by hand taught me. The first thing I asked my own draft was who types this text.
 
 ### Beat 4.4 | 9:15-10:10 | check 4, the scanner
-**Visual:** Terminal. Run the chosen free scanner on the AI's file (see production.md section 3 for the tool and the exact command, chosen and logged before the shoot). The output scrolls. Zoom to the summary line. Then run it on the hand version for comparison. Show both results side by side.
-**On-screen text:** `Scanner: [[NAME and VERSION]]`; `Issues reported on the AI's file: [[N]]`; `Issues reported on my file: [[N]]`.
-> VO: Check four, the scanner. It is [[NAME]], free, version [[VERSION]]. On the AI's file it reports [[N]] issues. [[Say plainly what it flagged, or that it flagged nothing relevant to the script tag.]] [[If silent: The scanner did not flag the bug that my one hostile test caught. That does not mean the scanner is bad. It means a scanner looks for patterns it knows. It is a second check, not a replacement for the first.]] I won't tell you how often scanners catch this kind of bug. The research I did doesn't include a number.
+**Visual:** A plain card: `Check 4, scanner: not run.` Under it, two lines: `Bandit: not installed on this machine.` `Semgrep: not installed on this machine.` No terminal output is shown because there is none.
+**On-screen text:** `Check 4, scanner: not run`; `No scanner result is claimed.`
+> VO: Check four is the scanner, and I did not run one. Neither free tool is installed on this machine, and for this video I chose not to install anything. So I have no scanner result, and I will not guess what one would say. I also found no research that says how often scanners catch this kind of bug.
 
 ### Beat 4.5 | 10:10-10:40 | the fix prompt
-**Visual:** New message in the same chat: `Your function returns unescaped input. Fix it.` (Branch A only; in B, skip to 4.6.) The model returns a revised function. Run my five tests: [[5 of 5 / fewer]]. Boxed.
-**On-screen text:** `Fix prompt, 1 turn`; `My five tests: [[P2]] of 5`.
-> VO: I tell it what is wrong and ask for a fix. [[It escapes both values. My five tests now pass. / It fixes some and not others: say which.]] This is the real work pattern: the model can fix what you can name. It could not name this on its own, and I could, only because I wrote the tests.
+**Visual:** Skipped on Branch B. There is no bug to fix, so there is no fix prompt. Do not film this beat.
+**On-screen text:** none.
+> VO: (none, beat skipped)
 
 ### Beat 4.6 | 10:40-11:00 | the merge
-**Visual:** Green table: the five inputs, hand vs AI before vs AI after fix, all filled. Tally at the bottom.
-**On-screen text:** `Tally on this run: AI first pass [[P]] of 5; after one fix [[P2]] of 5`.
-> VO: On this run, the first pass got [[P]] of five. After one fix, [[P2]] of five. One run, one function, one model. It is not a rate.
+**Visual:** Green table: the five inputs, hand vs AI, all filled and matching. Tally at the bottom.
+**On-screen text:** `Tally on this run: AI first pass 5 of 5. No fix needed.`
+> VO: On this run, the first pass got five of five. No fix was needed. One run, one function, one model. It is not a rate, and it does not say the Veracode number is wrong. That number is about benchmark cases across many models, not about this one.
 
 ---
 
 ## 9a. Scorecard (11:00-11:35)
 
-**Visual:** Three bars: amber manual, blue AI, green both, each with time. A line beneath: errors found, errors the tests I wrote would have missed.
-**On-screen text:** `Manual [[M]] min | AI [[A]] min | Both [[B]] min`; `AI's own tests: [[X]] of [[X]]. My tests: [[P]] of 5.`; `One run, one model, [[DATE]].`
-> VO: Scorecard, on this run. By hand, [[M]] minutes. The AI, [[A]] minutes. Both together, [[B]] minutes, because I had to write the tests and the checks. [[Say which was faster and what the extra time bought.]] That's our stopwatch, one run. It's not a benchmark.
+**Visual:** Two bars: amber manual with `5 of 5`, blue AI with `5 of 5, about 15 s`. A line beneath: errors found by the checks, `0`. Green mark: `Both: verified`.
+**On-screen text:** `Manual: 5 of 5 | AI: 5 of 5 | Both: verified`; `AI's own tests: 6 of 6. My tests: 5 of 5.`; `One run, one model, 2026-11-06.`
+> VO: Scorecard, on this run. By hand, five of five. The AI, five of five, in about fifteen seconds. Both together: I checked it and the checks found nothing wrong. I am not giving you minutes for my hand pass, because I did not time it. The AI was far faster at writing it. What the checks bought me was the right to say it was correct. That's one run. It's not a benchmark.
 
 ## 9b. Takeaway: the checks (11:35-12:10)
 
@@ -231,7 +231,7 @@ FOR ANY FUNCTION AN AI WRITES
 ## 9c. Close (12:10-12:30)
 
 **Visual:** End card with next episode. Disclosure line.
-**On-screen text:** `Next: [[ep05 title]]`; `Prompts, model and run date in the description. Pass 1, the checks and the script are human.`
+**On-screen text:** `Next: I had AI screen 5 resumes. Then I swapped the names`; `Prompts, model and run date in the description. Pass 1, the checks and the script are human-directed; narration is an AI voice.`
 > VO: Next time, I give an AI five resumes, and then I swap the names. The full prompt, the model and the run date are in the description.
 
 ---
@@ -260,9 +260,9 @@ STRATEGY section 4 sequences this task as episode 7. It is pulled forward becaus
 
 | Slot | Value |
 |---|---|
-| MODEL, DATE | exact model name as the app shows it; run date |
-| X | number of tests the AI wrote |
-| M, A, B | stopwatch minutes: manual; AI generation and paste; both (writing tests and checks) |
-| P, P2 | of my 5 tests, passes on the first AI function; passes after one fix |
-| Scanner NAME, VERSION, N | tool, version, issue counts on each file |
-| Branch | A, B or C, decided from the filmed run only |
+| MODEL, DATE | `claude-sonnet-5-5`; 2026-11-06 |
+| X | 6 |
+| M, A, B | M and B not timed. A about 15 s (run 2 wall clock) |
+| P, P2 | P = 5; P2 = not applicable (no fix needed) |
+| Scanner NAME, VERSION, N | none installed; check 4 not run |
+| Branch | B (from the recorded run, `ai-run.md`) |

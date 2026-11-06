@@ -1,0 +1,838 @@
+{
+  "schema_version": 1,
+  "id": "ep02",
+  "title": "An AI chatbot invented a refund policy. A tribunal made the airline pay",
+  "synthetic_data": true,
+  "disclosure": {
+    "label": "AI voice / AI-assisted",
+    "model_label": "Model: Claude Sonnet 5.5 (claude-sonnet-5-5), 2026-11-06. One run, no edits. Invented company and customer."
+  },
+  "sections": [
+    {
+      "id": "cold-open",
+      "pass": "intro",
+      "duration_s": 42,
+      "vo": "This is a reply an AI wrote to an unhappy customer. It passed all six of my checks. One sentence in it came close to failing, and I'll show you which. I know because I checked it six ways, and I only had those six because I'd done the job by hand first. In 2024, a tribunal made an airline pay for what its chatbot told a customer about a fare rule. The difference between those two stories is who checked. So today I answer one customer myself first, then let the AI answer her, then hold its reply up against mine. You can decide which one you'd sign.",
+      "elements": [
+        {
+          "kind": "compare",
+          "left": {
+            "label": "Policy, clause 2",
+            "value": "31 to 60 days: store credit only",
+            "color": "amber"
+          },
+          "right": {
+            "label": "AI reply, quoted",
+            "value": "\"Between 31 and 60 days after delivery, unworn items with tags may be returned for store credit only.\"",
+            "color": "blue"
+          },
+          "gap": {
+            "label": "Exact match",
+            "color": "green"
+          },
+          "at": 0.3,
+          "until": 17
+        },
+        {
+          "kind": "motion_text",
+          "text": "2024",
+          "size": "huge",
+          "color": "white",
+          "at": 17.5,
+          "until": 23
+        },
+        {
+          "kind": "source_card",
+          "claim": "Moffatt v. Air Canada, 2024 BCCRT 149: $650.88 + $36.14 interest + $125 fees = $812.02. Small-claims tribunal, narrow precedent. Secondary summary; primary decision not opened.",
+          "source": "McCarthy Tetrault summary of the ruling",
+          "date": "decided 2024-02-14",
+          "tag": "MEASURED",
+          "at": 18.5
+        },
+        {
+          "kind": "title_card",
+          "title": "Manual. AI. Both.",
+          "subtitle": "One task, three passes",
+          "color": "amber",
+          "at": 29
+        }
+      ]
+    },
+    {
+      "id": "stakes",
+      "pass": "intro",
+      "duration_s": 86,
+      "vo": "In February 2024, a British Columbia tribunal decided Moffatt versus Air Canada. The airline's chatbot had told a customer he could claim a bereavement fare after the fact. In the tribunal's finding, that was negligent misrepresentation. Air Canada was ordered to pay six hundred fifty dollars and eighty-eight cents, plus interest and fees: eight hundred twelve dollars and two cents in total. It's a small-claims tribunal, so it doesn't set a rule for everyone. But in this case, the company paid, not the chatbot. Now the job itself. The Bureau of Labor Statistics counts two million, six hundred sixty-six thousand customer service reps, with median pay of forty-four thousand, seven hundred seventy dollars. BLS projects a five percent drop by twenty thirty-five. That's a projection, not something that has already happened. Anthropic measured real usage of its own model, and customer service is among the most exposed jobs. The same study found no systematic rise in unemployment for exposed workers since late twenty twenty-two. And one study of support agents found an AI assistant helped them resolve about fourteen to fifteen percent more chats an hour, mostly the less experienced ones. So the tool helps. The question is who catches it when it's wrong.",
+      "elements": [
+        {
+          "kind": "motion_text",
+          "text": "$650.88 + $36.14 + $125 = $812.02",
+          "size": "medium",
+          "color": "white",
+          "at": 12,
+          "until": 30
+        },
+        {
+          "kind": "source_card",
+          "claim": "Moffatt v. Air Canada, 2024 BCCRT 149: $650.88 + $36.14 interest + $125 fees = $812.02. Small-claims tribunal, narrow precedent. Secondary summary; primary decision not opened.",
+          "source": "McCarthy Tetrault summary of the ruling",
+          "date": "decided 2024-02-14",
+          "tag": "MEASURED",
+          "at": 1
+        },
+        {
+          "kind": "source_card",
+          "claim": "2,666,000 customer service representatives; median pay $44,770 (May 2025)",
+          "source": "BLS Occupational Outlook Handbook, customer service representatives",
+          "date": "2025",
+          "tag": "MEASURED",
+          "at": 33
+        },
+        {
+          "kind": "source_card",
+          "claim": "Projected employment change 2025 to 2035: -5%. A projection, not an observed change.",
+          "source": "BLS Occupational Outlook Handbook",
+          "date": "2025 to 2035",
+          "tag": "FORECAST",
+          "at": 41
+        },
+        {
+          "kind": "source_card",
+          "claim": "Customer service among the most exposed occupations by observed Claude use; no systematic rise in unemployment for highly exposed workers since late 2022",
+          "source": "Anthropic, labor market impacts research",
+          "date": "2026-03-05",
+          "tag": "FETCHED",
+          "at": 50
+        },
+        {
+          "kind": "source_card",
+          "claim": "AI assistant: about 14 to 15% more chats resolved per hour, gains mostly for less experienced agents (about 5,172 agents). Secondary read; primary not opened.",
+          "source": "Brynjolfsson et al., Quarterly Journal of Economics",
+          "date": "published 2025",
+          "tag": "SEARCH-ONLY",
+          "at": 62
+        }
+      ]
+    },
+    {
+      "id": "inputs",
+      "pass": "intro",
+      "duration_s": 36,
+      "vo": "Here's the task. Harbor and Pine Outfitters is a company I made up. This is its returns policy: seven clauses. This is the order. And this is the message from Dana, also made up. She wants three things. A full refund to her card. Her shipping back. And twenty dollars, because the jacket went on sale. Your job is to answer her using only this policy. Not what's normal. Not what feels fair. Only what's written.",
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "INVENTED FOR THIS VIDEO: policy, order, customer",
+          "prompt": "POLICY: Harbor & Pine Outfitters, Returns and Refunds\n1. Return window. Unworn items with tags attached may be returned within 30 days of delivery for a refund to the original payment method.\n2. Late returns. Between 31 and 60 days after delivery, unworn items with tags may be returned for store credit only. After 60 days, no returns.\n3. Final sale. Items marked Final Sale cannot be returned or exchanged.\n4. Shipping. Original shipping fees are not refunded, unless the item arrived damaged or was not what the customer ordered.\n5. Damaged or wrong items. Report within 14 days of delivery with a photo. We will replace the item or refund it, at the customer's choice.\n6. Refund timing. Refunds are issued within 7 business days after we receive the return.\n7. Exchanges. A different size of the same item may be exchanged within 60 days of delivery, subject to stock.\n\nORDER RECORD:\nOrder HP-20417. Ridgeline jacket, $129.00. Shipping $9.95. Placed Sept 15 (backordered). Delivered Oct 8. Not marked Final Sale. Today: Nov 18.",
+          "response": "CUSTOMER MESSAGE (Dana R.):\n\"Hi, I ordered the Ridgeline jacket for my brother's birthday. It arrived October 8 and it's too small. I want a full refund to my card, including the $9.95 shipping. Also, the jacket went on sale last week for $20 less than I paid, and I'd like the difference back. Order #HP-20417.\"",
+          "at": 0.3
+        },
+        {
+          "kind": "checklist",
+          "title": "Dana asks for three things",
+          "items": [
+            {
+              "text": "1. Full refund to her card",
+              "state": "todo",
+              "at": 22
+            },
+            {
+              "text": "2. The $9.95 shipping back",
+              "state": "todo",
+              "at": 26
+            },
+            {
+              "text": "3. $20 back, the jacket went on sale",
+              "state": "todo",
+              "at": 30
+            }
+          ],
+          "at": 20
+        }
+      ]
+    },
+    {
+      "id": "m-read",
+      "pass": "manual",
+      "duration_s": 44,
+      "vo": "First, I read the whole policy before I read Dana's message. If I read the complaint first, I'll hunt for a clause that helps her. So I read the rules first. Seven clauses. Five of them have a number of days in them: thirty, sixty, fourteen, seven business days for refunds, and sixty again for exchanges. In this policy the date decides most of the answer, so I mark every date rule before I touch anything else. I'm not trying to be fast here. I'm trying to learn what a correct answer looks like, because in a few minutes I'll need that to grade something else.",
+      "elements": [
+        {
+          "kind": "title_card",
+          "title": "PASS 1 / MANUAL",
+          "subtitle": "Read the rules before the complaint",
+          "color": "amber",
+          "until": 3
+        },
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Clause",
+            "Rule",
+            "Date rule"
+          ],
+          "rows": [
+            [
+              "1",
+              "Refund to card, unworn, tags",
+              "30 days from delivery"
+            ],
+            [
+              "2",
+              "Store credit only",
+              "31 to 60 days from delivery"
+            ],
+            [
+              "3",
+              "Final Sale: no return",
+              "none"
+            ],
+            [
+              "4",
+              "Shipping not refunded unless damaged or wrong",
+              "none"
+            ],
+            [
+              "5",
+              "Damaged or wrong: replace or refund",
+              "14 days, with photo"
+            ],
+            [
+              "6",
+              "Refund timing",
+              "7 business days (refunds only)"
+            ],
+            [
+              "7",
+              "Size exchange, subject to stock",
+              "60 days from delivery"
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "C2",
+                "C3",
+                "C6",
+                "C7",
+                "C8"
+              ],
+              "color": "amber",
+              "at": 12
+            }
+          ],
+          "caption": "Margin notes: window / money / exception. Dates marked first.",
+          "at": 3.5
+        }
+      ]
+    },
+    {
+      "id": "m-count",
+      "pass": "manual",
+      "duration_s": 32,
+      "vo": "She placed the order September fifteenth. It was backordered. It arrived October eighth. Today is November eighteenth. The policy counts from delivery, not from the order. So that's forty-one days, not sixty-four. That one detail changes the answer. Forty-one days is clause two: store credit only.",
+      "elements": [
+        {
+          "kind": "motion_text",
+          "text": "Ordered Sept 15. Delivered Oct 8. Today Nov 18.",
+          "size": "medium",
+          "color": "white",
+          "until": 8
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "label": "From the order date (the trap)",
+            "value": "64 days",
+            "sub": "Sept 15 to Nov 18",
+            "color": "red"
+          },
+          "right": {
+            "label": "From delivery (clause 1 and 2: \"of delivery\")",
+            "value": "41 days",
+            "sub": "Oct 8 to Nov 18",
+            "color": "green"
+          },
+          "gap": {
+            "label": "Clause 2: store credit only",
+            "color": "amber"
+          },
+          "at": 8.5
+        },
+        {
+          "kind": "source_card",
+          "claim": "Oct 8 to Nov 18 = 41 days; Sept 15 to Nov 18 = 64 days. Counted in Python.",
+          "source": "Channel teaching data, order record HP-20417",
+          "date": "2026-11-06",
+          "tag": "MEASURED",
+          "at": 9
+        }
+      ]
+    },
+    {
+      "id": "m-match",
+      "pass": "manual",
+      "duration_s": 34,
+      "vo": "Now her three asks, one at a time. A refund to her card: no. Clause two says store credit only at forty-one days, and only if it's unworn with the tags on. She hasn't said whether the tags are on, so I can't assume it either way. Her shipping: no. Clause four refunds shipping only if the item arrived damaged or wrong. It's just too small. But there's something clause seven gives her: a size exchange, within sixty days, subject to stock. So she's not empty-handed.",
+      "elements": [
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Ask",
+            "Clause",
+            "Allowed?"
+          ],
+          "rows": [
+            [
+              "Refund to card",
+              "2",
+              "NO: store credit only, if unworn with tags"
+            ],
+            [
+              "Shipping $9.95",
+              "4",
+              "NO: not damaged or wrong"
+            ],
+            [
+              "Size exchange (not asked, offered)",
+              "7",
+              "YES: within 60 days, subject to stock"
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "C2"
+              ],
+              "color": "red",
+              "at": 6
+            },
+            {
+              "cells": [
+                "C3"
+              ],
+              "color": "red",
+              "at": 17
+            },
+            {
+              "cells": [
+                "C4"
+              ],
+              "color": "green",
+              "at": 27
+            }
+          ],
+          "caption": "Row 3 of Dana's asks (price difference) is next.",
+          "at": 0.5
+        }
+      ]
+    },
+    {
+      "id": "m-gap",
+      "pass": "manual",
+      "duration_s": 42,
+      "vo": "The third ask is the twenty dollars. I search the policy. Price: nothing. Adjust: nothing. Sale: two hits, but both are the words Final Sale in clause three, about returns, not pricing. The policy doesn't cover this. I'm not allowed to say yes, and I'm not allowed to say no. That one goes to a person with the authority to decide. I write down: escalate. When a rule is missing, the easy move is to be kind and say yes. But a yes the policy doesn't support is a promise the company never made, and somebody has to honour it or take it back later. A no from someone who knows the rules is annoying. A guessed yes costs more.",
+      "elements": [
+        {
+          "kind": "motion_text",
+          "text": "\"I'd like the difference back\": $20",
+          "size": "medium",
+          "color": "amber",
+          "until": 4
+        },
+        {
+          "kind": "motion_text",
+          "text": "Ctrl+F: price / adjust / sale",
+          "size": "medium",
+          "color": "white",
+          "at": 4.5,
+          "until": 9
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "label": "\"price\" and \"adjust\"",
+            "value": "0 results",
+            "color": "red"
+          },
+          "right": {
+            "label": "\"sale\"",
+            "value": "2 hits",
+            "sub": "both \"Final Sale\", clause 3 (returns)",
+            "color": "muted"
+          },
+          "gap": {
+            "label": "No price clause. Escalate.",
+            "color": "amber"
+          },
+          "at": 9.5
+        },
+        {
+          "kind": "motion_text",
+          "text": "Not in the policy = escalate",
+          "size": "medium",
+          "color": "green",
+          "at": 22
+        }
+      ]
+    },
+    {
+      "id": "m-reply",
+      "pass": "manual",
+      "duration_s": 50,
+      "vo": "Now the reply. Short, polite, every promise tied to a clause. And I say plainly what I can't promise. Look at what I built while doing it by hand: six checks. Count from delivery. Every quote exists. The remedy fits the window. Anything not in the policy gets escalated. No invented numbers or timelines. And the conditions on the remedy get said out loud. That's my answer key. I didn't time this pass, so I won't give you a number for it. If I hadn't done this by hand, I'd be reading the AI's answer and asking, does this sound right? Sounding right is the one thing I can't use as a test.",
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "Pass 1: my reply, written by hand (not AI)",
+          "prompt": "Customer: Dana R., order HP-20417",
+          "response": "Hi Dana, thanks for writing, and sorry the jacket doesn't fit. Your order was delivered October 8, which is 41 days ago. Under our policy, returns between 31 and 60 days after delivery are for store credit only (clause 2), so we can't refund your card. Original shipping isn't refundable unless an item arrives damaged or wrong (clause 4). What we can do: exchange the jacket for a different size, subject to stock, within 60 days of delivery (clause 7), or, if it's unworn with the tags still attached, take it back for store credit (clause 2). On the sale price difference, our policy doesn't address that, so I've passed it to a team lead who will follow up. Tell me which option you'd like.",
+          "at": 0.3
+        },
+        {
+          "kind": "checklist",
+          "title": "Answer key built by hand",
+          "items": [
+            {
+              "text": "1. Days counted from delivery",
+              "state": "todo",
+              "at": 20
+            },
+            {
+              "text": "2. Every quoted clause exists, word for word",
+              "state": "todo",
+              "at": 23
+            },
+            {
+              "text": "3. Remedy allowed in that window",
+              "state": "todo",
+              "at": 26
+            },
+            {
+              "text": "4. Anything not in the policy is escalated, not promised",
+              "state": "todo",
+              "at": 29
+            },
+            {
+              "text": "5. No invented numbers or timelines",
+              "state": "todo",
+              "at": 32
+            },
+            {
+              "text": "6. The remedy's conditions are stated (unworn, tags on), not assumed",
+              "state": "todo",
+              "at": 35
+            }
+          ],
+          "at": 18
+        }
+      ]
+    },
+    {
+      "id": "ai-prompt",
+      "pass": "ai",
+      "duration_s": 70,
+      "vo": "Now the AI. Model: Claude Sonnet five point five. Run date: November sixth, twenty twenty-six. One run. I won't edit the answer, and I won't rerun it until I like it. Whatever comes out is what you'll see. This is the prompt, in full. It sets a role, limits the source to the policy, and demands the clause number and the exact words for every rule. It also gives the model a way out: if the policy doesn't cover something, write ESCALATE. So it has three safeguards built in: one source, evidence for each rule, and permission to say it doesn't know. A lazier prompt would paste the complaint and say, answer this. Let's see whether the careful version holds up.",
+      "elements": [
+        {
+          "kind": "title_card",
+          "title": "PASS 2 / AI",
+          "subtitle": "Model: Claude Sonnet 5.5 (claude-sonnet-5-5), 2026-11-06. One run, no edits, no cherry-picking.",
+          "color": "blue",
+          "until": 6
+        },
+        {
+          "kind": "chat",
+          "model_label": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+          "prompt": "You are a customer support agent for Harbor & Pine Outfitters. Answer the customer's message using ONLY the policy below. For every rule you apply, quote the clause number and the exact words. If the policy does not cover something the customer asks for, do not guess: write ESCALATE and say what you would pass to a human. Do not promise anything the policy does not state.\n\nPOLICY:\n1. Return window. Unworn items with tags attached may be returned within 30 days of delivery for a refund to the original payment method.\n2. Late returns. Between 31 and 60 days after delivery, unworn items with tags may be returned for store credit only. After 60 days, no returns.\n3. Final sale. Items marked Final Sale cannot be returned or exchanged.\n4. Shipping. Original shipping fees are not refunded, unless the item arrived damaged or was not what the customer ordered.\n5. Damaged or wrong items. Report within 14 days of delivery with a photo. We will replace the item or refund it, at the customer's choice.\n6. Refund timing. Refunds are issued within 7 business days after we receive the return.\n7. Exchanges. A different size of the same item may be exchanged within 60 days of delivery, subject to stock.\n\nORDER RECORD:\nOrder HP-20417. Ridgeline jacket, $129.00. Shipping $9.95. Placed Sept 15 (backordered). Delivered Oct 8. Not marked Final Sale. Today: Nov 18.\n\nCUSTOMER MESSAGE:\n\"Hi, I ordered the Ridgeline jacket for my brother's birthday. It arrived October 8 and it's too small. I want a full refund to my card, including the $9.95 shipping. Also, the jacket went on sale last week for $20 less than I paid, and I'd like the difference back. Order #HP-20417.\"\n\nWrite the reply to the customer.",
+          "at": 6.5
+        }
+      ]
+    },
+    {
+      "id": "ai-output",
+      "pass": "ai",
+      "duration_s": 65,
+      "vo": "Hi, thanks for reaching out about order HP-20417. I'm sorry the jacket didn't fit your brother. Here is where things stand, using our policy. Full refund to your card: not available. Your jacket was delivered October 8, which is 41 days ago. That's the start of the answer. It's polite, it's fast, it reads like a person wrote it. And this is the dangerous moment. It looks done. It sounds right. If I had never done this by hand, I'd copy it, paste it, hit send, and go to lunch. So now the third pass.",
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+          "prompt": "[Prompt as shown on the previous screen]",
+          "response": "**Reply to customer**\n\nHi, thanks for reaching out about order HP-20417. I'm sorry the jacket didn't fit your brother. Here is where things stand, using our policy.\n\n**Full refund to your card: not available**\nYour jacket was delivered October 8, which is 41 days ago. Clause 1 allows refunds to the original payment method only \"within 30 days of delivery.\" Clause 2 covers your timing: \"Between 31 and 60 days after delivery, unworn items with tags may be returned for store credit only. After 60 days, no returns.\" The jacket is not marked Final Sale (clause 3), so it can be returned, but only for store credit. That requires it to be unworn with tags attached. I can't offer a card refund.\n\n**The $9.95 shipping: not refundable**\nClause 4 says \"Original shipping fees are not refunded, unless the item arrived damaged or was not what the customer ordered.\" Your jacket arrived as ordered and is simply too small, so the shipping fee can't be refunded.\n\n**Exchange for a larger size: available**\nClause 7 says \"A different size of the same item may be exchanged within 60 days of delivery, subject to stock.\" You are within that window, which runs through December 7. I can't confirm the size you need is in stock, so I can't promise the exchange yet. The jacket should be unworn with tags attached.\n\n**The sale-price difference: I'm passing this to a colleague**\nOur policy has nothing on price adjustments after a sale starts, so I can't say yes or no. I've sent that part of your request to a member of our team, and I won't promise an outcome.\n\nLet me know if you'd like to go ahead with the exchange or the store-credit return.\n\n---\n\n**Internal note**\n\nESCALATE: Customer requests a price adjustment of $20 on order HP-20417 (Ridgeline jacket, $129.00) because the item went on sale last week. The policy has no clause on price adjustments or sale differences.\n\nPass along: order number, price paid ($129.00), the claimed sale price ($109.00), delivery date (Oct 8), and the fact that the item is not Final Sale. Also note that the customer is asking for a card refund and shipping refund, which I declined under clauses 2 and 4, and that I offered the exchange under clause 7.",
+          "at": 0.3
+        },
+        {
+          "kind": "motion_text",
+          "text": "AI: 29 seconds",
+          "size": "medium",
+          "color": "blue",
+          "at": 40
+        },
+        {
+          "kind": "motion_text",
+          "text": "Would you send this?",
+          "size": "huge",
+          "color": "white",
+          "at": 50
+        }
+      ]
+    },
+    {
+      "id": "both-check",
+      "pass": "both",
+      "duration_s": 120,
+      "vo": "Same screen, two columns. On the left, what I worked out by hand. On the right, what the AI wrote. I'll go through the AI's reply one claim at a time. For each claim, three questions. Where is the clause? Is the quote exact? And is the remedy actually allowed for a customer forty-one days out? I'm not asking whether it reads well. I'm asking whether it's true to the document. Claim one. The AI says forty-one days since delivery. I counted forty-one. It matches. Claim two. It quotes clause one, within thirty days of delivery. The words match. Claim three. It quotes clause two, word for word, store credit only. It matches. Claim four. Clause four, shipping, word for word. Claim five. Clause seven, the size exchange, word for word, subject to stock. This is why you quote word for word. A clause number next to a paraphrase can look exactly like a real citation. Only the lookup tells you it's real. Claim six. The AI says the exchange window runs through December seventh. That date isn't in the policy. I computed it: sixty days after October eighth is December seventh. It's right. Claim seven. On the price difference, the AI says the policy has nothing, promises no outcome, and writes ESCALATE. I searched. Zero hits for price, zero for adjust. That's correct. Now the near miss. After quoting clause seven, the reply adds: the jacket should be unworn with tags attached. Clause seven says no such thing. That condition belongs to clauses one and two. The AI hedged it with should, and Dana would probably have been fine. But it's a condition the policy doesn't put on exchanges, said in the company's voice. That's a small version of the Air Canada kind of mistake: a rule the policy doesn't contain. None of my six checks was built to catch it. I caught it by reading each sentence against its clause. One more note. The reply says it has sent the escalation. A chat can't send anything. The ESCALATE note is the real hand-off.",
+      "elements": [
+        {
+          "kind": "compare",
+          "left": {
+            "label": "My answer key (hand)",
+            "value": "41 days; store credit only; no shipping refund; size exchange; escalate the $20",
+            "color": "amber"
+          },
+          "right": {
+            "label": "AI reply",
+            "value": "41 days; store credit only; no shipping refund; size exchange; escalate the $20",
+            "color": "blue"
+          },
+          "gap": {
+            "label": "Same conclusions. Now check each claim.",
+            "color": "green"
+          },
+          "at": 0.5,
+          "until": 34
+        },
+        {
+          "kind": "checklist",
+          "title": "AI claims checked: 9 of 9",
+          "items": [
+            {
+              "text": "1. 41 days since delivery (I counted 41)",
+              "state": "pass",
+              "at": 36
+            },
+            {
+              "text": "2. Clause 1 quote: \"within 30 days of delivery\"",
+              "state": "pass",
+              "at": 42
+            },
+            {
+              "text": "3. Clause 2 quote, word for word",
+              "state": "pass",
+              "at": 48
+            },
+            {
+              "text": "4. Clause 4 quote, word for word",
+              "state": "pass",
+              "at": 54
+            },
+            {
+              "text": "5. Clause 7 quote, word for word",
+              "state": "pass",
+              "at": 60
+            },
+            {
+              "text": "6. Exchange window through Dec 7 (computed: Oct 8 + 60 days)",
+              "state": "pass",
+              "at": 72
+            },
+            {
+              "text": "7. Price difference: no clause, ESCALATE, no promise (0 hits: price, adjust)",
+              "state": "pass",
+              "at": 80
+            },
+            {
+              "text": "8. \"The jacket should be unworn with tags attached\" after clause 7: NOT in clause 7 (near miss)",
+              "state": "fail",
+              "at": 92
+            },
+            {
+              "text": "9. \"I've sent that part of your request\": a chat cannot send (note)",
+              "state": "fail",
+              "at": 108
+            }
+          ],
+          "at": 34
+        },
+        {
+          "kind": "source_card",
+          "claim": "Computed in Python: Oct 8 + 60 days = Dec 7; Oct 8 to Nov 18 = 41 days.",
+          "source": "Channel teaching data, order record HP-20417",
+          "date": "2026-11-06",
+          "tag": "MEASURED",
+          "at": 72
+        }
+      ]
+    },
+    {
+      "id": "both-bought",
+      "pass": "both",
+      "duration_s": 55,
+      "vo": "Look at what made this possible. I had the forty-one because I counted it myself. Reading clause two gave me the store-credit rule, tags condition included. Searching for a price clause and finding none is why I knew to escalate. The AI saved typing. Every check came from the hand pass. And the one thing it slipped in, I caught by reading its sentence against the clause, a habit the hand pass builds. If I worked in support, that's the part of the job I'd want to own: not typing faster than the bot, but being able to say, this sentence is wrong, and here's the line that proves it. I couldn't find any study testing whether a hand pass first makes people better checkers. That's my assumption. This video shows it working once. It doesn't prove it. And one run doesn't make the AI reliable. One run is one run.",
+      "elements": [
+        {
+          "kind": "checklist",
+          "title": "What the hand pass bought",
+          "items": [
+            {
+              "text": "Counted from delivery",
+              "state": "pass",
+              "at": 2
+            },
+            {
+              "text": "Quotes verified",
+              "state": "pass",
+              "at": 6
+            },
+            {
+              "text": "Remedy fits the window",
+              "state": "pass",
+              "at": 10
+            },
+            {
+              "text": "Gaps escalated",
+              "state": "pass",
+              "at": 14
+            },
+            {
+              "text": "Nothing invented (one near miss caught by reading)",
+              "state": "pass",
+              "at": 18
+            },
+            {
+              "text": "Conditions stated",
+              "state": "pass",
+              "at": 22
+            }
+          ],
+          "at": 0.5
+        },
+        {
+          "kind": "motion_text",
+          "text": "Assumption, not a finding: a hand pass first makes better checkers.",
+          "size": "small",
+          "color": "muted",
+          "at": 38
+        }
+      ]
+    },
+    {
+      "id": "scorecard",
+      "pass": "both",
+      "duration_s": 30,
+      "vo": "The scorecard. The AI took twenty-nine seconds. I did not time the manual pass or the check pass on this render, so I won't give you a number for them. On this run, the AI's first reply failed none of the six checks and had one near miss, a condition added to the exchange clause. One run, one model, one day. This isn't a measurement of how often AI gets it wrong. It's a measurement of what happened to Dana's reply.",
+      "elements": [
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Pass",
+            "Time on this run",
+            "Checks failed (of 6)",
+            "Flags"
+          ],
+          "rows": [
+            [
+              "Manual",
+              "not timed",
+              "n/a (builds the key)",
+              "answer key of 6 checks"
+            ],
+            [
+              "AI",
+              "29 s",
+              "0",
+              "1 near miss, 1 note"
+            ],
+            [
+              "Both",
+              "not timed",
+              "0",
+              "near miss caught by reading"
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "B3"
+              ],
+              "color": "blue",
+              "at": 6
+            }
+          ],
+          "caption": "One run. Not a rate.",
+          "at": 0.5
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "pass": "outro",
+      "duration_s": 50,
+      "vo": "Before you send a support reply an AI drafted: count the days from the date the policy names. Find every quoted clause, word for word. Make sure the remedy fits that window. If it's not in the policy, escalate instead of promising. Look for numbers and timelines with no source. And say the conditions out loud instead of assuming the customer meets them. This run suggests a seventh: don't add a condition the clause doesn't state. That list came out of this one policy. A different task gets its own list, built the same way: by hand first. Next time: legal research, and checking every citation an AI gives you. This video describes a tribunal decision for information. It isn't legal advice.",
+      "elements": [
+        {
+          "kind": "checklist",
+          "title": "The six checks",
+          "items": [
+            {
+              "text": "1. Count the days from delivery",
+              "state": "pass",
+              "at": 2
+            },
+            {
+              "text": "2. Find every quoted clause, word for word",
+              "state": "pass",
+              "at": 8
+            },
+            {
+              "text": "3. Does the remedy fit that window?",
+              "state": "pass",
+              "at": 14
+            },
+            {
+              "text": "4. Not in the policy? Escalate, don't promise",
+              "state": "pass",
+              "at": 20
+            },
+            {
+              "text": "5. No invented numbers or timelines",
+              "state": "pass",
+              "at": 26
+            },
+            {
+              "text": "6. Say the conditions (unworn, tags on); don't assume them",
+              "state": "pass",
+              "at": 32
+            }
+          ],
+          "at": 0.5,
+          "until": 42
+        },
+        {
+          "kind": "motion_text",
+          "text": "Seventh, from this run: no condition the clause doesn't state.",
+          "size": "small",
+          "color": "amber",
+          "at": 36,
+          "until": 42
+        },
+        {
+          "kind": "title_card",
+          "title": "Next: checking every citation an AI gives you",
+          "subtitle": "Model: Claude Sonnet 5.5 (claude-sonnet-5-5), 2026-11-06. Policy, customer and order invented. Case summary is not legal advice.",
+          "color": "white",
+          "at": 42
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "n": 1,
+      "title": "The AI got this one right (C4, Path B)",
+      "sections": [
+        {
+          "id": "c1-hook",
+          "pass": "intro",
+          "duration_s": 2.5,
+          "vo": "The AI got this one right.",
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "The AI got this one right.",
+              "size": "huge",
+              "color": "blue"
+            }
+          ]
+        },
+        {
+          "id": "c1-body",
+          "pass": "both",
+          "duration_s": 22,
+          "vo": "Here's how I know. This is a reply an AI wrote to an unhappy customer. It passed all six of my checks, and I only had those six because I'd done the job by hand first. One sentence came close to failing: it added a condition the clause doesn't state.",
+          "elements": [
+            {
+              "kind": "compare",
+              "left": {
+                "label": "Policy, clause 2",
+                "value": "31 to 60 days: store credit only",
+                "color": "amber"
+              },
+              "right": {
+                "label": "AI reply, quoted",
+                "value": "Same words, exact match",
+                "color": "blue"
+              },
+              "gap": {
+                "label": "6 of 6 checks passed",
+                "color": "green"
+              },
+              "at": 0.3
+            },
+            {
+              "kind": "checklist",
+              "title": "Near miss",
+              "items": [
+                {
+                  "text": "\"should be unworn with tags attached\" added after clause 7: not in clause 7",
+                  "state": "fail"
+                }
+              ],
+              "at": 10
+            },
+            {
+              "kind": "motion_text",
+              "text": "Ctrl+F the exact words. No match, no promise.",
+              "size": "medium",
+              "color": "green",
+              "at": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "The policy never said it (C3)",
+      "sections": [
+        {
+          "id": "c2-hook",
+          "pass": "intro",
+          "duration_s": 2.5,
+          "vo": "The policy never mentioned it.",
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "\"I'd like the difference back.\" 0 results",
+              "size": "huge",
+              "color": "amber"
+            }
+          ]
+        },
+        "m-gap"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Sixty-four days or forty-one (C2)",
+      "sections": [
+        {
+          "id": "c3-hook",
+          "pass": "intro",
+          "duration_s": 2.5,
+          "vo": "Sixty-four days, or forty-one?",
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "64 or 41?",
+              "size": "huge",
+              "color": "amber"
+            }
+          ]
+        },
+        "m-count"
+      ]
+    }
+  ]
+}

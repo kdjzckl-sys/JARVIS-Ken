@@ -152,4 +152,10 @@ export const NapReel: React.FC<NapReelProps> = (p) => {
       </div>
       {p.voice.map((v, i) => (
         <Sequence key={`v${i}`} from={v.from}>
-          <Audio src={staticFile(v.
+          <Audio src={staticFile(v.src)} />
+        </Sequence>
+      ))}
+      {p.music ? <Audio src={staticFile(p.music.src)} volume={gain} loop /> : null}
+    </AbsoluteFill>
+  );
+};
