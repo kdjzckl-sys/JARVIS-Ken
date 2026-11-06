@@ -1045,13 +1045,13 @@
     },
     {
       "status": "scripted",
-      "at": "2026-11-06T12:24:45-05:00",
+      "at": "2026-11-06T12:30:57-05:00",
       "by": "opus:director",
       "note": "Rewritten by the Opus creative pass 2026-11-06 (dialog, structure, FLUX shot prompts). Prior gate void; re-gate required."
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T12:24:45-05:00",
+  "updated_at": "2026-11-06T12:30:57-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

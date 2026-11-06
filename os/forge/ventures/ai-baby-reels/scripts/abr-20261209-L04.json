@@ -403,8 +403,8 @@
         "barry"
       ],
       "speaker": "gus",
-      "dialog": "Boss. I would like to negotiate. Respectfully. I asked a stranger on the street how.",
-      "duration_s": 9.4,
+      "dialog": "Boss. I would like to negotiate. Respectfully. I got advice from a man on the street.",
+      "duration_s": 10,
       "camera": "two_shot",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -433,8 +433,8 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Bring a snack. Hold eye contact. Do not blink. Do not blink.",
-      "duration_s": 7.5,
+      "dialog": "Bring a snack. Hold eye contact. Never blink. Never, ever blink.",
+      "duration_s": 6.9,
       "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -599,8 +599,8 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "That is the same offer, plus a snack.",
-      "duration_s": 5,
+      "dialog": "Gus. I watched that street interview. The man on the street was you.",
+      "duration_s": 9,
       "camera": "static_medium",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -609,13 +609,13 @@
     {
       "n": 40,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler shrugs, sincere, small pastel office with a tiny desk",
+      "shot_prompt": "Close-up, face centred, the toddler shrugs, sincere and delighted, small pastel office with a tiny desk",
       "characters_in_shot": [
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "The street said always ask for a snack.",
-      "duration_s": 5,
+      "dialog": "And he was right! Always ask for a snack!",
+      "duration_s": 5.7,
       "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -629,7 +629,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Deal. Never tell the street.",
+      "dialog": "Deal. Do not tell him.",
       "duration_s": 4,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -684,13 +684,13 @@
     {
       "n": 45,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler nods one degree, pastel breakroom with a low counter",
+      "shot_prompt": "Medium shot, centred, the toddler looks over her clipboard, unblinking, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "That is acceptable.",
-      "duration_s": 2.6,
+      "dialog": "Last month you announced Senior Intern. That promotion did not exist.",
+      "duration_s": 6.9,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
@@ -698,6 +698,21 @@
     },
     {
       "n": 46,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler places one hand on his heart, serene, pastel breakroom with a low counter",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "It existed in my heart. And in my headline.",
+      "duration_s": 5.7,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 47,
       "shot_type": "still_motion",
       "shot_prompt": "Close-up, face centred, the toddler looks up, proud and sentimental, pastel breakroom with a low counter",
       "characters_in_shot": [
@@ -712,7 +727,7 @@
       "sfx": null
     },
     {
-      "n": 47,
+      "n": 48,
       "shot_type": "still_motion",
       "shot_prompt": "Close-up, face centred, the toddler raises one finger, firm, pastel breakroom with a low counter",
       "characters_in_shot": [
@@ -727,7 +742,7 @@
       "sfx": null
     },
     {
-      "n": 48,
+      "n": 49,
       "shot_type": "still_motion",
       "shot_prompt": "Close-up, face centred, the toddler smiles warmly, pastel breakroom with a low counter",
       "characters_in_shot": [
@@ -742,7 +757,7 @@
       "sfx": null
     },
     {
-      "n": 49,
+      "n": 50,
       "shot_type": "still_motion",
       "shot_prompt": "Medium shot, centred, the toddler stands in the breakroom doorway sipping from a baby bottle like a coffee mug, pastel breakroom with a low counter",
       "characters_in_shot": [
@@ -757,7 +772,7 @@
       "sfx": null
     },
     {
-      "n": 50,
+      "n": 51,
       "shot_type": "still_motion",
       "shot_prompt": "Close-up, face centred, the toddler beams at the laptop, pastel breakroom with a low counter",
       "characters_in_shot": [
@@ -772,7 +787,7 @@
       "sfx": null
     },
     {
-      "n": 51,
+      "n": 52,
       "shot_type": "still_motion",
       "shot_prompt": "Medium shot, centred, the toddler taps her clipboard, matter of fact, pastel breakroom with a low counter",
       "characters_in_shot": [
@@ -782,21 +797,6 @@
       "dialog": "There is. Form nine. You have filed it forty times.",
       "duration_s": 6.3,
       "camera": "static_medium",
-      "location": "diaper_co_breakroom",
-      "onscreen_text": null,
-      "sfx": null
-    },
-    {
-      "n": 52,
-      "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler grins with two tiny teeth, pastel breakroom with a low counter",
-      "characters_in_shot": [
-        "gus"
-      ],
-      "speaker": "gus",
-      "dialog": "Forty-one. I just filed one. It was a happy one.",
-      "duration_s": 6.3,
-      "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
@@ -959,7 +959,7 @@
     }
   },
   "aspect": "16:9",
-  "duration_target_s": 367.9,
+  "duration_target_s": 376.3,
   "target_platforms": [
     "youtube_longform"
   ],
@@ -1005,7 +1005,7 @@
     "adult_audience": null,
     "stylized_not_photoreal": null,
     "no_sensitive_topics": null,
-    "similarity_max": 0.012,
+    "similarity_max": 0.011,
     "similarity_against": [
       "abr-20261123-01",
       "abr-20261123-02",
@@ -1054,13 +1054,13 @@
     },
     {
       "status": "scripted",
-      "at": "2026-11-06T12:24:45-05:00",
+      "at": "2026-11-06T12:30:57-05:00",
       "by": "opus:director",
       "note": "Rewritten by the Opus creative pass 2026-11-06 (dialog, structure, FLUX shot prompts). Prior gate void; re-gate required."
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T12:24:45-05:00",
+  "updated_at": "2026-11-06T12:30:57-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

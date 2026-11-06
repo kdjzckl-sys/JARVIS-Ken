@@ -293,8 +293,8 @@ a { color: inherit; text-underline-offset: 3px; }
 .theme span { display: block; padding: 6px 12px; min-height: 36px; line-height: 24px; border-radius: 7px; font-size: var(--k-text-meta); color: var(--k-ink-2); }
 .theme input:checked + span { background: var(--k-surface-raised); color: var(--k-ink); box-shadow: var(--k-elev-1); }
 .theme input:focus-visible + span { outline: 2px solid var(--k-focus); outline-offset: 1px; }
-.hero-text { padding: 56px 0 64px; }
-.hero h1 { font-size: clamp(30px, 5.4vw, var(--k-text-hero)); line-height: var(--k-leading-hero); font-weight: var(--k-weight-hero); letter-spacing: var(--k-tracking-hero); max-width: 19ch; text-wrap: balance; }
+.hero-text { padding-top: 56px; padding-bottom: 64px; }
+.hero h1 { font-size: clamp(30px, 5.4vw, var(--k-text-hero)); line-height: var(--k-leading-hero); font-weight: var(--k-weight-hero); letter-spacing: var(--k-tracking-hero); max-width: 21ch; text-wrap: balance; }
 .hero .lede { margin-top: 20px; font-size: var(--k-text-lede); line-height: var(--k-leading-lede); color: var(--k-ink-2); max-width: 52ch; }
 .waterline { --s: 4px; height: calc(2 * var(--s)); background: var(--k-ink); }
 @media (min-width: 768px) { .waterline { --s: 6px; } }
@@ -353,10 +353,12 @@ a { color: inherit; text-underline-offset: 3px; }
 .dd-why { font-size: var(--k-text-meta); color: var(--k-ink-3); max-width: 70ch; }
 
 /* ---------------------------------------------------------------- logo */
-.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.tiles { display: grid; gap: 12px; }
+@media (min-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; } }
 .tile { border-radius: var(--k-radius-card); padding: 28px 24px 18px; display: grid; gap: 20px; min-height: 160px; align-content: space-between; border: 1px solid var(--k-line); }
 .tile .mark { width: 100%; max-width: 194px; height: auto; aspect-ratio: 97 / 26; }
 .tile figcaption { font-size: var(--k-text-meta); }
+.tile figcaption code { display: block; margin-top: 2px; }
 .t-light { background: #f1f7f7; color: #0e262a; }
 .t-light .mark { color: #0e262a; --bal: #b27617; }
 .t-light figcaption { color: #52686b; }
@@ -392,9 +394,10 @@ a { color: inherit; text-underline-offset: 3px; }
 .misuse .serif-k { font-family: var(--k-font-serif); font-size: 30px; line-height: 72px; height: 72px; letter-spacing: 0.08em; color: var(--k-ink); }
 
 /* ---------------------------------------------------------------- icon + splash */
-.icons { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; }
+/* a fixed mid-tone wallpaper: on the dark page the icon's own #091d1f would vanish and hide the mask shapes */
+.icons { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; padding: 28px 24px; border-radius: var(--k-radius-card); background: #4a6366; }
 .icons figure { display: grid; gap: 10px; justify-items: center; }
-.icons figcaption { font-size: var(--k-text-meta); color: var(--k-ink-3); }
+.icons figcaption { font-size: var(--k-text-meta); color: #ffffff; }
 .icon-shape { width: 128px; height: 128px; overflow: hidden; display: block; }
 .icon-shape svg { width: 100%; height: 100%; display: block; }
 .s-circle { border-radius: 50%; }
@@ -405,7 +408,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .safe-wrap { width: 128px; height: 128px; position: relative; }
 
 .splash-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
-.phone { --s: 2.5px; width: 240px; height: 500px; border-radius: 40px; background: #091d1f; position: relative; overflow: hidden; border: 6px solid #051416; box-shadow: var(--k-elev-3); flex: none; }
+.phone { --s: 2.5px; width: 240px; height: 500px; border-radius: 40px; background: #091d1f; position: relative; overflow: hidden; border: 6px solid #051416; outline: 1px solid var(--k-line-strong); box-shadow: var(--k-elev-3); flex: none; }
 .phone .p-above { position: absolute; inset: 0 0 auto 0; height: 40%; background: #0f2628; }
 .phone .p-line { position: absolute; left: 0; right: 0; top: 40%; height: calc(2 * var(--s)); background: #e7f1ee; }
 .phone .p-keel { position: absolute; top: calc(40% + 2 * var(--s)); left: 50%; width: calc(32 * var(--s)); height: calc(20 * var(--s)); transform: translateX(-50%); }

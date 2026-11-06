@@ -159,7 +159,7 @@
     {
       "n": 10,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow push-in, face centred, the toddler stares at Gus, impressed against his will, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Slow push-in, face centred, the toddler stares off to the side, impressed against his will, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
@@ -417,8 +417,8 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "And my email signature stays. Fourteen lines. Every line a title.",
-      "duration_s": 6.9,
+      "dialog": "And the rebrand restores my email signature. Fourteen lines. Every line a title.",
+      "duration_s": 8.2,
       "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -432,8 +432,8 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Your signature is fourteen lines, Barry. Your emails are three words. Circle back, Barry.",
-      "duration_s": 8.8,
+      "dialog": "Your signature was capped at three lines, Barry. Your emails are only three words long.",
+      "duration_s": 9.4,
       "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -912,7 +912,7 @@
     }
   },
   "aspect": "16:9",
-  "duration_target_s": 374.3,
+  "duration_target_s": 376.2,
   "target_platforms": [
     "youtube_longform"
   ],
@@ -1007,13 +1007,13 @@
     },
     {
       "status": "scripted",
-      "at": "2026-11-06T12:24:45-05:00",
+      "at": "2026-11-06T12:30:57-05:00",
       "by": "opus:director",
       "note": "Rewritten by the Opus creative pass 2026-11-06 (dialog, structure, FLUX shot prompts). Prior gate void; re-gate required."
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T12:24:45-05:00",
+  "updated_at": "2026-11-06T12:30:57-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

@@ -61,8 +61,8 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Executive highchair. Very different. It has a premium cup holder.",
-      "duration_s": 6.3,
+      "dialog": "It is an executive highchair. It reclines. It has a premium cup holder.",
+      "duration_s": 8.2,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
@@ -537,7 +537,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Three hundred and eighty days! Barry still calls me the new guy.",
+      "dialog": "Three hundred and eighty-six days! Barry still calls me the new guy.",
       "duration_s": 7.5,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -743,7 +743,7 @@
     {
       "n": 49,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler lifts her sippy cup in Barry's direction, dry, pastel breakroom with a low counter",
+      "shot_prompt": "Medium shot, centred, the toddler lifts her sippy cup toward the doorway, dry, pastel breakroom with a low counter",
       "characters_in_shot": [
         "margot"
       ],
@@ -959,7 +959,7 @@
     }
   },
   "aspect": "16:9",
-  "duration_target_s": 364.5,
+  "duration_target_s": 366.4,
   "target_platforms": [
     "youtube_longform"
   ],
@@ -1054,13 +1054,13 @@
     },
     {
       "status": "scripted",
-      "at": "2026-11-06T12:24:45-05:00",
+      "at": "2026-11-06T12:30:57-05:00",
       "by": "opus:director",
       "note": "Rewritten by the Opus creative pass 2026-11-06 (dialog, structure, FLUX shot prompts). Prior gate void; re-gate required."
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T12:24:45-05:00",
+  "updated_at": "2026-11-06T12:30:57-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

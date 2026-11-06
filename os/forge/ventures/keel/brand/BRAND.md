@@ -16,13 +16,13 @@ Nothing in `v1/` was changed. The app adopts this kit in a later, separate pass 
 
 **Who it is for** (from `ANGLE-2026-11-06.md`): a founder or solo exec with no human EA, whose inbox holds what they can't afford an agent to mishandle: a raise in progress, investors and the board, client-confidential mail. They have refused, revoked or never granted an AI tool the right to send.
 
-**What the brand claims, and only this.** Each claim is backed by code and a test today:
+**What the brand claims, and only this.** Each claim is in the code today; the test behind each is named where one was checked:
 
 | Claim | Where it's true |
 |---|---|
 | It cannot send, forward, label or delete. | Grant is `openid email gmail.readonly calendar.readonly`; a token with any other scope is revoked and refused (`tests/crypto-oauth.test.ts`). |
 | It never picks who a reply goes to. | `to` comes from the thread's own headers (`tests/handoff.test.ts`). |
-| It won't make up a date, a number or a promise. | A draft with a `[[fill: ...]]` marker can't be approved. |
+| It won't make up a date, a number or a promise. | A draft with a `[[fill: ...]]` marker can't be approved (`FILL_IN_RE`). The ANGLE pass did not check test coverage of this gate; confirm it before marketing copy leans on it. |
 | It shows everything it learned about you, with sources, and you can delete any of it. | "What Keel knows about you" (personal 18/18). |
 | Mail bodies are gone within 24 hours. | Retention purge. |
 
