@@ -228,3 +228,6 @@ Status values: queued / clerk / seats / tally / verdict / done.
   19:41 SEALED r1-thiel.md sha256 0c5b7ccbf96fb717ac3bc4664930b8a22e184a6f81b912ef22ede99f51c2e304 (pre = post); vote block valid
   (evidence x7). ~83k tokens, 2.7 min. Then **1,267 MB free, commit 91.3% (BELOW)**, AC 62%: bezos HELD on the two-read watch.
   **Resume point: defense-intel seat 3 bezos (sealed 2/7: graham, thiel; ledger .sealed-2026-11-04/hashes.json).**
+  After 19:41 Claude Code's low-memory reaper KILLED the two-read watch while the seat sat idle. Per the harness it is not re-armed without
+  Kenneth's say-so. Nothing in flight. **Resume point: defense-intel seat 3 bezos (sealed 2/7: graham, thiel)**; dispatch on Kenneth's
+  "go" once on AC + >=1,500 MB.
