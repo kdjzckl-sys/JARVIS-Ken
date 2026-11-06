@@ -223,3 +223,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   Seal dir will be os/forge/ventures/defense-intel/council/.sealed-2026-11-04/. **Resume point: defense-intel seat 1 graham (sealed 0/7).**
   19:34:59 the watch CLEARED (1,813 MB, AC). 19:35:07 re-check 1,839 MB, commit 88.2%, AC 53%: **seat 1 graham DISPATCHED** (exact template;
   the run dir held only PITCH + FACTS). If the seat dies or stalls with no r1-graham.md, re-dispatch fresh; a partial file gets deleted first.
+  19:38 SEALED r1-graham.md sha256 08fb091d7cf86636ae66a540b7a5d5139a67cd7bd8086f119e7fcab884547b76 (pre = post); vote block valid
+  (evidence x9). ~90k tokens, 3.0 min. 1,827 MB ok, AC 58%: **seat 2 thiel DISPATCHED**.
