@@ -39,6 +39,15 @@
   - **Poster:** gets an `upload-post` adapter. The YT/IG/FB direct adapters stay as a dormant fallback.
   - **Ultron findings that no longer matter:** IG Blob hosting, YT private-only, Meta app. The approval-binding P1, the ledger location and the live-switch P2s still apply.
 
+**Ultron fix pass applied 2026-11-06 (Stark, free stack, $0, dry-run only; awaiting Ultron re-audit):**
+- P1 approval bound to the spec: `build/distribution/approve.mjs` stores `compliance.approved_spec_sha256`; `enqueue.mjs` and the poster recompute it and refuse on any spec edit. Contract in `contracts/queue.md` §4; schema gained the optional hash field.
+- P2 ambiguous final upload step holds (`ambiguous` ledger event, `clear-hold.mjs` / `mark-posted.mjs` to release).
+- P2 ledger moved to `%LOCALAPPDATA%\jarvis\ai-baby-reels\poster-state.jsonl`.
+- P2 live switches and `NAPTIME_ROUTE` read from `secrets.env` only.
+- P2 analytics uses `YT_READ_REFRESH_TOKEN` (`get-youtube-token.mjs --read`), `IG_READ_TOKEN`, `FB_READ_TOKEN`, never the posting tokens.
+- Upload-Post adapter added (`uploadPost` in `adapters.mjs`), the default route, dry-run only. Request shape UNVERIFIED (no account). Direct YT/IG/FB adapters dormant behind `NAPTIME_ROUTE=direct`.
+- Tests: `node build/distribution/selftest.mjs` 47/47, `node --test build/gate/gate.test.mjs` 18/18, `node build/growth/selftest.mjs` all pass.
+
 **Open asks to Kenneth:**
 1. Buy ElevenLabs Starter ($5/mo) and $10–20 of video credits (new GCP project with a quota cap, or fal.ai).
 2. Create the 4 accounts per `channel/ACCOUNT-SHEET.md`. The YouTube handle is `@naptimenetworktv`.

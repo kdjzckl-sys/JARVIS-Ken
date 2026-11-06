@@ -24,3 +24,49 @@ Spread: nap-time-pod x10, diaper-and-co x6, street-smalls x4.
 18. abr-20261115-02 | street-smalls | interview | Street Smalls Ep 4: The Coworker Who Takes Credit | "Coworker takes credit. What do I do?" (17.8s)
 19. abr-20261116-01 | nap-time-pod | podcast | Remote Work Is Naps With Plausible Deniability | "Remote work is naps with deniability" (22.7s)
 20. abr-20261116-02 | diaper-and-co | adult-job | Diaper & Co. Ep 6: Mandatory Fun | "Mandatory fun starts at 3:00 p.m." (20.2s)
+
+## Library batch 2: reels 21-50 (2026-11-17 to 2026-12-01)
+
+Written 2026-11-06 on the free stack (Cloudflare FLUX stills, Remotion, free Gemini TTS; no hero_clip, no paid vendor). All status `scripted`, schema-valid, <= 1.8 w/s per beat, `build/gate/gate.mjs` deterministic checks pass (similarity_max recorded in each spec). Slots follow `analytics/CALENDAR.md`: 09:00 `nap-time-pod`, 18:00 rotating `diaper-and-co` / `street-smalls`. Music mode `none` until a venture bed exists.
+
+Spread: nap-time-pod x15, diaper-and-co x8, street-smalls x7.
+
+21. abr-20261117-01 | nap-time-pod | podcast | Free Trials Are Long-Term Relationships | "Free trials are long-term relationships." (26.5s)
+22. abr-20261117-02 | diaper-and-co | adult-job | Diaper & Co. Ep 7: Standing Desk Day | "Standing desks. For toddlers." (26.6s)
+23. abr-20261118-01 | nap-time-pod | podcast | The Tip Screen Is a Personality Test | "The tip screen is a personality test." (26s)
+24. abr-20261118-02 | street-smalls | interview | Street Smalls Ep 5: Should I Buy a House? | "Should I buy a house?" (17.1s)
+25. abr-20261119-01 | nap-time-pod | podcast | A Gym Membership Is a Monthly Donation | "A gym membership is a donation." (24.2s)
+26. abr-20261119-02 | diaper-and-co | adult-job | Diaper & Co. Ep 8: The Open Door Policy | "Open door policy. Forty visits. Zero knocks." (26.7s)
+27. abr-20261120-01 | nap-time-pod | podcast | Brunch Is Breakfast With a Markup | "Brunch is breakfast with a markup." (24s)
+28. abr-20261120-02 | street-smalls | interview | Street Smalls Ep 6: How to Stop Scrolling at Midnight | "How do I stop scrolling at midnight?" (19s)
+29. abr-20261121-01 | nap-time-pod | podcast | Reply All Is a Public Confession | "Reply all is a public confession." (27.8s)
+30. abr-20261121-02 | diaper-and-co | adult-job | Diaper & Co. Ep 9: The Budget Freeze | "Budget freeze. Gus laminated everything." (26.5s)
+31. abr-20261122-01 | nap-time-pod | podcast | Credit Scores Are Report Cards for Adults | "Credit scores are report cards for adults." (26.5s)
+32. abr-20261122-02 | street-smalls | interview | Street Smalls Ep 7: How to Deal With a Bad Boss | "How do I deal with a bad boss?" (15.2s)
+33. abr-20261123-01 | nap-time-pod | podcast | Open Offices Are Group Naps Without Blankets | "Open offices are group naps without blankets." (25.3s)
+34. abr-20261123-02 | diaper-and-co | adult-job | Diaper & Co. Ep 10: Casual Friday | "Casual Friday. Barry wears two ties." (28s)
+35. abr-20261124-01 | nap-time-pod | podcast | A Calendar Invite Is an Ambush With a Link | "A calendar invite is an ambush." (26.5s)
+36. abr-20261124-02 | street-smalls | interview | Street Smalls Ep 8: Should I Go Back to School? | "Should I go back to school?" (17.1s)
+37. abr-20261125-01 | nap-time-pod | podcast | Every Side Hustle Thinks It Is a Startup | "Every side hustle thinks it is a startup." (24.6s)
+38. abr-20261125-02 | diaper-and-co | adult-job | Diaper & Co. Ep 11: The Org Chart | "Org chart: Barry's the trunk." (27.3s)
+39. abr-20261126-01 | nap-time-pod | podcast | Let's Grab Coffee Is Not a Plan | "Let's grab coffee is not a plan." (26.6s)
+40. abr-20261126-02 | street-smalls | interview | Street Smalls Ep 9: How Much Should I Save Each Month? | "How much should I save each month?" (18.3s)
+41. abr-20261127-01 | nap-time-pod | podcast | Black Friday Means Spend More to Save | "Black Friday means spend more to save." (25.4s)
+42. abr-20261127-02 | diaper-and-co | adult-job | Diaper & Co. Ep 12: The Corner Office | "Corner office. Literally a corner." (26.6s)
+43. abr-20261128-01 | nap-time-pod | podcast | A Gift Card Is a Polite IOU | "A gift card is a polite IOU." (26.5s)
+44. abr-20261128-02 | street-smalls | interview | Street Smalls Ep 10: How Do I Say No to Plans? | "How do I say no to plans?" (19s)
+45. abr-20261129-01 | nap-time-pod | podcast | Self-Checkout Makes the Customer an Employee | "Self-checkout makes the customer an employee." (24.1s)
+46. abr-20261129-02 | diaper-and-co | adult-job | Diaper & Co. Ep 13: The Email Signature | "Barry has a fourteen-line email signature." (26.7s)
+47. abr-20261130-01 | nap-time-pod | podcast | Organizing Your To-Do List Is Procrastinating | "Organizing your to-do list is procrastinating." (24.7s)
+48. abr-20261130-02 | street-smalls | interview | Street Smalls Ep 11: Can I Eat Lunch at My Desk? | "Can I eat lunch at my desk?" (19s)
+49. abr-20261201-01 | nap-time-pod | podcast | Out of Office Means Still Reading | "Out of office means still reading." (23.6s)
+50. abr-20261201-02 | diaper-and-co | adult-job | Diaper & Co. Ep 14: The Year-End Bonus | "Year-end bonus: one gold sticker." (26.7s)
+
+## Long-form episodes (YouTube, 16:9)
+
+Format rules in `longform/FORMATS.md`. Status `scripted`; first-post dates are plan dates and stay gated on the day-7 floor (STRATEGY section 5).
+
+L1. abr-20261118-L01 | diaper-and-co-longform | longform-episode | Diaper & Co. Special: The Q4 Reckoning | "Q4 Reckoning: the board arrives tonight." (395.6s, 51 beats)
+L2. abr-20261125-L02 | diaper-and-co-longform | longform-episode | Diaper & Co. Special: Margot Visits the Office | "Margot brings her microphone to the office." (372.4s, 52 beats)
+L3. abr-20261202-L03 | diaper-and-co-longform | longform-episode | Diaper & Co. Special: The Rebrand | "Barry rebrands the whole company." (369.7s, 52 beats)
+L4. abr-20261209-L04 | diaper-and-co-longform | longform-episode | Diaper & Co. Special: Gus's Big Promotion | "Gus may get promoted. Nobody's ready." (369.4s, 49 beats)
