@@ -233,3 +233,6 @@ Status values: queued / clerk / seats / tally / verdict / done.
   "go" once on AC + >=1,500 MB.
 - 11-06 08:03 Kenneth "go". 2,302 MB free, commit 91.9%, battery 51% on battery (AC Offline), Kenneth at the box (same call as 11-05 14:05).
   Run dir held only PITCH + FACTS. **seat 3 bezos DISPATCHED** (exact template). Sealed 2/7 (graham, thiel).
+  08:07 SEALED r1-bezos.md (hash in .sealed-2026-11-04/hashes.json; pre = post; vote block valid). Then the handoff pulse read DANGER
+  (1,767 MB free, commit 93%, battery 50% on battery): jobs HELD, no subagent until it clears.
+  **Resume point: defense-intel seat 4 jobs (sealed 3/7: graham, thiel, bezos).** Nothing in flight.
