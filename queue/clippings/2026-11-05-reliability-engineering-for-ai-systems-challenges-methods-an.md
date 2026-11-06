@@ -2,7 +2,7 @@
 source_id: 2026-11-05-reliability-engineering-for-ai-systems-challenges-methods-an
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-05-reliability-engineering-for-ai-systems-challenges-methods-an.md
 queued: 2026-11-05 22:09:03
-status: pending
+status: ingested
 ---
 
 # Brief: Reliability Engineering for AI Systems

@@ -427,3 +427,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-05)
 - [2026-11-05 22:05] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-11-05 22:09] clipping ingested (auto): **Reliability Engineering for AI Systems: Challenges, Methods, and Directions**
