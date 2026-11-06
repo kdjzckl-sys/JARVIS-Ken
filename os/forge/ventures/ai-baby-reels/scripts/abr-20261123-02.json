@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261123-02",
+  "series": "diaper-and-co",
+  "episode": 10,
+  "template": "adult-job",
+  "title": "Diaper & Co. Ep 10: Casual Friday",
+  "premise": "Barry reads casual Friday as permission to wear two ties and Lolo files the second tie.",
+  "premise_key": "barry-casual-friday-wears-two-ties",
+  "topic_tags": [
+    "office",
+    "dress-code"
+  ],
+  "cast": [
+    "barry",
+    "gus",
+    "lolo"
+  ],
+  "hook": {
+    "text": "Casual Friday. Barry wears two ties.",
+    "frame1_visual": "Barry at the head of the breakroom table wearing two neckties layered over his onesie, arms spread proudly."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry spreads his arms, two ties layered over his onesie.",
+      "characters_in_shot": [
+        "barry",
+        "gus",
+        "lolo"
+      ],
+      "speaker": "barry",
+      "dialog": "Casual Friday. I'm wearing two ties.",
+      "duration_s": 3.8,
+      "camera": "two_shot",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": "Casual Friday. Barry wears two ties.",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo, clipboard raised, calm.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Casual means no tie, Barry.",
+      "duration_s": 3.2,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry flicks the second tie with one finger.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "It's a casual tie. Look.",
+      "duration_s": 3.2,
+      "camera": "static_medium",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus twirls once, lanyard swinging.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "I wore my striped onesie. Casual!",
+      "duration_s": 3.8,
+      "camera": "slow_push_in",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo writes a note on her clipboard.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Gus, that is your uniform.",
+      "duration_s": 3.2,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 6,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry slowly loosens one tie, dramatic.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "I'm taking off one tie.",
+      "duration_s": 3.2,
+      "camera": "over_shoulder",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 7,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo holds out a tiny folder, polite and firm.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "The second tie goes in the file.",
+      "duration_s": 4.4,
+      "camera": "static_medium",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 8,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry gazes into the distance, tie still perfectly straight.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Casual Friday. Two ties. Radical.",
+      "duration_s": 3.2,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "barry": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.9
+    },
+    "lolo": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    },
+    "gus": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1.05
+    }
+  },
+  "aspect": "9:16",
+  "duration_target_s": 28,
+  "target_platforms": [
+    "youtube_shorts",
+    "tiktok",
+    "instagram_reels",
+    "facebook_reels"
+  ],
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 3,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "none",
+    "track": null,
+    "license": null,
+    "gain_db": -22
+  },
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#DiaperAndCo",
+    "#officehumor",
+    "#casualfriday"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nBarry reads casual Friday as permission to wear two ties and Lolo files the second tie.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #officehumor #casualfriday",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0.002,
+    "similarity_against": [
+      "abr-20261114-01",
+      "abr-20261114-02",
+      "abr-20261115-01",
+      "abr-20261115-02",
+      "abr-20261116-01",
+      "abr-20261116-02",
+      "abr-20261117-01",
+      "abr-20261117-02",
+      "abr-20261118-01",
+      "abr-20261118-02",
+      "abr-20261118-L01",
+      "abr-20261119-01",
+      "abr-20261119-02",
+      "abr-20261120-01",
+      "abr-20261120-02",
+      "abr-20261121-01",
+      "abr-20261121-02",
+      "abr-20261122-01",
+      "abr-20261122-02",
+      "abr-20261123-01"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: schema, banned-term scan, word-rate (<=1.8 w/s) and similarity checks passed (build/gate/gate.mjs deterministic). Judgment booleans left null for the gate judge. Free stack: stills + Remotion, no hero_clip, no paid vendor."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": "Schema-valid; voice_id null until registry lock. Free stack: all beats still_motion."
+    }
+  ],
+  "created_at": "2026-11-06T10:40:00-05:00",
+  "updated_at": "2026-11-06T10:40:00-05:00",
+  "author": "creative-library"
+}

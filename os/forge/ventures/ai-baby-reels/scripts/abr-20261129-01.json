@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261129-01",
+  "series": "nap-time-pod",
+  "episode": 23,
+  "template": "podcast",
+  "title": "Self-Checkout Makes the Customer an Employee",
+  "premise": "Lolo scanned, bagged and audited her own groceries, and Margot asks who is paying her.",
+  "premise_key": "lolo-self-checkout-unpaid-work-receipt",
+  "topic_tags": [
+    "shopping",
+    "work"
+  ],
+  "cast": [
+    "margot",
+    "lolo"
+  ],
+  "hook": {
+    "text": "Self-checkout makes the customer an employee.",
+    "frame1_visual": "Margot mid-sentence at her mic, Lolo opposite holding a long paper receipt that curls down to the floor."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot at her mic, Lolo opposite holding a long receipt.",
+      "characters_in_shot": [
+        "margot",
+        "lolo"
+      ],
+      "speaker": "margot",
+      "dialog": "Self-checkout makes the customer an employee.",
+      "duration_s": 3.8,
+      "camera": "two_shot",
+      "location": "pod_studio",
+      "onscreen_text": "Self-checkout makes the customer an employee.",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo ticks items off on her clipboard.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "I scanned. I bagged. I audited.",
+      "duration_s": 3.8,
+      "camera": "close_up",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot, flat stare.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Did they pay you?",
+      "duration_s": 2.5,
+      "camera": "static_medium",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo holds up the long receipt, calm.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "They gave me a receipt. Unsigned.",
+      "duration_s": 3.8,
+      "camera": "slow_push_in",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot tilts her head, glasses glinting.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Did anyone say thank you?",
+      "duration_s": 3.2,
+      "camera": "close_up",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 6,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo smiles politely, quietly menacing.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "The machine said unexpected item.",
+      "duration_s": 3.2,
+      "camera": "over_shoulder",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 7,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot looks into the camera and exhales.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Self-checkout. Unpaid work with a receipt.",
+      "duration_s": 3.8,
+      "camera": "static_medium",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "margot": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    },
+    "lolo": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    }
+  },
+  "aspect": "9:16",
+  "duration_target_s": 24.1,
+  "target_platforms": [
+    "youtube_shorts",
+    "tiktok",
+    "instagram_reels",
+    "facebook_reels"
+  ],
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 3,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "none",
+    "track": null,
+    "license": null,
+    "gain_db": -22
+  },
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#NapTimePod",
+    "#selfcheckout",
+    "#unpaidwork",
+    "#podcastclips"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nLolo scanned, bagged and audited her own groceries, and Margot asks who is paying her.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #NapTimePod #selfcheckout #unpaidwork #podcastclips",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0,
+    "similarity_against": [
+      "abr-20261119-02",
+      "abr-20261120-01",
+      "abr-20261120-02",
+      "abr-20261121-01",
+      "abr-20261121-02",
+      "abr-20261122-01",
+      "abr-20261122-02",
+      "abr-20261123-01",
+      "abr-20261123-02",
+      "abr-20261124-01",
+      "abr-20261124-02",
+      "abr-20261125-01",
+      "abr-20261125-02",
+      "abr-20261125-L02",
+      "abr-20261126-01",
+      "abr-20261126-02",
+      "abr-20261127-01",
+      "abr-20261127-02",
+      "abr-20261128-01",
+      "abr-20261128-02"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: schema, banned-term scan, word-rate (<=1.8 w/s) and similarity checks passed (build/gate/gate.mjs deterministic). Judgment booleans left null for the gate judge. Free stack: stills + Remotion, no hero_clip, no paid vendor."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": "Schema-valid; voice_id null until registry lock. Free stack: all beats still_motion."
+    }
+  ],
+  "created_at": "2026-11-06T10:40:00-05:00",
+  "updated_at": "2026-11-06T10:40:00-05:00",
+  "author": "creative-library"
+}

@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261124-01",
+  "series": "nap-time-pod",
+  "episode": 18,
+  "template": "podcast",
+  "title": "A Calendar Invite Is an Ambush With a Link",
+  "premise": "Gus accepted a ninety-minute quick sync with no agenda and fourteen maybes, and Margot calls the invite an ambush.",
+  "premise_key": "gus-quick-sync-ninety-minutes-no-agenda",
+  "topic_tags": [
+    "meetings",
+    "office"
+  ],
+  "cast": [
+    "margot",
+    "gus"
+  ],
+  "hook": {
+    "text": "A calendar invite is an ambush.",
+    "frame1_visual": "Margot mid-sentence at her mic, Gus holding up a phone showing an enormous calendar block labeled Quick Sync."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot at her mic, Gus opposite holding up a phone with a huge calendar block.",
+      "characters_in_shot": [
+        "margot",
+        "gus"
+      ],
+      "speaker": "margot",
+      "dialog": "A calendar invite is an ambush.",
+      "duration_s": 3.8,
+      "camera": "two_shot",
+      "location": "pod_studio",
+      "onscreen_text": "A calendar invite is an ambush.",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus shows the phone proudly.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Mine says Quick sync. Ninety minutes.",
+      "duration_s": 3.8,
+      "camera": "close_up",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot, flat, glasses glinting.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "No agenda. No description. Just vibes.",
+      "duration_s": 3.8,
+      "camera": "static_medium",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus counts on tiny fingers, smiling.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Fourteen people said maybe.",
+      "duration_s": 2.5,
+      "camera": "slow_push_in",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot sips her COLD BREW sippy cup.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Maybe is how you decline politely.",
+      "duration_s": 3.8,
+      "camera": "close_up",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 6,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus holds up the phone, beaming, sticky note on forehead.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "I accepted. With a heart emoji.",
+      "duration_s": 3.8,
+      "camera": "over_shoulder",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 7,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot looks into the camera and exhales slowly.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "A calendar invite. An ambush with a link.",
+      "duration_s": 5,
+      "camera": "static_medium",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "margot": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    },
+    "gus": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1.05
+    }
+  },
+  "aspect": "9:16",
+  "duration_target_s": 26.5,
+  "target_platforms": [
+    "youtube_shorts",
+    "tiktok",
+    "instagram_reels",
+    "facebook_reels"
+  ],
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 3,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "none",
+    "track": null,
+    "license": null,
+    "gain_db": -22
+  },
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#NapTimePod",
+    "#meetings",
+    "#calendar",
+    "#podcastclips"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nGus accepted a ninety-minute quick sync with no agenda and fourteen maybes, and Margot calls the invite an ambush.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #NapTimePod #meetings #calendar #podcastclips",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0.015,
+    "similarity_against": [
+      "abr-20261114-02",
+      "abr-20261115-01",
+      "abr-20261115-02",
+      "abr-20261116-01",
+      "abr-20261116-02",
+      "abr-20261117-01",
+      "abr-20261117-02",
+      "abr-20261118-01",
+      "abr-20261118-02",
+      "abr-20261118-L01",
+      "abr-20261119-01",
+      "abr-20261119-02",
+      "abr-20261120-01",
+      "abr-20261120-02",
+      "abr-20261121-01",
+      "abr-20261121-02",
+      "abr-20261122-01",
+      "abr-20261122-02",
+      "abr-20261123-01",
+      "abr-20261123-02"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: schema, banned-term scan, word-rate (<=1.8 w/s) and similarity checks passed (build/gate/gate.mjs deterministic). Judgment booleans left null for the gate judge. Free stack: stills + Remotion, no hero_clip, no paid vendor."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": "Schema-valid; voice_id null until registry lock. Free stack: all beats still_motion."
+    }
+  ],
+  "created_at": "2026-11-06T10:40:00-05:00",
+  "updated_at": "2026-11-06T10:40:00-05:00",
+  "author": "creative-library"
+}

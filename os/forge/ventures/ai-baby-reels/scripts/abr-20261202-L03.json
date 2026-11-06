@@ -1,0 +1,942 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261202-L03",
+  "series": "diaper-and-co-longform",
+  "episode": 3,
+  "template": "longform-episode",
+  "title": "Diaper & Co. Special: The Rebrand",
+  "premise": "Barry orders a rebrand for the new year, Gus designs a smiley logo, and Lolo writes ninety-two pages of brand guidelines.",
+  "premise_key": "diaper-co-rebrand-sad-smiley-logo",
+  "topic_tags": [
+    "office",
+    "branding",
+    "special"
+  ],
+  "cast": [
+    "barry",
+    "gus",
+    "lolo"
+  ],
+  "hook": {
+    "text": "Barry rebrands the whole company.",
+    "frame1_visual": "Boardroom whiteboard with a giant crayon-drawn smiley face wearing a tiny tie, Barry staring at it from his chair with a dubious expression."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "still_motion",
+      "shot_prompt": "Wide establishing shot of the office with a tree-shaped org chart on the wall and a taped-off corner.",
+      "characters_in_shot": [],
+      "speaker": "narrator",
+      "dialog": "Previously, at Diaper and Co. A tree became the org chart, and a corner became an office.",
+      "duration_s": 11.8,
+      "camera": "wide_establishing",
+      "location": "diaper_co_office",
+      "onscreen_text": "Barry rebrands the whole company.",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow push-in on a tall stack of fat crayons on a conference table.",
+      "characters_in_shot": [],
+      "speaker": "narrator",
+      "dialog": "Tonight, a new year looms. Barry has called for a rebrand. The intern has called for crayons.",
+      "duration_s": 11.8,
+      "camera": "slow_pull_out",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "title_card",
+      "shot_prompt": "Title card, bold white nap-bold lettering on a warm gradient: DIAPER & CO.  EPISODE 3: THE REBRAND",
+      "characters_in_shot": [],
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 4,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
+      "onscreen_text": "DIAPER & CO. - EPISODE 3: THE REBRAND",
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry at the head of the boardroom table, tie perfectly straight.",
+      "characters_in_shot": [
+        "barry",
+        "gus",
+        "lolo"
+      ],
+      "speaker": "barry",
+      "dialog": "Team. We are rebranding. New logo, new tagline, same unshakeable nap schedule.",
+      "duration_s": 8.3,
+      "camera": "two_shot",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus unveils a crayon drawing of a smiley in a tiny tie.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "I designed the logo already! It is a smiley face with a tie.",
+      "duration_s": 9,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 6,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow push-in on Barry, half-lidded.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "A smiley face. With a tie. That is either genius or a lawsuit.",
+      "duration_s": 9,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 7,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo raises her clipboard, calm.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "It is a trademark risk, Barry. Smiley faces are everywhere. I checked.",
+      "duration_s": 8.3,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 8,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus points at the drawn briefcase, bursting with pride.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "But mine has a tie! And a tiny little briefcase!",
+      "duration_s": 6.9,
+      "camera": "over_shoulder",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 9,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry turns his tiny chair toward Lolo.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Dolores, how do we protect a smiley with a briefcase?",
+      "duration_s": 6.9,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 10,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo, expression perfectly neutral.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "We make it sadder. Briefcase optional. Eyebrows mandatory.",
+      "duration_s": 5.6,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 11,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus gasps, lanyard swinging.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Sadder? But I am the intern! We are the happy ones!",
+      "duration_s": 7.6,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 12,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up on Barry, deadpan.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Gus, in business, happiness is a liability. Sadder. Eyebrows down.",
+      "duration_s": 6.9,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 13,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus draws on a whiteboard with a fat crayon and the smiley slowly frowns.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 5,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 14,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo at her HR desk beside a thick stack of laminated pages.",
+      "characters_in_shot": [
+        "lolo",
+        "barry"
+      ],
+      "speaker": "lolo",
+      "dialog": "I have drafted the brand guidelines. They are ninety-two pages.",
+      "duration_s": 6.9,
+      "camera": "two_shot",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 15,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry flips the cover with one finger.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Ninety-two pages? Dolores, that is a manifesto, not guidelines.",
+      "duration_s": 6.3,
+      "camera": "over_shoulder",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 16,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo taps the stack with a tiny pen.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Page four covers the tie. Page nine covers the correct shade of lavender.",
+      "duration_s": 9,
+      "camera": "close_up",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 17,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus holds up three crayons, hopeful.",
+      "characters_in_shot": [
+        "gus",
+        "lolo"
+      ],
+      "speaker": "gus",
+      "dialog": "What shade is correct? I used three. Is that three too many?",
+      "duration_s": 8.3,
+      "camera": "two_shot",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 18,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo, polite and menacing.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Gus, you used all three. They are called crayon, crayon, and crayon.",
+      "duration_s": 8.3,
+      "camera": "close_up",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 19,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry gazes at a color swatch board, grave.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Fine. Lavender is safe. Navy is serious. Red is power, but only for ties.",
+      "duration_s": 9.7,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 20,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus clutches the gold sticker, glowing.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "And gold? For the watch? And the stickers? And the future?",
+      "duration_s": 7.6,
+      "camera": "slow_push_in",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 21,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry taps his gold watch, solemn.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Gold is reserved. For me. And for sticker-based compensation.",
+      "duration_s": 6.3,
+      "camera": "over_shoulder",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 22,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo stamps the page with a tiny stamp.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Page twelve. Gold is a premium tier. It is documented.",
+      "duration_s": 6.9,
+      "camera": "close_up",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 23,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow pan across the brand guidelines spread over a tiny desk: color chips, a tie diagram, a crayon legend.",
+      "characters_in_shot": [],
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 5,
+      "camera": "slow_push_in",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 24,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry pins a blank flip chart to an easel while Gus hands him a fat marker and Lolo watches with her clipboard.",
+      "characters_in_shot": [
+        "barry",
+        "gus",
+        "lolo"
+      ],
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 5,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 25,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry points at a flip chart, grand.",
+      "characters_in_shot": [
+        "barry",
+        "gus",
+        "lolo"
+      ],
+      "speaker": "barry",
+      "dialog": "Tagline time. Gus, you start. Be bold. Be brief. Be billable.",
+      "duration_s": 7.6,
+      "camera": "two_shot",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 26,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus spreads his arms wide, radiant.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Diaper and Co.! We are all in this together, and also at lunch!",
+      "duration_s": 9,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 27,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo crosses a line out on her clipboard.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Too long. Too friendly. Includes lunch. Next.",
+      "duration_s": 5.5,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 28,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up on Barry, deadpan.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Mine is Sleep Responsibly. Lead Boldly.",
+      "duration_s": 5.5,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 29,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo looks over her clipboard.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Barry, you are allowed to sleep. You are not allowed to lead boldly.",
+      "duration_s": 9,
+      "camera": "over_shoulder",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 30,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus tilts his head, sincere.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "What about: We Circle Back After Naps?",
+      "duration_s": 5.5,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 31,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow push-in on Barry, almost moved.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Gus. That is... actually the whole company.",
+      "duration_s": 5.5,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 32,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo writes WE CIRCLE BACK AFTER NAPS on the flip chart in tall crayon letters while Barry studies it, grave.",
+      "characters_in_shot": [
+        "barry",
+        "lolo"
+      ],
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 5,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 33,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo flips to a tabbed page.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "It is also on page forty-one. Under catchphrases. I wrote it down.",
+      "duration_s": 8.3,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 34,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry nods once, final.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Then it is settled. We Circle Back After Naps. Print it.",
+      "duration_s": 7.6,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 35,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus bounces on his toes.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Printing! Do I get to use the copier? Just a little?",
+      "duration_s": 7.6,
+      "camera": "over_shoulder",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 36,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo holds up a single finger.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "No. Absolutely not. We remember the copier.",
+      "duration_s": 5.5,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 37,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry stares into the middle distance, grave.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "We remember the copier. We will always remember the copier.",
+      "duration_s": 6.9,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 38,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus pushes a small cart stacked with freshly printed taglines down the corridor while Lolo trails behind with a checklist.",
+      "characters_in_shot": [
+        "gus",
+        "lolo"
+      ],
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 5,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 39,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus holds up a tiny gold sticker to the light and quietly admires it.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 4,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 40,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo and Gus hang a cloth over a poster while Barry waits in his chair, tie perfectly straight, bottle in hand.",
+      "characters_in_shot": [
+        "lolo",
+        "gus",
+        "barry"
+      ],
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 5,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 41,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus pulls a cloth off a poster, flourishing.",
+      "characters_in_shot": [
+        "gus",
+        "barry",
+        "lolo"
+      ],
+      "speaker": "gus",
+      "dialog": "Here is the reveal! Everyone, please look at the logo, together!",
+      "duration_s": 7.6,
+      "camera": "two_shot",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 42,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry studies the poster, deadpan.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "It is a sad smiley. With a tie. And a briefcase.",
+      "duration_s": 7.6,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 43,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo ticks a checkbox on her clipboard.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Eyebrows are down. Briefcase is in. Trademark risk is acceptable.",
+      "duration_s": 6.9,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 44,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus points between the poster and Barry, delighted.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "He looks like Barry!",
+      "duration_s": 5.5,
+      "camera": "over_shoulder",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 45,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up on Barry, a faint smile.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "He looks like leadership. Gus, that is the nicest thing you have ever said.",
+      "duration_s": 9.7,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 46,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo writes in crayon, serene.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Please note: nobody is allowed to say that again. For the record.",
+      "duration_s": 8.3,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 47,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry sips from his bottle.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Dolores, approve the rebrand. And print one gold sticker for the logo.",
+      "duration_s": 8.3,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 48,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo stamps a form with a tiny stamp, final.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Approved. Noted. In crayon. The new year can begin.",
+      "duration_s": 6.3,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 49,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow pan across the finished sad-smiley logo printed on a tiny mug, a tiny banner and a tiny folder on the boardroom table.",
+      "characters_in_shot": [],
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 5,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 50,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus beams at the camera.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Happy new year, everybody! Is this a learning opportunity?",
+      "duration_s": 6.3,
+      "camera": "over_shoulder",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 51,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry looks into the camera, one slow blink.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Always, Gus. Always. Circle back after my nap.",
+      "duration_s": 5.6,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 52,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow pull-out from the poster of the sad smiley with a tie.",
+      "characters_in_shot": [],
+      "speaker": "narrator",
+      "dialog": "Next time on Diaper and Co. Gus gets his big promotion. Nobody is ready.",
+      "duration_s": 9.7,
+      "camera": "slow_pull_out",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "narrator": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    },
+    "barry": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.9
+    },
+    "gus": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1.05
+    },
+    "lolo": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    }
+  },
+  "aspect": "16:9",
+  "duration_target_s": 369.7,
+  "target_platforms": [
+    "youtube_longform"
+  ],
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 4,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "none",
+    "track": null,
+    "license": null,
+    "gain_db": -22
+  },
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#DiaperAndCo",
+    "#branding",
+    "#longform",
+    "#officehumor"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nBarry orders a rebrand for the new year, Gus designs a smiley logo, and Lolo writes ninety-two pages of brand guidelines.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #branding #longform #officehumor",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0.011,
+    "similarity_against": [
+      "abr-20261122-02",
+      "abr-20261123-01",
+      "abr-20261123-02",
+      "abr-20261124-01",
+      "abr-20261124-02",
+      "abr-20261125-01",
+      "abr-20261125-02",
+      "abr-20261125-L02",
+      "abr-20261126-01",
+      "abr-20261126-02",
+      "abr-20261127-01",
+      "abr-20261127-02",
+      "abr-20261128-01",
+      "abr-20261128-02",
+      "abr-20261129-01",
+      "abr-20261129-02",
+      "abr-20261130-01",
+      "abr-20261130-02",
+      "abr-20261201-01",
+      "abr-20261201-02"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: schema, banned-term scan, word-rate (<=1.8 w/s) and similarity checks passed (build/gate/gate.mjs deterministic). New scenes only, callbacks to the reel library, no clips reused. Judgment booleans left null for the gate judge. Free stack: stills + Remotion, no paid vendor."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": "Schema-valid; voice_id null until registry lock. Free stack: all beats still_motion."
+    }
+  ],
+  "created_at": "2026-11-06T10:40:00-05:00",
+  "updated_at": "2026-11-06T10:40:00-05:00",
+  "author": "creative-library",
+  "cost": {
+    "usd": 0,
+    "cost_ceiling_usd": 0
+  }
+}

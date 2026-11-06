@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261122-01",
+  "series": "nap-time-pod",
+  "episode": 16,
+  "template": "podcast",
+  "title": "Credit Scores Are Report Cards for Adults",
+  "premise": "Lolo has an eight hundred credit score and pays on the first, and Margot asks if it comes with a sticker.",
+  "premise_key": "lolo-credit-score-eight-hundred-report-card",
+  "topic_tags": [
+    "credit",
+    "money"
+  ],
+  "cast": [
+    "margot",
+    "lolo"
+  ],
+  "hook": {
+    "text": "Credit scores are report cards for adults.",
+    "frame1_visual": "Margot mid-sentence at her mic, Lolo opposite holding up a neat folded report card with a gold number on it."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot at her mic, deadpan, Lolo opposite with a folded card.",
+      "characters_in_shot": [
+        "margot",
+        "lolo"
+      ],
+      "speaker": "margot",
+      "dialog": "Credit scores are report cards for adults.",
+      "duration_s": 4.4,
+      "camera": "two_shot",
+      "location": "pod_studio",
+      "onscreen_text": "Credit scores are report cards for adults.",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo adjusts her pearl necklace, serene.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Mine is eight hundred. Naturally.",
+      "duration_s": 3.2,
+      "camera": "close_up",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot raises her sippy cup in a flat toast.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Gold star energy.",
+      "duration_s": 1.9,
+      "camera": "static_medium",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo taps her clipboard once, precise.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "I pay on the first. Never the second.",
+      "duration_s": 5,
+      "camera": "slow_push_in",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot tilts her head, curious but flat.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Does it come with a sticker?",
+      "duration_s": 3.8,
+      "camera": "close_up",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 6,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo smiles politely, quietly menacing.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "It comes with a lower interest rate.",
+      "duration_s": 4.4,
+      "camera": "over_shoulder",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 7,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot looks into the camera and sighs.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Report cards for adults. Sadly, useful.",
+      "duration_s": 3.8,
+      "camera": "static_medium",
+      "location": "pod_studio",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "margot": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    },
+    "lolo": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    }
+  },
+  "aspect": "9:16",
+  "duration_target_s": 26.5,
+  "target_platforms": [
+    "youtube_shorts",
+    "tiktok",
+    "instagram_reels",
+    "facebook_reels"
+  ],
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 3,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "none",
+    "track": null,
+    "license": null,
+    "gain_db": -22
+  },
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#NapTimePod",
+    "#creditscore",
+    "#adulting",
+    "#podcastclips"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nLolo has an eight hundred credit score and pays on the first, and Margot asks if it comes with a sticker.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #NapTimePod #creditscore #adulting #podcastclips",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0.028,
+    "similarity_against": [
+      "abr-20261112-02",
+      "abr-20261113-01",
+      "abr-20261113-02",
+      "abr-20261114-01",
+      "abr-20261114-02",
+      "abr-20261115-01",
+      "abr-20261115-02",
+      "abr-20261116-01",
+      "abr-20261116-02",
+      "abr-20261117-01",
+      "abr-20261117-02",
+      "abr-20261118-01",
+      "abr-20261118-02",
+      "abr-20261118-L01",
+      "abr-20261119-01",
+      "abr-20261119-02",
+      "abr-20261120-01",
+      "abr-20261120-02",
+      "abr-20261121-01",
+      "abr-20261121-02"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: schema, banned-term scan, word-rate (<=1.8 w/s) and similarity checks passed (build/gate/gate.mjs deterministic). Judgment booleans left null for the gate judge. Free stack: stills + Remotion, no hero_clip, no paid vendor."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": "Schema-valid; voice_id null until registry lock. Free stack: all beats still_motion."
+    }
+  ],
+  "created_at": "2026-11-06T10:40:00-05:00",
+  "updated_at": "2026-11-06T10:40:00-05:00",
+  "author": "creative-library"
+}

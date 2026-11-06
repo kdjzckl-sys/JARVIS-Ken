@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261120-02",
+  "series": "street-smalls",
+  "episode": 6,
+  "template": "interview",
+  "title": "Street Smalls Ep 6: How to Stop Scrolling at Midnight",
+  "premise": "The interviewer asks Margot how to stop scrolling at midnight and she answers with a very literal loop.",
+  "premise_key": "margot-street-stop-scrolling-midnight",
+  "topic_tags": [
+    "phones",
+    "sleep"
+  ],
+  "cast": [
+    "margot"
+  ],
+  "hook": {
+    "text": "How do I stop scrolling at midnight?",
+    "frame1_visual": "Margot on a sunny park path in her mustard cardigan, a plain foam microphone held into frame by an off-camera hand."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot on a sunny park path, deadpan, a plain foam microphone held toward her.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Put the phone in another room.",
+      "duration_s": 3.8,
+      "camera": "handheld_interview",
+      "location": "street_park",
+      "onscreen_text": "How do I stop scrolling at midnight?",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Over-the-shoulder shot of the interviewer hand holding the foam microphone toward Margot.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "interviewer",
+      "dialog": "I tried that. I got up.",
+      "duration_s": 3.8,
+      "camera": "over_shoulder",
+      "location": "street_park",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Margot, flat stare, one eyebrow raised.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Then put the room in another room.",
+      "duration_s": 4.4,
+      "camera": "static_medium",
+      "location": "street_park",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Over-the-shoulder shot of the interviewer hand extending the foam microphone.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "interviewer",
+      "dialog": "That does not make sense.",
+      "duration_s": 3.2,
+      "camera": "over_shoulder",
+      "location": "street_park",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up on Margot, one slow blink.",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Neither does scrolling at midnight. Goodnight.",
+      "duration_s": 3.8,
+      "camera": "close_up",
+      "location": "street_park",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "margot": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    },
+    "interviewer": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1
+    }
+  },
+  "aspect": "9:16",
+  "duration_target_s": 19,
+  "target_platforms": [
+    "youtube_shorts",
+    "tiktok",
+    "instagram_reels",
+    "facebook_reels"
+  ],
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 3,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "none",
+    "track": null,
+    "license": null,
+    "gain_db": -22
+  },
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#StreetSmalls",
+    "#streetinterview",
+    "#screentime"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nThe interviewer asks Margot how to stop scrolling at midnight and she answers with a very literal loop.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #StreetSmalls #streetinterview #screentime",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0,
+    "similarity_against": [
+      "abr-20261111-01",
+      "abr-20261111-02",
+      "abr-20261112-01",
+      "abr-20261112-02",
+      "abr-20261113-01",
+      "abr-20261113-02",
+      "abr-20261114-01",
+      "abr-20261114-02",
+      "abr-20261115-01",
+      "abr-20261115-02",
+      "abr-20261116-01",
+      "abr-20261116-02",
+      "abr-20261117-01",
+      "abr-20261117-02",
+      "abr-20261118-01",
+      "abr-20261118-02",
+      "abr-20261118-L01",
+      "abr-20261119-01",
+      "abr-20261119-02",
+      "abr-20261120-01"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: schema, banned-term scan, word-rate (<=1.8 w/s) and similarity checks passed (build/gate/gate.mjs deterministic). Judgment booleans left null for the gate judge. Free stack: stills + Remotion, no hero_clip, no paid vendor."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": "Schema-valid; voice_id null until registry lock. Free stack: all beats still_motion."
+    }
+  ],
+  "created_at": "2026-11-06T10:40:00-05:00",
+  "updated_at": "2026-11-06T10:40:00-05:00",
+  "author": "creative-library"
+}

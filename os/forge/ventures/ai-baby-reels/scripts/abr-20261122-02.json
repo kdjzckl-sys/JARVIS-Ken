@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261122-02",
+  "series": "street-smalls",
+  "episode": 7,
+  "template": "interview",
+  "title": "Street Smalls Ep 7: How to Deal With a Bad Boss",
+  "premise": "Lolo advises the interviewer to document everything and then document the documenting.",
+  "premise_key": "lolo-street-bad-boss-document-documenting",
+  "topic_tags": [
+    "career",
+    "management"
+  ],
+  "cast": [
+    "lolo"
+  ],
+  "hook": {
+    "text": "How do I deal with a bad boss?",
+    "frame1_visual": "Lolo on a busy city sidewalk with her clipboard, a plain foam microphone held into frame by an off-camera hand."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo on a busy city sidewalk, calm, clipboard raised, a plain foam microphone held toward her.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Document everything. Dates, times, tone.",
+      "duration_s": 3.2,
+      "camera": "handheld_interview",
+      "location": "street_city",
+      "onscreen_text": "How do I deal with a bad boss?",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Over-the-shoulder shot of the interviewer hand holding the foam microphone toward Lolo.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "interviewer",
+      "dialog": "And then what?",
+      "duration_s": 1.9,
+      "camera": "over_shoulder",
+      "location": "street_city",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo smiles politely, pearls catching the light.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Then document that you documented. Calmly.",
+      "duration_s": 3.8,
+      "camera": "static_medium",
+      "location": "street_city",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Over-the-shoulder shot of the interviewer hand extending the foam microphone.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "interviewer",
+      "dialog": "Does that actually help?",
+      "duration_s": 2.5,
+      "camera": "over_shoulder",
+      "location": "street_city",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up on Lolo, quietly menacing smile.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "No. But the folder is magnificent.",
+      "duration_s": 3.8,
+      "camera": "close_up",
+      "location": "street_city",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "lolo": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    },
+    "interviewer": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1
+    }
+  },
+  "aspect": "9:16",
+  "duration_target_s": 15.2,
+  "target_platforms": [
+    "youtube_shorts",
+    "tiktok",
+    "instagram_reels",
+    "facebook_reels"
+  ],
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 3,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "none",
+    "track": null,
+    "license": null,
+    "gain_db": -22
+  },
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#StreetSmalls",
+    "#streetinterview",
+    "#badboss"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nLolo advises the interviewer to document everything and then document the documenting.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #StreetSmalls #streetinterview #badboss",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0,
+    "similarity_against": [
+      "abr-20261113-01",
+      "abr-20261113-02",
+      "abr-20261114-01",
+      "abr-20261114-02",
+      "abr-20261115-01",
+      "abr-20261115-02",
+      "abr-20261116-01",
+      "abr-20261116-02",
+      "abr-20261117-01",
+      "abr-20261117-02",
+      "abr-20261118-01",
+      "abr-20261118-02",
+      "abr-20261118-L01",
+      "abr-20261119-01",
+      "abr-20261119-02",
+      "abr-20261120-01",
+      "abr-20261120-02",
+      "abr-20261121-01",
+      "abr-20261121-02",
+      "abr-20261122-01"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: schema, banned-term scan, word-rate (<=1.8 w/s) and similarity checks passed (build/gate/gate.mjs deterministic). Judgment booleans left null for the gate judge. Free stack: stills + Remotion, no hero_clip, no paid vendor."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": "Schema-valid; voice_id null until registry lock. Free stack: all beats still_motion."
+    }
+  ],
+  "created_at": "2026-11-06T10:40:00-05:00",
+  "updated_at": "2026-11-06T10:40:00-05:00",
+  "author": "creative-library"
+}

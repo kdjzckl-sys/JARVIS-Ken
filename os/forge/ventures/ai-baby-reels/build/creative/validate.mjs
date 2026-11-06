@@ -13,7 +13,7 @@ const ajv = new Ajv({ allErrors: true, strict: false, validateFormats: false });
 const validate = ajv.compile(JSON.parse(readFileSync(join(ROOT, 'contracts', 'reel-spec.schema.json'), 'utf8')));
 
 const BANNED = ['kids', 'for kids', 'nursery', 'baby song', 'toddler songs', 'cocomelon', 'real baby', 'newborn', 'hurt', 'crying', 'danger', 'rescue', 'drown', 'falls off', 'bath', 'naked', 'beer', 'wine', 'vodka', 'gun', 'realistic', 'photo', 'raw photo'];
-const LIMITS = { 'nap-time-pod': [20, 30], 'diaper-and-co': [20, 30], 'street-smalls': [12, 20] };
+const LIMITS = { 'nap-time-pod': [20, 30], 'diaper-and-co': [20, 30], 'street-smalls': [12, 20], 'diaper-and-co-longform': [360, 480] };
 const words = (s) => s.trim().split(/\s+/).filter(Boolean).length;
 const files = readdirSync(join(ROOT, 'scripts')).filter((f) => /^abr-.*\.json$/.test(f)).sort();
 let pass = 0; const keys = new Set(); const fails = [];

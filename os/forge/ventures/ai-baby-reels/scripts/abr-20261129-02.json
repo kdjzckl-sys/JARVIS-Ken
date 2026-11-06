@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "id": "abr-20261129-02",
+  "series": "diaper-and-co",
+  "episode": 13,
+  "template": "adult-job",
+  "title": "Diaper & Co. Ep 13: The Email Signature",
+  "premise": "Lolo discovers Barry's email signature runs fourteen lines and cuts it to three.",
+  "premise_key": "lolo-cuts-barry-fourteen-line-signature",
+  "topic_tags": [
+    "office",
+    "email"
+  ],
+  "cast": [
+    "barry",
+    "gus",
+    "lolo"
+  ],
+  "hook": {
+    "text": "Barry has a fourteen-line email signature.",
+    "frame1_visual": "Lolo holding up a printed email signature scroll so long it drapes over the desk and onto the floor, Barry's name in huge letters at the top."
+  },
+  "beats": [
+    {
+      "n": 1,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo holds up an endless printed signature scroll draped across the desk.",
+      "characters_in_shot": [
+        "lolo",
+        "barry",
+        "gus"
+      ],
+      "speaker": "lolo",
+      "dialog": "Your email signature has fourteen lines.",
+      "duration_s": 3.8,
+      "camera": "two_shot",
+      "location": "diaper_co_office",
+      "onscreen_text": "Barry has a fourteen-line email signature.",
+      "sfx": null
+    },
+    {
+      "n": 2,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry nods gravely, watch gleaming.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Titles matter. Board seats matter.",
+      "duration_s": 3.2,
+      "camera": "close_up",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo points to line nine with a tiny pen.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Line nine says Nap Visionary.",
+      "duration_s": 3.2,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow push-in on Barry, deadpan.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "I am a visionary. During naps.",
+      "duration_s": 3.8,
+      "camera": "slow_push_in",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Gus holds up his own tiny signature with a doodled sun, beaming.",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Mine says Intern. And a sunshine!",
+      "duration_s": 3.8,
+      "camera": "close_up",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 6,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo stamps the scroll with a firm tiny stamp.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Maximum signature length: three lines.",
+      "duration_s": 3.2,
+      "camera": "over_shoulder",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 7,
+      "shot_type": "still_motion",
+      "shot_prompt": "Barry sips from his bottle held like a coffee mug.",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Three lines. Brutal. Efficient.",
+      "duration_s": 2.5,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 8,
+      "shot_type": "still_motion",
+      "shot_prompt": "Lolo tears off the extra scroll and files it, serene.",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Signature approved. Three lines. Final.",
+      "duration_s": 3.2,
+      "camera": "close_up",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    }
+  ],
+  "voice": {
+    "lolo": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.95
+    },
+    "barry": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 0.9
+    },
+    "gus": {
+      "provider": "elevenlabs",
+      "voice_id": null,
+      "model_id": null,
+      "stability": 0.55,
+      "similarity_boost": 0.75,
+      "style": 0.2,
+      "speed": 1.05
+    }
+  },
+  "aspect": "9:16",
+  "duration_target_s": 26.7,
+  "target_platforms": [
+    "youtube_shorts",
+    "tiktok",
+    "instagram_reels",
+    "facebook_reels"
+  ],
+  "captions": {
+    "burn_in": true,
+    "style": "nap-bold",
+    "source": "dialog",
+    "max_words_per_line": 3,
+    "position": "lower_third",
+    "generator_captions_disabled": true
+  },
+  "music": {
+    "mode": "none",
+    "track": null,
+    "license": null,
+    "gain_db": -22
+  },
+  "disclosure": {
+    "ai_generated": true,
+    "youtube_altered_synthetic": true,
+    "tiktok_aigc": true,
+    "meta_ai_info": true,
+    "facebook_is_ai_generated": true,
+    "caption_tag": "#AIgenerated"
+  },
+  "made_for_kids": false,
+  "hashtags": [
+    "#AIgenerated",
+    "#NapTimeNetwork",
+    "#AIcomedy",
+    "#DiaperAndCo",
+    "#officehumor",
+    "#emailsignature"
+  ],
+  "description": "AI-generated comedy. Characters are fictional.\nLolo discovers Barry's email signature runs fourteen lines and cuts it to three.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #officehumor #emailsignature",
+  "compliance": {
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0,
+    "similarity_against": [
+      "abr-20261120-01",
+      "abr-20261120-02",
+      "abr-20261121-01",
+      "abr-20261121-02",
+      "abr-20261122-01",
+      "abr-20261122-02",
+      "abr-20261123-01",
+      "abr-20261123-02",
+      "abr-20261124-01",
+      "abr-20261124-02",
+      "abr-20261125-01",
+      "abr-20261125-02",
+      "abr-20261125-L02",
+      "abr-20261126-01",
+      "abr-20261126-02",
+      "abr-20261127-01",
+      "abr-20261127-02",
+      "abr-20261128-01",
+      "abr-20261128-02",
+      "abr-20261129-01"
+    ],
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Creative lane self-scan: schema, banned-term scan, word-rate (<=1.8 w/s) and similarity checks passed (build/gate/gate.mjs deterministic). Judgment booleans left null for the gate judge. Free stack: stills + Remotion, no hero_clip, no paid vendor."
+  },
+  "status": "scripted",
+  "status_history": [
+    {
+      "status": "draft",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": null
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T10:40:00-05:00",
+      "by": "creative-library",
+      "note": "Schema-valid; voice_id null until registry lock. Free stack: all beats still_motion."
+    }
+  ],
+  "created_at": "2026-11-06T10:40:00-05:00",
+  "updated_at": "2026-11-06T10:40:00-05:00",
+  "author": "creative-library"
+}
