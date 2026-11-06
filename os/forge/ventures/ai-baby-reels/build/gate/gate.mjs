@@ -1,10 +1,13 @@
 // Gate lane: moves a ReelSpec scripted -> gated (contracts/queue.md s3), or -> rejected/.
 // Order: deterministic checks first (free), then ONE Sonnet judge call for the subjective checks.
-// Fail closed: no key / network error / unparseable or incomplete judge reply => verdict "hold"
+// Judge provider: ANTHROPIC_API_KEY if present, else the Claude Code CLI run headless (claude -p).
+// Fail closed: network/spawn error, timeout, non-zero exit, unparseable or incomplete judge reply => verdict "hold"
 // (spec stays scripted, nothing written). Dry-run by default; --apply is the only write path.
 // Usage: node gate.mjs <reel-id|path> [--apply] [--root <dir>]
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
+import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -188,9 +191,50 @@ export function parseJudge(text) {
   return out;
 }
 
-/** Returns { state: "pass"|"fail"|"hold", checks?, reason? }. Never throws. `fetchImpl` injectable for tests. */
-export async function judge(spec, { key = loadKey(), fetchImpl = globalThis.fetch, timeoutMs = 45000 } = {}) {
-  if (!key) return { state: "hold", reason: "no ANTHROPIC_API_KEY configured (fail closed)" };
+/** Parse `claude -p --output-format json` stdout -> the model's text, or null (=> hold). */
+export function parseCliResult(stdout) {
+  let o; try { o = JSON.parse(String(stdout ?? "").trim()); } catch { return null; }
+  if (Array.isArray(o)) o = [...o].reverse().find((x) => x && x.type === "result") ?? null; // tolerate a stream-style array
+  if (!o || o.is_error === true || typeof o.result !== "string" || !o.result.trim()) return null;
+  return o.result;
+}
+
+/** Judge via the Claude Code CLI, headless. No shell, prompt on stdin, neutral cwd (keeps the repo CLAUDE.md and project hooks out),
+ *  tools/MCP/skills off, pinned model. Never throws. `spawnImpl` injectable for tests. */
+export function judgeCli(spec, { spawnImpl = spawn, timeoutMs = 240000, bin = process.env.NAPTIME_CLAUDE_BIN || "claude", cwd = os.tmpdir() } = {}) {
+  return new Promise((resolve) => {
+    let done = false, out = "", child, timer;
+    const fin = (r) => { if (done) return; done = true; clearTimeout(timer); resolve(r); };
+    const hold = (why) => fin({ state: "hold", reason: `${why} (fail closed)` });
+    try {
+      const argv = ["-p", "--output-format", "json", "--model", MODEL, "--tools", "", "--disable-slash-commands", "--strict-mcp-config",
+        "--no-session-persistence", "--setting-sources", "user"];
+      child = spawnImpl(bin, argv, { cwd, shell: false, windowsHide: true, stdio: ["pipe", "pipe", "pipe"] });
+      timer = setTimeout(() => { try { child.kill(); } catch { /* gone */ } hold(`claude CLI timed out after ${Math.round(timeoutMs / 1000)}s`); }, timeoutMs);
+      child.on("error", (e) => hold(`claude CLI spawn failed: ${String(e.message).slice(0, 80)}`));
+      child.stdout?.on("data", (d) => { if (out.length < 2e6) out += d; });
+      child.stderr?.on("data", () => { /* drained, never logged: may echo the prompt */ });
+      child.on("close", (code) => {
+        if (code !== 0) return hold(`claude CLI exit ${code}`);
+        const text = parseCliResult(out);
+        if (text === null) return hold("claude CLI reply unparseable");
+        const checks = parseJudge(text);
+        if (!checks) return hold("judge reply unparseable or incomplete");
+        fin({ state: SUBJECTIVE.every((k) => checks[k].pass) ? "pass" : "fail", checks });
+      });
+      child.stdin?.on("error", () => { /* surfaced via close/error */ });
+      child.stdin?.end(RULES + "\n\n" + judgePrompt(spec));
+    } catch (e) { hold(`claude CLI call failed: ${String(e.message).slice(0, 80)}`); }
+  });
+}
+
+/** Returns { state: "pass"|"fail"|"hold", checks?, reason? }. Never throws. `fetchImpl` / `spawnImpl` injectable for tests.
+ *  Provider: API key -> Messages API; no key -> headless claude CLI (useCli:false holds instead). */
+export async function judge(spec, { key = loadKey(), fetchImpl = globalThis.fetch, timeoutMs = 45000, useCli = true, spawnImpl, cliTimeoutMs } = {}) {
+  if (!key) {
+    if (!useCli) return { state: "hold", reason: "no ANTHROPIC_API_KEY configured (fail closed)" };
+    return judgeCli(spec, { ...(spawnImpl ? { spawnImpl } : {}), ...(cliTimeoutMs ? { timeoutMs: cliTimeoutMs } : {}) });
+  }
   try {
     const res = await fetchImpl("https://api.anthropic.com/v1/messages", {
       method: "POST",

@@ -5,6 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { EventEmitter } from "node:events";
 import { DEFAULT_ROOT, SUBJECTIVE, MODEL, bannedHits, deterministic, gateSpec, applyResult, judge, parseJudge, loadKey, trigrams, jaccard } from "./gate.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -126,12 +127,98 @@ test("non-scripted status is refused", () => {
   assert.ok(codes(det(s)).includes("status"));
 });
 
-test("FAIL CLOSED: no key -> hold, spec untouched, nothing written", async () => {
+/** Mock child_process.spawn: records (bin, argv, opts, stdin text); replies per `mode`. */
+function mockSpawn({ stdout = "", code = 0, mode = "ok", calls } = {}) {
+  return (bin, argv, opts) => {
+    const child = new EventEmitter();
+    child.stdout = new EventEmitter(); child.stderr = new EventEmitter();
+    let stdin = "";
+    child.stdin = Object.assign(new EventEmitter(), { end: (t) => {
+      stdin = String(t ?? "");
+      calls?.push({ bin, argv, opts, stdin });
+      if (mode === "hang") return;
+      setImmediate(() => {
+        if (mode === "error") return child.emit("error", new Error("spawn ENOENT"));
+        child.stdout.emit("data", Buffer.from(stdout));
+        child.emit("close", code);
+      });
+    } });
+    child.kill = () => { child.killed = true; };
+    return child;
+  };
+}
+const cliJson = (text, extra = {}) => JSON.stringify({ type: "result", subtype: "success", is_error: false, result: text, ...extra });
+
+test("CLI judge: no key -> claude -p, no shell, stdin prompt, tmpdir cwd, pinned model, tools off", async () => {
+  const calls = [];
+  const j = await judge(goodSpec(), { key: "", spawnImpl: mockSpawn({ stdout: cliJson(okReply()), calls }) });
+  assert.equal(j.state, "pass");
+  assert.equal(calls.length, 1);
+  const { bin, argv, opts, stdin } = calls[0];
+  assert.equal(bin, "claude");
+  assert.deepEqual(argv.slice(0, 4), ["-p", "--output-format", "json", "--model"]);
+  assert.equal(argv[argv.indexOf("--model") + 1], MODEL);
+  assert.equal(argv[argv.indexOf("--tools") + 1], "");
+  assert.equal(opts.shell, false);
+  assert.equal(path.resolve(opts.cwd), path.resolve(os.tmpdir()));
+  assert.ok(stdin.includes("<spec>") && stdin.includes("compliance judge"));
+  assert.ok(!argv.some((a) => a.includes("<spec>")), "spec travels on stdin, never argv");
+});
+
+test("CLI judge: a failing check -> fail with evidence", async () => {
+  const bad = JSON.parse(okReply()); bad.no_peril = { pass: false, evidence: "implied danger" };
+  const j = await judge(goodSpec(), { key: "", spawnImpl: mockSpawn({ stdout: cliJson(JSON.stringify(bad)) }) });
+  assert.equal(j.state, "fail");
+  assert.equal(j.checks.no_peril.pass, false);
+});
+
+test("CLI judge accepts a reply wrapped in a code fence", async () => {
+  const j = await judge(goodSpec(), { key: "", spawnImpl: mockSpawn({ stdout: cliJson("```json\n" + okReply() + "\n```") }) });
+  assert.equal(j.state, "pass");
+});
+
+test("FAIL CLOSED: CLI spawn error, non-zero exit, is_error, garbage, partial and timeout all hold", async () => {
+  const partial = cliJson(JSON.stringify({ no_peril: { pass: true, evidence: "x" } }));
+  const cases = [
+    mockSpawn({ mode: "error" }),
+    mockSpawn({ stdout: cliJson(okReply()), code: 1 }),
+    mockSpawn({ stdout: cliJson("Credit balance is too low", { is_error: true }) }),
+    mockSpawn({ stdout: "not json at all" }),
+    mockSpawn({ stdout: JSON.stringify({ type: "result", is_error: false }) }),
+    mockSpawn({ stdout: cliJson("sorry I cannot help") }),
+    mockSpawn({ stdout: partial }),
+    () => { throw new Error("EPERM"); },
+  ];
+  for (const spawnImpl of cases) assert.equal((await judge(goodSpec(), { key: "", spawnImpl })).state, "hold");
+  const t0 = Date.now();
+  const hung = await judge(goodSpec(), { key: "", spawnImpl: mockSpawn({ mode: "hang" }), cliTimeoutMs: 50 });
+  assert.equal(hung.state, "hold");
+  assert.match(hung.reason, /timed out/);
+  assert.ok(Date.now() - t0 < 2000);
+});
+
+test("API key present -> Messages API, CLI never spawned", async () => {
+  const calls = [];
+  const spawnImpl = () => { throw new Error("must not spawn"); };
+  const j = await judge(goodSpec(), { key: "sk-x", fetchImpl: mockFetch(okReply(), { calls }), spawnImpl });
+  assert.equal(j.state, "pass");
+  assert.equal(calls.length, 1);
+});
+
+test("CLI hold leaves the spec untouched through gateSpec/applyResult", async () => {
+  const s = goodSpec();
+  const root = tmpRoot(s);
+  const res = await gateSpec(s, { root, peers: [], judgeOpts: { key: "", spawnImpl: mockSpawn({ mode: "error" }) } });
+  assert.equal(res.verdict, "hold");
+  assert.equal(applyResult(root, res), null);
+});
+
+test("FAIL CLOSED: no key and CLI disabled -> hold, spec untouched, nothing written", async () => {
   const s = goodSpec();
   const root = tmpRoot(s);
   const before = fs.readFileSync(path.join(root, "scripts", s.id + ".json"), "utf8");
   const calls = [];
-  const res = await gateSpec(s, { root, peers: [], judgeOpts: { key: "", fetchImpl: mockFetch(okReply(), { calls }) } });
+  const res = await gateSpec(s, { root, peers: [], judgeOpts: { key: "", useCli: false, fetchImpl: mockFetch(okReply(), { calls }) } });
   assert.equal(res.verdict, "hold");
   assert.equal(calls.length, 0);
   assert.equal(res.spec.status, "scripted");

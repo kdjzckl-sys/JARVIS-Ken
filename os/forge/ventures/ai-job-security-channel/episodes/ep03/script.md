@@ -26,14 +26,33 @@ Rules that hold in every branch (STRATEGY section 3, voice rules):
 
 | Slot | Value |
 |---|---|
-| QUESTION | chosen before pass 1; selection rules in production.md section 2 |
-| DATABASE | free case database used, no sign-in |
-| DATABASE 2 | second free database, used only to confirm a "not found" before calling a citation missing |
+| QUESTION | PICKED (flagged for Kenneth, see below): Fourth Amendment, warrant to search a cell phone seized on arrest |
+| DATABASE | PICKED: CourtListener (free, no sign-in; confirm in a browser) |
+| DATABASE 2 | PICKED: Google Scholar case law (free, no sign-in; confirm in a browser) |
 | MODEL | exact model name and version as the app shows it |
 | DATE | run date |
 | N | number of citations the AI gave (cases and statutes or rules, counted separately) |
 | M, A, C | stopwatch minutes: manual; AI generation; checking |
 | P / F / U | citations that passed all checks / failed at least one / "cannot tell" on check 5 only |
+
+### FLAGGED FOR KENNETH: question and databases picked 2026-11-06 (unblocks the fill sheet)
+
+JUDGE.md left ep03 at FIX because no question or database was chosen. Both are picked here under the selection rules in `production.md` section 2. **Kenneth: veto or approve before pass 1.** Nothing about the AI was run to make this pick, so there was no shopping for a failure.
+
+| Slot | Pick | Why |
+|---|---|---|
+| QUESTION | "Under the Fourth Amendment, do police need a warrant to search the digital contents of a cell phone seized from a person they have arrested?" | A public federal constitutional rule, no private person or client named, one jurisdiction (United States, federal), narrow enough to answer by hand in about 15 minutes, and plain enough that a non-lawyer can read the answer. The prompt asks for every supporting source, so the model has more than one thing to cite and get wrong. |
+| DATABASE | **CourtListener** (courtlistener.com, run by the nonprofit Free Law Project): free to search and read opinions in the browser, Ctrl+F works on the opinion page | Public and free. Citation lookup and search by case name are separate fields, which check 1 needs. |
+| DATABASE 2 | **Google Scholar, "Case law" option** (scholar.google.com): free, no sign-in | A different index from the first, used only to confirm a "not found" before any citation is called missing. It also shows a "How cited" view, which may help check 5; if it does not, write `cannot tell`. |
+| Statute / rule text | Cornell LII (law.cornell.edu), free | Only for the constitutional text, if the AI cites it. |
+
+**Verifiable how.** Anyone can repeat the pass 1 search with the same two sites and no account. The picks are public and free, and the question names no live matter.
+
+**What was and was not verified (2026-11-06).** This box could not confirm the sites: a scripted request to CourtListener returned HTTP 403 (it blocks non-browser clients) and Google Scholar redirected (302). That says nothing about a person in a browser. Before the shoot: open both in a browser, confirm that search and reading work with no sign-in and no paywall, and that Ctrl+F finds text on an opinion page. If either fails, use the Harvard Caselaw Access Project (case.law) as the substitute and log it. Do not claim on screen any feature (later-history view, citation lookup) that was not used on camera.
+
+**Not decided here, by design.** The expected authority is not written down. The answer key is built in pass 1 from the database, not from memory (rule 6 above). The hand search, not this note, decides what the right answer is.
+
+**Risk, stated.** This is a heavily litigated, well-known question. A current model may well cite it correctly (Branch B, which is a valid episode per STRATEGY section 3). The prompt asks for "every" supporting source with a direct quote and page, which is where fabrication or a wrong pin cite would show up. Do not add a harder question after seeing a clean run: if Branch B happens, ship Branch B. STRATEGY's alternate (swap to resume screening, now ep05) is no longer available as a substitute because ep05 is already that episode; the fallback is STRATEGY ep6-12 in order.
 
 **Colour system (fixed for the channel):** Manual amber, AI blue, Both green, errors red. A thin top bar names the current pass. Motion text is allowed only for pass labels, sourced figures with their cards, and the tally.
 

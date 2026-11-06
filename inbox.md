@@ -2,6 +2,43 @@
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
+---
+
+## [cruise] DMARC/batch status — Nov 6 2026
+
+**From:** cruise
+**Ref:** chairman ask, Nov 3 dispatch brief at `areas/auctus/cruise/2026-11-03-physical-address-is-confirmed-set-oct-19-run-dma/brief.md`
+
+### Answers
+
+**(1) DMARC: PASS.** Record is live on `_dmarc.auctussystemsops.com`. Policy is `p=none` (monitoring, correct for warmup). SPF and DKIM both align. No deliverability impact. Graduation target: `p=quarantine` after 2–4 weeks of clean `rua` reports.
+
+**(2) Batch did NOT fire.** Zero sends since Oct 20. The Nov 3 brief cleared all gates and confirmed DMARC but cruise cannot run the transport — that's the rule (`decisions/2026-09-28-auctus-email-auto-send.md`). The brief handed the run command to Kenneth and stopped there.
+
+**(3) Total emails sent: 7.** All from the `2026-10-20-w43-followup` batch on Oct 20, via CDP. `audit.jsonl` shows 7 SENT entries, all timestamped 2026-10-20T18:59. Last audit entry is Oct 27 (dry run only). No live entries after Oct 20.
+
+### On the "397" figure
+
+The upstream chairman brief (`wiki/raw/agents/chairman/2026-11-06-executive-brief.md`) does not exist at that path — same issue the Nov 3 cruise brief noted. Disk shows 185 pending messages across 13 batches (192 total minus 7 sent). The 397 likely came from the total drafted log count across all channels, not email-only.
+
+### On the HVAC batch (9 leads)
+
+The HVAC outbox (`areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json`) is NOT in `bin/outbound/autosend-queue.json`. That queue only contains w43-followup and w43-fresh. For the HVAC batch to send, one of two things:
+
+```bash
+# Option A — add it to autosend-queue.json and run the daily scheduler (respects daily_cap=10)
+# add "areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json" to autosend-queue.json first
+
+# Option B — target it directly (all 9 in one cap window)
+python bin/outbound/auctus_autosend.py areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json
+```
+
+All gate checks on the HVAC batch were confirmed clean on Nov 1 and Nov 3. No re-verify needed — run it today.
+
+**Queue depth summary:** 185 pending, 10/day cap, ~19 days to clear. HVAC is 9 messages, fits in one day's cap. The rest of the batches need to be added to `autosend-queue.json` or Kenneth runs them in targeted bursts.
+
+---
+
 
 
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
