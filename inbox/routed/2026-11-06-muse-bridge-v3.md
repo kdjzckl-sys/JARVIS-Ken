@@ -7,7 +7,29 @@
 
 Earlier (11-06): "this will be the bridge between me and jarvis and everything else i do". 11-04: see `os/forge/muse-mcp/DESIGN-v2-channel.md`.
 
-## What ANVIL should do (stark builds, ultron gates, ANVIL chairs)
+## Process — Kenneth, 2026-11-06: "Before you build or anything, I want you to first research, then implement, then test, and then build it fully."
+Four phases, in order. No phase starts until the one before it has its deliverable on disk. The numbered list below is the scope; this is the sequence.
+
+**Phase 1: Research.** Deliverable: `os/forge/muse-mcp/RESEARCH-v3.md`. Every question is answered from a primary source (official docs, RFC, spec, source code), or marked UNKNOWN with how to find out. Secondary sources are labelled. No code changes in this phase.
+1. **Muse connectors:** transport (Streamable HTTP?), auth (does it send `Authorization: Bearer`, or a custom header?), redirects, timeouts, retries when the server is down. Sources: platform.muse.ai/docs, plus the Muse-written connector file Kenneth pasted 11-06 (helper template with a custom User-Agent, a proxy handler and redirects disabled).
+2. **Meta's terms, primary:** does Meta train on or retain data Muse fetches through a connector? Where is the opt-out, and what does it cover?
+3. **Tailscale Funnel:** allowed ports, TLS, auth options, bandwidth and rate limits, what happens on node-key expiry, and how to restrict it to one path.
+4. **Approval bound to the item:** prior art for a code tied to *what* is approved, e.g. PSD2 SCA "dynamic linking", OATH OCRA (RFC 6287) challenge-response, and WebAuthn transaction confirmation. Which of these works with Kenneth's authenticator app, and which needs a surface Muse doesn't control?
+5. **Search without an oracle:** match on redacted text; constant-shape responses.
+6. **Python stdlib HTTP hardening:** per-request socket timeout, concurrency caps on `ThreadingHTTPServer`, slowloris behaviour.
+7. **Relayed-text injection:** fencing and spotlighting/datamarking patterns for text Muse relays, and how the existing `jarvis_voice.mail_sanitizer` holds up against them.
+8. **Draft landing:** which existing path creates a Gmail draft headless (Gmail MCP `create_draft` vs the CDP draft path), and where a proposal document lands per OS.
+9. **Handoff without opening seats:** `route.py --dry-run` exit codes and the queued-brief path when the seat is closed.
+
+If research changes the design or contradicts the decision's conditions, stop and report to Kenneth (through JARVIS) before Phase 2.
+
+**Phase 2: Implement.** The fixes, then the v2 + v3 tools, as the research settled them.
+
+**Phase 3: Test.** Unit tests with a mutant that proves each one can fail. An end-to-end run on loopback with a fake Muse client built to the Phase 1 findings (same headers, no redirects). Adversarial cases: an injected instruction in relayed text, an approval substituted to a different item, a search-oracle probe, slowloris. Every one must fail closed.
+
+**Phase 4: Build fully.** Ultron audit filed in `os/forge/audits/`, then Kenneth's `init-token`, then serve, then the Funnel, then one live round trip with Kenneth: dictate in Muse → draft returned → approve → Gmail draft appears in his outbox. The round trip working is the definition of done.
+
+## Scope — what ANVIL should do (stark builds, ultron gates, ANVIL chairs)
 1. **Fixes first** (decision condition 2), each with tests and a mutant that proves the test can fail:
    - `search_notes`: match on the egress-filtered text, not the raw line (`server.py:341`), and give one uniform answer whether or not a credential was hit (`:445` vs `:348`).
    - Socket timeout + concurrency cap on the HTTP server (`server.py:534`), and a rate limit on 401 audit writes.

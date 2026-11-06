@@ -83,17 +83,22 @@ const BeatView: React.FC<{ beat: NapBeat; W: number; H: number }> = ({ beat, W, 
     );
   }
   // still: blurred full-bleed backdrop + the (square) still at full width with a Ken-Burns move
-  const side = W; // FLUX returns 1:1; fit width
+  // portrait: fit width over a blurred backdrop. landscape (16:9 long-form): fit height, pillar-boxed on the same blur,
+  // so nothing in the square frame is cropped away.
+  const wide = W > H;
+  const side = wide ? H : W;
+  const sideLeft = wide ? (W - side) / 2 : 0;
+  const sideTop = wide ? 0 : (H - side) / 2 - 90;
   return (
     <AbsoluteFill style={{ background: "#0b0814", overflow: "hidden" }}>
       <Img
         src={staticFile(beat.src)}
         style={{
-          position: "absolute", left: "50%", top: "50%", height: H * 1.25, width: H * 1.25,
+          position: "absolute", left: "50%", top: "50%", height: Math.max(W, H) * 1.25, width: Math.max(W, H) * 1.25,
           transform: "translate(-50%,-50%)", objectFit: "cover", filter: "blur(38px) brightness(0.55) saturate(1.2)",
         }}
       />
-      <div style={{ position: "absolute", left: 0, top: (H - side) / 2 - 90, width: side, height: side, overflow: "hidden", boxShadow: "0 20px 80px rgba(0,0,0,0.55)" }}>
+      <div style={{ position: "absolute", left: sideLeft, top: sideTop, width: side, height: side, overflow: "hidden", boxShadow: "0 20px 80px rgba(0,0,0,0.55)" }}>
         <Img
           src={staticFile(beat.src)}
           style={{ width: side, height: side, objectFit: "cover", transform: `translate(${tx}px,${ty}px) scale(${scale * pop})` }}
@@ -103,24 +108,24 @@ const BeatView: React.FC<{ beat: NapBeat; W: number; H: number }> = ({ beat, W, 
   );
 };
 
-const TopText: React.FC<{ text: string }> = ({ text }) => {
+const TopText: React.FC<{ text: string; wide?: boolean }> = ({ text, wide }) => {
   const f = useCurrentFrame();
   const o = interpolate(f, [0, 6], [0, 1], { extrapolateRight: "clamp" });
   const y = interpolate(f, [0, 8], [24, 0], { extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: 250, opacity: o, transform: `translateY(${y}px)`, textAlign: "center", fontFamily: DISPLAY, fontSize: 74, lineHeight: 1.08, color: "#fff", textTransform: "uppercase", WebkitTextStroke: "3px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,0.55)" }}>
+    <div style={{ position: "absolute", left: wide ? 420 : 60, right: wide ? 420 : 60, top: wide ? 36 : 250, opacity: o, transform: `translateY(${y}px)`, textAlign: "center", fontFamily: DISPLAY, fontSize: wide ? 50 : 74, lineHeight: 1.08, color: "#fff", textTransform: "uppercase", WebkitTextStroke: "3px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,0.55)" }}>
       {text}
     </div>
   );
 };
 
-const Captions: React.FC<{ caps: NapCaption[]; position: "lower_third" | "center" }> = ({ caps, position }) => {
+const Captions: React.FC<{ caps: NapCaption[]; position: "lower_third" | "center"; wide?: boolean; H: number }> = ({ caps, position, wide, H }) => {
   const f = useCurrentFrame();
   const line = caps.find((c) => f >= c.from && f < c.to);
   if (!line) return null;
-  const top = position === "center" ? 820 : 1490;
+  const top = wide ? (position === "center" ? Math.round(H * 0.42) : H - 240) : position === "center" ? 820 : 1490;
   return (
-    <div style={{ position: "absolute", left: 50, right: 50, top, minHeight: 220, display: "flex", flexWrap: "wrap", justifyContent: "center", alignContent: "flex-start", gap: "6px 18px", fontFamily: DISPLAY, fontSize: 84, lineHeight: 1.1, textTransform: "uppercase", WebkitTextStroke: "4px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,0.6)" }}>
+    <div style={{ position: "absolute", left: wide ? 160 : 50, right: wide ? 160 : 50, top, minHeight: wide ? 170 : 220, display: "flex", flexWrap: "wrap", justifyContent: "center", alignContent: "flex-start", gap: "6px 18px", fontFamily: DISPLAY, fontSize: wide ? 62 : 84, lineHeight: 1.1, textTransform: "uppercase", WebkitTextStroke: wide ? "3px #000" : "4px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,0.6)" }}>
       {line.words.map((w, i) => (
         <span key={i} style={{ color: f >= w.from && f < w.to ? HILITE : "#fff", transform: f >= w.from && f < w.to ? "scale(1.06)" : "none" }}>
           {w.w}
@@ -137,20 +142,14 @@ export const NapReel: React.FC<NapReelProps> = (p) => {
       {p.beats.map((b, i) => (
         <Sequence key={i} from={b.from} durationInFrames={Math.max(1, b.frames)}>
           <BeatView beat={b} W={p.width} H={p.height} />
-          {b.topText ? <TopText text={b.topText} /> : null}
+          {b.topText ? <TopText text={b.topText} wide={p.width > p.height} /> : null}
         </Sequence>
       ))}
-      <Captions caps={p.captions} position={p.captionPosition} />
+      <Captions caps={p.captions} position={p.captionPosition} wide={p.width > p.height} H={p.height} />
       {/* AI disclosure tag: always on screen */}
-      <div style={{ position: "absolute", left: 44, top: 150, padding: "10px 22px", borderRadius: 999, background: "rgba(0,0,0,0.55)", border: "2px solid rgba(255,255,255,0.6)", color: "#fff", fontFamily: DISPLAY, fontSize: 34, letterSpacing: 1 }}>
+      <div style={{ position: "absolute", left: 44, top: p.width > p.height ? 36 : 150, padding: p.width > p.height ? "6px 16px" : "10px 22px", borderRadius: 999, background: "rgba(0,0,0,0.55)", border: "2px solid rgba(255,255,255,0.6)", color: "#fff", fontFamily: DISPLAY, fontSize: p.width > p.height ? 26 : 34, letterSpacing: 1 }}>
         {p.aiTag}
       </div>
       {p.voice.map((v, i) => (
         <Sequence key={`v${i}`} from={v.from}>
-          <Audio src={staticFile(v.src)} />
-        </Sequence>
-      ))}
-      {p.music ? <Audio src={staticFile(p.music.src)} volume={gain} loop /> : null}
-    </AbsoluteFill>
-  );
-};
+          <Audio src={staticFile(v.

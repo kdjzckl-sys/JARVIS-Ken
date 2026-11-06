@@ -1,12 +1,19 @@
 #!/usr/bin/env node
 // Nap Time Network: one ReelSpec JSON -> finished 1080x1920 MP4 in renders/<id>/ (contracts/queue.md).
 //
-//   node pipeline/make.mjs <spec.json> [--dry-run] [--free] [--no-render] [--no-spec-update]
+//   node pipeline/make.mjs <spec.json> [--dry-run] [--free] [--no-render] [--no-spec-update] [--draft] [--clip=N:A-B]
 //
 //   --dry-run         print the plan + estimated cost; NO network, NO paid call, nothing written
 //   --free            never call a paid video vendor (hero beats become Ken-Burns stills)
 //   --no-render       build assets (stills, audio, captions, props.json) but stop before Remotion
 //   --no-spec-update  do not advance status / fill render fields in the spec file
+//   --draft           review-quality render: Remotion --scale=0.5 (half-size frames), lighter encode. Never marks the spec "rendered"
+//                     (the spec goes back to "gated"; a draft is for Kenneth's eyes, not for posting)
+//   --clip=N:A-B      render only beats A..B of the spec as a 1080x1920 vertical cut to renders/<spec-id>-clip<N>/master.mp4.
+//                     Stills/audio are read from and cached in the SOURCE spec's renders/<spec-id>/ (shared cache), so the long-form
+//                     later reuses them. A 16:9 source works: the 1024x1024 stills are fitted into the 9:16 frame over a blurred backdrop.
+//                     Never touches the source spec's status. Hook text comes from longform/clips.json (key "<spec-id>#N") if present.
+//   (16:9 long-form specs render at 1920x1080 on their own; no flag needed)
 //
 // Exit: 0 ok | 2 invalid spec or gate fail | 4 spend guard refused | 5 RAM gate (assets built, render skipped) | 1 failed
 import fs from "node:fs";
@@ -28,7 +35,16 @@ const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const specArg = args.find((a) => !a.startsWith("--"));
 const DRY = flag("--dry-run");
-if (!specArg) { console.error("usage: node pipeline/make.mjs <spec.json> [--dry-run] [--free] [--no-render] [--no-spec-update]"); process.exit(2); }
+if (!specArg) { console.error("usage: node pipeline/make.mjs <spec.json> [--dry-run] [--free] [--no-render] [--no-spec-update] [--draft] [--clip=N:A-B]"); process.exit(2); }
+
+const DRAFT = flag("--draft");
+const clipArg = args.find((a) => a.startsWith("--clip"));
+let CLIP = null;
+if (clipArg !== undefined) {
+  const m = /^--clip=([0-9]{1,2}):([0-9]{1,3})-([0-9]{1,3})$/.exec(clipArg);
+  if (!m || +m[2] > +m[3]) { console.error("bad --clip: expected --clip=N:A-B with A <= B (beat numbers), e.g. --clip=1:41-46"); process.exit(2); }
+  CLIP = { n: +m[1], a: +m[2], b: +m[3] };
+}
 
 const log = (m) => console.error(`[make] ${m}`);
 const specPath = path.resolve(specArg);
@@ -73,15 +89,23 @@ if (!["gated", "rendering", "failed"].includes(spec.status) && !(DRY && spec.sta
 
 // ---------- 2. plan ----------
 const id = spec.id;
-const rdir = path.join(ROOT, "renders", id);
+const rdir = path.join(ROOT, "renders", id); // asset cache + Remotion public dir (shared by a long-form and its clips)
+const odir = CLIP ? path.join(ROOT, "renders", `${id}-clip${CLIP.n}`) : rdir; // props, captions, master
+const selBeats = CLIP ? spec.beats.filter((b) => b.n >= CLIP.a && b.n <= CLIP.b) : spec.beats;
+if (CLIP && selBeats.length !== CLIP.b - CLIP.a + 1) {
+  console.error(`--clip=${CLIP.n}:${CLIP.a}-${CLIP.b}: ${selBeats.length} beats found in that range, need ${CLIP.b - CLIP.a + 1} (spec beats run ${spec.beats[0]?.n}-${spec.beats.at(-1)?.n})`);
+  process.exit(2);
+}
+const clipHook = (() => { if (!CLIP) return null; try { return readJson(path.join(ROOT, "longform", "clips.json"))[`${id}#${CLIP.n}`]?.hook || null; } catch { return null; } })();
+const OUT_W = CLIP || spec.aspect === "9:16" ? 1080 : 1920;
+const OUT_H = CLIP || spec.aspect === "9:16" ? 1920 : 1080;
 const voices = loadVoices();
 const hasVoices = !!voices;
 const forceFree = flag("--free");
 const vendors = forceFree ? [] : vendorOrder().filter((v) => v.configured().ok);
 const vendor = vendors[0] || null;
-const heroPlan = spec.beats.filter((b) => b.shot_type === "hero_clip");
 
-const plan = spec.beats.map((b) => {
+const plan = selBeats.map((b) => {
   const provider = b.speaker !== "none" && b.dialog ? pickProvider(b.speaker, voices) : null;
   const isHero = b.shot_type === "hero_clip";
   const useVendor = isHero && vendor;
@@ -100,6 +124,8 @@ const already = reelUsd(id);
 const spent = totalUsd();
 
 console.log(`REEL ${id} | ${spec.series} | ${spec.aspect} | target ${spec.duration_target_s}s | status ${spec.status}`);
+console.log(`mode: ${CLIP ? `CLIP ${CLIP.n} = beats ${CLIP.a}-${CLIP.b} (${selBeats.length} beats, ${selBeats.reduce((a, b) => a + b.duration_s, 0).toFixed(1)}s planned)` : "full spec"} at ${OUT_W}x${OUT_H} | ${DRAFT ? "DRAFT (--scale=0.5, spec never marked rendered)" : "full quality"} | AI tag on screen: yes`);
+console.log(`output: renders/${path.basename(odir)}/master.mp4 | asset cache: renders/${id}/${clipHook ? ` | clip hook: "${clipHook}"` : ""}`);
 console.log(`schema: valid | gate: pass | voices.json: ${hasVoices ? "present" : "MISSING (run pipeline/voices.mjs)"} | video vendor: ${vendor ? vendor.id : "none (free Ken-Burns fallback)"}`);
 console.table(plan);
 console.log(`estimated cost this run: $${estUsd.toFixed(2)} | already on this reel: $${already.toFixed(2)} (cap $${CAP_REEL_USD.toFixed(2)}/reel) | launch-week total: $${spent.toFixed(2)} of $${CAP_TOTAL_USD} (cap)`);
@@ -110,7 +136,7 @@ if (!hasVoices && plan.some((p) => p.voice === "NO-VOICE")) { console.error("no 
 if (DRY) { console.log("DRY RUN: no paid calls, nothing written."); process.exit(0); }
 
 // ---------- 3. build assets ----------
-const updateSpec = !flag("--no-spec-update") && specPath.startsWith(path.join(ROOT, "scripts"));
+const updateSpec = !CLIP && !flag("--no-spec-update") && specPath.startsWith(path.join(ROOT, "scripts"));
 const setStatus = (status, note) => {
   if (!updateSpec) return;
   const s = readJson(specPath);
@@ -119,10 +145,11 @@ const setStatus = (status, note) => {
   s.updated_at = etNow();
   writeJsonAtomic(specPath, s);
 };
-const renderMeta = (() => { try { return readJson(path.join(rdir, "render.json")); } catch { return { attempts: 0 }; } })();
+const renderMeta = (() => { try { return readJson(path.join(odir, "render.json")); } catch { return { attempts: 0 }; } })();
 
 fs.mkdirSync(path.join(rdir, "clips"), { recursive: true });
 fs.mkdirSync(path.join(rdir, "audio"), { recursive: true });
+fs.mkdirSync(odir, { recursive: true });
 setStatus("rendering", `attempt ${renderMeta.attempts + 1}`);
 
 const keyOf = (...p) => Buffer.from(p.join("|")).toString("base64").slice(0, 80) + p.join("|").length;
@@ -135,7 +162,7 @@ const beatOut = [];
 let deadVendors = new Set();
 
 try {
-  for (const b of spec.beats) {
+  for (const b of selBeats) {
     const o = { b, kind: "still", src: null, audio: null, audioDur: 0, words: null, clipAudio: false, generator: null };
     const chars = b.characters_in_shot;
     const vprompt = visualPrompt(chars, b.shot_prompt, spec.aspect);
@@ -236,7 +263,7 @@ try {
     const durS = Math.max(b.duration_s, o.audioDur ? o.audioDur + TAIL : 0);
     const from = Math.round(cursor * FPS);
     const frames = Math.max(1, Math.round(durS * FPS));
-    beats.push({ kind: o.kind, src: o.src, from, frames, camera: b.camera, topText: b.onscreen_text || (b.n === 1 ? spec.hook.text : null), clipAudio: o.clipAudio });
+    beats.push({ kind: o.kind, src: o.src, from, frames, camera: b.camera, topText: b.onscreen_text || (CLIP ? (b.n === CLIP.a ? clipHook : null) : b.n === 1 ? spec.hook.text : null), clipAudio: o.clipAudio });
     if (o.audio) voice.push({ src: `audio/${b.n}.mp3`, from });
     if (o.clipAudio) { /* clip carries its own voice */ }
     if (b.dialog && b.speaker !== "none") {
@@ -272,10 +299,10 @@ try {
     else log(`music bed ${spec.music.track} not found: rendering without music`);
   }
 
-  const props = { width: spec.aspect === "9:16" ? 1080 : 1920, height: spec.aspect === "9:16" ? 1920 : 1080, durationInFrames: total, beats, voice, captions: lines, captionPosition: spec.captions.position, music, aiTag: "AI-generated" };
-  writeJsonAtomic(path.join(rdir, "props.json"), props);
+  const props = { width: OUT_W, height: OUT_H, durationInFrames: total, beats, voice, captions: lines, captionPosition: spec.captions.position, music, aiTag: "AI-generated" };
+  writeJsonAtomic(path.join(odir, "props.json"), props);
   const srtT = (f) => { const ms = Math.round((f / FPS) * 1000); const p = (n, l = 2) => String(n).padStart(l, "0"); return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}`; };
-  fs.writeFileSync(path.join(rdir, "captions.srt"), lines.map((l, i) => `${i + 1}\n${srtT(l.from)} --> ${srtT(l.to)}\n${l.words.map((w) => w.w).join(" ")}\n`).join("\n"));
+  fs.writeFileSync(path.join(odir, "captions.srt"), lines.map((l, i) => `${i + 1}\n${srtT(l.from)} --> ${srtT(l.to)}\n${l.words.map((w) => w.w).join(" ")}\n`).join("\n"));
   log(`assets ready: ${beats.length} beats, ${(total / FPS).toFixed(1)}s, ${lines.length} caption lines`);
 
   if (flag("--no-render")) { setStatus("gated", "assets built; --no-render"); console.log("assets built; render skipped (--no-render)"); process.exit(0); }
@@ -287,40 +314,47 @@ try {
     console.error(`RAM GATE: ${ram.toFixed(2)} GB free < ${MIN_FREE_RAM_GB} GB. Assets are built and cached; re-run the same command when RAM is free (nothing is regenerated or re-billed).`);
     process.exit(5);
   }
-  const raw = path.join(rdir, "raw.mp4");
+  const raw = path.join(odir, "raw.mp4");
   const remotionBin = path.join(REELS_DIR, "node_modules", ".bin", process.platform === "win32" ? "remotion.cmd" : "remotion");
-  log("rendering with Remotion (concurrency 1) ...");
+  log(`rendering with Remotion (concurrency 1${DRAFT ? ", draft scale 0.5" : ""}) ...`);
   const t0 = Date.now();
-  const r = spawnSync(`"${remotionBin}"`, ["render", "src/napIndex.ts", "NapReel", `"${raw}"`, `--props="${path.join(rdir, "props.json")}"`, `--public-dir="${rdir}"`, "--concurrency=1", "--x264-preset=veryfast", "--log=warn"], { cwd: REELS_DIR, stdio: "inherit", shell: true });
+  const r = spawnSync(`"${remotionBin}"`, ["render", "src/napIndex.ts", "NapReel", `"${raw}"`, `--props="${path.join(odir, "props.json")}"`, `--public-dir="${rdir}"`, "--concurrency=1", "--x264-preset=veryfast", "--log=warn", ...(DRAFT ? ["--scale=0.5", "--jpeg-quality=70"] : [])], { cwd: REELS_DIR, stdio: "inherit", shell: true });
   if (r.status !== 0 || !fs.existsSync(raw)) throw new Error(`remotion render failed (exit ${r.status})`);
   log(`remotion done in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 
   // master per contract: H.264 High, AAC 48k stereo, 30 fps, faststart, <=100MB
-  const master = path.join(rdir, "master.mp4");
-  ffmpeg(["-i", raw, "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-crf", "20", "-preset", "veryfast", "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "160k", "-movflags", "+faststart", master]);
+  const master = path.join(odir, "master.mp4");
+  ffmpeg(["-i", raw, "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-crf", DRAFT ? "26" : "20", "-preset", "veryfast", "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "160k", "-movflags", "+faststart", master]);
   fs.unlinkSync(raw);
-  ffmpeg(["-ss", "0.8", "-i", master, "-frames:v", "1", "-q:v", "3", path.join(rdir, "thumb.jpg")]);
+  ffmpeg(["-ss", "0.8", "-i", master, "-frames:v", "1", "-q:v", "3", path.join(odir, "thumb.jpg")]);
   const pr = probe(master);
   const sha = sha256File(master);
   const cost = +reelUsd(id).toFixed(4);
   const gens = [...generators];
-  const render = { master_path: `renders/${id}/master.mp4`, thumb_path: `renders/${id}/thumb.jpg`, duration_s: +pr.duration_s.toFixed(2), width: pr.width, height: pr.height, sha256: sha, rendered_at: etNow(), generators: gens };
-  writeJsonAtomic(path.join(rdir, "render.json"), { ...render, attempts: renderMeta.attempts + 1, cost_usd: cost, probe: pr, free_ram_gb_at_start: +ram.toFixed(2), render_seconds: Math.round((Date.now() - t0) / 1000), fallbacks: beatOut.filter((o) => o.b.shot_type === "hero_clip" && o.kind !== "clip").map((o) => o.b.n) });
+  const oname = path.basename(odir);
+  const render = { master_path: `renders/${oname}/master.mp4`, thumb_path: `renders/${oname}/thumb.jpg`, duration_s: +pr.duration_s.toFixed(2), width: pr.width, height: pr.height, sha256: sha, rendered_at: etNow(), generators: gens };
+  writeJsonAtomic(path.join(odir, "render.json"), { ...render, ...(DRAFT ? { draft: true, scale: 0.5 } : {}), ...(CLIP ? { clip: { source: id, n: CLIP.n, beats: [CLIP.a, CLIP.b] } } : {}), attempts: renderMeta.attempts + 1, cost_usd: cost, probe: pr, free_ram_gb_at_start: +ram.toFixed(2), render_seconds: Math.round((Date.now() - t0) / 1000), fallbacks: beatOut.filter((o) => o.b.shot_type === "hero_clip" && o.kind !== "clip").map((o) => o.b.n) });
 
   if (updateSpec) {
     const s = readJson(specPath);
     s.beats.forEach((bb) => { const o = beatOut.find((x) => x.b.n === bb.n); bb.generator = o.generator; bb.asset_path = o.src ? `renders/${id}/${o.src}` : null; });
-    s.render = render;
-    s.cost = { ...(s.cost || {}), usd: Math.min(3, cost), spend_request_ids: spendIds };
-    s.status = "rendered";
-    s.status_history.push({ status: "rendered", at: etNow(), by: "pipeline", note: `${pr.duration_s.toFixed(1)}s, $${cost.toFixed(2)}` });
+    if (DRAFT) {
+      // a half-scale draft is a review copy and must never look postable: the spec stays gated
+      s.status = "gated";
+      s.status_history.push({ status: "gated", at: etNow(), by: "pipeline", note: `draft review render ${pr.duration_s.toFixed(1)}s at ${pr.width}x${pr.height} (not a final master)` });
+    } else {
+      s.render = render;
+      s.cost = { ...(s.cost || {}), usd: Math.min(3, cost), spend_request_ids: spendIds };
+      s.status = "rendered";
+      s.status_history.push({ status: "rendered", at: etNow(), by: "pipeline", note: `${pr.duration_s.toFixed(1)}s, $${cost.toFixed(2)}` });
+    }
     s.updated_at = etNow();
     writeJsonAtomic(specPath, s);
   }
-  console.log(JSON.stringify({ ok: true, master: render.master_path, duration_s: render.duration_s, size_mb: +(pr.size / 1048576).toFixed(2), cost_usd: cost, generators: gens }, null, 2));
+  console.log(JSON.stringify({ ok: true, draft: DRAFT, master: render.master_path, duration_s: render.duration_s, size_mb: +(pr.size / 1048576).toFixed(2), cost_usd: cost, generators: gens }, null, 2));
 } catch (e) {
   const attempts = (renderMeta.attempts || 0) + 1;
-  try { writeJsonAtomic(path.join(rdir, "render.json"), { ...renderMeta, attempts, last_error: e.message.slice(0, 300) }); } catch {}
+  try { writeJsonAtomic(path.join(odir, "render.json"), { ...renderMeta, attempts, last_error: e.message.slice(0, 300) }); } catch {}
   const refusal = /SPEND GUARD/.test(e.message);
   setStatus(!refusal && attempts >= 3 ? "failed" : "gated", `${refusal ? "spend guard" : "render error"}: ${e.message}`);
   console.error(`FAILED: ${e.message}`);

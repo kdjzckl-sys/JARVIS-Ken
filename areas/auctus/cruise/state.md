@@ -30,3 +30,4 @@
 - 2026-11-03 14:21 | physical_address is confirmed set (Oct 19). Run DMARC check on sending domain fi | slug: physical-address-is-confirmed-set-oct-19-run-dma
 - 2026-11-04 03:41 | Dyno cadence 2026-11-04: 1 cruise lead, ef-hutton-co-llc (Joseph T. Rallo, CEO,  | slug: dyno-cadence-2026-11-04-1-cruise-lead-ef-hutton
 - 2026-11-05 06:58 | Dyno cadence 2026-11-05: 3 cruise leads from bmw:2026-11-02-njny-real-estate - s | slug: dyno-cadence-2026-11-05-3-cruise-leads-from-bmw2
+- 2026-11-06 11:42 | Confirm DMARC/batch outcome from Nov 3 dispatch. physical_address confirmed set  | slug: confirm-dmarcbatch-outcome-from-nov-3-dispatch-p
