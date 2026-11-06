@@ -71,10 +71,11 @@ export function handoffChip(): { text: string; off: boolean } {
 export function handoffEffect(kind: DecisionKind, to: string, hasNote: boolean): string {
   if (kind === "calendar_move") {
     return hasNote
-      ? `Opens the event in Google Calendar for you to move, plus a note to ${to}. Opens in Gmail; you send it.`
+      ? `Opens the event in Google Calendar for you to move, plus a note to ${to}. To: from the event's attendee list. Opens in Gmail; you send it.`
       : "Opens the event in Google Calendar for you to move. No one else is invited, so there is no note.";
   }
-  return `Addressed to ${to}. Opens in Gmail; you send it.`;
+  // The recipient is taken from the thread's own headers in code (lib/send/handoff.ts), never by a model.
+  return `Addressed to ${to}. To: from this thread's headers. Opens in Gmail; you send it.`;
 }
 
 /** The approve response for a hand-off. */

@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { DeleteEverything } from "./DeleteEverything";
+import type { GrantView } from "@/lib/types";
 import { Mark } from "./Icons";
+import { PermissionsPanel } from "./Permissions";
 
 // After Google sign-in, before Keel reads anything: exactly what it reads, that it never sends, and
 // how to delete everything. Then the first pass, then "What Keel knows about you", then the queue.
 
-export function Onboarding({ email }: { email: string | null }) {
+export function Onboarding({ email, grant, sentByKeel }: { email: string | null; grant: GrantView | null; sentByKeel: number }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
@@ -47,11 +49,19 @@ export function Onboarding({ email }: { email: string | null }) {
             <li>Never attachments, and never anything from anyone else's account.</li>
           </ul>
 
-          <h2>What Keel never does</h2>
-          <p>
-            <strong>Keel never sends anything.</strong> Google gave it read-only access, so it can't send, delete, label or move a single message
-            or event. When you approve a draft, it opens in Gmail and you press send there.
-          </p>
+          <h2>What Keel can and can&apos;t do</h2>
+          {grant ? (
+            <>
+              <p>
+                {grant.canSend || grant.excess
+                  ? "The access Google gave Keel is more than read-only. Keel refuses access like this, so disconnect it before you start."
+                  : "This is the access Google actually gave Keel. It can read; it can't send, forward, label or delete. When you approve a draft, it opens in Gmail and you press send there."}
+              </p>
+              <PermissionsPanel grant={grant} sentByKeel={sentByKeel} id="onb-perm" title="Permissions on your account" />
+            </>
+          ) : (
+            <p>Keel couldn&apos;t read the permissions on your Google connection. Reconnect Google before you start.</p>
+          )}
 
           <h2>What Keel keeps</h2>
           <p>
@@ -61,7 +71,7 @@ export function Onboarding({ email }: { email: string | null }) {
           </p>
 
           <div className="actions" style={{ marginTop: 24 }}>
-            <button type="button" className="btn btn-approve" disabled={busy} onClick={() => void start()}>
+            <button type="button" className="btn btn-approve" disabled={busy || !grant || grant.canSend || grant.excess} onClick={() => void start()}>
               {busy ? "Reading your mail and calendar" : "Start: read my mail and calendar"}
             </button>
           </div>

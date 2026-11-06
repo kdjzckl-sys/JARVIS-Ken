@@ -110,11 +110,17 @@ body {
   overflow-x: auto; scrollbar-width: none;
 }
 .tabstrip::-webkit-scrollbar { display: none; }
+/* A tab is a button (it opens the oldest card in that role): 48px tall, the touch floor (webview-ui). */
 .tab {
-  flex: none; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px;
+  flex: none; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px;
+  border: 0; font: inherit; cursor: pointer;
   border-radius: 10px 10px 0 0; background: var(--tab); color: var(--mist); font-size: 14px; white-space: nowrap;
   animation: tab-in 0.3s ease both;
 }
+.tab:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+/* Age of the oldest quiet loop in the tab. */
+.tab-age { font-size: 12px; color: var(--fog); font-variant-numeric: tabular-nums; }
+.tab.is-active .tab-age { color: var(--mist); }
 .tab.is-active { background: var(--hull); color: var(--foam); }
 .tab-count {
   min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--rope); color: var(--foam);
@@ -447,6 +453,11 @@ a.brand { min-height: 48px; padding-right: 8px; text-decoration: none; color: in
 .perm-row.is-no { color: var(--mist); }
 .perm-row.is-no .perm-mark { color: var(--fog); }
 .perm-proof { margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--foam); }
+/* Red only when the stored grant can do more than read: the panel is the proof, so it must be able to fail. */
+.perm-proof.is-bad { color: var(--coral); }
+.perm-row.is-risk, .perm-row.is-risk .perm-mark { color: var(--coral); }
+.console-perm { margin-top: 22px; padding: 16px 18px 8px; border-radius: 16px; background: var(--hull); border: 1px solid var(--rope); }
+.console-perm .perm { margin-top: 0; padding-top: 0; border-top: 0; }
 .perm-raw { margin-top: 10px; font-size: 14px; color: var(--mist); }
 .perm-raw summary { display: inline-flex; align-items: center; min-height: 48px; cursor: pointer; color: var(--mist); }
 .perm-raw summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }

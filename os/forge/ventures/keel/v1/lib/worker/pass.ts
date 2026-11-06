@@ -17,6 +17,7 @@ import {
   calendarNoteRequest,
   nudgeDraftRequest,
   replyDraftRequest,
+  roleFromTriage,
   triageRequest,
 } from "../model/prompts";
 import { DraftOutput, ProfileOutput, type StructuredResult, TriageOutput, runStructured } from "../model/run";
@@ -662,7 +663,10 @@ async function processItem(
   if (item.kind === "email_in") {
     const addr = item.counterpart_addr ?? "";
     const input = { fromName: item.counterpart_name, fromAddr: addr, subject: item.subject, body: item.body_text };
-    const triageReq = triageRequest(input, ctx);
+    // The user's roles ride the EXISTING triage call as a fenced, numbered list: the fallback filing
+    // for "Still open in your head" costs no extra model call (lib/loops.ts maps by relation first).
+    const roleKeys = (profile?.roles ?? []).map((r) => r.key);
+    const triageReq = triageRequest(input, ctx, (profile?.roles ?? []).map((r) => r.label));
     // The user's style and who this sender is to them reach the model fenced, as data.
     const draftReq = replyDraftRequest(input, ctx, hintsFor(profile, addr));
     const replyTo = typeof item.payload.replyTo === "string" ? item.payload.replyTo : null;
@@ -674,6 +678,7 @@ async function processItem(
     const draft = await call(draftReq, DraftOutput);
     if (!draft.ok) return settle(deps, userId, item, `draft_${draft.reason}`);
     const name = item.counterpart_name;
+    const roleHint = roleFromTriage(triage.value.role, roleKeys);
     return settle(deps, userId, item, "drafted", {
       kind: "reply",
       title: `Reply to ${name ?? addr}`,
@@ -685,6 +690,7 @@ async function processItem(
         suspicious: triage.value.suspicious,
         // A Reply-To that differs from From is shown, never silently preferred (ultron G13).
         ...(replyTo ? { facts: [["Reply-To (not used)", replyTo]] as Array<[string, string]> } : {}),
+        ...(roleHint ? { roleHint } : {}),
       },
       // Recipients and threading come from the stored headers, never from model output.
       draft: {

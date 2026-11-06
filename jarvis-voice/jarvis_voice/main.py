@@ -8,6 +8,16 @@ turns, no further wake words needed inside the session.
 """
 from __future__ import annotations
 
+# Must run before numpy / scipy / ctranslate2 are imported anywhere. Measured 2026-11-06 (ANVIL,
+# os/forge/research/2026-11-06-jarvis-voice-memory.md): OpenBLAS commits ~32 MB per thread (x14 CPUs, for
+# numpy AND scipy) and ctranslate2's MKL backend ~0.9 GB to load Whisper base.en, so the daemon reserved a fixed
+# ~2.1 GB within 3 minutes of start. That was the "leak". With these set, the same clip went 2,110 -> 296 MB, with
+# an identical transcript and decode time within noise. setdefault: an explicit env value still wins.
+import os as _os
+
+for _k, _v in (("OPENBLAS_NUM_THREADS", "1"), ("CT2_USE_MKL", "0"), ("OMP_NUM_THREADS", "4")):
+    _os.environ.setdefault(_k, _v)
+
 import argparse
 import logging
 import logging.handlers

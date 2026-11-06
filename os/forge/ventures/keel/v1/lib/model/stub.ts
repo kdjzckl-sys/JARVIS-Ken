@@ -69,6 +69,20 @@ export class StubProvider implements ModelProvider {
         out = bulk
           ? { action: "none", reason: "Bulk or automated mail; no one is waiting on a reply.", suspicious }
           : { action: "reply", reason: "A person wrote directly and is waiting on an answer.", suspicious };
+        // Offered areas: the first whose label word appears in the subject or body, else none.
+        const areas = block(fence, "USER_AREAS");
+        if (areas) {
+          const text = `${field(fence, "SUBJECT")}\n${block(fence, "BODY")}`.toLowerCase();
+          let role = "none";
+          for (const line of areas.split("\n")) {
+            const m = /^(\d)\. (.+)$/.exec(line.trim());
+            if (m && (m[2] as string).toLowerCase().split(/[^a-z0-9]+/).some((w) => w.length > 2 && text.includes(w))) {
+              role = m[1] as string;
+              break;
+            }
+          }
+          out = { ...out, role };
+        }
         break;
       }
       case "reply_draft": {

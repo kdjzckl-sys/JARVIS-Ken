@@ -92,7 +92,7 @@ describe("push copy: counts only, lock-screen length, says nothing was sent", ()
     morningBriefPayload(1, 0),
     awaitingPayload(1),
     awaitingPayload(14),
-    weeklyReceiptPayload({ drafted: 188, handedOff: 111, held: 40, killed: 37, sentByKeel: 0 }),
+    weeklyReceiptPayload({ drafted: 188, handedOff: 111, held: 40, killed: 37, sentByKeel: 0, loopsClosed: 99, quietLoops: 99 }),
     reconsentPayload(new Date("2026-11-12T14:12:00Z"), NY),
     TEST_PAYLOAD,
     RECONNECT_PUSH,
@@ -108,8 +108,8 @@ describe("push copy: counts only, lock-screen length, says nothing was sent", ()
 
   it("every push about drafts says nothing was sent; the receipt says sent by Keel: 0", () => {
     for (const p of [decisionsPayload(3), morningBriefPayload(3, 1), awaitingPayload(2)]) expect(p.body.toLowerCase()).toContain("nothing sent");
-    expect(weeklyReceiptPayload({ drafted: 18, handedOff: 11, held: 4, killed: 3, sentByKeel: 0 }).body).toBe(
-      "18 drafts, 11 opened in Gmail, 4 held, 3 killed. Sent by Keel: 0.",
+    expect(weeklyReceiptPayload({ drafted: 18, handedOff: 11, held: 4, killed: 3, sentByKeel: 0, loopsClosed: 9, quietLoops: 2 }).body).toBe(
+      "18 drafts: 11 to Gmail, 4 held, 3 killed. 9 loops closed, 2 quiet. Sent by Keel: 0.",
     );
     expect(decisionsPayload(3).body).toBe("3 decisions drafted, nothing sent.");
   });
@@ -118,7 +118,7 @@ describe("push copy: counts only, lock-screen length, says nothing was sent", ()
     expect(decisionsPayload(1).url).toBe("/");
     expect(morningBriefPayload(1, 0).url).toBe("/");
     expect(awaitingPayload(1).url).toBe("/?focus=nudge");
-    expect(weeklyReceiptPayload({ drafted: 1, handedOff: 0, held: 0, killed: 0, sentByKeel: 0 }).url).toBe("/receipt");
+    expect(weeklyReceiptPayload({ drafted: 1, handedOff: 0, held: 0, killed: 0, sentByKeel: 0, loopsClosed: 0, quietLoops: 0 }).url).toBe("/receipt");
     expect(reconsentPayload(T0, NY).url).toBe("/connections");
     expect(RECONNECT_PUSH.url).toBe("/connections");
     expect(TEST_PAYLOAD.url).toBe("/settings");
@@ -172,7 +172,7 @@ describe("the schedule (pure)", () => {
   });
 
   it("weekly receipt: Sunday from 18:00 local, only after a week with drafts", () => {
-    const week = { drafted: 5, handedOff: 2, held: 1, killed: 1, sentByKeel: 0 };
+    const week = { drafted: 5, handedOff: 2, held: 1, killed: 1, sentByKeel: 0, loopsClosed: 2, quietLoops: 1 };
     const sun = input({ now: SUNDAY_EVENING, clock: localClock(SUNDAY_EVENING, NY), waiting: 0, followUps: 0, week });
     expect(kinds(sun)).toEqual(["weekly_receipt"]);
     expect(kinds({ ...sun, week: { ...week, drafted: 0 } })).toEqual([]);

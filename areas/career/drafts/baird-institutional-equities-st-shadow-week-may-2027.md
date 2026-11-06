@@ -11,7 +11,7 @@ apply_url: https://wd1.myworkdaysite.com/en-US/recruiting/baird/Careers/job/NY-N
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/baird-institutional-equities-st-shadow-week-may-2027.md
-generated: 2026-11-05
+generated: 2026-11-06
 review: pending
 reviewed_on: ""
 submitted: ""

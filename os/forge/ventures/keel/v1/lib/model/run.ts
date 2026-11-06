@@ -8,6 +8,8 @@ export const TriageOutput = z.strictObject({
   action: z.enum(["reply", "none"]),
   reason: z.string().max(300),
   suspicious: z.boolean(),
+  /** Only when the request offered USER_AREAS: "none" or an area number. Mapped by roleFromTriage. */
+  role: z.string().max(4).optional(),
 });
 export type TriageOutput = z.infer<typeof TriageOutput>;
 

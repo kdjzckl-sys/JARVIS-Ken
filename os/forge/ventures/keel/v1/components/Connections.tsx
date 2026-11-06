@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { ConnectionsView } from "@/lib/connections";
+import { PermissionsPanel } from "./Permissions";
 
 // Connections: Google (Gmail read-only + Calendar read-only, one consent). Status, last read, the
 // Testing-mode expiry, the permissions Google actually granted (rendered from the stored scopes,
@@ -68,8 +69,6 @@ export function Connections({ initial }: { initial: ConnectionsView }) {
 
   const status = g ? (STATUS[g.status] ?? { label: g.status, tone: "bad" as const }) : null;
   const connectLabel = !g ? "Connect Google" : "Reconnect Google";
-  const granted = g?.grant.capabilities.filter((c) => c.via.length > 0) ?? [];
-  const notGranted = g?.grant.capabilities.filter((c) => c.via.length === 0) ?? [];
 
   return (
     <article className="conn" aria-labelledby="conn-google">
@@ -120,46 +119,7 @@ export function Connections({ initial }: { initial: ConnectionsView }) {
         </p>
       )}
 
-      {g && (
-        <section className="perm" aria-labelledby="perm-title">
-          <h3 id="perm-title" className="set-subtitle">
-            Permissions Google granted
-          </h3>
-          <p className="perm-lead">Read from the access Google gave Keel, not from a description of it.</p>
-          <ul className="perm-list">
-            {granted.map((c) => (
-              <li key={c.id} className="perm-row is-yes">
-                <span className="perm-mark" aria-hidden="true">
-                  Can
-                </span>
-                <span>{c.label}</span>
-              </li>
-            ))}
-            {notGranted.map((c) => (
-              <li key={c.id} className="perm-row is-no">
-                <span className="perm-mark" aria-hidden="true">
-                  Can&apos;t
-                </span>
-                <span>
-                  <span className="sr-only">Can&apos;t: </span>
-                  {c.label}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="perm-proof">{g.grant.canSend ? "This grant could send mail. Disconnect it." : "Sent by Keel: 0. It can't send."}</p>
-          <details className="perm-raw">
-            <summary>The scopes, exactly as Google returned them</summary>
-            <ul>
-              {g.grant.scopes.map((s) => (
-                <li key={s.scope}>
-                  <code>{s.scope}</code> <span>{s.label}</span>
-                </li>
-              ))}
-            </ul>
-          </details>
-        </section>
-      )}
+      {g && <PermissionsPanel grant={g.grant} sentByKeel={view.sentByKeel} />}
 
       <div className="set-actions">
         {view.googleAvailable ? (

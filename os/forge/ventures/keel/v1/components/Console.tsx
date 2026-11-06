@@ -18,6 +18,7 @@ import {
 import { CalendarDiff } from "./CalendarDiff";
 import { DevicePanel } from "./DevicePanel";
 import { Icon, type IconName, Mark } from "./Icons";
+import { PermissionsPanel } from "./Permissions";
 
 // The console: approve / hold / kill, grown from the council prototype. Server state is the
 // truth; this component never decides an outcome locally. Offline it shows the last queue the
@@ -39,8 +40,6 @@ import { Icon, type IconName, Mark } from "./Icons";
 // says it did.
 
 const KIND_LABEL: Record<DecisionKind, string> = { reply: "Reply", calendar_move: "Calendar move", nudge: "Follow-up" };
-const TAB_LABEL: Record<DecisionKind, string> = { reply: "Replies", calendar_move: "Calendar", nudge: "Follow-ups" };
-const TAB_ORDER: DecisionKind[] = ["reply", "calendar_move", "nudge"];
 const DRAFT_LABEL: Record<DecisionKind, string> = {
   reply: "Drafted reply",
   calendar_move: "Drafted note to attendees",
@@ -493,7 +492,15 @@ export function Console() {
   const n = pending.length;
   const me = view.user.email;
   const real = view.account.kind === "google";
-  const tabs = TAB_ORDER.map((k) => ({ kind: k, open: pending.filter((d) => d.kind === k).length })).filter((t) => t.open > 0);
+  // Grouped by role on the server (lib/loops.ts). Ids not in the local pending list (decided since the
+  // last fetch) drop out, so a tab disappears the moment it is cleared.
+  const pendingIds = new Set(pending.map((d) => d.id));
+  const tabs = (view.loops ?? [])
+    .map((t) => {
+      const ids = t.ids.filter((id) => pendingIds.has(id));
+      return { ...t, ids, count: ids.length };
+    })
+    .filter((t) => t.count > 0);
   const heldNext = view.recent
     .filter((d) => d.status === "held" && d.heldUntil)
     .map((d) => d.heldUntil as string)
@@ -630,14 +637,25 @@ export function Console() {
         </p>
         <div className="window">
           <div className="tabstrip" role="list" aria-labelledby="strip-caption">
-            {tabs.map((t) => (
-              <div key={t.kind} role="listitem" className={`tab${current && t.kind === current.kind ? " is-active" : ""}`}>
-                <span>{TAB_LABEL[t.kind]}</span>
-                <span className="tab-count" aria-label={`${t.open} open`}>
-                  {t.open}
-                </span>
-              </div>
-            ))}
+            {tabs.map((t) => {
+              const active = !!current && t.ids.includes(current.id);
+              const age = t.oldestDays >= 1 ? `${t.oldestDays}d` : null;
+              return (
+                <div key={t.key} role="listitem">
+                  <button
+                    type="button"
+                    className={`tab${active ? " is-active" : ""}`}
+                    aria-current={active ? "true" : undefined}
+                    onClick={() => t.ids[0] && openCard(t.ids[0])}
+                    aria-label={`${t.label}: ${t.count} open${age ? `, oldest ${t.oldestDays} ${t.oldestDays === 1 ? "day" : "days"}` : ""}`}
+                  >
+                    <span>{t.label}</span>
+                    <span className="tab-count">{t.count}</span>
+                    {age && <span className="tab-age">{age}</span>}
+                  </button>
+                </div>
+              );
+            })}
             {tabs.length === 0 && <p className="tabs-empty">No tabs open</p>}
           </div>
           <div className="panel">
@@ -884,6 +902,12 @@ export function Console() {
         </div>
 
         <DevicePanel devTools={view.devTools} onRunPass={runPass} />
+
+        {view.account.grant && (
+          <section className="console-perm" aria-label="Permissions">
+            <PermissionsPanel grant={view.account.grant} sentByKeel={view.account.sentByKeel} id="console-perm" title="Permissions" />
+          </section>
+        )}
 
         <footer className="foot">
           {real

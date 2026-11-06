@@ -15,7 +15,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const session = await sessionFromCookies();
   if (session) {
     const account = await accountView(await getDb(), session.userId);
-    if (account.kind === "google" && account.connection === "active" && !account.onboarded) return <Onboarding email={account.googleEmail} />;
+    if (account.kind === "google" && account.connection === "active" && !account.onboarded) {
+      return <Onboarding email={account.googleEmail} grant={account.grant} sentByKeel={account.sentByKeel} />;
+    }
     return <Console />;
   }
   const sp = await searchParams;
