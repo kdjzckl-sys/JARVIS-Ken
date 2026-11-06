@@ -236,3 +236,8 @@ Status values: queued / clerk / seats / tally / verdict / done.
   08:07 SEALED r1-bezos.md (hash in .sealed-2026-11-04/hashes.json; pre = post; vote block valid). Then the handoff pulse read DANGER
   (1,767 MB free, commit 93%, battery 50% on battery): jobs HELD, no subagent until it clears.
   **Resume point: defense-intel seat 4 jobs (sealed 3/7: graham, thiel, bezos).** Nothing in flight.
+- 11-06 ~09:59 the seat died (keeper: "exited, died ~09:59"; PRISM too; a keeper ENOSPC tick at 10:06:41). REVIVE ANVIL 10:07:47,
+  BACK pid 45076. No r1-jobs.md existed, so nothing to void. Sealed 3/7 re-hashed against the ledger: all MATCH. 10:14 read 1,254 MB (BELOW)
+  -> held; Kenneth "stop" 10:15 (then the cockpit wedge, the NVIDIA 410, the model scout). Push relay still locked by orphan pid 3760.
+  11:12 Kenneth "continue": the two-read watch CLEARED (2,174 then 1,617 MB, AC 99%, commit 95%). **seat 4 jobs DISPATCHED** (exact template;
+  run dir held only PITCH + FACTS). If it dies or stalls with no r1-jobs.md, re-dispatch fresh; delete a partial file first.
