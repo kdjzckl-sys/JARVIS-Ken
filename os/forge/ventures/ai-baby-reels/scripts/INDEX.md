@@ -64,9 +64,10 @@ Spread: nap-time-pod x15, diaper-and-co x8, street-smalls x7.
 
 ## Long-form episodes (YouTube, 16:9)
 
-Format rules in `longform/FORMATS.md`. Status `scripted`; first-post dates are plan dates and stay gated on the day-7 floor (STRATEGY section 5).
+Format rules in `longform/FORMATS.md`; the two vertical clips cut from L1-L5 are in `longform/CLIPS.md`. Status `scripted`; first-post dates are plan dates and stay gated on the day-7 floor (STRATEGY section 5).
 
 L1. abr-20261118-L01 | diaper-and-co-longform | longform-episode | Diaper & Co. Special: The Q4 Reckoning | "Q4 Reckoning: the board arrives tonight." (395.6s, 51 beats)
 L2. abr-20261125-L02 | diaper-and-co-longform | longform-episode | Diaper & Co. Special: Margot Visits the Office | "Margot brings her microphone to the office." (372.4s, 52 beats)
 L3. abr-20261202-L03 | diaper-and-co-longform | longform-episode | Diaper & Co. Special: The Rebrand | "Barry rebrands the whole company." (369.7s, 52 beats)
 L4. abr-20261209-L04 | diaper-and-co-longform | longform-episode | Diaper & Co. Special: Gus's Big Promotion | "Gus may get promoted. Nobody's ready." (369.4s, 49 beats)
+L5. abr-20261216-L05 | diaper-and-co-longform | longform-episode | Diaper & Co. Special: The Year in Review | "Barry reviews the year. Nobody agrees." (406.7s, 51 beats)

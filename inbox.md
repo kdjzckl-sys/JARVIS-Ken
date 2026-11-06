@@ -407,3 +407,12 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-06)
 [2026-11-06T10:36:43] [P1] ultron escalation — other: ai-baby-reels auto-post NO-GO: approve.mjs defaults --by kenneth and skips gate check; poster does not bind master to approved spec (both demonstrated, nothing live today)  Brief: JARVIS/wiki/raw/agents/ultron/2026-11-06-ai-baby-reels-regate.md
 [2026-11-06 11:27] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-05-markets-open.md (turns=13, cost=$1.1577)
+[2026-11-06T11:38:40] [P1] chairman escalation — jarvis: 5 OSes with live errors simultaneously (stark 8/27 + kenny 6/18 + chairman 5/6 + lambo 3/3 + ferrari 2/3 + 4 more)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
+[2026-11-06T11:38:50] [P1] chairman escalation — self: Gym 14+ days unconfirmed — 3+ week consecutive miss against 4x/week non-negotiable; burnout risk live  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
+[2026-11-06T11:38:58] [P1] chairman escalation — auctus: cruise DMARC/batch outcome from Nov 3 unknown — 397 emails may not have fired  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
+[2026-11-06T11:39:05] [P1] chairman escalation — career: Evercore ISI + Standard Chartered + SIG close 11-15/16 (10d); packets ready, 0 submitted  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
+[2026-11-06T11:39:05] [P1] chairman escalation — career: Anthony Rizzo (JPM) + Savastano TODAY — warmest S&T contact + Lazard intro unblock  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
+[2026-11-06T11:39:18] [P1] chairman escalation — auctus: -50k/mo commercial lending deal unnamed/unsigned — name + spec + deposit before week ends  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
+[2026-11-06T11:39:18] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT ongoing; Stark 8/27 live errors blocks Alt.Ego content chain  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
+[2026-11-06T11:39:18] [P2] chairman escalation — jarvis: 3 UNMAPPED agents (reel-studio-judge 4 runs, anvil-probe 2 runs, app-bridge 1 run)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
+[2026-11-06 11:39] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md (turns=29, cost=$1.7348)

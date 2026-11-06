@@ -100,7 +100,7 @@ So a naive function passes tests 1 and 5 and fails 2, 3 and 4. A test file that 
 **Visual:** The spec from section 1 on screen as plain text, the example line highlighted. Beside it the three-step card: amber MANUAL, blue AI, green BOTH. A fourth line fades in: "Assumption, not proven."
 **On-screen text:** the spec; `1 Manual: write it yourself` / `2 AI: give the same spec` / `3 Both: check it with what you learned`; `Untested: that doing it by hand first makes you a better checker.`
 **Source card:** `Gap noted in LE section 4 item 7: no head-to-head study found, ASSUMPTION`.
-> VO: The task is on screen. One function, one line of web page. The example in the spec is the only thing the function has to match. Read it again, because the spec does not say one word about safety. Plenty of real requests don't. I will write it by hand, hand the same words to an AI, then check the AI with what writing it taught me. My bet is that the hand step makes the checking possible. I found no study that tests that, so it is an assumption. Judge it by what you see.
+> VO: The task is on screen. One function, one line of web page. The example in the spec is the only thing the function has to match. Read it again, because the spec does not say one word about safety. A spec can leave it out. I will write it by hand, hand the same words to an AI, then check the AI with what writing it taught me. My bet is that the hand step makes the checking possible. I found no study that tests that, so it is an assumption. Judge it by what you see.
 
 ---
 
@@ -115,7 +115,7 @@ Top bar: MANUAL (amber). Real screen recording of a human doing the task. Keep h
 ### Beat 2.1 | 2:20-3:05 | first draft, the happy path
 **Visual:** Editor. Type the function as a plain f-string with no escaping (this is the natural first draft; if the operator's real first draft differs, film the real one and adjust the VO). Run the spec example in the terminal. It prints the expected line. A green check.
 **On-screen text:** `Spec example: matches.`
-> VO: First draft. I build the string, put the author in bold, put the comment after it. I run the example from the spec. It matches. This is the moment most people stop, and it is where I stop trusting it.
+> VO: First draft. I build the string, put the author in bold, put the comment after it. I run the example from the spec. It matches. The example passes, and it would pass for a function with no protection at all. So this is where I stop trusting it.
 
 ### Beat 2.2 | 3:05-4:00 | the question that finds the hole
 **Visual:** Cursor circles `{text}` in the code. The narrator types a new test input into a scratch file: `Tom & Jerry` and `5 < 6`. Run it. The terminal shows the raw `&` and `<`. Zoom to the `<`. Then type `<script>alert(1)</script>` as the text and run it. The raw tag appears in the output line, boxed amber.
@@ -232,7 +232,7 @@ FOR ANY FUNCTION AN AI WRITES
 
 **Visual:** End card with next episode. Disclosure line.
 **On-screen text:** `Next: [[ep05 title]]`; `Prompts, model and run date in the description. Pass 1, the checks and the script are human.`
-> VO: Next time, I give an AI ten resumes, and then I swap the names. The full prompt, the model and the run date are in the description.
+> VO: Next time, I give an AI five resumes, and then I swap the names. The full prompt, the model and the run date are in the description.
 
 ---
 

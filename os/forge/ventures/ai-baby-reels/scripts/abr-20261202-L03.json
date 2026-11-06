@@ -19,7 +19,7 @@
   ],
   "hook": {
     "text": "Barry rebrands the whole company.",
-    "frame1_visual": "Boardroom whiteboard with a giant crayon-drawn smiley face wearing a tiny tie, Barry staring at it from his chair with a dubious expression."
+    "frame1_visual": "Boardroom whiteboard with a giant crayon-drawn smiley face wearing tiny orange suspenders, Barry staring at it from his chair with a dubious expression."
   },
   "beats": [
     {
@@ -81,12 +81,12 @@
     {
       "n": 5,
       "shot_type": "still_motion",
-      "shot_prompt": "Gus unveils a crayon drawing of a smiley in a tiny tie.",
+      "shot_prompt": "Gus unveils a crayon drawing of a smiley in tiny orange suspenders.",
       "characters_in_shot": [
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "I designed the logo already! It is a smiley face with a tie.",
+      "dialog": "I designed the logo already! It is a smiley face with suspenders.",
       "duration_s": 9,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -101,7 +101,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "A smiley face. With a tie. That is either genius or a lawsuit.",
+      "dialog": "A smiley face. With suspenders. That is either genius or a lawsuit.",
       "duration_s": 9,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -126,12 +126,12 @@
     {
       "n": 8,
       "shot_type": "still_motion",
-      "shot_prompt": "Gus points at the drawn briefcase, bursting with pride.",
+      "shot_prompt": "Gus points at the drawn bottle, bursting with pride.",
       "characters_in_shot": [
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "But mine has a tie! And a tiny little briefcase!",
+      "dialog": "But mine has suspenders! And a tiny little bottle!",
       "duration_s": 6.9,
       "camera": "over_shoulder",
       "location": "diaper_co_boardroom",
@@ -146,7 +146,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Dolores, how do we protect a smiley with a briefcase?",
+      "dialog": "Dolores, how do we protect a smiley with a bottle?",
       "duration_s": 6.9,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -161,7 +161,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "We make it sadder. Briefcase optional. Eyebrows mandatory.",
+      "dialog": "We make it sadder. Bottle optional. Eyebrows mandatory.",
       "duration_s": 5.6,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -252,7 +252,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Page four covers the tie. Page nine covers the correct shade of lavender.",
+      "dialog": "Page four covers the suspenders. Page nine covers the correct shade of lavender.",
       "duration_s": 9,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -298,7 +298,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Fine. Lavender is safe. Navy is serious. Red is power, but only for ties.",
+      "dialog": "Fine. Lavender is safe. Navy is serious. Orange is power, but only for suspenders.",
       "duration_s": 9.7,
       "camera": "static_medium",
       "location": "diaper_co_office",
@@ -353,7 +353,7 @@
     {
       "n": 23,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow pan across the brand guidelines spread over a tiny desk: color chips, a tie diagram, a crayon legend.",
+      "shot_prompt": "Slow pan across the brand guidelines spread over a tiny desk: color chips, a suspender diagram, a crayon legend.",
       "characters_in_shot": [],
       "speaker": "none",
       "dialog": "",
@@ -651,7 +651,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "It is a sad smiley. With a tie. And a briefcase.",
+      "dialog": "It is a sad smiley. With suspenders. And a bottle.",
       "duration_s": 7.6,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -666,7 +666,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Eyebrows are down. Briefcase is in. Trademark risk is acceptable.",
+      "dialog": "Eyebrows are down. Bottle is in. Trademark risk is acceptable.",
       "duration_s": 6.9,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
@@ -794,7 +794,7 @@
     {
       "n": 52,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow pull-out from the poster of the sad smiley with a tie.",
+      "shot_prompt": "Slow pull-out from the poster of the sad smiley with suspenders.",
       "characters_in_shot": [],
       "speaker": "narrator",
       "dialog": "Next time on Diaper and Co. Gus gets his big promotion. Nobody is ready.",

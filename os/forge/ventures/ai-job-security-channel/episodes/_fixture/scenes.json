@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "fixture",
+  "title": "Fixture: a total that is off by two rows",
+  "synthetic_data": true,
+  "disclosure": { "label": "AI voice / AI-assisted", "model_label": "Model: [MODEL NAME], 2026-11-06" },
+  "sections": [
+    {
+      "id": "open", "pass": "intro", "duration_s": 3,
+      "vo": "Here is one task, three ways.",
+      "elements": [
+        { "kind": "title_card", "title": "Manual. AI. Both.", "subtitle": "One task, three passes", "color": "amber" }
+      ]
+    },
+    {
+      "id": "ai-run", "pass": "ai", "duration_s": 4,
+      "vo": "The model answers fast. Its total looks fine.",
+      "elements": [
+        { "kind": "chat", "model_label": "[MODEL NAME]", "code": true, "prompt": "Total revenue for North, March.", "response": "=SUMIFS(F:F,B:B,\"North\")\nResult: 2,447.50", "at": 0.2 },
+        {
+          "kind": "spreadsheet", "columns": ["Date", "Region", "Units", "Revenue"],
+          "rows": [["2026-03-02", "North", 12, "300.00"], ["2026-03-05", "North", 40, "180.00"], ["2026-03-17", "North ", 3, "180.00"], ["2026-03-19", "North", 15, "375.00"]],
+          "formulas": { "D6": "=C6*25" }, "selected": "B4", "formula_bar": "\"North \"  (trailing space)",
+          "highlights": [{ "cells": ["B4"], "color": "red", "at": 2 }, { "cells": ["A5"], "color": "red", "at": 2.4 }],
+          "caption": "Two rows look normal and are skipped.", "at": 0.6
+        }
+      ]
+    },
+    {
+      "id": "both-check", "pass": "both", "duration_s": 3,
+      "vo": "Count by hand. The gap shows.",
+      "elements": [
+        { "kind": "compare", "left": { "label": "AI total", "value": "2,447.50", "color": "blue" }, "right": { "label": "By hand", "value": "3,002.50", "color": "amber" }, "gap": { "label": "$555.00 gap", "color": "red" } },
+        { "kind": "checklist", "title": "Checks", "items": [{ "text": "Ranges reach the last row", "state": "pass" }, { "text": "Count: 9 vs 11 by hand", "state": "fail", "at": 0.8 }] },
+        { "kind": "source_card", "claim": "Synthetic sheet, made-up numbers", "source": "Channel teaching data", "date": "2026-11-06", "tag": "MEASURED", "at": 1.4 }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "n": 1, "title": "The gap",
+      "sections": [
+        { "id": "hook", "pass": "ai", "duration_s": 3, "vo": "This answer was five hundred fifty-five dollars off.", "elements": [{ "kind": "motion_text", "text": "$555 OFF", "size": "huge", "color": "red" }] },
+        "both-check"
+      ]
+    }
+  ]
+}

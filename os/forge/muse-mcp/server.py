@@ -54,6 +54,12 @@ MAX_TEXT = 48 * 1024
 MAX_FILE = 200 * 1024
 MAX_WALK = 2000
 RATE_PER_MIN = 30
+# Public-endpoint hardening (decision 2026-11-06 condition 2; ultron: slowloris could take the box's
+# sessions down, not just the bridge). Per-socket-operation timeout, a hard cap on live connections,
+# and a cap on audit lines that an UNAUTHENTICATED caller can make us write.
+SOCKET_TIMEOUT_S = 10
+MAX_CONNS = 8
+PREAUTH_AUDIT_PER_MIN = 10
 
 HERE = Path(__file__).resolve().parent
 CODE_ROOT = HERE.parents[2]
@@ -299,8 +305,17 @@ def _read_capped(p: Path) -> str:
     return p.read_text(encoding="utf-8", errors="replace")
 
 
-def run_tool(name: str, args: dict, scope: list[str], root: Path = REPO_ROOT) -> tuple[str, bool]:
-    """Return (raw text, is_error). Raw text still has to pass egress_filter."""
+NO_RESULTS = "No results."
+
+
+def run_tool(name: str, args: dict, scope: list[str], root: Path = REPO_ROOT,
+             ident_rx=None, meta: dict | None = None) -> tuple[str, bool]:
+    """Return (raw text, is_error). Raw text still has to pass egress_filter.
+
+    ident_rx is the identity-term regex. search_notes needs it: it matches the query against
+    the FILTERED line, never the raw one (ultron 2026-11-06). meta, when given, collects
+    local-only counters for the audit line.
+    """
     if not isinstance(args, dict):
         return "arguments must be an object", True
     if name == "read_compass":
@@ -331,21 +346,33 @@ def run_tool(name: str, args: dict, scope: list[str], root: Path = REPO_ROOT) ->
             return "query must be 2-200 characters", True
         if not isinstance(limit, int) or not 1 <= limit <= 20:
             return "limit must be 1-20", True
+        # Match the query against what Muse would be SHOWN, never the raw line. Matching raw text
+        # made search an oracle: a redacted phone, email or name could be rebuilt one character
+        # at a time from hit/no-hit answers, and a credential's prefix from "blocked" vs "No
+        # results." (ultron, decision 2026-11-06 condition 2). A line holding a credential is
+        # skipped outright, so it answers exactly like a line that isn't there.
         ql = q.strip().lower()
         hits = []
+        skipped = 0
         for rel, p in iter_scope_files(scope, root):
             try:
                 if p.stat().st_size > MAX_FILE:
                     continue
                 for i, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-                    if ql in line.lower():
-                        hits.append(f"{rel}:{i}: {line.strip()[:300]}")
+                    shown, _blocked, _counts = egress_filter(line, ident_rx)
+                    if shown is None:
+                        skipped += 1
+                        continue
+                    if ql in shown.lower():
+                        hits.append(f"{rel}:{i}: {shown.strip()[:300]}")
                         break
             except OSError:
                 continue
             if len(hits) >= limit:
                 break
-        return ("\n".join(hits) if hits else "No results."), False
+        if meta is not None and skipped:
+            meta["credential_lines_skipped"] = skipped
+        return ("\n".join(hits) if hits else NO_RESULTS), False
     return f"unknown tool: {name}", True
 
 
@@ -400,6 +427,28 @@ class Gateway:
         self.ident_rx = ident_rx  # swapped whole by the refresher; a stale list beats no list
         self._calls: deque[float] = deque()
         self._lock = threading.Lock()
+        self.preauth_audit_rate = PREAUTH_AUDIT_PER_MIN
+        self._pre_calls: deque[float] = deque()
+        self._pre_suppressed = 0
+
+    def preauth_audit(self, entry: dict) -> bool:
+        """Audit a request refused BEFORE auth (401/403/503/conn cap), at most N lines a minute.
+
+        Anyone who can reach the URL can trigger these, so unbounded writes would let them fill
+        the disk (ultron 2026-11-06). Lines over the cap are counted, not lost: the next line
+        written carries `suppressed_since_last`.
+        """
+        now = time.monotonic()
+        with self._lock:
+            while self._pre_calls and now - self._pre_calls[0] > 60:
+                self._pre_calls.popleft()
+            if len(self._pre_calls) >= self.preauth_audit_rate:
+                self._pre_suppressed += 1
+                return False
+            self._pre_calls.append(now)
+            sup, self._pre_suppressed = self._pre_suppressed, 0
+        audit({**entry, "suppressed_since_last": sup} if sup else entry)
+        return True
 
     def rate_ok(self) -> bool:
         now = time.monotonic()
@@ -438,11 +487,18 @@ class Gateway:
             info.update(tool=name, args=args if isinstance(args, dict) else str(args)[:200])
             if name not in TOOL_NAMES:
                 return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32602, "message": f"unknown tool: {name}"}}, info
-            raw, is_err = run_tool(name, args, self.scope, self.root)
+            meta: dict = {}
+            raw, is_err = run_tool(name, args, self.scope, self.root, self.ident_rx, meta)
+            info.update(meta)
             out, blocked, counts = egress_filter(raw, self.ident_rx)
             if out is None:
                 info.update(blocked=blocked)
-                out, is_err = f"blocked by the egress filter (credential-shaped content: {', '.join(blocked)})", True
+                if name == "search_notes":
+                    # Belt and braces: search must never answer differently because a credential
+                    # exists. run_tool already skips such lines; this holds if that ever regresses.
+                    out, is_err = NO_RESULTS, False
+                else:
+                    out, is_err = f"blocked by the egress filter (credential-shaped content: {', '.join(blocked)})", True
             if len(out.encode("utf-8")) > MAX_TEXT:
                 out = out.encode("utf-8")[:MAX_TEXT].decode("utf-8", errors="ignore") + "\n[truncated at 48 KB]"
             info.update(bytes=len(out.encode("utf-8")), sha256=hashlib.sha256(out.encode("utf-8")).hexdigest(),
@@ -456,6 +512,7 @@ def make_handler(gw: Gateway):
     class Handler(BaseHTTPRequestHandler):
         server_version = f"{SERVER_NAME}/{SERVER_VERSION}"
         sys_version = ""
+        timeout = SOCKET_TIMEOUT_S  # StreamRequestHandler applies it to every recv/send on the socket
 
         def log_message(self, *a):  # no request lines to stderr; the audit log is the record
             pass
@@ -475,18 +532,18 @@ def make_handler(gw: Gateway):
 
         def _gate(self) -> bool:
             if killed():
-                audit({"status": 503, "why": "kill switch"})
+                gw.preauth_audit({"status": 503, "why": "kill switch"})
                 self._send(503, {"error": "disabled"})
                 return False
             origin = self.headers.get("Origin")
             if origin and origin not in gw.allowed_origins:
-                audit({"status": 403, "why": "origin", "origin": origin[:100]})
+                gw.preauth_audit({"status": 403, "why": "origin", "origin": origin[:100]})
                 self._send(403, {"error": "origin not allowed"})
                 return False
             auth = self.headers.get("Authorization", "")
             ok = auth.startswith("Bearer ") and hmac.compare_digest(auth[7:].encode(), gw.token.encode())
             if not ok:
-                audit({"status": 401, "why": "auth"})
+                gw.preauth_audit({"status": 401, "why": "auth"})
                 self._send(401, {"error": "unauthorized"}, {"WWW-Authenticate": "Bearer"})
                 return False
             return True
@@ -531,8 +588,44 @@ def make_handler(gw: Gateway):
     return Handler
 
 
-def build_server(gw: Gateway, port: int) -> ThreadingHTTPServer:
-    return ThreadingHTTPServer((HOST, port), make_handler(gw))
+class CappedServer(ThreadingHTTPServer):
+    """ThreadingHTTPServer with a hard cap on live connections.
+
+    A connection over the cap is closed at accept, before a thread exists for it, so a flood of
+    slow clients costs at most MAX_CONNS threads (each bounded by the socket timeout).
+    """
+    daemon_threads = True
+
+    def __init__(self, addr, handler, gw: Gateway, max_conns: int = MAX_CONNS):
+        super().__init__(addr, handler)
+        self.gw = gw
+        self._slots = threading.BoundedSemaphore(max_conns)
+
+    def process_request(self, request, client_address):
+        if not self._slots.acquire(blocking=False):
+            self.gw.preauth_audit({"status": 0, "why": "connection cap"})
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except Exception:
+            self._slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._slots.release()
+
+    def handle_error(self, request, client_address):
+        # socketserver prints a full traceback to stderr for every aborted connection, which an
+        # anonymous caller can trigger at will. Record the error type through the capped audit.
+        self.gw.preauth_audit({"status": 0, "why": "connection error", "err": type(sys.exc_info()[1]).__name__})
+
+
+def build_server(gw: Gateway, port: int, max_conns: int = MAX_CONNS) -> ThreadingHTTPServer:
+    return CappedServer((HOST, port), make_handler(gw), gw, max_conns)
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────

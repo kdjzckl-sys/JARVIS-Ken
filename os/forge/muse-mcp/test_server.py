@@ -7,10 +7,12 @@ import importlib.util
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.request
@@ -177,6 +179,31 @@ class TestTools(Base):
         (self.root / "decisions" / "2026-11-05-muse-mcp.md").write_text("# d\n## Ratification\nyes\n", encoding="utf-8")
         self.assertEqual(S.ratification(self.root), "decisions/2026-11-05-muse-mcp.md")
 
+    # Fix 1 (decision 2026-11-06 condition 2): search must not be an oracle over redacted text.
+    def test_search_matches_filtered_text_not_raw(self):
+        for q in ("555-01", "jane.doe", "example.com"):  # all present in compass.md's RAW text
+            raw, err = S.run_tool("search_notes", {"query": q}, SCOPE, self.root)
+            self.assertEqual((raw, err), (S.NO_RESULTS, False), q)
+        raw, err = S.run_tool("search_notes", {"query": "MARKER-COMPASS"}, SCOPE, self.root)  # positive control
+        self.assertIn("compass.md:2:", raw)
+        self.assertIn("[REDACTED:pii.email]", raw)
+        self.assertNotIn("555-0142", raw)
+
+    def test_search_identity_term_is_not_an_oracle(self):
+        (self.root / "journal" / "daily" / "2026-11-02.md").write_text("Met Maria Santos re: retainer.\n", encoding="utf-8")
+        rx = S.compile_terms(["Maria Santos"])
+        self.assertEqual(S.run_tool("search_notes", {"query": "maria"}, SCOPE, self.root, rx)[0], S.NO_RESULTS)
+        self.assertIn("2026-11-02.md", S.run_tool("search_notes", {"query": "retainer"}, SCOPE, self.root, rx)[0])
+        # control: with no identity list the name is plain text, so the same query hits
+        self.assertIn("2026-11-02.md", S.run_tool("search_notes", {"query": "maria"}, SCOPE, self.root)[0])
+
+    def test_search_credential_line_answers_like_no_line(self):
+        meta = {}
+        raw, err = S.run_tool("search_notes", {"query": "sk-ant"}, SCOPE, self.root, None, meta)
+        self.assertEqual((raw, err), (S.NO_RESULTS, False))
+        self.assertGreaterEqual(meta.get("credential_lines_skipped", 0), 1)
+        self.assertNotIn(FAKE_KEY, raw)
+
 
 class TestHTTP(Base):
     def setUp(self):
@@ -291,6 +318,120 @@ class TestHTTP(Base):
         codes = [self.req({"jsonrpc": "2.0", "id": i, "method": "ping"})[0] for i in range(5)]
         self.assertEqual(codes[:3], [200, 200, 200])
         self.assertEqual(codes[3], 429)
+
+    def test_search_answer_is_uniform_with_or_without_a_credential(self):
+        _, a = self.call("search_notes", {"query": "sk-ant"}, mid=1)            # a credential exists for this
+        _, b = self.call("search_notes", {"query": "zz-nothing-here"}, mid=1)   # nothing exists for this
+        self.assertEqual(a["result"], b["result"])
+        self.assertEqual(a["result"]["content"][0]["text"], S.NO_RESULTS)
+
+    def test_search_identity_redaction_over_http(self):
+        (self.root / "journal" / "daily" / "2026-11-02.md").write_text("Met Maria Santos re: retainer.\n", encoding="utf-8")
+        self.gw.ident_rx = S.compile_terms(["Maria Santos"])
+        _, r = self.call("search_notes", {"query": "santos"})
+        self.assertEqual(r["result"]["content"][0]["text"], S.NO_RESULTS)
+
+    def test_search_falls_back_to_no_results_if_filter_blocks(self):
+        real = S.run_tool
+        S.run_tool = lambda *a, **k: (f"journal/daily/x.md:1: {FAKE_KEY}", False)
+        try:
+            _, r = self.call("search_notes", {"query": "anything"})
+            self.assertEqual((r["result"]["content"][0]["text"], r["result"]["isError"]), (S.NO_RESULTS, False))
+            _, r2 = self.call("read_note", {"path": "journal/daily/x.md"})  # control: other tools still say blocked
+            self.assertIn("blocked", r2["result"]["content"][0]["text"])
+        finally:
+            S.run_tool = real
+
+
+class TestHardening(Base):
+    """Fix 2 (decision 2026-11-06 condition 2): socket timeout, connection cap, pre-auth audit cap."""
+
+    def serve(self, timeout_s, max_conns):
+        saved = S.SOCKET_TIMEOUT_S
+        S.SOCKET_TIMEOUT_S = timeout_s  # read by make_handler when the class is built
+        try:
+            self.gw = S.Gateway(TOKEN, SCOPE, self.root, rate=50)
+            self.srv = S.build_server(self.gw, 0, max_conns=max_conns)
+        finally:
+            S.SOCKET_TIMEOUT_S = saved
+        self.port = self.srv.server_address[1]
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+
+    def tearDown(self):
+        if getattr(self, "srv", None):
+            self.srv.shutdown()
+            self.srv.server_close()
+        super().tearDown()
+
+    def stalled(self):
+        s = socket.create_connection(("127.0.0.1", self.port), timeout=5)
+        s.sendall(b"POST / HTTP/1.1\r\nHost: x\r\n")  # headers never finish: a slowloris client
+        return s
+
+    def ping(self):
+        r = urllib.request.Request(f"http://127.0.0.1:{self.port}/", method="POST",
+                                   data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "ping"}).encode())
+        r.add_header("Content-Type", "application/json")
+        r.add_header("Authorization", f"Bearer {TOKEN}")
+        with urllib.request.urlopen(r, timeout=10) as resp:
+            return resp.status
+
+    def test_slow_client_is_dropped_by_the_socket_timeout(self):
+        self.serve(timeout_s=1, max_conns=4)
+        s = self.stalled()
+        t0 = time.monotonic()
+        try:
+            data = s.recv(1024)  # the server must hang up on its own, long before our 5 s
+        finally:
+            s.close()
+        self.assertEqual(data, b"")
+        self.assertLess(time.monotonic() - t0, 4)
+
+    def test_connection_over_the_cap_is_closed_and_the_server_recovers(self):
+        self.serve(timeout_s=5, max_conns=2)
+        h1, h2 = self.stalled(), self.stalled()
+        time.sleep(0.3)
+        c3 = socket.create_connection(("127.0.0.1", self.port), timeout=3)
+        try:
+            c3.sendall(b"POST / HTTP/1.1\r\nHost: x\r\n")
+            self.assertEqual(c3.recv(1024), b"")  # closed at accept, not left waiting for headers
+        finally:
+            c3.close()
+        h1.close()
+        h2.close()
+        time.sleep(0.5)
+        self.assertEqual(self.ping(), 200)  # slots came back
+        self.assertIn("connection cap", (self.state / "audit.jsonl").read_text(encoding="utf-8"))
+
+    def test_preauth_audit_is_capped_and_counts_what_it_dropped(self):
+        gw = S.Gateway(TOKEN, SCOPE, self.root)
+        gw.preauth_audit_rate = 3
+        wrote = [gw.preauth_audit({"status": 401, "why": "auth"}) for _ in range(10)]
+        self.assertEqual(wrote, [True] * 3 + [False] * 7)
+        lines = (self.state / "audit.jsonl").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(lines), 3)
+        gw._pre_calls.clear()  # the minute rolls over
+        self.assertTrue(gw.preauth_audit({"status": 401, "why": "auth"}))
+        last = json.loads((self.state / "audit.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+        self.assertEqual(last["suppressed_since_last"], 7)
+
+    def test_unauthenticated_flood_still_gets_401_but_writes_few_lines(self):
+        self.serve(timeout_s=5, max_conns=8)
+        self.gw.preauth_audit_rate = 2
+        codes = []
+        for i in range(6):
+            r = urllib.request.Request(f"http://127.0.0.1:{self.port}/", method="POST",
+                                       data=json.dumps({"jsonrpc": "2.0", "id": i, "method": "ping"}).encode())
+            r.add_header("Content-Type", "application/json")
+            try:
+                urllib.request.urlopen(r, timeout=10)
+                codes.append(200)
+            except urllib.error.HTTPError as e:
+                with e:
+                    codes.append(e.code)
+        self.assertEqual(codes, [401] * 6)
+        n401 = sum(1 for l in (self.state / "audit.jsonl").read_text(encoding="utf-8").splitlines() if '"status": 401' in l)
+        self.assertEqual(n401, 2)
 
 
 class TestServeGate(Base):

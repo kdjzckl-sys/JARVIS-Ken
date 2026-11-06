@@ -4,7 +4,7 @@
 
 ## 1. The one long-form format: `diaper-and-co-longform`
 
-A numbered "special" of Diaper & Co. Series `diaper-and-co-longform`, template `longform-episode`, aspect `16:9`, platform `youtube_longform` only, id `abr-YYYYMMDD-L0N`. Four specs exist in `scripts/`:
+A numbered "special" of Diaper & Co. Series `diaper-and-co-longform`, template `longform-episode`, aspect `16:9`, platform `youtube_longform` only, id `abr-YYYYMMDD-L0N`. Five specs exist in `scripts/`:
 
 | Ep | Spec | Plan date (Wed) | Title | Cast | Length | Beats |
 |---|---|---|---|---|---|---|
@@ -12,6 +12,7 @@ A numbered "special" of Diaper & Co. Series `diaper-and-co-longform`, template `
 | 2 | `abr-20261125-L02` | 2026-11-25 | Margot Visits the Office | margot, barry, gus | 6:12 | 52 |
 | 3 | `abr-20261202-L03` | 2026-12-02 | The Rebrand | barry, gus, lolo | 6:10 | 52 |
 | 4 | `abr-20261209-L04` | 2026-12-09 | Gus's Big Promotion | gus, barry, lolo | 6:09 | 49 |
+| 5 | `abr-20261216-L05` | 2026-12-16 | The Year in Review | barry, margot, lolo | 6:47 | 51 |
 
 Plan dates are the first-post slot if the gate below is open that week. A missed week slides the whole queue by a week; episodes never post back to back to catch up.
 
@@ -53,6 +54,7 @@ Plan dates are the first-post slot if the gate below is open that week. A missed
 | Ep 2 Margot Visits | highchair joke `abr-20261116-01`, missing cracker `abr-20261114-02`, Margot's pod format `nap-time-pod` |
 | Ep 3 The Rebrand | org chart `abr-20261125-02`, corner office `abr-20261127-02`, copier `abr-20261109-02`, email signature `abr-20261129-02` |
 | Ep 4 Promotion | gold-sticker bonus `abr-20261201-02`, the raise question `abr-20261108-02` (Street Smalls), LinkedIn promotion `abr-20261109-01`, the Ep 3 logo |
+| Ep 5 Year in Review | Q3 earnings call `abr-20261107-02`, copier `abr-20261109-02`, missing cracker `abr-20261114-02`, corner office `abr-20261127-02`, gold sticker `abr-20261201-02`, Ep 4 Gus laminating |
 
 Run order matters for the "Previously" lines: post Ep 1 after the reels it recalls, and Ep 3 and Ep 4 only after the reels they name have posted.
 
