@@ -44,7 +44,7 @@ Spread: nap-time-pod x15, diaper-and-co x8, street-smalls x7.
 31. abr-20261122-01 | nap-time-pod | podcast | Credit Scores Are Report Cards for Adults | "Credit scores are report cards for adults." (26.5s)
 32. abr-20261122-02 | street-smalls | interview | Street Smalls Ep 7: How to Deal With a Bad Boss | "How do I deal with a bad boss?" (15.2s)
 33. abr-20261123-01 | nap-time-pod | podcast | Open Offices Are Group Naps Without Blankets | "Open offices are group naps without blankets." (25.3s)
-34. abr-20261123-02 | diaper-and-co | adult-job | Diaper & Co. Ep 10: Casual Friday | "Casual Friday. Barry wears two ties." (28s)
+34. abr-20261123-02 | diaper-and-co | adult-job | Diaper & Co. Ep 10: Casual Friday | "Casual Friday. Barry wears two cardigans." (28s)
 35. abr-20261124-01 | nap-time-pod | podcast | A Calendar Invite Is an Ambush With a Link | "A calendar invite is an ambush." (26.5s)
 36. abr-20261124-02 | street-smalls | interview | Street Smalls Ep 8: Should I Go Back to School? | "Should I go back to school?" (17.1s)
 37. abr-20261125-01 | nap-time-pod | podcast | Every Side Hustle Thinks It Is a Startup | "Every side hustle thinks it is a startup." (24.6s)

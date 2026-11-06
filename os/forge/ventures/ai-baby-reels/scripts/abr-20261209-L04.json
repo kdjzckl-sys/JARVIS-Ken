@@ -80,7 +80,7 @@
     {
       "n": 5,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry enters, tie straight, bottle in hand.",
+      "shot_prompt": "Barry enters, cardigan neatly buttoned, bottle in hand.",
       "characters_in_shot": [
         "gus",
         "barry",
@@ -384,7 +384,7 @@
     {
       "n": 25,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry nods gravely, tie perfectly straight, gold watch gleaming in a slow close-up.",
+      "shot_prompt": "Barry nods gravely, teal cardigan perfectly buttoned, gold watch gleaming in a slow close-up.",
       "characters_in_shot": [
         "barry"
       ],

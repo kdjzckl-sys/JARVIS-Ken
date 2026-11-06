@@ -506,6 +506,16 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       exercised by fixture tests, same as every bridge-radar module so far). Until it exists, every real
       "Private Loan Maturing" row the gate ever sees will correctly fail `bridge_exclusivity_missing` -- that
       is the honest state, not a bug.
+      **HELD 2026-11-06 (stark):** checked lessons ledgers `bin/loops/lessons/propsignal-bridge-radar.md` and
+      `stark-content.md` first per standing instruction -- both still absent, nothing to apply. Standing
+      pre-flight before starting blocker (2) (the real ACRIS-pull caller): `py -3 -I bin/agents/ram-floor.py
+      --check` reported 1359 MB free against the 1500 MB floor -- BELOW (this session's own handoff pulse
+      separately flagged the thread itself critical: 1407 MB free, commit 94%, warning it may be killed).
+      `Get-Volume -DriveLetter C` reports ~9.53 GB free -- well clear of the 3 GB floor, not a blocker this
+      pass. Per this goal's own established pattern, every prior RAM-below-floor reading has held regardless
+      of whether the pending work was "pure module" (see the six HELD passes under checklist item 4) -- same
+      discipline applied here. Did not touch any file under the worktree, did not start blocker (2). Holding;
+      not re-running on a timer, only on a signal that RAM has actually recovered.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before

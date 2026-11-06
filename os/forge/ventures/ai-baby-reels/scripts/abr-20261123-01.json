@@ -17,7 +17,7 @@
   ],
   "hook": {
     "text": "Open offices are group naps without blankets.",
-    "frame1_visual": "Margot mid-sentence at her mic, Barry opposite wearing oversized headphones over his slicked tuft, arms folded."
+    "frame1_visual": "Margot mid-sentence at her mic, Barry opposite wearing oversized headphones over his side puffs, arms folded."
   },
   "beats": [
     {
@@ -39,7 +39,7 @@
     {
       "n": 2,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry nods gravely, tie perfectly straight.",
+      "shot_prompt": "Barry nods gravely, teal cardigan perfectly buttoned.",
       "characters_in_shot": [
         "barry"
       ],

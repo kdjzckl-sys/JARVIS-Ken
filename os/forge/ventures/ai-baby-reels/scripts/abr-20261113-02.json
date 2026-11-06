@@ -16,13 +16,13 @@
   ],
   "hook": {
     "text": "Best advice for a first job?",
-    "frame1_visual": "Barry on a sunny park path, tie flapping slightly, a plain foam microphone held toward him by an off-camera hand, question caption at the top."
+    "frame1_visual": "Barry on a sunny park path, orange suspenders showing, a plain foam microphone held toward him by an off-camera hand, question caption at the top."
   },
   "beats": [
     {
       "n": 1,
       "shot_type": "hero_clip",
-      "shot_prompt": "Barry on a sunny park path in his pinstripe suit jacket, tie flapping slightly, deadpan, a plain foam microphone held toward him by an off-camera hand.",
+      "shot_prompt": "Barry on a sunny park path in his teal cardigan, orange suspenders showing, deadpan, a plain foam microphone held toward him by an off-camera hand.",
       "characters_in_shot": [
         "barry"
       ],

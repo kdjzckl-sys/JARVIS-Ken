@@ -16,7 +16,7 @@
   ],
   "hook": {
     "text": "How much should I save each month?",
-    "frame1_visual": "Barry on a busy city sidewalk in his tiny pinstripe jacket, a plain foam microphone held into frame by an off-camera hand."
+    "frame1_visual": "Barry on a busy city sidewalk in his teal cardigan, a plain foam microphone held into frame by an off-camera hand."
   },
   "beats": [
     {
@@ -82,7 +82,7 @@
     {
       "n": 5,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up on Barry, deadpan, tie perfectly straight.",
+      "shot_prompt": "Close-up on Barry, deadpan, teal cardigan perfectly buttoned.",
       "characters_in_shot": [
         "barry"
       ],

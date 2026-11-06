@@ -12,7 +12,7 @@ mkdirSync(out, { recursive: true });
 const STYLE = 'stylized 3D animated film style, soft global illumination, warm cinematic color grade, expressive cartoon proportions, clean background, not photorealistic';
 const LOOK = {
   margot: 'a toddler girl with two tiny dark pigtails on top of her head, big round tortoiseshell glasses, sleepy skeptical eyes, wearing an oversized mustard cardigan over a cream onesie, large studio headphones around her neck',
-  barry: 'a chubby toddler boy with a single slicked-back tuft of light brown hair, round rosy cheeks, half-lidded unimpressed eyes, wearing a tiny navy pinstripe suit jacket over a white onesie, a red power tie, an oversized gold wristwatch',
+  barry: 'a chubby toddler boy with a bare round head and two small wispy sandy-blond puffs of hair above his ears, round rosy cheeks, half-lidded unimpressed eyes, one raised eyebrow, wearing a deep teal chunky shawl-collar knit cardigan over an ivory collared romper with rolled sleeves, burnt orange suspenders, chestnut brown leather lace-up booties, an oversized gold wristwatch',
   gus: 'a cheerful bald toddler boy with one curl of black hair on his forehead, huge bright eyes, a wide gummy smile with two tiny teeth, wearing a blue-and-white striped onesie with a lanyard ID badge that says INTERN',
   lolo: 'a toddler girl with a neat auburn bob haircut, a tiny pearl necklace, calm judgmental eyes, wearing a lavender blazer over a white onesie, holding a small clipboard',
 };

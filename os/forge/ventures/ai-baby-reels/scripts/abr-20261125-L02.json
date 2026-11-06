@@ -247,7 +247,7 @@
     {
       "n": 16,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry nods gravely, tie perfectly straight.",
+      "shot_prompt": "Barry nods gravely, teal cardigan perfectly buttoned.",
       "characters_in_shot": [
         "barry"
       ],
@@ -322,7 +322,7 @@
     {
       "n": 21,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry adjusts his tie while Margot writes a note on a tiny notepad, slow push-in on the microphone between them.",
+      "shot_prompt": "Barry adjusts his orange suspenders while Margot writes a note on a tiny notepad, slow push-in on the microphone between them.",
       "characters_in_shot": [
         "barry",
         "margot"
@@ -414,7 +414,7 @@
     {
       "n": 27,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry enters, deadpan, tie straight.",
+      "shot_prompt": "Barry enters, deadpan, cardigan neatly buttoned.",
       "characters_in_shot": [
         "barry",
         "gus",
@@ -541,7 +541,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "No, Barry. Yours is saying more, louder, while wearing a tie.",
+      "dialog": "No, Barry. Yours is saying more, louder, while wearing suspenders.",
       "duration_s": 7.6,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -567,7 +567,7 @@
     {
       "n": 37,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry folds his hands over his onesie.",
+      "shot_prompt": "Barry folds his hands over his cardigan.",
       "characters_in_shot": [
         "barry"
       ],

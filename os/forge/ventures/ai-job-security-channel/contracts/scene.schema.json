@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scene.schema.json",
+  "title": "Channel episode scenes",
+  "description": "One episode of the AI Job Security channel as ordered sections. Each section carries its voiceover, a duration floor and on-screen elements. Colors are semantic: amber = Manual pass, blue = AI pass, green = Both pass / verified, red = error. The AI voice / AI-assisted disclosure is NOT an element: it is persistent, episode-wide, and cannot be omitted. A section's real length is max(duration_s, spoken VO length + 0.4 s), so VO is never cut off. Every element may carry at / until (seconds from section start).",
+  "type": "object",
+  "required": ["schema_version", "id", "title", "disclosure", "sections"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "synthetic_data": { "type": "boolean", "description": "True when every number on screen is made-up teaching data. Adds a small 'Synthetic data' tag." },
+    "disclosure": {
+      "type": "object",
+      "required": ["label"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "description": "Persistent corner badge, e.g. 'AI voice / AI-assisted'." },
+        "model_label": { "type": "string", "description": "Model name and date shown under the badge." }
+      }
+    },
+    "sections": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/section" } },
+    "clips": {
+      "type": "array",
+      "description": "Vertical (1080x1920) cuts. Section entries are either a string (id of a section above) or an inline section object written for the clip. The n here is the N in --clip N.",
+      "items": {
+        "type": "object",
+        "required": ["n", "title", "sections"],
+        "additionalProperties": false,
+        "properties": {
+          "n": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string" },
+          "sections": { "type": "array", "minItems": 1, "items": { "oneOf": [{ "type": "string" }, { "$ref": "#/$defs/section" }] } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "color": { "enum": ["amber", "blue", "green", "red", "white", "muted"] },
+    "section": {
+      "type": "object",
+      "required": ["id", "pass", "vo", "duration_s", "elements"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+        "pass": { "enum": ["intro", "manual", "ai", "both", "outro"], "description": "Sets the top-bar pass indicator and accent color." },
+        "vo": { "type": "string", "description": "Spoken text for this section. Empty string = silent section. One TTS call per section." },
+        "duration_s": { "type": "number", "minimum": 1 },
+        "elements": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/title_card" },
+              { "$ref": "#/$defs/motion_text" },
+              { "$ref": "#/$defs/spreadsheet" },
+              { "$ref": "#/$defs/chat" },
+              { "$ref": "#/$defs/checklist" },
+              { "$ref": "#/$defs/compare" },
+              { "$ref": "#/$defs/source_card" }
+            ]
+          }
+        }
+      }
+    },
+    "title_card": {
+      "type": "object",
+      "required": ["kind", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "title_card" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "color": { "$ref": "#/$defs/color" },
+        "at": { "type": "number", "minimum": 0 },
+        "until": { "type": "number", "minimum": 0 }
+      }
+    },
+    "motion_text": {
+      "type": "object",
+      "required": ["kind", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "motion_text" },
+        "text": { "type": "string" },
+        "size": { "enum": ["small", "medium", "huge"] },
+        "color": { "$ref": "#/$defs/color" },
+        "at": { "type": "number", "minimum": 0 },
+        "until": { "type": "number", "minimum": 0 }
+      }
+    },
+    "spreadsheet": {
+      "type": "object",
+      "required": ["kind", "columns", "rows"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "spreadsheet" },
+        "columns": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Header labels (grid row 1). Column letters and row numbers are drawn automatically." },
+        "rows": { "type": "array", "items": { "type": "array", "items": { "type": ["string", "number"] } }, "description": "Data rows; grid row numbers start at 2. Values are what the cell displays." },
+        "formulas": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Cell address to formula text, e.g. F2 -> '=D2*E2'. Shown in the formula bar when that cell is selected." },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["cells", "color"],
+            "additionalProperties": false,
+            "properties": {
+              "cells": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]+[0-9]+$" } },
+              "color": { "$ref": "#/$defs/color" },
+              "at": { "type": "number", "minimum": 0, "description": "Seconds from element start when the highlight appears." }
+            }
+          }
+        },
+        "selected": { "type": "string", "pattern": "^[A-Z]+[0-9]+$", "description": "Cell shown in the name box and formula bar." },
+        "formula_bar": { "type": "string", "description": "Override text for the formula bar (default: formulas[selected] or the cell value)." },
+        "visible_rows": { "type": "integer", "minimum": 1, "description": "Show only the first N data rows (max 14 are ever drawn)." },
+        "caption": { "type": "string" },
+        "at": { "type": "number", "minimum": 0 },
+        "until": { "type": "number", "minimum": 0 }
+      }
+    },
+    "chat": {
+      "type": "object",
+      "required": ["kind", "prompt", "model_label"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "chat" },
+        "model_label": { "type": "string", "description": "Panel header. The real model name from the recording, or '[MODEL NAME]' until recorded." },
+        "prompt": { "type": "string" },
+        "response": { "type": "string", "description": "AI reply, revealed after the prompt. Omit to show the prompt alone." },
+        "code": { "type": "boolean", "description": "Render the response in monospace (formulas, code)." },
+        "at": { "type": "number", "minimum": 0 },
+        "until": { "type": "number", "minimum": 0 }
+      }
+    },
+    "checklist": {
+      "type": "object",
+      "required": ["kind", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "checklist" },
+        "title": { "type": "string" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "additionalProperties": false,
+            "properties": {
+              "text": { "type": "string" },
+              "state": { "enum": ["todo", "pass", "fail"] },
+              "at": { "type": "number", "minimum": 0, "description": "Seconds from element start when the item appears; its state mark lands 0.6 s later." }
+            }
+          }
+        },
+        "at": { "type": "number", "minimum": 0 },
+        "until": { "type": "number", "minimum": 0 }
+      }
+    },
+    "compare": {
+      "type": "object",
+      "required": ["kind", "left", "right"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "compare" },
+        "left": { "$ref": "#/$defs/side" },
+        "right": { "$ref": "#/$defs/side" },
+        "gap": {
+          "type": "object",
+          "required": ["label"],
+          "additionalProperties": false,
+          "properties": { "label": { "type": "string" }, "color": { "$ref": "#/$defs/color" } }
+        },
+        "at": { "type": "number", "minimum": 0 },
+        "until": { "type": "number", "minimum": 0 }
+      }
+    },
+    "side": {
+      "type": "object",
+      "required": ["label", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string" },
+        "value": { "type": ["string", "number"] },
+        "sub": { "type": "string" },
+        "color": { "$ref": "#/$defs/color" }
+      }
+    },
+    "source_card": {
+      "type": "object",
+      "required": ["kind", "claim", "source", "date", "tag"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "source_card" },
+        "claim": { "type": "string" },
+        "source": { "type": "string" },
+        "date": { "type": "string" },
+        "tag": { "enum": ["MEASURED", "FORECAST", "FETCHED", "SEARCH-ONLY"] },
+        "at": { "type": "number", "minimum": 0 },
+        "until": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

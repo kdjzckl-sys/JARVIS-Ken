@@ -64,7 +64,7 @@
     {
       "n": 4,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry at the head of the boardroom table, tie perfectly straight.",
+      "shot_prompt": "Barry at the head of the boardroom table, teal cardigan perfectly buttoned.",
       "characters_in_shot": [
         "barry",
         "gus",
@@ -612,7 +612,7 @@
     {
       "n": 40,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo and Gus hang a cloth over a poster while Barry waits in his chair, tie perfectly straight, bottle in hand.",
+      "shot_prompt": "Lolo and Gus hang a cloth over a poster while Barry waits in his chair, teal cardigan perfectly buttoned, bottle in hand.",
       "characters_in_shot": [
         "lolo",
         "gus",

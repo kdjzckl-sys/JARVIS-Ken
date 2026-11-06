@@ -5,8 +5,8 @@
   "episode": 10,
   "template": "adult-job",
   "title": "Diaper & Co. Ep 10: Casual Friday",
-  "premise": "Barry reads casual Friday as permission to wear two ties and Lolo files the second tie.",
-  "premise_key": "barry-casual-friday-wears-two-ties",
+  "premise": "Barry reads casual Friday as permission to wear two cardigans and Lolo files the second cardigan.",
+  "premise_key": "barry-casual-friday-wears-two-cardigans",
   "topic_tags": [
     "office",
     "dress-code"
@@ -17,25 +17,25 @@
     "lolo"
   ],
   "hook": {
-    "text": "Casual Friday. Barry wears two ties.",
-    "frame1_visual": "Barry at the head of the breakroom table wearing two neckties layered over his onesie, arms spread proudly."
+    "text": "Casual Friday. Barry wears two cardigans.",
+    "frame1_visual": "Barry at the head of the breakroom table wearing two teal cardigans layered over his romper, arms spread proudly."
   },
   "beats": [
     {
       "n": 1,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry spreads his arms, two ties layered over his onesie.",
+      "shot_prompt": "Barry spreads his arms, two cardigans layered over his romper.",
       "characters_in_shot": [
         "barry",
         "gus",
         "lolo"
       ],
       "speaker": "barry",
-      "dialog": "Casual Friday. I'm wearing two ties.",
+      "dialog": "Casual Friday. I'm wearing two cardigans.",
       "duration_s": 3.8,
       "camera": "two_shot",
       "location": "diaper_co_breakroom",
-      "onscreen_text": "Casual Friday. Barry wears two ties.",
+      "onscreen_text": "Casual Friday. Barry wears two cardigans.",
       "sfx": null
     },
     {
@@ -46,7 +46,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Casual means no tie, Barry.",
+      "dialog": "Casual means one cardigan, Barry.",
       "duration_s": 3.2,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -56,12 +56,12 @@
     {
       "n": 3,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry flicks the second tie with one finger.",
+      "shot_prompt": "Barry flicks the second cardigan collar with one finger.",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "It's a casual tie. Look.",
+      "dialog": "It's a casual cardigan. Look.",
       "duration_s": 3.2,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
@@ -101,12 +101,12 @@
     {
       "n": 6,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry slowly loosens one tie, dramatic.",
+      "shot_prompt": "Barry slowly unbuttons one cardigan, dramatic.",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "I'm taking off one tie.",
+      "dialog": "I'm taking off one cardigan.",
       "duration_s": 3.2,
       "camera": "over_shoulder",
       "location": "diaper_co_breakroom",
@@ -121,7 +121,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "The second tie goes in the file.",
+      "dialog": "The second cardigan goes in the file.",
       "duration_s": 4.4,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
@@ -131,12 +131,12 @@
     {
       "n": 8,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry gazes into the distance, tie still perfectly straight.",
+      "shot_prompt": "Barry gazes into the distance, teal cardigan still perfectly buttoned.",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Casual Friday. Two ties. Radical.",
+      "dialog": "Casual Friday. Two cardigans. Radical.",
       "duration_s": 3.2,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -212,7 +212,7 @@
     "#officehumor",
     "#casualfriday"
   ],
-  "description": "AI-generated comedy. Characters are fictional.\nBarry reads casual Friday as permission to wear two ties and Lolo files the second tie.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #officehumor #casualfriday",
+  "description": "AI-generated comedy. Characters are fictional.\nBarry reads casual Friday as permission to wear two cardigans and Lolo files the second cardigan.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #officehumor #casualfriday",
   "compliance": {
     "no_peril": null,
     "no_sexualization": null,

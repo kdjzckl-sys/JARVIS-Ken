@@ -75,7 +75,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "The footage shows a necktie.",
+      "dialog": "The footage shows orange suspenders.",
       "duration_s": 2.9,
       "camera": "slow_push_in",
       "location": "diaper_co_breakroom",
@@ -85,7 +85,7 @@
     {
       "n": 5,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry holds his bottle like a coffee mug, a single cracker crumb on his lapel.",
+      "shot_prompt": "Barry holds his bottle like a coffee mug, a single cracker crumb on his cardigan.",
       "characters_in_shot": [
         "barry"
       ],
@@ -100,7 +100,7 @@
     {
       "n": 6,
       "shot_type": "hero_clip",
-      "shot_prompt": "Lolo holds out a tiny evidence bag; Barry looks down at his lapel, then at the camera, slowly.",
+      "shot_prompt": "Lolo holds out a tiny evidence bag; Barry looks down at his cardigan, then at the camera, slowly.",
       "characters_in_shot": [
         "lolo",
         "barry"

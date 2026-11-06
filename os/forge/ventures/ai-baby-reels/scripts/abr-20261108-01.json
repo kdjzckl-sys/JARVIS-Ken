@@ -39,7 +39,7 @@
     {
       "n": 2,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up of Barry, half-lidded, red power tie, gold watch catching the studio light.",
+      "shot_prompt": "Close-up of Barry, half-lidded, burnt orange suspenders, gold watch catching the studio light.",
       "characters_in_shot": [
         "barry"
       ],
@@ -99,7 +99,7 @@
     {
       "n": 6,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry shrugs elaborately, tie flipping over his shoulder.",
+      "shot_prompt": "Barry shrugs elaborately, one orange suspender sliding off his shoulder.",
       "characters_in_shot": [
         "barry"
       ],

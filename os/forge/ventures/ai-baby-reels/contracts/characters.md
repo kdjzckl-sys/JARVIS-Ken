@@ -13,7 +13,8 @@ For 16:9 long-form, swap the last clause for `16:9 widescreen framing`. Never us
 All four are toddlers aged roughly 12-18 months, always fully clothed, always in a safe, seated or standing, calm pose. The comedy is adult speech from a baby face; the babies are competent, never in danger.
 
 ### barry: Barry Bottlesworth, CEO of Diaper & Co.
-- **Look prompt (verbatim):** `a chubby toddler boy with a single slicked-back tuft of light brown hair, round rosy cheeks, half-lidded unimpressed eyes, wearing a tiny navy pinstripe suit jacket over a white onesie, a red power tie, an oversized gold wristwatch`
+- **Re-styled 2026-11-06 to option A "Teal Cardigan"** (`decisions/2026-11-06-barry-reanchor-teal-cardigan.md`; palette teal `#1F6F78`, burnt orange `#C8622B`, ivory `#F3EBDD`, chestnut `#7A4A2B`). Id, voice, catchphrases unchanged. Always shod, no necktie, no briefcase, no jacket. `characters/barry/anchor.png` and its registry sha are still the OLD look until the anchor is regenerated.
+- **Look prompt (verbatim):** `a chubby toddler boy with a bare round head and two small wispy sandy-blond puffs of hair above his ears, round rosy cheeks, half-lidded unimpressed eyes, one raised eyebrow, wearing a deep teal chunky shawl-collar knit cardigan over an ivory collared romper with rolled sleeves, burnt orange suspenders, chestnut brown leather lace-up booties, an oversized gold wristwatch`
 - **Signature props:** tiny leather executive chair, a baby bottle he holds like a coffee mug, a phone the size of his torso. Never a glass, never anything that reads as alcohol.
 - **Voice:** deep, slow, gravelly baritone, adult male 45-55, dry boardroom authority, long pauses before punchlines. ElevenLabs Voice Design brief: "deep gravelly middle-aged male executive, slow deliberate pacing, unimpressed, American".
 - **Personality:** self-serious finance-bro who treats nap time as a board meeting; believes everything is a negotiation.
@@ -59,7 +60,7 @@ All four are toddlers aged roughly 12-18 months, always fully clothed, always in
 1. Every visual prompt = global style line + the verbatim look prompt of each character in shot + `beat.shot_prompt`. No paraphrase, no added age, hair, skin, or wardrobe changes.
 2. Every generation of a character passes that character's anchor image from `characters/registry.json` as subject/first-frame reference when the vendor supports it. Anchors are generated once (5 candidates each), one picked, then frozen with sha256 in the registry.
 3. Voice ids are locked in `characters/registry.json` on first approval and never swapped per reel. Voices are designed (ElevenLabs Voice Design or library), never cloned from a real person.
-4. Wardrobe signature (Barry's tie + watch, Margot's glasses + headphones, Gus's lanyard, Lolo's pearls + clipboard) is visible in every hero clip; the reviewer rejects any render missing it or any off-model face.
+4. Wardrobe signature (Barry's teal cardigan + orange suspenders + watch, Margot's glasses + headphones, Gus's lanyard, Lolo's pearls + clipboard) is visible in every hero clip; the reviewer rejects any render missing it or any off-model face.
 5. Hard bans for all characters: unclothed or diaper-only, bath or water play, sleeping-in-crib shots, crying or distress, injury or peril, food choking hazards, adult-content gestures, real logos, real people's likeness or voice.
 
 ## `characters/registry.json` shape (pipeline writes)
