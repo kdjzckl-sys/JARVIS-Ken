@@ -6,11 +6,14 @@ import { cockpitFetch } from "@/lib/cockpitFetch";
 
 /**
  * Belfort's S&T Interview Desk console. Three modes, in the order you should use them:
- *   - Learn: pick a topic, Belfort TEACHES it (idea, worked number, how desks use it, how it's really
- *     asked, the trap), then checks you with one question and coaches the answer.
+ *   - Learn: learn ANYTHING in S&T, markets or the basic technicals. Pick one of 20 topics, or type any
+ *     subject ("repo", "how CDS work", "the three statements"), at "from scratch" or "interview depth".
+ *     Belfort teaches it (idea, worked number, how desks use it, how it's really asked, the trap), then
+ *     checks you with one question and coaches the answer.
  *   - Quiz:  real S&T interview questions from the 390-question bank (each reported by public sources),
- *     filtered by topic / type / desk. A hint if you're stuck; then a grade to the desk bar. Every graded
- *     rep lands on your spaced-rep deck, so misses come back (the same deck /learn drills).
+ *     by topic, subject, type or desk. When the bank has nothing for a subject, Belfort writes a practice
+ *     question and says so. A hint if you're stuck, then a grade. Every graded rep lands on your
+ *     spaced-rep deck, so misses come back (the same deck /learn drills).
  *   - Mock:  a full S&T superday with no feedback until the end, then an offer / no-offer debrief.
  *
  * Every call POSTs to /api/interview/prep. Streamed text re-renders through renderMarkdownSafe (the
@@ -20,8 +23,10 @@ import { cockpitFetch } from "@/lib/cockpitFetch";
 
 const ENDPOINT = "/api/interview/prep";
 const MOCK_TARGET = 5;
+const SUBJECT_MAX = 120;
 
-type Topic = { key: string; name: string; desk: string; questions: number; due: number };
+type Group = { key: string; name: string };
+type Topic = { key: string; name: string; desk: string; group: string; questions: number; due: number };
 type Question = {
   id: string;
   q: string;
@@ -31,13 +36,18 @@ type Question = {
   category: string | null;
   sources: number;
   fromDeck: boolean;
+  practice?: boolean;
   misses?: number;
   poolSize?: number;
 };
 type MockEntry = { question: string; answer: string };
+/** What a lesson or a quiz is about: one of the curated topics, or anything Kenneth typed. */
+type Focus = { topic: string; subject: string };
+const NO_FOCUS: Focus = { topic: "", subject: "" };
+const focusBody = (f: Focus) => (f.topic ? { topic: f.topic } : f.subject ? { subject: f.subject } : {});
 
 const CATEGORIES: { key: string; label: string }[] = [
-  { key: "", label: "any" },
+  { key: "", label: "any type" },
   { key: "technical", label: "technical" },
   { key: "markets", label: "markets" },
   { key: "desk-scenario", label: "desk scenario" },
@@ -79,16 +89,16 @@ async function streamInto(r: Response, onChunk: (acc: string) => void): Promise<
   return acc;
 }
 
-type Result<T> = { ok: true; data: T } | { ok: false; error: string };
+type Result<T> = { ok: true; data: T } | { ok: false; error: string; practice?: boolean };
 
-async function readError(r: Response): Promise<string> {
+async function readError(r: Response): Promise<{ error: string; practice?: boolean }> {
   try {
-    const j = (await r.json()) as { error?: string };
-    if (j.error) return j.error;
+    const j = (await r.json()) as { error?: string; practice?: boolean };
+    if (j.error) return { error: j.error, practice: j.practice === true };
   } catch {
     /* keep default */
   }
-  return `Belfort couldn't respond (${r.status}).`;
+  return { error: `Belfort couldn't respond (${r.status}).` };
 }
 
 async function postStream(body: unknown, onChunk: (acc: string) => void, signal: AbortSignal): Promise<Result<string>> {
@@ -99,7 +109,7 @@ async function postStream(body: unknown, onChunk: (acc: string) => void, signal:
     signal,
   });
   const ctype = r.headers.get("content-type") ?? "";
-  if (!r.ok || ctype.includes("application/json")) return { ok: false, error: await readError(r) };
+  if (!r.ok || ctype.includes("application/json")) return { ok: false, ...(await readError(r)) };
   const text = await streamInto(r, onChunk);
   if (!text.trim()) return { ok: false, error: "Belfort came back empty. Try again." };
   return { ok: true, data: text };
@@ -112,7 +122,7 @@ async function postJson<T>(body: unknown, signal?: AbortSignal): Promise<Result<
     body: JSON.stringify(body),
     signal,
   });
-  if (!r.ok) return { ok: false, error: await readError(r) };
+  if (!r.ok) return { ok: false, ...(await readError(r)) };
   return { ok: true, data: (await r.json()) as T };
 }
 
@@ -218,6 +228,40 @@ function AnswerBox({
   );
 }
 
+/** One-line free-text subject input; Enter submits. */
+function SubjectInput({
+  value,
+  onChange,
+  onSubmit,
+  disabled,
+  placeholder,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  onSubmit: () => void;
+  disabled?: boolean;
+  placeholder: string;
+}) {
+  return (
+    <input
+      type="text"
+      value={value}
+      maxLength={SUBJECT_MAX}
+      onChange={(e) => onChange(e.target.value)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          onSubmit();
+        }
+      }}
+      placeholder={placeholder}
+      disabled={disabled}
+      className="min-w-0 flex-1 rounded-md border bg-transparent px-3 py-2 text-[13px] text-[var(--text)] outline-none placeholder:text-[var(--text-faint)] disabled:opacity-60"
+      style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)" }}
+    />
+  );
+}
+
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1 border-t pt-3" style={{ borderColor: "var(--accent-edge)" }}>
@@ -230,10 +274,62 @@ function Section({ label, children }: { label: string; children: React.ReactNode
 const Faint = ({ children }: { children: React.ReactNode }) => <p className="text-[12px] text-[var(--text-faint)]">{children}</p>;
 const Err = ({ msg }: { msg: string | null }) => (msg ? <p className="text-[12px] text-red-400">{msg}</p> : null);
 
+/** Topic chips, grouped (S&T desks & markets / Basic technicals / Fit). */
+function TopicPicker({
+  topics,
+  groups,
+  selected,
+  onPick,
+  disabled,
+  showDue,
+}: {
+  topics: Topic[];
+  groups: Group[];
+  selected: string;
+  onPick: (key: string) => void;
+  disabled?: boolean;
+  showDue?: boolean;
+}) {
+  if (!topics.length) return <Faint>Loading topics…</Faint>;
+  return (
+    <div className="flex flex-col gap-2">
+      {groups.map((g) => {
+        const list = topics.filter((t) => t.group === g.key);
+        if (!list.length) return null;
+        return (
+          <div key={g.key} className="flex flex-col gap-1">
+            <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">{g.name}</span>
+            <div className="flex flex-wrap gap-1.5">
+              {list.map((t) => (
+                <Chip key={t.key} on={selected === t.key} onClick={() => onPick(t.key)} disabled={disabled}>
+                  {t.name}
+                  {showDue && t.due ? <span className="ml-1 opacity-70">· {t.due} due</span> : null}
+                </Chip>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /* --------------------------------- Learn ---------------------------------- */
 
-function LearnPane({ topics, onQuiz, refresh }: { topics: Topic[]; onQuiz: (topic: string) => void; refresh: () => void }) {
-  const [topic, setTopic] = useState("");
+function LearnPane({
+  topics,
+  groups,
+  onQuiz,
+  refresh,
+}: {
+  topics: Topic[];
+  groups: Group[];
+  onQuiz: (f: Focus) => void;
+  refresh: () => void;
+}) {
+  const [focus, setFocus] = useState<Focus>(NO_FOCUS);
+  const [typed, setTyped] = useState("");
+  const [level, setLevel] = useState<"scratch" | "desk">("desk");
   const [lesson, setLesson] = useState("");
   const [check, setCheck] = useState("");
   const [answer, setAnswer] = useState("");
@@ -242,12 +338,14 @@ function LearnPane({ topics, onQuiz, refresh }: { topics: Topic[]; onQuiz: (topi
   const [error, setError] = useState<string | null>(null);
   const fresh = useAbort();
   const busy = phase === "teaching" || phase === "checking";
-  const name = topics.find((t) => t.key === topic)?.name ?? "";
+  const label = focus.topic ? (topics.find((t) => t.key === focus.topic)?.name ?? focus.topic) : focus.subject;
 
-  const teach = async (key: string) => {
-    if (busy || !key) return;
+  // `lvl` is explicit so "re-teach from scratch" can't read a stale level from this render's closure.
+  const teach = async (f: Focus, lvl: "scratch" | "desk" = level) => {
+    if (busy || (!f.topic && !f.subject)) return;
     const signal = fresh();
-    setTopic(key);
+    setLevel(lvl);
+    setFocus(f);
     setLesson("");
     setCheck("");
     setAnswer("");
@@ -255,7 +353,7 @@ function LearnPane({ topics, onQuiz, refresh }: { topics: Topic[]; onQuiz: (topi
     setError(null);
     setPhase("teaching");
     try {
-      const res = await postStream({ intent: "learn", topic: key }, setLesson, signal);
+      const res = await postStream({ intent: "learn", level: lvl, ...focusBody(f) }, setLesson, signal);
       if (!res.ok) {
         setError(res.error);
         setPhase("idle");
@@ -264,13 +362,18 @@ function LearnPane({ topics, onQuiz, refresh }: { topics: Topic[]; onQuiz: (topi
       const c = parseCheck(res.data);
       setCheck(c);
       setPhase(c ? "answering" : "checked");
-      if (!c) setError("The lesson came back without a check question. Quiz yourself on this topic instead.");
+      if (!c) setError("The lesson came back without a check question. Quiz yourself on it instead.");
     } catch (e) {
       if (!isAbort(e)) {
         setError("Lost the connection to Belfort. Try again.");
         setPhase("idle");
       }
     }
+  };
+
+  const teachTyped = () => {
+    const s = typed.trim().slice(0, SUBJECT_MAX);
+    if (s) teach({ topic: "", subject: s });
   };
 
   const submit = async () => {
@@ -280,7 +383,7 @@ function LearnPane({ topics, onQuiz, refresh }: { topics: Topic[]; onQuiz: (topi
     setError(null);
     setPhase("checking");
     try {
-      const res = await postStream({ intent: "check", topic, question: check, answer: answer.trim() }, setFeedback, signal);
+      const res = await postStream({ intent: "check", ...focusBody(focus), question: check, answer: answer.trim() }, setFeedback, signal);
       if (!res.ok) {
         setError(res.error);
         setPhase("answering");
@@ -298,20 +401,33 @@ function LearnPane({ topics, onQuiz, refresh }: { topics: Topic[]; onQuiz: (topi
 
   return (
     <div className="flex flex-col gap-3">
-      <Faint>Pick a topic. Belfort teaches it first, then checks you with one question and coaches the answer.</Faint>
-      <div className="flex flex-wrap gap-1.5">
-        {topics.map((t) => (
-          <Chip key={t.key} on={topic === t.key} onClick={() => teach(t.key)} disabled={busy}>
-            {t.name}
-            {t.due ? <span className="ml-1 opacity-70">· {t.due} due</span> : null}
-          </Chip>
-        ))}
+      <Faint>Learn anything in S&amp;T, markets or the basic technicals. Belfort teaches it first, then checks you with one question.</Faint>
+      <div className="flex flex-wrap items-center gap-2">
+        <SubjectInput
+          value={typed}
+          onChange={setTyped}
+          onSubmit={teachTyped}
+          disabled={busy}
+          placeholder="type anything: repo, how CDS work, the three statements, gamma scalping…"
+        />
+        <Primary onClick={teachTyped} disabled={busy || !typed.trim()}>
+          teach me
+        </Primary>
       </div>
-      {!topics.length ? <Faint>Loading topics…</Faint> : null}
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">level</span>
+        <Chip on={level === "scratch"} onClick={() => setLevel("scratch")} disabled={busy}>
+          from scratch
+        </Chip>
+        <Chip on={level === "desk"} onClick={() => setLevel("desk")} disabled={busy}>
+          interview depth
+        </Chip>
+      </div>
+      <TopicPicker topics={topics} groups={groups} selected={focus.topic} onPick={(k) => teach({ topic: k, subject: "" })} disabled={busy} showDue />
       <Err msg={error} />
 
       {lesson ? (
-        <Section label={`lesson · ${name}`}>
+        <Section label={`lesson · ${label} · ${level === "scratch" ? "from scratch" : "interview depth"}`}>
           <Article md={lesson} />
         </Section>
       ) : phase === "teaching" ? (
@@ -342,10 +458,13 @@ function LearnPane({ topics, onQuiz, refresh }: { topics: Topic[]; onQuiz: (topi
         </Section>
       ) : null}
 
-      {phase === "checked" && topic ? (
+      {phase === "checked" && (focus.topic || focus.subject) ? (
         <div className="flex flex-wrap gap-2">
-          <Primary onClick={() => onQuiz(topic)}>quiz me on real {name} questions</Primary>
-          <Secondary onClick={() => teach(topic)}>teach it again</Secondary>
+          <Primary onClick={() => onQuiz(focus)}>quiz me on {label}</Primary>
+          <Secondary onClick={() => teach(focus)}>teach it again</Secondary>
+          {level === "desk" ? (
+            <Secondary onClick={() => teach(focus, "scratch")}>re-teach from scratch</Secondary>
+          ) : null}
         </div>
       ) : null}
     </div>
@@ -356,19 +475,22 @@ function LearnPane({ topics, onQuiz, refresh }: { topics: Topic[]; onQuiz: (topi
 
 function QuizPane({
   topics,
-  topic,
-  setTopic,
+  groups,
+  focus,
+  setFocus,
   dueCount,
   refresh,
 }: {
   topics: Topic[];
-  topic: string;
-  setTopic: (t: string) => void;
+  groups: Group[];
+  focus: Focus;
+  setFocus: (f: Focus) => void;
   dueCount: number;
   refresh: () => void;
 }) {
   const [category, setCategory] = useState("");
   const [desk, setDesk] = useState("");
+  const [typed, setTyped] = useState(focus.subject);
   const [dueFirst, setDueFirst] = useState(true);
   const [question, setQuestion] = useState<Question | null>(null);
   const [answer, setAnswer] = useState("");
@@ -379,6 +501,27 @@ function QuizPane({
   const [seen, setSeen] = useState<string[]>([]);
   const fresh = useAbort();
   const busy = phase === "loading" || phase === "grading" || phase === "hinting";
+  const focusName = focus.topic ? (topics.find((t) => t.key === focus.topic)?.name ?? focus.topic) : focus.subject;
+
+  const practice = async (signal: AbortSignal) => {
+    // The bank has nothing for this focus: Belfort writes one, and the UI says so.
+    let text = "";
+    const res = await postStream({ intent: "practice", ...focusBody(focus) }, (acc) => (text = acc), signal);
+    if (!res.ok) return res;
+    const q: Question = {
+      id: "",
+      q: res.data.trim(),
+      topic: focus.topic,
+      topicName: focusName || "practice",
+      desk: null,
+      category: null,
+      sources: 0,
+      fromDeck: false,
+      practice: true,
+    };
+    setQuestion(q);
+    return { ok: true as const, data: text };
+  };
 
   const next = async () => {
     if (busy) return;
@@ -390,17 +533,33 @@ function QuizPane({
     setPhase("loading");
     try {
       const res = await postJson<{ ok: boolean; question: Question; due: number }>(
-        { intent: "ask", topic: topic || undefined, category: category || undefined, desk: desk || undefined, exclude: seen, due: dueFirst && dueCount > 0 },
+        {
+          intent: "ask",
+          ...focusBody(focus),
+          category: category || undefined,
+          desk: desk || undefined,
+          exclude: seen,
+          due: dueFirst && dueCount > 0 && !focus.topic && !focus.subject,
+        },
         signal,
       );
-      if (!res.ok) {
-        setError(res.error);
-        setPhase(question ? "graded" : "idle");
+      if (res.ok) {
+        setQuestion(res.data.question);
+        setSeen((s) => [...s.slice(-50), res.data.question.id]);
+        setPhase("answering");
         return;
       }
-      setQuestion(res.data.question);
-      setSeen((s) => [...s.slice(-50), res.data.question.id]);
-      setPhase("answering");
+      if (res.practice && (focus.topic || focus.subject) && !category && !desk) {
+        const p = await practice(signal);
+        if (p.ok) {
+          setPhase("answering");
+          return;
+        }
+        setError(p.error);
+      } else {
+        setError(res.error);
+      }
+      setPhase(question ? "graded" : "idle");
     } catch (e) {
       if (!isAbort(e)) {
         setError("Lost the connection to Belfort. Try again.");
@@ -409,13 +568,19 @@ function QuizPane({
     }
   };
 
+  const applyTyped = () => {
+    const s = typed.trim().slice(0, SUBJECT_MAX);
+    setFocus(s ? { topic: "", subject: s } : NO_FOCUS);
+    setSeen([]);
+  };
+
   const askHint = async () => {
     if (!question || phase !== "answering") return;
     const signal = fresh();
     setHint("");
     setPhase("hinting");
     try {
-      const res = await postStream({ intent: "hint", qid: question.id, question: question.q }, setHint, signal);
+      const res = await postStream({ intent: "hint", qid: question.id || undefined, question: question.q }, setHint, signal);
       if (!res.ok) setError(res.error);
     } catch (e) {
       if (!isAbort(e)) setError("Lost the connection to Belfort. Try again.");
@@ -430,7 +595,11 @@ function QuizPane({
     setError(null);
     setPhase("grading");
     try {
-      const res = await postStream({ intent: "grade", qid: question.id, question: question.q, answer: answer.trim() }, setGrade, signal);
+      const res = await postStream(
+        { intent: "grade", qid: question.id || undefined, question: question.q, answer: answer.trim() },
+        setGrade,
+        signal,
+      );
       if (!res.ok) {
         setError(res.error);
         setPhase("answering");
@@ -446,24 +615,39 @@ function QuizPane({
     }
   };
 
-  const meta = question
-    ? question.fromDeck
-      ? `from your deck · ${question.topicName}${question.misses ? ` · missed ${question.misses}× before` : ""}`
-      : `real question · reported by ${question.sources || 1} public source${question.sources === 1 ? "" : "s"} · ${question.topicName}${question.desk ? ` · ${question.desk}` : ""}${question.category ? ` · ${question.category}` : ""}`
-    : "";
+  const meta = !question
+    ? ""
+    : question.practice
+      ? `practice question · written by Belfort, not from the bank · ${question.topicName}`
+      : question.fromDeck
+        ? `from your deck · ${question.topicName}${question.misses ? ` · missed ${question.misses}× before` : ""}`
+        : `real question · reported by ${question.sources || 1} public source${question.sources === 1 ? "" : "s"} · ${question.topicName}${question.desk ? ` · ${question.desk}` : ""}${question.category ? ` · ${question.category}` : ""}`;
 
   return (
     <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <SubjectInput value={typed} onChange={setTyped} onSubmit={applyTyped} disabled={busy} placeholder="quiz me on anything: repo, CDS, DV01…" />
+        <Secondary onClick={applyTyped} disabled={busy}>
+          {typed.trim() ? "use subject" : "clear subject"}
+        </Secondary>
+      </div>
+      {focus.subject ? <Faint>Quizzing on: {focus.subject}</Faint> : null}
       <div className="flex flex-wrap gap-1.5">
-        <Chip on={!topic} onClick={() => setTopic("")} disabled={busy}>
+        <Chip on={!focus.topic && !focus.subject} onClick={() => setFocus(NO_FOCUS)} disabled={busy}>
           any topic
         </Chip>
-        {topics.map((t) => (
-          <Chip key={t.key} on={topic === t.key} onClick={() => setTopic(t.key)} disabled={busy}>
-            {t.name}
-          </Chip>
-        ))}
       </div>
+      <TopicPicker
+        topics={topics}
+        groups={groups}
+        selected={focus.topic}
+        onPick={(k) => {
+          setTyped("");
+          setFocus({ topic: k, subject: "" });
+          setSeen([]);
+        }}
+        disabled={busy}
+      />
       <div className="flex flex-wrap gap-1.5">
         {CATEGORIES.map((c) => (
           <Chip key={c.key || "any"} on={category === c.key} onClick={() => setCategory(c.key)} disabled={busy}>
@@ -493,7 +677,7 @@ function QuizPane({
           <Article md={question.q} />
         </Section>
       ) : phase === "idle" ? (
-        <Faint>Real S&T interview questions, each one reported by public sources. Answer, get graded, and misses come back on your deck.</Faint>
+        <Faint>Real S&amp;T interview questions, each one reported by public sources. Answer, get graded, and misses come back on your deck.</Faint>
       ) : null}
 
       {question && phase !== "loading" ? (
@@ -604,7 +788,7 @@ function MockPane() {
       {phase === "idle" ? (
         <>
           <Faint>
-            A full S&T superday: {MOCK_TARGET} questions (a markets view, a desk technical, mental math, a trade pitch, fit), no
+            A full S&amp;T superday: {MOCK_TARGET} questions (a markets view, a desk technical, mental math, a trade pitch, fit), no
             feedback until the end, then an offer / no-offer debrief. Use it once Learn and Quiz feel solid.
           </Faint>
           <Primary onClick={start}>start superday</Primary>
@@ -660,23 +844,30 @@ function MockPane() {
 
 type Mode = "learn" | "quiz" | "mock";
 const MODES: { key: Mode; label: string }[] = [
-  { key: "learn", label: "learn · teach + check" },
+  { key: "learn", label: "learn · anything" },
   { key: "quiz", label: "quiz · real questions" },
   { key: "mock", label: "mock · full superday" },
+];
+const FALLBACK_GROUPS: Group[] = [
+  { key: "desk", name: "S&T desks & markets" },
+  { key: "basics", name: "Basic technicals" },
+  { key: "fit", name: "Fit" },
 ];
 
 export function InterviewConsole() {
   const [mode, setMode] = useState<Mode>("learn");
   const [topics, setTopics] = useState<Topic[]>([]);
+  const [groups, setGroups] = useState<Group[]>(FALLBACK_GROUPS);
   const [due, setDue] = useState(0);
-  const [quizTopic, setQuizTopic] = useState("");
+  const [quizFocus, setQuizFocus] = useState<Focus>(NO_FOCUS);
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const refresh = useCallback(() => {
-    postJson<{ ok: boolean; topics: Topic[]; due: number }>({ intent: "topics" })
+    postJson<{ ok: boolean; topics: Topic[]; groups?: Group[]; due: number }>({ intent: "topics" })
       .then((r) => {
         if (r.ok) {
           setTopics(r.data.topics);
+          if (Array.isArray(r.data.groups) && r.data.groups.length) setGroups(r.data.groups);
           setDue(r.data.due);
           setLoadError(null);
         } else {
@@ -707,14 +898,15 @@ export function InterviewConsole() {
       {mode === "learn" ? (
         <LearnPane
           topics={topics}
+          groups={groups}
           refresh={refresh}
-          onQuiz={(t) => {
-            setQuizTopic(t);
+          onQuiz={(f) => {
+            setQuizFocus(f);
             setMode("quiz");
           }}
         />
       ) : mode === "quiz" ? (
-        <QuizPane topics={topics} topic={quizTopic} setTopic={setQuizTopic} dueCount={due} refresh={refresh} />
+        <QuizPane topics={topics} groups={groups} focus={quizFocus} setFocus={setQuizFocus} dueCount={due} refresh={refresh} />
       ) : (
         <MockPane />
       )}

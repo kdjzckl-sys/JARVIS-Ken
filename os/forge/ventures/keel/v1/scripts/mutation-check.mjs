@@ -19,7 +19,8 @@ const SOURCE = process.cwd();
 const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "keel-mutants-"));
 // scripts/ too: tests/idempotency.test.ts reads scripts/worker-once.ts (N-2), and without it every
 // mutant would be "caught" by that test for the wrong reason.
-for (const d of ["lib", "app", "components", "tests", "supabase", "content", "scripts"]) {
+// public/ too: tests/service-worker.test.ts runs public/sw.js.
+for (const d of ["lib", "app", "components", "tests", "supabase", "content", "scripts", "public"]) {
   if (fs.existsSync(path.join(SOURCE, d))) fs.cpSync(path.join(SOURCE, d), path.join(ROOT, d), { recursive: true });
 }
 // .gitignore too: tests/datadir.test.ts reads it, and without it every q-mutant would be "caught" for the wrong reason.
@@ -1009,6 +1010,127 @@ const MUTATIONS = [
     invariant: "cost pass: each pass's tokens are stored on its worker_runs row (mutant: tokens never stored)",
     tests: ["tests/budget.test.ts"],
     edits: [{ file: "lib/worker/pass.ts", find: `        r.usage.inputTokens,\n        r.usage.outputTokens,`, replace: `        0,\n        0,` }],
+  },
+  // ---------------------------------------------------------------- v1.2: PWA, push, connections
+  {
+    id: "pw1",
+    invariant: "service worker: a page (account HTML) is never stored (mutant: navigations cached)",
+    tests: ["tests/service-worker.test.ts"],
+    edits: [
+      {
+        file: "public/sw.js",
+        find: `    return await fetch(req);\n  } catch (e) {\n    return offlineShell();`,
+        replace: `    const res = await fetch(req);\n    await (await caches.open(SHELL)).put(req, res.clone());\n    return res;\n  } catch (e) {\n    return offlineShell();`,
+      },
+    ],
+  },
+  {
+    id: "pw2",
+    invariant: "service worker: /api/* is never intercepted or cached (mutant: API cache-first)",
+    tests: ["tests/service-worker.test.ts"],
+    edits: [
+      {
+        file: "public/sw.js",
+        find: `  if (url.pathname.startsWith("/api/")) return;`,
+        replace: `  if (url.pathname.startsWith("/api/")) {\n    event.respondWith(cacheFirst(req, STATIC));\n    return;\n  }`,
+      },
+    ],
+  },
+  {
+    id: "pw3",
+    invariant: "service worker: a notification opens only an allowlisted screen (mutant: any path starting with /)",
+    tests: ["tests/service-worker.test.ts"],
+    edits: [{ file: "public/sw.js", find: `DEEP_LINKS.includes(p) ? p : "/";`, replace: `p.startsWith("/") ? p : "/";` }],
+  },
+  {
+    id: "pw4",
+    invariant: "service worker: activate deletes the old queue cache (mutant: keel-data-v1 kept)",
+    tests: ["tests/service-worker.test.ts"],
+    edits: [{ file: "public/sw.js", find: `const KEEP = [SHELL, STATIC];`, replace: `const KEEP = [SHELL, STATIC, "keel-data-v1"];` }],
+  },
+  {
+    id: "pw5",
+    invariant: "push: quiet hours hold every kind but the test back (mutant: quiet hours ignored)",
+    tests: ["tests/notifications.test.ts"],
+    edits: [{ file: "lib/push/notify.ts", find: `  return !inQuietHours(prefs, clock.minutes);`, replace: `  return true;` }],
+  },
+  {
+    id: "pw6",
+    invariant: "push: a scheduled push is claimed before it is sent, so it goes out once per period (mutant: claim ignored)",
+    tests: ["tests/notifications.test.ts"],
+    edits: [{ file: "lib/push/schedule.ts", find: `      if (claimed.rows.length === 0) continue;`, replace: `      void claimed;` }],
+  },
+  {
+    id: "pw7",
+    invariant: "push: an expired subscription is deleted, never sent to (mutant: expiry ignored)",
+    tests: ["tests/notifications.test.ts"],
+    edits: [{ file: "lib/push/sender.ts", find: `      if (expired || !isAllowedPushEndpoint(sub.endpoint)) {`, replace: `      if (!isAllowedPushEndpoint(sub.endpoint)) {` }],
+  },
+  {
+    id: "pw8",
+    invariant: "connections: 'can it send' is derived from the granted scopes (mutant: hardcoded false)",
+    tests: ["tests/connections.test.ts"],
+    edits: [
+      {
+        file: "lib/connections.ts",
+        find: `    canSend: capabilities.some((c) => c.id === "send_mail" && c.via.length > 0),`,
+        replace: `    canSend: false,`,
+      },
+    ],
+  },
+  {
+    id: "pw9",
+    invariant: "connections: disconnect takes the run slot first, like Delete everything (mutant: no slot check)",
+    tests: ["tests/connections.test.ts"],
+    edits: [{ file: "lib/connections.ts", find: `  if (slot === null) throw new DisconnectBusyError();`, replace: `  void DisconnectBusyError;` }],
+  },
+  {
+    id: "pw10",
+    invariant: "push: the worker's drafted push obeys the user's switch and quiet hours (mutant: sent directly)",
+    tests: ["tests/notifications.test.ts"],
+    edits: [
+      {
+        file: "lib/worker/pass.ts",
+        find: `notifyIfAllowed(deps.push, db, userId, "decisions", draftedPayload(result.decisionsDrafted), now)`,
+        replace: `deps.push.notifyUser(db, userId, draftedPayload(result.decisionsDrafted))`,
+      },
+    ],
+  },
+  {
+    id: "pw11",
+    invariant: "connections: a token refresh records the scopes Google returned (mutant: scopes kept stale)",
+    tests: ["tests/connections.test.ts"],
+    edits: [{ file: "lib/connectors/google.ts", find: `                scopes = coalesce($5::text[], scopes)`, replace: `                scopes = scopes` }],
+  },
+  {
+    id: "pw12",
+    invariant: "connections: a consent with a new refresh token restarts the 7-day clock (mutant: clock never restarts)",
+    tests: ["tests/connections.test.ts"],
+    edits: [
+      {
+        file: "lib/auth/google.ts",
+        find: `                             else excluded.consented_at end`,
+        replace: `                             else keel.google_connections.consented_at end`,
+      },
+    ],
+  },
+  {
+    id: "pw13",
+    invariant: "RLS: notification preferences are the user's own (mutant: RLS off on the table)",
+    tests: ["tests/notifications.test.ts"],
+    edits: [
+      {
+        file: "supabase/migrations/20261107000100_keel_notifications_connections.sql",
+        find: `alter table keel.notification_prefs enable row level security;`,
+        replace: `-- mutant: rls off`,
+      },
+    ],
+  },
+  {
+    id: "pw14",
+    invariant: "delete everything wipes the notification log (mutant: table left out of the wipe)",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/account/delete.ts", find: `  "keel.notification_log",\n`, replace: `` }],
   },
 ];
 

@@ -328,6 +328,46 @@
         "name": "General markets questions",
         "prereqs": [],
         "hardest": false
+      },
+      {
+        "key": "accounting-basics",
+        "name": "Accounting & the three statements",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "valuation-basics",
+        "name": "Valuation: EV, multiples & DCF intuition",
+        "prereqs": [
+          "accounting-basics"
+        ],
+        "hardest": false
+      },
+      {
+        "key": "bond-basics",
+        "name": "Bond math & time value",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "options-basics",
+        "name": "Options basics: calls, puts & payoffs",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "macro-basics",
+        "name": "Macro: inflation, jobs, GDP & central banks",
+        "prereqs": [],
+        "hardest": false
+      },
+      {
+        "key": "credit-basics",
+        "name": "Credit: spreads, ratings & CDS",
+        "prereqs": [
+          "bond-basics"
+        ],
+        "hardest": false
       }
     ]
   }

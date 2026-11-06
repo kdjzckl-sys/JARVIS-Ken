@@ -167,8 +167,8 @@ export async function accountViewTx(
   };
 }
 
-export async function accountView(db: Db, userId: string, now: Date = new Date()): Promise<AccountView> {
-  return withUser(db, userId, (tx) => accountViewTx(tx, userId, now));
+export async function accountView(db: Db, userId: string, now: Date = new Date(), env: NodeJS.ProcessEnv = process.env): Promise<AccountView> {
+  return withUser(db, userId, (tx) => accountViewTx(tx, userId, now, env));
 }
 
 export async function listQueue(db: Db, userId: string, opts: QueueOptions): Promise<QueueView> {

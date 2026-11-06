@@ -37,6 +37,8 @@ instance before this gate passes.
 `KEEL_FINGERPRINT_SECRET` (its own 32+ byte value, R-2: production has no fallback to the cookie secret; never rotate it without
 re-keying `profile_suppressions`), `CRON_SECRET`,
 `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `KEEL_MODEL_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`.
+Leave `KEEL_GOOGLE_OAUTH_TESTING` unset while the OAuth client is in Testing (Keel then shows the 7-day expiry and nudges re-consent on
+days 5-6); set it to `false` only after Google verifies the app. The v1.2 migration `20261107000100` must be applied with the rest.
 Must be ABSENT: `KEEL_DEV_LOGIN`, `KEEL_SEND_ENABLED` (or false), `KEEL_PGLITE_DIR`. Fresh secrets for production, never the local ones.
 
 ## 6. Deploy, then the live checks

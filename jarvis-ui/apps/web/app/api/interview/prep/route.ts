@@ -9,6 +9,8 @@ import {
   TRACK,
   TOPICS,
   TOPIC_KEYS,
+  GROUPS,
+  GENERAL,
   CATEGORIES,
   DESKS,
   PASS_SCORE,
@@ -19,6 +21,8 @@ import {
   filterBank,
   pickQuestion,
   realQuestionsFor,
+  relatedQuestions,
+  cleanSubject,
   mockCandidates,
   parseScore,
   parseSection,
@@ -32,14 +36,16 @@ export const dynamic = "force-dynamic";
  * POST /api/interview/prep: the S&T Interview Desk (Belfort). Teach first, then quiz, then interview.
  *
  *   JSON intents (no model call):
- *     topics: the 14 S&T topics with real-question and due counts
+ *     topics: the 20 topics (S&T desks, basic technicals, fit) with real-question and due counts
  *     ask:    ONE real S&T interview question from os/career/interview-lab/bank.json (390 questions, each
- *             reported by public sources), filtered by topic / category / desk, or the next due deck card
+ *             reported by public sources), filtered by topic / free-text subject / category / desk, or the
+ *             next due deck card. 404 with `practice: true` when the bank has nothing for it.
  *     due:    the S&T cards due today on the shared spaced-rep deck
  *   Streamed intents (model):
- *     learn:  teach one topic (idea, worked number, how desks use it, how it's asked, the trap) ending in
- *             one check question
+ *     learn:  teach a topic OR any free-text markets / S&T / basic-technicals subject, at level "scratch"
+ *             (from first principles) or "desk" (interview depth), ending in one check question
  *     check:  coach the check answer; RECORDED to the deck
+ *     practice: write ONE practice question when the bank has no real one (labelled as such in the UI)
  *     hint:   one nudge for the current question, never the answer
  *     grade:  grade a quiz answer to the S&T desk bar; RECORDED to the deck (misses come back tomorrow)
  *     mock_next / mock_debrief: a full S&T superday, no feedback until the end
@@ -123,8 +129,15 @@ const SYSTEM_PROMPT = [
   "",
   "You are handed a TASK block naming the intent. Do exactly that intent.",
   "",
-  "LEARN: teach ONE topic to someone who will be asked about it in an S&T interview. Teach, don't quiz. Shape,",
-  "in markdown, at most ~350 words:",
+  "LEARN: teach ONE topic to someone who will be asked about it in an S&T interview. Teach, don't quiz. The topic",
+  "may be a free-text SUBJECT Kenneth typed: anything in markets, trading, S&T interviews, or the basic",
+  "technicals S&T interviews still test (accounting and the three statements, valuation and EV, bond math and",
+  "time value, options payoffs, macro data and central banks, credit). If the subject is NOT about markets,",
+  "finance or S&T interviews, say so in one line, teach the closest S&T topic instead, and name it.",
+  "LEVEL tells you the depth. SCRATCH: assume nothing; define every term the first time you use it, build",
+  "from first principles, and make the worked number small and slow. DESK: assume the basics and teach at",
+  "interview depth, including the follow-up an interviewer would push on.",
+  "Shape, in markdown, at most ~350 words (~450 at SCRATCH):",
   "## <topic>",
   "**The idea**: 2-3 sentences, intuition first.",
   "**Worked number**: one concrete example, step by step, mental-math friendly.",
@@ -144,6 +157,10 @@ const SYSTEM_PROMPT = [
   "",
   "HINT: Kenneth is stuck on the question. Give ONE nudge (a leading question or the first step), at most two",
   "sentences. Never give the answer or the final number.",
+  "",
+  "PRACTICE: write ONE practice interview question on the topic, the way an S&T interviewer would actually ask",
+  "it: specific, with a number where it fits, answerable in under two minutes. Model it on the REAL QUESTIONS",
+  "you're handed if any. Just the question, 1-3 sentences, no answer, no preamble.",
   "",
   "GRADE: a real S&T interview question and Kenneth's answer. Grade to the desk bar. Markdown, no preamble:",
   "- **Score: X/10**: one-line verdict. 6 is an average candidate, 8+ is offer-grade.",
@@ -313,9 +330,11 @@ export async function POST(req: Request) {
           key: t.key,
           name: t.name,
           desk: t.desk,
+          group: t.group,
           questions: bank.filter((b) => b.topic === t.key).length,
           due: due.filter((c) => c.skill === t.key).length,
         })),
+        groups: GROUPS,
         categories: CATEGORIES,
         desks: DESKS,
       });
@@ -356,9 +375,18 @@ export async function POST(req: Request) {
     const topic = typeof body.topic === "string" && TOPIC_KEYS.includes(body.topic) ? body.topic : undefined;
     const category = typeof body.category === "string" && CATEGORIES.includes(body.category) ? body.category : undefined;
     const desk = typeof body.desk === "string" && DESKS.includes(body.desk) ? body.desk : undefined;
-    const pool = filterBank(bank, { topic, category, desk });
+    const subject = cleanSubject(body.subject);
+    const pool =
+      !topic && subject
+        ? filterBank(relatedQuestions(bank, subject, 25), { category, desk })
+        : filterBank(bank, { topic, category, desk });
     const pick = pickQuestion(pool, { exclude });
-    if (!pick) return Response.json({ ok: false, error: "No real questions match that filter. Widen it." }, { status: 404 });
+    if (!pick) {
+      return Response.json(
+        { ok: false, practice: true, error: "No real reported question matches that yet. Belfort can write a practice one." },
+        { status: 404 },
+      );
+    }
     return Response.json({
       ok: true,
       question: {
@@ -377,32 +405,56 @@ export async function POST(req: Request) {
   }
 
   // ---------------------------------------------------------------- streamed intents (model)
-  const STREAMED = ["learn", "check", "hint", "grade", "mock_next", "mock_debrief"];
+  const STREAMED = ["learn", "check", "practice", "hint", "grade", "mock_next", "mock_debrief"];
   if (!STREAMED.includes(intent)) return Response.json({ ok: false, error: `unknown intent: ${intent || "(none)"}` }, { status: 400 });
 
   const apiKey = process.env.NVIDIA_API_KEY;
   if (!apiKey) return Response.json({ ok: false, error: "NVIDIA_API_KEY not set on the server, so Belfort can't answer." }, { status: 503 });
 
-  if (intent === "learn") {
+  // learn / check / practice take a curated topic key OR a free-text subject. A subject still maps to a
+  // deck skill (the topic it reads as, else "general"), so a rep on "repo" lands on the deck too.
+  const what = (): { skill: string; label: string; real: BankItem[] } | null => {
     const topic = typeof body.topic === "string" && TOPIC_KEYS.includes(body.topic) ? body.topic : "";
-    if (!topic) return Response.json({ ok: false, error: "pick a topic to learn." }, { status: 400 });
+    if (topic) return { skill: topic, label: topicName(topic), real: realQuestionsFor(bank, topic, 3) };
+    const subject = cleanSubject(body.subject);
+    if (!subject) return null;
+    const t = topicOf(subject, []);
+    return { skill: TOPIC_KEYS.includes(t) ? t : GENERAL, label: subject, real: relatedQuestions(bank, subject, 3) };
+  };
+
+  if (intent === "learn" || intent === "practice") {
+    const w = what();
+    if (!w) return Response.json({ ok: false, error: "pick a topic or type a subject." }, { status: 400 });
+    if (intent === "practice") {
+      return streamModel(apiKey, {
+        user: [
+          "<task>",
+          "INTENT: PRACTICE. Write one practice interview question on the TOPIC below.",
+          "</task>",
+          ...ctx(["=== TOPIC ===", w.label, "", "=== REAL QUESTIONS on or near it (models for the style) ===", fmtReal(w.real)]),
+        ].join("\n"),
+        temperature: 0.8,
+        maxTokens: 250,
+      });
+    }
+    const level = body.level === "scratch" ? "SCRATCH" : "DESK";
     return streamModel(apiKey, {
       user: [
         "<task>",
-        `INTENT: LEARN. Teach this topic: ${topicName(topic)}.`,
+        `INTENT: LEARN. LEVEL: ${level}. Teach the TOPIC below.`,
         "</task>",
-        ...ctx(["=== REAL QUESTIONS desks have been reported asking on this topic ===", fmtReal(realQuestionsFor(bank, topic, 3))]),
+        ...ctx(["=== TOPIC ===", w.label, "", "=== REAL QUESTIONS desks have been reported asking on or near it ===", fmtReal(w.real)]),
       ].join("\n"),
       temperature: 0.5,
-      maxTokens: LESSON_MAX_TOKENS,
+      maxTokens: level === "SCRATCH" ? Math.max(LESSON_MAX_TOKENS, 1700) : LESSON_MAX_TOKENS,
     });
   }
 
   if (intent === "check") {
-    const topic = typeof body.topic === "string" && TOPIC_KEYS.includes(body.topic) ? body.topic : "";
+    const w = what();
     const question = str(body.question, MAX_QUESTION);
     const answer = str(body.answer, MAX_ANSWER + 1);
-    if (!topic || !question) return Response.json({ ok: false, error: "no check question to grade. Run the lesson first." }, { status: 400 });
+    if (!w || !question) return Response.json({ ok: false, error: "no check question to grade. Run the lesson first." }, { status: 400 });
     if (!answer) return Response.json({ ok: false, error: "type an answer first." }, { status: 400 });
     if (answer.length > MAX_ANSWER) return Response.json({ ok: false, error: `keep it under ${MAX_ANSWER} characters.` }, { status: 400 });
     return streamModel(
@@ -410,14 +462,14 @@ export async function POST(req: Request) {
       {
         user: [
           "<task>",
-          `INTENT: CHECK. Coach my answer to the check question on: ${topicName(topic)}.`,
+          "INTENT: CHECK. Coach my answer to the check question on the TOPIC below.",
           "</task>",
-          ...ctx(["=== CHECK QUESTION ===", question, "", "=== MY ANSWER ===", answer]),
+          ...ctx(["=== TOPIC ===", w.label, "", "=== CHECK QUESTION ===", question, "", "=== MY ANSWER ===", answer]),
         ].join("\n"),
         temperature: 0.35,
         maxTokens: NVIDIA_MAX_TOKENS,
       },
-      recorder({ id: qid(question), skill: topic, q: question }),
+      recorder({ id: qid(question), skill: w.skill, q: question }),
     );
   }
 
@@ -431,7 +483,9 @@ export async function POST(req: Request) {
       if (c) return { id, q: c.q, topic: c.skill };
     }
     const q = str(body.question, MAX_QUESTION);
-    return q ? { id: qid(q), q, topic: topicOf(q, []) } : null;
+    if (!q) return null;
+    const t = topicOf(q, []);
+    return { id: qid(q), q, topic: TOPIC_KEYS.includes(t) ? t : GENERAL };
   };
 
   if (intent === "hint" || intent === "grade") {
@@ -449,7 +503,7 @@ export async function POST(req: Request) {
     if (answer.length > MAX_ANSWER) {
       return Response.json({ ok: false, error: `keep the answer under ${MAX_ANSWER} characters. It's an interview, not an essay.` }, { status: 400 });
     }
-    const needsTape = r.topic === "curve-fed" || r.topic === "pitch-a-trade" || r.topic === "general" || r.topic === "fx-drivers";
+    const needsTape = ["curve-fed", "pitch-a-trade", "general", "fx-drivers", "macro-basics", "futures-basis"].includes(r.topic);
     const tape = needsTape ? await liveTape() : null;
     return streamModel(
       apiKey,
