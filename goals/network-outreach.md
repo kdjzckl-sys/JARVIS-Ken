@@ -468,6 +468,28 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
   `compass.md`/`memory.md`/`decisions/` untouched. Files written: `molly-owens.md`,
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-06 (goal-run).** No checklist box open. `connect/queue.json`
+  regenerated since the last check (`generated: 2026-11-06T09:57:53`, vs 2026-11-05T00:10:38,
+  fully checked) — genuinely new evidence, 8 moves. Checked every move against its own contact
+  file: `mark-couch`/`christopher-topczewski` are `report_back` (Kenneth's own account, not
+  sourceable); `danielle-zanzalari`/`allan-garcia`/`edward-zychowicz` show `open_draft: true` and
+  genuinely carry live drafts — correct, not stale; `li:ray-brugueras` and `li:sadie-owens` are
+  genuinely `in_crm: false` (confirmed against `graph-gap.csv`: real 1st-degree LinkedIn
+  connections, Blackstone Associate since 2026-09-20 and Prudential Associate since 2026-10-23,
+  neither has a contact file yet) — real sourcing work, left for a dedicated pass rather than
+  rushed under this session's active RAM-floor warning. **The verified increment: found
+  `morgan-stanley-campus-recruiting.md`'s only draft built on the Early Insights Program (opp
+  22166), whose registration closed 2026-10-30 and whose two sessions ran 11-02/11-05 — fully
+  expired as of today (11-06), with no expiry marker on file, so a later pass could have tried to
+  send it as live.** Per les-00056, retired the draft in place (kept for audit, labeled EXPIRED
+  with the reason), cleared `next_touch`, and set `blocked_by` to the specific closed-window
+  reason so the inbox does not resurface as sendable until a new campus program is sourced. A real
+  defect fix on an already-shipped draft, not a new checklist box (none open) and not a new draft
+  (`draftsToday` unaffected — a retraction, not a new send-ready message). Nothing sent, queued,
+  scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written:
+  `areas/network/contacts/morgan-stanley-campus-recruiting.md`, `goals/network-outreach.md` (this
+  addendum), `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is
