@@ -11,25 +11,25 @@
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\career\\walls.settings.json",
    "remote": false,
    "sessionId": "a82d7b4f-aa90-4c55-b7a3-d98099619c3e",
-   "state": "reviving",
+   "state": "held",
    "lastSeen": "2026-11-05T19:05:33",
    "diedAround": "2026-11-05T19:05:33",
    "cause": "exited",
    "revivedAt": "2026-11-05T19:07:26"
   },
   "ANVIL": {
-   "pid": 23020,
-   "start": "2026-11-05T18:43:59",
-   "shellPid": 20704,
-   "shellStart": "2026-11-05T18:43:57",
+   "pid": 34340,
+   "start": "2026-11-05T19:09:33",
+   "shellPid": 8632,
+   "shellStart": "2026-11-05T19:09:31",
    "type": "seat",
    "agent": "anvil",
    "os": "forge",
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\walls.settings.json",
    "remote": true,
-   "sessionId": "f7e00e67-08b4-4ced-a5ff-0fa630119bc3",
+   "sessionId": "83c80439-607f-4561-8d1e-1aeffe2cd902",
    "state": "alive",
-   "lastSeen": "2026-11-05T19:07:26"
+   "lastSeen": "2026-11-05T19:13:29"
   },
   "TORQUE": {
    "pid": 19696,
@@ -63,7 +63,8 @@
    "lastSeen": "2026-11-05T19:05:33",
    "diedAround": "2026-11-05T19:05:33",
    "cause": "exited",
-   "revivedAt": "2026-11-05T19:07:26"
+   "revivedAt": "2026-11-05T19:07:26",
+   "ramWait": 5
   },
   "c7900ace-b45c-43f8-ac18-89658c2a729a": {
    "pid": 18400,
@@ -75,7 +76,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-75",
    "state": "alive",
-   "lastSeen": "2026-11-05T19:07:26"
+   "lastSeen": "2026-11-05T19:13:29"
   }
  },
  "history": {
@@ -86,7 +87,8 @@
   ],
   "ANVIL": [
    "2026-11-05T18:35:38",
-   "2026-11-05T18:43:32"
+   "2026-11-05T18:43:32",
+   "2026-11-05T19:09:30"
   ],
   "aa137e4a-bdda-4fa2-905f-9b5604edb510": [
    "2026-11-01T22:29:30"
@@ -116,5 +118,5 @@
   "ed79332a-b244-4756-9afe-d1a304e1245a",
   "0620055d-ec87-4724-b0ff-b524801c4e1f"
  ],
- "lastTick": "2026-11-05T19:07:26"
+ "lastTick": "2026-11-05T19:13:29"
 }

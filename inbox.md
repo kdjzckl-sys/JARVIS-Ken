@@ -422,3 +422,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-05 16:30] kenny SKIPPED — daily budget $7 hit (today: $7.00392604)
 [2026-11-05 17:19] kenny SKIPPED — daily budget $7 hit (today: $7.00392604)
 - [2026-11-05 19:03] feed-puller dropped 5 new clipping(s) into the triage queue
+
+- [2026-11-05 19:13] keeper HELD OUTCRY: revived 3 times in 60 min and it keeps dying. Look at its tab, then `py -3 os/forge/keeper/keeper.py release OUTCRY` and reopen by hand.

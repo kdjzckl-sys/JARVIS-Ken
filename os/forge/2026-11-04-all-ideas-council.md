@@ -208,3 +208,9 @@ Status values: queued / clerk / seats / tally / verdict / done.
   (exact template: MODE: CLERK / RUN DIR os/forge/ventures/defense-intel/council/2026-11-04 / ROUND: 1). Seal helper rebuilt as
   scratchpad scripts/seal.py (seal/unseal/status; ledger .sealed-<date>/hashes.json); tested on copies: autism graham hash reproduced
   (02a29463...), a mislabeled seat refused. If the clerk dies with no FACTS.md, re-dispatch it fresh; a partial FACTS.md gets deleted first.
+- 11-05 ~19:07 the seat died again mid-clerk (keeper: "exited, died ~19:07"; OUTCRY and PRISM died ~19:05 too). REVIVE ANVIL 19:09:30 (pid 34340).
+  The clerk left NO FACTS.md (run dir holds only PITCH.md), so nothing to delete: it gets a fresh dispatch. 19:11: **1,372 MB free, commit 85%,
+  battery 36% on battery (AC Offline)**. Clerk HELD; two-read watch armed (AC + >=1,500 MB twice). Seal + watch scripts copied into this
+  session's scratchpad/scripts/. Push relay NOT re-armed: the dead seat's watcher (pid 3760, owner claude 23020 gone) still holds the lock,
+  and stopping it was blocked by the classifier. It frees itself after the next notify line (that one line is lost), or Kenneth stops pid 3760.
+  **Resume point unchanged: defense-intel CLERK.**
