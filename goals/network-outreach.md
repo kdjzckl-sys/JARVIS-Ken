@@ -490,6 +490,26 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   `compass.md`/`memory.md`/`decisions/` untouched. Files written:
   `areas/network/contacts/morgan-stanley-campus-recruiting.md`, `goals/network-outreach.md` (this
   addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-06 (goal-run, 2nd invocation today).** No checklist box open (12/12).
+  `connect/queue.json` unchanged since the entry above (same `generated: 2026-11-06T09:57:53`,
+  already fully checked) — re-sweeping it would be the exact padding les-00071 bans. Picked up the
+  one genuine next step that entry explicitly left open: `li:ray-brugueras` and `li:sadie-owens`,
+  both `in_crm: false` in the queue, real 1st-degree LinkedIn connections per
+  `areas/network/graph-gap.csv` (Ray Brugueras, Blackstone, Associate, connected 20 Sep 2025, one
+  message sent no reply, `linkedin.com/in/rpb28`; Sadie Owens, Prudential Financial, Associate,
+  connected 23 Oct 2025, never messaged, `linkedin.com/in/sadieowens`). Both carry a real
+  public-source URL, satisfying the five-field gate. Checked house collisions: Blackstone already
+  holds 8 contacts, Prudential 16 — both large multi-desk institutions, not one-door houses, so no
+  block. Wrote `ray-brugueras.md` and `sadie-owens.md` (`entry: sourced`, `network: s-and-t`,
+  `tier: associate`), mirroring the `hasan-choudhry.md` precedent: **deliberately not drafted**,
+  `blocked_by: "no-hook: desk/group unknown"` — "Associate" with no desk/group named is not a hook
+  under the kenneth-t1 ladder, and inventing one would be the exact fabrication the five-field gate
+  exists to block. Gate re-run independently: `people=819/20 PASS (contacts=687 alumni=132),
+  draftsToday=0/2 FAIL` — contacts moved 685→687, confirming a genuine new increment, not a
+  re-count. No checklist box touched (none open — lane-growth sourcing, the goal's standing
+  mandate). Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of any
+  kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written: `ray-brugueras.md`,
+  `sadie-owens.md`, `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is
