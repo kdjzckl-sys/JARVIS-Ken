@@ -14,7 +14,7 @@ import { STYLE_LINE, STYLE_LINE_169 } from "../../pipeline/lib/common.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_ROOT = path.resolve(HERE, "..", "..");
-export const MODEL = "claude-sonnet-5"; // pinned id (routing/policy.json), never a bare alias
+export const MODEL = "claude-opus-5-5"; // pinned id, never a bare alias. Kenneth 2026-11-06: "use opus to generate the videos and everything"
 export const MAX_WPS = 1.8;
 export const SERIES_LIMITS = { "nap-time-pod": [20, 30], "diaper-and-co": [20, 30], "street-smalls": [12, 20] };
 export const SIMILARITY_MAX = 0.3;

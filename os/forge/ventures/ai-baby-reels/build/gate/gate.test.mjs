@@ -249,7 +249,7 @@ test("judge request: pinned Sonnet id, key only in header, spec fenced as data",
   assert.equal(calls.length, 1);
   const body = JSON.parse(calls[0].init.body);
   assert.equal(body.model, MODEL);
-  assert.equal(MODEL, "claude-sonnet-5");
+  assert.equal(MODEL, "claude-opus-5-5");
   assert.equal(calls[0].init.headers["x-api-key"], "sk-test-123");
   assert.ok(!calls[0].init.body.includes("sk-test-123"));
   assert.match(body.messages[0].content, /^<spec>/);

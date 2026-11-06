@@ -25,24 +25,24 @@ const brand = await agent(
 phase('Build')
 const fixes = await agent(
   CTX + '\n\nClose the deploy blockers from the 11-06 re-gate:\n- R-1: list 500 ids per page (Gmail maximum), add a bounded catch-up that tells the user what was skipped, add test T10, and update privacy.md.\n- R-2: give fingerprints their own KEEL_FINGERPRINT_SECRET, and keep the 24 h body purge running (purge-only sweep) when it is missing.\n- R-3: add **/.keel-data*/ and **/.keel-data*.lock to the repo-root .gitignore.\nThen do a model cost pass:\n- Pin full current model ids (triage and classification on Haiku, drafts on Sonnet, per docs/token-optimization.md routing law).\n- Add prompt caching on the stable system prefix.\n- Log per-user model cost per pass, so the weekly receipt can report it.\nAdd tests for each change and run the affected test files.\n\n' + ENV,
-  { label: 'stark:fixes', phase: 'Build', agentType: 'stark', model: 'sonnet', effort: 'medium', schema: OUT })
+  { label: 'stark:fixes', phase: 'Build', agentType: 'stark', effort: 'medium', schema: OUT })
 
 const pwa = await agent(
   CTX + '\n\nMake Keel a real installable phone app with notifications and connections. Load the webview-ui and ui-libraries skills first: an installed PWA is a phone app, so safe areas, touch targets and keyboard insets apply. Extend what exists (app/manifest.ts, public/sw.js, lib/push/sender.ts, app/api/push/):\n1. Installable on iPhone and Android:\n   - A complete manifest: name, short_name, id, start_url, display standalone, theme and background colors, maskable and any-purpose icons (from the brand SVGs, rendered to PNG via next/og or app/icon and app/apple-icon routes).\n   - apple-touch-icon, apple-mobile-web-app tags and viewport-fit=cover.\n   - An install prompt: beforeinstallprompt on Android, and a short Share > Add to Home Screen guide on iOS Safari, shown once and dismissible.\n2. Service worker:\n   - Versioned cache and an offline shell.\n   - Never cache authenticated API responses or mail content.\n   - Push and notificationclick handlers that deep-link into the right screen.\n3. Web push end to end:\n   - Subscribe and unsubscribe from settings.\n   - VAPID-signed sends.\n   - Notification types: morning brief, decisions waiting for approval, awaiting-reply nudges, weekly receipt. Each type can be switched on or off, plus quiet hours.\n   - On iOS, push only works in the installed app (iOS 16.4+); detect that and say so in the UI.\n   - A test-notification button.\n   - Expired subscriptions are cleaned up.\n4. A Connections screen:\n   - Google (Gmail read-only, Calendar read-only) with connect, reconnect and disconnect.\n   - Status and last sync.\n   - The token\'s 7-day Testing-mode expiry, with a re-consent nudge on days 5-6 (push plus banner).\n   - The scopes actually granted, read from grantedScopes(), never hardcoded. This is the "cannot send" proof.\n   - Only real, working connections; no placeholders.\nTests for the new server code, then run the affected test files.\n\n' + ENV,
-  { label: 'stark:pwa', phase: 'Build', agentType: 'stark', model: 'sonnet', effort: 'medium', schema: OUT })
+  { label: 'stark:pwa', phase: 'Build', agentType: 'stark', effort: 'medium', schema: OUT })
 
 const feats = await agent(
   CTX + '\n\nBuild the 3 product changes from ' + K + '/ANGLE-2026-11-06.md, as sized there:\n(1) "Cannot send", visible and provable: a permissions panel in onboarding and in the console, read from the stored token\'s granted scopes.\n(2) "Still open in your head": pending decisions and awaiting-reply nudges grouped by role from the profile\'s role facts. Code does the mapping first, with one fallback model call at most.\n(3) The weekly receipt: a Sunday push plus a page. It shows drafts made, handed to Gmail, killed and held; "sent by Keel: 0"; loops closed versus quiet past 5 days; and the logged model cost, kept internal.\nTests for each, then run the affected files.\n\n' + ENV,
-  { label: 'stark:angle', phase: 'Build', agentType: 'stark', model: 'sonnet', effort: 'medium', schema: OUT })
+  { label: 'stark:angle', phase: 'Build', agentType: 'stark', effort: 'medium', schema: OUT })
 
 const skin = await agent(
   CTX + '\n\nApply the brand kit in ' + K + '/brand/ (tokens.css, BRAND.md, the logo and icons) across the whole app: layout, onboarding, console, connections, settings, privacy, receipt, empty and error states, and the install prompt. Wire the tokens into Tailwind or CSS variables, and support light and dark. Use the brand voice rules on every visible string, including notification copy. Check at 390 px and 1280 px widths, safe areas on the installed app, focus states, and AA contrast. Do not change server behaviour. Run the UI-related tests.\n\n' + ENV,
-  { label: 'stark:brand-apply', phase: 'Build', agentType: 'stark', model: 'sonnet', effort: 'medium', schema: OUT })
+  { label: 'stark:brand-apply', phase: 'Build', agentType: 'stark', effort: 'medium', schema: OUT })
 
 phase('Verify')
 const verify = await agent(
   CTX + '\n\nVerify the whole tree, honouring the PAUSE and preflight rule:\n- typecheck: "npx tsc --noEmit --incremental false" (stale .tsbuildinfo has given false greens here).\n- The full vitest suite in chunks.\n- "next build", then the bundle secret scan from DEPLOY-PLAN.\n- The full mutation harness in chunks (95+ mutants; every find string must apply exactly once).\n- PWA checks against "next start" on 127.0.0.1:3070:\n  - The manifest parses and has the required fields.\n  - The icons resolve.\n  - The service worker registers.\n  - Authenticated routes are not cached.\n  - A local test push is delivered to a Playwright browser, if a Playwright install is already on the box.\nFix only clear, mechanical breakages; report everything else. Write the real results to ' + V1 + '/BUILDLOG.md, and write ' + V1 + '/DEPLOY-READY.md covering:\n- the exact env var names Vercel needs (no values);\n- what must be absent;\n- the Supabase migration order;\n- the Google OAuth client settings (Testing mode, one redirect URI, test users);\n- the live checks after deploy.\n\n' + ENV,
-  { label: 'verify', phase: 'Verify', model: 'sonnet', effort: 'medium', schema: OUT })
+  { label: 'verify', phase: 'Verify', effort: 'medium', schema: OUT })
 
 phase('Gate')
 let gate = await agent(
@@ -54,7 +54,7 @@ let refix = null
 if (blocking.length) {
   log(blocking.length + ' P0/P1 findings: one fix round')
   refix = await agent(CTX + '\n\nFix these deploy-gate findings from ' + gate.file + ', with a test for each: ' + blocking.map(f => f.sev + ' ' + f.title).join(' | ') + '. Re-run the affected tests and typecheck.\n\n' + ENV,
-    { label: 'stark:gate-fixes', phase: 'Gate', agentType: 'stark', model: 'sonnet', effort: 'medium', schema: OUT })
+    { label: 'stark:gate-fixes', phase: 'Gate', agentType: 'stark', effort: 'medium', schema: OUT })
   gate = await agent(CTX + '\n\nRe-check only these findings after stark\'s fix round (' + (refix ? refix.done.join(' | ') : 'stark returned nothing') + '): ' + blocking.map(f => f.sev + ' ' + f.title).join(' | ') + '. Append the result to os/forge/audits/2026-11-06-keel-deploy-gate.md, then give the final verdict.\n\n' + ENV,
     { label: 'ultron:recheck', phase: 'Gate', agentType: 'ultron', effort: 'high', schema: GATE })
 }

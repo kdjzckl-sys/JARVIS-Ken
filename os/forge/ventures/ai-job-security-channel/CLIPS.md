@@ -1,9 +1,20 @@
 # The 2 clips: picked across episodes 1-5
 
-**Picked:** 2026-11-06, for Kenneth's review before anything moves forward. **Status:** shot-list only. Nothing is cut, rendered or posted.
+**Picked:** 2026-11-06, for Kenneth's review before anything moves forward. **Status:** draft render jobs queued (see the update below). Nothing posted.
 **Inputs:** `episodes/ep0{1..5}/clips.md` and `script.md`. Format per STRATEGY section 3: vertical 9:16, 20-45 s, burned-in captions, pass-colour top bar (Manual amber, AI blue, Both green, errors red).
 
-## Read this first: what can and cannot be shown yet
+## Update 2026-11-06 (judging pass): the AI runs now exist, and both picks changed shape
+
+Everything below this section was written before the pass 2 runs. The runs are now recorded verbatim in `episodes/ep0N/ai-run.md`, so the two picks render from `scenes.json` as motion-graphics drafts, not as cuts from screen recordings.
+
+| Clip | Render job | What the real run changed |
+|---|---|---|
+| 1 | `ajs-clip1-ep01c3`, order 11: `render/make.mjs ep01 --clip 3 --draft` -> `renders/ep01-clip3/master.mp4`, 23 s | ep01 went **Branch C**, not A. The AI's TRIM caught the trailing space but its formula skipped the text-date row: Excel (16.0, COM) returns **2,627.50 over 10 rows**, against the hand key of 3,002.50 over 11, while the reply claimed 3,002.50. The clip's numbers are now 10 vs 11 and $375.00, not 9 vs 11 and $555.00 (those are the human's own SUMIFS in pass 1). Hook unchanged: three spot-checked rows pass, the count catches it. |
+| 2 | `ajs-clip2-ep04c1`, order 13: `render/make.mjs ep04 --clip 1 --draft` -> `renders/ep04-clip1/master.mp4`, 28 s | ep04 went **Branch B**. The model escaped both fields with `html.escape` unprompted; 5 of 5 on the hostile-input key and 6 of 6 on its own tests (re-run 2026-11-06, Python 3.14.3). The clip is the Branch B version the original plan allowed for: "I tried to break the AI's code. I couldn't." The Branch A hook and caption below must not be used. |
+
+Captions in the rows below that say `[MODEL]`, `[DATE]` or Branch A numbers are superseded: the model is `claude-sonnet-5-5`, the run date 2026-11-06, and the on-screen numbers are the ones in each `scenes.json`.
+
+## Read this first (original, pre-run): what can and cannot be shown yet
 
 These clips are built around the moment a human catches the AI. **No AI run has been recorded for any of the five episodes**, so no real catch exists yet, and none has been simulated or staged (STRATEGY: never stage the error). Both clips are written so the numbers are already computed from the synthetic inputs; what is missing is the filmed pass 2. The moment pass 2 is on screen, each clip is a cut from existing footage.
 

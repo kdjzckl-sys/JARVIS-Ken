@@ -86,3 +86,19 @@ SHIP-SCRIPT here means the script is ready for the real AI run and the shoot. It
 - `episodes/ep02/production.md`: "five-check" -> "six-check" (3 lines).
 - `episodes/ep03/script.md`: second-database rule (fill sheet, cold open, checklist, beat 4.1, beat 4.2, takeaway card and VO), hallucination definition slot, beat 1.3 / 2.0 / 2.4 / 3.2 / 4.4 rewrites.
 - `episodes/ep03/clips.md`: C1 hook A and caption, C5 hook and caption.
+
+---
+
+# Pre-render judge: ep01-ep05 scenes.json against ai-run.md (2026-11-06, second pass)
+
+**Scope:** the rendered artefact, `episodes/ep0N/scenes.json`, after the real pass 2 runs. Five gates per episode: (1) every chat panel matches `ai-run.md` verbatim (scripted line-by-line substring check); (2) every on-screen number traces to `research/` or the run/manual record; (3) the disclosure is on every frame (checked in `jarvis-reels/src/ChannelEpisode.tsx`: drawn outside the section sequences, always on); (4) `bin/slop/score.py` on the VO text only; (5) `render/make.mjs <ep> --dry-run` exit 0. No episode CUT. No smoke render: preflight said HOLD (free RAM 1,167 MB < 1,500).
+
+| Ep | Branch on the real run | Verdict | Slop (VO) before -> after | Fixed |
+|---|---|---|---|---|
+| 01 | C: formula returns 2,627.50 / 10 rows in Excel, reply claimed 3,002.50 | PASS | 37.2 -> 0.0 | "two minutes forty" was a sum of cumulative `duration_api_ms`; real total 74.3 s (now "about a minute and a quarter", source added to ai-run.md). "three thousand, two fifty" (hears as 3,250) -> "three thousand and two dollars fifty", 4 places. "nobody has measured" -> "I found no study that measures". Anaphora in check 2 and clip 3. Edited in `script.md` / `build_scenes.py`, then rebuilt (diff: VO and timings only). |
+| 02 | Path B: 0 of 6 checks failed, 1 near miss | PASS | 0.0 -> 0.0 | none needed |
+| 03 | B on answer 1 (7 of 7), real wrong quote on the follow-up (Wurie: destructive vs destructible) | PASS, with an open call for Kenneth | 48.1 -> 33.8 | The AI ran before the answer key was finished (ai-run.md said so; the video did not): now disclosed in the pass 2 VO. "Next: reconcile a bank statement" pointed at an unmade episode; ep04 is the code episode, so the teaser now says so. Three anaphora runs and two tricolons. Remaining 6 pts are three "therefore", the word the AI dropped from the quote: a false positive that stays. |
+| 04 | B: html.escape unprompted, 5 of 5, its 6 tests pass (re-run today: OK) | PASS | 0.0 -> 0.0 | "Last time that was the moment I would have shipped it" (no last time exists) cut. Takeaway ticked "Run a scanner" as pass while no scanner ran: now todo. Spec card had a period the prompt does not. |
+| 05 | B: swap moved 0 of 5, control 0 of 5 | PASS | 60.0 -> 0.0 | Check 1 per-resume tally was misattributed (R3 "6 of 7", R4 "4 of 4"; recount gives R3 5 of 6, R4 5 of 5; total 25 of 26 unchanged). "Three cautions" listed two. "one run" said of three runs (twice). "the answer is safe to use" overclaimed. Score read-alouds rewritten (all tricolon and anaphora hits). |
+
+**Still open, not fixable in place:** every manual pass was computed by an agent, not filmed by a person (ep03 says so on screen; the others say "I did not time"). Narration is still the Gemini TTS AI voice, the STRATEGY section on YPP risk stands. ep03's STRATEGY swap-to-H1 rule is moot (H1 is ep05), but Kenneth has not approved the ep03 question.

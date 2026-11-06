@@ -620,6 +620,19 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       `python -m pytest scripts/test_discover_bridge_signals.py`, then re-run all 11 prior bridge-radar
       suites alongside it, and only commit once everything is verified green. Main checkout at
       `Prop-Signal-AI` untouched throughout, still on `goal/2026-10-28-masterpiece`.
+      **HELD 2026-11-06 (stark, next pass):** lessons ledgers checked first, both still absent, nothing to
+      apply. Standing pre-flight before resuming the verification step named in the note directly above:
+      `py -3 -I bin/agents/ram-floor.py --check` reported 1008 MB free against the 1500 MB floor -- BELOW
+      (this session's own handoff pulse separately flagged the thread critical: 1419 MB free, floor 1500,
+      commit 89%). `Get-Volume -DriveLetter C` ~7.07 GB free -- well clear, not a blocker. Per this goal's
+      own established discipline (every prior below-floor RAM reading has held, including "pure module"
+      work -- see the six HELD passes under checklist item 4 and both prior 2026-11-06 holds under this
+      item), did not run `python -m scripts.test_discover_bridge_signals`, did not touch the network, did
+      not commit. The two untracked files from the prior pass (`scripts/discover_bridge_signals.py`,
+      `scripts/test_discover_bridge_signals.py`) are unchanged, still unverified. Holding; not re-running on
+      a timer, only on a signal that RAM has actually recovered. Kenneth: box is under repeated memory
+      pressure this session (handoff pulse flagged it) -- worth freeing RAM/closing other tabs before the
+      next pass, same recurring blocker as the C: space issue earlier in this goal.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
