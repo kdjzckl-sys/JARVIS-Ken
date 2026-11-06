@@ -5,8 +5,8 @@
 > now ends at **9:30**. Run-of-show: 6:30 doors · 7:00 welcome 10 · **7:10–8:00 Your Next Move: A Live Unity
 > Leadership Lab** (title is Kenneth's, same day; 50, one segment: executives share their turning points, then coach students live through the
 > one-minute introduction) · **8:00–8:45 keynote** (back in Kenneth's original slot; 30 min chat + 15 Q&A, the top
-> of his 20–30 range) · 8:45 ask 15 · 9:00–9:30 networking (still the last 30). **Ours:** the 50-minute merged slot,
-> the 30-minute chat and the 15-minute ask. p1 right column: the steps are now Hear (the panel) →
+> of his 20–30 range) · **8:45–9:05 ask** · **9:05–9:30 networking** (both Kenneth's, same day; was 8:45–9:00 and
+> 9:00–9:30). **Ours:** the 50-minute merged slot and the 30-minute chat. p1 right column: the steps are now Hear (the panel) →
 > Write (Imagine folded in) → Deliver → Coach (replaces Respond) → Leave with. The sponsor copy changed in three
 > places: the Career Pathways tier now supports "the live coaching session", the p3 Recognition cell reads "Named on
 > the live coaching", and the row reads "Executives invited to coach in the live coaching session". Leadership
