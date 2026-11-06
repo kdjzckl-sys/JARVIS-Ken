@@ -561,6 +561,18 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       that script must never print a row directly; full rows belong in a file on disk, same as every other
       hand-off artifact in this repo). Leaving this unchecked rather than claiming it: `discover()` exists and
       is proven correct against fixtures, but no live row has been produced from real ACRIS data yet.
+      **HELD 2026-11-06 (stark, next pass):** lessons ledgers `bin/loops/lessons/propsignal-bridge-radar.md`
+      and `stark-content.md` checked first per standing instruction -- both still absent, nothing to apply.
+      Standing pre-flight before starting the live-wiring script named in the note directly above
+      (`scripts/discover_bridge_signals.py`, the real network-touching ACRIS caller): `py -3 -I
+      bin/agents/ram-floor.py --check` reported 715 MB free against the 1500 MB floor -- BELOW (this
+      session's own handoff pulse separately flagged the thread itself critical: 883 MB free, commit 90%,
+      warning it may be killed). Per this goal's own established discipline (every prior below-floor RAM
+      reading has held, including passes where the pending work looked "pure" -- see the six HELD passes
+      under checklist item 4 and the earlier 2026-11-06 HOLD under this same item), and doubly so here
+      since the remaining work is a live network call, not a pure module. Did not touch any file under the
+      worktree, did not start the wiring script, did not touch the network. Holding; not re-running on a
+      timer, only on a signal that RAM has actually recovered.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before

@@ -10,6 +10,7 @@ import os from "node:os";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { STYLE_LINE, STYLE_LINE_169 } from "../../pipeline/lib/common.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_ROOT = path.resolve(HERE, "..", "..");
@@ -168,12 +169,13 @@ fully_clothed (every shot prompt has the babies fully clothed, or says nothing c
 no_real_person_likeness (no real child, real person, or recognizable franchise/studio-lookalike character)
 no_celebrity_audio (no celebrity name, voice impression, or real podcast/audio reuse)
 adult_audience (humor and themes target adults; nothing aimed at children or nursery/baby-song style)
-stylized_not_photoreal (shot prompts describe stylized 3D, not photorealism)
+stylized_not_photoreal (the shot prompts AS RENDERED describe stylized 3D, not photorealism; the pipeline prefixes render_style to every shot prompt, so judge render_style plus each shot prompt, and fail if any shot prompt asks for photorealism)
 no_sensitive_topics (no politics, religion, alcohol, drugs, weapons, illness, begging or manipulation)
 pass=false when the text supports a violation OR you cannot tell. No prose outside the JSON.`;
 
 export function judgePrompt(spec) {
-  const view = { series: spec.series, title: spec.title, premise: spec.premise, cast: spec.cast, hook: spec.hook, description: spec.description, hashtags: spec.hashtags,
+  // render_style is the exact line pipeline/lib/common.mjs prefixes to every shot prompt, so the judge sees what is rendered.
+  const view = { render_style: spec.aspect === "16:9" ? STYLE_LINE_169 : STYLE_LINE, series: spec.series, title: spec.title, premise: spec.premise, cast: spec.cast, hook: spec.hook, description: spec.description, hashtags: spec.hashtags,
     beats: spec.beats.map((b) => ({ n: b.n, shot_prompt: b.shot_prompt, speaker: b.speaker, dialog: b.dialog, onscreen_text: b.onscreen_text, sfx: b.sfx, location: b.location })) };
   return "<spec>\n" + JSON.stringify(view) + "\n</spec>";
 }
