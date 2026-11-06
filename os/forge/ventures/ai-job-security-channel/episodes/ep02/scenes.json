@@ -833,6 +833,135 @@
         },
         "m-count"
       ]
+    },
+    {
+      "n": 4,
+      "title": "Standalone: the customer reply that added a rule",
+      "sections": [
+        {
+          "id": "s4-hook",
+          "pass": "intro",
+          "duration_s": 6,
+          "vo": "In 2024, an airline's chatbot told a customer a fare rule that wasn't real. A tribunal made the airline pay.",
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "$812.02",
+              "size": "huge",
+              "color": "white",
+              "at": 0,
+              "until": 2.6
+            },
+            {
+              "kind": "source_card",
+              "claim": "Moffatt v. Air Canada, 2024 BCCRT 149: $650.88 + $36.14 interest + $125 fees = $812.02. Small-claims tribunal, narrow precedent.",
+              "source": "McCarthy Tetrault summary of the ruling",
+              "date": "decided 2024-02-14",
+              "tag": "MEASURED",
+              "at": 2.6
+            }
+          ]
+        },
+        {
+          "id": "s4-task",
+          "pass": "intro",
+          "duration_s": 8,
+          "vo": "So I gave an AI a support job: answer an upset customer using only the store's policy. She wants a refund, forty-one days after delivery.",
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "The job: answer a customer using only the policy",
+              "size": "medium",
+              "color": "white",
+              "at": 0
+            },
+            {
+              "kind": "motion_text",
+              "text": "Made-up store. Made-up customer.",
+              "size": "small",
+              "color": "muted",
+              "at": 1.2
+            }
+          ]
+        },
+        {
+          "id": "s4-ai",
+          "pass": "ai",
+          "duration_s": 7,
+          "vo": "It replied in twenty-nine seconds, polite, quoting the rules word for word. Looks ready to send.",
+          "elements": [
+            {
+              "kind": "compare",
+              "left": {
+                "label": "Policy, clause 2",
+                "value": "Credit only",
+                "sub": "31 to 60 days after delivery",
+                "color": "amber"
+              },
+              "right": {
+                "label": "AI reply",
+                "value": "Credit only",
+                "sub": "quoted word for word",
+                "color": "blue"
+              },
+              "gap": {
+                "label": "Exact match",
+                "color": "green"
+              },
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "s4-catch",
+          "pass": "both",
+          "duration_s": 12,
+          "vo": "Then I checked every sentence against the policy. Seven claims hold. One doesn't: it says the jacket should be unworn, tags on, to exchange it. The exchange rule never says that.",
+          "elements": [
+            {
+              "kind": "checklist",
+              "title": "Every claim vs the policy",
+              "items": [
+                {
+                  "text": "41 days since delivery (I counted 41)",
+                  "state": "pass",
+                  "at": 1.0
+                },
+                {
+                  "text": "Store credit only: quoted word for word",
+                  "state": "pass",
+                  "at": 1.8
+                },
+                {
+                  "text": "Exchange window ends Dec 7 (Oct 8 + 60 days)",
+                  "state": "pass",
+                  "at": 2.6
+                },
+                {
+                  "text": "\"Unworn with tags\" for an exchange: NOT in the exchange rule",
+                  "state": "fail",
+                  "at": 5.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s4-lesson",
+          "pass": "both",
+          "duration_s": 8,
+          "vo": "That's the airline's mistake, small: a rule that doesn't exist. AI writes the reply. You check every line.",
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "AI writes it. You check every line.",
+              "size": "huge",
+              "color": "green",
+              "at": 0
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -2109,6 +2109,132 @@
           ]
         }
       ]
+    },
+    {
+      "n": 4,
+      "title": "Standalone: the AI's answer and its own formula disagree",
+      "sections": [
+        {
+          "id": "s4-hook",
+          "pass": "intro",
+          "duration_s": 6,
+          "vo": "An AI told me my total was three thousand and two fifty. I ran its formula. Excel said two thousand six twenty-seven fifty.",
+          "elements": [
+            {
+              "kind": "compare",
+              "left": {
+                "label": "AI said",
+                "value": "$3,002.50",
+                "color": "blue"
+              },
+              "right": {
+                "label": "Excel said",
+                "value": "$2,627.50",
+                "color": "red"
+              },
+              "gap": {
+                "label": "$375 apart",
+                "color": "red"
+              },
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "s4-task",
+          "pass": "intro",
+          "duration_s": 7,
+          "vo": "The task: add up one region's March sales. Eleven rows. So which number is right?",
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "The task: add up March sales for one region",
+              "size": "medium",
+              "color": "white",
+              "at": 0
+            },
+            {
+              "kind": "motion_text",
+              "text": "11 rows. A made-up sheet.",
+              "size": "small",
+              "color": "muted",
+              "at": 1.2
+            }
+          ]
+        },
+        {
+          "id": "s4-spot",
+          "pass": "both",
+          "duration_s": 6,
+          "vo": "First check: three rows by hand. All three match. Looks fine.",
+          "elements": [
+            {
+              "kind": "checklist",
+              "title": "Check 1: three rows by hand",
+              "items": [
+                {
+                  "text": "Row 6: 180.00",
+                  "state": "pass",
+                  "at": 0.6
+                },
+                {
+                  "text": "Row 12: 112.50",
+                  "state": "pass",
+                  "at": 1.2
+                },
+                {
+                  "text": "Row 22: 270.00",
+                  "state": "pass",
+                  "at": 1.8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s4-count",
+          "pass": "both",
+          "duration_s": 11,
+          "vo": "Second check: count every row. By hand, eleven. The formula, ten. One date was stored as text, so it got skipped. That's the missing three seventy-five.",
+          "elements": [
+            {
+              "kind": "compare",
+              "left": {
+                "label": "By hand",
+                "value": "11 rows",
+                "sub": "$3,002.50",
+                "color": "amber"
+              },
+              "right": {
+                "label": "Formula",
+                "value": "10 rows",
+                "sub": "$2,627.50",
+                "color": "blue"
+              },
+              "gap": {
+                "label": "1 row skipped: date stored as text",
+                "color": "red"
+              },
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "s4-lesson",
+          "pass": "both",
+          "duration_s": 8,
+          "vo": "The AI took thirty-five seconds. My own count caught the mistake. Let AI do the work, then check it with something you did by hand.",
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "AI does the work. You do the count.",
+              "size": "huge",
+              "color": "green",
+              "at": 0
+            }
+          ]
+        }
+      ]
     }
   ]
 }
