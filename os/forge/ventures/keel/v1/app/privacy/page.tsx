@@ -3,10 +3,12 @@ import path from "node:path";
 import { Mark } from "@/components/Icons";
 import { renderMarkdown } from "@/lib/markdown";
 
-// The privacy statement, rendered from content/privacy.md at build time (static: no session, no
-// data, nothing per user). The file states what the code does; vision checks it against Google's
-// Limited Use policy.
-export const dynamic = "force-static";
+// The privacy statement, rendered from content/privacy.md (no session, no data, nothing per user).
+// The file states what the code does; vision checks it against Google's Limited Use policy.
+// Rendered per request, not prerendered: the CSP nonce (middleware.ts) is per request, and a
+// prerendered page carries no nonce, so the root layout's scripts (service worker registration,
+// install prompt) would be blocked on it.
+export const dynamic = "force-dynamic";
 
 export const metadata = { title: "Keel: privacy" };
 
