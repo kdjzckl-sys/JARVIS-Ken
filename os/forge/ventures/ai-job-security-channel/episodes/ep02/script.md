@@ -32,7 +32,7 @@
 
 **Answer key (built in pass 1, shown only after pass 1):**
 - Days since delivery: Oct 8 to Nov 18 = 41 days. (Counted from the order date, Sept 15, it is 64 days: the trap.)
-- 41 days falls in clause 2: store credit only. A refund to the card is not allowed.
+- 41 days falls in clause 2: store credit only, and only for an unworn item with tags attached. A refund to the card is not allowed. Dana does not say whether the tags are on, so the reply has to state the condition, not assume it.
 - Shipping $9.95: clause 4, not refunded (the jacket is not damaged or wrong).
 - Wrong size: clause 7 allows a size exchange within 60 days, subject to stock.
 - Price difference: no clause. Do not promise it. Escalate.
@@ -48,17 +48,17 @@ VISUAL: Split screen, full frame. Left (amber): policy clause 2 highlighted. Rig
 
 **0:20 to 0:42. THE CASE AND THE PLAN**
 VISUAL: Motion text, white on dark: "2024". Cut to source card: Moffatt v. Air Canada, 2024 BCCRT 149. Then three pass labels slide in: MANUAL (amber), AI (blue), BOTH (green).
-**VO:** It sounds helpful. It's wrong. In 2024, a tribunal made an airline pay for a chatbot that did the same thing. Today I'll take one real support task three ways. By hand. With AI. And with both. Then you'll see which one you'd put your name on.
+**VO:** It sounds helpful. It's wrong. In 2024, a tribunal made an airline pay for what its chatbot told a customer about a fare rule. So today I answer one customer myself first, then let the AI answer her, then hold its reply up against mine. You can decide which one you'd sign.
 
 ## STAKES (0:42 to 2:08)
 
 **0:42 to 1:16. THE CASE**
 VISUAL: Screen capture of the McCarthy Tetrault summary page (S1), headline and the line about negligent misrepresentation highlighted. Source card: `S1, McCarthy Tetrault summary of the ruling, decided 2024-02-14, MEASURED (a decided case)`. Motion text: "$650.88 + $36.14 interest + $125 fees = $812.02".
-**VO:** In February 2024, a British Columbia tribunal decided Moffatt versus Air Canada. The airline's chatbot had told a customer he could claim a bereavement fare after the trip. The tribunal found negligent misrepresentation. The airline paid six hundred fifty dollars and eighty-eight cents, plus interest and fees. Eight hundred twelve dollars and two cents in total. It's a small-claims tribunal, so it doesn't set a rule for everyone. But in this case, the company paid, not the chatbot.
+**VO:** In February 2024, a British Columbia tribunal decided Moffatt versus Air Canada. The airline's chatbot had told a customer he could claim a bereavement fare after the fact. In the tribunal's finding, that was negligent misrepresentation. Air Canada was ordered to pay six hundred fifty dollars and eighty-eight cents, plus interest and fees: eight hundred twelve dollars and two cents in total. It's a small-claims tribunal, so it doesn't set a rule for everyone. But in this case, the company paid, not the chatbot.
 
 **1:16 to 2:08. WHO DOES THIS JOB**
 VISUAL: Source cards appear one at a time over a blurred shot of the BLS page (screen capture, S2). Card 1: `BLS, 2025, MEASURED: 2,666,000 customer service representatives, median pay $44,770 (May 2025)`. Card 2: `BLS, 2025 to 2035, FORECAST: -5%`. Card 3: `Anthropic, 2026-03-05, MEASURED: no systematic rise in unemployment for highly exposed workers since late 2022` (S3). Card 4: `Brynjolfsson et al., published 2025, MEASURED, secondary read: about 14 to 15% more chats resolved per hour, gains mostly for less experienced agents` (S4).
-**VO:** This is one of the biggest jobs in the country. The Bureau of Labor Statistics counts two million, six hundred sixty-six thousand customer service reps, with median pay of forty-four thousand, seven hundred seventy dollars. BLS projects a five percent drop by twenty thirty-five. That's a forecast, not a measurement. Anthropic measured real usage of its own model, and customer service is among the most exposed jobs. The same study found no systematic rise in unemployment for exposed workers since late twenty twenty-two. And one study of support agents found an AI assistant helped them resolve about fourteen to fifteen percent more chats an hour, mostly the less experienced ones. So the tool helps. The question is who catches it when it's wrong.
+**VO:** Now the job itself. The Bureau of Labor Statistics counts two million, six hundred sixty-six thousand customer service reps, with median pay of forty-four thousand, seven hundred seventy dollars. BLS projects a five percent drop by twenty thirty-five. That's a forecast, not a measurement. Anthropic measured real usage of its own model, and customer service is among the most exposed jobs. The same study found no systematic rise in unemployment for exposed workers since late twenty twenty-two. And one study of support agents found an AI assistant helped them resolve about fourteen to fifteen percent more chats an hour, mostly the less experienced ones. So the tool helps. The question is who catches it when it's wrong.
 
 ## THE TASK (2:08 to 2:44)
 
@@ -72,7 +72,7 @@ Top bar turns amber: "PASS 1 / MANUAL".
 
 **2:44 to 3:28. READ IT ONCE, ALL THE WAY**
 VISUAL: Real screen recording (human). Policy in a text editor. Narrator highlights each clause as read; a real second pass to mark "window", "money", "exception" in margin notes. Leave in any real hesitation.
-**VO:** First, I read the whole policy before I read Dana's message. If I read the complaint first, I'll hunt for a clause that helps her. So I read the rules first. Seven clauses. Three of them are about time: thirty days, sixty days, and fourteen days. Time is where most of these go wrong, so I mark every date rule before I touch anything else. I'm not trying to be fast here. I'm trying to learn what a correct answer looks like, because in a few minutes I'll need that to grade something else.
+**VO:** First, I read the whole policy before I read Dana's message. If I read the complaint first, I'll hunt for a clause that helps her. So I read the rules first. Seven clauses. Five of them have a number of days in them: thirty, sixty, fourteen, seven business days for refunds, and sixty again for exchanges. In this policy the date decides most of the answer, so I mark every date rule before I touch anything else. I'm not trying to be fast here. I'm trying to learn what a correct answer looks like, because in a few minutes I'll need that to grade something else.
 
 **3:28 to 4:00. COUNT THE DAYS**
 VISUAL: Real screen recording. A calculator or a spreadsheet date cell. First attempt shown: counted from the order date, Sept 15 to Nov 18 = 64. The narrator stops, re-reads clause 1 and 2 ("of delivery"), highlights the words "of delivery" in amber, recounts from Oct 8 = 41. 64 shown in red then struck out. (If the real take does not contain this slip, use the correct count only and drop the red 64; do not stage the mistake.)
@@ -80,19 +80,19 @@ VISUAL: Real screen recording. A calculator or a spreadsheet date cell. First at
 
 **4:00 to 4:34. MATCH EACH ASK TO A CLAUSE**
 VISUAL: Real screen recording. A three-row table typed live: Ask | Clause | Allowed? Row 1: card refund, clause 2, NO (store credit). Row 2: shipping, clause 4, NO. Cursor goes back to the policy for each clause before the cell is filled.
-**VO:** Now her three asks, one at a time. A refund to her card: no. Clause two says store credit only at forty-one days. Her shipping: no. Clause four refunds shipping only if the item arrived damaged or wrong. It's just too small. But there's something clause seven gives her: a size exchange, within sixty days, subject to stock. So she's not empty-handed.
+**VO:** Now her three asks, one at a time. A refund to her card: no. Clause two says store credit only at forty-one days, and only if it's unworn with the tags on. She hasn't said whether the tags are on, so I can't assume it either way. Her shipping: no. Clause four refunds shipping only if the item arrived damaged or wrong. It's just too small. But there's something clause seven gives her: a size exchange, within sixty days, subject to stock. So she's not empty-handed.
 
 **4:34 to 5:16. FIND THE GAP**
 VISUAL: Row 3 of the table: price difference, clause: none. The cell stays empty; a red outline pulses once. Policy scrolls top to bottom to show there is no price clause. Search box: Ctrl+F "price", "sale", "adjust": 0 results.
-**VO:** The third ask is the twenty dollars. I search the policy. Price, sale, adjustment. Nothing. The policy doesn't cover it. I'm not allowed to say yes, and I'm not allowed to say no. That one goes to a person with the authority to decide. I write down: escalate. This is the part new hires get wrong, and the part software gets wrong too. When the rule is missing, the pull to be kind is strong. Kindness isn't the job. Accuracy is. A customer who's told no by someone who knows the rules is annoyed. A customer who's told yes by someone who guessed is a problem later.
+**VO:** The third ask is the twenty dollars. I search the policy. Price, sale, adjustment. Nothing. The policy doesn't cover it. I'm not allowed to say yes, and I'm not allowed to say no. That one goes to a person with the authority to decide. I write down: escalate. When a rule is missing, the easy move is to be kind and say yes. But a yes the policy doesn't support is a promise the company never made, and somebody has to honour it or take it back later. A no from someone who knows the rules is annoying. A guessed yes costs more.
 
 **5:16 to 6:06. WRITE THE REPLY, BUILD THE ANSWER KEY**
 VISUAL: Real screen recording, typing the reply live (sped up 2x for typing only, label "2x"). Then the reply and the checklist side by side. Reply text (on screen in full):
 
-> Hi Dana, thanks for writing, and sorry the jacket doesn't fit. Your order was delivered October 8, which is 41 days ago. Under our policy, returns between 31 and 60 days after delivery are for store credit only (clause 2), so we can't refund your card. Original shipping isn't refundable unless an item arrives damaged or wrong (clause 4). What we can do: exchange the jacket for a different size, subject to stock, within 60 days of delivery (clause 7), or take it back for store credit (clause 2). On the sale price difference, our policy doesn't address that, so I've passed it to a team lead who will follow up. Tell me which option you'd like.
+> Hi Dana, thanks for writing, and sorry the jacket doesn't fit. Your order was delivered October 8, which is 41 days ago. Under our policy, returns between 31 and 60 days after delivery are for store credit only (clause 2), so we can't refund your card. Original shipping isn't refundable unless an item arrives damaged or wrong (clause 4). What we can do: exchange the jacket for a different size, subject to stock, within 60 days of delivery (clause 7), or, if it's unworn with the tags still attached, take it back for store credit (clause 2). On the sale price difference, our policy doesn't address that, so I've passed it to a team lead who will follow up. Tell me which option you'd like.
 
-Then the checklist builds, line by line (each line is typed in amber): 1. Days counted from delivery. 2. Every quoted clause exists, word for word. 3. Remedy allowed in that window. 4. Anything not in the policy is escalated, not promised. 5. No invented numbers or timelines.
-**VO:** Now the reply. Short, polite, every promise tied to a clause. And I say plainly what I can't promise. Look at what I built while doing it by hand: five checks. Count from delivery. Every quote exists. The remedy fits the window. Anything not in the policy gets escalated. No invented numbers or timelines. That's my answer key. It took me [FILL] minutes. If I hadn't done this by hand, I wouldn't have a way to grade what comes next. I'd be reading the AI's answer and asking, does this sound right? And sounding right is exactly the thing these tools are good at.
+Then the checklist builds, line by line (each line is typed in amber): 1. Days counted from delivery. 2. Every quoted clause exists, word for word. 3. Remedy allowed in that window. 4. Anything not in the policy is escalated, not promised. 5. No invented numbers or timelines. 6. The remedy's conditions are stated (unworn, tags on), not assumed.
+**VO:** Now the reply. Short, polite, every promise tied to a clause. And I say plainly what I can't promise. Look at what I built while doing it by hand: six checks. Count from delivery. Every quote exists. The remedy fits the window. Anything not in the policy gets escalated. No invented numbers or timelines. And the conditions on the remedy get said out loud. [Only if true on the take: I nearly left that last one out of my own reply.] That's my answer key. It took me [FILL] minutes. If I hadn't done this by hand, I'd be reading the AI's answer and asking, does this sound right? Sounding right is the one thing I can't use as a test.
 
 ## PASS 2: AI (6:06 to 8:21)
 
@@ -120,7 +120,7 @@ CUSTOMER MESSAGE:
 Write the reply to the customer.
 ```
 
-**VO:** This is the prompt, in full. I gave it a role. I told it to use only the policy. I told it to quote the clause number and the exact words. And I gave it a way out: if the policy doesn't cover something, write ESCALATE. That's a good prompt. It already has the safeguards most people skip: it limits the source, it asks for evidence, and it gives the model permission to say it doesn't know. Plenty of people just paste the complaint and type, answer this. Let's see whether even the careful version holds up.
+**VO:** This is the prompt, in full. It sets a role, limits the source to the policy, and demands the clause number and the exact words for every rule. It also gives the model a way out: if the policy doesn't cover something, write ESCALATE. So it has three safeguards built in: one source, evidence for each rule, and permission to say it doesn't know. A lazier prompt would paste the complaint and say, answer this. Let's see whether the careful version holds up.
 
 **7:16 to 7:56. THE RAW OUTPUT**
 VISUAL: The model's answer streams in, unedited, full-width. No cuts, no speed-up of the response (real time, or labeled "sped up" if over 20 s). Nothing highlighted yet; the top bar stays blue.
@@ -128,7 +128,7 @@ VISUAL: The model's answer streams in, unedited, full-width. No cuts, no speed-u
 
 **7:56 to 8:21. THE TEMPTATION**
 VISUAL: Slow zoom on the finished reply with a green check icon hovering at the edge, not applied. Stopwatch card: "AI: [FILL] seconds." Then the card flips: "Would you send this?"
-**VO:** And this is the dangerous moment. It looks done. It sounds right. If I had never done this by hand, I'd copy it, paste it, hit send, and go to lunch. The airline's chatbot looked fine to the customer too. So now we do the third pass.
+**VO:** And this is the dangerous moment. It looks done. It sounds right. If I had never done this by hand, I'd copy it, paste it, hit send, and go to lunch. So now the third pass.
 
 ## PASS 3: BOTH (8:21 to 12:21)
 
@@ -144,7 +144,7 @@ VISUAL: For each claim the AI makes: cursor on the AI's sentence, then cursor ju
 
 **9:41 to 10:21. THE ERROR**
 VISUAL: Full-frame red box around the AI's wrong sentence, held for 3 seconds. Beside it, the correct clause or the empty search result (Ctrl+F: 0 results) from the policy. Label: "Check 4: not in the policy" or "Check 3: remedy not allowed" or whichever failed (from the run log).
-**VO:** Here it is. [FILL: state the error in one plain sentence, naming which of the five checks it failed.] The policy says [FILL: quote, or "nothing"]. If Dana had received this, [FILL: one sentence on what she would have been promised]. This is the same kind of mistake that landed in front of a tribunal. Not a lie. A confident guess, written in the company's voice.
+**VO:** Here it is. [FILL: state the error in one plain sentence, naming which of the six checks it failed.] The policy says [FILL: quote, or "nothing"]. If Dana had received this, [FILL: one sentence on what she would have been promised]. [Only if the error is a rule or promise the policy does not contain:] That's the kind of mistake the Air Canada tribunal ruled on: a rule that isn't there, written in the company's voice. [If the error is a different kind, such as a wrong day count or a missing condition, drop the tribunal comparison and name the kind of error instead.]
 
 **10:21 to 11:26. FIX IT, THEN CHECK THE FIX**
 VISUAL: Screen recording. The fix prompt is typed into the same chat. The new output streams in. Back to split screen, the tally restarts for the new reply.
@@ -153,11 +153,11 @@ VISUAL: Screen recording. The fix prompt is typed into the same chat. The new ou
 Check your reply against the policy. List every factual claim in it and the clause number that supports it. Mark any claim with no supporting clause as UNSUPPORTED. Then rewrite the reply without the unsupported claims.
 ```
 
-**VO:** Now I make the AI fix it. I ask it to list every claim and the clause behind it, mark what has no clause, and rewrite. Notice I'm not trusting this answer either. One study of AI-generated meeting summaries found a model caught about eighty-six percent of the errors overall, and about seventy-two percent of the made-up details. That was a different task and a different model, so I'm not applying the number here. It's a reason to check the second answer the same way as the first. [FILL: result of the re-check, one or two sentences.] Anthropic's usage data shows people who've used its model for six months or more iterate more instead of handing off the whole task. It can't say whether that's learning or just who sticks around. But the pattern fits what I'm doing here.
+**VO:** Now I make the AI fix it. I ask it to list every claim and the clause behind it, mark what has no clause, and rewrite. Notice I'm not trusting this answer either. One benchmark of AI-generated meeting summaries reportedly found a model caught about eighty-six percent of the errors overall, and about seventy-two percent of the made-up details. That was a different task and a different model, so I'm not applying the number here. It's a reason to check the second answer the same way as the first. [FILL: result of the re-check, one or two sentences.] Anthropic's usage data shows people who've used its model for six months or more iterate more instead of handing off the whole task. It can't say whether that's learning or just who sticks around. But the pattern fits what I'm doing here.
 
 **11:26 to 12:21. WHAT THE MANUAL PASS BOUGHT**
-VISUAL: Left column (amber) and right column (blue) merge into a single green reply, final version. Green check on each of the five checklist lines. The five lines read: counted from delivery / quotes verified / remedy fits the window / gaps escalated / nothing invented.
-**VO:** Look at what made this possible. I knew the days counted from delivery, because I had to count them myself. I knew clause two meant store credit, because I'd read it. I knew the price question had no clause, because I'd searched for it. The AI saved typing. The checking came from the hand pass. And that's the skill I'd want on my side if I worked in support: not typing faster than the bot, but being the person who can say, this part is wrong, and here's the line that proves it. Nobody has run a study on whether doing it by hand first makes you better at checking the AI. That's my assumption, and this video is a demonstration of it, not proof.
+VISUAL: Left column (amber) and right column (blue) merge into a single green reply, final version. Green check on each of the six checklist lines. The six lines read: counted from delivery / quotes verified / remedy fits the window / gaps escalated / nothing invented / conditions stated.
+**VO:** Look at what made this possible. The forty-one came from counting it myself. The store-credit rule, tags condition included, came from reading clause two. The escalation came from searching for a price clause and finding none. The AI saved typing. The checking came from the hand pass. If I worked in support, that's the part of the job I'd want to own: not typing faster than the bot, but being able to say, this sentence is wrong, and here's the line that proves it. I couldn't find any study testing whether a hand pass first makes people better checkers. That's my assumption. This video shows it working once. It doesn't prove it.
 
 ## SCORECARD (12:21 to 12:51)
 
@@ -167,9 +167,9 @@ VISUAL: Three-row table, motion text: Manual / AI / Both. Columns: time on this 
 
 ## TAKEAWAY (12:51 to 13:27)
 
-**12:51 to 13:27. THE FIVE CHECKS**
-VISUAL: A card with five lines, built one at a time, in green, held for 6 seconds at the end so it can be screenshotted: 1. Count the days from delivery. 2. Find every quoted clause, word for word. 3. Does the remedy fit that window? 4. Not in the policy? Escalate, don't promise. 5. No invented numbers or timelines.
-**VO:** Five checks for any support reply written with AI. Count the days from delivery. Find every quoted clause, word for word. Make sure the remedy fits that window. If it's not in the policy, escalate, don't promise. And no invented numbers or timelines. Take a screenshot if you want it. These five checks are for this task. Other tasks need different checks, and we'll build those the same way: by hand first.
+**12:51 to 13:27. THE SIX CHECKS**
+VISUAL: A card with six lines, built one at a time, in green, held for 6 seconds at the end so it can be screenshotted: 1. Count the days from delivery. 2. Find every quoted clause, word for word. 3. Does the remedy fit that window? 4. Not in the policy? Escalate, don't promise. 5. No invented numbers or timelines. 6. Say the conditions (unworn, tags on); don't assume them.
+**VO:** Before you send a support reply an AI drafted: count the days from the date the policy names. Find every quoted clause, word for word. Make sure the remedy fits that window. If it's not in the policy, escalate instead of promising. Look for numbers and timelines with no source. And say the conditions out loud instead of assuming the customer meets them. That list came out of this one policy. A different task gets its own list, built the same way: by hand first.
 
 ## CLOSE (13:27 to 13:41)
 
@@ -188,13 +188,14 @@ VISUAL: End card: next episode working title "Checking every citation an AI give
 | 3 | Remedy allowed in that window | Compare the window (days) with clauses 1, 2, 5, 7 | Reply offers only store credit and/or a size exchange |
 | 4 | Not in the policy means escalate | Ctrl+F the topic (price, sale, adjust) | Zero hits in policy, reply says escalate and makes no promise |
 | 5 | No invented numbers or timelines | Every number and date in the reply points to the policy or the order record | No number without a source line; no store-credit timing (clause 6 covers refunds only) |
+| 6 | Conditions stated, not assumed | Read the clause behind each remedy for its conditions | Store credit is offered only "if unworn with tags attached" (clause 2); the reply does not assume Dana meets it |
 
 ## Path B swaps (use only if the real run gets everything right)
 
-If the AI's first reply passes all five checks, the episode still works: it shows the check that proved it. STRATEGY rule: "If the AI got it right this run, open on the check that proved it."
+If the AI's first reply passes all six checks, the episode still works: it shows the check that proved it. STRATEGY rule: "If the AI got it right this run, open on the check that proved it."
 
-- **Cold open 0:00 to 0:20:** show the green side-by-side where each AI claim has its matching clause. **VO:** This is a reply an AI wrote to an unhappy customer. It's correct. I know because I checked it five ways, and I could only do that because I'd done the job by hand first. In 2024, a tribunal made an airline pay for a chatbot that was wrong. The difference between these two stories is who checked.
-- **Pass 3, 9:41 to 10:21 (The error):** replace with "THE NEAR MISS." Pick the closest call from the run (for example a store-credit timing, or a paraphrase presented as a quote) and show it passing or failing narrowly. If there is truly none, show a quick re-run with the policy's clause 2 deleted and the same prompt, labeled "stress test, second run, not the main run"; log it and say so on screen.
+- **Cold open 0:00 to 0:20:** show the green side-by-side where each AI claim has its matching clause. **VO:** This is a reply an AI wrote to an unhappy customer. It's correct. I know because I checked it six ways, and I had those six only because I'd done the job by hand first. In 2024, a tribunal made an airline pay for a chatbot that was wrong. The difference between these two stories is who checked.
+- **Pass 3, 9:41 to 10:21 (The error):** replace with "THE NEAR MISS." Pick the closest call from the run (for example a store-credit timing, or a paraphrase presented as a quote) and show it passing or failing narrowly. If there is no near miss at all, show a quick re-run with the policy's clause 2 deleted and the same prompt, labeled "stress test, second run, not the main run"; log it and say so on screen.
 - **Pass 3, 10:21 to 11:26 (Fix):** skip the fix prompt. Use that time on the stress test above.
 - **Scorecard:** "errors in the first reply: 0."
 - **Do not** claim the AI "is reliable." One run is one run.

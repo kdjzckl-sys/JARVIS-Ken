@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { FingerprintKeyError } from "@/lib/crypto/tokens";
 import { checkCronAuth } from "@/lib/http/cron";
 import { ProviderConfigError } from "@/lib/model/types";
 import { workerDepsFromEnv } from "@/lib/runtime";
@@ -22,6 +23,7 @@ export async function GET(req: Request) {
     deps = await workerDepsFromEnv({ deadlineAt });
   } catch (err) {
     if (err instanceof ProviderConfigError) return new NextResponse("Model provider is not configured", { status: 503 });
+    if (err instanceof FingerprintKeyError) return new NextResponse("KEEL_COOKIE_SECRET is not configured", { status: 503 });
     throw err;
   }
   const results = await runWorkerPass(deps, "cron");

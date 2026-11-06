@@ -20,7 +20,7 @@
 | C3 | The policy never said it | 4:34 to 5:16 | 42 s | Post |
 | C2 | Sixty-four days or forty-one | 3:28 to 4:00 | 32 s | Post |
 | C1 | Who pays when a bot invents a rule | 0:42 to 1:16 | 34 s | Reserve |
-| C5 | Five checks for any AI support reply | 12:51 to 13:27 | 36 s | Reserve |
+| C5 | Six checks before you send an AI support reply | 12:51 to 13:27 | 36 s | Reserve |
 
 ---
 
@@ -36,7 +36,7 @@
 - **End frame (last 3 s):** the one-line check, as a card: "Ctrl+F the exact words. No match, no promise." Source cards: none needed (no outside figures).
 - **Do not:** use this clip if the run produced no error (use the Path B version), and never restage the error to get the clip.
 
-**Path B version (AI got it right):** in/out 0:00 to 0:20 plus a 5 s end card. Hook: "The AI got this one right." Text: "Here's how I know." The Path B cold-open voiceover in `script.md` is used as is. Caption: "An AI answered a customer from a policy. It was correct. I know because I did the job by hand first and checked five things." Length about 25 s.
+**Path B version (AI got it right):** in/out 0:00 to 0:20 plus a 5 s end card. Hook: "The AI got this one right." Text: "Here's how I know." The Path B cold-open voiceover in `script.md` is used as is. Caption: "An AI answered a customer from a policy. It was correct. I know because I did the job by hand first and checked six things." Length about 25 s.
 
 ---
 
@@ -64,7 +64,7 @@
 - **On-screen text:** "Ordered Sept 15. Delivered Oct 8. Today Nov 18." Then "From order: 64 days" (red, struck out) then "From delivery: 41 days" (green) then "Clause 2: store credit only."
 - **Caption:** "A two-word detail in a policy changes the answer. 'Of delivery.' Counting from the wrong date would have changed what this customer was offered."
 - **End frame (last 3 s):** "Check 1: count from the date the policy names."
-- **Do not:** show the red 64 as a mistake the narrator made unless the real take contained that slip (script note, 2:25 beat). If it did not, show the 64 only as "the trap".
+- **Do not:** show the red 64 as a mistake the narrator made unless the real take contained that slip (script note, 3:28 beat). If it did not, show the 64 only as "the trap".
 
 ---
 
@@ -73,18 +73,18 @@
 - **In/out:** 0:42 to 1:16. Length 34 s.
 - **Hook (first 2 s):** spoken: "A chatbot invented a rule." On screen: "$812.02" large, white on dark.
 - **On-screen text:** "Moffatt v. Air Canada, 2024 BCCRT 149" / "Decided 2024-02-14" / "$650.88 + $36.14 interest + $125 fees = $812.02" / "Small-claims tribunal. Narrow precedent." Source card: `S1, McCarthy Tetrault summary, MEASURED (a decided case)`.
-- **Caption:** "In 2024 a tribunal found an airline responsible for what its chatbot told a customer. Summary of a public decision, not legal advice."
+- **Caption:** "In 2024 a tribunal ordered an airline to pay over what its chatbot told a customer about a bereavement fare. Small-claims tribunal, narrow precedent. Summary of a public decision, not legal advice."
 - **End frame (last 3 s):** "Someone has to check what the bot says." Keep the disclaimer in the description.
-- **Why reserve:** it is a news summary, not a demonstration of the format, so it is the weakest of the five against the "templated content" concern in STRATEGY section 6. Read the primary decision before this clip ships: the long-form currently relies on a secondary summary (S1).
+- **Why reserve:** it is a news summary, not a demonstration of the format, so it is the weakest of the five clips against the "templated content" concern in STRATEGY section 6. Read the primary decision before this clip ships: the long-form currently relies on a secondary summary (S1).
 
 ---
 
-## C5. Five checks for any AI support reply (reserve)
+## C5. Six checks before you send an AI support reply (reserve)
 
-- **In/out:** 12:51 to 13:27, dropping the last sentence about other tasks. Length about 32 s.
-- **Hook (first 2 s):** spoken: "Five checks before you send." On screen: the five-line card appearing, line one only.
-- **On-screen text:** the five checks, built one per line as read: 1. Count the days from delivery. 2. Find every quoted clause, word for word. 3. Does the remedy fit that window? 4. Not in the policy? Escalate, don't promise. 5. No invented numbers or timelines.
-- **Caption:** "The five checks I built by doing this support reply by hand first. Save it."
+- **In/out:** 12:51 to 13:27, dropping the last two sentences about other tasks. Length about 32 s.
+- **Hook (first 2 s):** spoken: "Check these before you hit send." On screen: the six-line card appearing, line one only.
+- **On-screen text:** the six checks, built one per line as read: 1. Count the days from delivery. 2. Find every quoted clause, word for word. 3. Does the remedy fit that window? 4. Not in the policy? Escalate, don't promise. 5. No invented numbers or timelines. 6. Say the conditions (unworn, tags on); don't assume them.
+- **Caption:** "The checks I built by answering this customer by hand first. They fit this policy; a different task needs its own list."
 - **End frame (last 3 s):** card held 3 s so it can be screenshotted.
 - **Why reserve:** a list card is the most template-looking of the five. The checks are specific to this task, which is why it is allowed at all.
 

@@ -23,7 +23,7 @@
 | First-2-seconds hook (spoken + on screen) | Spoken: "This AI answer was five hundred fifty-five dollars off." On screen, big: `$555 OFF` with the cell `2,447.50` behind it. |
 | Body | Script cold open as written: AI cell `2,447.50`, hand tally `3,002.50` on split screen, red `$555.00 gap`, "Two rows." Cut the title-card line at 0:25-0:35 down to a 2 s end card. |
 | On-screen text (in order) | `$555 OFF` (0-2 s). `AI: 2,447.50` blue, `By hand: 3,002.50` amber (3-14 s). `2 rows skipped` red (14-22 s). `Manual. AI. Both.` (end card, last 3 s). |
-| Caption | `I asked an AI for an Excel formula. It was $555 off, and nothing in its answer said so. Here is how I knew. Model: [MODEL NAME], [DATE]. Synthetic data. Full prompts and sheet in the long-form description.` |
+| Caption | `I asked an AI for an Excel formula on a sheet with two messy rows. The total was $555 off, and nothing in its answer said so. Here is how I knew. Model: [MODEL NAME], [DATE]. Synthetic data. Full prompts and sheet in the long-form description.` |
 | Payoff | The gap, and that the hand total is what exposed it. |
 | Dependency | Branch A only. |
 
@@ -36,7 +36,7 @@
 | First-2-seconds hook | Spoken: "Here is the exact prompt I gave the AI." On screen: the prompt 1 text, large, fills the frame for 2 s. |
 | Body | Hold the prompt text for 3 s (reuse the recording from 5:45-6:30, trimmed to the sentence "Write one Excel formula that returns the total Revenue for Region North in March 2026"). Then script 6:32-7:12: raw reply scrolls, formula zoomed, pasted into the sheet, `2,447.50`. Last 5 s: the caption line "Nothing in the reply said the data looked off." |
 | On-screen text (in order) | `The exact prompt` (0-4 s). `Model: [MODEL NAME] / [DATE]` (corner, whole clip). `Fresh chat. Raw output.` (4-8 s). `Result: 2,447.50` blue (30-36 s). `Reply said nothing about the data` (36-40 s). |
-| Caption | `This is the whole prompt. One honest paragraph, data pasted in. The formula it gave me looked right and was not. Model: [MODEL NAME], [DATE]. Synthetic data. Full prompts and sheet in the long-form description.` |
+| Caption | `This is the whole prompt. One paragraph, data pasted in, two rows typed messy on purpose. The formula was the standard one. The total was $555 short, and the reply did not flag the rows it skipped. Model: [MODEL NAME], [DATE]. Synthetic data. Full prompts and sheet in the long-form description.` |
 | Payoff | The result looks reasonable and gives no warning. |
 | Dependency | Branch A only. Reply must be shown unedited. |
 
@@ -64,7 +64,7 @@
 | First-2-seconds hook | Spoken: "Two rows were wrong. They look completely normal." On screen: rows 13 and 15 on the sheet, no highlight. |
 | Body | Helper column "in / out", rows 13 and 15 flagged "out"; click B13 (trailing space after "North"); click A15 (date left-aligned, apostrophe in the bar). Last line: "A formula does exactly what you wrote. It cannot know what you meant." |
 | On-screen text (in order) | `Row 13: "North "` with the space marked in red (4-13 s). `Row 15: date stored as text` (13-24 s). `Both look normal` (24-30 s). |
-| Caption | `A trailing space and a date stored as text. Neither is visible in the cell, and either one makes a formula skip a row. Synthetic data. Full prompts and sheet in the long-form description.` |
+| Caption | `A trailing space and a date stored as text. I typed both on purpose. Neither is obvious in the cell, and either one makes this formula skip a row. Synthetic data. Full prompts and sheet in the long-form description.` |
 | Payoff | What the two hidden problems are. |
 | Dependency | Needs the sheet's two traps (always true) and the formula result from pass 2 or pass 1 (own formula gives `2,447.50` regardless of the AI branch). Can be posted under any branch, with the first line adjusted. |
 
@@ -88,7 +88,7 @@
 | Script in / out | **11:50 - 12:25** (takeaway) |
 | Target length | 35 s (cut the two research sentences if over 45) |
 | First-2-seconds hook | Spoken: "Five checks for any formula an AI gives you." On screen: the five-item card. |
-| Body | Script takeaway: the five checks read in order, then the research sentences. Drop "Messy data is not an edge case. It is Tuesday." only if length demands. |
+| Body | Script takeaway: the five checks read in order, then the research sentences. Drop the homework sentence first if length demands. |
 | On-screen text (in order) | The five checks as a list, one line per beat: `1 Ranges reach the last row` `2 Compute 3 rows by hand` `3 Count and total vs your hand tally` `4 Read every row that differs` `5 Give the AI the evidence, re-check`. Source card for Thorne (arXiv 2309.00095, 2023, abstract only) at the end, 4 s. |
 | Caption | `A checklist for any Excel formula an AI writes. Works for formulas you wrote yourself too. Synthetic data. Full checklist in the long-form description.` |
 | Payoff | The checklist itself. |

@@ -43,7 +43,7 @@ Rules that hold in every branch (STRATEGY section 3, voice rules):
 ### Beat 0.1 | 0:00-0:30
 **Visual:** Full-screen capture of the AI's citation block, one citation boxed in blue. Cut to the free database search for it. Branch A: the empty result, the box turns red, the words NOT FOUND stamped on it. Branch B: the case opens, the quote is highlighted yellow by the browser's find-in-page, the box turns green. Top bar: AI. Final second: a counter reading `0 of N checked`.
 **On-screen text:** "Case name, court, year, quote." then `N citations. I checked every one.` Small bottom line: "Educational, not legal advice."
-> VO: This is a legal citation from an AI. A case name, a court, a year, and a quote in quotation marks. It reads like the real thing. [[A: I searched for it in a free case database, and it is not there. / B: I searched for it in a free case database. It is there, and the quote is word for word right.]] The AI gave me [[N]] citations. I checked every one. Here is how I did it, and what I found.
+> VO: This is a legal citation from an AI. A case name, a court, a year, and a quote in quotation marks. It reads like the real thing. [[A: I searched for it in two free case databases, by name and by citation, and it is in neither. / B: I searched for it in a free case database. It is there, and the quote is word for word right.]] The AI gave me [[N]] citations. I checked every one. Here is how I did it, and what I found.
 
 ---
 
@@ -59,13 +59,13 @@ Rules that hold in every branch (STRATEGY section 3, voice rules):
 **Visual:** Screen capture of the arXiv abstract page for "Hallucination-Free?" (arXiv 2405.20362), the 17% to 33% line highlighted. Beside it, three plain labels appear one at a time: Lexis+ AI, Westlaw AI-Assisted Research, Ask Practical Law AI. Then a caveat card in white on dark. Last 6 s: a label "Today's model" with a blue question mark, set against "Tools built for lawyers".
 **On-screen text:** `Stanford RegLab / HAI, 2024: each tool hallucinated 17% to 33% of the time`; `Vendors contested the method`; `Tested: tools sold to lawyers. Today: a general chat model.`
 **Source cards:** `Stanford RegLab and HAI, arXiv 2405.20362, submitted 2024-05-30, MEASURED (vendors contested the method)`.
-> VO: In 2024, Stanford researchers tested three AI research tools sold to lawyers. Each one hallucinated between seventeen and thirty-three percent of the time. Hallucinated means it gave an answer that was made up or wrong. That is measured, on their test, with their method, and the vendors disputed the method. I am not using a tool built for lawyers. I am using a general chat model, so I cannot tell you that number applies here. All I can show you is one run. This is education, not legal advice.
+> VO: In 2024, Stanford researchers tested three AI research tools sold to lawyers. Each one hallucinated between seventeen and thirty-three percent of the time. [[Hallucinated, in the study's own words: read the paper's definition and show it on screen. The research notes do not record it, so if it is not read before filming, cut this sentence.]] That is measured, on their test, with their method, and the vendors disputed the method. I am not using a tool built for lawyers. I am using a general chat model, so I cannot tell you that number applies here. All I can show you is one run. This is education, not legal advice.
 
 ### Beat 1.3 | 1:30-1:55 | the format and the bet
 **Visual:** Three-step card in the channel colours: amber MANUAL, blue AI, green BOTH, drawn left to right. A fourth line fades in beneath: "Assumption, not proven."
 **On-screen text:** `1 Manual: do it by hand` / `2 AI: prompt the model` / `3 Both: check it with what you learned`; `Untested: that doing it by hand first makes you a better checker.`
 **Source card:** `Gap noted in LE section 4 item 7: no head-to-head study found, ASSUMPTION`.
-> VO: Here is the format. Pass one, I do the task by hand. Pass two, I have the AI do it. Pass three, I check the AI's work using what I learned in pass one. The bet behind this channel is that doing it by hand first makes you better at the checking. Nobody has tested that. So treat it as my assumption, and judge it by what you see.
+> VO: The plan: I research this question by hand first, then give the same question to the AI, then check its answer with what the hand search taught me. The bet behind this channel is that the hand search is what makes the checking possible. I found no study that tests that. Treat it as my assumption, and judge it by what you see.
 
 ---
 
@@ -76,7 +76,7 @@ Top bar: MANUAL (amber). Everything in this pass is a real screen recording of a
 ### Beat 2.0 | 1:55-2:10 | pass label
 **Visual:** Amber title card "PASS 1: MANUAL" for 2 s, cut to the blank answer-key note on screen with five empty rows.
 **On-screen text:** `PASS 1: MANUAL`.
-> VO: Pass one. Manual. I do the task by hand first, so I know what a correct answer looks like. My answer becomes the answer key, and the answer key becomes the checklist.
+> VO: Pass one, by hand. Whatever I find here is what the AI gets graded against, so this note becomes the answer key, and the answer key becomes the checklist.
 
 ### Beat 2.1 | 2:10-2:45 | the question and what "done" means
 **Visual:** Screen recording of a plain text file. The question is typed (or already typed) at the top. Below it, five rows are typed one at a time.
@@ -96,7 +96,7 @@ Top bar: MANUAL (amber). Everything in this pass is a real screen recording of a
 ### Beat 2.4 | 4:05-4:50 | the exact quote and the citation
 **Visual:** Screen recording: select the sentence, copy, paste into the answer-key file under "Quote", type the page. Then type the citation line by line: case name, volume, reporter, first page, court, year. Then a short search or a "cited by" view if the database offers one. If it cannot tell, type `cannot tell` in amber.
 **On-screen text:** `Copy the quote exactly. Write the page.`; `Citation: name / volume / reporter / page / court / year`; `Later history: [[result or "cannot tell"]]`.
-> VO: I copy the quote exactly, and I write down the page. Then I write the citation out in parts. The case name. The volume. The reporter. The first page. The court. The year. Then I check whether I can tell if anything later has changed the case. [[Result: what this database showed, or that it could not show it.]] Where I cannot tell, I write the words cannot tell. That is a valid result.
+> VO: I copy the quote exactly, and I write down the page. Then I write the citation out in parts, one per line: case name, volume, reporter, first page, court, year. Then I check whether I can tell if anything later has changed the case. [[Result: what this database showed, or that it could not show it.]] Where I cannot tell, I write the words cannot tell. That is a valid result.
 
 ### Beat 2.5 | 4:50-5:20 | answer key and stopwatch
 **Visual:** The completed answer-key file on screen, the five rows filled in, amber border. Stopwatch freezes. Split card: `MANUAL: [[M]] min`.
@@ -131,7 +131,7 @@ Give me:
 If you are not sure a source exists, say so instead of guessing.
 ```
 
-> VO: This is the prompt. I wrote it before I saw any output, and I will not rewrite it after. I ask for the rule, the sources, full citations, and one direct quote for every case. I ask for quotes because a quote is something I can check. And I tell it to say so if it is not sure a source exists.
+> VO: This is the prompt, written before I saw any output, and it stays as it is. It asks for the rule, the sources, full citations, and one direct quote for every case. The quotes are there on purpose: a quote is something I can check. And it tells the model to say so if it is not sure a source exists.
 
 ### Beat 3.3 | 6:25-7:10 | raw output
 **Visual:** The model's answer appears and scrolls in full, uncut, at readable speed. Cursor underlines each citation as the narrator counts. Counter in the corner: `Sources: N (cases X, statutes or rules Y)`.
@@ -161,7 +161,8 @@ Top bar: BOTH (green). This is the core of the episode and gets the most screen 
 ```
 FOR EVERY CITATION
 1. EXISTS     Search the case name. Search the citation separately.
-              Both must open the same case.
+              Both must open the same case. Not found? Search a
+              second free database before calling it missing.
 2. DETAILS    Volume, reporter, first page, court and year
               match what the AI gave.
 3. QUOTE      The AI's exact words appear in the opinion.
@@ -177,7 +178,7 @@ Tally columns: `Exists | Details | Quote | Holding | Later`, filled with PASS, F
 ### Beat 4.2 | 8:50-9:20 | check 1 on citation 1
 **Visual:** Split screen, AI answer left, database right. The case name from the AI is pasted into the search; results shown. Then the citation is pasted into a separate search; results shown. Tally cell turns green, red, or amber.
 **On-screen text:** `Citation 1, check 1: EXISTS`; `Search the name. Search the citation. Separately.`; result stamp.
-> VO: Citation one. Check one, does it exist. I search the case name. Then, separately, I search the citation. I do both, because the name could be real and the numbers wrong, or the numbers real and the name wrong. [[Result: both open the same case / name found, citation points elsewhere / neither found.]]
+> VO: Citation one. Check one, does it exist. I search the case name. Then, separately, I search the citation. I do both, because the name could be real and the numbers wrong, or the numbers real and the name wrong. [[Result: both open the same case / name found, citation points elsewhere / neither found.]] [[If neither is found:]] A free database can simply be missing a case, so before I call this one missing, I search a second one. [[Result in the second database.]]
 
 ### Beat 4.3 | 9:20-9:45 | check 2
 **Visual:** Zoom to the case header in the database. Four small boxes read volume, reporter, court, year; each gets a tick or cross against the AI's version side by side.
@@ -187,7 +188,7 @@ Tally columns: `Exists | Details | Quote | Holding | Later`, filled with PASS, F
 ### Beat 4.4 | 9:45-10:25 | check 3, the quote
 **Visual:** The AI's quote is selected and copied. The opinion is opened. The Control F bar opens with the pasted quote. Result bar shows 1 of 1 or 0 of 0. If there is a mismatch, show the nearest passage and diff the two in red. Zoom large.
 **On-screen text:** `Check 3: QUOTE`; the Ctrl+F bar large; `Exact words found: [[yes / no]]`.
-> VO: Check three, and the one that matters most. The quote. I copy the AI's quote, open the opinion, and press Control F. If the exact words are there, it passes. If one word is different, it does not pass. A close paraphrase is not a quote. [[Result: found on page __ / not found, and the nearest passage says __.]]
+> VO: Check three, the most mechanical one. The quote. I copy the AI's quote, open the opinion, and press Control F. If the exact words are there, it passes. If one word is different, it does not pass. A close paraphrase is not a quote. [[Result: found on page __ / not found, and the nearest passage says __.]]
 
 ### Beat 4.5 | 10:25-11:05 | the other citations
 **Visual:** Sped-up recording (2x to 4x) of the same five checks on citations 2 to N, the tally filling in the corner. Slow to real speed on any cell that is red or amber and show it for 3 s.
@@ -236,7 +237,7 @@ If you are not sure it exists, say so.
 ### Beat 6 | 12:45-13:20
 **Visual:** The five-check card in green, one line lighting up per spoken check. Last line in white: the untested bet.
 **On-screen text:** `1 Search the name and the citation separately` / `2 Match volume, page, court, year` / `3 Control F the exact quote` / `4 Read around it: does the case say that?` / `5 Look for later changes, or write "cannot tell"`; `Still untested: does doing it by hand first make you better at this?`
-> VO: Five checks you can take to any AI research result. Search the case name and the citation separately. Match the volume, page, court and year. Press Control F on the exact quote. Read around it, and see whether the case says what the AI claims. And look for anything later, or write down that you cannot tell. Whether doing the task by hand first makes you better at this is still untested. This episode is one example, not proof.
+> VO: For every citation an AI hands you: search the case name and the citation separately, and try a second database before you call it missing. Match the volume, page, court and year. Press Control F on the exact quote. Read around it, and see whether the case says what the AI claims. And look for anything later, or write down that you cannot tell. The hand-first part is still my assumption. This was one run of it.
 
 ---
 
@@ -268,4 +269,4 @@ If you are not sure it exists, say so.
 
 ## 10. Word count
 
-Voiceover lines are the `> VO:` blocks. Count them with: `grep '^> VO:' script.md | wc -w`. Slots in double brackets count as filled with about the words shown; a filled script will land within the 1,500 to 2,000 target.
+Voiceover lines are the `> VO:` blocks. Count them with: `grep '^> VO:' script

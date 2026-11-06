@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { sessionFromRequest } from "@/lib/auth/request";
+import { FingerprintKeyError } from "@/lib/crypto/tokens";
 import { getDb } from "@/lib/db";
 import { forbidden, isSameOrigin, json, unauthorized } from "@/lib/http/guard";
 import { ProviderConfigError } from "@/lib/model/types";
@@ -33,6 +34,7 @@ export async function POST(req: NextRequest) {
     deps = await workerDepsFromEnv({ deadlineAt: deadlineFor(maxDuration) });
   } catch (err) {
     if (err instanceof ProviderConfigError) return json({ ok: false, code: "not_configured", message: "The model provider isn't configured." }, 503);
+    if (err instanceof FingerprintKeyError) return json({ ok: false, code: "not_configured", message: "Keel isn't fully configured." }, 503);
     throw err;
   }
   if (!(await claimOnboarding(db, session.userId, new Date()))) {

@@ -54,7 +54,7 @@ All captures at 1920x1080, one monitor, browser zoom set so the text being check
 - Stamp: "INVENTED FOR THIS VIDEO" on the policy, order and message panels.
 - Disclosure card at the start of pass 2 and in the close: `Model: [FILL]. Run: [FILL]. Policy, customer and order invented.`
 - Tally counter ("X of Y claims checked") and the three-row scorecard.
-- The five-check card (held 6 s so it can be screenshotted).
+- The six-check card (held 6 s so it can be screenshotted).
 - Clip hooks (five, from `clips.md`) as text-only title frames, 2 s each.
 - Colors: the channel's pass colors only; do not reuse Alt. Ego's violet, cyan or gold.
 
@@ -89,7 +89,7 @@ All captures at 1920x1080, one monitor, browser zoom set so the text being check
 ### Phase 1. Pass 1 recording (Manual)
 
 1. Do the job cold, as the script's beats describe, with the recorder running (captures R1 to R5). Do not rehearse the answer; the hesitation is the substance.
-2. Write the answer key and the five-check list in `run-log.md` immediately after.
+2. Write the answer key and the six-check list in `run-log.md` immediately after.
 3. Stopwatch the manual time (R10).
 
 ### Phase 2. The AI run (Pass 2), exactly once
@@ -101,7 +101,7 @@ All captures at 1920x1080, one monitor, browser zoom set so the text being check
 
 ### Phase 3. The check (Pass 3), recorded while doing it
 
-1. Open the split screen. Apply the five checks to the AI's reply, one claim at a time (R8). Keep the tally.
+1. Open the split screen. Apply the six checks to the AI's reply, one claim at a time (R8). Keep the tally.
 2. If an error is found, run the fix prompt once (R9) and check it the same way. If none, record the stress test labeled as a second run (see Path B swaps in the script).
 3. Fill the stopwatch, the claim count and the error count in `run-log.md`.
 

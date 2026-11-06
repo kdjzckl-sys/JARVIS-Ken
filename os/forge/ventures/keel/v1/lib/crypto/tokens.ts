@@ -85,8 +85,10 @@ export function safeEqual(a: string, b: string): boolean {
  * OWN label, so it is unrelated to the cookie-sealing key. Fails closed: no secret, no fingerprint,
  * and no fact is deleted or learned without one.
  */
+export class FingerprintKeyError extends Error {}
+
 export function fingerprintKey(secret: string | undefined): Buffer {
-  if (!secret || Buffer.byteLength(secret) < 32) throw new Error("KEEL_COOKIE_SECRET must be at least 32 bytes");
+  if (!secret || Buffer.byteLength(secret) < 32) throw new FingerprintKeyError("KEEL_COOKIE_SECRET must be at least 32 bytes");
   return Buffer.from(hkdfSync("sha256", secret, "keel-fingerprint-v1", "profile-suppression", 32));
 }
 

@@ -66,7 +66,7 @@ Dates in column A are real Excel dates except row 15, entered with a leading apo
 ## 0:00-0:35 Cold open: the receipt
 
 **Visual 0:00-0:12.** Full-screen Excel, sheet `March`. One cell shows `2,447.50`; formula bar shows the SUMIFS the AI wrote (record the real text here). Top bar blue "AI". Zoom to the cell, cursor circles the number.
-**VO:** Here is a number an AI gave me for North region sales in March. Two thousand, four hundred forty-seven dollars and fifty cents. The formula looks right. The explanation is clear and confident.
+**VO:** Here is a number an AI gave me for North region sales in March. Two thousand, four hundred forty-seven dollars and fifty cents. The formula looks right. [Confirm on the take: describe the reply's explanation only as recorded.]
 
 **Visual 0:12-0:25.** Split screen. Left (amber): the hand tally in a plain-text window ending `3,002.50`. Right (blue): `2,447.50`. Red motion text between them: `$555.00 gap`.
 **VO:** Here is the number I got by hand. Three thousand and two dollars fifty. The gap is five hundred fifty-five dollars. Two rows. The AI never flagged them, and neither did my own first formula.
@@ -83,18 +83,18 @@ Dates in column A are real Excel dates except row 15, entered with a leading apo
 **VO:** For accountants and auditors, the same source projects five percent growth. So the work is not changing evenly. The question is which version of the job you are in.
 
 **Visual 1:10-1:30.** Two cards in turn. (1) `Stanford Digital Economy Lab, 2026-08-12. MEASURED, descriptive not causal. Ages 22-25 in the most AI-exposed jobs: employment about 19% below trend. No comparable gap for experienced workers.` (2) `Gallup, reported 2026-04 (search summary, SEARCH-ONLY). About half of employees use AI at work once a year or never.`
-**VO:** The squeeze that has been measured is narrow. Stanford finds hiring of twenty-two to twenty-five year olds in the most exposed jobs is about nineteen percent below trend. The authors say that is descriptive, not proven cause. And Gallup reports about half of workers use AI once a year or never. Many people fear a tool they have never checked. We are going to check it.
+**VO:** The squeeze that has been measured is narrow. Stanford finds employment of twenty-two to twenty-five year olds in the most exposed jobs is about nineteen percent below trend, mostly through less hiring. The authors say that is descriptive, not proven cause. Gallup reports about half of workers use AI once a year or never. So most of the argument is about a tool people have not tested themselves. Let's test it on one real task.
 
 ## 1:30-2:15 The sheet and the question
 
 **Visual 1:30-1:50.** Screen recording: the finished sheet scrolled slowly from row 1 to row 25. Rows 13 and 15 are NOT highlighted. Overlay: "24 rows. Synthetic data."
-**VO:** This is a small sales sheet I made up. Twenty-four rows: date, region, product, units, price, revenue. No real company, no real people.
+**VO:** This is a small sales sheet I made up. Twenty-four rows: date, region, product, units, price, revenue. No real company, no real people. One more thing, said up front: I typed two of these rows messy on purpose. I'll show you which two after both passes, so you can watch whether either of us finds them.
 
 **Visual 1:50-2:15.** Motion text, two lines, amber then blue: "Q1: Total revenue, North, March 2026." "Q2: Variance against a $3,200 budget."
 **VO:** Two questions. What was the total revenue for the North region in March? And how far is that from a budget of thirty-two hundred dollars? Remember the order. I do it by hand first. The by-hand answer is the answer key.
 
 **Visual 2:05-2:15 (overlay on the last shot).** Motion text: "Why the variance matters: it decides which numbers get questioned."
-**VO:** The second question matters more than it looks. A variance is the number a manager reads first. If the total underneath it is wrong, the conversation that follows is about the wrong problem.
+**VO:** The second question matters more than it looks. The variance is the line on this sheet that decides what gets questioned. If the total underneath it is wrong, the conversation that follows is about the wrong problem.
 
 ---
 
@@ -115,7 +115,7 @@ Break it into four zoomed labels: sum range, region test, on-or-after March 1, b
 **VO:** Now I write the formula. SUMIFS adds the cells in one column where other columns pass your tests. The sum range is revenue. Test one, region equals North. Test two, date on or after March first. Test three, date before April first. I use before April first, not March thirty-first, so the last day of the month can never fall through.
 
 **Visual 5:00-5:25.** Press Enter. The cell shows `2,447.50`. Cut to the hand total `3,002.50`. Hold 3 s on both. Red: "$555.00 apart".
-**VO:** Enter. Two thousand, four hundred forty-seven fifty. My own formula does not match my own hand total. Good. This is the reason to do it by hand first. If I had only written the formula, I would have shipped that number. I will find out why in pass three. First, let's see what the AI does with the same sheet.
+**VO:** Enter. Two thousand, four hundred forty-seven fifty. My own formula does not match my own hand total. I built the sheet, so I know roughly why, and I wrote the formula the standard way on purpose: this is what a correct-looking formula does with those two rows. Without the hand total, nothing on screen would tell me. I'd have shipped that number. Pass three shows where the gap comes from. First, the AI gets the same sheet.
 
 ---
 
@@ -133,10 +133,10 @@ Break it into four zoomed labels: sum range, region test, on-or-after March 1, b
 >
 > Write one Excel formula that returns the total Revenue for Region North in March 2026. Explain what each part does.
 
-**VO:** Same facts I had. The data is in A1 to F25. One formula, total revenue, North, March 2026, and explain each part. Nothing hidden from it, no trick wording. I am not trying to catch it out. I am asking the way most people ask, with one honest paragraph and the data pasted in. Whatever happens next is what a normal user would get.
+**VO:** Same facts I had. The data is in A1 to F25. One formula, total revenue, North, March 2026, and explain each part. The wording is plain, with no trick in it. The sheet is the test: the two messy rows are in the paste, as they are in the file. One paragraph, data pasted in, the way a busy person would ask.
 
 **Visual 6:30-7:15.** The raw reply scrolls in full, no cuts. Zoom to the formula. Paste it into a spare cell next to mine; the result shows. **Branch A (what this script is written for):** the formula is a plain SUMIFS over rows 2 to 25 and the cell returns `2,447.50`. Blue highlight on the explanation sentence that says what the formula covers, 3 s.
-**VO:** [Branch A] It gives me a SUMIFS. Same shape as mine. It explains each part clearly. I paste it in. Two thousand, four hundred forty-seven fifty. The same number as my formula. It does not say anything in the data looks off. If I had trusted it, this is where I would stop. Look at what I just did. I asked, I pasted, I got a number that looked reasonable. Nothing in that process told me whether it was right. The number only looks like an answer. It becomes an answer once something checks it.
+**VO:** [Branch A] It gives me a SUMIFS. Same shape as mine. It explains each part. I paste it in. Two thousand, four hundred forty-seven fifty. The same number as my formula. It does not say anything in the data looks off. If I had trusted it, this is where I would stop. Look at what I just did. I asked, I pasted, I got a number that looked reasonable. Nothing in that process told me whether it was right. The number only looks like an answer. It becomes an answer once something checks it.
 
 **Visual 7:15-7:50.** Second prompt in the same chat, shown in full, then its reply.
 **On-screen prompt 2, exact:**
@@ -157,7 +157,7 @@ Break it into four zoomed labels: sum range, region test, on-or-after March 1, b
 **VO:** Pass three. Now I use what pass one gave me: a total, a row count, and the habit of reading every row. Five checks, in order, on the AI's formula.
 
 **Visual 8:10-8:50.** CHECK 1, range coverage. Click the formula; the colored range borders show on the sheet. Name Box: select A2:A25. In a spare cell `=COUNTA(A2:A25)` returns `24`; `=ROWS(F2:F25)` returns `24`. The last data row number, 25, is zoomed. Tick (green).
-**VO:** Check one. Does the formula cover every row? The data ends at row twenty-five. The ranges run from row two to row twenty-five, and all of them are the same size. Count of dates, twenty-four. Twenty-four data rows. Pass. This is the check people skip, and it is the most common way a formula goes quietly wrong.
+**VO:** Check one. Does the formula cover every row? The data ends at row twenty-five. The ranges run from row two to row twenty-five, and all of them are the same size. Count of dates, twenty-four. Twenty-four data rows. Pass. A range that stops a row short is one of the usual ways this task goes wrong, so it comes first even when it passes.
 
 **Visual 8:50-9:35.** CHECK 2, three rows by hand. Three rows lift out into a card one at a time: row 6 `40 x 4.50 = 180.00`; row 12 `25 x 4.50 = 112.50`; row 22 (March 31, the last day) `60 x 4.50 = 270.00`. For each: clear that row's revenue cell, watch the total fall by exactly that amount (180, then 112.50, then 270), then undo. Tick, with an amber note: "passes".
 **VO:** Check two. Pick three rows and compute them by hand. A first match, a middle one, and the boundary. Row six, one eighty. Row twelve, one twelve fifty. Row twenty-two, March thirty-first, two seventy. I clear each one and watch the total drop by exactly that amount. All three pass. Notice what that means. A spot check on three rows says the formula is fine. It would have shipped.
@@ -166,7 +166,7 @@ Break it into four zoomed labels: sum range, region test, on-or-after March 1, b
 **VO:** Check three. The count. My hand count was eleven. The formula counts nine. And the total is five fifty-five short. Two rows are being skipped, and three spot checks could not find them, because the three rows I picked were clean. The full hand tally is what caught it. That is why you do the task by hand first.
 
 **Visual 10:20-10:50.** CHECK 4, find the missing rows. Add helper column G: `=IF(AND(B2="North",A2>=DATE(2026,3,1),A2<DATE(2026,4,1)),"in","out")`. Compare against the hand list; rows 13 and 15 are the March North rows marked "out". Click B13: the formula bar shows `North ` with the cursor after a trailing space. Click A15: the date sits left-aligned and the bar shows the leading apostrophe. Zoom to each.
-**VO:** Check four. Find the two rows. I compare the formula's rows against my list. Row thirteen: the region has a trailing space, so "North" does not equal "North space". Row fifteen: the date is stored as text, so a date test cannot see it. Both look perfectly normal on screen. A formula does exactly what you wrote. It cannot know what you meant. That is not an AI problem alone. Every spreadsheet user gets bitten by a trailing space or a date that is secretly text. The difference is how fast you find it, and you only find it fast when you know what the number should have been.
+**VO:** Check four. Find the two rows. I compare the formula's rows against my list. Row thirteen: the region has a trailing space, so "North" does not equal "North space". Row fifteen: the date is stored as text, so a date test cannot see it. Both look normal at a glance. A formula does exactly what you wrote. It cannot know what you meant. And to be fair to the AI: in the pasted text, the text date looks identical to the real dates, so it had no way to see that one. The trailing space was in the paste. [Confirm on the take: that the space survived the paste into the chat box; if it did not, say the AI could see neither.] My own formula fell into the same two holes. What found them was knowing what the number should have been.
 
 **Visual 10:50-11:15.** CHECK 5, fix and re-check against the key. The fix prompt is typed in the same chat, full text on screen, then the raw reply, then the new cell result.
 **On-screen prompt 3, exact:**
@@ -182,17 +182,17 @@ Break it into four zoomed labels: sum range, region test, on-or-after March 1, b
 ## 11:15-11:50 Scorecard
 
 **Visual.** Table card, our stopwatch, one run. Rows: Manual (tally + formula) `[mm:ss]`; AI (prompt to formula) `[mm:ss]`; Both (5 checks + fix) `[mm:ss]`. Columns: errors made, errors caught. Fill from the stopwatch log. Red line: "Shipped unchecked: $2,447.50 and -23.5%. Checked: $3,002.50 and -6.2%."
-**VO:** The scorecard, on this run, on my stopwatch. The AI was fast. The formula it wrote was wrong in the same way mine was. What mattered was the hand total. With it, the problem took minutes to find. Without it, a variance of minus twenty-three percent goes into a report, when the real figure is minus six.
+**VO:** The scorecard, on this run, on my stopwatch. [Fill from the stopwatch log: AI time vs manual time, in one sentence.] Its formula missed the same two rows mine did. The hand total is what found them, in [fill: checking time] of checking. Without it, a variance of minus twenty-three percent goes into a report, when the real figure is minus six.
 
 ## 11:50-12:25 Takeaway: the checks
 
 **Visual.** Card with the five checks, green ticks, held 8 s. Source card beneath: `Thorne, arXiv 2309.00095, 2023: correct on straightforward reasoning, degrades with limited or ambiguous information (abstract only). FLARE benchmark, arXiv 2506.17330, reported via search summary (SEARCH-ONLY): models weaker on surface data issues such as typos and outliers than on formula logic.`
-**VO:** The five checks. One, do the ranges reach the last row, and are they the same size. Two, compute three rows by hand. Three, compare the count and the total with your own hand tally. Four, find every row that differs and read it. Five, give the AI the evidence and check its new answer against the same key. Research I read points the same way. A 2023 study found models do well on clear problems and worse on ambiguous information. A benchmark reports they are weaker at typos and outliers than at formula logic. Messy data is not an edge case. It is Tuesday. And this is a skill you can build in an afternoon. Take any sheet you use, work one total by hand, then ask an AI for the formula and compare. Whether you are a student or already working, that comparison is the habit. I cannot tell you what it does for your pay or your job security, because nobody has measured that. I can tell you it is how you stop a wrong number leaving your desk.
+**VO:** The five checks. One, do the ranges reach the last row, and are they the same size. Two, compute three rows by hand. Three, compare the count and the total with your own hand tally. Four, find every row that differs and read it. Five, give the AI the evidence and check its new answer against the same key. Two pieces of research point the same way. A 2023 study found models do well on clear spreadsheet problems and worse when information is ambiguous. A benchmark on spotting seeded spreadsheet errors reports models were weaker at typos and outliers than at formula logic. Here is the homework. Take any sheet you use, work one total by hand, then ask an AI for the formula and compare. What that habit does for your pay or your job security, nobody has measured. What it does for this sheet, you just watched: a wrong number stays on my desk instead of going into a report.
 
 ## 12:25-12:40 Close
 
 **Visual.** End card, three pass colors. Disclosure line, held 6 s: `Narration: [human / AI voice]. Model used: [MODEL NAME], [DATE]. Prompts, raw outputs and the data are in the description. The manual pass, the checks and this script were done by a human.` Next-episode teaser: "Next: an AI chatbot invented a refund policy. A tribunal made the airline pay."
-**VO:** I am not saying skip the AI. I am saying know the answer well enough to catch it. Next time, a chatbot invents a refund policy, and the company pays for it. Prompts and data are in the description.
+**VO:** Use the AI. Just know the answer well enough to catch it. Next time, a chatbot invents a refund policy, and the company pays for it. Prompts and data are in the description.
 
 ---
 

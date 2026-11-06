@@ -50,6 +50,10 @@ describe("cron route auth", () => {
       expect((await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: "Bearer nope" } }))).status).toBe(401);
       process.env.KEEL_PGLITE_DIR = "memory://";
       process.env.KEEL_MODEL_PROVIDER = "stub";
+      // Fails closed (V11-9): without KEEL_COOKIE_SECRET there is no fingerprint key, so no pass runs.
+      delete process.env.KEEL_COOKIE_SECRET;
+      expect((await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: `Bearer ${SECRET}` } }))).status).toBe(503);
+      process.env.KEEL_COOKIE_SECRET = "c".repeat(64);
       const ok = await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: `Bearer ${SECRET}` } }));
       expect(ok.status).toBe(200);
       expect(await ok.json()).toEqual({ ok: true, users: 0, drafted: 0, paused: 0, errors: 0 });

@@ -29,7 +29,7 @@
    "remote": true,
    "sessionId": "b9680e20-44aa-45e6-ba17-fe17bb16972e",
    "state": "alive",
-   "lastSeen": "2026-11-06T10:17:49"
+   "lastSeen": "2026-11-06T10:28:58"
   },
   "TORQUE": {
    "pid": 19696,
@@ -59,8 +59,11 @@
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\altego\\walls.settings.json",
    "remote": false,
    "sessionId": "75426070-a05a-42b9-9775-bb1468482a19",
-   "state": "alive",
-   "lastSeen": "2026-11-06T10:17:49"
+   "state": "reviving",
+   "lastSeen": "2026-11-06T10:17:49",
+   "diedAround": "2026-11-06T10:17:49",
+   "cause": "exited",
+   "revivedAt": "2026-11-06T10:28:58"
   },
   "15781c99-7315-4310-8105-5138c0372064": {
    "pid": 30844,
@@ -72,7 +75,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-fa",
    "state": "alive",
-   "lastSeen": "2026-11-06T10:17:49"
+   "lastSeen": "2026-11-06T10:28:58"
   },
   "85b6dca2-973f-4a23-9a7e-92198c64362e": {
    "pid": 21724,
@@ -84,7 +87,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-95",
    "state": "alive",
-   "lastSeen": "2026-11-06T10:17:49"
+   "lastSeen": "2026-11-06T10:28:58"
   }
  },
  "history": {
@@ -105,7 +108,9 @@
    "2026-11-01T23:15:29"
   ],
   "PRISM": [
-   "2026-11-06T10:07:46"
+   "2026-11-06T10:07:46",
+   "2026-11-06T10:19:55",
+   "2026-11-06T10:28:58"
   ],
   "c2084db0-6844-4931-b287-346ab3b6b2cb": [
    "2026-11-04T16:38:32"
@@ -123,5 +128,5 @@
   "ed79332a-b244-4756-9afe-d1a304e1245a",
   "0620055d-ec87-4724-b0ff-b524801c4e1f"
  ],
- "lastTick": "2026-11-06T10:17:49"
+ "lastTick": "2026-11-06T10:28:58"
 }
