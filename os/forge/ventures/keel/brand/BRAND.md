@@ -128,19 +128,19 @@ Files in `logo/` are hand-drawn SVG: original geometry on a 32-unit grid, no fon
 | `keel-app-icon.svg` | Manifest `purpose: "any"`, desktop installs. Pre-rounded tile. |
 | `keel-app-icon-maskable.svg` | Manifest `purpose: "maskable"`, Android and iOS home screens. Full bleed. |
 
-**The symbol.** A waterline, and below it a raked fin and a brass ballast bulb, nose forward. Waterline 28 by 2 units; fin 8 units wide at the top tapering to 3.5, raked 2.5 aft; bulb 21 by 8. At 16 px a unit is half a pixel, so every straight edge lands on a whole pixel.
+**The symbol.** A waterline, and below it a raked fin and a brass ballast bulb, nose forward. Waterline 28 by 2 units; fin 8 units wide at the top tapering to 4, leading edge raked 3 aft; bulb 23 by 6. At 16 px a unit is half a pixel, so every straight edge lands on a whole pixel.
 
 **The wordmark.** Drawn letters, one stroke weight (3.4 units at a 24-unit cap height), flat terminals, a 16-unit x-height. The crossbars of both e's sit dead level: they are the waterline again.
 
 **Color.** Primary: harbor ink `#0e262a` with the brass bulb `#b27617` on light. On dark: foam `#e7f1ee` with brass `#e4bb65`. Mono: one color for everything, bulb included (`currentColor`). The bulb is brass or it is the mono color. Nothing else.
 
-**Clear space.** The bulb's height (8 units) on every side. **Minimum size.** Lockup 72 px wide; symbol 24 px; below 24 px use `keel-favicon-16.svg`.
+**Clear space.** The bulb's height (6 units) on every side. **Minimum size.** Lockup 72 px wide; symbol 24 px; below 24 px use `keel-favicon-16.svg`.
 
 **Don't:** rotate or tilt the mark (it is a plumb line; it stays vertical); recolor the bulb (coral, blue or a gradient); add a hull, sail, waves or an anchor; outline it; put the brass bulb on a brass fill; retype the wordmark in a font; set it in all caps.
 
 ## 6. App icon and splash
 
-- **Icon.** The waterline runs edge to edge, so it meets the mask in every shape the OS cuts (circle, squircle, rounded square). Above the line is `surface`, below is the page color: the keel hangs in the deeper water. Everything except the waterline sits inside the 40% safe-zone circle; the bulb's far corner is 155 px from center against a 204.8 px limit. The waterline is meant to be cut by the mask.
+- **Icon.** The waterline runs edge to edge, so it meets the mask in every shape the OS cuts (circle, squircle, rounded square). Above the line is `surface`, below is the page color: the keel hangs in the deeper water. Everything except the waterline sits inside the 40% safe-zone circle; the bulb's far corner is 163 px from center against a 204.8 px limit. The waterline is meant to be cut by the mask.
 - **Splash (installed app).** Background `#091d1f` (the manifest `background_color` and `theme_color`; the current app still uses `#0F1F22`). The waterline crosses the full screen at 40% height, and the keel hangs centered beneath it. One line at the bottom, `ink-3`: "Reads and drafts. Cannot send." No spinner, no tagline animation. Handover to the queue: the line stays put and the queue fades up beneath it over 480 ms (`tide`, `settle` easing). Under reduced motion it's a 120 ms cross-fade.
 - iOS needs `apple-touch-startup-image` PNGs per device size, and Android builds its splash from the manifest icon plus `background_color`. Both can be rasterized from these SVGs with `next/og` `ImageResponse` when the app adopts the kit. Nothing was rasterized in this pass.
 

@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta name="color-scheme" content="dark light">
+<title>Keel brand kit</title>
+<style>
+/* @tokens:start */
+/* Keel brand tokens v1. GENERATED from tokens.json by tools/build-tokens.mjs. Do not hand-edit. */
+/* Theme: follows the system; data-theme="light" | "dark" on <html> forces one. Dark is Keel's home theme. */
+/* Every color ships as an sRGB hex first, then OKLCH where supported (Safari 15.4+, Chrome 111+). */
+
+:root {
+  color-scheme: light dark;
+  --k-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --k-font-serif: ui-serif, "New York", "Iowan Old Style", "Sitka Text", Charter, "Bitstream Charter", Cambria, Georgia, serif;
+  --k-text-caption: 12px;
+  --k-leading-caption: 1.4;
+  --k-weight-caption: 600;
+  --k-tracking-caption: 0.01em;
+  --k-text-meta: 14px;
+  --k-leading-meta: 1.45;
+  --k-weight-meta: 400;
+  --k-tracking-meta: 0em;
+  --k-text-body: 16px;
+  --k-leading-body: 1.5;
+  --k-weight-body: 400;
+  --k-tracking-body: 0em;
+  --k-text-letter: 18px;
+  --k-leading-letter: 1.65;
+  --k-weight-letter: 400;
+  --k-tracking-letter: 0em;
+  --k-text-lede: 18px;
+  --k-leading-lede: 1.5;
+  --k-weight-lede: 400;
+  --k-tracking-lede: -0.003em;
+  --k-text-section: 21px;
+  --k-leading-section: 1.3;
+  --k-weight-section: 600;
+  --k-tracking-section: -0.008em;
+  --k-text-title: 24px;
+  --k-leading-title: 1.2;
+  --k-weight-title: 600;
+  --k-tracking-title: -0.012em;
+  --k-text-display: 36px;
+  --k-leading-display: 1.1;
+  --k-weight-display: 600;
+  --k-tracking-display: -0.02em;
+  --k-text-hero: 48px;
+  --k-leading-hero: 1.04;
+  --k-weight-hero: 600;
+  --k-tracking-hero: -0.025em;
+  --k-space-1: 2px;
+  --k-space-2: 4px;
+  --k-space-3: 8px;
+  --k-space-4: 12px;
+  --k-space-5: 16px;
+  --k-space-6: 24px;
+  --k-space-7: 32px;
+  --k-space-8: 48px;
+  --k-space-9: 64px;
+  --k-space-10: 96px;
+  --k-touch: 48px;
+  --k-measure: 66ch;
+  --k-content: 1120px;
+  --k-radius-mark: 4px;
+  --k-radius-control: 10px;
+  --k-radius-button: 12px;
+  --k-radius-card: 16px;
+  --k-radius-sheet: 24px;
+  --k-radius-pill: 999px;
+  --k-dur-press: 90ms;
+  --k-dur-state: 160ms;
+  --k-dur-settle: 280ms;
+  --k-dur-tide: 480ms;
+  --k-ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --k-ease-standard: cubic-bezier(0.3, 0, 0.2, 1);
+  --k-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* light (default) */
+:root {
+  --k-bg: #f1f7f7;
+  --k-bg-sunk: #e5eded;
+  --k-surface: #fafcfc;
+  --k-surface-raised: #ffffff;
+  --k-line: #d3dddd;
+  --k-line-strong: #708587;
+  --k-ink: #0e262a;
+  --k-ink-2: #364c50;
+  --k-ink-3: #52686b;
+  --k-accent: #e3ad4b;
+  --k-accent-hover: #d99f36;
+  --k-on-accent: #2c1b04;
+  --k-accent-edge: #ac731a;
+  --k-accent-text: #875814;
+  --k-hold: #296086;
+  --k-hold-tint: #e2f1fa;
+  --k-kill: #a73e37;
+  --k-kill-tint: #ffebe9;
+  --k-fill-in: #f9e6bb;
+  --k-fill-in-ink: #643e03;
+  --k-focus: #875814;
+  --k-ballast: #b27617;
+  --k-elev-0: none;
+  --k-elev-1: 0 1px 2px oklch(0.25 0.03 210 / 0.08);
+  --k-elev-2: 0 10px 28px -14px oklch(0.25 0.03 210 / 0.22);
+  --k-elev-3: 0 24px 56px -22px oklch(0.25 0.03 210 / 0.3);
+}
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --k-bg: oklch(0.972 0.006 195);
+    --k-bg-sunk: oklch(0.94 0.009 195);
+    --k-surface: oklch(0.99 0.003 195);
+    --k-surface-raised: oklch(1 0 0);
+    --k-line: oklch(0.89 0.011 200);
+    --k-line-strong: oklch(0.6 0.024 205);
+    --k-ink: oklch(0.25 0.03 210);
+    --k-ink-2: oklch(0.4 0.028 210);
+    --k-ink-3: oklch(0.5 0.026 208);
+    --k-accent: oklch(0.78 0.13 80);
+    --k-accent-hover: oklch(0.74 0.135 78);
+    --k-on-accent: oklch(0.24 0.045 72);
+    --k-accent-edge: oklch(0.6 0.12 72);
+    --k-accent-text: oklch(0.5 0.1 70);
+    --k-hold: oklch(0.47 0.085 242);
+    --k-hold-tint: oklch(0.95 0.02 235);
+    --k-kill: oklch(0.51 0.14 27);
+    --k-kill-tint: oklch(0.955 0.022 25);
+    --k-fill-in: oklch(0.93 0.06 88);
+    --k-fill-in-ink: oklch(0.4 0.085 70);
+    --k-focus: oklch(0.5 0.1 70);
+    --k-ballast: oklch(0.615 0.125 72);
+  }
+}
+
+/* dark: system preference unless light is forced, or forced */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --k-bg: #091d1f;
+    --k-bg-sunk: #051416;
+    --k-surface: #0f2628;
+    --k-surface-raised: #173033;
+    --k-line: #2a4245;
+    --k-line-strong: #638182;
+    --k-ink: #e7f1ee;
+    --k-ink-2: #b8ccc9;
+    --k-ink-3: #93aaa8;
+    --k-accent: #e4bb65;
+    --k-accent-hover: #eec976;
+    --k-on-accent: #2d1f05;
+    --k-accent-edge: #e4bb65;
+    --k-accent-text: #e4bb65;
+    --k-hold: #90c2e3;
+    --k-hold-tint: #183440;
+    --k-kill: #ef958e;
+    --k-kill-tint: #422424;
+    --k-fill-in: #4c3a13;
+    --k-fill-in-ink: #f7db98;
+    --k-focus: #e4bb65;
+    --k-ballast: #e4bb65;
+    --k-elev-0: none;
+    --k-elev-1: 0 0 0 1px oklch(0.36 0.03 205);
+    --k-elev-2: 0 14px 34px -16px oklch(0.1 0.02 205 / 0.7);
+    --k-elev-3: 0 24px 60px -20px oklch(0.08 0.02 205 / 0.85);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --k-bg: #091d1f;
+  --k-bg-sunk: #051416;
+  --k-surface: #0f2628;
+  --k-surface-raised: #173033;
+  --k-line: #2a4245;
+  --k-line-strong: #638182;
+  --k-ink: #e7f1ee;
+  --k-ink-2: #b8ccc9;
+  --k-ink-3: #93aaa8;
+  --k-accent: #e4bb65;
+  --k-accent-hover: #eec976;
+  --k-on-accent: #2d1f05;
+  --k-accent-edge: #e4bb65;
+  --k-accent-text: #e4bb65;
+  --k-hold: #90c2e3;
+  --k-hold-tint: #183440;
+  --k-kill: #ef958e;
+  --k-kill-tint: #422424;
+  --k-fill-in: #4c3a13;
+  --k-fill-in-ink: #f7db98;
+  --k-focus: #e4bb65;
+  --k-ballast: #e4bb65;
+  --k-elev-0: none;
+  --k-elev-1: 0 0 0 1px oklch(0.36 0.03 205);
+  --k-elev-2: 0 14px 34px -16px oklch(0.1 0.02 205 / 0.7);
+  --k-elev-3: 0 24px 60px -20px oklch(0.08 0.02 205 / 0.85);
+}
+@supports (color: oklch(0 0 0)) {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --k-bg: oklch(0.215 0.026 205);
+      --k-bg-sunk: oklch(0.18 0.022 205);
+      --k-surface: oklch(0.25 0.029 205);
+      --k-surface-raised: oklch(0.29 0.031 205);
+      --k-line: oklch(0.36 0.03 205);
+      --k-line-strong: oklch(0.58 0.034 200);
+      --k-ink: oklch(0.95 0.012 175);
+      --k-ink-2: oklch(0.83 0.022 185);
+      --k-ink-3: oklch(0.72 0.026 190);
+      --k-accent: oklch(0.81 0.115 84);
+      --k-accent-hover: oklch(0.85 0.11 86);
+      --k-on-accent: oklch(0.25 0.045 78);
+      --k-accent-edge: oklch(0.81 0.115 84);
+      --k-accent-text: oklch(0.81 0.115 84);
+      --k-hold: oklch(0.79 0.07 238);
+      --k-hold-tint: oklch(0.31 0.04 228);
+      --k-kill: oklch(0.76 0.11 25);
+      --k-kill-tint: oklch(0.30 0.045 20);
+      --k-fill-in: oklch(0.36 0.06 84);
+      --k-fill-in-ink: oklch(0.90 0.09 88);
+      --k-focus: oklch(0.81 0.115 84);
+      --k-ballast: oklch(0.81 0.115 84);
+    }
+  }
+  :root[data-theme="dark"] {
+    --k-bg: oklch(0.215 0.026 205);
+    --k-bg-sunk: oklch(0.18 0.022 205);
+    --k-surface: oklch(0.25 0.029 205);
+    --k-surface-raised: oklch(0.29 0.031 205);
+    --k-line: oklch(0.36 0.03 205);
+    --k-line-strong: oklch(0.58 0.034 200);
+    --k-ink: oklch(0.95 0.012 175);
+    --k-ink-2: oklch(0.83 0.022 185);
+    --k-ink-3: oklch(0.72 0.026 190);
+    --k-accent: oklch(0.81 0.115 84);
+    --k-accent-hover: oklch(0.85 0.11 86);
+    --k-on-accent: oklch(0.25 0.045 78);
+    --k-accent-edge: oklch(0.81 0.115 84);
+    --k-accent-text: oklch(0.81 0.115 84);
+    --k-hold: oklch(0.79 0.07 238);
+    --k-hold-tint: oklch(0.31 0.04 228);
+    --k-kill: oklch(0.76 0.11 25);
+    --k-kill-tint: oklch(0.30 0.045 20);
+    --k-fill-in: oklch(0.36 0.06 84);
+    --k-fill-in-ink: oklch(0.90 0.09 88);
+    --k-focus: oklch(0.81 0.115 84);
+    --k-ballast: oklch(0.81 0.115 84);
+  }
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --k-dur-press: 0ms; --k-dur-state: 0ms; --k-dur-settle: 0ms; --k-dur-tide: 120ms; }
+}
+
+/* @tokens:end */
+
+/* ---------------------------------------------------------------- page */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--k-bg);
+  color: var(--k-ink);
+  font-family: var(--k-font-sans);
+  font-size: var(--k-text-body);
+  line-height: var(--k-leading-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3, h4, p, ul, ol, figure, table { margin: 0; }
+code { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; font-size: 0.875em; }
+a { color: inherit; text-underline-offset: 3px; }
+:where(a, button, input, [tabindex]):focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: var(--k-content); margin: 0 auto; padding: 0 16px; }
+@media (min-width: 768px) { .wrap { padding: 0 32px; } }
+
+/* the mark, via <use>: fin and waterline take currentColor, the bulb takes --bal */
+.mark { display: block; color: var(--k-ink); --bal: var(--k-ballast); }
+.mark-mono { --bal: currentColor; }
+
+/* ---------------------------------------------------------------- hero: the waterline is the page */
+.above { background: var(--k-surface); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: 20px; }
+.bar .mark { width: 97px; height: 26px; }
+.theme { display: inline-flex; border: 1px solid var(--k-line-strong); border-radius: var(--k-radius-control); padding: 3px; gap: 2px; }
+.theme label { position: relative; }
+.theme input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.theme span { display: block; padding: 6px 12px; min-height: 36px; line-height: 24px; border-radius: 7px; font-size: var(--k-text-meta); color: var(--k-ink-2); }
+.theme input:checked + span { background: var(--k-surface-raised); color: var(--k-ink); box-shadow: var(--k-elev-1); }
+.theme input:focus-visible + span { outline: 2px solid var(--k-focus); outline-offset: 1px; }
+.hero-text { padding: 56px 0 64px; }
+.hero h1 { font-size: clamp(30px, 5.4vw, var(--k-text-hero)); line-height: var(--k-leading-hero); font-weight: var(--k-weight-hero); letter-spacing: var(--k-tracking-hero); max-width: 19ch; text-wrap: balance; }
+.hero .lede { margin-top: 20px; font-size: var(--k-text-lede); line-height: var(--k-leading-lede); color: var(--k-ink-2); max-width: 52ch; }
+.waterline { --s: 4px; height: calc(2 * var(--s)); background: var(--k-ink); }
+@media (min-width: 768px) { .waterline { --s: 6px; } }
+.below { --s: 4px; position: relative; }
+@media (min-width: 768px) { .below { --s: 6px; } }
+.hero-keel { position: absolute; top: 0; right: 16px; width: calc(32 * var(--s)); height: calc(20 * var(--s)); }
+@media (min-width: 768px) { .hero-keel { right: max(32px, calc((100vw - var(--k-content)) / 2 + 32px)); } }
+.hero-keel .mark { width: 100%; height: 100%; }
+.below .wrap { padding-top: 28px; padding-bottom: 72px; min-height: calc(26 * var(--s)); }
+.below p { max-width: 46ch; color: var(--k-ink-3); font-size: var(--k-text-meta); line-height: var(--k-leading-meta); }
+@media (max-width: 559px) { .below p { max-width: 22ch; } }
+/* the one orchestrated moment: the keel settles under the line once, on load */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-keel .mark { animation: settle-in var(--k-dur-tide) var(--k-ease-settle) 160ms both; }
+}
+@keyframes settle-in { from { transform: translateY(-14%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------------------------------------------------------------- sections */
+.sec { display: grid; gap: 24px; padding: 64px 0; border-top: 1px solid var(--k-line); }
+.sec:first-of-type { border-top: 0; }
+@media (min-width: 960px) {
+  .sec { grid-template-columns: 232px minmax(0, 1fr); gap: 56px; padding: 88px 0; }
+  .sec-head { position: sticky; top: 24px; align-self: start; }
+}
+.sec-head h2 { font-size: var(--k-text-section); line-height: var(--k-leading-section); font-weight: var(--k-weight-section); letter-spacing: var(--k-tracking-section); }
+.sec-head p { margin-top: 8px; color: var(--k-ink-3); font-size: var(--k-text-meta); line-height: var(--k-leading-meta); max-width: 40ch; }
+.sec-body { display: grid; gap: 40px; min-width: 0; }
+.sec-body h3 { font-size: var(--k-text-body); font-weight: 600; margin-bottom: 12px; }
+.prose { max-width: var(--k-measure); color: var(--k-ink-2); }
+.prose p + p { margin-top: 12px; }
+.prose strong { color: var(--k-ink); font-weight: 600; }
+.quote { font-size: clamp(22px, 3vw, 28px); line-height: 1.3; font-weight: 600; letter-spacing: -0.012em; max-width: 30ch; text-wrap: balance; }
+.note { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-3); max-width: 60ch; }
+
+.pairs { display: grid; gap: 1px; background: var(--k-line); border: 1px solid var(--k-line); border-radius: var(--k-radius-card); overflow: hidden; }
+.pairs > div { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 16px 20px; background: var(--k-surface); }
+@media (min-width: 640px) { .pairs > div { grid-template-columns: 11rem 1fr; gap: 20px; } }
+.pairs dt { font-weight: 600; }
+.pairs dd { margin: 0; color: var(--k-ink-2); }
+.pairs .not { color: var(--k-ink-3); }
+
+.rules { display: grid; gap: 14px; padding-left: 1.4em; max-width: var(--k-measure); color: var(--k-ink-2); }
+.rules li::marker { color: var(--k-ink-3); font-variant-numeric: tabular-nums; }
+.rules strong { color: var(--k-ink); font-weight: 600; }
+
+/* do / don't */
+.dd { display: grid; gap: 12px; }
+@media (min-width: 720px) { .dd { grid-template-columns: 1fr 1fr; } }
+.dd-case { display: grid; gap: 12px; }
+.dd-case + .dd-case { margin-top: 28px; }
+.dd-item { border-radius: var(--k-radius-control); padding: 14px 16px 16px; background: var(--k-surface); border-left: 3px solid var(--k-hold); }
+.dd-item.dont { border-left-color: var(--k-kill); }
+.dd-tag { display: flex; align-items: center; gap: 6px; font-size: var(--k-text-meta); font-weight: 600; color: var(--k-hold); margin-bottom: 6px; }
+.dont .dd-tag { color: var(--k-kill); }
+.dd-tag svg { width: 16px; height: 16px; }
+.dd-why { font-size: var(--k-text-meta); color: var(--k-ink-3); max-width: 70ch; }
+
+/* ---------------------------------------------------------------- logo */
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.tile { border-radius: var(--k-radius-card); padding: 28px 24px 18px; display: grid; gap: 20px; min-height: 160px; align-content: space-between; border: 1px solid var(--k-line); }
+.tile .mark { width: 100%; max-width: 194px; height: auto; aspect-ratio: 97 / 26; }
+.tile figcaption { font-size: var(--k-text-meta); }
+.t-light { background: #f1f7f7; color: #0e262a; }
+.t-light .mark { color: #0e262a; --bal: #b27617; }
+.t-light figcaption { color: #52686b; }
+.t-dark { background: #091d1f; color: #e7f1ee; border-color: #2a4245; }
+.t-dark .mark { color: #e7f1ee; --bal: #e4bb65; }
+.t-dark figcaption { color: #93aaa8; }
+.t-tide { background: #296086; color: #ffffff; border-color: #296086; }
+.t-tide .mark { color: #ffffff; --bal: #ffffff; }
+.t-tide figcaption { color: #e2f1fa; }
+.t-paper .mark { color: #0e262a; --bal: #0e262a; }
+
+.construct { display: grid; gap: 24px; align-items: center; }
+@media (min-width: 720px) { .construct { grid-template-columns: minmax(0, 300px) 1fr; } }
+.grid-mark { width: 100%; max-width: 300px; aspect-ratio: 1; background: var(--k-surface); border-radius: var(--k-radius-card); border: 1px solid var(--k-line); }
+.grid-mark .g { stroke: var(--k-line); stroke-width: 0.06; }
+.grid-mark .g2 { stroke: var(--k-line-strong); stroke-width: 0.08; stroke-dasharray: 0.4 0.4; fill: none; }
+.specs { display: grid; gap: 8px; color: var(--k-ink-2); max-width: 52ch; }
+.specs b { color: var(--k-ink); font-weight: 600; }
+
+.ladder { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px 32px; padding: 28px 24px; background: var(--k-surface); border-radius: var(--k-radius-card); border: 1px solid var(--k-line); }
+.ladder figure { display: grid; justify-items: center; gap: 10px; }
+.ladder figcaption { font-size: var(--k-text-caption); line-height: var(--k-leading-caption); color: var(--k-ink-3); font-variant-numeric: tabular-nums; }
+
+.clear { position: relative; display: inline-block; padding: 24px; background: var(--k-surface); border-radius: var(--k-radius-card); border: 1px solid var(--k-line); }
+.clear-box { position: relative; padding: 16px; outline: 1px dashed var(--k-line-strong); }
+.clear-box .mark { width: 194px; height: 52px; outline: 1px solid var(--k-line); }
+
+.misuse { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.misuse figure { background: var(--k-surface); border: 1px solid var(--k-line); border-radius: var(--k-radius-card); padding: 20px 16px 14px; display: grid; gap: 14px; justify-items: center; }
+.misuse svg { width: 72px; height: 72px; }
+.misuse figcaption { font-size: var(--k-text-meta); color: var(--k-ink-2); text-align: center; }
+.misuse figcaption span { color: var(--k-kill); font-weight: 600; }
+.misuse .serif-k { font-family: var(--k-font-serif); font-size: 30px; line-height: 72px; height: 72px; letter-spacing: 0.08em; color: var(--k-ink); }
+
+/* ---------------------------------------------------------------- icon + splash */
+.icons { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; }
+.icons figure { display: grid; gap: 10px; justify-items: center; }
+.icons figcaption { font-size: var(--k-text-meta); color: var(--k-ink-3); }
+.icon-shape { width: 128px; height: 128px; overflow: hidden; display: block; }
+.icon-shape svg { width: 100%; height: 100%; display: block; }
+.s-circle { border-radius: 50%; }
+.s-squircle { border-radius: 30%; }
+.s-teardrop { border-radius: 50% 50% 50% 14%; }
+.safe { position: relative; }
+.safe::after { content: ""; position: absolute; inset: 10%; border-radius: 50%; outline: 1.5px dashed #e4bb65; pointer-events: none; }
+.safe-wrap { width: 128px; height: 128px; position: relative; }
+
+.splash-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.phone { --s: 2.5px; width: 240px; height: 500px; border-radius: 40px; background: #091d1f; position: relative; overflow: hidden; border: 6px solid #051416; box-shadow: var(--k-elev-3); flex: none; }
+.phone .p-above { position: absolute; inset: 0 0 auto 0; height: 40%; background: #0f2628; }
+.phone .p-line { position: absolute; left: 0; right: 0; top: 40%; height: calc(2 * var(--s)); background: #e7f1ee; }
+.phone .p-keel { position: absolute; top: calc(40% + 2 * var(--s)); left: 50%; width: calc(32 * var(--s)); height: calc(20 * var(--s)); transform: translateX(-50%); }
+.phone .p-keel .mark { width: 100%; height: 100%; color: #e7f1ee; --bal: #e4bb65; }
+.phone .p-foot { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; font-size: 13px; color: #93aaa8; }
+.phone .p-bar { position: absolute; left: 50%; bottom: 10px; width: 92px; height: 4px; border-radius: 4px; background: #e7f1ee; opacity: 0.5; transform: translateX(-50%); }
+.splash-notes { display: grid; gap: 10px; max-width: 46ch; color: var(--k-ink-2); }
+
+/* ---------------------------------------------------------------- color */
+.brass-rule { display: grid; gap: 16px; align-items: center; padding: 24px; border-radius: var(--k-radius-card); background: var(--k-surface); border: 1px solid var(--k-line); }
+@media (min-width: 720px) { .brass-rule { grid-template-columns: auto 1fr; gap: 28px; } }
+.brass-rule .demo { display: flex; align-items: center; gap: 16px; }
+.brass-rule .demo .mark { width: 56px; height: 56px; }
+.brass-rule p { color: var(--k-ink-2); max-width: 58ch; }
+.brass-rule strong { color: var(--k-ink); }
+
+.scroll-x { overflow-x: auto; border: 1px solid var(--k-line); border-radius: var(--k-radius-card); background: var(--k-surface); }
+.swatches, .contrast { width: 100%; border-collapse: collapse; font-size: var(--k-text-meta); line-height: var(--k-leading-meta); }
+.swatches th, .swatches td, .contrast th, .contrast td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--k-line); }
+.swatches tr:last-child > *, .contrast tr:last-child > * { border-bottom: 0; }
+.swatches thead th, .contrast thead th { color: var(--k-ink-3); font-weight: 600; background: var(--k-bg-sunk); }
+.swatches tbody th { font-weight: 400; min-width: 15rem; }
+.swatches tbody th code { color: var(--k-ink); font-weight: 600; }
+.sw-desc { display: block; margin-top: 4px; color: var(--k-ink-3); max-width: 38ch; }
+.sw-cell { min-width: 12.5rem; }
+.sw-chip { display: block; width: 100%; height: 36px; border-radius: var(--k-radius-control); box-shadow: inset 0 0 0 1px oklch(0.5 0.02 205 / 0.35); margin-bottom: 8px; }
+.sw-val { display: grid; gap: 2px; color: var(--k-ink-2); }
+.contrast td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.contrast tbody th { font-weight: 400; color: var(--k-ink-2); min-width: 15rem; }
+.contrast tbody th code { color: var(--k-ink); }
+.contrast td b { display: inline-block; min-width: 3.4em; font-weight: 600; }
+.cx-sample { display: inline-grid; place-items: center; width: 40px; height: 28px; border-radius: 6px; margin-right: 10px; font-weight: 600; vertical-align: middle; box-shadow: inset 0 0 0 1px oklch(0.5 0.02 205 / 0.3); }
+.cx-grade { color: var(--k-ink-3); margin-left: 6px; }
+
+/* ---------------------------------------------------------------- type */
+.voices { display: grid; gap: 12px; }
+@media (min-width: 820px) { .voices { grid-template-columns: 1fr 1.25fr; } }
+.voice { border-radius: var(--k-radius-card); padding: 24px; background: var(--k-surface); border: 1px solid var(--k-line); display: grid; gap: 14px; align-content: start; }
+.voice .who { font-size: var(--k-text-meta); color: var(--k-ink-3); }
+.voice .k-say { font-size: var(--k-text-title); line-height: var(--k-leading-title); font-weight: 600; letter-spacing: var(--k-tracking-title); }
+.letter { font-family: var(--k-font-serif); font-size: var(--k-text-letter); line-height: var(--k-leading-letter); max-width: var(--k-measure); }
+.letter p + p { margin-top: 0.8em; }
+.scale { display: grid; border-top: 1px solid var(--k-line); }
+.scale-row { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--k-line); align-items: baseline; }
+@media (min-width: 720px) { .scale-row { grid-template-columns: 9.5rem 1fr; gap: 24px; } }
+.scale-meta { font-size: var(--k-text-meta); color: var(--k-ink-3); font-variant-numeric: tabular-nums; }
+.scale-meta b { display: block; color: var(--k-ink); font-weight: 600; }
+.scale-sample { overflow-wrap: anywhere; min-width: 0; }
+
+/* ---------------------------------------------------------------- space / shape / elevation / motion */
+.ruler { display: grid; gap: 8px; }
+.ruler div { display: grid; grid-template-columns: 3.5rem 3.5rem 1fr; align-items: center; gap: 12px; font-size: var(--k-text-meta); color: var(--k-ink-3); font-variant-numeric: tabular-nums; }
+.ruler i { display: block; height: 12px; background: var(--k-hold); border-radius: 2px; }
+.radii { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.radii figure { display: grid; gap: 8px; justify-items: start; }
+.radii figcaption { font-size: var(--k-text-meta); color: var(--k-ink-3); }
+.radii div { background: var(--k-surface-raised); border: 1px solid var(--k-line-strong); }
+.elev { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding: 28px; background: var(--k-bg); border-radius: var(--k-radius-card); border: 1px solid var(--k-line); }
+.elev div { height: 96px; border-radius: var(--k-radius-card); display: grid; place-items: end start; padding: 12px 14px; font-size: var(--k-text-meta); color: var(--k-ink-2); }
+.motion-demo { display: grid; gap: 16px; }
+.lanes { display: grid; gap: 10px; }
+.lane { display: grid; grid-template-columns: 7.5rem 1fr; gap: 12px; align-items: center; font-size: var(--k-text-meta); color: var(--k-ink-3); }
+.lane .track { position: relative; height: 28px; border-radius: var(--k-radius-control); background: var(--k-bg-sunk); }
+.lane .dot { position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 6px; background: var(--k-hold); }
+.lanes.run .dot { left: calc(100% - 24px); }
+.lane .dot.d-press { transition: left var(--k-dur-press) var(--k-ease-standard); }
+.lane .dot.d-state { transition: left var(--k-dur-state) var(--k-ease-standard); }
+.lane .dot.d-settle { transition: left var(--k-dur-settle) var(--k-ease-settle); }
+.lane .dot.d-tide { transition: left var(--k-dur-tide) var(--k-ease-settle); background: var(--k-ballast); }
+
+/* ---------------------------------------------------------------- components */
+.board { display: grid; gap: 16px; padding: 24px; border-radius: var(--k-radius-sheet); background: var(--k-bg-sunk); border: 1px solid var(--k-line); }
+@media (max-width: 559px) { .board { padding: 16px; border-radius: var(--k-radius-card); } }
+.board-cap { font-size: var(--k-text-meta); color: var(--k-ink-3); }
+
+.btn-grid { display: grid; gap: 14px 12px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); align-items: center; }
+.btn-grid .lbl { font-size: var(--k-text-caption); color: var(--k-ink-3); margin-top: 6px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--k-touch); padding: 0 20px; border-radius: var(--k-radius-button);
+  font: 600 var(--k-text-body)/1.2 var(--k-font-sans); text-decoration: none; cursor: pointer;
+  border: 1px solid var(--k-line-strong); background: var(--k-surface-raised); color: var(--k-ink);
+  transition: background-color var(--k-dur-state) var(--k-ease-standard), transform var(--k-dur-press) var(--k-ease-standard);
+}
+.btn:active, .btn.is-pressed { transform: scale(0.98); }
+.btn:focus-visible, .btn.is-focus { outline: 2px solid var(--k-focus); outline-offset: 2px; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn:hover, .btn.is-hover { background: var(--k-surface); }
+.btn-approve { background: var(--k-accent); color: var(--k-on-accent); border-color: var(--k-accent-edge); }
+.btn-approve:hover, .btn-approve.is-hover { background: var(--k-accent-hover); }
+.btn-hold { background: transparent; color: var(--k-hold); }
+.btn-hold:hover, .btn-hold.is-hover { background: var(--k-hold-tint); }
+.btn-kill { background: transparent; color: var(--k-kill); border-color: transparent; }
+.btn-kill:hover, .btn-kill.is-hover { background: var(--k-kill-tint); }
+.btn-danger { background: var(--k-kill-tint); color: var(--k-kill); border-color: var(--k-kill); }
+.btn[disabled], .btn.is-disabled { background: transparent; color: var(--k-ink-3); border: 1px dashed var(--k-line-strong); cursor: not-allowed; transform: none; }
+
+/* decision card */
+.card { background: var(--k-surface); border-radius: var(--k-radius-card); box-shadow: var(--k-elev-2); padding: 20px; display: grid; gap: 14px; max-width: 720px; }
+@media (min-width: 640px) { .card { padding: 28px; } }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: var(--k-text-meta); color: var(--k-ink-3); }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 10px; border-radius: var(--k-radius-mark); font-size: var(--k-text-meta); font-weight: 600; background: var(--k-bg-sunk); color: var(--k-ink-2); }
+.chip svg { width: 14px; height: 14px; }
+.card h4 { font-size: var(--k-text-title); line-height: var(--k-leading-title); font-weight: 600; letter-spacing: var(--k-tracking-title); }
+.card .why { color: var(--k-ink-2); max-width: var(--k-measure); }
+.draft { background: var(--k-surface-raised); border-radius: var(--k-radius-control); padding: 18px 20px; border: 1px solid var(--k-line); }
+.fill { background: var(--k-fill-in); color: var(--k-fill-in-ink); border-radius: var(--k-radius-mark); padding: 1px 6px; font-family: var(--k-font-sans); font-size: 0.85em; font-weight: 600; white-space: nowrap; }
+.if-approve { display: flex; gap: 10px; align-items: flex-start; font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-2); }
+.if-approve svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--k-ink-3); }
+.if-approve b { color: var(--k-ink); font-weight: 600; }
+.controls { display: grid; grid-template-columns: auto auto 1fr; gap: 8px; align-items: start; padding-top: 4px; }
+.controls .approve-col { justify-self: end; display: grid; justify-items: end; gap: 6px; text-align: right; }
+.controls .consequence { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-3); }
+.controls .locked { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-fill-in-ink); background: var(--k-fill-in); border-radius: var(--k-radius-mark); padding: 2px 8px; }
+kbd { font: 600 12px/1 var(--k-font-sans); padding: 3px 5px; border-radius: 4px; border: 1px solid currentColor; opacity: 0.75; }
+@media (max-width: 479px) {
+  .controls { grid-template-columns: 1fr 1fr; }
+  .controls .approve-col { grid-column: 1 / -1; grid-row: 1; justify-self: stretch; justify-items: stretch; text-align: left; }
+  .controls .approve-col .btn { width: 100%; }
+  .controls kbd { display: none; }
+}
+
+.rows { display: grid; gap: 8px; max-width: 720px; }
+.row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 12px 14px; min-height: var(--k-touch); border-radius: var(--k-radius-control); background: var(--k-surface); }
+.row .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .time { font-size: var(--k-text-meta); color: var(--k-ink-3); font-variant-numeric: tabular-nums; }
+.st { display: inline-flex; align-items: center; gap: 6px; font-size: var(--k-text-meta); font-weight: 600; min-width: 6.5rem; }
+.st svg { width: 16px; height: 16px; }
+.st-gmail { color: var(--k-accent-text); }
+.st-held { color: var(--k-hold); }
+.row.held { background: var(--k-hold-tint); }
+.row.held .time { color: var(--k-ink-3); }
+.st-killed { color: var(--k-kill); }
+.row.killed .t { color: var(--k-ink-3); }
+
+/* permissions */
+.perm-badge { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 10px; border-radius: var(--k-radius-pill); border: 1px solid var(--k-line-strong); background: var(--k-surface); color: var(--k-ink-2); font: 600 var(--k-text-meta)/1 var(--k-font-sans); cursor: pointer; }
+.perm-badge svg { width: 18px; height: 18px; color: var(--k-ink); }
+.perm-badge .sep { width: 1px; height: 14px; background: var(--k-line-strong); }
+.perm-panel { background: var(--k-surface); border-radius: var(--k-radius-card); box-shadow: var(--k-elev-2); padding: 24px; max-width: 520px; display: grid; gap: 16px; }
+.perm-panel h4 { font-size: var(--k-text-section); line-height: var(--k-leading-section); font-weight: 600; }
+.perm-panel .sub { color: var(--k-ink-3); font-size: var(--k-text-meta); margin-top: 4px; }
+.perm-list { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--k-line); }
+.perm-list li { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--k-line); }
+.perm-list svg { width: 18px; height: 18px; }
+.perm-list .yes svg { color: var(--k-ink); }
+.perm-list .no svg { color: var(--k-kill); }
+.perm-list .scope { font-size: var(--k-text-caption); color: var(--k-ink-3); }
+.perm-list .no .what { color: var(--k-ink-2); }
+.perm-sent { display: flex; align-items: baseline; gap: 10px; font-size: var(--k-text-body); }
+.perm-sent b { font-size: var(--k-text-display); line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.perm-foot { font-size: var(--k-text-meta); color: var(--k-ink-3); }
+
+/* notifications: generic OS chrome, Keel's copy */
+.notes { display: grid; gap: 12px; max-width: 460px; }
+.notif { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 14px 16px; border-radius: 20px; background: var(--k-surface-raised); box-shadow: var(--k-elev-2); }
+.notif .ic { width: 40px; height: 40px; border-radius: 10px; overflow: hidden; }
+.notif .ic svg { width: 100%; height: 100%; display: block; }
+.notif .hd { display: flex; justify-content: space-between; gap: 12px; font-size: var(--k-text-meta); }
+.notif .hd b { font-weight: 600; }
+.notif .hd span { color: var(--k-ink-3); }
+.notif p { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-2); }
+.copy-table { width: 100%; border-collapse: collapse; font-size: var(--k-text-meta); line-height: var(--k-leading-meta); }
+.copy-table th, .copy-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--k-line); }
+.copy-table thead th { color: var(--k-ink-3); font-weight: 600; }
+.copy-table td:first-child { color: var(--k-ink-3); }
+
+/* empty + error */
+.empty { padding: 40px 24px; border-radius: var(--k-radius-card); border: 1px dashed var(--k-line-strong); text-align: center; display: grid; gap: 8px; justify-items: center; max-width: 720px; }
+.empty .mark { width: 40px; height: 40px; margin-bottom: 4px; }
+.empty b { font-size: var(--k-text-section); line-height: var(--k-leading-section); font-weight: 600; }
+.empty span { color: var(--k-ink-3); font-size: var(--k-text-meta); }
+.banner { display: grid; gap: 12px; padding: 16px 18px; border-radius: var(--k-radius-control); background: var(--k-kill-tint); border: 1px solid var(--k-kill); color: var(--k-ink); max-width: 720px; }
+@media (min-width: 640px) { .banner { grid-template-columns: 1fr auto; align-items: center; gap: 20px; } }
+.banner b { font-weight: 600; }
+
+.files { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--k-line); max-width: 760px; }
+.files li { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--k-line); }
+@media (min-width: 720px) { .files li { grid-template-columns: 17rem 1fr; gap: 16px; } }
+.files span { color: var(--k-ink-3); font-size: var(--k-text-meta); }
+footer { padding: 48px 0 max(56px, env(safe-area-inset-bottom)); color: var(--k-ink-3); font-size: var(--k-text-meta); border-top: 1px solid var(--k-line); }
+</style>
+</head>
+<body>
+
+<!-- the drawing, once; every mark on the page is a <use> of it -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="k-keel">
+      <path d="M11 8H19L18 20.5H14Z" fill="currentColor"/>
+      <path d="M5 23C5 21.3 6.6 20 8.5 20H19C22.6 20 25.8 21.4 28 23C25.8 24.6 22.6 26 19 26H8.5C6.6 26 5 24.7 5 23Z" style="fill: var(--bal, currentColor)"/>
+    </g>
+    <g id="k-sym">
+      <rect x="2" y="4" width="28" height="2" fill="currentColor"/>
+      <use href="#k-keel"/>
+    </g>
+    <g id="k-wm" fill="currentColor">
+      <rect x="0" y="4" width="3.4" height="24"/>
+      <path d="M11.9 4H16.19L1.7 22.81V17.24Z"/>
+      <path d="M7.204 12.882L9.554 9.831L17.81 28H14.08Z"/>
+      <path d="M32.6 20A7.8 8.4 0 1 0 30.315 25.94L27.911 23.536A4.4 5 0 1 1 29.2 20Z"/>
+      <rect x="19.8" y="18.6" width="12.7" height="2.8"/>
+      <path d="M50.8 20A7.8 8.4 0 1 0 48.515 25.94L46.111 23.536A4.4 5 0 1 1 47.4 20Z"/>
+      <rect x="38" y="18.6" width="12.7" height="2.8"/>
+      <rect x="53.6" y="3.4" width="3.4" height="24.6"/>
+    </g>
+    <g id="k-lock">
+      <g transform="translate(-2.182 -0.364) scale(1.0909)"><use href="#k-sym"/></g>
+      <g transform="translate(39.5 0)"><use href="#k-wm"/></g>
+    </g>
+    <g id="k-icon">
+      <rect width="512" height="512" fill="#091d1f"/>
+      <rect width="512" height="146" fill="#0f2628"/>
+      <rect y="146" width="512" height="20" fill="#e7f1ee"/>
+      <g transform="translate(96 106) scale(10)" style="color:#e7f1ee; --bal:#e4bb65"><use href="#k-keel"/></g>
+    </g>
+    <g id="i-check"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-x"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-clock"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.25l2 1.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g>
+    <g id="i-mail"><rect x="2" y="3.5" width="12" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 4.5l5.5 4.25 5.5-4.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></g>
+  </defs>
+</svg>
+
+<header class="above">
+  <div class="wrap bar">
+    <svg class="mark" viewBox="0 3 97 26" role="img" aria-label="Keel"><use href="#k-lock"/></svg>
+    <fieldset class="theme" style="margin:0">
+      <legend class="sr-only">Theme</legend>
+      <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+    </fieldset>
+  </div>
+  <div class="wrap hero hero-text">
+    <h1>Keel reads your inbox, drafts the replies and shows the loops you left open. It cannot send. You press send.</h1>
+    <p class="lede">The brand kit for Keel, version 1. Everything below runs on the tokens that ship in <code>tokens.css</code>, so what you review here is what the app gets.</p>
+  </div>
+</header>
+<div class="waterline" role="presentation"></div>
+<div class="below">
+  <div class="hero-keel"><svg class="mark" viewBox="0 6 32 20" aria-hidden="true"><use href="#k-keel"/></svg></div>
+  <div class="wrap"><p>6 November 2026. For Kenneth's review. Nothing in the app has changed yet.</p></div>
+</div>
+
+<main class="wrap">
+
+<!-- ============================================================ positioning -->
+<section class="sec" id="positioning" aria-labelledby="h-pos">
+  <div class="sec-head"><h2 id="h-pos">Positioning</h2><p>One claim, five proofs, and a list of things the brand never says.</p></div>
+  <div class="sec-body">
+    <p class="quote">Reads and drafts. Cannot send.</p>
+    <div class="prose">
+      <p><strong>For</strong> a founder or solo exec with no human EA, whose inbox holds what an agent can't be allowed to mishandle: a raise in progress, investors and the board, client mail. They have refused, revoked or never granted an AI tool the right to send.</p>
+      <p><strong>The name.</strong> A keel is the part of a boat below the waterline. Nobody sees it, and it's why the boat stays upright and holds its course. The bulb at the bottom of the mark is ballast, in brass. Brass is the color of your decision everywhere in the product.</p>
+    </div>
+    <div>
+      <h3>What it claims, and where that's true today</h3>
+      <dl class="pairs">
+        <div><dt>It cannot send</dt><dd>The Google grant is read-only mail and calendar. A token with any other permission is revoked and refused.</dd></div>
+        <div><dt>It never picks a recipient</dt><dd>A reply goes to an address already in that thread's headers. The model never chooses who.</dd></div>
+        <div><dt>It won't invent</dt><dd>A missing date, amount or link becomes a fill-in, and a draft with a fill-in can't be approved.</dd></div>
+        <div><dt>It shows what it learned</dt><dd>Every fact it holds about you, with the mail it came from, editable and deletable.</dd></div>
+        <div><dt>It forgets bodies</dt><dd>Mail text is purged within 24 hours of drafting.</dd></div>
+        <div><dt class="not">Never claimed</dt><dd class="not">Faster or smarter than Duet, Fyxer or Gemini. Drift measurement (not built). "Bank-grade" anything. That it handles, clears or replies.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Personality: a founder's instrument, not a gadget</h3>
+      <dl class="pairs">
+        <div><dt>Calm</dt><dd>It reports, it doesn't react. A full inbox and an empty one get the same tone. <span class="not">Not cheerful, urgent or alarmed.</span></dd></div>
+        <div><dt>Exact</dt><dd>Numbers, names, times: 3 decisions, 2:15 PM, 6 days quiet. <span class="not">Not "a few things" or "soon".</span></dd></div>
+        <div><dt>Discreet</dt><dd>It says less than it knows. A push carries a count, never a name. <span class="not">Not chatty, no persona.</span></dd></div>
+        <div><dt>Accountable</dt><dd>It shows what it read, what it drafted, what it didn't do, and where each fact came from. <span class="not">Not "I've got you covered".</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ voice -->
+<section class="sec" id="voice" aria-labelledby="h-voice">
+  <div class="sec-head"><h2 id="h-voice">Voice and tone</h2><p>Nine rules, then the same moment written both ways.</p></div>
+  <div class="sec-body">
+    <ol class="rules">
+      <li><strong>Say what happened, then what's next.</strong> One fact, one action. Numbers beat adjectives.</li>
+      <li><strong>Claim exactly the grant.</strong> Keel reads, drafts, holds and opens in Gmail. It never sends, replies, handles or clears.</li>
+      <li><strong>"Nothing sent" where it's news.</strong> On pushes about drafts, on errors that touch mail, in the weekly receipt. Not as a sign-off everywhere.</li>
+      <li><strong>Keel, in the third person.</strong> Never "I". The founder is "you".</li>
+      <li><strong>Sentence case.</strong> No exclamation marks, emoji or all-caps words. No "AI", "magic", "supercharge", "effortless", "seamless", "unlock".</li>
+      <li><strong>Errors don't apologize.</strong> What happened, whether anything was sent, the one fix.</li>
+      <li><strong>Exact local times.</strong> "Keel reads again at 2:15 PM", not "shortly".</li>
+      <li><strong>Button and result share a word.</strong> Approve, Approved. Hold, Held. Kill, Killed. Open in Gmail, In Gmail.</li>
+      <li><strong>Two voices, two faces.</strong> Keel speaks in the sans. People, and drafts that go out under your name, are set in the serif.</li>
+    </ol>
+
+    <div>
+      <div class="dd-case">
+        <h3>Onboarding, first screen after sign-in</h3>
+        <div class="dd">
+          <div class="dd-item"><div class="dd-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg>Do</div><p>Keel can read your mail and calendar. It can't send, forward or delete anything; Google didn't give it that permission. Start the first read, and in about a minute you'll see what's waiting on you.</p></div>
+          <div class="dd-item dont"><div class="dd-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-x"/></svg>Don't</div><p>Welcome aboard! Your AI chief of staff is ready to supercharge your inbox. Let's go!</p></div>
+        </div>
+        <p class="dd-why">It names the permission in plain words, says what happens next and how long it takes. The other is a persona selling itself.</p>
+      </div>
+      <div class="dd-case">
+        <h3>Push notification</h3>
+        <div class="dd">
+          <div class="dd-item"><div class="dd-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg>Do</div><p><b>Keel</b><br>3 decisions drafted, nothing sent.</p></div>
+          <div class="dd-item dont"><div class="dd-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-x"/></svg>Don't</div><p><b>Inés Moreau needs you</b><br>Your investor is waiting on the term sheet. Reply now before it's too late.</p></div>
+        </div>
+        <p class="dd-why">A push lands on a lock screen. It carries a count, never a name, subject or quote, and it never invents urgency. The real deadline waits inside the app, behind your lock.</p>
+      </div>
+      <div class="dd-case">
+        <h3>Empty state</h3>
+        <div class="dd">
+          <div class="dd-item"><div class="dd-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg>Do</div><p>Nothing is waiting on you. Keel reads again at 2:15 PM.<br><span style="color:var(--k-ink-3)">Last read at 2:00 PM: 41 new messages, none needed you.</span></p></div>
+          <div class="dd-item dont"><div class="dd-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-x"/></svg>Don't</div><p>Inbox zero! You're crushing it.</p></div>
+        </div>
+        <p class="dd-why">It proves Keel looked, says how much it read, and says when it looks next. Praise isn't information.</p>
+      </div>
+      <div class="dd-case">
+        <h3>Error</h3>
+        <div class="dd">
+          <div class="dd-item"><div class="dd-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg>Do</div><p>Google ended Keel's access on Thursday at 9:12 AM. Keel can't read new mail until you reconnect. Nothing was sent.<br><b>Reconnect Google</b></p></div>
+          <div class="dd-item dont"><div class="dd-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-x"/></svg>Don't</div><p>Oops! Something went wrong. Please try again later.</p></div>
+        </div>
+        <p class="dd-why">What happened and when, what it means, the reassurance that's actually true, and one fix named by its verb.</p>
+      </div>
+    </div>
+
+    <div>
+      <h3>Naming</h3>
+      <dl class="pairs">
+        <div><dt>Keel</dt><dd>Capital K, the rest lowercase. Never KEEL, Keel AI, Keel.ai or "the Keel". Lowercase only where the medium forces it: code, URLs, file names.</dd></div>
+        <div><dt>The wordmark</dt><dd>It's a drawing. Never retype it in a font. In running text, "Keel" in the text face is right.</dd></div>
+        <div><dt>decision</dt><dd>One thing Keel drafted for you: a reply, a calendar move or a nudge.</dd></div>
+        <div><dt>Approve, Hold, Kill</dt><dd>The three controls. Their results: In Gmail, Approved, Held, Killed.</dd></div>
+        <div><dt>fill-in</dt><dd>A blank Keel refused to guess. A draft with one can't be approved.</dd></div>
+        <div><dt>Pages</dt><dd>The queue. What Keel knows about you. Still open in your head. The weekly receipt. Permissions.</dd></div>
+        <div><dt class="not">Not used in the product</dt><dd class="not">Assistant, agent, bot, copilot. "Inbox chief of staff" is for the positioning line only.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ logo -->
+<section class="sec" id="logo" aria-labelledby="h-logo">
+  <div class="sec-head"><h2 id="h-logo">Logo</h2><p>A waterline, a raked fin, and a brass ballast bulb. Hand-drawn on a 32-unit grid. No font outlines, nothing traced.</p></div>
+  <div class="sec-body">
+    <div class="tiles">
+      <figure class="tile t-dark"><svg class="mark" viewBox="0 3 97 26" role="img" aria-label="Keel lockup on dark"><use href="#k-lock"/></svg><figcaption>On dark. <code>keel-lockup-on-dark.svg</code></figcaption></figure>
+      <figure class="tile t-light"><svg class="mark" viewBox="0 3 97 26" role="img" aria-label="Keel lockup, primary"><use href="#k-lock"/></svg><figcaption>Primary, on light. <code>keel-lockup.svg</code></figcaption></figure>
+      <figure class="tile t-tide"><svg class="mark mark-mono" viewBox="0 3 97 26" role="img" aria-label="Keel lockup, mono"><use href="#k-lock"/></svg><figcaption>Mono, one color, bulb included. <code>keel-lockup-mono.svg</code></figcaption></figure>
+      <figure class="tile t-light t-paper"><svg class="mark mark-mono" viewBox="0 3 97 26" role="img" aria-label="Keel lockup, mono in ink"><use href="#k-lock"/></svg><figcaption>Mono in ink, for print and fax-grade copies.</figcaption></figure>
+    </div>
+
+    <div class="construct">
+      <svg class="grid-mark" viewBox="0 0 32 32" role="img" aria-label="Keel symbol on its 32-unit construction grid">
+        <g class="g">
+          <path d="M0 0H32M0 2H32M0 4H32M0 6H32M0 8H32M0 10H32M0 12H32M0 14H32M0 16H32M0 18H32M0 20H32M0 22H32M0 24H32M0 26H32M0 28H32M0 30H32M0 32H32"/>
+          <path d="M0 0V32M2 0V32M4 0V32M6 0V32M8 0V32M10 0V32M12 0V32M14 0V32M16 0V32M18 0V32M20 0V32M22 0V32M24 0V32M26 0V32M28 0V32M30 0V32M32 0V32"/>
+        </g>
+        <g class="mark" style="color:var(--k-ink); --bal:var(--k-ballast)"><use href="#k-sym"/></g>
+        <path class="g2" d="M11 8L14 20.5M19 8L18 20.5M16 0V32"/>
+      </svg>
+      <div class="specs">
+        <p><b>Waterline</b> 28 by 2 units. It is the surface: what you see of your day.</p>
+        <p><b>Fin</b> 8 units wide at the top, 4 at the root, leading edge raked 3 aft. It hangs 2 units below the line, so the line reads on its own at any size.</p>
+        <p><b>Bulb</b> 23 by 6, nose forward, tail drawn to a point. Brass, because ballast is what keeps the boat upright, and in Keel what keeps things upright is your decision.</p>
+        <p><b>Wordmark</b> Drawn letters, one weight (3.4 units at a 24-unit cap height), flat terminals. The crossbars of both e's sit dead level: the waterline again.</p>
+        <p><b>At 16 px</b> a unit is half a pixel, so every straight edge lands on a whole pixel. Below 24 px, use the redrawn favicon.</p>
+      </div>
+    </div>
+
+    <div>
+      <h3>Sizes</h3>
+      <div class="ladder">
+        <figure><svg class="mark" width="64" height="64" viewBox="0 0 32 32" aria-hidden="true"><use href="#k-sym"/></svg><figcaption>64</figcaption></figure>
+        <figure><svg class="mark" width="48" height="48" viewBox="0 0 32 32" aria-hidden="true"><use href="#k-sym"/></svg><figcaption>48</figcaption></figure>
+        <figure><svg class="mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><use href="#k-sym"/></svg><figcaption>32</figcaption></figure>
+        <figure><svg class="mark" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><use href="#k-sym"/></svg><figcaption>24</figcaption></figure>
+        <figure>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <rect width="16" height="16" rx="3.5" fill="#091d1f"/><rect y="4" width="16" height="1" fill="#e7f1ee"/><path d="M5.5 6H9.5L9 10.25H7Z" fill="#e7f1ee"/>
+            <path d="M2.5 11.5C2.5 10.65 3.3 10 4.25 10H9.5C11.3 10 12.9 10.7 14 11.5C12.9 12.3 11.3 13 9.5 13H4.25C3.3 13 2.5 12.35 2.5 11.5Z" fill="#e4bb65"/>
+          </svg>
+          <figcaption>16, favicon</figcaption>
+        </figure>
+        <figure><svg class="mark" width="144" height="39" viewBox="0 3 97 26" aria-hidden="true"><use href="#k-lock"/></svg><figcaption>Lockup 144</figcaption></figure>
+        <figure><svg class="mark" width="72" height="19" viewBox="0 3 97 26" aria-hidden="true"><use href="#k-lock"/></svg><figcaption>Lockup 72, the minimum</figcaption></figure>
+      </div>
+    </div>
+
+    <div>
+      <h3>Clear space: the bulb's height on every side</h3>
+      <div class="clear"><div class="clear-box"><svg class="mark" viewBox="0 3 97 26" aria-hidden="true"><use href="#k-lock"/></svg></div></div>
+    </div>
+
+    <div>
+      <h3>Don't</h3>
+      <div class="misuse">
+        <figure><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-14 16 16)"><use href="#k-sym"/></g></svg><figcaption><span>Don't tilt it.</span> It's a plumb line.</figcaption></figure>
+        <figure><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" style="--bal: var(--k-kill)"><use href="#k-sym"/></svg><figcaption><span>Don't recolor the bulb.</span> Brass or mono.</figcaption></figure>
+        <figure><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#k-sym"/><path d="M2 29.5c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0 4.7-1.6 7 0 4.7 1.6 7 0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><figcaption><span>Don't add waves,</span> a hull, a sail or an anchor.</figcaption></figure>
+        <figure><div class="serif-k" aria-hidden="true">KEEL</div><figcaption><span>Don't retype it</span> or set it in caps.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ icon + splash -->
+<section class="sec" id="icon" aria-labelledby="h-icon">
+  <div class="sec-head"><h2 id="h-icon">App icon and splash</h2><p>The waterline runs edge to edge so every mask the OS cuts meets it. Everything else stays inside the safe circle.</p></div>
+  <div class="sec-body">
+    <div class="icons">
+      <figure><div class="safe-wrap safe"><div class="icon-shape" style="border-radius:0"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#k-icon"/></svg></div></div><figcaption>Full bleed, safe zone</figcaption></figure>
+      <figure><div class="icon-shape s-squircle"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#k-icon"/></svg></div><figcaption>iOS</figcaption></figure>
+      <figure><div class="icon-shape s-circle"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#k-icon"/></svg></div><figcaption>Android circle</figcaption></figure>
+      <figure><div class="icon-shape s-teardrop"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#k-icon"/></svg></div><figcaption>Android teardrop</figcaption></figure>
+    </div>
+    <p class="note">The bulb's far corner is 163 px from center against a 204.8 px safe radius. Above the line is <code>surface</code>, below it the page color: the keel hangs in the deeper water. Files: <code>keel-app-icon-maskable.svg</code>, <code>keel-app-icon.svg</code>, <code>keel-favicon-16.svg</code>.</p>
+
+    <div class="splash-row">
+      <div class="phone" role="img" aria-label="Installed-app splash screen: the waterline across the screen, the keel beneath it, and the line Reads and drafts. Cannot send.">
+        <div class="p-above"></div>
+        <div class="p-line"></div>
+        <div class="p-keel"><svg class="mark" viewBox="0 6 32 20" aria-hidden="true"><use href="#k-keel"/></svg></div>
+        <div class="p-foot">Reads and drafts. Cannot send.</div>
+        <div class="p-bar"></div>
+      </div>
+      <div class="splash-notes">
+        <h3>Installed-app splash</h3>
+        <p>Background <code>#091d1f</code>, the manifest's <code>background_color</code> and <code>theme_color</code>. The waterline crosses the screen at 40% of its height, and the keel hangs centered beneath it. One line at the bottom, in <code>ink-3</code>.</p>
+        <p>No spinner, no animated tagline. When the queue is ready, the line stays where it is and the queue fades up beneath it over 480 ms. Under reduced motion it's a 120 ms cross-fade.</p>
+        <p class="note">iOS needs <code>apple-touch-startup-image</code> PNGs per device size. Android builds its splash from the icon and <code>background_color</code>. Both get rasterized from these SVGs with <code>next/og</code> when the app adopts the kit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ color -->
+<section class="sec" id="color" aria-labelledby="h-color">
+  <div class="sec-head"><h2 id="h-color">Color</h2><p>Authored in OKLCH, shipped with an sRGB hex fallback. Dark is home: the installed app, the splash, the icon. Light follows the system.</p></div>
+  <div class="sec-body">
+    <div class="brass-rule">
+      <div class="demo">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#k-sym"/></svg>
+        <span class="btn btn-approve" aria-hidden="true">Approve</span>
+      </div>
+      <p><strong>Brass marks your decision, and nothing else.</strong> It fills Approve, draws the focus ring, and is the ballast in the mark. It's never decoration, a link color or a highlight, and there's one brass fill per screen. Tide blue means held or waiting. Coral means killed or wrong: calm, never alarm red. The harbor neutrals carry a teal tint, never pure black or grey.</p>
+    </div>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="Color tokens">
+<!-- @swatches:start -->
+<table class="swatches"><caption class="sr-only">Color tokens, dark and light</caption><thead><tr><th scope="col">Role</th><th scope="col">Dark (home)</th><th scope="col">Light</th></tr></thead><tbody>
+<tr><th scope="row"><code>--k-bg</code><span class="sw-desc">Page. Harbor water at night.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#091d1f;background:oklch(0.215 0.026 205)"></span><span class="sw-val"><code>oklch(0.215 0.026 205)</code><code>#091d1f</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#f1f7f7;background:oklch(0.972 0.006 195)"></span><span class="sw-val"><code>oklch(0.972 0.006 195)</code><code>#f1f7f7</code></span></td></tr>
+<tr><th scope="row"><code>--k-bg-sunk</code><span class="sw-desc">Below the waterline: window chrome, tab strip, inactive wells.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#051416;background:oklch(0.18 0.022 205)"></span><span class="sw-val"><code>oklch(0.18 0.022 205)</code><code>#051416</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#e5eded;background:oklch(0.94 0.009 195)"></span><span class="sw-val"><code>oklch(0.94 0.009 195)</code><code>#e5eded</code></span></td></tr>
+<tr><th scope="row"><code>--k-surface</code><span class="sw-desc">Panels, cards, the active tab.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#0f2628;background:oklch(0.25 0.029 205)"></span><span class="sw-val"><code>oklch(0.25 0.029 205)</code><code>#0f2628</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#fafcfc;background:oklch(0.99 0.003 195)"></span><span class="sw-val"><code>oklch(0.99 0.003 195)</code><code>#fafcfc</code></span></td></tr>
+<tr><th scope="row"><code>--k-surface-raised</code><span class="sw-desc">The draft sheet, the current queue row, notifications.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#173033;background:oklch(0.29 0.031 205)"></span><span class="sw-val"><code>oklch(0.29 0.031 205)</code><code>#173033</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#ffffff;background:oklch(1 0 0)"></span><span class="sw-val"><code>oklch(1 0 0)</code><code>#ffffff</code></span></td></tr>
+<tr><th scope="row"><code>--k-line</code><span class="sw-desc">Hairlines and dividers. Decorative only: never the only cue.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#2a4245;background:oklch(0.36 0.03 205)"></span><span class="sw-val"><code>oklch(0.36 0.03 205)</code><code>#2a4245</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#d3dddd;background:oklch(0.89 0.011 200)"></span><span class="sw-val"><code>oklch(0.89 0.011 200)</code><code>#d3dddd</code></span></td></tr>
+<tr><th scope="row"><code>--k-line-strong</code><span class="sw-desc">Control edges (inputs, outlined buttons). 3:1 or better on every surface.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#638182;background:oklch(0.58 0.034 200)"></span><span class="sw-val"><code>oklch(0.58 0.034 200)</code><code>#638182</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#708587;background:oklch(0.6 0.024 205)"></span><span class="sw-val"><code>oklch(0.6 0.024 205)</code><code>#708587</code></span></td></tr>
+<tr><th scope="row"><code>--k-ink</code><span class="sw-desc">Primary text.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#e7f1ee;background:oklch(0.95 0.012 175)"></span><span class="sw-val"><code>oklch(0.95 0.012 175)</code><code>#e7f1ee</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#0e262a;background:oklch(0.25 0.03 210)"></span><span class="sw-val"><code>oklch(0.25 0.03 210)</code><code>#0e262a</code></span></td></tr>
+<tr><th scope="row"><code>--k-ink-2</code><span class="sw-desc">Secondary text: who, why, the lede.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#b8ccc9;background:oklch(0.83 0.022 185)"></span><span class="sw-val"><code>oklch(0.83 0.022 185)</code><code>#b8ccc9</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#364c50;background:oklch(0.4 0.028 210)"></span><span class="sw-val"><code>oklch(0.4 0.028 210)</code><code>#364c50</code></span></td></tr>
+<tr><th scope="row"><code>--k-ink-3</code><span class="sw-desc">Tertiary text: timestamps, captions, meta.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#93aaa8;background:oklch(0.72 0.026 190)"></span><span class="sw-val"><code>oklch(0.72 0.026 190)</code><code>#93aaa8</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#52686b;background:oklch(0.5 0.026 208)"></span><span class="sw-val"><code>oklch(0.5 0.026 208)</code><code>#52686b</code></span></td></tr>
+<tr><th scope="row"><code>--k-accent</code><span class="sw-desc">Brass. Fill of the one control that carries the person's decision (Approve), and the ballast in the mark. Nowhere else.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#e4bb65;background:oklch(0.81 0.115 84)"></span><span class="sw-val"><code>oklch(0.81 0.115 84)</code><code>#e4bb65</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#e3ad4b;background:oklch(0.78 0.13 80)"></span><span class="sw-val"><code>oklch(0.78 0.13 80)</code><code>#e3ad4b</code></span></td></tr>
+<tr><th scope="row"><code>--k-accent-hover</code><span class="sw-desc">Approve, hovered.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#eec976;background:oklch(0.85 0.11 86)"></span><span class="sw-val"><code>oklch(0.85 0.11 86)</code><code>#eec976</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#d99f36;background:oklch(0.74 0.135 78)"></span><span class="sw-val"><code>oklch(0.74 0.135 78)</code><code>#d99f36</code></span></td></tr>
+<tr><th scope="row"><code>--k-on-accent</code><span class="sw-desc">Text and icons on brass.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#2d1f05;background:oklch(0.25 0.045 78)"></span><span class="sw-val"><code>oklch(0.25 0.045 78)</code><code>#2d1f05</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#2c1b04;background:oklch(0.24 0.045 72)"></span><span class="sw-val"><code>oklch(0.24 0.045 72)</code><code>#2c1b04</code></span></td></tr>
+<tr><th scope="row"><code>--k-accent-edge</code><span class="sw-desc">Edge of the Approve fill. In dark the fill itself clears 3:1, so the edge is the fill.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#e4bb65;background:oklch(0.81 0.115 84)"></span><span class="sw-val"><code>oklch(0.81 0.115 84)</code><code>#e4bb65</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#ac731a;background:oklch(0.6 0.12 72)"></span><span class="sw-val"><code>oklch(0.6 0.12 72)</code><code>#ac731a</code></span></td></tr>
+<tr><th scope="row"><code>--k-accent-text</code><span class="sw-desc">Brass as text: approved state, fill-in markers, inline actions.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#e4bb65;background:oklch(0.81 0.115 84)"></span><span class="sw-val"><code>oklch(0.81 0.115 84)</code><code>#e4bb65</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#875814;background:oklch(0.5 0.1 70)"></span><span class="sw-val"><code>oklch(0.5 0.1 70)</code><code>#875814</code></span></td></tr>
+<tr><th scope="row"><code>--k-hold</code><span class="sw-desc">Tide blue. Held, waiting, informational.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#90c2e3;background:oklch(0.79 0.07 238)"></span><span class="sw-val"><code>oklch(0.79 0.07 238)</code><code>#90c2e3</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#296086;background:oklch(0.47 0.085 242)"></span><span class="sw-val"><code>oklch(0.47 0.085 242)</code><code>#296086</code></span></td></tr>
+<tr><th scope="row"><code>--k-hold-tint</code><span class="sw-desc">Background of a held row or an info banner.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#183440;background:oklch(0.31 0.04 228)"></span><span class="sw-val"><code>oklch(0.31 0.04 228)</code><code>#183440</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#e2f1fa;background:oklch(0.95 0.02 235)"></span><span class="sw-val"><code>oklch(0.95 0.02 235)</code><code>#e2f1fa</code></span></td></tr>
+<tr><th scope="row"><code>--k-kill</code><span class="sw-desc">Coral. Killed, destructive, errors. Calm, never alarm red.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#ef958e;background:oklch(0.76 0.11 25)"></span><span class="sw-val"><code>oklch(0.76 0.11 25)</code><code>#ef958e</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#a73e37;background:oklch(0.51 0.14 27)"></span><span class="sw-val"><code>oklch(0.51 0.14 27)</code><code>#a73e37</code></span></td></tr>
+<tr><th scope="row"><code>--k-kill-tint</code><span class="sw-desc">Background of an error banner.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#422424;background:oklch(0.30 0.045 20)"></span><span class="sw-val"><code>oklch(0.30 0.045 20)</code><code>#422424</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#ffebe9;background:oklch(0.955 0.022 25)"></span><span class="sw-val"><code>oklch(0.955 0.022 25)</code><code>#ffebe9</code></span></td></tr>
+<tr><th scope="row"><code>--k-fill-in</code><span class="sw-desc">Background of a [[fill: ...]] marker in a draft. The draft cannot be approved while one remains.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#4c3a13;background:oklch(0.36 0.06 84)"></span><span class="sw-val"><code>oklch(0.36 0.06 84)</code><code>#4c3a13</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#f9e6bb;background:oklch(0.93 0.06 88)"></span><span class="sw-val"><code>oklch(0.93 0.06 88)</code><code>#f9e6bb</code></span></td></tr>
+<tr><th scope="row"><code>--k-fill-in-ink</code><span class="sw-desc">Text of a fill-in marker.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#f7db98;background:oklch(0.90 0.09 88)"></span><span class="sw-val"><code>oklch(0.90 0.09 88)</code><code>#f7db98</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#643e03;background:oklch(0.4 0.085 70)"></span><span class="sw-val"><code>oklch(0.4 0.085 70)</code><code>#643e03</code></span></td></tr>
+<tr><th scope="row"><code>--k-focus</code><span class="sw-desc">Focus ring, 2px, offset 2px.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#e4bb65;background:oklch(0.81 0.115 84)"></span><span class="sw-val"><code>oklch(0.81 0.115 84)</code><code>#e4bb65</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#875814;background:oklch(0.5 0.1 70)"></span><span class="sw-val"><code>oklch(0.5 0.1 70)</code><code>#875814</code></span></td></tr>
+<tr><th scope="row"><code>--k-ballast</code><span class="sw-desc">The ballast (bulb) of the mark. Same brass as Approve: in every composition, brass marks the person's decision.</span></th><td class="sw-cell"><span class="sw-chip" style="background:#e4bb65;background:oklch(0.81 0.115 84)"></span><span class="sw-val"><code>oklch(0.81 0.115 84)</code><code>#e4bb65</code></span></td><td class="sw-cell"><span class="sw-chip" style="background:#b27617;background:oklch(0.615 0.125 72)"></span><span class="sw-val"><code>oklch(0.615 0.125 72)</code><code>#b27617</code></span></td></tr>
+</tbody></table>
+<!-- @swatches:end -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ contrast -->
+<section class="sec" id="contrast" aria-labelledby="h-cx">
+  <div class="sec-head"><h2 id="h-cx">Contrast</h2><p>Measured on the shipped 8-bit hex with WCAG 2.2 relative luminance, floored to two decimals so a fail never rounds into a pass.</p></div>
+  <div class="sec-body">
+    <div class="prose">
+      <p>Every text pair clears <strong>AA (4.5:1)</strong> in both themes, and most clear AAA (7:1). Control edges, the focus ring and the mark clear <strong>3:1</strong>. The lowest text pair is light <code>ink-3</code> on <code>bg-sunk</code> at 4.97. Brass on white is a pale shape at 1.87:1, so in light mode Approve carries a 1 px <code>accent-edge</code> boundary that measures 3.71 or better.</p>
+      <p><code>node tools/build-tokens.mjs --check</code> exits 1 if any pair falls under its floor.</p>
+    </div>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="Contrast ratios">
+<!-- @contrast:start -->
+<table class="contrast"><caption class="sr-only">Measured WCAG 2.2 contrast ratios</caption><thead><tr><th scope="col">Pair</th><th scope="col">Floor</th><th scope="col">Dark</th><th scope="col">Light</th></tr></thead><tbody>
+<tr><th scope="row"><code>ink</code> on <code>bg</code></th><td>4.5</td><td><span class="cx-sample" style="color:#e7f1ee;background:#091d1f">Aa</span><b>15.08</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#0e262a;background:#f1f7f7">Aa</span><b>14.58</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>ink</code> on <code>bg-sunk</code></th><td>4.5</td><td><span class="cx-sample" style="color:#e7f1ee;background:#051416">Aa</span><b>16.29</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#0e262a;background:#e5eded">Aa</span><b>13.29</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>ink</code> on <code>surface</code></th><td>4.5</td><td><span class="cx-sample" style="color:#e7f1ee;background:#0f2628">Aa</span><b>13.71</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#0e262a;background:#fafcfc">Aa</span><b>15.34</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>ink</code> on <code>surface-raised</code></th><td>4.5</td><td><span class="cx-sample" style="color:#e7f1ee;background:#173033">Aa</span><b>12.08</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#0e262a;background:#ffffff">Aa</span><b>15.79</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>ink-2</code> on <code>bg</code></th><td>4.5</td><td><span class="cx-sample" style="color:#b8ccc9;background:#091d1f">Aa</span><b>10.37</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#364c50;background:#f1f7f7">Aa</span><b>8.40</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>ink-2</code> on <code>bg-sunk</code></th><td>4.5</td><td><span class="cx-sample" style="color:#b8ccc9;background:#051416">Aa</span><b>11.19</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#364c50;background:#e5eded">Aa</span><b>7.66</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>ink-2</code> on <code>surface</code></th><td>4.5</td><td><span class="cx-sample" style="color:#b8ccc9;background:#0f2628">Aa</span><b>9.42</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#364c50;background:#fafcfc">Aa</span><b>8.84</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>ink-2</code> on <code>surface-raised</code></th><td>4.5</td><td><span class="cx-sample" style="color:#b8ccc9;background:#173033">Aa</span><b>8.30</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#364c50;background:#ffffff">Aa</span><b>9.10</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>ink-3</code> on <code>bg</code></th><td>4.5</td><td><span class="cx-sample" style="color:#93aaa8;background:#091d1f">Aa</span><b>7.08</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#52686b;background:#f1f7f7">Aa</span><b>5.45</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>ink-3</code> on <code>bg-sunk</code></th><td>4.5</td><td><span class="cx-sample" style="color:#93aaa8;background:#051416">Aa</span><b>7.65</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#52686b;background:#e5eded">Aa</span><b>4.97</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>ink-3</code> on <code>surface</code></th><td>4.5</td><td><span class="cx-sample" style="color:#93aaa8;background:#0f2628">Aa</span><b>6.44</b><span class="cx-grade">AA</span></td><td><span class="cx-sample" style="color:#52686b;background:#fafcfc">Aa</span><b>5.74</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>ink-3</code> on <code>surface-raised</code></th><td>4.5</td><td><span class="cx-sample" style="color:#93aaa8;background:#173033">Aa</span><b>5.67</b><span class="cx-grade">AA</span></td><td><span class="cx-sample" style="color:#52686b;background:#ffffff">Aa</span><b>5.91</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>accent-text</code> on <code>bg</code></th><td>4.5</td><td><span class="cx-sample" style="color:#e4bb65;background:#091d1f">Aa</span><b>9.60</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#875814;background:#f1f7f7">Aa</span><b>5.64</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>accent-text</code> on <code>surface</code></th><td>4.5</td><td><span class="cx-sample" style="color:#e4bb65;background:#0f2628">Aa</span><b>8.72</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#875814;background:#fafcfc">Aa</span><b>5.93</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>accent-text</code> on <code>surface-raised</code></th><td>4.5</td><td><span class="cx-sample" style="color:#e4bb65;background:#173033">Aa</span><b>7.69</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#875814;background:#ffffff">Aa</span><b>6.11</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>hold</code> on <code>bg</code></th><td>4.5</td><td><span class="cx-sample" style="color:#90c2e3;background:#091d1f">Aa</span><b>9.12</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#296086;background:#f1f7f7">Aa</span><b>6.23</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>hold</code> on <code>surface</code></th><td>4.5</td><td><span class="cx-sample" style="color:#90c2e3;background:#0f2628">Aa</span><b>8.29</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#296086;background:#fafcfc">Aa</span><b>6.55</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>hold</code> on <code>surface-raised</code></th><td>4.5</td><td><span class="cx-sample" style="color:#90c2e3;background:#173033">Aa</span><b>7.30</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#296086;background:#ffffff">Aa</span><b>6.74</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>hold</code> on <code>hold-tint</code></th><td>4.5</td><td><span class="cx-sample" style="color:#90c2e3;background:#183440">Aa</span><b>6.86</b><span class="cx-grade">AA</span></td><td><span class="cx-sample" style="color:#296086;background:#e2f1fa">Aa</span><b>5.84</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>kill</code> on <code>bg</code></th><td>4.5</td><td><span class="cx-sample" style="color:#ef958e;background:#091d1f">Aa</span><b>7.75</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#a73e37;background:#f1f7f7">Aa</span><b>5.72</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>kill</code> on <code>surface</code></th><td>4.5</td><td><span class="cx-sample" style="color:#ef958e;background:#0f2628">Aa</span><b>7.04</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#a73e37;background:#fafcfc">Aa</span><b>6.02</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>kill</code> on <code>surface-raised</code></th><td>4.5</td><td><span class="cx-sample" style="color:#ef958e;background:#173033">Aa</span><b>6.21</b><span class="cx-grade">AA</span></td><td><span class="cx-sample" style="color:#a73e37;background:#ffffff">Aa</span><b>6.19</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>kill</code> on <code>kill-tint</code></th><td>4.5</td><td><span class="cx-sample" style="color:#ef958e;background:#422424">Aa</span><b>6.20</b><span class="cx-grade">AA</span></td><td><span class="cx-sample" style="color:#a73e37;background:#ffebe9">Aa</span><b>5.40</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>ink</code> on <code>hold-tint</code></th><td>4.5</td><td><span class="cx-sample" style="color:#e7f1ee;background:#183440">Aa</span><b>11.35</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#0e262a;background:#e2f1fa">Aa</span><b>13.68</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>ink</code> on <code>kill-tint</code></th><td>4.5</td><td><span class="cx-sample" style="color:#e7f1ee;background:#422424">Aa</span><b>12.06</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#0e262a;background:#ffebe9">Aa</span><b>13.77</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>on-accent</code> on <code>accent</code></th><td>4.5</td><td><span class="cx-sample" style="color:#2d1f05;background:#e4bb65">Aa</span><b>8.85</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#2c1b04;background:#e3ad4b">Aa</span><b>8.17</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>on-accent</code> on <code>accent-hover</code></th><td>4.5</td><td><span class="cx-sample" style="color:#2d1f05;background:#eec976">Aa</span><b>10.11</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#2c1b04;background:#d99f36">Aa</span><b>7.08</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>fill-in-ink</code> on <code>fill-in</code></th><td>4.5</td><td><span class="cx-sample" style="color:#f7db98;background:#4c3a13">Aa</span><b>8.08</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#643e03;background:#f9e6bb">Aa</span><b>7.64</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>line-strong</code> on <code>bg</code></th><td>3</td><td><span class="cx-sample" style="color:#638182;background:#091d1f">&#9632;&#9632;</span><b>4.13</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#708587;background:#f1f7f7">&#9632;&#9632;</span><b>3.59</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>line-strong</code> on <code>surface</code></th><td>3</td><td><span class="cx-sample" style="color:#638182;background:#0f2628">&#9632;&#9632;</span><b>3.75</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#708587;background:#fafcfc">&#9632;&#9632;</span><b>3.78</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>line-strong</code> on <code>surface-raised</code></th><td>3</td><td><span class="cx-sample" style="color:#638182;background:#173033">&#9632;&#9632;</span><b>3.31</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#708587;background:#ffffff">&#9632;&#9632;</span><b>3.89</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>focus</code> on <code>bg</code></th><td>3</td><td><span class="cx-sample" style="color:#e4bb65;background:#091d1f">&#9632;&#9632;</span><b>9.60</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#875814;background:#f1f7f7">&#9632;&#9632;</span><b>5.64</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>focus</code> on <code>surface</code></th><td>3</td><td><span class="cx-sample" style="color:#e4bb65;background:#0f2628">&#9632;&#9632;</span><b>8.72</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#875814;background:#fafcfc">&#9632;&#9632;</span><b>5.93</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>focus</code> on <code>surface-raised</code></th><td>3</td><td><span class="cx-sample" style="color:#e4bb65;background:#173033">&#9632;&#9632;</span><b>7.69</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#875814;background:#ffffff">&#9632;&#9632;</span><b>6.11</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>ballast</code> on <code>bg</code></th><td>3</td><td><span class="cx-sample" style="color:#e4bb65;background:#091d1f">&#9632;&#9632;</span><b>9.60</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#b27617;background:#f1f7f7">&#9632;&#9632;</span><b>3.52</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>ballast</code> on <code>surface</code></th><td>3</td><td><span class="cx-sample" style="color:#e4bb65;background:#0f2628">&#9632;&#9632;</span><b>8.72</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#b27617;background:#fafcfc">&#9632;&#9632;</span><b>3.71</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>ballast</code> on <code>surface-raised</code></th><td>3</td><td><span class="cx-sample" style="color:#e4bb65;background:#173033">&#9632;&#9632;</span><b>7.69</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#b27617;background:#ffffff">&#9632;&#9632;</span><b>3.82</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>accent-text</code> on <code>bg-sunk</code></th><td>4.5</td><td><span class="cx-sample" style="color:#e4bb65;background:#051416">Aa</span><b>10.37</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#875814;background:#e5eded">Aa</span><b>5.14</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>hold</code> on <code>bg-sunk</code></th><td>4.5</td><td><span class="cx-sample" style="color:#90c2e3;background:#051416">Aa</span><b>9.84</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#296086;background:#e5eded">Aa</span><b>5.67</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>kill</code> on <code>bg-sunk</code></th><td>4.5</td><td><span class="cx-sample" style="color:#ef958e;background:#051416">Aa</span><b>8.37</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#a73e37;background:#e5eded">Aa</span><b>5.21</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>ink-2</code> on <code>hold-tint</code></th><td>4.5</td><td><span class="cx-sample" style="color:#b8ccc9;background:#183440">Aa</span><b>7.80</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#364c50;background:#e2f1fa">Aa</span><b>7.88</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>ink-2</code> on <code>kill-tint</code></th><td>4.5</td><td><span class="cx-sample" style="color:#b8ccc9;background:#422424">Aa</span><b>8.29</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#364c50;background:#ffebe9">Aa</span><b>7.93</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>ink-3</code> on <code>hold-tint</code></th><td>4.5</td><td><span class="cx-sample" style="color:#93aaa8;background:#183440">Aa</span><b>5.33</b><span class="cx-grade">AA</span></td><td><span class="cx-sample" style="color:#52686b;background:#e2f1fa">Aa</span><b>5.12</b><span class="cx-grade">AA</span></td></tr>
+<tr><th scope="row"><code>ink</code> on <code>fill-in</code></th><td>4.5</td><td><span class="cx-sample" style="color:#e7f1ee;background:#4c3a13">Aa</span><b>9.47</b><span class="cx-grade">AAA</span></td><td><span class="cx-sample" style="color:#0e262a;background:#f9e6bb">Aa</span><b>12.83</b><span class="cx-grade">AAA</span></td></tr>
+<tr><th scope="row"><code>line-strong</code> on <code>bg-sunk</code></th><td>3</td><td><span class="cx-sample" style="color:#638182;background:#051416">&#9632;&#9632;</span><b>4.46</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#708587;background:#e5eded">&#9632;&#9632;</span><b>3.27</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>focus</code> on <code>bg-sunk</code></th><td>3</td><td><span class="cx-sample" style="color:#e4bb65;background:#051416">&#9632;&#9632;</span><b>10.37</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#875814;background:#e5eded">&#9632;&#9632;</span><b>5.14</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>ballast</code> on <code>bg-sunk</code></th><td>3</td><td><span class="cx-sample" style="color:#e4bb65;background:#051416">&#9632;&#9632;</span><b>10.37</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#b27617;background:#e5eded">&#9632;&#9632;</span><b>3.21</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>accent-edge</code> on <code>bg</code></th><td>3</td><td><span class="cx-sample" style="color:#e4bb65;background:#091d1f">&#9632;&#9632;</span><b>9.60</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#ac731a;background:#f1f7f7">&#9632;&#9632;</span><b>3.71</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>accent-edge</code> on <code>surface</code></th><td>3</td><td><span class="cx-sample" style="color:#e4bb65;background:#0f2628">&#9632;&#9632;</span><b>8.72</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#ac731a;background:#fafcfc">&#9632;&#9632;</span><b>3.90</b><span class="cx-grade">AA non-text</span></td></tr>
+<tr><th scope="row"><code>accent-edge</code> on <code>surface-raised</code></th><td>3</td><td><span class="cx-sample" style="color:#e4bb65;background:#173033">&#9632;&#9632;</span><b>7.69</b><span class="cx-grade">AA non-text</span></td><td><span class="cx-sample" style="color:#ac731a;background:#ffffff">&#9632;&#9632;</span><b>4.02</b><span class="cx-grade">AA non-text</span></td></tr>
+</tbody></table>
+<!-- @contrast:end -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ type -->
+<section class="sec" id="type" aria-labelledby="h-type">
+  <div class="sec-head"><h2 id="h-type">Type</h2><p>System faces, no web font. Keel speaks in the sans. People speak in the serif.</p></div>
+  <div class="sec-body">
+    <div class="voices">
+      <div class="voice"><span class="who">Keel's voice: the system sans (SF Pro, Segoe UI Variable, Roboto)</span><p class="k-say">3 decisions drafted while you were away. Nothing sent.</p></div>
+      <div class="voice"><span class="who">Your words and theirs: the system serif (New York, Sitka, Charter)</span>
+        <div class="letter"><p>Hi Inés, thanks for the redline. One investor seat as written works for us.</p><p>On the observer seat, can we take that up after the close? I can talk <span class="fill">fill: a day and time</span>.</p></div>
+      </div>
+    </div>
+    <div class="prose">
+      <p><strong>Why no web font.</strong> The installed app has to draw before the network does: a system face is already on the device, so the queue renders offline with no swap, no layout shift and zero font bytes. A font served through <code>next/font</code> avoids third-party requests but still ships 30 to 90 KB per face for the service worker to cache and version. An instrument on your home screen should also read like the phone it lives on. The brand's distinctiveness lives in the drawn wordmark, in brass, and in the two-voice split.</p>
+    </div>
+    <div class="scale">
+      <div class="scale-row"><span class="scale-meta"><b>hero</b>48 / 1.04 / 600</span><span class="scale-sample" style="font-size:var(--k-text-hero);line-height:var(--k-leading-hero);font-weight:600;letter-spacing:var(--k-tracking-hero)">Your week</span></div>
+      <div class="scale-row"><span class="scale-meta"><b>display</b>36 / 1.1 / 600</span><span class="scale-sample" style="font-size:var(--k-text-display);line-height:var(--k-leading-display);font-weight:600;letter-spacing:var(--k-tracking-display)">Reply to Inés Moreau</span></div>
+      <div class="scale-row"><span class="scale-meta"><b>title</b>24 / 1.2 / 600</span><span class="scale-sample" style="font-size:var(--k-text-title);line-height:var(--k-leading-title);font-weight:600;letter-spacing:var(--k-tracking-title)">Move Thursday's board prep to 4 PM</span></div>
+      <div class="scale-row"><span class="scale-meta"><b>section</b>21 / 1.3 / 600</span><span class="scale-sample" style="font-size:var(--k-text-section);line-height:var(--k-leading-section);font-weight:600;letter-spacing:var(--k-tracking-section)">Still open in your head</span></div>
+      <div class="scale-row"><span class="scale-meta"><b>lede</b>18 / 1.5 / 400</span><span class="scale-sample" style="font-size:var(--k-text-lede);line-height:var(--k-leading-lede);color:var(--k-ink-2)">She asked for your answer by Friday. Your last reply was 6 days ago.</span></div>
+      <div class="scale-row"><span class="scale-meta"><b>letter</b>18 / 1.65 / serif</span><span class="scale-sample letter">Thanks for the intro to Dana. I'll take it from here.</span></div>
+      <div class="scale-row"><span class="scale-meta"><b>body</b>16 / 1.5 / 400</span><span class="scale-sample">Keel reads again at 2:15 PM. Approve opens Gmail with the draft filled in; you press send.</span></div>
+      <div class="scale-row"><span class="scale-meta"><b>meta</b>14 / 1.45 / 400</span><span class="scale-sample num" style="font-size:var(--k-text-meta);color:var(--k-ink-3)">Inés Moreau, Northline Ventures. Received 9:41 AM.</span></div>
+      <div class="scale-row"><span class="scale-meta"><b>caption</b>12 / 1.4 / 600</span><span class="scale-sample num" style="font-size:var(--k-text-caption);font-weight:600;color:var(--k-ink-2)">3 quiet, oldest 6 days</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ space, shape, elevation, motion -->
+<section class="sec" id="shape" aria-labelledby="h-shape">
+  <div class="sec-head"><h2 id="h-shape">Space, shape, depth, motion</h2><p>4 px steps. Radius grows with the container. Depth by lightness in dark mode. Keel settles; it never bounces.</p></div>
+  <div class="sec-body">
+    <div>
+      <h3>Space</h3>
+      <div class="ruler">
+        <div><code>1</code><span>2</span><i style="width:2px"></i></div>
+        <div><code>2</code><span>4</span><i style="width:4px"></i></div>
+        <div><code>3</code><span>8</span><i style="width:8px"></i></div>
+        <div><code>4</code><span>12</span><i style="width:12px"></i></div>
+        <div><code>5</code><span>16</span><i style="width:16px"></i></div>
+        <div><code>6</code><span>24</span><i style="width:24px"></i></div>
+        <div><code>7</code><span>32</span><i style="width:32px"></i></div>
+        <div><code>8</code><span>48</span><i style="width:48px"></i></div>
+        <div><code>9</code><span>64</span><i style="width:64px"></i></div>
+        <div><code>10</code><span>96</span><i style="width:96px"></i></div>
+      </div>
+      <p class="note" style="margin-top:12px">Gutters are 16 px on a phone and 32 px from 768 px. Every tap target is at least 48 px.</p>
+    </div>
+    <div>
+      <h3>Radius</h3>
+      <div class="radii">
+        <figure><div style="width:44px;height:28px;border-radius:var(--k-radius-mark)"></div><figcaption>mark 4</figcaption></figure>
+        <figure><div style="width:76px;height:44px;border-radius:var(--k-radius-control)"></div><figcaption>control 10</figcaption></figure>
+        <figure><div style="width:96px;height:48px;border-radius:var(--k-radius-button)"></div><figcaption>button 12</figcaption></figure>
+        <figure><div style="width:132px;height:84px;border-radius:var(--k-radius-card)"></div><figcaption>card 16</figcaption></figure>
+        <figure><div style="width:168px;height:112px;border-radius:var(--k-radius-sheet)"></div><figcaption>sheet 24</figcaption></figure>
+        <figure><div style="width:96px;height:36px;border-radius:var(--k-radius-pill)"></div><figcaption>pill: the permissions badge only</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <h3>Elevation</h3>
+      <div class="elev">
+        <div style="background:var(--k-bg);box-shadow:var(--k-elev-0);outline:1px dashed var(--k-line)">0, page</div>
+        <div style="background:var(--k-surface);box-shadow:var(--k-elev-1)">1, panel</div>
+        <div style="background:var(--k-surface);box-shadow:var(--k-elev-2)">2, card</div>
+        <div style="background:var(--k-surface-raised);box-shadow:var(--k-elev-3)">3, sheet, push</div>
+      </div>
+    </div>
+    <div class="motion-demo">
+      <h3>Motion</h3>
+      <div class="lanes" id="lanes">
+        <div class="lane"><span>press 90</span><div class="track"><div class="dot d-press"></div></div></div>
+        <div class="lane"><span>state 160</span><div class="track"><div class="dot d-state"></div></div></div>
+        <div class="lane"><span>settle 280</span><div class="track"><div class="dot d-settle"></div></div></div>
+        <div class="lane"><span>tide 480</span><div class="track"><div class="dot d-tide"></div></div></div>
+      </div>
+      <div><button type="button" class="btn" id="run-motion">Play the durations</button></div>
+      <p class="note">Settle <code>cubic-bezier(0.2, 0.7, 0.2, 1)</code> to enter, standard <code>(0.3, 0, 0.2, 1)</code> to move, exit <code>(0.4, 0, 1, 1)</code> to leave. No overshoot, no spring. Tide is the one orchestrated moment: the splash handing over, the queue filling after a push. Under reduced motion every duration is 0 except cross-fades, which cap at 120 ms.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ components -->
+<section class="sec" id="components" aria-labelledby="h-comp">
+  <div class="sec-head"><h2 id="h-comp">Components</h2><p>Every piece below is drawn from the tokens, so it switches with the theme control at the top.</p></div>
+  <div class="sec-body">
+
+    <div>
+      <h3>Buttons</h3>
+      <div class="board">
+        <div class="btn-grid">
+          <div><span class="btn btn-approve">Approve</span><div class="lbl">Approve</div></div>
+          <div><span class="btn btn-approve is-hover">Approve</span><div class="lbl">Hover</div></div>
+          <div><span class="btn btn-approve is-focus">Approve</span><div class="lbl">Focus</div></div>
+          <div><span class="btn btn-approve is-pressed">Approve</span><div class="lbl">Pressed</div></div>
+          <div><span class="btn is-disabled">Approve</span><div class="lbl">Locked, reason beside it</div></div>
+        </div>
+        <div class="btn-grid">
+          <div><span class="btn">Open in Gmail</span><div class="lbl">Quiet</div></div>
+          <div><span class="btn btn-hold">Hold</span><div class="lbl">Hold</div></div>
+          <div><span class="btn btn-kill">Kill</span><div class="lbl">Kill</div></div>
+          <div><span class="btn btn-kill is-hover">Kill</span><div class="lbl">Kill, hover</div></div>
+          <div><span class="btn btn-danger">Delete everything</span><div class="lbl">Destructive confirm</div></div>
+        </div>
+        <p class="board-cap">48 px tall, radius 12, 16/600. Brass appears once per screen, on the control that carries your decision.</p>
+      </div>
+    </div>
+
+    <div>
+      <h3>Decision card with approve, hold and kill</h3>
+      <div class="board">
+        <article class="card" aria-label="Decision: reply to Inés Moreau">
+          <div class="card-top"><span class="chip"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-mail"/></svg>Reply</span><span class="num">Inés Moreau, Northline Ventures. 9:41 AM</span></div>
+          <h4>Answer on the board seat language</h4>
+          <p class="why">She asked for your answer on the board seat clause by Friday. Your last reply in this thread was 6 days ago.</p>
+          <div class="draft letter"><p>Hi Inés, thanks for the redline. One investor seat as written works for us.</p><p>On the observer seat, can we take that up after the close? I can talk <span class="fill">fill: a day and time</span>.</p><p>Best,<br>Sam</p></div>
+          <p class="if-approve"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-mail"/></svg><span>If you approve: a Gmail draft opens to <b>ines@northline.vc</b>, taken from this thread's headers. You press send.</span></p>
+          <div class="controls">
+            <button type="button" class="btn btn-kill">Kill <kbd>K</kbd></button>
+            <button type="button" class="btn btn-hold">Hold <kbd>H</kbd></button>
+            <div class="approve-col"><button type="button" class="btn" disabled>Approve</button><span class="locked">Fill in the highlighted blank before you approve.</span></div>
+          </div>
+        </article>
+
+        <article class="card" aria-label="Decision: calendar move">
+          <div class="card-top"><span class="chip"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-clock"/></svg>Calendar move</span><span class="num">Board prep. Thursday 2:00 PM</span></div>
+          <h4>Move Thursday's board prep to 4 PM</h4>
+          <p class="why">Dana's flight lands at 1:50 PM; she's on the invite and wrote that she'll be late.</p>
+          <div class="controls">
+            <button type="button" class="btn btn-kill">Kill <kbd>K</kbd></button>
+            <button type="button" class="btn btn-hold">Hold <kbd>H</kbd></button>
+            <div class="approve-col"><button type="button" class="btn btn-approve">Approve <kbd>Shift A</kbd></button><span class="consequence">Opens the event in Google Calendar. You save it.</span></div>
+          </div>
+        </article>
+        <p class="board-cap">Kill on the left, Approve on the right where the thumb lands. Approve says its consequence under the label and stays locked for a moment after a card opens, and while a fill-in remains. Never an auto-advance after Approve.</p>
+      </div>
+    </div>
+
+    <div>
+      <h3>Queue rows after a decision</h3>
+      <div class="board">
+        <div class="rows">
+          <div class="row"><span class="st st-gmail"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg>In Gmail</span><span class="t">Answer on the board seat language</span><span class="time">9:52 AM</span></div>
+          <div class="row held"><span class="st st-held"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-clock"/></svg>Held</span><span class="t">Nudge Priya about the data room</span><span class="time">9:50 AM</span></div>
+          <div class="row killed"><span class="st st-killed"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-x"/></svg>Killed</span><span class="t">Reply to the conference sponsor pitch</span><span class="time">9:49 AM</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Permissions badge and panel</h3>
+      <div class="board">
+        <div><button type="button" class="perm-badge" aria-label="Permissions: read-only, can't send"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-mail"/></svg>Read-only<span class="sep" aria-hidden="true"></span>Can't send</button></div>
+        <div class="perm-panel">
+          <div><h4>What Keel can do with your Google account</h4><p class="sub">Read from the permissions on your stored token, not written by hand.</p></div>
+          <ul class="perm-list">
+            <li class="yes"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg><span class="what">Read your mail</span><code class="scope">gmail.readonly</code></li>
+            <li class="yes"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg><span class="what">Read your calendar</span><code class="scope">calendar.readonly</code></li>
+            <li class="yes"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-check"/></svg><span class="what">Know your name and email</span><code class="scope">openid email</code></li>
+            <li class="no"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-x"/></svg><span class="what">Send, reply or forward</span><span class="scope">Not granted</span></li>
+            <li class="no"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-x"/></svg><span class="what">Label, archive or delete</span><span class="scope">Not granted</span></li>
+            <li class="no"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-x"/></svg><span class="what">Change calendar events</span><span class="scope">Not granted</span></li>
+          </ul>
+          <p class="perm-sent"><b>0</b><span>sent by Keel. It can't send.</span></p>
+          <p class="perm-foot">If Google ever hands Keel more than this, Keel refuses the token and disconnects.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Notifications</h3>
+      <div class="board">
+        <div class="notes">
+          <div class="notif"><div class="ic"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#k-icon"/></svg></div><div><div class="hd"><b>Keel</b><span>now</span></div><p>3 decisions drafted, nothing sent.</p></div></div>
+          <div class="notif"><div class="ic"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#k-icon"/></svg></div><div><div class="hd"><b>Your week with Keel</b><span>Sun 6:00 PM</span></div><p class="num">18 drafts, 11 opened in Gmail, 4 held, 3 killed. Sent by Keel: 0.</p></div></div>
+          <div class="notif"><div class="ic"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#k-icon"/></svg></div><div><div class="hd"><b>Keel can't read your mail</b><span>9:12 AM</span></div><p>Google access ended. Reconnect to keep Keel reading. Nothing was sent.</p></div></div>
+        </div>
+        <div class="scroll-x" tabindex="0" role="region" aria-label="Notification copy">
+          <table class="copy-table">
+            <thead><tr><th scope="col">Event</th><th scope="col">Title</th><th scope="col">Body</th></tr></thead>
+            <tbody>
+              <tr><td>A pass found decisions</td><td>Keel</td><td>3 decisions drafted, nothing sent.</td></tr>
+              <tr><td>One decision</td><td>Keel</td><td>1 decision drafted, nothing sent.</td></tr>
+              <tr><td>Weekly receipt, Sunday</td><td>Your week with Keel</td><td>18 drafts, 11 opened in Gmail, 4 held, 3 killed. Sent by Keel: 0.</td></tr>
+              <tr><td>Google access ended</td><td>Keel can't read your mail</td><td>Google access ended. Reconnect to keep Keel reading. Nothing was sent.</td></tr>
+              <tr><td>Token refused, excess scope</td><td>Keel disconnected Google</td><td>Google offered more than read-only access, so Keel refused it. Reconnect to fix.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="board-cap">Counts only: never a name, subject or quote, because a push lands on a lock screen. Title 32 characters or fewer, body 90 or fewer.</p>
+      </div>
+    </div>
+
+    <div>
+      <h3>Empty state and error</h3>
+      <div class="board">
+        <div class="empty">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#k-sym"/></svg>
+          <b>Nothing is waiting on you.</b>
+          <span class="num">Keel reads again at 2:15 PM. Last read at 2:00 PM: 41 new messages, none needed you.</span>
+        </div>
+        <div class="banner" role="status">
+          <p><b>Google ended Keel's access on Thursday at 9:12 AM.</b> Keel can't read new mail until you reconnect. Nothing was sent.</p>
+          <span class="btn">Reconnect Google</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ files -->
+<section class="sec" id="files" aria-labelledby="h-files">
+  <div class="sec-head"><h2 id="h-files">Files</h2><p>All in <code>os/forge/ventures/keel/brand/</code>. The app hasn't been touched.</p></div>
+  <div class="sec-body">
+    <ul class="files">
+      <li><code>BRAND.md</code><span>Positioning, personality, voice, naming, logo rules, the contrast table, and how the app adopts the kit.</span></li>
+      <li><code>tokens.json</code><span>Source of truth: color in OKLCH (light and dark) with the hex fallback, type, space, radius, elevation, motion, and the measured contrast results.</span></li>
+      <li><code>tokens.css</code><span>Generated custom properties: hex first, OKLCH under <code>@supports</code>, dark by system or <code>data-theme</code>.</span></li>
+      <li><code>tools/build-tokens.mjs</code><span>Rebuilds the CSS and this page's tables. <code>--check</code> fails on any contrast or gamut miss. Node built-ins only.</span></li>
+      <li><code>logo/keel-lockup*.svg</code><span>Symbol plus wordmark: primary, on-dark, mono.</span></li>
+      <li><code>logo/keel-symbol*.svg</code><span>The mark: primary, on-dark, mono.</span></li>
+      <li><code>logo/keel-wordmark*.svg</code><span>The drawn wordmark: primary, on-dark, mono.</span></li>
+      <li><code>logo/keel-favicon-16.svg</code><span>The mark redrawn on the 16 px grid.</span></li>
+      <li><code>logo/keel-app-icon*.svg</code><span>Maskable (full bleed) and any (pre-rounded).</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Keel brand kit v1, 6 November 2026. This page makes no network requests; its content security policy blocks them.</div></footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var KEY = "keel-brand-theme";
+  function apply(v) { if (v === "light" || v === "dark") root.setAttribute("data-theme", v); else root.removeAttribute("data-theme"); }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved) {
+    apply(saved);
+    var r = document.querySelector('input[name="theme"][value="' + saved + '"]');
+    if (r) r.checked = true;
+  }
+  document.querySelectorAll('input[name="theme"]').forEach(function (el) {
+    el.addEventListener("change", function () { apply(el.value); try { localStorage.setItem(KEY, el.value); } catch (e) {} });
+  });
+  var lanes = document.getElementById("lanes");
+  document.getElementById("run-motion").addEventListener("click", function () { lanes.classList.toggle("run"); });
+})();
+</script>
+</body>
+</html>

@@ -5,11 +5,12 @@
   "episode": 5,
   "template": "longform-episode",
   "title": "Diaper & Co. Special: The Year in Review",
-  "premise": "Margot records a year in review at Diaper and Co. while Barry and Lolo split one gold sticker across three awards and reopen the missing cracker case.",
-  "premise_key": "year-in-review-margot-barry-lolo-gold-sticker",
+  "premise": "Margot records Diaper & Co.'s year in review while Lolo runs the awards on a budget of one gold sticker and Barry defends every disaster of the year as growth.",
+  "premise_key": "margot-year-review-one-sticker-awards",
   "topic_tags": [
     "office",
     "year-end",
+    "awards",
     "special"
   ],
   "cast": [
@@ -18,38 +19,102 @@
     "lolo"
   ],
   "hook": {
-    "text": "Barry reviews the year. Nobody agrees.",
-    "frame1_visual": "Wide shot of the breakroom hung with paper streamers and a banner reading YEAR END (TBD), one gold sticker on a tiny pedestal, a plate of crackers behind it."
+    "text": "One year. Nine hundred crackers. Zero regrets.",
+    "frame1_visual": "Close-up of Margot at a podcast microphone in a pastel breakroom, deadpan, a row of paper party hats on the counter behind her."
   },
   "beats": [
     {
       "n": 1,
       "shot_type": "still_motion",
-      "shot_prompt": "Wide establishing shot of the breakroom hung with paper streamers and a banner reading YEAR END (TBD), one gold sticker on a tiny pedestal.",
-      "characters_in_shot": [],
-      "speaker": "narrator",
-      "dialog": "Previously, at Diaper and Co. The intern got promoted, and the raise was one dollar.",
-      "duration_s": 10.9,
-      "camera": "wide_establishing",
+      "shot_prompt": "Close-up, face centred, the toddler speaks into a podcast microphone on a boom arm, paper party hats on the counter behind her, pastel breakroom with a low counter",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "This is the Nap Time Pod, year in review. Barry, describe your year in one word.",
+      "duration_s": 10,
+      "camera": "close_up",
       "location": "diaper_co_breakroom",
-      "onscreen_text": "Barry reviews the year. Nobody agrees.",
+      "onscreen_text": "One year. Nine hundred crackers. Zero regrets.",
       "sfx": null
     },
     {
       "n": 2,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow pull-out from the tiny pedestal holding one gold sticker, streamers and a plate of crackers behind it.",
-      "characters_in_shot": [],
-      "speaker": "narrator",
-      "dialog": "Tonight, Margot returns to record a year in review. The party budget is one gold sticker.",
-      "duration_s": 11.6,
-      "camera": "slow_pull_out",
+      "shot_prompt": "Close-up, face centred, the toddler half-lidded and certain, pastel breakroom with a low counter",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Growth.",
+      "duration_s": 3.4,
+      "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Medium shot, centred, the toddler lowers her glasses slightly, pastel breakroom with a low counter",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Revenue fell forty percent in Q3.",
+      "duration_s": 3.8,
+      "camera": "static_medium",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler raises his chin, unshaken, pastel breakroom with a low counter",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Growth in confidence.",
+      "duration_s": 3.4,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Medium shot, centred, the toddler holds up her clipboard, polite and final, pastel breakroom with a low counter",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "The confidence was not measured. The forty percent was.",
+      "duration_s": 5.7,
+      "camera": "static_medium",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 6,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler looks straight into the lens, resigned, pastel breakroom with a low counter",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Let's unpack that. Slowly. For the next six minutes.",
+      "duration_s": 5.7,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 7,
       "shot_type": "title_card",
       "shot_prompt": "Title card, bold white nap-bold lettering on a warm gradient: DIAPER & CO.  EPISODE 5: THE YEAR IN REVIEW",
       "characters_in_shot": [],
@@ -62,79 +127,16 @@
       "sfx": null
     },
     {
-      "n": 4,
-      "shot_type": "still_motion",
-      "shot_prompt": "Lolo at the breakroom table with her clipboard and a tiny party form, calm.",
-      "characters_in_shot": [
-        "lolo",
-        "barry"
-      ],
-      "speaker": "lolo",
-      "dialog": "Item one is the party. Item two is the form for the party.",
-      "duration_s": 9.5,
-      "camera": "close_up",
-      "location": "diaper_co_breakroom",
-      "onscreen_text": null,
-      "sfx": null
-    },
-    {
-      "n": 5,
-      "shot_type": "still_motion",
-      "shot_prompt": "Barry in his teal cardigan at the table, bottle held like a coffee mug, deadpan.",
-      "characters_in_shot": [
-        "barry"
-      ],
-      "speaker": "barry",
-      "dialog": "I do not call it a party. It is a year-end alignment event, with snacks.",
-      "duration_s": 10.9,
-      "camera": "slow_push_in",
-      "location": "diaper_co_breakroom",
-      "onscreen_text": null,
-      "sfx": null
-    },
-    {
-      "n": 6,
-      "shot_type": "still_motion",
-      "shot_prompt": "Margot enters with a boom-arm microphone held like a staff, mustard cardigan and headphones around her neck.",
-      "characters_in_shot": [
-        "margot",
-        "barry",
-        "lolo"
-      ],
-      "speaker": "margot",
-      "dialog": "Respectfully? That is a party. I brought a microphone to prove it.",
-      "duration_s": 8.7,
-      "camera": "two_shot",
-      "location": "diaper_co_breakroom",
-      "onscreen_text": null,
-      "sfx": null
-    },
-    {
-      "n": 7,
-      "shot_type": "still_motion",
-      "shot_prompt": "Lolo stamps the party form with a tiny stamp.",
-      "characters_in_shot": [
-        "lolo"
-      ],
-      "speaker": "lolo",
-      "dialog": "Margot is recording the year in review. It will be filed under public relations.",
-      "duration_s": 10.2,
-      "camera": "static_medium",
-      "location": "diaper_co_breakroom",
-      "onscreen_text": null,
-      "sfx": null
-    },
-    {
       "n": 8,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry lifts one tiny finger, grave, orange suspenders showing.",
+      "shot_prompt": "Close-up, face centred, the toddler reads from her clipboard, crisp, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "barry"
+        "lolo"
       ],
-      "speaker": "barry",
-      "dialog": "Public relations is good. Everything this year was a success, in a way.",
-      "duration_s": 9.5,
-      "camera": "over_shoulder",
+      "speaker": "lolo",
+      "dialog": "Item one. The year-end party. Item two. The form for the party.",
+      "duration_s": 7.5,
+      "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
@@ -142,14 +144,14 @@
     {
       "n": 9,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot leans into her microphone, sleepy and skeptical.",
+      "shot_prompt": "Medium shot, centred, the toddler sips from a baby bottle held like a coffee mug, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "margot"
+        "barry"
       ],
-      "speaker": "margot",
-      "dialog": "Let's unpack that. Slowly. Start with the Q3 earnings call.",
-      "duration_s": 7.3,
-      "camera": "close_up",
+      "speaker": "barry",
+      "dialog": "It is not a party. It is a year-end alignment event. With snacks.",
+      "duration_s": 8.2,
+      "camera": "static_medium",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
@@ -157,14 +159,14 @@
     {
       "n": 10,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry stares at a tiny chart on the wall that only slopes downward, bottle held like a coffee mug.",
+      "shot_prompt": "Close-up, face centred, the toddler gestures at a row of paper party hats, flat, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "barry"
+        "margot"
       ],
-      "speaker": "none",
-      "dialog": "",
-      "duration_s": 5,
-      "camera": "slow_push_in",
+      "speaker": "margot",
+      "dialog": "Respectfully? That is a party. There are paper hats.",
+      "duration_s": 5.7,
+      "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
@@ -172,13 +174,13 @@
     {
       "n": 11,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up on Barry, half-lidded, one eyebrow raised.",
+      "shot_prompt": "Close-up, face centred, the toddler stares, deadpan, pastel breakroom with a low counter",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "That was a strategic decline. We declined with confidence.",
-      "duration_s": 6.6,
+      "dialog": "The hats are for alignment.",
+      "duration_s": 4,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
@@ -187,13 +189,13 @@
     {
       "n": 12,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo reads from her clipboard, polite and menacing.",
+      "shot_prompt": "Medium shot, centred, the toddler holds up a single shiny gold star sticker sheet, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "The decline was forty percent. The confidence was not measured.",
-      "duration_s": 7.3,
+      "dialog": "The budget for the event is one gold sticker. That is also the budget for the awards.",
+      "duration_s": 10.7,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
@@ -202,13 +204,13 @@
     {
       "n": 13,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot shakes her head slowly, tortoiseshell glasses catching the light.",
+      "shot_prompt": "Close-up, face centred, the toddler tilts her head, skeptical, pastel breakroom with a low counter",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Respectfully? No. Forty percent is not a strategy.",
-      "duration_s": 5.8,
+      "dialog": "And the snack budget?",
+      "duration_s": 2.6,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
@@ -217,60 +219,58 @@
     {
       "n": 14,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot holds the boom-arm microphone toward Barry across his desk, Barry seated in his tiny leather chair.",
+      "shot_prompt": "Close-up, face centred, the toddler looks over her clipboard, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "margot",
-        "barry"
+        "lolo"
       ],
-      "speaker": "margot",
-      "dialog": "Barry. Biggest win of the year. In one sentence.",
-      "duration_s": 6.6,
-      "camera": "two_shot",
-      "location": "diaper_co_office",
+      "speaker": "lolo",
+      "dialog": "Eight hundred and eighty-eight crackers remain. Gus is pacing himself.",
+      "duration_s": 6.3,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 15,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry leans back in his tiny leather chair, a nameplate on the desk.",
+      "shot_prompt": "Slow push-in, face centred, the toddler nods gravely, pastel breakroom with a low counter",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "I got a corner office. Literally a corner. It is a win and a corner.",
-      "duration_s": 10.9,
+      "dialog": "Strong internal demand.",
+      "duration_s": 3.4,
       "camera": "slow_push_in",
-      "location": "diaper_co_office",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 16,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo in the office doorway, clipboard upright.",
-      "characters_in_shot": [
-        "lolo"
-      ],
-      "speaker": "lolo",
-      "dialog": "He also sent four thousand copies of one page. The copier has not spoken since.",
-      "duration_s": 10.9,
-      "camera": "static_medium",
-      "location": "diaper_co_office",
-      "onscreen_text": null,
+      "shot_prompt": "A low breakroom counter with a neat row of paper party hats and one bowl of crackers, pastel breakroom with a low counter, no people",
+      "characters_in_shot": [],
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 4,
+      "camera": "insert_object",
+      "location": "diaper_co_breakroom",
+      "onscreen_text": "Party budget: one gold sticker.",
       "sfx": null
     },
     {
       "n": 17,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry folds his hands over his teal cardigan, perfectly calm.",
+      "shot_prompt": "Two-shot, waist-up, the girl in tortoiseshell glasses on the left holds a microphone toward the teal-cardigan boy on the right, small pastel office with a tiny desk",
       "characters_in_shot": [
+        "margot",
         "barry"
       ],
-      "speaker": "barry",
-      "dialog": "That was not a mistake. That was a very long meeting handout.",
-      "duration_s": 8.7,
-      "camera": "over_shoulder",
+      "speaker": "margot",
+      "dialog": "Let's walk the year. Q3. You announced a forty percent decline on an earnings call.",
+      "duration_s": 9.4,
+      "camera": "two_shot",
       "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
@@ -278,14 +278,14 @@
     {
       "n": 18,
       "shot_type": "still_motion",
-      "shot_prompt": "A tiny copier with a sign reading OUT OF PAPER taped to it, a single sheet resting on top.",
+      "shot_prompt": "Close-up, face centred, the toddler raises one eyebrow, proud, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "lolo"
+        "barry"
       ],
-      "speaker": "none",
-      "dialog": "",
-      "duration_s": 5,
-      "camera": "slow_push_in",
+      "speaker": "barry",
+      "dialog": "A strategic decline. Our competitors could never decline that fast.",
+      "duration_s": 6.3,
+      "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
@@ -293,13 +293,13 @@
     {
       "n": 19,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot raises one eyebrow over her glasses.",
+      "shot_prompt": "Close-up, face centred, the toddler reads from a tiny notepad, deadpan, small pastel office with a tiny desk",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "And the missing cracker? Did the investigation ever find an answer?",
-      "duration_s": 8,
+      "dialog": "The copier. One copy requested. Four thousand delivered.",
+      "duration_s": 5,
       "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -308,13 +308,13 @@
     {
       "n": 20,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry nods gravely, gold watch gleaming.",
+      "shot_prompt": "Medium shot, centred, the toddler folds his arms, unbothered, small pastel office with a tiny desk",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "The investigation is ongoing. Every witness has crumbs on them.",
-      "duration_s": 7.3,
+      "dialog": "Not a mistake. A very long meeting handout.",
+      "duration_s": 5.8,
       "camera": "static_medium",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -323,13 +323,13 @@
     {
       "n": 21,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo holds up a tiny evidence bag with a few crumbs inside.",
+      "shot_prompt": "Close-up, face centred, the toddler speaks softly, solemn, small pastel office with a tiny desk",
       "characters_in_shot": [
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "The file is open. I have crumb samples in a tiny evidence bag.",
-      "duration_s": 9.5,
+      "dialog": "The copier has not spoken since. We gave it a week off.",
+      "duration_s": 7.5,
       "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -338,15 +338,14 @@
     {
       "n": 22,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot points her microphone at Barry's teal cardigan, a crumb on the collar.",
+      "shot_prompt": "Medium shot, centred, the toddler sips from a sippy cup, eyes on him, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "margot",
-        "barry"
+        "margot"
       ],
       "speaker": "margot",
-      "dialog": "Barry, are those crumbs on your cardigan?",
-      "duration_s": 5.5,
-      "camera": "over_shoulder",
+      "dialog": "Q4. The board asked for a number. You said seven.",
+      "duration_s": 6.3,
+      "camera": "static_medium",
       "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
@@ -354,14 +353,14 @@
     {
       "n": 23,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry looks down at his cardigan, then slowly at the camera.",
+      "shot_prompt": "Close-up, face centred, the toddler taps the desk once, firm, small pastel office with a tiny desk",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "That is a different cracker. Possibly a cousin.",
-      "duration_s": 5.8,
-      "camera": "slow_push_in",
+      "dialog": "And they accepted it, Margot. Seven is still on the books.",
+      "duration_s": 6.9,
+      "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
@@ -369,13 +368,13 @@
     {
       "n": 24,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo writes in crayon on her clipboard, final.",
+      "shot_prompt": "Close-up, face centred, the toddler leans into the microphone, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "lolo"
+        "margot"
       ],
-      "speaker": "lolo",
-      "dialog": "Noted. In crayon. The cousin cracker is now a person of interest.",
-      "duration_s": 8.7,
+      "speaker": "margot",
+      "dialog": "Seven what?",
+      "duration_s": 2.6,
       "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -384,152 +383,149 @@
     {
       "n": 25,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo at the head of the breakroom table beside the tiny pedestal with one gold sticker.",
+      "shot_prompt": "Slow push-in, face centred, the toddler goes very still, half-lidded, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "lolo",
-        "barry",
-        "margot"
+        "barry"
       ],
-      "speaker": "lolo",
-      "dialog": "Moving to the awards. Per the budget, there is one gold sticker.",
-      "duration_s": 8.7,
-      "camera": "two_shot",
-      "location": "diaper_co_breakroom",
+      "speaker": "barry",
+      "dialog": "We do not ask that in this building.",
+      "duration_s": 5.8,
+      "camera": "slow_push_in",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 26,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry sits tall in a tiny chair, bottle in hand.",
+      "shot_prompt": "Close-up, face centred, the toddler narrows her sleepy eyes, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "barry"
+        "margot"
       ],
-      "speaker": "barry",
-      "dialog": "One sticker. Whoever wins it gets my full respect and my signature.",
-      "duration_s": 8.7,
-      "camera": "static_medium",
-      "location": "diaper_co_breakroom",
+      "speaker": "margot",
+      "dialog": "The missing cracker. Did the investigation ever close?",
+      "duration_s": 5,
+      "camera": "close_up",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 27,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot sips from her sippy cup labeled COLD BREW, deadpan.",
+      "shot_prompt": "Medium shot, centred, the toddler nods with grave satisfaction, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "margot"
+        "barry"
       ],
-      "speaker": "margot",
-      "dialog": "Respectfully? Split it. Three people, one sticker. Do the math.",
-      "duration_s": 7.3,
-      "camera": "close_up",
-      "location": "diaper_co_breakroom",
+      "speaker": "barry",
+      "dialog": "The investigation found nine hundred crackers. We consider that a recovery.",
+      "duration_s": 7.7,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 28,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo opens a binder to a page marked PREMIUM TIER.",
+      "shot_prompt": "Close-up, face centred, the toddler taps her clipboard twice, small pastel office with a tiny desk",
       "characters_in_shot": [
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Splitting a gold sticker voids its premium tier. It is documented.",
-      "duration_s": 8,
-      "camera": "slow_push_in",
-      "location": "diaper_co_breakroom",
+      "dialog": "Gus found them. In the receipts. He bought them.",
+      "duration_s": 5.7,
+      "camera": "close_up",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 29,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry spreads a few small yellow stickers on the table, thoughtful.",
+      "shot_prompt": "Close-up, face centred, the toddler raises her eyebrows over her glasses, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "barry"
+        "margot"
       ],
-      "speaker": "barry",
-      "dialog": "Then we create tiers. Gold-adjacent. Gold-ish. Yellow.",
-      "duration_s": 5.5,
-      "camera": "over_shoulder",
-      "location": "diaper_co_breakroom",
+      "speaker": "margot",
+      "dialog": "December. The rebrand. You spent forty dollars on a dot.",
+      "duration_s": 6.3,
+      "camera": "close_up",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 30,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo lines up three small yellow stickers beside the single gold one, precise.",
+      "shot_prompt": "Medium shot, centred, the toddler places one hand on his cardigan, sincere, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "lolo"
+        "barry"
       ],
-      "speaker": "none",
-      "dialog": "",
-      "duration_s": 5,
-      "camera": "slow_push_in",
-      "location": "diaper_co_breakroom",
+      "speaker": "barry",
+      "dialog": "The dot is our most valuable asset. It is also our only asset.",
+      "duration_s": 8.2,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 31,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo presents a yellow sticker to Barry across the table.",
+      "shot_prompt": "Close-up, face centred, the toddler corrects him without looking up, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "lolo",
-        "barry"
+        "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Award one. Most Likely to Nap in a Meeting. The winner is Barry.",
-      "duration_s": 9.5,
-      "camera": "two_shot",
-      "location": "diaper_co_breakroom",
+      "dialog": "Plus eight hundred and eighty-eight crackers.",
+      "duration_s": 3.8,
+      "camera": "close_up",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 32,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry presses the sticker to his cardigan, almost moved.",
+      "shot_prompt": "Close-up, face centred, the toddler nods, gracious, small pastel office with a tiny desk",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "I accept. I would like to thank my chair, and the meetings.",
-      "duration_s": 8.7,
+      "dialog": "Thank you, Dolores. Two assets.",
+      "duration_s": 4,
       "camera": "close_up",
-      "location": "diaper_co_breakroom",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 33,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot leans into the microphone, one eyebrow raised.",
+      "shot_prompt": "Slow push-in, face centred, the toddler lowers her microphone and stares straight into the lens, expressionless, small pastel office with a tiny desk",
       "characters_in_shot": [
         "margot"
       ],
-      "speaker": "margot",
-      "dialog": "Let's unpack that. He won an award for the thing he does best.",
-      "duration_s": 9.5,
-      "camera": "static_medium",
-      "location": "diaper_co_breakroom",
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 4,
+      "camera": "slow_push_in",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 34,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo checks her clipboard, the breakroom door slightly open behind her.",
+      "shot_prompt": "Medium shot, centred, the toddler stands at the low counter like a podium, formal, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Award two. Most Laminated. Gus is in the hall, laminating his own trophy.",
-      "duration_s": 9.5,
-      "camera": "close_up",
+      "dialog": "The awards. Per the budget, there is one gold sticker for all categories.",
+      "duration_s": 8.2,
+      "camera": "static_medium",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
@@ -537,14 +533,14 @@
     {
       "n": 35,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry nods once, slowly.",
+      "shot_prompt": "Close-up, face centred, the toddler shrugs, dry, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "barry"
+        "margot"
       ],
-      "speaker": "barry",
-      "dialog": "He is always laminating. I respect it. Quietly. From here.",
-      "duration_s": 7.3,
-      "camera": "slow_push_in",
+      "speaker": "margot",
+      "dialog": "Respectfully? Split it. Three awards. One sticker. Do the math.",
+      "duration_s": 6.3,
+      "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
@@ -552,13 +548,13 @@
     {
       "n": 36,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot holds up her boom-arm microphone, deadpan.",
+      "shot_prompt": "Close-up, face centred, the toddler shakes her head, precise, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "margot"
+        "lolo"
       ],
-      "speaker": "margot",
-      "dialog": "Award three. Guest of the Year. Best microphone. The winner is me.",
-      "duration_s": 8.7,
+      "speaker": "lolo",
+      "dialog": "Splitting a gold sticker voids its premium tier. Page twelve.",
+      "duration_s": 6.3,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
@@ -567,13 +563,13 @@
     {
       "n": 37,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo writes in crayon on her clipboard, polite and menacing.",
+      "shot_prompt": "Medium shot, centred, the toddler counts tiers on his fingers, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "lolo"
+        "barry"
       ],
-      "speaker": "lolo",
-      "dialog": "That award was not on the form. Noted. In crayon. Moving on.",
-      "duration_s": 8.7,
+      "speaker": "barry",
+      "dialog": "Then we create tiers. Gold. Gold-adjacent. Gold-ish. Yellow.",
+      "duration_s": 5.8,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
@@ -582,14 +578,14 @@
     {
       "n": 38,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot presses a yellow sticker to her mustard cardigan, deadpan and quietly proud.",
+      "shot_prompt": "Close-up, face centred, the toddler reads from a card, ceremonial, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "margot"
+        "lolo"
       ],
-      "speaker": "none",
-      "dialog": "",
-      "duration_s": 5,
-      "camera": "slow_push_in",
+      "speaker": "lolo",
+      "dialog": "Award one. Most Likely to Nap in a Meeting. The winner is Barry.",
+      "duration_s": 8.2,
+      "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
@@ -597,165 +593,163 @@
     {
       "n": 39,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry stands at the head of the boardroom table, formal, a tiny folder in hand.",
+      "shot_prompt": "Slow push-in, face centred, the toddler, dignified, one hand on his cardigan, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "barry",
-        "margot",
-        "lolo"
+        "barry"
       ],
       "speaker": "barry",
-      "dialog": "Time for my year-end speech. Please hold your applause. Or do not.",
-      "duration_s": 8.7,
-      "camera": "two_shot",
-      "location": "diaper_co_boardroom",
+      "dialog": "I accept. I would like to thank my chair. And the meetings. And my chair again.",
+      "duration_s": 10,
+      "camera": "slow_push_in",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 40,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot rests her chin on one hand, headphones around her neck.",
+      "shot_prompt": "Close-up, face centred, the toddler speaks into her microphone, deadpan, pastel breakroom with a low counter",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "I will hold my applause. Gently. I am tired.",
-      "duration_s": 6.6,
+      "dialog": "He won an award for the one thing he does every day.",
+      "duration_s": 7.5,
       "camera": "close_up",
-      "location": "diaper_co_boardroom",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 41,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow push-in on Barry, gold watch gleaming, grave.",
+      "shot_prompt": "Medium shot, centred, the toddler holds up a card, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "barry"
+        "lolo"
       ],
-      "speaker": "barry",
-      "dialog": "This year we declined, copied, investigated and laminated. We did it together.",
-      "duration_s": 8.7,
-      "camera": "slow_push_in",
-      "location": "diaper_co_boardroom",
+      "speaker": "lolo",
+      "dialog": "Award two. Guest of the Year.",
+      "duration_s": 3.8,
+      "camera": "static_medium",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 42,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo stamps a form with a tiny stamp.",
+      "shot_prompt": "Close-up, face centred, the toddler raises her chin, quietly expectant, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "lolo"
+        "margot"
       ],
-      "speaker": "lolo",
-      "dialog": "That is accurate. I will file it under accurate.",
-      "duration_s": 6.6,
-      "camera": "static_medium",
-      "location": "diaper_co_boardroom",
+      "speaker": "margot",
+      "dialog": "Is it me? It is me. I am the only guest.",
+      "duration_s": 6.9,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 43,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry looks into the distance, bottle held like a coffee mug.",
+      "shot_prompt": "Close-up, face centred, the toddler reads the card, politely merciless, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "barry"
+        "lolo"
       ],
-      "speaker": "barry",
-      "dialog": "Next year we circle back. After my nap. After many naps.",
-      "duration_s": 8,
-      "camera": "over_shoulder",
-      "location": "diaper_co_boardroom",
+      "speaker": "lolo",
+      "dialog": "It is Gus. He was on your podcast once. The listeners voted. It was not close.",
+      "duration_s": 10,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 44,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot angles the microphone toward Barry.",
+      "shot_prompt": "Slow push-in, face centred, the toddler stares into the middle distance, stunned, pastel breakroom with a low counter",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Any resolutions, Barry? For the listeners at home?",
-      "duration_s": 5.8,
-      "camera": "close_up",
-      "location": "diaper_co_boardroom",
+      "dialog": "Respectfully? No.",
+      "duration_s": 3.4,
+      "camera": "slow_push_in",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 45,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up on Barry, one slow blink.",
+      "shot_prompt": "Close-up, face centred, the toddler sips from a baby bottle like a coffee mug, deeply satisfied, pastel breakroom with a low counter",
       "characters_in_shot": [
         "barry"
       ],
-      "speaker": "barry",
-      "dialog": "One. I will read my own emails. Possibly. A Q1 problem.",
-      "duration_s": 8,
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 4,
       "camera": "close_up",
-      "location": "diaper_co_boardroom",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 46,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo flips a page in her binder, polite and menacing.",
+      "shot_prompt": "Medium shot, centred, the toddler holds up the last card, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "He said that last year. It is in the file. The file is laminated.",
-      "duration_s": 10.2,
-      "camera": "slow_push_in",
-      "location": "diaper_co_boardroom",
+      "dialog": "Award three. Most Improved.",
+      "duration_s": 2.6,
+      "camera": "static_medium",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 47,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry slowly closes his folder and slides it down the boardroom table, deadpan.",
+      "shot_prompt": "Close-up, face centred, the toddler raises one eyebrow, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "barry"
+        "margot"
       ],
-      "speaker": "none",
-      "dialog": "",
-      "duration_s": 5,
-      "camera": "slow_push_in",
-      "location": "diaper_co_boardroom",
+      "speaker": "margot",
+      "dialog": "Who improved?",
+      "duration_s": 2.6,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 48,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot leans back from her microphone, sleepy-eyed.",
+      "shot_prompt": "Close-up, face centred, the toddler slides the card away, serene, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "margot"
+        "lolo"
       ],
-      "speaker": "margot",
-      "dialog": "That is the year in review. Thanks for listening. Somebody had to.",
-      "duration_s": 8.7,
+      "speaker": "lolo",
+      "dialog": "Nobody. The category is aspirational. The sticker stays in the drawer.",
+      "duration_s": 6.9,
       "camera": "close_up",
-      "location": "diaper_co_boardroom",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 49,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry stands at the head of the table, formal.",
+      "shot_prompt": "Medium shot, centred, the toddler stands at the head of the table, grand, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Meeting adjourned. Circle back after the new year. And after my nap.",
-      "duration_s": 8.7,
+      "dialog": "My year-end speech. Please hold your applause. Or do not. It was a big year.",
+      "duration_s": 9.4,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
@@ -764,14 +758,14 @@
     {
       "n": 50,
       "shot_type": "still_motion",
-      "shot_prompt": "Lolo stamps the last form of the year, final.",
+      "shot_prompt": "Slow push-in, face centred, the toddler speaks with slow statesmanlike gravity, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
-        "lolo"
+        "barry"
       ],
-      "speaker": "lolo",
-      "dialog": "Noted. In crayon. The year is now filed.",
-      "duration_s": 5.8,
-      "camera": "close_up",
+      "speaker": "barry",
+      "dialog": "This year we declined, we copied, we investigated, we rebranded. And we never once read the email.",
+      "duration_s": 11.5,
+      "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
@@ -779,11 +773,146 @@
     {
       "n": 51,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow pull-out from the boardroom table, three tiny chairs and one gold sticker in the center.",
+      "shot_prompt": "Close-up, face centred, the toddler angles her microphone toward him, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Any resolutions, Barry? For the listeners at home?",
+      "duration_s": 5,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 52,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler holds up one finger, half-lidded, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "One. I will read my own emails. Possibly. In Q1.",
+      "duration_s": 6.3,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 53,
+      "shot_type": "still_motion",
+      "shot_prompt": "Medium shot, centred, the toddler sets two identical folders side by side on the table, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "He said that last year. It is in the file. Next to last year's file.",
+      "duration_s": 9.4,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 54,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler leans in, curious despite herself, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Last thing. Who gets the actual gold sticker?",
+      "duration_s": 5,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 55,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow push-in, face centred, the toddler looks away, gruff and quiet, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Give it to Gus. Most reliable person on staff. Do not tell him it was me.",
+      "duration_s": 10.8,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 56,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler blinks slowly, surprised, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Barry. That was almost nice.",
+      "duration_s": 3.2,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 57,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler raises one hand flat, eyes half-lidded, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "I would like to pivot from that.",
+      "duration_s": 4.4,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 58,
+      "shot_type": "still_motion",
+      "shot_prompt": "Medium shot, centred, the toddler closes a folder with a soft, final tap, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "lolo"
+      ],
+      "speaker": "lolo",
+      "dialog": "Noted. In crayon. The year is filed.",
+      "duration_s": 4.4,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 59,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler looks into the lens, one slow blink, headphones around her neck, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "That was the year in review. Thanks for listening. Somebody had to.",
+      "duration_s": 7.5,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 60,
+      "shot_type": "still_motion",
+      "shot_prompt": "Wide shot of an empty boardroom at night, one paper party hat on the long low table, toddler-sized boardroom with pastel glass walls and a long low table, no people",
       "characters_in_shot": [],
       "speaker": "narrator",
-      "dialog": "Diaper and Co. returns in the new year, with a new quarter and the same crumbs.",
-      "duration_s": 11.6,
+      "dialog": "Diaper and Co. returns next year. Same quarter. Same crumbs. Eight hundred and eighty-eight crackers.",
+      "duration_s": 9.4,
       "camera": "wide_establishing",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
@@ -829,7 +958,7 @@
     }
   },
   "aspect": "16:9",
-  "duration_target_s": 406.7,
+  "duration_target_s": 367.5,
   "target_platforms": [
     "youtube_longform"
   ],
@@ -865,17 +994,17 @@
     "#longform",
     "#officehumor"
   ],
-  "description": "AI-generated comedy. Characters are fictional.\nMargot records a year in review at Diaper and Co. while Barry and Lolo split one gold sticker across three awards and reopen the missing cracker case.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #yearinreview #longform #officehumor",
+  "description": "AI-generated comedy. Characters are fictional.\nMargot records Diaper & Co.'s year in review while Lolo runs the awards on a budget of one gold sticker and Barry defends every disaster of the year as growth.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #yearinreview #longform #officehumor",
   "compliance": {
-    "no_peril": true,
-    "no_sexualization": true,
-    "fully_clothed": true,
-    "no_real_person_likeness": true,
-    "no_celebrity_audio": true,
-    "adult_audience": true,
-    "stylized_not_photoreal": true,
-    "no_sensitive_topics": true,
-    "similarity_max": 0.02,
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0.017,
     "similarity_against": [
       "abr-20261123-02",
       "abr-20261124-01",
@@ -900,9 +1029,9 @@
     ],
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "deterministic + judge passed"
+    "notes": "Rewritten by the Opus creative pass 2026-11-06; prior gate verdict void, needs the judge again."
   },
-  "status": "gated",
+  "status": "scripted",
   "status_history": [
     {
       "status": "draft",
@@ -921,11 +1050,17 @@
       "at": "2026-11-06T11:49:15-05:00",
       "by": "gate",
       "note": "deterministic + judge passed"
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T12:24:45-05:00",
+      "by": "opus:director",
+      "note": "Rewritten by the Opus creative pass 2026-11-06 (dialog, structure, FLUX shot prompts). Prior gate void; re-gate required."
     }
   ],
   "created_at": "2026-11-06T14:00:00-05:00",
-  "updated_at": "2026-11-06T11:49:15-05:00",
-  "author": "creative-library",
+  "updated_at": "2026-11-06T12:24:45-05:00",
+  "author": "opus:director",
   "cost": {
     "usd": 0,
     "cost_ceiling_usd": 0

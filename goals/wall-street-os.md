@@ -16,6 +16,28 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-06, stark, 30th pass)
+Re-verified, no change from the 29th pass earlier today — nothing to check off. Lessons ledgers
+named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
+still do not exist at those paths (confirmed via Read errors, not a stale cache) — only
+`bin/loops/lessons/stark-ui.md` exists, and its three lessons (library-adoption evidence
+discipline) aren't applicable to this pass's read-only verification work. Session opened under
+another severe handoff pulse warning (hook's cached figure: 845MB free, floor 1500, commit 92%,
+battery 84%); live-checked rather than trusting the cache — `Get-CimInstance
+Win32_OperatingSystem` showed **1384MB free, commit 91.2%** — still below the 1500 floor (looser
+than the 29th pass's 852MB, but not a safe band), and the pulse hook again explicitly instructed
+no subagents/workflows/renders this pass. Did git-only/MCP-read verification only: worktree
+(`wso-worktree-stark`) confirmed clean on `feat/accounts-connectors` @ `da7e71a`, unchanged since
+the 29th pass. `mcp__neon__list_projects` (unscoped, 50): still exactly the same 5 projects
+(Auctus-Portal / Alt-Ego / auctus-portal-verify / WOW Brand Cockpit / Rev Engine), no
+wall-street-os — Postgres parity (checklist's literal first unchecked item) stays blocked on
+Kenneth's hands item 4. Confirmed `lib/exclusivity/` still does not exist in the worktree — R2
+(Exclusivity ledger) has not been started; same build-weight shape (new lib module, hook points
+across sourcing/export/cadence-start, an offline check, a typecheck, a smoke-gate run) that needs
+real RAM headroom to start and verify safely, which this pass still doesn't have. Did not touch
+anything build-related. Nothing to check off this pass. Next pass with real RAM headroom: start
+R2 per the checklist line verbatim.
+
 ## Status note (2026-11-06, stark, 29th pass)
 Re-verified, no change from the 28th pass yesterday — nothing to check off. Lessons ledgers
 named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)

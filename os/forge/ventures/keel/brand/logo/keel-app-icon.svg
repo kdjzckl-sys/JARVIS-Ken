@@ -11,7 +11,7 @@
     <rect y="146" width="512" height="20" fill="#e7f1ee"/>
   </g>
   <g transform="translate(96 106) scale(10)">
-    <path d="M12 8H20L18 19H14.5Z" fill="#e7f1ee"/>
-    <path d="M6 22C6 19.8 7.8 18 10 18H19C22.4 18 25.4 20 27 22C25.4 24 22.4 26 19 26H10C7.8 26 6 24.2 6 22Z" fill="#e4bb65"/>
+    <path d="M11 8H19L18 20.5H14Z" fill="#e7f1ee"/>
+    <path d="M5 23C5 21.3 6.6 20 8.5 20H19C22.6 20 25.8 21.4 28 23C25.8 24.6 22.6 26 19 26H8.5C6.6 26 5 24.7 5 23Z" fill="#e4bb65"/>
   </g>
 </svg>

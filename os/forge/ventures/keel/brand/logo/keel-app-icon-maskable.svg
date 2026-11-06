@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
   <!-- Keel app icon, maskable (manifest purpose "maskable"). Full bleed, no transparency, no corner radius: the OS cuts the shape.
        The waterline runs edge to edge so it meets the mask in every shape (circle, squircle, teardrop).
-       Everything else sits inside the 40% safe-zone circle (r = 204.8 around 256,256): the bulb's far corner is 155 from center.
+       Everything else sits inside the 40% safe-zone circle (r = 204.8 around 256,256): the bulb's far corner is 163 from center.
        Above the line is surface (#0f2628), below is the page (#091d1f): the keel hangs in the deeper water. -->
   <title id="t">Keel</title>
   <rect width="512" height="512" fill="#091d1f"/>
   <rect width="512" height="146" fill="#0f2628"/>
   <rect y="146" width="512" height="20" fill="#e7f1ee"/>
   <g transform="translate(96 106) scale(10)">
-    <path d="M12 8H20L18 19H14.5Z" fill="#e7f1ee"/>
-    <path d="M6 22C6 19.8 7.8 18 10 18H19C22.4 18 25.4 20 27 22C25.4 24 22.4 26 19 26H10C7.8 26 6 24.2 6 22Z" fill="#e4bb65"/>
+    <path d="M11 8H19L18 20.5H14Z" fill="#e7f1ee"/>
+    <path d="M5 23C5 21.3 6.6 20 8.5 20H19C22.6 20 25.8 21.4 28 23C25.8 24.6 22.6 26 19 26H8.5C6.6 26 5 24.7 5 23Z" fill="#e4bb65"/>
   </g>
 </svg>

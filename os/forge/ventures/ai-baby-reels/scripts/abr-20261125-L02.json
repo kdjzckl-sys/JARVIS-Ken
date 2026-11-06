@@ -5,11 +5,12 @@
   "episode": 2,
   "template": "longform-episode",
   "title": "Diaper & Co. Special: Margot Visits the Office",
-  "premise": "Margot brings her podcast microphone to Diaper & Co. for a candid profile of Barry, with Gus as tour guide and a vault for crackers.",
-  "premise_key": "margot-podcast-tour-diaper-co-office",
+  "premise": "Margot records a candid CEO interview at Diaper & Co., but Barry has media-trained himself to say nothing, so she interviews the intern, who says everything.",
+  "premise_key": "margot-interviews-media-trained-barry-gus-leaks",
   "topic_tags": [
     "office",
     "podcast",
+    "interview",
     "special"
   ],
   "cast": [
@@ -18,38 +19,115 @@
     "gus"
   ],
   "hook": {
-    "text": "Margot brings her microphone to the office.",
-    "frame1_visual": "Wide shot of the pastel glass office lobby, Margot entering with a boom-arm microphone held like a staff, Gus waving a tiny welcome flag at the door."
+    "text": "It is not an executive chair.",
+    "frame1_visual": "Close-up of Barry in a tiny wooden highchair at the head of a boardroom table, a podcast microphone on a boom arm angled at him."
   },
   "beats": [
     {
       "n": 1,
       "shot_type": "still_motion",
-      "shot_prompt": "Wide shot of the glass office lobby, Margot walking in with a boom-arm microphone over her shoulder.",
-      "characters_in_shot": [],
-      "speaker": "narrator",
-      "dialog": "Margot Fontaine-Pip hosts the Nap Time Pod. Today she brings her microphone to work.",
-      "duration_s": 9.7,
-      "camera": "wide_establishing",
-      "location": "diaper_co_office",
-      "onscreen_text": "Margot brings her microphone to the office.",
+      "shot_prompt": "Close-up, face centred, the toddler sits in a tall wooden highchair at the head of the table, a podcast microphone on a boom arm angled at him, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Margot. Welcome to the boardroom. Please excuse the chair. It is an executive chair.",
+      "duration_s": 8.8,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": "It is not an executive chair.",
       "sfx": null
     },
     {
       "n": 2,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow push-in on the lobby doors closing behind Margot.",
-      "characters_in_shot": [],
-      "speaker": "narrator",
-      "dialog": "Barry has agreed to a candid interview. Barry already regrets it.",
-      "duration_s": 7.6,
-      "camera": "slow_pull_out",
-      "location": "diaper_co_office",
+      "shot_prompt": "Close-up, face centred, the toddler gives one slow, flat blink behind her glasses, a podcast microphone in front of her, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "It is a highchair.",
+      "duration_s": 3.4,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 3,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow push-in, face centred, the toddler sits in a tall wooden highchair, unbothered, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Executive highchair. Very different. It has a premium cup holder.",
+      "duration_s": 6.3,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 4,
+      "shot_type": "still_motion",
+      "shot_prompt": "Medium shot, centred, the toddler leans into her podcast microphone, deadpan, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "It has a tray, Barry. You are wearing the tray.",
+      "duration_s": 6.3,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 5,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler rests both hands on the highchair tray like a boardroom desk, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "The tray is a standing desk. For sitting.",
+      "duration_s": 5.8,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 6,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler looks straight into the lens, weary, headphones around her neck, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Respectfully? This is going to be a long episode.",
+      "duration_s": 5.7,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 7,
+      "shot_type": "still_motion",
+      "shot_prompt": "Wide shot of a small pastel glass office building with rounded corners in warm morning light, no people",
+      "characters_in_shot": [],
+      "speaker": "narrator",
+      "dialog": "Live from Diaper and Co. Barry has agreed to be candid. Barry has never been candid.",
+      "duration_s": 10,
+      "camera": "wide_establishing",
+      "location": "diaper_co_office",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 8,
       "shot_type": "title_card",
       "shot_prompt": "Title card, bold white nap-bold lettering on a warm gradient: DIAPER & CO.  EPISODE 2: MARGOT VISITS THE OFFICE",
       "characters_in_shot": [],
@@ -62,139 +140,61 @@
       "sfx": null
     },
     {
-      "n": 4,
-      "shot_type": "still_motion",
-      "shot_prompt": "Gus at a tiny reception desk waving a miniature flag.",
-      "characters_in_shot": [
-        "gus",
-        "margot"
-      ],
-      "speaker": "gus",
-      "dialog": "Welcome to Diaper and Co.! I am Gus, official greeter and also the intern.",
-      "duration_s": 9.7,
-      "camera": "two_shot",
-      "location": "diaper_co_office",
-      "onscreen_text": null,
-      "sfx": null
-    },
-    {
-      "n": 5,
-      "shot_type": "still_motion",
-      "shot_prompt": "Margot, flat stare, headphones around her neck.",
-      "characters_in_shot": [
-        "margot"
-      ],
-      "speaker": "margot",
-      "dialog": "Respectfully? Where is the receptionist? Somebody should be at that desk.",
-      "duration_s": 7.6,
-      "camera": "close_up",
-      "location": "diaper_co_office",
-      "onscreen_text": null,
-      "sfx": null
-    },
-    {
-      "n": 6,
-      "shot_type": "still_motion",
-      "shot_prompt": "Gus beams, lanyard swinging.",
-      "characters_in_shot": [
-        "gus"
-      ],
-      "speaker": "gus",
-      "dialog": "I am the receptionist. On Tuesdays. And also every other day.",
-      "duration_s": 7.6,
-      "camera": "static_medium",
-      "location": "diaper_co_office",
-      "onscreen_text": null,
-      "sfx": null
-    },
-    {
-      "n": 7,
-      "shot_type": "still_motion",
-      "shot_prompt": "Margot tilts her head, glasses glinting.",
-      "characters_in_shot": [
-        "margot"
-      ],
-      "speaker": "margot",
-      "dialog": "Do you have a badge for each job? Or one badge and sticky notes?",
-      "duration_s": 9.7,
-      "camera": "slow_push_in",
-      "location": "diaper_co_office",
-      "onscreen_text": null,
-      "sfx": null
-    },
-    {
-      "n": 8,
-      "shot_type": "still_motion",
-      "shot_prompt": "Gus peels a sticky note from his forehead and slaps on another.",
-      "characters_in_shot": [
-        "gus"
-      ],
-      "speaker": "gus",
-      "dialog": "One badge. Different sticky notes. I change them when the phone rings.",
-      "duration_s": 8.3,
-      "camera": "over_shoulder",
-      "location": "diaper_co_office",
-      "onscreen_text": null,
-      "sfx": null
-    },
-    {
       "n": 9,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot raises one eyebrow.",
+      "shot_prompt": "Medium shot, centred, the toddler adjusts her podcast microphone, sleepy and skeptical, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Let's unpack that. Slowly. Take me to your CEO before I lose interest.",
-      "duration_s": 9,
-      "camera": "close_up",
-      "location": "diaper_co_office",
+      "dialog": "Barry, the listeners want to know you. So. Who is Barry Bottlesworth?",
+      "duration_s": 7.5,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 10,
       "shot_type": "still_motion",
-      "shot_prompt": "Gus whispers conspiratorially, finger to his lips.",
+      "shot_prompt": "Close-up, face centred, the toddler raises one eyebrow, half-lidded, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
-        "gus"
+        "barry"
       ],
-      "speaker": "gus",
-      "dialog": "He is in a meeting. It is called a nap, but we say meeting.",
-      "duration_s": 9.7,
+      "speaker": "barry",
+      "dialog": "Great question. I would like to pivot from that question.",
+      "duration_s": 6.3,
       "camera": "close_up",
-      "location": "diaper_co_office",
+      "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 11,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot and Gus walk down a corridor of pastel glass walls, Margot sweeping her microphone like a metal detector.",
+      "shot_prompt": "Close-up, face centred, the toddler stares over the top of her glasses, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
-        "margot",
-        "gus"
+        "margot"
       ],
-      "speaker": "none",
-      "dialog": "",
-      "duration_s": 5,
-      "camera": "slow_push_in",
-      "location": "diaper_co_office",
+      "speaker": "margot",
+      "dialog": "You cannot pivot from your own name.",
+      "duration_s": 4.4,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 12,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry in his tiny leather chair, arms spread, gold watch gleaming.",
+      "shot_prompt": "Medium shot, centred, the toddler folds his hands over his cardigan, smug, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
-        "barry",
-        "margot"
+        "barry"
       ],
       "speaker": "barry",
-      "dialog": "Margot. Welcome. Please excuse the chair. It is an executive chair.",
-      "duration_s": 7.6,
-      "camera": "two_shot",
+      "dialog": "I can pivot from anything, Margot. I have been media trained.",
+      "duration_s": 6.9,
+      "camera": "static_medium",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
@@ -202,14 +202,14 @@
     {
       "n": 13,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot, one slow blink.",
+      "shot_prompt": "Close-up, face centred, the toddler tilts her head a few degrees, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "It is a highchair.",
-      "duration_s": 5.5,
-      "camera": "static_medium",
+      "dialog": "By who?",
+      "duration_s": 2.6,
+      "camera": "close_up",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
@@ -217,13 +217,13 @@
     {
       "n": 14,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow push-in on Barry, deadpan.",
+      "shot_prompt": "Slow push-in, face centred, the toddler nods gravely, proud of the process, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Executive highchair. Very different. It has a premium cup holder.",
-      "duration_s": 6.9,
+      "dialog": "By me. In a mirror. For eleven minutes. Then I took a meeting.",
+      "duration_s": 9,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
@@ -232,14 +232,14 @@
     {
       "n": 15,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot positions the microphone toward Barry.",
+      "shot_prompt": "Medium shot, centred, the toddler sips from a sippy cup, eyes never leaving him, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Start with the mission statement. Keep it under fifteen words if you can.",
-      "duration_s": 9,
-      "camera": "over_shoulder",
+      "dialog": "Okay. Easy one. What does Diaper and Co. actually do?",
+      "duration_s": 6.3,
+      "camera": "static_medium",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
@@ -247,13 +247,13 @@
     {
       "n": 16,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry nods gravely, teal cardigan perfectly buttoned.",
+      "shot_prompt": "Close-up, face centred, the toddler gestures in a slow horizontal sweep, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "We believe naps should be disruptive, scalable, and fully leveraged.",
-      "duration_s": 6.9,
+      "dialog": "We deliver value. At scale. Across verticals. In a cardigan.",
+      "duration_s": 6.3,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
@@ -262,13 +262,13 @@
     {
       "n": 17,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot sips from her COLD BREW sippy cup.",
+      "shot_prompt": "Close-up, face centred, the toddler leans closer to her microphone, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Leveraged naps. Okay. That is the headline, and also the problem.",
-      "duration_s": 7.6,
+      "dialog": "Let's unpack that. Slowly. What is the product?",
+      "duration_s": 5,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
@@ -277,14 +277,14 @@
     {
       "n": 18,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry sips from his bottle held like a coffee mug.",
+      "shot_prompt": "Slow push-in, face centred, the toddler goes very still, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Ask me again after my nap. I will have a better slogan.",
-      "duration_s": 8.3,
-      "camera": "static_medium",
+      "dialog": "I would like to circle back on the product.",
+      "duration_s": 6.5,
+      "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
@@ -292,14 +292,14 @@
     {
       "n": 19,
       "shot_type": "still_motion",
-      "shot_prompt": "Gus pops in from the side with a sign, beaming.",
+      "shot_prompt": "Close-up, face centred, the toddler raises her eyebrows a millimetre, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
-        "gus"
+        "margot"
       ],
-      "speaker": "gus",
-      "dialog": "I wrote the slogan! It is Sleep Now, Synergy Later!",
-      "duration_s": 6.9,
-      "camera": "slow_push_in",
+      "speaker": "margot",
+      "dialog": "When?",
+      "duration_s": 2.6,
+      "camera": "close_up",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
@@ -307,14 +307,14 @@
     {
       "n": 20,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot, flat, almost smiling.",
+      "shot_prompt": "Close-up, face centred, the toddler half-lidded and completely sincere, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
-        "margot"
+        "barry"
       ],
-      "speaker": "margot",
-      "dialog": "That is not bad. That is the worst thing I have ever liked.",
-      "duration_s": 9,
-      "camera": "over_shoulder",
+      "speaker": "barry",
+      "dialog": "After my nap.",
+      "duration_s": 2.6,
+      "camera": "close_up",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
@@ -322,14 +322,13 @@
     {
       "n": 21,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry adjusts his orange suspenders while Margot writes a note on a tiny notepad, slow push-in on the microphone between them.",
+      "shot_prompt": "Slow push-in, face centred, the toddler sets down her sippy cup and stares straight into the lens, expressionless, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
-        "barry",
         "margot"
       ],
       "speaker": "none",
       "dialog": "",
-      "duration_s": 5,
+      "duration_s": 4,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
@@ -338,440 +337,436 @@
     {
       "n": 22,
       "shot_type": "still_motion",
-      "shot_prompt": "Gus gestures grandly at a small steel vault door marked CRACKERS.",
+      "shot_prompt": "Medium shot, centred, the toddler stands and lifts her headphones, done, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
-        "gus",
         "margot"
       ],
-      "speaker": "gus",
-      "dialog": "This is the breakroom. We keep the crackers in a vault now.",
-      "duration_s": 8.3,
-      "camera": "two_shot",
-      "location": "diaper_co_breakroom",
+      "speaker": "margot",
+      "dialog": "I am going to go find someone who answers questions.",
+      "duration_s": 6.3,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 23,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot raises her eyebrows.",
+      "shot_prompt": "Close-up, face centred, the toddler sips from a baby bottle held like a coffee mug, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
-        "margot"
+        "barry"
       ],
-      "speaker": "margot",
-      "dialog": "Why a vault? Crackers are not usually a security situation.",
-      "duration_s": 6.9,
+      "speaker": "barry",
+      "dialog": "Good luck. Nobody here answers questions. I trained them.",
+      "duration_s": 5.7,
       "camera": "close_up",
-      "location": "diaper_co_breakroom",
+      "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 24,
       "shot_type": "still_motion",
-      "shot_prompt": "Gus holds up eleven tiny fingers, solemn.",
+      "shot_prompt": "Medium shot, centred, the toddler waves both arms from behind a tiny reception desk, small pastel office with a tiny desk",
       "characters_in_shot": [
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "There was an incident. Barry investigated for eleven whole days.",
-      "duration_s": 6.9,
-      "camera": "close_up",
-      "location": "diaper_co_breakroom",
+      "dialog": "Welcome to Diaper and Co.! I am Gus. Greeter, receptionist, and also the intern.",
+      "duration_s": 8.8,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 25,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot leans toward the microphone.",
+      "shot_prompt": "Close-up, face centred, the toddler raises one eyebrow behind her glasses, small pastel office with a tiny desk",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Did he find the cracker? Did he find any evidence at all?",
-      "duration_s": 8.3,
-      "camera": "static_medium",
-      "location": "diaper_co_breakroom",
+      "dialog": "Is that three jobs?",
+      "duration_s": 2.6,
+      "camera": "close_up",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 26,
       "shot_type": "still_motion",
-      "shot_prompt": "Gus presents a sealed tiny envelope.",
+      "shot_prompt": "Close-up, face centred, the toddler grins, a yellow sticky note on his forehead, small pastel office with a tiny desk",
       "characters_in_shot": [
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "He found one crumb. He called it Exhibit A.",
-      "duration_s": 6.3,
-      "camera": "slow_push_in",
-      "location": "diaper_co_breakroom",
+      "dialog": "One badge. Different sticky notes. I swap them when the phone rings.",
+      "duration_s": 7.5,
+      "camera": "close_up",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 27,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry enters, deadpan, cardigan neatly buttoned.",
+      "shot_prompt": "Medium shot, centred, the toddler holds a podcast microphone on a short stand toward camera, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "barry",
-        "gus",
         "margot"
       ],
-      "speaker": "barry",
-      "dialog": "The crumb is under review. Please do not mention the crumb.",
-      "duration_s": 7.6,
-      "camera": "two_shot",
-      "location": "diaper_co_breakroom",
+      "speaker": "margot",
+      "dialog": "Gus, can I ask you a few questions? On the record?",
+      "duration_s": 6.9,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 28,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot taps the microphone, serene.",
+      "shot_prompt": "Close-up, face centred, the toddler gasps with joy, huge bright eyes, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "margot"
+        "gus"
       ],
-      "speaker": "margot",
-      "dialog": "I will mention the crumb on air. Several times. Gently.",
-      "duration_s": 6.9,
-      "camera": "over_shoulder",
-      "location": "diaper_co_breakroom",
+      "speaker": "gus",
+      "dialog": "Yes! I have never been on the record! Is it a nice record?",
+      "duration_s": 8.2,
+      "camera": "close_up",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 29,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up on Barry, one long pause.",
+      "shot_prompt": "Close-up, face centred, the toddler waits, deadpan, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "barry"
+        "margot"
       ],
-      "speaker": "barry",
-      "dialog": "Then I will say it was always a Q3 problem.",
-      "duration_s": 6.9,
+      "speaker": "margot",
+      "dialog": "What does Diaper and Co. actually do?",
+      "duration_s": 4.4,
       "camera": "close_up",
-      "location": "diaper_co_breakroom",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 30,
       "shot_type": "still_motion",
-      "shot_prompt": "Gus raises his hand high.",
+      "shot_prompt": "Medium shot, centred, the toddler explains with open hands, cheerful and helpful, small pastel office with a tiny desk",
       "characters_in_shot": [
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Margot, can I ask one question? As a learning opportunity?",
-      "duration_s": 6.9,
-      "camera": "close_up",
-      "location": "diaper_co_breakroom",
+      "dialog": "Mostly meetings. The meetings are naps. We call them meetings so the naps feel employed.",
+      "duration_s": 9.4,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 31,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot nods once at him.",
+      "shot_prompt": "Slow push-in, face centred, the toddler lowers her glasses slightly, almost impressed, small pastel office with a tiny desk",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "You may ask exactly one question. Make it count.",
-      "duration_s": 6.3,
-      "camera": "static_medium",
-      "location": "diaper_co_breakroom",
+      "dialog": "Gus. That is the best answer I have ever gotten on this show.",
+      "duration_s": 9,
+      "camera": "slow_push_in",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 32,
       "shot_type": "still_motion",
-      "shot_prompt": "Gus stares at the microphone, earnest.",
+      "shot_prompt": "Close-up, face centred, the toddler points at himself, then beams, small pastel office with a tiny desk",
       "characters_in_shot": [
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "How do you get a microphone to listen to you?",
-      "duration_s": 6.9,
-      "camera": "slow_push_in",
-      "location": "diaper_co_breakroom",
+      "dialog": "Is this a learning opportunity? For you?",
+      "duration_s": 4.4,
+      "camera": "close_up",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 33,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up on Margot, deadpan.",
+      "shot_prompt": "Close-up, face centred, the toddler stares off to the side, unsettled, small pastel office with a tiny desk",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "You say less. Then you wait. Then you say it again, slower.",
-      "duration_s": 8.3,
-      "camera": "over_shoulder",
-      "location": "diaper_co_breakroom",
+      "dialog": "Weirdly, yes.",
+      "duration_s": 2.6,
+      "camera": "close_up",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 34,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry nods, pleased.",
+      "shot_prompt": "Medium shot, centred, the toddler sips from a sippy cup, studying him, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "barry"
+        "margot"
       ],
-      "speaker": "barry",
-      "dialog": "That is also my management style.",
-      "duration_s": 5.5,
-      "camera": "close_up",
-      "location": "diaper_co_breakroom",
+      "speaker": "margot",
+      "dialog": "How long have you been the intern, Gus?",
+      "duration_s": 5,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 35,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot, flat stare.",
+      "shot_prompt": "Close-up, face centred, the toddler holds up both hands with fingers spread, proud, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "margot"
+        "gus"
       ],
-      "speaker": "margot",
-      "dialog": "No, Barry. Yours is saying more, louder, while wearing suspenders.",
-      "duration_s": 7.6,
+      "speaker": "gus",
+      "dialog": "Three hundred and eighty days! Barry still calls me the new guy.",
+      "duration_s": 7.5,
       "camera": "close_up",
-      "location": "diaper_co_breakroom",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 36,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot at the end of the boardroom table, microphone angled toward Barry.",
+      "shot_prompt": "Medium shot, centred, the toddler whispers with one finger to his lips, small pastel office with a tiny desk",
       "characters_in_shot": [
-        "margot",
-        "barry"
+        "gus"
       ],
-      "speaker": "margot",
-      "dialog": "Barry. Real question. What keeps you up at night?",
-      "duration_s": 6.3,
-      "camera": "two_shot",
-      "location": "diaper_co_boardroom",
+      "speaker": "gus",
+      "dialog": "Do you want to see the breakroom? There is a secret.",
+      "duration_s": 6.9,
+      "camera": "static_medium",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 37,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry folds his hands over his cardigan.",
+      "shot_prompt": "Two-shot, waist-up, the striped-onesie boy on the left gestures proudly at a small steel cabinet, the girl in tortoiseshell glasses on the right holds a microphone, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "barry"
+        "gus",
+        "margot"
       ],
-      "speaker": "barry",
-      "dialog": "Nothing. I sleep like a quarterly dividend. Steady and slightly smug.",
-      "duration_s": 7.6,
-      "camera": "static_medium",
-      "location": "diaper_co_boardroom",
+      "speaker": "gus",
+      "dialog": "This is the vault. We keep the crackers in here now. All nine hundred.",
+      "duration_s": 8.8,
+      "camera": "two_shot",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 38,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot raises one eyebrow.",
+      "shot_prompt": "Close-up, face centred, the toddler blinks slowly behind her glasses, pastel breakroom with a low counter",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Then what wakes you up at noon?",
-      "duration_s": 5.5,
-      "camera": "slow_push_in",
-      "location": "diaper_co_boardroom",
+      "dialog": "Why does an office have nine hundred crackers?",
+      "duration_s": 5,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 39,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow push-in on Barry, half-lidded.",
+      "shot_prompt": "Close-up, face centred, the toddler nods earnestly, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "barry"
+        "gus"
       ],
-      "speaker": "barry",
-      "dialog": "Gus. Always Gus. With a question.",
-      "duration_s": 5.5,
-      "camera": "over_shoulder",
-      "location": "diaper_co_boardroom",
+      "speaker": "gus",
+      "dialog": "One went missing. I bought a replacement. Then a backup. Then a system.",
+      "duration_s": 8.2,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 40,
       "shot_type": "still_motion",
-      "shot_prompt": "Gus pops up beside the table, thrilled.",
+      "shot_prompt": "Medium shot, centred, the toddler leans her microphone closer, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "gus",
-        "barry",
         "margot"
       ],
-      "speaker": "gus",
-      "dialog": "I do ask good questions! Yesterday I asked what a deliverable delivers.",
-      "duration_s": 8.3,
-      "camera": "two_shot",
-      "location": "diaper_co_boardroom",
+      "speaker": "margot",
+      "dialog": "And Barry told the board?",
+      "duration_s": 3.2,
+      "camera": "static_medium",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 41,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry sips from his bottle, solemn.",
+      "shot_prompt": "Close-up, face centred, the toddler shrugs with both shoulders, smiling, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "barry"
+        "gus"
       ],
-      "speaker": "barry",
-      "dialog": "It delivers the future. Slowly. In a folder.",
-      "duration_s": 5.6,
+      "speaker": "gus",
+      "dialog": "Barry told the board seven. Nobody knows seven what. Not even Barry.",
+      "duration_s": 7.5,
       "camera": "close_up",
-      "location": "diaper_co_boardroom",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 42,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot leans into the microphone.",
+      "shot_prompt": "Close-up, face centred, the toddler narrows her sleepy eyes, pastel breakroom with a low counter",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Barry, what is your biggest weakness?",
-      "duration_s": 5.5,
+      "dialog": "Gus. Where did Barry do his media training?",
+      "duration_s": 5,
       "camera": "close_up",
-      "location": "diaper_co_boardroom",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 43,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry taps his oversized gold watch.",
+      "shot_prompt": "Medium shot, centred, the toddler points at a shiny pastel fridge door, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "barry"
+        "gus"
       ],
-      "speaker": "barry",
-      "dialog": "I care too much. About my watch.",
-      "duration_s": 5.5,
+      "speaker": "gus",
+      "dialog": "In here! He practiced in the fridge door. He kept saying pivot to his own face.",
+      "duration_s": 10,
       "camera": "static_medium",
-      "location": "diaper_co_boardroom",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 44,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot, glasses glinting.",
+      "shot_prompt": "Close-up, face centred, the toddler tilts her head, deadpan, pastel breakroom with a low counter",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Your actual biggest weakness, please. The on-air one.",
-      "duration_s": 5.6,
-      "camera": "slow_push_in",
-      "location": "diaper_co_boardroom",
+      "dialog": "What did his face say back?",
+      "duration_s": 3.8,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 45,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up on Barry, unguarded for one moment.",
+      "shot_prompt": "Close-up, face centred, the toddler grins with two tiny teeth, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "barry"
+        "gus"
       ],
-      "speaker": "barry",
-      "dialog": "Snacks. Crackers. Specifically, the one that went missing.",
-      "duration_s": 5.6,
-      "camera": "over_shoulder",
-      "location": "diaper_co_boardroom",
+      "speaker": "gus",
+      "dialog": "Circle back after my nap. They are very aligned.",
+      "duration_s": 5.7,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 46,
       "shot_type": "still_motion",
-      "shot_prompt": "Gus raises his hand, delighted.",
+      "shot_prompt": "Slow push-in, the toddler stands in the breakroom doorway, arms folded, half-lidded and unimpressed, pastel breakroom with a low counter",
       "characters_in_shot": [
-        "gus"
+        "barry"
       ],
-      "speaker": "gus",
-      "dialog": "I know where it is!",
-      "duration_s": 5.5,
-      "camera": "close_up",
-      "location": "diaper_co_boardroom",
+      "speaker": "none",
+      "dialog": "",
+      "duration_s": 4,
+      "camera": "slow_push_in",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 47,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry slowly turns his head.",
+      "shot_prompt": "Close-up, face centred, the toddler stares flatly, one eyebrow raised, pastel breakroom with a low counter",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Gus. Do not.",
-      "duration_s": 5.5,
+      "dialog": "Gus. Are you giving an interview without media training?",
+      "duration_s": 5.7,
       "camera": "close_up",
-      "location": "diaper_co_boardroom",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 48,
       "shot_type": "still_motion",
-      "shot_prompt": "Gus pulls a single cracker from his pocket, offering it proudly.",
+      "shot_prompt": "Close-up, face centred, the toddler beams, both thumbs up, pastel breakroom with a low counter",
       "characters_in_shot": [
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "It is in my pocket. I was keeping it safe for the company!",
-      "duration_s": 9,
-      "camera": "static_medium",
-      "location": "diaper_co_boardroom",
+      "dialog": "I am giving it with honesty training! It is free!",
+      "duration_s": 6.3,
+      "camera": "close_up",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 49,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot sips her COLD BREW, unimpressed.",
+      "shot_prompt": "Medium shot, centred, the toddler lifts her sippy cup in Barry's direction, dry, pastel breakroom with a low counter",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Case closed. On the record. Barry, do you have any last words?",
-      "duration_s": 8.3,
-      "camera": "slow_push_in",
-      "location": "diaper_co_boardroom",
+      "dialog": "Barry. Your intern is now the best guest in the history of my podcast.",
+      "duration_s": 8.8,
+      "camera": "static_medium",
+      "location": "diaper_co_breakroom",
       "onscreen_text": null,
       "sfx": null
     },
     {
       "n": 50,
       "shot_type": "still_motion",
-      "shot_prompt": "Barry stares into the camera, deadpan.",
+      "shot_prompt": "Two-shot, waist-up, the teal-cardigan boy on the left sits very upright, the girl in tortoiseshell glasses on the right holds a microphone toward him, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
-        "barry"
+        "barry",
+        "margot"
       ],
       "speaker": "barry",
-      "dialog": "Off the record. That is a Q3 problem.",
-      "duration_s": 5.6,
-      "camera": "over_shoulder",
+      "dialog": "Margot. I want a second interview. No pivots. Fully candid.",
+      "duration_s": 6.3,
+      "camera": "two_shot",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
       "sfx": null
@@ -779,13 +774,13 @@
     {
       "n": 51,
       "shot_type": "still_motion",
-      "shot_prompt": "Margot looks into the camera, one slow blink.",
+      "shot_prompt": "Close-up, face centred, the toddler leans into her microphone, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Respectfully? No. We aired that. Smash like. Gently. I am tired.",
-      "duration_s": 7.6,
+      "dialog": "Fine. Barry, what is your biggest weakness?",
+      "duration_s": 4.4,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
@@ -794,13 +789,133 @@
     {
       "n": 52,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow pull-out on the vault door in the breakroom, a tiny envelope resting in front of it.",
+      "shot_prompt": "Close-up, face centred, the toddler glances down at his oversized gold watch, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "I care too much. About my watch.",
+      "duration_s": 4.4,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 53,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler waits, unblinking, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Your actual weakness.",
+      "duration_s": 2.6,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 54,
+      "shot_type": "still_motion",
+      "shot_prompt": "Slow push-in, face centred, the toddler looks down at the table, quietly candid for once, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "I do not know what the company does. Gus knows. I have to sit with that.",
+      "duration_s": 10.8,
+      "camera": "slow_push_in",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 55,
+      "shot_type": "still_motion",
+      "shot_prompt": "Medium shot, centred, the toddler sits back, mildly impressed, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "That was candid. How does it feel?",
+      "duration_s": 4.4,
+      "camera": "static_medium",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 56,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler raises one hand flat, eyes half-lidded, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "barry"
+      ],
+      "speaker": "barry",
+      "dialog": "Terrible. I would like to pivot from my feelings.",
+      "duration_s": 5.7,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 57,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler pops up at the edge of the table, beaming, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "gus"
+      ],
+      "speaker": "gus",
+      "dialog": "Margot! Can I have my own segment?",
+      "duration_s": 4.4,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 58,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler answers instantly, deadpan, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "Yes. Barry can be your first guest.",
+      "duration_s": 5.2,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 59,
+      "shot_type": "still_motion",
+      "shot_prompt": "Close-up, face centred, the toddler looks into the lens, one slow blink, headphones around her neck, toddler-sized boardroom with pastel glass walls and a long low table",
+      "characters_in_shot": [
+        "margot"
+      ],
+      "speaker": "margot",
+      "dialog": "That was the Nap Time Pod. Smash the like button. Gently. I am tired.",
+      "duration_s": 8.8,
+      "camera": "close_up",
+      "location": "diaper_co_boardroom",
+      "onscreen_text": null,
+      "sfx": null
+    },
+    {
+      "n": 60,
+      "shot_type": "still_motion",
+      "shot_prompt": "Wide shot of a pastel office corridor at dusk with glass walls and tiny swivel chairs, no people",
       "characters_in_shot": [],
       "speaker": "narrator",
-      "dialog": "Next time on Diaper and Co. The board returns. And so does the crumb.",
-      "duration_s": 9.7,
-      "camera": "slow_pull_out",
-      "location": "diaper_co_boardroom",
+      "dialog": "Next time, Barry rebrands the company. Gus has already designed the logo. It is a cracker.",
+      "duration_s": 10,
+      "camera": "wide_establishing",
+      "location": "diaper_co_office",
       "onscreen_text": null,
       "sfx": null
     }
@@ -844,7 +959,7 @@
     }
   },
   "aspect": "16:9",
-  "duration_target_s": 372.4,
+  "duration_target_s": 364.5,
   "target_platforms": [
     "youtube_longform"
   ],
@@ -880,17 +995,17 @@
     "#longform",
     "#officehumor"
   ],
-  "description": "AI-generated comedy. Characters are fictional.\nMargot brings her podcast microphone to Diaper & Co. for a candid profile of Barry, with Gus as tour guide and a vault for crackers.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #NapTimePod #longform #officehumor",
+  "description": "AI-generated comedy. Characters are fictional.\nMargot records a candid CEO interview at Diaper & Co., but Barry has media-trained himself to say nothing, so she interviews the intern, who says everything.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #NapTimePod #longform #officehumor",
   "compliance": {
-    "no_peril": true,
-    "no_sexualization": true,
-    "fully_clothed": true,
-    "no_real_person_likeness": true,
-    "no_celebrity_audio": true,
-    "adult_audience": true,
-    "stylized_not_photoreal": true,
-    "no_sensitive_topics": true,
-    "similarity_max": 0.01,
+    "no_peril": null,
+    "no_sexualization": null,
+    "fully_clothed": null,
+    "no_real_person_likeness": null,
+    "no_celebrity_audio": null,
+    "adult_audience": null,
+    "stylized_not_photoreal": null,
+    "no_sensitive_topics": null,
+    "similarity_max": 0.019,
     "similarity_against": [
       "abr-20261116-02",
       "abr-20261117-01",
@@ -915,9 +1030,9 @@
     ],
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "deterministic + judge passed"
+    "notes": "Rewritten by the Opus creative pass 2026-11-06; prior gate verdict void, needs the judge again."
   },
-  "status": "gated",
+  "status": "scripted",
   "status_history": [
     {
       "status": "draft",
@@ -936,11 +1051,17 @@
       "at": "2026-11-06T11:48:50-05:00",
       "by": "gate",
       "note": "deterministic + judge passed"
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T12:24:45-05:00",
+      "by": "opus:director",
+      "note": "Rewritten by the Opus creative pass 2026-11-06 (dialog, structure, FLUX shot prompts). Prior gate void; re-gate required."
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T11:48:50-05:00",
-  "author": "creative-library",
+  "updated_at": "2026-11-06T12:24:45-05:00",
+  "author": "opus:director",
   "cost": {
     "usd": 0,
     "cost_ceiling_usd": 0
