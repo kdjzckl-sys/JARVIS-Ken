@@ -41,7 +41,7 @@ BOARD = [
     ("Matt Waller", "Former Dean, Sam Walton Business College<br>University of Arkansas"),
     ("Rob Apple", "Co-Founder<br>Ropeswing"),
     ("Janis F. Kearney", "Founder<br>Celebrate! Maya Project"),
-    ("Anne Reynolds Robertson", "Co-Founder<br>Toxic Free Future for Our Children"),
+    ("Anne Reynolds Robertson", "Co-Founder<br>Toxic Free Solutions"),
     ("Ed Wilson", "Founder<br>Dreamcatcher Media"),
 ]
 
