@@ -299,12 +299,14 @@ export async function POST(req: Request) {
   const blocked = requireCockpitRequest(req);
   if (blocked) return blocked;
 
-  let body: Record<string, unknown>;
+  let parsed: unknown;
   try {
-    body = (await req.json()) as Record<string, unknown>;
+    parsed = await req.json();
   } catch {
     return Response.json({ ok: false, error: "invalid JSON body" }, { status: 400 });
   }
+  // const, so every typeof-narrowing below (including inside the what()/resolve() closures) holds.
+  const body: Record<string, unknown> = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : {};
   const intent = typeof body.intent === "string" ? body.intent : "";
   const root = getVaultPath();
 
