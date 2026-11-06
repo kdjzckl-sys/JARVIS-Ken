@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="t">
+  <!-- Keel brand v1, 2026-11-06. Hand-drawn on a 32-unit grid (symbol) and a 24-unit cap height (wordmark). Original geometry: no font outlines, no stock or traced marks. -->
+  <title id="t">Keel</title>
+  <g fill="#0e262a">
+    <rect x="2" y="4" width="28" height="2"/>
+    <path d="M12 8H20L18 19H14.5Z"/>
+  </g>
+  <g fill="#b27617">
+    <path d="M6 22C6 19.8 7.8 18 10 18H19C22.4 18 25.4 20 27 22C25.4 24 22.4 26 19 26H10C7.8 26 6 24.2 6 22Z"/>
+  </g>
+</svg>

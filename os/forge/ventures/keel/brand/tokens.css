@@ -84,6 +84,7 @@
   --k-accent: #e3ad4b;
   --k-accent-hover: #d99f36;
   --k-on-accent: #2c1b04;
+  --k-accent-edge: #ac731a;
   --k-accent-text: #875814;
   --k-hold: #296086;
   --k-hold-tint: #e2f1fa;
@@ -92,7 +93,7 @@
   --k-fill-in: #f9e6bb;
   --k-fill-in-ink: #643e03;
   --k-focus: #875814;
-  --k-ballast: #ba7e15;
+  --k-ballast: #b27617;
   --k-elev-0: none;
   --k-elev-1: 0 1px 2px oklch(0.25 0.03 210 / 0.08);
   --k-elev-2: 0 10px 28px -14px oklch(0.25 0.03 210 / 0.22);
@@ -112,6 +113,7 @@
     --k-accent: oklch(0.78 0.13 80);
     --k-accent-hover: oklch(0.74 0.135 78);
     --k-on-accent: oklch(0.24 0.045 72);
+    --k-accent-edge: oklch(0.6 0.12 72);
     --k-accent-text: oklch(0.5 0.1 70);
     --k-hold: oklch(0.47 0.085 242);
     --k-hold-tint: oklch(0.95 0.02 235);
@@ -120,7 +122,7 @@
     --k-fill-in: oklch(0.93 0.06 88);
     --k-fill-in-ink: oklch(0.4 0.085 70);
     --k-focus: oklch(0.5 0.1 70);
-    --k-ballast: oklch(0.64 0.13 74);
+    --k-ballast: oklch(0.615 0.125 72);
   }
 }
 
@@ -140,6 +142,7 @@
     --k-accent: #e4bb65;
     --k-accent-hover: #eec976;
     --k-on-accent: #2d1f05;
+    --k-accent-edge: #e4bb65;
     --k-accent-text: #e4bb65;
     --k-hold: #90c2e3;
     --k-hold-tint: #183440;
@@ -169,6 +172,7 @@
   --k-accent: #e4bb65;
   --k-accent-hover: #eec976;
   --k-on-accent: #2d1f05;
+  --k-accent-edge: #e4bb65;
   --k-accent-text: #e4bb65;
   --k-hold: #90c2e3;
   --k-hold-tint: #183440;
@@ -198,6 +202,7 @@
       --k-accent: oklch(0.81 0.115 84);
       --k-accent-hover: oklch(0.85 0.11 86);
       --k-on-accent: oklch(0.25 0.045 78);
+      --k-accent-edge: oklch(0.81 0.115 84);
       --k-accent-text: oklch(0.81 0.115 84);
       --k-hold: oklch(0.79 0.07 238);
       --k-hold-tint: oklch(0.31 0.04 228);
@@ -222,6 +227,7 @@
     --k-accent: oklch(0.81 0.115 84);
     --k-accent-hover: oklch(0.85 0.11 86);
     --k-on-accent: oklch(0.25 0.045 78);
+    --k-accent-edge: oklch(0.81 0.115 84);
     --k-accent-text: oklch(0.81 0.115 84);
     --k-hold: oklch(0.79 0.07 238);
     --k-hold-tint: oklch(0.31 0.04 228);

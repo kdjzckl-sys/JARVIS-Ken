@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <!-- Keel app icon, purpose "any": the same composition as the maskable icon on a pre-rounded tile (radius 112 = 22%),
+       for desktop installs and the browser tab at 32 px and up. Below 24 px use keel-favicon-16.svg. -->
+  <title id="t">Keel</title>
+  <defs>
+    <clipPath id="keel-tile"><rect width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#keel-tile)">
+    <rect width="512" height="512" fill="#091d1f"/>
+    <rect width="512" height="146" fill="#0f2628"/>
+    <rect y="146" width="512" height="20" fill="#e7f1ee"/>
+  </g>
+  <g transform="translate(96 106) scale(10)">
+    <path d="M12 8H20L18 19H14.5Z" fill="#e7f1ee"/>
+    <path d="M6 22C6 19.8 7.8 18 10 18H19C22.4 18 25.4 20 27 22C25.4 24 22.4 26 19 26H10C7.8 26 6 24.2 6 22Z" fill="#e4bb65"/>
+  </g>
+</svg>
