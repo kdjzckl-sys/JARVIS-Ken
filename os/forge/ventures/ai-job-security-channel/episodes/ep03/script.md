@@ -28,6 +28,7 @@ Rules that hold in every branch (STRATEGY section 3, voice rules):
 |---|---|
 | QUESTION | chosen before pass 1; selection rules in production.md section 2 |
 | DATABASE | free case database used, no sign-in |
+| DATABASE 2 | second free database, used only to confirm a "not found" before calling a citation missing |
 | MODEL | exact model name and version as the app shows it |
 | DATE | run date |
 | N | number of citations the AI gave (cases and statutes or rules, counted separately) |
@@ -173,7 +174,7 @@ FOR EVERY CITATION
 ```
 
 Tally columns: `Exists | Details | Quote | Holding | Later`, filled with PASS, FAIL or CANNOT TELL.
-> VO: Pass three. Both. Here is the checklist, built from what I just did by hand. For every citation, five checks. One, does it exist. Two, do the volume, page, court and year match. Three, is the quote in the opinion, word for word. Four, does the case say what the AI says it says, in the right court for my question. Five, has anything later changed it. And if I cannot tell, I write that down.
+> VO: Pass three. Both. Here is the checklist, built from what I just did by hand. For every citation, five checks. One, does it exist, and if one database can't find it, does a second. Two, do the volume, page, court and year match. Three, is the quote in the opinion, word for word. Four, does the case say what the AI says it says, in the right court for my question. Five, has anything later changed it. And if I cannot tell, I write that down.
 
 ### Beat 4.2 | 8:50-9:20 | check 1 on citation 1
 **Visual:** Split screen, AI answer left, database right. The case name from the AI is pasted into the search; results shown. Then the citation is pasted into a separate search; results shown. Tally cell turns green, red, or amber.
@@ -236,7 +237,7 @@ If you are not sure it exists, say so.
 
 ### Beat 6 | 12:45-13:20
 **Visual:** The five-check card in green, one line lighting up per spoken check. Last line in white: the untested bet.
-**On-screen text:** `1 Search the name and the citation separately` / `2 Match volume, page, court, year` / `3 Control F the exact quote` / `4 Read around it: does the case say that?` / `5 Look for later changes, or write "cannot tell"`; `Still untested: does doing it by hand first make you better at this?`
+**On-screen text:** `1 Search the name and the citation separately; not found? try a second database` / `2 Match volume, page, court, year` / `3 Control F the exact quote` / `4 Read around it: does the case say that?` / `5 Look for later changes, or write "cannot tell"`; `Still untested: does doing it by hand first make you better at this?`
 > VO: For every citation an AI hands you: search the case name and the citation separately, and try a second database before you call it missing. Match the volume, page, court and year. Press Control F on the exact quote. Read around it, and see whether the case says what the AI claims. And look for anything later, or write down that you cannot tell. The hand-first part is still my assumption. This was one run of it.
 
 ---
@@ -269,4 +270,4 @@ If you are not sure it exists, say so.
 
 ## 10. Word count
 
-Voiceover lines are the `> VO:` blocks. Count them with: `grep '^> VO:' script
+Voiceover lines are the `> VO:` blocks. Count them with: `grep '^> VO:' script.md | wc -w`. Slots in double brackets count as filled with about the words shown; a filled s
