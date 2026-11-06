@@ -364,6 +364,8 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 
 /* ---------------------------------------------------------------- v1.2: settings, connections, receipt */
 /* Every control: 48px box (the row or the button), never just the ink. Inputs at 16px (iOS zooms below). */
+/* The brand doubles as "back to the queue" on secondary screens: give the link a real 48px box. */
+a.brand { min-height: 48px; padding-right: 8px; text-decoration: none; color: inherit; }
 .subnav { display: flex; gap: 4px; flex-wrap: wrap; margin: 4px 0 6px; }
 .subnav-link {
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 10px;
@@ -400,8 +402,8 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
   content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%;
   background: var(--mist); transition: transform 0.16s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.16s ease;
 }
-.switch:checked { background: var(--brass); box-shadow: none; }
-.switch:checked::after { transform: translateX(20px); background: var(--brass-ink); }
+.switch:checked { background: var(--foam); box-shadow: none; }
+.switch:checked::after { transform: translateX(20px); background: var(--harbor); }
 .switch:focus { outline: 2px solid var(--brass); outline-offset: 2px; }
 .switch:focus:not(:focus-visible) { outline: none; }
 .quiet-times { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 8px; }

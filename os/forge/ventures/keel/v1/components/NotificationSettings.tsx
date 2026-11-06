@@ -274,7 +274,7 @@ export function NotificationSettings({
         <h2 id="kinds-title" className="set-title">
           What Keel pushes
         </h2>
-        <p className="set-line">For every device you turned pushes on. Times are {timeZone}.</p>
+        <p className="set-line">For every device you turned pushes on. Times are {timeZone.replace(/_/g, " ")}.</p>
         <ul className="set-list">
           {KINDS.map((k) => (
             <li key={k.kind}>
