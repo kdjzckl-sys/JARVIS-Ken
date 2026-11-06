@@ -270,4 +270,4 @@ If you are not sure it exists, say so.
 
 ## 10. Word count
 
-Voiceover lines are the `> VO:` blocks. Count them with: `grep '^> VO:' script.md | wc -w`. Slots in double brackets count as filled with about the words shown; a filled s
+Voiceover lines are the `> VO:` blocks. Count them with: `grep '^> VO:' script.md | wc -w`. Slots in double brackets count as filled with about the words shown; a filled script will land within the 1,500 to 2,000 target.

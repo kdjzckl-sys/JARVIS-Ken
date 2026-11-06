@@ -23,14 +23,14 @@ STRATEGY sections 3 and 6 cap shorts at **3 per long-form** (each with its own s
 
 **Source:** beat 0.1, long-form 0:00-0:30. **Length:** 30 s. **Shape:** (a) the error reveal.
 **Hook (first 2 s):**
-- A: "The AI gave me a legal case that does not exist."
+- A: "This case from an AI isn't in either free database I checked." (Never "does not exist": two free databases missing a case is what was shown, and that is all the hook may claim.)
 - B: "Every citation the AI gave me was real. I checked all [[N]]."
 - C: "The case was real. The quote was not."
 Use only the line that matches the run. If it is B, the hook is true only because the check was done; keep "I checked all" in it.
 **Cut:** the AI's citation block with one citation boxed, then the database search for it, then the result stamp (red NOT FOUND or green with the quote highlighted), then `0 of N checked`.
 **Voiceover:** the cold-open lines, trimmed to start at "This is a legal citation from an AI."
 **On-screen text:** `Case name. Court. Year. Quote.` then the result stamp, then `N citations. I checked every one.`
-**Caption (post text):** "A case name, a court, a year and a quote. It reads like a real case. [[A: It is not in the database. / B: It checked out. Here is how I know. / C: The case is real. The quote is not in it.]] On this run, with [[MODEL]]. Educational, not legal advice. Full video on the channel."
+**Caption (post text):** "A case name, a court, a year and a quote. It reads like a real case. [[A: It is not in either free database I searched. / B: It checked out. Here is how I know. / C: The case is real. The quote is not in it.]] On this run, with [[MODEL]]. Educational, not legal advice. Full video on the channel."
 **Payoff in the clip:** the result stamp. **Does not need the long-form:** it states what was asked, what was found, and how.
 
 ## C2 | The measured failure | reserve
@@ -67,11 +67,12 @@ Use only the line that matches the run. If it is B, the hook is true only becaus
 ## C5 | Five checks | reserve
 
 **Source:** beat 6, long-form 12:45-13:20. **Length:** 35 s. **Shape:** the takeaway card.
-**Hook (first 2 s):** "Five checks for any AI legal citation."
+**Hook (first 2 s):** "Before you paste an AI's case citation anywhere."
 **Cut:** the five-check card, one line lighting per spoken check, final line in white.
 **Voiceover:** beat 6 lines in full, except replace the last two sentences with: "These are the checks I used on this run. They are not a guarantee."
+**Note:** the hook no longer opens "Five checks for any..." because ep01 and ep02 reserves open the same way; three list shorts with one opener is the template pattern STRATEGY section 6 warns about.
 **On-screen text:** the five checks exactly as in `script.md` beat 6. Drop the "Still untested" line from the card; it moves to the caption.
-**Caption:** "1. Search the name and the citation separately. 2. Match volume, page, court, year. 3. Control F the exact quote. 4. Read around it. 5. Look for later changes, or write 'cannot tell.' Whether doing it by hand first makes you better at this is still untested. Educational, not legal advice."
+**Caption:** "1. Search the name and the citation separately, and try a second database before calling it missing. 2. Match volume, page, court, year. 3. Control F the exact quote. 4. Read around it. 5. Look for later changes, or write 'cannot tell.' Whether doing it by hand first makes you better at this is still untested. Educational, not legal advice."
 **Payoff:** the list. **Risk:** a list-only short has the lowest substance of the five; hold in reserve.
 
 ---
