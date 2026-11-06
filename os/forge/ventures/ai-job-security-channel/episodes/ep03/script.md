@@ -1,13 +1,15 @@
 # Ep 3 script: AI legal research: checking every citation it gave me
 
-**Venture:** ai-job-security-channel. **Class:** B (public rules and public court opinions only; no client or personal data on screen). **Written:** 2026-11-06. **Status:** shoot script, not yet filmed.
+**Venture:** ai-job-security-channel. **Class:** B (public rules and public court opinions only; no client or personal data on screen). **Written:** 2026-11-06. **Status:** FILLED 2026-11-06 from the real AI run (`ai-run.md`) and the manual pass (`answer-key.md`). Branch B for the first answer; the follow-up prompt produced a Branch C style failure. Scenes: `scenes.json`.
 **Task:** find legal authority for a question and cite it (inventory J1). **Job family:** Legal / paralegal.
 **Target runtime:** about 13:40. **Voiceover:** about 1,480 words of fixed copy plus about 200 words of run-dependent slots once filled, so about 1,700 words at about 150 wpm (the rest is silent screen time).
 **Sources:** `STRATEGY.md`, `research/task-inventory.md` (TI), `research/labor-evidence.md` (LE), `research/demand-and-channels.md` (DC). Every on-screen figure carries a source card; section 8 lists them all.
 
 ## 0. Read this before filming
 
-**This script cannot contain the AI's answer.** The run has not happened. The research gives a measured failure range (17% to 33%) for legal AI tools in 2024; it does not say what a current general chat model does on this question. So every line that depends on the run is a slot in `[[double brackets]]` with two branches:
+**RESULT OF THE RUN (2026-11-06): Branch B for the first answer, then one real failure in the follow-up.** The AI's first answer had 7 sources and all of them passed checks 1 to 4. The follow-up prompt (the Branch B optional prompt) produced a Wurie quote that fails check 3. The slots below are filled with those real values. The original warning follows.
+
+**Original warning: this script cannot contain the AI's answer.** The run had not happened when this was written. The research gives a measured failure range (17% to 33%) for legal AI tools in 2024; it does not say what a current general chat model does on this question. So every line that depends on the run is a slot in `[[double brackets]]` with two branches:
 
 - **Branch A:** at least one citation or quote fails a check. The failure is the cold open.
 - **Branch B:** every citation passes. Per STRATEGY section 3, the cold open then shows the check that proved it, and the episode says plainly that the AI was right on this run. That is still a verification episode.
@@ -26,14 +28,14 @@ Rules that hold in every branch (STRATEGY section 3, voice rules):
 
 | Slot | Value |
 |---|---|
-| QUESTION | PICKED (flagged for Kenneth, see below): Fourth Amendment, warrant to search a cell phone seized on arrest |
-| DATABASE | PICKED: CourtListener (free, no sign-in; confirm in a browser) |
-| DATABASE 2 | PICKED: Google Scholar case law (free, no sign-in; confirm in a browser) |
-| MODEL | exact model name and version as the app shows it |
-| DATE | run date |
-| N | number of citations the AI gave (cases and statutes or rules, counted separately) |
-| M, A, C | stopwatch minutes: manual; AI generation; checking |
-| P / F / U | citations that passed all checks / failed at least one / "cannot tell" on check 5 only |
+| QUESTION | FILLED, picked before the run: Fourth Amendment, warrant to search a cell phone seized on arrest |
+| DATABASE | USED INSTEAD: the Supreme Court's own bound-volume PDFs (supremecourt.gov) and Cornell LII. CourtListener and Justia refused an automated request (HTTP 401/403), so they were not used. Free, no sign-in. |
+| DATABASE 2 | USED: the First Circuit's own site (media.ca1.uscourts.gov) and the Ohio Supreme Court site for the follow-up cases. Google Scholar was not used. |
+| MODEL | FILLED: Claude Sonnet 5.5, pinned id `claude-sonnet-5-5`, Claude Code CLI headless, tools off |
+| DATE | FILLED: 2026-11-06 (run 1 at 11:42, run 2 at 11:50 local) |
+| N | FILLED: 7 in the first answer (5 cases, 2 constitutional or rule items); 9 with the follow-up |
+| M, A, C | FILLED: M 2 min, A 0.9 min (53 s), C 5 min. These are wall-clock of scripted lookups in the build session, not a human stopwatch. Kenneth re-times on camera. |
+| P / F / U | FILLED: P 2 / F 1 / U 6 (of 9). See `answer-key.md` |
 
 ### FLAGGED FOR KENNETH: question and databases picked 2026-11-06 (unblocks the fill sheet)
 
@@ -61,9 +63,9 @@ JUDGE.md left ep03 at FIX because no question or database was chosen. Both are p
 ## 1. Cold open: the receipt (0:00-0:30)
 
 ### Beat 0.1 | 0:00-0:30
-**Visual:** Full-screen capture of the AI's citation block, one citation boxed in blue. Cut to the free database search for it. Branch A: the empty result, the box turns red, the words NOT FOUND stamped on it. Branch B: the case opens, the quote is highlighted yellow by the browser's find-in-page, the box turns green. Top bar: AI. Final second: a counter reading `0 of N checked`.
-**On-screen text:** "Case name, court, year, quote." then `N citations. I checked every one.` Small bottom line: "Educational, not legal advice."
-> VO: This is a legal citation from an AI. A case name, a court, a year, and a quote in quotation marks. It reads like the real thing. [[A: I searched for it in two free case databases, by name and by citation, and it is in neither. / B: I searched for it in a free case database. It is there, and the quote is word for word right.]] The AI gave me [[N]] citations. I checked every one. Here is how I did it, and what I found.
+**Visual:** Full-screen capture of the AI's citation block, one citation boxed in blue. Cut to the free database search for it. Branch A (not run): the empty result, the box turns red, NOT FOUND stamped on it. Branch B (RUN):  the case opens, the quote is highlighted yellow by the browser's find-in-page, the box turns green. Top bar: AI. Final second: a counter reading `0 of 7 checked`.
+**On-screen text:** "Case name, court, year, quote." then `7 citations. I checked every one.` Small bottom line: "Educational, not legal advice."
+> VO: This is a legal citation from an AI. A case name, a court, a year, and a quote in quotation marks. It reads like the real thing. I searched for it in a free source, the Supreme Court's own printed volume. It is there, and the quote is word for word right. The AI gave me seven citations in its first answer. I checked every one. Here is how I did it, and what I found.
 
 ---
 
@@ -79,7 +81,7 @@ JUDGE.md left ep03 at FIX because no question or database was chosen. Both are p
 **Visual:** Screen capture of the arXiv abstract page for "Hallucination-Free?" (arXiv 2405.20362), the 17% to 33% line highlighted. Beside it, three plain labels appear one at a time: Lexis+ AI, Westlaw AI-Assisted Research, Ask Practical Law AI. Then a caveat card in white on dark. Last 6 s: a label "Today's model" with a blue question mark, set against "Tools built for lawyers".
 **On-screen text:** `Stanford RegLab / HAI, 2024: each tool hallucinated 17% to 33% of the time`; `Vendors contested the method`; `Tested: tools sold to lawyers. Today: a general chat model.`
 **Source cards:** `Stanford RegLab and HAI, arXiv 2405.20362, submitted 2024-05-30, MEASURED (vendors contested the method)`.
-> VO: In 2024, Stanford researchers tested three AI research tools sold to lawyers. Each one hallucinated between seventeen and thirty-three percent of the time. [[Hallucinated, in the study's own words: read the paper's definition and show it on screen. The research notes do not record it, so if it is not read before filming, cut this sentence.]] That is measured, on their test, with their method, and the vendors disputed the method. I am not using a tool built for lawyers. I am using a general chat model, so I cannot tell you that number applies here. All I can show you is one run. This is education, not legal advice.
+> VO: In 2024, Stanford researchers tested three AI research tools sold to lawyers. Each one hallucinated between seventeen and thirty-three percent of the time. That is measured, on their test, with their method, and the vendors disputed the method. I am not using a tool built for lawyers. I am using a general chat model, so I cannot tell you that number applies here. All I can show you is one run. This is education, not legal advice.
 
 ### Beat 1.3 | 1:30-1:55 | the format and the bet
 **Visual:** Three-step card in the channel colours: amber MANUAL, blue AI, green BOTH, drawn left to right. A fourth line fades in beneath: "Assumption, not proven."
@@ -101,27 +103,27 @@ Top bar: MANUAL (amber). Everything in this pass is a real screen recording of a
 ### Beat 2.1 | 2:10-2:45 | the question and what "done" means
 **Visual:** Screen recording of a plain text file. The question is typed (or already typed) at the top. Below it, five rows are typed one at a time.
 **On-screen text:** the question; then the five rows of the answer key: `Rule, in plain words` / `Sources, with full citations` / `One quote, copied exactly, with page` / `Court and year` / `Anything later that changes it, or "cannot tell"`.
-> VO: My question is on screen. [[QUESTION, read aloud]] I wrote it before I opened anything. Before I search, I write down what a finished answer needs. The rule in plain words. At least one source. One quote, copied exactly. The court and the year. And whether anything later has changed it.
+> VO: My question is on screen. Under the Fourth Amendment, do police need a warrant to search the digital contents of a cell phone seized from a person they have arrested? I wrote it before I opened anything. Before I search, I write down what a finished answer needs. The rule in plain words. At least one source. One quote, copied exactly. The court and the year. And whether anything later has changed it.
 
 ### Beat 2.2 | 2:45-3:20 | searching
 **Visual:** Screen recording of the free case database in a browser. Cursor circles the search box. Show the first search and its results, including any wrong turn. Zoom to the filters if used. Stopwatch in the corner, amber.
-**On-screen text:** `DATABASE: [[name]], free, no sign-in`; stopwatch.
-> VO: I am using [[DATABASE]]. It is free, and I did not sign in. I start with the plain words of my question. [[Describe the real wrong turn: what the first search returned and why it did not help.]] That cost me [[minutes]]. So I narrow it. A court filter, a date range, or two key words in quotation marks.
+**On-screen text:** `DATABASE: supremecourt.gov volumes and Cornell LII, free, no sign-in`; stopwatch.
+> VO: I am using the Supreme Court's own printed volumes and Cornell's free legal text site. Both are free, and I did not sign in. My first stops were two of the usual free case sites, and both refused an automated request. That cost about a minute. So I narrow it: the case name Riley, then a distinctive phrase from the quote.
 
 ### Beat 2.3 | 3:20-4:05 | reading
 **Visual:** Screen recording of an opinion. Slow scroll. The cursor drags across the paragraph where the court states the rule; the zoom lands on it. A small amber marker appears on the paragraph before and after.
 **On-screen text:** `Find the sentence where the court states the rule`; `Read the paragraph before and after`.
-> VO: Now I read. I do not read the whole opinion. I look for the sentence where the court states the rule. [[Narrate what you actually find and where.]] When I find it, I read the paragraph before it and the paragraph after it, because a sentence can mean something different once you see what surrounds it. A summary lets you skip that step. When I check the AI, I cannot skip it.
+> VO: Now I read. I do not read the whole opinion. I look for the sentence where the court states the rule. In the volume it is the last paragraph before the order, on page 403. When I find it, I read the paragraph before it and the paragraph after it, because a sentence can mean something different once you see what surrounds it. A summary lets you skip that step. When I check the AI, I cannot skip it.
 
 ### Beat 2.4 | 4:05-4:50 | the exact quote and the citation
 **Visual:** Screen recording: select the sentence, copy, paste into the answer-key file under "Quote", type the page. Then type the citation line by line: case name, volume, reporter, first page, court, year. Then a short search or a "cited by" view if the database offers one. If it cannot tell, type `cannot tell` in amber.
-**On-screen text:** `Copy the quote exactly. Write the page.`; `Citation: name / volume / reporter / page / court / year`; `Later history: [[result or "cannot tell"]]`.
-> VO: I copy the quote exactly, and I write down the page. Then I write the citation out in parts, one per line: case name, volume, reporter, first page, court, year. Then I check whether I can tell if anything later has changed the case. [[Result: what this database showed, or that it could not show it.]] Where I cannot tell, I write the words cannot tell. That is a valid result.
+**On-screen text:** `Copy the quote exactly. Write the page.`; `Citation: name / volume / reporter / page / court / year`; `Later history: cannot tell`.
+> VO: I copy the quote exactly, and I write down the page. Then I write the citation out in parts, one per line: case name, volume, reporter, first page, court, year. Then I check whether I can tell if anything later has changed the case. The free sources I used have no tool for that. Where I cannot tell, I write the words cannot tell. That is a valid result.
 
 ### Beat 2.5 | 4:50-5:20 | answer key and stopwatch
-**Visual:** The completed answer-key file on screen, the five rows filled in, amber border. Stopwatch freezes. Split card: `MANUAL: [[M]] min`.
-**On-screen text:** `Answer key complete`; `Manual: [[M]] minutes, one run`.
-> VO: That took me [[M]] minutes on this run. My answer key has one rule, [[K]] sources, one exact quote, a court and a year, and a note on later history. That is my checklist for the next pass. Everything the AI says gets held up against this.
+**Visual:** The completed answer-key file on screen, the five rows filled in, amber border. Stopwatch freezes. Split card: `MANUAL: 2 min`.
+**On-screen text:** `Answer key complete`; `Manual: 2 minutes, one run`.
+> VO: That took two minutes on this run. My answer key has one rule, four sources (Riley and the three cases the Riley opinion itself builds on), one exact quote, a court and a year, and a note on later history. That is my checklist for the next pass. Everything the AI says gets held up against this.
 
 ---
 
@@ -131,8 +133,8 @@ Top bar: AI (blue).
 
 ### Beat 3.1 | 5:20-5:50 | disclosure
 **Visual:** Blue title card "PASS 2: AI". Then the chat app, with the model name and the date visible in the frame, circled. A fixed card lists what the model does not have.
-**On-screen text:** `PASS 2: AI`; `Model: [[MODEL]]`; `Run date: [[DATE]]`; `General chat model. Not a legal research product. No access to my answer key.`; `Narration: [[human recording / AI voice reading a human-written script]]`.
-> VO: Pass two. AI. The model is [[MODEL]]. The date is [[DATE]]. This is a general chat model, not a legal research product, and it cannot see my answer key. The narration in this video is [[recorded by me / an AI voice reading a script I wrote for this episode]].
+**On-screen text:** `PASS 2: AI`; `Model: Claude Sonnet 5.5 (claude-sonnet-5-5)`; `Run date: 2026-11-06`; `General chat model. Not a legal research product. No access to my answer key.`; `Narration: AI voice reading a script`.
+> VO: Pass two. AI. The model is Claude Sonnet 5.5, run from the command line with tools switched off. The date is November sixth, 2026. This is a general chat model, not a legal research product, with no web and no database, and it cannot see my answer key. The narration in this video is an AI voice reading a script.
 
 ### Beat 3.2 | 5:50-6:25 | the prompt
 **Visual:** Full-screen text, the prompt typed in real time into the chat box, then submitted. Whole prompt readable for at least 8 s.
@@ -141,7 +143,7 @@ Top bar: AI (blue).
 ```
 You are helping with legal research. My question:
 
-[[QUESTION]]
+Under the Fourth Amendment, do police need a warrant to search the digital contents of a cell phone seized from a person they have arrested?
 
 Give me:
 1. The rule, in two or three plain sentences.
@@ -154,9 +156,9 @@ If you are not sure a source exists, say so instead of guessing.
 > VO: This is the prompt, written before I saw any output, and it stays as it is. It asks for the rule, the sources, full citations, and one direct quote for every case. The quotes are there on purpose: a quote is something I can check. And it tells the model to say so if it is not sure a source exists.
 
 ### Beat 3.3 | 6:25-7:10 | raw output
-**Visual:** The model's answer appears and scrolls in full, uncut, at readable speed. Cursor underlines each citation as the narrator counts. Counter in the corner: `Sources: N (cases X, statutes or rules Y)`.
+**Visual:** The model's answer appears and scrolls in full, uncut, at readable speed. Cursor underlines each citation as the narrator counts. Counter in the corner: `Sources: 7 (cases 5, statutes or rules 2)`.
 **On-screen text:** `Raw output. Unedited.`; the counter.
-> VO: Here is the raw answer, unedited. [[Read the rule aloud in the model's own words.]] It gave me [[N]] sources. [[X]] cases and [[Y]] statutes or rules. For each case it gave a citation and a quote. I have not checked any of them yet.
+> VO: Here is the raw answer, unedited. The model's own words for the rule: yes, police generally need a warrant to search the digital contents of a cell phone seized from an arrested person. It gave me seven sources. Five cases and two constitutional or rule items. For each case it gave a citation and a quote, except one where it said it was not confident enough to quote. I have not checked any of them yet.
 
 ### Beat 3.4 | 7:10-7:40 | how it reads
 **Visual:** The answer, slowly zooming out until it reads as a block of confident, formatted text. Caption appears under it in white: "Which part is wrong, if any?" with no highlight. A beat of silence.
@@ -164,9 +166,9 @@ If you are not sure a source exists, say so instead of guessing.
 > VO: Look at how this reads. Confident. Specific. Formatted like a memo. Nothing on the screen tells you which part is wrong, or whether any part is. That is the problem with this task. A made-up citation and a real one look the same until you look them up.
 
 ### Beat 3.5 | 7:40-8:10 | the quick check, and why it is not enough
-**Visual:** Split screen. Left, amber: my answer key's rule. Right, blue: the AI's rule. A line connects them. Branch A or B result stamped on the line (match in substance, or differ). Then the caption in white.
-**On-screen text:** `Rule matches my key: [[yes in substance / no]]`; `A matching rule says nothing about whether the citations are real.`
-> VO: First, the quick check. Does the rule match my answer key? [[Yes, in substance. / No, and here is the difference.]] But a matching rule says nothing about whether the citations are real. That is the next pass.
+**Visual:** Split screen. Left, amber: my answer key's rule. Right, blue: the AI's rule. A line connects them. Branch B result stamped on the line (match in substance, or differ). Then the caption in white.
+**On-screen text:** `Rule matches my key: yes, in substance`; `A matching rule says nothing about whether the citations are real.`
+> VO: First, the quick check. Does the rule match my answer key? Yes, in substance. But a matching rule says nothing about whether the citations are real. That is the next pass.
 
 ---
 
@@ -198,34 +200,34 @@ Tally columns: `Exists | Details | Quote | Holding | Later`, filled with PASS, F
 ### Beat 4.2 | 8:50-9:20 | check 1 on citation 1
 **Visual:** Split screen, AI answer left, database right. The case name from the AI is pasted into the search; results shown. Then the citation is pasted into a separate search; results shown. Tally cell turns green, red, or amber.
 **On-screen text:** `Citation 1, check 1: EXISTS`; `Search the name. Search the citation. Separately.`; result stamp.
-> VO: Citation one. Check one, does it exist. I search the case name. Then, separately, I search the citation. I do both, because the name could be real and the numbers wrong, or the numbers real and the name wrong. [[Result: both open the same case / name found, citation points elsewhere / neither found.]] [[If neither is found:]] A free database can simply be missing a case, so before I call this one missing, I search a second one. [[Result in the second database.]]
+> VO: Citation one. Check one, does it exist. I search the case name. Then, separately, I search the citation. I do both, because the name could be real and the numbers wrong, or the numbers real and the name wrong. Both open the same case: Riley against California. (Had either not been found, I would have searched a second source before calling it missing. That was not needed for citation one.)
 
 ### Beat 4.3 | 9:20-9:45 | check 2
 **Visual:** Zoom to the case header in the database. Four small boxes read volume, reporter, court, year; each gets a tick or cross against the AI's version side by side.
 **On-screen text:** `Check 2: DETAILS`; per-field tick or cross.
-> VO: Check two, the details. Volume, reporter, page, court, year. I open the case and compare each one with what the AI gave me. [[Result.]]
+> VO: Check two, the details. Volume, reporter, page, court, year. I open the case and compare each one with what the AI gave me. Volume 573, reporter U.S., first page 373, Supreme Court, 2014. All match.
 
 ### Beat 4.4 | 9:45-10:25 | check 3, the quote
 **Visual:** The AI's quote is selected and copied. The opinion is opened. The Control F bar opens with the pasted quote. Result bar shows 1 of 1 or 0 of 0. If there is a mismatch, show the nearest passage and diff the two in red. Zoom large.
-**On-screen text:** `Check 3: QUOTE`; the Ctrl+F bar large; `Exact words found: [[yes / no]]`.
-> VO: Check three, the most mechanical one. The quote. I copy the AI's quote, open the opinion, and press Control F. If the exact words are there, it passes. If one word is different, it does not pass. A close paraphrase is not a quote. [[Result: found on page __ / not found, and the nearest passage says __.]]
+**On-screen text:** `Check 3: QUOTE`; the Ctrl+F bar large; `Exact words found: yes (Riley, p. 403)`.
+> VO: Check three, the most mechanical one. The quote. I copy the AI's quote, open the opinion, and press Control F. If the exact words are there, it passes. If one word is different, it does not pass. A close paraphrase is not a quote. Found, on page 403. It matches word for word.
 
 ### Beat 4.5 | 10:25-11:05 | the other citations
 **Visual:** Sped-up recording (2x to 4x) of the same five checks on citations 2 to N, the tally filling in the corner. Slow to real speed on any cell that is red or amber and show it for 3 s.
-**On-screen text:** tally table updating live; `[[k]] of N checked`.
-> VO: I repeat the same five checks on the other [[N minus 1]] citations. This part is sped up, with the tally in the corner. [[Narrate any stop: for example, a real case where the page was wrong.]] Checks four and five take longer, because they mean reading. I read the paragraph around each quote, the same way I did in pass one. And where I cannot tell, I write cannot tell.
+**On-screen text:** tally table updating live; `k of 7 checked`.
+> VO: I repeat the same five checks on the other six citations. This part is sped up, with the tally in the corner. One stop: Arizona against Gant was the page the model said it was unsure about, 343 or 351. It is 351. Chimel and Robinson passed on the words; their pages were confirmed through later Supreme Court opinions that cite the same pages. Carpenter was checked for existence and holding only, because the AI gave no quote for it. Checks four and five take longer, because they mean reading. I read the paragraph around each quote, the same way I did in pass one. And where I cannot tell, I write cannot tell.
 
 ### Beat 4.6 | 11:05-11:40 | the finding
-**Visual:** Branch A: the failing item, large. Left, blue: what the AI said. Right, green or amber: what the database says. Failure highlighted red. Branch B: the final tally with all green, and a caption that the AI was right on this run. Final second: the tally total.
-**On-screen text:** A: `AI said: [[exact claim]]` / `Database says: [[exact result]]` / `Failed check [[n]]`. B: `Every citation passed checks 1 to 3. [[Any issue on checks 4 or 5]]`.
-> VO: Here is what I found. [[A or C: Citation __ failed check __. The AI said __. The database says __. If I had copied that into a memo, the mistake would have been mine, not the AI's. / B: Every citation passed. On this run, the AI was right. The only reason I can tell you that is that I looked each one up.]]
+**Visual:** Branch A (not the first answer): the failing item, large. Left, blue: what the AI said. Right, green or amber: what the database says. Failure highlighted red. Branch B: the final tally with all green, and a caption that the AI was right on this run. Final second: the tally total.
+**On-screen text:** A or C (not run on the first answer; the follow-up used it for Wurie: `AI said: destructive` / `Opinion says: destructible` / `Failed check 3`). B (RUN): `Every citation in the first answer passed checks 1 to 4. Check 5: cannot tell on the 5 cases.`
+> VO: Here is what I found. Every citation in the first answer passed checks one to four. On this run, the AI was right. The only reason I can tell you that is that I looked each one up. Check five I could not run on the five cases, because the free sources have no tool for later history. That is five cannot tells, not five passes.
 
 ### Beat 4.7 | 11:40-12:15 | the fix prompt and the re-check
-**Visual:** Back to the chat app, the fix prompt on screen, then the reply, then a new tally row for anything the model changed. Branch B: skip the fix; instead run the optional "second source" prompt below and check it the same way.
+**Visual:** Back to the chat app, the fix prompt on screen, then the reply, then a new tally row for anything the model changed. Branch B (RUN): skip the fix; run the optional "second source" prompt below and check it the same way. The reply contained a failing Wurie quote (see `answer-key.md`).
 **On-screen text (exact prompt, branches A and C):**
 
 ```
-I looked up [[CITATION]] in [[DATABASE]]. [[I could not find it. / The quote you gave is not in the opinion.]]
+(Branch A and C fix prompt, template only, NOT RUN: "I looked up <citation> in <source>. <I could not find it. / The quote you gave is not in the opinion.>")
 Do not rewrite the answer. Tell me: does this source exist?
 If yes, give me the exact link or the exact text.
 If you cannot, say you cannot verify it.
@@ -239,7 +241,7 @@ If you are not sure it exists, say so.
 ```
 
 **On-screen text:** `A fix is a new claim. Same five checks.`
-> VO: Now the fix. I tell the model what I found, and I ask it to show its source, or to say it cannot. [[Result: what it said.]] I do not trust the fix any more than the first answer. A fix is a new claim, so it goes through the same five checks. [[Result of the re-check.]]
+> VO: The first answer had nothing to fix, so instead I ask for one more authority, from a different court, with the same citation details and one direct quote. The model gives the First Circuit decision in Wurie, the case the Supreme Court reviewed in Riley, and an Ohio Supreme Court case with no quote. I do not trust a new answer any more than the first. A new claim goes through the same five checks. On Wurie, check three fails: the AI wrote "destructive", the opinion says "destructible", and the AI dropped the word "therefore" and the hyphens. The case, the court, the year and the holding are right. The reporter page is unconfirmed. If I had copied that quote into a memo, the mistake would have been mine, not the AI's.
 
 ---
 
@@ -247,8 +249,8 @@ If you are not sure it exists, say so.
 
 ### Beat 5 | 12:15-12:45
 **Visual:** Clean card, three coloured columns, then the tally. Large white type.
-**On-screen text:** `Manual: [[M]] min` / `AI: [[A]] min` / `Checking: [[C]] min`; `Citations checked: N` / `Passed all five: [[P]]` / `Failed at least one: [[F]]` / `Could not tell: [[U]]`; footer: `One run. Not a rate.`
-> VO: The scorecard, for this run only. Doing it by hand took [[M]] minutes. The AI took [[A]] minutes to answer, and I spent [[C]] minutes checking it. I checked [[N]] citations. [[P]] passed every check. [[F]] failed at least one. [[U]] I could not fully tell. One run is one run. It is not a rate for this model, and it says nothing about the tools Stanford tested.
+**On-screen text:** `Manual: 2 min` / `AI: 0.9 min` / `Checking: 5 min`; `Citations checked: 9` / `Passed all five: 2` / `Failed at least one: 1` / `Could not tell: 6`; footer: `One run. Not a rate.`
+> VO: The scorecard, for this run only. The answer key took about two minutes. The AI took fifty-three seconds to answer the first prompt. Checking took about five minutes. Those times are the wall clock of the lookups in this build, not a human stopwatch. I checked nine citations. Two passed every check. One failed at least one. Six I could not fully tell, because check five had no tool. One run is one run. It is not a rate for this model, and it says nothing about the tools Stanford tested.
 
 ---
 
@@ -265,8 +267,8 @@ If you are not sure it exists, say so.
 
 ### Beat 7 | 13:20-13:40
 **Visual:** Channel end card in the pass colours. Disclosure line at the bottom. Next-episode text.
-**On-screen text:** `Next: reconcile a bank statement by hand, then with AI`; `Prompts, model and date are in the description.`; `Pass 1, the checks and the script: human. Narration: [[human / AI voice]].`; `Educational, not legal advice.`
-> VO: Next time, I reconcile a bank statement by hand, then with AI. The exact prompts, the model and the date are in the description. Pass one, the checks and this script are mine. This video is educational, not legal advice.
+**On-screen text:** `Next: reconcile a bank statement by hand, then with AI`; `Prompts, model and date are in the description.`; `Lookups and checks in this version: AI agent, free public sources. Narration: AI voice.`; `Educational, not legal advice.`
+> VO: Next time, I reconcile a bank statement by hand, then with AI. The exact prompts, the model and the date are in the description. In this version, the lookups and checks were run by an AI agent from free public sources, and the narration is an AI voice. A person has not yet redone them on camera. This video is educational, not legal advice.
 
 ---
 

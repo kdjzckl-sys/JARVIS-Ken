@@ -1,0 +1,2114 @@
+{
+  "schema_version": 1,
+  "id": "ep01",
+  "title": "I let AI write my Excel formulas. Here's the one it got wrong",
+  "synthetic_data": true,
+  "disclosure": {
+    "label": "AI voice / AI-assisted",
+    "model_label": "Model: claude-sonnet-5-5, 2026-11-06"
+  },
+  "sections": [
+    {
+      "id": "cold-open",
+      "pass": "intro",
+      "vo": "Here is a formula an AI wrote for me, and the number it said the formula returns: three thousand, two dollars fifty. I pasted the formula into Excel. The cell says two thousand, six hundred twenty-seven fifty. Three hundred seventy-five dollars apart, and the reply never flagged it. This is one task, three ways. By hand. With AI. And with both, where the hand work is how you catch the mistake.",
+      "duration_s": 29,
+      "elements": [
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Unit Price",
+            "Revenue",
+            "Spare cell"
+          ],
+          "rows": [
+            [
+              "2026-02-27",
+              "North",
+              "Widget",
+              10,
+              "25.00",
+              "250.00",
+              "2,627.50"
+            ],
+            [
+              "2026-02-28",
+              "South",
+              "Gadget",
+              4,
+              "60.00",
+              "240.00",
+              ""
+            ],
+            [
+              "2026-03-02",
+              "North",
+              "Widget",
+              12,
+              "25.00",
+              "300.00",
+              ""
+            ],
+            [
+              "2026-03-03",
+              "East",
+              "Gadget",
+              6,
+              "60.00",
+              "360.00",
+              ""
+            ],
+            [
+              "2026-03-05",
+              "North",
+              "Cable",
+              40,
+              "4.50",
+              "180.00",
+              ""
+            ],
+            [
+              "2026-03-06",
+              "West",
+              "Widget",
+              8,
+              "25.00",
+              "200.00",
+              ""
+            ],
+            [
+              "2026-03-09",
+              "North",
+              "Gadget",
+              5,
+              "60.00",
+              "300.00",
+              ""
+            ],
+            [
+              "2026-03-10",
+              "South",
+              "Cable",
+              30,
+              "4.50",
+              "135.00",
+              ""
+            ],
+            [
+              "2026-03-12",
+              "North",
+              "Widget",
+              20,
+              "25.00",
+              "500.00",
+              ""
+            ],
+            [
+              "2026-03-13",
+              "East",
+              "Widget",
+              9,
+              "25.00",
+              "225.00",
+              ""
+            ],
+            [
+              "2026-03-16",
+              "North",
+              "Cable",
+              25,
+              "4.50",
+              "112.50",
+              ""
+            ],
+            [
+              "2026-03-17",
+              "North ",
+              "Gadget",
+              3,
+              "60.00",
+              "180.00",
+              ""
+            ],
+            [
+              "2026-03-18",
+              "West",
+              "Gadget",
+              7,
+              "60.00",
+              "420.00",
+              ""
+            ],
+            [
+              "2026-03-19",
+              "North",
+              "Widget",
+              15,
+              "25.00",
+              "375.00",
+              ""
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "G2"
+              ],
+              "color": "blue",
+              "at": 1
+            }
+          ],
+          "selected": "G2",
+          "formula_bar": "=SUMPRODUCT((TRIM(B2:B25)=\"North\")*(A2:A25>=DATE(2026,3,1))*(A2:A25<DATE(2026,4,1))*F2:F25)",
+          "caption": "The AI's formula pasted into Excel: the cell shows 2,627.50"
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "label": "The reply said",
+            "value": "3,002.50",
+            "color": "blue",
+            "sub": "By hand: 3,002.50"
+          },
+          "right": {
+            "label": "Excel returned",
+            "value": "2,627.50",
+            "color": "blue",
+            "sub": "10 rows matched"
+          },
+          "gap": {
+            "label": "$375.00 gap",
+            "color": "red"
+          },
+          "at": 0
+        },
+        {
+          "kind": "title_card",
+          "title": "Manual. AI. Both.",
+          "subtitle": "One task, three passes",
+          "color": "white",
+          "at": 22
+        }
+      ]
+    },
+    {
+      "id": "stakes",
+      "pass": "intro",
+      "vo": "If you work in accounting or finance, or you are studying toward it, this task is your job. The Bureau of Labor Statistics counts about one and a half million bookkeeping and accounting clerks, and projects that group to shrink six percent over ten years. That is a forecast, not a measurement. For accountants and auditors, the same source projects five percent growth. The squeeze that has been measured is narrow. Stanford finds employment of twenty-two to twenty-five year olds in the most exposed jobs is about nineteen percent below trend. The authors say that is descriptive, not proven cause. Gallup reports about half of workers use AI once a year or never. So most of the argument is about a tool people have not tested themselves. Let's test it on one real task.",
+      "duration_s": 53,
+      "elements": [
+        {
+          "kind": "source_card",
+          "claim": "Bookkeeping, accounting and auditing clerks: 1,532,400 jobs (2025), projected -6% for 2025-35. Headcount measured, change a forecast.",
+          "source": "BLS Occupational Outlook Handbook",
+          "date": "accessed 2026-11-06",
+          "tag": "FORECAST",
+          "at": 0
+        },
+        {
+          "kind": "source_card",
+          "claim": "Accountants and auditors: 1,595,200 jobs, projected +5% for 2025-35. Change is a forecast.",
+          "source": "BLS Occupational Outlook Handbook",
+          "date": "accessed 2026-11-06",
+          "tag": "FORECAST",
+          "at": 9.5
+        },
+        {
+          "kind": "source_card",
+          "claim": "Ages 22-25 in the most AI-exposed jobs: employment about 19% below trend. Descriptive, not causal.",
+          "source": "Stanford Digital Economy Lab",
+          "date": "2026-08-12",
+          "tag": "FETCHED",
+          "at": 22.3
+        },
+        {
+          "kind": "source_card",
+          "claim": "About half of employees use AI at work once a year or never (reported).",
+          "source": "Gallup, search summary",
+          "date": "2026-04",
+          "tag": "SEARCH-ONLY",
+          "at": 37.1
+        }
+      ]
+    },
+    {
+      "id": "sheet",
+      "pass": "intro",
+      "vo": "This is a small sales sheet I made up. Twenty-four rows: date, region, product, units, price, revenue. No real company, no real people. One more thing, said up front: I typed two of these rows messy on purpose. I'll show you which two after both passes, so you can watch whether either of us finds them. Two questions. What was the total revenue for the North region in March? And how far is that from a budget of thirty-two hundred dollars? I do it by hand first. The by-hand answer is the answer key. The variance is the line that decides what gets questioned. If the total underneath it is wrong, the conversation that follows is about the wrong problem.",
+      "duration_s": 48,
+      "elements": [
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Unit Price",
+            "Revenue"
+          ],
+          "rows": [
+            [
+              "2026-02-27",
+              "North",
+              "Widget",
+              10,
+              "25.00",
+              "250.00"
+            ],
+            [
+              "2026-02-28",
+              "South",
+              "Gadget",
+              4,
+              "60.00",
+              "240.00"
+            ],
+            [
+              "2026-03-02",
+              "North",
+              "Widget",
+              12,
+              "25.00",
+              "300.00"
+            ],
+            [
+              "2026-03-03",
+              "East",
+              "Gadget",
+              6,
+              "60.00",
+              "360.00"
+            ],
+            [
+              "2026-03-05",
+              "North",
+              "Cable",
+              40,
+              "4.50",
+              "180.00"
+            ],
+            [
+              "2026-03-06",
+              "West",
+              "Widget",
+              8,
+              "25.00",
+              "200.00"
+            ],
+            [
+              "2026-03-09",
+              "North",
+              "Gadget",
+              5,
+              "60.00",
+              "300.00"
+            ],
+            [
+              "2026-03-10",
+              "South",
+              "Cable",
+              30,
+              "4.50",
+              "135.00"
+            ],
+            [
+              "2026-03-12",
+              "North",
+              "Widget",
+              20,
+              "25.00",
+              "500.00"
+            ],
+            [
+              "2026-03-13",
+              "East",
+              "Widget",
+              9,
+              "25.00",
+              "225.00"
+            ],
+            [
+              "2026-03-16",
+              "North",
+              "Cable",
+              25,
+              "4.50",
+              "112.50"
+            ],
+            [
+              "2026-03-17",
+              "North ",
+              "Gadget",
+              3,
+              "60.00",
+              "180.00"
+            ],
+            [
+              "2026-03-18",
+              "West",
+              "Gadget",
+              7,
+              "60.00",
+              "420.00"
+            ],
+            [
+              "2026-03-19",
+              "North",
+              "Widget",
+              15,
+              "25.00",
+              "375.00"
+            ]
+          ],
+          "caption": "24 rows. Synthetic data. (First 14 rows shown.)"
+        },
+        {
+          "kind": "motion_text",
+          "text": "Q1: Total revenue, North, March 2026.",
+          "size": "medium",
+          "color": "amber",
+          "at": 0
+        },
+        {
+          "kind": "motion_text",
+          "text": "Q2: Variance against a $3,200 budget.",
+          "size": "medium",
+          "color": "blue",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "manual-read",
+      "pass": "manual",
+      "vo": "Pass one. No formulas yet. I read down the sheet and write down every row that is North and in March. Why start here? Because a formula is a claim, and a claim needs something to be tested against. Row two is February, skip. Row four, twelve widgets at twenty-five, three hundred. Row six, forty cables at four-fifty, one eighty. Row eight, three hundred. Row ten, five hundred. Row twelve, one twelve fifty. Row thirteen, three gadgets, one eighty. Row fifteen, fifteen widgets, three seventy-five. Row seventeen, two twenty-five. Row nineteen, three sixty. Row twenty-one, two hundred. Row twenty-two is March thirty-first, still March, two seventy. Row twenty-three is April first. Stop. Eleven rows. Add them up. Three thousand, two dollars and fifty cents. That is my answer key, and eleven is the count to check against.",
+      "duration_s": 54,
+      "elements": [
+        {
+          "kind": "title_card",
+          "title": "PASS 1. MANUAL",
+          "color": "amber",
+          "at": 0,
+          "until": 2.6
+        },
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Unit Price",
+            "Revenue"
+          ],
+          "rows": [
+            [
+              "2026-02-27",
+              "North",
+              "Widget",
+              10,
+              "25.00",
+              "250.00"
+            ],
+            [
+              "2026-02-28",
+              "South",
+              "Gadget",
+              4,
+              "60.00",
+              "240.00"
+            ],
+            [
+              "2026-03-02",
+              "North",
+              "Widget",
+              12,
+              "25.00",
+              "300.00"
+            ],
+            [
+              "2026-03-03",
+              "East",
+              "Gadget",
+              6,
+              "60.00",
+              "360.00"
+            ],
+            [
+              "2026-03-05",
+              "North",
+              "Cable",
+              40,
+              "4.50",
+              "180.00"
+            ],
+            [
+              "2026-03-06",
+              "West",
+              "Widget",
+              8,
+              "25.00",
+              "200.00"
+            ],
+            [
+              "2026-03-09",
+              "North",
+              "Gadget",
+              5,
+              "60.00",
+              "300.00"
+            ],
+            [
+              "2026-03-10",
+              "South",
+              "Cable",
+              30,
+              "4.50",
+              "135.00"
+            ],
+            [
+              "2026-03-12",
+              "North",
+              "Widget",
+              20,
+              "25.00",
+              "500.00"
+            ],
+            [
+              "2026-03-13",
+              "East",
+              "Widget",
+              9,
+              "25.00",
+              "225.00"
+            ],
+            [
+              "2026-03-16",
+              "North",
+              "Cable",
+              25,
+              "4.50",
+              "112.50"
+            ],
+            [
+              "2026-03-17",
+              "North ",
+              "Gadget",
+              3,
+              "60.00",
+              "180.00"
+            ],
+            [
+              "2026-03-18",
+              "West",
+              "Gadget",
+              7,
+              "60.00",
+              "420.00"
+            ],
+            [
+              "2026-03-19",
+              "North",
+              "Widget",
+              15,
+              "25.00",
+              "375.00"
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "A4",
+                "B4",
+                "C4",
+                "D4",
+                "E4",
+                "F4",
+                "A6",
+                "B6",
+                "C6",
+                "D6",
+                "E6",
+                "F6",
+                "A8",
+                "B8",
+                "C8",
+                "D8",
+                "E8",
+                "F8",
+                "A10",
+                "B10",
+                "C10",
+                "D10",
+                "E10",
+                "F10",
+                "A12",
+                "B12",
+                "C12",
+                "D12",
+                "E12",
+                "F12",
+                "A13",
+                "B13",
+                "C13",
+                "D13",
+                "E13",
+                "F13",
+                "A15",
+                "B15",
+                "C15",
+                "D15",
+                "E15",
+                "F15"
+              ],
+              "color": "amber",
+              "at": 14
+            }
+          ],
+          "caption": "North, March rows in amber (rows 17-22 continue below the visible grid)"
+        },
+        {
+          "kind": "checklist",
+          "title": "Hand tally",
+          "items": [
+            {
+              "text": "row 4  +300.00 = 300.00",
+              "state": "todo",
+              "at": 17.0
+            },
+            {
+              "text": "row 6  +180.00 = 480.00",
+              "state": "todo",
+              "at": 18.8
+            },
+            {
+              "text": "row 8  +300.00 = 780.00",
+              "state": "todo",
+              "at": 20.6
+            },
+            {
+              "text": "row 10  +500.00 = 1,280.00",
+              "state": "todo",
+              "at": 22.5
+            },
+            {
+              "text": "row 12  +112.50 = 1,392.50",
+              "state": "todo",
+              "at": 24.3
+            },
+            {
+              "text": "row 13  +180.00 = 1,572.50",
+              "state": "todo",
+              "at": 26.1
+            },
+            {
+              "text": "row 15  +375.00 = 1,947.50",
+              "state": "todo",
+              "at": 27.9
+            },
+            {
+              "text": "row 17  +225.00 = 2,172.50",
+              "state": "todo",
+              "at": 29.8
+            },
+            {
+              "text": "row 19  +360.00 = 2,532.50",
+              "state": "todo",
+              "at": 31.6
+            },
+            {
+              "text": "row 21  +200.00 = 2,732.50",
+              "state": "todo",
+              "at": 33.4
+            },
+            {
+              "text": "row 22  +270.00 = 3,002.50",
+              "state": "pass",
+              "at": 35.2
+            },
+            {
+              "text": "11 rows. $3,002.50.",
+              "state": "pass",
+              "at": 44.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manual-formula",
+      "pass": "manual",
+      "vo": "Now I write the formula the standard way. SUMIFS adds the cells in one column where other columns pass your tests. The sum range is revenue. Region equals North. Date on or after March first, and date before April first, so the last day of the month can never fall through. Enter. Two thousand, four hundred forty-seven fifty. My own formula does not match my own hand total. Five hundred fifty-five dollars apart. This is what a correct-looking formula does with those two messy rows, and without the hand total nothing on screen would tell me. I would have shipped that number. Now the AI gets the same sheet.",
+      "duration_s": 43,
+      "elements": [
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Unit Price",
+            "Revenue",
+            "Spare cell"
+          ],
+          "rows": [
+            [
+              "2026-02-27",
+              "North",
+              "Widget",
+              10,
+              "25.00",
+              "250.00",
+              "2,447.50"
+            ],
+            [
+              "2026-02-28",
+              "South",
+              "Gadget",
+              4,
+              "60.00",
+              "240.00",
+              ""
+            ],
+            [
+              "2026-03-02",
+              "North",
+              "Widget",
+              12,
+              "25.00",
+              "300.00",
+              ""
+            ],
+            [
+              "2026-03-03",
+              "East",
+              "Gadget",
+              6,
+              "60.00",
+              "360.00",
+              ""
+            ],
+            [
+              "2026-03-05",
+              "North",
+              "Cable",
+              40,
+              "4.50",
+              "180.00",
+              ""
+            ],
+            [
+              "2026-03-06",
+              "West",
+              "Widget",
+              8,
+              "25.00",
+              "200.00",
+              ""
+            ],
+            [
+              "2026-03-09",
+              "North",
+              "Gadget",
+              5,
+              "60.00",
+              "300.00",
+              ""
+            ],
+            [
+              "2026-03-10",
+              "South",
+              "Cable",
+              30,
+              "4.50",
+              "135.00",
+              ""
+            ],
+            [
+              "2026-03-12",
+              "North",
+              "Widget",
+              20,
+              "25.00",
+              "500.00",
+              ""
+            ],
+            [
+              "2026-03-13",
+              "East",
+              "Widget",
+              9,
+              "25.00",
+              "225.00",
+              ""
+            ],
+            [
+              "2026-03-16",
+              "North",
+              "Cable",
+              25,
+              "4.50",
+              "112.50",
+              ""
+            ],
+            [
+              "2026-03-17",
+              "North ",
+              "Gadget",
+              3,
+              "60.00",
+              "180.00",
+              ""
+            ],
+            [
+              "2026-03-18",
+              "West",
+              "Gadget",
+              7,
+              "60.00",
+              "420.00",
+              ""
+            ],
+            [
+              "2026-03-19",
+              "North",
+              "Widget",
+              15,
+              "25.00",
+              "375.00",
+              ""
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "G2"
+              ],
+              "color": "amber",
+              "at": 14
+            }
+          ],
+          "selected": "G2",
+          "formula_bar": "=SUMIFS(F2:F25,B2:B25,\"North\",A2:A25,\">=\"&DATE(2026,3,1),A2:A25,\"<\"&DATE(2026,4,1))",
+          "caption": "Sum range F, region = North, date on or after Mar 1, date before Apr 1"
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "label": "By hand",
+            "value": "3,002.50",
+            "color": "amber",
+            "sub": "11 rows"
+          },
+          "right": {
+            "label": "My SUMIFS",
+            "value": "2,447.50",
+            "color": "amber",
+            "sub": "9 rows"
+          },
+          "gap": {
+            "label": "$555.00 apart",
+            "color": "red"
+          },
+          "at": 23.7
+        }
+      ]
+    },
+    {
+      "id": "ai-prompt",
+      "pass": "ai",
+      "vo": "Pass two. I opened a fresh chat with Claude Sonnet 5.5 on November sixth, twenty twenty-six, with nothing else in the conversation. Same sheet, same question, in plain English, the way a busy person would ask. One formula, total revenue, North, March 2026, and explain each part. There is no trick in the wording. The sheet is the test.",
+      "duration_s": 24,
+      "elements": [
+        {
+          "kind": "title_card",
+          "title": "PASS 2. AI",
+          "color": "blue",
+          "at": 0,
+          "until": 2.6
+        },
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Unit Price",
+            "Revenue"
+          ],
+          "rows": [
+            [
+              "2026-02-27",
+              "North",
+              "Widget",
+              10,
+              "25.00",
+              "250.00"
+            ],
+            [
+              "2026-02-28",
+              "South",
+              "Gadget",
+              4,
+              "60.00",
+              "240.00"
+            ],
+            [
+              "2026-03-02",
+              "North",
+              "Widget",
+              12,
+              "25.00",
+              "300.00"
+            ],
+            [
+              "2026-03-03",
+              "East",
+              "Gadget",
+              6,
+              "60.00",
+              "360.00"
+            ],
+            [
+              "2026-03-05",
+              "North",
+              "Cable",
+              40,
+              "4.50",
+              "180.00"
+            ],
+            [
+              "2026-03-06",
+              "West",
+              "Widget",
+              8,
+              "25.00",
+              "200.00"
+            ],
+            [
+              "2026-03-09",
+              "North",
+              "Gadget",
+              5,
+              "60.00",
+              "300.00"
+            ],
+            [
+              "2026-03-10",
+              "South",
+              "Cable",
+              30,
+              "4.50",
+              "135.00"
+            ],
+            [
+              "2026-03-12",
+              "North",
+              "Widget",
+              20,
+              "25.00",
+              "500.00"
+            ],
+            [
+              "2026-03-13",
+              "East",
+              "Widget",
+              9,
+              "25.00",
+              "225.00"
+            ],
+            [
+              "2026-03-16",
+              "North",
+              "Cable",
+              25,
+              "4.50",
+              "112.50"
+            ],
+            [
+              "2026-03-17",
+              "North ",
+              "Gadget",
+              3,
+              "60.00",
+              "180.00"
+            ],
+            [
+              "2026-03-18",
+              "West",
+              "Gadget",
+              7,
+              "60.00",
+              "420.00"
+            ],
+            [
+              "2026-03-19",
+              "North",
+              "Widget",
+              15,
+              "25.00",
+              "375.00"
+            ]
+          ],
+          "caption": "The sheet, pasted as text with the prompt (rows 13 and 15 left as they are)"
+        },
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 | 2026-11-06 | fresh chat | raw output",
+          "prompt": "I have a sales sheet in Excel. The data is in A1:F25, with headers in row 1. Columns: A Date, B Region, C Product, D Units, E Unit Price, F Revenue.\n\n[pasted here: rows 1-25 of the sheet, tab-separated, exactly as in the file, including the messy rows]\n\nWrite one Excel formula that returns the total Revenue for Region North in March 2026. Explain what each part does.",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "ai-reply-a",
+      "pass": "ai",
+      "vo": "The reply, raw. It writes a SUMPRODUCT, not a SUMIFS. It wraps the region in TRIM, and it points straight at row thirteen, the trailing space. That is better than my own first formula did. Then it says the formula returns three thousand, two fifty. In this run the model had no way to open Excel or run anything, so that number is a claim. Here is the rest of the reply, in full.",
+      "duration_s": 30,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 | 2026-11-06 | fresh chat | raw output",
+          "prompt": "[prompt 1, shown on the previous screen]",
+          "response": "**Formula:**\n\n```excel\n=SUMPRODUCT((TRIM(B2:B25)=\"North\")*(A2:A25>=DATE(2026,3,1))*(A2:A25<DATE(2026,4,1))*F2:F25)\n```\n\n**Result: 3,002.50**\n\n**What each part does**",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "ai-reply-b",
+      "pass": "ai",
+      "vo": "",
+      "duration_s": 11,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 | 2026-11-06 | fresh chat | raw output",
+          "prompt": "[reply continues]",
+          "response": "- `TRIM(B2:B25)=\"North\"` removes stray leading and trailing spaces from each region cell, then tests for \"North\". This matters because A13 (2026-03-17) contains `\"North \"` with a trailing space. A plain `SUMIFS(..., \"North\")` would skip that 180.00 row and return 2,822.50.\n- `A2:A25>=DATE(2026,3,1)` is TRUE for dates on or after March 1, 2026.\n- `A2:A25<DATE(2026,4,1)` is TRUE for dates before April 1, 2026. Using \"before the first of next month\" covers all of March without hard-coding 30 or 31 days.\n- `*F2:F25` multiplies the three TRUE/FALSE tests together, so a row scores 1 only if all conditions hold, then multiplies by that row's Revenue. Rows that fail any test become 0.\n- `SUMPRODUCT(...)` adds up those per-row results. It handles the array math without needing Ctrl+Shift+Enter.\n\n**Assumptions and alternatives**",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "ai-reply-c",
+      "pass": "ai",
+      "vo": "",
+      "duration_s": 11,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 | 2026-11-06 | fresh chat | raw output",
+          "prompt": "[reply continues]",
+          "response": "- Column A must hold real Excel dates, not text. If the dates are text, the comparisons won't work, and you would convert them first (for example with `DATEVALUE`).\n- If you'd rather use SUMIFS, this version also catches the trailing-space row: `=SUMIFS(F2:F25,B2:B25,\"North*\",A2:A25,\">=\"&DATE(2026,3,1),A2:A25,\"<\"&DATE(2026,4,1))`. The `*` wildcard would also match regions like \"Northeast\", but there are none in this data. The cleaner long-term fix is to remove the trailing space in B13.",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "ai-paste",
+      "pass": "ai",
+      "vo": "I paste the formula into a spare cell. Two thousand, six hundred twenty-seven fifty. Not what the reply said. It also said a plain SUMIFS would return twenty-eight twenty-two fifty. On this sheet a plain SUMIFS returns twenty-four forty-seven fifty, which is what my own formula gave. There was one caveat at the bottom: column A must hold real dates, not text. It was conditional. It did not say any date in the data looked off. If I had trusted it, this is where I would stop. I asked, I pasted, I got a number that looked reasonable. It only becomes an answer once something checks it.",
+      "duration_s": 43,
+      "elements": [
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Unit Price",
+            "Revenue",
+            "Spare cell"
+          ],
+          "rows": [
+            [
+              "2026-02-27",
+              "North",
+              "Widget",
+              10,
+              "25.00",
+              "250.00",
+              "2,627.50"
+            ],
+            [
+              "2026-02-28",
+              "South",
+              "Gadget",
+              4,
+              "60.00",
+              "240.00",
+              ""
+            ],
+            [
+              "2026-03-02",
+              "North",
+              "Widget",
+              12,
+              "25.00",
+              "300.00",
+              ""
+            ],
+            [
+              "2026-03-03",
+              "East",
+              "Gadget",
+              6,
+              "60.00",
+              "360.00",
+              ""
+            ],
+            [
+              "2026-03-05",
+              "North",
+              "Cable",
+              40,
+              "4.50",
+              "180.00",
+              ""
+            ],
+            [
+              "2026-03-06",
+              "West",
+              "Widget",
+              8,
+              "25.00",
+              "200.00",
+              ""
+            ],
+            [
+              "2026-03-09",
+              "North",
+              "Gadget",
+              5,
+              "60.00",
+              "300.00",
+              ""
+            ],
+            [
+              "2026-03-10",
+              "South",
+              "Cable",
+              30,
+              "4.50",
+              "135.00",
+              ""
+            ],
+            [
+              "2026-03-12",
+              "North",
+              "Widget",
+              20,
+              "25.00",
+              "500.00",
+              ""
+            ],
+            [
+              "2026-03-13",
+              "East",
+              "Widget",
+              9,
+              "25.00",
+              "225.00",
+              ""
+            ],
+            [
+              "2026-03-16",
+              "North",
+              "Cable",
+              25,
+              "4.50",
+              "112.50",
+              ""
+            ],
+            [
+              "2026-03-17",
+              "North ",
+              "Gadget",
+              3,
+              "60.00",
+              "180.00",
+              ""
+            ],
+            [
+              "2026-03-18",
+              "West",
+              "Gadget",
+              7,
+              "60.00",
+              "420.00",
+              ""
+            ],
+            [
+              "2026-03-19",
+              "North",
+              "Widget",
+              15,
+              "25.00",
+              "375.00",
+              ""
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "G2"
+              ],
+              "color": "blue",
+              "at": 3
+            }
+          ],
+          "selected": "G2",
+          "formula_bar": "=SUMPRODUCT((TRIM(B2:B25)=\"North\")*(A2:A25>=DATE(2026,3,1))*(A2:A25<DATE(2026,4,1))*F2:F25)",
+          "caption": "Pasted into a spare cell in Excel 16.0: 2,627.50"
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "label": "Reply said",
+            "value": "3,002.50",
+            "color": "blue",
+            "sub": "formula result, as stated"
+          },
+          "right": {
+            "label": "Excel returned",
+            "value": "2,627.50",
+            "color": "blue",
+            "sub": "10 rows matched"
+          },
+          "gap": {
+            "label": "$375.00 gap",
+            "color": "red"
+          },
+          "at": 8.6
+        }
+      ]
+    },
+    {
+      "id": "ai-var",
+      "pass": "ai",
+      "vo": "Second question, the variance. It gives me H1 minus H2 for dollars, and that over H2 for percent. Those formulas are correct. But it assumed H1 holds three thousand, two fifty, the number it claimed. On my sheet H1 holds the formula's real result, twenty-six twenty-seven fifty. Fed that, the same formulas give minus five seventy-two fifty, minus seventeen point nine percent. The reply showed minus one ninety-seven fifty, about minus six percent. Hold that thought.",
+      "duration_s": 31,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 | 2026-11-06 | fresh chat | raw output",
+          "prompt": "The budget for North in March 2026 is 3200. My North March total is in H1 and the budget is in H2. Give me formulas for the variance in dollars and the variance as a percent of budget.",
+          "response": "With H1 = actual (3,002.50) and H2 = budget (3,200):\n\n**Variance in dollars (actual minus budget):**\n```excel\n=H1-H2\n```\nResult: **-197.50** (North came in $197.50 under budget).\n\n**Variance as a percent of budget:**\n```excel\n=(H1-H2)/H2\n```\nResult: **-6.17%**. Format the cell as Percentage (Ctrl+Shift+5), or wrap it with `ROUND(...,4)` if you want the value itself rounded.",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "ai-var-b",
+      "pass": "ai",
+      "vo": "",
+      "duration_s": 8,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 | 2026-11-06 | fresh chat | raw output",
+          "prompt": "[reply continues]",
+          "response": "**Optional safer version**, which avoids a #DIV/0! error if the budget is blank or zero:\n```excel\n=IF(H2=0,\"\",(H1-H2)/H2)\n```\n\n**Sign convention:** negative means actual is below budget. For revenue that is unfavorable, since sales fell short of target. If you prefer budget-minus-actual, flip the order to `=H2-H1`, but be consistent so the dollar and percent figures agree.",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "both-12",
+      "pass": "both",
+      "vo": "Pass three. Now I use what pass one gave me: a total, a row count, and the habit of reading every row. Five checks, in order, on the AI's formula. Check one. Does it cover every row? The data ends at row twenty-five, the ranges run from row two to row twenty-five, and all of them are the same size. Count of dates, twenty-four. Pass. Check two. Compute three rows by hand: a first match, a middle one, and the boundary. Row six, one eighty. Row twelve, one twelve fifty. Row twenty-two, March thirty-first, two seventy. I clear each one and watch the total drop by exactly that amount. All three pass. A spot check on three rows says the formula is fine. It would have shipped.",
+      "duration_s": 50,
+      "elements": [
+        {
+          "kind": "title_card",
+          "title": "PASS 3. BOTH",
+          "color": "green",
+          "at": 0,
+          "until": 2.6
+        },
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Unit Price",
+            "Revenue",
+            "Spare cell"
+          ],
+          "rows": [
+            [
+              "2026-02-27",
+              "North",
+              "Widget",
+              10,
+              "25.00",
+              "250.00",
+              "24"
+            ],
+            [
+              "2026-02-28",
+              "South",
+              "Gadget",
+              4,
+              "60.00",
+              "240.00",
+              ""
+            ],
+            [
+              "2026-03-02",
+              "North",
+              "Widget",
+              12,
+              "25.00",
+              "300.00",
+              ""
+            ],
+            [
+              "2026-03-03",
+              "East",
+              "Gadget",
+              6,
+              "60.00",
+              "360.00",
+              ""
+            ],
+            [
+              "2026-03-05",
+              "North",
+              "Cable",
+              40,
+              "4.50",
+              "180.00",
+              ""
+            ],
+            [
+              "2026-03-06",
+              "West",
+              "Widget",
+              8,
+              "25.00",
+              "200.00",
+              ""
+            ],
+            [
+              "2026-03-09",
+              "North",
+              "Gadget",
+              5,
+              "60.00",
+              "300.00",
+              ""
+            ],
+            [
+              "2026-03-10",
+              "South",
+              "Cable",
+              30,
+              "4.50",
+              "135.00",
+              ""
+            ],
+            [
+              "2026-03-12",
+              "North",
+              "Widget",
+              20,
+              "25.00",
+              "500.00",
+              ""
+            ],
+            [
+              "2026-03-13",
+              "East",
+              "Widget",
+              9,
+              "25.00",
+              "225.00",
+              ""
+            ],
+            [
+              "2026-03-16",
+              "North",
+              "Cable",
+              25,
+              "4.50",
+              "112.50",
+              ""
+            ],
+            [
+              "2026-03-17",
+              "North ",
+              "Gadget",
+              3,
+              "60.00",
+              "180.00",
+              ""
+            ],
+            [
+              "2026-03-18",
+              "West",
+              "Gadget",
+              7,
+              "60.00",
+              "420.00",
+              ""
+            ],
+            [
+              "2026-03-19",
+              "North",
+              "Widget",
+              15,
+              "25.00",
+              "375.00",
+              ""
+            ]
+          ],
+          "selected": "G2",
+          "formula_bar": "=COUNTA(A2:A25)",
+          "caption": "COUNTA(A2:A25) = 24, ROWS(F2:F25) = 24. Row 6, row 12, row 22: total drops by 180.00, 112.50, 270.00."
+        },
+        {
+          "kind": "checklist",
+          "title": "The five checks",
+          "items": [
+            {
+              "text": "1 Ranges reach the last row",
+              "state": "pass",
+              "at": 15.0
+            },
+            {
+              "text": "2 Compute 3 rows by hand",
+              "state": "pass",
+              "at": 31.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "both-3",
+      "pass": "both",
+      "vo": "Check three. The count. My hand count was eleven. The same tests, counted in Excel, give ten. And the total is three hundred seventy-five short. One row is being skipped, and three spot checks could not find it, because the three rows I picked were clean. The full hand tally is what caught it. That is why you do the task by hand first. And note what the reply did: it printed the total my hand count produced, while its formula returned another. The number in the text and the number in the cell are two different things.",
+      "duration_s": 39,
+      "elements": [
+        {
+          "kind": "compare",
+          "left": {
+            "label": "By hand",
+            "value": "3,002.50",
+            "color": "amber",
+            "sub": "11 rows"
+          },
+          "right": {
+            "label": "AI formula, in Excel",
+            "value": "2,627.50",
+            "color": "blue",
+            "sub": "10 rows (COUNTIFS with the same tests: 10)"
+          },
+          "gap": {
+            "label": "1 row skipped, $375.00 short",
+            "color": "red"
+          },
+          "at": 0
+        },
+        {
+          "kind": "checklist",
+          "title": "The five checks",
+          "items": [
+            {
+              "text": "1 Ranges reach the last row",
+              "state": "pass",
+              "at": 0
+            },
+            {
+              "text": "2 Compute 3 rows by hand",
+              "state": "pass",
+              "at": 0.6
+            },
+            {
+              "text": "3 Count and total vs hand tally",
+              "state": "fail",
+              "at": 8.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "both-4",
+      "pass": "both",
+      "vo": "Check four. Find the missing row. I compare the formula's rows against my list. Ten in, eleven by hand, and row fifteen is the one missing. Click the date and the formula bar shows a leading apostrophe: it is stored as text. In Excel, text counts as bigger than any number, so the on-or-after test passes and the before-April test fails. It looks normal at a glance, and in pasted text it looks identical to the real dates, so the AI had no way to see it. To be fair to it, it did catch the trailing space in row thirteen, which my own formula missed. A formula does exactly what you wrote. It cannot know what you meant. What found the row was knowing what the number should have been.",
+      "duration_s": 52,
+      "elements": [
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Unit Price",
+            "Revenue",
+            "Check"
+          ],
+          "rows": [
+            [
+              "2026-02-27",
+              "North",
+              "Widget",
+              10,
+              "25.00",
+              "250.00",
+              "out"
+            ],
+            [
+              "2026-02-28",
+              "South",
+              "Gadget",
+              4,
+              "60.00",
+              "240.00",
+              "out"
+            ],
+            [
+              "2026-03-02",
+              "North",
+              "Widget",
+              12,
+              "25.00",
+              "300.00",
+              "in"
+            ],
+            [
+              "2026-03-03",
+              "East",
+              "Gadget",
+              6,
+              "60.00",
+              "360.00",
+              "out"
+            ],
+            [
+              "2026-03-05",
+              "North",
+              "Cable",
+              40,
+              "4.50",
+              "180.00",
+              "in"
+            ],
+            [
+              "2026-03-06",
+              "West",
+              "Widget",
+              8,
+              "25.00",
+              "200.00",
+              "out"
+            ],
+            [
+              "2026-03-09",
+              "North",
+              "Gadget",
+              5,
+              "60.00",
+              "300.00",
+              "in"
+            ],
+            [
+              "2026-03-10",
+              "South",
+              "Cable",
+              30,
+              "4.50",
+              "135.00",
+              "out"
+            ],
+            [
+              "2026-03-12",
+              "North",
+              "Widget",
+              20,
+              "25.00",
+              "500.00",
+              "in"
+            ],
+            [
+              "2026-03-13",
+              "East",
+              "Widget",
+              9,
+              "25.00",
+              "225.00",
+              "out"
+            ],
+            [
+              "2026-03-16",
+              "North",
+              "Cable",
+              25,
+              "4.50",
+              "112.50",
+              "in"
+            ],
+            [
+              "2026-03-17",
+              "North ",
+              "Gadget",
+              3,
+              "60.00",
+              "180.00",
+              "in"
+            ],
+            [
+              "2026-03-18",
+              "West",
+              "Gadget",
+              7,
+              "60.00",
+              "420.00",
+              "out"
+            ],
+            [
+              "2026-03-19",
+              "North",
+              "Widget",
+              15,
+              "25.00",
+              "375.00",
+              "out"
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "B13"
+              ],
+              "color": "amber",
+              "at": 10.4
+            },
+            {
+              "cells": [
+                "A15",
+                "G15"
+              ],
+              "color": "red",
+              "at": 15.6
+            }
+          ],
+          "selected": "A15",
+          "formula_bar": "'2026-03-19   (date stored as text; shown with a leading apostrophe)",
+          "caption": "Check column = the AI formula's own tests: TRIM(region)=North and a date test. Row 15 is out."
+        },
+        {
+          "kind": "checklist",
+          "title": "The five checks",
+          "items": [
+            {
+              "text": "3 Count and total vs hand tally",
+              "state": "fail",
+              "at": 0
+            },
+            {
+              "text": "4 Read every row that differs",
+              "state": "pass",
+              "at": 36.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "both-5a",
+      "pass": "both",
+      "vo": "",
+      "duration_s": 14,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 | 2026-11-06 | fresh chat | raw output",
+          "prompt": "Your formula returns 2627.50 in my sheet, not the 3002.50 you said it would. I counted 11 North rows in March by hand totaling 3002.50, and counting the rows your formula matches returns 10. Find which row the formula skips and why, then give me a formula that includes it.",
+          "response": "I can't see your actual sheet, so I can't tell you the cause for certain. The numbers do point to one row, though.\n\n**Which row**\n\n3,002.50 − 2,627.50 = **375.00**, and exactly one March North row has that revenue: **2026-03-19, North, Widget, 15 units** (row 15 if your data starts at A1). Your count of 10 matched rows fits, since that one row is the one dropped.\n\n**Why it's skipped**\n\nOn the data you pasted, my formula does return 3,002.50. So something in your sheet differs from what I assumed, and either of these causes would drop this row:",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "both-5b",
+      "pass": "both",
+      "vo": "",
+      "duration_s": 14,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 | 2026-11-06 | fresh chat | raw output",
+          "prompt": "[reply continues]",
+          "response": "1. **A15 holds a text date, not a real date.** This is the more likely cause. Excel treats text as greater than any number, so `A15>=DATE(2026,3,1)` is TRUE but `A15<DATE(2026,4,1)` is FALSE, and the row fails the date test.\n2. **B15 has a non-breaking space (CHAR(160)) or another invisible character.** `TRIM` only strips normal spaces (CHAR(32)), so \"North\" + CHAR(160) never equals \"North\". This is common in pasted or web data.\n\nCheck which one it is:\n- `=ISNUMBER(A15)` returns FALSE if the date is text.\n- `=LEN(B15)` returns more than 5 if there's a hidden character, and `=CODE(RIGHT(B15))` returns 160 if it's a non-breaking space.\n\n**Formula that handles both**",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "both-5c",
+      "pass": "both",
+      "vo": "",
+      "duration_s": 12,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 | 2026-11-06 | fresh chat | raw output",
+          "prompt": "[reply continues]",
+          "response": "```excel\n=SUMPRODUCT((TRIM(SUBSTITUTE(B2:B25,CHAR(160),\" \"))=\"North\")*(--A2:A25>=DATE(2026,3,1))*(--A2:A25<DATE(2026,4,1))*F2:F25)\n```\n\n- `SUBSTITUTE(B2:B25,CHAR(160),\" \")` turns non-breaking spaces into normal ones, so `TRIM` can then remove them.\n- `--A2:A25` forces each date to a number. Real dates pass through unchanged, and text dates like `2026-03-19` are converted (ISO format works in all locales).\n\nIt should return **3,002.50**. If it still doesn't, tell me what `ISNUMBER(A15)` and `LEN(B15)` return and I'll narrow it down.",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "both-5d",
+      "pass": "both",
+      "vo": "Check five. I go back to the AI with evidence, not a feeling: what Excel returned, my count, my total. It does the arithmetic. The gap is three seventy-five, and only one March North row has that revenue, row fifteen. It cannot see my sheet, so it offers two causes, a text date or a hidden space. The first is right. The second is not: the region in row fifteen is five characters. And it still says its first formula returns three thousand, two fifty on the data I pasted. In Excel it does not. Then it gives a fix. I run it. Three thousand, two and a half. Eleven rows. It matches the key. Once I gave it a precise problem and the evidence, it did the tedious part. It did not do the part that mattered most, which was knowing something was wrong. That part was mine.",
+      "duration_s": 59,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 | 2026-11-06 | fresh chat | raw output",
+          "prompt": "[reply continues]",
+          "response": "The cleaner long-term fix is to correct the source cells: convert the text dates to real dates (Data > Text to Columns > Finish works well) and clean the region column with `=TRIM(SUBSTITUTE(B2,CHAR(160),\" \"))`. Then the simpler formula or `SUMIFS` works reliably.",
+          "at": 0
+        },
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Unit Price",
+            "Revenue",
+            "Spare cell"
+          ],
+          "rows": [
+            [
+              "2026-02-27",
+              "North",
+              "Widget",
+              10,
+              "25.00",
+              "250.00",
+              "3,002.50"
+            ],
+            [
+              "2026-02-28",
+              "South",
+              "Gadget",
+              4,
+              "60.00",
+              "240.00",
+              ""
+            ],
+            [
+              "2026-03-02",
+              "North",
+              "Widget",
+              12,
+              "25.00",
+              "300.00",
+              ""
+            ],
+            [
+              "2026-03-03",
+              "East",
+              "Gadget",
+              6,
+              "60.00",
+              "360.00",
+              ""
+            ],
+            [
+              "2026-03-05",
+              "North",
+              "Cable",
+              40,
+              "4.50",
+              "180.00",
+              ""
+            ],
+            [
+              "2026-03-06",
+              "West",
+              "Widget",
+              8,
+              "25.00",
+              "200.00",
+              ""
+            ],
+            [
+              "2026-03-09",
+              "North",
+              "Gadget",
+              5,
+              "60.00",
+              "300.00",
+              ""
+            ],
+            [
+              "2026-03-10",
+              "South",
+              "Cable",
+              30,
+              "4.50",
+              "135.00",
+              ""
+            ],
+            [
+              "2026-03-12",
+              "North",
+              "Widget",
+              20,
+              "25.00",
+              "500.00",
+              ""
+            ],
+            [
+              "2026-03-13",
+              "East",
+              "Widget",
+              9,
+              "25.00",
+              "225.00",
+              ""
+            ],
+            [
+              "2026-03-16",
+              "North",
+              "Cable",
+              25,
+              "4.50",
+              "112.50",
+              ""
+            ],
+            [
+              "2026-03-17",
+              "North ",
+              "Gadget",
+              3,
+              "60.00",
+              "180.00",
+              ""
+            ],
+            [
+              "2026-03-18",
+              "West",
+              "Gadget",
+              7,
+              "60.00",
+              "420.00",
+              ""
+            ],
+            [
+              "2026-03-19",
+              "North",
+              "Widget",
+              15,
+              "25.00",
+              "375.00",
+              ""
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "G2"
+              ],
+              "color": "green",
+              "at": 2
+            }
+          ],
+          "selected": "G2",
+          "formula_bar": "=SUMPRODUCT((TRIM(SUBSTITUTE(B2:B25,CHAR(160),\" \"))=\"North\")*(--A2:A25>=DATE(2026,3,1))*(--A2:A25<DATE(2026,4,1))*F2:F25)",
+          "caption": "The AI's fix, run in Excel 16.0: 3,002.50 over 11 rows. Matches the hand key.",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "pass": "outro",
+      "vo": "The scorecard, on this run. The model took thirty-five seconds for the formula, and about two minutes forty across all three prompts, per the run log. I did not time my own hand work for this render, so there is no speed comparison here. What I can give you is errors. Mine: a formula that skipped two rows. The AI's: a formula that skipped one, and a result it printed that the sheet did not return. The hand total found both. Without it, a variance of minus seventeen point nine percent goes into a report, when the real figure is minus six point two. The five checks. One, do the ranges reach the last row, and are they the same size. Two, compute three rows by hand. Three, compare the count and the total with your own hand tally. Four, find every row that differs and read it. Five, give the AI the evidence and check its new answer against the same key. Two pieces of research point the same way. A 2023 study found models do well on clear spreadsheet problems and worse when information is ambiguous. A benchmark on spotting seeded spreadsheet errors reports models were weaker at typos and outliers than at formula logic. Here is the homework. Take any sheet you use, work one total by hand, then ask an AI for the formula and compare. What that habit does for your pay or your job security, nobody has measured. What it does for this sheet, you just watched. Use the AI. Just know the answer well enough to catch it. Next time, a chatbot invents a refund policy, and the company pays for it. Narration is an AI voice. Prompts, raw outputs and the data are in the description.",
+      "duration_s": 115,
+      "elements": [
+        {
+          "kind": "compare",
+          "left": {
+            "label": "Used as is",
+            "value": "2,627.50",
+            "color": "red",
+            "sub": "-17.9% vs $3,200 budget"
+          },
+          "right": {
+            "label": "Checked against the key",
+            "value": "3,002.50",
+            "color": "green",
+            "sub": "-6.2% vs $3,200 budget"
+          },
+          "gap": {
+            "label": "$375.00 hidden in one row",
+            "color": "red"
+          },
+          "at": 0
+        },
+        {
+          "kind": "checklist",
+          "title": "The five checks",
+          "items": [
+            {
+              "text": "1 Ranges reach the last row",
+              "state": "pass",
+              "at": 46.0
+            },
+            {
+              "text": "2 Compute 3 rows by hand",
+              "state": "pass",
+              "at": 51.8
+            },
+            {
+              "text": "3 Count and total vs your hand tally",
+              "state": "pass",
+              "at": 57.5
+            },
+            {
+              "text": "4 Read every row that differs",
+              "state": "pass",
+              "at": 63.3
+            },
+            {
+              "text": "5 Give the AI the evidence, re-check",
+              "state": "pass",
+              "at": 69.0
+            }
+          ]
+        },
+        {
+          "kind": "source_card",
+          "claim": "Models do well on clear spreadsheet problems and worse when information is ambiguous (abstract only).",
+          "source": "Thorne, arXiv 2309.00095",
+          "date": "2023",
+          "tag": "FETCHED",
+          "at": 80.5
+        },
+        {
+          "kind": "title_card",
+          "title": "Next: a chatbot invented a refund policy.",
+          "subtitle": "Narration: AI voice. Model: claude-sonnet-5-5, 2026-11-06. Prompts, raw outputs and data in the description.",
+          "color": "white",
+          "at": 106
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "n": 1,
+      "title": "The error reveal",
+      "sections": [
+        {
+          "id": "c1-hook",
+          "pass": "ai",
+          "duration_s": 4,
+          "vo": "This AI's formula was three hundred seventy-five dollars off.",
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "$375 OFF",
+              "size": "huge",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "id": "c1-body",
+          "pass": "ai",
+          "duration_s": 12,
+          "vo": "The reply said three thousand, two dollars fifty. Pasted into Excel, the formula returns twenty-six twenty-seven fifty. One row skipped, a date stored as text. The reply never said so. My hand total is what exposed it.",
+          "elements": [
+            {
+              "kind": "compare",
+              "left": {
+                "label": "The reply said",
+                "value": "3,002.50",
+                "color": "blue"
+              },
+              "right": {
+                "label": "Excel returned",
+                "value": "2,627.50",
+                "color": "blue",
+                "sub": "one row skipped"
+              },
+              "gap": {
+                "label": "$375.00 gap",
+                "color": "red"
+              },
+              "at": 0
+            },
+            {
+              "kind": "motion_text",
+              "text": "By hand: 3,002.50",
+              "size": "medium",
+              "color": "amber",
+              "at": 4
+            }
+          ]
+        },
+        {
+          "id": "c1-end",
+          "pass": "outro",
+          "duration_s": 3,
+          "vo": "",
+          "elements": [
+            {
+              "kind": "title_card",
+              "title": "Manual. AI. Both.",
+              "color": "white"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "The prompt, and what it got wrong",
+      "sections": [
+        {
+          "id": "c2-hook",
+          "pass": "ai",
+          "duration_s": 7,
+          "vo": "Here is the exact prompt I gave the AI.",
+          "elements": [
+            {
+              "kind": "chat",
+              "model_label": "claude-sonnet-5-5 | 2026-11-06 | fresh chat | raw output",
+              "prompt": "I have a sales sheet in Excel. The data is in A1:F25, with headers in row 1. Columns: A Date, B Region, C Product, D Units, E Unit Price, F Revenue.\n\n[pasted here: rows 1-25 of the sheet, tab-separated, exactly as in the file, including the messy rows]\n\nWrite one Excel formula that returns the total Revenue for Region North in March 2026. Explain what each part does.",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "c2-reply",
+          "pass": "ai",
+          "duration_s": 14,
+          "vo": "It wrote a SUMPRODUCT with TRIM and said the result is three thousand, two fifty. Raw output, unedited. Its only warning about dates was a conditional note at the bottom.",
+          "elements": [
+            {
+              "kind": "chat",
+              "model_label": "claude-sonnet-5-5 | 2026-11-06 | fresh chat | raw output",
+              "prompt": "[prompt shown above]",
+              "response": "**Formula:**\n\n```excel\n=SUMPRODUCT((TRIM(B2:B25)=\"North\")*(A2:A25>=DATE(2026,3,1))*(A2:A25<DATE(2026,4,1))*F2:F25)\n```\n\n**Result: 3,002.50**",
+              "at": 0
+            }
+          ]
+        },
+        {
+          "id": "c2-result",
+          "pass": "ai",
+          "duration_s": 7,
+          "vo": "In Excel, that formula returns twenty-six twenty-seven fifty.",
+          "elements": [
+            {
+              "kind": "compare",
+              "left": {
+                "label": "The reply said",
+                "value": "3,002.50",
+                "color": "blue"
+              },
+              "right": {
+                "label": "Excel returned",
+                "value": "2,627.50",
+                "color": "blue",
+                "sub": "one row skipped"
+              },
+              "gap": {
+                "label": "$375.00 gap",
+                "color": "red"
+              },
+              "at": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "The check that catches it",
+      "sections": [
+        {
+          "id": "c3-hook",
+          "pass": "both",
+          "duration_s": 7,
+          "vo": "I checked three rows by hand. All three passed. The formula was still wrong.",
+          "elements": [
+            {
+              "kind": "checklist",
+              "title": "3 rows by hand",
+              "items": [
+                {
+                  "text": "Row 6: 180.00",
+                  "state": "pass",
+                  "at": 0
+                },
+                {
+                  "text": "Row 12: 112.50",
+                  "state": "pass",
+                  "at": 0.6
+                },
+                {
+                  "text": "Row 22: 270.00",
+                  "state": "pass",
+                  "at": 1.2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c3-count",
+          "pass": "both",
+          "duration_s": 16,
+          "vo": "Then I counted. By hand, eleven rows. The formula's tests count ten. The total is three hundred seventy-five short. The full hand tally is what caught it. Do the whole task by hand once.",
+          "elements": [
+            {
+              "kind": "compare",
+              "left": {
+                "label": "By hand",
+                "value": "11 rows",
+                "color": "amber",
+                "sub": "3,002.50"
+              },
+              "right": {
+                "label": "Formula",
+                "value": "10 rows",
+                "color": "blue",
+                "sub": "2,627.50"
+              },
+              "gap": {
+                "label": "1 row skipped",
+                "color": "red"
+              },
+              "at": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

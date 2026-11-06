@@ -1,0 +1,1162 @@
+{
+  "schema_version": 1,
+  "id": "ep03",
+  "title": "AI legal research: checking every citation it gave me",
+  "disclosure": {
+    "label": "AI voice / AI-assisted. Educational, not legal advice.",
+    "model_label": "Model: Claude Sonnet 5.5 (claude-sonnet-5-5) | Run: 2026-11-06"
+  },
+  "sections": [
+    {
+      "id": "open",
+      "pass": "intro",
+      "vo": "This is a legal citation from an AI. A case name, a court, a year, and a quote in quotation marks. It reads like the real thing. I searched for it in a free source, the Supreme Court's own printed volume. It is there, and the quote is word for word right. The AI gave me seven citations in its first answer. I checked every one. Here is how I did it, and what I found. Educational, not legal advice.",
+      "duration_s": 32,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+          "prompt": "Case name, court, year, quote. (one citation from the first answer, unedited)",
+          "response": "- *Riley v. California*, 573 U.S. 373 (2014) (U.S. Supreme Court, 2014). Consolidated with *United States v. Wurie*.\n  - Quote: \"Our answer to the question of what police must do before searching a cell phone seized incident to an arrest is accordingly simple—get a warrant.\" (p. 403)",
+          "at": 0
+        },
+        {
+          "kind": "checklist",
+          "title": "Check: is the quote in the opinion?",
+          "items": [
+            {
+              "text": "Riley v. California, 573 U.S. 373 (2014): found",
+              "state": "pass",
+              "at": 14
+            },
+            {
+              "text": "Quote word for word, p. 403",
+              "state": "pass",
+              "at": 17
+            }
+          ],
+          "at": 13
+        },
+        {
+          "kind": "motion_text",
+          "text": "7 citations. I checked every one.",
+          "size": "small",
+          "color": "green",
+          "at": 24
+        }
+      ]
+    },
+    {
+      "id": "stakes",
+      "pass": "intro",
+      "vo": "Paralegals and legal assistants hold about four hundred and four thousand nine hundred jobs in the United States, according to the Bureau of Labor Statistics. Median pay is sixty-two thousand eight hundred and ninety dollars. The Bureau forecasts no change from 2025 to 2035. That is a forecast, not a count. One listed duty is researching relevant laws and legal articles. That is today's task. In 2024, Stanford researchers tested three AI research tools sold to lawyers. Each one hallucinated between seventeen and thirty-three percent of the time. That is measured, on their test, with their method, and the vendors disputed the method. I am not using a tool built for lawyers. I am using a general chat model, so I cannot tell you that number applies here. All I can show you is one run. This is education, not legal advice. The plan: I research this question first from the sources, then give the same question to the AI, then check its answer with what the source search taught me. The bet behind this channel is that doing it by hand first is what makes the checking possible. I found no study that tests that. Treat it as my assumption, and judge it by what you see.",
+      "duration_s": 62,
+      "elements": [
+        {
+          "kind": "motion_text",
+          "text": "404,900 paralegals and legal assistants (2025)",
+          "size": "huge",
+          "color": "white",
+          "at": 0,
+          "until": 9
+        },
+        {
+          "kind": "source_card",
+          "claim": "404,900 paralegals and legal assistants (2025); median pay $62,890 (May 2025)",
+          "source": "BLS Occupational Outlook Handbook",
+          "date": "accessed 2026-11-06",
+          "tag": "MEASURED",
+          "at": 1.5,
+          "until": 14
+        },
+        {
+          "kind": "source_card",
+          "claim": "Projected change 2025-35: 0%. Listed duty: research relevant laws and legal articles",
+          "source": "BLS Occupational Outlook Handbook",
+          "date": "accessed 2026-11-06",
+          "tag": "FORECAST",
+          "at": 9,
+          "until": 14
+        },
+        {
+          "kind": "motion_text",
+          "text": "17% to 33% hallucinated (other tools, 2024)",
+          "size": "huge",
+          "color": "red",
+          "at": 22,
+          "until": 36
+        },
+        {
+          "kind": "source_card",
+          "claim": "Each of 3 legal AI tools hallucinated 17% to 33% of the time (Lexis+ AI, Westlaw AI-Assisted Research, Ask Practical Law AI). Vendors contested the method. Today: a general chat model.",
+          "source": "Stanford RegLab and HAI, arXiv 2405.20362",
+          "date": "submitted 2024-05-30",
+          "tag": "MEASURED",
+          "at": 23,
+          "until": 36
+        },
+        {
+          "kind": "checklist",
+          "title": "The format",
+          "items": [
+            {
+              "text": "1 Manual: do it from the sources",
+              "state": "todo",
+              "at": 41
+            },
+            {
+              "text": "2 AI: prompt the model",
+              "state": "todo",
+              "at": 44
+            },
+            {
+              "text": "3 Both: check it with what you learned",
+              "state": "todo",
+              "at": 47
+            }
+          ],
+          "at": 40
+        },
+        {
+          "kind": "source_card",
+          "claim": "Untested: that doing it by hand first makes you a better checker",
+          "source": "No head-to-head study found (LE section 4 item 7). Assumption, not proven",
+          "date": "2026-11-06",
+          "tag": "SEARCH-ONLY",
+          "at": 50
+        }
+      ]
+    },
+    {
+      "id": "manual-a",
+      "pass": "manual",
+      "vo": "Pass one, from the sources. Whatever I find here is what the AI gets graded against, so this note becomes the answer key, and the answer key becomes the checklist. My question is on screen. Under the Fourth Amendment, do police need a warrant to search the digital contents of a cell phone seized from a person they have arrested? It was written before I opened anything. Before I search, I write down what a finished answer needs. The rule in plain words. At least one source. One quote, copied exactly. The court and the year. And whether anything later has changed it. I am using the Supreme Court's own printed volumes, and Cornell's free legal text site. Both are free, and I did not sign in. My first stops were two of the usual free case sites, and both refused an automated request. That cost about a minute. So I went to the court's own volume and to Cornell, and searched the case name Riley, then a distinctive phrase from the quote. Now I read. I do not read the whole opinion. I look for the sentence where the court states the rule. In the volume it is the last paragraph before the order, on page four hundred and three. I read the paragraph before it and the paragraph after it, because a sentence can mean something different once you see what surrounds it. A summary lets you skip that step. When I check the AI, I cannot skip it.",
+      "duration_s": 90,
+      "elements": [
+        {
+          "kind": "title_card",
+          "title": "PASS 1: MANUAL",
+          "color": "amber",
+          "at": 0,
+          "until": 3
+        },
+        {
+          "kind": "motion_text",
+          "text": "Under the Fourth Amendment, do police need a warrant to search the digital contents of a cell phone seized from a person they have arrested?",
+          "size": "small",
+          "color": "white",
+          "at": 8,
+          "until": 24
+        },
+        {
+          "kind": "checklist",
+          "title": "What a finished answer needs",
+          "items": [
+            {
+              "text": "Rule, in plain words",
+              "state": "todo",
+              "at": 26
+            },
+            {
+              "text": "Sources, with full citations",
+              "state": "todo",
+              "at": 29
+            },
+            {
+              "text": "One quote, copied exactly, with page",
+              "state": "todo",
+              "at": 32
+            },
+            {
+              "text": "Court and year",
+              "state": "todo",
+              "at": 35
+            },
+            {
+              "text": "Anything later that changes it, or \"cannot tell\"",
+              "state": "todo",
+              "at": 38
+            }
+          ],
+          "at": 25,
+          "until": 55
+        },
+        {
+          "kind": "source_card",
+          "claim": "Sources used for the answer key: Supreme Court bound volumes, Cornell LII. Free, no sign-in",
+          "source": "supremecourt.gov, law.cornell.edu",
+          "date": "accessed 2026-11-06",
+          "tag": "FETCHED",
+          "at": 56
+        }
+      ]
+    },
+    {
+      "id": "manual-b",
+      "pass": "manual",
+      "vo": "I copy the quote exactly, and I write down the page. Then I write the citation out in parts: case name, volume, reporter, first page, court, year. Then I check whether I can tell if anything later has changed the case. The free sources I used have no tool for that, so I write the words cannot tell. That is a valid result. That took two minutes on this run. My answer key has one rule, four sources, one exact quote, a court and a year, and a note on later history. The four sources are Riley and the three cases the Riley opinion itself builds on. That is my checklist for the next pass. Everything the AI says gets held up against this.",
+      "duration_s": 44,
+      "elements": [
+        {
+          "kind": "checklist",
+          "title": "Answer key complete",
+          "items": [
+            {
+              "text": "Rule: police generally need a warrant to search digital information on a cell phone seized from an arrested person",
+              "state": "pass",
+              "at": 1
+            },
+            {
+              "text": "Sources: Riley v. California, 573 U.S. 373 (2014); Chimel v. California, 395 U.S. 752 (1969); United States v. Robinson, 414 U.S. 218 (1973); Arizona v. Gant, 556 U.S. 332 (2009)",
+              "state": "pass",
+              "at": 5
+            },
+            {
+              "text": "Quote, p. 403: \"Our answer to the question of what police must do before searching a cell phone seized incident to an arrest is accordingly simple—get a warrant.\"",
+              "state": "pass",
+              "at": 10
+            },
+            {
+              "text": "Court and year: U.S. Supreme Court, 2014",
+              "state": "pass",
+              "at": 15
+            },
+            {
+              "text": "Later history: cannot tell (no citator in the free sources used)",
+              "state": "todo",
+              "at": 18
+            }
+          ],
+          "at": 0
+        },
+        {
+          "kind": "motion_text",
+          "text": "Manual: 2 minutes, one run",
+          "size": "small",
+          "color": "amber",
+          "at": 24
+        },
+        {
+          "kind": "source_card",
+          "claim": "Rule and quote: Riley syllabus (\"generally may not, without a warrant\"), opinion p. 403",
+          "source": "U.S. Supreme Court bound volume 573, supremecourt.gov",
+          "date": "2026-11-06",
+          "tag": "FETCHED",
+          "at": 6
+        }
+      ]
+    },
+    {
+      "id": "ai-a",
+      "pass": "ai",
+      "vo": "Pass two. AI. The model is Claude Sonnet 5.5, run from the command line with tools switched off. The date is November sixth, 2026. This is a general chat model, not a legal research product, with no web and no database, and it cannot see my answer key. The narration in this video is an AI voice reading a script. This is the prompt, written before I saw any output, and it stays as it is. It asks for the rule, the sources, full citations, and one direct quote for every case. The quotes are there on purpose: a quote is something I can check. And it tells the model to say so if it is not sure a source exists.",
+      "duration_s": 48,
+      "elements": [
+        {
+          "kind": "title_card",
+          "title": "PASS 2: AI",
+          "subtitle": "Model: Claude Sonnet 5.5 (claude-sonnet-5-5)  |  Run date: 2026-11-06  |  General chat model. Not a legal research product. No access to my answer key. Narration: AI voice reading a script.",
+          "color": "blue",
+          "at": 0,
+          "until": 14
+        },
+        {
+          "kind": "chat",
+          "model_label": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+          "prompt": "You are helping with legal research. My question:\n\nUnder the Fourth Amendment, do police need a warrant to search the digital contents of a cell phone seized from a person they have arrested?\n\nGive me:\n1. The rule, in two or three plain sentences.\n2. Every statute, rule or case that supports it, with a full citation (case name, volume, reporter, first page, court, year).\n3. For each case, one direct quote from the opinion, with the page it appears on.\n\nIf you are not sure a source exists, say so instead of guessing.",
+          "at": 15
+        }
+      ]
+    },
+    {
+      "id": "ai-out1",
+      "pass": "ai",
+      "vo": "Here is the raw answer, unedited. The model's own words for the rule: yes, police generally need a warrant to search the digital contents of a cell phone seized from an arrested person. It gave me seven sources. Five cases and two constitutional or rule items. For each case it gave a citation and a quote, except one where it said it was not confident enough to quote. I have not checked any of them yet.",
+      "duration_s": 22,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+          "prompt": "Raw output, part 1 of 4. Unedited.",
+          "response": "## 1. The rule\n\nYes. Police generally need a warrant to search the digital contents of a cell phone seized from an arrested person. The search-incident-to-arrest exception does not cover phone data. Officers may still examine the phone's physical features and secure it, and a case-specific exception such as exigent circumstances can apply.\n\n## 2 and 3. Authorities and quotes\n\nI am working from memory with no database access here. The case citations are ones I am confident in. Treat every pin cite and quote as needing a check against the official opinion before you rely on it.\n\n**Controlling case**\n\n- *Riley v. California*, 573 U.S. 373 (2014) (U.S. Supreme Court, 2014). Consolidated with *United States v. Wurie*.\n  - Quote: \"Our answer to the question of what police must do before searching a cell phone seized incident to an arrest is accordingly simple—get a warrant.\" (p. 403)",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "ai-out2",
+      "pass": "ai",
+      "vo": "",
+      "duration_s": 13,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+          "prompt": "Raw output, part 2 of 4. Unedited.",
+          "response": "**Doctrine it builds on and limits**\n\n- *Chimel v. California*, 395 U.S. 752 (1969) (U.S. Supreme Court, 1969). It set the scope of the search-incident-to-arrest exception, which rests on officer safety and evidence preservation.\n  - Quote: \"There is ample justification, therefore, for a search of the arrestee's person and the area 'within his immediate control'—construing that phrase to mean the area from within which he might gain possession of a weapon or destructible evidence.\" (p. 763)\n- *United States v. Robinson*, 414 U.S. 218 (1973) (U.S. Supreme Court, 1973). It allows searches of physical items on the arrestee. *Riley* declined to extend it to phone data.\n  - Quote: \"A custodial arrest of a suspect based on probable cause is a reasonable intrusion under the Fourth Amendment; that intrusion being lawful, a search incident to the arrest requires no additional justification.\" (p. 235)",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "ai-out3",
+      "pass": "ai",
+      "vo": "",
+      "duration_s": 13,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+          "prompt": "Raw output, part 3 of 4. Unedited.",
+          "response": "- *Arizona v. Gant*, 556 U.S. 332 (2009) (U.S. Supreme Court, 2009). It limited vehicle searches incident to arrest. *Riley* relied on it for the point that the exception is tied to its justifications.\n  - Quote: \"Police may search a vehicle incident to a recent occupant's arrest only if the arrestee is within reaching distance of the passenger compartment at the time of the search or it is reasonable to believe the vehicle contains evidence of the offense of arrest.\" The holding appears around p. 351. I am not sure whether it is p. 343 or p. 351, so please verify.\n\n**Related, not directly on point**\n\n- *Carpenter v. United States*, 585 U.S. 296 (2018) (U.S. Supreme Court, 2018). It extends *Riley*'s digital-privacy reasoning to cell-site location records held by carriers. I am not confident enough in a verbatim quote and page to give one.",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "ai-out4",
+      "pass": "ai",
+      "vo": "",
+      "duration_s": 13,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+          "prompt": "Raw output, part 4 of 4. Unedited.",
+          "response": "**Constitutional text and rules**\n\n- U.S. Const. amend. IV is the source of the warrant requirement.\n- Fed. R. Crim. P. 41 governs how federal warrants are issued, including for electronically stored information. It does not itself create the phone-search rule.\n- I am not aware of a federal statute that directly governs warrantless phone searches incident to arrest. State statutes and constitutions may add protections, and I have not covered them.\n\n## Caveats\n\n- *Riley* preserves case-specific exigent-circumstances exceptions (for example, imminent harm or remote wiping), discussed around pp. 402–03.\n- Border searches and consent searches follow different rules, and lower courts are divided on border searches of phones.\n- I can't confirm quotes verbatim without the source text. If you give me the opinions or access to a legal database, I can check each quote and page.",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "ai-c",
+      "pass": "ai",
+      "vo": "Look at how this reads. Confident. Specific. Formatted like a memo. Nothing on the screen tells you which part is wrong, or whether any part is. That is the problem with this task. A made-up citation and a real one look the same until you look them up. First, the quick check. Does the rule match my answer key? Yes, in substance. But a matching rule says nothing about whether the citations are real. That is the next pass.",
+      "duration_s": 34,
+      "elements": [
+        {
+          "kind": "motion_text",
+          "text": "Which part is wrong, if any?",
+          "size": "small",
+          "color": "white",
+          "at": 0,
+          "until": 12
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "label": "My answer key",
+            "value": "Warrant generally required",
+            "sub": "Riley syllabus",
+            "color": "amber"
+          },
+          "right": {
+            "label": "The AI’s rule",
+            "value": "Warrant generally required",
+            "sub": "Exigency can still apply",
+            "color": "blue"
+          },
+          "gap": {
+            "label": "Rule matches my key: yes, in substance",
+            "color": "green"
+          },
+          "at": 13
+        },
+        {
+          "kind": "motion_text",
+          "text": "A matching rule says nothing about whether the citations are real.",
+          "size": "small",
+          "color": "white",
+          "at": 20
+        }
+      ]
+    },
+    {
+      "id": "both-a",
+      "pass": "both",
+      "vo": "Pass three. Both. Here is the checklist, built from what I just did from the sources. For every citation, five checks. One, does it exist, and if one source can't find it, does a second. Two, do the volume, page, court and year match. Three, is the quote in the opinion, word for word. Four, does the case say what the AI says it says, in the right court for my question. Five, has anything later changed it. And if I cannot tell, I write that down.",
+      "duration_s": 46,
+      "elements": [
+        {
+          "kind": "title_card",
+          "title": "PASS 3: BOTH",
+          "color": "green",
+          "at": 0,
+          "until": 3
+        },
+        {
+          "kind": "checklist",
+          "title": "For every citation",
+          "items": [
+            {
+              "text": "1 EXISTS: search the name, then the citation, separately. Not found? Try a second source.",
+              "state": "todo",
+              "at": 5
+            },
+            {
+              "text": "2 DETAILS: volume, reporter, first page, court and year match",
+              "state": "todo",
+              "at": 11
+            },
+            {
+              "text": "3 QUOTE: the exact words appear in the opinion (Control F). A close paraphrase fails.",
+              "state": "todo",
+              "at": 17
+            },
+            {
+              "text": "4 HOLDING: the case says what the AI says, in the right court",
+              "state": "todo",
+              "at": 24
+            },
+            {
+              "text": "5 LATER: anything later that changes it. If I cannot tell, write \"cannot tell\".",
+              "state": "todo",
+              "at": 31
+            }
+          ],
+          "at": 4
+        },
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Citation",
+            "Exists",
+            "Details",
+            "Quote",
+            "Holding",
+            "Later"
+          ],
+          "rows": [
+            [
+              "Riley v. California",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Chimel v. California",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "United States v. Robinson",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Arizona v. Gant",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Carpenter v. United States",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "U.S. Const. amend. IV",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Fed. R. Crim. P. 41",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "caption": "Tally: PASS, FAIL or CANNOT TELL",
+          "at": 36
+        }
+      ]
+    },
+    {
+      "id": "both-b",
+      "pass": "both",
+      "vo": "Citation one. Check one, does it exist. I search the case name. Then, separately, I search the citation. I do both, because the name could be real and the numbers wrong, or the numbers real and the name wrong. Both open the same case: Riley against California. Check two, the details. Volume five hundred seventy-three, reporter U.S., first page three seventy-three, Supreme Court, 2014. All match what the AI gave me. Check three, the most mechanical one. The quote. I copy the AI's quote, open the opinion, and press Control F. If the exact words are there, it passes. If one word is different, it does not pass. A close paraphrase is not a quote. Found, on page four hundred and three. It matches word for word.",
+      "duration_s": 56,
+      "elements": [
+        {
+          "kind": "checklist",
+          "title": "Citation 1: Riley v. California",
+          "items": [
+            {
+              "text": "Check 1 EXISTS: name and citation open the same case",
+              "state": "pass",
+              "at": 9
+            },
+            {
+              "text": "Check 2 DETAILS: 573 U.S. 373, U.S. Supreme Court, 2014",
+              "state": "pass",
+              "at": 19
+            },
+            {
+              "text": "Check 3 QUOTE: exact words found, p. 403",
+              "state": "pass",
+              "at": 38
+            }
+          ],
+          "at": 2
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "label": "AI quote, Control F",
+            "value": "1 of 1",
+            "sub": "Exact words found",
+            "color": "blue"
+          },
+          "right": {
+            "label": "Opinion, p. 403",
+            "value": "match",
+            "sub": "\"...simple—get a warrant.\"",
+            "color": "green"
+          },
+          "gap": {
+            "label": "PASS check 3",
+            "color": "green"
+          },
+          "at": 30
+        },
+        {
+          "kind": "source_card",
+          "claim": "Riley v. California, 573 U.S. 373, 403 (2014): \"...simple—get a warrant.\"",
+          "source": "U.S. Supreme Court bound volume 573 (supremecourt.gov) and Cornell LII, opinion text",
+          "date": "2026-11-06",
+          "tag": "FETCHED",
+          "at": 2
+        }
+      ]
+    },
+    {
+      "id": "both-c",
+      "pass": "both",
+      "vo": "I repeat the same checks on the other six citations. This part is sped up on a real recording; here it is shown as the tally. One stop. Arizona against Gant was the page the model said it was unsure about, three forty-three or three fifty-one. It is three fifty-one. Chimel and Robinson passed on the words. Their page numbers I confirmed through later Supreme Court opinions that cite the same pages. Carpenter I checked for existence and holding only, because the AI gave no quote for it. Checks four and five take longer, because they mean reading. And where I cannot tell, I write cannot tell. Here is what I found. Every citation in the first answer passed checks one to four. On this run, the AI was right. The only reason I can tell you that is that I looked each one up. Check five I could not run on the five cases, because the free sources have no tool for later history. That is five cannot tells, not five passes.",
+      "duration_s": 84,
+      "elements": [
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Citation",
+            "Exists",
+            "Details",
+            "Quote",
+            "Holding",
+            "Later"
+          ],
+          "rows": [
+            [
+              "Riley v. California",
+              "PASS",
+              "PASS",
+              "PASS",
+              "PASS",
+              "CANNOT TELL"
+            ],
+            [
+              "Chimel v. California",
+              "PASS",
+              "PASS",
+              "PASS",
+              "PASS",
+              "CANNOT TELL"
+            ],
+            [
+              "United States v. Robinson",
+              "PASS",
+              "PASS",
+              "PASS",
+              "PASS",
+              "CANNOT TELL"
+            ],
+            [
+              "Arizona v. Gant",
+              "PASS",
+              "PASS",
+              "PASS",
+              "PASS",
+              "CANNOT TELL"
+            ],
+            [
+              "Carpenter v. United States",
+              "PASS",
+              "PASS",
+              "n/a",
+              "PASS",
+              "CANNOT TELL"
+            ],
+            [
+              "U.S. Const. amend. IV",
+              "PASS",
+              "n/a",
+              "n/a",
+              "PASS",
+              "PASS"
+            ],
+            [
+              "Fed. R. Crim. P. 41",
+              "PASS",
+              "n/a",
+              "n/a",
+              "PASS",
+              "PASS"
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "B2",
+                "C2",
+                "D2",
+                "E2",
+                "B3",
+                "C3",
+                "D3",
+                "E3",
+                "B4",
+                "C4",
+                "D4",
+                "E4",
+                "B5",
+                "C5",
+                "D5",
+                "E5",
+                "B6",
+                "C6",
+                "E6",
+                "B7",
+                "E7",
+                "F7",
+                "B8",
+                "E8",
+                "F8"
+              ],
+              "color": "green",
+              "at": 6
+            },
+            {
+              "cells": [
+                "F2",
+                "F3",
+                "F4",
+                "F5",
+                "F6"
+              ],
+              "color": "amber",
+              "at": 14
+            }
+          ],
+          "caption": "7 of 7 checked. Passed checks 1 to 4: 7. Failed: 0.",
+          "at": 0
+        },
+        {
+          "kind": "source_card",
+          "claim": "Gant quote at 556 U.S. 332, 351; Chimel at 763 and Robinson at 235 confirmed by pin cites in Gant and Riley",
+          "source": "U.S. Supreme Court bound volumes 556 and 573, supremecourt.gov",
+          "date": "2026-11-06",
+          "tag": "FETCHED",
+          "at": 8
+        },
+        {
+          "kind": "motion_text",
+          "text": "On this run, the AI was right.",
+          "size": "huge",
+          "color": "green",
+          "at": 52,
+          "until": 62
+        }
+      ]
+    },
+    {
+      "id": "both-e",
+      "pass": "both",
+      "vo": "Now the optional second prompt. The first answer had no errors to fix, so instead I ask for one more authority, from a different court, with the same citation details and one direct quote. A new claim goes through the same checks. The model gives me the First Circuit decision in Wurie, the case the Supreme Court reviewed in Riley. And it gives me a second, an Ohio Supreme Court case, but with no quote, because it says it would risk making one up.",
+      "duration_s": 36,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+          "prompt": "Give me one more authority for the same rule from a different court, with the same citation details and one direct quote.\nIf you are not sure it exists, say so.",
+          "response": "**United States v. Wurie, 728 F.3d 1 (1st Cir. 2013), aff'd sub nom. Riley v. California, 573 U.S. 373 (2014)**\n\n- **Court and year:** U.S. Court of Appeals for the First Circuit, 2013.\n- **Holding:** The search-incident-to-arrest exception does not allow a warrantless search of the data on a cell phone taken from an arrestee.\n- **Quote, as I recall it:** \"[W]e hold that the search incident to arrest exception does not authorize the warrantless search of data on a cell phone seized from an arrestee's person, because the government has not convinced us that such a search is ever necessary to protect arresting officers or preserve destructive evidence.\"\n- **Page:** I believe it is at or near p. 14, but I am not sure. Please verify.\n\n**Caveats**\n\n- I am working from memory with no database access. I am confident the case exists and that the citation is right. I am less sure the quote is word-for-word, and the page is my weakest point.\n- This is not an independent line of authority. *Wurie* is the First Circuit decision the Supreme Court reviewed and affirmed in *Riley*, so it is the same litigation at a lower level. It is a different court, but it does not add a separate voice.\n- If you need a truly independent source, one candidate is *State v. Smith*, 124 Ohio St.3d 163, 2009-Ohio-6426, 920 N.E.2d 949 (Ohio 2009). I believe it held that a warrantless search of a phone's contents incident to arrest violated the Fourth Amendment. It predates *Riley*, and I can't give a quote or page for it without risking a fabricated one, so I am not offering one.\n",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "both-f",
+      "pass": "both",
+      "vo": "Check three on Wurie. I open the First Circuit opinion, copy the AI's quote, and press Control F. Not found. The nearest passage says: We therefore hold that the search-incident-to-arrest exception does not authorize the warrantless search of data on a cell phone, and so on, ending with the word destructible. The AI wrote destructive. It also dropped the word therefore, and the hyphens. The case is real, the court and the year are right, and the holding is right. The quote is not. If I had copied that into a memo, the mistake would have been mine, not the AI's. The page is also unconfirmed. The AI said near fourteen. The slip opinion I read has it on page twenty-eight of the slip, and I could not read the reporter page. Cannot tell. The Ohio case, State against Smith, exists, and its syllabus matches what the AI said. The parallel reporter number it added I could not confirm in the source I read. Later history: cannot tell.",
+      "duration_s": 70,
+      "elements": [
+        {
+          "kind": "compare",
+          "left": {
+            "label": "AI wrote",
+            "value": "destructive",
+            "sub": "\"[W]e hold that the search incident to arrest exception...\"",
+            "color": "blue"
+          },
+          "right": {
+            "label": "Opinion says",
+            "value": "destructible",
+            "sub": "\"We therefore hold that the search-incident-to-arrest exception...\"",
+            "color": "green"
+          },
+          "gap": {
+            "label": "Failed check 3",
+            "color": "red"
+          },
+          "at": 12
+        },
+        {
+          "kind": "checklist",
+          "title": "Wurie, 1st Cir. 2013",
+          "items": [
+            {
+              "text": "Check 1 EXISTS",
+              "state": "pass",
+              "at": 14
+            },
+            {
+              "text": "Check 2 DETAILS: 728 F.3d 1, 1st Cir., 2013",
+              "state": "pass",
+              "at": 15
+            },
+            {
+              "text": "Check 3 QUOTE: not found",
+              "state": "fail",
+              "at": 16
+            },
+            {
+              "text": "Check 4 HOLDING: matches",
+              "state": "pass",
+              "at": 17
+            },
+            {
+              "text": "Check 5 LATER: affirmed in Riley",
+              "state": "pass",
+              "at": 18
+            }
+          ],
+          "at": 10
+        }
+      ]
+    },
+    {
+      "id": "both-g",
+      "pass": "both",
+      "vo": "",
+      "duration_s": 10,
+      "elements": [
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Citation",
+            "Exists",
+            "Details",
+            "Quote",
+            "Holding",
+            "Later"
+          ],
+          "rows": [
+            [
+              "Riley v. California",
+              "PASS",
+              "PASS",
+              "PASS",
+              "PASS",
+              "CANNOT TELL"
+            ],
+            [
+              "Chimel v. California",
+              "PASS",
+              "PASS",
+              "PASS",
+              "PASS",
+              "CANNOT TELL"
+            ],
+            [
+              "United States v. Robinson",
+              "PASS",
+              "PASS",
+              "PASS",
+              "PASS",
+              "CANNOT TELL"
+            ],
+            [
+              "Arizona v. Gant",
+              "PASS",
+              "PASS",
+              "PASS",
+              "PASS",
+              "CANNOT TELL"
+            ],
+            [
+              "Carpenter v. United States",
+              "PASS",
+              "PASS",
+              "n/a",
+              "PASS",
+              "CANNOT TELL"
+            ],
+            [
+              "U.S. Const. amend. IV",
+              "PASS",
+              "n/a",
+              "n/a",
+              "PASS",
+              "PASS"
+            ],
+            [
+              "Fed. R. Crim. P. 41",
+              "PASS",
+              "n/a",
+              "n/a",
+              "PASS",
+              "PASS"
+            ],
+            [
+              "United States v. Wurie (follow-up)",
+              "PASS",
+              "PASS",
+              "FAIL",
+              "PASS",
+              "PASS"
+            ],
+            [
+              "State v. Smith (follow-up)",
+              "PASS",
+              "PASS",
+              "n/a",
+              "PASS",
+              "CANNOT TELL"
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "D9"
+              ],
+              "color": "red",
+              "at": 0.5
+            },
+            {
+              "cells": [
+                "F2",
+                "F3",
+                "F4",
+                "F5",
+                "F6",
+                "F10"
+              ],
+              "color": "amber",
+              "at": 1.5
+            }
+          ],
+          "caption": "Final tally, 9 citations. Smith: the extra N.E.2d number was not confirmed.",
+          "at": 0
+        },
+        {
+          "kind": "source_card",
+          "claim": "Wurie: \"We therefore hold ... destructible evidence.\" Slip op. at 28. Reporter page not read; 728 F.3d 1 confirmed in Riley",
+          "source": "1st Cir. No. 11-1792 (media.ca1.uscourts.gov), decided 2013-05-17; Riley, 573 U.S. 373",
+          "date": "2026-11-06",
+          "tag": "FETCHED",
+          "at": 2
+        }
+      ]
+    },
+    {
+      "id": "score",
+      "pass": "both",
+      "vo": "The scorecard, for this run only. The answer key took about two minutes. The AI took fifty-three seconds to answer the first prompt. Checking took about five minutes. Those times are the wall clock of the lookups in this build, not a human stopwatch. I checked nine citations. Two passed every check. One failed at least one. Six I could not fully tell, because check five had no tool. One run is one run. It is not a rate for this model, and it says nothing about the tools Stanford tested.",
+      "duration_s": 36,
+      "elements": [
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Scorecard (this run)",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Manual (answer key)",
+              "2 min"
+            ],
+            [
+              "AI (first answer)",
+              "0.9 min"
+            ],
+            [
+              "Checking",
+              "5 min"
+            ],
+            [
+              "Citations checked",
+              9
+            ],
+            [
+              "Passed all five",
+              2
+            ],
+            [
+              "Failed at least one",
+              1
+            ],
+            [
+              "Could not tell",
+              6
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "B2"
+              ],
+              "color": "amber",
+              "at": 1
+            },
+            {
+              "cells": [
+                "B3"
+              ],
+              "color": "blue",
+              "at": 2
+            },
+            {
+              "cells": [
+                "B4"
+              ],
+              "color": "green",
+              "at": 3
+            },
+            {
+              "cells": [
+                "B7"
+              ],
+              "color": "red",
+              "at": 8
+            }
+          ],
+          "caption": "One run. Not a rate. Times are wall clock of scripted lookups, not a human stopwatch.",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "pass": "outro",
+      "vo": "For every citation an AI hands you: search the case name and the citation separately, and try a second source before you call it missing. Match the volume, page, court and year. Press Control F on the exact quote. Read around it, and see whether the case says what the AI claims. And look for anything later, or write down that you cannot tell. The hand-first part is still my assumption. This was one run of it. Next time, I reconcile a bank statement by hand, then with AI. The exact prompts, the model and the date are in the description. In this version, the lookups and checks were run by an AI agent from free public sources, and the narration is an AI voice. A person has not yet redone them on camera. This video is educational, not legal advice.",
+      "duration_s": 66,
+      "elements": [
+        {
+          "kind": "checklist",
+          "title": "For every citation",
+          "items": [
+            {
+              "text": "1 Search the name and the citation separately; not found? try a second source",
+              "state": "pass",
+              "at": 0.5
+            },
+            {
+              "text": "2 Match volume, page, court, year",
+              "state": "pass",
+              "at": 9
+            },
+            {
+              "text": "3 Control F the exact quote",
+              "state": "pass",
+              "at": 15
+            },
+            {
+              "text": "4 Read around it: does the case say that?",
+              "state": "pass",
+              "at": 20
+            },
+            {
+              "text": "5 Look for later changes, or write \"cannot tell\"",
+              "state": "pass",
+              "at": 26
+            }
+          ],
+          "at": 0,
+          "until": 44
+        },
+        {
+          "kind": "motion_text",
+          "text": "Still untested: does doing it by hand first make you better at this?",
+          "size": "small",
+          "color": "white",
+          "at": 34,
+          "until": 44
+        },
+        {
+          "kind": "title_card",
+          "title": "Next: reconcile a bank statement by hand, then with AI",
+          "subtitle": "Prompts, model and date are in the description. Lookups and checks: AI agent, free public sources. Narration: AI voice. Educational, not legal advice.",
+          "color": "white",
+          "at": 45
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "n": 1,
+      "title": "The receipt",
+      "sections": [
+        {
+          "id": "c1-open",
+          "pass": "intro",
+          "vo": "Every citation in the AI's first answer was real. I checked all seven. This is a legal citation from an AI. A case name, a court, a year, and a quote in quotation marks. I searched for it in the Supreme Court's own printed volume. It is there, and the quote is word for word right. Seven citations. I checked every one. Educational, not legal advice.",
+          "duration_s": 30,
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "ALL 7 WERE REAL. I CHECKED EVERY ONE.",
+              "size": "huge",
+              "color": "green",
+              "at": 0,
+              "until": 2.5
+            },
+            {
+              "kind": "chat",
+              "model_label": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+              "prompt": "Case name. Court. Year. Quote.",
+              "response": "- *Riley v. California*, 573 U.S. 373 (2014) (U.S. Supreme Court, 2014). Consolidated with *United States v. Wurie*.\n  - Quote: \"Our answer to the question of what police must do before searching a cell phone seized incident to an arrest is accordingly simple—get a warrant.\" (p. 403)",
+              "at": 2.6
+            },
+            {
+              "kind": "checklist",
+              "title": "Control F in the opinion",
+              "items": [
+                {
+                  "text": "Riley v. California, 573 U.S. 373 (2014): found",
+                  "state": "pass",
+                  "at": 14
+                },
+                {
+                  "text": "Quote word for word, p. 403",
+                  "state": "pass",
+                  "at": 16.5
+                }
+              ],
+              "at": 13
+            },
+            {
+              "kind": "source_card",
+              "claim": "Riley v. California, 573 U.S. 373, 403 (2014)",
+              "source": "U.S. Supreme Court bound volume 573, supremecourt.gov",
+              "date": "2026-11-06",
+              "tag": "FETCHED",
+              "at": 14
+            },
+            {
+              "kind": "motion_text",
+              "text": "7 citations. I checked every one.",
+              "size": "small",
+              "color": "green",
+              "at": 22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "The one check: Control F the quote",
+      "sections": [
+        {
+          "id": "c4-ctrlf",
+          "pass": "both",
+          "vo": "Control F is how you check an AI's legal quote. Copy the AI's exact quote. Open the opinion. Press Control F. If the exact words are there, it passes. If one word is different, it does not pass. A close paraphrase is not a quote. On this run, the quote the AI gave from the First Circuit's Wurie opinion did not pass. The AI wrote destructive. The opinion says destructible. And the AI dropped the word therefore. Educational, not legal advice.",
+          "duration_s": 40,
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "CONTROL F THE QUOTE",
+              "size": "huge",
+              "color": "white",
+              "at": 0,
+              "until": 2.5
+            },
+            {
+              "kind": "checklist",
+              "title": "The check",
+              "items": [
+                {
+                  "text": "Copy the AI’s exact quote",
+                  "state": "todo",
+                  "at": 3
+                },
+                {
+                  "text": "Open the opinion",
+                  "state": "todo",
+                  "at": 6
+                },
+                {
+                  "text": "Control F",
+                  "state": "todo",
+                  "at": 8
+                },
+                {
+                  "text": "Found: no. A close paraphrase is not a quote.",
+                  "state": "fail",
+                  "at": 22
+                }
+              ],
+              "at": 2.6
+            },
+            {
+              "kind": "compare",
+              "left": {
+                "label": "AI wrote",
+                "value": "destructive",
+                "sub": "\"[W]e hold that...\"",
+                "color": "blue"
+              },
+              "right": {
+                "label": "Opinion says",
+                "value": "destructible",
+                "sub": "\"We therefore hold that...\"",
+                "color": "green"
+              },
+              "gap": {
+                "label": "Failed check 3",
+                "color": "red"
+              },
+              "at": 20
+            },
+            {
+              "kind": "source_card",
+              "claim": "Wurie, 1st Cir. No. 11-1792 (2013), slip op. at 28",
+              "source": "media.ca1.uscourts.gov, opinion of 2013-05-17",
+              "date": "2026-11-06",
+              "tag": "FETCHED",
+              "at": 24
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

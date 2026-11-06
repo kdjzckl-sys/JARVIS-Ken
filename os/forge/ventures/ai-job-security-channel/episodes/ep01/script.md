@@ -37,7 +37,7 @@ Sheet `March`, data in A1:F25, headers in row 1, 24 data rows. Column F is `=D*E
 | both-12 | both | checks 1 and 2 |
 | both-3 | both | check 3, count and total |
 | both-4 | both | check 4, find the row |
-| both-5a / 5b / 5c | both | prompt 3 and reply 3 (a and b silent, c voiced with the result) |
+| both-5a / 5b / 5c / 5d | both | prompt 3 and reply 3 (a, b, c silent; d voiced with the result) |
 | wrap | outro | scorecard, five checks, research, close |
 
 ---
@@ -88,9 +88,9 @@ Disclosure (persistent corner badge): `AI voice / AI-assisted`; `Model: claude-s
 
 **VO [both-4]:** Check four. Find the missing row. I compare the formula's rows against my list. Ten in, eleven by hand, and row fifteen is the one missing. Click the date and the formula bar shows a leading apostrophe: it is stored as text. In Excel, text counts as bigger than any number, so the on-or-after test passes and the before-April test fails. It looks normal at a glance, and in pasted text it looks identical to the real dates, so the AI had no way to see it. To be fair to it, it did catch the trailing space in row thirteen, which my own formula missed. A formula does exactly what you wrote. It cannot know what you meant. What found the row was knowing what the number should have been.
 
-*(both-5a and both-5b: prompt 3 and the first two panels of reply 3, silent.)*
+*(both-5a, both-5b, both-5c: prompt 3 and the first three panels of reply 3, silent.)*
 
-**VO [both-5c]:** Check five. I go back to the AI with evidence, not a feeling: what Excel returned, my count, my total. It does the arithmetic. The gap is three seventy-five, and only one March North row has that revenue, row fifteen. It cannot see my sheet, so it offers two causes, a text date or a hidden space. The first is right. The second is not: the region in row fifteen is five characters. And it still says its first formula returns three thousand, two fifty on the data I pasted. In Excel it does not. Then it gives a fix. I run it. Three thousand, two and a half. Eleven rows. It matches the key. Once I gave it a precise problem and the evidence, it did the tedious part. It did not do the part that mattered most, which was knowing something was wrong. That part was mine.
+**VO [both-5d]:** Check five. I go back to the AI with evidence, not a feeling: what Excel returned, my count, my total. It does the arithmetic. The gap is three seventy-five, and only one March North row has that revenue, row fifteen. It cannot see my sheet, so it offers two causes, a text date or a hidden space. The first is right. The second is not: the region in row fifteen is five characters. And it still says its first formula returns three thousand, two fifty on the data I pasted. In Excel it does not. Then it gives a fix. I run it. Three thousand, two and a half. Eleven rows. It matches the key. Once I gave it a precise problem and the evidence, it did the tedious part. It did not do the part that mattered most, which was knowing something was wrong. That part was mine.
 
 ## Scorecard, takeaway, close
 
