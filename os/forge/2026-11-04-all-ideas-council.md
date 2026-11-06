@@ -225,3 +225,6 @@ Status values: queued / clerk / seats / tally / verdict / done.
   the run dir held only PITCH + FACTS). If the seat dies or stalls with no r1-graham.md, re-dispatch fresh; a partial file gets deleted first.
   19:38 SEALED r1-graham.md sha256 08fb091d7cf86636ae66a540b7a5d5139a67cd7bd8086f119e7fcab884547b76 (pre = post); vote block valid
   (evidence x9). ~90k tokens, 3.0 min. 1,827 MB ok, AC 58%: **seat 2 thiel DISPATCHED**.
+  19:41 SEALED r1-thiel.md sha256 0c5b7ccbf96fb717ac3bc4664930b8a22e184a6f81b912ef22ede99f51c2e304 (pre = post); vote block valid
+  (evidence x7). ~83k tokens, 2.7 min. Then **1,267 MB free, commit 91.3% (BELOW)**, AC 62%: bezos HELD on the two-read watch.
+  **Resume point: defense-intel seat 3 bezos (sealed 2/7: graham, thiel; ledger .sealed-2026-11-04/hashes.json).**
