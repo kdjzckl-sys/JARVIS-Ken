@@ -247,3 +247,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   11:18 SEALED r1-andreessen.md sha256 1131e82bb1e0072aef065738e24d4e5a16332ee376bed1e9028bbe7203415a74 (pre = post); vote block valid
   (evidence x8). ~85k tokens, 2.8 min. Then **1,409 / 1,198 MB (BELOW)**, commit 94.8%, AC 100%: hoffman HELD; two-read watch armed (90-min cap).
   **Resume point: defense-intel seat 6 hoffman (sealed 5/7: graham, thiel, bezos, jobs, andreessen).** Nothing in flight.
+  The watch CLEARED; re-check 1,544 MB, commit 95.1%, AC 100%: **seat 6 hoffman DISPATCHED** (exact template; run dir held only PITCH + FACTS).
+  If it dies with no r1-hoffman.md, re-dispatch fresh.
