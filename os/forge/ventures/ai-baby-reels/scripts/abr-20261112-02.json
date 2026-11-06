@@ -30,7 +30,7 @@
         "gus"
       ],
       "speaker": "barry",
-      "dialog": "Gus. Where do you see growth?",
+      "dialog": "Gus. Where's the growth?",
       "duration_s": 2.9,
       "camera": "two_shot",
       "location": "diaper_co_office",
@@ -45,7 +45,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "I got a tooth! Then another tooth!",
+      "dialog": "I got a tooth! Then another!",
       "duration_s": 3.3,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -105,7 +105,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Is there a raise? Or a snack?",
+      "dialog": "A raise? Or a snack?",
       "duration_s": 3.3,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -120,7 +120,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Both are Q3 problems. Circle back after my nap.",
+      "dialog": "Q3 problems. Circle back after my nap.",
       "duration_s": 4.1,
       "camera": "slow_push_in",
       "location": "diaper_co_office",

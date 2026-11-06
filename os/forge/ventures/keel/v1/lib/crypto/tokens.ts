@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, hkdfSync, randomBytes, timingSafeEqual } from "node:crypto";
 
 // AES-256-GCM for OAuth tokens at rest, plus a sealed-cookie helper for OAuth state.
 //
@@ -76,6 +76,24 @@ export function randomToken(bytes = 32): string {
 /** Constant-time string compare (hashes first, so unequal lengths leak nothing). */
 export function safeEqual(a: string, b: string): boolean {
   return timingSafeEqual(sha256(a), sha256(b));
+}
+
+// ---------------------------------------------------------------------------- keyed fingerprints
+
+/**
+ * The key behind every stored fingerprint (ultron V11-9). HKDF'd from KEEL_COOKIE_SECRET under its
+ * OWN label, so it is unrelated to the cookie-sealing key. Fails closed: no secret, no fingerprint,
+ * and no fact is deleted or learned without one.
+ */
+export function fingerprintKey(secret: string | undefined): Buffer {
+  if (!secret || Buffer.byteLength(secret) < 32) throw new Error("KEEL_COOKIE_SECRET must be at least 32 bytes");
+  return Buffer.from(hkdfSync("sha256", secret, "keel-fingerprint-v1", "profile-suppression", 32));
+}
+
+/** HMAC-SHA256 of `kind:value` under the fingerprint key: only the secret's holder can confirm a guess. */
+export function fingerprint(key: Uint8Array, kind: string, value: string): Buffer {
+  if (key.length !== 32) throw new Error("fingerprint key must be 32 bytes");
+  return createHmac("sha256", key).update(`${kind}:${value}`, "utf8").digest();
 }
 
 // ---------------------------------------------------------------------------- sealed cookies

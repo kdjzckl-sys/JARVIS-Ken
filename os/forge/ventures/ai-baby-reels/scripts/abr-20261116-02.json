@@ -45,7 +45,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Yes! Is there a theme?",
+      "dialog": "Is there a theme?",
       "duration_s": 2.5,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -60,7 +60,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "I do not do fun. I do equity.",
+      "dialog": "I don't do fun. I do equity.",
       "duration_s": 3.7,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -106,7 +106,7 @@
         "lolo"
       ],
       "speaker": "barry",
-      "dialog": "Circle back after my nap. This is on the calendar, I assume.",
+      "dialog": "Circle back after my nap. Calendar?",
       "duration_s": 5.3,
       "camera": "two_shot",
       "location": "diaper_co_boardroom",

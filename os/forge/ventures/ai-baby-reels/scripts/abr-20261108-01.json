@@ -74,7 +74,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Zero rent. Zero interest. Best deal in the market.",
+      "dialog": "Zero rent. Zero interest.",
       "duration_s": 4.1,
       "camera": "slow_push_in",
       "location": "pod_studio",
@@ -104,7 +104,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "She's a silent partner. Mostly shushing.",
+      "dialog": "Silent partner. Mostly shushing.",
       "duration_s": 2.9,
       "camera": "static_medium",
       "location": "pod_studio",
@@ -119,7 +119,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Rent is just paying someone to own your nap.",
+      "dialog": "Rent: paying someone to own your nap.",
       "duration_s": 4.1,
       "camera": "close_up",
       "location": "pod_studio",

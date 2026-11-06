@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { sessionFromRequest } from "@/lib/auth/request";
+import { fingerprintKey } from "@/lib/crypto/tokens";
 import { getDb } from "@/lib/db";
 import { forbidden, isSameOrigin, json, readJson, unauthorized } from "@/lib/http/guard";
 import { deleteFact, editFact } from "@/lib/profile/repo";
@@ -24,6 +25,8 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   const session = await sessionFromRequest(req);
   if (!session) return unauthorized();
   const { id } = await params;
-  const gone = await deleteFact(await getDb(), session.userId, id);
+  // Key first: with no KEEL_COOKIE_SECRET this throws before anything is deleted (fails closed, V11-9).
+  const fpKey = fingerprintKey(process.env.KEEL_COOKIE_SECRET);
+  const gone = await deleteFact(await getDb(), session.userId, id, fpKey);
   return gone ? json({ ok: true }) : json({ ok: false, code: "not_found", message: "That fact is gone." }, 404);
 }

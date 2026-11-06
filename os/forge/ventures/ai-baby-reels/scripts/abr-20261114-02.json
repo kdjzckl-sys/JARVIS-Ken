@@ -30,7 +30,7 @@
         "lolo"
       ],
       "speaker": "barry",
-      "dialog": "Someone took the last cracker. This is a leveraged event.",
+      "dialog": "Someone took the last cracker. A leveraged event.",
       "duration_s": 4.5,
       "camera": "two_shot",
       "location": "diaper_co_breakroom",
@@ -45,7 +45,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "I have reviewed the security footage.",
+      "dialog": "I reviewed the security footage.",
       "duration_s": 2.9,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -60,7 +60,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Was it me? I would tell you. Probably.",
+      "dialog": "Was it me? I'd tell you. Probably.",
       "duration_s": 3.7,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
@@ -75,7 +75,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "The footage shows a red tie.",
+      "dialog": "The footage shows a necktie.",
       "duration_s": 2.9,
       "camera": "slow_push_in",
       "location": "diaper_co_breakroom",
@@ -106,7 +106,7 @@
         "barry"
       ],
       "speaker": "lolo",
-      "dialog": "This has been noted. In crayon. Please surrender the crumb.",
+      "dialog": "Noted. In crayon. Surrender the crumb.",
       "duration_s": 4.5,
       "camera": "two_shot",
       "location": "diaper_co_breakroom",

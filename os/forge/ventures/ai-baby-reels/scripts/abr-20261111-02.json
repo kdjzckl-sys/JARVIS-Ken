@@ -27,7 +27,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Can you share a blanket without a speech? Then yes.",
+      "dialog": "Shares a blanket without a speech? Then yes.",
       "duration_s": 4.5,
       "camera": "handheld_interview",
       "location": "street_city",
@@ -42,7 +42,7 @@
         "margot"
       ],
       "speaker": "interviewer",
-      "dialog": "And if he gives a speech?",
+      "dialog": "And if he speeches?",
       "duration_s": 2.9,
       "camera": "over_shoulder",
       "location": "street_city",
@@ -72,7 +72,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "If he narrates the blanket, respectfully? No.",
+      "dialog": "Narrates the blanket? Respectfully, no.",
       "duration_s": 3.3,
       "camera": "close_up",
       "location": "street_city",

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { sha256 } from "../crypto/tokens";
+import { fingerprint } from "../crypto/tokens";
 import { type Db, type Queryable, isUuid, withUser } from "../db/client";
 import type { ProfileHints } from "../model/prompts";
 import { cleanName, cleanSingleLine } from "../sanitize/untrusted";
@@ -8,7 +8,7 @@ import { type NewFact, cleanLabel } from "./derive";
 
 // Storage for "What Keel knows about you". Everything runs as keel_user under RLS: a user reads,
 // edits and deletes only their own facts. A pass never overwrites a fact the user edited, and
-// never learns back a fact the user deleted (profile_suppressions holds only a hash of its key).
+// never learns back a fact the user deleted (profile_suppressions holds only a keyed HMAC of its key).
 
 /** A full refresh (people, roles, style, commitments) runs at most this often per user. */
 export const REFRESH_EVERY_MS = 20 * 3_600_000;
@@ -24,8 +24,9 @@ interface FactRow {
   observed_at: Date | string;
 }
 
-function suppressionKey(kind: string, key: string): Buffer {
-  return sha256(`${kind}:${key}`);
+/** The stored fingerprint of a fact's key: HMAC-SHA256 under the server's fingerprint key (ultron V11-9). */
+function suppressionKey(fpKey: Uint8Array, kind: string, key: string): Buffer {
+  return fingerprint(fpKey, kind, key);
 }
 
 function toView(r: FactRow): ProfileFactView {
@@ -56,7 +57,7 @@ export async function listFacts(db: Db, userId: string): Promise<ProfileFactView
 }
 
 /** Insert or refresh derived facts. Suppressed keys are skipped; user-edited facts are left alone. */
-export async function upsertFacts(tx: Queryable, userId: string, facts: NewFact[]): Promise<number> {
+export async function upsertFacts(tx: Queryable, userId: string, facts: NewFact[], fpKey: Uint8Array): Promise<number> {
   if (facts.length === 0) return 0;
   const sup = await tx.query<{ kind: string; key_sha256: Uint8Array }>(
     "select kind, key_sha256 from keel.profile_suppressions where user_id = $1",
@@ -65,7 +66,7 @@ export async function upsertFacts(tx: Queryable, userId: string, facts: NewFact[
   const suppressed = new Set(sup.rows.map((s) => `${s.kind}:${Buffer.from(s.key_sha256).toString("hex")}`));
   let n = 0;
   for (const f of facts) {
-    if (suppressed.has(`${f.kind}:${suppressionKey(f.kind, f.key).toString("hex")}`)) continue;
+    if (suppressed.has(`${f.kind}:${suppressionKey(fpKey, f.kind, f.key).toString("hex")}`)) continue;
     const r = await tx.query(
       `insert into keel.profile_facts (user_id, kind, fact_key, value, source_kind, source_ids, observed_at)
        values ($1, $2, $3, $4::jsonb, $5, $6, $7::timestamptz)
@@ -186,7 +187,7 @@ export async function editFact(db: Db, userId: string, factId: unknown, patch: u
 }
 
 /** Gone, and not learned back: only a hash of the fact's key is kept. */
-export async function deleteFact(db: Db, userId: string, factId: unknown): Promise<boolean> {
+export async function deleteFact(db: Db, userId: string, factId: unknown, fpKey: Uint8Array): Promise<boolean> {
   if (!isUuid(factId)) return false;
   return withUser(db, userId, async (tx) => {
     const r = await tx.query<{ kind: string; fact_key: string }>(
@@ -197,7 +198,7 @@ export async function deleteFact(db: Db, userId: string, factId: unknown): Promi
     if (!row) return false;
     await tx.query(
       "insert into keel.profile_suppressions (user_id, kind, key_sha256) values ($1, $2, $3) on conflict do nothing",
-      [userId, row.kind, suppressionKey(row.kind, row.fact_key)],
+      [userId, row.kind, suppressionKey(fpKey, row.kind, row.fact_key)],
     );
     return true;
   });

@@ -5,7 +5,7 @@
 // Slot source: --date/--slot, else analytics/queue-order.json (growth reorder), else the id's own date + NN.
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, atomicWriteJson, safeResolve, sha256File, bannedHits, etIso } from "./lib.mjs";
+import { ROOT, atomicWriteJson, safeResolve, sha256File, bannedHits, etIso, specHash, route } from "./lib.mjs";
 
 const a = process.argv.slice(2);
 const id = a.find((x) => !x.startsWith("--") && /^abr-/.test(x));
@@ -24,6 +24,10 @@ if (spec.status !== "approved") die(`spec.status is "${spec.status}", must be "a
 if (spec.made_for_kids !== false) die("made_for_kids must be false");
 const rb = spec.compliance?.reviewed_by;
 if (!["kenneth", "auto-gate"].includes(rb) || !spec.compliance?.reviewed_at) die("compliance.reviewed_by/reviewed_at not set");
+// approval is bound to the spec: approve.mjs stored the hash; any edit since then voids it (Ultron P1)
+const approvedHash = spec.compliance?.approved_spec_sha256;
+if (!/^[0-9a-f]{64}$/.test(approvedHash || "")) die("compliance.approved_spec_sha256 missing: approve with approve.mjs, not by hand");
+if (specHash(spec) !== approvedHash) die("spec changed since approval (hash mismatch): approval void, re-approve with approve.mjs");
 // first 20 reels need kenneth: count reels already queued or posted
 const countDir = (d) => { try { return fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith(".post.json")).length; } catch { return 0; } };
 const prior = countDir("queue") + countDir("posted");
@@ -68,6 +72,7 @@ const shortCap = withTags(`${FIRST} ${spec.hook?.text || spec.title} ${tags.join
 const hits = bannedHits([ytTitle, ytDesc, shortCap, ...tags]);
 if (hits.length) die(`banned term(s): ${hits.join(", ")}`);
 
+const viaUP = route() === "upload-post";
 const p = (extra, when = at(slot)) => ({ enabled: true, schedule_at: when, status: "pending", attempts: 0, post_id: null, url: null, posted_at: null, error: null, ...extra });
 const now = etIso(new Date());
 const manifest = {
@@ -76,11 +81,14 @@ const manifest = {
   made_for_kids: false,
   disclosure: { ai_generated: true, caption_tag: TAG, first_line: FIRST },
   approved_by: rb, approved_at: spec.compliance.reviewed_at,
+  approval: { spec_sha256: approvedHash },
+  route: viaUP ? "upload-post" : "direct",
   platforms: {
     youtube: p({ title: ytTitle, description: ytDesc, tags: (spec.topic_tags || []).slice(0, 10), category_id: "23", privacy: "public", self_declared_made_for_kids: false, contains_synthetic_media: true }),
     instagram: p({ caption: shortCap, share_to_feed: true, ai_label_api_set: false, ai_label_manual_due: true, container_id: null }),
     facebook: p({ description: shortCap, is_ai_generated: true }, at(fbAt)),
-    tiktok: p({ route: "manual", caption: shortCap, aigc_toggle: true, made_for_kids: false, status: "manual_due" }),
+    tiktok: viaUP ? p({ route: "upload-post", caption: shortCap, aigc_toggle: true, made_for_kids: false })
+      : p({ route: "manual", caption: shortCap, aigc_toggle: true, made_for_kids: false, status: "manual_due" }),
   },
 };
 if (DRY) { console.log(JSON.stringify({ dry_run: true, would_write: `queue/${id}.post.json`, manifest }, null, 2)); process.exit(0); }

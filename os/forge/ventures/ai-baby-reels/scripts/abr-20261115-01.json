@@ -29,7 +29,7 @@
         "margot"
       ],
       "speaker": "barry",
-      "dialog": "I muted the group chat. Four hundred twelve unread.",
+      "dialog": "I muted the group chat. Four hundred unread.",
       "duration_s": 4.1,
       "camera": "two_shot",
       "location": "pod_studio",
@@ -44,7 +44,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Who is in this chat?",
+      "dialog": "Who's in this chat?",
       "duration_s": 2.5,
       "camera": "static_medium",
       "location": "pod_studio",
@@ -59,7 +59,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Everyone. Dave replied k to my four hundred word update.",
+      "dialog": "Everyone. Dave replied k to my update.",
       "duration_s": 4.5,
       "camera": "close_up",
       "location": "pod_studio",
@@ -89,7 +89,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Just k. No period. Cold.",
+      "dialog": "Just k. No period.",
       "duration_s": 2.5,
       "camera": "slow_push_in",
       "location": "pod_studio",
@@ -119,7 +119,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "They would see that I left. Everyone would see.",
+      "dialog": "They'd see I left. Everyone would see.",
       "duration_s": 4.1,
       "camera": "close_up",
       "location": "pod_studio",
@@ -135,7 +135,7 @@
         "barry"
       ],
       "speaker": "margot",
-      "dialog": "The group chat has no exit strategy.",
+      "dialog": "The group chat has no exit.",
       "duration_s": 3.3,
       "camera": "two_shot",
       "location": "pod_studio",

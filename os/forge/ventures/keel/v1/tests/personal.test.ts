@@ -19,7 +19,8 @@ import { accountView } from "@/lib/queue/repo";
 import { BODY_RETENTION, runUserPass } from "@/lib/worker/pass";
 import { fakeGoogle } from "./fixtures/google";
 import { DAY_START, GOOGLE_ENV, NOW, makeGoogleUser } from "./google-helpers";
-import { RecordingTransport, T0, count, freshDb, makeUser, subscribePush, workerDeps } from "./helpers";
+import { RecordingTransport, T0, TEST_FINGERPRINT_KEY as FP, count, freshDb, makeUser, subscribePush, workerDeps } from "./helpers";
+import { fingerprint, fingerprintKey } from "@/lib/crypto/tokens";
 
 // Items 5-7: what Keel knows about you (derived only from the user's own data, visible, editable,
 // deletable), the user's controls (delete everything, retention, budgets) and the privacy statement.
@@ -61,13 +62,13 @@ describe("what Keel knows about you", () => {
     const db = await db0();
     const a = await makeUser(db, "a@example.com");
     const b = await makeUser(db, "b@example.com");
-    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [fact("role", "fundraise", { label: "fundraise" })]));
+    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [fact("role", "fundraise", { label: "fundraise" })], FP));
     const [f] = await listFacts(db, a.userId);
     expect(f).toBeDefined();
     expect(await listFacts(db, b.userId)).toEqual([]);
     expect((await withUser(db, b.userId, (tx) => tx.query("select id from keel.profile_facts"))).rows).toHaveLength(0);
     expect(await editFact(db, b.userId, f!.id, { label: "hijacked" })).toEqual({ ok: false, code: "not_found" });
-    expect(await deleteFact(db, b.userId, f!.id)).toBe(false);
+    expect(await deleteFact(db, b.userId, f!.id, FP)).toBe(false);
     await expect(
       withUser(db, b.userId, (tx) => tx.query("insert into keel.profile_facts (user_id, kind, fact_key, value, source_kind, observed_at) values ($1, 'role', 'x', '{}', 'user', now())", [a.userId])),
     ).rejects.toThrow(/row-level security/i);
@@ -77,12 +78,12 @@ describe("what Keel knows about you", () => {
   it("an edit is the user's words, cleaned, and a later refresh never overwrites it", async () => {
     const db = await db0();
     const a = await makeUser(db, "a@example.com");
-    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [fact("person", "ines@fabrikam.example", { name: "Ines", address: "ines@fabrikam.example", relation: "contact", interactions: 2 })]));
+    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [fact("person", "ines@fabrikam.example", { name: "Ines", address: "ines@fabrikam.example", relation: "contact", interactions: 2 })], FP));
     const [f] = await listFacts(db, a.userId);
     const r = await editFact(db, a.userId, f!.id, { name: "Ines <boss@evil.example>", relation: "lead investor" });
     expect(r).toMatchObject({ ok: true, fact: { userEdited: true, value: { name: "Ines boss evil.example", relation: "lead investor" } } });
     expect(await editFact(db, a.userId, f!.id, { name: "x", relation: "y", extra: 1 })).toEqual({ ok: false, code: "bad_request" });
-    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [fact("person", "ines@fabrikam.example", { name: "Ines", address: "ines@fabrikam.example", relation: "contact", interactions: 9 })]));
+    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [fact("person", "ines@fabrikam.example", { name: "Ines", address: "ines@fabrikam.example", relation: "contact", interactions: 9 })], FP));
     expect((await listFacts(db, a.userId))[0]!.value).toMatchObject({ relation: "lead investor" });
   });
 
@@ -90,15 +91,51 @@ describe("what Keel knows about you", () => {
     const db = await db0();
     const a = await makeUser(db, "a@example.com");
     const person = fact("person", "secret.contact@example.net", { name: "Secret", address: "secret.contact@example.net", relation: null, interactions: 3 });
-    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [person]));
+    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [person], FP));
     const [f] = await listFacts(db, a.userId);
-    expect(await deleteFact(db, a.userId, f!.id)).toBe(true);
+    expect(await deleteFact(db, a.userId, f!.id, FP)).toBe(true);
     expect(await listFacts(db, a.userId)).toEqual([]);
-    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [person]));
+    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [person], FP));
     expect(await listFacts(db, a.userId)).toEqual([]);
     const sup = await withService(db, (tx) => tx.query<Record<string, unknown>>("select * from keel.profile_suppressions where user_id = $1", [a.userId]));
     expect(sup.rows).toHaveLength(1);
     expect(JSON.stringify(sup.rows)).not.toContain("secret.contact");
+  });
+
+  // ultron V11-9: the stored key fingerprint is an HMAC under a server key, not a bare SHA-256.
+  it("a suppression made under key A does not match under key B, and still matches under key A after a delete-then-refresh", async () => {
+    const db = await db0();
+    const a = await makeUser(db, "a@example.com");
+    const keyB = fingerprintKey("u".repeat(64));
+    const person = fact("person", "guess.me@example.net", { name: "Guess", address: "guess.me@example.net", relation: null, interactions: 3 });
+    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [person], FP));
+    const [f] = await listFacts(db, a.userId);
+    expect(await deleteFact(db, a.userId, f!.id, FP)).toBe(true);
+    // Under key A (delete, then a refresh learns the same address again): still suppressed.
+    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [person], FP));
+    expect(await listFacts(db, a.userId)).toEqual([]);
+    // Under key B the stored fingerprint is a different value, so it no longer matches.
+    await withUser(db, a.userId, (tx) => upsertFacts(tx, a.userId, [person], keyB));
+    expect(await listFacts(db, a.userId)).toHaveLength(1);
+    // The stored value is the keyed one, not the bare SHA-256 of the guessable input.
+    const sup = await withService(db, (tx) => tx.query<{ key_sha256: Uint8Array }>("select key_sha256 from keel.profile_suppressions where user_id = $1", [a.userId]));
+    const stored = Buffer.from(sup.rows[0]!.key_sha256);
+    expect(stored.equals(fingerprint(FP, "person", "guess.me@example.net"))).toBe(true);
+    expect(stored.equals(createHash("sha256").update("person:guess.me@example.net").digest())).toBe(false);
+    expect(stored.equals(fingerprint(keyB, "person", "guess.me@example.net"))).toBe(false);
+  });
+
+  it("fingerprints fail closed without a usable KEEL_COOKIE_SECRET, and the key is not the cookie-sealing key", () => {
+    expect(() => fingerprintKey(undefined)).toThrow(/KEEL_COOKIE_SECRET/);
+    expect(() => fingerprintKey("")).toThrow(/KEEL_COOKIE_SECRET/);
+    expect(() => fingerprintKey("short")).toThrow(/KEEL_COOKIE_SECRET/);
+    expect(fingerprintKey("t".repeat(64)).equals(fingerprintKey("t".repeat(64)))).toBe(true);
+    expect(fingerprintKey("t".repeat(64)).equals(fingerprintKey("u".repeat(64)))).toBe(false);
+    expect(() => fingerprint(Buffer.alloc(8), "person", "x")).toThrow(/32 bytes/);
+    // The delete route computes the key before it deletes anything, so a missing secret deletes nothing.
+    const src = fs.readFileSync(path.join(process.cwd(), "app", "api", "profile", "[id]", "route.ts"), "utf8");
+    expect(src.indexOf("fingerprintKey(process.env.KEEL_COOKIE_SECRET)")).toBeGreaterThan(-1);
+    expect(src.indexOf("fingerprintKey(process.env.KEEL_COOKIE_SECRET)")).toBeLessThan(src.indexOf("await deleteFact("));
   });
 
   it("writing style comes from the user's SENT mail only, never from mail they received", () => {
@@ -232,12 +269,14 @@ describe("retention", () => {
     );
     await runUserPass(workerDeps(db, { snapshot: () => ({ inbound: [], awaiting: [], events: [] }) }), a.userId, "test");
     const row = await withService(db, (tx) =>
-      tx.query<{ body_text: string | null; body_sha256: Uint8Array; outcome: string; processed_at: Date | null }>(
-        "select body_text, body_sha256, outcome, processed_at from keel.inbox_items where external_id = 'old-1'",
+      tx.query<{ body_text: string | null; outcome: string; processed_at: Date | null }>(
+        "select body_text, outcome, processed_at from keel.inbox_items where external_id = 'old-1'",
       ),
     );
     expect(row.rows[0]).toMatchObject({ body_text: null, outcome: "retention_expired" });
-    expect(Buffer.from(row.rows[0]!.body_sha256).toString("hex")).toBe(createHash("sha256").update("secret old body", "utf8").digest("hex"));
+    // Nothing of the purged body is kept, not even a hash of it (V11-9): the column is gone.
+    expect(Object.keys(row.rows[0]!)).not.toContain("body_sha256");
+    expect(JSON.stringify(row.rows[0])).not.toContain("secret old body");
     expect(row.rows[0]!.processed_at).not.toBeNull();
     await expect(withService(db, (tx) => tx.query("update keel.inbox_items set body_text = 'rewritten' where external_id = 'old-1'"))).rejects.toThrow(/purged, never rewritten|already purged/);
   });
@@ -363,9 +402,11 @@ describe("retention holds without a working connection (ultron V11-3, T4)", () =
     );
     expect(row.rows[0]!.body_text).toBeNull();
     expect(row.rows[0]!.purged_at).not.toBeNull();
-    // Once purged, neither the text nor its fingerprint can be written back (migration 20261102000100).
+    // Once purged, the text can't be written back (migration 20261102000100), and no fingerprint of it
+    // exists to confirm a guess against: the column was dropped (V11-9, migration 20261106000100).
     const where = "where user_id = $1 and external_id = 'm-unsettled'";
-    await expect(withService(db, (tx) => tx.query(`update keel.inbox_items set body_sha256 = sha256('x'::bytea) ${where}`, [u.userId]))).rejects.toThrow(/fingerprint is fixed/);
+    const cols = await withService(db, (tx) => tx.query<{ column_name: string }>("select column_name from information_schema.columns where table_schema = 'keel' and table_name = 'inbox_items'"));
+    expect(cols.rows.map((c) => c.column_name)).not.toContain("body_sha256");
     await expect(withService(db, (tx) => tx.query(`update keel.inbox_items set body_text = 'back' ${where}`, [u.userId]))).rejects.toThrow(/never rewritten/);
   });
 });

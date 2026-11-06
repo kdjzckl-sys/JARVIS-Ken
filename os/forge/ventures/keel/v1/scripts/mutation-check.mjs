@@ -702,7 +702,7 @@ const MUTATIONS = [
     id: "f3",
     invariant: "a deleted fact is never learned back",
     tests: ["tests/personal.test.ts"],
-    edits: [{ file: "lib/profile/repo.ts", find: "    if (suppressed.has(`${f.kind}:${suppressionKey(f.kind, f.key).toString(\"hex\")}`)) continue;", replace: `    if (false) continue;` }],
+    edits: [{ file: "lib/profile/repo.ts", find: "    if (suppressed.has(`${f.kind}:${suppressionKey(fpKey, f.kind, f.key).toString(\"hex\")}`)) continue;", replace: `    if (false) continue;` }],
   },
   {
     id: "f4",
@@ -823,15 +823,33 @@ const MUTATIONS = [
   },
   {
     id: "m2",
-    invariant: "V11-3 a purged body's fingerprint can't be rewritten (mutant: guard clause off)",
+    invariant: "V11-9 a purged body keeps no fingerprint at all (mutant: the column is not dropped)",
     tests: ["tests/personal.test.ts"],
     edits: [
       {
-        file: "supabase/migrations/20261102000100_keel_v11_gate_fixes.sql",
-        find: `  if old.purged_at is not null and new.body_sha256 is distinct from old.body_sha256 then`,
-        replace: `  if false then`,
+        file: "supabase/migrations/20261106000100_keel_v11_drop_body_fingerprint.sql",
+        find: `alter table keel.inbox_items drop column body_sha256;`,
+        replace: `select 1;`,
       },
     ],
+  },
+  {
+    id: "i1",
+    invariant: "V11-9 suppression fingerprints are keyed: a key change changes them (mutant: HMAC under a constant key)",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/crypto/tokens.ts", find: `createHmac("sha256", key)`, replace: `createHmac("sha256", "constant")` }],
+  },
+  {
+    id: "i2",
+    invariant: "V11-6 the inbox walk follows nextPageToken (mutant: first page only)",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `      pageToken = list.data.nextPageToken;`, replace: `      pageToken = undefined;` }],
+  },
+  {
+    id: "i3",
+    invariant: "V11-6 the cursor never passes an unlisted message (mutant: advances although the walk was cut short)",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `    if (truncated) cursor = cursorIn;`, replace: `` }],
   },
   {
     id: "z1",

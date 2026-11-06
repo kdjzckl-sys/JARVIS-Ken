@@ -1,0 +1,40 @@
+# Gate extensions to queue.md s6 (never shrink the base list in gate.mjs). One term per line.
+# Themes from STRATEGY s6: politics, religion, alcohol, drugs, weapons, peril, photorealism, real people.
+baby shark
+peppa
+bluey
+ms rachel
+blippi
+babypodcast
+baby podcast
+joe rogan
+rogan
+kardashian
+trump
+biden
+election
+democrat
+republican
+church
+jesus
+allah
+whiskey
+tequila
+champagne
+cocaine
+weed
+marijuana
+knife
+weapon
+pistol
+choking
+injury
+injured
+sick
+sexy
+swimsuit
+diaper only
+photorealistic
+photoreal
+raw photo
+real photo

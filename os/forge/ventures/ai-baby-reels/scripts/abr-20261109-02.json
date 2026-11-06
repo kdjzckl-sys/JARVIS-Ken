@@ -29,7 +29,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Hi! You asked for one copy? I made four thousand!",
+      "dialog": "You asked for one copy? I made four thousand!",
       "duration_s": 4.5,
       "camera": "wide_establishing",
       "location": "diaper_co_office",
@@ -59,7 +59,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Is this a learning opportunity?",
+      "dialog": "A learning opportunity?",
       "duration_s": 2.5,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -74,7 +74,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Who is paying for this forest?",
+      "dialog": "Who pays for this forest?",
       "duration_s": 2.9,
       "camera": "static_medium",
       "location": "diaper_co_office",
@@ -105,7 +105,7 @@
         "gus"
       ],
       "speaker": "lolo",
-      "dialog": "Noted. In crayon. And Gus is now in charge of recycling.",
+      "dialog": "Noted. In crayon. Gus now runs recycling.",
       "duration_s": 4.9,
       "camera": "two_shot",
       "location": "diaper_co_office",

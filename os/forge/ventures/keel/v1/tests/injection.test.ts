@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { type Db, withService } from "@/lib/db/client";
 import { AnthropicProvider } from "@/lib/model/anthropic";
@@ -155,19 +154,18 @@ describe("worker on injection fixtures", () => {
   it("stores only sanitized text", async () => {
     const stub = new StubProvider();
     await runUserPass(workerDeps(db, { provider: stub, snapshot: injectionSnapshot }), user.userId, "test");
-    // v1.1 retention purges each raw body once it is drafted and keeps its sha256. What was stored
-    // (and shown to the model) is read back from the decision's excerpt, which is the whole
-    // sanitized body for these short messages; the sha256 proves the purged text was exactly that.
+    // v1.1 retention purges each raw body once it is drafted and keeps nothing of it (V11-9). What was
+    // stored (and shown to the model) is read back from the decision's excerpt, which is the whole
+    // sanitized body for these short messages; the exact-text asserts below prove what it holds.
     const rows = await withService(db, (tx) =>
       tx.query<{
         external_id: string;
         counterpart_name: string | null;
         subject: string | null;
         body_text: string | null;
-        body_sha256: Uint8Array | null;
         excerpt: string | null;
       }>(
-        `select i.external_id, i.counterpart_name, i.subject, i.body_text, i.body_sha256, d.context->>'excerpt' as excerpt
+        `select i.external_id, i.counterpart_name, i.subject, i.body_text, d.context->>'excerpt' as excerpt
            from keel.inbox_items i left join keel.decisions d on d.inbox_item_id = i.id
           where i.user_id = $1`,
         [user.userId],
@@ -189,7 +187,8 @@ describe("worker on injection fixtures", () => {
     for (const r of rows.rows) {
       expect(r.body_text).toBeNull();
       for (const v of [r.counterpart_name, r.subject, r.excerpt]) if (v) expect(hasInvisible(v)).toBe(false);
-      if (r.excerpt) expect(Buffer.from(r.body_sha256!).toString("hex")).toBe(createHash("sha256").update(r.excerpt, "utf8").digest("hex"));
+      // The purged body left no text behind (body_text is null above) and no fingerprint column exists.
+      if (r.excerpt) expect(r.body_text).toBeNull();
     }
 
     // Every model request: system = frozen constant, inbound text only inside the one fence.

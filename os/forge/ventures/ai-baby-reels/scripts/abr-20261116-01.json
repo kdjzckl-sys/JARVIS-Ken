@@ -44,7 +44,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Return to office is a power move.",
+      "dialog": "RTO is a power move.",
       "duration_s": 3.3,
       "camera": "close_up",
       "location": "pod_studio",
@@ -59,7 +59,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "You sit in a high chair.",
+      "dialog": "You sit in a highchair.",
       "duration_s": 2.9,
       "camera": "static_medium",
       "location": "pod_studio",
@@ -74,7 +74,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "An executive high chair. Very different.",
+      "dialog": "Executive highchair. Very different.",
       "duration_s": 2.9,
       "camera": "slow_push_in",
       "location": "pod_studio",
@@ -89,7 +89,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "What do you do all day?",
+      "dialog": "What do you do?",
       "duration_s": 2.9,
       "camera": "close_up",
       "location": "pod_studio",
@@ -104,7 +104,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "I walk the floor. Then I circle back after my nap.",
+      "dialog": "I walk the floor. Circle back after nap.",
       "duration_s": 4.9,
       "camera": "close_up",
       "location": "pod_studio",

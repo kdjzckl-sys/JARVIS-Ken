@@ -57,7 +57,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Also, nap during the orientation video.",
+      "dialog": "Nap during the orientation video.",
       "duration_s": 2.9,
       "camera": "static_medium",
       "location": "street_park",
@@ -72,7 +72,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Ask where the snacks are. That's where the real decisions get made.",
+      "dialog": "Ask where the snacks are. Real decisions.",
       "duration_s": 5.3,
       "camera": "close_up",
       "location": "street_park",

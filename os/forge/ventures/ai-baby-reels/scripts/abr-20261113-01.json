@@ -44,7 +44,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "I wake up at five for the grind!",
+      "dialog": "I wake at five for the grind!",
       "duration_s": 3.7,
       "camera": "close_up",
       "location": "pod_studio",
@@ -59,7 +59,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "You wake up because the sun is rude.",
+      "dialog": "The sun is rude, Gus.",
       "duration_s": 3.7,
       "camera": "static_medium",
       "location": "pod_studio",
@@ -119,7 +119,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Waking up at five. Still not a personality.",
+      "dialog": "Still not a personality.",
       "duration_s": 3.7,
       "camera": "close_up",
       "location": "pod_studio",

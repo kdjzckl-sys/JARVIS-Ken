@@ -7,25 +7,18 @@ import path from "node:path";
 import {
   ROOT, PLATFORMS, DAILY_CAP, BACKOFF_MIN, MAX_ATTEMPTS, MAX_BYTES, atomicWriteJson, safeResolve, sha256File,
   looksLikeMp4, log, redact, etDate, etParts, etIso, pausedGlobal, pausedPlatform, bannedHits, makeCtx, platformLive, flag,
+  readLedger, ledgerAdd, route, specHash,
 } from "./lib.mjs";
-import { youtube, instagram, facebook, tiktokOutbox, tiktokBuffer } from "./adapters.mjs";
+import { youtube, instagram, facebook, uploadPost, tiktokOutbox, tiktokBuffer } from "./adapters.mjs";
 
 const QUEUE = path.join(ROOT, "queue");
 const POSTED = path.join(ROOT, "posted");
-const LEDGER = path.join(ROOT, "logs", "poster-state.jsonl");
 const LOCK = path.join(QUEUE, ".poster.lock");
 const TAG = "#AIgenerated";
 const ID_RE = /^abr-[0-9]{8}-L?[0-9]{2}$/;
 const STALE_POSTING_MS = 30 * 60 * 1000;
 
-// ---------- ledger: idempotency, daily cap, backoff ----------
-function readLedger() {
-  try { return fs.readFileSync(LEDGER, "utf8").split(/\r?\n/).filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; }
-}
-async function ledgerAdd(ev, now) {
-  await fsp.mkdir(path.dirname(LEDGER), { recursive: true });
-  await fsp.appendFile(LEDGER, redact({ ts: now.toISOString(), ...ev }) + "\n", "utf8");
-}
+// ledger (idempotency, daily cap, backoff, ambiguity holds) lives in %LOCALAPPDATA%: see lib.mjs readLedger/ledgerAdd
 const last = (arr) => arr[arr.length - 1];
 
 // ---------- single-instance lock (live only) ----------
@@ -48,6 +41,16 @@ async function validateManifest(m, file) {
   if (m.made_for_kids !== false) errs.push("made_for_kids must be false (top level)");
   if (!["kenneth", "auto-gate"].includes(m.approved_by) || !m.approved_at) errs.push("not approved (approved_by/approved_at)");
   if (m.disclosure?.ai_generated !== true || m.disclosure?.caption_tag !== TAG) errs.push("disclosure.ai_generated/caption_tag missing");
+  // Approval is bound to the spec (Ultron P1): the manifest carries the hash Kenneth approved; the spec on disk must still match it.
+  try {
+    const want = m.approval?.spec_sha256;
+    if (!/^[0-9a-f]{64}$/.test(want || "")) throw new Error("approval.spec_sha256 missing: manifest not bound to an approved spec");
+    const sp = await safeResolve(m.spec_path, ["scripts"], { exts: [".json"] });
+    const spec = JSON.parse(await fsp.readFile(sp.abs, "utf8"));
+    if (spec.id !== m.reel_id) throw new Error("spec.id != reel_id");
+    if (spec.compliance?.approved_spec_sha256 !== want) throw new Error("spec approval hash != manifest approval hash");
+    if (specHash(spec) !== want) throw new Error("spec changed since approval: approval void, re-approve (approve.mjs)");
+  } catch (e) { errs.push(String(e.message)); }
   let media = null;
   try {
     if (!String(m.media?.local_path || "").replace(/\\/g, "/").startsWith(`renders/${m.reel_id}/`)) throw new Error("media.local_path must be renders/<reel_id>/...");
@@ -120,8 +123,8 @@ export async function processManifest(file, opts = {}) {
     const res = (out.platforms[name] = { status_before: p.status });
     const evs = ledger.filter((e) => e.reel_id === m.reel_id && e.platform === name);
     const done = evs.find((e) => e.event === "posted");
-    const manualTt = name === "tiktok" && (p.route || "manual") === "manual";
-    if (!["pending", "posting"].includes(p.status) && !(manualTt && p.status === "manual_due")) { res.action = `skip (status ${p.status})`; continue; }
+    const viaUP = route() === "upload-post";
+    if (!["pending", "posting"].includes(p.status) && !(name === "tiktok" && p.status === "manual_due")) { res.action = `skip (status ${p.status})`; continue; }
     const writable = !opts.forceDry && platformLive(name);
     if (done) { // crash between post and manifest write: reconcile, never repost
       if (!writable) { res.action = "already posted per ledger (dry-run: manifest untouched)"; continue; }
@@ -138,8 +141,20 @@ export async function processManifest(file, opts = {}) {
     }
     const todays = ledger.filter((e) => e.platform === name && e.event === "posted" && etDate(new Date(e.ts)) === today).length;
     if (todays >= DAILY_CAP) { res.action = `daily cap ${todays}/${DAILY_CAP} reached`; continue; }
+    // Ambiguous final step (Ultron P2): the platform may already have the post. Hold until a human clears it.
+    const amb = last(evs.filter((e) => e.event === "ambiguous")), clr = last(evs.filter((e) => e.event === "cleared"));
+    if (amb && !(clr && clr.ts > amb.ts)) {
+      res.action = "HELD (ambiguous final upload step; verify on the platform, then clear-hold.mjs or mark-posted.mjs)";
+      if (writable && p.status !== "held") { p.status = "held"; p.error = `ambiguous final upload step: ${amb.error || "outcome unknown"}`; dirty = true; }
+      continue;
+    }
     if (p.status === "posting") { // previous run died mid-post
       const st = last(evs.filter((e) => e.event === "start"));
+      const finalBegun = st && evs.some((e) => e.event === "final_begin" && e.ts >= st.ts);
+      if (finalBegun) { // died inside the final upload step: unknown whether it landed
+        if (writable) { p.status = "held"; p.error = "ambiguous final upload step (run died mid-upload): verify on the platform, then clear-hold.mjs or mark-posted.mjs"; dirty = true; await ledgerAdd({ reel_id: m.reel_id, platform: name, event: "ambiguous", error: "run died inside final step" }, now); }
+        res.action = "HELD (died inside final upload step, refusing to re-post)"; continue;
+      }
       const ig = name === "instagram" && p.container_id;
       if (!ig && st && now.getTime() - Date.parse(st.ts) < STALE_POSTING_MS) { res.action = "posting in progress (<30 min), leaving alone"; continue; }
       if (!ig) { if (writable) { p.status = "held"; p.error = "ambiguous prior attempt: verify on the platform, then set status pending (or posted) by hand"; dirty = true; } res.action = "HELD (ambiguous prior attempt, refusing to double-post)"; continue; }
@@ -155,12 +170,13 @@ export async function processManifest(file, opts = {}) {
       clearPublicUrl: (ok) => { if (!live || !ok) return; m.media.public_url = null; m.media.public_url_expires_at = null; save(); },
       setContainer: (id) => { if (!live) return; p.container_id = id; save(); },
       warn: (msg) => log({ lvl: "warn", reel: m.reel_id, platform: name, msg }),
+      beforeFinal: async () => { if (live) await ledgerAdd({ reel_id: m.reel_id, platform: name, event: "final_begin" }, new Date()); },
     };
 
-    if (name === "tiktok") { // manual outbox (default) or Buffer behind a flag
-      const route = p.route || "manual";
-      if (route === "api") { res.action = "route api unsupported until TikTok audit passes"; continue; }
-      if (route === "buffer" && live) {
+    if (name === "tiktok" && !viaUP) { // dormant fallbacks: manual outbox (default) or Buffer behind a flag
+      const troute = p.route || "manual";
+      if (troute === "api") { res.action = "route api unsupported until TikTok audit passes"; continue; }
+      if (troute === "buffer" && live) {
         p.status = "posting"; p.attempts += 1; await save(); await ledgerAdd({ reel_id: m.reel_id, platform: name, event: "start" }, now);
         const r = await tiktokBuffer(ctx, m, p, media, io);
         await finishPlatform(m, p, name, r, now, res, save); dirty = true; continue;
@@ -173,7 +189,7 @@ export async function processManifest(file, opts = {}) {
     }
 
     if (live) { p.status = "posting"; p.attempts += 1; p.error = null; await save(); await ledgerAdd({ reel_id: m.reel_id, platform: name, event: "start" }, now); }
-    const fn = { youtube, instagram, facebook }[name];
+    const fn = viaUP ? uploadPost : { youtube, instagram, facebook }[name]; // direct adapters stay dormant unless secrets.env NAPTIME_ROUTE=direct
     const r = await fn(ctx, m, p, media, io);
     if (!live) {
       res.action = r.ok ? "WOULD POST" : `WOULD FAIL: ${r.error}`;
@@ -198,6 +214,11 @@ async function finishPlatform(m, p, name, r, now, res, save) {
     if (r.container_id) p.container_id = r.container_id;
     await ledgerAdd({ reel_id: m.reel_id, platform: name, event: "posted", post_id: p.post_id, url: p.url, ts_et: p.posted_at }, now);
     res.action = "POSTED"; res.post_id = p.post_id; res.url = p.url;
+  } else if (r.ambiguous) { // Ultron P2: final step outcome unknown -> hold, never retry
+    p.error = redact(`ambiguous final upload step: ${r.error || "outcome unknown"}`);
+    p.status = "held";
+    await ledgerAdd({ reel_id: m.reel_id, platform: name, event: "ambiguous", error: p.error }, now);
+    res.action = "HELD (ambiguous final upload step, will not re-post)"; res.error = p.error;
   } else if (/^missing creds/.test(r.error || "")) { // not an attempt: put it back
     p.status = "pending"; p.attempts = Math.max(0, p.attempts - 1); p.error = r.error; res.action = "no creds, left pending";
   } else {

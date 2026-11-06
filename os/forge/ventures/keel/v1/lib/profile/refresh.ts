@@ -36,6 +36,7 @@ export async function refreshDerived(
   snap: ConnectorSnapshot,
   now: Date,
   source: "fixture" | "google",
+  fpKey: Uint8Array,
 ): Promise<DerivedProfile> {
   const mailKind = source === "fixture" ? "fixture" : "gmail";
   const calKind = source === "fixture" ? "fixture" : "gcal";
@@ -60,7 +61,7 @@ export async function refreshDerived(
       ...styleFacts(snap.sentSamples ?? [], mailKind, now),
       ...commitmentFacts(snap.events, user.timezone, calKind, now),
     ];
-    await upsertPreservingRelations(tx, user.id, facts);
+    await upsertPreservingRelations(tx, user.id, facts, fpKey);
 
     const subjects = [...inbound.map((x) => x.subject ?? ""), ...sent.map((s) => s.subject)].filter(Boolean).slice(0, 40);
     const sourceIds = [...inbound.map((x) => x.externalId), ...sent.map((s) => s.externalId)].slice(0, 10);
@@ -69,7 +70,7 @@ export async function refreshDerived(
 }
 
 /** A code-only refresh must not wipe a relation the model found earlier. */
-async function upsertPreservingRelations(tx: Parameters<typeof upsertFacts>[0], userId: string, facts: NewFact[]): Promise<void> {
+async function upsertPreservingRelations(tx: Parameters<typeof upsertFacts>[0], userId: string, facts: NewFact[], fpKey: Uint8Array): Promise<void> {
   const keys = facts.filter((f) => f.kind === "person").map((f) => f.key);
   if (keys.length > 0) {
     const prior = await tx.query<{ fact_key: string; relation: string | null }>(
@@ -79,7 +80,7 @@ async function upsertPreservingRelations(tx: Parameters<typeof upsertFacts>[0], 
     const rel = new Map(prior.rows.map((p) => [p.fact_key, p.relation]));
     for (const f of facts) if (f.kind === "person" && f.value.relation === null && rel.get(f.key)) f.value.relation = rel.get(f.key);
   }
-  await upsertFacts(tx, userId, facts);
+  await upsertFacts(tx, userId, facts, fpKey);
 }
 
 /**
@@ -94,6 +95,7 @@ export async function refreshWithModel(
   ctx: PromptContext,
   now: Date,
   extract: (req: ModelRequest) => Promise<ProfileOutput | null>,
+  fpKey: Uint8Array,
 ): Promise<"done"> {
   let out: ProfileOutput | null = null;
   if (derived.people.length > 0 || derived.subjects.length > 0) {
@@ -103,7 +105,7 @@ export async function refreshWithModel(
   }
   await withUser(db, userId, async (tx) => {
     if (out) {
-      await upsertFacts(tx, userId, [...personFacts(derived.people, out, "gmail", now), ...roleFacts(out, derived.sourceIds, "gmail", now)]);
+      await upsertFacts(tx, userId, [...personFacts(derived.people, out, "gmail", now), ...roleFacts(out, derived.sourceIds, "gmail", now)], fpKey);
     }
     // An unusable answer is not retried every 15 minutes: the next try is the next daily refresh.
     await markRefreshed(tx, userId, now);

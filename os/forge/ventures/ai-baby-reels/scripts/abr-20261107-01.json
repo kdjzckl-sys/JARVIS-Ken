@@ -29,7 +29,7 @@
         "lolo"
       ],
       "speaker": "margot",
-      "dialog": "Per my last email means I'm furious. Lolo, confirm.",
+      "dialog": "Per my last email means furious. Lolo, confirm.",
       "duration_s": 4.1,
       "camera": "two_shot",
       "location": "pod_studio",
@@ -44,7 +44,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Confirmed. It translates to: you did not read it.",
+      "dialog": "Confirmed. Translation: you did not read it.",
       "duration_s": 4.1,
       "camera": "close_up",
       "location": "pod_studio",
@@ -74,7 +74,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "I will remember this. Forever. Alphabetically.",
+      "dialog": "I will remember this. Alphabetically.",
       "duration_s": 2.9,
       "camera": "close_up",
       "location": "pod_studio",
@@ -120,7 +120,7 @@
         "lolo"
       ],
       "speaker": "margot",
-      "dialog": "Per my last email, we're out of time.",
+      "dialog": "Per my last email: time's up.",
       "duration_s": 3.7,
       "camera": "two_shot",
       "location": "pod_studio",

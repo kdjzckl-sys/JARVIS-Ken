@@ -30,7 +30,7 @@
         "barry"
       ],
       "speaker": "lolo",
-      "dialog": "Mr. Bottlesworth. You snored through the Henderson account.",
+      "dialog": "Mr. Bottlesworth. You snored through Henderson.",
       "duration_s": 3.7,
       "camera": "two_shot",
       "location": "diaper_co_boardroom",
@@ -45,7 +45,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "I was listening. In my sleep. Active listening.",
+      "dialog": "I was listening. Actively. Asleep.",
       "duration_s": 3.7,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -61,7 +61,7 @@
         "gus"
       ],
       "speaker": "lolo",
-      "dialog": "Gus, please read the witness statement.",
+      "dialog": "Gus, read the statement.",
       "duration_s": 2.9,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -76,7 +76,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "He drooled on the quarterly. A little on the appendix.",
+      "dialog": "He drooled on the quarterly. And the appendix.",
       "duration_s": 4.5,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -107,7 +107,7 @@
         "barry"
       ],
       "speaker": "lolo",
-      "dialog": "This has been noted. In crayon. Nap privileges are suspended until Thursday.",
+      "dialog": "Noted. In crayon. Nap privileges suspended until Thursday.",
       "duration_s": 5.3,
       "camera": "two_shot",
       "location": "diaper_co_boardroom",

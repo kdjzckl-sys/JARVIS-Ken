@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { connectorForUser } from "@/lib/connectors/resolve";
-import { GOOGLE_CALL_TIMEOUT_MS, GoogleConnector, INBOX_PAGE, RECONNECT_PUSH } from "@/lib/connectors/google";
+import { GOOGLE_CALL_TIMEOUT_MS, GoogleConnector, INBOX_PAGE, MAX_LIST_PAGES, RECONNECT_PUSH } from "@/lib/connectors/google";
 import { decryptToken, parseKeyRing, tokenAad } from "@/lib/crypto/tokens";
 import { type Db, withService } from "@/lib/db/client";
 import { PushSender } from "@/lib/push/sender";
 import type { Draft } from "@/lib/types";
 import { runUserPass } from "@/lib/worker/pass";
-import { FORGED_TO, SELF, fakeGoogle } from "./fixtures/google";
+import { FORGED_TO, SELF, fakeGoogle, inboxMessages } from "./fixtures/google";
 import { DAY_START, GOOGLE_ENV, NOW, makeGoogleUser } from "./google-helpers";
 import { RecordingTransport, T0, count, freshDb, subscribePush, workerDeps } from "./helpers";
 
@@ -78,6 +78,61 @@ describe("Gmail, delete-first", () => {
     const list = g.log.find((r) => r.url.includes("labelIds=INBOX"))!;
     expect(new URL(list.url).searchParams.get("maxResults")).toBe(String(INBOX_PAGE));
     expect(g.log.filter((r) => isMeta(r.url)).length).toBe(INBOX_PAGE);
+  });
+
+  const cursorOf = async (userId: string): Promise<number> => {
+    const c = await withService(db, (tx) => tx.query<{ ms: string | null }>("select gmail_cursor_ms::text as ms from keel.google_connections where user_id = $1", [userId]));
+    return Number(c.rows[0]?.ms ?? 0);
+  };
+  const listCalls = (g: ReturnType<typeof fakeGoogle>) => g.log.filter((r) => r.url.includes("labelIds=INBOX"));
+
+  // T8 (ultron V11-6). 60 extra messages plus the 7 base ones, newer than the cursor, and the server
+  // returns 10 ids per page: the 4-page bound lists 40 of the 67 and the 27 OLDEST are never listed.
+  it("T8: when the page bound cuts the walk short, the cursor does not pass the oldest unlisted message", async () => {
+    const { userId } = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, extraInbox: 60, pageCap: 10 });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+    await snap.commit!();
+    // Precondition: the walk followed nextPageToken exactly to the bound and no further.
+    expect(listCalls(g)).toHaveLength(MAX_LIST_PAGES);
+    expect(listCalls(g)[1]!.url).toContain("pageToken=10");
+    // Listed: the newest 40 (7 base + x0..x32). Unlisted: x33..x59; the oldest of them is x59, and
+    // every unlisted message is older than every listed one.
+    const oldestUnlisted = NOW - 6 * 3_600_000 - 59 * 1000;
+    expect(g.log.some((r) => r.url.includes("/messages/m-x32?"))).toBe(true);
+    expect(g.log.some((r) => r.url.includes("/messages/m-x33?"))).toBe(false);
+    expect(await cursorOf(userId)).toBeLessThan(oldestUnlisted);
+    // What was listed is still read and kept: the pass is not discarded.
+    expect(snap.inbound.map((m) => m.externalId).sort()).toEqual(["m-cafe", "m-dev", "m-ines", "m-inject"]);
+  });
+
+  it("T8 control: 40 messages on one page are all handled and the cursor moves to the newest", async () => {
+    const { userId } = await makeGoogleUser(db);
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, extraInbox: 33 });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+    await snap.commit!();
+    expect(listCalls(g)).toHaveLength(1);
+    expect(g.log.filter((r) => isMeta(r.url) && r.url.includes("/messages/m-")).length).toBe(40);
+    const newest = Math.max(...inboxMessages(NOW).map((m) => Number(m.internalDate)));
+    expect(await cursorOf(userId)).toBe(newest);
+    expect(snap.inbound).toHaveLength(4);
+  });
+
+  it("T8: a burst over 50 that fits the bound is read oldest-first, 50 per pass, and the cursor stops at the 50th", async () => {
+    const { userId } = await makeGoogleUser(db);
+    // 67 messages, 30 per page: three list calls, everything listed, nothing truncated.
+    const g = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, extraInbox: 60, pageCap: 30 });
+    const snap = await connector(db, g.fetch).fetch(user(userId), T0);
+    await snap.commit!();
+    expect(listCalls(g)).toHaveLength(3);
+    expect(g.log.filter((r) => isMeta(r.url) && r.url.includes("/messages/m-")).length).toBe(INBOX_PAGE);
+    // The OLDEST 50 are x10..x59; the 7 base messages and x0..x9 wait for the next pass.
+    expect(g.log.some((r) => r.url.includes("/messages/m-ines?"))).toBe(false);
+    expect(await cursorOf(userId)).toBe(NOW - 6 * 3_600_000 - 10 * 1000);
+    // The next pass picks up from there and reads the rest, base messages included.
+    const g2 = fakeGoogle({ now: NOW, dayStartUtc: DAY_START, extraInbox: 60, pageCap: 30 });
+    const snap2 = await connector(db, g2.fetch).fetch(user(userId), T0);
+    expect(snap2.inbound.map((m) => m.externalId).sort()).toEqual(["m-cafe", "m-dev", "m-ines", "m-inject"]);
   });
 
   it("a 503 stops reading with no retry, and the cursor stops before the unread message", async () => {
@@ -266,18 +321,15 @@ describe("a full pass on the user's own account", () => {
     expect(r.status).toBe("ok");
 
     const items = await withService(db, (tx) =>
-      tx.query<{ external_id: string; source: string; kind: string; body_text: string | null; body_sha256: Uint8Array | null; processed_at: Date | null }>(
-        "select external_id, source, kind, body_text, body_sha256, processed_at from keel.inbox_items where user_id = $1",
+      tx.query<{ external_id: string; source: string; kind: string; body_text: string | null; processed_at: Date | null }>(
+        "select external_id, source, kind, body_text, processed_at from keel.inbox_items where user_id = $1",
         [userId],
       ),
     );
     for (const it of items.rows) expect(it.source).toBe(it.kind === "calendar_conflict" ? "gcal" : "gmail");
     expect(items.rows.filter((i) => i.kind === "calendar_conflict")).toHaveLength(1);
-    // Retention: once drafted, the raw body is gone and only its sha256 is kept.
-    for (const it of items.rows.filter((i) => i.processed_at)) {
-      expect(it.body_text).toBeNull();
-      if (it.kind !== "calendar_conflict") expect(Buffer.from(it.body_sha256!).length).toBe(32);
-    }
+    // Retention: once drafted, the raw body is gone and nothing of it is kept (no fingerprint: V11-9).
+    for (const it of items.rows.filter((i) => i.processed_at)) expect(it.body_text).toBeNull();
 
     const decisions = await withService(db, (tx) =>
       tx.query<{ kind: string; draft: Draft; context: { facts?: Array<[string, string]> } }>("select kind, draft, context from keel.decisions where user_id = $1", [userId]),

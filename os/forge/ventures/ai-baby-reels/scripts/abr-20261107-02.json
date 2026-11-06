@@ -45,7 +45,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Is that because we lost the snack budget?",
+      "dialog": "Did we lose the snack budget?",
       "duration_s": 3.7,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -106,7 +106,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "I ate Q3. I'll take the L. And a snack.",
+      "dialog": "I ate Q3. I'll take the L.",
       "duration_s": 4.5,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -123,7 +123,7 @@
         "gus"
       ],
       "speaker": "lolo",
-      "dialog": "Minutes recorded: revenue down forty percent. Gus up one cracker.",
+      "dialog": "Minutes: revenue down. Gus up one cracker.",
       "duration_s": 4.5,
       "camera": "wide_establishing",
       "location": "diaper_co_boardroom",

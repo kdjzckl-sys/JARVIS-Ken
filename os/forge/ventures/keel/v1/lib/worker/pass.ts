@@ -59,6 +59,11 @@ export interface WorkerDeps {
    */
   connectorFor: (user: ConnectorUser) => Promise<Connector | null>;
   push: PushSender;
+  /**
+   * Key for the profile's stored fingerprints (HMAC-SHA256, HKDF'd from KEEL_COOKIE_SECRET with its own
+   * label, lib/crypto/tokens.ts fingerprintKey). Threaded in, never read from env inside lib (ultron V11-9).
+   */
+  fingerprintKey: Uint8Array;
   now: () => Date;
   /** Per-user monthly cap when the user row has none (KEEL_USER_MONTHLY_BUDGET_USD, default $5). */
   defaultBudgetUsd: number;
@@ -157,9 +162,8 @@ export async function runWorkerPass(deps: WorkerDeps, trigger: RunTrigger): Prom
   return out;
 }
 
-/** Purge a raw body, keeping only its sha256. Shared by "once drafted" and the 24-hour cap. */
-const PURGE_SET = `body_sha256 = case when body_text is null then body_sha256 else sha256(convert_to(body_text, 'UTF8')) end,
-       body_text = null`;
+/** Purge a raw body, keeping nothing of it (no fingerprint: ultron V11-9). Shared by "once drafted" and the 24-hour cap. */
+const PURGE_SET = `body_text = null`;
 
 async function purgeExpired(db: Db, userId: string, now: Date): Promise<void> {
   await withUser(db, userId, (tx) =>
@@ -392,7 +396,7 @@ export async function runUserPass(
     // The code-derived half of the profile (style from the user's own sent mail, key people,
     // commitments) runs before drafting, so these drafts already use the user's own sign-off.
     let derived: DerivedProfile | null = null;
-    if (profileDue) derived = await refreshDerived(db, connectorUser, snapshot, now, connector.source);
+    if (profileDue) derived = await refreshDerived(db, connectorUser, snapshot, now, connector.source, deps.fingerprintKey);
 
     const claimed = await withUser(db, userId, (tx) =>
       tx.query<InboxRow>(
@@ -445,7 +449,7 @@ export async function runUserPass(
         await refreshWithModel(db, userId, derived, ctx, now, async (req) => {
           const r = await call(req, ProfileOutput);
           return r.ok ? r.value : null;
-        });
+        }, deps.fingerprintKey);
       } catch (err) {
         if (err instanceof BudgetPause || err instanceof DeadlinePause || err instanceof TransientModelError) return;
         throw err;
@@ -556,7 +560,7 @@ interface NewDecision {
 
 async function markProcessed(tx: Queryable, itemId: string, outcome: string): Promise<void> {
   await tx.query("update keel.inbox_items set processed_at = now(), outcome = $2 where id = $1", [itemId, outcome.slice(0, 64)]);
-  // Retention: the raw body goes as soon as the item is settled, drafted or not. A sha256 stays.
+  // Retention: the raw body goes as soon as the item is settled, drafted or not. Nothing of it stays.
   await tx.query(`update keel.inbox_items set ${PURGE_SET}, purged_at = now() where id = $1 and purged_at is null`, [itemId]);
 }
 

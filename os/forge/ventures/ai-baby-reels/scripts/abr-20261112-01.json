@@ -44,7 +44,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "I rank my naps quarterly.",
+      "dialog": "I rank naps quarterly.",
       "duration_s": 2.5,
       "camera": "close_up",
       "location": "pod_studio",
@@ -74,7 +74,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "The two p.m. is my top performer. Very scalable.",
+      "dialog": "Two p.m. is my top performer.",
       "duration_s": 4.1,
       "camera": "slow_push_in",
       "location": "pod_studio",
@@ -104,7 +104,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Underperforming. I'm putting it on a plan.",
+      "dialog": "Underperforming. Putting it on a plan.",
       "duration_s": 3.3,
       "camera": "close_up",
       "location": "pod_studio",
@@ -119,7 +119,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "This meeting could have been a nap.",
+      "dialog": "Could have been a nap.",
       "duration_s": 3.3,
       "camera": "close_up",
       "location": "pod_studio",

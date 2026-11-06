@@ -18,18 +18,18 @@
    "revivedAt": "2026-11-05T19:07:26"
   },
   "ANVIL": {
-   "pid": 34340,
-   "start": "2026-11-05T19:09:33",
-   "shellPid": 8632,
-   "shellStart": "2026-11-05T19:09:31",
+   "pid": 45076,
+   "start": "2026-11-06T10:07:55",
+   "shellPid": 14888,
+   "shellStart": "2026-11-06T10:07:49",
    "type": "seat",
    "agent": "anvil",
    "os": "forge",
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\walls.settings.json",
    "remote": true,
-   "sessionId": "83c80439-607f-4561-8d1e-1aeffe2cd902",
+   "sessionId": "b9680e20-44aa-45e6-ba17-fe17bb16972e",
    "state": "alive",
-   "lastSeen": "2026-11-06T09:59:30"
+   "lastSeen": "2026-11-06T10:12:05"
   },
   "TORQUE": {
    "pid": 19696,
@@ -49,18 +49,18 @@
    "revivedAt": "2026-11-01T23:15:29"
   },
   "PRISM": {
-   "pid": 25648,
-   "start": "2026-11-05T19:15:29",
-   "shellPid": 24732,
-   "shellStart": "2026-11-05T19:15:28",
+   "pid": 25096,
+   "start": "2026-11-06T10:08:17",
+   "shellPid": 42864,
+   "shellStart": "2026-11-06T10:08:10",
    "type": "seat",
    "agent": "prism",
    "os": "altego",
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\altego\\walls.settings.json",
    "remote": false,
-   "sessionId": "dbabd48d-2f3c-4f36-aab1-cc780310b08b",
+   "sessionId": "75426070-a05a-42b9-9775-bb1468482a19",
    "state": "alive",
-   "lastSeen": "2026-11-06T09:59:30"
+   "lastSeen": "2026-11-06T10:12:05"
   },
   "15781c99-7315-4310-8105-5138c0372064": {
    "pid": 30844,
@@ -72,7 +72,19 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-fa",
    "state": "alive",
-   "lastSeen": "2026-11-06T09:59:30"
+   "lastSeen": "2026-11-06T10:12:05"
+  },
+  "85b6dca2-973f-4a23-9a7e-92198c64362e": {
+   "pid": 21724,
+   "start": "2026-11-06T10:06:06",
+   "shellPid": 42000,
+   "shellStart": "2026-11-06T10:05:57",
+   "type": "tab",
+   "sessionId": "85b6dca2-973f-4a23-9a7e-92198c64362e",
+   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
+   "name": "jarvis-95",
+   "state": "alive",
+   "lastSeen": "2026-11-06T10:12:05"
   }
  },
  "history": {
@@ -82,9 +94,7 @@
    "2026-11-05T19:07:26"
   ],
   "ANVIL": [
-   "2026-11-05T18:35:38",
-   "2026-11-05T18:43:32",
-   "2026-11-05T19:09:30"
+   "2026-11-06T10:07:46"
   ],
   "aa137e4a-bdda-4fa2-905f-9b5604edb510": [
    "2026-11-01T22:29:30"
@@ -95,9 +105,7 @@
    "2026-11-01T23:15:29"
   ],
   "PRISM": [
-   "2026-11-05T18:45:40",
-   "2026-11-05T19:07:26",
-   "2026-11-05T19:15:27"
+   "2026-11-06T10:07:46"
   ],
   "c2084db0-6844-4931-b287-346ab3b6b2cb": [
    "2026-11-04T16:38:32"
@@ -115,5 +123,5 @@
   "ed79332a-b244-4756-9afe-d1a304e1245a",
   "0620055d-ec87-4724-b0ff-b524801c4e1f"
  ],
- "lastTick": "2026-11-06T09:59:30"
+ "lastTick": "2026-11-06T10:12:05"
 }

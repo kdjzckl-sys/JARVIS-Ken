@@ -5,6 +5,7 @@ import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
+import os from "node:os";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -19,7 +20,11 @@ export const MAX_ATTEMPTS = 3;
 export const MAX_BYTES = 100 * 1024 * 1024;
 
 // ---------- secrets (names only ever leave this module via has()) ----------
-const SECRETS_FILE = path.join(process.env.LOCALAPPDATA || "", "jarvis", "ai-baby-reels", "secrets.env");
+// Everything the poster must trust (secrets, live switches, idempotency ledger) lives OUTSIDE the repo tree,
+// where a spec/manifest/log edit (or the auto-commit hook) cannot reach it.
+const LOCAL_DIR = path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local"), "jarvis", "ai-baby-reels");
+const SECRETS_FILE = path.join(LOCAL_DIR, "secrets.env");
+export const LEDGER_FILE = path.join(LOCAL_DIR, "poster-state.jsonl");
 let _secrets = null;
 export function loadSecrets() {
   if (_secrets) return _secrets;
@@ -36,18 +41,40 @@ export function loadSecrets() {
 export const secret = (k) => (loadSecrets()[k] ?? "");
 export const has = (k) => Boolean(secret(k));
 export const secretsFilePath = () => SECRETS_FILE;
-export function flag(k) { // flags come from process env or secrets.env, "1" = on
-  return (process.env[k] ?? secret(k)) === "1";
-}
+/** Live switches are read from secrets.env ONLY (Ultron P2). Process env, argv and manifests can never throw them. */
+export function flag(k) { return secret(k) === "1"; }
 export function platformLive(p) {
   return flag("NAPTIME_ALLOW_POST") && flag(`NAPTIME_ENABLE_${p.toUpperCase()}`);
+}
+/** Posting route, from secrets.env only. "upload-post" (Kenneth's pick B) is the default; "direct" revives the dormant YT/IG/FB adapters. */
+export function route() { return secret("NAPTIME_ROUTE") === "direct" ? "direct" : "upload-post"; }
+
+// ---------- idempotency ledger (append-only JSONL in %LOCALAPPDATA%, not the repo) ----------
+export function readLedger() {
+  try { return fs.readFileSync(LEDGER_FILE, "utf8").split(/\r?\n/).filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return []; }
+}
+export async function ledgerAdd(ev, now = new Date()) {
+  await fsp.mkdir(path.dirname(LEDGER_FILE), { recursive: true });
+  await fsp.appendFile(LEDGER_FILE, redact({ ts: now.toISOString(), ...ev }) + "\n", "utf8");
+}
+
+// ---------- approval binding (Ultron P1) ----------
+/** Fields that legitimately change after approval (lifecycle bookkeeping). Everything else is hashed. */
+const SPEC_HASH_EXCLUDE = new Set(["status", "status_history", "updated_at"]);
+const canon = (v) => Array.isArray(v) ? v.map(canon) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v;
+/** sha256 of the canonical spec minus lifecycle fields and the stored approval hash itself. */
+export function specHash(spec) {
+  const o = {};
+  for (const k of Object.keys(spec)) if (!SPEC_HASH_EXCLUDE.has(k)) o[k] = spec[k];
+  if (o.compliance) { o.compliance = { ...o.compliance }; delete o.compliance.approved_spec_sha256; }
+  return crypto.createHash("sha256").update(JSON.stringify(canon(o))).digest("hex");
 }
 
 // ---------- redaction ----------
 export function redact(s) {
   let out = typeof s === "string" ? s : JSON.stringify(s);
   for (const v of Object.values(loadSecrets())) if (v && v.length >= 6) out = out.split(v).join("***");
-  out = out.replace(/(Bearer|OAuth)\s+[A-Za-z0-9._~+\/=-]{8,}/g, "$1 ***");
+  out = out.replace(/(Bearer|OAuth|Apikey)\s+[A-Za-z0-9._~+\/=-]{8,}/g, "$1 ***");
   out = out.replace(/((?:access_token|refresh_token|client_secret|token|key)["']?\s*[=:]\s*["']?)[A-Za-z0-9._~+\/=-]{8,}/gi, "$1***");
   out = out.replace(/(upload_id=)[^&"'\s]+/g, "$1***");
   return out;
@@ -156,11 +183,18 @@ export function makeCtx({ dry, now, reelId, platform }) {
       if (req.form) { body = new URLSearchParams(Object.entries(req.form).filter(([, v]) => v !== undefined && v !== null && v !== "").map(([k, v]) => [k, String(v)])); headers["Content-Type"] = "application/x-www-form-urlencoded"; }
       else if (req.json) { body = JSON.stringify(req.json); headers["Content-Type"] ||= "application/json; charset=UTF-8"; }
       else if (req.binary) body = req.binary;
+      else if (req.multipart && !dry) { // {fields:{k:v}, file:{field, path, filename, type, size}}; dry-run never reads the file
+        const fd = new FormData();
+        for (const [k, v] of Object.entries(req.multipart.fields)) if (v !== undefined && v !== null && v !== "") fd.append(k, String(v));
+        const f = req.multipart.file;
+        if (f) fd.append(f.field, new Blob([await fsp.readFile(f.path)], { type: f.type }), f.filename);
+        body = fd; // fetch sets the multipart boundary itself
+      }
       if (dry) {
         planned.push({
           label: req.label, method: req.method, url: redact(req.url),
-          headers: Object.fromEntries(Object.entries(headers).map(([k, v]) => [k, /authorization/i.test(k) ? String(v).replace(/(Bearer|OAuth)\s+.*/, "$1 ***") : v])),
-          body: req.form ? req.form : req.json ? req.json : req.binary ? { binary_bytes: req.binary.length, note: req.note } : req.note ? { note: req.note } : undefined,
+          headers: Object.fromEntries(Object.entries(headers).map(([k, v]) => [k, /authorization/i.test(k) ? String(v).replace(/(Bearer|OAuth|Apikey)\s+.*/, "$1 ***") : v])),
+          body: req.multipart ? { fields: req.multipart.fields, file: req.multipart.file ? { field: req.multipart.file.field, filename: req.multipart.file.filename, bytes: req.multipart.file.size } : undefined } : req.form ? req.form : req.json ? req.json : req.binary ? { binary_bytes: req.binary.length, note: req.note } : req.note ? { note: req.note } : undefined,
         });
         return { ok: true, status: 200, json: fake ?? {}, headers: new Headers(), dry: true };
       }

@@ -27,7 +27,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Bring a snack. Hold eye contact. Don't blink until they cave.",
+      "dialog": "Bring a snack. Hold eye contact. Don't blink.",
       "duration_s": 4.9,
       "camera": "handheld_interview",
       "location": "street_park",
@@ -57,7 +57,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Then I take the L. And a snack. And I try again at lunch.",
+      "dialog": "I take the L. And a snack. Retry at lunch.",
       "duration_s": 6.1,
       "camera": "close_up",
       "location": "street_park",

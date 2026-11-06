@@ -1,6 +1,7 @@
 import path from "node:path";
 import { createSession } from "@/lib/auth/session";
 import { FixtureConnector } from "@/lib/connectors/fixture";
+import { fingerprintKey } from "@/lib/crypto/tokens";
 import type { Connector, ConnectorSnapshot, ConnectorUser } from "@/lib/connectors/types";
 import { type Db, openPglite, withService, withUser } from "@/lib/db/client";
 import { migrate } from "@/lib/db/migrate";
@@ -13,6 +14,9 @@ import type { Draft } from "@/lib/types";
 /** Thursday 2026-10-29, 07:40 in New York (EDT, UTC-4). Before 09:00 on a weekday, so the
  * calendar fixture lands on the same day. */
 export const T0 = new Date("2026-10-29T11:40:00.000Z");
+
+/** The profile fingerprint key every test pass runs under (key A); tests of key change derive their own. */
+export const TEST_FINGERPRINT_KEY = fingerprintKey("t".repeat(64));
 
 export async function freshDb(): Promise<Db> {
   const db = await openPglite();
@@ -117,6 +121,7 @@ export function workerDeps(
     provider: opts.provider ?? new StubProvider(),
     connectorFor: async () => connector,
     push: new PushSender(transport),
+    fingerprintKey: TEST_FINGERPRINT_KEY,
     now: opts.now ?? (() => T0),
     defaultBudgetUsd: opts.budgetUsd ?? 25,
     transport,

@@ -25,8 +25,8 @@ import {
 // REST APIs with plain fetch. Nothing here can send, modify, label, delete or move anything: there
 // is no write call in this file, and the token's scopes couldn't make one work anyway.
 //
-// Gmail is delete-first (musk's pipeline): list INBOX messages newer than the last pass (50 at
-// most), read only their headers (format=metadata), drop what is obviously not a person waiting on
+// Gmail is delete-first (musk's pipeline): list INBOX messages newer than the last pass (ids only,
+// up to MAX_LIST_PAGES pages), read the OLDEST 50 of them, and only their headers (format=metadata), drop what is obviously not a person waiting on
 // the user (bulk, lists, automated senders, promotions/social/updates/forums), and fetch the body
 // (format=full) only for what's left. Attachments are never fetched: a part with an attachmentId
 // or a filename is skipped, and no URL in this file can address one.
@@ -47,6 +47,8 @@ export const CALENDAR_API = "https://www.googleapis.com/calendar/v3/calendars/pr
 export const GOOGLE_CALL_TIMEOUT_MS = 8_000;
 /** Inbound messages read per pass (the brief's cap). */
 export const INBOX_PAGE = 50;
+/** Id-only list pages followed per pass (ultron V11-6). They count against MAX_GOOGLE_CALLS and the deadline. */
+export const MAX_LIST_PAGES = 4;
 /** Hard ceiling on Google calls in one pass, whatever the deadline. */
 export const MAX_GOOGLE_CALLS = 140;
 const CONCURRENCY = 4;
@@ -607,20 +609,44 @@ export class GoogleConnector implements Connector {
     cursorIn: number | null,
   ): Promise<{ inbound: InboundEmail[]; cursor: number | null }> {
     const sinceMs = cursorIn ?? now.getTime() - FIRST_PASS_LOOKBACK_MS;
-    const list = await http.get<GmailList>(
-      `${GMAIL_API}/messages?labelIds=INBOX&maxResults=${INBOX_PAGE}&q=${encodeURIComponent(`after:${Math.floor(sinceMs / 1000)}`)}`,
-    );
-    if (!list.ok) return { inbound: [], cursor: cursorIn };
-    const ids = (list.data.messages ?? []).slice(0, INBOX_PAGE);
+    const query = encodeURIComponent(`after:${Math.floor(sinceMs / 1000)}`);
 
-    // Headers first, for every listed message.
+    // List ids only (cheap), following nextPageToken up to MAX_LIST_PAGES, newest first. If the bound
+    // stops the walk, `truncated` is true: mail OLDER than everything listed was never listed, and the
+    // cursor must not move (ultron V11-6).
+    const listed: Array<{ id: string }> = [];
+    let pageToken: string | undefined;
+    let truncated = false;
+    for (let page = 0; page < MAX_LIST_PAGES; page++) {
+      const list = await http.get<GmailList>(
+        `${GMAIL_API}/messages?labelIds=INBOX&maxResults=${INBOX_PAGE}&q=${query}${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`,
+      );
+      if (!list.ok) {
+        if (page === 0) return { inbound: [], cursor: cursorIn };
+        truncated = true;
+        break;
+      }
+      listed.push(...(list.data.messages ?? []));
+      pageToken = list.data.nextPageToken;
+      if (!pageToken) break;
+      if (page === MAX_LIST_PAGES - 1) truncated = true;
+    }
+
+    // Oldest first, at most INBOX_PAGE per pass: if the call ceiling or the deadline cuts the pass
+    // short it is the NEWEST that wait, so the cursor can still move over an unbroken oldest run.
+    // Everything listed but not read now stays newer than the cursor and is read next pass.
+    const work = [...listed].reverse().slice(0, INBOX_PAGE);
+
+    // Headers first, for every message in the work set.
     const metas = new Map<string, GmailMessage>();
-    await eachLimited(http, ids, async ({ id }) => {
+    await eachLimited(http, work, async ({ id }) => {
       const g = await http.get<GmailMessage>(metaUrl(id));
       if (g.ok) metas.set(id, g.data);
     });
-    // Bodies only for what survives the header triage.
-    const candidates = [...metas.values()].filter((m) => internalMs(m) > (cursorIn ?? 0) && triageByMetadata(m, self).candidate);
+    // Bodies only for what survives the header triage, oldest first.
+    const candidates = work
+      .map(({ id }) => metas.get(id))
+      .filter((m): m is GmailMessage => m !== undefined && internalMs(m) > (cursorIn ?? 0) && triageByMetadata(m, self).candidate);
     const full = new Map<string, GmailMessage>();
     await eachLimited(http, candidates, async (m) => {
       const g = await http.get<GmailMessage>(fullUrl(m.id));
@@ -629,18 +655,19 @@ export class GoogleConnector implements Connector {
 
     // The cursor moves past a message only once it is fully handled (dropped on headers, or read),
     // and only across an unbroken run from the oldest: a failed read waits for the next pass.
-    // Gmail lists newest first, so the list reversed is oldest first, even for a message whose
-    // headers never arrived.
     const handled = (id: string) => {
       const m = metas.get(id);
       if (!m) return false;
       return !triageByMetadata(m, self).candidate || internalMs(m) <= (cursorIn ?? 0) || full.has(id);
     };
     let cursor = cursorIn;
-    for (const { id } of [...ids].reverse()) {
+    for (const { id } of work) {
       if (!handled(id)) break;
       cursor = Math.max(cursor ?? 0, internalMs(metas.get(id) as GmailMessage));
     }
+    // The walk was cut short: unlisted mail is older than every listed message, so no listed
+    // message may carry the cursor past it. What was read is kept (ingest dedups); the cursor waits.
+    if (truncated) cursor = cursorIn;
 
     const inbound: InboundEmail[] = [];
     for (const m of full.values()) {

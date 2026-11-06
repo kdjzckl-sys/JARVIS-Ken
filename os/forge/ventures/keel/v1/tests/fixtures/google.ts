@@ -155,6 +155,8 @@ export interface FakeGoogleOptions {
   failMeta?: string[];
   /** Extra inbox ids to list (for the 50-per-pass cap). */
   extraInbox?: number;
+  /** V11-6: the server returns at most this many ids per list page, whatever maxResults asks for. */
+  pageCap?: number;
   /**
    * V11-2: append a message FORGED with the user's own From address (8 days old, To an outside
    * address) as the LAST message of the sent thread t-ines-old, carrying these labels (never SENT).
@@ -218,8 +220,14 @@ export function fakeGoogle(opts: FakeGoogleOptions): { fetch: typeof fetch; log:
       const path = u.pathname.replace("/gmail/v1/users/me", "");
       if (path === "/messages" && u.searchParams.get("labelIds") === "INBOX") {
         // Newest first, like Gmail.
-        const listed = [...allInbox].sort((a, b) => Number(b.internalDate) - Number(a.internalDate)).slice(0, Number(u.searchParams.get("maxResults") ?? 100) + 10);
-        return json({ messages: listed.map((m) => ({ id: m.id, threadId: m.threadId })) });
+        // Real paging (V11-6): a page holds at most maxResults (and at most opts.pageCap), the token is the offset.
+        const afterSec = Number(/after:(\d+)/.exec(u.searchParams.get("q") ?? "")?.[1] ?? 0);
+        const sorted = allInbox.filter((m) => Math.floor(Number(m.internalDate) / 1000) > afterSec).sort((a, b) => Number(b.internalDate) - Number(a.internalDate));
+        const size = Math.min(Number(u.searchParams.get("maxResults") ?? 100), opts.pageCap ?? Infinity);
+        const from = Number(u.searchParams.get("pageToken") ?? 0);
+        const page = sorted.slice(from, from + size);
+        const more = from + size < sorted.length;
+        return json({ messages: page.map((m) => ({ id: m.id, threadId: m.threadId })), ...(more ? { nextPageToken: String(from + size) } : {}) });
       }
       if (path === "/messages" && u.searchParams.get("labelIds") === "SENT") {
         return json({ messages: [...sent.full.values()].map((m) => ({ id: m.id, threadId: m.threadId })) });

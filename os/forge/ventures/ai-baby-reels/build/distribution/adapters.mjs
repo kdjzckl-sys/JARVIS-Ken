@@ -10,6 +10,8 @@ const need = (ctx, names) => {
   const missing = names.filter((n) => !has(n));
   return missing.length && !ctx.dry ? `missing creds in secrets.env: ${missing.join(", ")}` : null;
 };
+/** Final-step outcome unknown (timeout / transport error / 5xx): the platform may have accepted it. Never retry blind. */
+export const unknownOutcome = (r) => r.status === 0 || r.status >= 500;
 const credStatus = (names) => Object.fromEntries(names.map((n) => [n, has(n) ? "set" : "UNSET"]));
 
 // ---------------- Vercel Blob (public URL host for IG/Buffer; always deleted) ----------------
@@ -41,7 +43,7 @@ export async function blobDel(ctx, url) {
 
 // ---------------- YouTube Data API v3 (resumable, scope youtube.upload only) ----------------
 const YT_CHUNK = 8 * 1024 * 1024; // multiple of 256 KiB
-export async function youtube(ctx, m, p, media) {
+export async function youtube(ctx, m, p, media, io = {}) {
   const e = need(ctx, ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"]);
   if (e) return { ok: false, error: e };
   let privacy = p.privacy || "public";
@@ -80,6 +82,8 @@ export async function youtube(ctx, m, p, media) {
         const len = Math.min(YT_CHUNK, media.size - off);
         const buf = Buffer.alloc(len); await fh.read(buf, 0, len, off);
         let r;
+        const isLast = off + len >= media.size;
+        if (isLast) await io.beforeFinal?.(); // ledger marks "final step begun": a crash from here on holds instead of re-posting
         for (let t = 0; t < 3; t++) {
           r = await ctx.http({ label: "youtube chunk", method: "PUT", url: session, headers: { Authorization: auth, "Content-Type": "video/mp4", "Content-Range": `bytes ${off}-${off + len - 1}/${media.size}` }, binary: buf, timeoutMs: 600000 });
           if (r.status === 308 || r.status === 200 || r.status === 201) break;
@@ -87,10 +91,10 @@ export async function youtube(ctx, m, p, media) {
           break;
         }
         if (r.status === 200 || r.status === 201) video = r.json;
-        else if (r.status !== 308) return { ok: false, error: `upload chunk @${off} failed: ${errText(r)}` };
+        else if (r.status !== 308) return { ok: false, ambiguous: isLast && unknownOutcome(r), error: `upload chunk @${off} failed: ${errText(r)}` };
       }
     } finally { await fh.close(); }
-    if (!video?.id) return { ok: false, error: "upload finished without a video id" };
+    if (!video?.id) return { ok: false, ambiguous: true, error: "upload finished without a video id" };
   }
   const notes = [];
   const got = video.status?.privacyStatus;
@@ -121,6 +125,7 @@ export async function instagram(ctx, m, p, media, io) {
     if (container) {
       const s = await ctx.http({ label: "ig container status (resume)", method: "GET", url: `${base}/${container}?fields=status_code`, headers: { Authorization: auth } }, { fake: { status_code: "FINISHED" } });
       const sc = s.json?.status_code;
+      if (sc === "PUBLISHED") return { ok: false, ambiguous: true, error: "ig container already PUBLISHED by a prior attempt: verify on the account, then mark-posted.mjs" };
       if (!s.ok || sc === "EXPIRED" || sc === "ERROR") { container = null; url = null; }
     }
     if (!container) {
@@ -150,8 +155,9 @@ export async function instagram(ctx, m, p, media, io) {
       await ctx.sleep(15000);
     }
     settled = true;
+    await io.beforeFinal?.();
     const pub = await ctx.http({ label: "ig media_publish", method: "POST", url: `${base}/${uid}/media_publish`, headers: { Authorization: auth }, form: { creation_id: container } }, { fake: { id: "DRYRUN_MEDIA_ID" } });
-    if (!pub.ok || !pub.json.id) return { ok: false, error: `publish failed: ${errText(pub)}` };
+    if (!pub.ok || !pub.json.id) return { ok: false, ambiguous: unknownOutcome(pub) || (pub.ok && !pub.json.id), error: `publish failed: ${errText(pub)}` };
     const pl = await ctx.http({ label: "ig permalink", method: "GET", url: `${base}/${pub.json.id}?fields=permalink`, headers: { Authorization: auth } }, { fake: { permalink: "https://www.instagram.com/reel/DRYRUN/" } });
     return { ok: true, post_id: pub.json.id, container_id: container, url: pl.json?.permalink || null, notes: p.ai_label_manual_due ? ["IG AI-info label not settable via API: Kenneth must toggle it by hand (ai_label_manual_due)"] : [] };
   } finally {
@@ -164,7 +170,7 @@ export async function instagram(ctx, m, p, media, io) {
 }
 
 // ---------------- Facebook Page Reels (video_reels start / upload / finish) ----------------
-export async function facebook(ctx, m, p, media) {
+export async function facebook(ctx, m, p, media, io = {}) {
   const e = need(ctx, ["FB_PAGE_ID", "FB_PAGE_TOKEN"]);
   if (e) return { ok: false, error: e };
   const auth = `Bearer ${secret("FB_PAGE_TOKEN") || "<FB_PAGE_TOKEN>"}`;
@@ -184,13 +190,14 @@ export async function facebook(ctx, m, p, media) {
   if (!up.ok || up.json.success === false) return { ok: false, error: `upload failed: ${errText(up)}` };
   const notes = [];
   const finishForm = { upload_phase: "finish", video_id: vid, video_state: "PUBLISHED", description: p.description, ...(p.is_ai_generated ? { is_ai_generated: "true" } : {}) };
+  await io.beforeFinal?.();
   let fin = await ctx.http({ label: "fb video_reels finish (PUBLISHED)", method: "POST", url: `${g}/${page}/video_reels`, headers: { Authorization: auth }, form: finishForm }, { fake: { success: true, post_id: "DRYRUN_POST_ID" } });
   if (!fin.ok && /is_ai_generated/i.test(errText(fin))) { // param unverified in public docs: degrade loudly instead of dropping the post
     delete finishForm.is_ai_generated;
     fin = await ctx.http({ label: "fb video_reels finish (retry without is_ai_generated)", method: "POST", url: `${g}/${page}/video_reels`, headers: { Authorization: auth }, form: finishForm });
     notes.push("FB rejected is_ai_generated: toggle the AI label by hand in Meta Business Suite");
   }
-  if (!fin.ok) return { ok: false, error: `finish failed: ${errText(fin)}` };
+  if (!fin.ok) return { ok: false, ambiguous: unknownOutcome(fin), error: `finish failed: ${errText(fin)}` };
   const info = await ctx.http({ label: "fb permalink", method: "GET", url: `${g}/${vid}?fields=permalink_url,status`, headers: { Authorization: auth } }, { fake: { permalink_url: "/reel/DRYRUN" } });
   const pl = info.json?.permalink_url;
   return { ok: true, post_id: String(fin.json.post_id || vid), url: pl ? (pl.startsWith("http") ? pl : `https://www.facebook.com${pl}`) : `https://www.facebook.com/reel/${vid}`, notes };
@@ -220,6 +227,7 @@ export async function tiktokBuffer(ctx, m, p, media, io) {
     const up = await blobPut(ctx, media, m.reel_id);
     if (!up.ok) return { ok: false, error: up.error };
     blobUrl = up.url;
+    await io.beforeFinal?.();
     const q = `mutation($i: CreatePostInput!){ createPost(input:$i){ ... on PostActionSuccess { post { id } } ... on MutationError { message } } }`;
     const r = await ctx.http({
       label: "buffer createPost (UNVERIFIED shape)", method: "POST", url: "https://api.buffer.com",
@@ -228,9 +236,54 @@ export async function tiktokBuffer(ctx, m, p, media, io) {
     }, { fake: { data: { createPost: { post: { id: "DRYRUN_BUFFER_ID" } } } } });
     settled = true;
     const id = r.json?.data?.createPost?.post?.id;
-    if (!r.ok || !id) return { ok: false, error: `buffer failed: ${errText(r)} ${redact(r.json?.data?.createPost?.message || "")}` };
+    if (!r.ok || !id) return { ok: false, ambiguous: unknownOutcome(r) || r.ok, error: `buffer failed: ${errText(r)} ${redact(r.json?.data?.createPost?.message || "")}` };
     return { ok: true, post_id: id, url: null, notes: ["Buffer cannot set TikTok AIGC toggle: confirm it in the TikTok app after publish"] };
   } finally {
     if (blobUrl) { const d = await blobDel(ctx, blobUrl); if (!d.ok) io.warn?.(`BLOB ORPHAN: ${blobUrl}`); }
   }
+}
+
+// ---------------- Upload-Post (route B: one scheduler for all four platforms) ----------------
+// UNVERIFIED against the live API: no account, no network call has ever been made. Request shape written from the
+// public docs as recorded in RESUME.md (one is_ai_generated flag -> TikTok is_aigc / YouTube containsSyntheticMedia).
+// Every field name lives in this one function so a first-contact mismatch is a one-place fix. Ultron audits before live.
+// One request per platform (platform[] = [name]) so ledger idempotency, caps, backoff and the PAUSE.<platform> switches
+// stay per-platform. Timing stays with our poster (immediate upload when due): no server-side scheduling, so the ledger is truth.
+export const UPLOADPOST_API = "https://api.upload-post.com/api/upload";
+export async function uploadPost(ctx, m, p, media, io = {}) {
+  const e = need(ctx, ["UPLOADPOST_API_KEY", "UPLOADPOST_USER"]);
+  if (e) return { ok: false, error: e };
+  const name = ctx.platform;
+  if (!["youtube", "instagram", "facebook", "tiktok"].includes(name)) return { ok: false, error: `unknown platform ${name}` };
+  const text = { youtube: p.description, instagram: p.caption, facebook: p.description, tiktok: p.caption }[name];
+  let privacy = p.privacy || "public";
+  if (secret("YT_PRIVATE_ONLY") === "1") privacy = "private";
+  const fields = {
+    user: secret("UPLOADPOST_USER") || "<UPLOADPOST_USER>",
+    "platform[]": name,
+    title: name === "youtube" ? p.title : text,
+    description: text,
+    is_ai_generated: "true", // the compliance flag; poster validation already refused anything unlabeled
+    ...(name === "youtube" ? { privacyStatus: privacy, madeForKids: "false", containsSyntheticMedia: "true" } : {}),
+    ...(name === "tiktok" ? { is_aigc: "true", made_for_kids: "false" } : {}),
+    ...(name === "facebook" ? { facebook_page_id: secret("UPLOADPOST_FB_PAGE_ID") } : {}),
+  };
+  await io.beforeFinal?.(); // single-request upload: the whole request is the final step
+  const r = await ctx.http({
+    label: `upload-post upload (${name})`, method: "POST", url: UPLOADPOST_API,
+    headers: { Authorization: `Apikey ${secret("UPLOADPOST_API_KEY") || "<UPLOADPOST_API_KEY>"}` },
+    multipart: { fields, file: { field: "video", path: media.abs, filename: `${m.reel_id}.mp4`, type: "video/mp4", size: media.size } },
+    timeoutMs: 600000,
+  }, { fake: { success: true, results: { [name]: { success: true, url: `https://DRYRUN.example/${name}/${m.reel_id}`, id: "DRYRUN_ID" } } } });
+  const res = r.json?.results?.[name];
+  if (r.ok && r.json?.success !== false && res?.success !== false) {
+    const notes = [];
+    if (!res) notes.push("upload-post accepted the request but returned no per-platform result: verify on the platform");
+    if (name === "instagram" && p.ai_label_manual_due) notes.push("IG AI-info label: confirm it is set (upload-post support unconfirmed)");
+    if (name === "tiktok") notes.push("confirm the TikTok AIGC label in the app after publish");
+    return { ok: true, post_id: String(res?.id ?? res?.video_id ?? res?.post_id ?? r.json?.request_id ?? "") || null, url: res?.url ?? res?.post_url ?? null, notes, creds: ctx.dry ? credStatus(["UPLOADPOST_API_KEY", "UPLOADPOST_USER"]) : undefined };
+  }
+  // Definite platform-level refusal (HTTP 4xx, or an explicit success:false) is safe to retry; anything else is unknown.
+  const definite = r.status >= 400 && r.status < 500 || r.json?.success === false || res?.success === false;
+  return { ok: false, ambiguous: !definite, error: `upload-post failed: ${errText(r)} ${redact(res?.error || res?.message || "")}`.trim() };
 }
