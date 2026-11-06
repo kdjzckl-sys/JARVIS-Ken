@@ -838,14 +838,14 @@
   ],
   "description": "AI-generated comedy. Characters are fictional.\nGus is up for a title change, so Barry and Lolo review his strengths, weaknesses and one dollar raise before he posts the news.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #promotion #longform #officehumor",
   "compliance": {
-    "no_peril": null,
-    "no_sexualization": null,
-    "fully_clothed": null,
-    "no_real_person_likeness": null,
-    "no_celebrity_audio": null,
-    "adult_audience": null,
-    "stylized_not_photoreal": null,
-    "no_sensitive_topics": null,
+    "no_peril": true,
+    "no_sexualization": true,
+    "fully_clothed": true,
+    "no_real_person_likeness": true,
+    "no_celebrity_audio": true,
+    "adult_audience": true,
+    "stylized_not_photoreal": true,
+    "no_sensitive_topics": true,
     "similarity_max": 0.013,
     "similarity_against": [
       "abr-20261123-01",
@@ -871,9 +871,9 @@
     ],
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "Creative lane self-scan: schema, banned-term scan, word-rate (<=1.8 w/s) and similarity checks passed (build/gate/gate.mjs deterministic). New scenes only, callbacks to the reel library, no clips reused. Judgment booleans left null for the gate judge. Free stack: stills + Remotion, no paid vendor."
+    "notes": "deterministic + judge passed"
   },
-  "status": "scripted",
+  "status": "gated",
   "status_history": [
     {
       "status": "draft",
@@ -886,10 +886,16 @@
       "at": "2026-11-06T10:40:00-05:00",
       "by": "creative-library",
       "note": "Schema-valid; voice_id null until registry lock. Free stack: all beats still_motion."
+    },
+    {
+      "status": "gated",
+      "at": "2026-11-06T11:54:11-05:00",
+      "by": "gate",
+      "note": "deterministic + judge passed"
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T10:40:00-05:00",
+  "updated_at": "2026-11-06T11:54:11-05:00",
   "author": "creative-library",
   "cost": {
     "usd": 0,
