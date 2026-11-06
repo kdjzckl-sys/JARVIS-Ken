@@ -74,6 +74,9 @@ function preflight() {
   if (!verdictOk) return { ok: false, why: (j.reasons || []).join('; ') || j.verdict, j };
   if (Number(j.free_mb) < MIN_FREE_MB) return { ok: false, why: 'free RAM ' + j.free_mb + ' MB < ' + MIN_FREE_MB, j };
   if (Number(j.disk_free_mb) < MIN_DISK_MB) return { ok: false, why: 'disk ' + j.disk_free_mb + ' MB < ' + MIN_DISK_MB, j };
+  // A long render on battery drains it, and a dead battery mid-queue takes the whole box down. Wait for AC.
+  const ac = spawnSync('powershell', ['-NoProfile', '-Command', '$b = Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction SilentlyContinue | Select-Object -First 1; if ($null -eq $b) { "AC" } elseif ($b.PowerOnline) { "AC" } else { "BATTERY" }'], { encoding: 'utf8', timeout: 60e3, windowsHide: true });
+  if (String(ac.stdout).trim() === 'BATTERY') return { ok: false, why: 'on battery: plug in to render', j };
   return { ok: true, j };
 }
 

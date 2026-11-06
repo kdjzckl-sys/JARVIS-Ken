@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_MONTHLY_BUDGET_USD, monthlyBudgetUsd } from "@/lib/config";
-import { withService } from "@/lib/db/client";
+import { passCostSummary } from "@/lib/budget/guard";
+import { withService, withUser } from "@/lib/db/client";
 import { anthropicPrice, costUsd, estimateMaxCostUsd } from "@/lib/model/pricing";
 import { triageRequest } from "@/lib/model/prompts";
 import { StubProvider } from "@/lib/model/stub";
@@ -142,5 +143,65 @@ describe("budget guard", () => {
     const worst = estimateMaxCostUsd(haiku, req);
     const actual = costUsd(haiku, { inputTokens: 900, outputTokens: req.maxOutputTokens, cacheReadTokens: 0, cacheWriteTokens: 0 });
     expect(worst).toBeGreaterThanOrEqual(actual);
+  });
+
+  // Cost pass: the system prefix may be billed as a cache WRITE (1.25x input). The pre-call bound
+  // must still hold when the whole prefix (system + structured-output overhead) is a write.
+  it("the pre-call estimate still bounds a call whose cached prefix is billed as a cache write", () => {
+    for (const model of ["claude-haiku-5-5", "claude-sonnet-5-5"]) {
+      const p = anthropicPrice(model);
+      expect(p.cacheWrite).toBeCloseTo(p.input * 1.25);
+      expect(p.cacheRead).toBeCloseTo(p.input * 0.1);
+      const req = triageRequest({ fromName: "A", fromAddr: "a@example.com", subject: "s", body: "b".repeat(2000) }, { userName: "Rae", today: "Thursday" });
+      const prefixTokens = Buffer.byteLength(req.system, "utf8") + 1_000;
+      const userTokens = Buffer.byteLength(`${req.instructions}\n\n${req.untrusted.text}`, "utf8");
+      const allWrite = costUsd(p, { inputTokens: userTokens, outputTokens: req.maxOutputTokens, cacheReadTokens: 0, cacheWriteTokens: prefixTokens });
+      expect(estimateMaxCostUsd(p, req), model).toBeGreaterThanOrEqual(allWrite);
+    }
+  });
+
+  // Cost pass: each pass's model cost and tokens land on its worker_runs row, and they reconcile
+  // with the per-day ledger, so the weekly receipt can read cost per user per pass.
+  it("logs model cost and tokens per user per pass, reconciling with the per-day ledger", async () => {
+    const db = await freshDb();
+    const a = await makeUser(db, "rae@example.com");
+    const b = await makeUser(db, "sam@example.com");
+    const stub = new StubProvider({ pricePerMTok: 1 });
+    const ra = await runUserPass(workerDeps(db, { provider: stub }), a.userId, "test");
+    expect(ra.modelCalls).toBeGreaterThan(0);
+    expect(ra.usage.inputTokens).toBeGreaterThan(0);
+    const runs = await withService(db, (tx) =>
+      tx.query<{ user_id: string; cost: number; calls: number; input_tokens: string; output_tokens: string }>(
+        "select user_id, cost_usd::float8 as cost, model_calls as calls, input_tokens::text, output_tokens::text from keel.worker_runs",
+      ),
+    );
+    // Only user A ran: B has no pass row and no cost.
+    expect(runs.rows.map((r) => r.user_id)).toEqual([a.userId]);
+    const run = runs.rows[0]!;
+    expect(run.calls).toBe(ra.modelCalls);
+    expect(run.cost).toBeCloseTo(ra.costUsd, 6);
+    expect(Number(run.input_tokens)).toBe(ra.usage.inputTokens);
+    expect(Number(run.output_tokens)).toBe(ra.usage.outputTokens);
+    const ledger = await withService(db, (tx) =>
+      tx.query<{ cost: number; input: string; output: string }>(
+        "select coalesce(sum(cost_usd),0)::float8 as cost, coalesce(sum(input_tokens),0)::text as input, coalesce(sum(output_tokens),0)::text as output from keel.usage_ledger where user_id = $1",
+        [a.userId],
+      ),
+    );
+    expect(ledger.rows[0]!.cost).toBeCloseTo(run.cost, 6);
+    expect(Number(ledger.rows[0]!.input)).toBe(ra.usage.inputTokens);
+    expect(Number(ledger.rows[0]!.output)).toBe(ra.usage.outputTokens);
+
+    // The receipt's read: A's week sums A's passes; B's week is empty; a window that excludes the pass is empty.
+    const week = { from: new Date(T0.getTime() - 7 * 86_400_000), to: new Date(T0.getTime() + 86_400_000) };
+    const sa = await withUser(db, a.userId, (tx) => passCostSummary(tx, a.userId, week.from, week.to));
+    expect(sa).toMatchObject({ passes: 1, modelCalls: ra.modelCalls, inputTokens: ra.usage.inputTokens, outputTokens: ra.usage.outputTokens });
+    expect(sa.costUsd).toBeCloseTo(ra.costUsd, 6);
+    expect(await withUser(db, b.userId, (tx) => passCostSummary(tx, b.userId, week.from, week.to))).toMatchObject({ passes: 0, costUsd: 0 });
+    // RLS: B asking for A's rows sees none.
+    expect(await withUser(db, b.userId, (tx) => passCostSummary(tx, a.userId, week.from, week.to))).toMatchObject({ passes: 0, costUsd: 0 });
+    const later = { from: new Date(T0.getTime() + 86_400_000), to: new Date(T0.getTime() + 2 * 86_400_000) };
+    expect(await withUser(db, a.userId, (tx) => passCostSummary(tx, a.userId, later.from, later.to))).toMatchObject({ passes: 0 });
+    await db.close();
   });
 });

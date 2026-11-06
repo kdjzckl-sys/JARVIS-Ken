@@ -547,8 +547,8 @@ const MUTATIONS = [
     edits: [
       {
         file: GCONN,
-        find: `      .filter((m): m is GmailMessage => m !== undefined && internalMs(m) > (cursorIn ?? 0) && triageByMetadata(m, self).candidate);`,
-        replace: `      .filter((m): m is GmailMessage => m !== undefined && internalMs(m) > (cursorIn ?? 0));`,
+        find: `      .filter((m): m is GmailMessage => m !== undefined && internalMs(m) > floor && triageByMetadata(m, self).candidate);`,
+        replace: `      .filter((m): m is GmailMessage => m !== undefined && internalMs(m) > floor);`,
       },
     ],
   },
@@ -849,7 +849,7 @@ const MUTATIONS = [
     id: "i3",
     invariant: "V11-6 the cursor never passes an unlisted message (mutant: advances although the walk was cut short)",
     tests: ["tests/google-connector.test.ts"],
-    edits: [{ file: GCONN, find: `    if (truncated) cursor = cursorIn;`, replace: `` }],
+    edits: [{ file: GCONN, find: `    if (truncated && !catchUp) cursor = cursorIn ?? (bounded ? sinceMs : null);`, replace: `` }],
   },
   {
     id: "z1",
@@ -936,6 +936,79 @@ const MUTATIONS = [
     invariant: "N-2 the CLI pass has a deadline (mutant: no deadline)",
     tests: ["tests/idempotency.test.ts"],
     edits: [{ file: "scripts/worker-once.ts", find: `workerDepsFromEnv({ deadlineAt: deadlineFor(CLI_MAX_SECONDS) })`, replace: `workerDepsFromEnv()` }],
+  },
+  // ---- ultron 11-06 re-gate (R-1, R-2) and the model cost pass
+  {
+    id: "l1",
+    invariant: "R-1 the inbox walk lists Gmail's maximum page (mutant: LIST_PAGE -> INBOX_PAGE, the 200-id wedge)",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: "messages?labelIds=INBOX&maxResults=${LIST_PAGE}", replace: "messages?labelIds=INBOX&maxResults=${INBOX_PAGE}" }],
+  },
+  {
+    id: "l2",
+    invariant: "R-1 a bounded walk behind an old cursor catches up instead of holding (mutant: no catch-up)",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `    const catchUp = bounded && cursorIn !== null && cursorIn < horizon;`, replace: `    const catchUp = false;` }],
+  },
+  {
+    id: "l3",
+    invariant: "R-1 a catch-up only happens when the page BOUND cut the walk, never on a failed page (mutant: any truncation)",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `    const catchUp = bounded && cursorIn !== null && cursorIn < horizon;`, replace: `    const catchUp = truncated && cursorIn !== null && cursorIn < horizon;` }],
+  },
+  {
+    id: "l4",
+    invariant: "R-1 a catch-up is recorded for the console (mutant: never recorded)",
+    tests: ["tests/google-connector.test.ts"],
+    edits: [{ file: GCONN, find: `    return { inbound, cursor, skippedBeforeMs: catchUp ? floor : null };`, replace: `    return { inbound, cursor, skippedBeforeMs: null };` }],
+  },
+  {
+    id: "l5",
+    invariant: "R-1 the privacy page discloses the catch-up (mutant: the old 'the rest wait' sentence alone)",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "content/privacy.md", find: ` Each pass can list up to 2,000 new messages.`, replace: `` }],
+  },
+  {
+    id: "x1",
+    invariant: "R-2 production never keys fingerprints with the cookie secret (mutant: falls back everywhere)",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/crypto/tokens.ts", find: `  return env.NODE_ENV === "production" ? undefined : env.KEEL_COOKIE_SECRET;`, replace: `  return env.KEEL_COOKIE_SECRET;` }],
+  },
+  {
+    id: "x2",
+    invariant: "R-2 the fingerprint key has its own secret (mutant: KEEL_FINGERPRINT_SECRET ignored)",
+    tests: ["tests/personal.test.ts"],
+    edits: [{ file: "lib/crypto/tokens.ts", find: `  if (env.KEEL_FINGERPRINT_SECRET) return env.KEEL_FINGERPRINT_SECRET;\n`, replace: `` }],
+  },
+  {
+    id: "x3",
+    invariant: "R-2 the 24 h purge runs when the worker can't be wired (mutant: no purge-only sweep)",
+    tests: ["tests/boundary.test.ts"],
+    edits: [{ file: "app/api/cron/worker/route.ts", find: `    await runPurgeSweep(await getDb(), new Date());\n`, replace: `` }],
+  },
+  {
+    id: "c1",
+    invariant: "cost pass: the frozen system prompt carries the one cache breakpoint (mutant: no cache_control)",
+    tests: ["tests/injection.test.ts"],
+    edits: [
+      {
+        file: "lib/model/anthropic.ts",
+        find: `        system: [{ type: "text", text: req.system, cache_control: { type: "ephemeral" } }],`,
+        replace: `        system: [{ type: "text", text: req.system }],`,
+      },
+    ],
+  },
+  {
+    id: "c2",
+    invariant: "cost pass: the pre-call bound prices the cached prefix as a cache write (mutant: plain input price)",
+    tests: ["tests/budget.test.ts"],
+    edits: [{ file: "lib/model/pricing.ts", find: `prefixUpper * Math.max(price.input, price.cacheWrite)`, replace: `prefixUpper * price.input` }],
+  },
+  {
+    id: "c3",
+    invariant: "cost pass: each pass's tokens are stored on its worker_runs row (mutant: tokens never stored)",
+    tests: ["tests/budget.test.ts"],
+    edits: [{ file: "lib/worker/pass.ts", find: `        r.usage.inputTokens,\n        r.usage.outputTokens,`, replace: `        0,\n        0,` }],
   },
 ];
 
