@@ -1075,3 +1075,30 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 <!-- draft-count: 0 -->
 - 2026-11-05 09:15 | sourced 2 / drafted 3 | slug: extro-daily
 <!-- draft-count: 3 -->
+
+- 2026-11-06 (goal-run) — No checklist box open. `connect/queue.json` had regenerated
+  (`generated: 2026-11-06T09:57:53`, replacing the 11-05T00:10:38 file every prior entry already
+  fully checked) — genuinely new evidence, 8 moves. Checked every move against its own contact
+  file rather than trusting the flags: `mark-couch` and `christopher-topczewski` are `report_back`
+  — Kenneth's own account of what happened, not sourceable; `danielle-zanzalari`, `allan-garcia`,
+  `edward-zychowicz` show `open_draft: true` and each genuinely carries a live, dated draft
+  in-file — flags correct, nothing stale; `li:ray-brugueras` and `li:sadie-owens` are genuinely
+  `in_crm: false` (no contact file exists yet for either) — real new-connection work, not a stale
+  flag, but not actioned this pass (see below). The real finding was on `morgan-stanley-campus-
+  recruiting` (`open_draft: false`, `move: exchange_feature`): its only draft, built on the Early
+  Insights Program (opp 22166), is now fully expired — registration closed 2026-10-30, both
+  virtual sessions ran 11-02/11-05, today is 11-06 — and the file carried no expiry marker, so a
+  future pass could have tried to send it as live. Per les-00056 (recompute recency/window claims
+  before carrying a sendable verdict forward), retired the draft in place (kept, not deleted,
+  labeled EXPIRED with the reason), cleared `next_touch`, and set `blocked_by` to the specific
+  closed-window reason so the inbox does not resurface as a live move until a new campus program
+  is sourced. This is a real verified increment — a defect fix on an already-shipped draft that
+  prevents a future send attempt on a dead opportunity — not a new checklist box (none open) and
+  not a new draft (`draftsToday` unaffected — a retraction, not a new send-ready message). Did not
+  create contact files for the two new in_crm:false LinkedIn connections this pass (that is a
+  genuine next step, not a stale-flag check, and was left for a dedicated sourcing pass rather than
+  rushed under this session's RAM-floor constraint). Nothing sent, queued, scheduled, or automated
+  on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched.
+  Files written: `morgan-stanley-campus-recruiting.md`, `goals/network-outreach.md` (addendum),
+  this file.
+<!-- draft-count: 0 -->

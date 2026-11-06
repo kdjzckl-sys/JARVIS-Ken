@@ -13,7 +13,7 @@ sourced: 2026-10-16
 first_touch: ""
 planned_first_touch: 2026-10-21
 last_touch: ""
-next_touch: 2026-10-21
+next_touch: ""
 priority: high
 pirate_overlap: false
 email: ""
@@ -27,7 +27,7 @@ channel_verified: routed
 channel_checked: 2026-10-16
 email_source: "https://www.morganstanley.com/people-opportunities/apply-contact"
 email_verified: ""
-blocked_by: ""
+blocked_by: "program-window-closed: Early Insights (opp 22166) registration closed 2026-10-30, sessions ran 2026-11-02/11-05, all before today (2026-11-06). Re-source when Morgan Stanley posts a new campus program for the sophomore/S&T window, not before."
 campaign: shu-2026-10-16
 first_touch_mailbox: ""
 source_urls:
@@ -59,7 +59,19 @@ MS publishes a North America campus inbox and runs the one live bulge-bracket so
 
 **Hook source.** https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/candidate/so/pm/1/pl/2/opp/22166-Morgan-Stanley-2026-Early-Insights-Program/en-GB -- "open to second-year undergraduate students graduating between December 2028 and June 2029"; Sales & Trading listed among the areas; virtual sessions November 2 and November 5, 5:30pm ET. Close: MS careers feed eventEndDate 'Friday, October 30, 2026' (hunter, 2026-10-16); the posting text states no deadline.
 
-## Proposed draft (for Kenneth's review: NOT queued)
+## EXPIRED 2026-11-06 — do not send the draft below
+
+The Early Insights Program (opp 22166) this draft is built on has fully lapsed: registration
+closed 2026-10-30, both virtual sessions (11-02, 11-05) already ran, and today is 2026-11-06.
+The draft's own question ("Does Early Insights feed the Summer 2028 S&T process...") and its
+pre-send check ("Register... BEFORE sending") are both now moot — there is nothing left to
+register for or attend. Per les-00056 (recompute recency/window claims before carrying a
+sendable verdict forward), this was never sent (SHU Sent Items last checked 2026-10-20, no
+entry since) and must not be sent as-is. Kept below for audit only. `next_touch` cleared and
+`blocked_by` set so this inbox does not resurface as a live move in `connect/queue.json` until
+a new campus program is sourced.
+
+## Proposed draft (for Kenneth's review: NOT queued) — RETIRED, expired window
 
 Rewritten 2026-10-20 in Kenneth's short, about-them style. The 10-16 original is kept at `areas/network/outbox/2026-10-16-shu/morgan-stanley-campus-recruiting.md.bak`.
 
@@ -96,6 +108,12 @@ Kenneth Lionel
 
 ## Touchpoints
 - 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
+- 2026-11-06 (goal-run, network-outreach) — Found the Early Insights window (opp 22166) fully
+  lapsed: registration closed 2026-10-30, sessions ran 11-02/11-05, draft never sent. Retired the
+  draft in place (not deleted, kept for audit), cleared `next_touch`, set `blocked_by` to the
+  specific expired-window reason so a future pass does not re-surface this inbox as sendable.
+  This inbox needs a newly-sourced program before it can draft again — not a sourcing task today.
+  Nothing sent, queued, scheduled, or automated. `compass.md`/`memory.md`/`decisions/` untouched.
 
 ## Notes
 

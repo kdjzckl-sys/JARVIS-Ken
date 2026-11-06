@@ -241,3 +241,6 @@ Status values: queued / clerk / seats / tally / verdict / done.
   -> held; Kenneth "stop" 10:15 (then the cockpit wedge, the NVIDIA 410, the model scout). Push relay still locked by orphan pid 3760.
   11:12 Kenneth "continue": the two-read watch CLEARED (2,174 then 1,617 MB, AC 99%, commit 95%). **seat 4 jobs DISPATCHED** (exact template;
   run dir held only PITCH + FACTS). If it dies or stalls with no r1-jobs.md, re-dispatch fresh; delete a partial file first.
+  11:14 SEALED r1-jobs.md sha256 035c9e3cd4646e84c52329fa0fe9181ebd3f8593547d2e506403d0f89e0c0e25 (pre = post); vote block valid
+  (evidence x7). ~83k tokens, 2.4 min. 11:15 watch CLEAR (2,599 / 2,537 MB, commit 89%, AC 99%): **seat 5 andreessen DISPATCHED**.
+  **Resume point if this dies: defense-intel seat 5 andreessen (sealed 4/7: graham, thiel, bezos, jobs).**
