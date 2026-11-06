@@ -16,6 +16,28 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-06, stark, 29th pass)
+Re-verified, no change from the 28th pass yesterday — nothing to check off. Lessons ledgers
+named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
+still do not exist at those paths (only `bin/loops/lessons/stark-ui.md` exists, read and applied —
+its three lessons are about library-adoption evidence, not applicable to this pass's read-only
+verification work). Session opened under a severe handoff pulse warning (hook's cached figure:
+1003MB free, floor 1500, commit 93%, battery 87%); live-checked rather than trusting the cache —
+`Get-CimInstance Win32_OperatingSystem` showed **852MB free, commit 94.6%** — below the 1500 floor
+outright, one of the tightest readings on record (worse than the 17th pass's 998MB). Did
+git-only/MCP-read verification only, consistent with the pulse hook's explicit instruction (no
+subagents, workflows, or renders this pass): worktree (`wso-worktree-stark`) confirmed clean on
+`feat/accounts-connectors` @ `da7e71a`, unchanged since the 28th pass. `mcp__neon__list_projects`
+(unscoped, 50): still exactly the same 5 projects (Auctus-Portal / Alt-Ego / auctus-portal-verify /
+WOW Brand Cockpit / Rev Engine), no wall-street-os — Postgres parity (checklist's literal first
+unchecked item) stays blocked on Kenneth's hands item 4. Confirmed `lib/exclusivity/` still does
+not exist in the worktree — R2 (Exclusivity ledger) has not been started; it needs a new lib
+module, hook points across sourcing/export/cadence-start, an offline check, a typecheck, and a
+smoke-gate run — the same build-weight shape W1/W4/R1/R3 each took a full pass to land, and not
+safe to start at 852MB free with the laptop also flagged for a possible thread kill. Did not touch
+anything build-related. Nothing to check off this pass. Next pass with real RAM headroom: start R2
+per the checklist line verbatim.
+
 ## Status note (2026-11-05, stark, 28th pass)
 Nothing checked off this pass - stopped early on session USD budget, not on a technical block.
 Lessons ledgers named in this run's brief (`bin/loops/lessons/wall-street-os.md`,
