@@ -2,11 +2,11 @@
 
 > **SUPERSEDES the times in the second pass below. 2026-11-05, third pass (Kenneth):** "put everything for LA from
 > 6:30 to 9:30pm" and "put the your next move and executive panel into 1 with a live coaching session." The evening
-> now ends at **9:30**. Run-of-show: 6:30 doors · 7:00 welcome 10 · **7:10–8:00 Your Next Move: Executive Panel &
-> Live Coaching** (50, one segment: executives share their turning points, then coach students live through the
+> now ends at **9:30**. Run-of-show: 6:30 doors · 7:00 welcome 10 · **7:10–8:00 Your Next Move: A Live Unity
+> Leadership Lab** (title is Kenneth's, same day; 50, one segment: executives share their turning points, then coach students live through the
 > one-minute introduction) · **8:00–8:45 keynote** (back in Kenneth's original slot; 30 min chat + 15 Q&A, the top
 > of his 20–30 range) · 8:45 ask 15 · 9:00–9:30 networking (still the last 30). **Ours:** the 50-minute merged slot,
-> the 30-minute chat, the 15-minute ask, and the segment title. p1 right column: the steps are now Hear (the panel) →
+> the 30-minute chat and the 15-minute ask. p1 right column: the steps are now Hear (the panel) →
 > Write (Imagine folded in) → Deliver → Coach (replaces Respond) → Leave with. The sponsor copy changed in three
 > places: the Career Pathways tier now supports "the live coaching session", the p3 Recognition cell reads "Named on
 > the live coaching", and the row reads "Executives invited to coach in the live coaching session". Leadership

@@ -421,3 +421,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-05 14:04] kenny FAILED — API budget_exhausted: budget_exhausted
 [2026-11-05 16:30] kenny SKIPPED — daily budget $7 hit (today: $7.00392604)
 [2026-11-05 17:19] kenny SKIPPED — daily budget $7 hit (today: $7.00392604)
+- [2026-11-05 19:03] feed-puller dropped 5 new clipping(s) into the triage queue
