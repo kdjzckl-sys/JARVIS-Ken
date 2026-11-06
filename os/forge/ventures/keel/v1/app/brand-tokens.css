@@ -1,0 +1,246 @@
+/* Keel brand tokens v1. GENERATED from tokens.json by tools/build-tokens.mjs. Do not hand-edit. */
+/* Theme: follows the system; data-theme="light" | "dark" on <html> forces one. Dark is Keel's home theme. */
+/* Every color ships as an sRGB hex first, then OKLCH where supported (Safari 15.4+, Chrome 111+). */
+
+:root {
+  color-scheme: light dark;
+  --k-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --k-font-serif: ui-serif, "New York", "Iowan Old Style", "Sitka Text", Charter, "Bitstream Charter", Cambria, Georgia, serif;
+  --k-text-caption: 12px;
+  --k-leading-caption: 1.4;
+  --k-weight-caption: 600;
+  --k-tracking-caption: 0.01em;
+  --k-text-meta: 14px;
+  --k-leading-meta: 1.45;
+  --k-weight-meta: 400;
+  --k-tracking-meta: 0em;
+  --k-text-body: 16px;
+  --k-leading-body: 1.5;
+  --k-weight-body: 400;
+  --k-tracking-body: 0em;
+  --k-text-letter: 18px;
+  --k-leading-letter: 1.65;
+  --k-weight-letter: 400;
+  --k-tracking-letter: 0em;
+  --k-text-lede: 18px;
+  --k-leading-lede: 1.5;
+  --k-weight-lede: 400;
+  --k-tracking-lede: -0.003em;
+  --k-text-section: 21px;
+  --k-leading-section: 1.3;
+  --k-weight-section: 600;
+  --k-tracking-section: -0.008em;
+  --k-text-title: 24px;
+  --k-leading-title: 1.2;
+  --k-weight-title: 600;
+  --k-tracking-title: -0.012em;
+  --k-text-display: 36px;
+  --k-leading-display: 1.1;
+  --k-weight-display: 600;
+  --k-tracking-display: -0.02em;
+  --k-text-hero: 48px;
+  --k-leading-hero: 1.04;
+  --k-weight-hero: 600;
+  --k-tracking-hero: -0.025em;
+  --k-space-1: 2px;
+  --k-space-2: 4px;
+  --k-space-3: 8px;
+  --k-space-4: 12px;
+  --k-space-5: 16px;
+  --k-space-6: 24px;
+  --k-space-7: 32px;
+  --k-space-8: 48px;
+  --k-space-9: 64px;
+  --k-space-10: 96px;
+  --k-touch: 48px;
+  --k-measure: 66ch;
+  --k-content: 1120px;
+  --k-radius-mark: 4px;
+  --k-radius-control: 10px;
+  --k-radius-button: 12px;
+  --k-radius-card: 16px;
+  --k-radius-sheet: 24px;
+  --k-radius-pill: 999px;
+  --k-dur-press: 90ms;
+  --k-dur-state: 160ms;
+  --k-dur-settle: 280ms;
+  --k-dur-tide: 480ms;
+  --k-ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --k-ease-standard: cubic-bezier(0.3, 0, 0.2, 1);
+  --k-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* light (default) */
+:root {
+  --k-bg: #f1f7f7;
+  --k-bg-sunk: #e5eded;
+  --k-surface: #fafcfc;
+  --k-surface-raised: #ffffff;
+  --k-line: #d3dddd;
+  --k-line-strong: #708587;
+  --k-ink: #0e262a;
+  --k-ink-2: #364c50;
+  --k-ink-3: #52686b;
+  --k-accent: #e3ad4b;
+  --k-accent-hover: #d99f36;
+  --k-on-accent: #2c1b04;
+  --k-accent-edge: #ac731a;
+  --k-accent-text: #875814;
+  --k-hold: #296086;
+  --k-hold-tint: #e2f1fa;
+  --k-kill: #a73e37;
+  --k-kill-tint: #ffebe9;
+  --k-fill-in: #f9e6bb;
+  --k-fill-in-ink: #643e03;
+  --k-focus: #875814;
+  --k-ballast: #b27617;
+  --k-elev-0: none;
+  --k-elev-1: 0 1px 2px oklch(0.25 0.03 210 / 0.08);
+  --k-elev-2: 0 10px 28px -14px oklch(0.25 0.03 210 / 0.22);
+  --k-elev-3: 0 24px 56px -22px oklch(0.25 0.03 210 / 0.3);
+}
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --k-bg: oklch(0.972 0.006 195);
+    --k-bg-sunk: oklch(0.94 0.009 195);
+    --k-surface: oklch(0.99 0.003 195);
+    --k-surface-raised: oklch(1 0 0);
+    --k-line: oklch(0.89 0.011 200);
+    --k-line-strong: oklch(0.6 0.024 205);
+    --k-ink: oklch(0.25 0.03 210);
+    --k-ink-2: oklch(0.4 0.028 210);
+    --k-ink-3: oklch(0.5 0.026 208);
+    --k-accent: oklch(0.78 0.13 80);
+    --k-accent-hover: oklch(0.74 0.135 78);
+    --k-on-accent: oklch(0.24 0.045 72);
+    --k-accent-edge: oklch(0.6 0.12 72);
+    --k-accent-text: oklch(0.5 0.1 70);
+    --k-hold: oklch(0.47 0.085 242);
+    --k-hold-tint: oklch(0.95 0.02 235);
+    --k-kill: oklch(0.51 0.14 27);
+    --k-kill-tint: oklch(0.955 0.022 25);
+    --k-fill-in: oklch(0.93 0.06 88);
+    --k-fill-in-ink: oklch(0.4 0.085 70);
+    --k-focus: oklch(0.5 0.1 70);
+    --k-ballast: oklch(0.615 0.125 72);
+  }
+}
+
+/* dark: system preference unless light is forced, or forced */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --k-bg: #091d1f;
+    --k-bg-sunk: #051416;
+    --k-surface: #0f2628;
+    --k-surface-raised: #173033;
+    --k-line: #2a4245;
+    --k-line-strong: #638182;
+    --k-ink: #e7f1ee;
+    --k-ink-2: #b8ccc9;
+    --k-ink-3: #93aaa8;
+    --k-accent: #e4bb65;
+    --k-accent-hover: #eec976;
+    --k-on-accent: #2d1f05;
+    --k-accent-edge: #e4bb65;
+    --k-accent-text: #e4bb65;
+    --k-hold: #90c2e3;
+    --k-hold-tint: #183440;
+    --k-kill: #ef958e;
+    --k-kill-tint: #422424;
+    --k-fill-in: #4c3a13;
+    --k-fill-in-ink: #f7db98;
+    --k-focus: #e4bb65;
+    --k-ballast: #e4bb65;
+    --k-elev-0: none;
+    --k-elev-1: 0 0 0 1px oklch(0.36 0.03 205);
+    --k-elev-2: 0 14px 34px -16px oklch(0.1 0.02 205 / 0.7);
+    --k-elev-3: 0 24px 60px -20px oklch(0.08 0.02 205 / 0.85);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --k-bg: #091d1f;
+  --k-bg-sunk: #051416;
+  --k-surface: #0f2628;
+  --k-surface-raised: #173033;
+  --k-line: #2a4245;
+  --k-line-strong: #638182;
+  --k-ink: #e7f1ee;
+  --k-ink-2: #b8ccc9;
+  --k-ink-3: #93aaa8;
+  --k-accent: #e4bb65;
+  --k-accent-hover: #eec976;
+  --k-on-accent: #2d1f05;
+  --k-accent-edge: #e4bb65;
+  --k-accent-text: #e4bb65;
+  --k-hold: #90c2e3;
+  --k-hold-tint: #183440;
+  --k-kill: #ef958e;
+  --k-kill-tint: #422424;
+  --k-fill-in: #4c3a13;
+  --k-fill-in-ink: #f7db98;
+  --k-focus: #e4bb65;
+  --k-ballast: #e4bb65;
+  --k-elev-0: none;
+  --k-elev-1: 0 0 0 1px oklch(0.36 0.03 205);
+  --k-elev-2: 0 14px 34px -16px oklch(0.1 0.02 205 / 0.7);
+  --k-elev-3: 0 24px 60px -20px oklch(0.08 0.02 205 / 0.85);
+}
+@supports (color: oklch(0 0 0)) {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --k-bg: oklch(0.215 0.026 205);
+      --k-bg-sunk: oklch(0.18 0.022 205);
+      --k-surface: oklch(0.25 0.029 205);
+      --k-surface-raised: oklch(0.29 0.031 205);
+      --k-line: oklch(0.36 0.03 205);
+      --k-line-strong: oklch(0.58 0.034 200);
+      --k-ink: oklch(0.95 0.012 175);
+      --k-ink-2: oklch(0.83 0.022 185);
+      --k-ink-3: oklch(0.72 0.026 190);
+      --k-accent: oklch(0.81 0.115 84);
+      --k-accent-hover: oklch(0.85 0.11 86);
+      --k-on-accent: oklch(0.25 0.045 78);
+      --k-accent-edge: oklch(0.81 0.115 84);
+      --k-accent-text: oklch(0.81 0.115 84);
+      --k-hold: oklch(0.79 0.07 238);
+      --k-hold-tint: oklch(0.31 0.04 228);
+      --k-kill: oklch(0.76 0.11 25);
+      --k-kill-tint: oklch(0.30 0.045 20);
+      --k-fill-in: oklch(0.36 0.06 84);
+      --k-fill-in-ink: oklch(0.90 0.09 88);
+      --k-focus: oklch(0.81 0.115 84);
+      --k-ballast: oklch(0.81 0.115 84);
+    }
+  }
+  :root[data-theme="dark"] {
+    --k-bg: oklch(0.215 0.026 205);
+    --k-bg-sunk: oklch(0.18 0.022 205);
+    --k-surface: oklch(0.25 0.029 205);
+    --k-surface-raised: oklch(0.29 0.031 205);
+    --k-line: oklch(0.36 0.03 205);
+    --k-line-strong: oklch(0.58 0.034 200);
+    --k-ink: oklch(0.95 0.012 175);
+    --k-ink-2: oklch(0.83 0.022 185);
+    --k-ink-3: oklch(0.72 0.026 190);
+    --k-accent: oklch(0.81 0.115 84);
+    --k-accent-hover: oklch(0.85 0.11 86);
+    --k-on-accent: oklch(0.25 0.045 78);
+    --k-accent-edge: oklch(0.81 0.115 84);
+    --k-accent-text: oklch(0.81 0.115 84);
+    --k-hold: oklch(0.79 0.07 238);
+    --k-hold-tint: oklch(0.31 0.04 228);
+    --k-kill: oklch(0.76 0.11 25);
+    --k-kill-tint: oklch(0.30 0.045 20);
+    --k-fill-in: oklch(0.36 0.06 84);
+    --k-fill-in-ink: oklch(0.90 0.09 88);
+    --k-focus: oklch(0.81 0.115 84);
+    --k-ballast: oklch(0.81 0.115 84);
+  }
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --k-dur-press: 0ms; --k-dur-state: 0ms; --k-dur-settle: 0ms; --k-dur-tide: 120ms; }
+}

@@ -6,11 +6,11 @@ import type { DayBlock } from "@/lib/types";
 function fmtHour(h: number): string {
   const hr = Math.floor(h);
   const min = Math.round((h - hr) * 60);
-  return `${((hr + 11) % 12) + 1}:${String(min).padStart(2, "0")} ${hr >= 12 ? "pm" : "am"}`;
+  return `${((hr + 11) % 12) + 1}:${String(min).padStart(2, "0")} ${hr >= 12 ? "PM" : "AM"}`;
 }
 
 function fmtHourShort(h: number): string {
-  return `${((h + 11) % 12) + 1} ${h >= 12 ? "pm" : "am"}`;
+  return `${((h + 11) % 12) + 1} ${h >= 12 ? "PM" : "AM"}`;
 }
 
 export function CalendarDiff({ day }: { day: { label: string; blocks: DayBlock[] } }) {

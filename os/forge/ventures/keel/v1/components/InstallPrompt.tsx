@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { deviceFlag, installEvent, isIos, isStandalone, onInstallChange, promptInstall } from "@/lib/client/device";
+import { Mark } from "./Icons";
 
 // The one-time install prompt. Shown once per device, never inside the installed app, and gone for
 // good after Install, Not now or Got it. The same offer stays on the Notifications screen.
@@ -44,9 +45,14 @@ export function InstallPrompt() {
 
   return (
     <aside className="install-card" role="dialog" aria-modal="false" aria-labelledby="install-title">
-      <p id="install-title" className="install-title">
-        Put Keel on your home screen
-      </p>
+      <div className="install-head">
+        <span className="push-icon">
+          <Mark size={24} />
+        </span>
+        <p id="install-title" className="install-title">
+          Put Keel on your home screen
+        </p>
+      </div>
       {mode === "ios" ? (
         <>
           <ol className="install-steps">
@@ -66,7 +72,9 @@ export function InstallPrompt() {
         </>
       ) : (
         <>
-          <p className="install-body">It opens like an app, works offline for the shell, and can get Keel&apos;s pushes.</p>
+          <p className="install-body">
+            Keel opens on its own, like an app, and can push a count when decisions are drafted. Your mail stays off this device.
+          </p>
           <div className="install-actions">
             <button type="button" className="btn btn-quiet" onClick={close}>
               Not now

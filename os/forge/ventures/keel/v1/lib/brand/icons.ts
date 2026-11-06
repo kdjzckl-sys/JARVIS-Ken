@@ -19,6 +19,27 @@ export const FIN_D = "M11 8H19L18 20.5H14Z";
 export const BULB_D = "M5 23C5 21.3 6.6 20 8.5 20H19C22.6 20 25.8 21.4 28 23C25.8 24.6 22.6 26 19 26H8.5C6.6 26 5 24.7 5 23Z";
 export const WATERLINE_RECT = { x: 2, y: 4, width: 28, height: 2 } as const;
 
+/**
+ * The drawn wordmark (keel-wordmark*.svg, viewBox "0 3 57 26"): a 24-unit cap height, one 3.4-unit
+ * stroke, both e crossbars level (the waterline again). It is a drawing; the UI never retypes "Keel"
+ * in a font. tests/brand-ui.test.ts pins every shape here to the brand file.
+ */
+export const WORDMARK_VIEWBOX = "0 3 57 26";
+export const WORDMARK_SHAPES: ReadonlyArray<{ rect: { x: number; y: number; width: number; height: number } } | { d: string }> = [
+  { rect: { x: 0, y: 4, width: 3.4, height: 24 } },
+  { d: "M11.9 4H16.19L1.7 22.81V17.24Z" },
+  { d: "M7.204 12.882L9.554 9.831L17.81 28H14.08Z" },
+  { d: "M32.6 20A7.8 8.4 0 1 0 30.315 25.94L27.911 23.536A4.4 5 0 1 1 29.2 20Z" },
+  { rect: { x: 19.8, y: 18.6, width: 12.7, height: 2.8 } },
+  { d: "M50.8 20A7.8 8.4 0 1 0 48.515 25.94L46.111 23.536A4.4 5 0 1 1 47.4 20Z" },
+  { rect: { x: 38, y: 18.6, width: 12.7, height: 2.8 } },
+  { rect: { x: 53.6, y: 3.4, width: 3.4, height: 24.6 } },
+];
+/** The lockup (keel-lockup*.svg, viewBox "0 3 97 26"): the symbol scaled 1.0909, the wordmark at x 39.5. */
+export const LOCKUP_VIEWBOX = "0 3 97 26";
+export const LOCKUP_SYMBOL_TRANSFORM = "translate(-2.182 -0.364) scale(1.0909)";
+export const LOCKUP_WORDMARK_TRANSFORM = "translate(39.5 0)";
+
 /** The 16 px favicon, redrawn on the pixel grid (keel-favicon-16.svg). */
 export const FAVICON_FIN_D = "M5.5 6H9.5L9 10.25H7Z";
 export const FAVICON_BULB_D =

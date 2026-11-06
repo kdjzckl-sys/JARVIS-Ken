@@ -83,12 +83,12 @@ export function Connections({ initial }: { initial: ConnectionsView }) {
       </div>
 
       {g?.reconsentSoon && g.accessEndsAt && (
-        <p className="banner banner-warn" role="status">
+        <div className="banner banner-info" role="status">
           <span>
             <strong>Reconnect before {fmt(g.accessEndsAt)}.</strong> Google test access lasts 7 days, then Keel can&apos;t read new mail until you
             reconnect. Reconnecting takes one consent screen.
           </span>
-        </p>
+        </div>
       )}
 
       {g ? (
@@ -148,7 +148,7 @@ export function Connections({ initial }: { initial: ConnectionsView }) {
             <button type="button" className="btn btn-quiet" onClick={() => setConfirming(false)} autoFocus>
               Keep connected
             </button>
-            <button type="button" className="btn btn-danger" onClick={() => void disconnect()} disabled={busy}>
+            <button type="button" className="btn btn-destructive" onClick={() => void disconnect()} disabled={busy}>
               Disconnect
             </button>
           </div>

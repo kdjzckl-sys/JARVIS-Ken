@@ -60,7 +60,7 @@ export function DeleteEverything({ compact = false }: { compact?: boolean }) {
         onChange={(e) => setTyped(e.target.value)}
       />
       <div className="actions" style={{ marginTop: 12 }}>
-        <button type="button" className="btn btn-danger" disabled={!ready || busy} onClick={() => void run()}>
+        <button type="button" className="btn btn-destructive" disabled={!ready || busy} onClick={() => void run()}>
           Delete everything
         </button>
       </div>

@@ -17,6 +17,24 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-11-06: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb: 0 sent.** No dated event is short on asks. This pass wrote follow-up text for two live sends (DG, DH) and added no names.
+
+```
+### Zoom evenings C — 2026-12-09 (Wed) 6pm ET   [UPDATED 2026-11-06]
+Glory: DE send Tue 11-10 → DG nudge Tue 11-24 (only if accepted, no reply). Quiet by Wed 12-02.
+
+### Spring Zoom (O'Brien) — 2027-01-28 (Thu), 6pm ET   [UPDATED 2026-11-06]
+CV (Dorothy Lee, Advancement) send Mon 11-09 → DH in-thread follow-up Mon 11-23 (only if no reply). Quiet by Wed 12-09.
+at risk: the send verb; spring calendar still unconfirmed with the fund
+
+### Zoom evenings B overflow — 2026-12-08 (Tue)   [UNCHANGED: 7:30pm still open, named in DF]
+### Spring Zoom 2 — 2027-02-04 (Thu), 6pm ET   [UNCHANGED: fallback in DE, DF, DG, DH]
+```
+
+Weekdays: Mon 11-09, Tue 11-10, Mon 11-23, Tue 11-24, Wed 12-02, Wed 12-09, Thu 2027-01-28, Thu 2027-02-04 (11-09 is Monday per the 11-05 check; the rest are +7n days from it or carried from prior checks).
+
 ## 2026-11-05: THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb, now mailbox-confirmed: DA (Gaudenzi) was NOT sent on 11-04.** SHU Outlook and Gmail sent both show 0. DD is void. **No dated event is short on asks.** This pass re-dated two lapsed asks once each instead of adding names.

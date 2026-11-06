@@ -429,10 +429,11 @@ const SectionBody: React.FC<{ s: ChSection; ctx: Ctx; bodyTop: number; capTop: n
   );
 };
 
+// Kenneth 2026-11-06: the channel teaches one skill at three levels (by hand, with AI step by step, AI does most of it).
 const PASSES: { id: "manual" | "ai" | "both"; label: string; color: string }[] = [
-  { id: "manual", label: "MANUAL", color: C.amber },
-  { id: "ai", label: "AI", color: C.blue },
-  { id: "both", label: "BOTH", color: C.green },
+  { id: "manual", label: "1 BY HAND", color: C.amber },
+  { id: "ai", label: "2 WITH AI", color: C.blue },
+  { id: "both", label: "3 AI DOES IT", color: C.green },
 ];
 
 export const ChannelEpisode: React.FC<ChannelProps> = (props) => {

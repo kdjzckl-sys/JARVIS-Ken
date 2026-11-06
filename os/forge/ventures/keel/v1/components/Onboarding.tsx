@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { DeleteEverything } from "./DeleteEverything";
 import type { GrantView } from "@/lib/types";
-import { Mark } from "./Icons";
 import { PermissionsPanel } from "./Permissions";
+import { TopBar } from "./TopBar";
 
 // After Google sign-in, before Keel reads anything: exactly what it reads, that it never sends, and
 // how to delete everything. Then the first pass, then "What Keel knows about you", then the queue.
@@ -20,7 +20,7 @@ export function Onboarding({ email, grant, sentByKeel }: { email: string | null;
       const res = await fetch("/api/onboarding/start", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
       const r = (await res.json()) as { ok: boolean; message?: string; code?: string };
       if (r.ok || r.code === "already_onboarded") return window.location.assign("/profile?welcome=1");
-      setMsg(r.message ?? "Keel couldn't read your mail just now. Try again in a minute.");
+      setMsg(r.message ?? "Keel couldn't read your mail just now. Nothing was sent. Try again in a minute.");
     } catch {
       setMsg("Couldn't reach Keel. Check your connection and try again.");
     } finally {
@@ -30,16 +30,14 @@ export function Onboarding({ email, grant, sentByKeel }: { email: string | null;
 
   return (
     <div className="app">
-      <header className="topbar">
-        <div className="brand">
-          <Mark size={26} />
-          <span className="wordmark">Keel</span>
-        </div>
-      </header>
-      <main className="wrap">
+      <TopBar />
+      <main className="wrap tide">
         <section className="doc" aria-labelledby="onb-title">
           <h1 id="onb-title">Before Keel reads anything</h1>
-          <p className="lede">You connected {email ?? "your Google account"}. Here is exactly what happens next.</p>
+          <p className="lede">
+            You connected {email ?? "your Google account"}. Keel can read your mail and calendar. It can&apos;t send, forward or delete
+            anything. Start the first read, and in about a minute you&apos;ll see what&apos;s waiting on you.
+          </p>
 
           <h2>What Keel reads</h2>
           <ul>
@@ -72,7 +70,7 @@ export function Onboarding({ email, grant, sentByKeel }: { email: string | null;
 
           <div className="actions" style={{ marginTop: 24 }}>
             <button type="button" className="btn btn-approve" disabled={busy || !grant || grant.canSend || grant.excess} onClick={() => void start()}>
-              {busy ? "Reading your mail and calendar" : "Start: read my mail and calendar"}
+              {busy ? "Reading your mail and calendar" : "Start the first read"}
             </button>
           </div>
           {msg && (

@@ -31,5 +31,17 @@ The thesis behind it: the person who can check the AI's work is the one who keep
 - Whether it takes hours away from Alt. Ego and Auctus (compass).
 - No council verdict yet. Run `/greenlight` before spending any money.
 
+## Correction 2026-11-06 PM (Kenneth, after watching the first clips)
+> "I think you might have gotten my channel idea wrong, I want you to go back to the start and research jobs/skills etc that are being affected by ai, produce videos that show how to do it manually step by step and step by step with ai and AI handling most of it and you understand what it does"
+
+**What I got wrong:** v1 (episodes ep01 to ep05, `STRATEGY.md`, `CLIPS.md`) turned pass 3 into gotcha theatre: "the AI got it wrong, here's how I caught it." The task ranking even scored how often AI fails (factor F). That was never the channel.
+
+**The channel is a teaching channel.** Each episode teaches one skill that AI is changing, in three levels:
+1. **By hand, step by step.** The viewer learns the skill itself.
+2. **With AI, step by step.** The viewer still drives, and AI helps at each step: the exact prompts, and what to do with each answer.
+3. **AI does most of it.** One delegation, and the viewer understands what the AI did by mapping its work back to the Level 1 steps. Checking the work comes from that understanding; it is not the show.
+
+**Status of v1:** shelved, not deleted. Its research (`research/*.md`) is an input, re-ranked under the new lens. Restart run: workflow `ajs-restart`, outputs under `research/restart/`, `PLAN.md`, `FORMAT.md` and `episodes/t01/`.
+
 **Kill condition:** none yet. It gets set at `/greenlight`.
 **Next:** WF-B in `inbox/routed/2026-11-06-overnight-three-workflows.md`.

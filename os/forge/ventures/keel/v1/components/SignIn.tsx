@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mark } from "./Icons";
+import { Lockup } from "./Icons";
 
 const SIGNIN_ERRORS: Record<string, string> = {
   denied: "Google sign-in was cancelled.",
@@ -19,7 +19,7 @@ const SIGNIN_ERRORS: Record<string, string> = {
 
 export function SignIn({ devLogin, google, error }: { devLogin: boolean; google: boolean; error: string | null }) {
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<string | null>(error ? (SIGNIN_ERRORS[error] ?? "Sign-in didn't complete.") : null);
+  const [message, setMessage] = useState<string | null>(error ? (SIGNIN_ERRORS[error] ?? "Sign-in didn't complete. Start again.") : null);
 
   async function devSignIn() {
     setBusy(true);
@@ -28,7 +28,7 @@ export function SignIn({ devLogin, google, error }: { devLogin: boolean; google:
       if (res.ok) window.location.replace("/");
       else setMessage("Dev sign-in is switched off on this server.");
     } catch {
-      setMessage("Couldn't reach Keel.");
+      setMessage("Couldn't reach Keel. Check your connection and try again.");
     } finally {
       setBusy(false);
     }
@@ -37,15 +37,26 @@ export function SignIn({ devLogin, google, error }: { devLogin: boolean; google:
   return (
     <div className="app">
       <main className="signin">
-        <div className="brand">
-          <Mark size={30} />
-          <span className="wordmark">Keel</span>
+        <div className="signin-top">
+          <Lockup height={32} />
         </div>
-        <h1>Decisions drafted while you were away.</h1>
-        <p>
-          Keel reads your Gmail and Calendar on a schedule, read-only, drafts the replies, moves and follow-ups that need you, and pushes
-          when they are ready. Approve opens a draft in Gmail and you send it there. Keel never sends anything.
-        </p>
+        <h1>Reads and drafts. Cannot send.</h1>
+        <p>Keel reads your inbox, drafts the replies and shows the loops you left open. It cannot send. You press send.</p>
+        {/* Only what the code makes true today (brand/BRAND.md section 1). */}
+        <ul className="claims">
+          <li>
+            It can&apos;t send, forward, label or delete.
+            <span>Keel asks Google for read-only mail and calendar access, and refuses a grant that carries more.</span>
+          </li>
+          <li>
+            It never picks who a reply goes to.
+            <span>The address comes from the thread&apos;s own headers.</span>
+          </li>
+          <li>
+            It shows everything it learned about you.
+            <span>Each fact with its source, and you can delete any of it. Mail text is gone within 24 hours.</span>
+          </li>
+        </ul>
         <div className="actions">
           {google && (
             <a className="btn btn-approve" href="/api/auth/google/start">

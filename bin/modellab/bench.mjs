@@ -96,11 +96,20 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  * exactly that reason, and the model was fine. Only `rate_limited` is retried:
  * a hang, a 404 and a wrong answer are all real signal and are kept.
  */
+/**
+ * The token cap a call runs at. `--max-tokens N` benches at the CALLER's real cap (2026-11-06): the
+ * battery's own 2,048 let two thinking models score 10/10 on finance, and both returned empty content
+ * on cockpit routes capped at 700-1,100 because hidden reasoning ate the budget. Bench at the route's cap.
+ */
+const CAP_OVERRIDE = args['max-tokens'] ? Number(args['max-tokens']) : null;
+const capFor = (t) => CAP_OVERRIDE || t.max_tokens || 1024;
+const STARVED = new Set(['reasoning_only', 'empty']);
+
 async function callWithBackoff(m, t, timeoutMs, tries = 4) {
   let last = null;
   for (let attempt = 0; attempt < tries; attempt++) {
     const r = await chat(m.provider, m.model, {
-      system: t.system, prompt: t.prompt, maxTokens: t.max_tokens || 1024,
+      system: t.system, prompt: t.prompt, maxTokens: capFor(t),
       temperature: 0.2, keyEnv: m.key_env, timeoutMs,
     });
     if (r.ok || r.kind !== 'rate_limited') return { ...r, retries: attempt };
@@ -181,8 +190,19 @@ async function main() {
           ok: r.ok, kind: r.ok ? 'ok' : r.kind, status: r.status ?? 0, ms: r.ms,
           retries: r.retries || 0,
           inTok: r.inTok ?? null, outTok: r.outTok ?? null,
+          cap: capFor(t), finish: r.finish ?? null, thinking: Boolean(r.thinking),
+          thinkTok: r.thinkTok ?? null, reasoningChars: r.reasoningChars || 0,
         };
-        if (!r.ok) {
+        if (!r.ok && STARVED.has(r.kind) && t.expect) {
+          // The caller gets NOTHING back. That is a wrong answer at this cap, not a missing data point:
+          // excluding it is how a thinking model looked perfect on the calls it did finish.
+          row.error = String(r.error || '').slice(0, 200);
+          row.graded = 'deterministic';
+          row.pass = false;
+          row.starved = true;
+          row.detail = `STARVED at cap ${capFor(t)}: ${row.kind} (finish=${r.finish}, ${r.reasoningChars || 0} reasoning chars)`;
+          console.log(`   ${m.ref.padEnd(42)} FAIL ${String(row.ms).padStart(6)}ms  ${row.detail.slice(0, 70)}`);
+        } else if (!r.ok) {
           row.error = String(r.error || '').slice(0, 200);
           console.log(`   ${m.ref.padEnd(42)} ERR ${row.kind}`);
         } else if (t.expect) {
@@ -208,7 +228,7 @@ async function main() {
     }
   }
 
-  fs.writeFileSync(path.join(dir, 'results.json'), JSON.stringify({ run: stamp, battery: BATTERY.version, unavailable: [...dropped], results }, null, 2) + '\n');
+  fs.writeFileSync(path.join(dir, 'results.json'), JSON.stringify({ run: stamp, battery: BATTERY.version, cap: CAP_OVERRIDE, unavailable: [...dropped], results }, null, 2) + '\n');
   fs.writeFileSync(path.join(dir, 'labels.json'), JSON.stringify(labels, null, 2) + '\n');
   fs.writeFileSync(path.join(dir, 'judge-input.json'), JSON.stringify({ submissions }, null, 2) + '\n');
 

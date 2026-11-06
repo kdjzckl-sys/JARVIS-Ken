@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BULB_D, FIN_D, WATERLINE_RECT } from "@/lib/brand/icons";
 import { findClaims, unseenClaims } from "@/lib/claims";
 import { chipText, effectSuffix, handoffChip, handoffEffect, handoffWaitingLine, waitingLine } from "@/lib/copy";
 import {
@@ -19,6 +20,7 @@ import { CalendarDiff } from "./CalendarDiff";
 import { DevicePanel } from "./DevicePanel";
 import { Icon, type IconName, Mark } from "./Icons";
 import { PermissionsPanel } from "./Permissions";
+import { TopBar } from "./TopBar";
 
 // The console: approve / hold / kill, grown from the council prototype. Server state is the
 // truth; this component never decides an outcome locally. Offline it shows the last queue the
@@ -39,7 +41,14 @@ import { PermissionsPanel } from "./Permissions";
 // the event in Google Calendar) and the user sends it there. Keel never sends, and no string here
 // says it did.
 
-const KIND_LABEL: Record<DecisionKind, string> = { reply: "Reply", calendar_move: "Calendar move", nudge: "Follow-up" };
+// Product nouns from brand/BRAND.md section 4.
+const KIND_LABEL: Record<DecisionKind, string> = { reply: "Reply", calendar_move: "Calendar move", nudge: "Nudge" };
+/** Approve carries its consequence under the label, for the user's own mail and calendar. */
+const APPROVE_SUB: Record<DecisionKind, string> = {
+  reply: "Opens Gmail. You press send.",
+  nudge: "Opens Gmail. You press send.",
+  calendar_move: "Opens the event in Google Calendar. You save it.",
+};
 const DRAFT_LABEL: Record<DecisionKind, string> = {
   reply: "Drafted reply",
   calendar_move: "Drafted note to attendees",
@@ -320,7 +329,7 @@ export function Console() {
       if (action === "approve") {
         if (FILL_IN_RE.test(body ?? draftBody(current.draft))) return;
         if (!ready) {
-          if (via === "key") setHint("Read the draft first: approve unlocks a moment after a card opens.");
+          if (via === "key") setHint("Read the draft first. Approve is ready a moment after a card opens.");
           return;
         }
         if (current.context.suspicious && !confirming) {
@@ -426,7 +435,7 @@ export function Console() {
       if (k === "a") {
         e.preventDefault();
         if (e.shiftKey) void decide("approve", "key");
-        else setHint("Approve is Shift+A, so a stray key can't send anything.");
+        else setHint("Approve is Shift+A, so a stray key can't approve anything.");
       } else if (k === "h") {
         e.preventDefault();
         void decide("hold", "key");
@@ -477,14 +486,18 @@ export function Console() {
   }
 
   if (!view) {
+    // The splash (BRAND.md section 6): waterline at 40%, the keel beneath it, one line at the bottom.
+    // The queue fades up from here when it arrives. Offline with nothing loaded, the reason sits under the keel.
     return (
-      <div className="app">
-        <TopBar onSignOut={signOut} chip={null} />
-        <main className="wrap">
-          <p className="lede" role="status">
-            {loadError ?? "Loading your queue."}
-          </p>
-        </main>
+      <div className="app splash">
+        <div className="splash-line" aria-hidden="true" />
+        <svg className="splash-keel" width="96" height="72" viewBox="0 4 32 24" aria-hidden="true" focusable="false">
+          <Splashkeel />
+        </svg>
+        <p className="splash-msg" role="status">
+          {loadError ?? <span className="sr-only">Loading your queue.</span>}
+        </p>
+        <p className="splash-tag">Reads and drafts. Cannot send.</p>
       </div>
     );
   }
@@ -509,7 +522,20 @@ export function Console() {
   const position = current ? pending.findIndex((d) => d.id === current.id) + 1 : 0;
   const showSource =
     !!current?.fullText && current.fullText !== current.context.excerpt ? current.fullText : null;
+  const grantBad = !!view.account.grant && (view.account.grant.canSend || view.account.grant.excess);
+  const approveSub = current && current.source !== "fixture" ? APPROVE_SUB[current.kind] : null;
 
+  // Proof that Keel looked: when, and how much (the brand's empty state). Only from a finished run.
+  const run = view.lastRun;
+  const lastRead =
+    run && run.finishedAt && run.status === "ok"
+      ? `Last read at ${fmtTime(run.finishedAt)}: ${run.itemsSeen} ${run.itemsSeen === 1 ? "message or event" : "messages and events"}, ${
+          run.decisionsDrafted === 0 ? "none needed you" : `${run.decisionsDrafted} drafted`
+        }.`
+      : null;
+
+  // The status line is where the reason for a locked Approve is written: never just a grey button.
+  const waitLine = current && !ready && !needsFill && !confirming ? "Approve is ready a moment after a card opens." : null;
   const statusLine = needsFill
     ? "Fill in the highlighted blank before you approve."
     : confirming
@@ -517,14 +543,30 @@ export function Console() {
       : hint
         ? hint
         : last
-          ? `${last.title}: ${last.message}`
-          : "Hold brings it back tomorrow at 8:00 am. Kill throws the draft away.";
+          ? `${last.title}: ${last.message}${waitLine ? ` ${waitLine}` : ""}`
+          : (waitLine ?? "Hold brings it back tomorrow at 8:00 AM. Kill throws the draft away.");
   const statusClass = needsFill || confirming ? " st-error" : hint ? "" : last ? ` st-${last.outcome}` : "";
 
   return (
     <div className="app">
-      <TopBar onSignOut={signOut} chip={real ? handoffChip() : chipText(view.executor, view.sendEnabled)} />
-      <main className="wrap">
+      <TopBar>
+        {real ? (
+          <a className={`perm-badge${grantBad ? " is-bad" : ""}`} href="#permissions">
+            <Icon name="mail" size={16} />
+            {grantBad ? "More than read-only" : handoffChip().text}
+          </a>
+        ) : (
+          (() => {
+            const chip = chipText(view.executor, view.sendEnabled);
+            return <span className={`chip${chip.off ? " chip-off" : ""}`}>{chip.text}</span>;
+          })()
+        )}
+        <button type="button" className="ghost-btn" onClick={signOut} aria-label="Sign out">
+          <Icon name="out" size={18} />
+          <span className="hidden sm:inline">Sign out</span>
+        </button>
+      </TopBar>
+      <main className="wrap tide">
         <section className="intro" aria-labelledby="headline">
           <div className="push" role="note">
             <span className="push-icon">
@@ -545,91 +587,99 @@ export function Console() {
                 </span>{" "}
                 {n === 1 ? "decision" : "decisions"}, already drafted.
               </>
-            ) : heldNext ? (
-              `Clear until ${fmtDayTime(heldNext)}.`
             ) : (
-              "Nothing left running in the background."
+              "Nothing is waiting on you."
             )}
           </h1>
           <p className="lede">
             {n > 0
               ? real
-                ? `Keel read your mail and calendar and drafted the ${n === 1 ? "one" : String(n)} that ${n === 1 ? "needs" : "need"} you. Approve opens a draft in Gmail for you to send; Keel never sends anything.`
+                ? `Keel read your mail and calendar and drafted the ${n === 1 ? "one" : String(n)} that ${n === 1 ? "needs" : "need"} you. Approve opens a draft in Gmail. You press send.`
                 : `Keel read your mail and calendar and drafted the ${n === 1 ? "one" : String(n)} that ${n === 1 ? "needs" : "need"} a yes from you. Approve, hold or kill each one. Nothing goes out until you approve it.`
-              : "Keel checks your mail and calendar every 15 minutes and pushes when something needs you. Until then it won't ask you for anything."}
+              : "Keel reads your mail and calendar on a schedule and pushes a count when something needs you."}
           </p>
+          {n === 0 && (lastRead || heldNext) && (
+            <p className="lede-meta">
+              {lastRead}
+              {lastRead && heldNext ? " " : ""}
+              {heldNext ? `Held decisions come back ${fmtDayTime(heldNext)}.` : ""}
+            </p>
+          )}
         </section>
 
         {view.account.connection === "needs_reconsent" && (
-          <p className="banner banner-warn" role="alert">
+          <div className="banner banner-error" role="alert">
             <span>
-              <strong>Reconnect Google.</strong> Google ended Keel's access (test-mode sign-ins last 7 days), so nothing new is read until you
-              sign in again. Nothing was sent.{" "}
-              <a className="inline-link" href="/api/auth/google/start">
-                Reconnect Google
-              </a>
+              <strong>Google ended Keel&apos;s access.</strong> Keel can&apos;t read new mail until you reconnect. Test-mode access lasts 7
+              days. Nothing was sent.
             </span>
-          </p>
+            <a className="btn btn-quiet" href="/api/auth/google/start">
+              Reconnect Google
+            </a>
+          </div>
         )}
 
         {view.account.connection === "active" && view.account.reconsentBy && (
-          <p className="banner banner-warn" role="status">
+          <div className="banner banner-info" role="status">
             <span>
-              <strong>Reconnect Google before {fmtDayTime(view.account.reconsentBy)}.</strong> Google's test access lasts 7 days; after that
-              Keel can't read new mail until you reconnect. It takes one consent screen.{" "}
-              <a className="inline-link" href="/api/auth/google/start">
-                Reconnect now
-              </a>
+              <strong>Google&apos;s test access ends {fmtDayTime(view.account.reconsentBy)}.</strong> After that Keel can&apos;t read new
+              mail until you reconnect. It takes one consent screen.
             </span>
-          </p>
+            <a className="btn btn-quiet" href="/api/auth/google/start">
+              Reconnect now
+            </a>
+          </div>
         )}
 
         {real && view.account.connection === null && (
-          <p className="banner banner-warn" role="status">
+          <div className="banner banner-info" role="status">
             <span>
-              <strong>Google is disconnected.</strong> Keel reads nothing until you connect it again. Your queue and profile are still here.{" "}
-              <a className="inline-link" href="/connections">
-                Connections
-              </a>
+              <strong>Google is disconnected.</strong> Keel reads nothing until you connect it again. Your queue and profile are still here.
             </span>
-          </p>
+            <a className="btn btn-quiet" href="/connections">
+              Open Connections
+            </a>
+          </div>
         )}
 
         {view.account.connection === "error" && (
-          <p className="banner banner-paused" role="alert">
+          <div className="banner banner-error" role="alert">
             <span>
-              <strong>Keel stopped reading Google.</strong> The connection hit an error that a retry won't fix. Nothing was sent.{" "}
-              <a className="inline-link" href="/connections">
-                Reconnect on Connections
-              </a>
+              <strong>Keel stopped reading Google.</strong> The connection hit an error that a retry won&apos;t fix. Nothing was sent.
             </span>
-          </p>
+            <a className="btn btn-quiet" href="/connections">
+              Open Connections
+            </a>
+          </div>
         )}
 
         {view.account.skippedMailBefore && (
-          <p className="banner banner-warn" role="status">
+          <div className="banner banner-info" role="status">
             <span>
-              <strong>Some older mail was skipped.</strong> More had piled up than Keel can catch up on (it reads 50 messages a pass), so it
-              skipped inbox mail from before {new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(view.account.skippedMailBefore))}.
-              Check Gmail for anything older that still needs you.
+              <strong>Keel skipped some older mail.</strong> More had piled up than Keel reads in a pass (50 messages), so it skipped inbox
+              mail from before{" "}
+              {new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(
+                new Date(view.account.skippedMailBefore),
+              )}
+              . Check Gmail for anything older that still needs you.
             </span>
-          </p>
+          </div>
         )}
 
         {offline && (
-          <p className="banner banner-offline" role="status">
+          <div className="banner banner-info" role="status">
             <span>
               <strong>Offline.</strong> Showing the queue as of {fmtTime(view.fetchedAt)}. Approve, hold and kill need a connection.
             </span>
-          </p>
+          </div>
         )}
         {view.budget.paused && (
-          <p className="banner banner-paused" role="status">
+          <div className="banner banner-error" role="status">
             <span>
-              <strong>Keel is paused.</strong> This month's model budget (${view.budget.capUsd.toFixed(2)}) is used up, so nothing new
-              is drafted until next month or until the budget is raised.
+              <strong>Keel paused drafting.</strong> This month&apos;s model budget (${view.budget.capUsd.toFixed(2)}) is used up, so nothing
+              new is drafted until next month or until the budget is raised. Nothing was sent.
             </span>
-          </p>
+          </div>
         )}
 
         <p className="strip-caption" id="strip-caption">
@@ -656,12 +706,12 @@ export function Console() {
                 </div>
               );
             })}
-            {tabs.length === 0 && <p className="tabs-empty">No tabs open</p>}
+            {tabs.length === 0 && <p className="tabs-empty">No loops open</p>}
           </div>
           <div className="panel">
             {n > 0 ? (
               <div className="grid-q">
-                <nav className="queue" aria-label="Decision queue">
+                <nav className="queue" aria-label="The queue">
                   <ol className="queue-list">
                     {pending.map((d) => (
                       <li key={d.id}>
@@ -703,7 +753,7 @@ export function Console() {
                         <p className="card-who">{current.who}</p>
 
                         <section className="why">
-                          <h3 className="mini">Why it's here</h3>
+                          <h3 className="mini">Why it&apos;s here</h3>
                           <p>{current.why}</p>
                           {current.context.suspicious && (
                             <p>
@@ -716,7 +766,7 @@ export function Console() {
                         {current.context.excerpt && (
                           <section className="excerpt">
                             <h3 className="mini">{current.kind === "nudge" ? "What you sent" : "What they wrote"}</h3>
-                            <p>{current.context.excerpt}</p>
+                            <p className="excerpt-text">{current.context.excerpt}</p>
                           </section>
                         )}
                         {showSource && (
@@ -724,12 +774,13 @@ export function Console() {
                             <summary>
                               {SOURCE_LABEL[current.kind]} ({[...showSource].length.toLocaleString()} characters)
                             </summary>
-                            <p>{showSource}</p>
+                            <p className="source-text">{showSource}</p>
                           </details>
                         )}
                         {!showSource && current.sourceUrl && (
                           <p className="source-link">
                             <a className="inline-link" href={current.sourceUrl} target="_blank" rel="noopener noreferrer">
+                              <Icon name="link" size={15} />
                               Read the whole message in Gmail
                             </a>
                           </p>
@@ -798,32 +849,11 @@ export function Console() {
                       </article>
 
                       <div className="actionbar">
-                        <p className={`status${statusClass}`} aria-live="polite">
+                        <p className={`status${statusClass}`} aria-live="polite" id="decide-status">
                           {statusLine}
                         </p>
-                        <div className="actions">
-                          <button
-                            type="button"
-                            className="btn btn-approve"
-                            onClick={() => void decide("approve", "button")}
-                            disabled={actionsOff || needsFill || !ready}
-                            aria-keyshortcuts={confirming ? undefined : "Shift+A"}
-                          >
-                            <Icon name="check" size={18} />
-                            {confirming ? "Confirm approve" : "Approve"}
-                            {!confirming && <kbd aria-hidden="true">Shift A</kbd>}
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-hold"
-                            onClick={() => void decide("hold")}
-                            disabled={actionsOff}
-                            aria-keyshortcuts="H"
-                            aria-label="Hold until tomorrow at 8:00 am"
-                          >
-                            <Icon name="clock" size={18} />
-                            Hold<kbd aria-hidden="true">H</kbd>
-                          </button>
+                        {/* Kill, Hold, then Approve on the right where the thumb lands (BRAND.md section 10). */}
+                        <div className="actions actions-decide">
                           <button
                             type="button"
                             className="btn btn-kill"
@@ -834,6 +864,32 @@ export function Console() {
                           >
                             <Icon name="x" size={18} />
                             Kill<kbd aria-hidden="true">K</kbd>
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-hold"
+                            onClick={() => void decide("hold")}
+                            disabled={actionsOff}
+                            aria-keyshortcuts="H"
+                            aria-label="Hold until tomorrow at 8:00 AM"
+                          >
+                            <Icon name="clock" size={18} />
+                            Hold<kbd aria-hidden="true">H</kbd>
+                          </button>
+                          <button
+                            type="button"
+                            className={`btn btn-approve${approveSub ? " btn-stack" : ""}`}
+                            onClick={() => void decide("approve", "button")}
+                            disabled={actionsOff || needsFill || !ready}
+                            aria-keyshortcuts={confirming ? undefined : "Shift+A"}
+                            aria-describedby="decide-status"
+                          >
+                            <span className="btn-main">
+                              <Icon name="check" size={18} />
+                              {confirming ? "Confirm approve" : "Approve"}
+                              {!confirming && <kbd aria-hidden="true">Shift A</kbd>}
+                            </span>
+                            {approveSub && <span className="btn-sub">{approveSub}</span>}
                           </button>
                         </div>
                       </div>
@@ -849,10 +905,7 @@ export function Console() {
                         </p>
                       )}
                       {last?.handoff && <HandoffActions h={last.handoff} />}
-                      <p className="l-what">
-                        Keel doesn't move on by itself after an approval. Open the next decision when you're ready, or pick one from the
-                        list.
-                      </p>
+                      <p className="l-what">Keel doesn&apos;t open the next decision by itself. Open it when you&apos;re ready.</p>
                       <div className="actions">
                         <button type="button" className="btn btn-quiet" onClick={() => openCard(pending[0]!.id)}>
                           Open the next decision
@@ -865,12 +918,12 @@ export function Console() {
             ) : (
               <section className="ledger" aria-labelledby="ledger-title">
                 <h2 id="ledger-title" className="ledger-title" tabIndex={-1}>
-                  {view.recent.length ? "What happens now" : "Nothing waiting"}
+                  {view.recent.length ? "Recent decisions" : "The queue is empty"}
                 </h2>
                 {view.recent.length ? (
                   <ol className="ledger-list">
                     {view.recent.map((d) => (
-                      <li key={d.id} className="l-row">
+                      <li key={d.id} className={`l-row${d.status === "killed" ? " is-killed" : ""}`}>
                         <span className={`l-badge o-${d.status}`}>
                           <Icon name={OUTCOME_ICON[d.status] ?? "dot"} size={16} />
                           {OUTCOME_LABEL[d.status] ?? d.status}
@@ -885,7 +938,7 @@ export function Console() {
                   </ol>
                 ) : (
                   <p className="l-what" style={{ marginTop: 12 }}>
-                    When Keel drafts something you'll get a push, and it will be here.
+                    When Keel drafts a decision it shows up here, and a device with pushes on gets the count.
                   </p>
                 )}
                 {last && (
@@ -904,45 +957,42 @@ export function Console() {
         <DevicePanel devTools={view.devTools} onRunPass={runPass} />
 
         {view.account.grant && (
-          <section className="console-perm" aria-label="Permissions">
+          <section className="console-perm" aria-label="Permissions" id="permissions">
             <PermissionsPanel grant={view.account.grant} sentByKeel={view.account.sentByKeel} id="console-perm" title="Permissions" />
           </section>
         )}
 
         <footer className="foot">
-          {real
-            ? `Keel reads ${view.account.googleEmail ?? "your account"} read-only and never sends. `
-            : "Keel v1. The test user's mail and calendar are a fixture of invented people at example.com. "}
-          Model spend this month: ${view.budget.spentUsd.toFixed(2)} of ${view.budget.capUsd.toFixed(2)}.{" "}
-          <a className="inline-link" href="/profile">
-            What Keel knows about you
-          </a>{" "}
-          <a className="inline-link" href="/receipt">
-            This week
-          </a>{" "}
-          <a className="inline-link" href="/privacy">
-            Privacy
-          </a>
+          <p>
+            {real
+              ? `Keel reads ${view.account.googleEmail ?? "your account"} read-only. It can't send. `
+              : "Keel v1. The test user's mail and calendar are a fixture of invented people at example.com. "}
+            Model spend this month: ${view.budget.spentUsd.toFixed(2)} of ${view.budget.capUsd.toFixed(2)}.
+          </p>
+          <nav className="foot-links" aria-label="More">
+            <a className="inline-link" href="/profile">
+              What Keel knows about you
+            </a>
+            <a className="inline-link" href="/receipt">
+              Weekly receipt
+            </a>
+            <a className="inline-link" href="/privacy">
+              Privacy
+            </a>
+          </nav>
         </footer>
       </main>
     </div>
   );
 }
 
-function TopBar({ onSignOut, chip }: { onSignOut: () => void; chip: { text: string; off: boolean } | null }) {
+/** The splash keel: the symbol's own waterline (lined up with the full-width line) plus the fin and bulb. */
+function Splashkeel() {
   return (
-    <header className="topbar">
-      <div className="brand">
-        <Mark size={26} />
-        <span className="wordmark">Keel</span>
-      </div>
-      <div className="top-actions">
-        {chip && <span className={`chip${chip.off ? " chip-off" : ""}`}>{chip.text}</span>}
-        <button type="button" className="ghost-btn" onClick={onSignOut} aria-label="Sign out">
-          <Icon name="out" size={18} />
-          <span className="hidden sm:inline">Sign out</span>
-        </button>
-      </div>
-    </header>
+    <>
+      <rect {...WATERLINE_RECT} fill="currentColor" />
+      <path d={FIN_D} fill="currentColor" />
+      <path d={BULB_D} className="mark-bulb" />
+    </>
   );
 }

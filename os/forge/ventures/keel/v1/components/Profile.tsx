@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { AccountView, ProfileFactView, ProfileKind } from "@/lib/types";
 import { DeleteEverything } from "./DeleteEverything";
-import { Mark } from "./Icons";
+import { TopBar } from "./TopBar";
 
 // What Keel knows about you: every derived fact, where it came from, and a way to fix or remove
 // it. Plain text only (React escapes it); nothing here is ever rendered as HTML.
@@ -177,12 +177,11 @@ export function Profile({ account, welcome }: { account: AccountView; welcome: b
 
   return (
     <div className="app">
-      <header className="topbar">
-        <a className="brand" href="/" aria-label="Back to your queue">
-          <Mark size={26} />
-          <span className="wordmark">Keel</span>
+      <TopBar linkHome>
+        <a className="ghost-btn" href="/">
+          Queue
         </a>
-      </header>
+      </TopBar>
       <main className="wrap">
         <section className="doc" aria-labelledby="profile-title">
           <h1 id="profile-title">What Keel knows about you</h1>
@@ -200,9 +199,9 @@ export function Profile({ account, welcome }: { account: AccountView; welcome: b
         </section>
 
         {error && (
-          <p className="banner banner-warn" role="alert">
+          <div className="banner banner-error" role="alert">
             <span>{error}</span>
-          </p>
+          </div>
         )}
         {facts === null && !error && <p className="lede">Loading what Keel has learned.</p>}
         {facts &&

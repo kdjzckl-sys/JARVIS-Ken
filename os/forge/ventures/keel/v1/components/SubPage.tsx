@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { Mark } from "./Icons";
+import { TopBar } from "./TopBar";
 
-// The frame for the secondary screens (Notifications, Connections, Weekly receipt): the brand as a
+// The frame for the secondary screens (Notifications, Connections, Weekly receipt): the lockup as a
 // way back to the queue, and the same links on every one, so the installed app (no browser back
 // button on iOS) never strands the user.
 
@@ -10,21 +10,17 @@ export type SubPageId = "settings" | "connections" | "receipt";
 const LINKS: Array<{ id: SubPageId; href: string; label: string }> = [
   { id: "connections", href: "/connections", label: "Connections" },
   { id: "settings", href: "/settings", label: "Notifications" },
-  { id: "receipt", href: "/receipt", label: "This week" },
+  { id: "receipt", href: "/receipt", label: "Weekly receipt" },
 ];
 
 export function SubPage({ current, title, lede, children }: { current: SubPageId; title: string; lede?: ReactNode; children: ReactNode }) {
   return (
     <div className="app">
-      <header className="topbar">
-        <a className="brand" href="/" aria-label="Back to your queue">
-          <Mark size={26} />
-          <span className="wordmark">Keel</span>
-        </a>
+      <TopBar linkHome>
         <a className="ghost-btn" href="/">
           Queue
         </a>
-      </header>
+      </TopBar>
       <main className="wrap">
         <nav className="subnav" aria-label="Keel settings">
           {LINKS.map((l) => (

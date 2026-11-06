@@ -1,30 +1,50 @@
 import type { Config } from "tailwindcss";
 
-// Tokens come from the council prototype (os/forge/ventures/keel/prototype/index.html).
-// The values live as CSS variables in app/globals.css; Tailwind only names them.
+// The brand kit's tokens (app/brand-tokens.css, a copy of os/forge/ventures/keel/brand/tokens.css).
+// The values live as CSS variables, so light and dark switch with the system; Tailwind only names them.
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        harbor: "var(--harbor)",
-        frame: "var(--frame)",
-        hull: "var(--hull)",
-        deck: "var(--deck)",
-        rope: "var(--rope)",
-        "rope-2": "var(--rope-2)",
-        foam: "var(--foam)",
-        mist: "var(--mist)",
-        fog: "var(--fog)",
-        brass: "var(--brass)",
-        "brass-ink": "var(--brass-ink)",
-        sky: "var(--sky)",
-        coral: "var(--coral)",
+        bg: "var(--k-bg)",
+        "bg-sunk": "var(--k-bg-sunk)",
+        surface: "var(--k-surface)",
+        "surface-raised": "var(--k-surface-raised)",
+        line: "var(--k-line)",
+        "line-strong": "var(--k-line-strong)",
+        ink: "var(--k-ink)",
+        "ink-2": "var(--k-ink-2)",
+        "ink-3": "var(--k-ink-3)",
+        accent: "var(--k-accent)",
+        "accent-hover": "var(--k-accent-hover)",
+        "on-accent": "var(--k-on-accent)",
+        "accent-text": "var(--k-accent-text)",
+        hold: "var(--k-hold)",
+        "hold-tint": "var(--k-hold-tint)",
+        kill: "var(--k-kill)",
+        "kill-tint": "var(--k-kill-tint)",
+        "fill-in": "var(--k-fill-in)",
+        "fill-in-ink": "var(--k-fill-in-ink)",
+        focus: "var(--k-focus)",
+        ballast: "var(--k-ballast)",
       },
       fontFamily: {
-        sans: ["var(--sans)"],
-        serif: ["var(--serif)"],
-        display: ["var(--display)"],
+        sans: ["var(--k-font-sans)"],
+        serif: ["var(--k-font-serif)"],
+      },
+      borderRadius: {
+        mark: "var(--k-radius-mark)",
+        control: "var(--k-radius-control)",
+        button: "var(--k-radius-button)",
+        card: "var(--k-radius-card)",
+        sheet: "var(--k-radius-sheet)",
+      },
+      transitionDuration: {
+        press: "var(--k-dur-press)",
+        state: "var(--k-dur-state)",
+        settle: "var(--k-dur-settle)",
+        tide: "var(--k-dur-tide)",
       },
     },
   },

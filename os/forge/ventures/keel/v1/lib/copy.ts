@@ -62,9 +62,9 @@ export function failedOutcome(executor: ExecutorName | null): string {
 // this block may say it was sent or moved (tests/console-logic.test.ts holds every one of them to
 // that).
 
-/** The top-bar chip for a real account. */
+/** The top-bar Permissions badge for a real account (brand/BRAND.md section 10). It opens the panel. */
 export function handoffChip(): { text: string; off: boolean } {
-  return { text: "Keel never sends", off: false };
+  return { text: "Read-only. Can't send.", off: false };
 }
 
 /** "If you approve: ..." for a real-source decision. */

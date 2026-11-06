@@ -8,6 +8,14 @@ source — they never enter `pipeline.md` and are never drafted to.
 approx. class year) + public source URL. All five, or it stays here.
 
 
+## 2026-11-06: two names logged from the EDGAR one-month delta; both fail on year
+
+| Name | Firm / seat | Seton Hall tie | Missing | Source | Cheapest unblock |
+|---|---|---|---|---|---|
+| **James M. Murphy, CFA** | T. Rowe Price (Baltimore): VP, Portfolio Manager, Fixed Income, tax-free high-yield strategy; chairs the Tax-Free High Yield Fund IAC; joined 2000 | **M.B.A. finance, Seton Hall** (B.S. finance, Delaware) | **MBA year** (not printed). Remote-only (Baltimore) | https://www.sec.gov/Archives/edgar/data/1567101/000119312526435616/d924302d485bpos.htm (Bridge Builder Trust 485BPOS, filed 2026-10-28) | A T. Rowe Price bio page or T. Rowe SAI that prints degree years |
+
+Veins closed this pass: the EDGAR fund-filing delta for 10-06 to 11-06 (6 hits; Murphy above is the one new markets name. Salzillo, SLC Management, also surfaced but is already in pipeline.md, so he is a re-surface, not a lead); search-engine phrase queries (saturated: every hit already logged).
+
 ## 2026-11-05: one name logged, one 11-04 row resolved as a duplicate
 
 | Name | Firm / seat | Seton Hall tie | Missing | Source | Cheapest unblock |

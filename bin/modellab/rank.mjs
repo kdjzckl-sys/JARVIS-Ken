@@ -102,6 +102,16 @@ for (const r of results) {
   const m = meta[r.ref];
   m.calls++;
   const s = slot(r.ref, r.family);
+  if (r.thinking) m.thinking = true;
+  if (r.cap) m.caps = [...new Set([...(m.caps || []), r.cap])];
+
+  if (r.starved) {
+    // Thinking used the whole budget and the caller got nothing: scored, and wrong (bench.mjs 2026-11-06).
+    m.starved = (m.starved || 0) + 1;
+    s.scored++;
+    continue;
+  }
+  if (r.ok && r.pass && r.outTok) m.maxOutPass = Math.max(m.maxOutPass || 0, r.outTok);
 
   if (!r.ok) {
     m.errors++;
@@ -166,6 +176,9 @@ for (const [ref, fams] of Object.entries(agg)) {
     const barred = [];
     if (m.hangs > 0) barred.push(`hung on ${m.hangs} call(s)`);
     if (m.fabricated && (fam === 'research' || fam === 'extract')) barred.push('fabricated on research.nofab');
+    // A model that starved at the cap it was benched at returns NOTHING at that cap (2026-11-06: two
+    // finance 10/10s, applied to cockpit routes at 700-1,100 tokens, returned HTTP 200 with empty content).
+    if (m.starved) barred.push(`starved ${m.starved}x at cap ${(m.caps || []).join('/')}: thinking ate the budget`);
 
     board[fam] = board[fam] || [];
     board[fam].push({
@@ -177,6 +190,11 @@ for (const [ref, fams] of Object.entries(agg)) {
       unscored: s.unscored || 0,
       reliability: Number(reliability.toFixed(3)),
       median_ms: med,
+      // Budget facts the apply step must check against the CALLER's cap, never assume.
+      thinking: Boolean(m.thinking),
+      min_tokens: m.maxOutPass || null,       // most completion tokens any PASS needed (a floor for the caller's cap)
+      benched_caps: m.caps || null,
+      starved: m.starved || 0,
       barred: barred.length ? barred : null,
     });
   }
@@ -190,16 +208,20 @@ for (const fam of Object.keys(board)) {
 console.log(`bench: ${path.relative(REPO_ROOT, dir)}`);
 console.log(`${Object.keys(meta).length} models, ${results.length} calls\n`);
 
-const famOrder = Object.keys(fleet.families).filter((f) => board[f]);
+// Every benched family prints, including ones no seat uses yet (e.g. finance, 2026-11-06).
+const famOrder = [...Object.keys(fleet.families).filter((f) => board[f]),
+  ...Object.keys(board).filter((f) => !fleet.families[f])];
 for (const fam of famOrder) {
-  console.log(`── ${fam.toUpperCase()}  ${fleet.families[fam].split(' - ')[0].slice(0, 72)}`);
-  for (const row of board[fam].slice(0, 6)) {
+  console.log(`── ${fam.toUpperCase()}  ${String(fleet.families[fam] || '(no seat uses this family yet)').split(' - ')[0].slice(0, 72)}`);
+  for (const row of board[fam].slice(0, 8)) {
     const bits = [
       row.det ? `det ${row.det}` : null,
       row.judge != null ? `judge ${row.judge}/10` : null,
       row.unscored ? `${row.unscored} UNSCORED` : null,
       `rel ${(row.reliability * 100).toFixed(0)}%`,
       row.median_ms != null ? `${row.median_ms}ms` : null,
+      row.thinking ? `THINKS, needs >=${row.min_tokens ?? '?'} tok` : (row.min_tokens ? `<=${row.min_tokens} tok` : null),
+      row.benched_caps ? `cap ${row.benched_caps.join('/')}` : null,
     ].filter(Boolean).join('  ');
     const flag = row.barred ? `  BARRED: ${row.barred.join('; ')}` : '';
     console.log(`   ${String(row.score).padStart(5)}  ${row.ref.padEnd(42)} ${bits}${flag}`);

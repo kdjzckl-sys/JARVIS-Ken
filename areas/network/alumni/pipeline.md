@@ -7388,3 +7388,52 @@ What was tried, so no future run re-derives it:
 ### Long-horizon observation
 
 None. Neither draft names a company of Kenneth's.
+
+
+## 2026-11-06: ZERO NET-NEW VERIFIED. A NEW VEIN (THE EDGAR ONE-MONTH DELTA) RETURNED 2 MARKETS NAMES; BOTH FAIL ON CLASS YEAR. DRAFTS DG (GLORY NUDGE) AND DH (CV FOLLOW-UP TO ADVANCEMENT)
+
+**Mode: source + draft.** **Sourcing failed: 0 net-new verified against a target of 5 to 10.** Two drafts written, both follow-ups to live sends. Sent count is still 0. Box at ~1.4 GB free, so no workers and no playwright.
+
+### What was tried
+
+- **EDGAR full-text delta, 2026-10-06 to 2026-11-06** ("Seton Hall University" across 485BPOS, 485APOS, 497, N-2, 424B3, N-1A, POS AM). Prior sweeps ended 10-06, so this window is new. **6 hits:** 3 Invesco muni unit trusts (SHU bond issues, noise), ODNB Financial 424B3 (Friedman, B.S. Education, out of tier), and **two markets seats, both logged to `unverified.md`:** **James M. Murphy, CFA** (T. Rowe Price, VP & PM, tax-free high-yield; MBA finance SHU; year not printed) and **Matthew Salzillo** (SLC Management, MD & PM, Treasuries/agencies/credit; B.S. Marketing, Stillman; year not printed). **The next delta window starts 2026-11-06.** Script: `C:/Users/lionelke/pirscript/efts.py <forms> <start> <end>` (outside the repo).
+- **8 web searches** (press-release phrasing, "MBA from Seton Hall" + MD, "B.S. in Finance from Seton Hall", Hall Street Fund / SMIF member bios, credit/research-analyst team pages): every hit was already in the file (Pezza, Dinnhaupt, Finkel) or had no SHU tie. **The search-engine phrase vein is saturated; stop running it.**
+
+### Why these two drafts
+
+No dated event is short on asks. The one open slot (Zoom B overflow, Tue 12-08 7:30pm) is already named in DF. So this pass writes the two follow-ups the live queue had no text for, instead of new first touches.
+
+### DRAFT DG: Cheryl Glory · Morgan Stanley, MD, Structured Products · WARM · LinkedIn message (after DE is accepted) · send **Tue 2026-11-24** only if DE went out 11-10 (or 11-17), was accepted, and got no reply · FOLLOW-UP TO DE
+
+- **Ask:** Zoom evenings C, **Wed 2026-12-09, 6pm ET, 30 min, two analysts.** **Fallback:** 15 min Thu 2027-02-04, 6pm ET. **Out:** "A no is fine too."
+- **Why her:** same as DE. She was on the O'Brien Colloquium program, and she's the only structured-products seat on the A/B/C rosters.
+- **Guardrails:** no class year (SHU prints both '87 and '91), no deal names. If DE slid to 11-17, DG slides to **Tue 12-01**. Not accepted by Wed 12-02 → `quiet`, next touch spring 2027. **No third touch.**
+- **257 / 300 characters:**
+
+> Ms. Glory, thank you for connecting. Holding Wed Dec 9 at 6pm ET for 30 minutes on Zoom with two Hall Street Fund analysts, on structured products. If December is full, 15 minutes Thu Feb 4 at 6pm ET works. A no is fine too. Kenneth Lionel, Hall Street Fund
+
+### DRAFT DH: Dorothy Lee · Seton Hall Advancement · INSTITUTIONAL ASK (route to Jim O'Brien '82) · email, **reply on the CV thread** (no new address) · send **Mon 2026-11-23** only if CV went out Mon 11-09 and got no reply · FOLLOW-UP TO CV
+
+- **Ask:** Spring Zoom (O'Brien), **Thu 2027-01-28, 6pm ET, 30 min, two analysts.** **Fallback:** 15 min Thu 2027-02-04, 6pm ET. **Out:** a one-line no, and no further follow-up this semester.
+- **Why him:** the Colloquium carries the O'Brien name (https://www.shu.edu/documents/jim-judy-o-brien-capital-markets-colloquium-bios.pdf), and his SHU profile puts his career in corporate bond and ABS trading (https://wsou.shu.edu/business/alumni-jim-obrien.html). The endowment-capital line comes from https://blogs.shu.edu/hallstreetfund/?p=180.
+- **Guardrails:** **before sending, match the length and framing to CV as sent.** If CV named something other than 30 minutes, use CV's number. Not a donor ask, and no request for contact data. No reply by Wed 12-09 → `quiet`, next touch spring 2027.
+
+> **Subject:** Re: (keep CV's subject line)
+>
+> Ms. Lee,
+>
+> I'm following up on my November 9 note. Hall Street Fund, Stillman's student-managed investment fund, is holding Thursday, January 28, 2027 at 6pm ET for a 30-minute Zoom conversation with Jim O'Brien '82. Two of our analysts would be on the call. We manage a live long-only portfolio that is part of the University endowment.
+>
+> We're asking for Mr. O'Brien specifically because the Capital Markets Colloquium carries his name, and his career ran through corporate bond and ABS trading, which is the side of markets our analysts see least.
+>
+> If Advancement can pass a short note to him, I'll send it to you ready to forward. If January 28 is too much, 15 minutes on Thursday, February 4 at 6pm ET works too. If this isn't something your office does, a one-line no is fine and I won't follow up again this semester.
+>
+> Kenneth Lionel
+> Equity Research Analyst & Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+### Long-horizon observation
+
+None. Neither draft names one of Kenneth's companies.
+
+**Correction (same pass, 2026-11-06):** Matthew Salzillo already appears 13 times in this file, so he's a re-surface of an existing name, not a new lead. His duplicate row was removed from `unverified.md`. The delta's net-new yield is **one** markets name (Murphy, unverified on year).

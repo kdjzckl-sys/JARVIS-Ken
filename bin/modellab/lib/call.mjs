@@ -131,29 +131,48 @@ export async function chat(providerId, model, opts = {}) {
     let j;
     try { j = JSON.parse(body); } catch { return { ok: false, kind: 'decode', status: res.status, error: 'response did not parse' }; }
 
-    let text = '', inTok = null, outTok = null;
+    // Thinking accounting (2026-11-06): a bench at 2,048 tokens crowned two THINKING models that then
+    // returned HTTP 200 with empty content on cockpit routes capped at 700-1,100 tokens - the hidden
+    // reasoning ate the budget. Every result now says whether the model thought, how much, and why it
+    // stopped, so a winner can't be applied to a route whose cap starves it (JARVIS, live revert).
+    let text = '', inTok = null, outTok = null, finish = null, thinkTok = null, reasoningChars = 0;
     if (p.shape === 'gemini') {
       const cand = (j.candidates || [])[0];
-      text = ((cand && cand.content && cand.content.parts) || []).map((x) => x.text).filter(Boolean).join('');
+      const parts = (cand && cand.content && cand.content.parts) || [];
+      text = parts.filter((x) => !x.thought).map((x) => x.text).filter(Boolean).join('');
+      reasoningChars = parts.filter((x) => x.thought).map((x) => x.text || '').join('').length;
       inTok = (j.usageMetadata && j.usageMetadata.promptTokenCount) ?? null;
       outTok = (j.usageMetadata && j.usageMetadata.candidatesTokenCount) ?? null;
+      thinkTok = (j.usageMetadata && j.usageMetadata.thoughtsTokenCount) ?? null;
+      finish = (cand && cand.finishReason) || null;
       // A candidate that finished with empty parts is a THINKING model that
       // spent its whole budget on hidden reasoning. That is a real fleet failure
       // mode (it is what breaks Hermes tool loops) - record it, do not score it
       // as a wrong answer.
       if (!text && cand && cand.finishReason) {
-        return { ok: false, kind: 'empty', status: res.status, error: 'finishReason=' + cand.finishReason + ', no text', inTok, outTok };
+        return { ok: false, kind: 'empty', status: res.status, error: 'finishReason=' + cand.finishReason + ', no text',
+          inTok, outTok, finish, thinkTok, reasoningChars, thinking: Boolean(thinkTok || reasoningChars) };
       }
     } else {
       const ch = (j.choices || [])[0];
-      text = (ch && ch.message && ch.message.content) || '';
-      if (!text && ch && ch.message && ch.message.reasoning_content) {
-        return { ok: false, kind: 'reasoning_only', status: res.status, error: 'returned reasoning_content but no content' };
-      }
+      const msg = (ch && ch.message) || {};
+      text = msg.content || '';
+      if (Array.isArray(text)) text = text.map((x) => (typeof x === 'string' ? x : (x && x.text) || '')).join('');
+      const reasoning = msg.reasoning_content || msg.reasoning || '';
+      reasoningChars = typeof reasoning === 'string' ? reasoning.length : JSON.stringify(reasoning).length;
+      finish = (ch && ch.finish_reason) || null;
       inTok = (j.usage && j.usage.prompt_tokens) ?? null;
       outTok = (j.usage && j.usage.completion_tokens) ?? null;
+      thinkTok = (j.usage && j.usage.completion_tokens_details && j.usage.completion_tokens_details.reasoning_tokens) ?? null;
+      if (!text && reasoningChars) {
+        return { ok: false, kind: 'reasoning_only', status: res.status,
+          error: `returned reasoning_content but no content (finish=${finish}; the budget went to hidden thinking)`,
+          inTok, outTok, finish, thinkTok, reasoningChars, thinking: true };
+      }
     }
-    if (!text) return { ok: false, kind: 'empty', status: res.status, error: 'no text in response' };
-    return { ok: true, status: res.status, text, inTok, outTok };
+    const thinking = Boolean(thinkTok || reasoningChars);
+    if (!text) return { ok: false, kind: 'empty', status: res.status, error: `no text in response (finish=${finish})`,
+      inTok, outTok, finish, thinkTok, reasoningChars, thinking };
+    return { ok: true, status: res.status, text, inTok, outTok, finish, thinkTok, reasoningChars, thinking };
   });
 }

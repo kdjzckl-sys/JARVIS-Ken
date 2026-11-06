@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorker";
 import { BRAND, iconUrl } from "@/lib/brand/icons";
+// Brand tokens first (a byte copy of brand/tokens.css, pinned by tests/brand-ui.test.ts), then the app sheet.
+import "./brand-tokens.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -31,14 +33,17 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // The night page in both themes: the browser chrome and the installed app's status band keep the
+  // waterline's color (BRAND.md section 6); the page itself follows the system below it.
   themeColor: BRAND.bg,
-  colorScheme: "dark",
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
+        <div className="statusbar-scrim" aria-hidden="true" />
         {children}
         <InstallPrompt />
         <ServiceWorkerRegistrar />
