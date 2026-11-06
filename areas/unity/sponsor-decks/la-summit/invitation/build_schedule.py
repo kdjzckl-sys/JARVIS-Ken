@@ -19,6 +19,7 @@ spec.loader.exec_module(S)
 CARDS = {
     "schedule": ("schedule.tpl.html", "schedule.html", "Unity-Trendsetters-LA-Schedule"),
     "prep": ("prep.tpl.html", "prep.html", "Unity-Trendsetters-LA-Before-the-Session"),
+    "advance": ("advance.tpl.html", "advance.html", "Unity-Trendsetters-LA-Leadership-Lab"),
 }
 
 
