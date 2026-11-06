@@ -2301,3 +2301,37 @@ Stale callback tier (items 1-17, Aug-28 through Sep-22 group): these have appear
 
 3. **[UNNAMED] Realtors 3 & 4** (proposal, intake 2026-11-05) — fragment: "UNNAMED. UNSIGNED. Kenneth verbal 2026-11-01: offered same 10-free-leads Stanton pilot. Cannot score (Fit=0) without company identity." Cannot advance until named.
 
+---
+## 2026-11-06 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 27 total with next_touch set. Top 10 by stage_val x days_overdue:
+
+1. **Blue Wolf Capital Partners LLC** — 70d overdue (next_touch 2026-08-28). (212) 488-1340. Vanessa Generelli, CFO. Intent=0. STALE CALLBACK — 6+ consecutive sweeps unchanged. DECIDE: one final attempt, then log terminal.
+2. **Stone-Goff Partners** — 70d overdue (next_touch 2026-08-28). 215-805-7634. Dave DeFelice. Intent=0. STALE CALLBACK.
+3. **Atlantic Westchester, Inc.** — 70d overdue (next_touch 2026-08-28). (914) 666-2268. Bud Hammer. Intent=0. STALE CALLBACK.
+4. **The Agency Rutherford** — 68d overdue (next_touch 2026-08-30). (201) 939-7500. Jennifer Darby Metzger. STALE CALLBACK.
+5. **O'Neill Logistics** — 67d overdue (next_touch 2026-08-31). 732-340-1200. Stephen Reilly. STALE CALLBACK.
+6. **MidCap Advisors, LLC** — 67d overdue (next_touch 2026-08-31). 212-722-6547. Douglas Hendrickson. STALE CALLBACK.
+7. **CSG Partners, LLC** — 66d overdue (next_touch 2026-09-01). (646) 867-2783. Patrick Fallon. STALE CALLBACK.
+8. **Levitt-Fuirst Associates, Ltd.** — 66d overdue (next_touch 2026-09-01). 914-457-4200. Ken Fuirst. STALE CALLBACK.
+9. **Thalle Industries, Inc.** — 66d overdue (next_touch 2026-09-01). (845) 896-5156. Glenn Pacchiana. STALE CALLBACK.
+10. **Clarion Capital Partners, LLC** — 65d overdue (next_touch 2026-09-02). (212) 821-0111. Jonathan Haas. STALE CALLBACK.
+
+Items 1-17 (Blue Wolf through Ed Ryan, 2026-08-28 through 2026-09-22 group) are confirmed stale callbacks — 6+ consecutive sweeps with no logged dial attempt. DECISION items, not call items. Remaining live overdue (not yet stale callback tier):
+- **Carollo Management** — 21d overdue (next_touch 2026-10-16). Anthony Carollo 718-366-6636. HPD lapse opener; multi-borough PM; compliance risk angle.
+- **TKR Property Services, Inc.** — 14d overdue (next_touch 2026-10-23). Howard Mandel (718) 788-7900. MDL s.325 compliance angle. Email sent 10-19 (howard@tkrmgmt.com). Urgency window expired 10-20; rent-recovery bar still live.
+
+**Stale deals** — thresholds applied: Contacted >10d = stale; Proposal >7d = stale; Meeting >5d = stale.
+
+- **Proposal (4):** Stanton — next_touch 2026-11-07 (tomorrow, NOT stale yet). Conroy (Commercial Capital Lender) — delivery-blocked (compute gap), no call warranted. Brown Harris Stevens NJ - Hoboken — stage discrepancy (see Signals). Sawyer Smith — unnamed, cannot advance.
+- **Meeting (1):** EFK Group — last logged activity ~2026-10-04 (63d stale). Log entry 2026-11-06 shows stage moved to lost (see Signals).
+- **Contacted (250):** Entire pool stale. Worst: 129d (June-30 wave). Most recent: TKR (2026-10-23) and Carollo (2026-10-16). Structural gap: follow-up discipline is the lever.
+
+**Signal changes (3):**
+
+1. **EFK Group** (meeting stage in deals.json) — log.csv 2026-11-06: "stage-change,lost,meeting,bmw:master,via /pipeline board, disqualified". Deals.json not yet updated — board still shows EFK at Meeting (1). Data inconsistency: apply stage=lost to deals.json manually.
+
+2. **Brown Harris Stevens NJ - Hoboken** (proposal stage in deals.json) — two conflicting log.csv entries today: (a) stage-change lost from meeting; (b) stage-change meeting from proposal. Net read per final entry: moved from proposal to meeting. Deals.json still shows proposal. Confirm and apply stage=meeting to deals.json.
+
+3. **Stanton Company REALTORS** (proposal) — next_touch 2026-11-07 (tomorrow). Trial UNSIGNED; no fee locked; Kenneth confirmed Stanton NEVER paid on 08-24 verbal close. Open question: "have the trial terms been put to him yet?" Pre-call prep needed today for tomorrow's touch.
+

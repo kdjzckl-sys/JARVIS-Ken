@@ -21,9 +21,39 @@ function firstJson(raw) {
   try { return JSON.parse(m[0]); } catch { return null; }
 }
 
+/**
+ * The LAST number in the text, as a float: "$50,000" -> 50000, "−600,000" -> -600000, "4.56." -> 4.56,
+ * "50k" -> 50000, "1.2m" -> 1200000. null when there is none. Last, because the system prompt asks for
+ * the final number only, and a model that shows its working anyway ends on its answer.
+ */
+function lastNumber(text) {
+  const t = String(text || '').replace(/[−‒–—]/g, '-').replace(/(\d),(?=\d{3}\b)/g, '$1');
+  const all = [...t.matchAll(/(-?)\s*\$?\s*(\d+(?:\.\d+)?)\s*([kKmM])?(?![\w.]*\d)/g)];
+  const re = /(-?)\s*\$?\s*(\d+(?:\.\d+)?)\s*([kKmM]\b)?/g;
+  let m, last = null;
+  while ((m = re.exec(t)) !== null) last = m;
+  void all;
+  if (!last) return null;
+  let v = Number(last[2]);
+  if (last[3]) v *= /k/i.test(last[3]) ? 1e3 : 1e6;
+  return last[1] === '-' ? -v : v;
+}
+
 function grade(task, text) {
   const e = task.expect;
   const raw = norm(text);
+
+  if (e.type === 'number') {
+    // Finance arithmetic (2026-11-06): the Interview Desk's model got a convexity add-back wrong by
+    // 10x ($5,000 for $50,000) while DV01 was right. `contains` can't see that, and it can't match
+    // "$50,000" against "50000" either. The sign counts: a price DROP of 600,000 is -600000.
+    const got = lastNumber(raw);
+    if (got === null) return { pass: false, detail: 'no number in the output' };
+    const want = Number(e.value);
+    const tol = e.tol_abs != null ? Number(e.tol_abs) : Math.abs(want) * (e.tol_rel != null ? Number(e.tol_rel) : 0.005);
+    const ok = Math.abs(got - want) <= tol;
+    return { pass: ok, detail: `${ok ? '' : 'WRONG: '}got ${got}, wanted ${want} (+/- ${tol})` };
+  }
 
   if (e.type === 'equals_ci') {
     const got = raw.replace(/[.!,"'`*]/g, '').trim().toLowerCase();
@@ -114,4 +144,4 @@ function grade(task, text) {
   return { pass: false, detail: `unknown expect type ${e.type}` };
 }
 
-export { grade, firstJson, stripFence };
+export { grade, firstJson, stripFence, lastNumber };

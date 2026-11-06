@@ -665,7 +665,7 @@ const MUTATIONS = [
     id: "u6",
     invariant: "no hand-off string says a real-source item was sent",
     tests: ["tests/handoff.test.ts"],
-    edits: [{ file: "lib/copy.ts", find: "  return `Addressed to ${to}. Opens in Gmail; you send it.`;", replace: "  return `Approved and sent to ${to}.`;" }],
+    edits: [{ file: "lib/copy.ts", find: "  return `Addressed to ${to}. To: from this thread's headers. Opens in Gmail; you send it.`;", replace: "  return `Approved and sent to ${to}.`;" }],
   },
   {
     id: "u7",
@@ -1072,11 +1072,97 @@ const MUTATIONS = [
     tests: ["tests/connections.test.ts"],
     edits: [
       {
-        file: "lib/connections.ts",
+        file: "lib/grant.ts",
         find: `    canSend: capabilities.some((c) => c.id === "send_mail" && c.via.length > 0),`,
         replace: `    canSend: false,`,
       },
     ],
+  },
+
+  // ---- ANGLE-2026-11-06: cannot-send panel (pg), open loops by role (lp), weekly receipt (rc)
+  {
+    id: "pg1",
+    invariant: "the panel's excess flag is the callback's own refusal test (mutant: hardcoded false)",
+    tests: ["tests/permissions.test.ts"],
+    edits: [{ file: "lib/grant.ts", find: `    excess: scopeViolation([...granted].join(" ")) === "excess_scopes",`, replace: `    excess: false,` }],
+  },
+  {
+    id: "pg2",
+    invariant: "the panel's proof can turn red (mutant: always the calm style)",
+    tests: ["tests/permissions.test.ts"],
+    edits: [{ file: "components/Permissions.tsx", find: "className={`perm-proof${proof.ok ? \"\" : \" is-bad\"}`}", replace: `className="perm-proof"` }],
+  },
+  {
+    id: "pg3",
+    invariant: "the proof prints the real send count (mutant: literal 0)",
+    tests: ["tests/permissions.test.ts"],
+    edits: [{ file: "lib/grant-copy.ts", find: "  return { text: `Sent by Keel: ${sentByKeel}, because it can't send.`, ok: sentByKeel === 0 };", replace: "  return { text: `Sent by Keel: 0, because it can't send.`, ok: true };" }],
+  },
+  {
+    id: "pg4",
+    invariant: "the console's account carries the STORED grant (mutant: hardcoded read-only list)",
+    tests: ["tests/permissions.test.ts"],
+    edits: [{ file: "lib/queue/repo.ts", find: `    grant: c ? describeGrant(c.scopes ?? []) : null,`, replace: `    grant: c ? describeGrant(["openid", "https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/calendar.readonly"]) : null,` }],
+  },
+  {
+    id: "lp1",
+    invariant: "code maps by relation BEFORE the model hint (mutant: relation step skipped)",
+    tests: ["tests/loops.test.ts"],
+    edits: [{ file: "lib/loops.ts", find: `    if (r) return { key: r.key, via: "relation" };`, replace: `    void r;` }],
+  },
+  {
+    id: "lp2",
+    invariant: "a stale or unknown hint is ignored (mutant: any hint trusted)",
+    tests: ["tests/loops.test.ts"],
+    edits: [{ file: "lib/loops.ts", find: `  if (typeof hint === "string" && roles.some((r) => r.key === hint)) return { key: hint, via: "hint" };`, replace: `  if (typeof hint === "string") return { key: hint, via: "hint" };` }],
+  },
+  {
+    id: "lp3",
+    invariant: "only an offered number maps back to a key (mutant: the raw answer is used as a key)",
+    tests: ["tests/loops.test.ts"],
+    edits: [{ file: "lib/model/prompts.ts", find: `  if (typeof answer !== "string" || !/^[1-9]$/.test(answer)) return null;`, replace: `  if (typeof answer === "string" && !/^[1-9]$/.test(answer)) return answer;` }],
+  },
+  {
+    id: "lp4",
+    invariant: "role labels stay inside the fence (mutant: listed in the trusted instructions)",
+    tests: ["tests/loops.test.ts"],
+    edits: [{ file: "lib/model/prompts.ts", find: "    instructions: `${header(\"triage\", ctx)}\\nClassify the email below. Respond with JSON only.`,", replace: "    instructions: `${header(\"triage\", ctx)}\\nAREAS: ${offered.join(\", \")}\\nClassify the email below. Respond with JSON only.`," }],
+  },
+  {
+    id: "lp5",
+    invariant: "a cleared tab disappears (mutant: empty tabs kept)",
+    tests: ["tests/loops.test.ts"],
+    edits: [{ file: "lib/loops.ts", find: `    if (!ds?.length) continue;`, replace: `    if (!ds) { out.push({ key: t.key, label: t.label, count: 0, oldestDays: 0, ids: [] }); continue; }` }],
+  },
+  {
+    id: "rc1",
+    invariant: "loops closed counts replies and follow-ups only (mutant: calendar moves too)",
+    tests: ["tests/receipt.test.ts"],
+    edits: [{ file: "lib/receipt.ts", find: `       count(*) filter (where kind in ('reply', 'nudge') and status in ('handed_off', 'killed', 'approved', 'executed')`, replace: `       count(*) filter (where status in ('handed_off', 'killed', 'approved', 'executed')` }],
+  },
+  {
+    id: "rc2",
+    invariant: "quiet loops are aged from the mail, not from the draft (mutant: created_at)",
+    tests: ["tests/receipt.test.ts"],
+    edits: [{ file: "lib/receipt.ts", find: "const LOOP_START = `coalesce((context->>'occurredAt')::timestamptz, created_at)`;", replace: "const LOOP_START = `created_at`;" }],
+  },
+  {
+    id: "rc3",
+    invariant: "the week's cost is exactly 7 UTC days of the ledger (mutant: 8)",
+    tests: ["tests/receipt.test.ts"],
+    edits: [{ file: "lib/receipt.ts", find: `  const fromDay = utcDay(new Date(now.getTime() - (RECEIPT_WINDOW_DAYS - 1) * 86_400_000));`, replace: `  const fromDay = utcDay(new Date(now.getTime() - RECEIPT_WINDOW_DAYS * 86_400_000));` }],
+  },
+  {
+    id: "rc4",
+    invariant: "the receipt log is insert-once (mutant: update granted to keel_user)",
+    tests: ["tests/receipt.test.ts"],
+    edits: [{ file: "supabase/migrations/20261107000200_keel_weekly_receipts.sql", find: `grant select, insert, delete on keel.weekly_receipts to keel_user;`, replace: `grant select, insert, update, delete on keel.weekly_receipts to keel_user;\ncreate policy weekly_receipts_own_update on keel.weekly_receipts for update to keel_user using (user_id = (select keel.current_user_id()));` }],
+  },
+  {
+    id: "rc5",
+    invariant: "only Sunday from 18:00 local is logged (mutant: any day)",
+    tests: ["tests/receipt.test.ts"],
+    edits: [{ file: "lib/receipt-log.ts", find: `    if (clock.weekday !== 0 || clock.minutes < RECEIPT_FROM) continue;`, replace: `    void RECEIPT_FROM;` }],
   },
   {
     id: "pw9",

@@ -206,7 +206,9 @@ export interface UntrustedField {
     | "SENDER_IS_KEY_PERSON"
     // Profile extraction input (metadata only: names, addresses, subject lines).
     | "PEOPLE"
-    | "SUBJECTS";
+    | "SUBJECTS"
+    // Triage: the user's role labels, numbered (mail-derived, so fenced).
+    | "USER_AREAS";
   value: string | null | undefined;
   limit: number;
   multiline?: boolean;

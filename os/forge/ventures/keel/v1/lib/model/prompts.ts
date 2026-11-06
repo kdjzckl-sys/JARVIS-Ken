@@ -209,7 +209,7 @@ export function triageRequest(input: InboundEmailInput, ctx: PromptContext, area
       { label: "SUBJECT", value: input.subject, limit: SUBJECT_MAX },
       { label: "BODY", value: input.body, limit: BODY_MAX, multiline: true },
       ...(offered.length
-        ? [{ label: "USER_AREAS", value: offered.map((a, i) => `${i + 1}. ${cleanSingleLine(a, 40)}`).join("\n"), limit: 400, multiline: true }]
+        ? [{ label: "USER_AREAS" as const, value: offered.map((a, i) => `${i + 1}. ${cleanSingleLine(a, 40)}`).join("\n"), limit: 400, multiline: true }]
         : []),
     ]),
     schema: triageSchema(offered.length),
