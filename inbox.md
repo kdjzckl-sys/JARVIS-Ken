@@ -463,3 +463,4 @@ All gate checks on the HVAC batch were confirmed clean on Nov 1 and Nov 3. No re
 [2026-11-06 17:19] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-06T17-15-32.log) (turns=18, cost=$0.9258)
 - [2026-11-06 17:25] feed-puller dropped 5 new clipping(s) into the triage queue
 - [2026-11-06 17:27] [CLIP-REVIEW] **Integrating Triaxial IMU Sensors and Ensemble Learning for Effective Parkinson Disease Severity Classification** -- auto-ingest returned no verdict (`SKIPPED — low signal, no live thread, any stub would be a disconnected orphan.`), run `/ingest 2026-11-06-integrating-triaxial-imu-sensors-and-ensemble-learning-for-e` manually
+[2026-11-06 17:29] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-06-hunter-daily.md (turns=23, cost=$2.3774)

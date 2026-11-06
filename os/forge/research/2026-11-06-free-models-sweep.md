@@ -31,6 +31,30 @@ Bench next (deterministic, no Claude tokens):
 `node bin/modellab/bench.mjs --models "nvidia:mistralai/mistral-large-4-1t-a52b,nvidia:nvidia/nemotron-3-ultra-550b-a55b,gemini:gemini-3.5-flash-lite,gemini:gemini-3.5-flash,nvidia:google/diffusiongemma-26b-a4b-it"`
 (held today: the box ran 85-95% commit and the disk hit 0 MB).
 
+### Finance arithmetic (added 2026-11-06 on JARVIS's flag; bench `runtime/modellab/bench/2026-11-06T22-22-06`)
+JARVIS reported that the S&T Interview Desk's model (`google/diffusiongemma-26b-a4b-it`) got a convexity add-back wrong by 10x in a live
+lesson ($5,000 vs 0.5 x 100 x 0.01^2 x $10M = $50,000) while DV01 was right. The battery had no finance task, and `contains`
+grading can't see a 10x slip, so: a new `number` grader (last number in the output; $, commas, unicode minus and k/m handled;
+sign graded; 0.5% default tolerance; `bin/modellab/lib/grade.mjs`) and five finance tasks (DV01, convexity adjustment, total
+price change with sign, put-call parity, expected value). Tests: `node bin/tests/test-modellab-finance.mjs` 8/8, grader mutants
+7/7 caught, and every battery answer is recomputed from its formula in the test.
+
+Each model ran each task twice (n=2: a small sample; read it as a screen, not a ranking).
+| score | median | model |
+|---|---|---|
+| 10/10 | 1.9 s | gemini:gemini-3.5-flash |
+| 10/10 | 2.2 s | gemini:gemini-2.5-flash |
+| 10/10 | 3.2 s (tails 18-38 s) | nvidia:nvidia/nemotron-3-ultra-550b-a55b |
+| 10/10 | 3.8 s | nvidia:nvidia/nemotron-3.5-lightning-30b-a3b |
+| 10/10 | 4.6 s | nvidia:mistralai/mistral-large-4-1t-a52b |
+| 7/10 | 0.7 s | **nvidia:google/diffusiongemma-26b-a4b-it (the Interview Desk, Kenny /markets and lambo scripts today)**: put-call parity wrong both runs (2.42, 2.44 vs 4.56), DV01 wrong once |
+| 6/10 | 0.7 s | gemini:gemini-3.5-flash-lite: convexity total (-645,000) and expected value (170, 160) wrong |
+| 0/10 | 0.4 s | mistral:ministral-14b-latest: every task wrong. It tops the scout's latency table, which shows why latency alone mustn't pick a model |
+
+**Moving the Desk's model is a routing call (Kenneth, via /council), not ANVIL's or JARVIS's.** The smallest change is the same
+provider: `nvidia/nemotron-3.5-lightning-30b-a3b` (10/10 here, 100% on the 08-30 deterministic bench, 3.8 s), so no new egress.
+The Gemini 10/10s are faster, but Gemini's free tier trains on input, which matters if a Desk session carries anything about Kenneth.
+
 ## 3. Broken today (a listing is not an entitlement)
 - **Listed, but 404:** nvidia `moonshotai/kimi-k2.6`, `nvidia/nemotron-3-super-120b-a12b`, `nvidia/llama-3.1-nemotron-ultra-253b-v1`.
 - **Hung twice (45 s, then 60 s): barred by modellab's hard gate:** nvidia `openai/gpt-oss-20b`, `z-ai/glm-5.3-flash`.
