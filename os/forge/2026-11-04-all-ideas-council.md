@@ -204,3 +204,7 @@ Status values: queued / clerk / seats / tally / verdict / done.
   across claude.exe; the 18:36 pids 19108/5580 are gone). The defense-intel clerk was never dispatched (run dir still holds only PITCH.md).
   18:49: **AC Online, battery 12%, 909-1,261 MB free, commit 72-76%** (pulse DANGER). Clerk HELD. Push relay re-armed (open ritual);
   two-read watch armed (AC + >=1,500 MB twice, 30 s apart, 90-min cap). **Resume point unchanged: defense-intel CLERK.**
+  18:59 the watch CLEARED (1,682 MB, AC). 19:00 re-check 1,659 MB, commit 93.9%, battery 28% on AC: **defense-intel CLERK DISPATCHED**
+  (exact template: MODE: CLERK / RUN DIR os/forge/ventures/defense-intel/council/2026-11-04 / ROUND: 1). Seal helper rebuilt as
+  scratchpad scripts/seal.py (seal/unseal/status; ledger .sealed-<date>/hashes.json); tested on copies: autism graham hash reproduced
+  (02a29463...), a mislabeled seat refused. If the clerk dies with no FACTS.md, re-dispatch it fresh; a partial FACTS.md gets deleted first.
