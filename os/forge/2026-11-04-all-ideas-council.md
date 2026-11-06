@@ -216,3 +216,8 @@ Status values: queued / clerk / seats / tally / verdict / done.
   **Resume point unchanged: defense-intel CLERK.**
   19:22:37 the watch CLEARED (1,550 MB, AC). 19:22:51 re-check 1,814 MB, commit 87.1%, battery 33% on AC: **defense-intel CLERK RE-DISPATCHED
   (fresh)**, exact template. If it dies with no FACTS.md, re-dispatch fresh; delete a partial FACTS.md first.
+  19:32 defense-intel FACTS.md done (42 cites, 7 UNSOURCED; 9.7 min, ~190k tokens). No pitch corrections: $58.0B / $137.4B = 42%, 20 tickers,
+  ~90-day lag and NO-READ all match. Clerk flags: ForcedAlpha sells a live ticker-mapped DoD tape (Pro $299/mo); HighGround $6.5M seed 06-17;
+  FPDS.gov folded into SAM.gov 02-24; the 12-15 kill check exists only as "proposed" in TEST-PLAN, not in decisions/; landing page has
+  "[CONTACT TBD]" and no form. 19:33: 1,342 MB free (BELOW), commit 88%, AC 50%: **seat 1 graham HELD** on the two-read watch.
+  Seal dir will be os/forge/ventures/defense-intel/council/.sealed-2026-11-04/. **Resume point: defense-intel seat 1 graham (sealed 0/7).**
