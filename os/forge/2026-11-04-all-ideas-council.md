@@ -249,3 +249,6 @@ Status values: queued / clerk / seats / tally / verdict / done.
   **Resume point: defense-intel seat 6 hoffman (sealed 5/7: graham, thiel, bezos, jobs, andreessen).** Nothing in flight.
   The watch CLEARED; re-check 1,544 MB, commit 95.1%, AC 100%: **seat 6 hoffman DISPATCHED** (exact template; run dir held only PITCH + FACTS).
   If it dies with no r1-hoffman.md, re-dispatch fresh.
+  11:24 SEALED r1-hoffman.md sha256 c6d3a935ea9952fb46cc02e0934020a3b5d241e541fc807de3c66165ebdba827 (pre = post); vote block valid
+  (evidence x9). ~96k tokens, 3.4 min. Watch CLEAR (2,025 / 2,081 MB, commit 93%, AC 100%): **seat 7 musk DISPATCHED**.
+  **Resume point if this dies: defense-intel seat 7 musk (sealed 6/7).** Then unseal, restate check, tally, VERDICT, --apply (advisory).
