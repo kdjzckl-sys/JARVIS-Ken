@@ -2,8 +2,16 @@ import { type Db, withUser } from "../db/client";
 import { isAllowedPushEndpoint } from "./validate";
 
 // Web Push. The payload never carries mail content: push services (Apple, Google, Mozilla,
-// Microsoft) are third parties, so a push says only "N decisions drafted, nothing sent".
+// Microsoft) are third parties, so a push carries counts only (lib/push/notify.ts holds the copy).
 // iOS requires every push to show a notification, and the service worker always does.
+//
+// Cleanup of subscriptions that can no longer be delivered to, on every send:
+//   * 404 / 410 from the push service: the subscription is gone. Deleted at once.
+//   * the browser's own expirationTime has passed: deleted before anything is sent to it.
+//   * MAX_CONSECUTIVE_FAILURES refusals in a row (any other 4xx, e.g. a 403 after a VAPID key
+//     change): deleted. A success resets the count. 429 and 5xx are the push service's trouble,
+//     not the subscription's, and count for nothing.
+//   * an endpoint that fails the allowlist (stored before a rule tightened): deleted, never POSTed to.
 
 export interface PushPayload {
   title: string;
@@ -23,6 +31,13 @@ export interface PushTransport {
   send(sub: StoredSubscription, payload: string): Promise<number>;
 }
 
+export const MAX_CONSECUTIVE_FAILURES = 5;
+
+interface SubRow extends StoredSubscription {
+  id: string;
+  expires_at: Date | string | null;
+}
+
 export class PushSender {
   constructor(private readonly transport: PushTransport | null) {}
 
@@ -30,19 +45,20 @@ export class PushSender {
     return this.transport !== null;
   }
 
-  /** Delivers to every subscription of the user. Returns how many push services accepted it. */
-  async notifyUser(db: Db, userId: string, payload: PushPayload): Promise<number> {
+  /** Delivers to every live subscription of the user. Returns how many push services accepted it. */
+  async notifyUser(db: Db, userId: string, payload: PushPayload, now: Date = new Date()): Promise<number> {
     if (!this.transport) return 0;
     const subs = await withUser(db, userId, (tx) =>
-      tx.query<StoredSubscription & { id: string }>(
-        "select id, endpoint, p256dh, auth from keel.push_subscriptions where user_id = $1",
-        [userId],
-      ),
+      tx.query<SubRow>("select id, endpoint, p256dh, auth, expires_at from keel.push_subscriptions where user_id = $1", [userId]),
     );
     const body = JSON.stringify(payload);
     let delivered = 0;
     for (const sub of subs.rows) {
-      if (!isAllowedPushEndpoint(sub.endpoint)) continue;
+      const expired = sub.expires_at !== null && new Date(sub.expires_at).getTime() <= now.getTime();
+      if (expired || !isAllowedPushEndpoint(sub.endpoint)) {
+        await this.remove(db, userId, sub.id);
+        continue;
+      }
       let status: number;
       try {
         status = await this.transport.send(sub, body);
@@ -50,15 +66,30 @@ export class PushSender {
         continue;
       }
       if (status === 404 || status === 410) {
-        await withUser(db, userId, (tx) => tx.query("delete from keel.push_subscriptions where id = $1", [sub.id]));
+        await this.remove(db, userId, sub.id);
       } else if (status >= 200 && status < 300) {
         delivered++;
         await withUser(db, userId, (tx) =>
-          tx.query("update keel.push_subscriptions set last_success_at = now() where id = $1", [sub.id]),
+          tx.query("update keel.push_subscriptions set last_success_at = $2::timestamptz, failure_count = 0 where id = $1", [
+            sub.id,
+            now.toISOString(),
+          ]),
         );
+      } else if (status >= 400 && status < 500 && status !== 429) {
+        const r = await withUser(db, userId, (tx) =>
+          tx.query<{ failure_count: number }>(
+            "update keel.push_subscriptions set failure_count = failure_count + 1, last_failure_at = $2::timestamptz where id = $1 returning failure_count",
+            [sub.id, now.toISOString()],
+          ),
+        );
+        if ((r.rows[0]?.failure_count ?? 0) >= MAX_CONSECUTIVE_FAILURES) await this.remove(db, userId, sub.id);
       }
     }
     return delivered;
+  }
+
+  private async remove(db: Db, userId: string, id: string): Promise<void> {
+    await withUser(db, userId, (tx) => tx.query("delete from keel.push_subscriptions where id = $1", [id]));
   }
 }
 
@@ -72,6 +103,8 @@ export async function webPushTransportFromEnv(env: NodeJS.ProcessEnv = process.e
   return {
     async send(sub, payload) {
       try {
+        // web-push signs a VAPID JWT (ES256, aud = the endpoint's origin, sub = VAPID_SUBJECT) on
+        // every send and encrypts the payload to the subscription's p256dh/auth (RFC 8291).
         const res = await webpush.sendNotification(
           { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
           payload,
@@ -87,6 +120,7 @@ export async function webPushTransportFromEnv(env: NodeJS.ProcessEnv = process.e
   };
 }
 
+/** Kept for existing callers and tests; the copy lives in lib/push/notify.ts. */
 export function draftedPayload(count: number): PushPayload {
   return {
     title: "Keel",

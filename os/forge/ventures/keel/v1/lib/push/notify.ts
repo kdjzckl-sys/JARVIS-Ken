@@ -194,7 +194,7 @@ export function reconsentPayload(endsAt: Date, timeZone: string): PushPayload {
   }
   return {
     title: "Reconnect Google soon",
-    body: `Google ends Keel's access ${when}. Reconnect to keep Keel reading. Nothing was sent.`,
+    body: `Keel's Google access ends ${when}. Reconnect to keep Keel reading.`,
     tag: "keel-reconsent",
     url: "/connections",
   };
