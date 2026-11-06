@@ -1,11 +1,11 @@
 ---
 area: network
 owner: extro
-last_pass: 2026-11-04
-next_pass: 2026-11-05
+last_pass: 2026-11-06
+next_pass: 2026-11-07
 crm_status: live
 frontmatter_note: "TERMINATED 2026-09-18. This file opened with `---` on line 1 and had NO closing delimiter - `grep '^---$'` returned only line 1 and line 4798, and 4798 is a horizontal rule inside a prose section. **This file has never had parseable frontmatter.** Every number below has been read by agents as prose and by no parser at all, which is exactly how a wrong `sends_ever` sat here unchallenged. The closing `---` was added this pass."
-contacts_total: 682     # RE-COUNTED FROM DISK 2026-11-04 23:59 (.md in contacts/ minus README). +3 this re-fire: ashley-stamboulian, soeun-nam, joe-meyers. Re-derive, don't increment.
+contacts_total: 690     # RE-COUNTED FROM DISK 2026-11-06 daily pass (.md in contacts/ minus README). +3 sourced: terrell-anderson, ryan-logan, zeena-bazzaz (+2 earlier today by goal-run: ray-brugueras, sadie-owens). Re-derive, don't increment.
 sends_ever_by_extro: 0   # Messages DRAFTED BY THIS AGENT that Kenneth has sent: ZERO, after 55 passes. Only Kenneth's hand changes this. THIS is what the old `sends_ever: 0` was actually measuring.
 sends_ever_by_kenneth: 5 # Messages KENNETH SENT HIMSELF that are recorded in this CRM: FIVE. Re-derived from disk 2026-09-18 - `first_touch` is non-empty on albert-savastano, anthony-rizzo, chris-bracco, david-bradley, ryan-mcneilly. **The single `sends_ever: 0` field was REPLACED by these two because one number cannot carry both meanings and the collapse produced a FALSE BRIEF.** The 09-17 comment read "0 of 247 files carry a non-empty `first_touch`" while `contacts_total` in the same block read 257 - a copied-forward 09-11 denominator asserted as a fresh re-derivation (les-00012). Timestamps pin it: the five files were written 2026-09-17 11:40; the brief denying they exist was written 2026-09-17 17:56. Six hours apart, same day, same agent. From that false zero the brief derived "no contact can have lapsed", which is why a 255-day-dormant Santander MD who had taken Kenneth's phone call appeared on no overdue list.
 overdue: 75          # RE-DERIVED 2026-10-04 by script (`next_touch` < 2026-10-04).
@@ -13,15 +13,15 @@ sendable_now: 41     # 63 overdue, minus 21 class-3 (unmet prerequisite: 16 with
 dated_touches: 213   # 209 (re-derived 2026-09-25) + 4 net-new 2026-09-29, all dated. Not re-derived whole this pass.
 undated: 76          # 285 - 209.
 blocked: 110         # 109 (re-derived 2026-09-25) + john-panin (house-order behind gabe-russell), 2026-09-29.
-lane_distribution: "s-and-t 217 | auctus 48 | college 26 | alt-ego 23 | faculty 18"  # re-derived 2026-10-05 by script. `work` and `personal` still ZERO.
+lane_distribution: "s-and-t 443 | college 71 | faculty 56 | auctus 50 | personal 39 | alt-ego 27 | finance 4"  # RE-DERIVED BY SCRIPT 2026-11-06 from `network:`.
 reachable: 199       # `channel_verified: verified` re-derived 2026-09-29: verified 199 | routed 33 | pattern 20 | none 37. All 4 net-new entered verified.
 reachable_email: 106 # Frontmatter-scoped count of non-empty `email:`, RE-DERIVED FROM DISK 2026-09-22. 101 -> 106. Five of this pass's seven carry a retrieved personal address; the other two are a public LinkedIn profile URL and a published X handle.
-st_tier_split: "md 71 | analyst 62 | vp 46 | associate 24 | empty 14 | faculty 4"  # 2026-10-05 script count + 4 associate this pass (youngberg, xu, collazo, tscherednikov), 0 md. Not re-derived whole by script this pass.
+st_tier_split: "md 154 | analyst 104 | vp 80 | associate 48 | c-suite 22 | empty 16 | recruiter 9 | director 5 | faculty 4 | unknown 1"  # RE-DERIVED BY SCRIPT 2026-11-06 from `tier:` on every network: s-and-t file. md share 34.8%.
 entry_split: "sourced 275 | directed 10 | warm 6"  # RE-DERIVED FROM DISK 2026-09-22. All seven net-new entered `sourced`. **16 files still carry an `entry:` value `CRM-SPEC.md` does not declare** (`directed`, `warm`); one file carries no `entry:` at all, so this line does not sum to `contacts_total` - re-derive before quoting it. Spec lagging practice, Kenneth's call.
 entry_known: 0       # STILL ZERO after 55 passes (les-00002, first raised 2026-08-24). Unchanged and unadjudicated.
 work_personal_lanes: absent  # `work` and `personal` have never held a single file. Kenneth has professors, a WOW sales team, a manager, teammates and classmates. None is in this CRM. Oldest unaddressed structural gap on the board; three fields and five minutes of his time, not a sourcing problem.
 channel_pass: 2026-09-22  # Channel-retrievability applied as a SOURCING FILTER for the second consecutive pass. Its value showed up this pass as ABANDONMENT SPEED - four whole houses died before a gate field was ever checked.
-drafts_this_pass: 11  # 2026-11-04: 8 at 04:14 (queue + Part B) + 3 at the 23:59 re-fire (ashley-stamboulian, soeun-nam, joe-meyers first touches). Nothing sent.
+drafts_this_pass: 5  # 2026-11-06 daily: 2 queue drafts fixed in place (topczewski, allan-garcia) + 3 Part B first touches (terrell-anderson, zeena-bazzaz, ryan-logan). Nothing sent.
 date_moves_this_pass: 5  # 2026-10-04: albert-savastano 10-02->10-05, john-novak 10-19->10-06, aidan-kelly 10-23->10-22, danielle-zanzalari 09-18->10-21, paul-dimauro-jr 10-22->11-03.
 most_saturated_house: "J.P. Morgan, 10 files"  # NEW FIELD 2026-09-18, counted from disk. The 09-17 brief called 437 Madison Avenue "the most saturated house in the CRM at seven files." **It is the most saturated ADDRESS, not house.** J.P. Morgan holds 10 (12 folding in `JPM Priv. Bank`), NY Fed 7, Santander 8 and HSBC 3 as of this pass, NYC Comptroller 6. **J.P. Morgan had ZERO house-level spacing applied until this pass.**
 tier_enum_too_narrow: "FOUR non-enumerated ranks hit in two days."  # NEW FIELD 2026-09-18. `contacts/README.md` enumerates `analyst | associate | vp | md | recruiter`. Titles actually sourced do not fit it: `ed` (09-17, 3 files, repaired to vp) | `director` (09-18, albert-savastano, repaired to vp) | `Portfolio Analyst` at TWELVE years tenure (michael-porcaro - title says analyst-grade, tenure says senior) | `AVP` / Assistant Vice President (mark-janiak - explicitly *assistant to* the VP rank, not a variant of it). **Standing rule applied in every case: derive DOWNWARD from the verified title and record the gap. Deriving upward infers a seniority the source does not state.** Every one of these is currently being patched by hand in an individual file's prose, which does not survive into any rollup. **This belongs in `contacts/README.md` as a documented mapping table.** Kenneth's call, not extro's.
@@ -30,6 +30,14 @@ pirate_handoff_pending: "Jason Lane - CCO, Santander US Capital Markets. JD Seto
 ---
 
 # Network
+
+## DAILY 2026-11-06 (extro): 3 sourced (analyst/associate/vp, 0 md), 5 drafts, and the sending is still the bottleneck
+
+**Queue (8 moves + 23 follow-ups, `connect/drafts/2026-11-06.md`).** Two drafts fixed in place, because their call days had passed unsent. **Topczewski**: thread re-read, nothing since 03-17, so the 10-27 draft never went out; it now goes Mon 11-09 with calls offered Tue 11/17 or Thu 11/19. **Allan Garcia**: trimmed under 60 words, and the 10-minute ask the gate called a CLICHE is now a one-line question; goes Mon 11-09. **Zanzalari**: the intro move was refused again; the direct email is unchanged and re-dated to Tue 11-10. **Held:** Couch (the report-back depends on the Kahn email, which is still staged, not sent), Morgan Stanley inbox (window closed; Michelle Tong is the real door, 11-16), Brugueras and Owens (no desk on file, so Kenneth reads it off their profiles), and Zychowicz (still behind Freeman). **The 23 follow-ups all already have text on the 11-04 sheet and show 0 sent. Thayyar is 29 days overdue after 9 re-issues.**
+
+**Sourced (A): 3, all `s-and-t`, first-party pages retrieved 11-06.** Terrell Anderson (ClearBridge, AVP Trader, centralized desk since 2018; associate) and Ryan Logan (ClearBridge, VP Trader, ex-Cowen cross-asset sales trader; vp) are on the same desk; Head of Trading Collier (md) was skipped because two juniors were reachable. Zeena Bazzaz (Jupiter AM, trading analyst, a 2026 TRADE Rising Star; analyst; low priority, London). **Split: analyst 1 / associate 1 / vp 1 / md 0, so the quota is met.** No Seton Hall alum found. Rejections are in the brief.
+
+**Part B: 3 connection notes, 256 to 299 characters** (Anderson 11-10, Bazzaz 11-12, Logan 11-17, so the ClearBridge pair lands a week apart). **CRM, re-derived from disk:** 690 files; s-and-t tiers md 154 | analyst 104 | vp 80 | associate 48 | c-suite 22 | empty 16 | recruiter 9 | director 5 | faculty 4 | unknown 1 (md 34.8%). **Brief:** `JARVIS/wiki/raw/agents/extro/2026-11-06-extro-daily.md`. Nothing sent.
 
 ## DAILY 2026-10-19 (extro): 4 sourced, 4 new drafts, and the unsent backlog is now the bottleneck
 

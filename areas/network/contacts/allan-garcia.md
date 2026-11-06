@@ -13,7 +13,7 @@ sourced: "2026-10-06"
 first_touch: ""
 planned_first_touch: 2026-10-26
 last_touch: ""
-next_touch: 2026-10-26
+next_touch: 2026-11-09
 priority: "medium"
 pirate_overlap: false
 email: ""
@@ -79,21 +79,23 @@ If no reply 7 days after the actual send, stop. LinkedIn silence carries near-ze
 
 - 2026-10-06: Entered from the LinkedIn export (1st-degree, never messaged). LinkedIn message drafted. Nothing sent.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch), Kenneth's 10-10 BBVA order: ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft's 10/20-10/21 days moved with the send. Old draft retired, not deleted. Send 10-09 -> 10-26 (a BBVA-email-free day; Denzel first 10-15). Gate vp: SEND. Nothing sent.
+- 2026-11-06 — Fixed in place (connect queue linkedin_note, open_draft): never sent; call days 10/29 + 11/4 had passed; 61 words over the 60 cap; the gate flagged the '10 minutes' ask as CLICHE. Now a one-line question with the phone call offered second (Tue 11/17 / Wed 11/18). Send Mon 11-09. Nothing sent.
 
 ## Notes
 
 Send after Denzel (10-07) so two BBVA LinkedIn messages don't land on the same day.
 
-## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-10-26)
+## Draft - call ask, LinkedIn message, 2026-10-15 (send 2026-11-09; trimmed + re-dated in place 2026-11-06)
 
 **Channel:** LinkedIn DM to an existing 1st-degree connection (never messaged). Kenneth sends by hand.
 **Last real exchange on file:** None. Connected since April, never messaged.
 
 ```
-Hey Allan, trade finance sales inside BBVA's Institutional Client Group is a part of the floor I can't picture yet, in a year when BBVA CIB posted record first-half revenue. I'm a Seton Hall sophomore in Math Finance aiming at markets. Could I call you for 10 minutes Thu 10/29 or Wed 11/4 on what problem a client usually brings you?
+Hey Allan, trade finance sales inside BBVA's Institutional Client Group is a part of the floor I can't picture, in a year when BBVA CIB posted record first-half revenue. I'm a Seton Hall sophomore in Math Finance aiming at markets. What problem does a client bring you first? Phone works too, Tue 11/17 or Wed 11/18.
 ```
 
-*Length (len(), 2026-10-15):* 334 characters, 61 words.
+*Length (len(), 2026-11-06):* 316 characters, 56 words (was 334 / 61 on 10-15).
+*Gate, 2026-11-06 (score.py --stdin --level vp): stdin vp 10 0% 59 2m REWRITE. Flags: * ANCHOR (cannot judge: no facts on file for this recipient): nothing here is true only of*
 *Gate, 2026-10-15 (score.py --level vp): MASS 35 / SIGNAL 84 / boilerplate 0% / SEND.*
 Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 **Follow-up:** If no reply 7 days after it actually goes out, stop. Do not nudge a VP twice on LinkedIn.

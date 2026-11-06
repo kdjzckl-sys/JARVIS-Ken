@@ -11,7 +11,7 @@ sourced: 2026-09-11
 first_touch: ""
 planned_first_touch: 2026-10-21
 last_touch: ""
-next_touch: 2026-10-21  # re-dated 2026-10-04 (connect queue). Direct school email, NOT an intro via Schild.
+next_touch: 2026-11-10  # re-dated 2026-11-06 (connect queue; the 10-21 send never went out). Direct school email, NOT an intro via Schild.
 tier: faculty
 headline: "Stress-testing econometrics — where the classroom version stops"
 template: faculty-t1
@@ -250,3 +250,4 @@ follow-up if there is no reply, never a second cold email; nothing sends itself.
 - "Best regards, Kenneth Lionel" is kept here on purpose: this is a cold first-touch email, the one place the template's formal close belongs.
 - Follow-up: none by email (faculty rule). If no reply in 10 days, office hours.
 - 2026-10-04 — Fixed in place by extro. Nothing sent.
+- 2026-11-06 — Connect queue served `ask_for_intro` again; refused for the 10-04 reasons. The send copy is unchanged (no dated clause), re-dated Tue 11-10. Nothing sent (extro-daily).

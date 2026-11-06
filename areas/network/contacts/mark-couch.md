@@ -85,3 +85,4 @@ Sent 2026-10-20. Wait for a reply; one follow-up around 2026-10-27 if quiet.
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->
 
 - 2026-10-20: Connect queue `report_back`. The Outlook draft was restated in `connect/drafts/2026-10-20.md`, and no second draft was written. Recommended order: email Prof. Kahn first (`amelia-kahn.md`), then send this with its first line saying so. Nothing sent (extro-daily).
+- 2026-11-06: Connect queue `report_back` HELD. The only advice was the pointer to Prof. Kahn, and `amelia-kahn.md` still shows the email staged, not sent. A report-back would claim a follow-through that isn't on file. Send Kahn first; Couch's two-line report-back follows her answer (extro-daily).

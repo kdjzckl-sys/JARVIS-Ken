@@ -12,7 +12,7 @@ status: warm-dormant
 sourced: 2026-10-13
 first_touch: 2026-03-17
 last_touch: 2026-03-17
-next_touch: 2026-10-27
+next_touch: 2026-11-09
 priority: medium
 pirate_overlap: false
 email: ""
@@ -42,11 +42,11 @@ deal-sourcing work: the shared-work hook is real.
 ## Draft
 
 **Channel:** LinkedIn message, reply in the existing thread.
-**Send:** Tue 2026-10-27. **Follow-up trigger:** none. If no reply in 21 days, log `quiet` and leave it.
+**Send:** Mon 2026-11-09 (re-dated 2026-11-06: the 10-27 send never went out, the thread is unchanged since 03-17). **Follow-up trigger:** none. If no reply in 21 days, log `quiet` and leave it.
 
-> Hey Christopher, in March you asked what exactly I was looking to do, and I gave you six words. Here's the real answer. I want a sales and trading seat for Summer 2028, and meanwhile I source M&A deals at Acquisition Network, which is closer to your world than mine. What separates the sourced deals Mystic takes on from the ones it passes on? A line back helps, or a call Monday 11/2 or Thursday 11/5 at 4:30pm ET.
+> Hey Christopher, in March you asked what exactly I was looking to do, and I gave you six words. Here's the real answer. I want a sales and trading seat for Summer 2028, and meanwhile I source M&A deals at Acquisition Network, which is closer to your world than mine. What separates the sourced deals Mystic takes on from the ones it passes on? A line back helps, or a call Tue 11/17 or Thu 11/19 at 4:30pm ET.
 
-**Slots offered (2026-10-13 retry):** Mon 11/2 16:30 ET, Thu 11/5 16:30 ET (optional call; the one-line answer is the primary ask).
+**Slots offered (2026-10-13 retry):** Mon 11/2 16:30 ET, Thu 11/5 16:30 ET; both passed unsent, re-dated 2026-11-06 to Tue 11/17 16:30 ET, Thu 11/19 16:30 ET (optional call; the one-line answer is the primary ask).
 
 **If they pick a slot:** confirm in the SAME reply (coffee: repeat the address and time; call: ask for the best number or send a Zoom). **If they counter:** accept it in the same reply, or offer the next free slot from the slot ledger in JARVIS/wiki/raw/agents/extro/2026-10-13-extro-daily-gone-quiet.md. Never write "I'll get back to you with times" again: that sentence lost this meeting once already.
 
@@ -55,3 +55,4 @@ deal-sourcing work: the shared-work hook is real.
 - 2026-03-17 | cold note -> his question -> Kenneth's six-word answer -> silence.
 - 2026-10-13 | extro gone-quiet ledger: file created, answer-the-question draft for 10-27.
 - 2026-10-13 (retry) | draft rewritten to offer concrete slots instead of asking him to pick a time; superseded text kept in the brief.
+- 2026-11-06 | connect queue report_back: thread re-read (3 msgs, last 03-17), so the 10-27 draft never went out. Same text, call days moved to Tue 11/17 / Thu 11/19, send Mon 11-09. Gate vp MASS 7 / SIGNAL 59, only flag the stdin ANCHOR. Nothing sent (extro-daily).

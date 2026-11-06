@@ -48,10 +48,12 @@ Same desk as terrell-anderson.md; sends are a week apart (11-10 vs 11-17) per th
 ## Touchpoints
 
 ## Drafts
-**First touch, LinkedIn connection note** (267 characters, len()):
+**First touch, LinkedIn connection note** (299 characters, len()):
 
-> Hey Ryan, you went from cross asset sales trading at Cowen to the buy side, now trading at ClearBridge. I'm studying Math Finance at Seton Hall as a sophomore and aiming at a markets seat. What did sitting on the sell side teach you that you use on the buy-side desk?
+> Hey Ryan, you sales-traded cross asset at Cowen, then traded multi-asset at Zimmer Partners before joining ClearBridge's desk in 2025. I'm in my second year of Mathematical Finance at Seton Hall, aiming for a markets seat. Which habit from the Cowen sales seat do you still use as a buy-side trader?
+>
+> *(Rewritten 2026-11-06 by the daily pass: the sourcing draft scored SIGNAL 49; the new hook names all three seats from the bio quote above. 299 chars.)*
 
-- **Gate verdict:** REWRITE on stdin: MASS 5, boilerplate 0%, SIGNAL 49 (gate 60). Sole flag is ANCHOR 'cannot judge: no facts on file for this recipient', a stdin artifact: the Cowen cross-asset sales trader to ClearBridge path is on the retrieved bio.
+- **Gate verdict:** REWRITE on stdin: MASS 7, boilerplate 0%, SIGNAL 59 (gate 60). Sole flag is ANCHOR 'cannot judge: no facts on file for this recipient', a stdin artifact: the Cowen cross-asset sales trader to ClearBridge path is on the retrieved bio.
 - **Suggested send:** 2026-11-17
 - **Follow-up trigger:** no reply by 2026-12-01 → followup-t1
