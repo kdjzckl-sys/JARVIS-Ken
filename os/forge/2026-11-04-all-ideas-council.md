@@ -244,3 +244,6 @@ Status values: queued / clerk / seats / tally / verdict / done.
   11:14 SEALED r1-jobs.md sha256 035c9e3cd4646e84c52329fa0fe9181ebd3f8593547d2e506403d0f89e0c0e25 (pre = post); vote block valid
   (evidence x7). ~83k tokens, 2.4 min. 11:15 watch CLEAR (2,599 / 2,537 MB, commit 89%, AC 99%): **seat 5 andreessen DISPATCHED**.
   **Resume point if this dies: defense-intel seat 5 andreessen (sealed 4/7: graham, thiel, bezos, jobs).**
+  11:18 SEALED r1-andreessen.md sha256 1131e82bb1e0072aef065738e24d4e5a16332ee376bed1e9028bbe7203415a74 (pre = post); vote block valid
+  (evidence x8). ~85k tokens, 2.8 min. Then **1,409 / 1,198 MB (BELOW)**, commit 94.8%, AC 100%: hoffman HELD; two-read watch armed (90-min cap).
+  **Resume point: defense-intel seat 6 hoffman (sealed 5/7: graham, thiel, bezos, jobs, andreessen).** Nothing in flight.
