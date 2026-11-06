@@ -576,7 +576,13 @@
         "condition": "full lead-lag test (needs consensus data) fails H1 and H2 AND 3 of 5 buy-side conversations say they already have this, OR 0 of 5 conversations would pay at any ladder price. Pre-registered before any result",
         "source": "os/forge/ventures/defense-intel/TEST-PLAN.md"
       },
-      "council": null,
+      "council": {
+        "date": "2026-11-04",
+        "verdict": "KILL",
+        "tally": "0-7",
+        "rounds": 1,
+        "run": "os/forge/ventures/defense-intel/council/2026-11-04"
+      },
       "note": "needs /greenlight. Chosen by JARVIS overnight 2026-10-13 after drone-compliance died 0-7 (council/2026-10-09/VERDICT.md); wedge 2 of wiki/raw/agents/berkshire/2026-10-09-ai-native-defense.md. Name MUSTER is UNVERIFIED for trademark, domain and handles."
     },
     {

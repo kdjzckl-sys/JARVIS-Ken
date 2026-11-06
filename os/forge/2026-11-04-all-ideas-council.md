@@ -42,7 +42,7 @@ Status values: queued / clerk / seats / tally / verdict / done.
 | 2 | friday | forge | can move | repo build | **done**: KILL 0-7, parked (venture only; the personal tool and its P0 are unaffected) |
 | 3 | autism-dating-app | forge | can move | prototype/index.html (stark 11-04, "Plainly"; rendered 11-04 16:05, 0 errors) | **done**: KILL 0-7, parked |
 | 4 | warrant | forge | advisory (ratified) | CRA landing page (the console predates the pivot) | **done**: KILL 0-7 (7 HIGH, sequential + sealed), advisory; stage untouched |
-| 5 | defense-intel | forge | advisory (ratified) | prototype/ | queued |
+| 5 | defense-intel | forge | advisory (ratified) | prototype/ | **done**: KILL 0-7 (7 HIGH, sequential + sealed), advisory; stage untouched |
 | 6 | holdfast | forge | advisory (ratified) | none: clean-room rule bars stark (decision 2026-10-07 D2.3) | queued |
 | 7 | propsignal | forge | advisory | repo build | queued |
 | 8 | wall-street-os | forge | advisory (ratified) | repo build | queued |
@@ -78,6 +78,11 @@ Status values: queued / clerk / seats / tally / verdict / done.
 - autism-dating-app: **KILL 0-7** (6 HIGH / 1 MEDIUM, 1 round, seats sequential + sealed across a reboot, 6/6 hashes matched at unseal).
   Applied: idea -> parked; registry status fact refreshed (prototype built 11-04). Reopen: a named, reachable group of 10+ autistic adults in
   one 25-mile radius plus a passed concierge test; check 2026-12-05. os/forge/ventures/autism-dating-app/council/2026-11-04/VERDICT.md
+- defense-intel (MUSTER): **KILL 0-7** (7 HIGH, 1 round, seats sequential + sealed across a session death and a 12 h gap, 6/6 hashes matched
+  at unseal). ADVISORY: registry council field written, stage `prototype` untouched (ratified 10-13 decision; tally guard held). Goes to /board
+  as an input. Convergent reopen: the tape or a priced pilot in front of named buy-side A&D people within 14 days, after the `/decide` entry
+  the 10-13 decision requires. Chair flags: landing page "[CONTACT TBD]" with no form; the 12-15 kill check is only "proposed" in TEST-PLAN.
+  os/forge/ventures/defense-intel/council/2026-11-04/VERDICT.md
 
 ## Resume log
 - 01:47: the seat died (keeper: "exited, died ~01:47"). Its revive at 01:49:33 never came up. The 01:57:29 retry did: pid 26136, BACK 01:59:33.
@@ -252,3 +257,6 @@ Status values: queued / clerk / seats / tally / verdict / done.
   11:24 SEALED r1-hoffman.md sha256 c6d3a935ea9952fb46cc02e0934020a3b5d241e541fc807de3c66165ebdba827 (pre = post); vote block valid
   (evidence x9). ~96k tokens, 3.4 min. Watch CLEAR (2,025 / 2,081 MB, commit 93%, AC 100%): **seat 7 musk DISPATCHED**.
   **Resume point if this dies: defense-intel seat 7 musk (sealed 6/7).** Then unseal, restate check, tally, VERDICT, --apply (advisory).
+  ~11:31 musk in (~75k tokens, 3.0 min). Unsealed 6/6 MATCH; restate check passed (7 same-product restatements); tally KILL 0-7; VERDICT.md
+  written; `--apply` wrote the council field, stage `prototype` untouched (backup os/forge/backups/registry.json.2026-11-06-defense-intel.bak).
+  **Next: queue row 6 holdfast** (advisory, ratified; --no-proto under the clean-room rule): PITCH.md written; CLERK next.
