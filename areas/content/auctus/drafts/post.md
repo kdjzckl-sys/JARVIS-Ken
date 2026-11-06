@@ -1,25 +1,27 @@
 # Auctus post draft
 
 **Platform:** LinkedIn
-**Date:** 2026-11-04
-**CTA keyword:** ONE-DAY
+**Date:** 2026-11-06
+**CTA keyword:** WINDOW
 
 ---
 
-A business can push $3 million of payroll through a quarter and never move a single deposit deadline. It can cross $100,000 of accumulated employment tax on one ordinary Thursday and owe the money by the close of Friday, then lose its monthly deposit schedule for the rest of this year and all of next.
+A covered employer can shut a facility down, send 45 full-time people home in one week, and owe no federal WARN notice at all. The same employer can trim 18 people three times at one site inside eleven weeks and find the 60-day notice was already due before the first round went out.
 
-Same rule. 26 CFR 31.6302-1.
+Same headcount logic. 20 CFR 639.
 
-The size of your payroll sets your schedule once a year. A single day's accumulation overrides it. Paragraph (c)(3): "if on any day within a deposit period (monthly or semi-weekly) an employer has accumulated $100,000 or more of employment taxes, those taxes must be deposited by electronic funds transfer in time to satisfy the tax obligation by the close of the next day."
+The rule does not measure a layoff. It measures a window. Paragraph 639.5(a)(1)(ii) tells an employer to "Look ahead 90 days and behind 90 days to determine whether employment actions both taken and planned each of which separately is not of sufficient size to trigger WARN coverage will, in the aggregate for any 90-day period, reach the minimum numbers for a plant closing or a mass layoff and thus trigger the notice requirement."
 
-The part finance teams don't see coming is (b)(2)(ii). An employer that trips the One-Day rule "immediately becomes a semi-weekly depositor for the remainder of the calendar year and for the following calendar year." One bonus run in November can reset every deposit date through the end of next December.
+Run the same 54 people through a 150-person site two ways. Three rounds of 18, four months apart: no notice owed, even though 54 clears the 50-employee line and clears 33 percent of the site. Three rounds of 18 inside eleven weeks: covered, because one 90-day window holds all 54. The headcount is identical. The spacing is the rule.
 
-Your payroll system is watching the wrong object. It watches a depositor status set in January off the lookback period, the twelve months ended the preceding June 30, with $50,000 as the line under (b)(2)(i) and (b)(3). The rule tests a running accumulation inside the current deposit period. One is a flag set once a year. The other moves every time you pay someone.
+And the clock does not start when the math gets obvious. It starts earlier: "the date of the first individual termination within the statutory 30-day or 90-day period triggers the 60-day notice requirement." By the time round three reaches the minimum, notice was due about two months before round one. The famous 60 days is intact. The date it counts back from moved into the past.
 
-And (c)(3) is narrower than most people assume, in a way that cuts both directions. A semi-weekly depositor "takes into account only those employment taxes accumulated in the Wednesday-Friday or Saturday-Tuesday semi-weekly period in which the day occurs." So $190,000 split across a Friday and the following Monday is two periods, and neither one triggers anything.
+Your HRIS is watching a different object. It watches one reduction-in-force event and the headcount inside it. The rule watches every employment loss at a single site across a rolling 90 days, and an employment loss is not only a termination. Under 639.3(f)(1)(iii) it includes "a reduction in hours of work of individual employees of more than 50% during each month of any 6-month period." A schedule change nobody filed as a layoff counts toward the threshold. One is an event. The other is a rolling window.
 
-Illustrative: an agent that reads the payroll register the moment it posts, carries the running total against the correct period window, and flags the day it crosses $100,000. Before the deposit gets scheduled, not after a notice arrives. On that $190,000 straddle it stays quiet, because the regulation puts the two days in different periods.
+This is the check Auctus builds: an agent that reads headcount and hours changes as they post, carries the running total per site across both windows, and flags the day a window reaches the minimum. Illustrative, not a client result.
 
-The deadline most trackers miss is the make-up date. Under-deposit by a small amount and (f)(1) forgives it, as long as the shortfall is no more than "the greater of $100 or 2 percent" and you fix it by the shortfall make-up date. For a monthly depositor, (f)(3)(i) sets that date at the quarterly return due date. For a semi-weekly or One-Day deposit, (f)(3)(ii) sets it at "the first Wednesday or Friday (whichever is earlier), falling on or after the 15th day of the month following the month in which the deposit was required to be made", or the return due date if that falls earlier. A tracker pointed at the quarterly return misses that by weeks, and the safe harbor goes with it. The regulation's own example sends you to the failure-to-deposit penalty under section 6656.
+It also has to know when to stay quiet. The same paragraph says an employer "is not, however, required under section 3(d) to give notice if the employer demonstrates that the separate employment losses are the result of separate and distinct actions and causes, and are not an attempt to evade the requirements of WARN." When three rounds trace to three unrelated causes, the agent does not flag them. It files the contemporaneous reason, because that burden sits with the employer.
 
-Comment ONE-DAY and I'll send the one-page version: the two accumulation windows, the status change, and the make-up date.
+Then there is the deadline no tracker carries, and it is three weeks, not sixty days. Under 29 USC 2104(a)(3) the penalty of not more than $500 per day of violation, owed to the local government, "shall not apply if the employer pays to each aggrieved employee the amount for which the employer is liable to that employee within 3 weeks from the date the employer orders the shutdown or layoff." Back pay under 2104(a)(1) is capped at 60 days. The per-day penalty is the uncapped piece, and the only thing that closes it runs from the order date, not the notice date.
+
+Comment WINDOW and I'll send the one-pager: both aggregation windows with the 54-person case worked each way, the definitions that decide whether an hours change is an employment loss, the rolling-window check an agent runs against your HRIS, and the 3-week cure line in full.

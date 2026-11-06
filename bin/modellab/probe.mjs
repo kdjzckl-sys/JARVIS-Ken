@@ -219,10 +219,15 @@ async function main() {
   const out = outFile;
   fs.writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
 
-  const dead = report.pins.filter((p) => !p.alive);
+  // A 429 means WAIT, not REPIN (call.mjs keeps the two apart for exactly this).
+  // Counting it as dead raised a false P0 on 2026-11-03: three Mistral pins were
+  // rate-limited mid-sweep and inbox.md was told eight seats had no model.
+  const waiting = report.pins.filter((p) => !p.alive && p.kind === 'rate_limited');
+  const dead = report.pins.filter((p) => !p.alive && p.kind !== 'rate_limited');
   const deadSeats = [...new Set(dead.flatMap((p) => p.seats))];
-  console.log(`\n${report.pins.length} pins probed, ${dead.length} dead, ${deadSeats.length} seats affected.`);
+  console.log(`\n${report.pins.length} pins probed, ${dead.length} dead, ${waiting.length} rate-limited, ${deadSeats.length} seats affected.`);
   if (deadSeats.length) console.log(`DEAD SEATS: ${deadSeats.join(', ')}`);
+  if (waiting.length) console.log(`RATE-LIMITED (wait, not dead): ${[...new Set(waiting.flatMap((p) => p.seats))].join(', ')}`);
   console.log(`Written: ${path.relative(REPO_ROOT, out)}`);
   process.exitCode = dead.length ? 3 : 0;
 }

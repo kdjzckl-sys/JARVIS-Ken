@@ -1,0 +1,28 @@
+{
+  "_comment": "Which listed ids count as OPEN-WEIGHT (weights published for the public) for scout.mjs. Data, not code: add a family here when a new open lab shows up in a listing. A pattern matches the full id, case-insensitive. exclude wins over include, and drops ids that are not chat models (embedders, rerankers, guards, speech, image). Closed models (Gemini, mistral-medium/large, magistral-medium) are deliberately absent: they can still be fleet pins, they are just not ranked as open-weight.",
+  "updated": "2026-11-06",
+  "include": [
+    "^meta/", "llama",
+    "qwen", "qwq",
+    "deepseek",
+    "gemma",
+    "nemotron",
+    "gpt-oss",
+    "kimi", "^moonshotai/",
+    "minimax",
+    "glm", "^zai-org/", "^thudm/",
+    "^mistralai/", "mistral-small", "ministral", "open-mistral", "open-mixtral", "mixtral", "devstral", "magistral-small", "mistral-nemo",
+    "phi-", "^microsoft/phi",
+    "granite", "^ibm/",
+    "olmo", "^allenai/",
+    "falcon", "^tiiuae/",
+    "seed-oss", "^bytedance/",
+    "hermes", "^nousresearch/",
+    "^01-ai/", "internlm", "baichuan", "jamba", "smollm", "arcee", "exaone", "^lgai/"
+  ],
+  "exclude": [
+    "embed", "rerank", "retriever", "guard", "safety", "reward", "-ocr", "ocr-", "parse",
+    "tts", "asr", "whisper", "speech", "audio", "clip", "sdxl", "flux", "stable-diffusion",
+    "cosmos", "vila", "-vl-", "-vl$", "vision", "image", "video", "detector", "translate"
+  ]
+}

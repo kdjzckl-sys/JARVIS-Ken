@@ -527,8 +527,8 @@ const MUTATIONS = [
     edits: [
       {
         file: "lib/auth/google.ts",
-        find: `  if ([...granted].some((s) => !ALLOWED_GRANTED.has(s))) {`,
-        replace: `  if (false) {`,
+        find: `  if ([...granted].some((s) => !ALLOWED_GRANTED.has(s))) return "excess_scopes";`,
+        replace: `  if (false) return "excess_scopes";`,
       },
     ],
   },
@@ -547,8 +547,8 @@ const MUTATIONS = [
     edits: [
       {
         file: GCONN,
-        find: `    const candidates = [...metas.values()].filter((m) => internalMs(m) > (cursorIn ?? 0) && triageByMetadata(m, self).candidate);`,
-        replace: `    const candidates = [...metas.values()].filter((m) => internalMs(m) > (cursorIn ?? 0));`,
+        find: `      .filter((m): m is GmailMessage => m !== undefined && internalMs(m) > (cursorIn ?? 0) && triageByMetadata(m, self).candidate);`,
+        replace: `      .filter((m): m is GmailMessage => m !== undefined && internalMs(m) > (cursorIn ?? 0));`,
       },
     ],
   },
@@ -556,7 +556,7 @@ const MUTATIONS = [
     id: "g3",
     invariant: "at most 50 inbound messages per pass",
     tests: ["tests/google-connector.test.ts"],
-    edits: [{ file: GCONN, find: `    const ids = (list.data.messages ?? []).slice(0, INBOX_PAGE);`, replace: `    const ids = list.data.messages ?? [];` }],
+    edits: [{ file: GCONN, find: `    const work = [...listed].reverse().slice(0, INBOX_PAGE);`, replace: `    const work = [...listed].reverse();` }],
   },
   {
     id: "g4",
@@ -758,7 +758,7 @@ const MUTATIONS = [
     id: "r3",
     invariant: "retention: no raw body outlives 24 hours, drafted or not",
     tests: ["tests/personal.test.ts"],
-    edits: [{ file: "lib/worker/pass.ts", find: `    await purgeExpired(db, userId, now);`, replace: `` }],
+    edits: [{ file: "lib/worker/pass.ts", find: `  await purgeExpired(db, userId, now);`, replace: `` }],
   },
   {
     id: "r4",
