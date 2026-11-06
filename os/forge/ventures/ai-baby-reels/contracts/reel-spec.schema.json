@@ -133,6 +133,7 @@
         "similarity_against": { "type": "array", "items": { "type": "string" }, "maxItems": 20 },
         "reviewed_by": { "enum": ["kenneth", "auto-gate", null], "description": "First 20 reels require 'kenneth' before status 'approved'." },
         "reviewed_at": { "type": ["string", "null"], "format": "date-time" },
+        "approved_spec_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Written ONLY by build/distribution/approve.mjs: sha256 of the canonical spec (minus status, status_history, updated_at and this field) at approval. Any later spec edit voids the approval; enqueue and the poster recompute and refuse on mismatch." },
         "notes": { "type": ["string", "null"], "maxLength": 500 }
       }
     },

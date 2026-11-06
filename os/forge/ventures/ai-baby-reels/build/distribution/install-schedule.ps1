@@ -4,7 +4,8 @@
 #   powershell -ExecutionPolicy Bypass -File install-schedule.ps1 -WithLoop  # + 5-min retry/catch-up tick
 #   powershell -ExecutionPolicy Bypass -File install-schedule.ps1 -Remove
 # The tasks only post when NAPTIME_ALLOW_POST=1 AND NAPTIME_ENABLE_<PLATFORM>=1 are set in
-# %LOCALAPPDATA%\jarvis\ai-baby-reels\secrets.env. Until then every run is a dry-run that posts nothing.
+# %LOCALAPPDATA%\jarvis\ai-baby-reels\secrets.env (that file ONLY: the poster ignores process env for these switches).
+# Until then every run is a dry-run that posts nothing.
 # Times are the box's local clock; this machine is set to America/New_York (ET). Verify with: tzutil /g
 param([switch]$WithLoop, [switch]$Remove, [string]$Node = "")
 

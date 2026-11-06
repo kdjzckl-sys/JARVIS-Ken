@@ -1,0 +1,23 @@
+{
+  "id": "abr-20261107-99",
+  "series": "nap-time-pod",
+  "title": "Baby CEO explains rent",
+  "status": "queued",
+  "status_history": [
+    {
+      "status": "queued",
+      "at": "2026-11-06T20:11:00-05:00",
+      "by": "distribution"
+    }
+  ],
+  "updated_at": "2026-11-06T20:11:00-05:00",
+  "compliance": {
+    "reviewed_by": "kenneth",
+    "reviewed_at": "2026-11-06T20:10:00-05:00",
+    "approved_spec_sha256": "7823829f80c755c49c75f8cb9da11efdb832e09f3089bb60544a076e2ecad6cf"
+  },
+  "render": {
+    "master_path": "renders/abr-20261107-99/master.mp4",
+    "sha256": "b31c7a5655748e62470db09a957a7cab216bd767496a65ababa58ba1741d09e6"
+  }
+}

@@ -9,6 +9,15 @@ All secrets go in one file, outside the repo (the repo auto-commits):
 
 Never put a venture credential anywhere else. Never use the existing `mcp__instagram` token, `jarvis-mcp-instagram/.env`, or any personal Meta/Google token. This venture gets its own apps.
 
+## 0. Route and trust boundary (2026-11-06, Ultron fix pass)
+
+- **Route B is the default.** The poster sends one request per platform to Upload-Post (`UPLOADPOST_API_KEY`, `UPLOADPOST_USER`, optional `UPLOADPOST_FB_PAGE_ID`). The request shape is **UNVERIFIED** (no account, no call ever made); Ultron audits it before any live flag. Setting `NAPTIME_ROUTE=direct` in `secrets.env` revives the dormant YT/IG/FB sections below. In dry-run the poster never touches the network on either route.
+- **Live switches come from `secrets.env` only.** `NAPTIME_ALLOW_POST`, `NAPTIME_ENABLE_*`, `NAPTIME_ROUTE`: process env and argv cannot throw them.
+- **The ledger is `%LOCALAPPDATA%\jarvis\ai-baby-reels\poster-state.jsonl`**, outside the repo.
+- **Ambiguous final upload step = hold.** Check the platform, then `node mark-posted.mjs <id> <platform> <url>` if the post is there, or `node clear-hold.mjs <id> <platform> --confirmed-not-posted` if it is not.
+- **Approval is bound to the spec.** `node approve.mjs <id>` (rendered -> approved) stores the spec hash; edit the spec afterwards and `enqueue.mjs` and the poster refuse until you re-approve.
+- **Analytics has its own read-only tokens**: `node get-youtube-token.mjs --read` writes `YT_READ_REFRESH_TOKEN`; Instagram/Facebook use `IG_READ_TOKEN` / `FB_READ_TOKEN`. Growth never reads the posting tokens.
+
 ## 1. Variable names (what the poster reads)
 
 ```

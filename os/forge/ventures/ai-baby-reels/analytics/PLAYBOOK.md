@@ -72,7 +72,7 @@ Soft signals to watch in `analytics/metrics.csv` (not strikes, but act on them):
 | Calendar refresh | after learn | `node build/growth/calendar.mjs` |
 | Self-test | after any code change | `node build/growth/selftest.mjs` (sandbox; never touches real analytics) |
 
-Credentials: read-only scopes only (YouTube `yt-analytics.readonly` plus `youtube.readonly`; Instagram `instagram_business_basic`; Page `read_insights`), in `%LOCALAPPDATA%\jarvis\ai-baby-reels\secrets.env`, variable names `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`, `IG_USER_TOKEN`, `FB_PAGE_TOKEN`. With no tokens the puller skips the platform and logs it; it never invents a row. Note: the poster's YouTube token may carry upload scope; if so, the puller reuses the same refresh token and still only calls read endpoints.
+Credentials: read-only scopes only (YouTube `yt-analytics.readonly` plus `youtube.readonly`; Instagram `instagram_business_basic`; Page `read_insights`), in `%LOCALAPPDATA%\jarvis\ai-baby-reels\secrets.env`, variable names `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_READ_REFRESH_TOKEN` (mint with `node build/distribution/get-youtube-token.mjs --read`), `IG_READ_TOKEN`, `FB_READ_TOKEN`. With no tokens the puller skips the platform and logs it; it never invents a row. The puller never reads the poster's tokens (`YT_REFRESH_TOKEN`, `IG_ACCESS_TOKEN`, `FB_PAGE_TOKEN`): those can publish, so analytics has its own read-only grants (Ultron P2, 2026-11-06). Under the Upload-Post route the platform tokens are not held locally at all, so IG/FB/TikTok analytics stay manual until a read-only Upload-Post analytics path is confirmed.
 
 ## 5. Monetization thresholds
 

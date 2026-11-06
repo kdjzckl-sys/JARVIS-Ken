@@ -51,7 +51,7 @@ draft ──> scripted ──> gated ──> rendering ──> rendered ──> 
 | draft → scripted | creative | Schema-valid; voice_id may be null. |
 | scripted → gated | pipeline (gate) | Hook ≤ 8 words; ≤ 2 `hero_clip` beats (shorts); Σ beat duration within ±15% of target; banned-hashtag and banned-word scan (see §6); `premise_key` not in last 30 specs; `similarity_max` ≤ 0.30 (word-3-gram Jaccard of lowercased, punctuation-stripped concatenated dialog vs each of the last 20 gated specs); compliance booleans all true (Sonnet low-effort judge; Opus high only on a flag). Else → `rejected/`. |
 | gated → rendering → rendered | pipeline | Spend precheck (§7) before every paid call. Fill `render`, `beats[].generator`, `beats[].asset_path`, `cost`. One render at a time (RAM). On 3 failed attempts → `failed`. |
-| rendered → approved | Kenneth for the first 20 reels (`reviewed_by: kenneth`); after that `auto-gate` (re-runs the compliance judge on the final transcript + 3 frames) | Kenneth approves by setting `status: approved` in the review list or replying with ids; a rejection moves the spec to `rejected/` with a note. |
+| rendered → approved | Kenneth for the first 20 reels (`reviewed_by: kenneth`); after that `auto-gate` (re-runs the compliance judge on the final transcript + 3 frames) | Kenneth approves by replying with ids; the approval is recorded by `approve.mjs`, which binds it to the spec hash (see §4); a rejection moves the spec to `rejected/` with a note. |
 | approved → queued | distribution | Writes `queue/<id>.post.json` with per-platform schedule. |
 | queued → posted | distribution | Set when the manifest moves to `posted/` (every enabled platform terminal). |
 | any → held | anyone | `PAUSE` file present, a strike, or Kenneth's word. |
@@ -60,7 +60,19 @@ Per-platform status inside the manifest: `pending → posting → posted | faile
 
 ## 4. Post manifest: `queue/<reel_id>.post.json`
 
-The poster reads only this file plus the master. It never reads the spec.
+The poster reads this file plus the master. It reads the spec for exactly one purpose: recomputing the approval hash (below). It decides nothing else from the spec.
+
+**Approval is bound to the spec (Ultron P1, 2026-11-06).** `rendered -> approved` is done only by `build/distribution/approve.mjs <id>`, which sets `compliance.reviewed_by/reviewed_at`, then stores `compliance.approved_spec_sha256` = sha256 of the canonical spec (keys sorted, minus `status`, `status_history`, `updated_at` and the hash field itself). Setting `status: approved` by hand no longer works. `enqueue.mjs` refuses unless the stored hash equals the recomputed one, and copies it into the manifest as `approval.spec_sha256`. The poster recomputes it from `scripts/<id>.json` on every run and refuses the whole reel on any of: hash missing, manifest hash != spec hash, recomputed hash != manifest hash. Any edit to a spec after approval (dialog, caption, hashtags, beats, the render block) voids the approval; re-approve with `approve.mjs`, which also requires the master's sha256 to still match `render.sha256`.
+
+New manifest fields: `"approval": {"spec_sha256": "<64 hex>"}` (required) and `"route": "upload-post" | "direct"` (a record of the route at enqueue time, informational only; the live route is `NAPTIME_ROUTE` in secrets.env, default `upload-post`). Under `upload-post` the TikTok entry is `route: "upload-post", status: "pending"` instead of `manual_due`.
+
+**Poster trust boundary (Ultron P2, 2026-11-06).**
+- Live switches (`NAPTIME_ALLOW_POST`, `NAPTIME_ENABLE_<PLATFORM>`, `NAPTIME_ENABLE_TIKTOK_BUFFER`, `NAPTIME_ROUTE`) are read from `%LOCALAPPDATA%\jarvis\ai-baby-reels\secrets.env` only. Process env and argv are ignored for them.
+- The idempotency ledger is `%LOCALAPPDATA%\jarvis\ai-baby-reels\poster-state.jsonl`, not `logs/` in the repo. Events: `start`, `final_begin`, `posted`, `failed`, `ambiguous`, `cleared`.
+- An ambiguous final upload step holds. If the last request of an upload (YouTube final chunk, IG `media_publish`, FB `finish`, Buffer `createPost`, or the whole Upload-Post request) ends in a timeout, transport error, 5xx, or a success with no id, the platform status becomes `held` and an `ambiguous` ledger event is written. It is never retried. A run that dies after `final_begin` and before a result is held the same way on the next tick. A human verifies on the platform, then runs `mark-posted.mjs` (it is there) or `clear-hold.mjs <id> <platform> --confirmed-not-posted` (it is not).
+- Analytics uses its own read-only credentials (`YT_READ_REFRESH_TOKEN`, `IG_READ_TOKEN`, `FB_READ_TOKEN`) and never the posting tokens.
+
+**Routes.** `upload-post` (default, Kenneth's pick B): one request per platform to Upload-Post with `is_ai_generated=true`; our poster keeps timing, caps, backoff, PAUSE files and the ledger. `direct`: the YT/IG/FB adapters, dormant. The Upload-Post request shape is UNVERIFIED against the live API (no account yet); Ultron audits it before any live flag is set.
 
 ```json
 {
@@ -84,6 +96,8 @@ The poster reads only this file plus the master. It never reads the spec.
   },
   "approved_by": "kenneth",
   "approved_at": "2026-11-06T20:10:00-05:00",
+  "approval": { "spec_sha256": "<64 hex, from approve.mjs>" },
+  "route": "upload-post",
   "platforms": {
     "youtube": {
       "enabled": true,

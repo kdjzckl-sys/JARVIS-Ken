@@ -77,7 +77,9 @@ export function fbFromMetrics(m, durationS) {
 async function ytToken(env) {
   const id = pick(env, ['YT_CLIENT_ID', 'YOUTUBE_CLIENT_ID', 'GOOGLE_CLIENT_ID']);
   const secret = pick(env, ['YT_CLIENT_SECRET', 'YOUTUBE_CLIENT_SECRET', 'GOOGLE_CLIENT_SECRET']);
-  const rt = pick(env, ['YT_REFRESH_TOKEN', 'YOUTUBE_REFRESH_TOKEN', 'GOOGLE_REFRESH_TOKEN']);
+  // Analytics uses its OWN read-only token (youtube.readonly + yt-analytics.readonly) from `get-youtube-token.mjs --read`.
+  // It never falls back to YT_REFRESH_TOKEN, which can upload (Ultron P2).
+  const rt = pick(env, ['YT_READ_REFRESH_TOKEN']);
   if (!id || !secret || !rt) return null;
   const body = new URLSearchParams({ client_id: id, client_secret: secret, refresh_token: rt, grant_type: 'refresh_token' });
   const j = await getJson('https://oauth2.googleapis.com/token', { 'content-type': 'application/x-www-form-urlencoded' }, { method: 'POST', body });
@@ -87,12 +89,13 @@ async function ytToken(env) {
 function makeSources(ctx) {
   const { env, fixtureDir, fixture } = ctx;
   const fx = (plat, name) => readJson(path.join(fixtureDir, plat, `${name}.json`));
-  const igTok = pick(env, ['IG_USER_TOKEN', 'IG_ACCESS_TOKEN', 'INSTAGRAM_USER_TOKEN']);
-  const fbTok = pick(env, ['FB_PAGE_TOKEN', 'FB_PAGE_ACCESS_TOKEN', 'FACEBOOK_PAGE_TOKEN']);
+  // Read-only analytics tokens only; the posting tokens (IG_ACCESS_TOKEN, FB_PAGE_TOKEN) are never used here (Ultron P2).
+  const igTok = pick(env, ['IG_READ_TOKEN']);
+  const fbTok = pick(env, ['FB_READ_TOKEN']);
   let ytAccess; // lazy
   return {
     youtube: {
-      available: () => fixture || !!pick(env, ['YT_REFRESH_TOKEN', 'YOUTUBE_REFRESH_TOKEN', 'GOOGLE_REFRESH_TOKEN']),
+      available: () => fixture || !!pick(env, ['YT_READ_REFRESH_TOKEN']),
       async pull(e, now) {
         let report, ch;
         if (fixture) { report = fx('youtube', e.post_id); ch = fx('youtube', '_account'); }

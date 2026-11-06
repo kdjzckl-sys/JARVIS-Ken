@@ -34,5 +34,12 @@ const m = {
     tiktok: mk({ route: "manual", caption: `${first} Baby CEO explains rent. #AIgenerated #comedy`, aigc_toggle: true, made_for_kids: false, status: "manual_due" }),
   },
 };
+// Minimal approved spec; the poster only needs id + compliance + the hash binding (it does not schema-validate here).
+const spec = { id: ID, series: "nap-time-pod", title: "Baby CEO explains rent", status: "queued", status_history: [{ status: "queued", at: "2026-11-06T20:11:00-05:00", by: "distribution" }], updated_at: "2026-11-06T20:11:00-05:00",
+  compliance: { reviewed_by: "kenneth", reviewed_at: "2026-11-06T20:10:00-05:00" }, render: { master_path: `renders/${ID}/master.mp4`, sha256: sha } };
+const { specHash } = await import("./lib.mjs");
+spec.compliance.approved_spec_sha256 = specHash(spec);
+fs.writeFileSync(path.join(R, "scripts", `${ID}.json`), JSON.stringify(spec, null, 2) + "\n");
+m.approval = { spec_sha256: spec.compliance.approved_spec_sha256 };
 fs.writeFileSync(path.join(R, "queue", `${ID}.post.json`), JSON.stringify(m, null, 2) + "\n");
 console.log(`fixture ready: ${R}  (${w}x${h}, sha ${sha.slice(0, 12)}...)`);

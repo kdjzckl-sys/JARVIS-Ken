@@ -83,5 +83,8 @@
       "aigc_toggle": true,
       "made_for_kids": false
     }
+  },
+  "approval": {
+    "spec_sha256": "7823829f80c755c49c75f8cb9da11efdb832e09f3089bb60544a076e2ecad6cf"
   }
 }

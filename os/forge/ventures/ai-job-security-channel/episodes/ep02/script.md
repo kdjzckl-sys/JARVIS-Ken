@@ -210,4 +210,6 @@ If the AI's first reply passes all five checks, the episode still works: it show
 | S5 | Meeting-summary benchmark: GPT-4 Turbo identified errors about 86% overall, about 72% for hallucinations (200 AI summaries); a different task, flagged as such in the script | https://aclanthology.org/2025.coling-main.143.pdf (task-inventory A2) | SEARCH-ONLY, primary not opened. Cut the sentence if the primary is not read before filming |
 | S6 | Users with 6+ months' tenure iterate more and delegate less; authors cannot separate learning from selection | https://www.anthropic.com/research/economic-index-march-2026-report , 2026-03-24 (labor-evidence M6) | FETCHED |
 
-**Not claimed in this script:** any fixed AI pay premium, any "this job is safe" statement, any job-loss number, any AI error rate for support replies (the research has none for B1; STRATEG
+**Not claimed in this script:** any fixed AI pay premium, any "this job is safe" statement, any job-loss number, any AI error rate for support replies (the research has none for B1; STRATEGY marks this failure "M (case)", one case, not a rate).
+
+**Open items before filming:** (1) run the prompt on a current model and fill the run log; (2) read the Moffatt primary decision; (3) open the Brynjolfsson primary; (4) check the current YouTube synthetic-content disclosure rules (research does not cover them).

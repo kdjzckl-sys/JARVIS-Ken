@@ -93,12 +93,15 @@ Dates in column A are real Excel dates except row 15, entered with a leading apo
 **Visual 1:50-2:15.** Motion text, two lines, amber then blue: "Q1: Total revenue, North, March 2026." "Q2: Variance against a $3,200 budget."
 **VO:** Two questions. What was the total revenue for the North region in March? And how far is that from a budget of thirty-two hundred dollars? Remember the order. I do it by hand first. The by-hand answer is the answer key.
 
+**Visual 2:05-2:15 (overlay on the last shot).** Motion text: "Why the variance matters: it decides which numbers get questioned."
+**VO:** The second question matters more than it looks. A variance is the number a manager reads first. If the total underneath it is wrong, the conversation that follows is about the wrong problem.
+
 ---
 
 ## 2:15-5:25 PASS 1: MANUAL (amber top bar)
 
 **Visual 2:15-2:30.** Pass card "PASS 1. MANUAL", amber, 2 s. Then the sheet with a text window open beside it.
-**VO:** Pass one. No formulas yet. I read down the sheet and write down every row that is North and in March.
+**VO:** Pass one. No formulas yet. I read down the sheet and write down every row that is North and in March. Why start here? Because a formula is a claim, and a claim needs something to be tested against. A person who only ever pastes formulas has nothing to test against. A person who has done it once by hand has a total, a count, and a feel for what the sheet should say.
 
 **Visual 2:30-4:00.** Screen recording, real time at 2x. The cursor reads down columns A and B; each qualifying row is typed into the text window as `row 4: 12 x 25 = 300`. Zoom to the cell being read. Keep real hesitation in the cut (for example at the month boundaries, rows 2 and 23). Rows to write, in order: 4, 6, 8, 10, 12, 13, 15, 17, 19, 21, 22.
 **VO:** Row two is February, skip. Row four, North, March second, twelve widgets at twenty-five, three hundred. Row six, forty cables at four-fifty, one eighty. Row eight, three hundred. Row ten, five hundred. Row twelve, twenty-five cables, one twelve fifty. Row thirteen, North, March seventeenth, three gadgets, one eighty. Row fifteen, March nineteenth, fifteen widgets, three seventy-five. Row seventeen, two twenty-five. Row nineteen, three sixty. Row twenty-one, two hundred. Row twenty-two is March thirty-first, still March, two seventy. Row twenty-three is April first. Stop.
@@ -130,10 +133,10 @@ Break it into four zoomed labels: sum range, region test, on-or-after March 1, b
 >
 > Write one Excel formula that returns the total Revenue for Region North in March 2026. Explain what each part does.
 
-**VO:** Same facts I had. The data is in A1 to F25. One formula, total revenue, North, March 2026, and explain each part. Nothing hidden from it, no trick wording.
+**VO:** Same facts I had. The data is in A1 to F25. One formula, total revenue, North, March 2026, and explain each part. Nothing hidden from it, no trick wording. I am not trying to catch it out. I am asking the way most people ask, with one honest paragraph and the data pasted in. Whatever happens next is what a normal user would get.
 
 **Visual 6:30-7:15.** The raw reply scrolls in full, no cuts. Zoom to the formula. Paste it into a spare cell next to mine; the result shows. **Branch A (what this script is written for):** the formula is a plain SUMIFS over rows 2 to 25 and the cell returns `2,447.50`. Blue highlight on the explanation sentence that says what the formula covers, 3 s.
-**VO:** [Branch A] It gives me a SUMIFS. Same shape as mine. It explains each part clearly. I paste it in. Two thousand, four hundred forty-seven fifty. The same number as my formula. It does not say anything in the data looks off. If I had trusted it, this is where I would stop.
+**VO:** [Branch A] It gives me a SUMIFS. Same shape as mine. It explains each part clearly. I paste it in. Two thousand, four hundred forty-seven fifty. The same number as my formula. It does not say anything in the data looks off. If I had trusted it, this is where I would stop. Look at what I just did. I asked, I pasted, I got a number that looked reasonable. Nothing in that process told me whether it was right. The number only looks like an answer. It becomes an answer once something checks it.
 
 **Visual 7:15-7:50.** Second prompt in the same chat, shown in full, then its reply.
 **On-screen prompt 2, exact:**
@@ -163,14 +166,14 @@ Break it into four zoomed labels: sum range, region test, on-or-after March 1, b
 **VO:** Check three. The count. My hand count was eleven. The formula counts nine. And the total is five fifty-five short. Two rows are being skipped, and three spot checks could not find them, because the three rows I picked were clean. The full hand tally is what caught it. That is why you do the task by hand first.
 
 **Visual 10:20-10:50.** CHECK 4, find the missing rows. Add helper column G: `=IF(AND(B2="North",A2>=DATE(2026,3,1),A2<DATE(2026,4,1)),"in","out")`. Compare against the hand list; rows 13 and 15 are the March North rows marked "out". Click B13: the formula bar shows `North ` with the cursor after a trailing space. Click A15: the date sits left-aligned and the bar shows the leading apostrophe. Zoom to each.
-**VO:** Check four. Find the two rows. I compare the formula's rows against my list. Row thirteen: the region has a trailing space, so "North" does not equal "North space". Row fifteen: the date is stored as text, so a date test cannot see it. Both look perfectly normal on screen. A formula does exactly what you wrote. It cannot know what you meant.
+**VO:** Check four. Find the two rows. I compare the formula's rows against my list. Row thirteen: the region has a trailing space, so "North" does not equal "North space". Row fifteen: the date is stored as text, so a date test cannot see it. Both look perfectly normal on screen. A formula does exactly what you wrote. It cannot know what you meant. That is not an AI problem alone. Every spreadsheet user gets bitten by a trailing space or a date that is secretly text. The difference is how fast you find it, and you only find it fast when you know what the number should have been.
 
 **Visual 10:50-11:15.** CHECK 5, fix and re-check against the key. The fix prompt is typed in the same chat, full text on screen, then the raw reply, then the new cell result.
 **On-screen prompt 3, exact:**
 
 > Your formula returns 2447.50. I counted 11 North rows in March by hand totaling 3002.50, and COUNTIFS with the same criteria returns 9. Find which rows the formula skips and why, then give me a formula that includes them.
 
-**VO:** Check five. I go back to the AI with evidence, not a feeling. My count, my total, the nine. [Confirm on the take: the line below assumes the reply names the trailing space and the text date.] It names both problems and gives me a version that cleans them. I run it. Three thousand, two and a half. Eleven rows. It matches the key. The variance becomes minus one ninety-seven fifty, minus six point two percent. Not minus twenty-three and a half.
+**VO:** Check five. I go back to the AI with evidence, not a feeling. My count, my total, the nine. [Confirm on the take: the line below assumes the reply names the trailing space and the text date.] It names both problems and gives me a version that cleans them. I run it. Three thousand, two and a half. Eleven rows. It matches the key. The variance becomes minus one ninety-seven fifty, minus six point two percent. Not minus twenty-three and a half. Notice what the AI was good at here, on this run. Once I gave it a precise problem and the evidence, it did the tedious part, working out why the rows were skipped. It did not do the part that mattered most, which was knowing something was wrong. That part was mine.
 
 **If the model's fix is wrong or partial:** show it, rerun check 3 on its result, and say so. That is a valid and stronger take.
 
@@ -184,7 +187,7 @@ Break it into four zoomed labels: sum range, region test, on-or-after March 1, b
 ## 11:50-12:25 Takeaway: the checks
 
 **Visual.** Card with the five checks, green ticks, held 8 s. Source card beneath: `Thorne, arXiv 2309.00095, 2023: correct on straightforward reasoning, degrades with limited or ambiguous information (abstract only). FLARE benchmark, arXiv 2506.17330, reported via search summary (SEARCH-ONLY): models weaker on surface data issues such as typos and outliers than on formula logic.`
-**VO:** The five checks. One, do the ranges reach the last row, and are they the same size. Two, compute three rows by hand. Three, compare the count and the total with your own hand tally. Four, find every row that differs and read it. Five, give the AI the evidence and check its new answer against the same key. Research I read points the same way. A 2023 study found models do well on clear problems and worse on ambiguous information. A benchmark reports they are weaker at typos and outliers than at formula logic. Messy data is not an edge case. It is Tuesday.
+**VO:** The five checks. One, do the ranges reach the last row, and are they the same size. Two, compute three rows by hand. Three, compare the count and the total with your own hand tally. Four, find every row that differs and read it. Five, give the AI the evidence and check its new answer against the same key. Research I read points the same way. A 2023 study found models do well on clear problems and worse on ambiguous information. A benchmark reports they are weaker at typos and outliers than at formula logic. Messy data is not an edge case. It is Tuesday. And this is a skill you can build in an afternoon. Take any sheet you use, work one total by hand, then ask an AI for the formula and compare. Whether you are a student or already working, that comparison is the habit. I cannot tell you what it does for your pay or your job security, because nobody has measured that. I can tell you it is how you stop a wrong number leaving your desk.
 
 ## 12:25-12:40 Close
 
