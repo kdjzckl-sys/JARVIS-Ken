@@ -510,6 +510,27 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   mandate). Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of any
   kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written: `ray-brugueras.md`,
   `sadie-owens.md`, `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-06 (goal-run, 3rd invocation today).** No checklist box open (12/12).
+  `connect/queue.json` unchanged since the 2nd invocation today (same `generated: 2026-11-06T09:57:53`,
+  already fully checked) — re-sweeping it would be the padding les-00071 bans. Applied `les-00083`
+  instead — the newest lesson in the ledger (first seen 2026-11-06, `helpful=0 harmful=0`, never
+  before exercised): any draft needing a first-person claim about Kenneth (age, a customer, revenue,
+  or "what NJ operators tell me") must use only CRM-backed exact phrasing, the invented version
+  banned, with a falsifiable grep check named. Ran that grep CRM-wide (no new draft was written this
+  pass to apply it to directly): searched every `areas/network/contacts/*.md` for fabricated
+  first-person claims — explicit age statements, invented customer/revenue ownership, "we've
+  signed/closed N", "generated $N" — separate from the much more common "your clients/customers"
+  phrasing (addressed to the recipient, out of scope). A broad first sweep (100+ hits) was entirely
+  third-party dollar figures about the recipient's own firm, or "your clients" copy; a second, narrow
+  sweep targeting exactly the fabrication shapes les-00083 names returned **zero matches** anywhere
+  in the directory. Spot-checked `jessica-rabe.md` (one of the two files les-00083 cites by name):
+  its live 09-22 draft asserts no age for Kenneth — it uses Jessica's own published stat ("a research
+  desk at 19 yourself") as a question about her, not a claim about him. **A genuine verification
+  pass with a documented negative result** — the newest, previously-unused lesson applied CRM-wide,
+  existing drafts already compliant — not a new checklist box (none open) and not a new draft
+  (`draftsToday` still 0/2, unchanged). Nothing sent, queued, scheduled, or automated on any channel;
+  no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written:
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is

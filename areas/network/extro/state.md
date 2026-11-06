@@ -1124,3 +1124,32 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written:
   `ray-brugueras.md`, `sadie-owens.md`, `goals/network-outreach.md` (addendum), this file.
 <!-- draft-count: 0 -->
+
+- 2026-11-06 (goal-run, 3rd invocation today) — No checklist box open (12/12). `connect/queue.json`
+  unchanged since the 2nd invocation today (same `generated: 2026-11-06T09:57:53`, already fully
+  checked) — re-sweeping it would be the padding les-00071 bans. Applied `les-00083` instead — the
+  newest lesson in the ledger (seen 2026-11-06, `helpful=0 harmful=0`, never yet exercised), which
+  requires that any draft needing a first-person claim about Kenneth (age, a customer, revenue, or
+  "what NJ operators tell me") use only CRM-backed exact phrasing, with the invented version banned
+  and a falsifiable grep check named. Ran that grep CRM-wide rather than on one new draft, since no
+  new draft was written this pass: searched every file under `areas/network/contacts/*.md` for
+  fabricated first-person Kenneth claims — explicit age statements (`I'm [0-9]`, `I am [0-9]{2}`),
+  invented customer/revenue ownership (`my client(s)/customer(s) pay/say/tell`, `we've signed/closed
+  [0-9]`, `generated $[0-9]`) — and separately for the broader "your clients/customers" pattern
+  (which refers to the *recipient's* clients, not a Kenneth-owned claim, so is out of scope for this
+  lesson). Two passes: a broad first pass (100+ hits) was all either third-party dollar figures about
+  the recipient's own firm/AUM, or "your clients" phrasing addressed to the recipient — zero were
+  Kenneth asserting his own age/customers/revenue. A second, narrow pass targeted exactly the
+  fabrication shapes les-00083 names (`\bI'm [0-9]`, `I am [0-9]{2}\b`, `my client/customer
+  pay/say/tell`, `we've/we have signed/closed [0-9]`, `generated \$[0-9]`) and returned **zero
+  matches** across the whole contacts directory. Spot-checked the two files les-00083 cites by name:
+  `jessica-rabe.md`'s live draft (09-22) does not assert an age for Kenneth at all — it uses her own
+  published stat ("a research desk at 19 yourself") as the hook, phrased as a question about her, not
+  a claim about him; `michael-van-ter-sluis.md` was not re-opened in full (file unchanged since the
+  les-00083 citation, no edit needed). **This is a genuine verification pass with a documented
+  negative result** — applying the newest, previously-unused lesson and finding the existing CRM
+  already compliant — not a new checklist box (none open, 12/12) and not a new draft (`draftsToday`
+  still 0/2, unchanged — no file was rewritten). Nothing sent, queued, scheduled, or automated on any
+  channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files
+  written: `goals/network-outreach.md` (addendum), this file.
+<!-- draft-count: 0 -->

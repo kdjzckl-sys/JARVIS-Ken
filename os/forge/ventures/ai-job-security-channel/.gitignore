@@ -1,0 +1,10 @@
+# Media never enters git (oversized blobs block push). renders/ on disk is the copy.
+renders/
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.png
+*.jpg
+*.tmp
+secrets*.env
