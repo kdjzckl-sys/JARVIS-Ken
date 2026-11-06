@@ -1,0 +1,14 @@
+channel | latest30 median views | AI-titled n, median | other n, median | span of 30 uploads
+LeilaGharani | 133,000 | 5, 65,000 | 24, 162,000 | 1y ago | popular30 AI-titled 2/30
+excelisfun | 15,000 | 0, n/a | 30, 15,000 | 8mo ago | popular30 AI-titled 0/30
+KevinStratvert | 55,500 | 19, 66,000 | 11, 36,000 | 2mo ago | popular30 AI-titled 1/30
+JeffSu | 293,500 | 25, 317,000 | 5, 196,000 | 1y ago | popular30 AI-titled 10/30
+TinaHuang1 | 234,500 | 21, 253,000 | 9, 134,000 | 1y ago | popular30 AI-titled 10/30
+futurepedia_io | 106,000 | 26, 116,500 | 4, 36,000 | 6mo ago | popular30 AI-titled 26/30
+SkillLeapAI | 43,000 | 30, 43,000 | 0, n/a | 6mo ago | popular30 AI-titled 12/30
+aiadvantage | 34,000 | 26, 39,500 | 4, 23,000 | 3mo ago | popular30 AI-titled 27/30
+mreflow | 127,000 | 25, 129,000 | 3, 116,000 | 3mo ago | popular30 AI-titled 25/30
+ExcelCampus | 37,500 | 11, 15,000 | 19, 43,000 | 1y ago | popular30 AI-titled 0/30
+TeachersTech | 13,500 | 24, 16,500 | 6, 12,500 | 5mo ago | popular30 AI-titled 1/30
+SimonSezIT | 1,850 | 11, 1,800 | 19, 1,900 | 1mo ago | popular30 AI-titled 0/30
+KenjiExplains | 44,000 | 7, 46,000 | 23, 44,000 | 6mo ago | popular30 AI-titled 0/30

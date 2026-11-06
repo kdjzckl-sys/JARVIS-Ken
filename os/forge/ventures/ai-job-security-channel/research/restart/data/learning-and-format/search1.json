@@ -1,0 +1,722 @@
+{
+ "excel manually vs with ai": [
+  {
+   "id": "-tl-oxY-DAE",
+   "title": "Stop Learning Excel—Meet the AI Spreadsheet",
+   "channel": "Kevin Stratvert",
+   "views": "414,751 views",
+   "length": "12:29",
+   "age": "1y ago"
+  },
+  {
+   "id": "aKRgmFLR9fI",
+   "title": "3 Easy Ways to Use AI in Excel Tutorial (Beginner)",
+   "channel": "Elliot Gherardi",
+   "views": "81,344 views",
+   "length": "12:52",
+   "age": "2y ago"
+  },
+  {
+   "id": "PHx2NTLECKY",
+   "title": "AI Is Finally Good at Spreadsheets (Claude for Excel)",
+   "channel": "JeredBlu",
+   "views": "81,719 views",
+   "length": "5:24",
+   "age": "11mo ago"
+  },
+  {
+   "id": "Ctgqy3_718A",
+   "title": "Prompt AI Automatically with Excel Formulas - Claude or Copilot",
+   "channel": "Officeinstructor",
+   "views": "1,385 views",
+   "length": "31:48",
+   "age": "3w ago"
+  },
+  {
+   "id": "cogFUuErCKo",
+   "title": "How to Use AI Agent Mode in Microsoft Excel (Step-by-Step)",
+   "channel": "Teacher's Tech",
+   "views": "85,179 views",
+   "length": "11:45",
+   "age": "11mo ago"
+  },
+  {
+   "id": "dQwQ9bJ1gkQ",
+   "title": "Excel's NEW AI Function! A Beginner's Guide to =COPILOT",
+   "channel": "Teacher's Tech",
+   "views": "41,819 views",
+   "length": "5:19",
+   "age": "1y ago"
+  },
+  {
+   "id": "YXysrhjtm5s",
+   "title": "Best AI Excel Tool: Claude vs. ChatGPT vs. Copilot",
+   "channel": "The AI Accelerator for Business Show",
+   "views": "3,199 views",
+   "length": "9:48",
+   "age": "7mo ago"
+  },
+  {
+   "id": "4vYCdBOqNVA",
+   "title": "Watch ChatGPT Build Excel Spreadsheets In Seconds!",
+   "channel": "Technology for Teachers and Students",
+   "views": "65,522 views",
+   "length": "3:55",
+   "age": "1y ago"
+  },
+  {
+   "id": "WqVrzzVSIcA",
+   "title": "Excel’s New AI Agent Does Your Job For You",
+   "channel": "Excel Campus - Jon",
+   "views": "139,817 views",
+   "length": "10:35",
+   "age": "1y ago"
+  },
+  {
+   "id": "1fEVEeL4nIo",
+   "title": "Can AI Replace an Analyst? We Tested the Top Excel AI Tools",
+   "channel": "Wall Street Prep",
+   "views": "26,916 views",
+   "length": "4:19",
+   "age": "8mo ago"
+  },
+  {
+   "id": "Ivb-itbEU8o",
+   "title": "Human vs. AI: Can AI Build an Interactive Excel Actual vs. Budget Dashboard? 🤖📊",
+   "channel": "Finex Skills Hub",
+   "views": "898 views",
+   "length": "46:24",
+   "age": "2w ago"
+  },
+  {
+   "id": "uX9ByOx0CGc",
+   "title": "Claude in Excel - Better than Copilot?",
+   "channel": "Alex The Analyst",
+   "views": "20,688 views",
+   "length": "16:55",
+   "age": "7mo ago"
+  }
+ ],
+ "do it manually then with chatgpt": [
+  {
+   "id": "KmcTu2EigTs",
+   "title": "Learn 95% of ChatGPT Work in Under 20 Minutes",
+   "channel": "Jeff Su",
+   "views": "533,035 views",
+   "length": "19:35",
+   "age": "2mo ago"
+  },
+  {
+   "id": "8yqcDL4TmzM",
+   "title": "ChatGPT for Beginners: Master Prompting in Minutes",
+   "channel": "Anson Alexander",
+   "views": "187,298 views",
+   "length": "8:19",
+   "age": "2y ago"
+  },
+  {
+   "id": "e4gNCfPZ7dE",
+   "title": "ChatGPT Images 2.6 Can Do Things We've Never Seen! (Gifs + Sprites)",
+   "channel": "Evan Burger",
+   "views": "27,736 views",
+   "length": "10:27",
+   "age": "1d ago"
+  },
+  {
+   "id": "Mxy6MVbpNhg",
+   "title": "These ChatGPT Hacks Will Make You SO Productive It Feels Illegal",
+   "channel": "Dan Martell",
+   "views": "1,888,983 views",
+   "length": "28:41",
+   "age": "10mo ago"
+  },
+  {
+   "id": "F1PEICLlEBk",
+   "title": "Ultimate Guide to ChatGPT in 2026 (Updated for ChatGPT 6 Astra)",
+   "channel": "Skill Leap AI",
+   "views": "125,800 views",
+   "length": "21:06",
+   "age": "1mo ago"
+  },
+  {
+   "id": "Gaf_jCnA6mc",
+   "title": "ChatGPT Tutorial: How to Use Chat GPT For Beginners",
+   "channel": "Charlie Chang",
+   "views": "5,010,222 views",
+   "length": "27:51",
+   "age": "3y ago"
+  },
+  {
+   "id": "VRjgNgJms3Q",
+   "title": "ChatGPT made me delusional",
+   "channel": "Eddy Burback",
+   "views": "6,183,500 views",
+   "length": "1:04:23",
+   "age": "1y ago"
+  }
+ ],
+ "pivot table manually and with copilot": [
+  {
+   "id": "0zFNEpF-i2o",
+   "title": "Excel Copilot: Create Pivot Tables in Seconds!",
+   "channel": "HowtoExcel.net",
+   "views": "5,655 views",
+   "length": "3:15",
+   "age": "2y ago"
+  },
+  {
+   "id": "w0HEF-e7csA",
+   "title": "How to Use Copilot in Excel to Analyze Data | Graphs | Formulas | Pivot Table - Step by Step",
+   "channel": "Productivity Coach X",
+   "views": "487 views",
+   "length": "9:45",
+   "age": "6mo ago"
+  },
+  {
+   "id": "j32f-sFNk64",
+   "title": "Excel Pivot Tables Made EASY with Microsoft Copilot | Comprehensive Tutorial",
+   "channel": "David Fortin",
+   "views": "5,022 views",
+   "length": "22:22",
+   "age": "1y ago"
+  },
+  {
+   "id": "wePqTXepOSs",
+   "title": "I Rarely Use Pivot Tables Anymore…I Use This Instead",
+   "channel": "Kenji Explains",
+   "views": "184,139 views",
+   "length": "13:03",
+   "age": "2mo ago"
+  },
+  {
+   "id": "K3KqOTdypyw",
+   "title": "Excel PivotTables Made Easy in 2026 (+ What's Changed!)",
+   "channel": "MyOnlineTrainingHub",
+   "views": "68,036 views",
+   "length": "16:47",
+   "age": "7mo ago"
+  },
+  {
+   "id": "F9WgF1K_K2g",
+   "title": "Pivot Tables Explained in 3 Minutes",
+   "channel": "Excel Campus - Jon",
+   "views": "789,900 views",
+   "length": "3:13",
+   "age": "2y ago"
+  },
+  {
+   "id": "u_QOhfSKA5M",
+   "title": "Creating Filtered PivotCharts with Excel Copilot",
+   "channel": "Chris Menard",
+   "views": "998 views",
+   "length": "1:40",
+   "age": "1y ago"
+  },
+  {
+   "id": "aLVB1RqbZyo",
+   "title": "Can Microsoft Copilot Build a Pivot Table in Excel? {Live AI Demo}",
+   "channel": "John David Ariansen",
+   "views": "1,036 views",
+   "length": "6:25",
+   "age": "10mo ago"
+  },
+  {
+   "id": "7ZV5YxdtPKQ",
+   "title": "PivotTable vs Functions with Copilot in Excel",
+   "channel": "Chris Menard",
+   "views": "691 views",
+   "length": "4:19",
+   "age": "6mo ago"
+  },
+  {
+   "id": "4QMCgCgviOc",
+   "title": "Copilot vs Gemini: Which Is Better at Creating Pivot Tables?",
+   "channel": "HowtoExcel.net",
+   "views": "448 views",
+   "length": "6:46",
+   "age": "6mo ago"
+  },
+  {
+   "id": "8tkTXuicztw",
+   "title": "Simple steps to create PIVOT  TABLES  in Excel Using Chatgpt & AI || copilot",
+   "channel": "TechnoBiz",
+   "views": "507 views",
+   "length": "5:10",
+   "age": "1y ago"
+  },
+  {
+   "id": "XRrSFzjXlR4",
+   "title": "How to Use Copilot in Excel to Build Pivot Tables (in 30 Seconds)",
+   "channel": "David Fortin",
+   "views": "421 views",
+   "length": "0:29",
+   "age": "1y ago"
+  }
+ ],
+ "learn excel the old way vs ai": [
+  {
+   "id": "-tl-oxY-DAE",
+   "title": "Stop Learning Excel—Meet the AI Spreadsheet",
+   "channel": "Kevin Stratvert",
+   "views": "414,751 views",
+   "length": "12:29",
+   "age": "1y ago"
+  },
+  {
+   "id": "aKRgmFLR9fI",
+   "title": "3 Easy Ways to Use AI in Excel Tutorial (Beginner)",
+   "channel": "Elliot Gherardi",
+   "views": "81,344 views",
+   "length": "12:52",
+   "age": "2y ago"
+  },
+  {
+   "id": "h45V-MacP6s",
+   "title": "Why Excel Destroys Every Other Spreadsheet Tool (AI & Python Era)",
+   "channel": "TheDataDuo",
+   "views": "28 views",
+   "length": "39:38",
+   "age": "Streamed 3w ago"
+  },
+  {
+   "id": "NURfNDqR_Zo",
+   "title": "Use AI to Write Excel Formulas (Simply Explained for Beginners)",
+   "channel": "Explain Like I'm Busy",
+   "views": "96 views",
+   "length": "3:36",
+   "age": "2w ago"
+  },
+  {
+   "id": "KHynngoFET4",
+   "title": "The old way of formatting in Excel is over, you need to be doing this instead",
+   "channel": "TeachExcel and AI Today (by TeachExcel)",
+   "views": "2,061 views",
+   "length": "12:10",
+   "age": "3mo ago"
+  },
+  {
+   "id": "88dP5aYMyKQ",
+   "title": "Use AI in Excel: Step-by-Step Guide for Beginners",
+   "channel": "Everyday AI",
+   "views": "97 views",
+   "length": "14:47",
+   "age": "2w ago"
+  },
+  {
+   "id": "1N-_4oSD3XQ",
+   "title": "VLOOKUP in Excel with Copilot AI (No Formula Needed!)",
+   "channel": "Kevin Stratvert",
+   "views": "71,116 views",
+   "length": "5:32",
+   "age": "1y ago"
+  },
+  {
+   "id": "tAzYi753I8Q",
+   "title": "Old Way vs New Way - Power BI, Excel, and Code Interpreter",
+   "channel": "Enterprise DNA",
+   "views": "12,160 views",
+   "length": "21:39",
+   "age": "3y ago"
+  },
+  {
+   "id": "sRYmHP0tJDc",
+   "title": "Excel or AI? The Truth About Office Productivity in 2026",
+   "channel": "TechWise AI",
+   "views": "113 views",
+   "length": "9:33",
+   "age": "3mo ago"
+  },
+  {
+   "id": "KMNKpHLKHpM",
+   "title": "I Let AI Build My Excel Model… Here’s What Happened",
+   "channel": "Excel University",
+   "views": "2,144 views",
+   "length": "7:26",
+   "age": "6mo ago"
+  }
+ ],
+ "bank reconciliation manually vs ai": [
+  {
+   "id": "vNtqmveTGw4",
+   "title": "Claude Did My Bank Recs In 10 minutes ",
+   "channel": "Watermelon Juan | AI for Finance & Accounting",
+   "views": "6,146 views",
+   "length": "2:23",
+   "age": "7mo ago"
+  },
+  {
+   "id": "cntTjqwb8jI",
+   "title": "Stop Manual Bank Reconciliation: Extract & Process Bank Statements with AI in Eleven",
+   "channel": "RunEleven",
+   "views": "395 views",
+   "length": "1:08",
+   "age": "10mo ago"
+  },
+  {
+   "id": "zWyZ9vYijgM",
+   "title": "AI Bank Reconciliation Overview",
+   "channel": "PayHOA",
+   "views": "657 views",
+   "length": "3:44",
+   "age": "9mo ago"
+  },
+  {
+   "id": "nba1iPoK-3Q",
+   "title": "ChatGPT vs Claude: Which AI Can Do a Bank Reconciliation?",
+   "channel": "Esha - AI & Data Quality in Finance",
+   "views": "119 views",
+   "length": "4:53",
+   "age": "3w ago"
+  },
+  {
+   "id": "WQZxb3uiBYo",
+   "title": "The AI Revolution in Bank Reconciliation: From Manual Scrambles to Agentic Finance",
+   "channel": "Ledger ShiftAI and Martin Waring",
+   "views": "251 views",
+   "length": "6:24",
+   "age": "5mo ago"
+  },
+  {
+   "id": "4FTgVYlxsFc",
+   "title": "Stop Wasting Hours on Bank Reconciliation – AI Does It for You!🤖",
+   "channel": "QubitOne",
+   "views": "2,685 views",
+   "length": "3:07",
+   "age": "1y ago"
+  },
+  {
+   "id": "Q8Q52Nqq31U",
+   "title": "Bank Reconciliation Automation with AI Agents",
+   "channel": "ElixirClaw",
+   "views": "101 views",
+   "length": "2:21",
+   "age": "4w ago"
+  },
+  {
+   "id": "w16HVPJFyOw",
+   "title": "Stop Doing Bank Reconciliation Manually! 🤖 AI Does It with SahayogERP",
+   "channel": "SahayogERP",
+   "views": "24 views",
+   "length": "1:25",
+   "age": "1mo ago"
+  },
+  {
+   "id": "zhmO3DM3YiY",
+   "title": "How To Do A Bank Reconciliation (EASY WAY)",
+   "channel": "Accounting Stuff",
+   "views": "1,681,349 views",
+   "length": "17:02",
+   "age": "7y ago"
+  },
+  {
+   "id": "NEsMOOFEuWU",
+   "title": "Can AI do bank reconciliation? (And can ChatGPT?)",
+   "channel": "Invoreg AI",
+   "views": "6 views",
+   "length": "0:54",
+   "age": "2w ago"
+  },
+  {
+   "id": "dcb7bzLbhZA",
+   "title": "TUTORIAL: Reconcile your Bank Transactions with AI",
+   "channel": "Rima AI",
+   "views": "178 views",
+   "length": "14:59",
+   "age": "6mo ago"
+  },
+  {
+   "id": "PD1ETjRM9u8",
+   "title": "How to Do a Bank Reconciliation With Claude AI (Step by Step)",
+   "channel": "Lvl 99 TechSkillz",
+   "views": "2,642 views",
+   "length": "2:34",
+   "age": "2mo ago"
+  }
+ ],
+ "write it yourself vs chatgpt": [
+  {
+   "id": "WopXvXSydOE",
+   "title": "Do NOT Use ChatGPT To Write a Book in 2026 - Unless You Do THIS",
+   "channel": "Sean Dollwet",
+   "views": "460,990 views",
+   "length": "11:31",
+   "age": "3y ago"
+  },
+  {
+   "id": "gl07J_dRBTk",
+   "title": "ChatGPT Plus vs. Free - is it worth the $20 extra? 2026",
+   "channel": "The AI Productivity Coach",
+   "views": "242,805 views",
+   "length": "4:04",
+   "age": "1y ago"
+  },
+  {
+   "id": "y1I5VAGF3Qs",
+   "title": "ChatGPT vs. Claude: Which Should You Use in 2026?",
+   "channel": "The AI Advantage",
+   "views": "221,443 views",
+   "length": "17:01",
+   "age": "4mo ago"
+  },
+  {
+   "id": "wJrJ-uP47bk",
+   "title": "Here’s Why I Stopped Using ChatGPT for Writing Books (Use This Instead)",
+   "channel": "The Nerdy Novelist",
+   "views": "17,389 views",
+   "length": "10:33",
+   "age": "3mo ago"
+  },
+  {
+   "id": "18mkropUvl0",
+   "title": "I Tested Gemini vs Claude vs ChatGPT So You Don't Have To",
+   "channel": "Parker Prompts",
+   "views": "205,034 views",
+   "length": "8:51",
+   "age": "6mo ago"
+  },
+  {
+   "id": "2VYVKoxYNsY",
+   "title": "How to ACTUALLY Write a Book with ChatGPT - Full Tutorial",
+   "channel": "Sean Dollwet",
+   "views": "181,597 views",
+   "length": "14:17",
+   "age": "2y ago"
+  },
+  {
+   "id": "S7I7QjAcgYo",
+   "title": "3 Ways ChatGPT Can Help Your Book Writing Process",
+   "channel": "Alyssa Matesic",
+   "views": "55,663 views",
+   "length": "14:04",
+   "age": "3y ago"
+  },
+  {
+   "id": "kO_Rsb9m1TA",
+   "title": "Why ChatGPT can't write for you | David Savill | TEDxUniversityofSalford",
+   "channel": "TEDx Talks",
+   "views": "98,587 views",
+   "length": "15:42",
+   "age": "2y ago"
+  },
+  {
+   "id": "N8rPXVpxkzo",
+   "title": "How to Make ChatGPT Write Exactly Like YOU – Authentic AI Writing Guide",
+   "channel": "Boring AI Company",
+   "views": "178 views",
+   "length": "13:03",
+   "age": "1y ago"
+  },
+  {
+   "id": "6sJ50Ybp44I",
+   "title": "How ChatGPT Slowly Destroys Your Brain",
+   "channel": "Justin Sung",
+   "views": "1,135,187 views",
+   "length": "17:21",
+   "age": "1y ago"
+  },
+  {
+   "id": "AQXv0WdH1fY",
+   "title": "Which AI is Best at Resume Writing? (ChatGPT vs Claude vs Gemini vs CoPilot)",
+   "channel": "Greg Langstaff",
+   "views": "22,381 views",
+   "length": "4:59",
+   "age": "5mo ago"
+  }
+ ],
+ "how to check chatgpt work": [
+  {
+   "id": "KmcTu2EigTs",
+   "title": "Learn 95% of ChatGPT Work in Under 20 Minutes",
+   "channel": "Jeff Su",
+   "views": "533,035 views",
+   "length": "19:35",
+   "age": "2mo ago"
+  },
+  {
+   "id": "GphgJjaKKhw",
+   "title": "Get started with ChatGPT Work",
+   "channel": "OpenAI",
+   "views": "295,821 views",
+   "length": "5:53",
+   "age": "3mo ago"
+  },
+  {
+   "id": "FVObV4Qu6rU",
+   "title": "How to Use ChatGPT Work Better Than 99% of People (Full Guide)",
+   "channel": "9x",
+   "views": "237,174 views",
+   "length": "47:41",
+   "age": "2mo ago"
+  },
+  {
+   "id": "tqKGaqaQkNk",
+   "title": "ChatGPT Work Completely Changes How You Use ChatGPT (full guide)",
+   "channel": "Futurepedia",
+   "views": "203,716 views",
+   "length": "12:27",
+   "age": "3mo ago"
+  },
+  {
+   "id": "MpVX4fMXv0A",
+   "title": "How to Use New ChatGPT Work in 12 Minutes",
+   "channel": "The AI Advantage",
+   "views": "98,923 views",
+   "length": "12:43",
+   "age": "3mo ago"
+  },
+  {
+   "id": "jqruk2Iu5ds",
+   "title": "How to Find Your Dream Job Using ChatGPT",
+   "channel": "The AI Advantage",
+   "views": "27,839 views",
+   "length": "8:55",
+   "age": "4mo ago"
+  },
+  {
+   "id": "bSvTVREwSNw",
+   "title": "How ChatGPT Works Technically | ChatGPT Architecture",
+   "channel": "ByteByteGo",
+   "views": "960,686 views",
+   "length": "7:54",
+   "age": "3y ago"
+  },
+  {
+   "id": "4qGrteTY1EM",
+   "title": "How ChatGPT Works? | Working of ChatGPT in 6 Minutes | ChatGPT For Beginners | Simplilearn",
+   "channel": "Simplilearn",
+   "views": "239,780 views",
+   "length": "6:16",
+   "age": "3y ago"
+  },
+  {
+   "id": "poM2n8fBcag",
+   "title": "ChatGPT Tutorial for Beginners: How to Actually Get Work Done with AI",
+   "channel": "Kevin Stratvert",
+   "views": "119,851 views",
+   "length": "14:31",
+   "age": "4mo ago"
+  },
+  {
+   "id": "WLg9qWOf6zw",
+   "title": "How I Use ChatGPT Work and GPT-5.6 to Do Everything (Beginner Tutorial)",
+   "channel": "Peter Yang",
+   "views": "98,899 views",
+   "length": "28:52",
+   "age": "3mo ago"
+  },
+  {
+   "id": "Wq-zQM8NbfI",
+   "title": "Master ChatGPT Work Full Tutorial: Everything You Need To Try",
+   "channel": "Enovair",
+   "views": "40,101 views",
+   "length": "17:56",
+   "age": "3mo ago"
+  },
+  {
+   "id": "zWL6XGP3Em8",
+   "title": "14 Insane Things ChatGPT Work Can Do (Automate Anything)",
+   "channel": "Riley Brown",
+   "views": "276,603 views",
+   "length": "1:01:02",
+   "age": "2mo ago"
+  }
+ ],
+ "excel copilot vs doing it yourself": [
+  {
+   "id": "KXqR6VuPBlk",
+   "title": "Copilot Excel Tutorial - Excel’s Biggest Upgrade Ever",
+   "channel": "Kevin Stratvert",
+   "views": "361,932 views",
+   "length": "16:14",
+   "age": "1y ago"
+  },
+  {
+   "id": "_HsVCVZMZrM",
+   "title": "Excel COPILOT() Function Is Going Away: Can Copilot in Excel Replace It?",
+   "channel": "Chris Menard",
+   "views": "2,340 views",
+   "length": "6:17",
+   "age": "1mo ago"
+  },
+  {
+   "id": "-9g7VJKSAHw",
+   "title": "Don't Use Excel's =COPILOT Until You Know These RULES",
+   "channel": "Excel Campus - Jon",
+   "views": "9,657 views",
+   "length": "8:54",
+   "age": "1y ago"
+  },
+  {
+   "id": "UUbuiQKM6WQ",
+   "title": "Copilot in Excel (Most Incredible Upgrade YET)",
+   "channel": "Simon Sez IT",
+   "views": "2,332 views",
+   "length": "10:21",
+   "age": "9mo ago"
+  },
+  {
+   "id": "ITjl7J7zJro",
+   "title": "NEW Excel COPILOT Function Will Replace Half of What You Do",
+   "channel": "MyOnlineTrainingHub",
+   "views": "408,219 views",
+   "length": "6:19",
+   "age": "1y ago"
+  },
+  {
+   "id": "_szIu3Sg0Xw",
+   "title": "Copilot in Excel's New .Rules Feature Does More Than You Think",
+   "channel": "Excel Off The Grid",
+   "views": "21,013 views",
+   "length": "12:57",
+   "age": "1mo ago"
+  },
+  {
+   "id": "kN3_55RUu9I",
+   "title": "Major COPILOT in EXCEL Advancements! Now Everyone Can Be an Excel EXPERT",
+   "channel": "Collaboration Simplified",
+   "views": "207,703 views",
+   "length": "14:37",
+   "age": "1y ago"
+  },
+  {
+   "id": "wZ8QAKiIfuo",
+   "title": "NEW Copilot Features That Will Set You Apart in Excel",
+   "channel": "MyOnlineTrainingHub",
+   "views": "74,611 views",
+   "length": "11:18",
+   "age": "1mo ago"
+  },
+  {
+   "id": "tOYbdpfRYkM",
+   "title": "How to use Copilot in Excel - The Complete Beginners Course",
+   "channel": "Teacher's Tech",
+   "views": "106,222 views",
+   "length": "48:16",
+   "age": "11mo ago"
+  },
+  {
+   "id": "YOeW8UIWJRQ",
+   "title": "How to Use Copilot in Excel (Real Examples)",
+   "channel": "Leila Gharani",
+   "views": "981,953 views",
+   "length": "10:37",
+   "age": "1y ago"
+  },
+  {
+   "id": "iFiAKCsGtAc",
+   "title": "Top Excel Copilot Features You Need to Know",
+   "channel": "Benjamin Preston",
+   "views": "39,023 views",
+   "length": "6:00",
+   "age": "1y ago"
+  },
+  {
+   "id": "Bj0s7KZqjSU",
+   "title": "Choosing Claude vs Copilot in Excel",
+   "channel": "VisualSP",
+   "views": "618 views",
+   "length": "2:46",
+   "age": "3mo ago"
+  }
+ ]
+}

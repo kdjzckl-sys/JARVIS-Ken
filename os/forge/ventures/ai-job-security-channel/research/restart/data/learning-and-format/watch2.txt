@@ -1,0 +1,94 @@
+## 7lU-pz_wBXY | Learn More | Learn Full Excel course from Basic to Advanced with A.I. | Excel with A.I Masterclass | 588:17 | 2,512,681 views | 2025-11-24T05:16:42-08:00
+   signals: ['practice file', 'download']
+   00:10  Introduction
+   09:25  Excel Introduction
+   47:01  Basic Formulas in Excel
+   1:06:08  Conditional Formatting
+   1:23:30  Sorting Data in Excel
+   1:40:13  Filter in Excel
+   2:04:41  Data Validation
+   2:19:51  Data Tools
+   2:30:32  Sheet & File Protection
+   2:42:13  Find, Replace & Paste Special
+   2:57:32  Printing Essentials
+   3:08:45  Excel Pivot Table Basics
+   3:25:09  Pivot Charts
+   3:32:59  Slicers & Slicer Settings
+   3:49:40  Timeline in Pivot Table
+   3:56:31  Grouping & Custom Grouping
+   4:04:25  Pivot Table Options & Settings
+   4:23:22  Show Values As
+   4:37:43  Calculated Fields
+   4:47:37  Filters & Filter Reports Page
+## wGBKI6B945w | Satish Dhawale | Learn Full Excel Course from Basic to Advanced with AI | Excel AI Masterclass 2026 | 907:11 | 5,475,171 views | 2026-05-19T06:53:48-07:00
+   signals: ['practice file']
+## wF8Vew_ydRQ | Accounts Expert | ZERO to HERO in Excel! 📈 Full Step-by-Step Course with AI | 571:30 | 4,297,474 views | 2025-03-17T04:33:50-07:00
+   signals: ['download', 'workbook']
+   0:00:00  0:23:06 - Interface Overview
+   0:23:06  0:27:53 - Workbook and Worksheet
+   0:27:53  0:33:17 - Save File
+   0:33:17  0:41:24 - Movement Shortcut Keys
+   0:41:24  0:44:19 - Data Entry Shortcuts
+   0:44:19  0:47:13 - Data Entry
+   0:47:13  0:54:45 - Selection (With Shortcut Keys)
+   0:54:45  1:00:45 - Adjustments of cell ,column,rows
+   1:00:45  1:19:35 - Basic Formatting (With Shotcut Keys)
+   1:19:35  1:33:33 - Advance Formatting ( Wrap and Shrink )
+   1:33:33  1:38:38 - Clipboard Group
+   1:38:38  1:43:05 - Miscellineous Features
+   1:43:05  1:59:48 - Basics of Formulas ( Sum Formula with Shortcut )
+   1:59:48  2:06:45 - Subtract,Multiply, Divide
+   2:06:45  2:15:41 - Number Format
+   2:15:41  2:24:14 - Custom date Format
+   2:24:14  2:43:39 - Conditional Formatting
+   2:43:39  2:54:11 - Table Creation vs Normal Data Entry
+   2:54:11  2:56:57 - Table Slicers
+   2:56:57  3:01:22 - Cell Style
+## OvjDRDzpWm4 | Deepak EduWorld | EXCEL + AI complete tutorial for beginners ! Real Use of ChatGPT AI in excel | 19:27 | 931,053 views | 2025-02-02T23:30:00-08:00
+   signals: ['download']
+## me5d4SJo-Os | MyOnlineTrainingHub | Before You Send That AI Report, Run These Excel Checks | 14:51 | 24,238 views | 2026-11-03T03:45:04-08:00
+   signals: ['download', 'workbook', 'prompt']
+   00:00  The hidden danger of AI mistakes
+   00:31  Testing Copilot’s report
+   01:27  Reconciling summary numbers
+   02:53  Checking breakdown charts
+   05:35  Finding source data errors
+   07:53  Quick data profiling with Power Query
+   10:21  Catching duplicate rows
+   11:33  Spotting silent formula bugs
+   13:23  Verifying business logic and assumptions
+   14:06  Prompting strategies to prevent future errors
+## ZRb7D6R64hM | Nate Herk | AI Automation | Every Level of Claude Explained in 21 Minutes | 21:42 | 322,530 views | 2026-05-12T06:59:35-07:00
+   signals: []
+   00:00  400 hours in
+   00:12  Level 1
+   01:03  Level 2
+   02:13  Hidden artifacts
+   03:35  Office takeover
+   04:54  Level 3
+   07:21  Figma killer?
+   09:24  Level 4
+   10:40  Shift tab twice
+   13:54  Slash rewind
+   15:56  Level 5
+## aKRgmFLR9fI | Elliot Gherardi | 3 Easy Ways to Use AI in Excel Tutorial (Beginner) | 12:51 | 81,362 views | 2024-09-27T14:00:01-07:00
+   signals: []
+   0:00  Using AI in Excel: 3 ways
+   0:40  Write Excel formulas with ChatGPT
+   2:40  Dynamic drop-down formulas
+   4:31  Install the GPT for Excel add-in
+   6:10  Write personalized emails with =GPT
+   8:00  Automate email reports with VBA
+   10:29  Make.com scenario + OpenAI summary
+   12:41  Final thoughts
+## pKpdibyljR4 | LYFE Accounting | The BOOKKEEPING BASICS for BEGINNERS | 13:56 | 1,331,939 views | 2022-06-29T13:30:06-07:00
+   signals: []
+   00:00  Intro
+   00:44  What is Bookkeeping?
+   01:34  Step 1 of the Bookkeeping Process
+   03:02  Step 2 of the Bookkeeping Process
+   04:24  Step 3 of the Bookkeeping Process
+   05:21  Step 4 of the Bookkeeping Process
+   06:42  Step 5 of the Bookkeeping Process
+   12:03  Step 6 of the Bookkeeping Process
+   13:36  Outro

@@ -41,6 +41,8 @@ import {
   type Workbook,
   type WorkbookQuestion,
 } from "@/lib/stWorkbook.mjs";
+import { solve, workedExample, practiceFor, verdictLines, CALC_TOPICS } from "@/lib/stCalc.mjs";
+import { cleanChunk, finish } from "@/lib/streamClean.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -125,6 +127,10 @@ const fmtReal = (items: BankItem[]): string =>
 const fmtKeys = (ks: WorkbookQuestion[]): string =>
   ks.length ? ks.map((k) => stripFence(fmtKey(k))).join("\n\n") : "(none in his workbook for this)";
 
+/** A CALCULATOR context block, or nothing when the calculator had nothing exact to say. */
+const calcBlock = (title: string, lines: string[] | null | undefined): string[] =>
+  lines && lines.length ? ["", `=== CALCULATOR: ${title} ===`, ...lines.map(stripFence)] : [];
+
 const fmtNotes = (wb: Workbook, text: string): string => {
   const n = kbNotesFor(wb, text, 6);
   return n.length ? n.map((e) => stripFence(fmtNote(e))).join("\n") : "(no matching rows in his workbook KB)";
@@ -165,6 +171,11 @@ const SYSTEM_PROMPT = [
   "",
   "FORMAT: markdown. Write ALL math in plain text, e.g. 10,000 × 5 × 0.0001 = $5. Never use LaTeX, backslash",
   "commands, or $...$ math markup: the desk can't render it.",
+  "",
+  "CALCULATOR: when the context has a CALCULATOR block, its numbers are EXACT, computed in code (put-call",
+  "parity, duration / DV01 / convexity, expected value). Use them verbatim: in a lesson they ARE the worked",
+  "number; when grading, judge his numbers against them. Explain each step, but never recompute, round",
+  "differently or change a number. If it lists two conventions (continuous vs annual), say which is which.",
   "",
   "You are handed a TASK block naming the intent. Do exactly that intent.",
   "",
@@ -232,7 +243,8 @@ const ctx = (lines: string[]): string[] => [
   "</context>",
 ];
 
-type Built = { user: string; temperature: number; maxTokens: number };
+/** `prefix` is text the ROUTE controls (e.g. the calculator's worked example), streamed before the model's. */
+type Built = { user: string; temperature: number; maxTokens: number; prefix?: string };
 
 async function streamModel(apiKey: string, b: Built, record?: (text: string) => Promise<string | null>): Promise<Response> {
   let upstream: Response;
@@ -266,7 +278,9 @@ async function streamModel(apiKey: string, b: Built, record?: (text: string) => 
     async start(controller) {
       let buffer = "";
       let acc = "";
+      let carry = "";
       let finished = false;
+      if (b.prefix) controller.enqueue(encoder.encode(b.prefix));
       try {
         while (!finished) {
           const { done, value } = await reader.read();
@@ -286,8 +300,12 @@ async function streamModel(apiKey: string, b: Built, record?: (text: string) => 
               const json = JSON.parse(payload) as { choices?: { delta?: { content?: unknown } }[] };
               const delta = json.choices?.[0]?.delta?.content;
               if (typeof delta === "string" && delta) {
-                acc += delta;
-                controller.enqueue(encoder.encode(delta));
+                const c = cleanChunk(carry, delta);
+                carry = c.carry;
+                if (c.emit) {
+                  acc += c.emit;
+                  controller.enqueue(encoder.encode(c.emit));
+                }
               }
             } catch {
               // partial or keep-alive line
@@ -296,6 +314,11 @@ async function streamModel(apiKey: string, b: Built, record?: (text: string) => 
         }
       } catch {
         // upstream hiccup mid-stream: keep what arrived
+      }
+      const tail = finish(carry);
+      if (tail) {
+        acc += tail;
+        controller.enqueue(encoder.encode(tail));
       }
       if (record && acc.trim()) {
         try {
@@ -316,11 +339,15 @@ async function streamModel(apiKey: string, b: Built, record?: (text: string) => 
   });
 }
 
-/** After a graded stream: save the rep to the shared deck, log a weak spot on a miss, and say so. */
-function recorder(card: { id: string; skill: string; q: string }, note = "") {
+/**
+ * After a graded stream: the calculator's verdict on HIS numbers first (deterministic, so it's right even when
+ * the model's grade isn't), then save the rep to the shared deck, log a weak spot on a miss, and say so.
+ */
+function recorder(card: { id: string; skill: string; q: string }, note = "", verdict: string[] = []) {
   return async (text: string): Promise<string | null> => {
+    const lead = verdict.length ? verdict.join("\n") + "\n\n" : "";
     const score = parseScore(text);
-    if (score === null) return "_No score could be read off that grade, so it wasn't saved to your deck._";
+    if (score === null) return `${lead}_No score could be read off that grade, so it wasn't saved to your deck._`;
     const today = etToday();
     const correct = score >= PASS_SCORE;
     const saved = await recordResult(playgroundDir(), {
@@ -335,6 +362,7 @@ function recorder(card: { id: string; skill: string; q: string }, note = "") {
     if (!correct) await upsertWeakSpot(playgroundDir(), card.skill, card.q, today);
     const where = `S&T Interview › ${topicName(card.skill)}`;
     return (
+      lead +
       note +
       (correct
         ? `_Saved to your deck (${where}): passed. Next review ${saved.due}._`
@@ -526,6 +554,16 @@ export async function POST(req: Request) {
     const w = what();
     if (!w) return Response.json({ ok: false, error: "pick a topic or type a subject." }, { status: 400 });
     if (intent === "practice") {
+      // Formula topics: a code template whose exact answer the grader can recompute. No model call.
+      if (CALC_TOPICS.includes(w.skill)) {
+        const n = Number.isFinite(Number(body.n)) ? Number(body.n) : Math.floor(Math.random() * 4);
+        const p = practiceFor(w.skill, n);
+        if (p && p.solution) {
+          return new Response(p.question, {
+            headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" },
+          });
+        }
+      }
       return streamModel(apiKey, {
         user: [
           "<task>",
@@ -547,14 +585,28 @@ export async function POST(req: Request) {
       });
     }
     const level = body.level === "scratch" ? "SCRATCH" : "DESK";
+    const ex = CALC_TOPICS.includes(w.skill) ? workedExample(w.skill) : null;
+    // Formula topics: the ROUTE prints the title and the exact worked example, and the model writes the rest.
+    // Telling a small model "use these numbers" wasn't enough (2026-11-06 it invented its own and got them wrong).
+    const prefix = ex
+      ? `## ${w.label}\n\n**Worked number** (exact, computed by the desk's calculator): ${ex.question}\n${ex.lines
+          .map((l) => (l.startsWith("- ") ? l : `- ${l}`))
+          .join("\n")}\n\n`
+      : undefined;
     return streamModel(apiKey, {
+      prefix,
       user: [
         "<task>",
-        `INTENT: LEARN. LEVEL: ${level}. Teach the TOPIC below.`,
+        `INTENT: LEARN. LEVEL: ${level}. Teach the TOPIC below.${
+          ex
+            ? " The desk has ALREADY printed the title and an exact **Worked number** (the CALCULATOR block) above your lesson. Do NOT write a title, a Worked number section, or any arithmetic of your own. Start with **The idea**; when you need a number, refer to 'the worked example above'."
+            : ""
+        }`,
         "</task>",
         ...ctx([
           "=== TOPIC ===",
           w.label,
+          ...(ex ? calcBlock("the worked example, computed in code (use THIS example and THESE numbers)", [ex.question, ...ex.lines]) : []),
           "",
           "=== WORKBOOK NOTES (his own KB rows: products, formulas, glossary, seats, calendar) ===",
           fmtNotes(wb, w.label),
@@ -578,6 +630,7 @@ export async function POST(req: Request) {
     if (!w || !question) return Response.json({ ok: false, error: "no check question to grade. Run the lesson first." }, { status: 400 });
     if (!answer) return Response.json({ ok: false, error: "type an answer first." }, { status: 400 });
     if (answer.length > MAX_ANSWER) return Response.json({ ok: false, error: `keep it under ${MAX_ANSWER} characters.` }, { status: 400 });
+    const checkCalc = solve(question);
     return streamModel(
       apiKey,
       {
@@ -597,12 +650,13 @@ export async function POST(req: Request) {
             "",
             "=== MY ANSWER ===",
             answer,
+            ...calcBlock("the exact answer to the check question, computed in code; judge my numbers against it", checkCalc?.lines),
           ]),
         ].join("\n"),
         temperature: 0.35,
         maxTokens: NVIDIA_MAX_TOKENS,
       },
-      recorder({ id: qid(question), skill: w.skill, q: question }),
+      recorder({ id: qid(question), skill: w.skill, q: question }, checkCalc ? "_Numbers checked by the calculator._ " : "", verdictLines(checkCalc, answer)),
     );
   }
 
@@ -640,6 +694,7 @@ export async function POST(req: Request) {
       return Response.json({ ok: false, error: `keep the answer under ${MAX_ANSWER} characters. It's an interview, not an essay.` }, { status: 400 });
     }
     const key = answerKeyFor(wb, r.q, r.id);
+    const calc = solve(r.q);
     const needsTape = ["curve-fed", "pitch-a-trade", "general", "fx-drivers", "macro-basics", "futures-basis"].includes(r.topic);
     const tape = needsTape ? await liveTape() : null;
     return streamModel(
@@ -655,6 +710,7 @@ export async function POST(req: Request) {
             "",
             "=== MY ANSWER ===",
             answer,
+            ...calcBlock("the exact answer, computed in code from the question's inputs; grade my numbers against it", calc?.lines),
             ...(key ? ["", "=== ANSWER KEY (from his workbook) ===", stripFence(fmtKey(key))] : []),
             ...(wb.rubric.length ? ["", "=== HIS RUBRIC ===", stripFence(wb.rubric.slice(0, 14).join("\n"))] : []),
             ...(tape ? ["", "=== TODAY'S TAPE (for checking any markets claim) ===", tape.tape, "", "=== KENNY'S LATEST READ ===", tape.read] : []),
@@ -665,7 +721,8 @@ export async function POST(req: Request) {
       },
       recorder(
         { id: r.id, skill: TOPIC_KEYS.includes(r.topic) ? r.topic : GENERAL, q: r.q },
-        key ? "_Graded against your workbook's answer key._ " : "",
+        (key ? "_Graded against your workbook's answer key._ " : "") + (calc ? "_Numbers checked by the calculator._ " : ""),
+        verdictLines(calc, answer),
       ),
     );
   }
@@ -707,6 +764,10 @@ export async function POST(req: Request) {
       maxTokens: 300,
     });
   }
+  const debriefCalc = transcript.flatMap((e, i) => {
+    const s = solve(e.question);
+    return s ? [`Q${i + 1}:`, ...s.lines] : [];
+  });
   return streamModel(apiKey, {
     user: [
       "<task>",
@@ -715,6 +776,7 @@ export async function POST(req: Request) {
       ...ctx([
         "=== FULL TRANSCRIPT ===",
         fmtTranscript(transcript),
+        ...calcBlock("exact answers to the numeric questions, computed in code; score my numbers against them", debriefCalc),
         ...firmBlock,
         ...(wb.rubric.length ? ["", "=== HIS RUBRIC ===", stripFence(wb.rubric.slice(0, 14).join("\n"))] : []),
         "",

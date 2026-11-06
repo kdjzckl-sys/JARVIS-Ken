@@ -2,6 +2,12 @@
 
 **Researched:** 2026-11-06 (web search plus page fetches; no Google Trends, no Reddit, no YouTube search-page access). Class B, public data only.
 
+> **Restart update, 2026-11-06 evening.** This is v1 input. It has been superseded in part by `research/restart/learning-and-format.md`, which has measured Google Trends, YouTube autocomplete, channel-page and watch-page data (scripts and raw data in `research/restart/data/learning-and-format/`). Corrections to this file:
+> - Google Trends is now obtained. "will ai take my job" scores 0.0 against 82.9 for "how to use ai" on YouTube US over the last 52 weeks (Google web: 0.0 vs 65.9). Skill queries beat AI-variant queries but are shrinking: "pivot table" 37.3 (-32% YoY) vs "copilot excel" 10.8 (+50%) on YouTube.
+> - Jeff Su: 1.94M subs and 318 videos (channel page, measured today). "AI Agents, Clearly Explained": 5.65M views. Tina Huang's 1.37M / 383 is confirmed.
+> - The YouTube YPP page added two sections in July 2026: "Unsatisfying or Off-putting Content" and "AI Personas Related to Sensitive Topics" (rolled out July 16, 2026, per TechCrunch). The persona rule matters for finance, legal and health episodes.
+> - The mitigation below, "put verification findings (where the AI was wrong) on screen as the episode's core", is retired by the 2026-11-06 PM correction in `BRIEF.md`. The channel teaches the skill at three levels; it does not stage gotchas.
+
 ## Answer first
 
 1. **Demand is real and rising, but the fear is narrower than "AI takes my job."** Gallup (Sept 2026): 27% of US workers think technology could make their job obsolete, up 7 points in a year, 34% among ages 18-44. Reddit threads skew toward "employers use AI as the excuse for cuts and hiring freezes" and "entry-level market is bad." Fear plus a how-to-use-it need is the gap your Manual/AI/Both format fills.

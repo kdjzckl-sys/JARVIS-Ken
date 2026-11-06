@@ -1,0 +1,31 @@
+skill | how-to sugg with AI word /10 | unique YT sugg containing AI word (4 probes) | exact "<skill> with ai" is itself a YT suggestion | examples
+pivot table | 0 | 3 | True | pivot table excel with ai; pivot table with ai; pivot tables with copilot
+vlookup | 0 | 3 | True | vlookup chatgpt; vlookup copilot; vlookup with ai
+xlookup | 0 | 1 | False | vlookup with ai
+excel formulas | 0 | 9 | True | advance excel formulas with ai; excel ai formulas; excel formula copilot; excel formula using chatgpt; excel formulas using ai
+excel dashboard | 3 | 11 | True | advanced microsoft excel dashboards with chatgpt; build dashboard in excel with ai; create excel dashboard with ai; create excel dashboard with chatgpt; excel dashboard using ai
+power query | 0 | 25 | True | chat gpt astra power bi; create power bi with copilot; integrate power bi with copilot; microsoft power bi with ai; power bi chatgpt mcp
+clean data in excel | 0 | 4 | False | clean data with copilot in excel; data cleaning in excel using ai; data cleaning in excel with ai; data cleaning using chatgpt
+bank reconciliation | 0 | 5 | True | bank reconciliation statement with ai; bank reconciliation through ai; bank reconciliation with ai; bank reconciliation with copilot; bank reconciliation with copilot in business central
+bookkeeping | 0 | 5 | True | bookkeeping ai agent; bookkeeping ai agent n8n; bookkeeping with ai; bookkeeping with chatgpt; how to do bookkeeping with ai
+budget in excel | 0 | 0 | False | 
+financial model | 1 | 5 | True | build financial model with ai; financial model with ai; financial modeling using ai; financial modeling with ai; financial modeling with chatgpt
+write a cover letter | 0 | 2 | False | write a cover letter with chatgpt; write cover letter with ai
+write a resume | 0 | 7 | True | create a resume with chatgpt; create a resume with claude ai; make a resume with ai; write a cv with ai; write a resume with ai
+write a business email | 0 | 0 | False | 
+write meeting minutes | 0 | 3 | False | meeting minutes with ai; meeting minutes with chatgpt; microsoft copilot meeting summary
+write a report | 0 | 4 | False | create report with ai; how to write a report with ai; how to write a report with chatgpt; make a report with ai
+respond to customer complaints | 0 | 0 | False | 
+sql | 0 | 16 | True | github copilot for sql server; learn sql with chatgpt; sql copilot studio; sql github copilot; sql with ai
+data analysis | 2 | 18 | True | data analysis with ai; data analysis with ai agents; data analysis with ai anthropic; data analysis with ai claude; data analysis with ai course
+make a presentation | 0 | 18 | True | best way to make a presentation with ai; build presentation with ai; create a presentation with ai; create presentation with ai canva; how create a presentation with ai slides
+project plan | 0 | 1 | False | project proposal writing with chatgpt
+literature review | 2 | 15 | True | doing literature review with ai; lit review with ai; literature review ai; literature review in research with ai; literature review prompt chatgpt
+market research | 1 | 13 | True | doing market research with ai; how to do market research with chatgpt; market analysis chatgpt; market analysis with ai; market research ai agent
+screen resumes | 0 | 4 | False | ai based resume screening; ai for resume screening; ai tool for resume screening; resume screening using ai
+content calendar | 0 | 2 | True | content calendar using ai; content calendar with ai
+write a press release | 0 | 0 | False | 
+invoice | 0 | 7 | True | create invoice with ai; how to make invoice with ai; invoice ai agent; invoice ai agent n8n; invoice ai automation
+medical coding | 0 | 7 | True | medical billing ai; medical coder ai; medical coding ai tools; medical coding to ai healthcare consultant; medical coding vs ai
+legal research | 0 | 2 | True | legal research ai; legal research with ai
+write a proposal | 0 | 4 | False | how to write a business proposal with ai; how to write a proposal with chatgpt; write a business plan with chatgpt; write research proposal with ai

@@ -2,6 +2,8 @@ import { readVaultMarkdown } from "@/lib/vault";
 import { getNews, getQuotesFor } from "@/lib/markets";
 import { ALL_INSTRUMENTS, type NewsItem, type Quote } from "@/config/markets";
 import { requireCockpitRequest } from "@/lib/cockpitGuard";
+import { solve, verdictLines } from "@/lib/stCalc.mjs";
+import { cleanChunk, finish } from "@/lib/streamClean.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -141,6 +143,11 @@ const SYSTEM_PROMPT = [
   "If he asked a pure concept question (no live name), drop the tape framing and just teach the concept",
   "cleanly with a worked numeric example. Be honest about uncertainty. Push back if his framing carries a",
   "wrong assumption. No hedging filler, no 'great question', no sign-off.",
+  "",
+  "CALCULATOR: if the context has a CALCULATOR block, its numbers are exact, computed in code from the inputs",
+  "in his own question (put-call parity, duration / DV01 / convexity, expected value). Use them verbatim,",
+  "explain them, and never recompute or change one. If a convention is listed (continuous vs annual",
+  "compounding), say which you're using. Write all math in plain text (10,000 x 5 x 0.0001 = $5), never LaTeX.",
 ].join("\n");
 
 /**
@@ -150,7 +157,13 @@ const SYSTEM_PROMPT = [
  */
 const stripFence = (s: string): string => s.replace(/<\/?context>/gi, "");
 
-function buildUserMessage(question: string, quotes: Quote[], read: string | null, headlines: NewsItem[]): string {
+function buildUserMessage(
+  question: string,
+  quotes: Quote[],
+  read: string | null,
+  headlines: NewsItem[],
+  calc: string[] | null = null,
+): string {
   const tape = quotes.length ? quotes.map(fmtQuote).join("\n") : "(no live quotes resolved for this question)";
   const news = headlines.length
     ? headlines.map((h) => `- ${stripFence(h.title)} [${stripFence(h.source)}]`).join("\n")
@@ -170,6 +183,9 @@ function buildUserMessage(question: string, quotes: Quote[], read: string | null
     "",
     "=== RECENT HEADLINES ===",
     news,
+    ...(calc && calc.length
+      ? ["", "=== CALCULATOR (exact, computed in code from the inputs in his question; use verbatim) ===", ...calc.map(stripFence)]
+      : []),
     "</context>",
     "",
     "Kenneth's question — answer it directly, teaching as you go:",
@@ -221,7 +237,10 @@ export async function POST(req: Request) {
     getNews().catch(() => ({ items: [] as NewsItem[], deals: [] as NewsItem[] })),
   ]);
   const headlines = relevantHeadlines(newsRes.items, questionTerms(question));
-  const userMessage = buildUserMessage(question, quotes, read, headlines);
+  // Exact arithmetic for parity / duration-DV01-convexity / EV questions, computed from the question's own
+  // inputs (lib/stCalc.mjs). null when the inputs don't fully parse: the calculator never guesses.
+  const calc = solve(question);
+  const userMessage = buildUserMessage(question, quotes, read, headlines, calc ? calc.lines : null);
 
   let upstream: Response;
   try {
@@ -256,10 +275,20 @@ export async function POST(req: Request) {
   const encoder = new TextEncoder();
   let buffer = "";
 
+  // The calculator's exact lines, appended after the model's answer (deterministic: right even if the model
+  // drifts). Empty when the question didn't fully parse.
+  const calcFooter = calc ? verdictLines(calc, "").filter((l) => !l.startsWith("- Not in your answer")) : [];
+
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
+      // One close only: the old loop closed on [DONE] and again in `finally`, which threw after delivery.
+      let finished = false;
+      let carry = "";
+      const emit = (s: string) => {
+        if (s) controller.enqueue(encoder.encode(s));
+      };
       try {
-        for (;;) {
+        while (!finished) {
           const { done, value } = await reader.read();
           if (done) break;
           buffer += decoder.decode(value, { stream: true });
@@ -270,13 +299,17 @@ export async function POST(req: Request) {
             if (!t.startsWith("data:")) continue;
             const payload = t.slice(5).trim();
             if (payload === "[DONE]") {
-              controller.close();
-              return;
+              finished = true;
+              break;
             }
             try {
               const json = JSON.parse(payload) as { choices?: { delta?: { content?: unknown } }[] };
               const delta = json.choices?.[0]?.delta?.content;
-              if (typeof delta === "string" && delta) controller.enqueue(encoder.encode(delta));
+              if (typeof delta === "string" && delta) {
+                const c = cleanChunk(carry, delta);
+                carry = c.carry;
+                emit(c.emit);
+              }
             } catch {
               // partial / keep-alive line — ignore
             }
@@ -284,9 +317,10 @@ export async function POST(req: Request) {
         }
       } catch {
         // upstream hiccup mid-stream — close with whatever we have
-      } finally {
-        controller.close();
       }
+      emit(finish(carry));
+      if (calcFooter.length) emit(`\n\n---\n${calcFooter.join("\n")}`);
+      controller.close();
     },
     cancel() {
       reader.cancel().catch(() => {});

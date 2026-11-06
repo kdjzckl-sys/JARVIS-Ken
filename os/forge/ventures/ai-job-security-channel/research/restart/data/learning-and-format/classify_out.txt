@@ -1,0 +1,35 @@
+## 'how to use chatgpt to ' unique suggestions starting with stem: 174
+  job search / career: 28 (16%)  e.g. apply for jobs; answer interview questions; build resume; build your resume; create a resume; edit resume; find a job; fix your resume; fix resume; get a job
+  work task (data, docs, email, office): 19 (11%)  e.g. automate tasks; analyze data; build a website; build an app; be more productive; create a website; code on roblox; create an app; dispute credit report; find research gap
+  study / school: 21 (12%)  e.g. answer test questions; do your homework; help you study; learn japanese; learn korean; learn a language; learn spanish; learn english; learn; learn anything
+  money / trading / business: 27 (16%)  e.g. analyze stocks; build a business; buy stocks; build business ideas; day trade; earn money; fix your credit; find clients; find stocks; grow your business
+  content / creative / media: 40 (23%)  e.g. analyze youtube videos; book flights; create images; create a flyer; create videos; create content for social media; change photos; design a room; design a house; design garden
+  other / personal: 39 (22%)  e.g. actually change your life; ask questions; answer questions; better your life; change your life; decorate your home; decorate a room; edit writing; full potential; find cheap flights
+## 'how to use ai to ' unique suggestions starting with stem: 202
+  job search / career: 19 (9%)  e.g. apply to jobs; apply for jobs on linkedin; find a job; fix your resume; get a job; improve your resume; job search; find jobs; apply jobs; send job applications
+  work task (data, docs, email, office): 37 (18%)  e.g. automate tasks; automate business; analyze data; automate emails; automate trading; build a website; build an app; be more productive; build a website for free; code
+  study / school: 14 (7%)  e.g. help you study; learn japanese; learn; learn languages; learn things; learn faster; learn spanish; learn math; learn better; make quiz
+  money / trading / business: 37 (18%)  e.g. analyze stocks; build a business; buy and sell stocks; day trade; fix credit; find stocks; find clients; grow your business; generate sales leads; generate leads
+  content / creative / media: 46 (23%)  e.g. animate a picture; create video; create images; clip youtube videos; create animated videos; design a house; design a logo; edit videos; edit photos; edit your videos
+  other / personal: 49 (24%)  e.g. animate; build roblox games; build a shopify store; boost your thinking; become smarter; create a roblox game; decorate a room; dropship; develop software; do assignments
+## 'how to use copilot to ' unique suggestions starting with stem: 62
+  job search / career: 0 (0%)  e.g. 
+  work task (data, docs, email, office): 45 (73%)  e.g. automate tasks; answer emails; automate meeting notes in microsoft teams; analyze excel data; automate emails; analyze data; automate excel; analyse excel data; summarize a document; write a report
+  study / school: 3 (5%)  e.g. learn english; generate test cases; study
+  money / trading / business: 0 (0%)  e.g. 
+  content / creative / media: 6 (10%)  e.g. create images; create video; create amazing ai images; edit photo; generate images; write a book
+  other / personal: 8 (13%)  e.g. create an agent; its full potential; the fullest; generate ppt; increase productivity; improve productivity; make ppt; write a paper
+## 'chatgpt for ' unique suggestions starting with stem: 226
+  job search / career: 9 (4%)  e.g. interview; job search; job hunting; job application; job interview; job; job seekers; resume; resume writing
+  work task (data, docs, email, office): 18 (8%)  e.g. academic research; coding; data analysis; data analytics; legal research; notes; outlook; office work; qualitative data analysis; research
+  study / school: 11 (5%)  e.g. bible study; college students; homework; math; nursing students; online exam; students; upsc preparation; upsc; upsc mains
+  money / trading / business: 12 (5%)  e.g. business; business owners; business marketing; business beginners; business plan; day trading; options trading; small business; stock trading; small business owners
+  content / creative / media: 28 (12%)  e.g. architecture design; content creation; graphic design; house design; home interior design; interior design; image generation; images; instagram; photo kaise banaen
+  other / personal: 148 (65%)  e.g. architects; artists; adhd; authors; apple watch; amazon seller; android; advertising; beginners; beginners 2026
+## 'learn how to ' unique suggestions starting with stem: 245
+  job search / career: 1 (0%)  e.g. interview
+  work task (data, docs, email, office): 5 (2%)  e.g. code; create a website; use claude code; vibe code; use xero accounting
+  study / school: 3 (1%)  e.g. actually study; learn; write clear and strong essays
+  money / trading / business: 12 (5%)  e.g. count money; day trade; invest; invest for beginners; invest in robinhood; invest in real estate; invest in stock market for beginners; invest in stocks for beginners; option trade; trade
+  content / creative / media: 10 (4%)  e.g. edit videos; edit videos capcut; edit videos for beginners; edit videos for tiktok; edit videos for youtube; read music; video edit; videos; vlog on youtube; yodel song
+  other / personal: 214 (87%)  e.g. animate; act; auctioneer; airwalk; air dribble in rocket league; add numbers; astral project; articulate better; airbrush; box

@@ -1,0 +1,762 @@
+{
+ "learn it manually first then use ai": [
+  {
+   "id": "0Tch0N5nsRU",
+   "title": "You’re not behind (yet): How to learn AI in 18 minutes",
+   "channel": "Dan Martell",
+   "views": "3,295,693 views",
+   "length": "17:49",
+   "age": "8mo ago"
+  },
+  {
+   "id": "msFxQ7OYPj8",
+   "title": "How I'd Learn AI From Scratch in 2026 (skip the useless 80%)",
+   "channel": "Jeff Su",
+   "views": "487,559 views",
+   "length": "13:17",
+   "age": "4mo ago"
+  },
+  {
+   "id": "Yq0QkCxoTHM",
+   "title": "Google’s AI Course for Beginners (in 10 minutes)!",
+   "channel": "Jeff Su",
+   "views": "4,029,227 views",
+   "length": "9:18",
+   "age": "2y ago"
+  },
+  {
+   "id": "kzcI5F4tGiU",
+   "title": "How I Use AI to Learn Things",
+   "channel": "Eero Alvar",
+   "views": "1,058,347 views",
+   "length": "18:59",
+   "age": "2mo ago"
+  },
+  {
+   "id": "EWFFaKxsz_s",
+   "title": "You’re Not Behind (Yet): How to Learn AI in 17 Minutes",
+   "channel": "Sandeep Swadia",
+   "views": "3,762,025 views",
+   "length": "17:22",
+   "age": "11mo ago"
+  },
+  {
+   "id": "F8jidmEkIeM",
+   "title": "Claude Code: Build Your First AI Agent in 20 Minutes (100% No Coding)",
+   "channel": "Grace Leung",
+   "views": "232,779 views",
+   "length": "20:01",
+   "age": "7d ago"
+  },
+  {
+   "id": "MRDlEtoqSd0",
+   "title": "How To Use AI in 2026: AI Tools Explained for Beginners",
+   "channel": "AI Master",
+   "views": "126,053 views",
+   "length": "22:20",
+   "age": "6mo ago"
+  },
+  {
+   "id": "eA9Zf2-qYYM",
+   "title": "Building AI Agents that actually work (Full Course)",
+   "channel": "Greg Isenberg",
+   "views": "863,959 views",
+   "length": "58:56",
+   "age": "7mo ago"
+  },
+  {
+   "id": "LDEBs9Qw1aU",
+   "title": "AI Detector Bypass - Learn to Manually Humanise AI content with me!",
+   "channel": "Qualitative Researcher Dr Kriukow",
+   "views": "601,023 views",
+   "length": "16:54",
+   "age": "1y ago"
+  },
+  {
+   "id": "vHmE_xPic2Q",
+   "title": "Playwright MCP - How to use AI for Manual Testing",
+   "channel": "Codemify",
+   "views": "63,951 views",
+   "length": "26:30",
+   "age": "1y ago"
+  },
+  {
+   "id": "KF8MQZ3RANs",
+   "title": "How Facebook’s Most Prolific Coder Runs His AI Agents",
+   "channel": "Philip Has Questions",
+   "views": "15,020 views",
+   "length": "1:20:24",
+   "age": "2d ago"
+  },
+  {
+   "id": "9c7zh2MkslY",
+   "title": "You’re Not Behind (Yet): How to Learn AI in 29 Minutes",
+   "channel": "Futurepedia",
+   "views": "1,108,861 views",
+   "length": "29:00",
+   "age": "1y ago"
+  }
+ ],
+ "manual vs ai assisted vs ai agent": [
+  {
+   "id": "FgaBdwSvOGM",
+   "title": "Agentic Engineering vs Software Engineering: Beyond Vibe Coding",
+   "channel": "IBM Technology and IBM Developer",
+   "views": "58,329 views",
+   "length": "10:46",
+   "age": "3mo ago"
+  },
+  {
+   "id": "HjEs7iLL7QU",
+   "title": "I spent 1000 hours testing AI Agents, here's my summary",
+   "channel": "Serop | AI Automation",
+   "views": "18,771 views",
+   "length": "17:11",
+   "age": "1mo ago"
+  },
+  {
+   "id": "Zb5z0dtRDGY",
+   "title": "Stop Mixing Up AI Agents, Agentic AI & AI Assistants",
+   "channel": "Lernoora",
+   "views": "147 views",
+   "length": "8:50",
+   "age": "3d ago"
+  },
+  {
+   "id": "wBx28qTAOis",
+   "title": "AI Agents vs AI Assistants (Explained Simply) — What’s the Real Difference?",
+   "channel": "MeetGeek",
+   "views": "2,281 views",
+   "length": "7:39",
+   "age": "9mo ago"
+  },
+  {
+   "id": "mkN4uRZYPfs",
+   "title": "Lead Architect Reveals His Rules for Coding Agents",
+   "channel": "Beyond Coding",
+   "views": "309,146 views",
+   "length": "1:15:24",
+   "age": "3w ago"
+  },
+  {
+   "id": "HIRDzMtuWFk",
+   "title": "Anthropic Engineer Explains: What to Build Instead of AI Agents",
+   "channel": "Nate Herk | AI Automation",
+   "views": "392,533 views",
+   "length": "9:48",
+   "age": "1mo ago"
+  },
+  {
+   "id": "TL8V41Ea6oM",
+   "title": "4 AI Agents To Automate 99% Of Your Life",
+   "channel": "Sandeep Swadia",
+   "views": "2,484,326 views",
+   "length": "20:47",
+   "age": "3mo ago"
+  },
+  {
+   "id": "UNzCG3lw6O0",
+   "title": "Building Great Agent Skills: The Missing Manual",
+   "channel": "AI Engineer and Matt Pocock",
+   "views": "223,483 views",
+   "length": "20:43",
+   "age": "4mo ago"
+  },
+  {
+   "id": "U1AjiuvD-PU",
+   "title": "UTCP vs MCP Explained: Middleman or Manual? How AI Agents Call Tools",
+   "channel": "Hey Computer!!",
+   "views": "730 views",
+   "length": "6:17",
+   "age": "3d ago"
+  },
+  {
+   "id": "IivxYYkJ2DI",
+   "title": "AI Agents and AI Assistants: A Contrast in Function",
+   "channel": "IBM Technology",
+   "views": "87,831 views",
+   "length": "6:49",
+   "age": "1y ago"
+  },
+  {
+   "id": "F8jidmEkIeM",
+   "title": "Claude Code: Build Your First AI Agent in 20 Minutes (100% No Coding)",
+   "channel": "Grace Leung",
+   "views": "232,779 views",
+   "length": "20:01",
+   "age": "7d ago"
+  },
+  {
+   "id": "CEvIs9y1uog",
+   "title": "Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic",
+   "channel": "AI Engineer",
+   "views": "1,563,871 views",
+   "length": "16:22",
+   "age": "10mo ago"
+  }
+ ],
+ "level 1 level 2 level 3 excel ai": [
+  {
+   "id": "7lU-pz_wBXY",
+   "title": "Learn Full Excel course from Basic to Advanced with A.I. | Excel with A.I Masterclass",
+   "channel": "Learn More",
+   "views": "2,512,681 views",
+   "length": "9:48:18",
+   "age": "11mo ago"
+  },
+  {
+   "id": "aKRgmFLR9fI",
+   "title": "3 Easy Ways to Use AI in Excel Tutorial (Beginner)",
+   "channel": "Elliot Gherardi",
+   "views": "81,344 views",
+   "length": "12:52",
+   "age": "2y ago"
+  },
+  {
+   "id": "QHF7WAIpI2g",
+   "title": "AI-Powered Microsoft Excel Full Course 2026 | Beginner to Advanced",
+   "channel": "WeXllent",
+   "views": "93,170 views",
+   "length": "9:16:14",
+   "age": "7mo ago"
+  },
+  {
+   "id": "wGBKI6B945w",
+   "title": "Learn Full Excel Course from Basic to Advanced with AI | Excel AI Masterclass 2026",
+   "channel": "Satish Dhawale",
+   "views": "5,475,171 views",
+   "length": "15:07:11",
+   "age": "5mo ago"
+  },
+  {
+   "id": "wF8Vew_ydRQ",
+   "title": "ZERO to HERO in Excel! 📈 Full Step-by-Step Course with AI",
+   "channel": "Accounts Expert",
+   "views": "4,297,474 views",
+   "length": "9:31:31",
+   "age": "1y ago"
+  },
+  {
+   "id": "OvjDRDzpWm4",
+   "title": "EXCEL + AI complete tutorial for beginners ! Real Use of ChatGPT AI in excel",
+   "channel": "Deepak EduWorld",
+   "views": "931,001 views",
+   "length": "19:27",
+   "age": "1y ago"
+  },
+  {
+   "id": "wbJcJCkBcMg",
+   "title": "Excel for Beginners - The Complete Course",
+   "channel": "Technology for Teachers and Students",
+   "views": "18,920,799 views",
+   "length": "54:55",
+   "age": "4y ago"
+  },
+  {
+   "id": "ZRb7D6R64hM",
+   "title": "Every Level of Claude Explained in 21 Minutes",
+   "channel": "Nate Herk | AI Automation",
+   "views": "322,507 views",
+   "length": "21:43",
+   "age": "5mo ago"
+  },
+  {
+   "id": "9oJySubZRSA",
+   "title": "The Ultimate Beginner’s Guide to Claude AI",
+   "channel": "Metics Media",
+   "views": "2,410,443 views",
+   "length": "1:00:49",
+   "age": "2mo ago"
+  }
+ ],
+ "how to check ai work excel": [
+  {
+   "id": "aKRgmFLR9fI",
+   "title": "3 Easy Ways to Use AI in Excel Tutorial (Beginner)",
+   "channel": "Elliot Gherardi",
+   "views": "81,366 views",
+   "length": "12:52",
+   "age": "2y ago"
+  },
+  {
+   "id": "me5d4SJo-Os",
+   "title": "Before You Send That AI Report, Run These Excel Checks",
+   "channel": "MyOnlineTrainingHub",
+   "views": "24,238 views",
+   "length": "14:51",
+   "age": "3d ago"
+  },
+  {
+   "id": "9OsKjq_rVXc",
+   "title": "How to Use Claude for Excel (Step-by-Step Tutorial)",
+   "channel": "Kevin Stratvert",
+   "views": "289,506 views",
+   "length": "9:23",
+   "age": "6mo ago"
+  },
+  {
+   "id": "cogFUuErCKo",
+   "title": "How to Use AI Agent Mode in Microsoft Excel (Step-by-Step)",
+   "channel": "Teacher's Tech",
+   "views": "85,200 views",
+   "length": "11:45",
+   "age": "11mo ago"
+  },
+  {
+   "id": "q0vityx5I7g",
+   "title": "How to use AI in Excel: Step-by-Step Tutorial to Save Time (2025)",
+   "channel": "Elliot Gherardi",
+   "views": "3,526 views",
+   "length": "14:48",
+   "age": "1y ago"
+  },
+  {
+   "id": "THrxMDpNVDE",
+   "title": "AI Agent in Excel: Check & Fix",
+   "channel": "Autosheet",
+   "views": "364 views",
+   "length": "0:45",
+   "age": "6mo ago"
+  },
+  {
+   "id": "dQwQ9bJ1gkQ",
+   "title": "Excel's NEW AI Function! A Beginner's Guide to =COPILOT",
+   "channel": "Teacher's Tech",
+   "views": "41,819 views",
+   "length": "5:19",
+   "age": "1y ago"
+  },
+  {
+   "id": "b-cFv2DvEqE",
+   "title": "Excel AI - data analysis made easy",
+   "channel": "Kevin Stratvert",
+   "views": "632,637 views",
+   "length": "8:13",
+   "age": "3y ago"
+  },
+  {
+   "id": "1N-_4oSD3XQ",
+   "title": "VLOOKUP in Excel with Copilot AI (No Formula Needed!)",
+   "channel": "Kevin Stratvert",
+   "views": "71,116 views",
+   "length": "5:32",
+   "age": "1y ago"
+  },
+  {
+   "id": "WqVrzzVSIcA",
+   "title": "Excel’s New AI Agent Does Your Job For You",
+   "channel": "Excel Campus - Jon",
+   "views": "139,817 views",
+   "length": "10:35",
+   "age": "1y ago"
+  },
+  {
+   "id": "PHx2NTLECKY",
+   "title": "AI Is Finally Good at Spreadsheets (Claude for Excel)",
+   "channel": "JeredBlu",
+   "views": "81,719 views",
+   "length": "5:24",
+   "age": "11mo ago"
+  },
+  {
+   "id": "-tl-oxY-DAE",
+   "title": "Stop Learning Excel—Meet the AI Spreadsheet",
+   "channel": "Kevin Stratvert",
+   "views": "414,751 views",
+   "length": "12:29",
+   "age": "1y ago"
+  }
+ ],
+ "should i learn excel or just use ai": [
+  {
+   "id": "aKRgmFLR9fI",
+   "title": "3 Easy Ways to Use AI in Excel Tutorial (Beginner)",
+   "channel": "Elliot Gherardi",
+   "views": "81,366 views",
+   "length": "12:52",
+   "age": "2y ago"
+  },
+  {
+   "id": "-tl-oxY-DAE",
+   "title": "Stop Learning Excel—Meet the AI Spreadsheet",
+   "channel": "Kevin Stratvert",
+   "views": "414,751 views",
+   "length": "12:29",
+   "age": "1y ago"
+  },
+  {
+   "id": "BPvk339VqJg",
+   "title": "Excel vs Power BI vs SQL vs Python vs AI: What Should You Actually Learn?",
+   "channel": "Data with Baraa",
+   "views": "33,148 views",
+   "length": "28:16",
+   "age": "4mo ago"
+  },
+  {
+   "id": "9oJySubZRSA",
+   "title": "The Ultimate Beginner’s Guide to Claude AI",
+   "channel": "Metics Media",
+   "views": "2,410,443 views",
+   "length": "1:00:49",
+   "age": "2mo ago"
+  },
+  {
+   "id": "9OsKjq_rVXc",
+   "title": "How to Use Claude for Excel (Step-by-Step Tutorial)",
+   "channel": "Kevin Stratvert",
+   "views": "289,506 views",
+   "length": "9:23",
+   "age": "6mo ago"
+  },
+  {
+   "id": "PHx2NTLECKY",
+   "title": "AI Is Finally Good at Spreadsheets (Claude for Excel)",
+   "channel": "JeredBlu",
+   "views": "81,719 views",
+   "length": "5:24",
+   "age": "11mo ago"
+  },
+  {
+   "id": "dQwQ9bJ1gkQ",
+   "title": "Excel's NEW AI Function! A Beginner's Guide to =COPILOT",
+   "channel": "Teacher's Tech",
+   "views": "41,819 views",
+   "length": "5:19",
+   "age": "1y ago"
+  },
+  {
+   "id": "hl2IeK4Ogl0",
+   "title": "Do You Still Need to Learn Python in the Age of AI?",
+   "channel": "MIT OpenCourseWare",
+   "views": "297,327 views",
+   "length": "2:59",
+   "age": "1y ago"
+  },
+  {
+   "id": "WqVrzzVSIcA",
+   "title": "Excel’s New AI Agent Does Your Job For You",
+   "channel": "Excel Campus - Jon",
+   "views": "139,817 views",
+   "length": "10:35",
+   "age": "1y ago"
+  },
+  {
+   "id": "2q7nQnfl_y0",
+   "title": "How Much SQL, Python, Power BI You ACTUALLY Need in 2026 (AI changed the answer)",
+   "channel": "Matt Mike",
+   "views": "181,427 views",
+   "length": "10:44",
+   "age": "4mo ago"
+  },
+  {
+   "id": "CGxt_ENdsvE",
+   "title": "Excel's Most Insane AI Function (Now Retired by Microsoft)",
+   "channel": "Leila Gharani",
+   "views": "146,458 views",
+   "length": "12:29",
+   "age": "1y ago"
+  },
+  {
+   "id": "0Tch0N5nsRU",
+   "title": "You’re not behind (yet): How to learn AI in 18 minutes",
+   "channel": "Dan Martell",
+   "views": "3,295,693 views",
+   "length": "17:49",
+   "age": "8mo ago"
+  }
+ ],
+ "do it by hand before using chatgpt": [
+  {
+   "id": "5wXlmlIXJOI",
+   "title": "Brain Experts WARNING: Watch This Before Using ChatGPT Again! (Shocking New Discovery)",
+   "channel": "The Diary Of A CEO and AmenClinics",
+   "views": "3,500,081 views",
+   "length": "1:32:26",
+   "age": "1y ago"
+  },
+  {
+   "id": "F13oev7qeLk",
+   "title": "If YOU Use ChatGPT, You NEED To See This",
+   "channel": "The Diary Of A CEO Clips",
+   "views": "868,349 views",
+   "length": "17:41",
+   "age": "1mo ago"
+  },
+  {
+   "id": "wa6SOJ87MhU",
+   "title": "How to Use ChatGPT Complete Beginners Guide in 2026",
+   "channel": "Tech Life Unity",
+   "views": "30,133 views",
+   "length": "8:46",
+   "age": "10mo ago"
+  },
+  {
+   "id": "fY67CB1mDsw",
+   "title": "The Viral ChatGPT Prompt Everyone Is Using (and how to do it yourself)",
+   "channel": "Tech It Before You Wreck It",
+   "views": "310,791 views",
+   "length": "10:16",
+   "age": "9mo ago"
+  },
+  {
+   "id": "loujaeBy8p0",
+   "title": "5 Hacks To Use ChatGPT So Well It’s Almost Unfair",
+   "channel": "Sandeep Swadia",
+   "views": "2,670,981 views",
+   "length": "16:23",
+   "age": "8mo ago"
+  },
+  {
+   "id": "7zPQV1BSH_k",
+   "title": "23 Ways to Use ChatGPT So Well it Feels Like Cheating",
+   "channel": "Dan Martell",
+   "views": "1,163,172 views",
+   "length": "16:32",
+   "age": "1y ago"
+  },
+  {
+   "id": "Gaf_jCnA6mc",
+   "title": "ChatGPT Tutorial: How to Use Chat GPT For Beginners",
+   "channel": "Charlie Chang",
+   "views": "5,010,236 views",
+   "length": "27:51",
+   "age": "3y ago"
+  },
+  {
+   "id": "AXn2XVLf7d0",
+   "title": "How To Use ChatGPT by OpenAI For Beginners",
+   "channel": "The AI Advantage",
+   "views": "5,464,751 views",
+   "length": "2:23",
+   "age": "3y ago"
+  },
+  {
+   "id": "KCRAbgN8fvg",
+   "title": "The ChatGPT Skills Everyone Needs Right Now",
+   "channel": "The MacWhisperer",
+   "views": "87,019 views",
+   "length": "25:02",
+   "age": "1y ago"
+  },
+  {
+   "id": "8yqcDL4TmzM",
+   "title": "ChatGPT for Beginners: Master Prompting in Minutes",
+   "channel": "Anson Alexander",
+   "views": "187,298 views",
+   "length": "8:19",
+   "age": "2y ago"
+  },
+  {
+   "id": "RHRisfGECi0",
+   "title": "Viral ChatGPT Conversation Left Millions Speechless...",
+   "channel": "Be Inspired",
+   "views": "1,044,928 views",
+   "length": "12:38",
+   "age": "1y ago"
+  },
+  {
+   "id": "6sJ50Ybp44I",
+   "title": "How ChatGPT Slowly Destroys Your Brain",
+   "channel": "Justin Sung",
+   "views": "1,135,190 views",
+   "length": "17:21",
+   "age": "1y ago"
+  }
+ ],
+ "how to supervise ai agent work": [
+  {
+   "id": "FwOTs4UxQS4",
+   "title": "AI Agents, Clearly Explained",
+   "channel": "Jeff Su",
+   "views": "5,645,989 views",
+   "length": "10:09",
+   "age": "1y ago"
+  },
+  {
+   "id": "-6kSn-SNCq8",
+   "title": "How to Manage Teams of AI Agents That Works Autonomously",
+   "channel": "Jonathan Acuña - Doctor AI",
+   "views": "615 views",
+   "length": "4:26",
+   "age": "1mo ago"
+  },
+  {
+   "id": "hLJTcVHW8_I",
+   "title": "AI Agents Explained: A Comprehensive Guide for Beginners",
+   "channel": "AI Alfie ",
+   "views": "620,602 views",
+   "length": "6:52",
+   "age": "2y ago"
+  },
+  {
+   "id": "HzGOWq5UyjY",
+   "title": "How AI Agents Actually Work (Every Piece Explained & Built)",
+   "channel": "Tech With Tim",
+   "views": "304,846 views",
+   "length": "19:28",
+   "age": "2mo ago"
+  },
+  {
+   "id": "eA9Zf2-qYYM",
+   "title": "Building AI Agents that actually work (Full Course)",
+   "channel": "Greg Isenberg",
+   "views": "863,959 views",
+   "length": "58:56",
+   "age": "7mo ago"
+  },
+  {
+   "id": "HTNz4L2XM58",
+   "title": "AI Agents Explained for Beginners (And How to Build One)",
+   "channel": "Roboverse",
+   "views": "212,498 views",
+   "length": "11:40",
+   "age": "2mo ago"
+  },
+  {
+   "id": "Bm84BAtOfQw",
+   "title": "You’re Not Behind (Yet): How to Build Your First AI Agent (Full Guide)",
+   "channel": "Dan Martell",
+   "views": "957,164 views",
+   "length": "22:25",
+   "age": "3mo ago"
+  },
+  {
+   "id": "HdI_aYzgJIg",
+   "title": "Personal Agents, Clearly Explained",
+   "channel": "Jeff Su",
+   "views": "317,177 views",
+   "length": "15:21",
+   "age": "3w ago"
+  },
+  {
+   "id": "bcM9dP_uXJU",
+   "title": "How to Build an AI Agent with Claude Code (Claude AI Agent Tutorial)",
+   "channel": "AI Master",
+   "views": "935,224 views",
+   "length": "22:08",
+   "age": "4mo ago"
+  },
+  {
+   "id": "M-NTwkM3VwM",
+   "title": "Local AI Agents In 26 Minutes",
+   "channel": "Tina Huang",
+   "views": "844,187 views",
+   "length": "26:00",
+   "age": "6mo ago"
+  },
+  {
+   "id": "EzQAgnjTq2k",
+   "title": "My top secrets to running an AI Agent Workforce",
+   "channel": "Greg Isenberg and Allie K Miller",
+   "views": "135,208 views",
+   "length": "48:28",
+   "age": "2mo ago"
+  },
+  {
+   "id": "LNkAW4SSgdY",
+   "title": "The Complete Guide to AI Agents in 2026 (And How to Actually Use Them)",
+   "channel": "Tech With Tim",
+   "views": "33,171 views",
+   "length": "20:39",
+   "age": "5mo ago"
+  }
+ ],
+ "bookkeeping tutorial for beginners": [
+  {
+   "id": "pKpdibyljR4",
+   "title": "The BOOKKEEPING BASICS for BEGINNERS",
+   "channel": "LYFE Accounting",
+   "views": "1,331,939 views",
+   "length": "13:56",
+   "age": "4y ago"
+  },
+  {
+   "id": "24TFLVCceiQ",
+   "title": "The Only BOOKKEEPING Tutorial You Need 2026 | For Beginners",
+   "channel": "LYFE Accounting",
+   "views": "284,148 views",
+   "length": "1:58:34",
+   "age": "1y ago"
+  },
+  {
+   "id": "a3GqDaIw8pA",
+   "title": "BOOKKEEPING BASICS: 7 Steps to Get You Started",
+   "channel": "Accounting Stuff",
+   "views": "318,095 views",
+   "length": "9:16",
+   "age": "3y ago"
+  },
+  {
+   "id": "J6lpIQBnzHE",
+   "title": "How To Become A Bookkeeper W/ No Experience In 2026 (Step-by-step Guide)",
+   "channel": "Whitney Bonds",
+   "views": "67,888 views",
+   "length": "23:30",
+   "age": "1y ago"
+  },
+  {
+   "id": "xWv391G8Nyw",
+   "title": "Learn the Basics of Bookkeeping [FREE QuickBooks Training]",
+   "channel": "LYFE Accounting",
+   "views": "283,846 views",
+   "length": "15:56",
+   "age": "4y ago"
+  },
+  {
+   "id": "8ZKRWAad6Sk",
+   "title": "Bookkeeping in QuickBooks Online: Complete Guide",
+   "channel": "Accounting Stuff",
+   "views": "36,826 views",
+   "length": "31:18",
+   "age": "3mo ago"
+  },
+  {
+   "id": "fkmuwcgNfSI",
+   "title": "If I Started Bookkeeping From Scratch in 2025, I’d Do This",
+   "channel": "Akadian Accounting Education",
+   "views": "46,477 views",
+   "length": "4:18",
+   "age": "1y ago"
+  },
+  {
+   "id": "xszrcjhKAVk",
+   "title": "COMPLETE Bookkeeping Basics Masterclass | Free Course | The Home Bookkeeper",
+   "channel": "The Home Bookkeeper",
+   "views": "18,387 views",
+   "length": "1:02:08",
+   "age": "1y ago"
+  },
+  {
+   "id": "9cMDoHOG238",
+   "title": "How To Do One Month of Bookkeeping in Quickbooks Online {2025 version}",
+   "channel": "Financial Tech Lab by Clara CFO Group",
+   "views": "147,096 views",
+   "length": "21:56",
+   "age": "11mo ago"
+  },
+  {
+   "id": "Wi82FpxMSW4",
+   "title": "Bookkeeping and Accounting Course for Beginners | From Basics to Trial Balance",
+   "channel": "SkillUp Smart",
+   "views": "105,112 views",
+   "length": "35:24",
+   "age": "1y ago"
+  },
+  {
+   "id": "Q_6A1ieXgp4",
+   "title": "What is Bookkeeping and What Does a Bookkeeper Do?",
+   "channel": "The Bookkeeping Channel",
+   "views": "283,162 views",
+   "length": "2:59",
+   "age": "3y ago"
+  },
+  {
+   "id": "-T3sSdj8pJc",
+   "title": "Bookkeeping in 6 Steps (for Beginners)",
+   "channel": "Millennial Money Man",
+   "views": "27,700 views",
+   "length": "10:42",
+   "age": "1y ago"
+  }
+ ]
+}

@@ -251,8 +251,11 @@ describe("database TLS", () => {
   const CA = "-----BEGIN CERTIFICATE-----\nMIIBnotarealcertificate\n-----END CERTIFICATE-----";
 
   it("production requires a CA and verifies TLS against it", () => {
-    expect(() => pgPoolConfig(URL_PLAIN, env({ NODE_ENV: "production" }))).toThrow(/KEEL_DB_CA_PEM/);
-    expect(() => pgPoolConfig(URL_PLAIN, env({ VERCEL: "1" }))).toThrow(/KEEL_DB_CA_PEM/);
+    expect(() => pgPoolConfig(URL_PLAIN, env({ NODE_ENV: "production" }))).toThrow(/required in production/);
+    expect(() => pgPoolConfig(URL_PLAIN, env({ VERCEL: "1" }))).toThrow(/required in production/);
+    // The production rule stands on its own, not on the remote-URL rule behind it: a loopback URL
+    // in production still needs the CA (mutant t1 survived while only remote URLs were tested).
+    expect(() => pgPoolConfig("postgresql://localhost:5432/keel", env({ NODE_ENV: "production" }))).toThrow(/required in production/);
     expect(() => pgPoolConfig(URL_PLAIN, env({ NODE_ENV: "production", KEEL_DB_CA_PEM: "not a pem" }))).toThrow(/PEM/);
     const c = pgPoolConfig(URL_PLAIN, env({ NODE_ENV: "production", KEEL_DB_CA_PEM: CA }));
     expect(c.ssl).toEqual({ ca: CA, rejectUnauthorized: true });

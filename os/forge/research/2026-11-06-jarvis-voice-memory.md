@@ -55,6 +55,11 @@ Optional, same file family: `semantic_index.py:249` builds `TextEmbedding(..., t
 14-thread onnxruntime session. It fails today at the Hugging Face download on every start (7 times on 11-06), so it costs nothing
 now, but if the download ever works, `threads=2` is plenty for an index.
 
+## Result (JARVIS applied the patch at 17:11)
+558 MB private at +3.6 min, **561 MB at +78 min: flat**, down from 2,146 MB. Box commit went 89.8 → 82.4 %. The live daemon sits
+above the probe's ~0.3-0.45 GB because it also loads the channels, orchestrator and TTS. Still owed: one "Hey Jarvis" transcript
+(Kenneth). The stopgap question is moot: there is nothing growing to restart.
+
 ## Verify after applying
 Restart the daemon (`Stop-ScheduledTask` / `Start-ScheduledTask JarvisVoice`), then read `PrivateMemorySize64` of the
 `cpython-3.11` pythonw (the real interpreter, not the 1 MB venv launcher) at +3 min (expect ~0.3–0.45 GB, not 2.1) and at +60 min

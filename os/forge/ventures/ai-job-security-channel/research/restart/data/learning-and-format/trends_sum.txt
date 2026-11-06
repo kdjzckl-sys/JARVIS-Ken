@@ -1,0 +1,58 @@
+measured_at 2026-11-06T17:55:18 geo US
+== [yt] today 5-y ['excel tutorial', 'chatgpt tutorial', 'power bi tutorial', 'sql tutorial', 'ai tutorial'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   excel tutorial           yr1avg=  8.2 prior52w=  7.2 last52w=  7.4 YoY=   +3% peak=Sep 27 – Oct 3, 2026 latest=8
+   chatgpt tutorial         yr1avg=  0.0 prior52w=  3.2 last52w=  4.9 YoY=  +51% peak=Apr 2 – 8, 2023 latest=5
+   power bi tutorial        yr1avg=  3.7 prior52w=  4.5 last52w=  3.3 YoY=  -26% peak=Mar 6 – 12, 2022 latest=2
+   sql tutorial             yr1avg=  5.6 prior52w=  3.7 last52w=  4.9 YoY=  +33% peak=Sep 20 – 26, 2026 latest=4
+   ai tutorial              yr1avg=  2.2 prior52w= 36.4 last52w= 48.2 YoY=  +33% peak=Apr 19 – 25, 2026 latest=63
+== [yt] today 5-y ['how to use chatgpt', 'how to use ai', 'how to use copilot', 'how to use claude', 'how to use gemini'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   how to use chatgpt       yr1avg=  0.1 prior52w= 24.8 last52w= 17.0 YoY=  -31% peak=Mar 26 – Apr 1, 2023 latest=17
+   how to use ai            yr1avg=  2.6 prior52w= 69.6 last52w= 82.9 YoY=  +19% peak=Sep 27 – Oct 3, 2026 latest=86
+   how to use copilot       yr1avg=  0.0 prior52w=  5.0 last52w=  6.4 YoY=  +29% peak=Dec 7 – 13, 2025 latest=5
+   how to use claude        yr1avg=  0.0 prior52w=  1.6 last52w= 31.2 YoY=+1901% peak=Apr 19 – 25, 2026 latest=41
+   how to use gemini        yr1avg=  0.2 prior52w=  5.5 last52w=  7.6 YoY=  +40% peak=Dec 28, 2025 – Jan 3, 2026 latest=6
+== [yt] today 5-y ['excel formulas', 'chatgpt excel', 'copilot excel', 'excel ai'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   excel formulas           yr1avg= 50.1 prior52w= 40.9 last52w= 34.3 YoY=  -16% peak=Oct 25 – 31, 2026 latest=64
+   chatgpt excel            yr1avg=  0.0 prior52w=  4.3 last52w=  2.1 YoY=  -51% peak=Feb 5 – 11, 2023 latest=6
+   copilot excel            yr1avg=  0.0 prior52w= 17.7 last52w= 26.6 YoY=  +50% peak=May 24 – 30, 2026 latest=28
+   excel ai                 yr1avg=  0.7 prior52w= 20.5 last52w= 25.3 YoY=  +23% peak=Apr 12 – 18, 2026 latest=25
+== [yt] today 5-y ['will ai take my job', 'how to use ai', 'ai skills', 'learn ai'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   will ai take my job      yr1avg=  0.0 prior52w=  0.0 last52w=  0.0 YoY=   n/a peak=Oct 31 – Nov 6, 2021 latest=0
+   how to use ai            yr1avg=  2.6 prior52w= 69.6 last52w= 82.9 YoY=  +19% peak=Sep 27 – Oct 3, 2026 latest=86
+   ai skills                yr1avg=  0.0 prior52w=  2.5 last52w=  9.0 YoY= +263% peak=Sep 27 – Oct 3, 2026 latest=10
+   learn ai                 yr1avg=  0.1 prior52w= 15.8 last52w= 19.0 YoY=  +20% peak=Sep 27 – Oct 3, 2026 latest=21
+== [yt] today 5-y ['prompt engineering', 'ai agents', 'chatgpt tutorial', 'claude code'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   prompt engineering       yr1avg=  0.0 prior52w=  3.8 last52w=  3.3 YoY=  -13% peak=Apr 2 – 8, 2023 latest=5
+   ai agents                yr1avg=  0.0 prior52w= 12.1 last52w= 19.5 YoY=  +62% peak=Aug 30 – Sep 5, 2026 latest=25
+   chatgpt tutorial         yr1avg=  0.0 prior52w=  1.6 last52w=  2.4 YoY=  +46% peak=Feb 19 – 25, 2023 latest=3
+   claude code              yr1avg=  0.0 prior52w=  5.5 last52w= 47.9 YoY= +765% peak=Mar 29 – Apr 4, 2026 latest=60
+== [web] today 5-y ['how to use chatgpt', 'how to use ai', 'how to use copilot', 'how to use claude', 'how to use gemini'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   how to use chatgpt       yr1avg=  0.0 prior52w= 11.2 last52w= 16.6 YoY=  +48% peak=Feb 15 – 21, 2026 latest=8
+   how to use ai            yr1avg=  1.2 prior52w= 43.0 last52w= 65.9 YoY=  +53% peak=Nov 30 – Dec 6, 2025 latest=47
+   how to use copilot       yr1avg=  0.0 prior52w=  3.0 last52w=  4.5 YoY=  +51% peak=Nov 30 – Dec 6, 2025 latest=4
+   how to use claude        yr1avg=  0.0 prior52w=  2.3 last52w= 13.3 YoY= +482% peak=Jun 7 – 13, 2026 latest=11
+   how to use gemini        yr1avg=  0.0 prior52w=  3.4 last52w=  7.0 YoY= +106% peak=Nov 30 – Dec 6, 2025 latest=5
+== [web] today 5-y ['ai skills', 'ai literacy', 'ai course', 'prompt engineering'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   ai skills                yr1avg=  0.2 prior52w= 19.0 last52w= 47.8 YoY= +152% peak=Jun 7 – 13, 2026 latest=20
+   ai literacy              yr1avg=  0.0 prior52w=  3.9 last52w= 12.9 YoY= +229% peak=Jun 7 – 13, 2026 latest=4
+   ai course                yr1avg=  1.0 prior52w= 31.1 last52w= 60.4 YoY=  +94% peak=Mar 1 – 7, 2026 latest=21
+   prompt engineering       yr1avg=  0.0 prior52w= 12.6 last52w= 30.3 YoY= +141% peak=Jun 7 – 13, 2026 latest=6
+== [web] today 5-y ['pivot table', 'vlookup', 'xlookup', 'chatgpt excel', 'copilot excel'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   pivot table              yr1avg= 70.7 prior52w= 67.3 last52w= 58.7 YoY=  -13% peak=Feb 15 – 21, 2026 latest=39
+   vlookup                  yr1avg= 62.4 prior52w= 45.2 last52w= 35.9 YoY=  -21% peak=Aug 21 – 27, 2022 latest=20
+   xlookup                  yr1avg=  9.5 prior52w= 17.2 last52w= 16.5 YoY=   -4% peak=Mar 8 – 14, 2026 latest=13
+   chatgpt excel            yr1avg=  0.0 prior52w= 11.6 last52w= 11.2 YoY=   -3% peak=Jul 27 – Aug 2, 2025 latest=7
+   copilot excel            yr1avg=  0.0 prior52w=  6.0 last52w= 12.4 YoY= +106% peak=May 10 – 16, 2026 latest=11
+== [web] today 5-y ['resume', 'chatgpt resume', 'ai resume'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   resume                   yr1avg= 75.0 prior52w= 76.7 last52w= 72.2 YoY=   -6% peak=Mar 22 – 28, 2026 latest=55
+   chatgpt resume           yr1avg=  0.0 prior52w=  1.3 last52w=  1.1 YoY=  -17% peak=Mar 22 – 28, 2026 latest=1
+   ai resume                yr1avg=  0.0 prior52w=  3.5 last52w=  3.9 YoY=  +12% peak=Sep 14 – 20, 2025 latest=2

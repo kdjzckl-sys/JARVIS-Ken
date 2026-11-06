@@ -1,0 +1,30 @@
+measured_at 2026-11-06T17:57:28 geo US
+== [yt] today 5-y ['excel tutorial', 'how to use ai', 'resume tips', 'will ai take my job'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   excel tutorial           yr1avg= 17.9 prior52w= 15.9 last52w= 16.2 YoY=   +2% peak=Sep 27 – Oct 3, 2026 latest=17
+   how to use ai            yr1avg=  2.6 prior52w= 69.6 last52w= 82.9 YoY=  +19% peak=Sep 27 – Oct 3, 2026 latest=86
+   resume tips              yr1avg=  1.6 prior52w=  3.8 last52w=  5.6 YoY=  +48% peak=Oct 18 – 24, 2026 latest=12
+   will ai take my job      yr1avg=  0.0 prior52w=  0.0 last52w=  0.0 YoY=   n/a peak=Oct 31 – Nov 6, 2021 latest=0
+== [yt] today 5-y ['pivot table', 'copilot excel', 'excel ai', 'chatgpt excel'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   pivot table              yr1avg= 79.0 prior52w= 55.0 last52w= 37.3 YoY=  -32% peak=Feb 20 – 26, 2022 latest=27
+   copilot excel            yr1avg=  0.0 prior52w=  7.2 last52w= 10.8 YoY=  +50% peak=May 24 – 30, 2026 latest=11
+   excel ai                 yr1avg=  0.3 prior52w=  8.2 last52w= 10.2 YoY=  +24% peak=Apr 12 – 18, 2026 latest=10
+   chatgpt excel            yr1avg=  0.0 prior52w=  1.8 last52w=  0.9 YoY=  -49% peak=Feb 5 – 11, 2023 latest=3
+== [web] today 5-y ['will ai take my job', "jobs ai can't replace", 'ai proof jobs', 'how to use ai'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   will ai take my job      yr1avg=  0.0 prior52w=  0.0 last52w=  0.0 YoY=   n/a peak=Oct 31 – Nov 6, 2021 latest=0
+   jobs ai can't replace    yr1avg=  0.0 prior52w=  0.0 last52w=  0.0 YoY=   n/a peak=Oct 31 – Nov 6, 2021 latest=0
+   ai proof jobs            yr1avg=  0.0 prior52w=  0.2 last52w=  0.6 YoY= +256% peak=Jun 1 – 7, 2025 latest=0
+   how to use ai            yr1avg=  1.2 prior52w= 43.0 last52w= 65.9 YoY=  +53% peak=Nov 30 – Dec 6, 2025 latest=47
+== [yt] today 5-y ['cover letter', 'ai cover letter', 'chatgpt cover letter'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   cover letter             yr1avg= 45.2 prior52w= 40.4 last52w= 33.6 YoY=  -17% peak=Jun 11 – 17, 2023 latest=46
+   ai cover letter          yr1avg=  0.0 prior52w=  0.0 last52w=  0.0 YoY=   n/a peak=Sep 10 – 16, 2023 latest=1
+   chatgpt cover letter     yr1avg=  0.0 prior52w=  0.0 last52w=  0.0 YoY=   n/a peak=Jan 1 – 7, 2023 latest=0
+== [yt] today 5-y ['bookkeeping', 'quickbooks tutorial', 'ai bookkeeping', 'ai accounting'] err=None
+   weeks=262 first=Oct 31 – Nov 6, 2021 last=Nov 1 – 7, 2026
+   bookkeeping              yr1avg= 20.1 prior52w= 35.7 last52w= 38.4 YoY=   +8% peak=Sep 27 – Oct 3, 2026 latest=49
+   quickbooks tutorial      yr1avg=  4.2 prior52w= 11.3 last52w= 11.2 YoY=   -1% peak=Sep 8 – 14, 2024 latest=9
+   ai bookkeeping           yr1avg=  0.0 prior52w=  0.0 last52w=  0.2 YoY=   n/a peak=Oct 11 – 17, 2026 latest=1
+   ai accounting            yr1avg=  0.0 prior52w=  0.7 last52w=  3.1 YoY= +371% peak=Sep 6 – 12, 2026 latest=4

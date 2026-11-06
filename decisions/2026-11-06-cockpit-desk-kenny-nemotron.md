@@ -1,7 +1,8 @@
 # Decision: the Interview Desk and Kenny's /markets move to nvidia/nemotron-3.5-lightning-30b-a3b
 
 Date: 2026-11-06
-**Status:** active
+**Status:** superseded
+Superseded by: `decisions/2026-11-06-cockpit-desk-calculator.md` (same day: the thinking model returned empty content at the routes' caps).
 Supersedes: nothing. It stays inside `decisions/2026-08-23-class-a-third-party-egress.md`: same provider (NVIDIA), same key, no new egress.
 
 ## Unresolved

@@ -1,0 +1,3758 @@
+{
+ "measured_at": "2026-11-06T17:50:43",
+ "endpoint": "suggestqueries.google.com client=firefox hl=en gl=us",
+ "skills": {
+  "pivot table": {
+   "yt_how_to": {
+    "q": "how to pivot table",
+    "s": [
+     "how to pivot tables in excel",
+     "how to pivot table",
+     "how to pivot table google sheets",
+     "how to pivot table multiple sheets",
+     "how to pivot table in power query",
+     "how to pivot table in excel sheet",
+     "how to pivot table in sql",
+     "how to pivot table in power bi",
+     "how to pivot table in tableau",
+     "how to pivot tables in excel in telugu"
+    ]
+   },
+   "yt_bare": {
+    "q": "pivot table",
+    "s": [
+     "pivot table excel 教学",
+     "pivot table excel 教学 in english",
+     "pivot table excel 教学 in hindi",
+     "pivot table excel 教学 in telugu",
+     "pivot table excel",
+     "pivot table",
+     "pivot tables for beginners",
+     "pivot table google sheets",
+     "pivot tables explained",
+     "pivot table from multiple sheets"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "pivot table with ai",
+    "s": [
+     "pivot table with ai",
+     "pivot table excel with ai",
+     "pivot table in airtable",
+     "pivot table with slicer"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "pivot table with chatgpt",
+    "s": []
+   },
+   "yt_with_copilot": {
+    "q": "pivot table with copilot",
+    "s": [
+     "pivot tables with copilot",
+     "pivot table in airtable"
+    ]
+   },
+   "g_bare": {
+    "q": "pivot table",
+    "s": [
+     "pivot table",
+     "pivot tables in excel",
+     "pivot table in google sheets",
+     "pivot table shortcut",
+     "pivot table meaning",
+     "pivot table spill error",
+     "pivot table unique count",
+     "pivot table count of unique values",
+     "pivot table pandas",
+     "pivot tables for dummies"
+    ]
+   },
+   "g_with_ai": {
+    "q": "pivot table with ai",
+    "s": [
+     "pivot table with ai",
+     "create pivot table with ai",
+     "pivot table airtable",
+     "pivot table ai tool",
+     "pivot table airplane",
+     "pivot table airtable interface",
+     "pivot table in excel with ai",
+     "pivot table generator ai",
+     "pivot table maker ai",
+     "swivel table aidacare"
+    ]
+   }
+  },
+  "vlookup": {
+   "yt_how_to": {
+    "q": "how to vlookup",
+    "s": [
+     "how to vlookup",
+     "how to vlookup in excel",
+     "how to vlookup in excel multiple sheets",
+     "how to vlookup in excel from another sheet",
+     "how to vlookup in google sheets",
+     "how to vlookup in excel from another file",
+     "how to vlookup with multiple criteria in excel",
+     "how to vlookup multiple values in excel with criteria",
+     "how to vlookup two sheets in excel",
+     "how to vlookup in excel multiple files"
+    ]
+   },
+   "yt_bare": {
+    "q": "vlookup",
+    "s": [
+     "vlookup in excel",
+     "vlookup excel 教学 in english",
+     "vlookup function excel 点用",
+     "vlookup 教學",
+     "vlookup",
+     "vlookup tutorial",
+     "vlookup google sheets",
+     "vlookup in excel between two sheets",
+     "vlookup vs xlookup",
+     "vlookup and xlookup"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "vlookup with ai",
+    "s": [
+     "vlookup with ai",
+     "vlookup with trim",
+     "vlookup with another sheet"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "vlookup with chatgpt",
+    "s": [
+     "vlookup chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "vlookup with copilot",
+    "s": [
+     "vlookup copilot",
+     "vlookup kevin stratvert",
+     "vlookup inside vlookup",
+     "vlookup crash course",
+     "vlookup excel test",
+     "vlookup vs xlookup"
+    ]
+   },
+   "g_bare": {
+    "q": "vlookup",
+    "s": [
+     "vlookup",
+     "vlookup excel",
+     "vlookup formula",
+     "vlookup vs xlookup",
+     "vlookup example",
+     "vlookup formula in excel",
+     "vlookup formula in excel with example",
+     "vlookup with multiple criteria",
+     "vlookup google sheets",
+     "vlookup function"
+    ]
+   },
+   "g_with_ai": {
+    "q": "vlookup with ai",
+    "s": [
+     "vlookup with ai",
+     "vlookup excel with ai",
+     "vlookup ai tool free",
+     "vlookup airtable",
+     "vlookup ai tool",
+     "vlookup ai help",
+     "vlookup aide",
+     "how to use vlookup and if together",
+     "how to use vlookup with match",
+     "how to use vlookup and match together"
+    ]
+   }
+  },
+  "xlookup": {
+   "yt_how_to": {
+    "q": "how to xlookup",
+    "s": [
+     "how to vlookup",
+     "how to vlookup in excel",
+     "how to vlookup in excel multiple sheets",
+     "how to vlookup in excel from another sheet",
+     "how to vlookup in google sheets",
+     "how to vlookup in excel from another file",
+     "how to vlookup with multiple criteria in excel",
+     "how to vlookup multiple values in excel with criteria",
+     "how to vlookup two sheets in excel",
+     "how to vlookup in excel multiple files"
+    ]
+   },
+   "yt_bare": {
+    "q": "xlookup",
+    "s": [
+     "vlookup in excel",
+     "vlookup excel 教学 in english",
+     "vlookup function excel 点用",
+     "vlookup",
+     "vlookup 教學",
+     "xlookup function in excel",
+     "xlookup and vlookup in excel",
+     "vlookup tutorial",
+     "xlookup for beginners",
+     "xlookup function in excel with multiple sheets"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "xlookup with ai",
+    "s": [
+     "vlookup with ai",
+     "xlookup within xlookup",
+     "#xlookup"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "xlookup with chatgpt",
+    "s": [
+     "xlookup within xlookup",
+     "#xlookup",
+     "xlookup google sheet"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "xlookup with copilot",
+    "s": [
+     "xlookup within xlookup",
+     "xlookup excel 2019",
+     "#xlookup"
+    ]
+   },
+   "g_bare": {
+    "q": "xlookup",
+    "s": [
+     "xlookup",
+     "xlookup excel",
+     "xlookup vs vlookup",
+     "xlookup multiple criteria",
+     "xlookup formula",
+     "xlookup example",
+     "xlookup vs index match",
+     "xlookup function in excel",
+     "xlookup with two criteria",
+     "xlookup syntax"
+    ]
+   },
+   "g_with_ai": {
+    "q": "xlookup with ai",
+    "s": [
+     "xlookup ai",
+     "xlookup airtable",
+     "how to do an xlookup",
+     "how to add xlookup",
+     "how to get xlookup",
+     "what is an xlookup"
+    ]
+   }
+  },
+  "excel formulas": {
+   "yt_how_to": {
+    "q": "how to excel formulas",
+    "s": [
+     "how to excel formulas",
+     "how to excel formulas percentage",
+     "how to excel formulas in telugu",
+     "how to excel formula use",
+     "how to excel formula remove",
+     "how to excel formula lock",
+     "how to excel formula sum",
+     "how to learn excel formulas",
+     "how to create excel formulas",
+     "how to excel basic formulas"
+    ]
+   },
+   "yt_bare": {
+    "q": "excel formulas",
+    "s": [
+     "excel formulas",
+     "excel formulas and functions",
+     "excel formulas for beginners",
+     "excel formulas and functions tutorial",
+     "excel formulas for data analysis",
+     "excel formulas tutorial",
+     "excel formulas and functions for beginners",
+     "excel formulas and functions full course",
+     "excel formulas for accounting",
+     "excel formulas explained"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "excel formulas with ai",
+    "s": [
+     "excel formulas with ai",
+     "excel formulas with ai tools",
+     "advance excel formulas with ai",
+     "excel formulas using ai",
+     "excel formulas with chatgpt"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "excel formulas with chatgpt",
+    "s": [
+     "excel formulas with chatgpt",
+     "excel formula using chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "excel formulas with copilot",
+    "s": [
+     "excel formula copilot",
+     "excel with copilot",
+     "excel ai formulas",
+     "excel top functions",
+     "excel 365 formulas"
+    ]
+   },
+   "g_bare": {
+    "q": "excel formulas",
+    "s": [
+     "excel formulas",
+     "excel formulas cheat sheet",
+     "excel formulas not calculating",
+     "excel formulas for finance from cfi",
+     "excel formulas list with examples",
+     "excel formulas pdf",
+     "excel formulas and functions",
+     "excel formulas not working",
+     "excel formulas to know",
+     "excel formulas list"
+    ]
+   },
+   "g_with_ai": {
+    "q": "excel formulas with ai",
+    "s": [
+     "excel formulas with ai",
+     "create excel formulas with ai",
+     "excel formulas ai generator",
+     "excel formulas ai tool",
+     "excel formulas ai free",
+     "excel formulas ai bot",
+     "write excel formula with ai",
+     "excel formula ai help",
+     "excel formula ai free online",
+     "excel formula ai generator & data analyst"
+    ]
+   }
+  },
+  "excel dashboard": {
+   "yt_how_to": {
+    "q": "how to excel dashboard",
+    "s": [
+     "how to excel dashboard",
+     "how to create excel dashboard using ai",
+     "how to make excel dashboard using ai",
+     "how to make excel dashboard interactive",
+     "how to make excel dashboard project",
+     "how to create excel dashboard using chatgpt",
+     "how to upload excel dashboard on github",
+     "how to design excel dashboard",
+     "how to create excel dashboard in tamil",
+     "how to make excel dashboards more attractive"
+    ]
+   },
+   "yt_bare": {
+    "q": "excel dashboard",
+    "s": [
+     "excel dashboard",
+     "excel dashboard design",
+     "excel dashboard 教学",
+     "excel dashboard tutorial",
+     "excel dashboard for beginners",
+     "excel dashboard design ideas",
+     "excel dashboards and reports",
+     "excel dashboard with slicers",
+     "excel dashboard project",
+     "excel dashboard project management"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "excel dashboard with ai",
+    "s": [
+     "excel dashboard with ai",
+     "how to create a dashboard in excel",
+     "excel dashboard using ai",
+     "excel dashboard without ai",
+     "excel me dashboard kaise banaye with ai",
+     "build dashboard in excel with ai",
+     "excel dashboard with chatgpt",
+     "create excel dashboard with ai"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "excel dashboard with chatgpt",
+    "s": [
+     "excel dashboard with chatgpt",
+     "create excel dashboard with chatgpt",
+     "one click excel dashboard with chatgpt",
+     "advanced microsoft excel dashboards with chatgpt",
+     "excel dashboard with ai",
+     "excel dashboard using ai"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "excel dashboard with copilot",
+    "s": [
+     "excel dashboard with copilot",
+     "excel dashboard with chatgpt",
+     "excel dashboard kevin stratvert",
+     "excel dashboard with ai"
+    ]
+   },
+   "g_bare": {
+    "q": "excel dashboard",
+    "s": [
+     "excel dashboard",
+     "excel dashboard examples",
+     "excel dashboard templates",
+     "excel dashboard design",
+     "excel dashboard ideas",
+     "excel dashboard tutorial",
+     "excel dashboard templates free",
+     "excel dashboard design ideas",
+     "excel dashboards for beginners",
+     "excel dashboard layout"
+    ]
+   },
+   "g_with_ai": {
+    "q": "excel dashboard with ai",
+    "s": [
+     "excel dashboard with ai",
+     "create excel dashboard with ai",
+     "build excel dashboard with ai",
+     "excel dashboard creation with ai",
+     "excel dashboard ai free",
+     "excel dashboard ai generator",
+     "excel dashboard ai tool",
+     "excel dashboard ai creator",
+     "excel dashboard ai prompt",
+     "excel dashboard ai tool free"
+    ]
+   }
+  },
+  "power query": {
+   "yt_how_to": {
+    "q": "how to power query",
+    "s": [
+     "how to power query in excel",
+     "how to power query",
+     "how to power query in power bi",
+     "how to power bi",
+     "how to power bi dashboard",
+     "how to power bi dashboard design",
+     "how to power bi download",
+     "how to power bi kpi card",
+     "how to power bi card visual",
+     "how to power bi bas"
+    ]
+   },
+   "yt_bare": {
+    "q": "power query",
+    "s": [
+     "power query",
+     "power query in power bi",
+     "power query editor",
+     "power query vs power bi",
+     "power query excel",
+     "power query for beginners",
+     "power query tutorial",
+     "power query excel tutorial",
+     "power query advanced",
+     "power query merge tables"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "power query with ai",
+    "s": [
+     "power query with ai",
+     "power bi with ai",
+     "power bi with ai and chatgpt",
+     "power bi with ai tools",
+     "power bi with ai in tamil",
+     "power bi with ai in telugu",
+     "power bi with ai dashboard",
+     "power bi with ai integration",
+     "power bi with claude ai",
+     "microsoft power bi with ai"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "power query with chatgpt",
+    "s": [
+     "power bi with chatgpt",
+     "power query chatgpt",
+     "chat gpt astra power bi",
+     "power bi dashboard with chatgpt",
+     "power bi chatgpt mcp"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "power query with copilot",
+    "s": [
+     "power query with copilot",
+     "power bi with copilot",
+     "power bi with copilot in telugu",
+     "power bi dashboard with copilot",
+     "integrate power bi with copilot",
+     "power bi with github copilot",
+     "create power bi with copilot",
+     "power bi copilot demo",
+     "power bi copilot tutorial",
+     "power bi copilot studio"
+    ]
+   },
+   "g_bare": {
+    "q": "power query",
+    "s": [
+     "power query",
+     "power query excel",
+     "power query editor",
+     "power query vs power bi",
+     "power query in power bi",
+     "power query download",
+     "power query if statement",
+     "power query concatenate",
+     "power query remove duplicates",
+     "power query if and"
+    ]
+   },
+   "g_with_ai": {
+    "q": "power query with ai",
+    "s": [
+     "power query with ai",
+     "power bi with ai",
+     "power bi with ai course",
+     "power bi with ai course free",
+     "power bi with ai tools",
+     "power bi with ai certification",
+     "power bi with ai insights",
+     "power bi with ai course near me",
+     "power bi with ai capabilities",
+     "power bi with ai course udemy"
+    ]
+   }
+  },
+  "clean data in excel": {
+   "yt_how_to": {
+    "q": "how to clean data in excel",
+    "s": [
+     "how to clean data in excel",
+     "how to clean data in excel for analysis",
+     "how to clean data in excel in 10 minutes",
+     "how to clean data in excel power query",
+     "how to clean data in excel sheet",
+     "how to clean data in excel using power query",
+     "how to clean data in excel for beginners",
+     "how to clean data in excel in hindi",
+     "how to clean data in excel for spss",
+     "how to clean data in excel using python"
+    ]
+   },
+   "yt_bare": {
+    "q": "clean data in excel",
+    "s": [
+     "clean data in excel",
+     "clean data in excel spreadsheet",
+     "cleaning data in excel simon sez it",
+     "cleaning data in excel alex the analyst",
+     "delete data in excel",
+     "remove data in excel",
+     "data cleaning in excel full course",
+     "data cleaning in excel tamil",
+     "data cleaning in excel telugu",
+     "data cleaning in excel for beginners"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "clean data in excel with ai",
+    "s": [
+     "data cleaning in excel with ai",
+     "data cleaning in excel using ai",
+     "clean data using excel",
+     "clean data in excel",
+     "clean data in excel spreadsheet"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "clean data in excel with chatgpt",
+    "s": [
+     "data cleaning using chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "clean data in excel with copilot",
+    "s": [
+     "clean data with copilot in excel",
+     "clean data using excel",
+     "clean data with excel"
+    ]
+   },
+   "g_bare": {
+    "q": "clean data in excel",
+    "s": [
+     "clean data in excel",
+     "clean data in excel spreadsheet",
+     "clean data in excel using power query",
+     "clean data in excel online",
+     "clean data in excel formula",
+     "clean data in excel using python",
+     "cleaning data in excel steps",
+     "cleanse data in excel",
+     "cleaning data in excel pdf",
+     "cleaning data in excel meaning"
+    ]
+   },
+   "g_with_ai": {
+    "q": "clean data in excel with ai",
+    "s": [
+     "data cleaning in excel with ai",
+     "data cleaning in excel using ai",
+     "how to clean data in excel for analysis",
+     "how to clean data in excel",
+     "clean data in excel spreadsheet",
+     "how to clean data in excel using python"
+    ]
+   }
+  },
+  "bank reconciliation": {
+   "yt_how_to": {
+    "q": "how to bank reconciliation",
+    "s": [
+     "how to bank reconciliation",
+     "how to bank reconciliation statement",
+     "how to bank reconciliation in quickbooks online",
+     "how to bank reconciliation in excel",
+     "how to bank reconciliation in xero",
+     "how to bank reconciliation in sap",
+     "how to bank reconciliation in egramswaraj",
+     "how to bank reconciliation in tally",
+     "how to bank reconciliation in tally prime",
+     "how to bank reconciliation in busy"
+    ]
+   },
+   "yt_bare": {
+    "q": "bank reconciliation",
+    "s": [
+     "bank reconciliation",
+     "bank reconciliation statement",
+     "bank reconciliation tutorial",
+     "bank reconciliation journal entries",
+     "bank reconciliation explained",
+     "bank reconciliation example",
+     "bank reconciliation business central",
+     "bank reconciliation statement class 11",
+     "bank reconciliation practice problems",
+     "bank reconciliation in appfolio"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "bank reconciliation with ai",
+    "s": [
+     "bank reconciliation with ai",
+     "bank reconciliation statement with ai",
+     "bank reconciliation through ai",
+     "bank reconciliation怎么做"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "bank reconciliation with chatgpt",
+    "s": []
+   },
+   "yt_with_copilot": {
+    "q": "bank reconciliation with copilot",
+    "s": [
+     "bank reconciliation with copilot",
+     "bank reconciliation with copilot in business central"
+    ]
+   },
+   "g_bare": {
+    "q": "bank reconciliation",
+    "s": [
+     "bank reconciliation",
+     "bank reconciliation example",
+     "bank reconciliation meaning",
+     "bank reconciliation template",
+     "bank reconciliation statement",
+     "bank reconciliation template excel",
+     "bank reconciliation statement format",
+     "bank reconciliation in quickbooks online",
+     "bank reconciliation formula",
+     "bank reconciliation accounting"
+    ]
+   },
+   "g_with_ai": {
+    "q": "bank reconciliation with ai",
+    "s": [
+     "bank reconciliation with ai",
+     "account reconciliation with ai",
+     "bank account reconciliation with ai",
+     "bank reconciliation ai tools",
+     "bank reconciliation ai tools free",
+     "bank reconciliation ai software",
+     "bank reconciliation ai agent",
+     "bank reconciliation ai free",
+     "bank reconciliation aim",
+     "bank recon ai"
+    ]
+   }
+  },
+  "bookkeeping": {
+   "yt_how_to": {
+    "q": "how to do bookkeeping",
+    "s": [
+     "how to do bookkeeping for ebay sales",
+     "how to do bookkeeping for amazon sellers",
+     "how to do bookkeeping",
+     "how to do bookkeeping for small business",
+     "how to do bookkeeping on quickbooks",
+     "how to do bookkeeping on quickbooks online",
+     "how to do bookkeeping in excel",
+     "how to do bookkeeping clean up",
+     "how to do bookkeeping on google sheets",
+     "how to do bookkeeping for business"
+    ]
+   },
+   "yt_bare": {
+    "q": "bookkeeping",
+    "s": [
+     "bookkeeping",
+     "bookkeeping job",
+     "bookkeeping for restaurants",
+     "bookkeeping for rental property",
+     "bookkeeping services",
+     "bookkeeping podcast",
+     "bookkeeping 2026",
+     "bookkeeping jobs no experience",
+     "bookkeeping jobs working from home",
+     "bookkeeping interview questions and answers"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "bookkeeping with ai",
+    "s": [
+     "bookkeeping with ai",
+     "bookkeeping ai agent",
+     "bookkeeping ai agent n8n",
+     "how to do bookkeeping with ai",
+     "bookkeeping with chatgpt"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "bookkeeping with chatgpt",
+    "s": [
+     "bookkeeping with chatgpt",
+     "bookkeeping with ai"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "bookkeeping with copilot",
+    "s": [
+     "bookkeeping with chatgpt",
+     "bookkeeping workflows",
+     "bookkeeper virtual assistant"
+    ]
+   },
+   "g_bare": {
+    "q": "bookkeeping",
+    "s": [
+     "bookkeeping",
+     "bookkeeping jobs",
+     "bookkeeping certification",
+     "bookkeeping jobs near me",
+     "bookkeeping jobs nyc",
+     "bookkeeping course",
+     "bookkeeping jobs remote",
+     "bookkeeping software",
+     "bookkeeping meaning",
+     "bookkeeping services"
+    ]
+   },
+   "g_with_ai": {
+    "q": "bookkeeping with ai",
+    "s": [
+     "bookkeeping with ai",
+     "automate bookkeeping with ai",
+     "bookkeeping software with ai",
+     "learn bookkeeping with ai",
+     "bookkeeping ai tools",
+     "bookkeeping ai agent",
+     "bookkeeping ai reddit",
+     "bookkeeping ai reviews",
+     "bookkeeping ai free",
+     "airdrie bookkeeping"
+    ]
+   }
+  },
+  "budget in excel": {
+   "yt_how_to": {
+    "q": "how to budget in excel",
+    "s": [
+     "how to budget in excel",
+     "how to create budget in excel",
+     "how to calculate budget in excel",
+     "how to prepare budget in excel",
+     "how to create a budget in excel for beginners",
+     "how to make cash budget in excel",
+     "how to make family budget in excel",
+     "how to make annual budget in excel",
+     "how to make project budget in excel",
+     "how to write a budget in excel"
+    ]
+   },
+   "yt_bare": {
+    "q": "budget in excel",
+    "s": [
+     "budget in excel",
+     "budget in excel tutorial",
+     "budget in excel sheet",
+     "budget tracker in excel",
+     "personal budget in excel",
+     "budget planner in excel",
+     "budget forecasting in excel",
+     "monthly budget in excel sheet",
+     "budget preparation in excel",
+     "budget dashboard in excel"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "budget in excel with ai",
+    "s": [
+     "budget on excel sheet",
+     "budget in excel",
+     "build a budget in excel",
+     "budget using excel",
+     "budget spreadsheet in excel"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "budget in excel with chatgpt",
+    "s": []
+   },
+   "yt_with_copilot": {
+    "q": "budget in excel with copilot",
+    "s": [
+     "budget spreadsheet in excel",
+     "budget tutorial excel",
+     "budget spreadsheets"
+    ]
+   },
+   "g_bare": {
+    "q": "budget in excel",
+    "s": [
+     "budget in excel",
+     "budget in excel template",
+     "budget in excel example",
+     "budget in excel sheet",
+     "budget in excel formula",
+     "budget in excel sample",
+     "budget in excel spreadsheet",
+     "budget in excel format",
+     "budget tracker in excel",
+     "monthly budget in excel"
+    ]
+   },
+   "g_with_ai": {
+    "q": "budget in excel with ai",
+    "s": [
+     "budget excel ai",
+     "how to do a budget in excel",
+     "how to create a budget in excel"
+    ]
+   }
+  },
+  "financial model": {
+   "yt_how_to": {
+    "q": "how to financial model",
+    "s": [
+     "how to financial modeling",
+     "how to financial model in excel",
+     "how to do financial modeling",
+     "how to learn financial modelling",
+     "how to build financial modelling",
+     "how to learn financial modelling for free",
+     "how to build financial model from scratch",
+     "how to do financial modeling in excel",
+     "how to build financial model using ai"
+    ]
+   },
+   "yt_bare": {
+    "q": "financial model",
+    "s": [
+     "financial modeling",
+     "financial modeling for investments",
+     "financial modeling world cup",
+     "financial modeling interview questions",
+     "financial modeling case study",
+     "financial modeling with ai",
+     "financial modeling for small business",
+     "financial modeling example",
+     "financial modeling using ai",
+     "financial modeling music"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "financial model with ai",
+    "s": [
+     "financial model with ai",
+     "build financial model with ai",
+     "financial modeling using ai"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "financial model with chatgpt",
+    "s": [
+     "financial modeling with chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "financial model with copilot",
+    "s": [
+     "financial modeling using ai",
+     "financial modeling with ai",
+     "financial modeling with chatgpt"
+    ]
+   },
+   "g_bare": {
+    "q": "financial model",
+    "s": [
+     "financial modeling",
+     "financial modeling prep",
+     "financial modeling course",
+     "financial modeling examples",
+     "financial modeling excel",
+     "financial modeling certification",
+     "financial model template",
+     "financial modeling course free",
+     "financial modeling & valuation analyst (fmva®)",
+     "financial model color coding"
+    ]
+   },
+   "g_with_ai": {
+    "q": "financial model with ai",
+    "s": [
+     "financial model with ai",
+     "build financial model with ai",
+     "financial model ai tool",
+     "financial model ai generator",
+     "financial model ai builder",
+     "financial model ai agent",
+     "financial model ai free",
+     "finance model ai",
+     "financial model maker ai",
+     "financial model claude ai"
+    ]
+   }
+  },
+  "write a cover letter": {
+   "yt_how_to": {
+    "q": "how to write a cover letter",
+    "s": [
+     "how to write a cover letter",
+     "how to write a cover letter for an internship",
+     "how to write a cover letter for a job application",
+     "how to write a cover letter with no experience",
+     "how to write a cover letter for a resume",
+     "how to write a cover letter for highschool students",
+     "how to write a cover letter 2026",
+     "how to write a cover letter with no job experience",
+     "how to write a cover letter for college students",
+     "how to write a cover letter indeed"
+    ]
+   },
+   "yt_bare": {
+    "q": "write a cover letter",
+    "s": [
+     "write a cover letter",
+     "write a cover letter for job application",
+     "write a cover letter that gets you hired",
+     "write a cover letter with chatgpt",
+     "write a cover letter for a job",
+     "write a cover letter for internship",
+     "write a cover letter for the above c.v",
+     "writing a cover letter uk",
+     "writing a cover letter australia",
+     "writing a cover letter with no experience"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "write a cover letter with ai",
+    "s": [
+     "write cover letter with ai"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "write a cover letter with chatgpt",
+    "s": [
+     "write a cover letter with chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "write a cover letter with copilot",
+    "s": []
+   },
+   "g_bare": {
+    "q": "write a cover letter",
+    "s": [
+     "write a cover letter for this job description",
+     "write a cover letter",
+     "write a cover letter for me",
+     "write a cover letter for a job",
+     "write a cover letter for a job application",
+     "write a cover letter for the following job description",
+     "write a cover letter based on this job description",
+     "write a cover letter based on job description and resume",
+     "write a cover letter for this position",
+     "write a cover letter free"
+    ]
+   },
+   "g_with_ai": {
+    "q": "write a cover letter with ai",
+    "s": [
+     "write a cover letter with ai",
+     "write a cover letter with ai free",
+     "writing a cover letter with ai reddit",
+     "create a cover letter with ai",
+     "create a cover letter with ai free",
+     "write me a cover letter with ai",
+     "is writing a cover letter with ai bad",
+     "can i write a cover letter with ai",
+     "should i write a cover letter with ai",
+     "help me write a cover letter with ai"
+    ]
+   }
+  },
+  "write a resume": {
+   "yt_how_to": {
+    "q": "how to write a resume",
+    "s": [
+     "how to write a resume",
+     "how to write a resume with no job experience",
+     "how to write a resume for high school students",
+     "how to write a resume 2026",
+     "how to write a resume for high school students with no experience",
+     "how to write a resume for a job",
+     "how to write a resume on google docs",
+     "how to write a resume and cover letter",
+     "how to write a resume summary",
+     "how to write a resume for college students"
+    ]
+   },
+   "yt_bare": {
+    "q": "write a resume",
+    "s": [
+     "write a resume",
+     "write a resume with no experience",
+     "write a resume for job application",
+     "write a resume with ai",
+     "write a resume for the post of an assistant professor in a college",
+     "write a resume with chatgpt",
+     "write a resume for the post of manager in mnc company",
+     "write a resume applying for the post of cricket coach",
+     "write a resume for the post of assistant manager in a reputed firm",
+     "write a resume for job application for private school teacher"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "write a resume with ai",
+    "s": [
+     "write a resume with ai",
+     "make a resume with ai",
+     "write a cv with ai",
+     "create a resume with claude ai"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "write a resume with chatgpt",
+    "s": [
+     "write a resume with chatgpt",
+     "create a resume with chatgpt",
+     "write cv with chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "write a resume with copilot",
+    "s": []
+   },
+   "g_bare": {
+    "q": "write a resume",
+    "s": [
+     "write a resume",
+     "write a resume for me",
+     "write a resume for free",
+     "write a resume for job application",
+     "write a resume summary for me",
+     "write a resume objective for me",
+     "write a resume summary",
+     "write a resume cover letter",
+     "write a resume with no experience",
+     "write a resume for job"
+    ]
+   },
+   "g_with_ai": {
+    "q": "write a resume with ai",
+    "s": [
+     "write a resume with ai",
+     "write a resume with ai free",
+     "create a resume with ai",
+     "make a resume with ai",
+     "create a resume with ai free",
+     "write a cv with ai",
+     "make a resume with ai online free",
+     "write me a resume with ai",
+     "is writing a resume with ai bad",
+     "can i write a resume with ai"
+    ]
+   }
+  },
+  "write a business email": {
+   "yt_how_to": {
+    "q": "how to write a business email",
+    "s": [
+     "how to write a business email",
+     "how to write a business email format",
+     "how to write a business email in english",
+     "how to write a business email grade 9",
+     "how to create a business email",
+     "how to write a professional email",
+     "how to write a formal email",
+     "how to create a business email for free",
+     "how to make a business email address for free",
+     "how to create a business email account on gmail for free"
+    ]
+   },
+   "yt_bare": {
+    "q": "write a business email",
+    "s": [
+     "writing a business email",
+     "create a business email",
+     "create a business email for free",
+     "write a formal email",
+     "write a professional email",
+     "create a business email with gmail",
+     "create a business email account for free",
+     "write a professional email in english",
+     "how to write a business email format",
+     "how to write a business email grade 9"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "write a business email with ai",
+    "s": []
+   },
+   "yt_with_chatgpt": {
+    "q": "write a business email with chatgpt",
+    "s": []
+   },
+   "yt_with_copilot": {
+    "q": "write a business email with copilot",
+    "s": []
+   },
+   "g_bare": {
+    "q": "write a business email",
+    "s": [
+     "write a business email",
+     "write a business email examples",
+     "write a business email in english",
+     "writing a business email format",
+     "writing a business email exercises",
+     "create a business email",
+     "create a business email for free",
+     "create a business email address",
+     "write a professional email",
+     "write a formal email"
+    ]
+   },
+   "g_with_ai": {
+    "q": "write a business email with ai",
+    "s": [
+     "write a professional email with ai",
+     "write an email with ai",
+     "write an email with ai free",
+     "write an email with ai help",
+     "write a formal email ai",
+     "write business email ai",
+     "write me a professional email ai",
+     "how to write a business email"
+    ]
+   }
+  },
+  "write meeting minutes": {
+   "yt_how_to": {
+    "q": "how to write meeting minutes",
+    "s": [
+     "how to write meeting minutes",
+     "how to write meeting minutes in english",
+     "how to write meeting minutes like a pro",
+     "how to write meeting minutes format",
+     "how to write meeting minutes in word",
+     "how to write meeting minutes effectively",
+     "how to write meeting minutes at work as a beginner",
+     "how to write meeting minutes in bengali",
+     "how to write meeting minutes in sinhala",
+     "how to write meeting minutes in nepali"
+    ]
+   },
+   "yt_bare": {
+    "q": "write meeting minutes",
+    "s": [
+     "write meeting minutes",
+     "writing meeting minutes format",
+     "writing meeting minutes example",
+     "take meeting minutes",
+     "how to write meeting minutes effectively",
+     "how to write meeting minutes like a pro",
+     "how to write meeting minutes in word",
+     "how to write meeting minutes in nepali",
+     "how to write meeting minutes in bengali",
+     "how to write meeting minutes in sinhala"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "write meeting minutes with ai",
+    "s": [
+     "meeting minutes with ai",
+     "write minutes of meeting",
+     "meeting minutes with chatgpt"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "write meeting minutes with chatgpt",
+    "s": []
+   },
+   "yt_with_copilot": {
+    "q": "write meeting minutes with copilot",
+    "s": [
+     "microsoft copilot meeting summary",
+     "write minutes of meeting",
+     "how to write professional minutes of meeting"
+    ]
+   },
+   "g_bare": {
+    "q": "write meeting minutes",
+    "s": [
+     "write meeting minutes",
+     "write meeting minutes ai",
+     "write meeting minutes template",
+     "write meeting minutes from transcript",
+     "writing meeting minutes sample",
+     "writing meeting minutes format",
+     "writing meeting minutes meaning",
+     "writing meeting minutes tips",
+     "take meeting minutes",
+     "take meeting minutes with copilot"
+    ]
+   },
+   "g_with_ai": {
+    "q": "write meeting minutes with ai",
+    "s": [
+     "write meeting minutes with ai",
+     "take meeting minutes with ai",
+     "take meeting minutes with ai free",
+     "take meeting notes with ai",
+     "take meeting notes with ai free",
+     "write meeting notes ai",
+     "take meeting minutes using ai",
+     "take meeting notes ai teams",
+     "how to write minutes after a meeting",
+     "how do i write minutes in a meeting"
+    ]
+   }
+  },
+  "write a report": {
+   "yt_how_to": {
+    "q": "how to write a report",
+    "s": [
+     "how to write a report",
+     "how to write a report in police simulator",
+     "how to write a report as a security guard",
+     "how to write a report as a police officer",
+     "how to write a report for university assignment",
+     "how to write a report in english",
+     "how to write a report in yandere simulator",
+     "how to write a report to your supervisor",
+     "how to write a report essay",
+     "how to write a report in apa format"
+    ]
+   },
+   "yt_bare": {
+    "q": "write a report",
+    "s": [
+     "write a report",
+     "write a report task yandere simulator",
+     "write a report road accident",
+     "write a report on blood donation camp in your school",
+     "write a report for a local daily on the basis of the information given below",
+     "write a report on the prize giving ceremony of your college",
+     "write a report on the book fair organised in your school recently",
+     "write a report on independence day celebration in your school",
+     "write a report on blood donation camp",
+     "write a report rajakiya"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "write a report with ai",
+    "s": [
+     "make a report with ai",
+     "how to write a report with ai",
+     "create report with ai"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "write a report with chatgpt",
+    "s": [
+     "how to write a report with chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "write a report with copilot",
+    "s": []
+   },
+   "g_bare": {
+    "q": "write a report",
+    "s": [
+     "write a report",
+     "write a report task yandere simulator",
+     "write a report on road accident",
+     "write a report on nepal flood",
+     "write a report on blood donation camp",
+     "write a report on flood in assam",
+     "write a report on independence day",
+     "write a report on flood in your area pdf",
+     "write a report on nepal flash flood",
+     "write a report on teachers day celebration"
+    ]
+   },
+   "g_with_ai": {
+    "q": "write a report with ai",
+    "s": [
+     "write a report with ai",
+     "create a report with ai",
+     "make a report with ai",
+     "make a report with ai free",
+     "write a complaint with ai",
+     "write a report ai free",
+     "write a report on air pollution",
+     "write a report using ai",
+     "write a report on air india plane crash",
+     "write a report on air pollution in delhi"
+    ]
+   }
+  },
+  "respond to customer complaints": {
+   "yt_how_to": {
+    "q": "how to respond to customer complaints",
+    "s": [
+     "how to respond to customer complaints",
+     "how to respond to customer complaints by email",
+     "how to reply to customer complaint email",
+     "how to deal customer complaints",
+     "how to deal with customer complaints in a restaurant"
+    ]
+   },
+   "yt_bare": {
+    "q": "respond to customer complaints",
+    "s": [
+     "responding to customer complaints",
+     "how to respond to customer complaints by email"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "respond to customer complaints with ai",
+    "s": []
+   },
+   "yt_with_chatgpt": {
+    "q": "respond to customer complaints with chatgpt",
+    "s": []
+   },
+   "yt_with_copilot": {
+    "q": "respond to customer complaints with copilot",
+    "s": []
+   },
+   "g_bare": {
+    "q": "respond to customer complaints",
+    "s": [
+     "respond to customer complaints",
+     "responding to customer complaints examples",
+     "responding to customer complaints must not be handled with",
+     "responding to customer complaints examples letter",
+     "responding to customer complaints on social media",
+     "respond to customer complaint email",
+     "respond to customer reviews",
+     "respond to customer feedback",
+     "responding to consumer complaints",
+     "responding to client complaints"
+    ]
+   },
+   "g_with_ai": {
+    "q": "respond to customer complaints with ai",
+    "s": []
+   }
+  },
+  "sql": {
+   "yt_how_to": {
+    "q": "how to learn sql",
+    "s": [
+     "how to learn sql",
+     "how to learn sql for beginners",
+     "how to learn sql fast",
+     "how to learn sql for data analysis",
+     "how to learn sql from scratch",
+     "how to learn sql for beginners in telugu",
+     "how to learn sql on mac",
+     "how to learn sql quickly",
+     "how to learn sql for free",
+     "how to learn sql and python"
+    ]
+   },
+   "yt_bare": {
+    "q": "sql",
+    "s": [
+     "sql interview questions and answers",
+     "sql server interview questions and answers",
+     "sql interview questions for data engineer",
+     "sql",
+     "salish matter",
+     "salish",
+     "salsa",
+     "salsa mix",
+     "salad fingers",
+     "salish and nidal"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "sql with ai",
+    "s": [
+     "sql with ai",
+     "sql with ai full course",
+     "sql with ai full course for beginners",
+     "sql with ai course",
+     "sql with ai full course tamil",
+     "sql with ai for data analyst",
+     "sql with ai full course in telugu",
+     "sql with ai tutorial",
+     "sql with ai full course in hindi",
+     "sql with ai for data analysis"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "sql with chatgpt",
+    "s": [
+     "sql with chatgpt",
+     "learn sql with chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "sql with copilot",
+    "s": [
+     "sql with copilot",
+     "sql copilot studio",
+     "sql github copilot",
+     "github copilot for sql server"
+    ]
+   },
+   "g_bare": {
+    "q": "sql",
+    "s": [
+     "sql",
+     "sqlite",
+     "sql server",
+     "sql meaning",
+     "sqlbolt",
+     "sql server management studio",
+     "sql joins",
+     "sqlalchemy",
+     "sql certification",
+     "sql practice"
+    ]
+   },
+   "g_with_ai": {
+    "q": "sql with ai",
+    "s": [
+     "sql with ai",
+     "sql with ai course",
+     "sql with ai course free",
+     "sql with ai certification",
+     "sql with ai tutorial",
+     "sql with ai jobs",
+     "sql with ai tools",
+     "sql with ai free",
+     "sql with ai workshop",
+     "sql with ai reddit"
+    ]
+   }
+  },
+  "data analysis": {
+   "yt_how_to": {
+    "q": "how to do data analysis",
+    "s": [
+     "how to do data analysis",
+     "how to do data analysis in research",
+     "how to do data analysis with ai",
+     "how to do data analysis project",
+     "how to do data analysis in research paper",
+     "how to do data analysis in r",
+     "how to do data analysis in rstudio",
+     "how to do data analysis in power bi",
+     "how to do data analysis in qualitative research",
+     "how to do data analysis with chatgpt"
+    ]
+   },
+   "yt_bare": {
+    "q": "data analysis",
+    "s": [
+     "data analysis",
+     "data analysis project",
+     "data analysis with ai",
+     "data analysis sat",
+     "data analysis project end to end",
+     "data analysis algebra 1",
+     "data analysis with r",
+     "data analysis interview questions",
+     "data analysis and probability",
+     "data analysis in healthcare"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "data analysis with ai",
+    "s": [
+     "data analysis with ai",
+     "data analysis with ai anthropic",
+     "data analysis with ai agents",
+     "data analysis with ai tools",
+     "data analysis with ai project",
+     "data analysis with ai full course",
+     "data analysis with ai claude",
+     "data analysis with ai course",
+     "data analysis with ai tutorial",
+     "data analysis with ai in 21 minutes"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "data analysis with chatgpt",
+    "s": [
+     "data analysis with chatgpt",
+     "data analysis with chatgpt 5",
+     "data analysis with chatgpt a practical introduction",
+     "data analyst with chatgpt",
+     "data analytics with chatgpt",
+     "qualitative data analysis with chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "data analysis with copilot",
+    "s": [
+     "data analysis with copilot",
+     "data analysis with copilot in excel"
+    ]
+   },
+   "g_bare": {
+    "q": "data analysis",
+    "s": [
+     "data analysis",
+     "data analysis certificate",
+     "data analysis excel",
+     "data analysis meaning",
+     "data analyst",
+     "data analysis tools",
+     "data analysis courses",
+     "data analysis software",
+     "data analysis toolpak",
+     "data analyst salary"
+    ]
+   },
+   "g_with_ai": {
+    "q": "data analysis with ai",
+    "s": [
+     "data analysis with ai",
+     "data analysis with ai course",
+     "data analysis with ai course free",
+     "data analysis with ai tools",
+     "data analysis with ai course fees",
+     "data analysis with ai certification",
+     "data analysis with ai free",
+     "anthropic ai data analysis",
+     "data analysis with ai project",
+     "data analysis with ai agent"
+    ]
+   }
+  },
+  "make a presentation": {
+   "yt_how_to": {
+    "q": "how to make a presentation",
+    "s": [
+     "how to make a presentation slideshow",
+     "how to make a presentation video in canva",
+     "how to make a presentation in canva with animation",
+     "how to make a presentation interesting",
+     "how to make a presentation video",
+     "how to make a presentation bouquet",
+     "how to make a presentation on your phone",
+     "how to make a presentation in the presentation experience",
+     "how to make a presentation on zoom",
+     "how to make a presentation in the presentation experience roblox"
+    ]
+   },
+   "yt_bare": {
+    "q": "make a presentation",
+    "s": [
+     "make a presentation in figma",
+     "make a presentation video",
+     "make a presentation on pollution of ganga and yamuna river and effect of air pollution on taj mahal",
+     "make a presentation in english",
+     "make a presentation with me",
+     "make a presentation on canva",
+     "make a presentation",
+     "make a presentation with claude",
+     "make a presentation in powerpoint",
+     "make a presentation like steve jobs"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "make a presentation with ai",
+    "s": [
+     "make a presentation with ai",
+     "how to make a presentation with ai voice",
+     "make presentation with animation ai",
+     "create a presentation with ai",
+     "make presentation with ai canva",
+     "make powerpoint presentation with ai",
+     "how create a presentation with ai slides",
+     "best way to make a presentation with ai",
+     "build presentation with ai",
+     "create presentation with ai canva"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "make a presentation with chatgpt",
+    "s": [
+     "make presentation with chatgpt",
+     "make presentation ppt with chatgpt",
+     "how to make a good powerpoint presentation with chatgpt",
+     "how to make a presentation with the help of chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "make a presentation with copilot",
+    "s": [
+     "make presentation with copilot",
+     "make slides with copilot",
+     "how to make a powerpoint presentation with copilot"
+    ]
+   },
+   "g_bare": {
+    "q": "make a presentation",
+    "s": [
+     "make a presentation",
+     "make a presentation with ai",
+     "make a presentation for me",
+     "make a presentation free",
+     "make a presentation in canva",
+     "make a presentation with ai free",
+     "make a presentation using ai",
+     "make a presentation on powerpoint",
+     "make a presentation on human evolution",
+     "make a presentation online"
+    ]
+   },
+   "g_with_ai": {
+    "q": "make a presentation with ai",
+    "s": [
+     "make a presentation with ai",
+     "make a presentation with ai free",
+     "make a presentation with ai from text",
+     "make a presentation with ai from pdf",
+     "make a presentation with ai canva",
+     "make a presentation with ai gamma",
+     "create a presentation with ai",
+     "make a powerpoint with ai",
+     "create a presentation with ai free",
+     "make a powerpoint with ai free"
+    ]
+   }
+  },
+  "project plan": {
+   "yt_how_to": {
+    "q": "how to project plan",
+    "s": [
+     "how to project plan",
+     "how to plant project zomboid",
+     "how to plan project management",
+     "how to make project plan",
+     "how to do project planning and scheduling",
+     "how to create project plan in jira",
+     "how to use project plan 365",
+     "how to make project plant",
+     "how to write project plan",
+     "how to make project planet"
+    ]
+   },
+   "yt_bare": {
+    "q": "project plan",
+    "s": [
+     "project planning",
+     "project plan 2026",
+     "project planner",
+     "project planning and management",
+     "project planning for beginners",
+     "project plan 3",
+     "project plan 365",
+     "project planner notebook",
+     "project planning and scheduling",
+     "project planning notebook"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "project plan with ai",
+    "s": []
+   },
+   "yt_with_chatgpt": {
+    "q": "project plan with chatgpt",
+    "s": [
+     "project proposal writing with chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "project plan with copilot",
+    "s": []
+   },
+   "g_bare": {
+    "q": "project plan",
+    "s": [
+     "project plan",
+     "project plan template",
+     "project planner",
+     "project plan 365",
+     "project plan 3",
+     "project plan template excel",
+     "project planner notebook",
+     "project plan examples",
+     "project planning software",
+     "project planner template"
+    ]
+   },
+   "g_with_ai": {
+    "q": "project plan with ai",
+    "s": [
+     "project plan with ai",
+     "project proposal with ai",
+     "create project plan with ai",
+     "project plan ai tool",
+     "project plan ai generator",
+     "project plan ai free",
+     "project plan airtable",
+     "project plan ai prompt",
+     "project plan template ai",
+     "project plan maker ai"
+    ]
+   }
+  },
+  "literature review": {
+   "yt_how_to": {
+    "q": "how to literature review",
+    "s": [
+     "how to literature review",
+     "how to literature review for research paper",
+     "how to literature review using ai",
+     "how to literature review for research",
+     "how to literature review for thesis",
+     "how to systematic review",
+     "how to document review",
+     "how to write literature review using ai",
+     "how to present literature review in presentation",
+     "how to do literature review using google scholar"
+    ]
+   },
+   "yt_bare": {
+    "q": "literature review",
+    "s": [
+     "literature review",
+     "literature review example",
+     "literature review ai",
+     "literature review structure",
+     "literature review in research proposal",
+     "literature review presentation",
+     "literature review dissertation",
+     "literature review in research methodology",
+     "literature review matrix",
+     "literature review apa 7th edition"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "literature review with ai",
+    "s": [
+     "literature review with ai",
+     "literature review with ai tools",
+     "lit review with ai",
+     "systematic review with ai",
+     "systematic literature review with ai",
+     "doing literature review with ai",
+     "writing literature review with ai",
+     "literature review with claude ai",
+     "literature review in research with ai",
+     "literature review using ai"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "literature review with chatgpt",
+    "s": [
+     "literature review with chatgpt",
+     "writing a literature review with chatgpt",
+     "literature review using chatgpt",
+     "literature review prompt chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "literature review with copilot",
+    "s": []
+   },
+   "g_bare": {
+    "q": "literature review",
+    "s": [
+     "literature review",
+     "literature review meaning",
+     "literature review template",
+     "literature review examples",
+     "literature review sample",
+     "literature review outline",
+     "literature review format",
+     "literature review in research",
+     "literature review apa format",
+     "literature review vs systematic review"
+    ]
+   },
+   "g_with_ai": {
+    "q": "literature review with ai",
+    "s": [
+     "literature review with ai",
+     "literature review with ai tools",
+     "literature review with ai reddit",
+     "lit review with ai",
+     "systematic review with ai",
+     "literature search with ai",
+     "document review with ai",
+     "literature survey with ai",
+     "literature review with artificial intelligence",
+     "systematic literature review with ai"
+    ]
+   }
+  },
+  "market research": {
+   "yt_how_to": {
+    "q": "how to do market research",
+    "s": [
+     "how to do market research",
+     "how to do market research for a new business",
+     "how to do market research with ai",
+     "how to do market research for real estate",
+     "how to do market research for digital products",
+     "how to do market research for a product",
+     "how to do market research for business",
+     "how to do market research for stocks",
+     "how to do market research on etsy",
+     "how to do market research for reselling"
+    ]
+   },
+   "yt_bare": {
+    "q": "market research",
+    "s": [
+     "market research",
+     "market research analyst",
+     "market research with ai",
+     "market research analyst day in the life",
+     "market research process",
+     "market research group side hustle",
+     "market research for beginners",
+     "market research with claude",
+     "market research explained",
+     "market research course"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "market research with ai",
+    "s": [
+     "market research with ai",
+     "market analysis with ai",
+     "doing market research with ai",
+     "market research ai tools",
+     "market research ai agent",
+     "market research airbnb",
+     "market research analyst ai",
+     "stock market analysis with ai",
+     "market research using ai",
+     "market research with chatgpt"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "market research with chatgpt",
+    "s": [
+     "market research with chatgpt",
+     "market analysis chatgpt",
+     "how to do market research with chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "market research with copilot",
+    "s": [
+     "market research with chatgpt",
+     "market research using chatgpt"
+    ]
+   },
+   "g_bare": {
+    "q": "market research",
+    "s": [
+     "market research",
+     "market research analyst",
+     "market research jobs",
+     "market research analyst salary",
+     "market research analyst jobs",
+     "market research companies",
+     "market research definition",
+     "market research jobs nyc",
+     "market research study",
+     "market research nyc"
+    ]
+   },
+   "g_with_ai": {
+    "q": "market research with ai",
+    "s": [
+     "market research with ai",
+     "market research with ai tools",
+     "market research with ai reddit",
+     "market research with ai course",
+     "market analysis with ai",
+     "market study with ai",
+     "market research automation with ai",
+     "doing market research with ai",
+     "market research ai agent",
+     "market research ai tools free"
+    ]
+   }
+  },
+  "screen resumes": {
+   "yt_how_to": {
+    "q": "how to screen resumes",
+    "s": [
+     "how to screen resumes effectively",
+     "how to screen resumes",
+     "how to screen resumes from job portals",
+     "how recruiters screen resumes"
+    ]
+   },
+   "yt_bare": {
+    "q": "screen resumes",
+    "s": [
+     "screen resumes aurelijus petraitis lidiya markova",
+     "screening resumes recruitment process",
+     "how to screen resumes effectively",
+     "screening resumes",
+     "how recruiters screen resumes"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "screen resumes with ai",
+    "s": [
+     "resume screening using ai",
+     "ai for resume screening",
+     "ai based resume screening",
+     "ai tool for resume screening"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "screen resumes with chatgpt",
+    "s": []
+   },
+   "yt_with_copilot": {
+    "q": "screen resumes with copilot",
+    "s": [
+     "screening resumes",
+     "resume screening using ai",
+     "ai for resume screening",
+     "ai tool for resume screening"
+    ]
+   },
+   "g_bare": {
+    "q": "screen resumes",
+    "s": [
+     "screen resumes",
+     "screen resumes with ai",
+     "screening resumes meaning",
+     "screening resumes recruitment process",
+     "how to screen resumes effectively",
+     "do companies screen resumes for ai",
+     "does ai screen resumes",
+     "how hr screen resumes",
+     "do jobs screen resumes for ai",
+     "does workday screen resumes"
+    ]
+   },
+   "g_with_ai": {
+    "q": "screen resumes with ai",
+    "s": [
+     "screen resumes with ai",
+     "screening cv with ai",
+     "how to screen resume",
+     "how to screen resumes effectively"
+    ]
+   }
+  },
+  "content calendar": {
+   "yt_how_to": {
+    "q": "how to content calendar",
+    "s": [
+     "how to content calendar",
+     "how to make content calendar",
+     "how to create content calendar",
+     "how to create content calendar in google sheets",
+     "how to create content calendar in notion",
+     "how to create content calendar for digital marketing",
+     "how to plan content calendar",
+     "how to create content calendar in canva",
+     "how to create content calendar for linkedin",
+     "how to do content calendar"
+    ]
+   },
+   "yt_bare": {
+    "q": "content calendar",
+    "s": [
+     "content calendar for social media",
+     "content calendar",
+     "content calendar notion",
+     "content calendar google sheets",
+     "content calendar canva",
+     "content calendar for social media google sheets",
+     "content calendar planning",
+     "content calendar clickup",
+     "content calendar for social media notion",
+     "content calendar template"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "content calendar with ai",
+    "s": [
+     "content calendar with ai",
+     "content calendar airtable",
+     "content calendar using ai",
+     "content calendar for social media"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "content calendar with chatgpt",
+    "s": [
+     "content calendar with ai"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "content calendar with copilot",
+    "s": [
+     "content calendar with ai",
+     "content plan spreadsheet",
+     "content calendar planning"
+    ]
+   },
+   "g_bare": {
+    "q": "content calendar",
+    "s": [
+     "content calendar",
+     "content calendar template",
+     "content calendar template google sheets",
+     "content calendar examples",
+     "content calendar for social media",
+     "content calendar template excel",
+     "content calendar google sheets",
+     "content calendar apps",
+     "content calendar free",
+     "content calendar tools"
+    ]
+   },
+   "g_with_ai": {
+    "q": "content calendar with ai",
+    "s": [
+     "content calendar with ai",
+     "create content calendar with ai",
+     "content calendar ai tool",
+     "content calendar airtable",
+     "content calendar ai prompt",
+     "content calendar ai generator",
+     "content calendar creator ai",
+     "content calendar template ai",
+     "content calendar template airtable",
+     "create social media calendar with ai"
+    ]
+   }
+  },
+  "write a press release": {
+   "yt_how_to": {
+    "q": "how to write a press release",
+    "s": [
+     "how to write a press release",
+     "how to write a press release step by step with a sample",
+     "how to write a press release for an event",
+     "how to write a press release for music",
+     "how to write a press release class 12",
+     "how to write a press release class 11",
+     "how to write a press release in english",
+     "how to write a media release",
+     "how to make a press release for music",
+     "how to write a news release"
+    ]
+   },
+   "yt_bare": {
+    "q": "write a press release",
+    "s": [
+     "write a press release",
+     "write a press release from the part of nepal airlines on the temporary suspension of its flight",
+     "writing press release tips",
+     "how to write a press release for an event",
+     "how to write a press release for music",
+     "how to write a good press release"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "write a press release with ai",
+    "s": [
+     "how write a press release"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "write a press release with chatgpt",
+    "s": []
+   },
+   "yt_with_copilot": {
+    "q": "write a press release with copilot",
+    "s": [
+     "writing a press release"
+    ]
+   },
+   "g_bare": {
+    "q": "write a press release",
+    "s": [
+     "write a press release",
+     "write a press release for an event",
+     "write a press release with ai",
+     "write a press release for me",
+     "write a press release with ai free",
+     "write a press release format",
+     "write a press release regarding an important appointment",
+     "write a press release with chatgpt",
+     "writing a press release template",
+     "writing a press release guide"
+    ]
+   },
+   "g_with_ai": {
+    "q": "write a press release with ai",
+    "s": [
+     "write a press release with ai",
+     "write a press release with ai free",
+     "create a press release ai"
+    ]
+   }
+  },
+  "invoice": {
+   "yt_how_to": {
+    "q": "how to do invoice",
+    "s": [
+     "how to do invoices",
+     "how to do invoices on iphone",
+     "how to do invoice on paypal",
+     "how to do invoice payment",
+     "how to do invoice for beginners",
+     "how to do invoice bill",
+     "how to do invoices on xero",
+     "how to do invoice entry in tally",
+     "how to do invoices on computer",
+     "how to do invoice for self employed"
+    ]
+   },
+   "yt_bare": {
+    "q": "invoice",
+    "s": [
+     "invoice",
+     "invoice fly",
+     "invoice maker app",
+     "invoice nocap",
+     "invoice app",
+     "invoice ninja",
+     "invoice simple app",
+     "invoice maker",
+     "invoice price",
+     "invoice service"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "invoice with ai",
+    "s": [
+     "invoice with ai",
+     "create invoice with ai",
+     "invoice ai agent",
+     "invoice ai automation",
+     "invoice ai agent n8n",
+     "invoice airtable",
+     "how to make invoice with ai"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "invoice with chatgpt",
+    "s": [
+     "invoice chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "invoice with copilot",
+    "s": []
+   },
+   "g_bare": {
+    "q": "invoice",
+    "s": [
+     "invoice",
+     "invoice template",
+     "invoice generator",
+     "invoice maker",
+     "invoice meaning",
+     "invoice home",
+     "invoice template free",
+     "invoice simple",
+     "invoice2go",
+     "invoice template google docs"
+    ]
+   },
+   "g_with_ai": {
+    "q": "invoice with ai",
+    "s": [
+     "invoice with ai",
+     "invoicing with airtable",
+     "create invoice with ai",
+     "create invoice with ai free",
+     "edit invoice with ai",
+     "invoice processing with ai",
+     "invoice maker with ai",
+     "quickbooks invoice with ai",
+     "invoice automation with ai",
+     "invoice airasia"
+    ]
+   }
+  },
+  "medical coding": {
+   "yt_how_to": {
+    "q": "how to do medical coding",
+    "s": [
+     "how to do medical coding",
+     "how to do medical coding for beginners",
+     "how to do medical coding and billing",
+     "how to do medical coding course",
+     "how to do medical coding in computer",
+     "how to get medical coding jobs in dubai",
+     "how to get medical coding jobs in abroad",
+     "how to get medical coding jobs in usa from india",
+     "how to get medical coding jobs",
+     "how to get medical coding projects from usa"
+    ]
+   },
+   "yt_bare": {
+    "q": "medical coding",
+    "s": [
+     "medical coding",
+     "medical coding by jen",
+     "medical coding and billing",
+     "medical coding day in the life",
+     "medical coding with bleu",
+     "medical coding course",
+     "medical coding jobs",
+     "medical coding and billing for beginners",
+     "medical coding 2026",
+     "medical coding guidelines 2026"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "medical coding with ai",
+    "s": [
+     "medical coding with ai",
+     "medical coding with ai course",
+     "medical coding ai tools",
+     "medical coder ai",
+     "medical coding vs ai",
+     "medical coding to ai healthcare consultant",
+     "medical billing ai",
+     "medical coding with dr ziyad aia"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "medical coding with chatgpt",
+    "s": []
+   },
+   "yt_with_copilot": {
+    "q": "medical coding with copilot",
+    "s": [
+     "medical coding with ai"
+    ]
+   },
+   "g_bare": {
+    "q": "medical coding",
+    "s": [
+     "medical coding jobs",
+     "medical coding",
+     "medical coding certification",
+     "medical coding jobs nyc",
+     "medical coding salary",
+     "medical coding and billing",
+     "medical coding jobs remote",
+     "medical coding and billing certification",
+     "medical coding and billing salary",
+     "medical coding jobs near me"
+    ]
+   },
+   "g_with_ai": {
+    "q": "medical coding with ai",
+    "s": [
+     "medical coding with ai",
+     "medical coding with ai course",
+     "medical coding with ai jobs",
+     "medical billing with ai",
+     "clinical coding with ai",
+     "medical coding with financial aid",
+     "medical coding future with ai",
+     "medical coding ai reddit",
+     "medical coding ai certification",
+     "medical coding ai replacement"
+    ]
+   }
+  },
+  "legal research": {
+   "yt_how_to": {
+    "q": "how to do legal research",
+    "s": [
+     "how to do legal research",
+     "how to do legal research for beginners",
+     "how to do legal research on westlaw",
+     "how to do legal research on lexisnexis",
+     "how to do legal research uk",
+     "how to do legal research on scc online",
+     "how to do legal research on manupatra",
+     "how to do legal research for moot",
+     "how to do legal research on indian kanoon"
+    ]
+   },
+   "yt_bare": {
+    "q": "legal research",
+    "s": [
+     "legal research",
+     "legal research and writing",
+     "legal research for paralegals",
+     "legal research westlaw",
+     "legal research and writing lecture",
+     "legal research and writing course",
+     "legal research 101",
+     "legal research methodology",
+     "legal research tips",
+     "legal research ai"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "legal research with ai",
+    "s": [
+     "legal research with ai"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "legal research with chatgpt",
+    "s": []
+   },
+   "yt_with_copilot": {
+    "q": "legal research with copilot",
+    "s": []
+   },
+   "g_bare": {
+    "q": "legal research",
+    "s": [
+     "legal research",
+     "legal research jobs",
+     "legal research demystified",
+     "legal research platforms",
+     "legal research memo format",
+     "legal research and writing",
+     "legal research and writing for paralegals",
+     "legal research jobs remote",
+     "legal research databases",
+     "legal researcher salary"
+    ]
+   },
+   "g_with_ai": {
+    "q": "legal research with ai",
+    "s": [
+     "legal research with ai",
+     "legal research ai tools",
+     "legal research ai free",
+     "legal research ai cetient",
+     "legal research ai tools free",
+     "legal research ai india",
+     "legal research ai reddit",
+     "legal research ai philippines",
+     "legal research ai app",
+     "legal research ai australia"
+    ]
+   }
+  },
+  "write a proposal": {
+   "yt_how_to": {
+    "q": "how to write a proposal",
+    "s": [
+     "how to write a proposal",
+     "how to write a proposal for a project",
+     "how to write a proposal for business",
+     "how to write a proposal essay",
+     "how to write a proposal for research paper",
+     "how to write a proposal for government contract",
+     "how to write a proposal on upwork",
+     "how to write a proposal paper",
+     "how to write a proposal letter",
+     "how to write a proposal for grant funding"
+    ]
+   },
+   "yt_bare": {
+    "q": "write a proposal",
+    "s": [
+     "write a proposal",
+     "write a proposal c1",
+     "write a proposal for upwork",
+     "writing a proposal for research project",
+     "writing a proposal for funding",
+     "writing a proposal government contract",
+     "writing a proposal for sponsorship",
+     "writing a proposal in english",
+     "writing a proposal cae",
+     "writing a proposal letter"
+    ]
+   },
+   "yt_with_ai": {
+    "q": "write a proposal with ai",
+    "s": [
+     "write research proposal with ai",
+     "how to write a business proposal with ai"
+    ]
+   },
+   "yt_with_chatgpt": {
+    "q": "write a proposal with chatgpt",
+    "s": [
+     "how to write a proposal with chatgpt",
+     "write a business plan with chatgpt"
+    ]
+   },
+   "yt_with_copilot": {
+    "q": "write a proposal with copilot",
+    "s": []
+   },
+   "g_bare": {
+    "q": "write a proposal",
+    "s": [
+     "write a proposal for a project",
+     "write a proposal",
+     "write a proposal letter",
+     "write a proposal for me",
+     "write a proposal letter to your girlfriend",
+     "write a proposal for a contract",
+     "write a proposal letter to a girl",
+     "write a proposal to organise a medical camp",
+     "write a proposal on any topic",
+     "write a proposal letter for funding"
+    ]
+   },
+   "g_with_ai": {
+    "q": "write a proposal with ai",
+    "s": [
+     "write a proposal with ai",
+     "create a proposal with ai",
+     "create a proposal with ai free",
+     "write a grant proposal with ai",
+     "write a business proposal with ai",
+     "write research proposal with ai",
+     "write project proposal with ai",
+     "write a proposal using ai",
+     "write a business plan with ai",
+     "write a business plan with ai free"
+    ]
+   }
+  }
+ },
+ "expansions": {
+  "how to use chatgpt to ": [
+   "how to use chatgpt to apply for jobs",
+   "how to use chatgpt to automate tasks",
+   "how to use chatgpt to actually change your life",
+   "how to use chatgpt to analyze stocks",
+   "how to use chatgpt to answer interview questions",
+   "how to use chatgpt to analyze data",
+   "how to use chatgpt to analyze youtube videos",
+   "how to use chatgpt to ask questions",
+   "how to use chatgpt to answer questions",
+   "how to use chatgpt to answer test questions",
+   "how to use chatgpt to build a website",
+   "how to use chatgpt to build an app",
+   "how to use chatgpt to build resume",
+   "how to use chatgpt to build a business",
+   "how to use chatgpt to better your life",
+   "how to use chatgpt to be more productive",
+   "how to use chatgpt to buy stocks",
+   "how to use chatgpt to book flights",
+   "how to use chatgpt to build your resume",
+   "how to use chatgpt to build business ideas",
+   "how to use chatgpt to create images",
+   "how to use chatgpt to create a flyer",
+   "how to use chatgpt to create a website",
+   "how to use chatgpt to change your life",
+   "how to use chatgpt to create videos",
+   "how to use chatgpt to create a resume",
+   "how to use chatgpt to create content for social media",
+   "how to use chatgpt to code on roblox",
+   "how to use chatgpt to change photos",
+   "how to use chatgpt to create an app",
+   "how to use chatgpt to design a room",
+   "how to use chatgpt to decorate your home",
+   "how to use chatgpt to decorate a room",
+   "how to use chatgpt to day trade",
+   "how to use chatgpt to dispute credit report",
+   "how to use chatgpt to design a house",
+   "how to use chatgpt to do your homework",
+   "how to use chatgpt to design garden",
+   "how to use chatgpt to design a logo",
+   "how to use chatgpt to design a poster",
+   "how to use chatgpt to edit photos",
+   "how to use chatgpt to edit videos",
+   "how to use chatgpt to edit pictures",
+   "how to use chatgpt to edit writing",
+   "how to use chatgpt to enhance pictures",
+   "how to use chatgpt to edit images",
+   "how to use chatgpt to enhance photos",
+   "how to use chatgpt to edit resume",
+   "how to use chatgpt to edit a book",
+   "how to use chatgpt to earn money",
+   "how to use chatgpt to find a job",
+   "how to use chatgpt to fix your credit",
+   "how to use chatgpt to full potential",
+   "how to use chatgpt to fix your resume",
+   "how to use chatgpt to fix resume",
+   "how to use chatgpt to find cheap flights",
+   "how to use chatgpt to find clients",
+   "how to use chatgpt to find answers",
+   "how to use chatgpt to find stocks",
+   "how to use chatgpt to find research gap",
+   "how to use chatgpt to generate images",
+   "how to use chatgpt to grow your business",
+   "how to use chatgpt to get a job",
+   "how to use chatgpt to generate video",
+   "how to use chatgpt to grow youtube channel",
+   "how to use chatgpt to generate leads",
+   "how to use chatgpt to glow up",
+   "how to use chatgpt to generate real estate leads",
+   "how to use chatgpt to get clients",
+   "how to use chatgpt to grow a faceless youtube channel",
+   "how to use chatgpt to help write a book",
+   "how to use chatgpt to help you study",
+   "how to use chatgpt to help you create notion templates",
+   "how to use chatgpt to help with resume",
+   "how to use chatgpt hindi",
+   "how to use chatgpt humanizer",
+   "how to use chatgpt higgsfield",
+   "how to use chatgpt to decorate your home",
+   "how to use chatgpt to design a house",
+   "how to use chatgpt for home design",
+   "how to use chatgpt to its full potential",
+   "how to use chatgpt to improve your life",
+   "how to use chatgpt to invest in stocks",
+   "how to use chatgpt to improve english speaking",
+   "how to use chatgpt to improve resume",
+   "how to use chatgpt to increase instagram followers",
+   "how to use chatgpt to improve my resume",
+   "how to use chatgpt to invest",
+   "how to use chatgpt to improve your writing",
+   "how to use chatgpt to improve communication skills",
+   "how to use chatgpt to find jobs",
+   "how to use chatgpt to learn japanese",
+   "how to use chatgpt to write job application",
+   "how to use chatgpt jay shetty",
+   "how to use chatgpt for job hunting",
+   "how to use chatgpt like jarvis",
+   "how to use chatgpt for jee preparation",
+   "how to use chatgpt in jio phone",
+   "how to use chatgpt for job interview",
+   "how to use chatgpt in janitor ai",
+   "how to use chatgpt to learn korean",
+   "how to use chatgpt kannada",
+   "how to use chatgpt kevin stratvert",
+   "how to use chatgpt keyboard",
+   "how to use chatgpt khmer",
+   "how to use chatgpt kelvin",
+   "how to use chatgpt api key for free",
+   "how to use chatgpt api key",
+   "how to use chatgpt in kali linux",
+   "how to use chatgpt in hong kong",
+   "how to use chatgpt to learn a language",
+   "how to use chatgpt to learn spanish",
+   "how to use chatgpt to lose weight",
+   "how to use chatgpt to learn english",
+   "how to use chatgpt to learn",
+   "how to use chatgpt to learn anything",
+   "how to use chatgpt to learn japanese",
+   "how to use chatgpt to learn french",
+   "how to use chatgpt to learn english speaking",
+   "how to use chatgpt to learn arabic",
+   "how to use chatgpt to make money",
+   "how to use chatgpt to make a roblox game",
+   "how to use chatgpt to make videos",
+   "how to use chatgpt to make a flyer",
+   "how to use chatgpt to make a website",
+   "how to use chatgpt to make a resume",
+   "how to use chatgpt to make t shirt design",
+   "how to use chatgpt to make images",
+   "how to use chatgpt to make ai video",
+   "how to use chatgpt to make pictures",
+   "how to use chatgpt to make notes",
+   "how to use chatgpt to write novel",
+   "how to use chatgpt to take notes",
+   "how to use chatgpt to learn new skills",
+   "how to use chatgpt no limit",
+   "how to use chatgpt new image generator",
+   "how to use chatgpt new trend",
+   "how to use chatgpt new features",
+   "how to use chatgpt nepali",
+   "how to use chatgpt new version free",
+   "how to use chatgpt to organize your life",
+   "how to use chatgpt to organize your home",
+   "how to use chatgpt to optimize linkedin profile",
+   "how to use chatgpt to trade options",
+   "how to use chatgpt to code on roblox",
+   "how to use chatgpt to sell on ebay",
+   "how to use chatgpt to pay off debt",
+   "how to use chatgpt on iphone",
+   "how to use chatgpt on apple watch",
+   "how to use chatgpt on laptop",
+   "how to use chatgpt to plan a trip",
+   "how to use chatgpt to pay off debt",
+   "how to use chatgpt to prepare for an interview",
+   "how to use chatgpt to practice english speaking",
+   "how to use chatgpt to pass exam",
+   "how to use chatgpt to promote your business",
+   "how to use chatgpt to practice speaking",
+   "how to use chatgpt to prepare for a job interview",
+   "how to use chatgpt to prepare for exams",
+   "how to use chatgpt to practice english",
+   "how to use chatgpt to ask questions",
+   "how to use chatgpt to solve questions",
+   "how to use chatgpt to answer questions",
+   "how to use chatgpt to make questions",
+   "how to use chatgpt quizzes",
+   "how to use chatgpt to answer test questions",
+   "how to use chatgpt to answer interview questions",
+   "how to use chatgpt for quotex trading",
+   "how to use chatgpt for quiz",
+   "how to use chatgpt for qualitative data analysis",
+   "how to use chatgpt to reply to texts",
+   "how to use chatgpt to respond to texts",
+   "how to use chatgpt to respond to emails",
+   "how to use chatgpt to read books",
+   "how to use chatgpt to rewrite content",
+   "how to use chatgpt to research",
+   "how to use chatgpt to refine resume",
+   "how to use chatgpt to restore photos",
+   "how to use chatgpt to remodel your home",
+   "how to use chatgpt to remodel a room",
+   "how to use chatgpt to study",
+   "how to use chatgpt to start a business",
+   "how to use chatgpt to sell on ebay",
+   "how to use chatgpt to send emails",
+   "how to use chatgpt to start a clothing brand",
+   "how to use chatgpt to sports bet",
+   "how to use chatgpt to summarize a youtube video",
+   "how to use chatgpt to search for jobs",
+   "how to use chatgpt to study math",
+   "how to use chatgpt to save money",
+   "how to use chatgpt to trade stocks",
+   "how to use chatgpt to the fullest",
+   "how to use chatgpt to trade options",
+   "how to use chatgpt to track calories",
+   "how to use chatgpt to tailor resume to job description",
+   "how to use chatgpt to trade",
+   "how to use chatgpt to translate",
+   "how to use chatgpt to trade forex",
+   "how to use chatgpt to translate documents",
+   "how to use chatgpt to trade crypto",
+   "how to use chatgpt to update resume",
+   "how to use chatgpt to update my resume",
+   "how to use chatgpt to update linkedin profile",
+   "how to use chatgpt to update your resume",
+   "how to use chatgpt urdu",
+   "how to use chatgpt upsc",
+   "how to use chatgpt without upgrade",
+   "how to use chatgpt for upsc mains",
+   "how to use chatgpt image generator unlimited",
+   "how to use chatgpt use",
+   "how to use chatgpt voice to text",
+   "how to use chatgpt to create videos",
+   "how to use chatgpt to edit videos",
+   "how to use chatgpt to go viral on tiktok",
+   "how to use chatgpt voice assistant",
+   "how to use chatgpt video mode",
+   "how to use chatgpt voice chat",
+   "how to use chatgpt voice translator",
+   "how to use chatgpt video",
+   "how to use chatgpt voice assistant in tamil",
+   "how to use chatgpt to write a resume",
+   "how to use chatgpt to write a book",
+   "how to use chatgpt to write a letter",
+   "how to use chatgpt to write an essay without getting caught",
+   "how to use chatgpt to write an essay",
+   "how to use chatgpt to write college essays",
+   "how to use chatgpt to write a novel",
+   "how to use chatgpt to write a movie script",
+   "how to use chatgpt to write an email",
+   "how to use chatgpt to write a cover letter",
+   "how to use chatgpt for xauusd trading",
+   "how to use chatgpt in xcode",
+   "how to use chatgpt in xuv 7xo",
+   "how to use chatgpt in iphone x",
+   "how to use chatgpt in logic pro x",
+   "how to use chatgpt with prompts",
+   "how to use chatgpt for word",
+   "how to use chatgpt to your advantage",
+   "how to use chatgpt to decorate your home",
+   "how to use chatgpt to change your life",
+   "how to use chatgpt to organize your life",
+   "how to use chatgpt to improve your life",
+   "how to use chatgpt to make youtube videos",
+   "how to use chatgpt to update your resume",
+   "how to use chatgpt to fix your credit",
+   "how to use chatgpt to make youtube shorts",
+   "how to use chatgpt to remodel your home",
+   "how to use chatgpt zero",
+   "how to use chatgpt in zoom meeting",
+   "how to use chatgpt in zerodha",
+   "how to use chatgpt with zapier",
+   "how to use chatgpt with prompts",
+   "how to use chatgpt for word"
+  ],
+  "how to use ai to ": [
+   "how to use ai to apply to jobs",
+   "how to use ai to automate tasks",
+   "how to use ai to automate business",
+   "how to use ai to apply for jobs on linkedin",
+   "how to use ai to analyze data",
+   "how to use ai to automate emails",
+   "how to use ai to analyze stocks",
+   "how to use ai to animate",
+   "how to use ai to automate trading",
+   "how to use ai to animate a picture",
+   "how to use ai to build a website",
+   "how to use ai to build an app",
+   "how to use ai to build roblox games",
+   "how to use ai to build a shopify store",
+   "how to use ai to build a business",
+   "how to use ai to be more productive",
+   "how to use ai to buy and sell stocks",
+   "how to use ai to boost your thinking",
+   "how to use ai to become smarter",
+   "how to use ai to build a website for free",
+   "how to use ai to code",
+   "how to use ai to create video",
+   "how to use ai to create a website",
+   "how to use ai to create images",
+   "how to use ai to clip youtube videos",
+   "how to use ai to create animated videos",
+   "how to use ai to create a roblox game",
+   "how to use ai to create an app",
+   "how to use ai to code roblox games",
+   "how to use ai to code in roblox studio",
+   "how to use ai to day trade",
+   "how to use ai to decorate a room",
+   "how to use ai to dropship",
+   "how to use ai to design a house",
+   "how to use ai to do research",
+   "how to use ai to design a website",
+   "how to use ai to develop software",
+   "how to use ai to do data analysis",
+   "how to use ai to design a logo",
+   "how to use ai to do assignments",
+   "how to use ai to edit videos",
+   "how to use ai to edit photos",
+   "how to use ai to edit your videos",
+   "how to use ai to edit youtube videos",
+   "how to use ai to edit music videos",
+   "how to use ai to edit pictures",
+   "how to use ai to enhance photo",
+   "how to use ai to edit photos on iphone",
+   "how to use ai to edit my videos",
+   "how to use ai to edit gaming videos",
+   "how to use ai to find a job",
+   "how to use ai to find cheap flights",
+   "how to use ai to fix credit",
+   "how to use ai to fix your resume",
+   "how to use ai to find real estate deals",
+   "how to use ai to find dropshipping products",
+   "how to use ai to find stocks",
+   "how to use ai to find motivated sellers",
+   "how to use ai to find clients",
+   "how to use ai to find someone",
+   "how to use ai to generate videos",
+   "how to use ai to get a job",
+   "how to use ai to get your sibling in trouble (part 1/2)",
+   "how to use ai to grow your business",
+   "how to use ai to get your sibling in trouble (part 2/2)",
+   "how to use ai to generate images",
+   "how to use ai to generate income",
+   "how to use ai to generate sales leads",
+   "how to use ai to generate leads",
+   "how to use ai to get ahead",
+   "how to use ai to help you study",
+   "how to use ai to help your business",
+   "how to use ai to help write a book",
+   "how to use ai to help with adhd",
+   "how to use ai to help you trade",
+   "how to use ai to help you",
+   "how to use ai to help code",
+   "how to use ai to help businesses",
+   "how to use ai to help you write a book",
+   "how to use ai to help at work",
+   "how to use ai to invest in stocks",
+   "how to use ai to improve your life",
+   "how to use ai to its full potential",
+   "how to use ai to invest",
+   "how to use ai to improve your resume",
+   "how to use ai to improve productivity",
+   "how to use ai to increase productivity",
+   "how to use ai to invest money",
+   "how to use ai to illustrate a children's book",
+   "how to use ai to improve workflow",
+   "how to use ai to job search",
+   "how to use ai to find jobs",
+   "how to use ai to apply jobs",
+   "how to use ai to send job applications",
+   "how to use ai to learn japanese",
+   "how to use ai to get job",
+   "how to use ai jukebox",
+   "how to use ai to apply for jobs on linkedin",
+   "how to use ai to land a job",
+   "how to use ai to help with job search",
+   "how to use ai keyboard",
+   "how to use ai kannada",
+   "how to use kling ai",
+   "how to use ai api key",
+   "how to use ai in kali linux",
+   "how to use kling ai to generate videos",
+   "how to use clevertype ai keyboard",
+   "how to use clevertype ai keyboard for free",
+   "how to use ai without teacher knowing",
+   "how to use ai voice in kinemaster",
+   "how to use ai to learn",
+   "how to use ai to learn languages",
+   "how to use ai to learn coding",
+   "how to use ai to learn things",
+   "how to use ai to learn faster",
+   "how to use ai to list on ebay",
+   "how to use ai to learn spanish",
+   "how to use ai to learn math",
+   "how to use ai to lose weight",
+   "how to use ai to learn better",
+   "how to use ai to make money",
+   "how to use ai to make a roblox game",
+   "how to use ai to make youtube videos",
+   "how to use ai to make videos",
+   "how to use ai to make a website",
+   "how to use ai to make a game",
+   "how to use ai to make money online",
+   "how to use ai to make youtube shorts",
+   "how to use ai to make music",
+   "how to use ai to make tiktok videos",
+   "how to use ai to make notes from youtube video",
+   "how to use ai to make notes",
+   "how to use ai to write novels",
+   "how to use ai to take notes",
+   "how to use ai notetaker in google meet",
+   "how to use ai note taker",
+   "how to use ai notebook",
+   "how to use ai narrator voice",
+   "how to use ai notes in teams",
+   "how to use ai nano banana",
+   "how to use ai to organize your life",
+   "how to use ai to optimize linkedin profile",
+   "how to use ai to optimize your life",
+   "how to use ai to open eyes in photo",
+   "how to use ai to optimize life",
+   "how to use ai to trade options",
+   "how to use ai to list on ebay",
+   "how to use ai to restore old photos",
+   "how to use ai to edit on capcut",
+   "how to use ai to code on roblox",
+   "how to use ai to promote your business",
+   "how to use ai to pick stocks",
+   "how to use ai to plan a trip",
+   "how to use ai to prepare for a job interview",
+   "how to use ai to program",
+   "how to use ai to promote your music",
+   "how to use ai to predict stock market",
+   "how to use ai to publish a book",
+   "how to use ai to photoshop images",
+   "how to use ai to play games",
+   "how to use ai to answer questions",
+   "how to use ai to ask questions",
+   "how to use ai to solve questions",
+   "how to use ai to make quiz",
+   "how to use ai quran app",
+   "how to use ai to answer interview questions",
+   "how to use ai to enhance video quality",
+   "how to use ai to answer survey questions",
+   "how to use ai to answer test questions",
+   "how to use ai to generate high quality images",
+   "how to use ai to run a business",
+   "how to use ai to run ads",
+   "how to use ai to repair credit",
+   "how to use ai to research",
+   "how to use ai to read research papers",
+   "how to use ai to research stocks",
+   "how to use ai to read books",
+   "how to use ai to run facebook ads",
+   "how to use ai to record music",
+   "how to use ai to respond to emails",
+   "how to use ai to study",
+   "how to use ai to start a business",
+   "how to use ai to script roblox",
+   "how to use ai to study for exams",
+   "how to use ai to sell digital products",
+   "how to use ai to start an online business",
+   "how to use ai to sports bet",
+   "how to use ai to search for jobs",
+   "how to use ai to send emails",
+   "how to use ai to summarize youtube videos",
+   "how to use ai to trade stocks",
+   "how to use ai to trade",
+   "how to use ai to trade options",
+   "how to use ai to trade crypto",
+   "how to use ai to trade futures",
+   "how to use ai to trade meme coins",
+   "how to use ai to the fullest",
+   "how to use ai to trade for you",
+   "how to use ai to trade forex",
+   "how to use ai to take meeting notes",
+   "how to use ai to update resume",
+   "how to use ai to upscale video",
+   "how to use ai to upscale image",
+   "how to use ai to use blender",
+   "how to use ai unity",
+   "how to use ai for upsc preparation",
+   "how to use ai in unreal engine 5",
+   "how to use claude ai unlimited for free",
+   "how to use hailuo ai unlimited free",
+   "how to use cursor ai unlimited free",
+   "how to use ai to video edit",
+   "how to use ai videos to make money",
+   "how to use ai to create video",
+   "how to use ai to make videos for youtube",
+   "how to use ai to change video background",
+   "how to use ai to make videos for tiktok",
+   "how to use ai to enhance video quality",
+   "how to use gemini ai to video",
+   "how to use ai voice for youtube videos",
+   "how to use ai video generator free",
+   "how to use ai to write a book",
+   "how to use ai to write essays",
+   "how to use ai to write a resume",
+   "how to use ai to write a letter",
+   "how to use ai to write a research paper",
+   "how to use ai to write a paper",
+   "how to use ai to write code",
+   "how to use ai to write a song",
+   "how to use ai to write emails",
+   "how to use ai to write a novel",
+   "how to use ai to trade xauusd",
+   "how to use ai in xcode",
+   "how to use ai in ibispaint x",
+   "how to use ai subtitles in xiaomi",
+   "how to use ai voice on xbox",
+   "how to use ai in vivo x300",
+   "how to use ai in honor x9c",
+   "how to use xiaomi ai",
+   "how to use xiaomi ai glasses",
+   "how to use grok ai on x",
+   "how to use ai to your advantage",
+   "how to use ai to make youtube videos",
+   "how to use ai to create youtube videos",
+   "how to use ai to make youtube shorts",
+   "how to use ai to improve your life",
+   "how to use ai to market your business",
+   "how to use ai to clip youtube videos",
+   "how to use ai to organize your life",
+   "how to use ai to edit your videos",
+   "how to use ai to make your roblox game",
+   "how to use ai in zoom interview",
+   "how to use ai in zoom meeting",
+   "how to use ai in zed",
+   "how to use ai in z fold 7",
+   "how to use ai from zero",
+   "how to use ai in zepeto",
+   "how to use zave ai to book movie tickets",
+   "how to use ai notes in zoom",
+   "how to use ai notetaker in zoom",
+   "how to use bo ai zhi"
+  ],
+  "how to use copilot to ": [
+   "how to use copilot to automate tasks",
+   "how to use copilot to answer emails",
+   "how to use copilot to automate meeting notes in microsoft teams",
+   "how to use copilot to analyze excel data",
+   "how to use copilot to automate emails",
+   "how to use copilot to analyze data",
+   "how to use copilot to automate excel",
+   "how to use copilot to analyse excel data",
+   "how to use copilot to summarize a document",
+   "how to use copilot to write a report",
+   "how to use copilot to be more productive",
+   "how to use copilot to be more productive at work",
+   "how to use copilot to build a website",
+   "how to use copilot studio to build agents",
+   "how to use copilot budget app",
+   "how to use copilot basic",
+   "how to use copilot bangla",
+   "how to use copilot button in lenovo laptop",
+   "how to use copilot button",
+   "how to use copilot business",
+   "how to use copilot to create images",
+   "how to use copilot to create video",
+   "how to use copilot to code",
+   "how to use copilot to create an agent",
+   "how to use copilot to create amazing ai images",
+   "how to use copilot to compare pdf files",
+   "how to use copilot to create powerpoint presentation",
+   "how to use copilot to create slides",
+   "how to use copilot to create a powerpoint",
+   "how to use copilot to create spreadsheet",
+   "how to use copilot to draft email",
+   "how to use copilot during teams meetings",
+   "how to use copilot during interview",
+   "how to use copilot designer",
+   "how to use copilot deped",
+   "how to use copilot desktop",
+   "how to use copilot to summarize a document",
+   "how to use copilot for development",
+   "how to use copilot in dynamics 365",
+   "how to use copilot in dell laptop",
+   "how to use copilot to edit photo",
+   "how to use copilot to edit word document",
+   "how to use copilot to write emails",
+   "how to use copilot to learn english",
+   "how to use copilot effectively",
+   "how to use copilot efficiently",
+   "how to use copilot effectively in vscode",
+   "how to use copilot effectively for coding",
+   "how to use copilot effectively in intellij",
+   "how to use copilot enterprise",
+   "how to use copilot to its full potential",
+   "how to use copilot to the fullest",
+   "how to use copilot for teams meeting notes",
+   "how to use copilot for coding",
+   "how to use copilot for free",
+   "how to use copilot for project management",
+   "how to use copilot for meeting minutes",
+   "how to use copilot for beginners",
+   "how to use copilot free version",
+   "how to use copilot for software development",
+   "how to use copilot to generate meeting notes",
+   "how to use copilot to generate images",
+   "how to use copilot to generate test cases",
+   "how to use copilot to generate ppt",
+   "how to use copilot github",
+   "how to use copilot github in vscode",
+   "how to use copilot prompt gallery",
+   "how to use github copilot to review code",
+   "how to use github copilot in intellij",
+   "how to use github copilot effectively",
+   "how to use copilot hindi",
+   "how to use copilot in hp laptop",
+   "how to use copilot in hr",
+   "how to use copilot windows 11 hindi",
+   "how to use copilot in vscode hindi",
+   "how to use github copilot in hindi",
+   "how to use hey copilot",
+   "how to use copilot in outlook hindi",
+   "how to use copilot in excel in hindi",
+   "how to use copilot in power bi hindi",
+   "how to use copilot to increase productivity",
+   "how to use copilot to improve productivity",
+   "how to use copilot to create images",
+   "how to use copilot in vscode",
+   "how to use copilot in teams",
+   "how to use copilot in teams meeting",
+   "how to use copilot in power bi",
+   "how to use copilot in intellij",
+   "how to use copilot in laptop",
+   "how to use copilot in visual studio 2022",
+   "how to use copilot for java coding",
+   "how to use copilot in jira",
+   "how to use job copilot",
+   "how to use github copilot in jetbrains",
+   "how to use copilot in vs",
+   "how to use copilot in edge",
+   "how to use copilot in vs 2022",
+   "how to use github copilot in vs",
+   "how to use copilot with word",
+   "how to use copilot key on keyboard",
+   "how to use copilot studio kit for test automation",
+   "how to use copilot in kannada",
+   "how to use copilot in vs",
+   "how to use copilot with word",
+   "how to use github copilot in vs",
+   "how to use copilot in vs 2022",
+   "how to use copilot to learn english",
+   "how to use copilot like a pro",
+   "how to use copilot library",
+   "how to use copilot like claude",
+   "how to use copilot like chatgpt",
+   "how to use copilot in laptop",
+   "how to use copilot in lenovo laptop",
+   "how to use copilot for live interview",
+   "how to use copilot in loop",
+   "how to use copilot for literature review",
+   "how to use copilot to manage emails",
+   "how to use copilot to make an interactive excel dashboard",
+   "how to use copilot to make ppt",
+   "how to use copilot to manage outlook inbox",
+   "how to use copilot to make a powerpoint presentation",
+   "how to use copilot to take meeting minutes in teams",
+   "how to use copilot to record meeting minutes",
+   "how to use copilot to be more productive",
+   "how to use copilot to schedule meetings",
+   "how to use copilot money",
+   "how to use copilot to take notes in teams",
+   "how to use copilot notebook",
+   "how to use copilot notebooks in onenote",
+   "how to use copilot new agent",
+   "how to use copilot to take meeting notes",
+   "how to use copilot to generate meeting notes",
+   "how to use microsoft copilot notebooks full tutorial",
+   "how to use new copilot",
+   "how to use new copilot studio",
+   "how to use copilot in new outlook",
+   "how to use copilot to organize emails",
+   "how to use copilot to organize outlook",
+   "how to use copilot to organize emails in outlook",
+   "how to use copilot on vscode",
+   "how to use copilot on teams meeting",
+   "how to use copilot on iphone",
+   "how to use copilot on laptop",
+   "how to use copilot on android phone",
+   "how to use copilot on mac",
+   "how to use copilot on power bi",
+   "how to use copilot to increase productivity",
+   "how to use copilot to edit photo",
+   "how to use copilot to compare pdf files",
+   "how to use copilot to read pdf",
+   "how to use copilot premium",
+   "how to use copilot pages",
+   "how to use copilot prompts",
+   "how to use copilot pro in vscode",
+   "how to use copilot properly",
+   "how to use copilot prompt gallery",
+   "how to use copilot in vs",
+   "how to use copilot with word",
+   "how to use copilot in vs 2022",
+   "how to use copilot to respond to emails",
+   "how to use copilot to record meeting minutes",
+   "how to use copilot to record meetings",
+   "how to use copilot to read pdf",
+   "how to use github copilot to review code",
+   "how to use copilot researcher",
+   "how to use copilot to write a report",
+   "how to use copilot without root",
+   "how to use copilot in rstudio",
+   "how to use copilot for recruitment",
+   "how to use copilot to summarize teams meeting",
+   "how to use copilot to schedule meetings",
+   "how to use copilot to study",
+   "how to use copilot to summarize a pdf document",
+   "how to use copilot to summarize a document",
+   "how to use copilot to summarize emails",
+   "how to use copilot to summarize outlook email",
+   "how to use copilot studio to create an agent",
+   "how to use copilot studio kit for test automation",
+   "how to use skill in copilot",
+   "how to use copilot to take meeting notes",
+   "how to use copilot to take notes in teams",
+   "how to use copilot to take meeting minutes in teams",
+   "how to use copilot to transcribe meetings",
+   "how to use copilot to take meeting minutes",
+   "how to use copilot to the fullest",
+   "how to use copilot to summarize teams meeting",
+   "how to use copilot to automate tasks",
+   "how to use copilot to generate test cases",
+   "how to use copilot tamil",
+   "how to use copilot unlimited",
+   "how to use copilot in vs",
+   "how to use copilot for word",
+   "how to use copilot in edge",
+   "how to use copilot for free",
+   "how to use copilot to create video",
+   "how to use copilot vscode",
+   "how to use copilot voice assistant",
+   "how to use copilot vision",
+   "how to use copilot visual studio",
+   "how to use copilot voice",
+   "how to use copilot in vs code free",
+   "how to use copilot in vscode effectively",
+   "how to use copilot in visual studio 2026",
+   "how to use copilot free version",
+   "how to use copilot to write emails",
+   "how to use copilot to write code",
+   "how to use copilot to write a book",
+   "how to use copilot to write a paper",
+   "how to use copilot to write a report",
+   "how to use copilot without sign in",
+   "how to use copilot with vscode",
+   "how to use copilot with power bi",
+   "how to use copilot with visual studio",
+   "how to use copilot workspace",
+   "how to use copilot in xcode",
+   "how to use github copilot in xcode",
+   "how to use copilot in vs",
+   "how to use copilot in edge",
+   "how to use copilot with word",
+   "how to use github copilot in vs",
+   "how to use copilot in vs 2022",
+   "how to use copilot in vs",
+   "how to use copilot in edge",
+   "how to use copilot with word",
+   "how to use github copilot in vs",
+   "how to use copilot in zoom meeting",
+   "how to use zoominfo copilot",
+   "how to use copilot in vs",
+   "how to use copilot with word",
+   "how to use github copilot in vs",
+   "how to use copilot for free"
+  ],
+  "chatgpt for ": [
+   "chatgpt for architects",
+   "chatgpt for artists",
+   "chatgpt for adhd",
+   "chatgpt for authors",
+   "chatgpt for apple watch",
+   "chatgpt for architecture design",
+   "chatgpt for academic research",
+   "chatgpt for amazon seller",
+   "chatgpt for android",
+   "chatgpt for advertising",
+   "chatgpt for beginners",
+   "chatgpt for business",
+   "chatgpt for beginners 2026",
+   "chatgpt for business owners",
+   "chatgpt for beginners tutorial",
+   "chatgpt for budgeting",
+   "chatgpt for business marketing",
+   "chatgpt for business beginners",
+   "chatgpt for business plan",
+   "chatgpt for bible study",
+   "chatgpt for clinicians",
+   "chatgpt for construction",
+   "chatgpt for content creation",
+   "chatgpt for coding",
+   "chatgpt for construction project management",
+   "chatgpt for contractors",
+   "chatgpt for college students",
+   "chatgpt for creatives",
+   "chatgpt for chrome",
+   "chatgpt for consultants",
+   "chatgpt for dummies",
+   "chatgpt for designers",
+   "chatgpt for data analysis",
+   "chatgpt for desktop",
+   "chatgpt for day trading",
+   "chatgpt for decorating",
+   "chatgpt for doctors",
+   "chatgpt for dishwashing",
+   "chatgpt for developers",
+   "chatgpt for data analytics",
+   "chatgpt for everything",
+   "chatgpt for educators",
+   "chatgpt for everyday use",
+   "chatgpt for engineering",
+   "chatgpt for elderly",
+   "chatgpt for entrepreneurs",
+   "chatgpt for executive assistant",
+   "chatgpt for enterprise",
+   "chatgpt for electricians",
+   "chatgpt for etsy",
+   "chatgpt for free",
+   "chatgpt for fitness",
+   "chatgpt for fantasy football",
+   "chatgpt for fp&a",
+   "chatgpt for free to use",
+   "chatgpt for farming",
+   "chatgpt for fiction writers",
+   "chatgpt for filmmakers",
+   "chatgpt for fashion",
+   "chatgpt for fashion designer",
+   "chatgpt for graphic design",
+   "chatgpt for google ads",
+   "chatgpt for genealogy",
+   "chatgpt for gmail",
+   "chatgpt for game development",
+   "chatgpt for google extension",
+   "chatgpt for google",
+   "chatgpt for gym",
+   "chatgpt for google chrome",
+   "chatgpt for google sheets",
+   "chatgpt for healthcare",
+   "chatgpt for homework",
+   "chatgpt for health",
+   "chatgpt for hr",
+   "chatgpt for homeschool",
+   "chatgpt for hr professionals",
+   "chatgpt for human resources",
+   "chatgpt for house design",
+   "chatgpt for home interior design",
+   "chatgpt for hindi language",
+   "chatgpt for interior design",
+   "chatgpt for investing",
+   "chatgpt for interview",
+   "chatgpt for iphone",
+   "chatgpt for image generation",
+   "chatgpt for images",
+   "chatgpt for instagram",
+   "chatgpt for intune",
+   "chatgpt for ipad",
+   "chatgpt for it professionals",
+   "chatgpt for job search",
+   "chatgpt for job hunting",
+   "chatgpt for job application",
+   "chatgpt for job interview",
+   "chatgpt for journaling",
+   "chatgpt for job",
+   "chatgpt for job seekers",
+   "chatgpt for journalists",
+   "chatgpt for jio users",
+   "chatgpt free for jio users",
+   "chatgpt for kids",
+   "chatgpt for kakao",
+   "chatgpt prompt for krishna",
+   "chatgpt prompt for kiss",
+   "chatgpt for photo kaise banaen",
+   "chatgpt prompt for krishna janmashtami",
+   "chatgpt kaise use kare",
+   "chatgpt kya hai",
+   "chatgpt kaise download karen",
+   "chatgpt kaise open kare",
+   "chatgpt for language learning",
+   "chatgpt for lawyers",
+   "chatgpt for landscape design",
+   "chatgpt for learning",
+   "chatgpt for lead generation",
+   "chatgpt for logo design",
+   "chatgpt for legal",
+   "chatgpt for law",
+   "chatgpt for lyrics",
+   "chatgpt for legal research",
+   "chatgpt for marketing",
+   "chatgpt for mac",
+   "chatgpt for macbook pro",
+   "chatgpt for macbook",
+   "chatgpt for macbook air",
+   "chatgpt for music production",
+   "chatgpt for marketing and sales",
+   "chatgpt for managers",
+   "chatgpt for meal planning",
+   "chatgpt for math",
+   "chatgpt for nonprofits",
+   "chatgpt for note taking",
+   "chatgpt for network engineer",
+   "chatgpt for nurses",
+   "chatgpt for notes",
+   "chatgpt for network marketing",
+   "chatgpt for nursing students",
+   "chatgpt for note making",
+   "chatgpt for neet pg",
+   "chatgpt for neet aspirants",
+   "chatgpt for old people",
+   "chatgpt for outlook",
+   "chatgpt for options trading",
+   "chatgpt for office work",
+   "chatgpt for older adults",
+   "chatgpt for online exam",
+   "chatgpt for openclaw",
+   "chatgpt for office",
+   "chatgpt for office use",
+   "chatgpt prompt for old photo recovery",
+   "chatgpt for project management",
+   "chatgpt for productivity",
+   "chatgpt for photographers",
+   "chatgpt for photo editing",
+   "chatgpt for personal use",
+   "chatgpt for physicians",
+   "chatgpt for product managers",
+   "chatgpt for pastors",
+   "chatgpt for print on demand",
+   "chatgpt for property management",
+   "chatgpt for qa testing",
+   "chatgpt for questions and answers",
+   "chatgpt for qualitative data analysis",
+   "chatgpt for qa engineer",
+   "chatgpt prompt for quiz",
+   "chatgpt for mcq questions",
+   "chatgpt questions",
+   "chatgpt question answer photo",
+   "chatgpt questions scary",
+   "chatgpt quicksand",
+   "chatgpt for real estate agents",
+   "chatgpt for relationships",
+   "chatgpt for resume",
+   "chatgpt for realtors",
+   "chatgpt for real estate",
+   "chatgpt for research",
+   "chatgpt for real estate investors",
+   "chatgpt for resume writing",
+   "chatgpt for restaurants",
+   "chatgpt for recruiters",
+   "chatgpt for seniors",
+   "chatgpt for small business",
+   "chatgpt for students",
+   "chatgpt for stock trading",
+   "chatgpt for sales",
+   "chatgpt for small business owners",
+   "chatgpt for sports betting",
+   "chatgpt for studying",
+   "chatgpt for seniors the setup that changed everything",
+   "chatgpt for sales professionals",
+   "chatgpt for teachers",
+   "chatgpt for trading",
+   "chatgpt for therapy",
+   "chatgpt for teens",
+   "chatgpt for travel planning",
+   "chatgpt for teachers free",
+   "chatgpt for teams",
+   "chatgpt for taxes",
+   "chatgpt for travel agents",
+   "chatgpt for tshirt design",
+   "chatgpt for unreal engine 5",
+   "chatgpt for ui design",
+   "chatgpt for ux design",
+   "chatgpt for ui ux designer",
+   "chatgpt for upsc preparation",
+   "chatgpt for upsc",
+   "chatgpt for upsc mains",
+   "chatgpt for university students",
+   "chatgpt for use",
+   "chatgpt for university",
+   "chatgpt for video editing",
+   "chatgpt for video creation",
+   "chatgpt for video",
+   "chatgpt for veterans",
+   "chatgpt for vscode",
+   "chatgpt for visual studio code",
+   "chatgpt for virtual assistants",
+   "chatgpt for video content",
+   "chatgpt for voice over",
+   "chatgpt for vscode extension",
+   "chatgpt for work",
+   "chatgpt for work productivity",
+   "chatgpt for weight loss",
+   "chatgpt for writers",
+   "chatgpt for website development",
+   "chatgpt for writing",
+   "chatgpt for writing books",
+   "chatgpt for windows",
+   "chatgpt for website design",
+   "chatgpt for windows 11",
+   "chatgpt x gemini",
+   "chatgpt x gemini ship",
+   "chatgpt x canva",
+   "chatgpt x siri",
+   "chatgpt xcode",
+   "chatgpt x blender",
+   "chatgpt x photoshop",
+   "chatgpt x higgsfield",
+   "chatgpt x ray",
+   "chatgpt x messi",
+   "chatgpt for youtube",
+   "chatgpt for youtube channel",
+   "chatgpt for your business",
+   "chatgpt for youtube script",
+   "chatgpt for youtube shorts",
+   "chatgpt for youtube extension",
+   "chatgpt for youtube videos",
+   "chatgpt for youtube content",
+   "chatgpt for youtube automation complete beginner tutorial skill upgrade",
+   "chatgpt for word",
+   "chatgpt zack d films",
+   "chatgpt zero to hero",
+   "chatgpt zapier",
+   "chatgpt zomato stand up comedy",
+   "chatgpt zotero",
+   "chatgpt zoom meeting",
+   "chatgpt zoom",
+   "chatgpt zane little",
+   "chatgpt zero detector",
+   "chatgpt zip file download"
+  ],
+  "learn how to ": [
+   "learn how to animate",
+   "learn how to act",
+   "learn how to auctioneer",
+   "learn how to airwalk",
+   "learn how to air dribble in rocket league",
+   "learn how to add numbers",
+   "learn how to actually study",
+   "learn how to astral project",
+   "learn how to articulate better",
+   "learn how to airbrush",
+   "learn how to box",
+   "learn how to backflip",
+   "learn how to braid",
+   "learn how to brush your teeth",
+   "learn how to beatbox",
+   "learn how to breakdance",
+   "learn how to belly dance",
+   "learn how to braid your own hair for beginners",
+   "learn how to bend",
+   "learn how to braid hair",
+   "learn how to crochet for beginners",
+   "learn how to cook",
+   "learn how to crochet",
+   "learn how to code",
+   "learn how to color",
+   "learn how to count",
+   "learn how to create a website",
+   "learn how to count money",
+   "learn how to cook for beginners",
+   "learn how to cut hair",
+   "learn how to draw",
+   "learn how to dance",
+   "learn how to do a backflip",
+   "learn how to drive",
+   "learn how to draw for kids",
+   "learn how to day trade",
+   "learn how to draw for beginners",
+   "learn how to do a split",
+   "learn how to dj",
+   "learn how to do the moonwalk",
+   "learn how to edit videos",
+   "learn how to escape tarkov quest",
+   "learn how to edit videos capcut",
+   "learn how to escape tarkov tour",
+   "learn how to edit videos for beginners",
+   "learn how to exercise",
+   "learn how to edit videos for tiktok",
+   "learn how to eat with chopsticks",
+   "learn how to edit videos for youtube",
+   "learn how to eat",
+   "learn how to fight",
+   "learn how to fish",
+   "learn how to fly",
+   "learn how to fish game",
+   "learn how to french braid",
+   "learn how to fall paul simon",
+   "learn how to fix cars",
+   "learn how to fly a plane",
+   "learn how to fly fish",
+   "learn how to float in water",
+   "learn how to golf",
+   "learn how to get sturdy",
+   "learn how to give a massage",
+   "learn how to grill",
+   "learn how to get paid lil baby",
+   "learn how to get robux",
+   "learn how to get a six pack",
+   "learn how to garden",
+   "learn how to golf swing",
+   "learn how to get strong",
+   "learn how to hula dance in hawaii",
+   "learn how to hula hoop",
+   "learn how to harmonize",
+   "learn how to hypnotize someone",
+   "learn how to harmonize vocals",
+   "learn how to hula",
+   "learn how to hand sew",
+   "learn how to hip hop dance for beginners",
+   "learn how to hem pants",
+   "learn how to hide it",
+   "learn how to invest",
+   "learn how to ice skate",
+   "learn how to invest for beginners",
+   "learn how to invest in robinhood",
+   "learn how to interview",
+   "learn how to invest in real estate",
+   "learn how to invest in stock market for beginners",
+   "learn how to invest in stocks for beginners",
+   "learn how to install wigs",
+   "learn how to improvise on piano",
+   "learn how to juggle",
+   "learn how to juggle a soccer ball",
+   "learn how to jump rope",
+   "learn how to jump rope for beginners",
+   "learn how to juggle 3 balls",
+   "learn how to jump rope like a boxer",
+   "learn how to juggle for beginners",
+   "learn how to jump",
+   "learn how to jig",
+   "learn how to juggle 2 balls",
+   "learn how to knit",
+   "learn how to knit for beginners",
+   "learn how to knit for absolute beginners left handed",
+   "learn how to kick a soccer ball",
+   "learn how to kick",
+   "learn how to knit for absolute beginners",
+   "learn how to kiss with tongue",
+   "learn how to kayak",
+   "learn how to knit continental style",
+   "learn how to keep your mouth shut",
+   "learn how to learn",
+   "learn how to love like you",
+   "learn how to love",
+   "learn how to live billy squier",
+   "learn how to line dance",
+   "learn how to love yourself",
+   "learn how to lean and depend on jesus",
+   "learn how to line dance step by step",
+   "learn how to listen",
+   "learn how to let go",
+   "learn how to moonwalk",
+   "learn how to make slime",
+   "learn how to make a squishy",
+   "learn how to make a paper airplane",
+   "learn how to make",
+   "learn how to meow",
+   "learn how to massage",
+   "learn how to make dumplings",
+   "learn how to meditate",
+   "learn how to move your hips",
+   "learn how to needlepoint",
+   "learn how to negotiate",
+   "learn how to network",
+   "learn how to not care",
+   "learn how to navigate",
+   "learn how to not react",
+   "learn how to not take things personally",
+   "learn how to noodle on guitar",
+   "learn how to nap",
+   "learn how to nutmeg",
+   "learn how to oil paint",
+   "learn how to operate a forklift",
+   "learn how to operate an excavator",
+   "learn how to overcome our failures through god's mercy with rick warren",
+   "learn how to option trade",
+   "learn how to play guitar",
+   "learn how to operate a computer",
+   "learn how to observe",
+   "learn how to operate a boat",
+   "learn how to origami",
+   "learn how to play guitar",
+   "learn how to play piano",
+   "learn how to perform synthesis from cephalon simaris",
+   "learn how to play chess",
+   "learn how to play drums",
+   "learn how to paint",
+   "learn how to pray",
+   "learn how to play harmonica",
+   "learn how to play mahjong",
+   "learn how to play soccer",
+   "learn how to quilt",
+   "learn how to quickly make your own fishing gear",
+   "learn how to quilt for beginners",
+   "learn how to read quran",
+   "learn how to recite quran beautifully",
+   "learn how to be quiet",
+   "learn how to keep quiet",
+   "learn how to read quran part 1",
+   "learn to quad skates",
+   "learn how to escape tarkov quest",
+   "learn how to read",
+   "learn how to ride a bike",
+   "learn how to ride a motorcycle",
+   "learn how to rap",
+   "learn how to read for grade 1",
+   "learn how to read music",
+   "learn how to respect your elders",
+   "learn how to read for kids",
+   "learn how to read toddlers",
+   "learn how to roller skate",
+   "learn how to sing",
+   "learn how to sign",
+   "learn how to swim",
+   "learn how to sew",
+   "learn how to speak spanish",
+   "learn how to shuffle dance",
+   "learn how to skate",
+   "learn how to sing for beginners",
+   "learn how to spell",
+   "learn how to skateboard",
+   "learn how to trade",
+   "learn how to tie your shoe",
+   "learn how to talk",
+   "learn how to twerk",
+   "learn how to tie shoes",
+   "learn how to type",
+   "learn how to twerk in a circle",
+   "learn how to type keyboard for beginners",
+   "learn how to tattoo",
+   "learn how to type without looking at the keyboard",
+   "learn how to use ai",
+   "learn how to use claude",
+   "learn how to use chopsticks",
+   "learn how to use a sewing machine",
+   "learn how to use ai effectively",
+   "learn how to use claude code",
+   "learn how to use the iron pot",
+   "learn how to use the pot crimson desert",
+   "learn how to use ai to make money",
+   "learn how to use canva",
+   "learn how to vibe code",
+   "learn how to video edit",
+   "learn how to videos",
+   "learn how to vogue",
+   "learn how to vlog",
+   "learn how to visualize",
+   "learn how to vibrato",
+   "learn how to voice act",
+   "learn how to vlog on youtube",
+   "learn how to vinyl wrap",
+   "learn how to watch",
+   "learn how to whistle",
+   "learn how to weld",
+   "learn how to write",
+   "learn how to write clear and strong essays",
+   "learn how to write in cursive",
+   "learn how to wheelie",
+   "learn how to whistle with fingers",
+   "learn how to write letters",
+   "learn how to waltz",
+   "learn how to trade xauusd",
+   "learn how to speak xhosa",
+   "learn how to use xbox controller",
+   "learn how to use xero accounting",
+   "learn how to play xylophone",
+   "learn how to do gel x nails",
+   "learn x english",
+   "learn xhosa",
+   "learn x",
+   "learn xero accounting software",
+   "learn how to yodel",
+   "learn how to yoyo",
+   "learn how to yodel step by step",
+   "learn how to yodel song",
+   "learn how to yarn",
+   "learn how to yap",
+   "learn how to tie your shoe",
+   "learn how to love yourself",
+   "learn to you",
+   "learn to yoga",
+   "learn how to zydeco",
+   "learn how to zydeco dance",
+   "learn how to zep",
+   "learn how to speak zulu",
+   "learn to zoo",
+   "learn to zakaria",
+   "learn to zumba",
+   "learn to zoo animals",
+   "learn how to sing from zero",
+   "learn how to draw from zero"
+  ]
+ }
+}

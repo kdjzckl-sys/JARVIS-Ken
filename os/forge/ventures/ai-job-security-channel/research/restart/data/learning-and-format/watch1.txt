@@ -1,0 +1,232 @@
+## UsdedFoTA68 | Leila Gharani | Excel Pivot Table EXPLAINED in 10 Minutes (Productivity tips included!) | 13:21 | 4,457,063 views | 2020-06-18T02:00:19-07:00
+   signals: ['practice file', 'download']
+   00:00  Why Use Excel Pivot Tables?
+   01:35  Convert Data to Excel Tables
+   02:46  Create a Pivot Table (Recommended PivotTables)
+   04:08  Change Aggregation to Average or Sum
+   04:40  Adjust Number Format in Pivot Table
+   05:10  Add a Filter to Pivot Table
+   05:28  Add Column Fields to Pivot Table
+   05:50  Remove Grand Totals and Subtotals
+   06:27  Update Pivot Table Layout and Design
+   07:14  How to Bring Back the PivotTable Fields List
+   07:42  Fix the "PivotTable field name already exists" Error
+   08:33  Sort Values and Lock Column Widths on Refresh
+   09:00  Show Values as Percentage of Grand Total
+   09:43  Copy Pivot Table to Keep Formatting
+   10:22  Add Pivot Table Slicers to Filter Data
+   11:10  Connect a Slicer to Multiple Pivot Tables
+   11:50  Refresh Pivot Tables
+   12:40  Summary of Pivot Table Benefits
+## 0tdlR1rBwkM | Leila Gharani | Excel Tutorial for Beginners | How to Use Excel | 15:54 | 3,235,512 views | 2021-02-04T02:00:02-08:00
+   signals: ['practice file', 'download', 'workbook']
+   00:00  Learn the Basics of Microsoft Excel
+   00:17  Open Excel and save a workbook
+   00:45  Workbooks and sheets
+   01:32  The formula bar
+   02:02  Use the Name Box to jump to any cell
+   02:31  Select rows and columns (plus shortcuts)
+   03:50  What is a Range in Microsoft Excel
+   04:41  Excel Cursor and Mouse Pointer Shapes
+   05:48  How to Change Size of Rows and Columns in Excel
+   06:25  Wrap text in a cell
+   07:26  How to Use the Ribbon in Microsoft Excel
+   09:25  How to Enter Data in Microsoft Excel
+   11:47  How to Format Data in Microsoft Excel
+   12:41  Move cells without overwriting (Shift + drag)
+   13:44  Copy formatting with Format Painter
+   14:29  Quick totals with AutoSum (Alt+=)
+## KmcTu2EigTs | Jeff Su | Learn 95% of ChatGPT Work in Under 20 Minutes | 19:35 | 533,035 views | 2026-08-25T06:00:23-07:00
+   signals: ['prompt']
+   00:00  How exactly is ChatGPT Work different?
+   01:39  ChatGPT Chat vs. Work. vs. Codex
+   02:31  AGENTS.md in ChatGPT Work
+   06:38  Plugins + AGENTS.md
+   10:30  The Side Panel
+   15:12  Self-Improving Workflows in ChatGPT Work
+   17:07  Building a System in ChatGPT Work
+## FwOTs4UxQS4 | Jeff Su | AI Agents, Clearly Explained | 10:09 | 5,645,974 views | 2025-04-08T06:00:28-07:00
+   signals: []
+   00:00  AI vs. AI Agents
+   01:04  Level 1: LLMs
+   02:17  Level 2: AI Workflows
+   05:26  Level 3: AI Agents
+   07:48  Real-world Example
+   09:10  Summary
+## jC4v5AS4RIM | Jeff Su | Master the Perfect ChatGPT Prompt Formula (in just 8 minutes)! | 8:30 | 3,906,176 views | 2023-08-01T06:00:26-07:00
+   signals: ['download', 'prompt']
+   00:00  I found the Perfect ChatGPT Formula
+   00:40  The 6 Prompt Components
+   01:39  Task
+   02:07  Context
+   03:05  Exemplars
+   04:28  Persona
+   05:18  Format
+   06:20  Tone
+   07:05  Example using the Perfect Prompt Formula
+   08:01  Good vs. Bad Prompt Outputs
+## p09yRj47kNM | Tina Huang | Google's 9 Hour AI Prompt Engineering Course In 20 Minutes | 20:17 | 2,308,837 views | 2024-12-09T05:30:33-08:00
+   signals: ['prompt']
+   00:00  Intro
+   00:20  Course structure
+   00:57  Fundamentals
+   03:45  4 iteration methods
+   05:51  Multimodal prompting
+   08:09  Prompt examples for everyday tasks
+   10:48  Prompt examples for data analysis and presentations
+   12:15  Advanced prompting techniques
+   16:03  AI agent guidelines & examples
+   19:55  Quiz
+## EH5jx5qPabU | Futurepedia | From Zero to Your First AI Agent in 25 Minutes (No Coding) | 25:57 | 4,542,001 views | 2025-05-21T04:29:00-07:00
+   signals: []
+   0:00  Intro
+   0:33  What is an Agent?
+   0:54  Agents vs. Automations
+   2:09  3 Main Components
+   3:29  Types of Systems
+   4:25  Guardrails
+   5:05  Resources
+   6:01  Recap
+   6:58  APIs and HTTP Requests
+   9:07  What Can You Build?
+   9:52  n8n Overview
+   11:08  Agent Build Overview
+   12:12  Set Trigger
+   12:26  AI Agent Node
+   13:20  Connect the Brain
+   14:40  Setting up Memory
+   15:54  Adding Tools
+   22:48  Testing and Debugging
+   24:53  Possibilities From Here
+## 9c7zh2MkslY | Futurepedia | You’re Not Behind (Yet): How to Learn AI in 29 Minutes | 28:59 | 1,108,861 views | 2025-07-31T11:50:11-07:00
+   signals: ['prompt']
+   0:00  Intro
+   0:40  Breaking down the 4 barriers
+   2:18  3 Paths to learning AI
+   3:50  Core Concepts
+   4:32  AI Tools overview
+   5:24  Tools: Large Language Models (LLMs)
+   9:07  Tools: Research
+   10:16  Tools: Image
+   11:12  Tools: Video
+   12:41  Tools: Audio
+   14:40  Tools: Specialized Wrappers
+   16:25  AI Learning Platform
+   16:58  Core Skill 1: Prompting
+   20:13  Core Skill 2: Tool Literacy
+   20:25  Core Skill 3: Workflow Thinking
+   20:48  Core Skill 4: Creative Remixing
+   21:13  AI Agents and Automations
+   24:09  Vibe Coding
+   26:19  Action Plan
+   27:54  Summarizing it all and next steps
+## 9NUjHBNWe9M | Excel Campus - Jon | Introduction to Pivot Tables, Charts, and Dashboards in Excel (Part 1) | 14:47 | 15,521,892 views | 2015-02-04T07:35:32-08:00
+   signals: ['download', 'follow along']
+## k1VUZEVuDJ8 | Teacher's Tech | Microsoft Excel Tutorial -  Beginners Level 1 | 32:48 | 13,616,229 views | 2018-03-19T04:59:47-07:00
+   signals: ['template']
+   0:00  Start
+   1:07  Starting up
+   1:27  Recent documents and pinning documents
+   1:54  Templates
+   2:34  Layout – Tabs, ribbons, and groups
+   3:48  Rows, Columns, Cells and Ranges
+   5:49  Worksheets in Excel
+   6:52  View and zooming
+   7:30  Inputting Data
+   10:56  Formatting Data
+   13:38  Wrapping Text
+   14:22  Insert Row / Merge & Center cells
+   15:41  Currency formatting
+   16:20  Print view
+   17:02  Add cell borders and colors
+   18:18  Basic formulas in Excel
+   21:17  Copy formula
+   23:45  Freeze Pane
+   24:52  Basic functions in Excel
+   28:59  “Tell Me” feature
+## wePqTXepOSs | Kenji Explains | I Rarely Use Pivot Tables Anymore…I Use This Instead | 13:02 | 184,139 views | 2026-09-06T06:45:28-07:00
+   signals: ['download', 'template']
+   0:00  ​ -​ Pivot Table Limitations
+   1:55  ​ - Groupby
+   5:51  ​ - Filters & Columns
+   8:04  ​ - Pivotby
+   9:29  ​ - Combining Functions
+## _g5roKHj95o | Kenji Explains | Master Data Analysis on Excel in Just 10 Minutes | 11:31 | 3,472,733 views | 2023-02-26T10:45:01-08:00
+   signals: ['download']
+   0:00  ​ -​ Intro
+   0:30  Transforming Data
+   4:41  ​ - Descriptive Statistics
+   8:10  ​ - Data Analysis
+   10:43  ​ - Dashboard for showing your findings
+## -tl-oxY-DAE | Kevin Stratvert | Stop Learning Excel—Meet the AI Spreadsheet | 12:29 | 414,754 views | 2024-12-13T00:00:00-08:00
+   signals: ['download', 'workbook', 'follow along', 'prompt']
+   00:00  Introduction
+   00:28  Get Bricks
+   01:02  Effortless Table Joins with AI
+   02:54  Simplified Sorting with AI
+   03:58  Conditional Formatting with AI
+   05:03  Filtering Made Smarter with AI
+   06:20  AI Pivot Tables for Instant Insights
+   07:09  AI Charts
+   07:59  Removing Duplicates with AI
+   09:14  Bonus: Data Types
+   11:51  Export to Excel
+   12:12  Wrap Up
+## 1fEVEeL4nIo | Wall Street Prep | Can AI Replace an Analyst? We Tested the Top Excel AI Tools | 4:18 | 26,916 views | 2026-02-12T08:18:04-08:00
+   signals: []
+## 1N-_4oSD3XQ | Kevin Stratvert | VLOOKUP in Excel with Copilot AI (No Formula Needed!) | 5:31 | 71,116 views | 2025-04-02T00:00:01-07:00
+   signals: ['follow along', 'prompt']
+   0:00  Introduction
+   0:13  Why not do it manually
+   1:06  Turn data into tables
+   2:21  Open Copilot
+   3:24  Type your prompt
+   3:44  Preview results
+   4:28  Auto-update in action
+   5:09  Wrap up
+## KMNKpHLKHpM | Excel University | I Let AI Build My Excel Model… Here’s What Happened | 7:25 | 2,144 views | 2026-04-22T05:00:39-07:00
+   signals: ['download', 'prompt']
+   00:00  Introduction
+   00:12  Exercise 1
+   04:01  Exercise 2
+   05:14  Exercise 3
+## zhmO3DM3YiY | Accounting Stuff | How To Do A Bank Reconciliation (EASY WAY) | 17:01 | 1,681,217 views | 2019-01-16T14:37:58-08:00
+   signals: ['template', 'cheat sheet']
+   00:00  Intro
+   00:58  Bank Statement Definition
+   01:14  Cash Book Definition
+   01:52  Why do the Bank Statement and Cash Book disagree?
+   03:38  What is a Bank Reconciliation?
+   04:03  Why is a Bank Reconciliation necessary?
+   04:23  When are Bank Reconciliations done?
+   05:29  Step 1 - Get copies of the Bank Statement and Cash Book
+   06:20  Step 2 - Bank Reconciliation template
+   07:48  Step 3 - Tick all matching transactions
+   08:28  Step 4 - Calculate adjusted Bank Statement balance
+   10:28  Step 5 - Calculate adjusted Cash Book balance
+   13:07  Step 6 - Check that the adjusted totals match
+   13:43  Step 7 - Prepare the necessary Journal Entries
+## 6sJ50Ybp44I | Justin Sung | How ChatGPT Slowly Destroys Your Brain | 17:20 | 1,135,187 views | 2025-08-02T17:27:19-07:00
+   signals: []
+## ITjl7J7zJro | MyOnlineTrainingHub | NEW Excel COPILOT Function Will Replace Half of What You Do | 6:19 | 408,213 views | 2025-08-19T04:00:39-07:00
+   signals: ['download', 'follow along']
+   0:00  New COPILOT Function
+   0:50  Data Classification
+   2:02  Data Cleaning
+   2:32  Formula Explanations
+   3:05  Data Analysis
+   4:44  Course Options
+   5:03  Generating Data
+   5:43  Best Practices
+   5:58  The next step
+## YOeW8UIWJRQ | Leila Gharani | How to Use Copilot in Excel (Real Examples) | 10:36 | 981,953 views | 2024-11-07T02:00:40-08:00
+   signals: ['prompt']
+   00:00  How to use Copilot in Excel
+   00:28  Summarize text and reviews
+   03:32  Get insights on your data
+   05:00  Add a formula column
+   05:57  Refine the formula with a follow-up prompt
+   06:28  Look up data from another sheet
+   07:54  Highlight duplicate values
+   08:52  Highlight an entire row with conditional formatting
+   09:53  Learn Excel step by step

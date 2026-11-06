@@ -1,0 +1,7184 @@
+{
+ "measured_at": "2026-11-06T17:56:05",
+ "channels": {
+  "LeilaGharani": {
+   "handle": "LeilaGharani",
+   "subs": "3.09M",
+   "video_count": "652",
+   "latest": [
+    {
+     "id": "6hQY3Sx-BDM",
+     "title": "8 Hidden Excel Tools to Understand Any Spreadsheet",
+     "length": "11:23",
+     "meta": [
+      "92K",
+      "8d ago"
+     ]
+    },
+    {
+     "id": "T2MH5z2ZjNU",
+     "title": "Microsoft Blocked the Local Account Trick (Do THIS Instead)",
+     "length": "7:35",
+     "meta": [
+      "133K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "WStd5PtsFb0",
+     "title": "Stop OneDrive From Hijacking Your Desktop and Documents",
+     "length": "11:58",
+     "meta": [
+      "370K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "w0W5SKI_FOs",
+     "title": "What Actually IS a Pivot Table?",
+     "length": "3:52",
+     "meta": [
+      "75K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "WPdD5ybnj7w",
+     "title": "Everything You Knew About Excel Cells Just Changed",
+     "length": "9:15",
+     "meta": [
+      "296K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "YXX0bHnho3c",
+     "title": "Windows 11 Finally Fixed the Taskbar (And Added These Useful Settings)",
+     "length": "6:22",
+     "meta": [
+      "127K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "UEDQ9CalxBI",
+     "title": "Stop Copying Data Between Excel Sheets! (Do This Instead)",
+     "length": "10:31",
+     "meta": [
+      "346K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "v85SsD3HMMk",
+     "title": "Every Analyst Should Run This Check on Their Excel Report",
+     "length": "9:28",
+     "meta": [
+      "49K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "0PzmVXPdkuk",
+     "title": "I Gave ChatGPT a Messy Excel File. Here's What Happened",
+     "length": "10:31",
+     "meta": [
+      "65K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "si61bqW4AEo",
+     "title": "Change This One Copilot Setting for Better Excel Reports",
+     "length": "5:33",
+     "meta": [
+      "40K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "tsIiiXWqqdo",
+     "title": "Power Query Remove Duplicates Keeps the WRONG Record",
+     "length": "8:28",
+     "meta": [
+      "42K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "RwcEa9fJsAk",
+     "title": "Microsoft Quietly Added Email to Excel - Here's How to Use It",
+     "length": "13:05",
+     "meta": [
+      "71K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "7eqGp_K4hIE",
+     "title": "Stop Sending Ugly Pivot Tables to Your Boss",
+     "length": "16:19",
+     "meta": [
+      "931K",
+      "6mo ago"
+     ]
+    },
+    {
+     "id": "jWE3ypXpuTY",
+     "title": "The New Excel Trick to Link CSV Files Instantly",
+     "length": "14:28",
+     "meta": [
+      "112K",
+      "7mo ago"
+     ]
+    },
+    {
+     "id": "4S8ljn8Pawk",
+     "title": "Stop Using Pie Charts (Do THIS Instead)",
+     "length": "9:08",
+     "meta": [
+      "70K",
+      "8mo ago"
+     ]
+    },
+    {
+     "id": "pIh0dzyz2bw",
+     "title": "Stop Scrolling! 4 Pro Ways to Navigate Excel",
+     "length": "9:56",
+     "meta": [
+      "497K",
+      "9mo ago"
+     ]
+    },
+    {
+     "id": "oAbLb-K8VZo",
+     "title": "10 Copilot Chat Prompts I Use Every Week",
+     "length": "13:44",
+     "meta": [
+      "238K",
+      "9mo ago"
+     ]
+    },
+    {
+     "id": "WRoVgUD3tBU",
+     "title": "How to Design Professional KPI Cards in Power BI",
+     "length": "15:37",
+     "meta": [
+      "110K",
+      "10mo ago"
+     ]
+    },
+    {
+     "id": "GP1W4fKWUrA",
+     "title": "The Excel Timeline chart you'll actually keep using (free template included)",
+     "length": "10:56",
+     "meta": [
+      "832K",
+      "11mo ago"
+     ]
+    },
+    {
+     "id": "lkG1283Ev78",
+     "title": "Stop Doing Extra Work in Excel! (8 Hidden Features)",
+     "length": "11:48",
+     "meta": [
+      "317K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "p7_VEAziL2I",
+     "title": "Questions you've been asking me (marriage, Excel dying, AI, VBA)",
+     "length": "17:35",
+     "meta": [
+      "38K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "ofL-YUcMNxw",
+     "title": "(Approaching) 3M Q&A Bloopers: The Bits You Didn’t See",
+     "length": "1:03",
+     "meta": [
+      "1y ago"
+     ]
+    },
+    {
+     "id": "xWs0ZXY7gTY",
+     "title": "The New Excel Trick: Instantly Convert Words ↔ Numbers",
+     "length": "6:07",
+     "meta": [
+      "67K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "CGxt_ENdsvE",
+     "title": "Excel's Most Insane AI Function (Now Retired by Microsoft)",
+     "length": "12:29",
+     "meta": [
+      "146K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "x7mzOYEn0XA",
+     "title": "Power Query for Beginners: Automate Your Excel Work in 25 Mins",
+     "length": "27:01",
+     "meta": [
+      "916K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "5PB4yeZucUk",
+     "title": "Is Python in Excel Actually Useful? (What You Need to Know)",
+     "length": "8:18",
+     "meta": [
+      "120K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "FicDbWkofnI",
+     "title": "Python in Excel: 1-minute Hacks You Can Use Today",
+     "length": "10:22",
+     "meta": [
+      "396K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "ije_fF8SWcw",
+     "title": "Python in Excel: The Smarter Way to Use External Data",
+     "length": "10:42",
+     "meta": [
+      "191K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "5h4wRTbmsSw",
+     "title": "Stop Writing Huge Excel Formulas. (Use ONE DOT Instead)",
+     "length": "10:24",
+     "meta": [
+      "1.1M",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "yhppTEj5wqs",
+     "title": "Stop Using Pivot Tables! 7 New Excel GROUPBY Tricks",
+     "length": "15:45",
+     "meta": [
+      "221K",
+      "1y ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "L4j4oGbfRy4",
+     "title": "What Your Boss Can TRACK About YOU with Microsoft Teams",
+     "length": "6:23",
+     "meta": [
+      "7.2M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "nzH4KPz_cIs",
+     "title": "3 Cool Effects You Did NOT Think are Possible in PowerPoint | Morph",
+     "length": "11:17",
+     "meta": [
+      "6.8M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "a83EmWtZMfg",
+     "title": "Do NOT Shut Down Your Computer! (here's why)",
+     "length": "5:05",
+     "meta": [
+      "6.2M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "Poepoh1b_3k",
+     "title": "How to Use OneNote Effectively (Stay organized with little effort!)",
+     "length": "14:37",
+     "meta": [
+      "4.8M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "0Ti5CKsQLts",
+     "title": "Easiest Rubik's Cube Tutorial You'll EVER Need!",
+     "length": "36:03",
+     "meta": [
+      "4.5M views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "UsdedFoTA68",
+     "title": "Excel Pivot Table EXPLAINED in 10 Minutes (Productivity tips included!)",
+     "length": "13:22",
+     "meta": [
+      "4.4M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "F264FpBDX28",
+     "title": "How to use Excel Index Match (the right way)",
+     "length": "11:32",
+     "meta": [
+      "4M views",
+      "9 years ago"
+     ]
+    },
+    {
+     "id": "KkTaQ5OjAGc",
+     "title": "Excel IF Formula: Simple to Advanced (multiple criteria, nested IF, AND, OR functions)",
+     "length": "15:23",
+     "meta": [
+      "4M views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "4c0CLUER6nw",
+     "title": "How to Use XLOOKUP in Excel (5 Practical Examples)",
+     "length": "13:34",
+     "meta": [
+      "3.9M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "5M2Kq_5V24A",
+     "title": "TOO MANY EMAILS? Use THESE Proven Techniques | Outlook tips included",
+     "length": "13:16",
+     "meta": [
+      "3.5M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "0tdlR1rBwkM",
+     "title": "Excel Tutorial for Beginners | How to Use Excel",
+     "length": "15:54",
+     "meta": [
+      "3.2M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "c7LrqSxjJQQ",
+     "title": "Power BI from ZERO to Your First Dashboard (in 20 Minutes)",
+     "length": "23:03",
+     "meta": [
+      "3.1M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "kQPUWryXwag",
+     "title": "Bring ChatGPT INSIDE Excel to Solve ANY Problem Lightning FAST",
+     "length": "11:51",
+     "meta": [
+      "3M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "2x23vZIRYRs",
+     "title": "EASILY UNLOCK Protected Excel Sheets WITHOUT Password",
+     "length": "5:40",
+     "meta": [
+      "2.6M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "m_SH0TOLsIc",
+     "title": "Excel for Accounting - 10 Excel Functions You NEED to KNOW!",
+     "length": "19:05",
+     "meta": [
+      "2.3M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "yHzT_BUggQk",
+     "title": "Advanced Pivot Table Techniques (to achieve more in Excel)",
+     "length": "11:47",
+     "meta": [
+      "2.3M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "s7jbBLJZ6a0",
+     "title": "3 PowerPoint Tricks Your Boss Will Think Took Hours",
+     "length": "8:43",
+     "meta": [
+      "2.3M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "3tqb1htxz1k",
+     "title": "FREE Options to Sign PDF | Make an Electronic Signature",
+     "length": "8:02",
+     "meta": [
+      "2.2M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "Xe4U_-o_EWw",
+     "title": "Excel Shortcuts You SHOULD Know!",
+     "length": "8:48",
+     "meta": [
+      "2.2M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "cNpFB8M1-dI",
+     "title": "SUPER EASY Excel Data Entry Form (NO VBA)",
+     "length": "6:22",
+     "meta": [
+      "2.2M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "BZ3JUjtywh0",
+     "title": "Share Your Screen in Teams: Desktop or Window?",
+     "length": "16:38",
+     "meta": [
+      "2.1M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "z6IUiamE3-U",
+     "title": "How to Use Microsoft Teams Effectively | Your COMPLETE Guide",
+     "length": "24:05",
+     "meta": [
+      "2.1M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "6lBqYInBldk",
+     "title": "How Power Query Will Change the Way You Use Excel",
+     "length": "9:02",
+     "meta": [
+      "2.1M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "Z-h2UER3b_0",
+     "title": "Searchable Drop Down List in Excel (Very Easy with FILTER Function)",
+     "length": "11:00",
+     "meta": [
+      "2M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "AZuBNWMh7VM",
+     "title": "How to Use SUMIFS, COUNTIFS and AVERAGEIFS in Excel (Multiple Criteria)",
+     "length": "14:04",
+     "meta": [
+      "2M views",
+      "9 years ago"
+     ]
+    },
+    {
+     "id": "7mo4COng7Sg",
+     "title": "Create Multiple Dependent Drop-Down Lists in Excel (on Every Row)",
+     "length": "11:57",
+     "meta": [
+      "2M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "fDB1Ktyhp3Y",
+     "title": "Return Multiple Match Results in Excel (2 methods)",
+     "length": "14:13",
+     "meta": [
+      "2M views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "An-2Nxf_Dms",
+     "title": "How to Create & Use Excel Macros (Real world example)",
+     "length": "10:09",
+     "meta": [
+      "2M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "wBAnCMA98ls",
+     "title": "Don't Use ChatGPT Until You Watch This Video",
+     "length": "13:40",
+     "meta": [
+      "2M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "Yv7QBZXEDDc",
+     "title": "Create a Pivot Table from Multiple Sheets in Excel | Comprehensive Tutorial!",
+     "length": "11:02",
+     "meta": [
+      "1.9M views",
+      "5 years ago"
+     ]
+    }
+   ]
+  },
+  "excelisfun": {
+   "handle": "excelisfun",
+   "subs": "1.36M",
+   "video_count": "3,800",
+   "latest": [
+    {
+     "id": "Ssz_kzXzmk8",
+     "title": "Power Query #12: Import Multiple Excel Sheets or Tables From Multiple Excel Files",
+     "length": "36:32",
+     "meta": [
+      "8.2K",
+      "2d ago"
+     ]
+    },
+    {
+     "id": "LbPzPFOlErU",
+     "title": "Power Query #11: Excel.CurrentWorkbook Power Query M Code Function",
+     "length": "13:40",
+     "meta": [
+      "16K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "nRq0B1Fwjk0",
+     "title": "Why Do YouTube Comments Disappear!?!?! EMT1937",
+     "length": "0:39",
+     "meta": [
+      "7.1K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "Yz9EcKnckTg",
+     "title": "Power Query #10: Custom Function, Mega Custom Column Formula, or Parameter Query?",
+     "length": "43:34",
+     "meta": [
+      "13K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "ffWhM_EzN4I",
+     "title": "HSTACK Inside XLOOKUP & Cell Lists. Excel Magic Trick 1936.",
+     "length": "1:29",
+     "meta": [
+      "16K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "N0U7X4UrfC8",
+     "title": "COUNTA function and Cell Arrays. Excel Magic Trick 1935",
+     "length": "1:12",
+     "meta": [
+      "17K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "oG3D9_vAftc",
+     "title": "GROUPBY Reporting Function with Cell Lists. Excel Magic Trick 1933",
+     "length": "2:20",
+     "meta": [
+      "19K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "yTS4TPRlpUM",
+     "title": "How To Hard Code Lists & Arrays into Cells: The Difference From Legacy Ctrl Shift Enter. EMT 1934",
+     "length": "2:13",
+     "meta": [
+      "15K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "JUJmw2H5X_M",
+     "title": "XLOOKUP Function with Cell Lists and FLATTEN Function. EMT 1932",
+     "length": "1:24",
+     "meta": [
+      "10K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "HpcuD_1VHOM",
+     "title": "The Missing Piece To Dynamic Spilled Array Formulas: Cell Lists & Arrays & FLATTEN. EMT 1931",
+     "length": "3:22",
+     "meta": [
+      "17K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "EaQ8IlFqK2Q",
+     "title": "FLATTEN Function Arguments Explained. EMT1930",
+     "length": "4:03",
+     "meta": [
+      "8.8K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "c_qDe1iAqY4",
+     "title": "FLATTEN Function & Cell Lists To Spill TEXTSPLIT Results Into Rectangular Range. EMT 1929",
+     "length": "3:12",
+     "meta": [
+      "12K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "3VIHa4NNY84",
+     "title": "Do COLUMNS & ROWS Functions Work on Cell Lists & Arrays? Excel Magic Trick 1928",
+     "length": "3:03",
+     "meta": [
+      "11K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "RcXVitTsHLE",
+     "title": "Naming Excel Tables Became Easy. Excel Magic Trick 1927",
+     "length": "0:51",
+     "meta": [
+      "15K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "-vf69hXnZF0",
+     "title": "New Excel Cell Lists & Arrays & FLATTEN Change Everything. Model Building’s New Frontier. EMT 1926",
+     "length": "12:28",
+     "meta": [
+      "25K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "vnksTGujWNs",
+     "title": "Power Query #9: The Secrets of Power Query are in the M Code",
+     "length": "1:53:08",
+     "meta": [
+      "23K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "Y-vPP6qaPok",
+     "title": "Formulas or Power Query or Regex: Why Do I Get Zero When I SUM? Excel Magic Trick 1925",
+     "length": "13:45",
+     "meta": [
+      "16K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "b3tb76bJf2I",
+     "title": "Power Query #8: Optimize Performance with SQL Server Database Connection",
+     "length": "28:48",
+     "meta": [
+      "21K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "JBQBKcPK9i0",
+     "title": "PQ #6 Part 2: Multiple Excel Files, Different Sheet Names Into Table with Combine Button",
+     "length": "4:31",
+     "meta": [
+      "18K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "pWTjOaxXclQ",
+     "title": "Power Query #7: Merge Join Feature: All Seven Examples",
+     "length": "21:54",
+     "meta": [
+      "14K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "3jLKi1nmMks",
+     "title": "Power Query #6: 12 Tables Into One Table With Just A Click: Combine Files Button",
+     "length": "12:46",
+     "meta": [
+      "14K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "zoV105mHkIs",
+     "title": "Power Query #5: Append Tables with Table.Combine Function: Seven Examples",
+     "length": "17:59",
+     "meta": [
+      "13K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "SNCcdWpsVeA",
+     "title": "Power Query #4: How to Unpivot Columns with Table.UnpivotOtherColumns function",
+     "length": "20:05",
+     "meta": [
+      "10K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "RVffyVsFshU",
+     "title": "Conditionally Format Row in Schedule for Today’s Date - Mixed Cell References | EMT 1924",
+     "length": "5:59",
+     "meta": [
+      "9.8K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "8h10gl8ag-8",
+     "title": "Sort \"City, State\" Text by State Then City | SORTBY Array Function - EMT 1923",
+     "length": "3:58",
+     "meta": [
+      "8.2K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "TauUFV4JO_s",
+     "title": "PQ #3: Full Free Lesson in Power BI Desktop: Power Query, M, Data Model, DAX Formulas, Visualizing",
+     "length": "42:20",
+     "meta": [
+      "14K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "rXf1ZjSB-C4",
+     "title": "Power Query #2: Import, Clean, Transform & Load Data in Excel",
+     "length": "52:01",
+     "meta": [
+      "21K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "Kr5JFAq1aPQ",
+     "title": "Power Query #1: Introduction to Power Query & Data Analysis in Excel & Power BI",
+     "length": "22:24",
+     "meta": [
+      "33K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "4N-i4KaA56U",
+     "title": "excelisfun Boomerangs Back to YouTube: Make More Excel & Power BI Videos & Classes in 2026 & Beyond!",
+     "length": "1:59",
+     "meta": [
+      "65K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "dI39e_DZIWQ",
+     "title": "Last Video From Mike \"excelisfun\" Girvin on Feb 16, 2026, 18 years at YouTube!!! Go Team!!!",
+     "length": "0:55",
+     "meta": [
+      "193K",
+      "8mo ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "kNaxTNSAtLk",
+     "title": "Excel for Accounting: Formulas, VLOOKUP & INDEX, PivotTables, Recorded Macros, Charts, Keyboards",
+     "length": "2:44:10",
+     "meta": [
+      "5.4M views",
+      "13 years ago"
+     ]
+    },
+    {
+     "id": "-hJxIMBbmZY",
+     "title": "Excel VLOOKUP Function - All You Need To Know",
+     "length": "1:08:03",
+     "meta": [
+      "2.5M views",
+      "14 years ago"
+     ]
+    },
+    {
+     "id": "YiNHBeu_WJI",
+     "title": "Tour Of Excel: Formulas, Formatting, Sort, Filter, PivotTables, Charts, Keyboards",
+     "length": "55:05",
+     "meta": [
+      "2.2M views",
+      "15 years ago"
+     ]
+    },
+    {
+     "id": "i5WiYh2jmG8",
+     "title": "Excel Data Analysis: Sort, Filter, PivotTable, Formulas (25 Examples): HCC Professional Day 2012",
+     "length": "55:13",
+     "meta": [
+      "2M views",
+      "14 years ago"
+     ]
+    },
+    {
+     "id": "c_ZJLJK5PjM",
+     "title": "Excel Basics 1: Introduction To Excel 1: Formatting, Formulas, Cell References, Page Setup",
+     "length": "1:02:55",
+     "meta": [
+      "1.8M views",
+      "9 years ago"
+     ]
+    },
+    {
+     "id": "VvIvINcn79I",
+     "title": "Excel Magic Trick 783: Date Functions & Formulas (17 Examples)",
+     "length": "19:06",
+     "meta": [
+      "1.2M views",
+      "15 years ago"
+     ]
+    },
+    {
+     "id": "iJ1MO2xx8wQ",
+     "title": "Excel Magic Trick 1107: VLOOKUP To Different Sheet: Sheet Reference, Defined Name, Table Formula?",
+     "length": "9:01",
+     "meta": [
+      "1.1M views",
+      "12 years ago"
+     ]
+    },
+    {
+     "id": "Md9UefuOFAQ",
+     "title": "Excel Magic Trick #13: SUM or COUNT only certain items! SUMIF COUNTIF functions",
+     "length": "4:48",
+     "meta": [
+      "1.1M views",
+      "18 years ago"
+     ]
+    },
+    {
+     "id": "OMu7LTGHMVc",
+     "title": "Excel Basics #22: IF function formula made easy!",
+     "length": "9:41",
+     "meta": [
+      "1M views",
+      "17 years ago"
+     ]
+    },
+    {
+     "id": "WtcUYXVic-4",
+     "title": "Excel Magic Trick #184: Setup Database in Excel",
+     "length": "7:51",
+     "meta": [
+      "1M views",
+      "17 years ago"
+     ]
+    },
+    {
+     "id": "5axD1KSu5HU",
+     "title": "Kid Plays With Toy Diggers & Trucks, Then Rides A Trike, Says Hi!",
+     "length": "3:44",
+     "meta": [
+      "970K views",
+      "17 years ago"
+     ]
+    },
+    {
+     "id": "0dJFkqzxlR4",
+     "title": "Create Excel Database and Data Entry Form. Excel Magic Trick 1690.",
+     "length": "8:08",
+     "meta": [
+      "943K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "u-8D2G0y9EM",
+     "title": "INDEX & MATCH functions Beginner to Advanced 19 Examples (Excel VLOOKUP WEEK Video #3)",
+     "length": "1:09:43",
+     "meta": [
+      "836K views",
+      "14 years ago"
+     ]
+    },
+    {
+     "id": "uE0txDHYZUo",
+     "title": "Excel Magic Trick # 267: Percentage Change Formula & Chart",
+     "length": "6:41",
+     "meta": [
+      "810K views",
+      "17 years ago"
+     ]
+    },
+    {
+     "id": "TjSnQ4VDHTE",
+     "title": "Excel & Power BI Data Analysis Complete Class in One Video - 4 Hours - Download Files - 365 MECS 04",
+     "length": "3:44:08",
+     "meta": [
+      "748K views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "bMWv0AN-hSs",
+     "title": "Excel Magic Trick 778: INDEX & MATCH Lookup Functions Beginning To Advanced (18 Examples)",
+     "length": "1:09:39",
+     "meta": [
+      "722K views",
+      "15 years ago"
+     ]
+    },
+    {
+     "id": "XmSp2-Fa4rg",
+     "title": "Excel Basics #1: What Is Excel?",
+     "length": "10:36",
+     "meta": [
+      "710K views",
+      "17 years ago"
+     ]
+    },
+    {
+     "id": "J05oqUcsiRM",
+     "title": "Excel Magic Trick 496: Attendance Sheet with Freeze Pane, IF & SUM functions, Custom Date Formatting",
+     "length": "11:35",
+     "meta": [
+      "698K views",
+      "16 years ago"
+     ]
+    },
+    {
+     "id": "ohGFPF12Qwc",
+     "title": "Introduction to Power Query & Power Pivot Data Model in Excel 2016 (Excel Magic Trick 1468)",
+     "length": "50:06",
+     "meta": [
+      "696K views",
+      "9 years ago"
+     ]
+    },
+    {
+     "id": "R0GjjPvswlQ",
+     "title": "Excel 2013 Statistical Analysis #01: Using Excel Efficiently For Statistical Analysis (100 Examples)",
+     "length": "2:22:43",
+     "meta": [
+      "689K views",
+      "11 years ago"
+     ]
+    },
+    {
+     "id": "h0shIynzAVI",
+     "title": "Kid Plays w Toy Bulldozer & Thomas Train",
+     "length": "2:13",
+     "meta": [
+      "636K views",
+      "17 years ago"
+     ]
+    },
+    {
+     "id": "GZX2iXfqALs",
+     "title": "Excel Basics #23: VLOOKUP function formula",
+     "length": "8:14",
+     "meta": [
+      "632K views",
+      "17 years ago"
+     ]
+    },
+    {
+     "id": "cjBEBn6YMi0",
+     "title": "Excel Magic Trick 913: Select From Drop Down and Pull Data From Different Sheet",
+     "length": "8:17",
+     "meta": [
+      "610K views",
+      "14 years ago"
+     ]
+    },
+    {
+     "id": "_PBPU_5jTUA",
+     "title": "Excel Cell References 15 Examples  Formulas, Conditional Formatting & Data Validation",
+     "length": "49:42",
+     "meta": [
+      "602K views",
+      "17 years ago"
+     ]
+    },
+    {
+     "id": "yjASjwJCIxA",
+     "title": "Excel 2013 PowerPivot Basics #01: Introduction To PowerPivot for Excel 2013",
+     "length": "38:33",
+     "meta": [
+      "587K views",
+      "12 years ago"
+     ]
+    },
+    {
+     "id": "qMGILHiLqr0",
+     "title": "Office 2010 Class #36: Excel PivotTables Pivot Tables 15 examples (Data Analysis)",
+     "length": "24:09",
+     "meta": [
+      "587K views",
+      "15 years ago"
+     ]
+    },
+    {
+     "id": "_InXptrEztY",
+     "title": "Kid Eats Popcorn, Plays w Cat and Toy Trucks",
+     "length": "3:09",
+     "meta": [
+      "534K views",
+      "17 years ago"
+     ]
+    },
+    {
+     "id": "vhufngPejDk",
+     "title": "Excel Lookup Series #1: VLOOKUP Function 1st Example",
+     "length": "7:58",
+     "meta": [
+      "525K views",
+      "18 years ago"
+     ]
+    },
+    {
+     "id": "JA5sNXRpDWU",
+     "title": "excelisfun YouTube Channel: How To Search For Videos & Download Excel Workbooks",
+     "length": "2:34",
+     "meta": [
+      "514K views",
+      "13 years ago"
+     ]
+    },
+    {
+     "id": "PNnvuADkg1o",
+     "title": "Excel Basics 2: Introduction to Excel 2: Excel's Golden Rule for Formulas, Formula Inputs, & Charts",
+     "length": "37:50",
+     "meta": [
+      "510K views",
+      "9 years ago"
+     ]
+    }
+   ]
+  },
+  "KevinStratvert": {
+   "handle": "KevinStratvert",
+   "subs": "4.49M",
+   "video_count": null,
+   "latest": [
+    {
+     "id": "btMoPRHz8eM",
+     "title": "How to Use Ollama (Free Local AI)",
+     "length": "6:40",
+     "meta": [
+      "36K",
+      "1d ago"
+     ]
+    },
+    {
+     "id": "I_192sI3UPM",
+     "title": "vidIQ Tutorial for Beginners (Step-by-Step)",
+     "length": "13:25",
+     "meta": [
+      "13K",
+      "3d ago"
+     ]
+    },
+    {
+     "id": "Df_FbS8PxTE",
+     "title": "Video Editor with Customizable Templates: Build a Full Video Fast",
+     "length": "28:28",
+     "meta": [
+      "17K",
+      "7d ago"
+     ]
+    },
+    {
+     "id": "9PwpJpJJ3IY",
+     "title": "Create AI Animations with Remotion & ChatGPT",
+     "length": "8:01",
+     "meta": [
+      "41K",
+      "7d ago"
+     ]
+    },
+    {
+     "id": "YgcEesCDIkw",
+     "title": "How to Create an Interactive Excel Dashboard with Copilot",
+     "length": "6:26",
+     "meta": [
+      "38K",
+      "8d ago"
+     ]
+    },
+    {
+     "id": "lGSQV0lIGus",
+     "title": "How to Use Grok – Complete Beginner's Tutorial (2026)",
+     "length": "11:35",
+     "meta": [
+      "24K",
+      "9d ago"
+     ]
+    },
+    {
+     "id": "G6AwOYT-Gbw",
+     "title": "How to Use Grok Bot for Beginners",
+     "length": "9:00",
+     "meta": [
+      "89K",
+      "10d ago"
+     ]
+    },
+    {
+     "id": "QmE1YuNPbiM",
+     "title": "How to Create PowerPoint Presentations with AI (Genspark Tutorial)",
+     "length": "9:38",
+     "meta": [
+      "23K",
+      "11d ago"
+     ]
+    },
+    {
+     "id": "wETSpF4ef6E",
+     "title": "Hermes Agent Tutorial for Beginners (FREE Local AI)",
+     "length": "10:14",
+     "meta": [
+      "66K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "-I9Csc3khis",
+     "title": "ChatGPT Dots Tutorial for Beginners",
+     "length": "8:48",
+     "meta": [
+      "76K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "RT318f4qsQ4",
+     "title": "How to Use ChatGPT Voice - Step-by-Step for Beginners",
+     "length": "10:51",
+     "meta": [
+      "28K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "ExOodQdeBo4",
+     "title": "Surface Laptop Ultra: Who Is This Actually For?",
+     "length": "8:07",
+     "meta": [
+      "58K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "8nds44yMR0g",
+     "title": "UiPath Maestro Flow: A No-Code AI Orchestration Tool",
+     "length": "18:48",
+     "meta": [
+      "16K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "8SV_Dj9Kebo",
+     "title": "How to Transcribe Audio to Text with ChatGPT",
+     "length": "1:52",
+     "meta": [
+      "35K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "xBSLmwVTsRc",
+     "title": "How to Use Meta Muse",
+     "length": "7:59",
+     "meta": [
+      "96K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "pHeL9Qeb0kk",
+     "title": "How to Categorize Transactions in QuickBooks Online (2026)",
+     "length": "12:56",
+     "meta": [
+      "16K",
+      "4w ago"
+     ]
+    },
+    {
+     "id": "7XzjQa8z0uc",
+     "title": "How to Use OpenAI Codex (Step-by-Step Tutorial)",
+     "length": "17:11",
+     "meta": [
+      "199K",
+      "4w ago"
+     ]
+    },
+    {
+     "id": "cR0TaYikrz8",
+     "title": "How to Edit Videos with ChatGPT",
+     "length": "8:33",
+     "meta": [
+      "279K",
+      "4w ago"
+     ]
+    },
+    {
+     "id": "zbpk2a53hfI",
+     "title": "How to Organize Your Outlook Inbox (And Keep it That Way!)",
+     "length": "14:16",
+     "meta": [
+      "30K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "FsTq4NPIBqY",
+     "title": "How to Customize Windows 11 (New Features)",
+     "length": "4:10",
+     "meta": [
+      "80K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "KJ8Y2Nb9y9o",
+     "title": "Microsoft Copilot Just Got a Massive Upgrade",
+     "length": "7:51",
+     "meta": [
+      "180K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "3D_oZSUFhzI",
+     "title": "How to Use Zapier Next Gen Zaps (Step-by-Step Tutorial)",
+     "length": "9:24",
+     "meta": [
+      "36K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "wuEYbt8KumA",
+     "title": "How to Build a Website with ChatGPT Sites",
+     "length": "7:55",
+     "meta": [
+      "106K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "TSLQyhYUSLE",
+     "title": "How to Build AI Agents with Claude Code + UiPath for Coding Agents",
+     "length": "18:23",
+     "meta": [
+      "29K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "c8_fwGEQoUQ",
+     "title": "How to Use ChatGPT Image Generator",
+     "length": "9:45",
+     "meta": [
+      "133K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "e55YEhUBATw",
+     "title": "Claude Design Tutorial for Beginners",
+     "length": "8:32",
+     "meta": [
+      "53K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "J5mdP0Q0nn4",
+     "title": "Google Vids Tutorial for Beginners – How to Create Videos with AI",
+     "length": "13:31",
+     "meta": [
+      "99K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "1PRcdCu8n6M",
+     "title": "How to Use Claude Artifacts (Beginner Tutorial)",
+     "length": "12:42",
+     "meta": [
+      "162K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "HsLFoeOF6aw",
+     "title": "How to Use ChatGPT Plugins (Full Tutorial)",
+     "length": "5:42",
+     "meta": [
+      "83K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "mqDn-h0PJnA",
+     "title": "ChatGPT Work Tutorial for Beginners",
+     "length": "9:23",
+     "meta": [
+      "68K",
+      "2mo ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "DLbxGSjZqeo",
+     "title": "🎦 How to Watch Movies for FREE",
+     "length": "5:56",
+     "meta": [
+      "7.9M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "LgXzzu68j7M",
+     "title": "Excel Tutorial for Beginners",
+     "length": "16:17",
+     "meta": [
+      "7.8M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "ol7PQ_arWPg",
+     "title": "🎬 BEST CapCut Video Editing Tips and Tricks",
+     "length": "14:47",
+     "meta": [
+      "7M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "DuQyKM7_V-Y",
+     "title": "How to Get Microsoft Office for Free",
+     "length": "9:24",
+     "meta": [
+      "7M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "oP393DSX9xs",
+     "title": "How to Convert PDF to Word",
+     "length": "3:15",
+     "meta": [
+      "5M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "m0wI61ahfLc",
+     "title": "Pivot Table Excel Tutorial",
+     "length": "13:36",
+     "meta": [
+      "5M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "D8JV3w4TOVw",
+     "title": "How to Make a Video in PowerPoint - ppt to video",
+     "length": "6:45",
+     "meta": [
+      "5M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "ubmwp8kbfPc",
+     "title": "How to use Microsoft Access - Beginner Tutorial",
+     "length": "31:07",
+     "meta": [
+      "4.9M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "b093aqAZiPU",
+     "title": "👩‍💻 Python for Beginners Tutorial",
+     "length": "1:03:21",
+     "meta": [
+      "4.6M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "VtF2AgFSLAw",
+     "title": "How to Upload Videos on YouTube",
+     "length": "4:00",
+     "meta": [
+      "4.6M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "TmhQCQr_DCA",
+     "title": "How to use Microsoft Power BI - Tutorial for Beginners",
+     "length": "27:53",
+     "meta": [
+      "4.6M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "f4iOj96PoRg",
+     "title": "How to Insert Page Number in Word from Specific Page",
+     "length": "6:47",
+     "meta": [
+      "4.5M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "Jl0Qk63z2ZY",
+     "title": "Excel Formulas and Functions Tutorial",
+     "length": "12:29",
+     "meta": [
+      "4.4M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "aThwPl-HdPo",
+     "title": "How to Edit PDF File in Word",
+     "length": "4:21",
+     "meta": [
+      "4.3M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "mVJsm_000c0",
+     "title": "How to Screen Record on Windows 10",
+     "length": "7:15",
+     "meta": [
+      "4.1M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "yzJ2VyYkmaA",
+     "title": "🔊 How to use Audacity to Record & Edit Audio | Beginners Tutorial",
+     "length": "38:27",
+     "meta": [
+      "4.1M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "l5Ij7nUy9UQ",
+     "title": "PowerPoint Tutorial for Beginners",
+     "length": "20:28",
+     "meta": [
+      "3.9M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "MTlQvyNQ3PM",
+     "title": "📊 How to Build Excel Interactive Dashboards",
+     "length": "19:21",
+     "meta": [
+      "3.9M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "TOxzIeIUKjY",
+     "title": "How to Record Your Computer Screen in Windows 10",
+     "length": "6:46",
+     "meta": [
+      "3.9M views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "iB8PK2POssE",
+     "title": "🎬 5 BEST FREE Video Editing Software",
+     "length": "16:37",
+     "meta": [
+      "3.9M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "UL_4rTDC_Cc",
+     "title": "How to Convert Image to Word Document",
+     "length": "4:09",
+     "meta": [
+      "3.8M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "tirNbkEXZII",
+     "title": "How to Take a Screenshot on Windows 10",
+     "length": "5:39",
+     "meta": [
+      "3.6M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "VDDPoYOQYfM",
+     "title": "🏫 Microsoft Teams Tutorial in 10 min",
+     "length": "9:47",
+     "meta": [
+      "3.5M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "NNSHu0rkew8",
+     "title": "Power BI Tutorial for Beginners",
+     "length": "12:32",
+     "meta": [
+      "3.5M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "JYtZ2zsdE_s",
+     "title": "10X Your Excel Skills with ChatGPT 🚀",
+     "length": "11:39",
+     "meta": [
+      "3.4M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "bcD5eMB6sp0",
+     "title": "⬇️ How to Download YouTube Video",
+     "length": "9:08",
+     "meta": [
+      "3.4M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "rrBKH55YqLE",
+     "title": "How to Transfer Photos from iPhone to Computer",
+     "length": "6:02",
+     "meta": [
+      "3.4M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "0aeZX1l4JT4",
+     "title": "How to use Microsoft Power Query",
+     "length": "16:35",
+     "meta": [
+      "3.4M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "xIynD1gFOLo",
+     "title": "VLOOKUP in Excel | Step-by-Step Tutorial for Beginners",
+     "length": "5:43",
+     "meta": [
+      "3.3M views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "nCNri04lHaI",
+     "title": "💻 5 Best FREE Screen Recorders - no watermarks or time limits",
+     "length": "14:30",
+     "meta": [
+      "3.3M views",
+      "5 years ago"
+     ]
+    }
+   ]
+  },
+  "JeffSu": {
+   "handle": "JeffSu",
+   "subs": "1.94M",
+   "video_count": "318",
+   "latest": [
+    {
+     "id": "ofzHbyxkpVg",
+     "title": "I knew AI + Notion would be good, but this... wow.",
+     "length": "14:21",
+     "meta": [
+      "86K",
+      "10d ago"
+     ]
+    },
+    {
+     "id": "HdI_aYzgJIg",
+     "title": "Personal Agents, Clearly Explained",
+     "length": "15:21",
+     "meta": [
+      "317K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "peP_o66u-vM",
+     "title": "Stop Organizing Files Yourself.",
+     "length": "14:37",
+     "meta": [
+      "196K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "N1Fm4JYae1I",
+     "title": "Write a Killer Résumé in the AI Era: 5 New Rules!",
+     "length": "13:09",
+     "meta": [
+      "211K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "KmcTu2EigTs",
+     "title": "Learn 95% of ChatGPT Work in Under 20 Minutes",
+     "length": "19:35",
+     "meta": [
+      "533K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "cEEw1AbeysI",
+     "title": "My AI Remembers Everything",
+     "length": "14:46",
+     "meta": [
+      "94K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "VeWf0l4ci6Y",
+     "title": "Claude Design is Insanely Easy - Become a Pro in 14 Minutes!",
+     "length": "14:37",
+     "meta": [
+      "338K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "7GkIWPPC9i0",
+     "title": "Gemini Spark: Google’s Most Powerful Personal Agent",
+     "length": "15:43",
+     "meta": [
+      "270K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "msFxQ7OYPj8",
+     "title": "How I'd Learn AI From Scratch in 2026 (skip the useless 80%)",
+     "length": "13:17",
+     "meta": [
+      "487K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "4wvLHFgnQZQ",
+     "title": "Claude Cowork: Top 5 Tips for Productivity",
+     "length": "17:50",
+     "meta": [
+      "127K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "0_dSWLOHKng",
+     "title": "My Simple Claude Cowork System (for normal people)",
+     "length": "21:18",
+     "meta": [
+      "440K",
+      "6mo ago"
+     ]
+    },
+    {
+     "id": "z9rdrNrkvDY",
+     "title": "Learn 80% of Claude Cowork in Under 20 Minutes",
+     "length": "18:55",
+     "meta": [
+      "1.5M",
+      "6mo ago"
+     ]
+    },
+    {
+     "id": "_uXnyhrqmsU",
+     "title": "NotebookLM Changed Completely: Here's What Matters (in 2026)",
+     "length": "20:31",
+     "meta": [
+      "384K",
+      "7mo ago"
+     ]
+    },
+    {
+     "id": "ZpXN9M0WLQ4",
+     "title": "The Top 1% Build AI Presentations Differently. Here's How.",
+     "length": "12:53",
+     "meta": [
+      "169K",
+      "8mo ago"
+     ]
+    },
+    {
+     "id": "s_765enJBy8",
+     "title": "4 Skills I’m Learning that AI Can’t Replace (backed by data)",
+     "length": "12:12",
+     "meta": [
+      "115K",
+      "8mo ago"
+     ]
+    },
+    {
+     "id": "aH9ctWaxGgQ",
+     "title": "The 5 AI Tools You Need After ChatGPT (that do real work)",
+     "length": "13:34",
+     "meta": [
+      "140K",
+      "9mo ago"
+     ]
+    },
+    {
+     "id": "htZRCE2GgIs",
+     "title": "The Only AI Tools You Need (12-Minute Guide)",
+     "length": "11:56",
+     "meta": [
+      "984K",
+      "9mo ago"
+     ]
+    },
+    {
+     "id": "B23W1gRT9eY",
+     "title": "Top 6 AI Trends That Will Define 2026 (backed by data)",
+     "length": "13:13",
+     "meta": [
+      "433K",
+      "10mo ago"
+     ]
+    },
+    {
+     "id": "bTLmt9BKGVc",
+     "title": "Master Gemini 3.1 for Work in 12 Minutes (2026)",
+     "length": "12:58",
+     "meta": [
+      "385K",
+      "10mo ago"
+     ]
+    },
+    {
+     "id": "E7YiKBeOneo",
+     "title": "Give Me 9 Minutes, I'll Make You AI-Native",
+     "length": "8:55",
+     "meta": [
+      "256K",
+      "11mo ago"
+     ]
+    },
+    {
+     "id": "4Fu23_l9F_o",
+     "title": "Master 80% of Notion with this ONE Feature",
+     "length": "13:46",
+     "meta": [
+      "166K",
+      "11mo ago"
+     ]
+    },
+    {
+     "id": "6hRO1q8vv60",
+     "title": "4 ChatGPT Hacks that Cut My Workload in Half",
+     "length": "10:49",
+     "meta": [
+      "208K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "oO9GLC2iKy8",
+     "title": "The Productivity System I Taught to 6,642 Googlers",
+     "length": "8:12",
+     "meta": [
+      "619K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "0-0gFuDwmXI",
+     "title": "How to Create Cinematic AI Videos (No-BS Guide)",
+     "length": "17:01",
+     "meta": [
+      "418K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "iRTK-jsfleg",
+     "title": "95% of People STILL Prompt ChatGPT-5 Wrong",
+     "length": "11:51",
+     "meta": [
+      "641K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "ZEyRtkNmcEQ",
+     "title": "My Top 5 AI Tips for iPhone Users!",
+     "length": "13:09",
+     "meta": [
+      "254K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "31cp_OXKzkI",
+     "title": "3 AI Habits So Powerful It Feels Like Cheating",
+     "length": "10:50",
+     "meta": [
+      "198K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "GchXMRwuWxE",
+     "title": "The AI Agent Tutorial That Should've Been Your First (no code)",
+     "length": "16:58",
+     "meta": [
+      "442K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "O_L5M8VojLs",
+     "title": "My Brutally Honest Advice About Joining Google (after 9 years)",
+     "length": "10:36",
+     "meta": [
+      "68K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "FKLr3ft8ea0",
+     "title": "Master Data Analysis with ChatGPT (in just 12 minutes)",
+     "length": "11:54",
+     "meta": [
+      "423K",
+      "1y ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "FwOTs4UxQS4",
+     "title": "AI Agents, Clearly Explained",
+     "length": "10:09",
+     "meta": [
+      "5.6M views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "Tt08KmFfIYQ",
+     "title": "Write an Incredible Resume: 5 Golden Rules!",
+     "length": "8:37",
+     "meta": [
+      "4.4M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "Yq0QkCxoTHM",
+     "title": "Google’s AI Course for Beginners (in 10 minutes)!",
+     "length": "9:18",
+     "meta": [
+      "4M views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "jC4v5AS4RIM",
+     "title": "Master the Perfect ChatGPT Prompt Formula (in just 8 minutes)!",
+     "length": "8:30",
+     "meta": [
+      "3.9M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "nVyD6THcvDQ",
+     "title": "99% of Beginners Don't Know the Basics of AI",
+     "length": "10:12",
+     "meta": [
+      "3.6M views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "NUhDP30IRKk",
+     "title": "Write an Amazing Cover Letter: 3 Golden Rules (Template included)",
+     "length": "7:26",
+     "meta": [
+      "3.1M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "pjqi_M3SPwY",
+     "title": "5 Resume Mistakes You MUST Avoid (with real examples)!",
+     "length": "6:41",
+     "meta": [
+      "2.7M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "MM-MPS57qKA",
+     "title": "This Simple File Management System Changed My Life!",
+     "length": "9:27",
+     "meta": [
+      "2.5M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "7M6bIeVbCqA",
+     "title": "My Simple Productivity System (for normal people)!",
+     "length": "7:04",
+     "meta": [
+      "2.4M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "B4OhuzwLc9o",
+     "title": "5 MUST-KNOW LinkedIn Profile Tips for Job Seekers!",
+     "length": "8:11",
+     "meta": [
+      "2.2M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "YoWdogtZRw8",
+     "title": "Learn 80% of Perplexity in under 10 minutes!",
+     "length": "9:52",
+     "meta": [
+      "1.9M views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "EOmgC3-hznM",
+     "title": "Learn 80% of NotebookLM in Under 13 Minutes!",
+     "length": "12:36",
+     "meta": [
+      "1.8M views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "z9rdrNrkvDY",
+     "title": "Learn 80% of Claude Cowork in Under 20 Minutes",
+     "length": "18:55",
+     "meta": [
+      "1.5M views",
+      "6 months ago"
+     ]
+    },
+    {
+     "id": "4GqqptRI4Do",
+     "title": "8 Google Calendar Settings Everyone Must Turn ON!",
+     "length": "8:19",
+     "meta": [
+      "1.4M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "j63bBK_ct-M",
+     "title": "You're Not Behind: Become AI-Native (without the overwhelm)",
+     "length": "10:11",
+     "meta": [
+      "1.4M views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "-xXc7qeiC8I",
+     "title": "10 BEST Mac Apps for Productivity!",
+     "length": "11:39",
+     "meta": [
+      "1.3M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "1LOlJay5Sbw",
+     "title": "Top 5 Productivity Tips for Work!",
+     "length": "7:22",
+     "meta": [
+      "1.3M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "cYbcgtK0v_Q",
+     "title": "How to Get Started with Notion (without losing your mind)",
+     "length": "18:16",
+     "meta": [
+      "1.3M views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "es7XtrloDIQ",
+     "title": "Tell Me About Yourself - Structure a Strong Answer",
+     "length": "9:27",
+     "meta": [
+      "1.2M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "Q07rFZtc2Ao",
+     "title": "Top 8 ChatGPT Productivity Tips for Work!",
+     "length": "9:26",
+     "meta": [
+      "1.2M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "5c9SapE_YNU",
+     "title": "4 FREE Tools to Improve Your Next Presentation!",
+     "length": "7:35",
+     "meta": [
+      "1.2M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "BcfGWi8Qywk",
+     "title": "Top 5 LinkedIn Profile Tips!",
+     "length": "10:23",
+     "meta": [
+      "1M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "LJV-Uuj3RwU",
+     "title": "Send Personalized BULK Emails in Gmail (for FREE)!",
+     "length": "6:50",
+     "meta": [
+      "1M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "htZRCE2GgIs",
+     "title": "The Only AI Tools You Need (12-Minute Guide)",
+     "length": "11:56",
+     "meta": [
+      "984K views",
+      "9 months ago"
+     ]
+    },
+    {
+     "id": "ZXmbb5fPfgk",
+     "title": "I wish every Job Seeker would watch this",
+     "length": "8:42",
+     "meta": [
+      "935K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "pmnY5V16GSE",
+     "title": "Land a Job using ChatGPT: The Definitive Guide!",
+     "length": "10:19",
+     "meta": [
+      "903K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "J30wmYgzVXM",
+     "title": "How to Negotiate Salary after Job Offer | 5 Practical Tips",
+     "length": "7:42",
+     "meta": [
+      "899K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "Uy6LcpyGj7w",
+     "title": "Master 85% of Google Gemini in 12 Minutes",
+     "length": "11:50",
+     "meta": [
+      "803K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "jnzh5QTKbsw",
+     "title": "Reach out to Recruiters on LinkedIn (the right way!)",
+     "length": "6:27",
+     "meta": [
+      "728K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "lriCkWIHEHs",
+     "title": "How I Manage My Time - 8 Tips that Changed My Life",
+     "length": "10:03",
+     "meta": [
+      "713K views",
+      "3 years ago"
+     ]
+    }
+   ]
+  },
+  "TinaHuang1": {
+   "handle": "TinaHuang1",
+   "subs": "1.37M",
+   "video_count": "383",
+   "latest": [
+    {
+     "id": "mn0agTT8lG8",
+     "title": "Here's the AI Roadmap You Actually Need",
+     "length": "25:32",
+     "meta": [
+      "435K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "rPGJhrunbxo",
+     "title": "Every Size Local AI In 24 Minutes",
+     "length": "24:23",
+     "meta": [
+      "2M",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "4Hvkv_I8QDE",
+     "title": "Obsidian in 24 Minutes",
+     "length": "24:37",
+     "meta": [
+      "1M",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "NMYQt25otes",
+     "title": "10X Productivity in 10 Minutes",
+     "length": "10:53",
+     "meta": [
+      "117K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "1CLc-VeEivk",
+     "title": "My FULL Hermes Agent Setup (HermesOS)",
+     "length": "16:24",
+     "meta": [
+      "253K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "--8pJvYNcX4",
+     "title": "Every AI Model Explained In 20 Minutes (Update)",
+     "length": "20:24",
+     "meta": [
+      "212K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "sbmP6i-MChk",
+     "title": "Learn 10X Faster In 10 Minutes",
+     "length": "10:51",
+     "meta": [
+      "684K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "5_N84t1rUU0",
+     "title": "Hermes Agent Fundamentals In 29 Minutes",
+     "length": "29:40",
+     "meta": [
+      "807K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "W_wW6AFrqQo",
+     "title": "Master NotebookLM 2.0 (2026 Edition)",
+     "length": "22:49",
+     "meta": [
+      "127K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "hR1-I0YPy3U",
+     "title": "The Only AI Tools You Need",
+     "length": "13:19",
+     "meta": [
+      "95K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "tu4rU4YD1Jk",
+     "title": "Updated Essential AI Skills For 2026",
+     "length": "13:45",
+     "meta": [
+      "213K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "gdrPkpXuNks",
+     "title": "My Full Claude Cowork Setup (steal my workflows!)",
+     "length": "15:24",
+     "meta": [
+      "388K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "uGwDuvSqgYI",
+     "title": "Claude Cowork Fundamentals In 22 Minutes",
+     "length": "22:51",
+     "meta": [
+      "491K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "oOCN30ulVyo",
+     "title": "My FULL OpenClaw Setup (steal my prompts!)",
+     "length": "26:03",
+     "meta": [
+      "403K",
+      "6mo ago"
+     ]
+    },
+    {
+     "id": "M-NTwkM3VwM",
+     "title": "Local AI Agents In 26 Minutes",
+     "length": "26:00",
+     "meta": [
+      "844K",
+      "6mo ago"
+     ]
+    },
+    {
+     "id": "vehYE1DfkZg",
+     "title": "Every Way To Run Open Source AI Models",
+     "length": "17:32",
+     "meta": [
+      "360K",
+      "7mo ago"
+     ]
+    },
+    {
+     "id": "kKG5MDF_234",
+     "title": "My Favourite AI Workflow Nobody Talks About",
+     "length": "20:43",
+     "meta": [
+      "80K",
+      "7mo ago"
+     ]
+    },
+    {
+     "id": "oshQg1uSRvg",
+     "title": "How To Learn To Code In 2026",
+     "length": "15:39",
+     "meta": [
+      "1.2M",
+      "7mo ago"
+     ]
+    },
+    {
+     "id": "DsKZpgoy830",
+     "title": "Every AI Model Explained",
+     "length": "19:01",
+     "meta": [
+      "156K",
+      "8mo ago"
+     ]
+    },
+    {
+     "id": "1uCE0uoKXL8",
+     "title": "Open Source AI In 17 Minutes",
+     "length": "17:38",
+     "meta": [
+      "276K",
+      "8mo ago"
+     ]
+    },
+    {
+     "id": "I5y6hYfVY5o",
+     "title": "I Built an AI App to Make Manga (From Zero Art Skills)",
+     "length": "16:20",
+     "meta": [
+      "42K",
+      "9mo ago"
+     ]
+    },
+    {
+     "id": "oDO_hTtQedQ",
+     "title": "Best Upcoming Jobs (2026 - 2030)",
+     "length": "13:05",
+     "meta": [
+      "249K",
+      "9mo ago"
+     ]
+    },
+    {
+     "id": "JHF2t-S2nm0",
+     "title": "Skills I'm Learning In 2026",
+     "length": "10:32",
+     "meta": [
+      "132K",
+      "10mo ago"
+     ]
+    },
+    {
+     "id": "jm2jBW462bU",
+     "title": "Essential AI Skills For 2026",
+     "length": "18:44",
+     "meta": [
+      "266K",
+      "10mo ago"
+     ]
+    },
+    {
+     "id": "lL7CarkGcRA",
+     "title": "Investing In 52 Minutes",
+     "length": "52:42",
+     "meta": [
+      "43K",
+      "10mo ago"
+     ]
+    },
+    {
+     "id": "YuI2x8I8Pgw",
+     "title": "The Job Market Has Changed",
+     "length": "16:52",
+     "meta": [
+      "134K",
+      "11mo ago"
+     ]
+    },
+    {
+     "id": "TUalmf9bByA",
+     "title": "How I Learn Things Really Fast (with AI) ",
+     "length": "24:15",
+     "meta": [
+      "205K",
+      "11mo ago"
+     ]
+    },
+    {
+     "id": "ftBWgcwvEk4",
+     "title": "8 Hour AI Agents Course in 30 Minutes (Deep Learning AI)",
+     "length": "30:23",
+     "meta": [
+      "130K",
+      "11mo ago"
+     ]
+    },
+    {
+     "id": "dvFDxwlT2e8",
+     "title": "AI For Data Analysis In 21 Minutes",
+     "length": "21:48",
+     "meta": [
+      "220K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "UiFBU8Aoq3I",
+     "title": "7 hour AI Safety Course in 35 Mins",
+     "length": "35:29",
+     "meta": [
+      "36K",
+      "1y ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "MHPGeQD8TvI",
+     "title": "How I would learn to code (if I could start over)",
+     "length": "13:27",
+     "meta": [
+      "3.4M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "ouvbeb2wSGA",
+     "title": "Financial Literacy In 63 Minutes",
+     "length": "1:02:17",
+     "meta": [
+      "3.1M views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "INymz5VwLmk",
+     "title": "How I consistently study with a full time job (9 months in and still going strong)",
+     "length": "15:53",
+     "meta": [
+      "2.9M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "VznoKyh6AXs",
+     "title": "How to learn to code FAST using ChatGPT (it's a game changer seriously)",
+     "length": "22:00",
+     "meta": [
+      "2.3M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "_EzmbCuoFcU",
+     "title": "How to self study technical things",
+     "length": "16:14",
+     "meta": [
+      "2.3M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "p09yRj47kNM",
+     "title": "Google's 9 Hour AI Prompt Engineering Course In 20 Minutes",
+     "length": "20:17",
+     "meta": [
+      "2.3M views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "rPGJhrunbxo",
+     "title": "Every Size Local AI In 24 Minutes",
+     "length": "24:23",
+     "meta": [
+      "2M views",
+      "1 month ago"
+     ]
+    },
+    {
+     "id": "qU3fmidNbJE",
+     "title": "AI Agents Fundamentals In 21 Minutes",
+     "length": "21:27",
+     "meta": [
+      "1.6M views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "oshQg1uSRvg",
+     "title": "How To Learn To Code In 2026",
+     "length": "15:39",
+     "meta": [
+      "1.2M views",
+      "7 months ago"
+     ]
+    },
+    {
+     "id": "I-4xBROt2Zc",
+     "title": "How to Completely Transform Your Life in 6 Months (the butterfly effect 🦋)",
+     "length": "12:28",
+     "meta": [
+      "1.1M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "iLCDSY2XX7E",
+     "title": "Vibe Coding Fundamentals In 33 minutes",
+     "length": "33:23",
+     "meta": [
+      "1.1M views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "4Hvkv_I8QDE",
+     "title": "Obsidian in 24 Minutes",
+     "length": "24:37",
+     "meta": [
+      "1M views",
+      "1 month ago"
+     ]
+    },
+    {
+     "id": "nH6RWQ2xoRo",
+     "title": "How To Create A Self Study Schedule",
+     "length": "13:36",
+     "meta": [
+      "867K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "tXlL89ZM_XA",
+     "title": "How to Choose A Career You Won’t Regret",
+     "length": "9:56",
+     "meta": [
+      "848K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "M-NTwkM3VwM",
+     "title": "Local AI Agents In 26 Minutes",
+     "length": "26:00",
+     "meta": [
+      "844K views",
+      "6 months ago"
+     ]
+    },
+    {
+     "id": "XLoMFXGTczU",
+     "title": "Why You Will Pick the Wrong Career",
+     "length": "7:13",
+     "meta": [
+      "836K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "5_N84t1rUU0",
+     "title": "Hermes Agent Fundamentals In 29 Minutes",
+     "length": "29:40",
+     "meta": [
+      "807K views",
+      "3 months ago"
+     ]
+    },
+    {
+     "id": "sOZ8MxFw8TQ",
+     "title": "Why you should not be a data scientist",
+     "length": "12:33",
+     "meta": [
+      "785K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "zkXonmqIBFg",
+     "title": "101 Ways To Use AI In Your Daily Life",
+     "length": "14:26",
+     "meta": [
+      "759K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "x2x8Ww7Es4s",
+     "title": "Which Jobs Will Survive AI?",
+     "length": "18:22",
+     "meta": [
+      "753K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "0zi-CG_iB6w",
+     "title": "How To Self Study AI FAST",
+     "length": "12:54",
+     "meta": [
+      "736K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "0Kr1eh1wwb8",
+     "title": "Google's 8 Hour AI Essentials Course In 15 Minutes",
+     "length": "15:34",
+     "meta": [
+      "688K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "sbmP6i-MChk",
+     "title": "Learn 10X Faster In 10 Minutes",
+     "length": "10:51",
+     "meta": [
+      "684K views",
+      "3 months ago"
+     ]
+    },
+    {
+     "id": "SrJzxalevjY",
+     "title": "Techniques I use to be more disciplined and CONSISTENTLY study (with a full time job)",
+     "length": "11:13",
+     "meta": [
+      "672K views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "qbt-MFVvQQY",
+     "title": "NotebookLM In 30 Minutes",
+     "length": "30:51",
+     "meta": [
+      "651K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "EhhUIrLvX34",
+     "title": "Learn To Learn In 25 Minutes",
+     "length": "24:56",
+     "meta": [
+      "640K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "ZpEfb3Tm3Qc",
+     "title": "How To Reach Your Full Potential (alter ego effect 👯)",
+     "length": "12:12",
+     "meta": [
+      "633K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "_xf1TMs0ysk",
+     "title": "5 Unique Python Projects (beginner to intermediate)",
+     "length": "16:54",
+     "meta": [
+      "629K views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "XPYT8BaTqoA",
+     "title": "Why I work so hard (despite having a ‘good’ job)",
+     "length": "12:12",
+     "meta": [
+      "512K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "GMq8Y9vdJyI",
+     "title": "What's the best certificate for data analysts? Google vs IBM Data Analyst Certificate",
+     "length": "14:59",
+     "meta": [
+      "496K views",
+      "5 years ago"
+     ]
+    }
+   ]
+  },
+  "futurepedia_io": {
+   "handle": "futurepedia_io",
+   "subs": "767K",
+   "video_count": "239",
+   "latest": [
+    {
+     "id": "rU5llKCPPwI",
+     "title": "Top 15 Tricks for INSTANTLY Better Claude Designs",
+     "length": "11:07",
+     "meta": [
+      "20K",
+      "2d ago"
+     ]
+    },
+    {
+     "id": "tM0dwXhOv2o",
+     "title": "Claude 2.0 Is Here. EVERYTHING in 15 Minutes",
+     "length": "14:45",
+     "meta": [
+      "96K",
+      "3d ago"
+     ]
+    },
+    {
+     "id": "Ge1B-Ok1Pfk",
+     "title": "Claude Makes a New Kind of Video - Full Tutorial",
+     "length": "11:19",
+     "meta": [
+      "446K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "QLv4WCKVqd0",
+     "title": "The Ultimate Image Generator Showdown",
+     "length": "33:11",
+     "meta": [
+      "22K",
+      "4w ago"
+     ]
+    },
+    {
+     "id": "OiP0YBHLjqo",
+     "title": "Gemini Skills Are Finally Here (Master in 9 Minutes)",
+     "length": "9:08",
+     "meta": [
+      "128K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "V_1Vn2WfpEY",
+     "title": "I Tested OpenAI's New Personal Assistant Agent: DOTS",
+     "length": "11:04",
+     "meta": [
+      "231K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "3fdb_giOrLo",
+     "title": "9 Free AI Agent Skills You NEED to Install Now",
+     "length": "16:17",
+     "meta": [
+      "106K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "2hTtpFVZE5A",
+     "title": "I Pushed GPT-6 Astra’s Computer Use to Its Limits",
+     "length": "21:06",
+     "meta": [
+      "105K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "bbmgWQKZ5ZU",
+     "title": "ChatGPT Image 2.5 Is The New King (Fully Tested)",
+     "length": "18:02",
+     "meta": [
+      "71K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "WCFoA38rlEg",
+     "title": "ChatGPT Work's Most Overlooked (And Useful) Feature",
+     "length": "13:25",
+     "meta": [
+      "69K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "TErjuicvK_c",
+     "title": "Simple System for Better Websites with Claude Design",
+     "length": "17:22",
+     "meta": [
+      "33K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "18Ih4w16UP0",
+     "title": "ChatGPT Work Is More Powerful Than You Think",
+     "length": "19:45",
+     "meta": [
+      "162K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "5aUgDDWd4-k",
+     "title": "Use Claude Better Than 99% of People (Beginner to Pro)",
+     "length": "16:16",
+     "meta": [
+      "500K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "TGlPNGaHo6I",
+     "title": "Master the NEW Gemini Notebook",
+     "length": "20:46",
+     "meta": [
+      "120K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "97Y5cz7H8SM",
+     "title": "Claude Design Just Unlocked AI Motion Graphics",
+     "length": "16:15",
+     "meta": [
+      "226K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "PtGQaduZwmA",
+     "title": "Claude Chat vs Cowork vs Code: Which One Should You Use?",
+     "length": "10:56",
+     "meta": [
+      "106K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "3RWm4inkS2E",
+     "title": "A Complete Guide to the New Claude Design",
+     "length": "16:29",
+     "meta": [
+      "231K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "tqKGaqaQkNk",
+     "title": "ChatGPT Work Completely Changes How You Use ChatGPT (full guide)",
+     "length": "12:27",
+     "meta": [
+      "203K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "H0vIPXtrlHw",
+     "title": "Claude Skills Made Simple",
+     "length": "7:35",
+     "meta": [
+      "84K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "_8DHTnjb2ho",
+     "title": "NotebookLM's Brand New Feature Generates Shorts With One Click",
+     "length": "10:26",
+     "meta": [
+      "50K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "Cuw0pBjZUOM",
+     "title": "Full Codex Tutorial: Beginner to Advanced",
+     "length": "22:06",
+     "meta": [
+      "93K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "MS7E5TXNviM",
+     "title": "Understand the FULL Claude Ecosystem in One Video",
+     "length": "12:47",
+     "meta": [
+      "182K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "5tgHMa2Z3jc",
+     "title": "From Zero to Claude Code in 19 Minutes (no code)",
+     "length": "19:10",
+     "meta": [
+      "172K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "psAQ7GYLmKw",
+     "title": "This Simple Trick Fixes NotebookLM Infographics",
+     "length": "9:00",
+     "meta": [
+      "18K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "I62CvEwVS58",
+     "title": "AI Has Changed Completely: Here's What Matters in 2026",
+     "length": "22:23",
+     "meta": [
+      "113K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "tkpdPvx65A0",
+     "title": "The 3 Most Powerful Claude Features Beginners Don’t Know About",
+     "length": "12:39",
+     "meta": [
+      "38K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "-5Drsq6ve7w",
+     "title": "How to Get AI to Recommend Your Business | AEO in 2026",
+     "length": "13:25",
+     "meta": [
+      "18K",
+      "6mo ago"
+     ]
+    },
+    {
+     "id": "bqJzIWAEn40",
+     "title": "Full Claude Code Tutorial for Non-Technical Beginners in 2026 (step-by-step)",
+     "length": "40:52",
+     "meta": [
+      "239K",
+      "6mo ago"
+     ]
+    },
+    {
+     "id": "twIW3pzBUCc",
+     "title": "Nano Banana Finally Dethroned. GPT-Image 2.0 FULLY tested",
+     "length": "17:17",
+     "meta": [
+      "150K",
+      "6mo ago"
+     ]
+    },
+    {
+     "id": "1dB7cZ3siPE",
+     "title": "The Most Anticipated Gemini Feature is Here",
+     "length": "11:20",
+     "meta": [
+      "47K",
+      "6mo ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "EH5jx5qPabU",
+     "title": "From Zero to Your First AI Agent in 25 Minutes (No Coding)",
+     "length": "25:58",
+     "meta": [
+      "Futurepedia and AI Agent Lab",
+      "4.5M views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "ZYUt4WE4Mrw",
+     "title": "23 AI Tools You Won't Believe are Free",
+     "length": "22:51",
+     "meta": [
+      "2.2M views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "1X4JAG1EA5Y",
+     "title": "10 Free AI Animation Tools: Bring Images to Life",
+     "length": "11:46",
+     "meta": [
+      "1.9M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "gpP_YEv_9jA",
+     "title": "I Tried 200 AI Tools, These are the Best",
+     "length": "12:14",
+     "meta": [
+      "1.5M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "29Toeq0oyM8",
+     "title": "10 AI Animation Tools You Won’t Believe are Free",
+     "length": "16:02",
+     "meta": [
+      "1.1M views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "9c7zh2MkslY",
+     "title": "You’re Not Behind (Yet): How to Learn AI in 29 Minutes",
+     "length": "29:00",
+     "meta": [
+      "1.1M views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "WSPChlfxJyA",
+     "title": "Full Claude Tutorial: Beginner to Advanced in 19 Minutes",
+     "length": "19:13",
+     "meta": [
+      "955K views",
+      "6 months ago"
+     ]
+    },
+    {
+     "id": "SbgJDL4DJ7M",
+     "title": "Master ChatGPT in 5 Minutes",
+     "length": "5:36",
+     "meta": [
+      "904K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "e3OV3LnrS7o",
+     "title": "Master 80% of n8n in 36 Minutes",
+     "length": "36:23",
+     "meta": [
+      "Futurepedia and AI Agent Lab",
+      "841K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "upDOltxNRqQ",
+     "title": "These 13 AI Tools Will Save You 1,000 Hours in 2025",
+     "length": "17:30",
+     "meta": [
+      "763K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "F-WG3EkxEzg",
+     "title": "7 Free AI Productivity Tools I Use Every Day",
+     "length": "15:37",
+     "meta": [
+      "623K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "Kf6Jdekp6e8",
+     "title": "How to Create Lifelike Cinematic AI Videos FULL COURSE",
+     "length": "18:58",
+     "meta": [
+      "530K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "0I19xtFz9rI",
+     "title": "Google Veo 3 Changes Everything – Video, SFX, and Speech all at Once",
+     "length": "22:24",
+     "meta": [
+      "515K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "5aUgDDWd4-k",
+     "title": "Use Claude Better Than 99% of People (Beginner to Pro)",
+     "length": "16:16",
+     "meta": [
+      "500K views",
+      "2 months ago"
+     ]
+    },
+    {
+     "id": "m8Ve7hNl9P0",
+     "title": "Google Nano Banana is WILD - 50+ Use Cases",
+     "length": "25:36",
+     "meta": [
+      "465K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "z9Asx8vdyP8",
+     "title": "Top 3 AI Website Builders: How to Create A Website in Minutes (no coding)",
+     "length": "8:55",
+     "meta": [
+      "452K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "8dXGk3RTTKs",
+     "title": "8 AI Tools I Wish I Tried Sooner",
+     "length": "16:10",
+     "meta": [
+      "450K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "Ge1B-Ok1Pfk",
+     "title": "Claude Makes a New Kind of Video - Full Tutorial",
+     "length": "11:19",
+     "meta": [
+      "446K views",
+      "2 weeks ago"
+     ]
+    },
+    {
+     "id": "9yBMtvD_CFw",
+     "title": "Nano Banana Just Unlocked AI Motion Graphics",
+     "length": "18:55",
+     "meta": [
+      "434K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "6JeaYWDyw54",
+     "title": "The ULTIMATE Guide to ChatGPT 4o | Beginner to Advanced",
+     "length": "24:43",
+     "meta": [
+      "413K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "hZv1KGDHW7c",
+     "title": "Master Midjourney - Updated Beginner to Advanced Course",
+     "length": "57:23",
+     "meta": [
+      "353K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "Zm9El6rng-o",
+     "title": "How to Use Google Gemini Better Than 99% of People",
+     "length": "20:41",
+     "meta": [
+      "335K views",
+      "9 months ago"
+     ]
+    },
+    {
+     "id": "R1VJet09Mug",
+     "title": "21 Hacks 99% ChatGPT Users Don't Know",
+     "length": "17:28",
+     "meta": [
+      "Futurepedia and Gen AI Essentials Lab",
+      "329K views",
+      "11 months ago"
+     ]
+    },
+    {
+     "id": "d6IGHUCZQOI",
+     "title": "AI Music is Here... and it’s GOOD!  Suno AI Full Tutorial",
+     "length": "20:25",
+     "meta": [
+      "322K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "nr1uVYzI6eg",
+     "title": "Mind-Blowing New AI Video Generator: Text to Video AND Image to Video with Pika Labs",
+     "length": "11:57",
+     "meta": [
+      "321K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "q1FIh6uav68",
+     "title": "Ultimate Midjourney Guide: Beginner to Advanced",
+     "length": "11:46",
+     "meta": [
+      "307K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "ibFJ--CH3cQ",
+     "title": "You’re Not Behind (Yet): How to Build AI Agents in 2026 (no coding)",
+     "length": "26:05",
+     "meta": [
+      "305K views",
+      "8 months ago"
+     ]
+    },
+    {
+     "id": "u2pYNRNdcNc",
+     "title": "A Complete Guide to Making AI Music with Suno v4",
+     "length": "17:56",
+     "meta": [
+      "250K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "qZM9pHKjlBE",
+     "title": "AI Video Tools Are Exploding. These Are the Best",
+     "length": "23:13",
+     "meta": [
+      "249K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "PxRNg05P3bM",
+     "title": "New AI Video Generator Does Prompt to YouTube Video",
+     "length": "5:57",
+     "meta": [
+      "240K views",
+      "3 years ago"
+     ]
+    }
+   ]
+  },
+  "SkillLeapAI": {
+   "handle": "SkillLeapAI",
+   "subs": "343K",
+   "video_count": "390",
+   "latest": [
+    {
+     "id": "6m9Wihe9sJ8",
+     "title": "You Won’t Believe the Websites Claude Can Build Now",
+     "length": "14:29",
+     "meta": [
+      "11K",
+      "1d ago"
+     ]
+    },
+    {
+     "id": "ZdXXv-0aPfI",
+     "title": "Claude Duet Is Here: The End of Prompting?",
+     "length": "12:36",
+     "meta": [
+      "29K",
+      "3d ago"
+     ]
+    },
+    {
+     "id": "3LIeUZJBpeo",
+     "title": "Claude + Blender = Mind Blown!",
+     "length": "18:07",
+     "meta": [
+      "48K",
+      "9d ago"
+     ]
+    },
+    {
+     "id": "W8yGT-zcE3E",
+     "title": "Claude’s New Live Dashboards Are Amazing",
+     "length": "13:45",
+     "meta": [
+      "31K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "b5D80OWst78",
+     "title": "Gemini 4 Argon Is Here: 12 Jaw Dropping Demos",
+     "length": "13:32",
+     "meta": [
+      "63K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "nJut4s0DTx8",
+     "title": "Ultimate Guide to ChatGPT Work (Updated for ChatGPT 6 Astra)",
+     "length": "17:05",
+     "meta": [
+      "45K",
+      "4w ago"
+     ]
+    },
+    {
+     "id": "XQtvloPXap4",
+     "title": "Google Gemini Skills Are Finally Here",
+     "length": "13:12",
+     "meta": [
+      "92K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "gfh6l3DxHK0",
+     "title": "The Biggest ChatGPT Update Yet: Meet dots",
+     "length": "11:29",
+     "meta": [
+      "204K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "F1PEICLlEBk",
+     "title": "Ultimate Guide to ChatGPT in 2026 (Updated for ChatGPT 6 Astra)",
+     "length": "21:06",
+     "meta": [
+      "125K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "9mZ87JbLR30",
+     "title": "Is ChatGPT 6 Really That Good? See for Yourself",
+     "length": "12:38",
+     "meta": [
+      "44K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "6jSNPt5dUcE",
+     "title": "ChatGPT Skills Fix the Biggest Problem With ChatGPT",
+     "length": "12:34",
+     "meta": [
+      "31K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "-P5QQekzWRY",
+     "title": "You Won't Believe What Claude Design Can Do Now",
+     "length": "13:50",
+     "meta": [
+      "46K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "vsXJpAVSNIE",
+     "title": "How to Use Gemini Notebook Better than 99% of people",
+     "length": "16:08",
+     "meta": [
+      "42K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "ieqiNDdXSaw",
+     "title": "The 26 Best AI Tools of 2026 — Ranked",
+     "length": "15:26",
+     "meta": [
+      "25K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "UARszgNcjuw",
+     "title": "The New Claude Record Skills Feature Is a Big Deal",
+     "length": "14:00",
+     "meta": [
+      "15K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "fGdle_XdnTA",
+     "title": "10 Claude Skills That Make Claude 10x Better",
+     "length": "15:30",
+     "meta": [
+      "55K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "mp0kqU9GyfQ",
+     "title": "Claude Is More Powerful Than You Think",
+     "length": "16:19",
+     "meta": [
+      "28K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "TUu5SuFcf44",
+     "title": "ChatGPT Work Just Changed Everything (5 Prompts to Try First)",
+     "length": "14:56",
+     "meta": [
+      "89K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "MKze-KxEt5g",
+     "title": "10 ChatGPT Secrets I Wish I Knew Sooner",
+     "length": "14:33",
+     "meta": [
+      "19K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "wc54-e6Dt68",
+     "title": "Ultimate Guide To Claude Skills",
+     "length": "18:04",
+     "meta": [
+      "126K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "BU3llOqYy8k",
+     "title": "Ultimate Guide To ChatGPT Codex for Everyday People",
+     "length": "24:23",
+     "meta": [
+      "129K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "7JHUbC8sW2M",
+     "title": "Gemini Spark Is Google’s Most Powerful AI Tool Yet",
+     "length": "16:54",
+     "meta": [
+      "35K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "8oe0j8I1aZs",
+     "title": "Claude Fable 5 is here: Anthropic just took a giant lead",
+     "length": "13:18",
+     "meta": [
+      "30K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "QkrihAJEeEc",
+     "title": "12 AI Hacks That Take Less Than 60 Seconds",
+     "length": "12:03",
+     "meta": [
+      "8.1K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "Ulmj0_-J-EU",
+     "title": "Claude Opus 4.8 Review: New Demos You Need to See",
+     "length": "13:56",
+     "meta": [
+      "40K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "mfl7TyWsJkw",
+     "title": "Master These 6 AI Skills Before It's Too Late",
+     "length": "23:25",
+     "meta": [
+      "12K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "xHpJz7p0Z5c",
+     "title": "Google Just Turned Everything Into AI",
+     "length": "11:14",
+     "meta": [
+      "46K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "EkouKS-HPVc",
+     "title": "ChatGPT VS Claude - The Ultimate Test",
+     "length": "17:25",
+     "meta": [
+      "60K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "cwwHNRVC9pQ",
+     "title": "ChatGPT WorkSpace Agents are Insanely Useful",
+     "length": "13:48",
+     "meta": [
+      "68K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "I7usRQgfzBY",
+     "title": "Claude Design Is the AI Tool I’ve Been Waiting For",
+     "length": "17:17",
+     "meta": [
+      "33K",
+      "6mo ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "ve2hbZdbO-I",
+     "title": "Oculus Quest 2 Unboxing, Setup and Review",
+     "length": "9:50",
+     "meta": [
+      "2.7M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "FQ2rH3KrfcM",
+     "title": "How to Use Telegram",
+     "length": "12:13",
+     "meta": [
+      "1.3M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "pmzZF2EnKaA",
+     "title": "I Discovered The Perfect ChatGPT Prompt Formula",
+     "length": "6:27",
+     "meta": [
+      "1.2M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "HKvUpY8IIr8",
+     "title": "How Use Discord - Mobile App Beginner's Guide",
+     "length": "10:50",
+     "meta": [
+      "1.1M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "FMSu4PcAyGM",
+     "title": "The Most Underrated AI Tool for 2026? Genspark Reviewed @Genspark",
+     "length": "12:16",
+     "meta": [
+      "820K views",
+      "10 months ago"
+     ]
+    },
+    {
+     "id": "h7IZasU1uBA",
+     "title": "How to Add Custom Widgets to iPhone in iOS 14",
+     "length": "6:07",
+     "meta": [
+      "616K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "5--JexprHuk",
+     "title": "How To Create Custom GPTs - Build your own ChatGPT",
+     "length": "12:17",
+     "meta": [
+      "555K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "RCpJ441g-Y4",
+     "title": "How to use Google Sheets Mobile App - Beginner's Guide",
+     "length": "8:42",
+     "meta": [
+      "547K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "7HuXSoDXfTY",
+     "title": "Every Google Gemini Feature Explained in One Video",
+     "length": "28:15",
+     "meta": [
+      "Skill Leap AI and Gen AI Essentials Lab",
+      "532K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "2K1d8GFWItg",
+     "title": "how to Use Reface App - Best Face Swap app",
+     "length": "3:53",
+     "meta": [
+      "530K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "9xjmvUS-UGU",
+     "title": "12 NotebookLM Epic Use Cases You Must Try",
+     "length": "16:26",
+     "meta": [
+      "515K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "H7OiZO_9ahE",
+     "title": "How to use Coinbase to Buy and Sell Cryptocurrency",
+     "length": "6:57",
+     "meta": [
+      "448K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "aQJ9G0ChJh8",
+     "title": "How to Use Signal Private Messenger App",
+     "length": "8:25",
+     "meta": [
+      "437K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "EjXQ1oGRWxk",
+     "title": "How to Use Reminders App on iPhone",
+     "length": "6:25",
+     "meta": [
+      "417K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "Qcq_12JIHR8",
+     "title": "Google just Crushed ALL AI Competition",
+     "length": "15:01",
+     "meta": [
+      "383K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "w208ES5EiO0",
+     "title": "How to Use Airtime - Watch Videos Together",
+     "length": "6:13",
+     "meta": [
+      "301K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "tUdOKJp-LNM",
+     "title": "Google NotebookLM Just Changed Note-taking Forever",
+     "length": "7:53",
+     "meta": [
+      "280K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "ltJxOH2-New",
+     "title": "7 New AI Tools You Won't Believe Exist",
+     "length": "14:09",
+     "meta": [
+      "275K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "_eP5c1xkFSo",
+     "title": "How to Use Reddit Mobile app",
+     "length": "7:19",
+     "meta": [
+      "270K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "pQUDxGXSNFE",
+     "title": "New AI Platform for Video Creation Does EVERYTHING! - LTX STUDIO Tutorial",
+     "length": "18:08",
+     "meta": [
+      "252K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "gl0jwZfd5MY",
+     "title": "Every ChatGPT Feature Explained in One Video",
+     "length": "28:14",
+     "meta": [
+      "251K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "15bpNKJB-X4",
+     "title": "New Free AI Chatbot Might Be the Only Chatbot You'll Ever Need",
+     "length": "6:23",
+     "meta": [
+      "241K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "YvQkSmpNDJ0",
+     "title": "What is the Metaverse? Complete Beginner's Guide",
+     "length": "11:15",
+     "meta": [
+      "234K views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "5kFV20LatL8",
+     "title": "Run DeepSeek R1 Privately on Your Computer",
+     "length": "14:19",
+     "meta": [
+      "229K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "1xdneyn6zjw",
+     "title": "Run New Llama 3.1 on Your Computer Privately in 10 minutes",
+     "length": "16:32",
+     "meta": [
+      "227K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "niTqJF6PH8M",
+     "title": "How to Use Pandora - Free Music Streaming App",
+     "length": "6:57",
+     "meta": [
+      "220K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "5lX4Y9j9cNA",
+     "title": "How to Use Cash App",
+     "length": "8:33",
+     "meta": [
+      "217K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "kyMuevbx5VQ",
+     "title": "Turn a Screenshot Into a Working App with Claude - No Code Required!",
+     "length": "8:58",
+     "meta": [
+      "215K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "gfh6l3DxHK0",
+     "title": "The Biggest ChatGPT Update Yet: Meet dots",
+     "length": "11:29",
+     "meta": [
+      "204K views",
+      "1 month ago"
+     ]
+    },
+    {
+     "id": "XJ6JGrIPVH8",
+     "title": "Free AI Avatar Cloning is Finally here",
+     "length": "13:05",
+     "meta": [
+      "200K views",
+      "2 years ago"
+     ]
+    }
+   ]
+  },
+  "aiadvantage": {
+   "handle": "aiadvantage",
+   "subs": "493K",
+   "video_count": "834",
+   "latest": [
+    {
+     "id": "5LkRDoGVook",
+     "title": "ChatGPT Images 2.6 Is Here: GIFs, Dot Upgrades & More",
+     "length": "11:33",
+     "meta": [
+      "2.7K",
+      "3h ago"
+     ]
+    },
+    {
+     "id": "fS-88gtHXIg",
+     "title": "How I Make Video Animations with Claude",
+     "length": "3:22",
+     "meta": [
+      "21K",
+      "2d ago"
+     ]
+    },
+    {
+     "id": "XQuRgVP9-Sc",
+     "title": "Stop Wasting Hours Looking for Files. Try This.",
+     "length": "2:38",
+     "meta": [
+      "8.8K",
+      "3d ago"
+     ]
+    },
+    {
+     "id": "MNiurW07nLs",
+     "title": "ChatGPT & Grok Bot: 7 Useful Updates for Everyday Life",
+     "length": "12:06",
+     "meta": [
+      "29K",
+      "7d ago"
+     ]
+    },
+    {
+     "id": "dc3pgMqhRzI",
+     "title": "Before You Pay for Another App, Try This",
+     "length": "5:38",
+     "meta": [
+      "29K",
+      "8d ago"
+     ]
+    },
+    {
+     "id": "Bd8-geZPwI4",
+     "title": "My Honest Take on Muse, Grok Bot, Dots & Duet",
+     "length": "17:26",
+     "meta": [
+      "47K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "KwvpDtUFS-s",
+     "title": "ChatGPT Just Solved My Biggest Browser Problem",
+     "length": "7:19",
+     "meta": [
+      "66K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "qZqZ02AsYiA",
+     "title": "New Claude Motion is Insane",
+     "length": "5:11",
+     "meta": [
+      "84K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "yWL93gjFNd8",
+     "title": "ChatGPT & Claude Keep Getting Better… Here's What Actually Matters!",
+     "length": "10:47",
+     "meta": [
+      "50K",
+      "4w ago"
+     ]
+    },
+    {
+     "id": "E3xKmcHBOzY",
+     "title": "How ChatGPT Dots Can Change Your Life in 4 Minutes",
+     "length": "4:46",
+     "meta": [
+      "181K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "db1KRJQEt8w",
+     "title": "ChatGPT Dots: How I Spent My First 24 Hours",
+     "length": "12:35",
+     "meta": [
+      "110K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "uapAA5hx5uI",
+     "title": "ChatGPT Just Entered a New Era (How This Affects Normal People)",
+     "length": "19:42",
+     "meta": [
+      "51K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "L0-ezCnX0gs",
+     "title": "Claude Opus 5.5 - 5 Real Uses and One BIG Website Showdown!",
+     "length": "14:20",
+     "meta": [
+      "26K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "yCT8G-iTtgA",
+     "title": "The Chatbot Era Is Ending. Your AI Team Is Next.",
+     "length": "15:07",
+     "meta": [
+      "32K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "dZnsz2RYoAQ",
+     "title": "ChatGPT Images 2.5 Is Here. Together With Astra It’s Crazy",
+     "length": "14:14",
+     "meta": [
+      "31K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "twFYccH1A_A",
+     "title": "Which AI Builds Better Websites: Astra or Fable 5.1?",
+     "length": "15:16",
+     "meta": [
+      "23K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "_AyXuJKm8iw",
+     "title": "GPT-6 Astra: 20 Real Examples From Useful to Almost Impossible",
+     "length": "30:26",
+     "meta": [
+      "395K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "DdV0f8eu6XI",
+     "title": "5 Skills That Make ChatGPT & Claude Better at Everything",
+     "length": "14:29",
+     "meta": [
+      "43K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "yshSzI1rAMs",
+     "title": "Claude Can Do So Much More For You Now...",
+     "length": "12:29",
+     "meta": [
+      "133K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "ARnUlEyVRoY",
+     "title": "Claude vs. ChatGPT Just Got Serious",
+     "length": "12:01",
+     "meta": [
+      "55K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "cqYLBYenBA0",
+     "title": "ChatGPT Plugins Finally Work!",
+     "length": "5:57",
+     "meta": [
+      "49K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "rzLYEIheLPs",
+     "title": "ChatGPT Can Now See Everything You Do On Your Screen",
+     "length": "15:00",
+     "meta": [
+      "23K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "ifToIqwU3Jg",
+     "title": "This New AI From SpaceX Is The Future (First Look)",
+     "length": "21:30",
+     "meta": [
+      "18K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "gNltRF2XPTg",
+     "title": "How to Set Up ChatGPT to Work Overnight in 7 Minutes",
+     "length": "7:24",
+     "meta": [
+      "22K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "_HzdjYg0vXs",
+     "title": "I'm Obsessed With New ChatGPT Voice",
+     "length": "18:45",
+     "meta": [
+      "36K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "UIKgq0LBfws",
+     "title": "You Have to Try the New ChatGPT Voice!",
+     "length": "17:21",
+     "meta": [
+      "47K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "uaMbKQIOtwk",
+     "title": "Google Just Made Tutoring Free for Everyone!",
+     "length": "6:39",
+     "meta": [
+      "17K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "cBdFhHyEW4Y",
+     "title": "This is How You Delegate to AI in 2026",
+     "length": "12:59",
+     "meta": [
+      "16K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "MpVX4fMXv0A",
+     "title": "How to Use New ChatGPT Work in 12 Minutes",
+     "length": "12:43",
+     "meta": [
+      "98K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "Nq3S_vNjw5E",
+     "title": "Is ChatGPT Still the Best AI Agent in 2026?",
+     "length": "14:19",
+     "meta": [
+      "19K",
+      "3mo ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "AXn2XVLf7d0",
+     "title": "How To Use ChatGPT by OpenAI For Beginners",
+     "length": "2:23",
+     "meta": [
+      "5.4M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "zf4z8A-OWBY",
+     "title": "How To Generate INSANE AI Art For Beginners (Midjourney)",
+     "length": "2:05",
+     "meta": [
+      "2.2M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "GPNq0WiXa50",
+     "title": "26 Incredible Use Cases for the New GPT-4o",
+     "length": "21:58",
+     "meta": [
+      "878K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "k0xsloC86hk",
+     "title": "5 Secrets to Writing with Chat GPT (Use Responsibly)",
+     "length": "5:19",
+     "meta": [
+      "821K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "pGOyw_M1mNE",
+     "title": "ChatGPT in Python for Beginners - Build A Chatbot",
+     "length": "14:25",
+     "meta": [
+      "511K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "JKQCWSVqNYc",
+     "title": "How to Make & Edit Images with ChatGPT for Beginners",
+     "length": "4:21",
+     "meta": [
+      "488K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "KSOxkhWs2Ic",
+     "title": "AI Automation: Complete Beginners Guide",
+     "length": "7:56",
+     "meta": [
+      "451K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "_AyXuJKm8iw",
+     "title": "GPT-6 Astra: 20 Real Examples From Useful to Almost Impossible",
+     "length": "30:26",
+     "meta": [
+      "395K views",
+      "2 months ago"
+     ]
+    },
+    {
+     "id": "wBmfL4PEliY",
+     "title": "4 Ways Chat GPT Can Improve Your Everyday Life",
+     "length": "4:51",
+     "meta": [
+      "391K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "os-JX1ZQwIA",
+     "title": "ChatGPT Guide: 10x Your Results with Better Prompts",
+     "length": "4:31",
+     "meta": [
+      "367K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "6-BIaWTYxec",
+     "title": "How To Get Around ChatGPT Detectors",
+     "length": "5:03",
+     "meta": [
+      "354K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "dsSuL2WXIfM",
+     "title": "Organize All your AI Prompts With This FREE File",
+     "length": "11:51",
+     "meta": [
+      "277K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "7R3ZIVF-c1I",
+     "title": "How to Switch from ChatGPT to Claude (Without Losing Anything!)",
+     "length": "4:18",
+     "meta": [
+      "277K views",
+      "8 months ago"
+     ]
+    },
+    {
+     "id": "ABVwhZWg1Uk",
+     "title": "How To Create Custom GPTs For Beginners",
+     "length": "3:34",
+     "meta": [
+      "273K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "xoZG5WQbgMw",
+     "title": "How to Use Midjourney for Beginners in 2026",
+     "length": "2:42",
+     "meta": [
+      "231K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "0Qs29IFXbNw",
+     "title": "Easy YouTube Shorts with GPT-4 (No Experience)",
+     "length": "21:18",
+     "meta": [
+      "226K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "8N9ccG7_V1w",
+     "title": "Why & When You Should be Using Claude over ChatGPT",
+     "length": "14:17",
+     "meta": [
+      "224K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "y1I5VAGF3Qs",
+     "title": "ChatGPT vs. Claude: Which Should You Use in 2026?",
+     "length": "17:01",
+     "meta": [
+      "221K views",
+      "4 months ago"
+     ]
+    },
+    {
+     "id": "pP5pB9X1l0Y",
+     "title": "5 Prompts That 99% of GPT-4o Users Don‘t Know",
+     "length": "15:49",
+     "meta": [
+      "210K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "WutWZN8MWHk",
+     "title": "3 Jobs Chat GPT Will Fully Replace",
+     "length": "5:40",
+     "meta": [
+      "206K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "E3xKmcHBOzY",
+     "title": "How ChatGPT Dots Can Change Your Life in 4 Minutes",
+     "length": "4:46",
+     "meta": [
+      "181K views",
+      "1 month ago"
+     ]
+    },
+    {
+     "id": "mSEMRNiqMys",
+     "title": "Easiest Way to Build Professional Websites Using AI",
+     "length": "4:20",
+     "meta": [
+      "169K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "IG1izWfgG4I",
+     "title": "I Found The 400 Most Useful Chat GPT Prompts",
+     "length": "5:35",
+     "meta": [
+      "163K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "Z63AhkVVLNE",
+     "title": "AI Realism Breakthrough & More AI Use Cases",
+     "length": "25:52",
+     "meta": [
+      "160K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "o4N1v0DnZdE",
+     "title": "The Ultimate Guide To ChatGPT Custom Instructions",
+     "length": "12:48",
+     "meta": [
+      "140K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "sf_o-u06aSQ",
+     "title": "Midjourney Hack: 1000+ AI Art Styles in 1 Keyword",
+     "length": "4:49",
+     "meta": [
+      "135K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "yshSzI1rAMs",
+     "title": "Claude Can Do So Much More For You Now...",
+     "length": "12:29",
+     "meta": [
+      "133K views",
+      "2 months ago"
+     ]
+    },
+    {
+     "id": "ZAD7k2kSRjU",
+     "title": "Everything You Need To Create Custom & Useful GPTs",
+     "length": "12:14",
+     "meta": [
+      "124K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "N_Hlz5PaeA0",
+     "title": "5 More Secrets to Writing with ChatGPT (Advanced)",
+     "length": "10:37",
+     "meta": [
+      "124K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "hiEeD08Dxps",
+     "title": "OpenAI Releases World's Best AI for FREE (GPT-4o)",
+     "length": "10:10",
+     "meta": [
+      "122K views",
+      "2 years ago"
+     ]
+    }
+   ]
+  },
+  "mreflow": {
+   "handle": "mreflow",
+   "subs": "1.03M",
+   "video_count": "832",
+   "latest": [
+    {
+     "id": "IrAHINf0M6E",
+     "title": "AI News: New ChatGPT & Google Models (14 Updates Worth Knowing)",
+     "length": "24:44",
+     "meta": [
+      "23K",
+      "4h ago"
+     ]
+    },
+    {
+     "id": "ep4psgAFOqc",
+     "title": "How I Get Claude To Edit My Videos (Step-By-Step)",
+     "length": "32:45",
+     "meta": [
+      "71K",
+      "2d ago"
+     ]
+    },
+    {
+     "id": "eDiQNFa-zYg",
+     "title": "AI News: The Only 6 Stories Worth Knowing This Week",
+     "length": "29:21",
+     "meta": [
+      "129K",
+      "7d ago"
+     ]
+    },
+    {
+     "id": "AtjFk9f44HE",
+     "title": "He Built an AI Board of Billionaires (Free & Open-Source)",
+     "length": "38:10",
+     "meta": [
+      "Matt Wolfe",
+      "and Nate Herk | AI Automation",
+      "89K",
+      "9d ago"
+     ]
+    },
+    {
+     "id": "TVRCcMlvR10",
+     "title": "AI News: 24 Things You Need To Know This Week",
+     "length": "26:58",
+     "meta": [
+      "170K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "umGZrkyTRtw",
+     "title": "11 AI Breakthroughs You Didn’t Know Existed",
+     "length": "25:17",
+     "meta": [
+      "166K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "KGcuuhqmPhI",
+     "title": "AI News: 6 New Models & A Nano Banana Killer",
+     "length": "31:08",
+     "meta": [
+      "183K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "eBszYxzE2dk",
+     "title": "Google Just Caught Up (Gemini-4 Argon)",
+     "length": "20:40",
+     "meta": [
+      "277K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "NUizyuGj-kE",
+     "title": "AI News: Haiku-5.5, Visual ChatGPT, Grok's New Trick, and more!",
+     "length": "35:28",
+     "meta": [
+      "138K",
+      "4w ago"
+     ]
+    },
+    {
+     "id": "dDgncbBAA0c",
+     "title": "AI News: Dots, GPT-6.1 Sol, Sonnet 5.5, Gemini 4, and everything you need to know",
+     "length": "30:22",
+     "meta": [
+      "163K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "aDpIra7NFuE",
+     "title": "AI News: Opus 5.5, GPT-6 Sol, Jev, Muse and More!",
+     "length": "34:38",
+     "meta": [
+      "204K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "0t-eWrGFZyA",
+     "title": "Claude Opus 5.5 Didn’t Need to Go This Hard",
+     "length": "18:17",
+     "meta": [
+      "224K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "Kof2VcHTjrk",
+     "title": "AI News: The AI Slowdown: What You Need to Know",
+     "length": "27:15",
+     "meta": [
+      "119K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "S2VJU5DQqlU",
+     "title": "He Built The Ultimate Spy Tool (Free and Open-Source)",
+     "length": "21:48",
+     "meta": [
+      "Matt Wolfe",
+      "and Bilawal Sidhu",
+      "275K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "JwTCjarfJYw",
+     "title": "AI News: The AI World is REALLY Scared Right Now",
+     "length": "35:45",
+     "meta": [
+      "218K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "-KcHn0QcSb0",
+     "title": "I Built A Tool To Detect AI Video (You Can Have It)",
+     "length": "20:11",
+     "meta": [
+      "69K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "GfPZm9yucQo",
+     "title": "AI News: The Most Insane Week So Far This Year!",
+     "length": "30:56",
+     "meta": [
+      "172K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "GGzT7zVrRTU",
+     "title": "GPT-6 Astra Is Finally Here (And It’s REALLY Good)",
+     "length": "19:32",
+     "meta": [
+      "503K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "Po_Dh7WLgmM",
+     "title": "Why Aren't People Talking About This Google Model?",
+     "length": "26:29",
+     "meta": [
+      "98K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "TInwQglNkzo",
+     "title": "AI News: OpenAI Made a Massive Move Against NVIDIA",
+     "length": "29:31",
+     "meta": [
+      "142K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "rKo9iLGjUbs",
+     "title": "I Built a FREE App That Runs Your Entire Business",
+     "length": "27:37",
+     "meta": [
+      "116K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "EfGF7QbJItA",
+     "title": "AI News: OpenAI Just Put the Brakes on AI",
+     "length": "32:41",
+     "meta": [
+      "80K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "NC4h5kWH_-A",
+     "title": "AI News: The AI Agent Race Just Exploded",
+     "length": "34:05",
+     "meta": [
+      "101K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "qK4nV_LnXxQ",
+     "title": "Anyone Can Make Amazing Games Now (Easy)",
+     "length": "28:51",
+     "meta": [
+      "149K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "ACYAYsVMmT8",
+     "title": "AI News: The AI Stories Everyone's Freaking Out About",
+     "length": "36:13",
+     "meta": [
+      "81K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "sUmx-Yi6TwE",
+     "title": "AI News: An INSANE Week… Here’s What Matters",
+     "length": "27:49",
+     "meta": [
+      "88K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "Ww3EYbuHSfo",
+     "title": "AI News: Kimi K3 Has Big AI Labs Panicking!",
+     "length": "30:18",
+     "meta": [
+      "76K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "ss2LaCKUQmU",
+     "title": "AI News: Claude's New Browser, Spotify Gets AI & OpenAI's New Hardware",
+     "length": "23:10",
+     "meta": [
+      "86K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "MDy_b9F7oUc",
+     "title": "The New ChatGPT Playbook & Prompting Guide",
+     "length": "38:58",
+     "meta": [
+      "77K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "EOCRtSnvNNE",
+     "title": "AI News: GPT-5.6 and the new Super App are a Massive Leap!",
+     "length": "38:41",
+     "meta": [
+      "125K",
+      "3mo ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "aaKKN4X9QRA",
+     "title": "21 Mobile AI Apps You Won't Believe Are Free",
+     "length": "36:14",
+     "meta": [
+      "1.5M views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "pc8ftlzB2D0",
+     "title": "This Is Better Than ChatGPT (With Prompting Guide)",
+     "length": "21:23",
+     "meta": [
+      "1.2M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "Vq3k6ju3Ax0",
+     "title": "Creating AI Generated Logos Using MidJourney",
+     "length": "14:40",
+     "meta": [
+      "919K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "39YQFrmZhH4",
+     "title": "AI's Most Insane Week - Things Will Never Be The Same",
+     "length": "13:40",
+     "meta": [
+      "812K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "h3AhYJ8YVss",
+     "title": "Make A Movie with AI: It's Crazy What We Can Do!",
+     "length": "24:13",
+     "meta": [
+      "793K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "qOcpUqeiNYs",
+     "title": "Like MidJourney But Unlimited Free Image Generations!",
+     "length": "17:30",
+     "meta": [
+      "692K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "ka1Pqk2o3tM",
+     "title": "The ChatGPT Playbook of EPIC Prompts",
+     "length": "26:14",
+     "meta": [
+      "654K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "0m0AbdoFLq4",
+     "title": "Install Auto-GPT Locally (Quick Setup Guide)",
+     "length": "15:27",
+     "meta": [
+      "649K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "Po-ykkCLE6M",
+     "title": "Install Stable Diffusion Locally (Quick Setup Guide)",
+     "length": "14:03",
+     "meta": [
+      "623K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "sXamQXKgSeU",
+     "title": "27 FREE Things You Can Do With Gemini",
+     "length": "27:52",
+     "meta": [
+      "597K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "CaTqxkZTSV8",
+     "title": "Make a HIT Song and Music Video with AI (for Free)",
+     "length": "20:55",
+     "meta": [
+      "564K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "mzbuYus8bH4",
+     "title": "28 AI Tools You'll Be Shocked Are Free",
+     "length": "24:02",
+     "meta": [
+      "559K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "IyKKhxYJ4U4",
+     "title": "Using AI To Build A Game From Scratch (NO Experience)",
+     "length": "26:49",
+     "meta": [
+      "555K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "ZSfwgKDcGKY",
+     "title": "A Massive Upgrade To ChatGPT! (This is Crazy)",
+     "length": "14:50",
+     "meta": [
+      "544K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "NBT7hJEZw4k",
+     "title": "The Ultimate MidJourney Prompting Guide",
+     "length": "22:50",
+     "meta": [
+      "517K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "GGzT7zVrRTU",
+     "title": "GPT-6 Astra Is Finally Here (And It’s REALLY Good)",
+     "length": "19:32",
+     "meta": [
+      "503K views",
+      "2 months ago"
+     ]
+    },
+    {
+     "id": "TnMYOuc0elc",
+     "title": "AI-Generated Music Vocals Are Crazy (New Tech)",
+     "length": "13:05",
+     "meta": [
+      "491K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "qEY488zCmTw",
+     "title": "Crazy AI Tech Allows ANYONE To Build 3D Games",
+     "length": "14:02",
+     "meta": [
+      "478K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "cutA4MKm9uY",
+     "title": "Create Your Own AI Person (For Free)",
+     "length": "23:33",
+     "meta": [
+      "453K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "jEpbb_gAviw",
+     "title": "How To Make A VIRAL AI Music Video (For Free)",
+     "length": "28:01",
+     "meta": [
+      "431K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "exWEkRHmhKU",
+     "title": "50+ INSANE Ways To Use Nano Banana (For FREE)",
+     "length": "27:00",
+     "meta": [
+      "424K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "BvNBMgcuoC4",
+     "title": "Text-To-Film: 15-Minute Video From One Prompt!",
+     "length": "13:55",
+     "meta": [
+      "420K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "WbiKKdZTO9I",
+     "title": "Sound Like Any Celebrity - Free AI-Powered Voice Changer",
+     "length": "14:08",
+     "meta": [
+      "394K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "aa-Fu5Qw91M",
+     "title": "Making An Actually Fun Game (NO Coding experience)",
+     "length": "29:23",
+     "meta": [
+      "383K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "oS6L-X3LcBo",
+     "title": "Did ChatGPT Just Kill Zapier?",
+     "length": "18:07",
+     "meta": [
+      "376K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "WTF5qphyy8w",
+     "title": "ChatGPT Tutorial: 35 Tips I Wish I Knew Sooner",
+     "length": "38:59",
+     "meta": [
+      "376K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "KXCVBu4btUk",
+     "title": "MidJourney Prompts For Ultra-Realistic Images",
+     "length": "12:26",
+     "meta": [
+      "371K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "_rjto4ix3rA",
+     "title": "How To Make AI Images Of Yourself (Free)",
+     "length": "19:50",
+     "meta": [
+      "369K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "eFtyKdEsZDw",
+     "title": "How To Access GPT-4 (and what it can do)",
+     "length": "23:31",
+     "meta": [
+      "368K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "mVze7REhjCI",
+     "title": "Intense AI Video Maker (Stable WarpFusion Tutorial)",
+     "length": "23:27",
+     "meta": [
+      "361K views",
+      "3 years ago"
+     ]
+    }
+   ]
+  },
+  "ExcelCampus": {
+   "handle": "ExcelCampus",
+   "subs": "712K",
+   "video_count": "771",
+   "latest": [
+    {
+     "id": "zrOhWUW_uOc",
+     "title": "7 NEW Excel Features That Will Blow Your Mind 🤯",
+     "length": "9:52",
+     "meta": [
+      "62K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "jd53V2T7yVc",
+     "title": "We’ve Been Waiting 19 YEARS For This Excel Feature",
+     "length": "8:07",
+     "meta": [
+      "195K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "6J8m6dxLsfo",
+     "title": "I Created 200+ Excel Files with AI (Here’s What I Learned)",
+     "length": "9:40",
+     "meta": [
+      "15K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "IsX9q4Tz47Q",
+     "title": "19 Things You Didn’t Know You Could Click in Excel",
+     "length": "9:36",
+     "meta": [
+      "42K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "wBFjqUMC_bM",
+     "title": "7 Hidden Excel Buttons Make Your Spreadsheets 10X EASIER",
+     "length": "10:49",
+     "meta": [
+      "80K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "qdYXuPyltkA",
+     "title": "Build This Excel Dashboard from Scratch in 30 MINUTES",
+     "length": "36:10",
+     "meta": [
+      "44K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "l4Nlez0Vq7A",
+     "title": "The AI App That TRIPLED My Productivity: 11 Months Later",
+     "length": "8:53",
+     "meta": [
+      "4K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "Ko34S2tWauk",
+     "title": "Make Excel Line Charts That ACTUALLY Impress Your Boss",
+     "length": "11:16",
+     "meta": [
+      "8.4K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "IWeJwQxgZMo",
+     "title": "This AI Prompt Designs Your Excel Dashboard in SECONDS",
+     "length": "9:35",
+     "meta": [
+      "33K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "M29rO5_wUgA",
+     "title": "7 Ways XLOOKUP Beats VLOOKUP and Saves HOURS",
+     "length": "17:15",
+     "meta": [
+      "15K",
+      "6mo ago"
+     ]
+    },
+    {
+     "id": "zWxfQ42yd50",
+     "title": "Formulas vs Pivot Tables: This is Embarrassing",
+     "length": "12:58",
+     "meta": [
+      "20K",
+      "6mo ago"
+     ]
+    },
+    {
+     "id": "pfBMUeY6EgU",
+     "title": "Don't Use AI to Write Excel Formulas Until You Know These 5 Tips",
+     "length": "9:39",
+     "meta": [
+      "11K",
+      "7mo ago"
+     ]
+    },
+    {
+     "id": "108_DCymnkk",
+     "title": "5 Excel Functions That Make 41 Others Obsolete",
+     "length": "11:22",
+     "meta": [
+      "109K",
+      "8mo ago"
+     ]
+    },
+    {
+     "id": "jyQsGBU3Ays",
+     "title": "Excel Challenge: Build a Dynamic Ordering System",
+     "length": "8:59",
+     "meta": [
+      "3.9K",
+      "9mo ago"
+     ]
+    },
+    {
+     "id": "zohKeC4wiV4",
+     "title": "17 NEW Excel Features That Will Save You HOURS",
+     "length": "6:48",
+     "meta": [
+      "17K",
+      "9mo ago"
+     ]
+    },
+    {
+     "id": "Jv2GcvEPgtk",
+     "title": "Excel Added Claude: Is it Better Than GPT-5?",
+     "length": "6:31",
+     "meta": [
+      "11K",
+      "10mo ago"
+     ]
+    },
+    {
+     "id": "WJcxh6bEaX0",
+     "title": "Turn Video into Excel Dashboards (with AI + Python)",
+     "length": "15:09",
+     "meta": [
+      "6K",
+      "10mo ago"
+     ]
+    },
+    {
+     "id": "4T0zFfe5uuw",
+     "title": "Google's New AI Creates Dashboards at INSANE Speeds",
+     "length": "9:22",
+     "meta": [
+      "114K",
+      "11mo ago"
+     ]
+    },
+    {
+     "id": "O3PGIkI5tSc",
+     "title": "7 Excel Formatting Secrets That Instantly Make You a Pro",
+     "length": "11:28",
+     "meta": [
+      "43K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "WqVrzzVSIcA",
+     "title": "Excel’s New AI Agent Does Your Job For You",
+     "length": "10:35",
+     "meta": [
+      "139K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "-9g7VJKSAHw",
+     "title": "Don't Use Excel's =COPILOT Until You Know These RULES",
+     "length": "8:54",
+     "meta": [
+      "9.6K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "bGUojS3EhIU",
+     "title": "10 Excel Secrets That Erase Hours of Tedious Work",
+     "length": "11:04",
+     "meta": [
+      "95K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "t6rupbnt_zI",
+     "title": "17 Ways to Use Excel’s New COPILOT Function (🤯 Data Cleanup)",
+     "length": "19:02",
+     "meta": [
+      "44K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "FPXMngdFoz0",
+     "title": "This AI app has TRIPLED my Productivity",
+     "length": "8:22",
+     "meta": [
+      "123K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "92QsPTfHmVA",
+     "title": "This NEW Pivot Tables Feature Changes EVERYTHING",
+     "length": "8:54",
+     "meta": [
+      "25K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "xxQnsQz5aPc",
+     "title": "Power Query was HARD until I learned these 7 Tips",
+     "length": "11:52",
+     "meta": [
+      "165K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "8N0YMmd1EVU",
+     "title": "This paid Excel feature is now FREE",
+     "length": "8:04",
+     "meta": [
+      "23K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "QOMSa12hFVo",
+     "title": "The 27 Excel Shortcuts I Can't Function Without",
+     "length": "9:51",
+     "meta": [
+      "54K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "zEbbB_al47M",
+     "title": "This Hidden Excel Button Saves HOURS",
+     "length": "11:57",
+     "meta": [
+      "797K",
+      "1y ago"
+     ]
+    },
+    {
+     "id": "kVyktXm6qKA",
+     "title": "5 XLOOKUP Alternatives I Can’t Live Without",
+     "length": "9:30",
+     "meta": [
+      "29K",
+      "1y ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "9NUjHBNWe9M",
+     "title": "Introduction to Pivot Tables, Charts, and Dashboards in Excel (Part 1)",
+     "length": "14:48",
+     "meta": [
+      "15M views",
+      "11 years ago"
+     ]
+    },
+    {
+     "id": "g530cnFfk8Y",
+     "title": "Introduction to Pivot Tables, Charts, and Dashboards (Part 2)",
+     "length": "14:48",
+     "meta": [
+      "3.2M views",
+      "11 years ago"
+     ]
+    },
+    {
+     "id": "d3BYVQ6xIE4",
+     "title": "Excel Vlookup Tutorial - Everything You Need To Know",
+     "length": "21:50",
+     "meta": [
+      "2.8M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "FyggutiBKvU",
+     "title": "How to Create a Dashboard Using Pivot Tables and Charts in Excel (Part 3)",
+     "length": "15:19",
+     "meta": [
+      "2.6M views",
+      "11 years ago"
+     ]
+    },
+    {
+     "id": "KGnvCKiOLM0",
+     "title": "How to Create Drop Down Lists in Cells - The Complete Excel Guide",
+     "length": "12:48",
+     "meta": [
+      "1.9M views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "yH_ArqoB0no",
+     "title": "How To Use Index Match As An Alternative To Vlookup",
+     "length": "19:28",
+     "meta": [
+      "1.7M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "txK0C6SkaMg",
+     "title": "Xlookup In Excel: Explained In 3 Minutes",
+     "length": "3:33",
+     "meta": [
+      "1.6M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "bsXZKQCcd5g",
+     "title": "How to Create Macro Buttons in Excel Worksheets",
+     "length": "8:29",
+     "meta": [
+      "832K views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "zEbbB_al47M",
+     "title": "This Hidden Excel Button Saves HOURS",
+     "length": "11:57",
+     "meta": [
+      "797K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "F9WgF1K_K2g",
+     "title": "Pivot Tables Explained in 3 Minutes",
+     "length": "3:13",
+     "meta": [
+      "789K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "mrDhkClPXEM",
+     "title": "How To Paste to Visible Cells in Excel",
+     "length": "4:02",
+     "meta": [
+      "783K views",
+      "11 years ago"
+     ]
+    },
+    {
+     "id": "9R0_h_aoSAE",
+     "title": "VBA Macro to Copy Data from Another Workbook in Excel",
+     "length": "13:39",
+     "meta": [
+      "702K views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "qpR0_SJ_uIM",
+     "title": "2 Ways to Reverse the Number Sign Positive Negative in Excel",
+     "length": "5:51",
+     "meta": [
+      "672K views",
+      "9 years ago"
+     ]
+    },
+    {
+     "id": "SRTwzaTRfCc",
+     "title": "Create A Column Chart That Shows Percentage Change In Excel - Part 1",
+     "length": "9:52",
+     "meta": [
+      "643K views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "Hx6aFo7okCc",
+     "title": "How To View Two Sheets Side-by-side In The Same Excel File",
+     "length": "4:40",
+     "meta": [
+      "643K views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "JLQ8OuW0FlY",
+     "title": "How to Enable the Developer Tab in Excel for Windows",
+     "length": "1:53",
+     "meta": [
+      "633K views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "reuU2zUsEPM",
+     "title": "How To Install An Excel Add-in",
+     "length": "4:21",
+     "meta": [
+      "615K views",
+      "10 years ago"
+     ]
+    },
+    {
+     "id": "hDLyVupOvcs",
+     "title": "If The Field List Is Missing In Excel, Here's How To Get It Back.",
+     "length": "4:18",
+     "meta": [
+      "608K views",
+      "10 years ago"
+     ]
+    },
+    {
+     "id": "soVOGldB-Mo",
+     "title": "2 Ways to Remove Duplicates to Create List of Unique Values in Excel",
+     "length": "10:00",
+     "meta": [
+      "595K views",
+      "9 years ago"
+     ]
+    },
+    {
+     "id": "py0FWdN255c",
+     "title": "How to Add Days to Dates in Excel",
+     "length": "12:15",
+     "meta": [
+      "567K views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "YAzK9vHa178",
+     "title": "Conditional Formatting: Highlight Rows Based On Another Cell's Value",
+     "length": "8:03",
+     "meta": [
+      "517K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "D8zNsJH7Mm8",
+     "title": "7 Keyboard Shortcuts For Quickly Selecting Cells And Ranges In Excel",
+     "length": "6:34",
+     "meta": [
+      "510K views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "95_dIb8PMpc",
+     "title": "How To Add A Search Box To A Slicer In Excel - Learn How In This Quick Tutorial!",
+     "length": "6:38",
+     "meta": [
+      "504K views",
+      "10 years ago"
+     ]
+    },
+    {
+     "id": "sfspd_QdbMg",
+     "title": "How to Write VBA Macros to Copy and Paste Cells in Excel - Part 1 of 3",
+     "length": "4:56",
+     "meta": [
+      "491K views",
+      "11 years ago"
+     ]
+    },
+    {
+     "id": "NI1UQcYtl1A",
+     "title": "Pivot Tables: Automatically Update & Refresh When Source Data Changes",
+     "length": "9:14",
+     "meta": [
+      "456K views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "HcfKOusOJhA",
+     "title": "How To Combine Excel Tables And Worksheets With Power Query",
+     "length": "11:56",
+     "meta": [
+      "454K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "KbAmWC2AuSk",
+     "title": "Progress Circle Chart in Excel - Part 1 of 2",
+     "length": "7:11",
+     "meta": [
+      "445K views",
+      "9 years ago"
+     ]
+    },
+    {
+     "id": "RLLdY37YUgs",
+     "title": "Add New Items To Excel Drop-down Lists Automatically In Seconds!",
+     "length": "5:20",
+     "meta": [
+      "443K views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "9k5Zngv_ulE",
+     "title": "Copy & Paste Visible Cells Only in Excel for Windows or Mac",
+     "length": "3:44",
+     "meta": [
+      "441K views",
+      "12 years ago"
+     ]
+    },
+    {
+     "id": "GIkcLuL_lrk",
+     "title": "Get Filtered! 2 Ways To Filter For A List Of Items In Excel",
+     "length": "9:02",
+     "meta": [
+      "436K views",
+      "9 years ago"
+     ]
+    }
+   ]
+  },
+  "MyOnlineTrainingHub": {
+   "handle": "MyOnlineTrainingHub",
+   "subs": "883K",
+   "video_count": "456",
+   "latest": [],
+   "popular": [],
+   "popular_note": "no Popular chip token found"
+  },
+  "TeachersTech": {
+   "handle": "TeachersTech",
+   "subs": "1.2M",
+   "video_count": "568",
+   "latest": [
+    {
+     "id": "2_0rEfzXRSM",
+     "title": "Best eSignature Tools in 2026: Tested on 3 Common Contracts",
+     "length": "9:18",
+     "meta": [
+      "18K",
+      "7d ago"
+     ]
+    },
+    {
+     "id": "_Xh_hl5qHds",
+     "title": "Claude Can Now Run and Build Your n8n Workflows",
+     "length": "19:31",
+     "meta": [
+      "5.8K",
+      "11d ago"
+     ]
+    },
+    {
+     "id": "ddMxsp32Gu8",
+     "title": "How to Make Motion Graphics with Claude (Free, No Editing Software)",
+     "length": "7:48",
+     "meta": [
+      "21K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "zdEpBcZXt_8",
+     "title": "How to use Gamma 5: Build Decks with AI Agents",
+     "length": "12:02",
+     "meta": [
+      "5.4K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "2EwcJstUMX0",
+     "title": "Gemini Spark Tutorial for Beginners (Google’s New AI Agent)",
+     "length": "15:32",
+     "meta": [
+      "44K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "SSzXhx6krXw",
+     "title": "PDFs to Podcasts: How the New Adobe Acrobat AI Works",
+     "length": "8:17",
+     "meta": [
+      "81K",
+      "4w ago"
+     ]
+    },
+    {
+     "id": "EHcemKPE_cM",
+     "title": "Self Host n8n Without Touching a Terminal",
+     "length": "22:23",
+     "meta": [
+      "6.2K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "oW313Qb6wkY",
+     "title": "How to Use Claude Cowork -- Complete Beginner Tutorial",
+     "length": "14:41",
+     "meta": [
+      "24K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "uQjpmBwbvFw",
+     "title": "Stop Copying AI Chats into Slides - Gamma Now Works in Claude",
+     "length": "7:54",
+     "meta": [
+      "8.1K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "vTnWL9WgelE",
+     "title": "How to Make Original Music for Your Videos with Suno",
+     "length": "8:43",
+     "meta": [
+      "6.8K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "qAss7qQk9W4",
+     "title": "How to Set Up Hermes Agent on Your Computer (Desktop App)",
+     "length": "21:20",
+     "meta": [
+      "80K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "3UgXWMQtB8E",
+     "title": "Google Flow AI Filmmaking: Everything You Need to Know",
+     "length": "20:53",
+     "meta": [
+      "130K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "Qe-3OhN3iW4",
+     "title": "MacBook Neo for Students - Who It's For (and Who Should Skip It)",
+     "length": "7:28",
+     "meta": [
+      "7.2K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "onrvYqir_mQ",
+     "title": "Ollama Tutorial: Run AI Models on Your Own Computer",
+     "length": "19:07",
+     "meta": [
+      "68K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "AvB-dfxTMgE",
+     "title": "The Prompting Technique That Makes Seedance 2.5 Actually Work",
+     "length": "10:02",
+     "meta": [
+      "11K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "7he1NyV5Q9s",
+     "title": "GitHub for Beginners: No Terminal Required!",
+     "length": "12:04",
+     "meta": [
+      "14K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "clK5xTUy0XM",
+     "title": "The NEW Claude Design - Complete Beginner's Guide",
+     "length": "17:17",
+     "meta": [
+      "43K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "MnPygZ3SIOs",
+     "title": "HIGGSFIELD MCP + CLAUDE OPUS 5  - What you can Actually Build",
+     "length": "10:46",
+     "meta": [
+      "7.1K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "Yr9s17w7Crw",
+     "title": "How to Make a Cinematic AI Short Film with Google's New Models",
+     "length": "12:38",
+     "meta": [
+      "3.8K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "6eO2zwni1TU",
+     "title": "How to Use ChatGPT Work - Complete Beginner Guide",
+     "length": "13:37",
+     "meta": [
+      "69K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "s2VGBpREoek",
+     "title": "Claude AI Step-by-Step: The Beginner's Blueprint for Real Results",
+     "length": "20:50",
+     "meta": [
+      "36K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "9eiaOkiX-kk",
+     "title": "Claude Meets Higgsfield: Build and Publish AI Apps Today",
+     "length": "11:42",
+     "meta": [
+      "6.4K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "mpUq6NMDb5E",
+     "title": "Deploy Your Own AI Assistant in Minutes | Hermes Agent Setup",
+     "length": "12:33",
+     "meta": [
+      "4.3K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "-qcLNu1L2FY",
+     "title": "How to use GLM 5.2 -  Beginners Tutorial",
+     "length": "11:47",
+     "meta": [
+      "34K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "BZwSNaAsZtQ",
+     "title": "How to Use Seedance 2.0 4K: Step-by-Step AI Video Tutorial",
+     "length": "13:09",
+     "meta": [
+      "7.2K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "E2ltTt-zefA",
+     "title": "Run Claude Code 24/7 on a VPS: Always-on AI coding agent!",
+     "length": "15:14",
+     "meta": [
+      "11K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "opYHtTD_Upk",
+     "title": "Claude Fable 5 + Higgsfield  - Generate Images and Video in Claude's Most Capable Model Yet",
+     "length": "9:12",
+     "meta": [
+      "4.3K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "tB6MupMYQI0",
+     "title": "Claude Fable 5: Better Than Opus 4.8?",
+     "length": "12:42",
+     "meta": [
+      "20K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "Sph-AXkJxZQ",
+     "title": "This New Higgsfield AI Plugin Changes Adobe Premiere Pro Editing Forever",
+     "length": "11:51",
+     "meta": [
+      "13K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "AV1SrS7mTJM",
+     "title": "Gemini Omni Tutorial: From text to cinematic video!",
+     "length": "18:26",
+     "meta": [
+      "27K",
+      "5mo ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "k1VUZEVuDJ8",
+     "title": "Microsoft Excel Tutorial -  Beginners Level 1",
+     "length": "32:49",
+     "meta": [
+      "13M views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "wGXI0KpkR50",
+     "title": "How to Use Google Meet - Detailed Tutorial",
+     "length": "11:33",
+     "meta": [
+      "2.7M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "HC13M8FGlNc",
+     "title": "Microsoft Word Tutorial - Beginners Level 1",
+     "length": "29:08",
+     "meta": [
+      "2.6M views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "bhZckWTLkJM",
+     "title": "Microsoft Excel Tutorial - Beginners Level 2",
+     "length": "22:11",
+     "meta": [
+      "2.6M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "pl-tBjAM9g4",
+     "title": "How to Use Google Classroom - Tutorial for Beginners",
+     "length": "24:14",
+     "meta": [
+      "2.6M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "Lw03WcG4mt4",
+     "title": "Vlookup Function in Excel for Beginners",
+     "length": "11:35",
+     "meta": [
+      "2.1M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "sURH2CxmaXQ",
+     "title": "Filmora9  Tutorial - Designed for Beginners",
+     "length": "25:30",
+     "meta": [
+      "1.7M views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "kE5suiDGoBI",
+     "title": "Learn how to chat with your PDFs using Adobe Acrobat AI Assistant 2025!",
+     "length": "5:17",
+     "meta": [
+      "1.6M views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "LkjcAoysEkI",
+     "title": "Best Software for Streamlining Document Review Processes - Adobe Acrobat Studio (2025)",
+     "length": "4:58",
+     "meta": [
+      "1.6M views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "JQD5c8A_D2g",
+     "title": "7 Tips to Get More Out of OneNote",
+     "length": "8:40",
+     "meta": [
+      "1.4M views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "u7Tku3_RGPs",
+     "title": "Microsoft PowerPoint Tutorial - Beginners Level 1",
+     "length": "26:16",
+     "meta": [
+      "1.3M views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "hlDG90sbhQY",
+     "title": "Shotcut Video Editor Tutorial - Designed for Beginners",
+     "length": "24:42",
+     "meta": [
+      "1.2M views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "f1lTMzWygTA",
+     "title": "Microsoft Power Automate for Beginners: Start Automating Today!",
+     "length": "16:55",
+     "meta": [
+      "1.2M views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "DPZb3D0500I",
+     "title": "How to Use Google Hangouts - Detailed Tutorial",
+     "length": "14:11",
+     "meta": [
+      "1.2M views",
+      "10 years ago"
+     ]
+    },
+    {
+     "id": "vfskquGoeG4",
+     "title": "How to Combine Multiple Excel Sheets or Workbooks Seamlessly",
+     "length": "7:20",
+     "meta": [
+      "1M views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "47yu50CsH00",
+     "title": "Microsoft Excel Tutorial -  Beginners Level 3",
+     "length": "24:25",
+     "meta": [
+      "1M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "UcikK-9oP00",
+     "title": "How to use Microsoft Outlook - Tutorial for Beginners",
+     "length": "23:27",
+     "meta": [
+      "994K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "iRE5-NPHhHg",
+     "title": "Create a Group in the NEW Gmail",
+     "length": "3:10",
+     "meta": [
+      "982K views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "60EzhNLLhLM",
+     "title": "Krita 4.2 Beginners Tutorial - FREE Photoshop Alternative",
+     "length": "26:07",
+     "meta": [
+      "971K views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "5BhCVvFWEtE",
+     "title": "How to Use Google Sites - Tutorial for Beginners",
+     "length": "31:40",
+     "meta": [
+      "928K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "0jdX22qM8JA",
+     "title": "How to Make a Line Graph in Excel - From Simple to Scientific",
+     "length": "9:04",
+     "meta": [
+      "873K views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "r3dpzqttDuA",
+     "title": "How to use the NEW Microsoft Planner in Teams",
+     "length": "11:31",
+     "meta": [
+      "849K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "16nwB3P78GQ",
+     "title": "Use Notes on Your iPhone to Quickly Scan Documents",
+     "length": "2:32",
+     "meta": [
+      "837K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "cm3KyqbaMJA",
+     "title": "The New Google Forms - Detailed Tutorial",
+     "length": "22:34",
+     "meta": [
+      "820K views",
+      "10 years ago"
+     ]
+    },
+    {
+     "id": "7jF62HvHG3Q",
+     "title": "Say Goodbye to IF Statements in Excel with SWITCH",
+     "length": "7:45",
+     "meta": [
+      "764K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "edKDxJ7C8HE",
+     "title": "How to Use Windows 10 FREE Video Editor",
+     "length": "14:19",
+     "meta": [
+      "762K views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "ZthlSLYc5UQ",
+     "title": "10 Best Excel Tips for Beginners",
+     "length": "14:04",
+     "meta": [
+      "754K views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "l_r12b99TIg",
+     "title": "OpenShot Video Editor Tutorial - Designed for Beginners",
+     "length": "29:00",
+     "meta": [
+      "742K views",
+      "8 years ago"
+     ]
+    },
+    {
+     "id": "JlRfIUH8ENw",
+     "title": "Teach Online with Zoom - Beginners Tutorial",
+     "length": "11:15",
+     "meta": [
+      "728K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "Sxp8YjKu_Tc",
+     "title": "Microsoft Access Tutorial - Beginners Level 1 (Quick Start)",
+     "length": "26:21",
+     "meta": [
+      "680K views",
+      "4 years ago"
+     ]
+    }
+   ]
+  },
+  "SimonSezIT": {
+   "handle": "SimonSezIT",
+   "subs": "731K",
+   "video_count": null,
+   "latest": [
+    {
+     "id": "SHW3p1YcL6g",
+     "title": "How to Create a Modern List (and Use Templates) in SharePoint Online",
+     "length": "11:42",
+     "meta": [
+      "904",
+      "1d ago"
+     ]
+    },
+    {
+     "id": "2L8FS_Ai0y8",
+     "title": "Let Copilot Polish Your Writing in Word",
+     "length": "5:18",
+     "meta": [
+      "1.8K",
+      "2d ago"
+     ]
+    },
+    {
+     "id": "kKYFCdD_Bfo",
+     "title": "Inside Claude: A Beginner's Course",
+     "length": "37:44",
+     "meta": [
+      "2.3K",
+      "3d ago"
+     ]
+    },
+    {
+     "id": "f5IeZZskO1s",
+     "title": "How to Create Drop Down Lists in Excel (Dynamic and Dependent)",
+     "length": "23:01",
+     "meta": [
+      "1.7K",
+      "4d ago"
+     ]
+    },
+    {
+     "id": "M1RQlqDd0aY",
+     "title": "How to Create a Document Library in SharePoint Online",
+     "length": "4:58",
+     "meta": [
+      "1.4K",
+      "8d ago"
+     ]
+    },
+    {
+     "id": "ihGvD-I8rik",
+     "title": "How to Create Charts and PivotTables With Copilot in Excel",
+     "length": "6:40",
+     "meta": [
+      "1.8K",
+      "9d ago"
+     ]
+    },
+    {
+     "id": "ab5j_aVfnxs",
+     "title": "How to Use ChatGPT for Audit Prep, SOX Docs, and Tax Support",
+     "length": "5:11",
+     "meta": [
+      "1.5K",
+      "10d ago"
+     ]
+    },
+    {
+     "id": "KQUAmd4fIIo",
+     "title": "The Complete Guide to Dates and Times in Excel",
+     "length": "28:13",
+     "meta": [
+      "2.1K",
+      "11d ago"
+     ]
+    },
+    {
+     "id": "zE30NfrNv7o",
+     "title": "How to Manage Your Microsoft Profile in SharePoint Online",
+     "length": "4:15",
+     "meta": [
+      "1.5K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "_Mf1vY4LJF0",
+     "title": "How to Draft a Word Document With Copilot and a Reference Doc",
+     "length": "4:17",
+     "meta": [
+      "1.6K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "uUMUW5CwNq8",
+     "title": "How to Analyze a Balance Sheet With ChatGPT",
+     "length": "3:54",
+     "meta": [
+      "1.8K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "3y5ibv61Lfc",
+     "title": "Excel XLOOKUP Masterclass: Everything You Need in 25 Minutes",
+     "length": "26:04",
+     "meta": [
+      "3.2K",
+      "2w ago"
+     ]
+    },
+    {
+     "id": "ZJn62tXVXOA",
+     "title": "How to Sort, Filter, and Group List Views in SharePoint Online",
+     "length": "12:19",
+     "meta": [
+      "1.7K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "RMb91KmpPiE",
+     "title": "How to Summarize Email Threads With Copilot in Outlook",
+     "length": "6:41",
+     "meta": [
+      "2.5K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "VJk3i851D8E",
+     "title": "Stop Cleaning Data by Hand: Clean and Shape It in Power Query",
+     "length": "5:06",
+     "meta": [
+      "1.8K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "vFRbDywhdJY",
+     "title": "Let Excel Do Your Loan and Depreciation Math",
+     "length": "15:36",
+     "meta": [
+      "2.8K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "YcJIga1AtfQ",
+     "title": "How to Upload, Edit, and Collaborate on Documents in SharePoint Online",
+     "length": "6:15",
+     "meta": [
+      "2.2K",
+      "4w ago"
+     ]
+    },
+    {
+     "id": "nNS_aXAylRA",
+     "title": "Where to Find Copilot in Word, Excel, PowerPoint, and Outlook",
+     "length": "5:52",
+     "meta": [
+      "2.4K",
+      "4w ago"
+     ]
+    },
+    {
+     "id": "w2WSfbMUvUI",
+     "title": "Inside Excel 365: A 4-Hour Masterclass (2026)",
+     "length": "4:01:51",
+     "meta": [
+      "16K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "uvYQK54pQeE",
+     "title": "The $ Sign That Breaks Everyone's Excel Formulas",
+     "length": "12:28",
+     "meta": [
+      "2K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "9cqG4sXq8o0",
+     "title": "How to Access SharePoint Online and Explore the Modern Interface (Updated UI)",
+     "length": "7:28",
+     "meta": [
+      "1.9K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "yOP7cYRaXFM",
+     "title": "ChatGPT Prompts to Write Personalised Outreach in SECONDS",
+     "length": "11:20",
+     "meta": [
+      "1.3K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "QmS130kLNzM",
+     "title": "Find Any Lost Email in Seconds: Search in New Outlook",
+     "length": "8:51",
+     "meta": [
+      "1.9K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "F5xtJZIdZh4",
+     "title": "Navigate a Giant Excel Spreadsheet Without Getting Lost",
+     "length": "17:57",
+     "meta": [
+      "3.8K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "zmu6O53pedY",
+     "title": "Advanced Invoice Customization in QuickBooks Online (2026)",
+     "length": "4:34",
+     "meta": [
+      "1.8K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "B7qFDlEkf8s",
+     "title": "ChatGPT for Excel: One-Click Macros to Stop Doing the Same Task Twice",
+     "length": "4:31",
+     "meta": [
+      "2K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "1tlXhsSZSg4",
+     "title": "Save Your Searches Forever: Set Up Search Folders in New Outlook",
+     "length": "3:28",
+     "meta": [
+      "1.9K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "B7kzfLfrnRg",
+     "title": "Stop Typing Repetitive Data: Excel AutoFill From Basic to Advanced",
+     "length": "19:11",
+     "meta": [
+      "2.9K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "vclJNHkSY8k",
+     "title": "Stop Guessing Where Job Money Goes: Track Every Project Expense in QBO",
+     "length": "3:50",
+     "meta": [
+      "1.6K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "vignsO6Qifs",
+     "title": "ChatGPT Prompts to Write Better Emails in SECONDS",
+     "length": "11:42",
+     "meta": [
+      "1.8K",
+      "1mo ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "PlPgYOFJROI",
+     "title": "Microsoft Excel 2021/365 Tutorial: 3.5+ Hours of Advanced Excel Training Course",
+     "length": "3:43:41",
+     "meta": [
+      "2.1M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "TpOIGij43AA",
+     "title": "Inside Excel: Beginner to Advanced in One 5-Hour Course",
+     "length": "5:43:05",
+     "meta": [
+      "2.1M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "z2r-p7xc7c4",
+     "title": "Windows 10 Tutorial - 3.5 Hour Windows Guide + Windows 10 Tips",
+     "length": "3:33:34",
+     "meta": [
+      "1.6M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "DXOq1xiIaF0",
+     "title": "Excel Tutorial Beginner to Advanced - 12-Hour Excel Course",
+     "length": "11:55:34",
+     "meta": [
+      "1.5M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "-K357CmF0Xk",
+     "title": "The Complete QuickBooks Desktop 2021 Course for Beginners",
+     "length": "3:54:54",
+     "meta": [
+      "1.5M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "ZNGqeCcTu0Q",
+     "title": "Inside Excel 2019: A Complete Beginner's Guide",
+     "length": "3:03:16",
+     "meta": [
+      "1.3M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "nHuhojfjeUY",
+     "title": "Inside Jira: A Beginner's Guide to Managing Real Projects",
+     "length": "1:33:11",
+     "meta": [
+      "1.3M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "fbrkvnac3fs",
+     "title": "How to Use VLOOKUP to Compare Two Lists",
+     "length": "15:20",
+     "meta": [
+      "1.1M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "BrLQmJ1Vqk4",
+     "title": "Stop Cleaning Excel Data by Hand: Power Query for Beginners",
+     "length": "1:49:28",
+     "meta": [
+      "1M views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "DzTCFsdxMP4",
+     "title": "The 9-Hour Microsoft Office Course: Excel, Word & PowerPoint for Beginners",
+     "length": "9:04:30",
+     "meta": [
+      "1M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "kghcAk7l6eA",
+     "title": "Introduction to Data Analysis with Excel: 2-Hour Training Tutorial",
+     "length": "1:53:40",
+     "meta": [
+      "946K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "U_JohBDMur4",
+     "title": "Zoom Tutorial for Beginners: How to Use Zoom Video Conferencing",
+     "length": "39:04",
+     "meta": [
+      "878K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "LTWf8Ck8Dk8",
+     "title": "PowerPoint 2013 Training - Creating a Presentation - Part 1 - PowerPoint 2013 Tutorial (Office 2013)",
+     "length": "10:27",
+     "meta": [
+      "860K views",
+      "13 years ago"
+     ]
+    },
+    {
+     "id": "6aEN-SSSMz8",
+     "title": "QuickBooks Tutorial: QuickBooks 2020 Course for Beginners (QuickBooks Desktop 2020)",
+     "length": "4:23:17",
+     "meta": [
+      "834K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "dEMR-mdzMH4",
+     "title": "Microsoft PowerPoint Tutorial: 3-Hour PowerPoint Course - How to Use PowerPoint 2019",
+     "length": "3:31:36",
+     "meta": [
+      "829K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "8ffdXfriLPQ",
+     "title": "Working with Pivot Tables in Excel 2013 - Part 1 - Learn Excel Training Tutorial",
+     "length": "15:12",
+     "meta": [
+      "801K views",
+      "13 years ago"
+     ]
+    },
+    {
+     "id": "wy7Hj84MCeA",
+     "title": "Microsoft Word for Beginners: 4-Hour Training Course in Word 2021/365",
+     "length": "3:54:46",
+     "meta": [
+      "766K views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "qs2HzP9Q9eg",
+     "title": "Inside Word Templates: Build Your Own From Scratch (2026)",
+     "length": "12:59",
+     "meta": [
+      "747K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "k9eIwXXJyss",
+     "title": "OneNote Tutorial: Getting Started with Microsoft OneNote - 3.5 hour+ OneNote Class",
+     "length": "3:36:25",
+     "meta": [
+      "629K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "02-5BsJxqzU",
+     "title": "Excel PivotTables (2026): Beginner to Advanced",
+     "length": "3:25:48",
+     "meta": [
+      "596K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "WMJYjyFwhhQ",
+     "title": "How to Split Pages in Microsoft Word",
+     "length": "4:17",
+     "meta": [
+      "577K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "-CyKEJXrYTI",
+     "title": "Advanced Pivot Tables Tutorial in Excel - 2.5 Hour Pivot Table Excel Course",
+     "length": "2:43:53",
+     "meta": [
+      "532K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "-SQIa3ngLpA",
+     "title": "QuickBooks Online 2021 Tutorial: Beginners Course",
+     "length": "3:05:28",
+     "meta": [
+      "520K views",
+      "6 years ago"
+     ]
+    },
+    {
+     "id": "YISWJ-G7Zt4",
+     "title": "Alteryx Tutorial for Beginners - 2+ Hours of Alteryx Training & Alteryx Demo",
+     "length": "2:51:03",
+     "meta": [
+      "517K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "tdpWegAmZM0",
+     "title": "Microsoft SharePoint Online Tutorial - 1 Hour Crash Course",
+     "length": "1:04:08",
+     "meta": [
+      "498K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "CBRT_1dsK24",
+     "title": "How to Split Cells in Excel",
+     "length": "3:57",
+     "meta": [
+      "494K views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "sM0Lldwt7iA",
+     "title": "The Ultimate MS Excel Crash Course: 6-Hour Microsoft Excel 2016 Tutorial for Beginners",
+     "length": "6:01:56",
+     "meta": [
+      "494K views",
+      "7 years ago"
+     ]
+    },
+    {
+     "id": "idgT7Gjf0P0",
+     "title": "Excel Pivot Table: +2 Hrs Beginner Course",
+     "length": "2:39:56",
+     "meta": [
+      "461K views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "yJiygLKrwBc",
+     "title": "Highlight the Active Row - Microsoft Excel Quick Guide",
+     "length": "3:15",
+     "meta": [
+      "438K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "jBlmDSWlbE8",
+     "title": "Microsoft Visio 2019 Tutorial: Visio Crash Course!",
+     "length": "3:49:42",
+     "meta": [
+      "432K views",
+      "5 years ago"
+     ]
+    }
+   ]
+  },
+  "KenjiExplains": {
+   "handle": "KenjiExplains",
+   "subs": "976K",
+   "video_count": "403",
+   "latest": [
+    {
+     "id": "jSng9tg_uHk",
+     "title": "10 New Excel Features You Should Know About!",
+     "length": "14:41",
+     "meta": [
+      "54K",
+      "2d ago"
+     ]
+    },
+    {
+     "id": "47JEMf-KB8Q",
+     "title": "The Colon Trick That Makes Excel Formulas Smarter",
+     "length": "12:38",
+     "meta": [
+      "24K",
+      "5d ago"
+     ]
+    },
+    {
+     "id": "PxmvWAOksls",
+     "title": "Excel's NEW Dashboard Mode is Insane!",
+     "length": "12:59",
+     "meta": [
+      "213K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "7GpLIYdmxU8",
+     "title": "Send WhatsApp Messages From Excel Automatically",
+     "length": "11:38",
+     "meta": [
+      "117K",
+      "3w ago"
+     ]
+    },
+    {
+     "id": "8LAEp8Q8LyE",
+     "title": "Automate an Actuals vs Budget Report in Excel",
+     "length": "14:24",
+     "meta": [
+      "25K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "lJDN1JWUtiQ",
+     "title": "This NEW Excel Feature Changes Everything About Cells",
+     "length": "13:01",
+     "meta": [
+      "96K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "fVXnbZwIcXY",
+     "title": "Create a Google-Like Search Bar in Excel",
+     "length": "13:47",
+     "meta": [
+      "34K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "PCy3q6zln_Y",
+     "title": "Make an Automated Attendance Tracker in Excel + Free Template",
+     "length": "18:24",
+     "meta": [
+      "34K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "3GceuJe_PYc",
+     "title": "Make an Interactive Excel Dashboard From Scratch (Full Tutorial)",
+     "length": "29:35",
+     "meta": [
+      "153K",
+      "1mo ago"
+     ]
+    },
+    {
+     "id": "wePqTXepOSs",
+     "title": "I Rarely Use Pivot Tables Anymore…I Use This Instead",
+     "length": "13:03",
+     "meta": [
+      "184K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "gk4v9j2nHis",
+     "title": "Learn Statistics in Excel in 14 Minutes",
+     "length": "14:07",
+     "meta": [
+      "44K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "FQah43K9QOo",
+     "title": "Stop Using XLOOKUP & VLOOKUP. Try This Instead",
+     "length": "12:51",
+     "meta": [
+      "108K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "tVJvLI-BnmQ",
+     "title": "How to Forecast Revenue in Excel (5 Main Methods)",
+     "length": "17:55",
+     "meta": [
+      "17K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "Q9KxHeSySFo",
+     "title": "10 NEW Excel Copilot Features You Need to Know",
+     "length": "13:50",
+     "meta": [
+      "30K",
+      "2mo ago"
+     ]
+    },
+    {
+     "id": "WMDQrh2Sd10",
+     "title": "10 Genius Excel Tricks I Wish I Knew Sooner",
+     "length": "14:33",
+     "meta": [
+      "80K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "CeTHxeNssBc",
+     "title": "Master Data Analysis with AI in Just 11 Minutes",
+     "length": "11:04",
+     "meta": [
+      "35K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "vjOuIPeWWsA",
+     "title": "NEW Custom Skills in Excel Automate 90% of Your Work",
+     "length": "14:29",
+     "meta": [
+      "35K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "yZ13vSTtyE4",
+     "title": "Split Excel Sheets Into Separate Files Automatically",
+     "length": "11:24",
+     "meta": [
+      "24K",
+      "3mo ago"
+     ]
+    },
+    {
+     "id": "p_UE_viX9-k",
+     "title": "Turn an Excel Table Into a Website (Auto-Updates)",
+     "length": "12:12",
+     "meta": [
+      "44K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "DWqqemo0_rM",
+     "title": "I Automated My Entire Excel Workflow",
+     "length": "10:19",
+     "meta": [
+      "36K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "gJnMV75Bxhk",
+     "title": "How to Use Copilot in Excel: Full Tutorial 2026",
+     "length": "11:59",
+     "meta": [
+      "49K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "W-9CkK5bHmY",
+     "title": "Stop using PowerPoint! Try Claude Design Instead",
+     "length": "13:49",
+     "meta": [
+      "39K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "0yOV4m6Hc4E",
+     "title": "Make a Workflow Diagram in Excel",
+     "length": "13:01",
+     "meta": [
+      "24K",
+      "4mo ago"
+     ]
+    },
+    {
+     "id": "53dTbj0z1P8",
+     "title": "Make a Dynamic Student Report Card in Excel",
+     "length": "22:43",
+     "meta": [
+      "20K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "5H7Ah_yibOY",
+     "title": "New Claude for Investment Banking is INSANE",
+     "length": "14:48",
+     "meta": [
+      "54K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "1d5DuJoBZcI",
+     "title": "Master Claude for Excel in Just 10 Minutes",
+     "length": "10:59",
+     "meta": [
+      "46K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "SXArjc3Hw50",
+     "title": "Best Dashboard Design Tips to Impress Anyone!",
+     "length": "18:15",
+     "meta": [
+      "52K",
+      "5mo ago"
+     ]
+    },
+    {
+     "id": "kq6mUkBNAIE",
+     "title": "Excel Number Formatting Secrets (Most People Miss This)",
+     "length": "14:18",
+     "meta": [
+      "18K",
+      "6mo ago"
+     ]
+    },
+    {
+     "id": "gj88ZmYDfE8",
+     "title": "I Tested the Best AI Tools in Excel—The Results Surprised Me",
+     "length": "22:44",
+     "meta": [
+      "120K",
+      "6mo ago"
+     ]
+    },
+    {
+     "id": "yK3m-36fOz8",
+     "title": "Stop Wasting Time in Excel: You’re Missing These 20 Shortcuts",
+     "length": "15:16",
+     "meta": [
+      "55K",
+      "6mo ago"
+     ]
+    }
+   ],
+   "popular": [
+    {
+     "id": "_g5roKHj95o",
+     "title": "Master Data Analysis on Excel in Just 10 Minutes",
+     "length": "11:32",
+     "meta": [
+      "3.4M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "-jxVa0QenlE",
+     "title": "Day in the Life of a Goldman Sachs Investment Banking Intern NYC",
+     "length": "11:19",
+     "meta": [
+      "2M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "UXzOlBI_Zk0",
+     "title": "EASILY Make an Automated Data Entry Form in Excel",
+     "length": "14:52",
+     "meta": [
+      "2M views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "jeYjtEX3RAE",
+     "title": "Make an Awesome Excel Dashboard in Just 15 Minutes",
+     "length": "15:27",
+     "meta": [
+      "1.9M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "HXJ34-iN5H4",
+     "title": "Can You Pass This Excel Interview Test?",
+     "length": "11:20",
+     "meta": [
+      "1.6M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "jxq4-KSB_OA",
+     "title": "Master Data Cleaning Essentials on Excel in Just 10 Minutes",
+     "length": "10:16",
+     "meta": [
+      "1.5M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "gLULdxrS-CU",
+     "title": "Discounted Cash Flow | DCF Model Step by Step Guide",
+     "length": "21:42",
+     "meta": [
+      "1.5M views",
+      "5 years ago"
+     ]
+    },
+    {
+     "id": "1y40xTIEKbs",
+     "title": "Make This Awesome Gantt Chart in Excel (for Project Management)",
+     "length": "17:13",
+     "meta": [
+      "1.4M views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "lfW8Z0KDpAI",
+     "title": "20 Excel Shortcuts to Save You HOURS of Work",
+     "length": "13:01",
+     "meta": [
+      "1.4M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "IZY0SpSpYTM",
+     "title": "Learn Excel MACROS in 10 Minutes Using Real World Examples",
+     "length": "9:13",
+     "meta": [
+      "1.3M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "66WChsYJ8C4",
+     "title": "Build a Dynamic 3 Statement Financial Model From Scratch",
+     "length": "32:26",
+     "meta": [
+      "1.3M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "MeBYShlqsak",
+     "title": "Top 10 Essential Excel Formulas for Analysts in 2026",
+     "length": "13:39",
+     "meta": [
+      "1.3M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "rHvwsYL9vhk",
+     "title": "Master the IF Formula in Excel (Beginner to Pro)",
+     "length": "11:16",
+     "meta": [
+      "1.2M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "nkmHqs1I_z0",
+     "title": "Master Power BI Essentials in Just 15 minutes",
+     "length": "14:16",
+     "meta": [
+      "1.1M views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "9uFKAwIa3V0",
+     "title": "Build a Dynamic Budget vs Actuals Dashboard on Excel (Variance Analysis)",
+     "length": "16:08",
+     "meta": [
+      "1M views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "weTmydM3fIE",
+     "title": "TOP 10 Excel Formulas to Make You a PRO User",
+     "length": "17:00",
+     "meta": [
+      "957K views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "YWJ1OIfQakQ",
+     "title": "Learn Excel VBA to Automate Anything",
+     "length": "14:02",
+     "meta": [
+      "953K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "3MdPSHkyfdI",
+     "title": "The Ultimate LOOKUP Guide (XLOOKUP, VLOOKUP, HLOOKUP and more)",
+     "length": "12:44",
+     "meta": [
+      "940K views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "MnPVfxOTvvk",
+     "title": "Master Pivot Tables in 10 Minutes (Using Real Examples)",
+     "length": "11:33",
+     "meta": [
+      "780K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "GW6ZjK_9H6A",
+     "title": "Make an Interactive Excel Dashboard in 4 Simple Steps!",
+     "length": "19:41",
+     "meta": [
+      "724K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "_ede9e5qDIM",
+     "title": "EASILY Combine Multiple Excel Sheets Into One With This Trick",
+     "length": "8:48",
+     "meta": [
+      "686K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "SNYMVfVklH0",
+     "title": "How to Move Data Automatically Between Excel Files",
+     "length": "11:37",
+     "meta": [
+      "679K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "Al0viFDqNn4",
+     "title": "Learn Excel Power Query to Automate Boring Tasks",
+     "length": "8:39",
+     "meta": [
+      "679K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "fJ7-7irXah8",
+     "title": "Make a Custom Sidebar in Excel",
+     "length": "12:12",
+     "meta": [
+      "678K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "a4WbzvYwAUI",
+     "title": "Make a Search Bar in Excel to Find Anything!",
+     "length": "10:35",
+     "meta": [
+      "660K views",
+      "3 years ago"
+     ]
+    },
+    {
+     "id": "xQk9qVSBFqo",
+     "title": "Use This Trick to Automate Any Excel Task (Better Than Macros)",
+     "length": "10:53",
+     "meta": [
+      "657K views",
+      "1 year ago"
+     ]
+    },
+    {
+     "id": "oBs4GoubFcY",
+     "title": "Excel Financial Modeling | Sensitivity & Scenario Analysis",
+     "length": "14:20",
+     "meta": [
+      "634K views",
+      "4 years ago"
+     ]
+    },
+    {
+     "id": "cu8WiwMwZfI",
+     "title": "Try The NEW GROUPBY Function Instead of Pivot Tables",
+     "length": "12:08",
+     "meta": [
+      "617K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "HOmVlf6Bm2g",
+     "title": "Make Excel Formulas Dynamic with the Hash Sign",
+     "length": "10:54",
+     "meta": [
+      "608K views",
+      "2 years ago"
+     ]
+    },
+    {
+     "id": "b-K1jUY3jDs",
+     "title": "Advanced Pivot Table Tricks ONLY Experts Know",
+     "length": "9:39",
+     "meta": [
+      "583K views",
+      "4 years ago"
+     ]
+    }
+   ]
+  },
+  "AndyStapleton": {
+   "handle": "AndyStapleton",
+   "subs": "4",
+   "video_count": "2",
+   "latest": [
+    {
+     "id": "Kk-8tLxL93c",
+     "title": "Foothills parkway Ride  PT2",
+     "length": "8:51",
+     "meta": [
+      "33",
+      "11y ago"
+     ]
+    },
+    {
+     "id": "mcHuwyAkIIQ",
+     "title": "Foothills Parkway ride Debbie, Jim , Agustin , Martha 6/28/2015",
+     "length": "0:32",
+     "meta": [
+      "21",
+      "11y ago"
+     ]
+    }
+   ],
+   "popular": [],
+   "popular_note": "no Popular chip token found"
+  }
+ }
+}

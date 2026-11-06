@@ -1,0 +1,123 @@
+== LeilaGharani subs=3.09M videos=652 err=None
+  latest: n=30 median=10:31 min=1:03 max=27:01
+  popular: n=30 median=11:57 min=5:05 max=36:03 
+   P 6:23 | ['7.2M views', '5 years ago'] | What Your Boss Can TRACK About YOU with Microsoft Teams
+   P 11:17 | ['6.8M views', '5 years ago'] | 3 Cool Effects You Did NOT Think are Possible in PowerPoint | Morph
+   P 5:05 | ['6.2M views', '4 years ago'] | Do NOT Shut Down Your Computer! (here's why)
+   P 14:37 | ['4.8M views', '6 years ago'] | How to Use OneNote Effectively (Stay organized with little effort!)
+   P 36:03 | ['4.5M views', '1 year ago'] | Easiest Rubik's Cube Tutorial You'll EVER Need!
+   P 13:22 | ['4.4M views', '6 years ago'] | Excel Pivot Table EXPLAINED in 10 Minutes (Productivity tips included!)
+== excelisfun subs=1.36M videos=3,800 err=None
+  latest: n=30 median=5:59 min=0:39 max=113:08
+  popular: n=30 median=19:06 min=2:13 max=224:08 
+   P 2:44:10 | ['5.4M views', '13 years ago'] | Excel for Accounting: Formulas, VLOOKUP & INDEX, PivotTables, Recorded Macros, Charts, Key
+   P 1:08:03 | ['2.5M views', '14 years ago'] | Excel VLOOKUP Function - All You Need To Know
+   P 55:05 | ['2.2M views', '15 years ago'] | Tour Of Excel: Formulas, Formatting, Sort, Filter, PivotTables, Charts, Keyboards
+   P 55:13 | ['2M views', '14 years ago'] | Excel Data Analysis: Sort, Filter, PivotTable, Formulas (25 Examples): HCC Professional Da
+   P 1:02:55 | ['1.8M views', '9 years ago'] | Excel Basics 1: Introduction To Excel 1: Formatting, Formulas, Cell References, Page Setup
+   P 19:06 | ['1.2M views', '15 years ago'] | Excel Magic Trick 783: Date Functions & Formulas (17 Examples)
+== KevinStratvert subs=4.49M videos=None err=None
+  latest: n=30 median=9:24 min=1:52 max=28:28
+  popular: n=30 median=11:39 min=3:15 max=63:21 
+   P 5:56 | ['7.9M views', '4 years ago'] | 🎦 How to Watch Movies for FREE
+   P 16:17 | ['7.8M views', '3 years ago'] | Excel Tutorial for Beginners
+   P 14:47 | ['7M views', '4 years ago'] | 🎬 BEST CapCut Video Editing Tips and Tricks
+   P 9:24 | ['7M views', '7 years ago'] | How to Get Microsoft Office for Free
+   P 3:15 | ['5M views', '7 years ago'] | How to Convert PDF to Word
+   P 13:36 | ['5M views', '7 years ago'] | Pivot Table Excel Tutorial
+== JeffSu subs=1.94M videos=318 err=None
+  latest: n=30 median=13:34 min=8:12 max=21:18
+  popular: n=30 median=9:27 min=6:27 max=18:55 
+   P 10:09 | ['5.6M views', '1 year ago'] | AI Agents, Clearly Explained
+   P 8:37 | ['4.4M views', '5 years ago'] | Write an Incredible Resume: 5 Golden Rules!
+   P 9:18 | ['4M views', '2 years ago'] | Google’s AI Course for Beginners (in 10 minutes)!
+   P 8:30 | ['3.9M views', '3 years ago'] | Master the Perfect ChatGPT Prompt Formula (in just 8 minutes)!
+   P 10:12 | ['3.6M views', '2 years ago'] | 99% of Beginners Don't Know the Basics of AI
+   P 7:26 | ['3.1M views', '5 years ago'] | Write an Amazing Cover Letter: 3 Golden Rules (Template included)
+== TinaHuang1 subs=1.37M videos=383 err=None
+  latest: n=30 median=20:24 min=10:32 max=52:42
+  popular: n=30 median=15:53 min=7:13 max=62:17 
+   P 13:27 | ['3.4M views', '5 years ago'] | How I would learn to code (if I could start over)
+   P 1:02:17 | ['3.1M views', '1 year ago'] | Financial Literacy In 63 Minutes
+   P 15:53 | ['2.9M views', '5 years ago'] | How I consistently study with a full time job (9 months in and still going strong)
+   P 22:00 | ['2.3M views', '3 years ago'] | How to learn to code FAST using ChatGPT (it's a game changer seriously)
+   P 16:14 | ['2.3M views', '5 years ago'] | How to self study technical things
+   P 20:17 | ['2.3M views', '1 year ago'] | Google's 9 Hour AI Prompt Engineering Course In 20 Minutes
+== futurepedia_io subs=767K videos=239 err=None
+  latest: n=30 median=16:15 min=7:35 max=40:52
+  popular: n=30 median=18:55 min=5:36 max=57:23 
+   P 25:58 | ['Futurepedia and AI Agent Lab', '4.5M views', '1 year ago'] | From Zero to Your First AI Agent in 25 Minutes (No Coding)
+   P 22:51 | ['2.2M views', '2 years ago'] | 23 AI Tools You Won't Believe are Free
+   P 11:46 | ['1.9M views', '3 years ago'] | 10 Free AI Animation Tools: Bring Images to Life
+   P 12:14 | ['1.5M views', '3 years ago'] | I Tried 200 AI Tools, These are the Best
+   P 16:02 | ['1.1M views', '2 years ago'] | 10 AI Animation Tools You Won’t Believe are Free
+   P 29:00 | ['1.1M views', '1 year ago'] | You’re Not Behind (Yet): How to Learn AI in 29 Minutes
+== SkillLeapAI subs=343K videos=390 err=None
+  latest: n=30 median=14:33 min=11:14 max=24:23
+  popular: n=30 median=10:50 min=3:53 max=28:15 
+   P 9:50 | ['2.7M views', '4 years ago'] | Oculus Quest 2 Unboxing, Setup and Review
+   P 12:13 | ['1.3M views', '5 years ago'] | How to Use Telegram
+   P 6:27 | ['1.2M views', '3 years ago'] | I Discovered The Perfect ChatGPT Prompt Formula
+   P 10:50 | ['1.1M views', '6 years ago'] | How Use Discord - Mobile App Beginner's Guide
+   P 12:16 | ['820K views', '10 months ago'] | The Most Underrated AI Tool for 2026? Genspark Reviewed @Genspark
+   P 6:07 | ['616K views', '6 years ago'] | How to Add Custom Widgets to iPhone in iOS 14
+== aiadvantage subs=493K videos=834 err=None
+  latest: n=30 median=12:43 min=2:38 max=30:26
+  popular: n=30 median=7:56 min=2:05 max=30:26 
+   P 2:23 | ['5.4M views', '3 years ago'] | How To Use ChatGPT by OpenAI For Beginners
+   P 2:05 | ['2.2M views', '3 years ago'] | How To Generate INSANE AI Art For Beginners (Midjourney)
+   P 21:58 | ['878K views', '2 years ago'] | 26 Incredible Use Cases for the New GPT-4o
+   P 5:19 | ['821K views', '3 years ago'] | 5 Secrets to Writing with Chat GPT (Use Responsibly)
+   P 14:25 | ['511K views', '3 years ago'] | ChatGPT in Python for Beginners - Build A Chatbot
+   P 4:21 | ['488K views', '1 year ago'] | How to Make & Edit Images with ChatGPT for Beginners
+== mreflow subs=1.03M videos=832 err=None
+  latest: n=30 median=29:31 min=18:17 max=38:58
+  popular: n=30 median=21:23 min=12:26 max=38:59 
+   P 36:14 | ['1.5M views', '2 years ago'] | 21 Mobile AI Apps You Won't Believe Are Free
+   P 21:23 | ['1.2M views', '3 years ago'] | This Is Better Than ChatGPT (With Prompting Guide)
+   P 14:40 | ['919K views', '3 years ago'] | Creating AI Generated Logos Using MidJourney
+   P 13:40 | ['812K views', '3 years ago'] | AI's Most Insane Week - Things Will Never Be The Same
+   P 24:13 | ['793K views', '3 years ago'] | Make A Movie with AI: It's Crazy What We Can Do!
+   P 17:30 | ['692K views', '3 years ago'] | Like MidJourney But Unlimited Free Image Generations!
+== ExcelCampus subs=712K videos=771 err=None
+  latest: n=30 median=9:51 min=6:31 max=36:10
+  popular: n=30 median=8:29 min=1:53 max=21:50 
+   P 14:48 | ['15M views', '11 years ago'] | Introduction to Pivot Tables, Charts, and Dashboards in Excel (Part 1)
+   P 14:48 | ['3.2M views', '11 years ago'] | Introduction to Pivot Tables, Charts, and Dashboards (Part 2)
+   P 21:50 | ['2.8M views', '7 years ago'] | Excel Vlookup Tutorial - Everything You Need To Know
+   P 15:19 | ['2.6M views', '11 years ago'] | How to Create a Dashboard Using Pivot Tables and Charts in Excel (Part 3)
+   P 12:48 | ['1.9M views', '8 years ago'] | How to Create Drop Down Lists in Cells - The Complete Excel Guide
+   P 19:28 | ['1.7M views', '7 years ago'] | How To Use Index Match As An Alternative To Vlookup
+== MyOnlineTrainingHub subs=883K videos=456 err=None
+  latest: n/a
+  popular: n/a no Popular chip token found
+== TeachersTech subs=1.2M videos=568 err=None
+  latest: n=30 median=12:38 min=7:28 max=22:23
+  popular: n=30 median=16:55 min=2:32 max=32:49 
+   P 32:49 | ['13M views', '8 years ago'] | Microsoft Excel Tutorial -  Beginners Level 1
+   P 11:33 | ['2.7M views', '6 years ago'] | How to Use Google Meet - Detailed Tutorial
+   P 29:08 | ['2.6M views', '8 years ago'] | Microsoft Word Tutorial - Beginners Level 1
+   P 22:11 | ['2.6M views', '7 years ago'] | Microsoft Excel Tutorial - Beginners Level 2
+   P 24:14 | ['2.6M views', '6 years ago'] | How to Use Google Classroom - Tutorial for Beginners
+   P 11:35 | ['2.1M views', '6 years ago'] | Vlookup Function in Excel for Beginners
+== SimonSezIT subs=731K videos=None err=None
+  latest: n=30 median=7:28 min=3:28 max=241:51
+  popular: n=30 median=183:16 min=3:15 max=715:34 
+   P 3:43:41 | ['2.1M views', '4 years ago'] | Microsoft Excel 2021/365 Tutorial: 3.5+ Hours of Advanced Excel Training Course
+   P 5:43:05 | ['2.1M views', '4 years ago'] | Inside Excel: Beginner to Advanced in One 5-Hour Course
+   P 3:33:34 | ['1.6M views', '6 years ago'] | Windows 10 Tutorial - 3.5 Hour Windows Guide + Windows 10 Tips
+   P 11:55:34 | ['1.5M views', '3 years ago'] | Excel Tutorial Beginner to Advanced - 12-Hour Excel Course
+   P 3:54:54 | ['1.5M views', '5 years ago'] | The Complete QuickBooks Desktop 2021 Course for Beginners
+   P 3:03:16 | ['1.3M views', '6 years ago'] | Inside Excel 2019: A Complete Beginner's Guide
+== KenjiExplains subs=976K videos=403 err=None
+  latest: n=30 median=13:50 min=10:19 max=29:35
+  popular: n=30 median=12:12 min=8:39 max=32:26 
+   P 11:32 | ['3.4M views', '3 years ago'] | Master Data Analysis on Excel in Just 10 Minutes
+   P 11:19 | ['2M views', '5 years ago'] | Day in the Life of a Goldman Sachs Investment Banking Intern NYC
+   P 14:52 | ['2M views', '2 years ago'] | EASILY Make an Automated Data Entry Form in Excel
+   P 15:27 | ['1.9M views', '3 years ago'] | Make an Awesome Excel Dashboard in Just 15 Minutes
+   P 11:20 | ['1.6M views', '3 years ago'] | Can You Pass This Excel Interview Test?
+   P 10:16 | ['1.5M views', '3 years ago'] | Master Data Cleaning Essentials on Excel in Just 10 Minutes
+== AndyStapleton subs=4 videos=2 err=None
+  latest: n=2 median=8:51 min=0:32 max=8:51
+  popular: n/a no Popular chip token found
