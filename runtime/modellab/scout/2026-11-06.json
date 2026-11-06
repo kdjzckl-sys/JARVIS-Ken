@@ -1,40 +1,40 @@
 {
   "date": "2026-11-06",
-  "generated_at": "2026-11-06T15:57:31.657Z",
-  "dry": true,
+  "generated_at": "2026-11-06T16:01:50.187Z",
+  "dry": false,
   "last_bench": "2026-08-31T01-41-36",
   "providers": {
     "nvidia": {
       "ok": true,
       "count": 84,
-      "ms": 475,
+      "ms": 336,
       "added": [],
-      "removed": [],
-      "first_seen": true
+      "removed": [
+        "meta/llama-3.2-11b-vision-instruct"
+      ]
     },
     "mistral": {
       "ok": true,
       "count": 55,
-      "ms": 436,
+      "ms": 526,
       "added": [],
-      "removed": [],
-      "first_seen": true
+      "removed": []
     },
     "cerebras": {
       "ok": true,
       "count": 2,
-      "ms": 334,
+      "ms": 109,
       "added": [],
-      "removed": [],
-      "first_seen": true
+      "removed": []
     },
     "gemini": {
       "ok": true,
       "count": 61,
-      "ms": 215,
-      "added": [],
-      "removed": [],
-      "first_seen": true
+      "ms": 172,
+      "added": [
+        "gemini-omni-1.2-flash"
+      ],
+      "removed": []
     }
   },
   "cockpit": [
@@ -91,25 +91,12 @@
         "candidate"
       ],
       "pinned": true,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.1-flash-lite",
-      "key_env": null,
-      "roles": [
-        "fleet:midas",
-        "fleet:ultron",
-        "fleet:structuro"
-      ],
-      "pinned": true,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 207,
+      "listed": true,
+      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
     },
     {
       "provider": "mistral",
@@ -120,27 +107,12 @@
         "candidate"
       ],
       "pinned": true,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
-      "key_env": null,
-      "roles": [
-        "fleet:ferrari",
-        "fleet:bugatti",
-        "fleet:bmw",
-        "fleet:ford",
-        "fleet:vision"
-      ],
-      "pinned": true,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 1397,
+      "listed": true,
+      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
     },
     {
       "provider": "mistral",
@@ -154,10 +126,213 @@
         "candidate"
       ],
       "pinned": true,
-      "alive": null,
-      "kind": "not_probed",
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 213,
+      "listed": true,
+      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "provider": "mistral",
+      "model": "codestral-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 311,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "mistral",
+      "model": "ministral-14b-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 509,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "key_env": "MISTRAL_API_KEY",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 183,
+      "listed": true,
+      "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "key_env": null,
+      "roles": [
+        "fleet:midas",
+        "fleet:ultron",
+        "fleet:structuro"
+      ],
+      "pinned": true,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 892,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "key_env": null,
+      "roles": [
+        "fleet:ferrari",
+        "fleet:bugatti",
+        "fleet:bmw",
+        "fleet:ford",
+        "fleet:vision"
+      ],
+      "pinned": true,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 778,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-flash-latest",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "hang",
       "status": 0,
-      "ms": 0
+      "ms": 45016,
+      "listed": true,
+      "error": "no answer in 45000ms"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-flash-lite-latest",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 750,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-pro-latest",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "rate_limited",
+      "status": 429,
+      "ms": 140,
+      "listed": true,
+      "error": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: "
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 467,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 1728,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 642,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 6949,
+      "listed": true,
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.7-flash",
+      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "roles": [
+        "candidate"
+      ],
+      "pinned": false,
+      "alive": false,
+      "kind": "hang",
+      "status": 0,
+      "ms": 45009,
+      "listed": true,
+      "error": "no answer in 45000ms"
     },
     {
       "provider": "nvidia",
@@ -169,10 +344,12 @@
         "cockpit:/api/markets/ask"
       ],
       "pinned": true,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 9385,
+      "listed": true,
+      "error": null
     },
     {
       "provider": "nvidia",
@@ -182,10 +359,12 @@
         "cockpit:/api/trainer/rep"
       ],
       "pinned": true,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
+      "alive": false,
+      "kind": "gone",
+      "status": 410,
+      "ms": 63,
+      "listed": false,
+      "error": "{\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'meta/llama-3.3-70b-instruct' has reached its end of life on 2026-08-26T09:00:00Z and is n"
     },
     {
       "provider": "nvidia",
@@ -195,10 +374,12 @@
         "candidate"
       ],
       "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 7028,
+      "listed": true,
+      "error": null
     },
     {
       "provider": "nvidia",
@@ -208,10 +389,12 @@
         "candidate"
       ],
       "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 99,
+      "listed": true,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ac74040f-9fc9-4c5e-ac74-279ba5161d69': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'"
     },
     {
       "provider": "nvidia",
@@ -221,10 +404,12 @@
         "candidate"
       ],
       "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
+      "alive": true,
+      "kind": "ok",
+      "status": 200,
+      "ms": 2217,
+      "listed": true,
+      "error": null
     },
     {
       "provider": "nvidia",
@@ -234,10 +419,12 @@
         "candidate"
       ],
       "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 38,
+      "listed": true,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '2b2dcd47-c858-425a-9c04-4cacf2eac993': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'"
     },
     {
       "provider": "nvidia",
@@ -247,10 +434,12 @@
         "candidate"
       ],
       "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
+      "alive": false,
+      "kind": "hang",
       "status": 0,
-      "ms": 0
+      "ms": 45027,
+      "listed": true,
+      "error": "no answer in 45000ms"
     },
     {
       "provider": "nvidia",
@@ -260,10 +449,12 @@
         "candidate"
       ],
       "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 38,
+      "listed": true,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '00bdd0a7-e38f-4423-9007-c4d8730a3f78': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'"
     },
     {
       "provider": "nvidia",
@@ -273,62 +464,12 @@
         "candidate"
       ],
       "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "mistral",
-      "model": "codestral-latest",
-      "key_env": "MISTRAL_API_KEY",
-      "roles": [
-        "candidate"
-      ],
-      "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "mistral",
-      "model": "ministral-14b-latest",
-      "key_env": "MISTRAL_API_KEY",
-      "roles": [
-        "candidate"
-      ],
-      "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "mistral",
-      "model": "mistral-small-latest",
-      "key_env": "MISTRAL_API_KEY",
-      "roles": [
-        "candidate"
-      ],
-      "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "cerebras",
-      "model": "gpt-oss-120b",
-      "key_env": "CEREBRAS_API_KEY",
-      "roles": [
-        "candidate"
-      ],
-      "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
+      "alive": false,
+      "kind": "gone",
+      "status": 404,
+      "ms": 54,
+      "listed": true,
+      "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '316490c6-f1ed-41f9-9da8-3fa9e885653b': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'"
     },
     {
       "provider": "cerebras",
@@ -338,119 +479,87 @@
         "candidate"
       ],
       "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
+      "alive": false,
+      "kind": "http",
+      "status": 402,
+      "ms": 84,
+      "listed": true,
+      "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}"
     },
     {
-      "provider": "gemini",
-      "model": "gemini-flash-latest",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
+      "provider": "cerebras",
+      "model": "gpt-oss-120b",
+      "key_env": "CEREBRAS_API_KEY",
       "roles": [
         "candidate"
       ],
       "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-flash-lite-latest",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "roles": [
-        "candidate"
-      ],
-      "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-pro-latest",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "roles": [
-        "candidate"
-      ],
-      "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.1-flash-lite",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "roles": [
-        "candidate"
-      ],
-      "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.5-flash",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "roles": [
-        "candidate"
-      ],
-      "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "roles": [
-        "candidate"
-      ],
-      "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.6-flash",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "roles": [
-        "candidate"
-      ],
-      "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
-    },
-    {
-      "provider": "gemini",
-      "model": "gemini-3.7-flash",
-      "key_env": "GOOGLE_API_KEY_MERCEDES",
-      "roles": [
-        "candidate"
-      ],
-      "pinned": false,
-      "alive": null,
-      "kind": "not_probed",
-      "status": 0,
-      "ms": 0
+      "alive": false,
+      "kind": "http",
+      "status": 402,
+      "ms": 96,
+      "listed": true,
+      "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}"
     }
   ],
-  "broken": [],
-  "best": [],
-  "bench_queue": [],
+  "broken": [
+    {
+      "provider": "nvidia",
+      "model": "meta/llama-3.3-70b-instruct",
+      "kind": "gone",
+      "roles": [
+        "cockpit:/api/trainer/rep"
+      ]
+    }
+  ],
+  "best": [
+    {
+      "ref": "mistral:ministral-14b-latest",
+      "ms": 509,
+      "det_pass": 1,
+      "det_n": 3,
+      "bench": "2026-08-30T18-28-42",
+      "roles": [
+        "candidate"
+      ]
+    },
+    {
+      "ref": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "ms": 2217,
+      "det_pass": 1,
+      "det_n": 3,
+      "bench": "2026-08-30T18-28-42",
+      "roles": [
+        "candidate"
+      ]
+    },
+    {
+      "ref": "nvidia:google/gemma-4-31b-it",
+      "ms": 7028,
+      "det_pass": null,
+      "det_n": 0,
+      "bench": null,
+      "roles": [
+        "candidate"
+      ]
+    },
+    {
+      "ref": "nvidia:google/diffusiongemma-26b-a4b-it",
+      "ms": 9385,
+      "det_pass": null,
+      "det_n": 0,
+      "bench": null,
+      "roles": [
+        "cockpit:/api/interview/prep",
+        "cockpit:/api/lambo/script",
+        "cockpit:/api/markets/ask"
+      ]
+    }
+  ],
+  "bench_queue": [
+    "nvidia:google/gemma-4-31b-it",
+    "nvidia:google/diffusiongemma-26b-a4b-it"
+  ],
   "mirror_drift": [
     {
       "agent": "aston",
@@ -463,5 +572,7 @@
       "real": "mistral-medium-latest"
     }
   ],
-  "alerts": []
+  "alerts": [
+    "ALERT: MODEL PIN BROKEN (2026-11-06) - meta/llama-3.3-70b-instruct (gone 410) -> cockpit:/api/trainer/rep. Digest: runtime/modellab/scout/2026-11-06.md"
+  ]
 }
