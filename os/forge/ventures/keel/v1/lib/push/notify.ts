@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { type Db, type Queryable, withUser } from "../db/client";
-import type { PushPayload, PushSender } from "./sender";
+import { type PushPayload, type PushSender, draftedPayload } from "./sender";
 
 // Notification types, the user's switches for them, quiet hours, and the copy of every push.
 //
@@ -149,9 +149,8 @@ function plural(n: number, one: string, many: string): string {
   return `${n} ${n === 1 ? one : many}`;
 }
 
-export function decisionsPayload(count: number): PushPayload {
-  return { title: "Keel", body: `${plural(count, "decision", "decisions")} drafted, nothing sent.`, tag: "keel-drafts", url: "/" };
-}
+/** "3 decisions drafted, nothing sent." (the copy predates this file and stays in sender.ts). */
+export const decisionsPayload = draftedPayload;
 
 export function morningBriefPayload(waiting: number, followUps: number): PushPayload {
   const parts = [`${plural(waiting, "decision", "decisions")} waiting`];
