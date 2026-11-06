@@ -1,0 +1,345 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import {
+  type PushSupport,
+  b64urlToBytes,
+  installEvent,
+  isIos,
+  isStandalone,
+  onInstallChange,
+  promptInstall,
+  pushSupport,
+} from "@/lib/client/device";
+import type { NotificationPrefs, SwitchableKind } from "@/lib/push/notify";
+import { ShareGlyph } from "./InstallPrompt";
+import { Icon } from "./Icons";
+
+// Notifications: this device's push subscription (on, off, test), which kinds Keel may push, and
+// quiet hours. The subscription is per device; the switches and quiet hours are per account.
+
+type DeviceState = "checking" | "dev" | "unconfigured" | "denied" | "off" | "on" | PushSupport;
+
+const KINDS: Array<{ kind: SwitchableKind; label: string; when: string }> = [
+  { kind: "decisions", label: "Decisions drafted", when: "After a read that drafted something: how many, never what." },
+  { kind: "morning_brief", label: "Morning brief", when: "Once, between 7 and noon, if anything is waiting on you." },
+  { kind: "awaiting_reply", label: "Follow-ups waiting", when: "Once, between 4 and 8 pm, if a thread you sent still has no reply." },
+  { kind: "weekly_receipt", label: "Weekly receipt", when: "Sunday evening: drafts, opened in Gmail, held, killed, and sent by Keel: 0." },
+];
+
+const PROD = process.env.NODE_ENV === "production";
+
+function toTime(min: number | null, fallback: string): string {
+  if (min === null) return fallback;
+  return `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+}
+
+function toMin(t: string): number | null {
+  const m = /^(\d{2}):(\d{2})$/.exec(t);
+  if (!m) return null;
+  const v = Number(m[1]) * 60 + Number(m[2]);
+  return v >= 0 && v < 1440 ? v : null;
+}
+
+async function send(url: string, method: string, body: unknown): Promise<Response> {
+  return fetch(url, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+}
+
+export function NotificationSettings({
+  vapidPublicKey,
+  initialPrefs,
+  timeZone,
+}: {
+  vapidPublicKey: string | null;
+  initialPrefs: NotificationPrefs;
+  timeZone: string;
+}) {
+  const [device, setDevice] = useState<DeviceState>("checking");
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [prefs, setPrefs] = useState<NotificationPrefs>(initialPrefs);
+  const [quietOn, setQuietOn] = useState(initialPrefs.quiet_start_min !== null);
+  const [quietFrom, setQuietFrom] = useState(toTime(initialPrefs.quiet_start_min, "22:00"));
+  const [quietTo, setQuietTo] = useState(toTime(initialPrefs.quiet_end_min, "07:00"));
+  const [saveNote, setSaveNote] = useState("");
+  const [canInstall, setCanInstall] = useState(false);
+  const [installed, setInstalled] = useState(false);
+  const [ios, setIos] = useState(false);
+
+  const refresh = useCallback(async () => {
+    setInstalled(isStandalone());
+    setIos(isIos());
+    setCanInstall(!!installEvent());
+    if (!PROD) return setDevice("dev");
+    const support = pushSupport();
+    if (support !== "supported") return setDevice(support);
+    if (!vapidPublicKey) return setDevice("unconfigured");
+    if (Notification.permission === "denied") return setDevice("denied");
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (sub) {
+      // Re-register what the browser holds: an idempotent upsert that also heals a subscription the
+      // server dropped (an expiry, a 410) or one the browser rotated.
+      const res = await send("/api/push/subscribe", "POST", sub.toJSON()).catch(() => null);
+      setDevice(res?.ok ? "on" : "off");
+    } else setDevice("off");
+  }, [vapidPublicKey]);
+
+  useEffect(() => {
+    void refresh();
+    return onInstallChange(() => setCanInstall(!!installEvent()));
+  }, [refresh]);
+
+  async function turnOn() {
+    if (!vapidPublicKey) return;
+    setBusy(true);
+    setNote("");
+    try {
+      // iOS only shows the permission prompt from a tap: this handler is that tap.
+      const permission = await Notification.requestPermission();
+      if (permission !== "granted") {
+        setDevice(permission === "denied" ? "denied" : "off");
+        return;
+      }
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64urlToBytes(vapidPublicKey) });
+      const res = await send("/api/push/subscribe", "POST", sub.toJSON());
+      if (!res.ok) {
+        await sub.unsubscribe();
+        setNote("Keel didn't accept this device's push subscription. Pushes stay off here.");
+        return;
+      }
+      setDevice("on");
+      setNote("Pushes are on for this device.");
+    } catch {
+      setNote("This browser refused to turn pushes on. Pushes stay off here.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function turnOff() {
+    setBusy(true);
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.getSubscription();
+      if (sub) {
+        await send("/api/push/subscribe", "DELETE", { endpoint: sub.endpoint });
+        await sub.unsubscribe();
+      }
+      setDevice("off");
+      setNote("Pushes are off for this device.");
+    } catch {
+      setNote("Couldn't reach Keel. Pushes may still be on here; try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function testPush() {
+    setBusy(true);
+    try {
+      const res = await send("/api/push/test", "POST", {});
+      const body = (await res.json()) as { message?: string };
+      setNote(body.message ?? (res.ok ? "Test push sent." : "The test push didn't go out."));
+    } catch {
+      setNote("Couldn't reach Keel. No test push went out.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function save(next: NotificationPrefs) {
+    setSaveNote("Saving.");
+    try {
+      const res = await send("/api/notifications/prefs", "PUT", next);
+      const body = (await res.json()) as { ok: boolean; prefs?: NotificationPrefs; message?: string };
+      if (!body.ok || !body.prefs) {
+        setSaveNote(body.message ?? "Not saved. Try again.");
+        return;
+      }
+      setPrefs(body.prefs);
+      setSaveNote("Saved.");
+    } catch {
+      setSaveNote("Couldn't reach Keel. Not saved.");
+    }
+  }
+
+  function toggle(kind: SwitchableKind, on: boolean) {
+    const next = { ...prefs, [kind]: on };
+    setPrefs(next);
+    void save(next);
+  }
+
+  function saveQuiet(on: boolean, from: string, to: string) {
+    const s = on ? toMin(from) : null;
+    const e = on ? toMin(to) : null;
+    if (on && (s === null || e === null)) return setSaveNote("Pick both times.");
+    if (on && s === e) return setSaveNote("Quiet hours can't start and end at the same time.");
+    void save({ ...prefs, quiet_start_min: s, quiet_end_min: e });
+  }
+
+  let line: string;
+  switch (device) {
+    case "checking":
+      line = "Checking this device.";
+      break;
+    case "dev":
+      line = "Pushes and the offline shell need the production build (npm run build, then npm start). This is the dev server.";
+      break;
+    case "ios-needs-install":
+      line = "On iPhone and iPad, pushes only reach Keel once it's on your home screen (iOS 16.4 or later). Add it below, open it from the home screen, then turn pushes on there.";
+      break;
+    case "ios-too-old":
+      line = "This iPhone or iPad runs iOS older than 16.4, which can't receive web pushes. Update iOS to get them. Keel still works here without pushes.";
+      break;
+    case "unsupported":
+      line = "This browser can't receive Keel's pushes. Use Safari on iOS 16.4+ (from the home screen), or Chrome, Edge or Firefox.";
+      break;
+    case "unconfigured":
+      line = "Pushes aren't set up on this server yet (no VAPID key), so none can be sent.";
+      break;
+    case "denied":
+      line = "Notifications for Keel are blocked in this device's settings. Allow them there, then come back.";
+      break;
+    case "on":
+      line = "Pushes are on for this device. A push carries a count, never a name, subject or text from your mail.";
+      break;
+    default:
+      line = "Pushes are off for this device. A push carries a count, never a name, subject or text from your mail.";
+  }
+
+  return (
+    <>
+      <section className="set-block" aria-labelledby="dev-title">
+        <h2 id="dev-title" className="set-title">
+          This device
+        </h2>
+        <p className="set-line">{line}</p>
+        <div className="set-actions">
+          {device === "off" && (
+            <button type="button" className="btn btn-approve" onClick={() => void turnOn()} disabled={busy}>
+              <Icon name="bell" size={18} />
+              Turn on pushes
+            </button>
+          )}
+          {device === "on" && (
+            <>
+              <button type="button" className="btn btn-quiet" onClick={() => void testPush()} disabled={busy}>
+                <Icon name="bell" size={18} />
+                Send a test push
+              </button>
+              <button type="button" className="btn btn-quiet" onClick={() => void turnOff()} disabled={busy}>
+                Turn off pushes
+              </button>
+            </>
+          )}
+        </div>
+        <p className="set-note" aria-live="polite">
+          {note}
+        </p>
+
+        {!installed && (canInstall || ios) && (
+          <div className="set-install">
+            <h3 className="set-subtitle">Put Keel on your home screen</h3>
+            {canInstall ? (
+              <button
+                type="button"
+                className="btn btn-quiet"
+                onClick={async () => {
+                  const ok = await promptInstall().catch(() => false);
+                  if (ok) setInstalled(true);
+                }}
+              >
+                <Icon name="download" size={18} />
+                Install Keel
+              </button>
+            ) : (
+              <ol className="install-steps">
+                <li>
+                  In Safari, tap <strong>Share</strong> <ShareGlyph />.
+                </li>
+                <li>
+                  Tap <strong>Add to Home Screen</strong>.
+                </li>
+                <li>Open Keel from the home screen and turn pushes on there.</li>
+              </ol>
+            )}
+          </div>
+        )}
+        {installed && <p className="set-note">Keel is installed on this device.</p>}
+      </section>
+
+      <section className="set-block" aria-labelledby="kinds-title">
+        <h2 id="kinds-title" className="set-title">
+          What Keel pushes
+        </h2>
+        <p className="set-line">For every device you turned pushes on. Times are {timeZone}.</p>
+        <ul className="set-list">
+          {KINDS.map((k) => (
+            <li key={k.kind}>
+              <label className="switch-row">
+                <span className="switch-text">
+                  <span className="switch-label">{k.label}</span>
+                  <span className="switch-when">{k.when}</span>
+                </span>
+                <input type="checkbox" role="switch" className="switch" checked={prefs[k.kind]} onChange={(e) => toggle(k.kind, e.target.checked)} />
+              </label>
+            </li>
+          ))}
+          <li>
+            <div className="switch-row is-fixed">
+              <span className="switch-text">
+                <span className="switch-label">Google access ending</span>
+                <span className="switch-when">
+                  On days 5 and 6 of Google&apos;s 7-day test access, so Keel doesn&apos;t stop reading without warning. Always on.
+                </span>
+              </span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section className="set-block" aria-labelledby="quiet-title">
+        <h2 id="quiet-title" className="set-title">
+          Quiet hours
+        </h2>
+        <p className="set-line">No pushes in this window. Nothing piles up: the morning brief carries the count.</p>
+        <label className="switch-row">
+          <span className="switch-text">
+            <span className="switch-label">Quiet hours</span>
+          </span>
+          <input
+            type="checkbox"
+            role="switch"
+            className="switch"
+            checked={quietOn}
+            onChange={(e) => {
+              setQuietOn(e.target.checked);
+              saveQuiet(e.target.checked, quietFrom, quietTo);
+            }}
+          />
+        </label>
+        {quietOn && (
+          <div className="quiet-times">
+            <label className="time-field">
+              <span>From</span>
+              <input type="time" value={quietFrom} step={900} onChange={(e) => setQuietFrom(e.target.value)} />
+            </label>
+            <label className="time-field">
+              <span>To</span>
+              <input type="time" value={quietTo} step={900} onChange={(e) => setQuietTo(e.target.value)} />
+            </label>
+            {/* A button, not blur: iOS's wheel picker doesn't reliably blur the field. */}
+            <button type="button" className="btn btn-quiet" onClick={() => saveQuiet(true, quietFrom, quietTo)}>
+              Save quiet hours
+            </button>
+          </div>
+        )}
+        <p className="set-note" aria-live="polite">
+          {saveNote}
+        </p>
+      </section>
+    </>
+  );
+}

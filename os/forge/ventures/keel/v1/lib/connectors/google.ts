@@ -1,4 +1,4 @@
-import { GOOGLE_TOKEN_URL, revokeGoogleToken, scopeViolation } from "../auth/google";
+import { GOOGLE_TOKEN_URL, grantedScopes, revokeGoogleToken, scopeViolation } from "../auth/google";
 import { decryptToken, encryptToken, parseKeyRing, tokenAad } from "../crypto/tokens";
 import { type Db, withUser } from "../db/client";
 import type { PushSender } from "../push/sender";
@@ -442,10 +442,10 @@ interface ConnectionRow {
 }
 
 export const RECONNECT_PUSH = {
-  title: "Keel",
-  body: "Reconnect Google: sign in again so Keel can read your mail and calendar.",
+  title: "Keel can't read your mail",
+  body: "Google access ended. Reconnect to keep Keel reading. Nothing was sent.",
   tag: "keel-reconnect",
-  url: "/",
+  url: "/connections",
 } as const;
 
 export class GoogleConnector implements Connector {
@@ -604,11 +604,15 @@ export class GoogleConnector implements Connector {
     }
     const enc = encryptToken(ring, body.access_token, tokenAad(userId, "access_token_enc"));
     const expires = new Date(now.getTime() + body.expires_in * 1000);
+    // Google's own answer on refresh is the freshest record of what the grant can do: it is what
+    // the Connections screen shows (grantedScopes(), never a hardcoded list). No answer = keep.
+    const refreshedScopes = body.scope === undefined ? null : grantedScopes(body.scope);
     await withUser(this.deps.db, userId, (tx) =>
       tx.query(
-        `update keel.google_connections set access_token_enc = $2, token_key_id = $3, access_token_expires_at = $4::timestamptz
+        `update keel.google_connections set access_token_enc = $2, token_key_id = $3, access_token_expires_at = $4::timestamptz,
+                scopes = coalesce($5::text[], scopes)
           where user_id = $1 and status = 'active'`,
-        [userId, enc, ring.current, expires.toISOString()],
+        [userId, enc, ring.current, expires.toISOString(), refreshedScopes],
       ),
     );
     return body.access_token;

@@ -51,7 +51,7 @@ describe("queue", () => {
     expect(ines?.context.excerpt).toMatch(/^Hi Rae,[\s\S]*Partner, Fabrikam Capital$/);
     expect(move?.fullText).toBeNull();
     expect(ines).toMatchObject({ source: "fixture", sourceUrl: null, handoff: null });
-    expect(q.account).toEqual({ kind: "fixture", googleEmail: null, connection: null, onboarded: false, skippedMailBefore: null });
+    expect(q.account).toEqual({ kind: "fixture", googleEmail: null, connection: null, onboarded: false, skippedMailBefore: null, reconsentBy: null });
   });
 
   it("hold returns the decision tomorrow at 8:00 am in the user's zone, then it is back", async () => {

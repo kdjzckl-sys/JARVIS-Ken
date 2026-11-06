@@ -38,6 +38,21 @@ export const TOPICS = [
   { key: "pitch-a-trade", name: "Pitching a trade or a stock", desk: "general-markets", concepts: ["pitch-trade", "pitch-stock"], re: /\bpitch\b|trade idea|stock you like|what would you (buy|short|trade)|position would you/i, prereqs: ["curve-fed"] },
   { key: "why-st", name: "Why S&T, why this desk, your story", desk: "fit", concepts: ["why-st", "why-firm", "resume"], re: /why (s&t|sales|trading|markets|this desk|our desk|this firm|our firm|this bank)|walk me through your resume|tell me about yourself/i, prereqs: [] },
   { key: "sales-vs-trading", name: "Sales vs trading", desk: "fit", concepts: [], re: /sales (or|vs\.?|versus) trading|salesperson|\bclients?\b|\bsales\b/i, prereqs: ["why-st"] },
+  // Basic technicals (Kenneth, 2026-11-06: "anything related to S&T and basic technicals"). They come LAST
+  // and carry no `strong` phrase on purpose: a desk question that mentions "call option" or "present value"
+  // must still file under its desk topic, so the basics only catch what no desk topic claimed.
+  { key: "accounting-basics", group: "basics", name: "Accounting & the three statements", desk: "general-markets", concepts: [], re: /three (financial )?statements|income statement|balance sheet|cash flow statement|\bdepreciation\b|working capital|\baccounting\b|\bebitda\b|net income|free cash flow/i, prereqs: [] },
+  { key: "valuation-basics", group: "basics", name: "Valuation: EV, multiples & DCF intuition", desk: "general-markets", concepts: [], re: /enterprise value|\bdcf\b|discounted cash flow|\bp\/e\b|\bmultiples?\b|\bvaluation\b|\bwacc\b|cost of capital|undervalued|overvalued/i, prereqs: ["accounting-basics"] },
+  { key: "bond-basics", group: "basics", name: "Bond math & time value", desk: "rates", concepts: [], re: /time value of money|yield to maturity|\bytm\b|present value|\bcoupon\b|\bbonds?\b|discount rate|\bcompound/i, prereqs: [] },
+  { key: "options-basics", group: "basics", name: "Options basics: calls, puts & payoffs", desk: "equity-derivatives", concepts: [], re: /call option|put option|\bpayoffs?\b|in[- ]the[- ]money|out[- ]of[- ]the[- ]money|\bstrike\b|\bpremium\b|\boptions?\b|\bexpir/i, prereqs: [] },
+  { key: "macro-basics", group: "basics", name: "Macro: inflation, jobs, GDP & central banks", desk: "general-markets", concepts: [], re: /\bcpi\b|\bppi\b|non[- ]?farm|payrolls|jobs report|\binflation\b|\bgdp\b|unemployment|recession|\bqe\b|\bqt\b|central bank|\becb\b|\bboj\b/i, prereqs: [] },
+  { key: "credit-basics", group: "basics", name: "Credit: spreads, ratings & CDS", desk: "credit", concepts: [], re: /\bcds\b|credit default swap|credit spread|high[- ]yield|investment[- ]grade|\bdefault\b|\bratings?\b|\bjunk\b/i, prereqs: ["bond-basics"] },
+];
+for (const t of TOPICS) if (!t.group) t.group = t.desk === "fit" ? "fit" : "desk";
+export const GROUPS = [
+  { key: "desk", name: "S&T desks & markets" },
+  { key: "basics", name: "Basic technicals" },
+  { key: "fit", name: "Fit" },
 ];
 export const TOPIC_KEYS = TOPICS.map((t) => t.key);
 export const GENERAL = "general";
@@ -58,6 +73,7 @@ export const CATEGORY_TOPIC = { fit: "why-st", math: "expected-value", brainteas
 export const DESK_TOPIC = {
   "equity-derivatives": "options-greeks", rates: "curve-fed", commodities: "futures-basis", fx: "fx-drivers",
   "delta-one": "delta-one-etf", "cash-equities": "market-making", fit: "why-st", math: "expected-value", brainteaser: "expected-value",
+  credit: "credit-basics",
 };
 
 /**
@@ -150,6 +166,71 @@ export function pickQuestion(items, { exclude, rng = Math.random } = {}) {
 /** The top-ranked real questions for a topic: how the desk actually asks it. */
 export function realQuestionsFor(items, topic, n = 3) {
   return items.filter((it) => it.topic === topic).slice(0, n);
+}
+
+/** A free-text subject, made safe to put in a prompt: no fence tags or control chars, one line, capped. */
+export function cleanSubject(s) {
+  return String(s || "")
+    .replace(/<\/?context>/gi, "")
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 120);
+}
+
+const STOP = new Set(
+  ("the and for with what how why does did do work works explain about into from that this are you your can when which who its " +
+    "is an of to in on me my we teach learn basics basic make mean means between vs versus difference walk through tell describe " +
+    "think would could should move moves happen happens affect affects impact really actually").split(" "),
+);
+const SHORT_KEEP = new Set(["fx", "ev", "pe", "qe", "qt"]);
+const tokenize = (s) =>
+  [...new Set(String(s || "").toLowerCase().match(/[a-z0-9&/]+/g) || [])].filter(
+    (w) => !STOP.has(w) && (w.length >= 3 || SHORT_KEEP.has(w) || (w.length === 2 && /\d/.test(w))),
+  );
+const wordRe = (w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}([^a-z0-9]|$)`);
+
+// Document frequency per bank, so words that appear everywhere ("trading", "options") can't carry a match.
+const dfCache = new WeakMap();
+function docFreq(items) {
+  let df = dfCache.get(items);
+  if (!df) {
+    df = new Map();
+    for (const it of items) for (const w of tokenize(it.q)) df.set(w, (df.get(w) || 0) + 1);
+    dfCache.set(items, df);
+  }
+  return df;
+}
+export const COMMON_SHARE = 0.06; // a word in more than 6% of bank questions is too common to match on
+
+/**
+ * Real bank questions related to a free-text subject ("repo", "how do CDS work", "the three statements").
+ * Stopwords and bank-common words are dropped; a one- or two-word subject must match every remaining word,
+ * a longer one at least 60% of them. Ties go to more words matched, then the higher-ranked question. If
+ * that finds fewer than n, fill from the topic the subject itself maps to. An off-desk subject finds nothing.
+ */
+export function relatedQuestions(items, subject, n = 3) {
+  const df = docFreq(items);
+  const cap = Math.max(3, items.length * COMMON_SHARE);
+  const words = tokenize(subject).filter((w) => (df.get(w) || 0) <= cap);
+  const out = [];
+  if (words.length) {
+    const need = words.length <= 2 ? words.length : Math.ceil(words.length * 0.6);
+    const res = words.map(wordRe);
+    const scored = [];
+    for (const it of items) {
+      const q = it.q.toLowerCase();
+      const hits = res.filter((r) => r.test(q)).length;
+      if (hits >= need) scored.push({ it, hits });
+    }
+    scored.sort((a, b) => b.hits - a.hits || a.it.rank - b.it.rank);
+    out.push(...scored.slice(0, n).map((s) => s.it));
+  }
+  if (out.length < n) {
+    const topic = topicOf(subject, []);
+    if (topic !== GENERAL) for (const it of realQuestionsFor(items, topic, n)) if (out.length < n && !out.includes(it)) out.push(it);
+  }
+  return out;
 }
 
 /** One or two top-ranked candidates per category, for grounding a mock superday. */

@@ -259,16 +259,20 @@ export async function completeCallback(
   await withUser(deps.db, userId, (tx) =>
     tx.query(
       `insert into keel.google_connections
-         (user_id, google_sub, google_email, scopes, access_token_enc, refresh_token_enc, token_key_id, access_token_expires_at, status)
-       values ($1, $2, $3, $4, $5, $6, $7, $8::timestamptz, 'active')
+         (user_id, google_sub, google_email, scopes, access_token_enc, refresh_token_enc, token_key_id, access_token_expires_at, status, consented_at)
+       values ($1, $2, $3, $4, $5, $6, $7, $8::timestamptz, 'active', $9::timestamptz)
        on conflict (user_id) do update set
          scopes = excluded.scopes,
          access_token_enc = excluded.access_token_enc,
          refresh_token_enc = coalesce(excluded.refresh_token_enc, keel.google_connections.refresh_token_enc),
          token_key_id = excluded.token_key_id,
          access_token_expires_at = excluded.access_token_expires_at,
-         status = 'active'`,
-      [userId, sub, email, grantedScopes(tok.scope), accessEnc, refreshEnc, ring.current, expiresAt.toISOString()],
+         status = 'active',
+         -- A Testing-mode refresh token lives 7 days from when Google issued it. Re-consent issues
+         -- a new one (prompt=consent) and restarts the clock; a consent without one doesn't.
+         consented_at = case when excluded.refresh_token_enc is null then keel.google_connections.consented_at
+                             else excluded.consented_at end`,
+      [userId, sub, email, grantedScopes(tok.scope), accessEnc, refreshEnc, ring.current, expiresAt.toISOString(), now.toISOString()],
     ),
   );
 

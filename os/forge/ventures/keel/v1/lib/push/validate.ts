@@ -41,4 +41,12 @@ export const PushSubscriptionInput = z.strictObject({
 });
 export type PushSubscriptionInput = z.infer<typeof PushSubscriptionInput>;
 
+/** The subscription's own expiry, when the browser gives one (ms since epoch), bounded to a sane range. */
+export function subscriptionExpiry(expirationTime: number | null | undefined, now: Date): Date | null {
+  if (typeof expirationTime !== "number" || !Number.isFinite(expirationTime)) return null;
+  const tenYears = 10 * 365 * 86_400_000;
+  if (expirationTime <= now.getTime() || expirationTime > now.getTime() + tenYears) return null;
+  return new Date(expirationTime);
+}
+
 export const PushUnsubscribeInput = z.strictObject({ endpoint: z.string().max(2048) });

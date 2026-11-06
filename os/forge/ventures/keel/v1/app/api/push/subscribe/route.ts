@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { sessionFromRequest } from "@/lib/auth/request";
 import { getDb, withService, withUser } from "@/lib/db";
 import { forbidden, isSameOrigin, json, readJson, unauthorized } from "@/lib/http/guard";
-import { PushSubscriptionInput, PushUnsubscribeInput } from "@/lib/push/validate";
+import { PushSubscriptionInput, PushUnsubscribeInput, subscriptionExpiry } from "@/lib/push/validate";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -13,7 +13,12 @@ export async function POST(req: NextRequest) {
   if (!session) return unauthorized();
   const parsed = PushSubscriptionInput.safeParse(await readJson(req));
   if (!parsed.success) return json({ ok: false, code: "bad_request", message: "That push subscription isn't valid here." }, 400);
-  const { endpoint, keys } = parsed.data;
+  const { endpoint, keys, expirationTime } = parsed.data;
+  const now = new Date();
+  if (typeof expirationTime === "number" && expirationTime <= now.getTime()) {
+    return json({ ok: false, code: "expired", message: "This browser handed over a push subscription that has already expired." }, 400);
+  }
+  const expiresAt = subscriptionExpiry(expirationTime, now);
   const db = await getDb();
   // A browser endpoint belongs to one device. If another account on this device registered it
   // earlier, that registration ends here (owner-level, because RLS hides the other user's row).
@@ -22,10 +27,18 @@ export async function POST(req: NextRequest) {
   );
   await withUser(db, session.userId, (tx) =>
     tx.query(
-      `insert into keel.push_subscriptions (user_id, endpoint, p256dh, auth, user_agent)
-       values ($1, $2, $3, $4, $5)
-       on conflict (endpoint) do update set p256dh = excluded.p256dh, auth = excluded.auth, user_agent = excluded.user_agent`,
-      [session.userId, endpoint, keys.p256dh, keys.auth, (req.headers.get("user-agent") ?? "").slice(0, 512) || null],
+      `insert into keel.push_subscriptions (user_id, endpoint, p256dh, auth, user_agent, expires_at)
+       values ($1, $2, $3, $4, $5, $6::timestamptz)
+       on conflict (endpoint) do update set p256dh = excluded.p256dh, auth = excluded.auth, user_agent = excluded.user_agent,
+         expires_at = excluded.expires_at, failure_count = 0, last_failure_at = null`,
+      [
+        session.userId,
+        endpoint,
+        keys.p256dh,
+        keys.auth,
+        (req.headers.get("user-agent") ?? "").slice(0, 512) || null,
+        expiresAt ? expiresAt.toISOString() : null,
+      ],
     ),
   );
   return json({ ok: true });

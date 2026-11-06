@@ -1,49 +1,51 @@
-/* Keel service worker (phase 1). Hand-written, no dependencies.
+/* Keel service worker. Hand-written, no dependencies.
  *
- * Caching:
- *   /_next/static/*   cache-first (content-hashed, immutable)
- *   navigations       network-first; the last good "/" is kept for offline launches
- *   /api/queue        network-first; the last good queue is kept and served offline with
- *                     x-keel-offline: 1, so the console can say it is stale and disable actions
- *   every other /api  never cached, never intercepted (auth, decide, push, cron)
- *   icons, manifest   stale-while-revalidate
- * The saved queue is the user's own data on their own device. Sign-out deletes every keel-* cache.
+ * What it caches, and the rule it keeps: NOTHING THAT BELONGS TO AN ACCOUNT. No API response, no
+ * page HTML (every page is rendered for a signed-in user), no mail, no draft.
+ *   /_next/static/*        cache-first. Content-hashed build files, the same for every user.
+ *   /brand-icon/*, manifest stale-while-revalidate. Public, the same for every user.
+ *   navigations            network only. Offline, the worker answers with its own offline shell
+ *                          (OFFLINE_HTML below: static, no account data), never a cached page.
+ *   /api/*                 never intercepted, never cached (auth, queue, decide, push, cron).
+ *   anything cross-origin  never intercepted.
+ * Caches are versioned (VERSION); activate deletes every keel-* cache this version doesn't use,
+ * including keel-data-v1, where versions up to keel-v1-3 kept a copy of the queue.
  *
- * Push: every push shows a notification (iOS requires it). The payload is only a count; a click
- * opens Keel at a same-origin path, never at a URL taken from the payload.
+ * Push: every push shows a notification (iOS requires it). The payload is counts only; a click opens
+ * Keel at a same-origin path from an allowlist, never at a URL taken as-is from the payload.
  */
 
-const VERSION = "keel-v1-3";
+const VERSION = "keel-v2-1";
 const SHELL = "keel-shell-" + VERSION;
-// Not versioned: /_next/static files are content-hashed and immutable, so a worker update must
-// not throw them away (that broke the first offline launch after an update). Old hashes linger
-// until sign-out clears every keel-* cache.
+// Not versioned: /_next/static files are content-hashed and immutable, so a worker update must not
+// throw them away. Old hashes linger until sign-out clears every keel-* cache.
 const STATIC = "keel-static";
-const DATA = "keel-data-v1";
-const KEEP = [SHELL, STATIC, DATA];
+const KEEP = [SHELL, STATIC];
 const SHELL_URLS = [
-  "/",
   "/manifest.webmanifest",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-  "/icons/apple-touch-icon.png",
-  "/icons/badge-72.png",
-  "/icons/icon.svg",
-  "/icons/favicon-32.png",
+  "/brand-icon/any-192.png",
+  "/brand-icon/any-512.png",
+  "/brand-icon/maskable-512.png",
+  "/brand-icon/apple-180.png",
+  "/brand-icon/badge-96.png",
+  "/brand-icon/icon.svg",
 ];
+
+/** Deep-link targets a notification may open. Anything else opens the queue. */
+const DEEP_LINKS = ["/", "/?focus=nudge", "/receipt", "/connections", "/settings", "/profile"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(SHELL);
-      // One at a time and tolerant: a single missing file must not abort the install.
+      // Tolerant: one missing file must not abort the install.
       await Promise.all(
         SHELL_URLS.map(async (u) => {
           try {
-            const res = await fetch(u, { cache: "reload", credentials: "same-origin" });
+            const res = await fetch(u, { cache: "reload", credentials: "omit" });
             if (res.ok) await cache.put(u, res);
           } catch (e) {
-            /* offline during install: the runtime handlers fill the cache later */
+            /* offline during install: the runtime handler fills it later */
           }
         }),
       );
@@ -62,13 +64,29 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-function offlinePage() {
-  const html =
-    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-    "<title>Keel</title><style>body{margin:0;background:#0F1F22;color:#EAF1ED;font:17px/1.55 system-ui,sans-serif}" +
-    "main{max-width:560px;margin:0 auto;padding:12vh 16px}h1{font:600 32px/1.1 Georgia,serif}p{color:#AFC3BE}</style></head>" +
-    "<body><main><h1>Keel is offline.</h1><p>Open Keel once with a connection and it will keep a copy of your queue on this device.</p></main></body></html>";
-  return new Response(html, { status: 503, headers: { "content-type": "text/html; charset=utf-8" } });
+/* The offline shell: static, branded, self-contained (no script, no fetch), and it holds nothing
+ * about the account. Retry is a plain link, which works under any CSP. */
+const OFFLINE_HTML =
+  '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+  '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' +
+  '<meta name="theme-color" content="#091d1f"><title>Keel</title><style>' +
+  "html,body{margin:0;background:#091d1f;color:#e7f1ee;font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,sans-serif}" +
+  "main{max-width:560px;margin:0 auto;padding:max(15vh,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}" +
+  "h1{font-size:28px;line-height:1.2;font-weight:600;margin:28px 0 0}p{color:#b8ccc9;margin:12px 0 0;max-width:60ch}" +
+  "a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 20px;margin-top:28px;" +
+  "border-radius:12px;background:#e4bb65;color:#091d1f;font-weight:600;text-decoration:none}" +
+  "a:focus-visible{outline:2px solid #e4bb65;outline-offset:2px}</style></head><body><main>" +
+  '<svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="2" fill="#e7f1ee"/>' +
+  '<path d="M11 8H19L18 20.5H14Z" fill="#e7f1ee"/>' +
+  '<path d="M5 23C5 21.3 6.6 20 8.5 20H19C22.6 20 25.8 21.4 28 23C25.8 24.6 22.6 26 19 26H8.5C6.6 26 5 24.7 5 23Z" fill="#e4bb65"/></svg>' +
+  "<h1>Keel is offline.</h1><p>Keel doesn't keep your mail or your queue on this device, so there is nothing to show until it can " +
+  "reach the network. Nothing was sent.</p><a href=\"\">Try again</a></main></body></html>";
+
+function offlineShell() {
+  return new Response(OFFLINE_HTML, {
+    status: 503,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+  });
 }
 
 async function cacheFirst(req, cacheName) {
@@ -92,36 +110,11 @@ async function staleWhileRevalidate(req, cacheName) {
   return hit || (await refresh) || new Response("", { status: 504 });
 }
 
-async function navigationNetworkFirst(req) {
-  const isRoot = new URL(req.url).pathname === "/";
+async function navigation(req) {
   try {
-    const res = await fetch(req);
-    if (isRoot && res.ok) await (await caches.open(SHELL)).put("/", res.clone());
-    return res;
+    return await fetch(req);
   } catch (e) {
-    const cached = await (await caches.open(SHELL)).match("/");
-    return cached || offlinePage();
-  }
-}
-
-async function queueNetworkFirst(req) {
-  const cache = await caches.open(DATA);
-  try {
-    const res = await fetch(req);
-    if (res.status === 200) await cache.put("/api/queue", res.clone());
-    else if (res.status === 401) await caches.delete(DATA);
-    return res;
-  } catch (e) {
-    const cached = await cache.match("/api/queue");
-    if (cached) {
-      const headers = new Headers(cached.headers);
-      headers.set("x-keel-offline", "1");
-      return new Response(await cached.blob(), { status: 200, headers });
-    }
-    return new Response(JSON.stringify({ ok: false, code: "offline" }), {
-      status: 503,
-      headers: { "content-type": "application/json", "x-keel-offline": "1" },
-    });
+    return offlineShell();
   }
 }
 
@@ -130,25 +123,23 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/")) {
-    if (url.pathname === "/api/queue") event.respondWith(queueNetworkFirst(req));
-    return;
-  }
+  if (url.pathname.startsWith("/api/")) return;
   if (url.pathname.startsWith("/_next/static/")) {
     event.respondWith(cacheFirst(req, STATIC));
     return;
   }
   if (req.mode === "navigate") {
-    event.respondWith(navigationNetworkFirst(req));
+    event.respondWith(navigation(req));
     return;
   }
-  if (url.pathname.startsWith("/icons/") || url.pathname === "/manifest.webmanifest") {
+  if (url.pathname.startsWith("/brand-icon/") || url.pathname === "/manifest.webmanifest") {
     event.respondWith(staleWhileRevalidate(req, SHELL));
   }
 });
 
-function samePath(p) {
-  return typeof p === "string" && p.startsWith("/") && !p.startsWith("//") && !p.includes("\\") ? p : "/";
+/** A payload path, kept only if it is one of DEEP_LINKS exactly. */
+function deepLink(p) {
+  return typeof p === "string" && DEEP_LINKS.includes(p) ? p : "/";
 }
 
 self.addEventListener("push", (event) => {
@@ -160,7 +151,7 @@ self.addEventListener("push", (event) => {
         title: typeof d.title === "string" ? d.title.slice(0, 60) : data.title,
         body: typeof d.body === "string" ? d.body.slice(0, 200) : data.body,
         tag: typeof d.tag === "string" ? d.tag.slice(0, 40) : data.tag,
-        url: samePath(d.url),
+        url: deepLink(d.url),
       };
     }
   } catch (e) {
@@ -170,8 +161,10 @@ self.addEventListener("push", (event) => {
     self.registration.showNotification(data.title, {
       body: data.body,
       tag: data.tag,
-      icon: "/icons/icon-192.png",
-      badge: "/icons/badge-72.png",
+      // A newer push of the same kind replaces the old one; renotify so it still buzzes.
+      renotify: true,
+      icon: "/brand-icon/any-192.png",
+      badge: "/brand-icon/badge-96.png",
       data: { url: data.url },
     }),
   );
@@ -179,7 +172,7 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const target = new URL(samePath(event.notification.data && event.notification.data.url), self.location.origin).href;
+  const target = new URL(deepLink(event.notification.data && event.notification.data.url), self.location.origin).href;
   event.waitUntil(
     (async () => {
       const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
@@ -195,11 +188,9 @@ self.addEventListener("notificationclick", (event) => {
   );
 });
 
-/* The worker registers AFTER the first page has loaded its chunks and its queue, so nothing from
- * that first visit passed through it. "keel:warm" hands it the /_next/static URLs the page already
- * has; it caches those (same-origin, /_next/static/ only, at most 200) and the current queue, so the
- * very next launch works offline. Without this, an offline launch loads the cached shell and then
- * fails on every chunk. */
+/* The worker registers AFTER the first page has loaded its chunks, so nothing from that first
+ * visit passed through it. "keel:warm" hands it the /_next/static URLs the page already has (same
+ * origin, /_next/static/ only, at most 200), so the next launch draws offline. Build files only. */
 async function warm(urls) {
   const cache = await caches.open(STATIC);
   for (const u of urls.slice(0, 200)) {
@@ -212,17 +203,11 @@ async function warm(urls) {
     if (url.origin !== self.location.origin || !url.pathname.startsWith("/_next/static/")) continue;
     if (await cache.match(url.href)) continue;
     try {
-      const res = await fetch(url.href, { credentials: "same-origin" });
+      const res = await fetch(url.href, { credentials: "omit" });
       if (res.ok) await cache.put(url.href, res);
     } catch (e) {
       /* offline: the runtime handler fills it later */
     }
-  }
-  try {
-    const res = await fetch("/api/queue", { credentials: "same-origin", headers: { accept: "application/json" } });
-    if (res.status === 200) await (await caches.open(DATA)).put("/api/queue", res);
-  } catch (e) {
-    /* offline */
   }
 }
 

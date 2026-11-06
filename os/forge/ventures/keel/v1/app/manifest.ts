@@ -1,25 +1,37 @@
 import type { MetadataRoute } from "next";
+import { BRAND, iconUrl } from "@/lib/brand/icons";
 
-// Installable on iPhone/iPad (Safari, Add to Home Screen; Web Push needs iOS 16.4+ and the
-// home-screen install), Android and desktop (Chrome / Edge install prompt).
+// Installable on iPhone/iPad (Safari > Share > Add to Home Screen; Web Push needs iOS 16.4+ and the
+// home-screen install), Android and desktop (Chrome / Edge install prompt). Colors and icons from the
+// brand kit (brand/BRAND.md sections 6-7): the night page #091d1f is the splash and the theme.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
     name: "Keel",
     short_name: "Keel",
-    description: "Decisions drafted while you were away. Approve, hold or kill each one. Nothing goes out until you approve it.",
+    description: "Reads and drafts. Cannot send.",
     start_url: "/",
     scope: "/",
     display: "standalone",
+    display_override: ["standalone", "minimal-ui"],
     orientation: "any",
-    background_color: "#0F1F22",
-    theme_color: "#0F1F22",
+    background_color: BRAND.bg,
+    theme_color: BRAND.bg,
     categories: ["productivity", "business"],
+    lang: "en",
+    dir: "ltr",
+    prefer_related_applications: false,
     icons: [
-      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
-      { src: "/icons/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+      { src: iconUrl("any-192.png"), sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: iconUrl("any-512.png"), sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: iconUrl("maskable-192.png"), sizes: "192x192", type: "image/png", purpose: "maskable" },
+      { src: iconUrl("maskable-512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: iconUrl("icon.svg"), sizes: "any", type: "image/svg+xml", purpose: "any" },
+    ],
+    shortcuts: [
+      { name: "Queue", url: "/", icons: [{ src: iconUrl("any-192.png"), sizes: "192x192", type: "image/png" }] },
+      { name: "Connections", url: "/connections", icons: [{ src: iconUrl("any-192.png"), sizes: "192x192", type: "image/png" }] },
+      { name: "Notifications", url: "/settings", icons: [{ src: iconUrl("any-192.png"), sizes: "192x192", type: "image/png" }] },
     ],
   };
 }

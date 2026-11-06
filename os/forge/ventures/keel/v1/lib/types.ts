@@ -107,6 +107,11 @@ export interface AccountView {
    * (ultron R-1), when that happened in the last 7 days; otherwise null.
    */
   skippedMailBefore: string | null;
+  /**
+   * ISO time Google ends a Testing-mode grant, from day 5 of its 7 until it ends (the re-consent
+   * banner); otherwise null.
+   */
+  reconsentBy: string | null;
 }
 
 export interface RunView {

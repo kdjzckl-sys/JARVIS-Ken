@@ -14,7 +14,6 @@
     "test": "vitest run",
     "test:mutations": "node scripts/mutation-check.mjs",
     "worker:once": "tsx scripts/worker-once.ts",
-    "icons": "node scripts/gen-icons.mjs",
     "env:init": "node scripts/init-env.mjs"
   },
   "dependencies": {

@@ -24,6 +24,7 @@ import { type DerivedProfile, markDerivedOnly, neverRefreshed, refreshDerived, r
 import { type DraftProfile, draftProfile, hintsFor, listFactsTx, refreshDue } from "../profile/repo";
 import { type ModelProvider, type ModelRequest, type ModelUsage, TransientModelError, ZERO_USAGE } from "../model/types";
 import { type PushSender, draftedPayload } from "../push/sender";
+import { notifyIfAllowed } from "../push/notify";
 import {
   ADDR_MAX,
   BODY_MAX,
@@ -324,7 +325,7 @@ class DeadlinePause extends Error {}
  * return null if another pass holds it. A slot left 'running' by a pass that died is reaped
  * first, so a crash delays the user by at most STALE_RUN.
  */
-export async function claimRunSlot(db: Db, userId: string, trigger: RunTrigger | "delete", now: Date): Promise<string | null> {
+export async function claimRunSlot(db: Db, userId: string, trigger: RunTrigger | "delete" | "disconnect", now: Date): Promise<string | null> {
   return withUser(db, userId, async (tx) => {
     await tx.query(
       `update keel.worker_runs set status = 'error', finished_at = $2::timestamptz, error = 'abandoned: the pass never finished'
@@ -515,7 +516,9 @@ export async function runUserPass(
 
     if (result.decisionsDrafted > 0) {
       try {
-        result.pushSent = (await deps.push.notifyUser(db, userId, draftedPayload(result.decisionsDrafted))) > 0;
+        // The user's "decisions" switch and quiet hours decide (lib/push/notify.ts). Held back by
+        // quiet hours = not queued: the morning brief carries the count.
+        result.pushSent = (await notifyIfAllowed(deps.push, db, userId, "decisions", draftedPayload(result.decisionsDrafted), now)) > 0;
       } catch {
         result.pushSent = false;
       }

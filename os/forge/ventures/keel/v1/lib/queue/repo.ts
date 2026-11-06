@@ -1,4 +1,6 @@
 import { monthToDateSpendUsd } from "../budget/guard";
+import { googleTestingMode } from "../config";
+import { accessClock } from "../google-access";
 import { executedOutcome, failedOutcome, handoffOutcome } from "../copy";
 import { type Db, type Queryable, isUuid, withUser } from "../db/client";
 import { allowedRecipients, buildHandoff, gmailMessageUrl } from "../send/handoff";
@@ -136,10 +138,15 @@ export interface QueueOptions {
 }
 
 /** Whose account this is, and the state of its Google connection. Runs under withUser. */
-export async function accountViewTx(tx: Queryable, userId: string, now: Date = new Date()): Promise<AccountView> {
+export async function accountViewTx(
+  tx: Queryable,
+  userId: string,
+  now: Date = new Date(),
+  env: NodeJS.ProcessEnv = process.env,
+): Promise<AccountView> {
   const c = (
-    await tx.query<{ status: AccountView["connection"]; google_email: string; skipped_before_ms: string | null }>(
-      `select status, google_email,
+    await tx.query<{ status: AccountView["connection"]; google_email: string; skipped_before_ms: string | null; consented_at: Date | string }>(
+      `select status, google_email, consented_at,
               case when skipped_at > $2::timestamptz - interval '7 days' then skipped_before_ms::text end as skipped_before_ms
          from keel.google_connections where user_id = $1`,
       [userId, now.toISOString()],
@@ -149,12 +156,14 @@ export async function accountViewTx(tx: Queryable, userId: string, now: Date = n
   const s = (await tx.query<{ onboarded_at: Date | null }>("select onboarded_at from keel.profile_state where user_id = $1", [userId])).rows[0];
   const google = !!c || !!u?.google_sub;
   const skipped = c?.skipped_before_ms ? new Date(Number(c.skipped_before_ms)).toISOString() : null;
+  const clock = c && c.status ? accessClock({ status: c.status, consentedAt: new Date(c.consented_at) }, googleTestingMode(env), now) : null;
   return {
     kind: google ? "google" : "fixture",
     googleEmail: c?.google_email ?? null,
     connection: c?.status ?? null,
     onboarded: !!s?.onboarded_at,
     skippedMailBefore: skipped,
+    reconsentBy: clock?.bannerDue ? clock.endsAt.toISOString() : null,
   };
 }
 

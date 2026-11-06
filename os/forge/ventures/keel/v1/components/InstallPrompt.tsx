@@ -1,0 +1,99 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { deviceFlag, installEvent, isIos, isStandalone, onInstallChange, promptInstall } from "@/lib/client/device";
+
+// The one-time install prompt. Shown once per device, never inside the installed app, and gone for
+// good after Install, Not now or Got it. The same offer stays on the Notifications screen.
+//   Android / desktop Chrome and Edge: the browser's own install dialog (beforeinstallprompt).
+//   iPhone / iPad Safari: no install API exists, so a three-step Share > Add to Home Screen guide.
+// Bottom-anchored in a browser tab: bottom = max(16px, safe-area inset). Where env() reads 0px
+// wrongly (Chromium WebView < 140) the 16px floor still clears the edge; the card is never shown in
+// the installed app, where the home indicator would contest it.
+
+const SEEN = "keel.install.prompted";
+
+type Mode = null | "android" | "ios";
+
+export function InstallPrompt() {
+  const [mode, setMode] = useState<Mode>(null);
+
+  useEffect(() => {
+    if (isStandalone() || deviceFlag.get(SEEN) === "1") return;
+    const show = (m: Exclude<Mode, null>) => {
+      deviceFlag.set(SEEN, "1");
+      setMode(m);
+    };
+    if (isIos()) {
+      // Give the page a moment first: a prompt on top of first paint reads as an ad.
+      const t = window.setTimeout(() => show("ios"), 1500);
+      return () => window.clearTimeout(t);
+    }
+    if (installEvent()) {
+      show("android");
+      return;
+    }
+    return onInstallChange(() => {
+      if (installEvent()) show("android");
+    });
+  }, []);
+
+  if (!mode) return null;
+
+  const close = () => setMode(null);
+
+  return (
+    <aside className="install-card" role="dialog" aria-modal="false" aria-labelledby="install-title">
+      <p id="install-title" className="install-title">
+        Put Keel on your home screen
+      </p>
+      {mode === "ios" ? (
+        <>
+          <ol className="install-steps">
+            <li>
+              Tap <strong>Share</strong> <ShareGlyph /> in Safari&apos;s toolbar.
+            </li>
+            <li>
+              Tap <strong>Add to Home Screen</strong>.
+            </li>
+            <li>Open Keel from your home screen. Pushes only reach the installed app (iOS 16.4 or later).</li>
+          </ol>
+          <div className="install-actions">
+            <button type="button" className="btn btn-quiet" onClick={close}>
+              Got it
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="install-body">It opens like an app, works offline for the shell, and can get Keel&apos;s pushes.</p>
+          <div className="install-actions">
+            <button type="button" className="btn btn-quiet" onClick={close}>
+              Not now
+            </button>
+            <button
+              type="button"
+              className="btn btn-approve"
+              onClick={async () => {
+                await promptInstall().catch(() => false);
+                close();
+              }}
+            >
+              Install
+            </button>
+          </div>
+        </>
+      )}
+    </aside>
+  );
+}
+
+/** The iOS share glyph (a square with an arrow out of the top), so the step matches the toolbar. */
+export function ShareGlyph() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-label="(the square with an arrow)" role="img">
+      <path d="M8 1.75v8M5.25 4.5L8 1.75l2.75 2.75" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5.5 6.75H4v7.5h8v-7.5h-1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}

@@ -206,7 +206,7 @@ async function postJson(url: string, body: unknown, method = "POST"): Promise<Re
   return fetch(url, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 }
 
-export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
+export function Console() {
   const [view, setView] = useState<QueueView | null>(null);
   const [offline, setOffline] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -240,7 +240,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
     } catch {
       setOffline(true);
       if (!hasView.current) {
-        setLoadError("You're offline, and this device has no saved copy of the queue yet. Open Keel once with a connection.");
+        setLoadError("You're offline. Keel doesn't keep your queue on this device, so it shows up once the network is back.");
       }
     }
   }, []);
@@ -266,6 +266,21 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
       window.removeEventListener("offline", onOffline);
     };
   }, [load]);
+
+  // Deep link from the "follow-ups waiting" push (/?focus=nudge): open the first pending follow-up
+  // once, then drop the parameter so a reload doesn't re-select it.
+  const focusDone = useRef(false);
+  useEffect(() => {
+    if (!view || focusDone.current) return;
+    focusDone.current = true;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("focus") !== "nudge") return;
+    const nudge = view.pending.find((d) => d.kind === "nudge");
+    if (nudge) setSelectedId(nudge.id);
+    params.delete("focus");
+    const qs = params.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
+  }, [view]);
 
   const pending = view?.pending ?? [];
   const current: DecisionView | undefined = parked ? undefined : (pending.find((d) => d.id === selectedId) ?? pending[0]);
@@ -542,9 +557,43 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
           <p className="banner banner-warn" role="alert">
             <span>
               <strong>Reconnect Google.</strong> Google ended Keel's access (test-mode sign-ins last 7 days), so nothing new is read until you
-              sign in again.{" "}
+              sign in again. Nothing was sent.{" "}
               <a className="inline-link" href="/api/auth/google/start">
-                Sign in with Google
+                Reconnect Google
+              </a>
+            </span>
+          </p>
+        )}
+
+        {view.account.connection === "active" && view.account.reconsentBy && (
+          <p className="banner banner-warn" role="status">
+            <span>
+              <strong>Reconnect Google before {fmtDayTime(view.account.reconsentBy)}.</strong> Google's test access lasts 7 days; after that
+              Keel can't read new mail until you reconnect. It takes one consent screen.{" "}
+              <a className="inline-link" href="/api/auth/google/start">
+                Reconnect now
+              </a>
+            </span>
+          </p>
+        )}
+
+        {real && view.account.connection === null && (
+          <p className="banner banner-warn" role="status">
+            <span>
+              <strong>Google is disconnected.</strong> Keel reads nothing until you connect it again. Your queue and profile are still here.{" "}
+              <a className="inline-link" href="/connections">
+                Connections
+              </a>
+            </span>
+          </p>
+        )}
+
+        {view.account.connection === "error" && (
+          <p className="banner banner-paused" role="alert">
+            <span>
+              <strong>Keel stopped reading Google.</strong> The connection hit an error that a retry won't fix. Nothing was sent.{" "}
+              <a className="inline-link" href="/connections">
+                Reconnect on Connections
               </a>
             </span>
           </p>
@@ -834,7 +883,7 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
           </div>
         </div>
 
-        <DevicePanel vapidPublicKey={vapidPublicKey} devTools={view.devTools} onRunPass={runPass} />
+        <DevicePanel devTools={view.devTools} onRunPass={runPass} />
 
         <footer className="foot">
           {real
@@ -843,6 +892,9 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
           Model spend this month: ${view.budget.spentUsd.toFixed(2)} of ${view.budget.capUsd.toFixed(2)}.{" "}
           <a className="inline-link" href="/profile">
             What Keel knows about you
+          </a>{" "}
+          <a className="inline-link" href="/receipt">
+            This week
           </a>{" "}
           <a className="inline-link" href="/privacy">
             Privacy

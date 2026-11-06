@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { sessionFromRequest } from "@/lib/auth/request";
 import { getDb } from "@/lib/db";
 import { forbidden, isSameOrigin, json, unauthorized } from "@/lib/http/guard";
+import { TEST_PAYLOAD } from "@/lib/push/notify";
 import { PushSender, webPushTransportFromEnv } from "@/lib/push/sender";
 
 export const runtime = "nodejs";
@@ -25,11 +26,14 @@ export async function POST(req: NextRequest) {
   if (!sender.enabled) {
     return json({ ok: false, code: "push_not_configured", message: "Push isn't configured on this server (VAPID keys missing)." }, 503);
   }
-  const delivered = await sender.notifyUser(await getDb(), session.userId, {
-    title: "Keel",
-    body: "Pushes reach this device. Nothing was sent on your behalf.",
-    tag: "keel-test",
-    url: "/",
+  // The user asked for this one: no switch and no quiet hours apply (lib/push/notify.ts mayNotify).
+  const delivered = await sender.notifyUser(await getDb(), session.userId, TEST_PAYLOAD);
+  return json({
+    ok: delivered > 0,
+    delivered,
+    message:
+      delivered > 0
+        ? `Test push sent to ${delivered} ${delivered === 1 ? "device" : "devices"}.`
+        : "No device accepted the push. Turn pushes off and on again on this device.",
   });
-  return json({ ok: delivered > 0, delivered, message: delivered > 0 ? "Test push sent." : "No device accepted the push." });
 }

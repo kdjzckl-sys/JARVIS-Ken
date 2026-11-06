@@ -1,7 +1,19 @@
 /** Type surface for `stDesk.mjs`: the S&T Interview Desk core (bank, topics, parsing). */
 import type { DeckCard } from "./deckStore.mjs";
 
-export type Topic = { key: string; name: string; desk: string; strong?: RegExp; concepts: string[]; re: RegExp; prereqs: string[] };
+export type Topic = {
+  key: string;
+  name: string;
+  desk: string;
+  group: "desk" | "basics" | "fit";
+  strong?: RegExp;
+  concepts: string[];
+  re: RegExp;
+  prereqs: string[];
+};
+export const GROUPS: { key: "desk" | "basics" | "fit"; name: string }[];
+export function cleanSubject(s: unknown): string;
+export function relatedQuestions(items: BankItem[], subject: string, n?: number): BankItem[];
 export const CATEGORY_TOPIC: Record<string, string>;
 export const DESK_TOPIC: Record<string, string>;
 export type BankItem = {

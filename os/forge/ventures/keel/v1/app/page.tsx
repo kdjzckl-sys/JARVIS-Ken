@@ -16,7 +16,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   if (session) {
     const account = await accountView(await getDb(), session.userId);
     if (account.kind === "google" && account.connection === "active" && !account.onboarded) return <Onboarding email={account.googleEmail} />;
-    return <Console vapidPublicKey={process.env.VAPID_PUBLIC_KEY ?? null} />;
+    return <Console />;
   }
   const sp = await searchParams;
   const err = typeof sp.signin === "string" && /^[a-z_]{1,40}$/.test(sp.signin) ? sp.signin : null;

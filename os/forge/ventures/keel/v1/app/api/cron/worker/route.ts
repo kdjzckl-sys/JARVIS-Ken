@@ -4,6 +4,7 @@ import { checkCronAuth } from "@/lib/http/cron";
 import { ProviderConfigError } from "@/lib/model/types";
 import { workerDepsFromEnv } from "@/lib/runtime";
 import { getDb } from "@/lib/db";
+import { runScheduledNotifications } from "@/lib/push/schedule";
 import { deadlineFor, runPurgeSweep, runWorkerPass } from "@/lib/worker/pass";
 
 export const runtime = "nodejs";
@@ -32,6 +33,8 @@ export async function GET(req: Request) {
     return new NextResponse(`${missing}. Expired message bodies were still purged.`, { status: 503 });
   }
   const results = await runWorkerPass(deps, "cron");
+  // After the pass, so the morning brief counts what this pass just drafted. Same deadline.
+  const scheduled = await runScheduledNotifications(deps.db, deps.push, deps.now(), { deadlineAt });
   return NextResponse.json(
     {
       ok: results.every((r) => r.status !== "error"),
@@ -39,6 +42,7 @@ export async function GET(req: Request) {
       drafted: results.reduce((n, r) => n + r.decisionsDrafted, 0),
       paused: results.filter((r) => r.status === "paused_budget").length,
       errors: results.filter((r) => r.status === "error").length,
+      scheduledPushes: scheduled.sent.length,
     },
     { headers: { "Cache-Control": "no-store" } },
   );

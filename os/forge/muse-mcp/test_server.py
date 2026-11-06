@@ -397,7 +397,11 @@ class TestHardening(Base):
         c3 = socket.create_connection(("127.0.0.1", self.port), timeout=3)
         try:
             c3.sendall(b"POST / HTTP/1.1\r\nHost: x\r\n")
-            self.assertEqual(c3.recv(1024), b"")  # closed at accept, not left waiting for headers
+            try:
+                got = c3.recv(1024)  # closed at accept, not left waiting for headers
+            except OSError:  # Windows reports that close as an abort (WinError 10053) under load
+                got = b""
+            self.assertEqual(got, b"")
         finally:
             c3.close()
         h1.close()
@@ -427,12 +431,19 @@ class TestHardening(Base):
                         break
                 except socket.timeout:
                     pass
+                except OSError:  # Windows: the reaper's shutdown can arrive as a reset, not an EOF
+                    cut = time.monotonic() - t0
+                    break
         finally:
             s.close()
         self.assertIsNotNone(cut, "the server never hung up on a trickling client")
-        self.assertLess(cut, 4)
+        self.assertLess(cut, 5)  # deadline 1.5 s; headroom for a loaded box, still far under the 5 s op timeout x trickle
         time.sleep(0.3)
         self.assertEqual(self.ping(), 200)  # the slot came back
+        t1 = time.monotonic()  # the reaper writes its line right after the shutdown; a paging box can delay that thread
+        while "connection deadline" not in (self.state / "audit.jsonl").read_text(encoding="utf-8") \
+                and time.monotonic() - t1 < 3:
+            time.sleep(0.1)
         self.assertIn("connection deadline", (self.state / "audit.jsonl").read_text(encoding="utf-8"))
 
     def test_normal_requests_are_not_cut_by_the_deadline(self):
@@ -778,6 +789,23 @@ class TestChannel(ChannelBase):
         with self.assertRaises(S.ChannelError):
             self.ch.staged(d["hash16"], "TORQUE", "r-1234567890")
         self.assertEqual(self.ch._load_task(t["id"])["status"], "drafted")
+
+    def test_a_prefix_matching_two_drafts_is_refused(self):
+        """Mutant c15 survived the first pass: nothing had two drafts sharing a prefix. Same shape as the core's test."""
+        d = self.state / "drafts"
+        d.mkdir(parents=True, exist_ok=True)
+        for n in (1, 2):
+            sha = "abcdef0123456789" + str(n) * 48
+            (d / f"{sha}.json").write_text(json.dumps({
+                "sha256": sha, "hash16": sha[:16], "kind": "email", "task_id": "t20261106000000aaaaaa", "seat": "TORQUE",
+                "status": "pending", "created_at": self.now, "expires_at": self.now + 3600,
+                "email": {"to": ["a@b.com"], "subject": "s", "body": "b"}}), encoding="utf-8")
+        for fn in (lambda: self.ch.get_draft("abcdef0123456789"),
+                   lambda: self.ch.decide("abcdef0123456789", "approve", GOOD_CODE)):
+            with self.assertRaises(S.ChannelError) as cm:
+                fn()
+            self.assertIn("matched 2 drafts", str(cm.exception))
+        self.assertEqual(self.spent, [])
 
     def test_claim_refuses_a_task_past_queued(self):
         t, d = self.drafted()

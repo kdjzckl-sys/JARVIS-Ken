@@ -62,6 +62,7 @@ grant select, insert, delete on keel.notification_prefs to keel_user;
 grant update (morning_brief, decisions, awaiting_reply, weekly_receipt, quiet_start_min, quiet_end_min, updated_at)
   on keel.notification_prefs to keel_user;
 grant select, insert, delete on keel.notification_log to keel_user;
+grant update (delivered) on keel.notification_log to keel_user;
 
 -- ---------------------------------------------------------------------------- worker_runs trigger
 -- Disconnect takes the user's one running-pass slot before it revokes, exactly like Delete

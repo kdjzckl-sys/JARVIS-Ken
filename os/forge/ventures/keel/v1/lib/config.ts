@@ -69,6 +69,15 @@ export function googleOAuthEnabled(env: NodeJS.ProcessEnv = process.env): boolea
   );
 }
 
+/**
+ * Is the Google OAuth client in Testing mode? Then every refresh token dies 7 days after consent,
+ * and Keel nudges a re-consent on days 5-6. Testing until KEEL_GOOGLE_OAUTH_TESTING is exactly
+ * "false" (set only once Google has verified the app): over-warning is cheap, a silent day-7 stop isn't.
+ */
+export function googleTestingMode(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.KEEL_GOOGLE_OAUTH_TESTING !== "false";
+}
+
 export function isProduction(env: NodeJS.ProcessEnv = process.env): boolean {
   return env.NODE_ENV === "production";
 }
