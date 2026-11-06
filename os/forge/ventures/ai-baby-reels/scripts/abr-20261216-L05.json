@@ -144,7 +144,7 @@
     {
       "n": 9,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler sips from a baby bottle held like a coffee mug, pastel breakroom with a low counter",
+      "shot_prompt": "Medium shot, centred, the toddler leans on the low counter, a baby bottle beside him, unbothered, pastel breakroom with a low counter",
       "characters_in_shot": [
         "barry"
       ],
@@ -164,7 +164,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Respectfully? That is a party. There are paper hats.",
+      "dialog": "That is a party, Barry. There are paper hats.",
       "duration_s": 5.7,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -189,7 +189,7 @@
     {
       "n": 12,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler holds up a single shiny gold star sticker sheet, pastel breakroom with a low counter",
+      "shot_prompt": "Medium shot, centred, the toddler stands at the low counter, formal and frugal, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
@@ -262,7 +262,7 @@
     {
       "n": 17,
       "shot_type": "still_motion",
-      "shot_prompt": "Two-shot, waist-up, the girl in tortoiseshell glasses on the left holds a microphone toward the teal-cardigan boy on the right, small pastel office with a tiny desk",
+      "shot_prompt": "Two-shot, waist-up, the girl in tortoiseshell glasses on the left leans toward the teal-cardigan boy on the right, a microphone stand between them, small pastel office with a tiny desk",
       "characters_in_shot": [
         "margot",
         "barry"
@@ -293,7 +293,7 @@
     {
       "n": 19,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler reads from a tiny notepad, deadpan, small pastel office with a tiny desk",
+      "shot_prompt": "Close-up, face centred, the toddler deadpan behind her glasses, a podcast microphone in front of her, small pastel office with a tiny desk",
       "characters_in_shot": [
         "margot"
       ],
@@ -338,7 +338,7 @@
     {
       "n": 22,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler sips from a sippy cup, eyes on him, small pastel office with a tiny desk",
+      "shot_prompt": "Medium shot, centred, the toddler studies him over her glasses, a podcast microphone in front of her, small pastel office with a tiny desk",
       "characters_in_shot": [
         "margot"
       ],
@@ -538,8 +538,8 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Respectfully? Split it. Three awards. One sticker. Do the math.",
-      "duration_s": 6.3,
+      "dialog": "Then split it. Three awards. One sticker. Everybody gets a corner.",
+      "duration_s": 6.9,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
@@ -563,7 +563,7 @@
     {
       "n": 37,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler counts tiers on his fingers, pastel breakroom with a low counter",
+      "shot_prompt": "Medium shot, centred, the toddler holds one hand up high like a ranking, inventive, pastel breakroom with a low counter",
       "characters_in_shot": [
         "barry"
       ],
@@ -578,7 +578,7 @@
     {
       "n": 38,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler reads from a card, ceremonial, pastel breakroom with a low counter",
+      "shot_prompt": "Close-up, face centred, the toddler reads from her clipboard, ceremonial, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
@@ -623,7 +623,7 @@
     {
       "n": 41,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler holds up a card, pastel breakroom with a low counter",
+      "shot_prompt": "Medium shot, centred, the toddler raises her clipboard, ceremonial, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
@@ -643,8 +643,8 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Is it me? It is me. I am the only guest.",
-      "duration_s": 6.9,
+      "dialog": "Is it me? It should be me. I am on every episode.",
+      "duration_s": 7.5,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
@@ -653,7 +653,7 @@
     {
       "n": 43,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler reads the card, politely merciless, pastel breakroom with a low counter",
+      "shot_prompt": "Close-up, face centred, the toddler reads from her clipboard, politely merciless, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
@@ -683,7 +683,7 @@
     {
       "n": 45,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler sips from a baby bottle like a coffee mug, deeply satisfied, pastel breakroom with a low counter",
+      "shot_prompt": "Close-up, face centred, the toddler leans against the low counter, arms folded, deeply satisfied, pastel breakroom with a low counter",
       "characters_in_shot": [
         "barry"
       ],
@@ -698,7 +698,7 @@
     {
       "n": 46,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler holds up the last card, pastel breakroom with a low counter",
+      "shot_prompt": "Medium shot, centred, the toddler lifts her chin, formal, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
@@ -728,7 +728,7 @@
     {
       "n": 48,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler slides the card away, serene, pastel breakroom with a low counter",
+      "shot_prompt": "Close-up, face centred, the toddler lowers her clipboard, serene, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
@@ -803,7 +803,7 @@
     {
       "n": 53,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler sets two identical folders side by side on the table, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Medium shot, centred, the toddler stands beside two identical folders on the table, unimpressed, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "lolo"
       ],
@@ -878,7 +878,7 @@
     {
       "n": 58,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler closes a folder with a soft, final tap, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Medium shot, centred, the toddler tucks her clipboard under one arm, final, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "lolo"
       ],
@@ -958,7 +958,7 @@
     }
   },
   "aspect": "16:9",
-  "duration_target_s": 367.5,
+  "duration_target_s": 368.7,
   "target_platforms": [
     "youtube_longform"
   ],
@@ -1029,7 +1029,7 @@
     ],
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "Rewritten by the Opus creative pass 2026-11-06; prior gate verdict void, needs the judge again."
+    "notes": "Rewritten by Opus pass 2026-11-06 (creative + skeptical editor); prior gate verdict void, needs the judge again."
   },
   "status": "scripted",
   "status_history": [
@@ -1056,10 +1056,16 @@
       "at": "2026-11-06T12:30:57-05:00",
       "by": "opus:director",
       "note": "Rewritten by the Opus creative pass 2026-11-06 (dialog, structure, FLUX shot prompts). Prior gate void; re-gate required."
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T12:38:35-05:00",
+      "by": "opus:editor",
+      "note": "rewritten by Opus pass 2026-11-06 (skeptical editor: flat/confusing lines rewritten, hand-held small props and fingers removed from FLUX prompts). Re-gate required."
     }
   ],
   "created_at": "2026-11-06T14:00:00-05:00",
-  "updated_at": "2026-11-06T12:30:57-05:00",
+  "updated_at": "2026-11-06T12:38:35-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

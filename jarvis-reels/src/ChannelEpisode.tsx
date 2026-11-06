@@ -45,6 +45,8 @@ export type ChSection = {
   frames: number;
   audio: string | null; // path relative to the public dir
   elements: ChElement[];
+  vo?: string; // narration text, burned in as captions
+  vo_frames?: number; // frames the narration audio actually runs
 };
 export type ChannelProps = {
   width: number;
@@ -345,29 +347,84 @@ const Element: React.FC<{ el: ChElement; ctx: Ctx }> = ({ el, ctx }) => {
   }
 };
 
+/* ---------------- burned-in captions ---------------- */
+// Phrase chunks of up to 6 words, timed by character weight across the narration audio (TTS gives no word
+// timings). The current word is lit in the pass color. Kenneth 2026-11-06: clips had no captions and no hook.
+const chunkWords = (vo: string) => {
+  const out: string[][] = [];
+  let cur: string[] = [];
+  for (const w of vo.split(/\s+/).filter(Boolean)) {
+    cur.push(w);
+    if (cur.length >= 6 || (cur.length >= 3 && /[.!?;:,]$/.test(w))) { out.push(cur); cur = []; }
+  }
+  if (cur.length) out.push(cur);
+  return out;
+};
+
+const Captions: React.FC<{ s: ChSection; ctx: Ctx; top: number }> = ({ s, ctx, top }) => {
+  const f = useCurrentFrame();
+  const { k, portrait } = ctx;
+  if (!s.vo) return null;
+  const speak = Math.max(1, s.vo_frames || s.frames);
+  if (f >= speak) return null;
+  const chunks = chunkWords(s.vo);
+  const w8 = (c: string[]) => c.join(" ").length + 3;
+  const total = chunks.reduce((a, c) => a + w8(c), 0);
+  let acc = 0;
+  let idx = chunks.length - 1;
+  let a0 = 0;
+  let a1 = speak;
+  for (let i = 0; i < chunks.length; i++) {
+    const b = ((acc + w8(chunks[i])) / total) * speak;
+    if (f < b) { idx = i; a0 = (acc / total) * speak; a1 = b; break; }
+    acc += w8(chunks[i]);
+  }
+  const ch = chunks[idx];
+  const len = ch.join(" ").length;
+  const at = ((f - a0) / Math.max(1, a1 - a0)) * len;
+  let cum = 0;
+  let wi = ch.length - 1;
+  for (let i = 0; i < ch.length; i++) { cum += ch[i].length + 1; if (at < cum) { wi = i; break; } }
+  const fs = (portrait ? 58 : 46) * k;
+  return (
+    <div style={{ position: "absolute", left: (portrait ? 48 : 220) * k, right: (portrait ? 48 : 220) * k, top, display: "flex", justifyContent: "center" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: `${4 * k}px ${0.3 * fs}px`, padding: `${12 * k}px ${22 * k}px`, borderRadius: 16 * k, background: "rgba(5,8,14,0.78)", fontSize: fs, fontWeight: 800, lineHeight: 1.18, textAlign: "center" }}>
+        {ch.map((w, i) => (
+          <span key={i} style={{ color: i === wi ? (ctx.accent === C.white ? C.amber : ctx.accent) : C.text }}>{w}</span>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const isOverlay = (e: ChElement) => e.kind === "title_card" || (e.kind === "motion_text" && e.size === "huge");
 
-const SectionBody: React.FC<{ s: ChSection; ctx: Ctx; bodyTop: number }> = ({ s, ctx, bodyTop }) => {
+const SectionBody: React.FC<{ s: ChSection; ctx: Ctx; bodyTop: number; capTop: number }> = ({ s, ctx, bodyTop, capTop }) => {
   const { k, portrait } = ctx;
+  // Vertical clips are watched on a phone: elements render about 28% larger so they fill the frame.
+  const ectx: Ctx = portrait ? { ...ctx, k: k * 1.28 } : ctx;
   const overlays = s.elements.filter(isOverlay);
   const flow = s.elements.filter((e) => !isOverlay(e));
   const wide = (e: ChElement) => (e.kind === "spreadsheet" ? 2 : 1);
+  // the body stops above the caption band (portrait: also clear of the Shorts/Reels UI at the bottom)
+  const bodyBottom = (portrait ? 610 : 200) * k;
   return (
     <>
       {flow.length > 0 ? (
-        <div style={{ position: "absolute", left: 0, right: 0, top: bodyTop, bottom: (portrait ? 150 : 110) * k, padding: `0 ${(portrait ? 40 : 72) * k}px`, display: "flex", flexDirection: portrait ? "column" : "row", gap: 28 * k, alignItems: portrait ? "stretch" : "center", justifyContent: "center" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: bodyTop, bottom: bodyBottom, padding: `0 ${(portrait ? 36 : 72) * k}px`, display: "flex", flexDirection: portrait ? "column" : "row", gap: 28 * k, alignItems: portrait ? "stretch" : "center", justifyContent: "center" }}>
           {flow.map((e, i) => (
-            <Timed key={i} el={e} frames={s.frames} ctx={ctx} style={{ flex: portrait ? "0 0 auto" : wide(e), minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center" }}>
-              <Element el={e} ctx={ctx} />
+            <Timed key={i} el={e} frames={s.frames} ctx={ectx} style={{ flex: portrait ? "0 0 auto" : wide(e), minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center" }}>
+              <Element el={e} ctx={ectx} />
             </Timed>
           ))}
         </div>
       ) : null}
       {overlays.map((e, i) => (
-        <Timed key={`o${i}`} el={e} frames={s.frames} ctx={ctx} style={{ position: "absolute", left: 0, right: 0, top: bodyTop, bottom: 0, display: "flex", alignItems: "center", justifyContent: "center", background: flow.length > 0 ? `${C.bg}f2` : "transparent" }}>
-          <Element el={e} ctx={ctx} />
+        <Timed key={`o${i}`} el={e} frames={s.frames} ctx={ectx} style={{ position: "absolute", left: 0, right: 0, top: bodyTop, bottom: bodyBottom, display: "flex", alignItems: "center", justifyContent: "center", background: flow.length > 0 ? `${C.bg}f2` : "transparent" }}>
+          <Element el={e} ctx={ectx} />
         </Timed>
       ))}
+      <Captions s={s} ctx={ctx} top={capTop} />
     </>
   );
 };
@@ -409,7 +466,7 @@ export const ChannelEpisode: React.FC<ChannelProps> = (props) => {
       {sections.map((s) => (
         <Sequence key={s.id + s.from} from={s.from} durationInFrames={s.frames} layout="none">
           {s.audio ? <Audio src={staticFile(s.audio)} /> : null}
-          <SectionBody s={s} ctx={ctx} bodyTop={bodyTop} />
+          <SectionBody s={s} ctx={ctx} bodyTop={bodyTop} capTop={portrait ? 1340 * k : height - 186 * k} />
         </Sequence>
       ))}
 

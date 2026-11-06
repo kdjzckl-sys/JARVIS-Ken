@@ -484,12 +484,12 @@ a { color: inherit; text-underline-offset: 3px; }
 @media (max-width: 559px) { .board { padding: 16px; border-radius: var(--k-radius-card); } }
 .board-cap { font-size: var(--k-text-meta); color: var(--k-ink-3); }
 
-.btn-grid { display: grid; gap: 14px 12px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); align-items: center; }
+.btn-grid { display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: flex-start; }
 .btn-grid .lbl { font-size: var(--k-text-caption); color: var(--k-ink-3); margin-top: 6px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: var(--k-touch); padding: 0 20px; border-radius: var(--k-radius-button);
-  font: 600 var(--k-text-body)/1.2 var(--k-font-sans); text-decoration: none; cursor: pointer;
+  font: 600 var(--k-text-body)/1.2 var(--k-font-sans); text-decoration: none; cursor: pointer; white-space: nowrap;
   border: 1px solid var(--k-line-strong); background: var(--k-surface-raised); color: var(--k-ink);
   transition: background-color var(--k-dur-state) var(--k-ease-standard), transform var(--k-dur-press) var(--k-ease-standard);
 }
@@ -537,6 +537,7 @@ kbd { font: 600 12px/1 var(--k-font-sans); padding: 3px 5px; border-radius: 4px;
 .row .time { font-size: var(--k-text-meta); color: var(--k-ink-3); font-variant-numeric: tabular-nums; }
 .st { display: inline-flex; align-items: center; gap: 6px; font-size: var(--k-text-meta); font-weight: 600; min-width: 6.5rem; }
 .st svg { width: 16px; height: 16px; }
+@media (max-width: 479px) { .st { min-width: 0; } .row { gap: 10px; padding: 12px; } }
 .st-gmail { color: var(--k-accent-text); }
 .st-held { color: var(--k-hold); }
 .row.held { background: var(--k-hold-tint); }

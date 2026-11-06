@@ -20,13 +20,13 @@
   ],
   "hook": {
     "text": "CEO has one hour to explain crackers.",
-    "frame1_visual": "Close-up of Barry at the head of an empty toddler-sized boardroom table, baby bottle held like a coffee mug, a presentation easel with a falling arrow chart behind him."
+    "frame1_visual": "Close-up of Barry at the head of an empty toddler-sized boardroom table, a baby bottle standing beside him, a presentation easel with a falling arrow chart behind him."
   },
   "beats": [
     {
       "n": 1,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler sits at the head of an empty table holding a baby bottle like a coffee mug, a presentation easel with a falling arrow chart behind him, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Close-up, face centred, the toddler sits at the head of an empty table, a baby bottle standing beside him, a presentation easel with a falling arrow chart behind him, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
@@ -188,7 +188,7 @@
     {
       "n": 12,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler sips from a baby bottle held like a coffee mug, gold watch catching the light, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Medium shot, centred, the toddler leans back in a tiny leather executive chair, gold watch catching the light, a baby bottle on the table, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
@@ -414,8 +414,8 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Recycling paid us nine hundred dollars. The paper cost twelve hundred. Net loss, three hundred.",
-      "duration_s": 9.4,
+      "dialog": "Recycling paid us twelve dollars. The paper cost six hundred.",
+      "duration_s": 6.3,
       "camera": "static_medium",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -429,8 +429,8 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "So the copier made us three hundred dollars less poor. Put that on a slide.",
-      "duration_s": 10.2,
+      "dialog": "Twelve dollars of revenue. From a copier. Put that on a slide.",
+      "duration_s": 8.3,
       "camera": "slow_push_in",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -619,7 +619,7 @@
     {
       "n": 41,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler counts on his fingers, cheerful, pastel breakroom with a low counter",
+      "shot_prompt": "Close-up, face centred, the toddler looks up and to the side, cheerfully doing math in his head, pastel breakroom with a low counter",
       "characters_in_shot": [
         "gus"
       ],
@@ -722,7 +722,7 @@
     {
       "n": 48,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler sips from a baby bottle held like a coffee mug, unbothered, pastel breakroom with a low counter",
+      "shot_prompt": "Medium shot, centred, the toddler leans on the low counter, a baby bottle beside him, unbothered, pastel breakroom with a low counter",
       "characters_in_shot": [
         "barry"
       ],
@@ -737,7 +737,7 @@
     {
       "n": 49,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler writes on her clipboard, serene, pastel breakroom with a low counter",
+      "shot_prompt": "Close-up, face centred, the toddler looks down at her clipboard, serene, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
@@ -810,7 +810,7 @@
     {
       "n": 54,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow push-in, face centred, the toddler sips from his bottle like a coffee mug, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Slow push-in, face centred, the toddler leans back in his tiny leather chair, utterly confident, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
@@ -950,7 +950,7 @@
     }
   },
   "aspect": "16:9",
-  "duration_target_s": 403.1,
+  "duration_target_s": 398.1,
   "target_platforms": [
     "youtube_longform"
   ],
@@ -1021,7 +1021,7 @@
     ],
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "Rewritten by the Opus creative pass 2026-11-06; prior gate verdict void, needs the judge again."
+    "notes": "Rewritten by Opus pass 2026-11-06 (creative + skeptical editor); prior gate verdict void, needs the judge again."
   },
   "status": "scripted",
   "status_history": [
@@ -1048,10 +1048,16 @@
       "at": "2026-11-06T12:30:57-05:00",
       "by": "opus:director",
       "note": "Rewritten by the Opus creative pass 2026-11-06 (dialog, structure, FLUX shot prompts). Prior gate void; re-gate required."
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T12:38:35-05:00",
+      "by": "opus:editor",
+      "note": "rewritten by Opus pass 2026-11-06 (skeptical editor: flat/confusing lines rewritten, hand-held small props and fingers removed from FLUX prompts). Re-gate required."
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T12:30:57-05:00",
+  "updated_at": "2026-11-06T12:38:35-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

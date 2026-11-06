@@ -204,7 +204,7 @@
     {
       "n": 13,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler reads from a laminated page, quietly menacing, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Medium shot, centred, the toddler reads from her clipboard, quietly menacing, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "lolo"
       ],
@@ -299,8 +299,8 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Also, Gus is the most reliable person on staff. Eleven months. Zero missed meetings.",
-      "duration_s": 8.8,
+      "dialog": "Also, Gus is the most reliable person on staff. Four hundred days. Zero missed meetings.",
+      "duration_s": 9.4,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
@@ -339,7 +339,7 @@
     {
       "n": 22,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler steeples his fingers, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Medium shot, centred, the toddler leans forward over the table, eyes narrowed, appraising, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
@@ -474,7 +474,7 @@
     {
       "n": 31,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler holds up a tiny pinch between finger and thumb, small pastel office with a tiny desk",
+      "shot_prompt": "Medium shot, centred, the toddler squints one eye, bashful but firm, small pastel office with a tiny desk",
       "characters_in_shot": [
         "gus"
       ],
@@ -489,7 +489,7 @@
     {
       "n": 32,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler points two fingers at his own eyes, then outward, small pastel office with a tiny desk",
+      "shot_prompt": "Close-up, face centred, the toddler holds intense half-lidded eye contact with the lens, small pastel office with a tiny desk",
       "characters_in_shot": [
         "barry"
       ],
@@ -519,7 +519,7 @@
     {
       "n": 34,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler stands in the doorway holding a laminated sheet, small pastel office with a tiny desk",
+      "shot_prompt": "Medium shot, centred, the toddler stands in the doorway, clipboard tucked under one arm, small pastel office with a tiny desk",
       "characters_in_shot": [
         "lolo"
       ],
@@ -719,8 +719,8 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Special thanks to the copier, who taught me that one is a number.",
-      "duration_s": 8.2,
+      "dialog": "Special thanks to the copier, who taught me to dream four thousand times bigger.",
+      "duration_s": 8.8,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
@@ -759,7 +759,7 @@
     {
       "n": 50,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler stands in the breakroom doorway sipping from a baby bottle like a coffee mug, pastel breakroom with a low counter",
+      "shot_prompt": "Medium shot, centred, the toddler stands in the breakroom doorway, arms folded, half-lidded, pastel breakroom with a low counter",
       "characters_in_shot": [
         "barry"
       ],
@@ -819,7 +819,7 @@
     {
       "n": 54,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow push-in, face centred, the toddler wears a noticeably bigger lanyard badge with a little sad cracker drawing on it, glowing with pride, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Slow push-in, face centred, the toddler wears a bigger lanyard badge on his striped onesie, glowing with pride, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "gus"
       ],
@@ -864,7 +864,7 @@
     {
       "n": 57,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler nods solemnly, hand on heart, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Close-up, face centred, the toddler nods solemnly, chin up, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "gus"
       ],
@@ -894,7 +894,7 @@
     {
       "n": 59,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler stamps a form on the table, final, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Medium shot, centred, the toddler lowers her clipboard, final, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "lolo"
       ],
@@ -959,7 +959,7 @@
     }
   },
   "aspect": "16:9",
-  "duration_target_s": 376.3,
+  "duration_target_s": 377.5,
   "target_platforms": [
     "youtube_longform"
   ],
@@ -1030,7 +1030,7 @@
     ],
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "Rewritten by the Opus creative pass 2026-11-06; prior gate verdict void, needs the judge again."
+    "notes": "Rewritten by Opus pass 2026-11-06 (creative + skeptical editor); prior gate verdict void, needs the judge again."
   },
   "status": "scripted",
   "status_history": [
@@ -1057,10 +1057,16 @@
       "at": "2026-11-06T12:30:57-05:00",
       "by": "opus:director",
       "note": "Rewritten by the Opus creative pass 2026-11-06 (dialog, structure, FLUX shot prompts). Prior gate void; re-gate required."
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T12:38:35-05:00",
+      "by": "opus:editor",
+      "note": "rewritten by Opus pass 2026-11-06 (skeptical editor: flat/confusing lines rewritten, hand-held small props and fingers removed from FLUX prompts). Re-gate required."
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T12:30:57-05:00",
+  "updated_at": "2026-11-06T12:38:35-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

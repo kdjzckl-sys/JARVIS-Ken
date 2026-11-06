@@ -101,7 +101,7 @@
     {
       "n": 6,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler sets down a thick binder with a quiet thud, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Close-up, face centred, the toddler sits behind a thick binder on the table, calm and ominous, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "lolo"
       ],
@@ -129,7 +129,7 @@
     {
       "n": 8,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler stands at a whiteboard holding a marker, visionary, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Medium shot, centred, the toddler stands beside a blank whiteboard, one arm raised, visionary, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
@@ -174,7 +174,7 @@
     {
       "n": 11,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler writes on her clipboard without looking up, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Close-up, face centred, the toddler looks down at her clipboard, unamused, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "lolo"
       ],
@@ -189,7 +189,7 @@
     {
       "n": 12,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler draws one big dot on a whiteboard, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Medium shot, centred, the toddler stands beside a whiteboard with one big black dot on it, pleased, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
@@ -337,7 +337,7 @@
     {
       "n": 22,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler holds up three fat crayons in a fist, hopeful, small pastel office with a tiny desk",
+      "shot_prompt": "Medium shot, centred, the toddler stands beside a big paper drawing of a cracker, hopeful, small pastel office with a tiny desk",
       "characters_in_shot": [
         "gus"
       ],
@@ -357,8 +357,8 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "You used crayon, crayon, and crayon, Gus. That is one color. It is called crayon.",
-      "duration_s": 9.4,
+      "dialog": "You used the same crayon three times, Gus. That is one color. Pressed harder.",
+      "duration_s": 8.8,
       "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -387,8 +387,8 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "And for the bonus! I got the gold sticker this year!",
-      "duration_s": 6.9,
+      "dialog": "But I have gold! My bonus was a gold sticker!",
+      "duration_s": 6.3,
       "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -397,7 +397,7 @@
     {
       "n": 26,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler turns a page in the binder, precise, small pastel office with a tiny desk",
+      "shot_prompt": "Medium shot, centred, the toddler sits behind a thick lavender binder, precise, small pastel office with a tiny desk",
       "characters_in_shot": [
         "lolo"
       ],
@@ -488,7 +488,7 @@
     {
       "n": 32,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler crosses something out on her clipboard, pastel breakroom with a low counter",
+      "shot_prompt": "Medium shot, centred, the toddler looks down at her clipboard, unmoved, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
@@ -508,7 +508,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Mine. Diaper and Co. Sleep responsibly. Lead boldly.",
+      "dialog": "Mine. Diaper and Co. Rest boldly. Lead aggressively.",
       "duration_s": 5.8,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -523,8 +523,8 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Barry, you are allowed to sleep. Legal says you are not allowed to lead boldly.",
-      "duration_s": 9.4,
+      "dialog": "Barry, you may rest boldly. Legal says you may not lead aggressively.",
+      "duration_s": 7.5,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
@@ -569,7 +569,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Gus. That is the whole company. In eight words.",
+      "dialog": "Gus. That is the whole company. In seven words.",
       "duration_s": 6.5,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -579,7 +579,7 @@
     {
       "n": 38,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler flips the thick binder open to a page, pastel breakroom with a low counter",
+      "shot_prompt": "Medium shot, centred, the toddler stands beside a thick binder lying open on the counter, pastel breakroom with a low counter",
       "characters_in_shot": [
         "lolo"
       ],
@@ -757,7 +757,7 @@
     {
       "n": 50,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler writes on her clipboard, firm, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Close-up, face centred, the toddler looks down at her clipboard, firm, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "lolo"
       ],
@@ -772,7 +772,7 @@
     {
       "n": 51,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler sips from a baby bottle held like a coffee mug, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Medium shot, centred, the toddler leans back in his tiny leather chair, a baby bottle on the table, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
@@ -817,7 +817,7 @@
     {
       "n": 54,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler stamps a form on the table, final, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Medium shot, centred, the toddler lowers her clipboard, final, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "lolo"
       ],
@@ -912,7 +912,7 @@
     }
   },
   "aspect": "16:9",
-  "duration_target_s": 376.2,
+  "duration_target_s": 373.1,
   "target_platforms": [
     "youtube_longform"
   ],
@@ -983,7 +983,7 @@
     ],
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "Rewritten by the Opus creative pass 2026-11-06; prior gate verdict void, needs the judge again."
+    "notes": "Rewritten by Opus pass 2026-11-06 (creative + skeptical editor); prior gate verdict void, needs the judge again."
   },
   "status": "scripted",
   "status_history": [
@@ -1010,10 +1010,16 @@
       "at": "2026-11-06T12:30:57-05:00",
       "by": "opus:director",
       "note": "Rewritten by the Opus creative pass 2026-11-06 (dialog, structure, FLUX shot prompts). Prior gate void; re-gate required."
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T12:38:35-05:00",
+      "by": "opus:editor",
+      "note": "rewritten by Opus pass 2026-11-06 (skeptical editor: flat/confusing lines rewritten, hand-held small props and fingers removed from FLUX prompts). Re-gate required."
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T12:30:57-05:00",
+  "updated_at": "2026-11-06T12:38:35-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

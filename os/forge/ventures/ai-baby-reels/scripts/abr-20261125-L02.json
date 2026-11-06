@@ -119,8 +119,8 @@
       "shot_prompt": "Wide shot of a small pastel glass office building with rounded corners in warm morning light, no people",
       "characters_in_shot": [],
       "speaker": "narrator",
-      "dialog": "Live from Diaper and Co. Barry has agreed to be candid. Barry has never been candid.",
-      "duration_s": 10,
+      "dialog": "Live from Diaper and Co. Today, the CEO tells his story. He has rehearsed not telling it.",
+      "duration_s": 10.7,
       "camera": "wide_establishing",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -232,7 +232,7 @@
     {
       "n": 15,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler sips from a sippy cup, eyes never leaving him, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Medium shot, centred, the toddler sits behind a podcast microphone, eyes never leaving him, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "margot"
       ],
@@ -322,7 +322,7 @@
     {
       "n": 21,
       "shot_type": "still_motion",
-      "shot_prompt": "Slow push-in, face centred, the toddler sets down her sippy cup and stares straight into the lens, expressionless, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Slow push-in, face centred, the toddler stares straight into the lens, expressionless, a podcast microphone in front of her, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "margot"
       ],
@@ -352,7 +352,7 @@
     {
       "n": 23,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler sips from a baby bottle held like a coffee mug, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Close-up, face centred, the toddler sits in a tall wooden highchair, a baby bottle on the tray, smug, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
@@ -412,7 +412,7 @@
     {
       "n": 27,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler holds a podcast microphone on a short stand toward camera, small pastel office with a tiny desk",
+      "shot_prompt": "Medium shot, centred, the toddler sits behind a podcast microphone on a short stand, eager to start, small pastel office with a tiny desk",
       "characters_in_shot": [
         "margot"
       ],
@@ -487,7 +487,7 @@
     {
       "n": 32,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler points at himself, then beams, small pastel office with a tiny desk",
+      "shot_prompt": "Close-up, face centred, the toddler points at himself, beaming, small pastel office with a tiny desk",
       "characters_in_shot": [
         "gus"
       ],
@@ -517,7 +517,7 @@
     {
       "n": 34,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler sips from a sippy cup, studying him, small pastel office with a tiny desk",
+      "shot_prompt": "Medium shot, centred, the toddler studies him over her glasses, a podcast microphone in front of her, small pastel office with a tiny desk",
       "characters_in_shot": [
         "margot"
       ],
@@ -532,7 +532,7 @@
     {
       "n": 35,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler holds up both hands with fingers spread, proud, small pastel office with a tiny desk",
+      "shot_prompt": "Close-up, face centred, the toddler beams with huge bright eyes, chest puffed out with pride, small pastel office with a tiny desk",
       "characters_in_shot": [
         "gus"
       ],
@@ -562,7 +562,7 @@
     {
       "n": 37,
       "shot_type": "still_motion",
-      "shot_prompt": "Two-shot, waist-up, the striped-onesie boy on the left gestures proudly at a small steel cabinet, the girl in tortoiseshell glasses on the right holds a microphone, pastel breakroom with a low counter",
+      "shot_prompt": "Two-shot, waist-up, the striped-onesie boy on the left gestures proudly at a small steel cabinet, the girl in tortoiseshell glasses on the right listens, unimpressed, pastel breakroom with a low counter",
       "characters_in_shot": [
         "gus",
         "margot"
@@ -728,7 +728,7 @@
     {
       "n": 48,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler beams, both thumbs up, pastel breakroom with a low counter",
+      "shot_prompt": "Close-up, face centred, the toddler beams, arms spread wide, pastel breakroom with a low counter",
       "characters_in_shot": [
         "gus"
       ],
@@ -743,7 +743,7 @@
     {
       "n": 49,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler lifts her sippy cup toward the doorway, dry, pastel breakroom with a low counter",
+      "shot_prompt": "Medium shot, centred, the toddler turns toward the doorway, dry and amused, pastel breakroom with a low counter",
       "characters_in_shot": [
         "margot"
       ],
@@ -758,7 +758,7 @@
     {
       "n": 50,
       "shot_type": "still_motion",
-      "shot_prompt": "Two-shot, waist-up, the teal-cardigan boy on the left sits very upright, the girl in tortoiseshell glasses on the right holds a microphone toward him, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Two-shot, waist-up, the teal-cardigan boy on the left sits very upright, the girl in tortoiseshell glasses on the right leans toward him, a microphone stand between them, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry",
         "margot"
@@ -959,7 +959,7 @@
     }
   },
   "aspect": "16:9",
-  "duration_target_s": 366.4,
+  "duration_target_s": 367.1,
   "target_platforms": [
     "youtube_longform"
   ],
@@ -1030,7 +1030,7 @@
     ],
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "Rewritten by the Opus creative pass 2026-11-06; prior gate verdict void, needs the judge again."
+    "notes": "Rewritten by Opus pass 2026-11-06 (creative + skeptical editor); prior gate verdict void, needs the judge again."
   },
   "status": "scripted",
   "status_history": [
@@ -1057,10 +1057,16 @@
       "at": "2026-11-06T12:30:57-05:00",
       "by": "opus:director",
       "note": "Rewritten by the Opus creative pass 2026-11-06 (dialog, structure, FLUX shot prompts). Prior gate void; re-gate required."
+    },
+    {
+      "status": "scripted",
+      "at": "2026-11-06T12:38:35-05:00",
+      "by": "opus:editor",
+      "note": "rewritten by Opus pass 2026-11-06 (skeptical editor: flat/confusing lines rewritten, hand-held small props and fingers removed from FLUX prompts). Re-gate required."
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T12:30:57-05:00",
+  "updated_at": "2026-11-06T12:38:35-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

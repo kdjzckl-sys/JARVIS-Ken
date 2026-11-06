@@ -137,7 +137,9 @@ const buildProps = (audio, voiceNote) => {
     const a = audio[i];
     const dur = Math.max(s.duration_s, a ? a.duration_s + TAIL_S : (s.vo.trim() ? estS(s) + TAIL_S : 0));
     const frames = Math.max(FPS, Math.ceil(dur * FPS));
-    const o = { id: s.id, pass: s.pass, from, frames, audio: a ? a.rel : null, elements: s.elements };
+    // vo + vo_frames drive the burned-in captions (char-weighted timing; Gemini TTS gives no word timings)
+    const voFrames = a ? Math.round(a.duration_s * FPS) : s.vo.trim() ? Math.round(estS(s) * FPS) : 0;
+    const o = { id: s.id, pass: s.pass, from, frames, audio: a ? a.rel : null, elements: s.elements, vo: s.vo.trim(), vo_frames: Math.min(frames, voFrames) };
     from += frames;
     return o;
   });
