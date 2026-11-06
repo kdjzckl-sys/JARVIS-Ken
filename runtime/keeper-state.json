@@ -29,7 +29,7 @@
    "remote": true,
    "sessionId": "83c80439-607f-4561-8d1e-1aeffe2cd902",
    "state": "alive",
-   "lastSeen": "2026-11-05T20:51:34"
+   "lastSeen": "2026-11-05T22:05:36"
   },
   "TORQUE": {
    "pid": 19696,
@@ -60,19 +60,19 @@
    "remote": false,
    "sessionId": "dbabd48d-2f3c-4f36-aab1-cc780310b08b",
    "state": "alive",
-   "lastSeen": "2026-11-05T20:51:34"
+   "lastSeen": "2026-11-05T22:05:36"
   },
-  "c7900ace-b45c-43f8-ac18-89658c2a729a": {
-   "pid": 18400,
-   "start": "2026-11-05T18:43:08",
-   "shellPid": 19872,
-   "shellStart": "2026-11-05T18:43:04",
+  "64cc63b6-e097-4631-a74b-45ced00f36a8": {
+   "pid": 41288,
+   "start": "2026-11-05T21:53:19",
+   "shellPid": 36680,
+   "shellStart": "2026-11-05T21:52:13",
    "type": "tab",
-   "sessionId": "c7900ace-b45c-43f8-ac18-89658c2a729a",
+   "sessionId": "64cc63b6-e097-4631-a74b-45ced00f36a8",
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-75",
+   "name": "jarvis-de",
    "state": "alive",
-   "lastSeen": "2026-11-05T20:51:34"
+   "lastSeen": "2026-11-05T22:05:36"
   }
  },
  "history": {
@@ -115,5 +115,5 @@
   "ed79332a-b244-4756-9afe-d1a304e1245a",
   "0620055d-ec87-4724-b0ff-b524801c4e1f"
  ],
- "lastTick": "2026-11-05T20:51:34"
+ "lastTick": "2026-11-05T22:05:36"
 }
