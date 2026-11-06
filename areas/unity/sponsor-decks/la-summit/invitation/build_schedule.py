@@ -15,13 +15,14 @@ spec = importlib.util.spec_from_file_location("summit_build", os.path.join(SUMMI
 S = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(S)
 
-TPL = "schedule.tpl.html"
-OUT = "schedule.html"
-PDF = "Unity-Trendsetters-LA-Schedule.pdf"
-PNG = "Unity-Trendsetters-LA-Schedule.png"
+# card -> (template, html out, pdf/png stem). `py build_schedule.py` builds all; `py build_schedule.py prep` one.
+CARDS = {
+    "schedule": ("schedule.tpl.html", "schedule.html", "Unity-Trendsetters-LA-Schedule"),
+    "prep": ("prep.tpl.html", "prep.html", "Unity-Trendsetters-LA-Before-the-Session"),
+}
 
 
-def render_html():
+def render_html(TPL):
     html = open(os.path.join(HERE, TPL), encoding="utf-8").read()
     html = html.replace("{{FONTS}}", S.font_faces()).replace(
         "{{LOCKUP}}", "data:image/svg+xml;base64," + S.b64(os.path.join(SUMMIT, "assets", "ut-lockup-reversed.svg")))
@@ -30,8 +31,11 @@ def render_html():
     return html
 
 
-def build():
-    html = render_html()
+def build(card):
+    TPL, OUT, stem = CARDS[card]
+    PDF, PNG = stem + ".pdf", stem + ".png"
+    print(f"[{card}]")
+    html = render_html(TPL)
     out_html = os.path.join(HERE, OUT)
     open(out_html, "w", encoding="utf-8", newline="\n").write(html)
     tmp = tempfile.mkdtemp()
@@ -83,4 +87,6 @@ def build():
 
 
 if __name__ == "__main__":
-    sys.exit(0 if build() else 1)
+    targets = sys.argv[1:] or list(CARDS)
+    results = [build(c) for c in targets]
+    sys.exit(0 if all(results) else 1)
