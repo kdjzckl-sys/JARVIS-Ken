@@ -516,6 +516,51 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       of whether the pending work was "pure module" (see the six HELD passes under checklist item 4) -- same
       discipline applied here. Did not touch any file under the worktree, did not start blocker (2). Holding;
       not re-running on a timer, only on a signal that RAM has actually recovered.
+      **DONE (pass 4, partial) 2026-11-06 (stark, later same day):** lessons ledgers still absent (confirmed
+      again), nothing to apply. Pre-flight this pass: `ram-floor.py --check` reported 1930 MB free against the
+      1500 MB floor -- ok; `Get-Volume -DriveLetter C` ~9.53 GB free -- well clear. Wrote `bridge_discovery.py`
+      (pure, no network/IO -- the first half of blocker (2): a batch orchestration layer that takes
+      ALREADY-FETCHED ACRIS Master/Parties/Legals rows + HPD snapshots, keyed by document_id/BBL, and for each
+      MTGE candidate calls `bridge_signal.evaluate()` -> (if it fires) `llc_to_person.trace()` ->
+      `bridge_owner_row.build()`, returning real merged hand-off rows instead of hand-built fixtures).
+      `discover()` picks the SPECIFIC entity-suffixed borrower name out of a co-borrower list (never
+      `borrower_names[0]` blindly -- a person co-borrower listed first must not become the trace/merge key);
+      skips a candidate with no resolvable BBL or no entity-suffixed borrower at all; a BBL with no HPD
+      snapshot available falls back to `entity_only`/`ENTITY:` rather than erroring, same as a BBL that
+      genuinely has zero registrations would read. Party-type convention confirmed by reading
+      `connectors/acris.py` (`party_type == "1"` is the document's own filer-against party, `"2"` is the
+      counterparty) and the `_DS_MASTER`/`_DS_LEGALS`/`_DS_PARTIES` dataset ids it already queries, plus the
+      research script `docs/goal-2026-10-28/research/acris_maturity.py` in the main checkout that pulled real
+      MTGE/Parties rows the same way the 11-02/11-05 audits did. Deliberately imports `bridge_signal`'s own
+      private entity-suffix regex rather than a second copy (same discipline every other module in this goal
+      already follows). Verified myself: `scripts/test_bridge_discovery.py` (20 checks: end-to-end fire with a
+      named HPD officer, flag-off, no-BBL skip, a co-borrower list proving the entity-name picker is NOT
+      index-0, no-entity-borrower skip, missing-HPD-snapshot fallback to ENTITY:, a bank lender that never
+      fires, a lot satisfaction that kills the signal through the batch path, two candidates in one batch where
+      only the firing one returns, and a load-bearing mutant reverting the picker to `borrower_names[0]` --
+      proves a person co-borrower would otherwise leak into the owner_key) passes both as
+      `python -m scripts.test_bridge_discovery` and `python -m pytest`; re-ran all 10 prior bridge-radar suites
+      alongside it via one `pytest` invocation (adding this one makes 11) -- all green together. Committed on
+      `feat/bridge-radar` (`acfff46`, worktree only -- main checkout at `Prop-Signal-AI` confirmed still on
+      `goal/2026-10-28-masterpiece` via `git worktree list`; push, merge and send all untouched).
+      **Stopped here, item stays unchecked:** immediately after committing, re-ran the standing RAM pre-flight
+      before starting the SECOND half of blocker (2) -- the live CLI wiring script that actually calls
+      `connectors.acris`'s SODA helpers and `connectors.nyc_hpd_registrations.fetch_snapshot` against the real
+      network to assemble `discover()`'s inputs -- and `ram-floor.py --check` now reported 935 MB free, BELOW
+      the 1500 MB floor (dropped from 1930 MB just a few steps earlier in this same pass). Per this goal's own
+      established discipline (every prior below-floor reading has held, regardless of whether the pending work
+      looked "pure"), did not write or run the live wiring script, did not touch the network. `bridge_discovery.py`
+      is real, tested, pure orchestration logic -- the honest remaining gap is exactly what the pass-3 note
+      named: "a real caller that produces these merged rows from an actual ACRIS pull instead of hand-built
+      fixtures" still needs the live-fetch wiring script (`scripts/discover_bridge_signals.py`, not yet
+      written) that calls `connectors.acris`'s `_soda_strict`/`_DS_MASTER`/`_DS_LEGALS`/`_DS_PARTIES`/
+      `_fetch_parcel_doc_ids` helpers (same reuse pattern `connectors/nyc_hpd_registrations.py` and
+      `scripts/verify_rtxl_handoff.py` already use) plus `connectors.nyc_hpd_registrations.fetch_snapshot`, in a
+      small bounded batch (e.g. `--limit 10-25`), and prints COUNTS ONLY to stdout (a fired row's `owner_key`
+      can carry a real person's name -- see `exclusivity_ledger.owner_key` -- so any console/log report from
+      that script must never print a row directly; full rows belong in a file on disk, same as every other
+      hand-off artifact in this repo). Leaving this unchecked rather than claiming it: `discover()` exists and
+      is proven correct against fixtures, but no live row has been produced from real ACRIS data yet.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
