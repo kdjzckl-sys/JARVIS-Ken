@@ -1084,10 +1084,34 @@
       "at": "2026-11-06T17:17:17-05:00",
       "by": "pipeline",
       "note": "quota stop, resume on next run: gemini tts 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+    },
+    {
+      "status": "rendering",
+      "at": "2026-11-06T17:33:21-05:00",
+      "by": "pipeline",
+      "note": "attempt 1"
+    },
+    {
+      "status": "gated",
+      "at": "2026-11-06T17:33:28-05:00",
+      "by": "pipeline",
+      "note": "quota stop, resume on next run: gemini tts 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
+    },
+    {
+      "status": "rendering",
+      "at": "2026-11-06T17:34:31-05:00",
+      "by": "pipeline",
+      "note": "attempt 1"
+    },
+    {
+      "status": "gated",
+      "at": "2026-11-06T17:34:40-05:00",
+      "by": "pipeline",
+      "note": "quota stop, resume on next run: gemini tts 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, h"
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T17:17:17-05:00",
+  "updated_at": "2026-11-06T17:34:40-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

@@ -2,7 +2,7 @@
 source_id: 2026-11-06-screen-before-you-serve-simulation-for-production-customer-e
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-06-screen-before-you-serve-simulation-for-production-customer-e.md
 queued: 2026-11-06 17:30:13
-status: pending
+status: ingested
 ---
 
 # Brief: Snowglobe—production-scale simulation screening for CX agents
