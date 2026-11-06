@@ -26,7 +26,7 @@ import {
 // is no write call in this file, and the token's scopes couldn't make one work anyway.
 //
 // Gmail is delete-first (musk's pipeline): list INBOX messages newer than the last pass (ids only,
-// up to MAX_LIST_PAGES pages), read the OLDEST 50 of them, and only their headers (format=metadata), drop what is obviously not a person waiting on
+// LIST_PAGE per page, up to MAX_LIST_PAGES pages), read the OLDEST 50 of them, and only their headers (format=metadata), drop what is obviously not a person waiting on
 // the user (bulk, lists, automated senders, promotions/social/updates/forums), and fetch the body
 // (format=full) only for what's left. Attachments are never fetched: a part with an attachmentId
 // or a filename is skipped, and no URL in this file can address one.
@@ -47,12 +47,19 @@ export const CALENDAR_API = "https://www.googleapis.com/calendar/v3/calendars/pr
 export const GOOGLE_CALL_TIMEOUT_MS = 8_000;
 /** Inbound messages read per pass (the brief's cap). */
 export const INBOX_PAGE = 50;
+/**
+ * Ids per list page: Gmail's maximum (ultron R-1). Listing is id-only, so this is cheap. NOT
+ * INBOX_PAGE, which is what is READ per pass: 4 pages of 50 listed only 200 ids, and once more than
+ * 200 INBOX messages were newer than the cursor, the cursor never moved again.
+ */
+export const LIST_PAGE = 500;
 /** Id-only list pages followed per pass (ultron V11-6). They count against MAX_GOOGLE_CALLS and the deadline. */
 export const MAX_LIST_PAGES = 4;
 /** Hard ceiling on Google calls in one pass, whatever the deadline. */
 export const MAX_GOOGLE_CALLS = 140;
 const CONCURRENCY = 4;
-const FIRST_PASS_LOOKBACK_MS = 3 * 86_400_000;
+/** How far back the first pass reads, and the horizon a catch-up re-anchors to (ultron R-1). */
+export const FIRST_PASS_LOOKBACK_MS = 3 * 86_400_000;
 const AWAITING_WINDOW_MS = 14 * 86_400_000;
 const SENT_LIST = 25;
 const AWAITING_THREADS = 12;
@@ -453,7 +460,7 @@ export class GoogleConnector implements Connector {
     const self = (conn.google_email || user.email).toLowerCase();
 
     const cursorIn = conn.gmail_cursor_ms === null ? null : Number(conn.gmail_cursor_ms);
-    const { inbound, cursor } = await this.readInbox(http, self, now, cursorIn);
+    const { inbound, cursor, skippedBeforeMs } = await this.readInbox(http, self, now, cursorIn);
     const events = await this.readCalendar(http, now);
     const { awaiting, sentMeta, sentSamples } = await this.readSent(http, self, now, opts.withStyleSamples === true);
 
@@ -470,12 +477,17 @@ export class GoogleConnector implements Connector {
       events,
       sentMeta,
       sentSamples,
+      ...(skippedBeforeMs !== null ? { skippedBefore: new Date(skippedBeforeMs) } : {}),
       commit: async () => {
+        // A catch-up records how far back mail was given up on (ultron R-1); the console shows it.
         await withUser(this.deps.db, user.id, (tx) =>
           tx.query(
-            `update keel.google_connections set gmail_cursor_ms = $2, last_sync_at = $3::timestamptz
+            `update keel.google_connections set gmail_cursor_ms = $2, last_sync_at = $3::timestamptz,
+                    skipped_before_ms = case when $4::bigint is null then skipped_before_ms
+                                             else greatest(coalesce(skipped_before_ms, 0), $4::bigint) end,
+                    skipped_at = case when $4::bigint is null then skipped_at else $3::timestamptz end
               where user_id = $1 and status = 'active'`,
-            [user.id, cursor, now.toISOString()],
+            [user.id, cursor, now.toISOString(), skippedBeforeMs],
           ),
         );
       },
@@ -607,29 +619,35 @@ export class GoogleConnector implements Connector {
     self: string,
     now: Date,
     cursorIn: number | null,
-  ): Promise<{ inbound: InboundEmail[]; cursor: number | null }> {
-    const sinceMs = cursorIn ?? now.getTime() - FIRST_PASS_LOOKBACK_MS;
+  ): Promise<{ inbound: InboundEmail[]; cursor: number | null; skippedBeforeMs: number | null }> {
+    const horizon = now.getTime() - FIRST_PASS_LOOKBACK_MS;
+    const sinceMs = cursorIn ?? horizon;
     const query = encodeURIComponent(`after:${Math.floor(sinceMs / 1000)}`);
 
-    // List ids only (cheap), following nextPageToken up to MAX_LIST_PAGES, newest first. If the bound
-    // stops the walk, `truncated` is true: mail OLDER than everything listed was never listed, and the
-    // cursor must not move (ultron V11-6).
+    // List ids only (cheap), following nextPageToken up to MAX_LIST_PAGES, newest first. If the walk
+    // stops early, `truncated` is true: mail OLDER than everything listed was never listed, and no
+    // listed message may carry the cursor past it (ultron V11-6). `bounded` says the page bound
+    // stopped it (more than LIST_PAGE * MAX_LIST_PAGES ids newer than the cursor), not a failure.
     const listed: Array<{ id: string }> = [];
     let pageToken: string | undefined;
     let truncated = false;
+    let bounded = false;
     for (let page = 0; page < MAX_LIST_PAGES; page++) {
       const list = await http.get<GmailList>(
-        `${GMAIL_API}/messages?labelIds=INBOX&maxResults=${INBOX_PAGE}&q=${query}${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`,
+        `${GMAIL_API}/messages?labelIds=INBOX&maxResults=${LIST_PAGE}&q=${query}${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`,
       );
       if (!list.ok) {
-        if (page === 0) return { inbound: [], cursor: cursorIn };
+        if (page === 0) return { inbound: [], cursor: cursorIn, skippedBeforeMs: null };
         truncated = true;
         break;
       }
       listed.push(...(list.data.messages ?? []));
       pageToken = list.data.nextPageToken;
       if (!pageToken) break;
-      if (page === MAX_LIST_PAGES - 1) truncated = true;
+      if (page === MAX_LIST_PAGES - 1) {
+        truncated = true;
+        bounded = true;
+      }
     }
 
     // Oldest first, at most INBOX_PAGE per pass: if the call ceiling or the deadline cuts the pass
@@ -643,10 +661,26 @@ export class GoogleConnector implements Connector {
       const g = await http.get<GmailMessage>(metaUrl(id));
       if (g.ok) metas.set(id, g.data);
     });
+
+    // Bounded catch-up (ultron R-1). Holding the cursor on a bounded walk is a liveness trap: the
+    // backlog newer than the cursor only grows, so the walk is cut again every pass and the newest
+    // mail is never read. So when the page bound cut the walk AND the cursor is older than the
+    // first-pass horizon (a dead Testing token, a long disconnect, a flood), Keel gives up on mail
+    // older than max(horizon, the oldest listed message), records that boundary, and the console
+    // says so: a bounded, disclosed loss instead of an unbounded, silent one. Gmail lists newest
+    // first, so everything unlisted is older than everything listed and nothing above the floor is
+    // skipped. A cursor still inside the horizon is held as before; it ages past it in 3 days at most.
+    const catchUp = bounded && cursorIn !== null && cursorIn < horizon;
+    let floor = cursorIn ?? 0;
+    if (catchUp) {
+      const oldestListed = work[0] ? metas.get(work[0].id) : undefined;
+      floor = Math.max(horizon, oldestListed ? internalMs(oldestListed) - 1 : horizon);
+    }
+
     // Bodies only for what survives the header triage, oldest first.
     const candidates = work
       .map(({ id }) => metas.get(id))
-      .filter((m): m is GmailMessage => m !== undefined && internalMs(m) > (cursorIn ?? 0) && triageByMetadata(m, self).candidate);
+      .filter((m): m is GmailMessage => m !== undefined && internalMs(m) > floor && triageByMetadata(m, self).candidate);
     const full = new Map<string, GmailMessage>();
     await eachLimited(http, candidates, async (m) => {
       const g = await http.get<GmailMessage>(fullUrl(m.id));
@@ -658,16 +692,18 @@ export class GoogleConnector implements Connector {
     const handled = (id: string) => {
       const m = metas.get(id);
       if (!m) return false;
-      return !triageByMetadata(m, self).candidate || internalMs(m) <= (cursorIn ?? 0) || full.has(id);
+      return !triageByMetadata(m, self).candidate || internalMs(m) <= floor || full.has(id);
     };
-    let cursor = cursorIn;
+    let cursor = catchUp ? floor : cursorIn;
     for (const { id } of work) {
       if (!handled(id)) break;
       cursor = Math.max(cursor ?? 0, internalMs(metas.get(id) as GmailMessage));
     }
-    // The walk was cut short: unlisted mail is older than every listed message, so no listed
+    // Cut short and not a catch-up: unlisted mail is older than every listed message, so no listed
     // message may carry the cursor past it. What was read is kept (ingest dedups); the cursor waits.
-    if (truncated) cursor = cursorIn;
+    // A FIRST pass cut by the bound anchors at its own horizon instead of staying null, so the next
+    // pass can catch up rather than re-list a window that rolls forward forever (R-1 trigger b).
+    if (truncated && !catchUp) cursor = cursorIn ?? (bounded ? sinceMs : null);
 
     const inbound: InboundEmail[] = [];
     for (const m of full.values()) {
@@ -686,7 +722,7 @@ export class GoogleConnector implements Connector {
         replyTo: replyTo && replyTo !== from.email ? replyTo : null,
       });
     }
-    return { inbound, cursor };
+    return { inbound, cursor, skippedBeforeMs: catchUp ? floor : null };
   }
 
   private async readCalendar(http: GoogleHttp, now: Date): Promise<CalendarEvent[]> {

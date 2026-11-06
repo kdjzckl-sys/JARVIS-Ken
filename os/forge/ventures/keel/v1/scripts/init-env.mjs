@@ -39,6 +39,8 @@ const lines = [
   `CRON_SECRET=${randomBytes(32).toString("hex")}`,
   `KEEL_TOKEN_KEYS=1:${randomBytes(32).toString("base64")}`,
   `KEEL_COOKIE_SECRET=${randomBytes(32).toString("hex")}`,
+  // Its own secret (ultron R-2): never rotate it without re-keying keel.profile_suppressions.
+  `KEEL_FINGERPRINT_SECRET=${randomBytes(32).toString("hex")}`,
   `VAPID_PUBLIC_KEY=${vapid.publicKey}`,
   `VAPID_PRIVATE_KEY=${vapid.privateKey}`,
   "VAPID_SUBJECT=mailto:keel-dev@example.com",

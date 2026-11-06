@@ -82,6 +82,11 @@ export interface ConnectorSnapshot {
   sentSamples?: SentSample[];
   sentMeta?: SentMeta[];
   /**
+   * Set when this pass gave up on inbox mail received before this time, because more had piled up
+   * than one pass can list (ultron R-1). Recorded on commit and shown on the console.
+   */
+  skippedBefore?: Date;
+  /**
    * Called once the snapshot is safely ingested (Google: advances the read cursor). A pass that
    * fails before that leaves the cursor where it was, so nothing is skipped.
    */

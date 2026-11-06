@@ -10,7 +10,7 @@ When you approve a draft, Keel opens a Gmail compose window filled in with the d
 
 ## What Keel reads
 
-- **Your inbox:** about every 15 minutes, up to 50 new messages, oldest first; if more arrived, the rest wait for the next pass. Keel first reads only each message's headers (sender, recipients, subject, date and mailing-list markers). It opens a message's text only if a person may be waiting on you: newsletters, mailing lists, promotions, social and update notifications, and mail from automated senders are left unopened.
+- **Your inbox:** about every 15 minutes, up to 50 new messages, oldest first; if more arrived, the rest wait for the next pass. Each pass can list up to 2,000 new messages. If more than that piled up while Keel couldn't read (for example after Google ended its access), Keel skips the mail older than three days, or older than the 2,000 newest if those span less, and the console tells you from when it skipped, so you can check Gmail yourself. Keel first reads only each message's headers (sender, recipients, subject, date and mailing-list markers). It opens a message's text only if a person may be waiting on you: newsletters, mailing lists, promotions, social and update notifications, and mail from automated senders are left unopened.
 - **Your sent mail:** messages you sent in the last 14 days, to find threads nobody has answered, and up to five of your recent sent messages once a day, to learn your greeting, sign-off and usual length. Quoted replies are cut off first, so only your own words are used.
 - **Your main calendar:** events from now to two days ahead.
 - **Never:** attachments, other calendars, contacts, or any account other than the one you connected. Keel uses no other source about you: no web search, no data brokers, nothing about people you didn't connect.
@@ -23,7 +23,7 @@ When you approve a draft, Keel opens a Gmail compose window filled in with the d
 - **Your queue:** each draft, who it's addressed to, why Keel raised it, and an excerpt of up to 600 characters of the message it answers. These stay until you use Delete everything.
 - **What Keel knows about you:** short facts derived from your own mail and calendar: the people you write to most and how they seem to relate to you, the areas your mail is about, your greeting, sign-off, usual length and tone, and your recurring meetings. Each fact records which messages or events it came from and when. Keel never stores message text here. You can see, edit and delete every fact on the "What Keel knows about you" page; a deleted fact is not learned again (Keel keeps only a keyed fingerprint (an HMAC under a key only the server holds) of its key so it can skip it).
 - **Push subscriptions** for the devices where you turned on notifications. A notification says only how many drafts are waiting, never what they say.
-- **Costs:** for each day, the number of model calls, the tokens used and the dollar cost. No content.
+- **Costs:** for each day and for each pass, the number of model calls, the tokens used and the dollar cost. No content.
 - **Sign-in sessions:** a fingerprint of each session cookie, the browser's user-agent string, and when it expires (30 days).
 
 ## Who processes your data

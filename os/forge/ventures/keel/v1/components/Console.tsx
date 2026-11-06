@@ -550,6 +550,16 @@ export function Console({ vapidPublicKey }: { vapidPublicKey: string | null }) {
           </p>
         )}
 
+        {view.account.skippedMailBefore && (
+          <p className="banner banner-warn" role="status">
+            <span>
+              <strong>Some older mail was skipped.</strong> More had piled up than Keel can catch up on (it reads 50 messages a pass), so it
+              skipped inbox mail from before {new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(view.account.skippedMailBefore))}.
+              Check Gmail for anything older that still needs you.
+            </span>
+          </p>
+        )}
+
         {offline && (
           <p className="banner banner-offline" role="status">
             <span>

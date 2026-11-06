@@ -37,4 +37,16 @@ describe("local data stays inside the keel package (V11-13)", () => {
     const gi = fs.readFileSync(path.join(root, ".gitignore"), "utf8").split(/\r?\n/);
     for (const rule of [".keel-data/", ".keel-data-*/", ".keel-data*.lock", ".env*.local"]) expect(gi).toContain(rule);
   });
+
+  // ultron R-3: the belt in the JARVIS root .gitignore, for if the package guard ever regresses.
+  // Skipped only where there is no JARVIS root above the package (the mutation runner's temp copy).
+  const jarvisGitignore = path.resolve(root, "..", "..", "..", "..", "..", ".gitignore");
+  it.skipIf(!fs.existsSync(path.join(path.dirname(jarvisGitignore), "compass.md")))(
+    "the JARVIS root .gitignore also ignores every .keel-data dir and lock, anywhere in the tree (R-3)",
+    () => {
+      const gi = fs.readFileSync(jarvisGitignore, "utf8").split(/\r?\n/);
+      expect(gi).toContain("**/.keel-data*/");
+      expect(gi).toContain("**/.keel-data*.lock");
+    },
+  );
 });

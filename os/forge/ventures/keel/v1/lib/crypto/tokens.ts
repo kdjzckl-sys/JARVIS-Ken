@@ -81,15 +81,33 @@ export function safeEqual(a: string, b: string): boolean {
 // ---------------------------------------------------------------------------- keyed fingerprints
 
 /**
- * The key behind every stored fingerprint (ultron V11-9). HKDF'd from KEEL_COOKIE_SECRET under its
- * OWN label, so it is unrelated to the cookie-sealing key. Fails closed: no secret, no fingerprint,
- * and no fact is deleted or learned without one.
+ * The key behind every stored fingerprint (ultron V11-9), HKDF'd under its OWN label so it is
+ * unrelated to the cookie-sealing key. Fails closed: no secret, no fingerprint, and no fact is
+ * deleted or learned without one.
+ *
+ * Its secret is KEEL_FINGERPRINT_SECRET (ultron R-2), not the cookie secret: rotating the cookie
+ * secret after a suspected leak must not silently re-key every suppression, or every fact a user
+ * deleted is learned back on the next refresh. NEVER rotate KEEL_FINGERPRINT_SECRET without
+ * re-keying keel.profile_suppressions. Outside production only, an unset KEEL_FINGERPRINT_SECRET
+ * falls back to KEEL_COOKIE_SECRET, so a local data dir made before R-2 keeps its suppressions.
  */
 export class FingerprintKeyError extends Error {}
 
 export function fingerprintKey(secret: string | undefined): Buffer {
-  if (!secret || Buffer.byteLength(secret) < 32) throw new FingerprintKeyError("KEEL_COOKIE_SECRET must be at least 32 bytes");
+  if (!secret || Buffer.byteLength(secret) < 32) {
+    throw new FingerprintKeyError("KEEL_FINGERPRINT_SECRET (outside production: or KEEL_COOKIE_SECRET) must be at least 32 bytes");
+  }
   return Buffer.from(hkdfSync("sha256", secret, "keel-fingerprint-v1", "profile-suppression", 32));
+}
+
+/** The fingerprint secret from env: its own variable; the cookie secret only outside production. */
+export function fingerprintSecret(env: NodeJS.ProcessEnv): string | undefined {
+  if (env.KEEL_FINGERPRINT_SECRET) return env.KEEL_FINGERPRINT_SECRET;
+  return env.NODE_ENV === "production" ? undefined : env.KEEL_COOKIE_SECRET;
+}
+
+export function fingerprintKeyFromEnv(env: NodeJS.ProcessEnv = process.env): Buffer {
+  return fingerprintKey(fingerprintSecret(env));
 }
 
 /** HMAC-SHA256 of `kind:value` under the fingerprint key: only the secret's holder can confirm a guess. */

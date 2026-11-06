@@ -138,15 +138,24 @@ export interface QueueOptions {
 /** Whose account this is, and the state of its Google connection. Runs under withUser. */
 export async function accountViewTx(tx: Queryable, userId: string): Promise<AccountView> {
   const c = (
-    await tx.query<{ status: AccountView["connection"]; google_email: string }>(
-      "select status, google_email from keel.google_connections where user_id = $1",
+    await tx.query<{ status: AccountView["connection"]; google_email: string; skipped_before_ms: string | null }>(
+      `select status, google_email,
+              case when skipped_at > now() - interval '7 days' then skipped_before_ms::text end as skipped_before_ms
+         from keel.google_connections where user_id = $1`,
       [userId],
     )
   ).rows[0];
   const u = (await tx.query<{ google_sub: string | null }>("select google_sub from keel.users where id = $1", [userId])).rows[0];
   const s = (await tx.query<{ onboarded_at: Date | null }>("select onboarded_at from keel.profile_state where user_id = $1", [userId])).rows[0];
   const google = !!c || !!u?.google_sub;
-  return { kind: google ? "google" : "fixture", googleEmail: c?.google_email ?? null, connection: c?.status ?? null, onboarded: !!s?.onboarded_at };
+  const skipped = c?.skipped_before_ms ? new Date(Number(c.skipped_before_ms)).toISOString() : null;
+  return {
+    kind: google ? "google" : "fixture",
+    googleEmail: c?.google_email ?? null,
+    connection: c?.status ?? null,
+    onboarded: !!s?.onboarded_at,
+    skippedMailBefore: skipped,
+  };
 }
 
 export async function accountView(db: Db, userId: string): Promise<AccountView> {

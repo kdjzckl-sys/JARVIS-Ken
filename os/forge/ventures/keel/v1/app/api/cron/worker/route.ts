@@ -3,7 +3,8 @@ import { FingerprintKeyError } from "@/lib/crypto/tokens";
 import { checkCronAuth } from "@/lib/http/cron";
 import { ProviderConfigError } from "@/lib/model/types";
 import { workerDepsFromEnv } from "@/lib/runtime";
-import { deadlineFor, runWorkerPass } from "@/lib/worker/pass";
+import { getDb } from "@/lib/db";
+import { deadlineFor, runPurgeSweep, runWorkerPass } from "@/lib/worker/pass";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -22,9 +23,13 @@ export async function GET(req: Request) {
   try {
     deps = await workerDepsFromEnv({ deadlineAt });
   } catch (err) {
-    if (err instanceof ProviderConfigError) return new NextResponse("Model provider is not configured", { status: 503 });
-    if (err instanceof FingerprintKeyError) return new NextResponse("KEEL_COOKIE_SECRET is not configured", { status: 503 });
-    throw err;
+    const missing =
+      err instanceof ProviderConfigError ? "Model provider is not configured" : err instanceof FingerprintKeyError ? "KEEL_FINGERPRINT_SECRET is not configured" : null;
+    if (!missing) throw err;
+    // No pass can run, but the 24 h body purge needs no key and no model: it still runs for every
+    // user, then the route answers 503 so the misconfiguration stays loud (ultron R-2).
+    await runPurgeSweep(await getDb(), new Date());
+    return new NextResponse(`${missing}. Expired message bodies were still purged.`, { status: 503 });
   }
   const results = await runWorkerPass(deps, "cron");
   return NextResponse.json(

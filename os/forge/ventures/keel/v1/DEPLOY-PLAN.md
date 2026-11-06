@@ -33,7 +33,9 @@ instance before this gate passes.
 
 ## 5. Vercel environment (production only; never import `.env.local`, which carries KEEL_DEV_LOGIN)
 `DATABASE_URL`, `KEEL_DB_CA_PEM`, `KEEL_APP_URL=https://<prod-domain>`, `KEEL_GOOGLE_OAUTH_ENABLED=true`, `GOOGLE_CLIENT_ID`,
-`GOOGLE_CLIENT_SECRET`, `KEEL_ALLOWED_EMAILS` (Kenneth + named testers only), `KEEL_TOKEN_KEYS`, `KEEL_COOKIE_SECRET`, `CRON_SECRET`,
+`GOOGLE_CLIENT_SECRET`, `KEEL_ALLOWED_EMAILS` (Kenneth + named testers only), `KEEL_TOKEN_KEYS`, `KEEL_COOKIE_SECRET`,
+`KEEL_FINGERPRINT_SECRET` (its own 32+ byte value, R-2: production has no fallback to the cookie secret; never rotate it without
+re-keying `profile_suppressions`), `CRON_SECRET`,
 `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `KEEL_MODEL_PROVIDER=anthropic`, `ANTHROPIC_API_KEY`.
 Must be ABSENT: `KEEL_DEV_LOGIN`, `KEEL_SEND_ENABLED` (or false), `KEEL_PGLITE_DIR`. Fresh secrets for production, never the local ones.
 

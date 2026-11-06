@@ -5,7 +5,7 @@
   "episode": 1,
   "template": "longform-episode",
   "title": "Diaper & Co. Special: The Q4 Reckoning",
-  "premise": "Snack spending is up 400 percent and the board lands in an hour, so Barry pivots Diaper & Co. into a snack company before Lolo's audit finds out why.",
+  "premise": "Snack spending is up 400 percent and the board calls in an hour, so Barry pivots Diaper & Co. into a snack company while Lolo's year-end audit tracks down the cause.",
   "premise_key": "barry-snack-company-pivot-board-countdown",
   "topic_tags": [
     "office",
@@ -369,8 +369,8 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Some things are better left unaudited, Dolores. My calendar. My feelings. Gus.",
-      "duration_s": 7.5,
+      "dialog": "Audit gently, Dolores. Some line items are personal. My calendar. My feelings. Gus.",
+      "duration_s": 8.2,
       "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -439,13 +439,13 @@
     {
       "n": 29,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler looks over the top of her clipboard, quietly menacing, small pastel office with a tiny desk",
+      "shot_prompt": "Close-up, face centred, the toddler looks over the top of her clipboard, dry and precise, small pastel office with a tiny desk",
       "characters_in_shot": [
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Item two. Your HR hearing. You fell asleep at minute three.",
-      "duration_s": 6.9,
+      "dialog": "Item two. Your performance review. You took a nap at minute three.",
+      "duration_s": 7.5,
       "camera": "close_up",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -499,7 +499,7 @@
     {
       "n": 33,
       "shot_type": "still_motion",
-      "shot_prompt": "Two-shot, waist-up, the lavender-blazer girl on the left slowly turns her clipboard toward the striped-onesie boy on the right, who freezes with huge eyes, small pastel office with a tiny desk",
+      "shot_prompt": "Two-shot, waist-up, the lavender-blazer girl on the left slowly turns her clipboard toward the striped-onesie boy on the right, who looks up with huge eyes, small pastel office with a tiny desk",
       "characters_in_shot": [
         "lolo",
         "gus"
@@ -515,7 +515,7 @@
     {
       "n": 34,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler gives a small nervous smile, huge eyes, small pastel office with a tiny desk",
+      "shot_prompt": "Close-up, face centred, the toddler gives a small sheepish smile, huge eyes, small pastel office with a tiny desk",
       "characters_in_shot": [
         "gus"
       ],
@@ -535,8 +535,8 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Do not explain the crackers. The crackers are a Q3 problem.",
-      "duration_s": 7.7,
+      "dialog": "Not yet, Gus. The crackers are a Q3 problem.",
+      "duration_s": 6.5,
       "camera": "static_medium",
       "location": "diaper_co_office",
       "onscreen_text": null,
@@ -712,8 +712,8 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Twelve. I was nervous.",
-      "duration_s": 2.6,
+      "dialog": "Twelve. They were for morale.",
+      "duration_s": 3.2,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
       "onscreen_text": null,
@@ -785,8 +785,8 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Seven. The number is seven. Do not ask seven what.",
-      "duration_s": 7.1,
+      "dialog": "Seven. The number is seven. I feel very strongly about seven.",
+      "duration_s": 7.7,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
@@ -845,8 +845,8 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Tell them it means we are still here. And we have nine hundred crackers.",
-      "duration_s": 8.8,
+      "dialog": "Tell them the truth. Seven means we are still here. And we have nine hundred crackers.",
+      "duration_s": 10,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
@@ -950,7 +950,7 @@
     }
   },
   "aspect": "16:9",
-  "duration_target_s": 398.1,
+  "duration_target_s": 400.6,
   "target_platforms": [
     "youtube_longform"
   ],
@@ -986,16 +986,16 @@
     "#longform",
     "#comedyspecial"
   ],
-  "description": "AI-generated comedy. Characters are fictional.\nSnack spending is up 400 percent and the board lands in an hour, so Barry pivots Diaper & Co. into a snack company before Lolo's audit finds out why.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #officehumor #longform #comedyspecial",
+  "description": "AI-generated comedy. Characters are fictional.\nSnack spending is up 400 percent and the board calls in an hour, so Barry pivots Diaper & Co. into a snack company while Lolo's year-end audit tracks down the cause.\nNap Time Network: a fictional TV network run by babies, made for adults.\n#AIgenerated #NapTimeNetwork #AIcomedy #DiaperAndCo #officehumor #longform #comedyspecial",
   "compliance": {
-    "no_peril": null,
-    "no_sexualization": null,
-    "fully_clothed": null,
-    "no_real_person_likeness": null,
-    "no_celebrity_audio": null,
-    "adult_audience": null,
-    "stylized_not_photoreal": null,
-    "no_sensitive_topics": null,
+    "no_peril": true,
+    "no_sexualization": true,
+    "fully_clothed": true,
+    "no_real_person_likeness": true,
+    "no_celebrity_audio": true,
+    "adult_audience": true,
+    "stylized_not_photoreal": true,
+    "no_sensitive_topics": true,
     "similarity_max": 0.003,
     "similarity_against": [
       "abr-20261109-01",
@@ -1021,9 +1021,9 @@
     ],
     "reviewed_by": null,
     "reviewed_at": null,
-    "notes": "Rewritten by Opus pass 2026-11-06 (creative + skeptical editor); prior gate verdict void, needs the judge again."
+    "notes": "deterministic + judge passed"
   },
-  "status": "scripted",
+  "status": "gated",
   "status_history": [
     {
       "status": "draft",
@@ -1054,10 +1054,16 @@
       "at": "2026-11-06T12:38:35-05:00",
       "by": "opus:editor",
       "note": "rewritten by Opus pass 2026-11-06 (skeptical editor: flat/confusing lines rewritten, hand-held small props and fingers removed from FLUX prompts). Re-gate required."
+    },
+    {
+      "status": "gated",
+      "at": "2026-11-06T12:41:36-05:00",
+      "by": "gate",
+      "note": "deterministic + judge passed"
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T12:38:35-05:00",
+  "updated_at": "2026-11-06T12:41:36-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

@@ -1,6 +1,6 @@
 import { monthlyBudgetUsd, sendEnabled, userMonthlyBudgetUsd } from "./config";
 import { connectorForUser } from "./connectors/resolve";
-import { fingerprintKey } from "./crypto/tokens";
+import { fingerprintKeyFromEnv } from "./crypto/tokens";
 import { getDb } from "./db";
 import { providerFromEnv } from "./model";
 import { PushSender, webPushTransportFromEnv } from "./push/sender";
@@ -21,8 +21,9 @@ export async function workerDepsFromEnv(opts: { deadlineAt?: number } = {}): Pro
     // reads the fixture; nobody else is read (lib/connectors/resolve.ts).
     connectorFor: (user) => connectorForUser({ db, env: process.env, fetch, push }, user),
     push,
-    // Fails closed: no KEEL_COOKIE_SECRET, no worker (lib/crypto/tokens.ts).
-    fingerprintKey: fingerprintKey(process.env.KEEL_COOKIE_SECRET),
+    // Fails closed: no fingerprint secret, no worker (lib/crypto/tokens.ts). The cron route still
+    // runs the purge-only sweep in that case (ultron R-2).
+    fingerprintKey: fingerprintKeyFromEnv(process.env),
     now: () => new Date(),
     defaultBudgetUsd: userMonthlyBudgetUsd(),
     globalBudgetUsd: monthlyBudgetUsd(),

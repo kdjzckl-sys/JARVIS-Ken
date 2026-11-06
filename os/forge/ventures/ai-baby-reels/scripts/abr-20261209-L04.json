@@ -204,7 +204,7 @@
     {
       "n": 13,
       "shot_type": "still_motion",
-      "shot_prompt": "Medium shot, centred, the toddler reads from her clipboard, quietly menacing, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Medium shot, centred, the toddler reads from her clipboard, crisp and precise, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "lolo"
       ],
@@ -309,13 +309,13 @@
     {
       "n": 20,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler raises one eyebrow, alarmed but calm, toddler-sized boardroom with pastel glass walls and a long low table",
+      "shot_prompt": "Close-up, face centred, the toddler raises one eyebrow, unamused, toddler-sized boardroom with pastel glass walls and a long low table",
       "characters_in_shot": [
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Strike that from the record, Dolores. It sets a precedent.",
-      "duration_s": 6.3,
+      "dialog": "Careful, Dolores. Reliable people expect raises.",
+      "duration_s": 3.8,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
       "onscreen_text": null,
@@ -459,7 +459,7 @@
     {
       "n": 30,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler blinks, rattled for the first time, small pastel office with a tiny desk",
+      "shot_prompt": "Close-up, face centred, the toddler blinks, thrown off for the first time, small pastel office with a tiny desk",
       "characters_in_shot": [
         "barry"
       ],
@@ -624,7 +624,7 @@
     {
       "n": 41,
       "shot_type": "still_motion",
-      "shot_prompt": "Close-up, face centred, the toddler nods once, defeated with dignity, small pastel office with a tiny desk",
+      "shot_prompt": "Close-up, face centred, the toddler nods once, conceding with dignity, small pastel office with a tiny desk",
       "characters_in_shot": [
         "barry"
       ],
@@ -959,7 +959,7 @@
     }
   },
   "aspect": "16:9",
-  "duration_target_s": 377.5,
+  "duration_target_s": 375,
   "target_platforms": [
     "youtube_longform"
   ],
@@ -1066,7 +1066,7 @@
     }
   ],
   "created_at": "2026-11-06T10:40:00-05:00",
-  "updated_at": "2026-11-06T12:38:35-05:00",
+  "updated_at": "2026-11-06T12:40:45-05:00",
   "author": "opus:director",
   "cost": {
     "usd": 0,

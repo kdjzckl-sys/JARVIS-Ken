@@ -241,3 +241,8 @@ JARVIS/wiki/raw/agents/bmw/_pm/*.json
 # Thread handoff briefs, relay flags and log (os/forge/keeper/handoff.py). Briefs quote Kenneth's
 # conversations verbatim, so they never get committed.
 runtime/handoff/
+
+# Keel's embedded Postgres (PGlite) data dirs and their locks hold real mail once Google is
+# connected. Belt behind keel/v1/.gitignore and the lib/db/datadir.ts package-root guard (ultron R-3).
+**/.keel-data*/
+**/.keel-data*.lock

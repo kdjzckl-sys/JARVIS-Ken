@@ -178,6 +178,18 @@ async function purgeExpired(db: Db, userId: string, now: Date): Promise<void> {
   );
 }
 
+/**
+ * The 24 h retention bound for every user and nothing else: no connector, no model, no key. The
+ * cron route runs it when the worker itself can't be wired (a missing fingerprint secret or model
+ * config), so stored bodies never outlive 24 h because of a config mistake (ultron R-2, V11-3).
+ * Returns the number of users swept.
+ */
+export async function runPurgeSweep(db: Db, now: Date): Promise<number> {
+  const users = await withService(db, (tx) => tx.query<{ id: string }>("select id from keel.users order by created_at, id"));
+  for (const u of users.rows) await purgeExpired(db, u.id, now);
+  return users.rows.length;
+}
+
 // ---------------------------------------------------------------------------- ingest
 
 function iso(d: Date): string {

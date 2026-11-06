@@ -102,6 +102,11 @@ export interface AccountView {
   googleEmail: string | null;
   connection: "active" | "needs_reconsent" | "revoked" | "error" | null;
   onboarded: boolean;
+  /**
+   * ISO time before which Keel gave up on inbox mail because more had piled up than it could list
+   * (ultron R-1), when that happened in the last 7 days; otherwise null.
+   */
+  skippedMailBefore: string | null;
 }
 
 export interface RunView {

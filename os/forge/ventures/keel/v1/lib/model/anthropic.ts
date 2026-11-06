@@ -15,7 +15,7 @@ import {
 // Claude through the Anthropic API: the only hosted model Keel may use (Class A: mail and
 // calendar are personal data). Triage on Haiku, drafting on Sonnet, both pinned full ids.
 //
-// Request shape: frozen system prompt in `system`; one user message (instructions + fence);
+// Request shape: frozen system prompt in `system` (one text block, cache breakpoint on it); one user message (instructions + fence);
 // structured JSON output via output_config.format; effort low for triage, medium for drafting.
 // No temperature (a non-default value is a 400 on these models), no thinking override (adaptive
 // is the default), no assistant prefill.
@@ -69,7 +69,12 @@ export class AnthropicProvider implements ModelProvider {
       const msg = await this.client.messages.create({
         model,
         max_tokens: req.maxOutputTokens,
-        system: req.system,
+        // One cache breakpoint, on the frozen system prompt: the stable prefix shared by every call
+        // of a task in a pass. The user message (instructions + fence) varies per item and sits
+        // after it, uncached. Never top-level auto-caching: that would mark the per-item message and
+        // pay a 1.25x write on every call with no read. Below the model's minimum cacheable prefix
+        // the marker silently caches nothing and costs nothing (usage shows both counts).
+        system: [{ type: "text", text: req.system, cache_control: { type: "ephemeral" } }],
         messages: [{ role: "user", content: userContent(req) }],
         output_config: {
           effort: req.task === "triage" ? "low" : "medium",
