@@ -231,3 +231,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   After 19:41 Claude Code's low-memory reaper KILLED the two-read watch while the seat sat idle. Per the harness it is not re-armed without
   Kenneth's say-so. Nothing in flight. **Resume point: defense-intel seat 3 bezos (sealed 2/7: graham, thiel)**; dispatch on Kenneth's
   "go" once on AC + >=1,500 MB.
+- 11-06 08:03 Kenneth "go". 2,302 MB free, commit 91.9%, battery 51% on battery (AC Offline), Kenneth at the box (same call as 11-05 14:05).
+  Run dir held only PITCH + FACTS. **seat 3 bezos DISPATCHED** (exact template). Sealed 2/7 (graham, thiel).
