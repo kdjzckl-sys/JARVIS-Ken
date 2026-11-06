@@ -61,5 +61,9 @@ if ($lines.Count -and -not $NoInbox) {
     }
 }
 
-if ($code -eq 3) { Write-Warning "A pinned model is confirmed broken. Noted in inbox.md."; exit 3 }
+if ($code -eq 3) {
+    $where = if ($NoInbox) { 'See runtime/modellab/scout/ (inbox skipped: -NoInbox).' } else { 'Noted in inbox.md.' }
+    Write-Warning "A pinned model is confirmed broken. $where"
+    exit 3
+}
 exit 0
