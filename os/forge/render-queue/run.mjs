@@ -110,6 +110,19 @@ function runJob(job, st) {
   });
 }
 
+// Every finished video is loudness-normalized to the platform target (-14 LUFS, true peak -1.5 dBTP)
+// so voice is clearly audible on phones. Video is stream-copied; only audio is re-encoded.
+// Kenneth 2026-11-06: "add a voice for all of them" (voice existed but sat at about -19 LUFS).
+function normalizeAudio(file) {
+  const probe = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', file], { encoding: 'utf8', windowsHide: true });
+  if (probe.status !== 0 || !String(probe.stdout).trim()) return 'no audio stream, skipped';
+  const tmp = file.replace(/\.mp4$/i, '.norm.tmp.mp4');
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-v', 'error', '-y', '-i', file, '-map', '0', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp], { encoding: 'utf8', windowsHide: true, timeout: 30 * 60e3 });
+  if (r.status !== 0 || !fs.existsSync(tmp) || fs.statSync(tmp).size === 0) { try { fs.rmSync(tmp, { force: true }); } catch {} return 'loudnorm failed: ' + String(r.stderr).slice(-200); }
+  fs.renameSync(tmp, file);
+  return 'loudnorm -14 LUFS ok';
+}
+
 async function main() {
   takeLock();
   process.on('exit', releaseLock);
@@ -144,7 +157,8 @@ async function main() {
     const outAbs = job.output ? path.resolve(VENTURES[job.venture], job.output) : null;
     const outOk = outAbs && fs.existsSync(outAbs) && fs.statSync(outAbs).size > 0;
     if (r.code === 0 && (outOk || !job.output)) {
-      st.status = 'done'; st.output = outAbs; st.output_mb = outOk ? Math.round(fs.statSync(outAbs).size / 1048576 * 10) / 10 : null; st.last = 'ok';
+      const audio = outOk ? normalizeAudio(outAbs) : 'no output';
+      st.status = 'done'; st.output = outAbs; st.output_mb = outOk ? Math.round(fs.statSync(outAbs).size / 1048576 * 10) / 10 : null; st.last = 'ok; ' + audio;
     } else if (r.code === 5 && (st.ramHolds || 0) < MAX_RAM_HOLDS) {
       st.status = 'held'; st.ramHolds = (st.ramHolds || 0) + 1; st.last = 'make.mjs RAM gate (exit 5)';
     } else {

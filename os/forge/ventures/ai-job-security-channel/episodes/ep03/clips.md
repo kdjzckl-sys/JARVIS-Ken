@@ -1,6 +1,6 @@
 # Ep 3 clips: AI legal research: checking every citation it gave me
 
-**Cut from:** `script.md` (same folder). **Written:** 2026-11-06. **Status:** shot-list only; nothing is cut or rendered.
+**Cut from:** `script.md` (same folder). **Written:** 2026-11-06. **Status:** FILLED 2026-11-06 from the real run (`ai-run.md`, `answer-key.md`). Two clips are built in `scenes.json` for review: **clip 1 = C1** (the receipt) and **clip 2 = C4** (Control F the quote, using the real Wurie mismatch). Neither is rendered yet; the render queue does that. C3 and the rest are not built.
 **Format:** vertical 9:16, 20-45 s each, burned-in captions, pass-colour top bar (Manual amber, AI blue, Both green, errors red).
 
 ## Volume rule
@@ -10,12 +10,12 @@ STRATEGY sections 3 and 6 cap shorts at **3 per long-form** (each with its own s
 ## Rules that apply to every clip
 
 1. Every clip carries, on screen for its full length: `Educational, not legal advice.` (legal-episode rule).
-2. Every clip that shows AI output shows `Model: [[MODEL]] | Run: [[DATE]]` for at least 3 s (AI disclosure rule).
+2. Every clip that shows AI output shows `Model: Claude Sonnet 5.5 (claude-sonnet-5-5) | Run: 2026-11-06` for at least 3 s (the episode-wide corner badge does this for the full length) (AI disclosure rule).
 3. Say "on this run." Never a rate for the model. The 17% to 33% figure always carries "other tools, 2024" and its source card.
 4. Hooks are the first 2 s of spoken audio and appear as large on-screen text in the same 2 s.
 5. Slots in `[[double brackets]]` and the A / B / C branches are the same ones as in the script. Use the branch that happened.
 6. Timecodes are long-form timecodes from `script.md`. Re-time after the final edit if beats move.
-7. Description line for every clip: full prompt in the long-form description, model, run date, and "Pass 1, the checks and the script are human. Narration: [[human / AI voice]]."
+7. Description line for every clip: full prompt in the long-form description, model, run date, and "In this version the lookups and checks were run by an AI agent from free public sources. Narration: AI voice."
 
 ---
 
@@ -24,13 +24,13 @@ STRATEGY sections 3 and 6 cap shorts at **3 per long-form** (each with its own s
 **Source:** beat 0.1, long-form 0:00-0:30. **Length:** 30 s. **Shape:** (a) the error reveal.
 **Hook (first 2 s):**
 - A: "This case from an AI isn't in either free database I checked." (Never "does not exist": two free databases missing a case is what was shown, and that is all the hook may claim.)
-- B: "Every citation the AI gave me was real. I checked all [[N]]."
+- B (RUN, with "first answer" added because the follow-up reply did contain a bad quote): "Every citation in the AI's first answer was real. I checked all 7."
 - C: "The case was real. The quote was not."
-Use only the line that matches the run. If it is B, the hook is true only because the check was done; keep "I checked all" in it.
+Use only the line that matches the run: B. If it is B, the hook is true only because the check was done; keep "I checked all" in it.
 **Cut:** the AI's citation block with one citation boxed, then the database search for it, then the result stamp (red NOT FOUND or green with the quote highlighted), then `0 of N checked`.
-**Voiceover:** the cold-open lines, trimmed to start at "This is a legal citation from an AI."
-**On-screen text:** `Case name. Court. Year. Quote.` then the result stamp, then `N citations. I checked every one.`
-**Caption (post text):** "A case name, a court, a year and a quote. It reads like a real case. [[A: It is not in either free database I searched. / B: It checked out. Here is how I know. / C: The case is real. The quote is not in it.]] On this run, with [[MODEL]]. Educational, not legal advice. Full video on the channel."
+**Voiceover:** the cold-open lines, with the hook sentence first (built in `scenes.json` clip 1).
+**On-screen text:** `Case name. Court. Year. Quote.` then the green result stamp, then `7 citations. I checked every one.`
+**Caption (post text), filled:** "A case name, a court, a year and a quote. It reads like a real case. It checked out. Here is how I know. On this run, with Claude Sonnet 5.5, first answer only. Educational, not legal advice. Full video on the channel."
 **Payoff in the clip:** the result stamp. **Does not need the long-form:** it states what was asked, what was found, and how.
 
 ## C2 | The measured failure | reserve
@@ -51,17 +51,17 @@ Use only the line that matches the run. If it is B, the hook is true only becaus
 **Cut:** the prompt typed in real time (readable for at least 6 s), then the cut to the finding: AI's claim on the left in blue, database result on the right, failure in red. Branch B: the final all-green tally with "The AI was right on this run."
 **Voiceover:** from 3.2: "I ask for the rule, the sources, full citations, and one direct quote for every case. I ask for quotes because a quote is something I can check." Then from 4.6, the branch you shot, shortened to the failing item.
 **On-screen text:** the full prompt; then `AI said: [[exact claim]]` / `Database says: [[exact result]]` / `Failed check [[n]]` (A and C) or `Every citation passed. On this run.` (B). Disclosure `Model | Run date`.
-**Caption:** "The exact prompt, unedited. I wrote it before I saw any output and did not change it. [[A/C: Here is the line that failed. / B: Every citation passed. The only way I know is that I checked.]] Full prompts and model in the description. Educational, not legal advice."
+**Caption:** "The exact prompt, unedited. I wrote it before I saw any output and did not change it. Every citation in the first answer passed. The only way I know is that I checked. A follow-up request for one more source then produced a bad quote." Full prompts and model in the description. Educational, not legal advice."
 **Payoff:** the mismatch (or the proof). **Standalone check:** the prompt is the setup, the finding is the payoff, both are on screen.
 
 ## C4 | The one check: Control F the quote | post
 
 **Source:** beat 4.4, long-form 9:45-10:25. **Length:** 40 s. **Shape:** (c) the one check that catches it.
 **Hook (first 2 s):** "Control F is how you check an AI's legal quote."
-**Cut:** copy the AI's quote, open the opinion, open the Control F bar, paste, result. Zoom large on the find bar. If the run produced a mismatch, show the nearest passage and the red diff. If not, show the highlighted match and the page number.
-**Voiceover:** the beat 4.4 lines in full; they already stand alone.
-**On-screen text:** `Check: copy the AI's exact quote` / `Open the opinion` / `Control F` / `Found: [[yes / no]]` / `A close paraphrase is not a quote.` Disclosure line.
-**Caption:** "One check, no special tool. Copy the exact quote the AI gave you. Open the opinion. Control F. Exact words found, it passes. One word different, it does not. On this run: [[result]]. Educational, not legal advice."
+**Cut:** copy the AI's quote, open the opinion, open the Control F bar, paste, result. Zoom large on the find bar. The run produced a mismatch (Wurie, from the follow-up prompt), so the clip shows the nearest passage and the red diff: "destructive" vs "destructible", and the dropped word "therefore". Built in `scenes.json` clip 2.
+**Voiceover:** the beat 4.4 lines, with the result sentence changed to the Wurie mismatch (built in `scenes.json` clip 2). The mismatch is from the follow-up reply, not the first answer; the clip says "on this run" and names the case.
+**On-screen text:** `Check: copy the AI's exact quote` / `Open the opinion` / `Control F` / `Found: no (Wurie, nearest passage says "destructible")` / `A close paraphrase is not a quote.` Disclosure line.
+**Caption:** "One check, no special tool. Copy the exact quote the AI gave you. Open the opinion. Control F. Exact words found, it passes. One word different, it does not. On this run: the AI's quote from the First Circuit's Wurie opinion was not found. It wrote "destructive"; the opinion says "destructible". Educational, not legal advice."
 **Payoff:** the find-bar result. **Note:** if the opinion is a PDF with line-break hyphenation, say on screen that you searched a distinctive 4-5 word stretch, then compared the full quote by eye.
 
 ## C5 | Five checks | reserve

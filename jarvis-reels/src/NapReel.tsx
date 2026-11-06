@@ -125,7 +125,7 @@ const Captions: React.FC<{ caps: NapCaption[]; position: "lower_third" | "center
   if (!line) return null;
   const top = wide ? (position === "center" ? Math.round(H * 0.42) : H - 240) : position === "center" ? 820 : 1490;
   return (
-    <div style={{ position: "absolute", left: wide ? 160 : 50, right: wide ? 160 : 50, top, minHeight: wide ? 170 : 220, display: "flex", flexWrap: "wrap", justifyContent: "center", alignContent: "flex-start", gap: "6px 18px", fontFamily: DISPLAY, fontSize: wide ? 62 : 84, lineHeight: 1.1, textTransform: "uppercase", WebkitTextStroke: wide ? "3px #000" : "4px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,0.6)" }}>
+    <div style={{ position: "absolute", left: wide ? 160 : 50, right: wide ? 160 : 50, top, minHeight: wide ? 170 : 220, display: "flex", flexWrap: "wrap", justifyContent: "center", alignContent: "flex-start", gap: "6px 0.34em", fontFamily: DISPLAY, fontSize: wide ? 62 : 84, lineHeight: 1.1, textTransform: "uppercase", WebkitTextStroke: wide ? "3px #000" : "4px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,0.6)" }}>
       {line.words.map((w, i) => (
         <span key={i} style={{ color: f >= w.from && f < w.to ? HILITE : "#fff", transform: f >= w.from && f < w.to ? "scale(1.06)" : "none" }}>
           {w.w}
