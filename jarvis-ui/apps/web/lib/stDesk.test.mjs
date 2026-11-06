@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  applyGrade, parseDeck, mutateDeck, readCards, recordResult, upsertWeakSpot, withLock, LOCK_STALE_MS,
+  applyGrade, parseDeck, mutateDeck, readCards, recordResult, upsertWeakSpot, withLock, LOCK_STALE_MS, __setOpenLock,
 } from "./deckStore.mjs";
 import {
   TRACK, TOPICS, TOPIC_KEYS, GENERAL, GROUPS, PASS_SCORE, qid, isQid, topicOf, normalizeBank, loadBank, filterBank,
@@ -57,13 +57,15 @@ test("mutateDeck preserves malformed lines, order, writes no BOM, ends with newl
   assert.ok(!out.startsWith("﻿")); assert.ok(out.endsWith("\n"));
   assert.deepEqual(out.trim().split("\n"), ['{"id":"a","reps":0}', "{broken", '{"id":"b","reps":5}', '{"id":"c"}']);
 });
-test("recordResult: 12 concurrent writers all land (the lock serializes them)", async () => {
+test("recordResult: 40 concurrent writers all land (the lock serializes them, Windows EPERM included)", async () => {
+  // 40, not 12: at 12 the Windows delete-pending EPERM race showed up about 1 run in 6, which is too rare to
+  // trust as a regression catch.
   const d = await tmp();
-  await Promise.all(Array.from({ length: 12 }, (_, i) =>
+  await Promise.all(Array.from({ length: 40 }, (_, i) =>
     recordResult(d, { id: `st-${String(i).padStart(10, "0")}`, track: TRACK, skill: "swaps", q: `q${i}`, correct: i % 2 === 0, today: "2026-11-06" })));
   const cards = await readCards(d);
-  assert.equal(cards.length, 12);
-  assert.equal(new Set(cards.map((c) => c.id)).size, 12);
+  assert.equal(cards.length, 40);
+  assert.equal(new Set(cards.map((c) => c.id)).size, 40);
   await assert.rejects(fs.stat(path.join(d, "deck.jsonl.lock")), "lock released");
 });
 test("recordResult: creates then updates the same card; new card starts at the default ease", async () => {
@@ -81,6 +83,26 @@ test("withLock takes over a stale lock and still releases it", async () => {
   await fs.utimes(f + ".lock", old, old);
   assert.equal(await withLock(f, async () => "ran"), "ran");
   await assert.rejects(fs.stat(f + ".lock"));
+});
+test("withLock treats a Windows EPERM on the lock file (delete pending) as contention and retries", async () => {
+  // Deterministic version of the race 40 concurrent writers only hit sometimes.
+  const d = await tmp(); const f = path.join(d, "x");
+  let calls = 0;
+  __setOpenLock(async (p) => {
+    calls++;
+    if (calls <= 2) throw Object.assign(new Error("EPERM: operation not permitted"), { code: "EPERM" });
+    return fs.open(p, "wx");
+  });
+  try {
+    assert.equal(await withLock(f, async () => "ran"), "ran");
+    assert.equal(calls, 3);
+  } finally {
+    __setOpenLock();
+  }
+  await assert.rejects(fs.stat(f + ".lock"), "lock released");
+});
+test("withLock still throws a real fault instead of retrying forever", async () => {
+  await assert.rejects(withLock(path.join(os.tmpdir(), "no-such-dir-stdesk", "nested", "x"), async () => "never"), /ENOENT/);
 });
 test("withLock waits for a live lock instead of breaking it", async () => {
   const d = await tmp(); const f = path.join(d, "x");

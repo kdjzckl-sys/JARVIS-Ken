@@ -23,6 +23,8 @@ export function applyGrade<T extends Partial<DeckCard>>(card: T, correct: boolea
 export function parseDeck(text: string): Array<{ card: DeckCard; raw?: undefined } | { raw: string; card?: undefined }>;
 export function atomicWrite(file: string, text: string): Promise<void>;
 export function withLock<T>(file: string, fn: () => Promise<T>): Promise<T>;
+/** Test seam only. */
+export function __setOpenLock(fn?: (p: string) => Promise<{ writeFile(s: string): Promise<void>; close(): Promise<void> }>): void;
 export function mutateDeck<T>(dir: string, fn: (cards: DeckCard[]) => T | Promise<T>): Promise<T>;
 export function readCards(dir: string): Promise<DeckCard[]>;
 export function recordResult(

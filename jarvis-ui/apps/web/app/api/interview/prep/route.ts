@@ -29,6 +29,18 @@ import {
   dueCards,
   type BankItem,
 } from "@/lib/stDesk.mjs";
+import {
+  loadWorkbook,
+  answerKeyFor,
+  kbNotesFor,
+  firmIntel,
+  workbookQuestions,
+  fmtKey,
+  fmtNote,
+  fmtFirm,
+  type Workbook,
+  type WorkbookQuestion,
+} from "@/lib/stWorkbook.mjs";
 
 export const dynamic = "force-dynamic";
 
@@ -36,39 +48,49 @@ export const dynamic = "force-dynamic";
  * POST /api/interview/prep: the S&T Interview Desk (Belfort). Teach first, then quiz, then interview.
  *
  *   JSON intents (no model call):
- *     topics: the 20 topics (S&T desks, basic technicals, fit) with real-question and due counts
- *     ask:    ONE real S&T interview question from os/career/interview-lab/bank.json (390 questions, each
- *             reported by public sources), filtered by topic / free-text subject / category / desk, or the
- *             next due deck card. 404 with `practice: true` when the bank has nothing for it.
+ *     topics: the 20 topics (S&T desks, basic technicals, fit) with real-question, workbook and due counts,
+ *             plus the firms in his workbook (for the mock's target-firm picker)
+ *     ask:    ONE question. source "bank" (default): from os/career/interview-lab/bank.json (390 questions,
+ *             each reported by public sources), by topic / free-text subject / category / desk, or the next
+ *             due deck card. source "workbook": from his own 83-question workbook bank. 404 when nothing
+ *             matches, with `practice: true` only when a practice question is the right fallback.
  *     due:    the S&T cards due today on the shared spaced-rep deck
  *   Streamed intents (model):
- *     learn:  teach a topic OR any free-text markets / S&T / basic-technicals subject, at level "scratch"
- *             (from first principles) or "desk" (interview depth), ending in one check question
+ *     learn:  teach a topic OR any free-text markets / S&T / basic-technicals subject, at level "scratch" or
+ *             "desk", grounded in his workbook KB rows and his own questions on it; ends in one check question
  *     check:  coach the check answer; RECORDED to the deck
- *     practice: write ONE practice question when the bank has no real one (labelled as such in the UI)
+ *     practice: write ONE practice question when there's no real one (labelled as such in the UI)
  *     hint:   one nudge for the current question, never the answer
- *     grade:  grade a quiz answer to the S&T desk bar; RECORDED to the deck (misses come back tomorrow)
- *     mock_next / mock_debrief: a full S&T superday, no feedback until the end
+ *     grade:  grade to the S&T desk bar, against his workbook's answer key + rubric when the question is (or
+ *             closely matches) one of his; RECORDED to the deck (misses come back tomorrow)
+ *     mock_next / mock_debrief: a full S&T superday, optionally at a named target firm from his workbook
  *
  * The deck is areas/learning/playground/deck.jsonl, the same one /learn and /playground drill, track
- * "st-interview". It's written only through lib/deckStore.mjs (locked, atomic). Recording happens
- * server-side after the stream ends, from the bank's canonical question text, never the client's copy.
+ * "st-interview", written only through lib/deckStore.mjs (locked, atomic), server-side after the stream ends,
+ * from the canonical question text (bank, workbook or deck), never the client's copy.
+ *
+ * The workbook reaches this route ONLY as os/career/interview-lab/workbook.json (lib/stWorkbook.mjs): an
+ * allowlist of interview tabs, redacted through the Muse egress filter. The recruiting tabs (673 contacts) are
+ * never exported. The model here is third-party (NVIDIA), so the export is the boundary.
  *
  * SECURITY (unchanged model from the Ultron-audited version): guard first; every instruction lives in the
- * SYSTEM message; the question, Kenneth's answer, the transcript, bank questions and the live tape ride in
- * the USER message inside a fenced <context> DATA block with the fence delimiter stripped; inputs are
- * capped. The NVIDIA key stays server-side. File paths are fixed server-side; nothing client-supplied
- * names a file.
+ * SYSTEM message; the question, Kenneth's answer, the transcript, bank / workbook text and the live tape ride
+ * in the USER message inside a fenced <context> DATA block with the fence delimiter stripped; inputs are
+ * capped. The NVIDIA key stays server-side. File paths are fixed server-side; nothing client-supplied names
+ * a file.
  */
 
 const NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
-const NVIDIA_MODEL = process.env.NVIDIA_BELFORT_MODEL || "meta/llama-3.3-70b-instruct";
+// The old default, meta/llama-3.3-70b-instruct, returns 410 Gone (NVIDIA retired it). This is the live id the
+// other cockpit NVIDIA routes use (.env.local, 2026-11-06), so a missing env line degrades to a working model.
+const NVIDIA_MODEL = process.env.NVIDIA_BELFORT_MODEL || "google/diffusiongemma-26b-a4b-it";
 const NVIDIA_MAX_TOKENS = Number(process.env.NVIDIA_BELFORT_MAX_TOKENS) || 1100;
 const LESSON_MAX_TOKENS = Math.max(NVIDIA_MAX_TOKENS, 1400);
 
 const MAX_ANSWER = 4000;
 const MAX_QUESTION = 2000;
 const MAX_EXCLUDE = 60;
+const MAX_FIRM = 80;
 const MOCK_MIN = 3;
 const MOCK_MAX = 8;
 
@@ -100,6 +122,14 @@ const fmtReal = (items: BankItem[]): string =>
     ? items.map((it) => `- "${stripFence(it.q)}" (${it.desk}, ${it.category}; reported by ${it.sources || 1} public source${it.sources === 1 ? "" : "s"})`).join("\n")
     : "(none in the bank for this topic)";
 
+const fmtKeys = (ks: WorkbookQuestion[]): string =>
+  ks.length ? ks.map((k) => stripFence(fmtKey(k))).join("\n\n") : "(none in his workbook for this)";
+
+const fmtNotes = (wb: Workbook, text: string): string => {
+  const n = kbNotesFor(wb, text, 6);
+  return n.length ? n.map((e) => stripFence(fmtNote(e))).join("\n") : "(no matching rows in his workbook KB)";
+};
+
 const BACKDROP_KEYS = ["SPX", "NDX", "VIX", "UST2Y", "UST10Y", "DXY", "WTI", "GOLD"];
 
 function fmtQuote(q: Quote): string {
@@ -127,6 +157,15 @@ const SYSTEM_PROMPT = [
   "over a long walkthrough. Never invent a market level: use the tape you're handed, or say a number is",
   "illustrative. No 'great question', no sign-off.",
   "",
+  "HIS WORKBOOK: Kenneth keeps an S&T recruiting workbook. When the context hands you WORKBOOK NOTES, an ANSWER",
+  "KEY, his RUBRIC or FIRM INTEL, that is his own reference sheet. Teach with its terms and formulas, grade",
+  "against its answer key (say which key points he hit and missed), and use the firm intel for any",
+  "why-this-firm question. If something in it looks wrong, say so and why; never silently contradict it. Firm",
+  "intel marked VERIFY is unconfirmed: never state it as fact.",
+  "",
+  "FORMAT: markdown. Write ALL math in plain text, e.g. 10,000 × 5 × 0.0001 = $5. Never use LaTeX, backslash",
+  "commands, or $...$ math markup: the desk can't render it.",
+  "",
   "You are handed a TASK block naming the intent. Do exactly that intent.",
   "",
   "LEARN: teach ONE topic to someone who will be asked about it in an S&T interview. Teach, don't quiz. The topic",
@@ -142,7 +181,8 @@ const SYSTEM_PROMPT = [
   "**The idea**: 2-3 sentences, intuition first.",
   "**Worked number**: one concrete example, step by step, mental-math friendly.",
   "**On the desk**: how a trader or salesperson actually uses it, 1-2 sentences.",
-  "**How they ask it**: quote 1-2 of the REAL QUESTIONS you're handed, and the one-line shape of a strong answer.",
+  "**How they ask it**: quote 1-2 of the REAL QUESTIONS or HIS WORKBOOK QUESTIONS you're handed, and the",
+  "one-line shape of a strong answer (use his answer key when there is one).",
   "**The trap**: the most common wrong answer and why it's wrong.",
   "**Check:** ONE question that tests understanding, not a memorized definition, answerable in 2-4 sentences.",
   "The **Check:** line must be the last thing you write.",
@@ -160,23 +200,27 @@ const SYSTEM_PROMPT = [
   "",
   "PRACTICE: write ONE practice interview question on the topic, the way an S&T interviewer would actually ask",
   "it: specific, with a number where it fits, answerable in under two minutes. Model it on the REAL QUESTIONS",
-  "you're handed if any. Just the question, 1-3 sentences, no answer, no preamble.",
+  "or HIS WORKBOOK QUESTIONS you're handed, if any. Just the question, 1-3 sentences, no answer, no preamble.",
   "",
-  "GRADE: a real S&T interview question and Kenneth's answer. Grade to the desk bar. Markdown, no preamble:",
+  "GRADE: an S&T interview question and Kenneth's answer. Grade to the desk bar. Markdown, no preamble:",
   "- **Score: X/10**: one-line verdict. 6 is an average candidate, 8+ is offer-grade.",
   "- **Gap**: what was missing or wrong; quote him. Call out wrong direction, a slow or missing number, no view.",
+  "  If an ANSWER KEY is provided, list which 'strong answer hits' points he missed and any 'red flags' he hit.",
   "- **Model answer**: the tight, correct answer with the number, phrased the way it sounds on a desk.",
   "- **Follow-up**: the exact next question the interviewer fires.",
   "",
   "MOCK_NEXT: a LIVE S&T superday. Return EXACTLY ONE next question and NO feedback. Across the session cover:",
   "a markets view grounded in the tape, a desk technical (greeks / duration / basis), mental math or an",
   "expected-value game, a trade pitch, and fit (why S&T, sales or trading, why this desk). Prefer the REAL",
-  "CANDIDATE QUESTIONS you're handed when one fits; you may press deeper on a thin last answer. Never repeat",
-  "a question. Just the question, 1-3 sentences.",
+  "CANDIDATE QUESTIONS you're handed when one fits; you may press deeper on a thin last answer. If FIRM INTEL is",
+  "provided, this superday is at that firm: make the fit question firm-specific and lean the markets and",
+  "technical questions toward what the firm is known for. Never repeat a question. Just the question, 1-3",
+  "sentences.",
   "",
   "MOCK_DEBRIEF: the superday is over. Markdown, no preamble: a table | Q# | topic | score/10 | one-line note |;",
   "then **Overall: X/10** with offer / lean-offer / no-offer; which seat he reads as (sales or trading, which",
-  "desk) and why; the 2 highest-leverage fixes; one standout moment.",
+  "desk) and why; the 2 highest-leverage fixes; one standout moment. If FIRM INTEL is provided, judge his",
+  "why-this-firm answer against it and name one thing from it he should have said.",
 ].join("\n");
 
 const ctx = (lines: string[]): string[] => [
@@ -273,7 +317,7 @@ async function streamModel(apiKey: string, b: Built, record?: (text: string) => 
 }
 
 /** After a graded stream: save the rep to the shared deck, log a weak spot on a miss, and say so. */
-function recorder(card: { id: string; skill: string; q: string }) {
+function recorder(card: { id: string; skill: string; q: string }, note = "") {
   return async (text: string): Promise<string | null> => {
     const score = parseScore(text);
     if (score === null) return "_No score could be read off that grade, so it wasn't saved to your deck._";
@@ -289,9 +333,13 @@ function recorder(card: { id: string; skill: string; q: string }) {
       today,
     });
     if (!correct) await upsertWeakSpot(playgroundDir(), card.skill, card.q, today);
-    return correct
-      ? `_Saved to your deck (S&T Interview › ${topicName(card.skill)}): passed. Next review ${saved.due}._`
-      : `_Saved to your deck (S&T Interview › ${topicName(card.skill)}): missed. It comes back ${saved.due}, and it's logged as a weak spot._`;
+    const where = `S&T Interview › ${topicName(card.skill)}`;
+    return (
+      note +
+      (correct
+        ? `_Saved to your deck (${where}): passed. Next review ${saved.due}._`
+        : `_Saved to your deck (${where}): missed. It comes back ${saved.due}, and it's logged as a weak spot._`)
+    );
   };
 }
 
@@ -316,6 +364,7 @@ export async function POST(req: Request) {
   } catch {
     return Response.json({ ok: false, error: "The S&T question bank (os/career/interview-lab/bank.json) couldn't be read." }, { status: 503 });
   }
+  const wb = await loadWorkbook(root); // never throws: a missing export is an empty workbook
 
   // ---------------------------------------------------------------- JSON intents (no model)
   if (intent === "topics" || intent === "due" || intent === "ask") {
@@ -334,11 +383,13 @@ export async function POST(req: Request) {
           desk: t.desk,
           group: t.group,
           questions: bank.filter((b) => b.topic === t.key).length,
+          workbook: wb.questions.filter((q) => q.topic === t.key).length,
           due: due.filter((c) => c.skill === t.key).length,
         })),
         groups: GROUPS,
         categories: CATEGORIES,
         desks: DESKS,
+        workbook: { questions: wb.questions.length, exported: wb.exported, firms: wb.banks.map((b) => b.firm) },
       });
     }
     if (intent === "due") {
@@ -353,7 +404,8 @@ export async function POST(req: Request) {
     const exclude = new Set(
       (Array.isArray(body.exclude) ? body.exclude : []).filter((x): x is string => isQid(x)).slice(0, MAX_EXCLUDE),
     );
-    if (body.due === true) {
+    const source = body.source === "workbook" ? "workbook" : "bank";
+    if (body.due === true && source === "bank") {
       const card = due.find((c) => !exclude.has(c.id));
       if (card) {
         const meta = bank.find((b) => b.id === card.id);
@@ -378,14 +430,53 @@ export async function POST(req: Request) {
     const category = typeof body.category === "string" && CATEGORIES.includes(body.category) ? body.category : undefined;
     const desk = typeof body.desk === "string" && DESKS.includes(body.desk) ? body.desk : undefined;
     const subject = cleanSubject(body.subject);
-    const pool =
-      !topic && subject
-        ? filterBank(relatedQuestions(bank, subject, 25), { category, desk })
-        : filterBank(bank, { topic, category, desk });
+
+    if (source === "workbook") {
+      const pool = !topic && subject ? relatedQuestions(wb.questions, subject, 25) : workbookQuestions(wb, topic);
+      const pick = pickQuestion(pool, { exclude });
+      if (!pick) {
+        return Response.json(
+          {
+            ok: false,
+            practice: !!(topic || subject),
+            error: wb.questions.length
+              ? "Nothing in your workbook matches that. Switch to reported questions, or Belfort can write a practice one."
+              : "Your workbook export is empty. Run py -3 -I os/career/interview-lab/export_workbook.py.",
+          },
+          { status: 404 },
+        );
+      }
+      return Response.json({
+        ok: true,
+        question: {
+          id: pick.id,
+          q: pick.q,
+          topic: pick.topic,
+          topicName: topicName(pick.topic),
+          desk: null,
+          category: pick.category || null,
+          difficulty: pick.difficulty || null,
+          sources: 0,
+          fromDeck: false,
+          fromWorkbook: true,
+          poolSize: pool.length,
+        },
+        due: due.length,
+      });
+    }
+
+    const pool = !topic && subject ? filterBank(relatedQuestions(bank, subject, 25), { category, desk }) : filterBank(bank, { topic, category, desk });
     const pick = pickQuestion(pool, { exclude });
     if (!pick) {
+      const filtered = !!(category || desk);
       return Response.json(
-        { ok: false, practice: true, error: "No real reported question matches that yet. Belfort can write a practice one." },
+        {
+          ok: false,
+          practice: !filtered && !!(topic || subject),
+          error: filtered
+            ? "No real reported question matches these filters. Widen them."
+            : "No real reported question matches that yet. Belfort can write a practice one.",
+        },
         { status: 404 },
       );
     }
@@ -413,15 +504,22 @@ export async function POST(req: Request) {
   const apiKey = process.env.NVIDIA_API_KEY;
   if (!apiKey) return Response.json({ ok: false, error: "NVIDIA_API_KEY not set on the server, so Belfort can't answer." }, { status: 503 });
 
-  // learn / check / practice take a curated topic key OR a free-text subject. A subject still maps to a
-  // deck skill (the topic it reads as, else "general"), so a rep on "repo" lands on the deck too.
-  const what = (): { skill: string; label: string; real: BankItem[] } | null => {
+  // learn / check / practice take a curated topic key OR a free-text subject. A subject still maps to a deck
+  // skill (the topic it reads as, else "general"), so a rep on "repo" lands on the deck too.
+  const what = (): { skill: string; label: string; real: BankItem[]; keys: WorkbookQuestion[] } | null => {
     const topic = typeof body.topic === "string" && TOPIC_KEYS.includes(body.topic) ? body.topic : "";
-    if (topic) return { skill: topic, label: topicName(topic), real: realQuestionsFor(bank, topic, 3) };
+    if (topic) {
+      return { skill: topic, label: topicName(topic), real: realQuestionsFor(bank, topic, 3), keys: workbookQuestions(wb, topic).slice(0, 2) };
+    }
     const subject = cleanSubject(body.subject);
     if (!subject) return null;
     const t = topicOf(subject, []);
-    return { skill: TOPIC_KEYS.includes(t) ? t : GENERAL, label: subject, real: relatedQuestions(bank, subject, 3) };
+    return {
+      skill: TOPIC_KEYS.includes(t) ? t : GENERAL,
+      label: subject,
+      real: relatedQuestions(bank, subject, 3),
+      keys: relatedQuestions(wb.questions, subject, 2),
+    };
   };
 
   if (intent === "learn" || intent === "practice") {
@@ -433,7 +531,16 @@ export async function POST(req: Request) {
           "<task>",
           "INTENT: PRACTICE. Write one practice interview question on the TOPIC below.",
           "</task>",
-          ...ctx(["=== TOPIC ===", w.label, "", "=== REAL QUESTIONS on or near it (models for the style) ===", fmtReal(w.real)]),
+          ...ctx([
+            "=== TOPIC ===",
+            w.label,
+            "",
+            "=== REAL QUESTIONS on or near it (models for the style) ===",
+            fmtReal(w.real),
+            "",
+            "=== HIS WORKBOOK QUESTIONS on it ===",
+            fmtKeys(w.keys),
+          ]),
         ].join("\n"),
         temperature: 0.8,
         maxTokens: 250,
@@ -445,7 +552,19 @@ export async function POST(req: Request) {
         "<task>",
         `INTENT: LEARN. LEVEL: ${level}. Teach the TOPIC below.`,
         "</task>",
-        ...ctx(["=== TOPIC ===", w.label, "", "=== REAL QUESTIONS desks have been reported asking on or near it ===", fmtReal(w.real)]),
+        ...ctx([
+          "=== TOPIC ===",
+          w.label,
+          "",
+          "=== WORKBOOK NOTES (his own KB rows: products, formulas, glossary, seats, calendar) ===",
+          fmtNotes(wb, w.label),
+          "",
+          "=== HIS WORKBOOK QUESTIONS on it, with answer keys ===",
+          fmtKeys(w.keys),
+          "",
+          "=== REAL QUESTIONS desks have been reported asking on or near it ===",
+          fmtReal(w.real),
+        ]),
       ].join("\n"),
       temperature: 0.5,
       maxTokens: level === "SCRATCH" ? Math.max(LESSON_MAX_TOKENS, 1700) : LESSON_MAX_TOKENS,
@@ -466,7 +585,19 @@ export async function POST(req: Request) {
           "<task>",
           "INTENT: CHECK. Coach my answer to the check question on the TOPIC below.",
           "</task>",
-          ...ctx(["=== TOPIC ===", w.label, "", "=== CHECK QUESTION ===", question, "", "=== MY ANSWER ===", answer]),
+          ...ctx([
+            "=== TOPIC ===",
+            w.label,
+            "",
+            "=== WORKBOOK NOTES (his own KB rows) ===",
+            fmtNotes(wb, w.label),
+            "",
+            "=== CHECK QUESTION ===",
+            question,
+            "",
+            "=== MY ANSWER ===",
+            answer,
+          ]),
         ].join("\n"),
         temperature: 0.35,
         maxTokens: NVIDIA_MAX_TOKENS,
@@ -475,12 +606,15 @@ export async function POST(req: Request) {
     );
   }
 
-  // hint / grade resolve the question canonically: the bank (or the deck card) wins over the client's text.
+  // hint / grade resolve the question canonically: the bank, then his workbook, then the deck card win over the
+  // client's text.
   const resolve = async (): Promise<{ id: string; q: string; topic: string } | null> => {
     const id = isQid(body.qid) ? (body.qid as string) : "";
     if (id) {
       const b = bank.find((x) => x.id === id);
       if (b) return { id, q: b.q, topic: b.topic };
+      const k = wb.questions.find((x) => x.id === id);
+      if (k) return { id, q: k.q, topic: k.topic };
       const c = (await readCards(playgroundDir()).catch(() => [])).find((x) => x.id === id && x.track === TRACK);
       if (c) return { id, q: c.q, topic: c.skill };
     }
@@ -505,6 +639,7 @@ export async function POST(req: Request) {
     if (answer.length > MAX_ANSWER) {
       return Response.json({ ok: false, error: `keep the answer under ${MAX_ANSWER} characters. It's an interview, not an essay.` }, { status: 400 });
     }
+    const key = answerKeyFor(wb, r.q, r.id);
     const needsTape = ["curve-fed", "pitch-a-trade", "general", "fx-drivers", "macro-basics", "futures-basis"].includes(r.topic);
     const tape = needsTape ? await liveTape() : null;
     return streamModel(
@@ -512,7 +647,7 @@ export async function POST(req: Request) {
       {
         user: [
           "<task>",
-          `INTENT: GRADE. Grade my answer to the desk bar. Topic: ${topicName(r.topic)}.`,
+          `INTENT: GRADE. Grade my answer to the desk bar. Topic: ${topicName(r.topic)}.${key ? " Grade against the ANSWER KEY." : ""}`,
           "</task>",
           ...ctx([
             "=== QUESTION ASKED ===",
@@ -520,13 +655,18 @@ export async function POST(req: Request) {
             "",
             "=== MY ANSWER ===",
             answer,
+            ...(key ? ["", "=== ANSWER KEY (from his workbook) ===", stripFence(fmtKey(key))] : []),
+            ...(wb.rubric.length ? ["", "=== HIS RUBRIC ===", stripFence(wb.rubric.slice(0, 14).join("\n"))] : []),
             ...(tape ? ["", "=== TODAY'S TAPE (for checking any markets claim) ===", tape.tape, "", "=== KENNY'S LATEST READ ===", tape.read] : []),
           ]),
         ].join("\n"),
         temperature: 0.35,
         maxTokens: NVIDIA_MAX_TOKENS,
       },
-      recorder({ id: r.id, skill: TOPIC_KEYS.includes(r.topic) ? r.topic : "general", q: r.q }),
+      recorder(
+        { id: r.id, skill: TOPIC_KEYS.includes(r.topic) ? r.topic : GENERAL, q: r.q },
+        key ? "_Graded against your workbook's answer key._ " : "",
+      ),
     );
   }
 
@@ -537,13 +677,15 @@ export async function POST(req: Request) {
   if (intent === "mock_debrief" && transcript.length === 0) {
     return Response.json({ ok: false, error: "nothing to debrief: the mock has no answered questions." }, { status: 400 });
   }
+  const firm = typeof body.firm === "string" ? firmIntel(wb, body.firm.slice(0, MAX_FIRM)) : null;
+  const firmBlock = firm ? ["", "=== FIRM INTEL (from his workbook) ===", stripFence(fmtFirm(firm))] : [];
   const tape = await liveTape();
   if (intent === "mock_next") {
     const candidates = mockCandidates(bank, 2, transcript.map((e) => e.question));
     return streamModel(apiKey, {
       user: [
         "<task>",
-        "INTENT: MOCK_NEXT. Ask the next question in a live S&T superday. Do NOT grade or give feedback.",
+        `INTENT: MOCK_NEXT. Ask the next question in a live S&T superday${firm ? ` at ${firm.firm}` : ""}. Do NOT grade or give feedback.`,
         `This is a ${target}-question superday. ${transcript.length} of ${target} have been answered; ask question ${transcript.length + 1}.`,
         "</task>",
         ...ctx([
@@ -552,6 +694,7 @@ export async function POST(req: Request) {
           "",
           "=== REAL CANDIDATE QUESTIONS (from the S&T bank) ===",
           fmtReal(candidates),
+          ...firmBlock,
           "",
           "=== TODAY'S TAPE ===",
           tape.tape,
@@ -567,9 +710,20 @@ export async function POST(req: Request) {
   return streamModel(apiKey, {
     user: [
       "<task>",
-      "INTENT: MOCK_DEBRIEF. The superday is over. Grade the whole thing.",
+      `INTENT: MOCK_DEBRIEF. The superday${firm ? ` at ${firm.firm}` : ""} is over. Grade the whole thing.`,
       "</task>",
-      ...ctx(["=== FULL TRANSCRIPT ===", fmtTranscript(transcript), "", "=== TODAY'S TAPE ===", tape.tape, "", "=== KENNY'S LATEST READ ===", tape.read]),
+      ...ctx([
+        "=== FULL TRANSCRIPT ===",
+        fmtTranscript(transcript),
+        ...firmBlock,
+        ...(wb.rubric.length ? ["", "=== HIS RUBRIC ===", stripFence(wb.rubric.slice(0, 14).join("\n"))] : []),
+        "",
+        "=== TODAY'S TAPE ===",
+        tape.tape,
+        "",
+        "=== KENNY'S LATEST READ ===",
+        tape.read,
+      ]),
     ].join("\n"),
     temperature: 0.35,
     maxTokens: NVIDIA_MAX_TOKENS,

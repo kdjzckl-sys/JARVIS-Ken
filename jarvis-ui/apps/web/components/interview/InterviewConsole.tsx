@@ -36,10 +36,14 @@ type Question = {
   category: string | null;
   sources: number;
   fromDeck: boolean;
+  fromWorkbook?: boolean;
+  difficulty?: string | null;
   practice?: boolean;
   misses?: number;
   poolSize?: number;
 };
+type WorkbookInfo = { questions: number; exported: string | null; firms: string[] };
+const NO_WORKBOOK: WorkbookInfo = { questions: 0, exported: null, firms: [] };
 type MockEntry = { question: string; answer: string };
 /** What a lesson or a quiz is about: one of the curated topics, or anything Kenneth typed. */
 type Focus = { topic: string; subject: string };
@@ -479,6 +483,7 @@ function QuizPane({
   focus,
   setFocus,
   dueCount,
+  wbCount,
   refresh,
 }: {
   topics: Topic[];
@@ -486,8 +491,10 @@ function QuizPane({
   focus: Focus;
   setFocus: (f: Focus) => void;
   dueCount: number;
+  wbCount: number;
   refresh: () => void;
 }) {
+  const [source, setSource] = useState<"bank" | "workbook">("bank");
   const [category, setCategory] = useState("");
   const [desk, setDesk] = useState("");
   const [typed, setTyped] = useState(focus.subject);
@@ -532,14 +539,16 @@ function QuizPane({
     setError(null);
     setPhase("loading");
     try {
+      const fromBank = source === "bank";
       const res = await postJson<{ ok: boolean; question: Question; due: number }>(
         {
           intent: "ask",
+          source,
           ...focusBody(focus),
-          category: category || undefined,
-          desk: desk || undefined,
+          category: fromBank ? category || undefined : undefined,
+          desk: fromBank ? desk || undefined : undefined,
           exclude: seen,
-          due: dueFirst && dueCount > 0 && !focus.topic && !focus.subject,
+          due: fromBank && dueFirst && dueCount > 0 && !focus.topic && !focus.subject,
         },
         signal,
       );
@@ -549,7 +558,7 @@ function QuizPane({
         setPhase("answering");
         return;
       }
-      if (res.practice && (focus.topic || focus.subject) && !category && !desk) {
+      if (res.practice && (focus.topic || focus.subject) && (source === "workbook" || (!category && !desk))) {
         const p = await practice(signal);
         if (p.ok) {
           setPhase("answering");
@@ -619,12 +628,37 @@ function QuizPane({
     ? ""
     : question.practice
       ? `practice question · written by Belfort, not from the bank · ${question.topicName}`
-      : question.fromDeck
+      : question.fromWorkbook
+        ? `from your workbook${question.category ? ` · ${question.category}` : ""}${question.difficulty ? ` · difficulty ${question.difficulty}` : ""} · ${question.topicName} · graded against your answer key`
+        : question.fromDeck
         ? `from your deck · ${question.topicName}${question.misses ? ` · missed ${question.misses}× before` : ""}`
         : `real question · reported by ${question.sources || 1} public source${question.sources === 1 ? "" : "s"} · ${question.topicName}${question.desk ? ` · ${question.desk}` : ""}${question.category ? ` · ${question.category}` : ""}`;
 
   return (
     <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">questions from</span>
+        <Chip
+          on={source === "bank"}
+          onClick={() => {
+            setSource("bank");
+            setSeen([]);
+          }}
+          disabled={busy}
+        >
+          reported (390)
+        </Chip>
+        <Chip
+          on={source === "workbook"}
+          onClick={() => {
+            setSource("workbook");
+            setSeen([]);
+          }}
+          disabled={busy || wbCount === 0}
+        >
+          my workbook ({wbCount})
+        </Chip>
+      </div>
       <div className="flex flex-wrap items-center gap-2">
         <SubjectInput value={typed} onChange={setTyped} onSubmit={applyTyped} disabled={busy} placeholder="quiz me on anything: repo, CDS, DV01…" />
         <Secondary onClick={applyTyped} disabled={busy}>
@@ -648,24 +682,30 @@ function QuizPane({
         }}
         disabled={busy}
       />
-      <div className="flex flex-wrap gap-1.5">
-        {CATEGORIES.map((c) => (
-          <Chip key={c.key || "any"} on={category === c.key} onClick={() => setCategory(c.key)} disabled={busy}>
-            {c.label}
-          </Chip>
-        ))}
-      </div>
-      <div className="flex flex-wrap items-center gap-1.5">
-        {DESKS.map((d) => (
-          <Chip key={d.key || "any"} on={desk === d.key} onClick={() => setDesk(d.key)} disabled={busy}>
-            {d.label}
-          </Chip>
-        ))}
-        <label className="ml-2 flex items-center gap-1.5 text-[11px] uppercase tracking-wide2 text-[var(--text-dim)]">
-          <input type="checkbox" checked={dueFirst} onChange={(e) => setDueFirst(e.target.checked)} disabled={busy} />
-          due cards first ({dueCount})
-        </label>
-      </div>
+      {source === "bank" ? (
+        <>
+          <div className="flex flex-wrap gap-1.5">
+            {CATEGORIES.map((c) => (
+              <Chip key={c.key || "any"} on={category === c.key} onClick={() => setCategory(c.key)} disabled={busy}>
+                {c.label}
+              </Chip>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {DESKS.map((d) => (
+              <Chip key={d.key || "any"} on={desk === d.key} onClick={() => setDesk(d.key)} disabled={busy}>
+                {d.label}
+              </Chip>
+            ))}
+            <label className="ml-2 flex items-center gap-1.5 text-[11px] uppercase tracking-wide2 text-[var(--text-dim)]">
+              <input type="checkbox" checked={dueFirst} onChange={(e) => setDueFirst(e.target.checked)} disabled={busy} />
+              due cards first ({dueCount})
+            </label>
+          </div>
+        </>
+      ) : (
+        <Faint>Your own 83 hand-written questions. Every one is graded against its answer key: what they&apos;re testing, what a strong answer hits, the red flags.</Faint>
+      )}
 
       <Primary onClick={next} disabled={busy}>
         {phase === "loading" ? "pulling…" : question ? "next question" : "start quiz"}
@@ -719,7 +759,8 @@ function QuizPane({
 
 /* ---------------------------------- Mock ---------------------------------- */
 
-function MockPane() {
+function MockPane({ firms }: { firms: string[] }) {
+  const [firm, setFirm] = useState("");
   const [phase, setPhase] = useState<"idle" | "asking" | "answering" | "debriefing" | "done">("idle");
   const [transcript, setTranscript] = useState<MockEntry[]>([]);
   const [question, setQuestion] = useState("");
@@ -734,7 +775,11 @@ function MockPane() {
     setQuestion("");
     setAnswer("");
     setPhase("asking");
-    const res = await postStream({ intent: "mock_next", transcript: history, target: MOCK_TARGET }, setQuestion, signal);
+    const res = await postStream(
+      { intent: "mock_next", transcript: history, target: MOCK_TARGET, firm: firm || undefined },
+      setQuestion,
+      signal,
+    );
     if (!res.ok) {
       setError(res.error);
       setPhase(history.length === 0 ? "idle" : "answering");
@@ -771,7 +816,11 @@ function MockPane() {
       } else {
         setPhase("debriefing");
         setDebrief("");
-        const res = await postStream({ intent: "mock_debrief", transcript: next, target: MOCK_TARGET }, setDebrief, signal);
+        const res = await postStream(
+          { intent: "mock_debrief", transcript: next, target: MOCK_TARGET, firm: firm || undefined },
+          setDebrief,
+          signal,
+        );
         if (!res.ok) setError(res.error);
         setPhase("done");
       }
@@ -791,7 +840,26 @@ function MockPane() {
             A full S&amp;T superday: {MOCK_TARGET} questions (a markets view, a desk technical, mental math, a trade pitch, fit), no
             feedback until the end, then an offer / no-offer debrief. Use it once Learn and Quiz feel solid.
           </Faint>
-          <Primary onClick={start}>start superday</Primary>
+          {firms.length ? (
+            <label className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-wide2 text-[var(--text-dim)]">
+              superday at
+              <select
+                value={firm}
+                onChange={(e) => setFirm(e.target.value)}
+                className="rounded-md border px-2 py-1.5 text-[12px] normal-case tracking-normal text-[var(--text)] outline-none"
+                style={{ background: "var(--bg-raised)", borderColor: "var(--accent-edge)" }}
+              >
+                <option value="">any firm (generic)</option>
+                {firms.map((f) => (
+                  <option key={f} value={f}>
+                    {f}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+          {firm ? <Faint>Fit questions and the debrief use your workbook&apos;s intel on {firm}; anything marked &quot;verify&quot; is treated as unconfirmed.</Faint> : null}
+          <Primary onClick={start}>start superday{firm ? ` at ${firm}` : ""}</Primary>
         </>
       ) : (
         <div className="flex items-center justify-between">
@@ -860,14 +928,16 @@ export function InterviewConsole() {
   const [groups, setGroups] = useState<Group[]>(FALLBACK_GROUPS);
   const [due, setDue] = useState(0);
   const [quizFocus, setQuizFocus] = useState<Focus>(NO_FOCUS);
+  const [workbook, setWorkbook] = useState<WorkbookInfo>(NO_WORKBOOK);
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const refresh = useCallback(() => {
-    postJson<{ ok: boolean; topics: Topic[]; groups?: Group[]; due: number }>({ intent: "topics" })
+    postJson<{ ok: boolean; topics: Topic[]; groups?: Group[]; due: number; workbook?: WorkbookInfo }>({ intent: "topics" })
       .then((r) => {
         if (r.ok) {
           setTopics(r.data.topics);
           if (Array.isArray(r.data.groups) && r.data.groups.length) setGroups(r.data.groups);
+          if (r.data.workbook && Array.isArray(r.data.workbook.firms)) setWorkbook(r.data.workbook);
           setDue(r.data.due);
           setLoadError(null);
         } else {
@@ -906,9 +976,17 @@ export function InterviewConsole() {
           }}
         />
       ) : mode === "quiz" ? (
-        <QuizPane topics={topics} groups={groups} focus={quizFocus} setFocus={setQuizFocus} dueCount={due} refresh={refresh} />
+        <QuizPane
+          topics={topics}
+          groups={groups}
+          focus={quizFocus}
+          setFocus={setQuizFocus}
+          dueCount={due}
+          wbCount={workbook.questions}
+          refresh={refresh}
+        />
       ) : (
-        <MockPane />
+        <MockPane firms={workbook.firms} />
       )}
     </div>
   );

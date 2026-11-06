@@ -36,7 +36,9 @@ export const dynamic = "force-dynamic";
  */
 
 const NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
-const NVIDIA_MODEL = process.env.NVIDIA_MAVERICK_MODEL || "meta/llama-3.3-70b-instruct";
+// meta/llama-3.3-70b-instruct was the default and returns 410 Gone (measured 2026-11-06): that was the /reps
+// error whenever NVIDIA_MAVERICK_MODEL was unset. Default to the live id the other cockpit routes use.
+const NVIDIA_MODEL = process.env.NVIDIA_MAVERICK_MODEL || "google/diffusiongemma-26b-a4b-it";
 const NVIDIA_MAX_TOKENS = Number(process.env.NVIDIA_MAVERICK_MAX_TOKENS) || 900;
 
 const MAX_TURN = 2500;

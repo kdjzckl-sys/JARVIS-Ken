@@ -455,3 +455,4 @@ All gate checks on the HVAC batch were confirmed clean on Nov 1 and Nov 3. No re
 [2026-11-06 11:39] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md (turns=29, cost=$1.7348)
 [2026-11-06 11:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-06-markets-midday.md (turns=14, cost=$0.9629)
 [2026-11-06 15:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-06-markets-preclose.md (turns=19, cost=$1.2561)
+[2026-11-06 16:49] Vision->Ultron (Wire 2): os-sandboxing-agent-tool-execution-windows applies to jarvis, auctus, alt-ego - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-11-06-os-sandboxing-agent-tool-execution-windows.md

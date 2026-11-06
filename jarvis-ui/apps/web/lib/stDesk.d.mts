@@ -13,7 +13,7 @@ export type Topic = {
 };
 export const GROUPS: { key: "desk" | "basics" | "fit"; name: string }[];
 export function cleanSubject(s: unknown): string;
-export function relatedQuestions(items: BankItem[], subject: string, n?: number): BankItem[];
+export function relatedQuestions<T extends { q: string; rank: number; topic: string }>(items: T[], subject: string, n?: number): T[];
 export const CATEGORY_TOPIC: Record<string, string>;
 export const DESK_TOPIC: Record<string, string>;
 export type BankItem = {
@@ -44,8 +44,11 @@ export function topicOf(question: string, concepts?: string[], category?: string
 export function normalizeBank(raw: unknown): BankItem[];
 export function loadBank(root: string): Promise<BankItem[]>;
 export function filterBank(items: BankItem[], f?: { category?: string; desk?: string; topic?: string }): BankItem[];
-export function pickQuestion(items: BankItem[], opts?: { exclude?: Set<string> | string[]; rng?: () => number }): BankItem | null;
-export function realQuestionsFor(items: BankItem[], topic: string, n?: number): BankItem[];
+export function pickQuestion<T extends { id: string; rank: number }>(
+  items: T[],
+  opts?: { exclude?: Set<string> | string[]; rng?: () => number },
+): T | null;
+export function realQuestionsFor<T extends { topic: string }>(items: T[], topic: string, n?: number): T[];
 export function mockCandidates(items: BankItem[], perCategory?: number, exclude?: string[]): BankItem[];
 export function parseScore(text: string): number | null;
 export function parseSection(text: string, label: string, cap?: number): string;

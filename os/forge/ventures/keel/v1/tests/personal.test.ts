@@ -251,6 +251,11 @@ describe("delete everything", () => {
     const u = await googleUserAfterPass(db);
     const other = await makeUser(db, "other@example.com");
     await subscribePush(db, u.userId);
+    // v1.2 tables: rows to wipe, so their emptiness below isn't vacuous (mutant pw14).
+    await withUser(db, u.userId, async (tx) => {
+      await tx.query("insert into keel.notification_prefs (user_id, weekly_receipt) values ($1, false)", [u.userId]);
+      await tx.query("insert into keel.notification_log (user_id, kind, period_key) values ($1, 'morning_brief', '2026-10-29')", [u.userId]);
+    });
     await markOnboarded(db, u.userId, T0);
     expect(await count(db, "select count(*)::int as n from keel.profile_facts where user_id = $1", [u.userId])).toBeGreaterThan(0);
     expect(await count(db, "select count(*)::int as n from keel.decisions where user_id = $1", [u.userId])).toBe(6);

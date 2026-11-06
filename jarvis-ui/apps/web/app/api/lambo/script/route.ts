@@ -23,15 +23,14 @@ interface ScriptBody {
 }
 
 const NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
-// The 8B model is the default for EVERY channel — it's the one this NVIDIA
-// endpoint actually serves. (Measured 2026-07-08: meta/llama-3.3-70b-instruct
-// returned 0 tokens / hung for 5 min on this key, while 8B streams good copy in
-// seconds. So bigger != better here — it's just broken.) Cold email/SMS format
-// discipline is handled in-prompt + by the deterministic guards (value model,
-// SMS consent banner), NOT by leaning on a heavier model. Both channels can
-// still be pinned to a larger model via env IF one is wired that works.
-const NVIDIA_CALL_MODEL = process.env.NVIDIA_SCRIPT_MODEL || "meta/llama-3.1-8b-instruct";
-const NVIDIA_WRITE_MODEL = process.env.NVIDIA_OUTREACH_MODEL || "meta/llama-3.1-8b-instruct";
+// Default for every channel = the live id the other cockpit NVIDIA routes use. History: on 2026-07-08
+// meta/llama-3.3-70b-instruct hung on this key and the 8B (meta/llama-3.1-8b-instruct) was the one that
+// served; on 2026-11-06 BOTH return 410 Gone (NVIDIA retired them). A model pin is perishable: env
+// (NVIDIA_SCRIPT_MODEL / NVIDIA_OUTREACH_MODEL) wins, and this default only has to be alive. Cold email/SMS
+// format discipline is handled in-prompt + by the deterministic guards (value model, SMS consent banner),
+// NOT by leaning on a heavier model.
+const NVIDIA_CALL_MODEL = process.env.NVIDIA_SCRIPT_MODEL || "google/diffusiongemma-26b-a4b-it";
+const NVIDIA_WRITE_MODEL = process.env.NVIDIA_OUTREACH_MODEL || "google/diffusiongemma-26b-a4b-it";
 function modelFor(channel: Channel): string {
   return channel === "call" ? NVIDIA_CALL_MODEL : NVIDIA_WRITE_MODEL;
 }

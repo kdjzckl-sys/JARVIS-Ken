@@ -91,22 +91,35 @@ export async function atomicWrite(file, text) {
   }
 }
 
+const defaultOpenLock = (p) => fs.open(p, "wx");
+let openLock = defaultOpenLock;
+/** Test seam: replace how the lock file is created (no argument restores the real one). */
+export function __setOpenLock(fn) {
+  openLock = fn || defaultOpenLock;
+}
+
 /** Run `fn` while holding `${file}.lock`. A lock older than LOCK_STALE_MS is a dead writer's; take it. */
 export async function withLock(file, fn) {
   const lock = `${file}.lock`;
   const started = Date.now();
   for (;;) {
     try {
-      const h = await fs.open(lock, "wx");
+      const h = await openLock(lock);
       await h.writeFile(`${process.pid} ${new Date().toISOString()}\n`);
       await h.close();
       break;
     } catch (e) {
-      if (!e || e.code !== "EEXIST") throw e;
-      const st = await fs.stat(lock).catch(() => null);
-      if (st && Date.now() - st.mtimeMs > LOCK_STALE_MS) {
-        await fs.unlink(lock).catch(() => {});
-        continue;
+      const code = e && e.code;
+      // On Windows, creating a file whose previous holder's delete is still pending fails with EPERM (or
+      // EACCES/EBUSY), not EEXIST. That's contention, not a fault: wait and retry. (Measured 2026-11-06: 1 in
+      // 6 runs of 12 concurrent writers threw EPERM here before this branch existed.)
+      if (code !== "EEXIST" && !RETRYABLE.has(code)) throw e;
+      if (code === "EEXIST") {
+        const st = await fs.stat(lock).catch(() => null);
+        if (st && Date.now() - st.mtimeMs > LOCK_STALE_MS) {
+          await fs.unlink(lock).catch(() => {});
+          continue;
+        }
       }
       if (Date.now() - started > LOCK_WAIT_MS) throw new Error(`deckStore: ${path.basename(file)} is locked`);
       await sleep(15 + Math.floor((Date.now() - started) % 20));

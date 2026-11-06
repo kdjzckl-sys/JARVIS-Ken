@@ -28,10 +28,11 @@ export const dynamic = "force-dynamic";
  */
 
 const NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
-// A learn-more answer is analytical, not a templated fill-in — default to the
-// 70B model for a desk-grade read. Override with NVIDIA_KENNY_MODEL (e.g. the
-// 8B for speed). Output streams either way, so it renders as it's written.
-const NVIDIA_MODEL = process.env.NVIDIA_KENNY_MODEL || "meta/llama-3.3-70b-instruct";
+// Default = the live id the other cockpit NVIDIA routes use. The old default,
+// meta/llama-3.3-70b-instruct, returns 410 Gone (measured 2026-11-06, as did
+// meta/llama-3.1-8b-instruct). Override with NVIDIA_KENNY_MODEL. Output streams
+// either way, so it renders as it's written.
+const NVIDIA_MODEL = process.env.NVIDIA_KENNY_MODEL || "google/diffusiongemma-26b-a4b-it";
 const NVIDIA_MAX_TOKENS = Number(process.env.NVIDIA_KENNY_MAX_TOKENS) || 1100;
 
 const MAX_QUESTION = 600;
