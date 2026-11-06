@@ -401,3 +401,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-06 08:11] bmw FAILED — API max_turns: max_turns
 [2026-11-06 09:59] bugatti FAILED — API budget_exhausted: budget_exhausted
 - [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-11-06): git cannot index `areas/auctus/lambo/deals.json.tmp-29348-10` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+
+- [2026-11-06 10:35] keeper HELD PRISM: revived 3 times in 60 min and it keeps dying. Look at its tab, then `py -3 os/forge/keeper/keeper.py release PRISM` and reopen by hand.

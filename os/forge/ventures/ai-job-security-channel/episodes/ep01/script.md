@@ -94,7 +94,7 @@ Dates in column A are real Excel dates except row 15, entered with a leading apo
 **VO:** Two questions. What was the total revenue for the North region in March? And how far is that from a budget of thirty-two hundred dollars? Remember the order. I do it by hand first. The by-hand answer is the answer key.
 
 **Visual 2:05-2:15 (overlay on the last shot).** Motion text: "Why the variance matters: it decides which numbers get questioned."
-**VO:** The second question matters more than it looks. The variance is the line on this sheet that decides what gets questioned. If the total underneath it is wrong, the conversation that follows is about the wrong problem.
+**VO:** That second question matters more than it looks. The variance is the line on this sheet that decides what gets questioned. If the total underneath it is wrong, the conversation that follows is about the wrong problem.
 
 ---
 
@@ -112,7 +112,7 @@ Dates in column A are real Excel dates except row 15, entered with a leading apo
 **Visual 4:30-5:00.** In a spare cell, type slowly:
 `=SUMIFS(F2:F25,B2:B25,"North",A2:A25,">="&DATE(2026,3,1),A2:A25,"<"&DATE(2026,4,1))`
 Break it into four zoomed labels: sum range, region test, on-or-after March 1, before April 1.
-**VO:** Now I write the formula. SUMIFS adds the cells in one column where other columns pass your tests. The sum range is revenue. Test one, region equals North. Test two, date on or after March first. Test three, date before April first. I use before April first, not March thirty-first, so the last day of the month can never fall through.
+**VO:** Now I write the formula. SUMIFS adds the cells in one column where other columns pass your tests. The sum range is revenue. Test one, region equals North. Then date on or after March first, and date before April first. I use before April first, not March thirty-first, so the last day of the month can never fall through.
 
 **Visual 5:00-5:25.** Press Enter. The cell shows `2,447.50`. Cut to the hand total `3,002.50`. Hold 3 s on both. Red: "$555.00 apart".
 **VO:** Enter. Two thousand, four hundred forty-seven fifty. My own formula does not match my own hand total. I built the sheet, so I know roughly why, and I wrote the formula the standard way on purpose: this is what a correct-looking formula does with those two rows. Without the hand total, nothing on screen would tell me. I'd have shipped that number. Pass three shows where the gap comes from. First, the AI gets the same sheet.

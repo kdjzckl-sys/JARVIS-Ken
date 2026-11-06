@@ -1,18 +1,18 @@
 {
-  "updated": "2026-11-04T22:05:34.835Z",
+  "updated": "2026-11-06T15:35:14.976Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 1446
+    "leads_in_window": 1451
   },
   "verified": 536,
-  "blocked": 910,
+  "blocked": 915,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 390,
+      "count": 391,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -67,7 +67,7 @@
       ]
     },
     "apex": {
-      "count": 292,
+      "count": 291,
       "leads": [
         "core-real-estate",
         "the-modlin-group",
@@ -16795,15 +16795,15 @@
       "lead_id": "management-planning-inc-mpi",
       "checks": {
         "icp": "pass",
-        "email": "fail",
+        "email": "pass",
         "phone": "pass",
-        "social": "pass",
+        "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
       "verified": true,
       "channels": [
-        "apex"
+        "cruise"
       ],
       "followup": false,
       "blocked_reason": null
@@ -23140,13 +23140,88 @@
       "channels": [],
       "followup": false,
       "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "tag-financial-institutions-group",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "northern-edge-advisors",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "safanad",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "four-points-capital-partners",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "delos-capital",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
       "icp": 412,
-      "unreachable": 495,
+      "unreachable": 500,
       "compliance": 3
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."
