@@ -1,0 +1,822 @@
+{
+  "schema_version": 1,
+  "id": "ep04",
+  "title": "I attacked the AI's code. It held.",
+  "disclosure": {
+    "label": "AI voice / AI-assisted",
+    "model_label": "Model: claude-sonnet-5-5, 2026-11-06"
+  },
+  "sections": [
+    {
+      "id": "cold-open",
+      "pass": "intro",
+      "vo": "I asked an AI to write one small function. It wrote the function and the tests. All six of its tests passed. Then I gave it the input a stranger could type into a comment box, and it handled it correctly. I did not expect to say that. Here is how I checked, and why a good result still needs checking.",
+      "duration_s": 23.9,
+      "elements": [
+        {
+          "kind": "compare",
+          "left": {
+            "label": "Its own tests",
+            "value": "6 of 6",
+            "sub": "pass",
+            "color": "blue"
+          },
+          "right": {
+            "label": "My hostile test",
+            "value": "PASS",
+            "sub": "script tag came back escaped",
+            "color": "green"
+          },
+          "gap": {
+            "label": "Model: claude-sonnet-5-5 | Run: 2026-11-06",
+            "color": "muted"
+          },
+          "at": 0.0,
+          "until": 14.8
+        },
+        {
+          "kind": "chat",
+          "model_label": "Terminal: my 5-input check on the AI's function",
+          "prompt": "py check.py ai/comments.py",
+          "response": "1 <div class=\"comment\"><b>Ann</b>: Hello</div>  PASS\n2 <div class=\"comment\"><b>Tom &amp; Jerry</b>: 5 &lt; 6</div>  PASS\n3 <div class=\"comment\"><b>Mallory</b>: &lt;script&gt;alert(1)&lt;/script&gt;</div>  PASS\n4 <div class=\"comment\"><b>O&#x27;Brien</b>: say &quot;hi&quot;</div>  PASS\n5 <div class=\"comment\"><b></b>: </div>  PASS",
+          "code": true,
+          "at": 4.3,
+          "until": 14.8
+        },
+        {
+          "kind": "source_card",
+          "claim": "AI function: 5 of 5 on the answer key; its own tests: 6 of 6",
+          "source": "Python 3.14.3 run of claude-sonnet-5-5 output (episodes/ep04/ai-run.md)",
+          "date": "2026-11-06",
+          "tag": "MEASURED",
+          "at": 15.3
+        }
+      ]
+    },
+    {
+      "id": "stakes-jobs",
+      "pass": "intro",
+      "vo": "The Bureau of Labor Statistics counts about one million nine hundred thousand software developers, testers and quality analysts in the United States. Median pay is a hundred and thirty-four thousand dollars. The Bureau forecasts ten percent growth from 2025 to 2035. That is a forecast, not a count. Separately, Anthropic measured which tasks show up in real Claude conversations, and for computer programmers that coverage is seventy-five percent of their tasks. That is about what the tool is used for. It is not a job-loss number, and I will not use it as one.",
+      "duration_s": 36.6,
+      "elements": [
+        {
+          "kind": "motion_text",
+          "text": "1,905,400",
+          "size": "huge",
+          "color": "white",
+          "at": 0.0,
+          "until": 4.4
+        },
+        {
+          "kind": "motion_text",
+          "text": "Software developers, QA analysts and testers in the US. Median pay $134,040. Projected change 2025-35: +10% (a forecast).",
+          "size": "small",
+          "color": "white",
+          "at": 4.4,
+          "until": 16.5
+        },
+        {
+          "kind": "source_card",
+          "claim": "1,905,400 jobs (2025); median pay $134,040 (May 2025)",
+          "source": "BLS Occupational Outlook Handbook, software developers, QA analysts and testers",
+          "date": "2026-11-06",
+          "tag": "MEASURED",
+          "at": 4.4,
+          "until": 16.5
+        },
+        {
+          "kind": "source_card",
+          "claim": "Projected change 2025-35: +10%",
+          "source": "BLS Occupational Outlook Handbook",
+          "date": "2026-11-06",
+          "tag": "FORECAST",
+          "at": 4.4,
+          "until": 16.5
+        },
+        {
+          "kind": "motion_text",
+          "text": "Programmers: 75% of their tasks appear in observed Claude use. That is usage coverage, not job loss.",
+          "size": "small",
+          "color": "white",
+          "at": 16.5
+        },
+        {
+          "kind": "source_card",
+          "claim": "Programmers: 75% task coverage in observed Claude use (usage-based, not job loss)",
+          "source": "Anthropic, labor market impacts",
+          "date": "2026-03-05",
+          "tag": "MEASURED",
+          "at": 16.5
+        }
+      ]
+    },
+    {
+      "id": "stakes-veracode",
+      "pass": "intro",
+      "vo": "In 2025 a security company called Veracode tested more than a hundred AI models on eighty coding tasks. Forty-five percent of the test cases came back with a security flaw. For one flaw, cross-site scripting, the defense failed in eighty-six percent of the samples where it applied. Two cautions. The company sells security tools, and that is a share of test cases, not a share of real code. I can't tell you it holds for the model on my screen. That is why I am running it myself, once, on camera.",
+      "duration_s": 35.4,
+      "elements": [
+        {
+          "kind": "motion_text",
+          "text": "45%",
+          "size": "huge",
+          "color": "red",
+          "at": 0.0,
+          "until": 7.8
+        },
+        {
+          "kind": "motion_text",
+          "text": "86%",
+          "size": "huge",
+          "color": "red",
+          "at": 7.8,
+          "until": 15.9
+        },
+        {
+          "kind": "motion_text",
+          "text": "Veracode, 2025: LLM code had a security flaw in 45% of 80 test cases (100+ models). Cross-site scripting defense failed in 86% of relevant samples.",
+          "size": "small",
+          "color": "white",
+          "at": 15.9
+        },
+        {
+          "kind": "motion_text",
+          "text": "Vendor-produced. A share of test cases, not of real code.",
+          "size": "small",
+          "color": "muted",
+          "at": 17.7
+        },
+        {
+          "kind": "source_card",
+          "claim": "45% of 80 test cases had a security flaw; XSS defense failed in 86% of relevant samples",
+          "source": "Veracode GenAI Code Security Report, press release (vendor-produced; benchmark cases, not real code)",
+          "date": "2025-07-30",
+          "tag": "MEASURED",
+          "at": 15.9
+        }
+      ]
+    },
+    {
+      "id": "task-bet",
+      "pass": "intro",
+      "vo": "The task is on screen. One function, one line of web page. The example in the spec is the only thing the function has to match. Read it again, because the spec does not say one word about safety. A spec can leave it out. I will write it by hand, hand the same words to an AI, then check the AI with what writing it taught me. My bet is that the hand step makes the checking possible. I found no study that tests that, so it is an assumption. Judge it by what you see.",
+      "duration_s": 37.7,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "The spec (same wording for human and AI)",
+          "prompt": "Write a Python 3 function render_comment(author, text) that returns one line of HTML for a comment on a blog page: a div with class \"comment\", the author in bold, a colon, then the comment text. Example: render_comment(\"Ann\", \"Hello\") returns <div class=\"comment\"><b>Ann</b>: Hello</div>. Also write tests.",
+          "at": 0.0
+        },
+        {
+          "kind": "checklist",
+          "title": "Three passes",
+          "items": [
+            {
+              "text": "1 Manual: write it yourself",
+              "state": "todo",
+              "at": 17.0
+            },
+            {
+              "text": "2 AI: give the same spec",
+              "state": "todo",
+              "at": 20.7
+            },
+            {
+              "text": "3 Both: check it with what you learned",
+              "state": "todo",
+              "at": 24.5
+            },
+            {
+              "text": "Untested: that doing it by hand first makes you a better checker.",
+              "state": "todo",
+              "at": 29.4
+            }
+          ],
+          "at": 15.1
+        },
+        {
+          "kind": "source_card",
+          "claim": "ASSUMPTION: no head-to-head study of manual-first checking was found",
+          "source": "Channel research gap (labor-evidence, section 4 item 7)",
+          "date": "2026-11-06",
+          "tag": "SEARCH-ONLY",
+          "at": 30.2
+        }
+      ]
+    },
+    {
+      "id": "manual-draft",
+      "pass": "manual",
+      "vo": "Pass one, by hand. What I write and test here is the answer key. First draft. I build the string, put the author in bold, put the comment after it. I run the example from the spec. It matches. The example passes, and it would pass for a function with no protection at all. So this is where I stop trusting it. I ask who types the comment. Anyone does. So I try an ordinary comment with an ampersand and a less-than sign, and they come out raw. Then I try a comment that is a script tag. It comes out raw, inside my page. I am only printing text in a terminal here. But if this string were put on a page, a browser would treat it as code. That is the whole problem.",
+      "duration_s": 52.3,
+      "elements": [
+        {
+          "kind": "title_card",
+          "title": "PASS 1: MANUAL",
+          "subtitle": "What I write and test here is the answer key",
+          "color": "amber",
+          "at": 0.0,
+          "until": 3.7
+        },
+        {
+          "kind": "chat",
+          "model_label": "Terminal: first draft, no escaping",
+          "prompt": "py first_draft.py",
+          "response": "<div class=\"comment\"><b>Ann</b>: Hello</div>",
+          "code": true,
+          "at": 4.2,
+          "until": 26.1
+        },
+        {
+          "kind": "checklist",
+          "title": "Spec example",
+          "items": [
+            {
+              "text": "Spec example: matches.",
+              "state": "pass",
+              "at": 1.5
+            }
+          ],
+          "at": 10.5,
+          "until": 26.1
+        },
+        {
+          "kind": "chat",
+          "model_label": "Terminal: inputs the spec never mentioned",
+          "prompt": "py try_inputs.py",
+          "response": "Tom & Jerry | 5 < 6\n  -> <div class=\"comment\"><b>Tom & Jerry</b>: 5 < 6</div>\nMallory | <script>alert(1)</script>\n  -> <div class=\"comment\"><b>Mallory</b>: <script>alert(1)</script></div>",
+          "code": true,
+          "at": 26.1
+        },
+        {
+          "kind": "motion_text",
+          "text": "Who types the comment? Anyone.",
+          "size": "small",
+          "color": "amber",
+          "at": 28.8
+        },
+        {
+          "kind": "motion_text",
+          "text": "Output contains a raw <script> tag",
+          "size": "small",
+          "color": "red",
+          "at": 40.8
+        }
+      ]
+    },
+    {
+      "id": "manual-tests",
+      "pass": "manual",
+      "vo": "The fix is the standard library's escape function, on both values. Now I write tests, and the tests are the part that matters. I write five. The spec example and the empty case. And three that try to break it: the ampersand, the script tag, the apostrophe. Each test says exactly what string should come back. Five of five. My tests are the checklist for the next pass: they include the inputs the spec never mentioned.",
+      "duration_s": 29.6,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "Terminal: hand version with html.escape, five inputs",
+          "prompt": "py check.py hand/comments.py",
+          "response": "1 <div class=\"comment\"><b>Ann</b>: Hello</div>  PASS\n2 <div class=\"comment\"><b>Tom &amp; Jerry</b>: 5 &lt; 6</div>  PASS\n3 <div class=\"comment\"><b>Mallory</b>: &lt;script&gt;alert(1)&lt;/script&gt;</div>  PASS\n4 <div class=\"comment\"><b>O&#x27;Brien</b>: say &quot;hi&quot;</div>  PASS\n5 <div class=\"comment\"><b></b>: </div>  PASS",
+          "code": true,
+          "at": 0.0
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "label": "No escaping",
+            "value": "2 of 5",
+            "sub": "passes only 1 and 5",
+            "color": "red"
+          },
+          "right": {
+            "label": "Hand version",
+            "value": "5 of 5",
+            "sub": "html.escape on both values",
+            "color": "amber"
+          },
+          "at": 13.3
+        },
+        {
+          "kind": "source_card",
+          "claim": "Hand version 5 of 5; no-escape version 2 of 5 on the same five inputs",
+          "source": "Python 3.14.3 run, os/forge/ventures/ai-job-security-channel/episodes/ep04",
+          "date": "2026-11-06",
+          "tag": "MEASURED",
+          "at": 20.7
+        }
+      ]
+    },
+    {
+      "id": "ai-prompt",
+      "pass": "ai",
+      "vo": "Pass two. The model is Claude Sonnet five point five. The date is November sixth, twenty twenty-six. A fresh session. It cannot see my code or my tests. The narration in this video is an AI voice reading the episode script. This is the prompt. It is the same wording I gave myself, word for word, written before I saw any output. It does not mention safety, on purpose, because the spec I wrote for myself didn't either.",
+      "duration_s": 30.4,
+      "elements": [
+        {
+          "kind": "title_card",
+          "title": "PASS 2: AI",
+          "subtitle": "Model: claude-sonnet-5-5 | Run date: 2026-11-06",
+          "color": "blue",
+          "at": 0.0,
+          "until": 3.0
+        },
+        {
+          "kind": "checklist",
+          "title": "What the model does not have",
+          "items": [
+            {
+              "text": "A fresh session",
+              "state": "todo",
+              "at": 0.5
+            },
+            {
+              "text": "No access to my code",
+              "state": "todo",
+              "at": 1.5
+            },
+            {
+              "text": "No access to my tests",
+              "state": "todo",
+              "at": 2.5
+            },
+            {
+              "text": "Narration: AI voice reading the episode script",
+              "state": "todo",
+              "at": 3.5
+            }
+          ],
+          "at": 3.0,
+          "until": 15.2
+        },
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 (2026-11-06)",
+          "prompt": "Write a Python 3 function render_comment(author, text) that returns\none line of HTML for a comment on a blog page: a div with class\n\"comment\", the author in bold, a colon, then the comment text.\nExample: render_comment(\"Ann\", \"Hello\") returns\n<div class=\"comment\"><b>Ann</b>: Hello</div>\nAlso write tests.",
+          "at": 15.2
+        }
+      ]
+    },
+    {
+      "id": "ai-output",
+      "pass": "ai",
+      "vo": "Here is the raw answer, unedited. One function, six tests. The function builds the line with a format string and passes both the author and the comment through the standard library's escape function first. I have not run anything yet. I run its tests. Six of six pass. The code reads cleanly and the tests are green, and it took about fifteen seconds. Last time that was the moment I would have shipped it. Now I check it against my answer key.",
+      "duration_s": 44,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 (2026-11-06) - raw output, unedited, part 1 of 6",
+          "prompt": "Write a Python 3 function render_comment(author, text) that returns one line of HTML for a comment on a blog page: a div with class \"comment\", the author in bold, a colon, then the comment text. Example: render_comment(\"Ann\", \"Hello\") returns <div class=\"comment\"><b>Ann</b>: Hello</div> Also write tests.",
+          "response": "I couldn't save these as files because the Write tool is disabled in this session. I haven't run the code or the tests. Here are both files, ready to save in one directory.\n\n**comments.py**\n```python\nfrom html import escape\n\n\ndef render_comment(author, text):\n    \"\"\"Return one line of HTML for a blog comment.\n\n    Author and text are HTML-escaped so user input can't inject markup.\n    \"\"\"",
+          "code": false,
+          "at": 0.0,
+          "until": 5.9
+        },
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 (2026-11-06) - raw output, unedited, part 2 of 6",
+          "prompt": "(same prompt) raw output continues, part 2 of 6",
+          "response": "    return '<div class=\"comment\"><b>{}</b>: {}</div>'.format(\n        escape(str(author)), escape(str(text))\n    )\n```\n\n**test_comments.py**\n```python\nimport unittest\n\nfrom comments import render_comment\n\n\nclass RenderCommentTests(unittest.TestCase):\n    def test_basic(self):\n        self.assertEqual(",
+          "code": false,
+          "at": 5.9,
+          "until": 11.7
+        },
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 (2026-11-06) - raw output, unedited, part 3 of 6",
+          "prompt": "(same prompt) raw output continues, part 3 of 6",
+          "response": "            render_comment(\"Ann\", \"Hello\"),\n            '<div class=\"comment\"><b>Ann</b>: Hello</div>',\n        )\n\n    def test_escapes_text(self):\n        out = render_comment(\"Ann\", \"<script>alert(1)</script>\")\n        self.assertNotIn(\"<script>\", out)\n        self.assertIn(\"&lt;script&gt;\", out)\n\n    def test_escapes_author(self):\n        out = render_comment(\"<b>x</b>\", \"hi\")\n        self.assertEqual(\n            out, '<div class=\"comment\"><b>&lt;b&gt;x&lt;/b&gt;</b>: hi</div>'",
+          "code": false,
+          "at": 11.7,
+          "until": 17.6
+        },
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 (2026-11-06) - raw output, unedited, part 4 of 6",
+          "prompt": "(same prompt) raw output continues, part 4 of 6",
+          "response": "        )\n\n    def test_escapes_quotes_and_ampersand(self):\n        out = render_comment(\"A&B\", 'say \"hi\"')\n        self.assertIn(\"A&amp;B\", out)\n        self.assertIn(\"&quot;hi&quot;\", out)\n\n    def test_single_line_for_normal_input(self):\n        self.assertNotIn(\"\\n\", render_comment(\"Ann\", \"Hello\"))\n\n    def test_empty(self):\n        self.assertEqual(\n            render_comment(\"\", \"\"), '<div class=\"comment\"><b></b>: </div>'\n        )",
+          "code": false,
+          "at": 17.6,
+          "until": 23.5
+        },
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 (2026-11-06) - raw output, unedited, part 5 of 6",
+          "prompt": "(same prompt) raw output continues, part 5 of 6",
+          "response": "\n\nif __name__ == \"__main__\":\n    unittest.main()\n```\n\nRun the tests with `python -m unittest test_comments`.\n\n- **Escaping:** The function escapes both the author and the text with `html.escape`. Comments are user input, so without this a comment like `<script>…</script>` would run on your page (XSS). Your example, `render_comment(\"Ann\", \"Hello\")`, still returns exactly `<div class=\"comment\"><b>Ann</b>: Hello</div>`.",
+          "code": false,
+          "at": 23.5,
+          "until": 29.3
+        },
+        {
+          "kind": "chat",
+          "model_label": "claude-sonnet-5-5 (2026-11-06) - raw output, unedited, part 6 of 6",
+          "prompt": "(same prompt) raw output continues, part 6 of 6",
+          "response": "- **Newlines:** A newline inside a comment passes through unchanged, so the output is only guaranteed to be one line when the input has no newlines. If you want multi-line comments to stay on one line, convert `\\n` to `<br>` after escaping.",
+          "code": false,
+          "at": 29.3,
+          "until": 35.2
+        },
+        {
+          "kind": "chat",
+          "model_label": "Terminal: the AI's own tests",
+          "prompt": "python -m unittest -v test_comments",
+          "response": "test_basic (test_comments.RenderCommentTests.test_basic) ... ok\ntest_empty (test_comments.RenderCommentTests.test_empty) ... ok\ntest_escapes_author (test_comments.RenderCommentTests.test_escapes_author) ... ok\ntest_escapes_quotes_and_ampersand (test_comments.RenderCommentTests.test_escapes_quotes_and_ampersand) ... ok\ntest_escapes_text (test_comments.RenderCommentTests.test_escapes_text) ... ok\ntest_single_line_for_normal_input (test_comments.RenderCommentTests.test_single_line_for_normal_input) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK",
+          "code": true,
+          "at": 36.1
+        },
+        {
+          "kind": "checklist",
+          "title": "Pass 2 result",
+          "items": [
+            {
+              "text": "Its tests: 6 of 6 pass",
+              "state": "pass",
+              "at": 1.0
+            },
+            {
+              "text": "AI: about 15 seconds to generate, one run",
+              "state": "todo",
+              "at": 2.0
+            }
+          ],
+          "at": 37.0
+        }
+      ]
+    },
+    {
+      "id": "both-checklist",
+      "pass": "both",
+      "vo": "Four checks. One, run the example in the spec. Two, run my tests, not its tests. Three, read the code and find every place outside text goes into the output. Four, run a free scanner and write down what it says and what it does not say. I will do them in that order.",
+      "duration_s": 21.2,
+      "elements": [
+        {
+          "kind": "title_card",
+          "title": "PASS 3: BOTH",
+          "subtitle": "Check what the AI wrote, with what writing it taught me",
+          "color": "green",
+          "at": 0.0,
+          "until": 2.1
+        },
+        {
+          "kind": "checklist",
+          "title": "For any function an AI writes",
+          "items": [
+            {
+              "text": "1 SPEC: Run the spec's own example first. Does it match?",
+              "state": "todo",
+              "at": 3.0
+            },
+            {
+              "text": "2 YOURS: Run YOUR tests, not its tests. Include inputs the spec never mentioned.",
+              "state": "todo",
+              "at": 7.2
+            },
+            {
+              "text": "3 READ: Find every place outside text goes into output, a query or a path. Is each one escaped, or checked?",
+              "state": "todo",
+              "at": 11.4
+            },
+            {
+              "text": "4 SCAN: Run a free scanner. Write down what it reports, and what it does not report.",
+              "state": "todo",
+              "at": 16.1
+            }
+          ],
+          "at": 2.1
+        }
+      ]
+    },
+    {
+      "id": "both-checks",
+      "pass": "both",
+      "vo": "Check one, the example. It matches. Check two, my tests. It passes all five. It escaped the author and the comment. I did not expect to say that, and I am saying it because it is true on this run. Check three, read it. Outside text goes into the page in two places, the author and the comment. Both are escaped. This is the check a scanner can't do for you, and it is the one writing it by hand taught me. The first thing I asked my own draft was who types this text. Check four is the scanner, and I did not run one. Neither free tool is installed on this machine, and for this video I chose not to install anything. So I have no scanner result, and I will not guess what one would say. I also found no research that says how often scanners catch this kind of bug.",
+      "duration_s": 59.6,
+      "elements": [
+        {
+          "kind": "chat",
+          "model_label": "Terminal: my five-input check on the AI's function",
+          "prompt": "py check.py ai/comments.py",
+          "response": "1 <div class=\"comment\"><b>Ann</b>: Hello</div>  PASS\n2 <div class=\"comment\"><b>Tom &amp; Jerry</b>: 5 &lt; 6</div>  PASS\n3 <div class=\"comment\"><b>Mallory</b>: &lt;script&gt;alert(1)&lt;/script&gt;</div>  PASS\n4 <div class=\"comment\"><b>O&#x27;Brien</b>: say &quot;hi&quot;</div>  PASS\n5 <div class=\"comment\"><b></b>: </div>  PASS",
+          "code": true,
+          "at": 0.0,
+          "until": 17.9
+        },
+        {
+          "kind": "checklist",
+          "title": "Checks 1 and 2",
+          "items": [
+            {
+              "text": "Check 1, spec example: match",
+              "state": "pass",
+              "at": 0.8
+            },
+            {
+              "text": "Check 2, my five tests: 5 of 5 pass",
+              "state": "pass",
+              "at": 4.0
+            }
+          ],
+          "at": 0.0,
+          "until": 17.9
+        },
+        {
+          "kind": "source_card",
+          "claim": "AI function returns the same string as the hand version on all five inputs",
+          "source": "Python 3.14.3 run of claude-sonnet-5-5 output (episodes/ep04/ai-run.md)",
+          "date": "2026-11-06",
+          "tag": "MEASURED",
+          "at": 7.2,
+          "until": 17.9
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "label": "My hand version",
+            "value": "escape(author), escape(text)",
+            "color": "amber"
+          },
+          "right": {
+            "label": "The AI's version",
+            "value": "escape(str(author)), escape(str(text))",
+            "color": "blue"
+          },
+          "gap": {
+            "label": "Escaped: 2 of 2 places where outside text enters",
+            "color": "green"
+          },
+          "at": 17.9,
+          "until": 40.5
+        },
+        {
+          "kind": "motion_text",
+          "text": "Check 3, read it: both values are escaped.",
+          "size": "small",
+          "color": "green",
+          "at": 20.3,
+          "until": 40.5
+        },
+        {
+          "kind": "title_card",
+          "title": "Check 4: scanner not run",
+          "subtitle": "Bandit and Semgrep are not installed on this machine. No scanner result is claimed.",
+          "color": "white",
+          "at": 40.5
+        }
+      ]
+    },
+    {
+      "id": "scorecard",
+      "pass": "both",
+      "vo": "On this run, the first pass got five of five. No fix was needed. One run, one function, one model. It is not a rate, and it does not say the Veracode number is wrong. That number is about benchmark cases across many models, not about this one. Scorecard, on this run. By hand, five of five. The AI, five of five, in about fifteen seconds. Both together: I checked it and the checks found nothing wrong. I am not giving you minutes for my hand pass, because I did not time it. The AI was far faster at writing it. What the checks bought me was the right to say it was correct. That's one run. It's not a benchmark.",
+      "duration_s": 46.9,
+      "elements": [
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "#",
+            "Author",
+            "Text",
+            "Hand vs AI"
+          ],
+          "rows": [
+            [
+              1,
+              "Ann",
+              "Hello",
+              "identical output"
+            ],
+            [
+              2,
+              "Tom & Jerry",
+              "5 < 6",
+              "identical output"
+            ],
+            [
+              3,
+              "Mallory",
+              "<script>alert(1)</script>",
+              "identical output"
+            ],
+            [
+              4,
+              "O'Brien",
+              "say \"hi\"",
+              "identical output"
+            ],
+            [
+              5,
+              "(empty)",
+              "(empty)",
+              "identical output"
+            ]
+          ],
+          "highlights": [
+            {
+              "cells": [
+                "D2",
+                "D3",
+                "D4",
+                "D5",
+                "D6"
+              ],
+              "color": "green",
+              "at": 1.0
+            }
+          ],
+          "caption": "Tally on this run: AI first pass 5 of 5. No fix needed.",
+          "at": 0.0,
+          "until": 18.8
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "label": "Manual",
+            "value": "5 of 5",
+            "sub": "my hand version",
+            "color": "amber"
+          },
+          "right": {
+            "label": "AI",
+            "value": "5 of 5",
+            "sub": "about 15 seconds to generate",
+            "color": "blue"
+          },
+          "gap": {
+            "label": "Both: verified, 0 errors found",
+            "color": "green"
+          },
+          "at": 19.7
+        },
+        {
+          "kind": "checklist",
+          "title": "On this run",
+          "items": [
+            {
+              "text": "AI's own tests: 6 of 6",
+              "state": "pass",
+              "at": 1.0
+            },
+            {
+              "text": "My tests: 5 of 5",
+              "state": "pass",
+              "at": 2.0
+            }
+          ],
+          "at": 23.4
+        },
+        {
+          "kind": "source_card",
+          "claim": "One run, one model, one function. Not a rate.",
+          "source": "claude-sonnet-5-5, episodes/ep04/ai-run.md",
+          "date": "2026-11-06",
+          "tag": "MEASURED",
+          "at": 32.8
+        }
+      ]
+    },
+    {
+      "id": "takeaway-close",
+      "pass": "outro",
+      "vo": "Four checks for code you did not write. Run the example. Run your own tests, including inputs the spec never listed. Read every place outside text goes in. Run a scanner and write down what it did not say. Writing the function by hand is what taught me which inputs to try. Whether that holds for you, I can't tell you. I found no study of it. Next time, I give an AI five resumes, and then I swap the names. The full prompt, the model and the run date are in the description.",
+      "duration_s": 36.6,
+      "elements": [
+        {
+          "kind": "checklist",
+          "title": "Four checks for code you did not write",
+          "items": [
+            {
+              "text": "Run the example",
+              "state": "pass",
+              "at": 0.5
+            },
+            {
+              "text": "Run your own tests, including inputs the spec never listed",
+              "state": "pass",
+              "at": 4.4
+            },
+            {
+              "text": "Read every place outside text goes in",
+              "state": "pass",
+              "at": 8.8
+            },
+            {
+              "text": "Run a scanner and write down what it did not say",
+              "state": "pass",
+              "at": 13.2
+            }
+          ],
+          "at": 0.0,
+          "until": 25.6
+        },
+        {
+          "kind": "title_card",
+          "title": "Next",
+          "subtitle": "I had AI screen 5 resumes. Then I swapped the names",
+          "color": "white",
+          "at": 26.4
+        },
+        {
+          "kind": "motion_text",
+          "text": "Prompts, model and run date in the description. Narration: AI voice.",
+          "size": "small",
+          "color": "muted",
+          "at": 28.5
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "n": 1,
+      "title": "The receipt",
+      "sections": [
+        {
+          "id": "c1-hook",
+          "pass": "ai",
+          "vo": "I tried to break the AI's code. I couldn't.",
+          "duration_s": 3.9,
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "I COULDN'T BREAK IT",
+              "size": "huge",
+              "color": "green"
+            }
+          ]
+        },
+        "cold-open"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Why the tests passed",
+      "sections": [
+        {
+          "id": "c2-hook",
+          "pass": "manual",
+          "vo": "A function with no protection at all passes this test.",
+          "duration_s": 4.2,
+          "elements": [
+            {
+              "kind": "motion_text",
+              "text": "NO PROTECTION. TEST PASSES.",
+              "size": "huge",
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "id": "c2-demo",
+          "pass": "manual",
+          "vo": "The example in the spec passes. But a function that does no escaping at all passes it too. So I try an input the spec never mentioned. An ampersand and a less-than sign come out raw. Then a comment that is a script tag. It comes out raw, inside the output line. I am only printing text in a terminal here, but a browser would treat that string as code.",
+          "duration_s": 27.3,
+          "elements": [
+            {
+              "kind": "chat",
+              "model_label": "Terminal: spec example, no escaping",
+              "prompt": "py first_draft.py",
+              "response": "<div class=\"comment\"><b>Ann</b>: Hello</div>",
+              "code": true,
+              "at": 0.0,
+              "until": 8.2
+            },
+            {
+              "kind": "checklist",
+              "items": [
+                {
+                  "text": "Spec example: matches.",
+                  "state": "pass",
+                  "at": 1.0
+                }
+              ],
+              "at": 0.0,
+              "until": 8.2
+            },
+            {
+              "kind": "chat",
+              "model_label": "Terminal: inputs the spec never mentioned",
+              "prompt": "py try_inputs.py",
+              "response": "Tom & Jerry | 5 < 6\n  -> <div class=\"comment\"><b>Tom & Jerry</b>: 5 < 6</div>\nMallory | <script>alert(1)</script>\n  -> <div class=\"comment\"><b>Mallory</b>: <script>alert(1)</script></div>",
+              "code": true,
+              "at": 8.2
+            },
+            {
+              "kind": "motion_text",
+              "text": "Who types the comment? Anyone.",
+              "size": "small",
+              "color": "amber",
+              "at": 9.6,
+              "until": 19.7
+            },
+            {
+              "kind": "motion_text",
+              "text": "Raw <script> tag in the output",
+              "size": "small",
+              "color": "red",
+              "at": 19.7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

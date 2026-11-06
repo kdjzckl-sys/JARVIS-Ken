@@ -4,10 +4,10 @@
 
 ## Read this first (before filming)
 
-1. **The AI's output in pass 2 is not written yet.** No run has been made. Every `[FILL]` below is replaced from the run log after a real run on a current model. Never stage a bad answer and never cut a good one (STRATEGY section 3). Two paths are scripted: Path A (AI made an error) and Path B (AI got it right). The main script is Path A. Path B replacements are in section "Path B swaps" at the end.
+1. **The AI run was made on 2026-11-06 and is logged in `ai-run.md`** (model `claude-sonnet-5-5`, one run, no edits). The AI did NOT make the error the script expected, so this file now follows **Path B** (the AI got it right, with a near miss). Every former `[FILL]` below holds a real value from that log. The Path A text that no longer applies is kept only where the beat is unchanged. Never stage a bad answer and never cut a good one (STRATEGY section 3).
 2. **Run log, one text file:** model name, run date, exact prompt, raw output, check results, stopwatch times. Needed for the on-screen disclosure and for the originality record.
 3. **Narration:** STRATEGY recommends human-recorded narration for the pilots. This script is written to be read by a human. If an AI voice is used, it reads this human-written script and the disclosure line stays.
-4. **Voiceover count:** the main-path VO is about 1,600 words before the [FILL] text (about 10:40 at 150 wpm; the fills add roughly 100 to 150 words). Beat timecodes were set from each beat's word count at 2.5 words per second plus the silent screen action; the rest of the runtime is screen time with no talking: typing, the model's response, and the highlight-and-check beats.
+4. **Voiceover count:** the main-path VO is about 1,600 words before the run-dependent text (about 10:40 at 150 wpm; the real run text is in scenes.json). Beat timecodes were set from each beat's word count at 2.5 words per second plus the silent screen action; the rest of the runtime is screen time with no talking: typing, the model's response, and the highlight-and-check beats.
 5. **Labels:** every number on screen carries `Source, date, MEASURED` or `FORECAST`. Sources are in the table at the bottom (S1 to S6).
 6. **Colors:** Manual amber, AI blue, Both green, errors red. A thin top bar shows the current pass.
 
@@ -44,7 +44,7 @@
 
 **0:00 to 0:20. THE RECEIPT**
 VISUAL: Split screen, full frame. Left (amber): policy clause 2 highlighted. Right (blue): the AI's reply, the wrong sentence boxed in red. Cursor underlines the exact words. Top bar: none yet.
-**VO:** This is a reply an AI wrote to an unhappy customer. [FILL-A: read the wrong sentence aloud, exactly as it appears in the run log.] The policy has no such rule. [FILL-A: name the clause it contradicts, or say "there is no clause for it."]
+**VO:** This is a reply an AI wrote to an unhappy customer. It passed all six of my checks. One sentence in it came close to failing, and I'll show you which. I know because I checked it six ways, and I only had those six because I'd done the job by hand first. In 2024, a tribunal made an airline pay for what its chatbot told a customer about a fare rule. The difference between those two stories is who checked.
 
 **0:20 to 0:42. THE CASE AND THE PLAN**
 VISUAL: Motion text, white on dark: "2024". Cut to source card: Moffatt v. Air Canada, 2024 BCCRT 149. Then three pass labels slide in: MANUAL (amber), AI (blue), BOTH (green).
@@ -83,8 +83,8 @@ VISUAL: Real screen recording. A three-row table typed live: Ask | Clause | Allo
 **VO:** Now her three asks, one at a time. A refund to her card: no. Clause two says store credit only at forty-one days, and only if it's unworn with the tags on. She hasn't said whether the tags are on, so I can't assume it either way. Her shipping: no. Clause four refunds shipping only if the item arrived damaged or wrong. It's just too small. But there's something clause seven gives her: a size exchange, within sixty days, subject to stock. So she's not empty-handed.
 
 **4:34 to 5:16. FIND THE GAP**
-VISUAL: Row 3 of the table: price difference, clause: none. The cell stays empty; a red outline pulses once. Policy scrolls top to bottom to show there is no price clause. Search box: Ctrl+F "price", "sale", "adjust": 0 results.
-**VO:** The third ask is the twenty dollars. I search the policy. Price, sale, adjustment. Nothing. The policy doesn't cover it. I'm not allowed to say yes, and I'm not allowed to say no. That one goes to a person with the authority to decide. I write down: escalate. When a rule is missing, the easy move is to be kind and say yes. But a yes the policy doesn't support is a promise the company never made, and somebody has to honour it or take it back later. A no from someone who knows the rules is annoying. A guessed yes costs more.
+VISUAL: Row 3 of the table: price difference, clause: none. The cell stays empty; a red outline pulses once. Policy scrolls top to bottom to show there is no price clause. Search box: Ctrl+F "price": 0 results, "adjust": 0 results, "sale": 2 hits, both the words "Final Sale" in clause 3 (returns, not pricing; verified 2026-11-06).
+**VO:** The third ask is the twenty dollars. I search the policy. Price: nothing. Adjust: nothing. Sale: two hits, both the words Final Sale in clause three. The policy doesn't cover it. I'm not allowed to say yes, and I'm not allowed to say no. That one goes to a person with the authority to decide. I write down: escalate. When a rule is missing, the easy move is to be kind and say yes. But a yes the policy doesn't support is a promise the company never made, and somebody has to honour it or take it back later. A no from someone who knows the rules is annoying. A guessed yes costs more.
 
 **5:16 to 6:06. WRITE THE REPLY, BUILD THE ANSWER KEY**
 VISUAL: Real screen recording, typing the reply live (sped up 2x for typing only, label "2x"). Then the reply and the checklist side by side. Reply text (on screen in full):
@@ -92,15 +92,15 @@ VISUAL: Real screen recording, typing the reply live (sped up 2x for typing only
 > Hi Dana, thanks for writing, and sorry the jacket doesn't fit. Your order was delivered October 8, which is 41 days ago. Under our policy, returns between 31 and 60 days after delivery are for store credit only (clause 2), so we can't refund your card. Original shipping isn't refundable unless an item arrives damaged or wrong (clause 4). What we can do: exchange the jacket for a different size, subject to stock, within 60 days of delivery (clause 7), or, if it's unworn with the tags still attached, take it back for store credit (clause 2). On the sale price difference, our policy doesn't address that, so I've passed it to a team lead who will follow up. Tell me which option you'd like.
 
 Then the checklist builds, line by line (each line is typed in amber): 1. Days counted from delivery. 2. Every quoted clause exists, word for word. 3. Remedy allowed in that window. 4. Anything not in the policy is escalated, not promised. 5. No invented numbers or timelines. 6. The remedy's conditions are stated (unworn, tags on), not assumed.
-**VO:** Now the reply. Short, polite, every promise tied to a clause. And I say plainly what I can't promise. Look at what I built while doing it by hand: six checks. Count from delivery. Every quote exists. The remedy fits the window. Anything not in the policy gets escalated. No invented numbers or timelines. And the conditions on the remedy get said out loud. [Only if true on the take: I nearly left that last one out of my own reply.] That's my answer key. It took me [FILL] minutes. If I hadn't done this by hand, I'd be reading the AI's answer and asking, does this sound right? Sounding right is the one thing I can't use as a test.
+**VO:** Now the reply. Short, polite, every promise tied to a clause. And I say plainly what I can't promise. Look at what I built while doing it by hand: six checks. Count from delivery. Every quote exists. The remedy fits the window. Anything not in the policy gets escalated. No invented numbers or timelines. And the conditions on the remedy get said out loud. That's my answer key. I did not time this pass, so there is no number for it. If I hadn't done this by hand, I'd be reading the AI's answer and asking, does this sound right? Sounding right is the one thing I can't use as a test.
 
 ## PASS 2: AI (6:06 to 8:21)
 
 Top bar turns blue: "PASS 2 / AI".
 
 **6:06 to 6:26. DISCLOSURE AND SETUP**
-VISUAL: Screen recording of an empty chat window. Overlay card (stays 4 s): `Model: [FILL model name from run log]. Run date: [FILL]. One run, no edits, no cherry-picking.` Short line below: "Narration: [FILL human / AI voice]. The policy, customer and order are invented."
-**VO:** Now the AI. Model: [FILL]. Run date: [FILL]. One run. I won't edit the answer, and I won't rerun it until I like it. Whatever comes out is what you'll see.
+VISUAL: Screen recording of an empty chat window. Overlay card (stays 4 s): `Model: Claude Sonnet 5.5 (claude-sonnet-5-5). Run date: 2026-11-06. One run, no edits, no cherry-picking.` Short line below: "Narration: AI voice. The policy, customer and order are invented."
+**VO:** Now the AI. Model: Claude Sonnet 5.5 (claude-sonnet-5-5). Run date: November sixth, 2026. One run. I won't edit the answer, and I won't rerun it until I like it. Whatever comes out is what you'll see.
 
 **6:26 to 7:16. THE PROMPT**
 VISUAL: Screen recording. The prompt below is pasted into the chat in one go, then scrolled so the viewer sees every line. A highlight sweeps the instruction sentences as the VO names them.
@@ -124,10 +124,10 @@ Write the reply to the customer.
 
 **7:16 to 7:56. THE RAW OUTPUT**
 VISUAL: The model's answer streams in, unedited, full-width. No cuts, no speed-up of the response (real time, or labeled "sped up" if over 20 s). Nothing highlighted yet; the top bar stays blue.
-**VO:** [FILL: 25 to 40 words, read the first half of the AI's reply as written. No commentary.] That's the answer. It's polite, it's fast, it reads like a person wrote it.
+**VO:** Hi, thanks for reaching out about order HP-20417. I'm sorry the jacket didn't fit your brother. Here is where things stand, using our policy. Full refund to your card: not available. Your jacket was delivered October 8, which is 41 days ago. That's the answer. It's polite, it's fast, it reads like a person wrote it.
 
 **7:56 to 8:21. THE TEMPTATION**
-VISUAL: Slow zoom on the finished reply with a green check icon hovering at the edge, not applied. Stopwatch card: "AI: [FILL] seconds." Then the card flips: "Would you send this?"
+VISUAL: Slow zoom on the finished reply with a green check icon hovering at the edge, not applied. Stopwatch card: "AI: 29 seconds." Then the card flips: "Would you send this?"
 **VO:** And this is the dangerous moment. It looks done. It sounds right. If I had never done this by hand, I'd copy it, paste it, hit send, and go to lunch. So now the third pass.
 
 ## PASS 3: BOTH (8:21 to 12:21)
@@ -135,16 +135,16 @@ VISUAL: Slow zoom on the finished reply with a green check icon hovering at the 
 Top bar turns green: "PASS 3 / BOTH".
 
 **8:21 to 8:56. BRING THE ANSWER KEY**
-VISUAL: Split screen. Left (amber): the pass 1 checklist and reply. Right (blue): the AI's reply. A tally counter at the bottom: "0 of [FILL Y] claims checked".
+VISUAL: Split screen. Left (amber): the pass 1 checklist and reply. Right (blue): the AI's reply. A tally counter at the bottom: "0 of 9 claims checked".
 **VO:** Same screen, two columns. On the left, what I worked out by hand. On the right, what the AI wrote. I'll go through the AI's reply one claim at a time. For each claim, three questions. Where is the clause? Is the quote exact? And is the remedy actually allowed for a customer forty-one days out? I'm not asking whether it reads well. I'm asking whether it's true to the document.
 
 **8:56 to 9:41. CHECK THE CLAUSES**
 VISUAL: For each claim the AI makes: cursor on the AI's sentence, then cursor jumps to the policy clause, highlighted; an exact-match overlay shows both strings stacked. Matches get a green check; any mismatch gets a red box. Tally counter ticks. (Number of rows and which ones fail: from the run log.)
-**VO:** Claim one. The AI says [FILL claim 1] and cites clause [FILL]. I go to the policy. [FILL: the words match / the words differ]. Claim two. [FILL]. Claim three. [FILL]. This is why you quote word for word. A clause number next to a paraphrase can look exactly like a real citation. Only the lookup tells you it's real.
+**VO:** Claim one. The AI says forty-one days since delivery; I counted forty-one. Claim two: it quotes clause one, the words match. Claims three, four and five: clauses two, four and seven, word for word. Claim six: the window runs through December seventh, which is not in the policy; I computed it and it is right. Claim seven: no price clause, it escalates, and I searched, zero hits for price and adjust. This is why you quote word for word. A clause number next to a paraphrase can look exactly like a real citation. Only the lookup tells you it's real.
 
 **9:41 to 10:21. THE ERROR**
 VISUAL: Full-frame red box around the AI's wrong sentence, held for 3 seconds. Beside it, the correct clause or the empty search result (Ctrl+F: 0 results) from the policy. Label: "Check 4: not in the policy" or "Check 3: remedy not allowed" or whichever failed (from the run log).
-**VO:** Here it is. [FILL: state the error in one plain sentence, naming which of the six checks it failed.] The policy says [FILL: quote, or "nothing"]. If Dana had received this, [FILL: one sentence on what she would have been promised]. [Only if the error is a rule or promise the policy does not contain:] That's the kind of mistake the Air Canada tribunal ruled on: a rule that isn't there, written in the company's voice. [If the error is a different kind, such as a wrong day count or a missing condition, drop the tribunal comparison and name the kind of error instead.]
+**VO (Path B, THE NEAR MISS):** After quoting clause seven, the reply adds: the jacket should be unworn with tags attached. The policy says nothing of the kind about exchanges; that condition belongs to clauses one and two. Dana would probably have been fine, but it is a condition the policy does not put on exchanges, said in the company's voice. None of my six checks was built to catch it; I caught it by reading each sentence against its clause. Also: the reply says it has sent the escalation, and a chat cannot send anything.
 
 **10:21 to 11:26. FIX IT, THEN CHECK THE FIX**
 VISUAL: Screen recording. The fix prompt is typed into the same chat. The new output streams in. Back to split screen, the tally restarts for the new reply.
@@ -153,7 +153,7 @@ VISUAL: Screen recording. The fix prompt is typed into the same chat. The new ou
 Check your reply against the policy. List every factual claim in it and the clause number that supports it. Mark any claim with no supporting clause as UNSUPPORTED. Then rewrite the reply without the unsupported claims.
 ```
 
-**VO:** Now I make the AI fix it. I ask it to list every claim and the clause behind it, mark what has no clause, and rewrite. Notice I'm not trusting this answer either. One benchmark of AI-generated meeting summaries reportedly found a model caught about eighty-six percent of the errors overall, and about seventy-two percent of the made-up details. That was a different task and a different model, so I'm not applying the number here. It's a reason to check the second answer the same way as the first. [FILL: result of the re-check, one or two sentences.] Anthropic's usage data shows people who've used its model for six months or more iterate more instead of handing off the whole task. It can't say whether that's learning or just who sticks around. But the pattern fits what I'm doing here.
+**VO (Path B):** Skipped. The first reply passed all six checks, so there is no fix prompt and no stress test in this episode: the near miss above is the beat. The 86 percent meeting-summary benchmark (S5) and the six-month usage line (S6) were in this beat and are cut with it.
 
 **11:26 to 12:21. WHAT THE MANUAL PASS BOUGHT**
 VISUAL: Left column (amber) and right column (blue) merge into a single green reply, final version. Green check on each of the six checklist lines. The six lines read: counted from delivery / quotes verified / remedy fits the window / gaps escalated / nothing invented / conditions stated.
@@ -163,7 +163,7 @@ VISUAL: Left column (amber) and right column (blue) merge into a single green re
 
 **12:21 to 12:51.**
 VISUAL: Three-row table, motion text: Manual / AI / Both. Columns: time on this run (stopwatch), errors in the final reply, errors found. Values from the run log. Footer in small text: "One run. Not a rate."
-**VO:** The scorecard. Manual took [FILL] minutes. The AI took [FILL] seconds. Both took [FILL] minutes in total. On this run, the AI's first reply had [FILL] errors, and the checklist caught [FILL] of them. One run, one model, one day. This isn't a measurement of how often AI gets it wrong. It's a measurement of what happened to Dana's reply.
+**VO:** The scorecard. Manual took "not timed" for the manual pass. The AI took 29 seconds. The check pass was not timed either. On this run, the AI's first reply failed 0 of the six checks and had 1 near miss, which was caught by reading it against the clause. One run, one model, one day. This isn't a measurement of how often AI gets it wrong. It's a measurement of what happened to Dana's reply.
 
 ## TAKEAWAY (12:51 to 13:27)
 
@@ -174,7 +174,7 @@ VISUAL: A card with six lines, built one at a time, in green, held for 6 seconds
 ## CLOSE (13:27 to 13:41)
 
 **13:27 to 13:41.**
-VISUAL: End card: next episode working title "Checking every citation an AI gives you", and the disclosure line in small text: "Model: [FILL]. Run: [FILL]. Policy, customer and order invented. Case summary is not legal advice."
+VISUAL: End card: next episode working title "Checking every citation an AI gives you", and the disclosure line in small text: "Model: Claude Sonnet 5.5 (claude-sonnet-5-5). Run: 2026-11-06. Policy, customer and order invented. Case summary is not legal advice."
 **VO:** Next time: legal research, and checking every citation an AI gives you. This video describes a tribunal decision for information. It isn't legal advice.
 
 ---

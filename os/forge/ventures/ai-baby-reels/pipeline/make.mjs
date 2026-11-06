@@ -353,6 +353,13 @@ try {
   }
   console.log(JSON.stringify({ ok: true, draft: DRAFT, master: render.master_path, duration_s: render.duration_s, size_mb: +(pr.size / 1048576).toFixed(2), cost_usd: cost, generators: gens }, null, 2));
 } catch (e) {
+  // A free-tier quota stop is not a failed render: everything built so far is cached by hash, so re-running resumes where it stopped.
+  // Exit 5 (deferred) keeps the attempt counter and the spec status untouched; exit 1 would burn the 3-strike budget in minutes.
+  if (/gemini tts 429|RESOURCE_EXHAUSTED|still generation failed/i.test(e.message)) {
+    setStatus("gated", `quota stop, resume on next run: ${e.message}`.slice(0, 280));
+    console.error(`QUOTA STOP: ${e.message.slice(0, 200)}\nAssets built so far are cached by hash; re-run the same command after the free-tier daily quota resets (nothing is regenerated or re-billed).`);
+    process.exit(5);
+  }
   const attempts = (renderMeta.attempts || 0) + 1;
   try { writeJsonAtomic(path.join(odir, "render.json"), { ...renderMeta, attempts, last_error: e.message.slice(0, 300) }); } catch {}
   const refusal = /SPEND GUARD/.test(e.message);

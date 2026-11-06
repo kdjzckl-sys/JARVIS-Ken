@@ -1,0 +1,22 @@
+fix_formula	3002.5	=SUMPRODUCT((TRIM(SUBSTITUTE(B2:B25,CHAR(160)," "))="North")*(--A2:A25>=DATE(2026,3,1))*(--A2:A25<DATE(2026,4,1))*F2:F25)
+fix_rowcount	11	=SUMPRODUCT((TRIM(SUBSTITUTE(B2:B25,CHAR(160)," "))="North")*(--A2:A25>=DATE(2026,3,1))*(--A2:A25<DATE(2026,4,1)))
+ai_rowcount	10	=SUMPRODUCT((TRIM(B2:B25)="North")*(A2:A25>=DATE(2026,3,1))*(A2:A25<DATE(2026,4,1)))
+var_ai_dollars	-572.5	=2627.5-3200
+var_ai_pct	-0.17890625	=(2627.5-3200)/3200
+var_key_pct	-0.06171875	=(3002.5-3200)/3200
+var_plain_pct	-0.23515625	=(2447.5-3200)/3200
+len_b15	5	=LEN(B15)
+excel_version	16.0	=INFO("release")
+excel_build	16.0 20527
+ai_sumproduct	2627.5	=SUMPRODUCT((TRIM(B2:B25)="North")*(A2:A25>=DATE(2026,3,1))*(A2:A25<DATE(2026,4,1))*F2:F25)
+ai_sumifs_wild	2627.5	=SUMIFS(F2:F25,B2:B25,"North*",A2:A25,">="&DATE(2026,3,1),A2:A25,"<"&DATE(2026,4,1))
+plain_sumifs	2447.5	=SUMIFS(F2:F25,B2:B25,"North",A2:A25,">="&DATE(2026,3,1),A2:A25,"<"&DATE(2026,4,1))
+countifs_plain	9	=COUNTIFS(B2:B25,"North",A2:A25,">="&DATE(2026,3,1),A2:A25,"<"&DATE(2026,4,1))
+countifs_wild	10	=COUNTIFS(B2:B25,"North*",A2:A25,">="&DATE(2026,3,1),A2:A25,"<"&DATE(2026,4,1))
+counta	24	=COUNTA(A2:A25)
+rows	24	=ROWS(F2:F25)
+isnumber_a15	False	=ISNUMBER(A15)
+isnumber_a14	True	=ISNUMBER(A14)
+len_b13	6	=LEN(B13)
+ai_with_datevalue	3002.5	=SUMPRODUCT((TRIM(B2:B25)="North")*(IF(ISNUMBER(A2:A25),A2:A25,DATEVALUE(A2:A25))>=DATE(2026,3,1))*(IF(ISNUMBER(A2:A25),A2:A25,DATEVALUE(A2:A25))<DATE(2026,4,1))*F2:F25)
+ai_sumproduct_rows	10	=SUMPRODUCT((TRIM(B2:B25)="North")*(A2:A25>=DATE(2026,3,1))*(A2:A25<DATE(2026,4,1)))

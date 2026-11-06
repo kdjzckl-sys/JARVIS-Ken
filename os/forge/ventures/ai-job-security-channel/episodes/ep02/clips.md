@@ -9,7 +9,7 @@
 - **Hook = the first 2 seconds.** About 5 spoken words and one line of text. It is re-recorded (or re-written for the TTS) and is not in the long-form script. The rest of the clip reuses the long-form voiceover and visuals unchanged.
 - **Same facts, same labels.** Any number shown carries its source card from `script.md` (S1 to S6). Forecasts say FORECAST.
 - **Plain copy.** No hype words, no "AI is coming for your job." One run is one run.
-- **Disclosure:** any clip that shows the AI's output carries a small footer for the full runtime: `Model: [FILL from run log]. Run: [FILL]. Invented company and customer.` Description repeats the prompt model/date and says what was done by a human.
+- **Disclosure:** any clip that shows the AI's output carries a small footer for the full runtime: `Model: Claude Sonnet 5.5 (claude-sonnet-5-5). Run: 2026-11-06. Invented company and customer.` Description repeats the prompt model/date and says what was done by a human.
 - **Vertical reframe:** 9:16 from the 16:9 screen recording by cropping to the highlighted line. Check that the text being checked is at least 40 px tall on a phone screen after the crop.
 
 ## Summary
@@ -29,9 +29,9 @@
 **Maps to STRATEGY short type (a): the error reveal.** Depends on the real run; written for Path A, with the Path B version below.
 
 - **In/out:** 9:41 to 10:21 of the long-form (the red box around the AI's wrong sentence, the matching policy clause or the 0-result search, the one-sentence explanation). Length about 40 s.
-- **Hook (first 2 s):** spoken: "The AI made up this rule." On screen: the AI's wrong sentence, red box, no other text. [FILL: if the error is a quote that does not exist, use "The AI quoted a clause that isn't there."]
+- **Hook (first 2 s):** use the Path B hook, because the run made no error: spoken "The AI got this one right." On screen: the same line, blue. (Path A hook, "The AI made up this rule", is NOT used. Do not use the invented-quote variant.)
 - **Setup needed in the clip (adds 3 to 4 s before the long-form audio starts, cut from 9:20 if the take allows):** on-screen text "Customer asks for a refund. AI replies using only the company policy." Held 3 s under the hook.
-- **On-screen text (lower third, one line at a time):** "AI's sentence" (blue label) / "What the policy says" (amber label) / "Check failed: [FILL: not in the policy / remedy not allowed / invented number]" (red).
+- **On-screen text (lower third, one line at a time):** Path B: "AI's sentence" (blue label) / "What the policy says" (amber label) / "Near miss: condition not in clause 7" (red).
 - **Caption (post text):** "An AI wrote a customer reply. I checked every claim against the policy. This is the one that wasn't in it." Second line: "Invented company and customer. Model and run date in the description."
 - **End frame (last 3 s):** the one-line check, as a card: "Ctrl+F the exact words. No match, no promise." Source cards: none needed (no outside figures).
 - **Do not:** use this clip if the run produced no error (use the Path B version), and never restage the error to get the clip.
@@ -45,9 +45,9 @@
 **Maps to STRATEGY short type (c): the one check that catches it.** Works on both paths because it comes from pass 1.
 
 - **In/out:** 4:34 to 5:16 (the gap beat: Ctrl+F for "price", "sale", "adjust" returns 0 results; the decision to escalate). Length 42 s. The tail sentences about new hires (about 15 s) can be dropped to land at 30 s if the first cut feels long.
-- **Hook (first 2 s):** spoken: "The policy never mentioned it." On screen: the customer's line "I'd like the difference back" in amber, with the Ctrl+F box beside it reading 0 results.
+- **Hook (first 2 s):** spoken: "The policy never mentioned it." On screen: the customer's line "I'd like the difference back" in amber, with the Ctrl+F box beside it reading 0 results for "price" and "adjust".
 - **Setup text (first 4 s, top):** "Customer wants $20 back because the jacket went on sale."
-- **On-screen text:** "Ctrl+F: price / sale / adjust" then "0 results" (red) then "Not in the policy = escalate" (green).
+- **On-screen text:** "Ctrl+F: price / adjust" then "0 results" (red); note "sale" has 2 hits, both "Final Sale" in clause 3 then "Not in the policy = escalate" (green).
 - **Caption:** "If the rule isn't in the document, you don't know the answer. You pass it up. This is the check that catches an AI that makes one up."
 - **End frame (last 3 s):** "Search before you promise." Source cards: none needed.
 - **Note:** this is the check that would have mattered in Moffatt v. Air Canada, but the clip makes no claim about what that chatbot's source documents contained. The research does not say.
