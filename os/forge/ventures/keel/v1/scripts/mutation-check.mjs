@@ -969,25 +969,25 @@ const MUTATIONS = [
     edits: [{ file: "content/privacy.md", find: ` Each pass can list up to 2,000 new messages.`, replace: `` }],
   },
   {
-    id: "x1",
+    id: "y1",
     invariant: "R-2 production never keys fingerprints with the cookie secret (mutant: falls back everywhere)",
     tests: ["tests/personal.test.ts"],
     edits: [{ file: "lib/crypto/tokens.ts", find: `  return env.NODE_ENV === "production" ? undefined : env.KEEL_COOKIE_SECRET;`, replace: `  return env.KEEL_COOKIE_SECRET;` }],
   },
   {
-    id: "x2",
+    id: "y2",
     invariant: "R-2 the fingerprint key has its own secret (mutant: KEEL_FINGERPRINT_SECRET ignored)",
     tests: ["tests/personal.test.ts"],
     edits: [{ file: "lib/crypto/tokens.ts", find: `  if (env.KEEL_FINGERPRINT_SECRET) return env.KEEL_FINGERPRINT_SECRET;\n`, replace: `` }],
   },
   {
-    id: "x3",
+    id: "y3",
     invariant: "R-2 the 24 h purge runs when the worker can't be wired (mutant: no purge-only sweep)",
     tests: ["tests/boundary.test.ts"],
     edits: [{ file: "app/api/cron/worker/route.ts", find: `    await runPurgeSweep(await getDb(), new Date());\n`, replace: `` }],
   },
   {
-    id: "c1",
+    id: "y4",
     invariant: "cost pass: the frozen system prompt carries the one cache breakpoint (mutant: no cache_control)",
     tests: ["tests/injection.test.ts"],
     edits: [
@@ -999,13 +999,13 @@ const MUTATIONS = [
     ],
   },
   {
-    id: "c2",
+    id: "y5",
     invariant: "cost pass: the pre-call bound prices the cached prefix as a cache write (mutant: plain input price)",
     tests: ["tests/budget.test.ts"],
     edits: [{ file: "lib/model/pricing.ts", find: `prefixUpper * Math.max(price.input, price.cacheWrite)`, replace: `prefixUpper * price.input` }],
   },
   {
-    id: "c3",
+    id: "y6",
     invariant: "cost pass: each pass's tokens are stored on its worker_runs row (mutant: tokens never stored)",
     tests: ["tests/budget.test.ts"],
     edits: [{ file: "lib/worker/pass.ts", find: `        r.usage.inputTokens,\n        r.usage.outputTokens,`, replace: `        0,\n        0,` }],
