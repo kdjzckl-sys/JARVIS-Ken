@@ -166,7 +166,7 @@ Also write tests.
 ### Beat 3.4 | 6:40-7:20 | its tests pass
 **Visual:** Paste the AI's code and tests into a file, run them. Terminal output: `Ran 6 tests ... OK`. Blue stopwatch card: `AI: about 15 seconds to generate (one run)`.
 **On-screen text:** `Its tests: 6 of 6 pass`; `AI: about 15 seconds to generate, one run`.
-> VO: I run its tests. Six of six pass. The code reads cleanly and the tests are green, and it took about fifteen seconds. Last time that was the moment I would have shipped it. Now I check it against my answer key.
+> VO: I run its tests. Six of six pass. The code reads cleanly and the tests are green, and it took about fifteen seconds. This is the point where it is tempting to ship it. Now I check it against my answer key.
 
 ---
 

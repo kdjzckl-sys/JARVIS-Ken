@@ -573,6 +573,53 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       since the remaining work is a live network call, not a pure module. Did not touch any file under the
       worktree, did not start the wiring script, did not touch the network. Holding; not re-running on a
       timer, only on a signal that RAM has actually recovered.
+      **WRITTEN, NOT YET VERIFIED 2026-11-06 (stark, next pass):** lessons ledgers checked first, both
+      still absent. Pre-flight at the start of this pass: `py -3 -I bin/agents/ram-floor.py --check`
+      reported 2372 MB free, ok; `Get-Volume -DriveLetter C` ~8.43 GB free, well clear -- both conditions
+      cleared for the first time since the prior HELD note, so started the live-wiring script named there.
+      Read `connectors/acris.py` in full (SODA helpers, `_fetch_parcel_doc_ids`'s fail-closed paging,
+      `_DS_MASTER`/`_DS_LEGALS`/`_DS_PARTIES`), `connectors/nyc_hpd_registrations.py`'s `fetch_snapshot`
+      (raises `HpdRegistrationError` on any failure -- never reads as "no registration"),
+      `scripts/verify_rtxl_handoff.py`'s own reuse pattern for `connectors.acris`'s private SODA helpers,
+      `bridge_discovery.py`'s exact input shapes, and `bridge_owner_row.py`/`llc_to_person.trace()` for the
+      merge. Wrote `scripts/discover_bridge_signals.py`: fetches a bounded pool of real MTGE candidates
+      from ACRIS Master inside bridge_signal's own 9-24 month window (read from that module's constants, so
+      the two can never drift apart), pre-filters by `lender_classify.PRIVATE_BRIDGE` + entity borrower
+      before any BBL/lot/HPD fetch (cost control only -- `bridge_signal.evaluate()` stays the actual gate),
+      resolves each survivor's BBL via Legals, then for each unique BBL fetches the FULL lot-document
+      history (doc_type + recorded_datetime + lender_names, reusing `_LEGALS_PAGE`/`_LEGALS_MAX_PAGES` but
+      reimplemented against an injectable `fetch_strict` for testability) and the HPD snapshot, and hands
+      the survivors to `bridge_discovery.discover()`. Two fail-closed guards distinct from anything in this
+      goal so far: (1) a BBL whose lot-document history cannot be read COMPLETELY is dropped from the run
+      entirely, never passed through with an empty/partial list that would misread as "no satisfaction
+      recorded"; (2) `connectors.nyc_hpd_registrations.fetch_snapshot` raising `HpdRegistrationError` (the
+      lookup FAILED) is never papered over as an empty snapshot (which `bridge_discovery.discover()` would
+      read as a genuine zero-registrations `entity_only`) -- that BBL is dropped too. A wall-clock deadline
+      (default 90s) bounds the per-BBL fetch loop; whatever is left unprocessed is counted, never guessed.
+      STDOUT prints a counts-only summary dict (candidates scanned, prefilter survivors, BBLs resolved, the
+      two fail-closed drop counts, signals fired, the output path) -- never a row; full merged rows
+      (owner_key may carry a real person's name, per `exclusivity_ledger.owner_key`) go only to a
+      gitignored `var/bridge_signals_<date>.json`, guarded to resolve under `var/` or refuse
+      (`ValueError`, exit 2 from the CLI). Wrote `scripts/test_discover_bridge_signals.py` (offline fixtures
+      only, a `FakeAcris` dispatcher keyed by dataset + $where shape, no real network): end-to-end one
+      signal fires and is written to `--out`; a bank-lender candidate dropped by prefilter (zero rows, no
+      file written); a survivor with no resolvable BBL dropped and counted; the lot-history fail-closed
+      drop, with a load-bearing mutant proving it (removing the `None` check lets the signal fire despite
+      unreadable lot history); the HPD-fetch-failure fail-closed drop, with a load-bearing mutant proving
+      it (swallowing `HpdRegistrationError` as an empty snapshot lets `entity_only` fire anyway); the flag
+      off; a past deadline skipping every BBL before any HPD call is even attempted; and the `--out`
+      var/-escape guard. **Stopped here, nothing verified yet:** immediately before running
+      `python -m scripts.test_discover_bridge_signals`, re-ran the standing RAM pre-flight and
+      `py -3 -I bin/agents/ram-floor.py --check` now reported 1398 MB free, then 1449 MB free on a second
+      check moments later -- both BELOW the 1500 MB floor (dropped from 2372 MB earlier in this same pass).
+      Per this goal's own established discipline (every prior below-floor reading has held, including
+      "pure module" work -- see the six HELD passes under checklist item 4), did not run the test suite, did
+      not run the script against the real network, did not commit. Both new files exist on disk in the
+      worktree, untracked and unverified -- this is deliberately NOT a "DONE" note. Next pass: re-run the
+      RAM pre-flight first; if it clears, run `python -m scripts.test_discover_bridge_signals` and
+      `python -m pytest scripts/test_discover_bridge_signals.py`, then re-run all 11 prior bridge-radar
+      suites alongside it, and only commit once everything is verified green. Main checkout at
+      `Prop-Signal-AI` untouched throughout, still on `goal/2026-10-28-masterpiece`.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before

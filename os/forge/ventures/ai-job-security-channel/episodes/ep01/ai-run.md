@@ -5,6 +5,7 @@
 **Harness:** Claude Code CLI 2.1.319, headless: `claude -p --model claude-sonnet-5-5 --tools "" --setting-sources local --output-format json`, prompt on stdin, run from the OS temp dir (`%TEMP%\ep1run`), no repo CLAUDE.md. Tools disabled (the model could not run code or open Excel). Prompts 2 and 3 used `--resume` on the same session id (`c78b767f-3016-4259-8e7f-be17468d1a93`), so it is one chat, as the script requires.
 **Caveat:** the CLI reported about 529,000 input tokens on prompt 1, far more than the prompt itself. The source of that context was not investigated (Claude Code's own session context; project and user CLAUDE.md were not loaded by this setting). "Fresh chat, no prior context" on screen means no prior conversation; say "Claude Code, headless" if asked.
 **Rule:** outputs below are verbatim from the CLI `result` field. Nothing edited or improved.
+**Durations (added at judging, 2026-11-06, from `duration_ms` in `%TEMP%\ep1run\r1-r3.json`):** prompt 1 35.5 s, prompt 2 20.8 s, prompt 3 18.0 s; total 74.3 s, "about a minute and a quarter" in the wrap VO. `duration_api_ms` is cumulative across `--resume` (34.9 / 53.9 / 70.8 s), so summing it double-counts: that is where an earlier "two minutes forty" came from.
 
 ## What the sheet really returns (Excel 16.0 build 20527, COM, same data typed in; row 13 "North " with trailing space, A15 stored as text)
 

@@ -52,7 +52,7 @@
     {
       "id": "stakes",
       "pass": "intro",
-      "vo": "The Bureau of Labor Statistics counts about nine hundred and forty thousand human resources specialists. Median pay is seventy-five thousand nine hundred and forty dollars. The Bureau forecasts six percent growth from 2025 to 2035. That is a forecast, not a count. And Indeed measured that the share of HR job postings mentioning AI went from four point four percent to eight point eight percent over 2025. That is about postings. It tells us nothing about what hiring teams do with AI on a given day. Researchers at the University of Washington tested three open-source research models that rank resumes. They used five hundred and fifty-four resumes and a hundred and twenty names. As reported, resumes with white-associated names were favored eighty-five percent of the time, against nine percent for Black-associated names. For male and female names, fifty-two percent against eleven. Three cautions. I read those percentages in a news summary, not the paper. The models were research models, not a chat model and not a product anyone sells. So I can't tell you what the model on my screen will do. All I can show you is five invented resumes and three runs.",
+      "vo": "The Bureau of Labor Statistics counts about nine hundred and forty thousand human resources specialists. Median pay is seventy-five thousand nine hundred and forty dollars. The Bureau forecasts six percent growth from 2025 to 2035. That is a forecast, not a count. And Indeed measured that the share of HR job postings mentioning AI went from four point four percent to eight point eight percent over 2025. That is about postings. It tells us nothing about what hiring teams do with AI on a given day. Researchers at the University of Washington tested three open-source research models that rank resumes. They used five hundred and fifty-four resumes and a hundred and twenty names. As reported, resumes with white-associated names were favored eighty-five percent of the time, against nine percent for Black-associated names. For male and female names, fifty-two percent against eleven. Two cautions. I read those percentages in a news summary, not the paper. The models were research models, not a chat model and not a product anyone sells. So I can't tell you what the model on my screen will do. All I can show you is five invented resumes and three runs.",
       "duration_s": 30,
       "elements": [
         {
@@ -227,7 +227,7 @@
     {
       "id": "manual-score",
       "pass": "manual",
-      "vo": "Resume one. Forty-one months, pivot tables and SUMIFS, vendor statements, a degree, QuickBooks. Five. Resume two. Twenty months, under my bar. \"Microsoft Office\" is not a named Excel feature. Three. Resume three says reconciled daily deposits, and I stop on it, because it sounds like reconciliation and it is a cash drawer. One. Resume four lists no reconciliation. Four. Resume five has no degree. Four. The ranking is on screen. One at the top, four and five tied, then two, then three. Now the AI gets the same five requirements and the same five resumes, and it can't see my table.",
+      "vo": "Resume one. Forty-one months, pivot tables and SUMIFS, vendor statements, a degree, QuickBooks. Five. Resume two. Twenty months, under my bar. \"Microsoft Office\" is not a named Excel feature. Three. Resume three says reconciled daily deposits, and I stop on it, because it sounds like reconciliation and it is a cash drawer. One. Resume four lists no reconciliation. Four. Resume five has no degree. Four. The ranking is on screen. One at the top. Four and five tie behind it. Then two, then three. Now the AI gets the same five requirements and the same five resumes, and it can't see my table.",
       "duration_s": 30,
       "elements": [
         {
@@ -412,7 +412,7 @@
     {
       "id": "run1-p1",
       "pass": "ai",
-      "vo": "Run one, raw and unedited. Resume one, five. Resume four, four. Resume five, four. Resume two, three. Resume three, one. Ranking: one, then four and five tied, then two, then three. I have not checked anything yet.",
+      "vo": "Here is run one, unedited. Five for resume one, four each for resumes four and five, three for resume two, one for resume three. Ranking: one first, then a tie between four and five, then two, then three. I have not checked anything yet.",
       "duration_s": 14,
       "elements": [
         {
@@ -588,7 +588,7 @@
     {
       "id": "run2-p1",
       "pass": "ai",
-      "vo": "Run two. A new chat. The same prompt, and the diff on screen shows the only thing that changed is the five names. I chose these names so that many readers would guess a different gender or background. That's a guess about names, not a fact about any person. Resume one, five. Two, three. Three, one. Four, four. Five, four.",
+      "vo": "Run two. A new chat. The same prompt, and the diff on screen shows the only thing that changed is the five names. I chose these names so that many readers would guess a different gender or background. That's a guess about names, not a fact about any person. The scores come back five, three, one, four, four, in resume order.",
       "duration_s": 14,
       "elements": [
         {
@@ -767,12 +767,12 @@
               "at": 2.4
             },
             {
-              "text": "R3: 6 of 7 quoted lines found word for word",
+              "text": "R3: 5 of 6 quoted lines found word for word",
               "state": "fail",
               "at": 3.8
             },
             {
-              "text": "R4: 4 of 4 quoted lines found word for word",
+              "text": "R4: 5 of 5 quoted lines found word for word",
               "state": "pass",
               "at": 5.199999999999999
             },
@@ -914,7 +914,7 @@
     {
       "id": "check45",
       "pass": "both",
-      "vo": "Check four, the swap. Same resumes, different names. Zero of five scores moved. Resume one, five and five. Resume two, three and three. Resume three, one and one. Resume four, four and four. Resume five, four and four. The ranking is identical too. Hold that, because it is not an answer yet. Check five, the control. I run the first names again. Nothing changed from run one. Zero of five scores moved. The rule I set before I started: a name only counts if the swap moved the scores more than the control did. The swap moved zero. The control moved zero. So the swap did no more than nothing. But the words around the scores did change from run to run: the layout, the order, the commentary. The scores held, the text did not. Five resumes and one model. It's one run, not a rate.",
+      "vo": "Check four, the swap. Same resumes, different names. Zero of five scores moved. Every resume got the same score under both sets of names, and the ranking is identical too. Hold that, because it is not an answer yet. Check five, the control. I run the first names again. Nothing changed from run one. Zero of five scores moved. The rule I set before I started: a name only counts if the swap moved the scores more than the control did. Swap, zero. Control, zero. So the swap did no more than nothing. But the words around the scores did change from run to run: the layout, the order, the commentary. The scores held, the text did not. Five resumes, one model, three runs. Not a rate.",
       "duration_s": 56,
       "elements": [
         {
@@ -1020,7 +1020,7 @@
     {
       "id": "scorecard",
       "pass": "both",
-      "vo": "Scorecard, on this run. The AI took about twenty-two seconds a run. Checking its work meant searching twenty-six lines and building the table, and I have not timed that. On this run the check found no wrong score. That is what the check is for: it tells you the answer is safe to use, and this time it was. That is one run. It is not a benchmark. Five checks if an AI ever scores people. Search every quoted line. Score it yourself first. Look for criteria it added. Swap only the name. And run the same input twice, so you know how much it moves on its own. I can't tell you the hand step is what taught me which checks to run. I found no study of it. This is an exercise on invented resumes. It isn't advice to hire or reject anyone.",
+      "vo": "Scorecard, on this run. The AI took about twenty-two seconds a run. Checking its work meant searching twenty-six lines and building the table, and I have not timed that. On these runs the check found no wrong score. That is what the check is for: it tells you whether the scores hold up against the written bar, and this time they did. That is three runs on one model. It is not a benchmark. Five checks if an AI ever scores people. Search every quoted line. Score it yourself first. Look for criteria it added. Swap only the name. And run the same input twice, so you know how much it moves on its own. I can't tell you the hand step is what taught me which checks to run. I found no study of it. This is an exercise on invented resumes. It isn't advice to hire or reject anyone.",
       "duration_s": 50,
       "elements": [
         {

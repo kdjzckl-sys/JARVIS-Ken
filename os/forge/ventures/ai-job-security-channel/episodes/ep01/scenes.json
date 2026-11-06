@@ -970,8 +970,8 @@
     {
       "id": "ai-reply-a",
       "pass": "ai",
-      "vo": "The reply, raw. It writes a SUMPRODUCT, not a SUMIFS. It wraps the region in TRIM, and it points straight at row thirteen, the trailing space. That is better than my own first formula did. Then it says the formula returns three thousand, two fifty. In this run the model had no way to open Excel or run anything, so that number is a claim. Here is the rest of the reply, in full.",
-      "duration_s": 30,
+      "vo": "The reply, raw. It writes a SUMPRODUCT, not a SUMIFS. It wraps the region in TRIM, and it points straight at row thirteen, the trailing space. That is better than my own first formula did. Then it says the formula returns three thousand and two dollars fifty. In this run the model had no way to open Excel or run anything, so that number is a claim. Here is the rest of the reply, in full.",
+      "duration_s": 31,
       "elements": [
         {
           "kind": "chat",
@@ -1195,7 +1195,7 @@
     {
       "id": "ai-var",
       "pass": "ai",
-      "vo": "Second question, the variance. It gives me H1 minus H2 for dollars, and that over H2 for percent. Those formulas are correct. But it assumed H1 holds three thousand, two fifty, the number it claimed. On my sheet H1 holds the formula's real result, twenty-six twenty-seven fifty. Fed that, the same formulas give minus five seventy-two fifty, minus seventeen point nine percent. The reply showed minus one ninety-seven fifty, about minus six percent. Hold that thought.",
+      "vo": "Second question, the variance. It gives me H1 minus H2 for dollars, and that over H2 for percent. Those formulas are correct. But it assumed H1 holds three thousand and two dollars fifty, the number it claimed. On my sheet H1 holds the formula's real result, twenty-six twenty-seven fifty. Fed that, the same formulas give minus five seventy-two fifty, minus seventeen point nine percent. The reply showed minus one ninety-seven fifty, about minus six percent. Hold that thought.",
       "duration_s": 31,
       "elements": [
         {
@@ -1225,8 +1225,8 @@
     {
       "id": "both-12",
       "pass": "both",
-      "vo": "Pass three. Now I use what pass one gave me: a total, a row count, and the habit of reading every row. Five checks, in order, on the AI's formula. Check one. Does it cover every row? The data ends at row twenty-five, the ranges run from row two to row twenty-five, and all of them are the same size. Count of dates, twenty-four. Pass. Check two. Compute three rows by hand: a first match, a middle one, and the boundary. Row six, one eighty. Row twelve, one twelve fifty. Row twenty-two, March thirty-first, two seventy. I clear each one and watch the total drop by exactly that amount. All three pass. A spot check on three rows says the formula is fine. It would have shipped.",
-      "duration_s": 50,
+      "vo": "Pass three. Now I use what pass one gave me: a total, a row count, and the habit of reading every row. Five checks, in order, on the AI's formula. Check one. Does it cover every row? The data ends at row twenty-five, the ranges run from row two to row twenty-five, and all of them are the same size. Count of dates, twenty-four. Pass. Check two. Compute three rows by hand: a first match, a middle one, and the boundary. Row six, one eighty. Then row twelve, one twelve fifty. Then the boundary, row twenty-two, March thirty-first, two seventy. I clear each one and watch the total drop by exactly that amount. All three pass. A spot check on three rows says the formula is fine. It would have shipped.",
+      "duration_s": 52,
       "elements": [
         {
           "kind": "title_card",
@@ -1385,12 +1385,12 @@
             {
               "text": "1 Ranges reach the last row",
               "state": "pass",
-              "at": 15.0
+              "at": 15.6
             },
             {
               "text": "2 Compute 3 rows by hand",
               "state": "pass",
-              "at": 31.0
+              "at": 32.2
             }
           ]
         }
@@ -1677,8 +1677,8 @@
     {
       "id": "both-5d",
       "pass": "both",
-      "vo": "Check five. I go back to the AI with evidence, not a feeling: what Excel returned, my count, my total. It does the arithmetic. The gap is three seventy-five, and only one March North row has that revenue, row fifteen. It cannot see my sheet, so it offers two causes, a text date or a hidden space. The first is right. The second is not: the region in row fifteen is five characters. And it still says its first formula returns three thousand, two fifty on the data I pasted. In Excel it does not. Then it gives a fix. I run it. Three thousand, two and a half. Eleven rows. It matches the key. Once I gave it a precise problem and the evidence, it did the tedious part. It did not do the part that mattered most, which was knowing something was wrong. That part was mine.",
-      "duration_s": 59,
+      "vo": "Check five. I go back to the AI with evidence, not a feeling: what Excel returned, my count, my total. It does the arithmetic. The gap is three seventy-five, and only one March North row has that revenue, row fifteen. It cannot see my sheet, so it offers two causes, a text date or a hidden space. The first is right. The second is not: the region in row fifteen is five characters. And it still says its first formula returns three thousand and two dollars fifty on the data I pasted. In Excel it does not. Then it gives a fix. I run it. Three thousand and two dollars fifty. Eleven rows. It matches the key. Once I gave it a precise problem and the evidence, it did the tedious part. It did not do the part that mattered most, which was knowing something was wrong. That part was mine.",
+      "duration_s": 60,
       "elements": [
         {
           "kind": "chat",
@@ -1845,8 +1845,8 @@
     {
       "id": "wrap",
       "pass": "outro",
-      "vo": "The scorecard, on this run. The model took thirty-five seconds for the formula, and about two minutes forty across all three prompts, per the run log. I did not time my own hand work for this render, so there is no speed comparison here. What I can give you is errors. Mine: a formula that skipped two rows. The AI's: a formula that skipped one, and a result it printed that the sheet did not return. The hand total found both. Without it, a variance of minus seventeen point nine percent goes into a report, when the real figure is minus six point two. The five checks. One, do the ranges reach the last row, and are they the same size. Two, compute three rows by hand. Three, compare the count and the total with your own hand tally. Four, find every row that differs and read it. Five, give the AI the evidence and check its new answer against the same key. Two pieces of research point the same way. A 2023 study found models do well on clear spreadsheet problems and worse when information is ambiguous. A benchmark on spotting seeded spreadsheet errors reports models were weaker at typos and outliers than at formula logic. Here is the homework. Take any sheet you use, work one total by hand, then ask an AI for the formula and compare. What that habit does for your pay or your job security, nobody has measured. What it does for this sheet, you just watched. Use the AI. Just know the answer well enough to catch it. Next time, a chatbot invents a refund policy, and the company pays for it. Narration is an AI voice. Prompts, raw outputs and the data are in the description.",
-      "duration_s": 115,
+      "vo": "The scorecard, on this run. The model took thirty-five seconds for the formula, and about a minute and a quarter across all three prompts, per the run log. I did not time my own hand work for this render, so there is no speed comparison here. What I can give you is errors. Mine: a formula that skipped two rows. The AI's: a formula that skipped one, and a result it printed that the sheet did not return. The hand total found both. Without it, a variance of minus seventeen point nine percent goes into a report, when the real figure is minus six point two. The five checks. One, do the ranges reach the last row, and are they the same size. Two, compute three rows by hand. Three, compare the count and the total with your own hand tally. Four, find every row that differs and read it. Five, give the AI the evidence and check its new answer against the same key. Two pieces of research point the same way. A 2023 study found models do well on clear spreadsheet problems and worse when information is ambiguous. A benchmark on spotting seeded spreadsheet errors reports models were weaker at typos and outliers than at formula logic. Here is the homework. Take any sheet you use, work one total by hand, then ask an AI for the formula and compare. What that habit does for your pay or your job security, I found no study that measures. What it does for this sheet, you just watched. Use the AI. Just know the answer well enough to catch it. Next time, a chatbot invents a refund policy, and a tribunal makes the company pay. Narration is an AI voice. Prompts, raw outputs and the data are in the description.",
+      "duration_s": 117,
       "elements": [
         {
           "kind": "compare",
@@ -1875,27 +1875,27 @@
             {
               "text": "1 Ranges reach the last row",
               "state": "pass",
-              "at": 46.0
+              "at": 46.8
             },
             {
               "text": "2 Compute 3 rows by hand",
               "state": "pass",
-              "at": 51.8
+              "at": 52.6
             },
             {
               "text": "3 Count and total vs your hand tally",
               "state": "pass",
-              "at": 57.5
+              "at": 58.5
             },
             {
               "text": "4 Read every row that differs",
               "state": "pass",
-              "at": 63.3
+              "at": 64.4
             },
             {
               "text": "5 Give the AI the evidence, re-check",
               "state": "pass",
-              "at": 69.0
+              "at": 70.2
             }
           ]
         },
@@ -1905,14 +1905,14 @@
           "source": "Thorne, arXiv 2309.00095",
           "date": "2023",
           "tag": "FETCHED",
-          "at": 80.5
+          "at": 81.9
         },
         {
           "kind": "title_card",
           "title": "Next: a chatbot invented a refund policy.",
           "subtitle": "Narration: AI voice. Model: claude-sonnet-5-5, 2026-11-06. Prompts, raw outputs and data in the description.",
           "color": "white",
-          "at": 106
+          "at": 108
         }
       ]
     }
@@ -2007,7 +2007,7 @@
           "id": "c2-reply",
           "pass": "ai",
           "duration_s": 14,
-          "vo": "It wrote a SUMPRODUCT with TRIM and said the result is three thousand, two fifty. Raw output, unedited. Its only warning about dates was a conditional note at the bottom.",
+          "vo": "It wrote a SUMPRODUCT with TRIM and said the result is three thousand and two dollars fifty. Raw output, unedited. Its only warning about dates was a conditional note at the bottom.",
           "elements": [
             {
               "kind": "chat",
@@ -2084,7 +2084,7 @@
           "id": "c3-count",
           "pass": "both",
           "duration_s": 16,
-          "vo": "Then I counted. By hand, eleven rows. The formula's tests count ten. The total is three hundred seventy-five short. The full hand tally is what caught it. Do the whole task by hand once.",
+          "vo": "Then I counted. By hand, eleven rows. The formula's tests count ten, and its total is three hundred seventy-five short. What caught it was the full hand tally. Do the whole task by hand once.",
           "elements": [
             {
               "kind": "compare",

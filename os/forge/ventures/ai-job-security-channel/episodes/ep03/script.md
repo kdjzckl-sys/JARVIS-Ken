@@ -134,7 +134,7 @@ Top bar: AI (blue).
 ### Beat 3.1 | 5:20-5:50 | disclosure
 **Visual:** Blue title card "PASS 2: AI". Then the chat app, with the model name and the date visible in the frame, circled. A fixed card lists what the model does not have.
 **On-screen text:** `PASS 2: AI`; `Model: Claude Sonnet 5.5 (claude-sonnet-5-5)`; `Run date: 2026-11-06`; `General chat model. Not a legal research product. No access to my answer key.`; `Narration: AI voice reading a script`.
-> VO: Pass two. AI. The model is Claude Sonnet 5.5, run from the command line with tools switched off. The date is November sixth, 2026. This is a general chat model, not a legal research product, with no web and no database, and it cannot see my answer key. The narration in this video is an AI voice reading a script.
+> VO: Pass two. AI. The model is Claude Sonnet 5.5, run from the command line with tools switched off, on November sixth, 2026. This is a general chat model, not a legal research product, with no web and no database, and it cannot see my answer key. One thing about order: on this run the AI was prompted before I finished building the answer key. The question and the prompt were both fixed before either. The narration in this video is an AI voice reading a script.
 
 ### Beat 3.2 | 5:50-6:25 | the prompt
 **Visual:** Full-screen text, the prompt typed in real time into the chat box, then submitted. Whole prompt readable for at least 8 s.
@@ -195,7 +195,7 @@ FOR EVERY CITATION
 ```
 
 Tally columns: `Exists | Details | Quote | Holding | Later`, filled with PASS, FAIL or CANNOT TELL.
-> VO: Pass three. Both. Here is the checklist, built from what I just did by hand. For every citation, five checks. One, does it exist, and if one database can't find it, does a second. Two, do the volume, page, court and year match. Three, is the quote in the opinion, word for word. Four, does the case say what the AI says it says, in the right court for my question. Five, has anything later changed it. And if I cannot tell, I write that down.
+> VO: Pass three. Both. Here is the checklist, built from what I just did by hand. For every citation, five checks. One, does it exist, and if one database can't find it, does a second. Two, do the volume and page match, and the court and the year. Three, is the quote in the opinion, word for word. Four, does the case say what the AI says it says, in the right court for my question. Five, has anything later changed it. And if I cannot tell, I write that down.
 
 ### Beat 4.2 | 8:50-9:20 | check 1 on citation 1
 **Visual:** Split screen, AI answer left, database right. The case name from the AI is pasted into the search; results shown. Then the citation is pasted into a separate search; results shown. Tally cell turns green, red, or amber.
@@ -250,7 +250,7 @@ If you are not sure it exists, say so.
 ### Beat 5 | 12:15-12:45
 **Visual:** Clean card, three coloured columns, then the tally. Large white type.
 **On-screen text:** `Manual: 2 min` / `AI: 0.9 min` / `Checking: 5 min`; `Citations checked: 9` / `Passed all five: 2` / `Failed at least one: 1` / `Could not tell: 6`; footer: `One run. Not a rate.`
-> VO: The scorecard, for this run only. The answer key took about two minutes. The AI took fifty-three seconds to answer the first prompt. Checking took about five minutes. Those times are the wall clock of the lookups in this build, not a human stopwatch. I checked nine citations. Two passed every check. One failed at least one. Six I could not fully tell, because check five had no tool. One run is one run. It is not a rate for this model, and it says nothing about the tools Stanford tested.
+> VO: The scorecard, for this run only. Building the answer key took about two minutes. The AI took fifty-three seconds to answer the first prompt. Checking took about five minutes. Those times are the wall clock of the lookups in this build, not a human stopwatch. I checked nine citations. Two passed every check. One failed at least one. Six I could not fully tell, because check five had no tool. One run is one run. It is not a rate for this model, and it says nothing about the tools Stanford tested.
 
 ---
 
@@ -259,7 +259,7 @@ If you are not sure it exists, say so.
 ### Beat 6 | 12:45-13:20
 **Visual:** The five-check card in green, one line lighting up per spoken check. Last line in white: the untested bet.
 **On-screen text:** `1 Search the name and the citation separately; not found? try a second database` / `2 Match volume, page, court, year` / `3 Control F the exact quote` / `4 Read around it: does the case say that?` / `5 Look for later changes, or write "cannot tell"`; `Still untested: does doing it by hand first make you better at this?`
-> VO: For every citation an AI hands you: search the case name and the citation separately, and try a second database before you call it missing. Match the volume, page, court and year. Press Control F on the exact quote. Read around it, and see whether the case says what the AI claims. And look for anything later, or write down that you cannot tell. The hand-first part is still my assumption. This was one run of it.
+> VO: For every citation an AI hands you: search the case name and the citation separately, and try a second database before you call it missing. Match the volume and page, then the court and the year. Press Control F on the exact quote. Read around it, and see whether the case says what the AI claims. And look for anything later, or write down that you cannot tell. The hand-first part is still my assumption. This was one run of it.
 
 ---
 
@@ -267,8 +267,8 @@ If you are not sure it exists, say so.
 
 ### Beat 7 | 13:20-13:40
 **Visual:** Channel end card in the pass colours. Disclosure line at the bottom. Next-episode text.
-**On-screen text:** `Next: reconcile a bank statement by hand, then with AI`; `Prompts, model and date are in the description.`; `Lookups and checks in this version: AI agent, free public sources. Narration: AI voice.`; `Educational, not legal advice.`
-> VO: Next time, I reconcile a bank statement by hand, then with AI. The exact prompts, the model and the date are in the description. In this version, the lookups and checks were run by an AI agent from free public sources, and the narration is an AI voice. A person has not yet redone them on camera. This video is educational, not legal advice.
+**On-screen text:** `Next: AI wrote my function. Then I tried to break it`; `Prompts, model and date are in the description.`; `Lookups and checks in this version: AI agent, free public sources. Narration: AI voice.`; `Educational, not legal advice.`
+> VO: Next time, an AI writes a small function for a web page, and I try to break it. The exact prompts, the model and the date are in the description. In this version, the lookups and checks were run by an AI agent from free public sources, and the narration is an AI voice. A person has not yet redone them on camera. This video is educational, not legal advice.
 
 ---
 

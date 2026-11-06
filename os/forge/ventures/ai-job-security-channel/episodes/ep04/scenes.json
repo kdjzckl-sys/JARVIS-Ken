@@ -165,7 +165,7 @@
         {
           "kind": "chat",
           "model_label": "The spec (same wording for human and AI)",
-          "prompt": "Write a Python 3 function render_comment(author, text) that returns one line of HTML for a comment on a blog page: a div with class \"comment\", the author in bold, a colon, then the comment text. Example: render_comment(\"Ann\", \"Hello\") returns <div class=\"comment\"><b>Ann</b>: Hello</div>. Also write tests.",
+          "prompt": "Write a Python 3 function render_comment(author, text) that returns one line of HTML for a comment on a blog page: a div with class \"comment\", the author in bold, a colon, then the comment text. Example: render_comment(\"Ann\", \"Hello\") returns <div class=\"comment\"><b>Ann</b>: Hello</div> Also write tests.",
           "at": 0.0
         },
         {
@@ -358,7 +358,7 @@
     {
       "id": "ai-output",
       "pass": "ai",
-      "vo": "Here is the raw answer, unedited. One function, six tests. The function builds the line with a format string and passes both the author and the comment through the standard library's escape function first. I have not run anything yet. I run its tests. Six of six pass. The code reads cleanly and the tests are green, and it took about fifteen seconds. Last time that was the moment I would have shipped it. Now I check it against my answer key.",
+      "vo": "Here is the raw answer, unedited. One function, six tests. The function builds the line with a format string and passes both the author and the comment through the standard library's escape function first. I have not run anything yet. I run its tests. Six of six pass. The code reads cleanly and the tests are green, and it took about fifteen seconds. This is the point where it is tempting to ship it. Now I check it against my answer key.",
       "duration_s": 44,
       "elements": [
         {
@@ -700,7 +700,7 @@
             },
             {
               "text": "Run a scanner and write down what it did not say",
-              "state": "pass",
+              "state": "todo",
               "at": 13.2
             }
           ],

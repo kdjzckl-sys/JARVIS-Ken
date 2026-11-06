@@ -322,7 +322,7 @@ c1 = [
 ]
 c2 = [
     {"id": "c2-hook", "pass": "ai", "duration_s": 7, "vo": "Here is the exact prompt I gave the AI.", "elements": [chat(prompt1_display(), at=0)]},
-    {"id": "c2-reply", "pass": "ai", "duration_s": 14, "vo": "It wrote a SUMPRODUCT with TRIM and said the result is three thousand, two fifty. Raw output, unedited. Its only warning about dates was a conditional note at the bottom.",
+    {"id": "c2-reply", "pass": "ai", "duration_s": 14, "vo": "It wrote a SUMPRODUCT with TRIM and said the result is three thousand and two dollars fifty. Raw output, unedited. Its only warning about dates was a conditional note at the bottom.",
      "elements": [chat("[prompt shown above]", NL.join(o1.split(NL)[:7]), at=0)]},
     {"id": "c2-result", "pass": "ai", "duration_s": 7, "vo": "In Excel, that formula returns twenty-six twenty-seven fifty.",
      "elements": [{"kind": "compare", "left": SAID, "right": GOT, "gap": {"label": "$375.00 gap", "color": "red"}, "at": 0}]},
@@ -332,7 +332,7 @@ c3 = [
     {"id": "c3-hook", "pass": "both", "duration_s": 7, "vo": "I checked three rows by hand. All three passed. The formula was still wrong.",
      "elements": [{"kind": "checklist", "title": "3 rows by hand", "items": [
          {"text": "Row 6: 180.00", "state": "pass", "at": 0}, {"text": "Row 12: 112.50", "state": "pass", "at": 0.6}, {"text": "Row 22: 270.00", "state": "pass", "at": 1.2}]}]},
-    {"id": "c3-count", "pass": "both", "duration_s": 16, "vo": "Then I counted. By hand, eleven rows. The formula's tests count ten. The total is three hundred seventy-five short. The full hand tally is what caught it. Do the whole task by hand once.",
+    {"id": "c3-count", "pass": "both", "duration_s": 16, "vo": "Then I counted. By hand, eleven rows. The formula's tests count ten, and its total is three hundred seventy-five short. What caught it was the full hand tally. Do the whole task by hand once.",
      "elements": [{"kind": "compare", "left": {"label": "By hand", "value": "11 rows", "color": "amber", "sub": "3,002.50"}, "right": {"label": "Formula", "value": "10 rows", "color": "blue", "sub": "2,627.50"},
                    "gap": {"label": "1 row skipped", "color": "red"}, "at": 0}]},
 ]
