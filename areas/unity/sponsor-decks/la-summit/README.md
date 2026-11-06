@@ -13,6 +13,14 @@
 > keeps "Named on the Executive Panel", so **two tiers are now named on one segment** and John has to bless that.
 > The student fill photo is dropped again: the columns came out near-equal and it measured 4 px of a 70 px floor.
 > The invitation now reads 6:30–9:30 p.m. All three were rebuilt green and copied to Downloads.
+> **Lab copy (same day, Kenneth pasted it):** p1's right column is now Unity's own copy for the lab, verbatim. The
+> intro paragraph sits under the title, the four "What to expect" items (Before the session · Live coaching ·
+> Executive conversation · Put it into action) replace Hear/Write/Deliver/Coach/Leave with, and "What students take
+> away" replaces the old "For every student" box. Only the one-word time-column labels are ours. Coaching now comes
+> BEFORE the executive conversation, and the one-minute intro is prepared ahead of time, not written in the room.
+> The schedule row now uses the copy's "learn directly from executives, practice presenting themselves, and get
+> feedback". There is no Executive Panel any more, so the p3 Leadership cell and the fine print say "executive
+> conversation". The copy introduces an **MC** who isn't named anywhere yet.
 
 > **SUPERSEDES the merge note below. 2026-11-05, second pass (Kenneth, from his call with John):** it's one event, the
 > **Unity Student Leadership Gathering**, hosted by Soho House West Hollywood. Run-of-show: doors at 6:30, program at 7:00,
