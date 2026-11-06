@@ -177,11 +177,40 @@ if (CHECK) process.exit(problems.length ? 1 : 0);
 const json = JSON.stringify(tokens, null, 2).replace(/\[\s+([^\[\]{}]*?)\s+\]/g, (_, inner) => `[${inner.replace(/\s*\n\s*/g, " ")}]`);
 fs.writeFileSync(SRC, json + "\n");
 fs.writeFileSync(CSS, css);
+// ---------------------------------------------------------------- review-page fragments (static HTML, no JS needed)
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function swatchHtml() {
+  // One row per role, both themes side by side, so a reviewer compares the pair rather than two palettes.
+  const names = Object.keys(tokens.color.dark).filter((n) => !n.startsWith("$"));
+  const rows = names.map((n) => {
+    const cell = (t) => {
+      const tok = tokens.color[t][n];
+      return `<td class="sw-cell"><span class="sw-chip" style="background:${hex[t][n]};background:${tok.$value}"></span><span class="sw-val"><code>${esc(tok.$value)}</code><code>${hex[t][n]}</code></span></td>`;
+    };
+    return `<tr><th scope="row"><code>--k-${n}</code><span class="sw-desc">${esc(tokens.color.dark[n].$description || "")}</span></th>${cell("dark")}${cell("light")}</tr>`;
+  });
+  return `<table class="swatches"><caption class="sr-only">Color tokens, dark and light</caption><thead><tr><th scope="col">Role</th><th scope="col">Dark (home)</th><th scope="col">Light</th></tr></thead><tbody>\n${rows.join("\n")}\n</tbody></table>`;
+}
+function contrastHtml() {
+  const rows = tokens.contrast.pairs.map(([fg, bg, min], i) => {
+    const d = contrast.dark[i];
+    const l = contrast.light[i];
+    const cell = (t, r) => `<td><span class="cx-sample" style="color:${hex[t][fg]};background:${hex[t][bg]}">${min < 4.5 ? "&#9632;&#9632;" : "Aa"}</span><b>${r[2].toFixed(2)}</b><span class="cx-grade">${r[4]}</span></td>`;
+    return `<tr><th scope="row"><code>${fg}</code> on <code>${bg}</code></th><td>${min}</td>${cell("dark", d)}${cell("light", l)}</tr>`;
+  });
+  return `<table class="contrast"><caption class="sr-only">Measured WCAG 2.2 contrast ratios</caption><thead><tr><th scope="col">Pair</th><th scope="col">Floor</th><th scope="col">Dark</th><th scope="col">Light</th></tr></thead><tbody>\n${rows.join("\n")}\n</tbody></table>`;
+}
+function inject(src, start, end, body) {
+  const re = new RegExp(`(${start.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")})[\\s\\S]*?(${end.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")})`);
+  if (!re.test(src)) throw new Error(`brand-kit.html has no ${start} marker`);
+  return src.replace(re, (_, a, b) => `${a}\n${body}\n${b}`);
+}
 if (fs.existsSync(KIT)) {
-  const kit = fs.readFileSync(KIT, "utf8");
-  const re = /(\/\* @tokens:start \*\/)[\s\S]*?(\/\* @tokens:end \*\/)/;
-  if (!re.test(kit)) throw new Error("brand-kit.html has no @tokens markers");
-  fs.writeFileSync(KIT, kit.replace(re, `$1\n${css}\n$2`));
-  console.log("injected tokens into brand-kit.html");
+  let kit = fs.readFileSync(KIT, "utf8");
+  kit = inject(kit, "/* @tokens:start */", "/* @tokens:end */", css);
+  kit = inject(kit, "<!-- @swatches:start -->", "<!-- @swatches:end -->", swatchHtml());
+  kit = inject(kit, "<!-- @contrast:start -->", "<!-- @contrast:end -->", contrastHtml());
+  fs.writeFileSync(KIT, kit);
+  console.log("injected tokens, swatches and contrast table into brand-kit.html");
 }
 if (problems.length) process.exit(1);
