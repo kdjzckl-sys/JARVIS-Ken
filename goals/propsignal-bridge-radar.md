@@ -633,6 +633,42 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       a timer, only on a signal that RAM has actually recovered. Kenneth: box is under repeated memory
       pressure this session (handoff pulse flagged it) -- worth freeing RAM/closing other tabs before the
       next pass, same recurring blocker as the C: space issue earlier in this goal.
+      **FOUND AND FIXED TWO BUGS 2026-11-06 (stark, next pass):** lessons ledgers checked first, both still
+      absent. Pre-flight: `py -3 -I bin/agents/ram-floor.py --check` reported 1531 MB free, then re-confirmed
+      1638 MB free immediately before running anything -- both above the 1500 MB floor, cleared to proceed.
+      Ran `python -m scripts.test_discover_bridge_signals` (the untracked, unverified script + test from the
+      prior two passes) for the first time: 10 of 20 checks FAILED, not the clean pass the "WRITTEN, NOT YET
+      VERIFIED" note hoped for -- confirming that note was right to leave this unchecked. Found two real bugs,
+      both in test infrastructure/edge-case handling, NOT in bridge_discovery.py or any already-committed
+      module: (1) `test_discover_bridge_signals.py`'s `FakeAcris._dispatch` for the ACRIS Parties dataset
+      returned party rows with no `document_id` key, so `fetch_parties_by_doc`/`fetch_lot_documents` in
+      `discover_bridge_signals.py` (both correctly keying on `row.get("document_id")`, matching what real
+      ACRIS Parties rows actually carry since it's in `$select`) silently dropped every party on every
+      candidate -- prefilter_survivors stayed 0 no matter what the fixture set up, masking every downstream
+      check. Fixed the fake to attach `{"document_id": i, **p}` per row, matching the real dataset's contract.
+      (2) `discover_bridge_signals.py::run()` clamped `deadline = time.monotonic() + max(0.0, deadline_s)`,
+      so a caller passing a negative `deadline_s` (the "deadline already in the past" test's whole premise)
+      got a deadline of exactly "now" instead of the past -- a race against timer resolution, not a real
+      deadline-exceeded case, and it lost that race in this run (`deadline_hit` stayed False, the BBL loop
+      ran to completion, the signal fired). Removed the clamp (`deadline = time.monotonic() + deadline_s`) so
+      a past deadline is genuinely in the past and the `if time.monotonic() > deadline` check inside the BBL
+      loop fires deterministically, not by timing luck. Diagnosed each by calling `prefilter()`,
+      `fetch_parties_by_doc()`, and `fetch_mtge_candidates()` directly against hand-built fixtures to bisect
+      where the chain lost data, rather than guessing from the failure list. After both fixes: re-ran
+      `python -m scripts.test_discover_bridge_signals` -- "all checks passed", exit 0 (all 20 checks,
+      including both load-bearing mutants). **Stopped here, not yet committed:** immediately after that clean
+      run, re-checked the RAM pre-flight before running `python -m pytest` and the full 11-prior-suite
+      regression this goal's own discipline requires before any commit -- `py -3 -I bin/agents/ram-floor.py
+      --check` now reported 560 MB free, sharply BELOW the 1500 MB floor (dropped from 1638 MB a few steps
+      earlier in this same pass -- the same volatile pattern every prior pass under this item has hit). Per
+      this goal's own established discipline (every prior below-floor reading has held, regardless of how
+      light the pending step looked), did not run pytest, did not run the broader regression, did not commit.
+      Both fixed files remain untracked in the worktree (`scripts/discover_bridge_signals.py`,
+      `scripts/test_discover_bridge_signals.py`), self-test-verified but not yet pytest-verified, not yet
+      committed. Main checkout at `Prop-Signal-AI` untouched throughout, still on `goal/2026-10-28-masterpiece`.
+      Next pass: re-run the RAM pre-flight first; if it clears, run `python -m pytest
+      scripts/test_discover_bridge_signals.py`, then re-run all 11 prior bridge-radar suites alongside it, and
+      only commit once everything is verified green together.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
