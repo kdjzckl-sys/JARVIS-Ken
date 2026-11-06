@@ -1,6 +1,6 @@
 {
   "_about": "Every startup project and idea Kenneth has, one entry each. The venture wheel (bin/wheel/venture-wheel.ps1) reads this live; /greenlight writes `council` back via tally.py --apply. Facts only: every status line cites its source. Stages: idea, research, prototype, validating, building, beta, live, parked, killed. `owner` is the OS whose console opens when Kenneth enters it from the wheel; a venture another OS owns opens THERE, not in ANVIL. Add one: new entry here + a folder os/forge/ventures/<id>/ (or pick '+ new idea' on the wheel).",
-  "updated": "2026-11-05",
+  "updated": "2026-11-06",
   "ventures": [
     {
       "id": "warrant",
@@ -594,6 +594,21 @@
         "source": "os/forge/ventures/ai-baby-reels/LAUNCH.md; JARVIS/wiki/raw/agents/ultron/2026-11-04-ai-baby-reels-poster.md"
       },
       "kill_check": "2026-11-18"
+    },
+    {
+      "id": "ai-job-security-channel",
+      "name": "AI Job Security Channel (working name)",
+      "one_liner": "Faceless channel on keeping your job alongside AI: every lesson does one real task manually, then with AI, then AI + human verification",
+      "owner": "forge",
+      "stage": "idea",
+      "home": [
+        "os/forge/ventures/ai-job-security-channel/"
+      ],
+      "status": {
+        "date": "2026-11-06",
+        "fact": "Logged from Kenneth's ask. Nothing built, no research run, $0. WF-B staged behind the RAM/disk gate.",
+        "source": "os/forge/ventures/ai-job-security-channel/BRIEF.md; inbox/routed/2026-11-06-overnight-three-workflows.md"
+      }
     }
   ]
 }

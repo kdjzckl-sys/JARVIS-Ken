@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+  <feed xmlns="http://www.w3.org/2005/Atom">
+    <author>
+      <email>webmaster@sec.gov</email>
+      <name>Webmaster</name>
+    </author>
+    <company-info>
+      <addresses>
+        <address type="mailing">
+          <city>NEW YORK</city>
+          <state>NY</state>
+          <street1>1120 AVENUE OF THE AMERICAS</street1>
+          <street2>14TH FLOOR</street2>
+          <zip>10036</zip>
+        </address>
+        <address type="business">
+          <city>NEW YORK</city>
+          <phone>212-390-0904</phone>
+          <state>NY</state>
+          <street1>1120 AVENUE OF AMERICAS</street1>
+          <street2>14TH FLOOR</street2>
+          <zip>10036</zip>
+        </address>
+      </addresses>
+      <cik>0001649283</cik>
+      <cik-href>https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001649283&amp;owner=include&amp;count=10</cik-href>
+      <conformed-name>OUTSET GLOBAL TRADING LIMITED</conformed-name>
+      <fiscal-year-end>1231</fiscal-year-end>
+      <state-location>NY</state-location>
+      <state-location-href>https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;State=NY&amp;owner=include&amp;count=10</state-location-href>
+      <state-of-incorporation>XX</state-of-incorporation>
+    </company-info>
+    <entry>
+      <category label="form type" scheme="https://www.sec.gov/" term="X-17A-5" />
+      <content type="text/xml">
+        <accession-number>0001649283-26-000004</accession-number>
+        <act>34</act>
+        <file-number>008-69657</file-number>
+        <file-number-href>https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;filenum=008-69657&amp;owner=include&amp;count=10</file-number-href>
+        <filing-date>2026-04-17</filing-date>
+        <filing-href>https://www.sec.gov/Archives/edgar/data/1649283/000164928326000004/0001649283-26-000004-index.htm</filing-href>
+        <filing-type>X-17A-5</filing-type>
+        <film-number>26870746</film-number>
+        <form-name>FOCUS Report</form-name>
+        <size>1 MB</size>
+      </content>
+      <id>urn:tag:sec.gov,2008:accession-number=0001649283-26-000004</id>
+      <link href="https://www.sec.gov/Archives/edgar/data/1649283/000164928326000004/0001649283-26-000004-index.htm" rel="alternate" type="text/html" />
+      <summary type="html"> &lt;b&gt;Filed:&lt;/b&gt; 2026-04-17 &lt;b&gt;AccNo:&lt;/b&gt; 0001649283-26-000004 &lt;b&gt;Size:&lt;/b&gt; 1 MB</summary>
+      <title>X-17A-5  - FOCUS Report</title>
+      <updated>2026-04-17T12:56:40-04:00</updated>
+    </entry>
+    <entry>
+      <category label="form type" scheme="https://www.sec.gov/" term="X-17A-5" />
+      <content type="text/xml">
+        <accession-number>9999999997-23-002617</accession-number>
+        <act>34</act>
+        <file-number>008-69657</file-number>
+        <file-number-href>https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;filenum=008-69657&amp;owner=include&amp;count=10</file-number-href>
+        <filing-date>2023-03-06</filing-date>
+        <filing-href>https://www.sec.gov/Archives/edgar/data/1649283/999999999723002617/9999999997-23-002617-index.htm</filing-href>
+        <filing-type>X-17A-5</filing-type>
+        <film-number>23000469</film-number>
+        <form-name>FOCUS Report</form-name>
+        <size>1 KB</size>
+      </content>
+      <id>urn:tag:sec.gov,2008:accession-number=9999999997-23-002617</id>
+      <link href="https://www.sec.gov/Archives/edgar/data/1649283/999999999723002617/9999999997-23-002617-index.htm" rel="alternate" type="text/html" />
+      <summary type="html">&lt;b&gt;Film#:&lt;/b&gt; 23000469  &lt;b&gt;Filed:&lt;/b&gt; 2023-03-06 &lt;b&gt;AccNo:&lt;/b&gt; 9999999997-23-002617 &lt;b&gt;Size:&lt;/b&gt; 1 KB</summary>
+      <title>X-17A-5 [Paper] - FOCUS Report</title>
+      <updated>2023-05-10T11:21:53-04:00</updated>
+    </entry>
+    <entry>
+      <category label="form type" scheme="https://www.sec.gov/" term="X-17A-5" />
+      <content type="text/xml">
+        <accession-number>9999999997-23-001305</accession-number>
+        <act>34</act>
+        <file-number>008-69657</file-number>
+        <file-number-href>https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;filenum=008-69657&amp;owner=include&amp;count=10</file-number-href>
+        <filing-date>2022-03-04</filing-date>
+        <filing-href>https://www.sec.gov/Archives/edgar/data/1649283/999999999723001305/9999999997-23-001305-index.htm</filing-href>
+        <filing-type>X-17A-5</filing-type>
+        <film-number>22007915</film-number>
+        <form-name>FOCUS Report</form-name>
+        <size>1 KB</size>
+      </content>
+      <id>urn:tag:sec.gov,2008:accession-number=9999999997-23-001305</id>
+      <link href="https://www.sec.gov/Archives/edgar/data/1649283/999999999723001305/9999999997-23-001305-index.htm" rel="alternate" type="text/html" />
+      <summary type="html">&lt;b&gt;Film#:&lt;/b&gt; 22007915  &lt;b&gt;Filed:&lt;/b&gt; 2022-03-04 &lt;b&gt;AccNo:&lt;/b&gt; 9999999997-23-001305 &lt;b&gt;Size:&lt;/b&gt; 1 KB</summary>
+      <title>X-17A-5 [Paper] - FOCUS Report</title>
+      <updated>2023-04-03T12:31:06-04:00</updated>
+    </entry>
+    <entry>
+      <category label="form type" scheme="https://www.sec.gov/" term="X-17A-5" />
+      <content type="text/xml">
+        <accession-number>9999999997-23-001204</accession-number>
+        <act>34</act>
+        <file-number>008-69657</file-number>
+        <file-number-href>https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;filenum=008-69657&amp;owner=include&amp;count=10</file-number-href>
+        <filing-date>2021-03-05</filing-date>
+        <filing-href>https://www.sec.gov/Archives/edgar/data/1649283/999999999723001204/9999999997-23-001204-index.htm</filing-href>
+        <filing-type>X-17A-5</filing-type>
+        <film-number>21005194</film-number>
+        <form-name>FOCUS Report</form-name>
+        <size>1 KB</size>
+      </content>
+      <id>urn:tag:sec.gov,2008:accession-number=9999999997-23-001204</id>
+      <link href="https://www.sec.gov/Archives/edgar/data/1649283/999999999723001204/9999999997-23-001204-index.htm" rel="alternate" type="text/html" />
+      <summary type="html">&lt;b&gt;Film#:&lt;/b&gt; 21005194  &lt;b&gt;Filed:&lt;/b&gt; 2021-03-05 &lt;b&gt;AccNo:&lt;/b&gt; 9999999997-23-001204 &lt;b&gt;Size:&lt;/b&gt; 1 KB</summary>
+      <title>X-17A-5 [Paper] - FOCUS Report</title>
+      <updated>2023-03-29T17:26:21-04:00</updated>
+    </entry>
+    <entry>
+      <category label="form type" scheme="https://www.sec.gov/" term="X-17A-5" />
+      <content type="text/xml">
+        <accession-number>9999999997-23-001106</accession-number>
+        <act>34</act>
+        <file-number>008-69657</file-number>
+        <file-number-href>https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;filenum=008-69657&amp;owner=include&amp;count=10</file-number-href>
+        <filing-date>2020-03-05</filing-date>
+        <filing-href>https://www.sec.gov/Archives/edgar/data/1649283/999999999723001106/9999999997-23-001106-index.htm</filing-href>
+        <filing-type>X-17A-5</filing-type>
+        <film-number>20016316</film-number>
+        <form-name>FOCUS Report</form-name>
+        <size>1 KB</size>
+      </content>
+      <id>urn:tag:sec.gov,2008:accession-number=9999999997-23-001106</id>
+      <link href="https://www.sec.gov/Archives/edgar/data/1649283/999999999723001106/9999999997-23-001106-index.htm" rel="alternate" type="text/html" />
+      <summary type="html">&lt;b&gt;Film#:&lt;/b&gt; 20016316  &lt;b&gt;Filed:&lt;/b&gt; 2020-03-05 &lt;b&gt;AccNo:&lt;/b&gt; 9999999997-23-001106 &lt;b&gt;Size:&lt;/b&gt; 1 KB</summary>
+      <title>X-17A-5 [Paper] - FOCUS Report</title>
+      <updated>2023-03-22T20:17:29-04:00</updated>
+    </entry>
+    <entry>
+      <category label="form type" scheme="https://www.sec.gov/" term="X-17A-5" />
+      <content type="text/xml">
+        <accession-number>9999999997-19-001622</accession-number>
+        <act>34</act>
+        <file-number>008-69657</file-number>
+        <file-number-href>https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;filenum=008-69657&amp;owner=include&amp;count=10</file-number-href>
+        <filing-date>2019-03-01</filing-date>
+        <filing-href>https://www.sec.gov/Archives/edgar/data/1649283/999999999719001622/9999999997-19-001622-index.htm</filing-href>
+        <filing-type>X-17A-5</filing-type>
+        <film-number>19003276</film-number>
+        <form-name>FOCUS Report</form-name>
+        <size>1 KB</size>
+      </content>
+      <id>urn:tag:sec.gov,2008:accession-number=9999999997-19-001622</id>
+      <link href="https://www.sec.gov/Archives/edgar/data/1649283/999999999719001622/9999999997-19-001622-index.htm" rel="alternate" type="text/html" />
+      <summary type="html">&lt;b&gt;Film#:&lt;/b&gt; 19003276  &lt;b&gt;Filed:&lt;/b&gt; 2019-03-01 &lt;b&gt;AccNo:&lt;/b&gt; 9999999997-19-001622 &lt;b&gt;Size:&lt;/b&gt; 1 KB</summary>
+      <title>X-17A-5 [Paper] - FOCUS Report</title>
+      <updated>2019-03-20T12:29:40-04:00</updated>
+    </entry>
+    <entry>
+      <category label="form type" scheme="https://www.sec.gov/" term="X-17A-5" />
+      <content type="text/xml">
+        <accession-number>0001649283-18-000001</accession-number>
+        <act>34</act>
+        <file-number>008-69657</file-number>
+        <file-number-href>https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;filenum=008-69657&amp;owner=include&amp;count=10</file-number-href>
+        <filing-date>2018-02-27</filing-date>
+        <filing-href>https://www.sec.gov/Archives/edgar/data/1649283/000164928318000001/0001649283-18-000001-index.htm</filing-href>
+        <filing-type>X-17A-5</filing-type>
+        <film-number>18647135</film-number>
+        <form-name>FOCUS Report</form-name>
+        <size>4 MB</size>
+      </content>
+      <id>urn:tag:sec.gov,2008:accession-number=0001649283-18-000001</id>
+      <link href="https://www.sec.gov/Archives/edgar/data/1649283/000164928318000001/0001649283-18-000001-index.htm" rel="alternate" type="text/html" />
+      <summary type="html"> &lt;b&gt;Filed:&lt;/b&gt; 2018-02-27 &lt;b&gt;AccNo:&lt;/b&gt; 0001649283-18-000001 &lt;b&gt;Size:&lt;/b&gt; 4 MB</summary>
+      <title>X-17A-5  - FOCUS Report</title>
+      <updated>2018-02-27T18:30:15-05:00</updated>
+    </entry>
+    <entry>
+      <category label="form type" scheme="https://www.sec.gov/" term="X-17A-5/A" />
+      <content type="text/xml">
+        <accession-number>0001649283-17-000004</accession-number>
+        <act>34</act>
+        <amend>[Amend]</amend>
+        <file-number>008-69657</file-number>
+        <file-number-href>https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;filenum=008-69657&amp;owner=include&amp;count=10</file-number-href>
+        <filing-date>2017-05-12</filing-date>
+        <filing-href>https://www.sec.gov/Archives/edgar/data/1649283/000164928317000004/0001649283-17-000004-index.htm</filing-href>
+        <filing-type>X-17A-5/A</filing-type>
+        <film-number>17836884</film-number>
+        <form-name>FOCUS Report</form-name>
+        <size>4 MB</size>
+      </content>
+      <id>urn:tag:sec.gov,2008:accession-number=0001649283-17-000004</id>
+      <link href="https://www.sec.gov/Archives/edgar/data/1649283/000164928317000004/0001649283-17-000004-index.htm" rel="alternate" type="text/html" />
+      <summary type="html"> &lt;b&gt;Filed:&lt;/b&gt; 2017-05-12 &lt;b&gt;AccNo:&lt;/b&gt; 0001649283-17-000004 &lt;b&gt;Size:&lt;/b&gt; 4 MB</summary>
+      <title>X-17A-5/A [Amend]  - FOCUS Report</title>
+      <updated>2017-05-12T10:32:48-04:00</updated>
+    </entry>
+    <entry>
+      <category label="form type" scheme="https://www.sec.gov/" term="X-17A-5" />
+      <content type="text/xml">
+        <accession-number>0001082414-17-000002</accession-number>
+        <act>34</act>
+        <file-number>008-69657</file-number>
+        <file-number-href>https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;filenum=008-69657&amp;owner=include&amp;count=10</file-number-href>
+        <filing-date>2017-02-27</filing-date>
+        <filing-href>https://www.sec.gov/Archives/edgar/data/1649283/000108241417000002/0001082414-17-000002-index.htm</filing-href>
+        <filing-type>X-17A-5</filing-type>
+        <film-number>17640702</film-number>
+        <form-name>FOCUS Report</form-name>
+        <size>4 MB</size>
+      </content>
+      <id>urn:tag:sec.gov,2008:accession-number=0001082414-17-000002</id>
+      <link href="https://www.sec.gov/Archives/edgar/data/1649283/000108241417000002/0001082414-17-000002-index.htm" rel="alternate" type="text/html" />
+      <summary type="html"> &lt;b&gt;Filed:&lt;/b&gt; 2017-02-27 &lt;b&gt;AccNo:&lt;/b&gt; 0001082414-17-000002 &lt;b&gt;Size:&lt;/b&gt; 4 MB</summary>
+      <title>X-17A-5  - FOCUS Report</title>
+      <updated>2017-02-27T13:21:04-05:00</updated>
+    </entry>
+    <id>https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001649283</id>
+    <link href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001649283&amp;type=X-17A-5&amp;owner=include&amp;start=0&amp;count=10" rel="alternate" type="text/html" />
+    <link href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001649283&amp;type=X-17A-5&amp;owner=include&amp;start=0&amp;count=10&amp;output=atom" rel="self" type="application/atom+xml" />
+    <title>OUTSET GLOBAL TRADING LIMITED  (0001649283)</title>
+    <updated>2026-11-06T08:07:07-05:00</updated>
+  </feed>

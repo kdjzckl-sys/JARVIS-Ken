@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/seventeenafiler" xmlns:com="http://www.sec.gov/edgar/common">
+  <headerData>
+    <submissionType>X-17A-5</submissionType>
+    <filerInfo>
+      <filer>
+        <filerCredentials>
+          <filerCik>0001649283</filerCik>
+          <filerCcc>XXXXXXXX</filerCcc>
+        </filerCredentials>
+      </filer>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <returnCopyFlag>true</returnCopyFlag>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <submissionInformation>
+      <periodBegin>01-01-2025</periodBegin>
+      <periodEnd>12-31-2025</periodEnd>
+      <typeOfRegistrant>
+        <typeOfBDRegistrant>Broker-dealer</typeOfBDRegistrant>
+      </typeOfRegistrant>
+      <materialWeakness>N</materialWeakness>
+    </submissionInformation>
+    <registrantIdentification>
+      <brokerDealerName>OUTSET GLOBAL TRADING LIMITED</brokerDealerName>
+      <businessAddress>
+        <com:street1>1120 AVENUE OF AMERICAS</com:street1>
+        <com:street2>14TH FLOOR</com:street2>
+        <com:city>NEW YORK</com:city>
+        <com:stateOrCountry>NY</com:stateOrCountry>
+        <com:zipCode>10036</com:zipCode>
+      </businessAddress>
+      <contactPersonName>richard leighton</contactPersonName>
+      <contactPersonPhoneNumber>3323454559</contactPersonPhoneNumber>
+    </registrantIdentification>
+    <accountantIdentification>
+      <accountantName>Ryan &amp; Juraska LLP</accountantName>
+      <accountantAddress>
+        <com:street1>141 W Jackson Blvd, Ste 2250</com:street1>
+        <com:city>Chicago</com:city>
+        <com:stateOrCountry>IL</com:stateOrCountry>
+        <com:zipCode>60604</com:zipCode>
+      </accountantAddress>
+      <accountantType>Certified Public Accountant</accountantType>
+    </accountantIdentification>
+    <oathSignature>
+      <signPersonName>richard leighton</signPersonName>
+      <entityName>OUTSET GLOBAL TRADING LIMITED</entityName>
+      <signDate>12-31-2025</signDate>
+      <signature>richard leighton</signature>
+      <oathTitle>US CFO / FINOP</oathTitle>
+    </oathSignature>
+  </formData>
+</edgarSubmission>
