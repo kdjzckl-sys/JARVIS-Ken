@@ -1,0 +1,46 @@
+{
+  "_comment": "Token-budget facts per model, MEASURED, for the apply step (fleet seats and cockpit routes). Rule: a model may go on a route only if the route's cap >= min_cap for that route's ANSWER SHAPE. A thinking model spends hidden reasoning tokens first; if the cap runs out there, the caller gets HTTP 200 with empty content. Why this file exists: on 2026-11-06 two finance 10/10s (benched at 2,048 tokens) were applied to cockpit routes capped at 700-1,100 and returned empty content; JARVIS reverted within minutes. Re-measure with `node bin/modellab/bench.mjs --max-tokens <the route's cap>` plus a probe in the route's answer shape. Never copy a number from a different shape.",
+  "measured": "2026-11-06",
+  "shapes": {
+    "one_number": "finance family, 'final number only' (bench runtime/modellab/bench/2026-11-06T22-44-47, cap 1100, n=2 per task)",
+    "lesson": "explain in a few short paragraphs + show arithmetic + final number (scratchpad route_budget probe, caps 700/1100/1400/1700/2400, n=1 per cap)"
+  },
+  "models": {
+    "nvidia:google/diffusiongemma-26b-a4b-it": {
+      "thinking": false, "min_cap": { "one_number": 8, "lesson": 700 },
+      "finance_det": "7/10 at cap 1100 (put-call parity wrong; convexity wrong once)", "latency": "0.4-2.5 s",
+      "note": "No hidden reasoning, so it never starves; it does slip on arithmetic. On the Desk, Kenny /markets and lambo scripts today."
+    },
+    "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b": {
+      "thinking": true, "min_cap": { "one_number": 899, "lesson": 1700 },
+      "starved_at": { "lesson": [700, 1100, 1400] }, "think_tokens": { "lesson": "1,170-1,400+" },
+      "finance_det": "10/10 at cap 1100", "latency": "4 s one number, 10-20 s lesson",
+      "note": "Ratified for the Desk + Kenny 2026-11-06 and reverted the same hour: empty content at the 700-1,100 caps. JARVIS measured: enable_thinking:false makes it fast and WRONG on parity; 'detailed thinking off' in the system prompt still thinks but finished correctly inside 700 (one probe)."
+    },
+    "nvidia:mistralai/mistral-large-4-1t-a52b": {
+      "thinking": true, "min_cap": { "one_number": 470, "lesson": null },
+      "starved_at": { "lesson": [700, 1100, 1700] }, "answered_at": { "lesson": [1400, 2400] },
+      "finance_det": "10/10 at cap 1100", "latency": "6.6 s one number, 35-86 s lesson",
+      "note": "No reliable lesson cap: it starved at 1,700 after answering at 1,400. Too slow for anything interactive."
+    },
+    "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
+      "thinking": true, "min_cap": { "one_number": 532, "lesson": null },
+      "finance_det": "10/10 at cap 1100", "latency": "3-4.5 s one number, 18-38 s tails",
+      "note": "Lesson shape not measured."
+    },
+    "gemini:gemini-2.5-flash": {
+      "thinking": true, "min_cap": { "one_number": null, "lesson": 1100 },
+      "cut_at": { "lesson": [700] }, "think_tokens": { "lesson": 695 },
+      "finance_det": "10/10 at cap 1100", "latency": "2.2 s one number, 5 s lesson",
+      "note": "Free tier hit 429 within minutes of benching; it trains on input on the free tier."
+    },
+    "gemini:gemini-3.5-flash": {
+      "thinking": true, "min_cap": { "one_number": null, "lesson": null },
+      "finance_det": "9/9 at cap 1100", "latency": "2.2 s",
+      "note": "Lesson shape unmeasured (429 on every call). It returns empty at a 16-token cap."
+    },
+    "gemini:gemini-3.5-flash-lite": {
+      "thinking": false, "finance_det": "6/10 at cap 1100", "latency": "0.6 s"
+    }
+  }
+}

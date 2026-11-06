@@ -111,7 +111,13 @@ for (const r of results) {
     s.scored++;
     continue;
   }
-  if (r.ok && r.pass && r.outTok) m.maxOutPass = Math.max(m.maxOutPass || 0, r.outTok);
+  if (r.ok && r.pass && r.outTok != null) {
+    // Gemini reports thinking OUTSIDE candidatesTokenCount; OpenAI-shape completion_tokens already includes it.
+    const think = r.thinkTok ?? (r.reasoningChars ? Math.round(r.reasoningChars / 4) : 0);
+    const total = r.outTok + (r.provider === 'gemini' ? (r.thinkTok || 0) : 0);
+    m.maxOutPass = Math.max(m.maxOutPass || 0, total);
+    m.maxThink = Math.max(m.maxThink || 0, think);
+  }
 
   if (!r.ok) {
     m.errors++;
@@ -192,7 +198,8 @@ for (const [ref, fams] of Object.entries(agg)) {
       median_ms: med,
       // Budget facts the apply step must check against the CALLER's cap, never assume.
       thinking: Boolean(m.thinking),
-      min_tokens: m.maxOutPass || null,       // most completion tokens any PASS needed (a floor for the caller's cap)
+      min_tokens: m.maxOutPass || null,       // most completion tokens any PASS needed, thinking included (a floor for the caller's cap)
+      think_tokens: m.maxThink || null,       // hidden reasoning alone: a route's cap must cover this PLUS its own answer length
       benched_caps: m.caps || null,
       starved: m.starved || 0,
       barred: barred.length ? barred : null,
@@ -220,7 +227,7 @@ for (const fam of famOrder) {
       row.unscored ? `${row.unscored} UNSCORED` : null,
       `rel ${(row.reliability * 100).toFixed(0)}%`,
       row.median_ms != null ? `${row.median_ms}ms` : null,
-      row.thinking ? `THINKS, needs >=${row.min_tokens ?? '?'} tok` : (row.min_tokens ? `<=${row.min_tokens} tok` : null),
+      row.thinking ? `THINKS ~${row.think_tokens ?? '?'} tok hidden; a pass used up to ${row.min_tokens ?? '?'}` : (row.min_tokens ? `<=${row.min_tokens} tok` : null),
       row.benched_caps ? `cap ${row.benched_caps.join('/')}` : null,
     ].filter(Boolean).join('  ');
     const flag = row.barred ? `  BARRED: ${row.barred.join('; ')}` : '';

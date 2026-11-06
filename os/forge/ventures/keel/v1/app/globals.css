@@ -461,7 +461,9 @@ a.btn { text-decoration: none; }
 
 .foot { margin-top: var(--k-space-6); font-size: var(--k-text-meta); color: var(--k-ink-2); max-width: 72ch; }
 .foot-links { margin-top: var(--k-space-2); display: flex; flex-wrap: wrap; gap: 0 var(--k-space-5); }
-.foot-links .inline-link { display: inline-flex; align-items: center; min-height: var(--k-touch); }
+.foot-links .inline-link { display: inline-flex; align-items: center; justify-content: center; min-height: var(--k-touch); min-width: var(--k-touch); }
+/* A link inside a sentence on a settings screen: a 48px box (measured: it was 20px tall). */
+.set-line .inline-link { display: inline-flex; align-items: center; min-height: var(--k-touch); }
 
 /* ---------------------------------------------------------------- links, docs, profile */
 /* Links are ink with an underline. Never brass. */
