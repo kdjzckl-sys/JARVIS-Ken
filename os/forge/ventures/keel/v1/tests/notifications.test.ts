@@ -228,6 +228,23 @@ describe("scheduled pushes against the database", () => {
     expect(await count(db, "select delivered as n from keel.notification_log where user_id = $1 and kind = 'morning_brief'", [a.userId])).toBe(1);
   });
 
+  it("two overlapping crons send the brief once: the claim, not the earlier read, decides", async () => {
+    const db = await db0();
+    const a = await makeUser(db, "a@example.com");
+    await subscribePush(db, a.userId);
+    await seedDecision(db, a.userId);
+    const t = new RecordingTransport();
+    const sender = new PushSender(t);
+    const env = {} as NodeJS.ProcessEnv;
+    const [r1, r2, r3] = await Promise.all([
+      runScheduledNotifications(db, sender, T0, { env }),
+      runScheduledNotifications(db, sender, T0, { env }),
+      runScheduledNotifications(db, sender, T0, { env }),
+    ]);
+    expect(r1.sent.length + r2.sent.length + r3.sent.length).toBe(1);
+    expect(t.sent).toHaveLength(1);
+  });
+
   it("respects the switch and quiet hours read from the user's own row", async () => {
     const db = await db0();
     const a = await makeUser(db, "a@example.com");

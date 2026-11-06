@@ -1,0 +1,693 @@
+# S&T workbook: interview knowledge for Belfort
+
+Exported 2026-11-06 from `os/career/st-workbook/ST-Recruiting-Workbook.xlsx` by `os/career/interview-lab/export_workbook.py`. Do not edit by hand; re-run the exporter after the workbook changes. Other people's names, emails and phones are redacted; the recruiting tabs are never exported.
+
+## Question Bank (hand-written, with answer keys) (83)
+
+- **Q1 [Fit, 1]** Walk me through your resume.
+  - Testing: Can you tell a 60-90 second story that ends at S&T, not a chronological list.
+  - A strong answer hits: Hook (Math Finance at Seton Hall) -> 2-3 proof points that point at markets (Hall Street Fund pitch, sector book, M&A sourcing internship, building Auctus) -> the through-line (you like fast, priced, quantitative decisions) -> why this desk now. Under 90 seconds.
+  - Red flags: Reads the resume line by line; over 2 minutes; ends without saying why S&T.
+- **Q2 [Fit, 1]** Why sales & trading and not investment banking?
+  - Testing: Do you understand the actual day-to-day difference, or is S&T your IB fallback.
+  - A strong answer hits: Specific contrast: real-time feedback and P&L vs. months-long deal cycles; risk taken on the bank's book vs. advisory fees; you've seen both (M&A sourcing internship) and you chose the faster loop. One concrete moment that made you choose.
+  - Red flags: 'I like fast-paced environments' with nothing behind it; trashing IB.
+- **Q3 [Fit, 1]** Why sales vs. trading? Which seat do you want?
+  - Testing: Self-awareness and knowledge of the two seats.
+  - A strong answer hits: Pick one and defend it. Sales = client relationships, idea generation, explaining the market to a PM; Trading = pricing, risk management, inventory. Tie to evidence of your own (e.g. Auctus outbound = sales instinct; pricing/quant work = trading). Show you would be useful in either.
+  - Red flags: 'Whatever you need' with no preference; can't describe what a salesperson does all day.
+- **Q4 [Fit, 1]** Why J.P. Morgan?
+  - Testing: Did you do firm-specific homework and talk to people there.
+  - A strong answer hits: Name people you spoke with and what they told you; balance-sheet strength / fortress balance sheet lets the markets business keep making prices in stress; leading market share in FICC and equities markets revenue (verify current league tables before the interview); a specific desk you want and why.
+  - Red flags: Generic 'prestigious / great culture'; no names; facts you can't back up.
+- **Q5 [Fit, 2]** Why asset management vs. a sell-side trading seat?
+  - Testing: Do you know buy-side vs. sell-side.
+  - A strong answer hits: Sell-side makes markets and provides liquidity to clients; buy-side (JPM AM) trades to implement a PM's portfolio decisions - execution quality, minimizing market impact, best execution. State which fits you and why.
+  - Red flags: Thinks buy-side traders take prop risk like a hedge fund.
+- **Q6 [Fit, 1]** Tell me about a time you failed.
+  - Testing: Ownership and learning loop - the core trader trait.
+  - A strong answer hits: Real failure with a number (e.g. 50 cold emails, 1 reply - and what you changed: verified addresses, specific ask, follow-ups). STAR, 60 seconds, end on the measured change.
+  - Red flags: Fake failure ('I work too hard'); blames others; no lesson.
+- **Q7 [Fit, 2]** Tell me about a time you took a risk.
+  - Testing: Risk appetite and judgment - did you size it.
+  - A strong answer hits: A bet with a defined downside you chose to take (starting Auctus, a position in your sector book). Say what you risked, what you'd have done if wrong, and the outcome.
+  - Red flags: A reckless risk with no thought about downside.
+- **Q8 [Fit, 1]** What do you do outside of school?
+  - Testing: Are you interesting and will you survive 12 hours next to me.
+  - A strong answer hits: Two real things with depth (training/sprinting/lacrosse; building Alt. Ego). Connect one to a desk trait (discipline, competition) without forcing it.
+  - Red flags: 'Hanging out with friends'; a list of 6 things with no depth.
+- **Q9 [Fit, 2]** You're a sophomore / younger than the class. Why should we take you now?
+  - Testing: Can you reframe class year as an advantage.
+  - A strong answer hits: Concede it plainly, then evidence: you have already done what juniors do (live pitch, internship, ran a book, built companies); you're recruiting earlier because you're committed to this seat.
+  - Red flags: Getting defensive; lying about grad year (never).
+- **Q10 [Fit, 2]** What's the hardest thing about this job, and why will you be good at it?
+  - Testing: Realism.
+  - A strong answer hits: Hours start pre-open; you're wrong often and must cut losses fast; you're judged daily. Give evidence you handle being wrong publicly (sprint times, cold-call rejection rate).
+  - Red flags: Romanticized view of trading.
+- **Q11 [Markets, 1]** Pitch me a stock.
+  - Testing: Thesis structure, variant view, catalyst, risk.
+  - A strong answer hits: Name + 1-line thesis -> why the market is wrong (variant view) -> 2-3 drivers with numbers -> catalyst with a date -> valuation (multiple vs. peers) -> what kills the thesis / where you'd stop out. 2 minutes max.
+  - Red flags: Describes the company instead of the trade; no catalyst; no downside.
+- **Q12 [Markets, 1]** Pitch me a trade that's not a single stock (rates, FX, commodity, or a spread).
+  - Testing: Can you think beyond long equities - essential for S&T.
+  - A strong answer hits: Instrument + direction + entry level + target + stop + catalyst + carry (do you get paid or pay to wait?). Example structure: curve steepener, long a currency vs. another into a central-bank divergence. Must know the current levels before saying it.
+  - Red flags: No levels; doesn't know what carry is on the trade.
+- **Q13 [Markets, 1]** Where is the S&P 500, the 10-year Treasury yield, and WTI crude right now?
+  - Testing: Do you read the tape every morning.
+  - A strong answer hits: Levels within a reasonable band, plus the direction of the last week and one reason why. Check :3001/markets the morning of.
+  - Red flags: Not knowing within a reasonable range. Instant ding.
+- **Q14 [Markets, 2]** What did the Fed do at its last meeting and what's priced for the next one?
+  - Testing: Macro literacy and knowing market pricing vs. opinion.
+  - A strong answer hits: Decision + dot/statement tone + what fed funds futures imply for the next meeting (probability) + your view of whether the market is right. Use /fed for the reaction-function read.
+  - Red flags: Confuses the Fed with Treasury; no idea what's priced.
+- **Q15 [Markets, 2]** What's the shape of the yield curve right now and what is it telling you?
+  - Testing: Rates fundamentals.
+  - A strong answer hits: 2s10s spread level and sign; inverted = market expects cuts / slowdown; steepening from the front (bull steepener, cuts) vs. from the back (bear steepener, term premium / supply). State which is happening now.
+  - Red flags: Can't name the 2s10s spread or what inversion means.
+- **Q16 [Markets, 2]** Tell me about something you read in markets news this week that matters.
+  - Testing: Can you go from a headline to second-order effects.
+  - A strong answer hits: One story -> the first-order move -> the second-order trade (who else is affected, which asset class) -> what you'd watch next.
+  - Red flags: Recites a headline with no 'so what'.
+- **Q17 [Markets, 2]** If the jobs report comes in much hotter than expected, what happens to equities, the 2-year, the dollar, and gold?
+  - Testing: Cross-asset reaction-function thinking.
+  - A strong answer hits: Hot jobs -> fewer cuts priced -> front-end yields up (2y moves most) -> USD up -> gold down (higher real yields, stronger USD) -> equities ambiguous: growth good, rates bad; usually rate-sensitive growth names lag.
+  - Red flags: Says 'stocks go up because the economy is good' without the rates channel.
+- **Q18 [Markets, 3]** What's the relationship between real yields and gold / long-duration tech?
+  - Testing: Discount-rate intuition.
+  - A strong answer hits: Gold has no yield, so higher real yields raise its opportunity cost; long-duration equities (cash flows far out) are more sensitive to the discount rate, so rising real yields compress their multiples.
+  - Red flags: Confuses nominal and real.
+- **Q19 [Markets, 2]** What is VIX and what does it mean when it's high?
+  - Testing: Basic vol literacy.
+  - A strong answer hits: Implied vol of 30-day S&P 500 options (from SPX option prices), annualized. High = market paying up for protection; roughly VIX/sqrt(12) ~ expected 1-month move %. Spikes in selloffs; equity-vol correlation is negative.
+  - Red flags: Calls it 'the fear index' with nothing else.
+- **Q20 [Markets, 3]** Which asset class would you want to trade and what moves it?
+  - Testing: Depth in at least one area.
+  - A strong answer hits: Pick one (e.g. rates): drivers = Fed path, inflation data, Treasury supply/auctions, term premium, risk sentiment. Name the key data releases and one current theme.
+  - Red flags: Picks one and can't name drivers.
+- **Q21 [Rates, 1]** What happens to bond prices when yields rise? Why?
+  - Testing: Absolute basics.
+  - A strong answer hits: Prices fall. Fixed coupons are worth less when new bonds pay more; price = PV of cash flows discounted at the yield.
+  - Red flags: Hesitation.
+- **Q22 [Rates, 2]** What is duration? What's DV01?
+  - Testing: Core rates risk measure.
+  - A strong answer hits: Modified duration = % price change for a 1% (100bp) yield change. DV01 = dollar price change for a 1bp move = Mod Dur x Price x 0.0001 (x notional). Longer maturity / lower coupon = higher duration.
+  - Red flags: Only knows Macaulay as 'weighted average time' and can't apply it.
+- **Q23 [Rates, 2]** A bond has modified duration 7. Yields rise 50bp. Roughly what happens to price?
+  - Testing: Applying duration.
+  - A strong answer hits: ~ -7 x 0.50% = -3.5%. Mention convexity makes the actual loss slightly smaller.
+  - Red flags: Can't do it in 5 seconds.
+- **Q24 [Rates, 2]** What is convexity and why do investors like positive convexity?
+  - Testing: Second-order rates risk.
+  - A strong answer hits: Curvature of price-yield. Positive convexity: price rises more when yields fall than it falls when yields rise. Callable bonds / MBS have negative convexity (prepayments).
+  - Red flags: Can't connect to MBS.
+- **Q25 [Rates, 2]** What's a repo and why does it matter?
+  - Testing: Funding plumbing.
+  - A strong answer hits: Sale of a security with agreement to repurchase = collateralized loan. How dealers fund inventory; SOFR is based on overnight Treasury repo. Stress in repo = funding stress across markets.
+  - Red flags: Never heard of it.
+- **Q26 [Rates, 3]** Explain an interest rate swap. Who uses one and why?
+  - Testing: Derivatives fundamentals.
+  - A strong answer hits: Exchange fixed for floating (SOFR) on a notional. A corporate with floating debt pays fixed to lock its cost; a bank receives fixed to add duration. Swap spread = swap rate minus Treasury yield.
+  - Red flags: Thinks notional is exchanged.
+- **Q27 [Rates, 3]** Construct a 2s10s steepener. When would you put it on?
+  - Testing: Curve trading + DV01 neutrality.
+  - A strong answer hits: Long 2y / short 10y, DV01-weighted (more 2y notional) so you're neutral to parallel moves. Put on when you expect cuts (front falls faster) or term premium to rise (back sells off).
+  - Red flags: Equal notional on both legs.
+- **Q28 [Rates, 2]** What's the difference between nominal and real yields, and what is a breakeven?
+  - Testing: Inflation literacy.
+  - A strong answer hits: Real yield = TIPS yield. Breakeven = nominal - real = market-implied inflation. Rising breakevens = inflation expectations up.
+  - Red flags: Mixes them up.
+- **Q29 [Credit, 2]** What is a credit spread and what widens it?
+  - Testing: Credit basics.
+  - A strong answer hits: Yield over a risk-free benchmark compensating default + liquidity risk. Widens on recession fears, weaker issuer fundamentals, risk-off flows, heavy supply. IG vs HY behave differently in stress.
+  - Red flags: No idea about IG/HY distinction.
+- **Q30 [Credit, 2]** What's a CDS?
+  - Testing: Credit derivatives.
+  - A strong answer hits: Protection buyer pays a running premium (spread) to the seller; seller pays par minus recovery on a credit event. Used to hedge or express a view on default risk without owning the bond. CDX/iTraxx are the indices.
+  - Red flags: Thinks it's only a 2008 thing.
+- **Q31 [Credit, 3]** Why might a company's bond and its stock move in different directions?
+  - Testing: Capital-structure thinking.
+  - A strong answer hits: Events that move value between stakeholders: a debt-funded buyback / LBO is good for equity and bad for bonds; deleveraging does the reverse. Equity is a call option on the firm's assets (Merton).
+  - Red flags: Assumes they always move together.
+- **Q32 [FX, 2]** What drives exchange rates?
+  - Testing: FX framework.
+  - A strong answer hits: Rate differentials (carry), growth differentials, current account/flows, risk sentiment (USD/JPY/CHF safe havens), central-bank policy, intervention.
+  - Red flags: Only 'supply and demand'.
+- **Q33 [FX, 2]** EUR/USD is 1.10. The euro strengthens 2%. New level? What does it mean for a US importer of European goods?
+  - Testing: Quote conventions.
+  - A strong answer hits: 1.10 x 1.02 = 1.122. EUR/USD quoted as USD per 1 EUR, so higher = stronger euro. US importer pays more dollars - worse for them.
+  - Red flags: Gets the direction of the quote wrong.
+- **Q34 [FX, 3]** What's covered interest parity? How do you price an FX forward?
+  - Testing: Forward pricing.
+  - A strong answer hits: F = S x (1 + r_quote x t) / (1 + r_base x t). The higher-yielding currency trades at a forward discount. Deviations = cross-currency basis.
+  - Red flags: Thinks the forward is a forecast of the spot.
+- **Q35 [FX, 2]** What's a carry trade and how does it blow up?
+  - Testing: Risk awareness.
+  - A strong answer hits: Borrow low-yielder, buy high-yielder, earn the differential. Blows up on sudden risk-off / unwinds when the funding currency rallies (e.g. yen carry unwinds).
+  - Red flags: Doesn't see the tail risk.
+- **Q36 [Options, 1]** What's a call option? A put?
+  - Testing: Basics.
+  - A strong answer hits: Call = right, not obligation, to buy at strike before/at expiry. Put = right to sell. Buyer pays premium; max loss = premium.
+  - Red flags: Confuses buyer/seller obligations.
+- **Q37 [Options, 2]** What are the main factors in an option's price?
+  - Testing: Black-Scholes inputs.
+  - A strong answer hits: Spot, strike, time, volatility, rates, dividends. Volatility is the only unobservable input - which is why options trade in vol terms.
+  - Red flags: Leaves out vol.
+- **Q38 [Options, 2]** Explain delta, gamma, vega, and theta.
+  - Testing: Greeks.
+  - A strong answer hits: Delta = price sensitivity to spot (~ hedge ratio); Gamma = change in delta per spot move (highest ATM near expiry); Vega = sensitivity to implied vol; Theta = time decay. Long options: +gamma +vega -theta.
+  - Red flags: Can't say the sign for a long option position.
+- **Q39 [Options, 2]** State put-call parity. Why does it hold?
+  - Testing: No-arbitrage.
+  - A strong answer hits: C - P = S - K e^(-rT) (adjust for dividends). If violated you can lock a riskless profit with a conversion/reversal.
+  - Red flags: Can't explain the arbitrage.
+- **Q40 [Options, 3]** You're long a straddle. What do you want to happen? What's your Greek profile?
+  - Testing: Applying Greeks to a position.
+  - A strong answer hits: Want a big move either way (realized vol > implied paid). Long gamma, long vega, short theta, ~zero delta at inception.
+  - Red flags: Thinks direction matters.
+- **Q41 [Options, 3]** What's volatility skew and why do equity index options have it?
+  - Testing: Market structure.
+  - A strong answer hits: OTM puts trade at higher implied vol than OTM calls: crash protection demand, and vol rises when markets fall (spot-vol correlation). 'Smile' more common in FX.
+  - Red flags: Has never heard of skew.
+- **Q42 [Options, 3]** You sold a call to a client. How do you hedge? What risk remains?
+  - Testing: Market-maker thinking - core to a derivatives desk.
+  - A strong answer hits: Delta hedge by buying delta x shares; rebalance as spot moves (you're short gamma so you buy high / sell low). Remaining: gamma, vega, jump risk.
+  - Red flags: Says 'buy the stock' with no rebalancing concept.
+- **Q43 [Equities, 2]** What's the difference between high-touch and low-touch (electronic) trading?
+  - Testing: Equities desk structure.
+  - A strong answer hits: High-touch: sales traders work large/complex orders by hand for clients. Low-touch: algos (VWAP, TWAP, implementation shortfall), DMA. Client pays less commission for low-touch.
+  - Red flags: No idea what an algo order is.
+- **Q44 [Equities, 2]** What is a block trade and what risk does the bank take?
+  - Testing: Risk-capital vs agency.
+  - A strong answer hits: Large trade negotiated off-exchange. Risk bid: bank buys the whole block at a discount and works it out, taking market risk. Agency: bank just executes.
+  - Red flags: Doesn't know principal vs agency.
+- **Q45 [Equities, 2]** What's an ETF creation/redemption and why does it keep the ETF near NAV?
+  - Testing: Arbitrage mechanics.
+  - A strong answer hits: Authorized participants deliver the basket to create ETF shares (or redeem). If ETF > NAV, APs create and sell ETF; if < NAV they buy and redeem. Arbitrage keeps price near NAV.
+  - Red flags: Doesn't know APs exist.
+- **Q46 [Commodities, 2]** What's contango vs. backwardation?
+  - Testing: Futures curves.
+  - A strong answer hits: Contango: futures > spot (storage/financing costs, ample supply); long-only rolls lose money. Backwardation: futures < spot (tight supply); rolling earns.
+  - Red flags: Gets the roll yield sign wrong.
+- **Q47 [Commodities, 3]** How would an OPEC+ production cut move the oil curve?
+  - Testing: Supply shock reasoning.
+  - A strong answer hits: Front of the curve rallies most; curve moves toward backwardation; energy equities and inflation breakevens up; currency effects for oil exporters/importers.
+  - Red flags: Says only 'oil goes up'.
+- **Q48 [Math, 1]** What's 17 x 23?
+  - Testing: Speed and composure.
+  - A strong answer hits: 391. (20x20 - 3x3 = 400 - 9 - shortcut: (20-3)(20+3)).
+  - Red flags: Over 10 seconds; panicking.
+- **Q49 [Math, 1]** What's 15% of 840?
+  - Testing: Speed.
+  - A strong answer hits: 126 (10% = 84, 5% = 42).
+  - Red flags: Writes it down.
+- **Q50 [Math, 1]** What's 1/8 as a percent? 3/16? 7/8?
+  - Testing: Fractions you must know cold (bond prices quoted in 32nds).
+  - A strong answer hits: 12.5%, 18.75%, 87.5%.
+  - Red flags: Hesitation.
+- **Q51 [Math, 2]** A stock goes up 10% then down 10%. Where is it?
+  - Testing: Compounding.
+  - A strong answer hits: Down 1% (1.1 x 0.9 = 0.99).
+  - Red flags: Says flat.
+- **Q52 [Math, 2]** Rule of 72: at 6% a year, how long to double?
+  - Testing: Compounding shortcut.
+  - A strong answer hits: ~12 years.
+  - Red flags: Doesn't know the rule.
+- **Q53 [Math, 2]** What's the square root of 200, roughly?
+  - Testing: Estimation.
+  - A strong answer hits: ~14.14 (14^2 = 196).
+  - Red flags: No estimate at all.
+- **Q54 [Math, 2]** What's the expected value of rolling one fair die? Of the max of two dice?
+  - Testing: Probability.
+  - A strong answer hits: 3.5. Max of two: 161/36 ~ 4.47.
+  - Red flags: Can't set up the second.
+- **Q55 [Math, 3]** I roll a die and pay you the number showing. You can re-roll once. What's the game worth?
+  - Testing: Optimal stopping - classic trader question.
+  - A strong answer hits: Keep 4, 5, 6 (> 3.5). Value = (1/2)(5) + (1/2)(3.5) = 4.25.
+  - Red flags: Doesn't use the re-roll EV as the threshold.
+- **Q56 [Math, 3]** Make me a market on the number of cars in New Jersey.
+  - Testing: Market-making under uncertainty, Fermi estimation.
+  - A strong answer hits: Build it: ~9-9.5M people, ~0.7-0.8 cars per person -> ~6-7M. Give a bid/ask with a width you're comfortable with (e.g. 5.5 / 7.5M); tighten when given information; take the trade if someone hits you.
+  - Red flags: Refuses to quote; quotes a zero-width market.
+- **Q57 [Math, 3]** Two coins: one fair, one double-headed. You pick one at random, flip it, get heads. Probability it's the double-headed one?
+  - Testing: Bayes.
+  - A strong answer hits: P = 1 x 0.5 / (0.5 + 0.25) = 2/3.
+  - Red flags: Says 1/2.
+- **Q58 [Math, 2]** How many times a day do a clock's hands overlap?
+  - Testing: Logic.
+  - A strong answer hits: 22 (11 times every 12 hours).
+  - Red flags: Says 24.
+- **Q59 [Math, 3]** You flip a coin until you get two heads in a row. Expected number of flips?
+  - Testing: Markov / recursion.
+  - A strong answer hits: 6.
+  - Red flags: Can't set up states.
+- **Q60 [Desk, 2]** A client calls asking for a price on 5,000 shares of an illiquid stock. What do you consider?
+  - Testing: Market-maker judgment.
+  - A strong answer hits: Size vs. ADV, current spread, who the client is (informed?), your inventory, hedging ability, how long it takes to work out, news. Quote wider for size/illiquidity.
+  - Red flags: Quotes the screen.
+- **Q61 [Desk, 2]** You're down money on a position and your thesis hasn't changed. What do you do?
+  - Testing: Discipline.
+  - A strong answer hits: Re-check if the thesis is actually intact vs. hope; respect the pre-defined stop; size down if risk limits/conviction warrant. 'The market can stay irrational' - money management first.
+  - Red flags: Doubles down because 'it's cheaper now'.
+- **Q62 [Desk, 2]** It's 7am. What do you do before the open?
+  - Testing: Do you know the routine.
+  - A strong answer hits: Overnight moves (Asia/Europe, futures, FX, rates), news + earnings + data calendar, positions/risk, morning meeting notes, prep the 3 things to tell clients.
+  - Red flags: No routine.
+- **Q63 [Desk, 3]** Your MD gives you a $1M risk limit and asks for one trade for the week. Walk me through it.
+  - Testing: Putting it all together: thesis, sizing, risk.
+  - A strong answer hits: Thesis + catalyst -> instrument choice (cheapest/most direct expression) -> sizing so the stop loss is within limit -> exit plan -> what would make you wrong.
+  - Red flags: No sizing logic.
+- **Q64 [Desk, 2]** What's the difference between a market maker and a proprietary trader?
+  - Testing: Business model.
+  - A strong answer hits: Market maker earns the bid-ask spread providing client liquidity and hedges inventory; post-Volcker, banks largely do client-facing market making, not pure prop.
+  - Red flags: Thinks bank traders just bet on direction.
+- **Q65 [Desk, 2]** What does a salesperson actually do all day?
+  - Testing: Seat knowledge.
+  - A strong answer hits: Morning call to clients with the desk's color, relay trade ideas, take orders/RFQs, provide market color, entertain/maintain relationships, connect clients with research/structuring.
+  - Red flags: 'Sells stocks'.
+- **Q66 [Math, 3]** I roll three dice and sum them. Make me a market on the sum.
+  - Testing: Expected value under pressure, then quoting around it and moving on flow.
+  - A strong answer hits: EV = 3 x 3.5 = 10.5. Range 3-18; SD = sqrt(3 x 35/12) = about 2.96. Quote tight around 10.5, e.g. 10 @ 11, and say how you'd adjust: lift the bid if they keep buying (they may know something), widen if you can't hedge.
+  - Red flags: Quotes before computing EV; a market wider than the whole range; no idea what to do when hit.
+- **Q67 [Options, 2]** What does a 1-year at-the-money straddle on a $100 stock cost if implied vol is 30%?
+  - Testing: The ATM shortcut and mental math.
+  - A strong answer hits: ATM call is roughly 0.4 x S x vol x sqrt(T) = 0.4 x 100 x 0.30 x 1 = $12. The put is about the same, so the straddle is about $24 (about 0.8 x S x vol x sqrt(T)). Say it's an approximation that ignores rates and dividends.
+  - Red flags: Reaches for the full Black-Scholes formula and stalls; prices only the call.
+- **Q68 [Options, 2]** What are the key assumptions behind Black-Scholes, and which ones break in real markets?
+  - Testing: Whether you know the model's limits, not just the formula.
+  - A strong answer hits: Lognormal prices (geometric Brownian motion), constant volatility and rates, continuous frictionless trading and hedging, no arbitrage, European exercise, no or known dividends. What breaks: vol isn't constant (skew/smile), prices jump, hedging is discrete and costs money.
+  - Red flags: Can list inputs but not assumptions; thinks the model is 'wrong' so useless.
+- **Q69 [Options, 2]** Explain Black-Scholes intuitively, without the formula.
+  - Testing: Intuition over memorization.
+  - A strong answer hits: Call value = what you get (stock, weighted by how likely you exercise: N(d1)) minus what you pay (the strike, discounted, times the risk-neutral chance you exercise: N(d2)). It's the cost of a self-financing delta-hedge that replicates the option.
+  - Red flags: Recites symbols with no meaning.
+- **Q70 [Options, 2]** What's the relationship between implied and realized volatility, and how would you trade the gap?
+  - Testing: The core of vol trading.
+  - A strong answer hits: Implied is the price the market charges for future volatility; realized is what actually happens. Implied usually sits above realized (a variance risk premium: sellers want paying for crash risk). If you think realized will beat implied: buy options and delta-hedge; you earn roughly 1/2 x gamma x S^2 x (realized^2 - implied^2) per unit time. Sell if the reverse.
+  - Red flags: Treats them as the same thing; trades the view by buying calls unhedged.
+- **Q71 [Options, 2]** Why does a 25-delta put trade at a higher implied vol than the at-the-money option?
+  - Testing: Skew, which every equity-derivs interviewer asks.
+  - A strong answer hits: Equity index skew: steady demand for downside protection from long holders, spot and vol move opposite ways (stocks fall, vol jumps), and crash/jump risk the lognormal model underprices. It has been persistent since 1987.
+  - Red flags: Says 'puts are riskier' with no mechanism.
+- **Q72 [Options, 3]** Given a full implied vol surface for an index, how do you find the fair strike of a variance swap?
+  - Testing: Replication, for a stretch desk-depth question.
+  - A strong answer hits: A variance swap is replicated by a static strip of out-of-the-money options across all strikes, weighted 1/K^2, plus a delta hedge (the log-contract). Price the strip off the surface and that gives the fair variance. Because of skew, the variance strike sits above ATM vol.
+  - Red flags: Says 'average the vols'.
+- **Q73 [Options, 2]** What happens to a call option's value if interest rates rise? And a put's?
+  - Testing: Rho, and whether you understand carry.
+  - A strong answer hits: Call up, put down (call rho is positive). Higher rates raise the forward price and lower the present value of the strike you pay later. The effect is small for short-dated equity options and bigger for long-dated ones.
+  - Red flags: Guesses; says rates don't matter to options.
+- **Q74 [Rates, 2]** Rates rise from 4% to 5%. What happens to the duration of a 5-year zero-coupon bond?
+  - Testing: Duration mechanics, and a trick.
+  - A strong answer hits: Macaulay duration of a zero equals its maturity: still 5 years, unchanged. Modified duration = Macaulay / (1 + y) falls slightly (about 4.81 to 4.76 with annual compounding). The price falls, roughly 4.8% for that 1% move.
+  - Red flags: Says duration goes up; confuses price and duration.
+- **Q75 [Rates, 2]** You bought Ford corporate bonds. How do you hedge the interest-rate risk, and what risk is left?
+  - Testing: Separating rates from credit.
+  - A strong answer hits: Short Treasury futures or pay fixed on an interest-rate swap, sized so the hedge's DV01 matches the bond's DV01. What's left is credit-spread risk (Ford widening), which you'd hedge separately with Ford CDS or a credit index.
+  - Red flags: Sells the bond; hedges notional not DV01; forgets credit.
+- **Q76 [Commodities, 2]** Where is oil right now, what moved it over the last three to six months, and where does it go?
+  - Testing: Whether you actually follow a market.
+  - A strong answer hits: Level (Brent and WTI) checked the same morning. Two or three drivers: OPEC+ supply decisions, demand (China, global growth), US inventories, geopolitics and shipping, the dollar. Then a view with a catalyst and what would make you wrong.
+  - Red flags: Wrong or stale level; a headline list with no view.
+- **Q77 [Commodities, 2]** Is gold expensive or cheap right now?
+  - Testing: A framework, not a vibe.
+  - A strong answer hits: Name the drivers: real yields (gold falls when they rise, since it pays nothing), the dollar, central-bank buying, ETF flows, safe-haven demand. Compare the level with what those drivers imply, and say which way you lean and why. Note when the usual real-yield link has broken.
+  - Red flags: 'It's at a record so it's expensive'.
+- **Q78 [Commodities, 3]** Walk me through basis trading across different delivery points.
+  - Testing: Physical commodity markets, the trading-house question.
+  - A strong answer hits: Basis = local price minus the benchmark (e.g. a regional gas hub vs Henry Hub, or Midland or Houston crude vs WTI Cushing). It's set by transport cost and capacity (pipelines, storage), local supply and demand, and quality. The trade: when the basis is wider than the cost to move the barrel or molecule, buy where it's cheap, ship it, and sell where it's dear, or trade the basis spread directly.
+  - Red flags: Thinks one price clears everywhere.
+- **Q79 [Equities, 2]** How do you hedge an ETF position, and how much do you hedge?
+  - Testing: Delta one, the escalating chain TD and others run.
+  - A strong answer hits: Hedge with the underlying basket (exact) or an index future (cheaper, with tracking error). Futures contracts = position value x beta / (futures price x multiplier). Then: what's the residual risk (tracking, dividends, basis), and when do you re-hedge?
+  - Red flags: Hedges dollar-for-dollar ignoring beta; doesn't know a futures multiplier.
+- **Q80 [Markets, 2]** Walk me around the world and tell me about the markets as you go.
+  - Testing: The morning-meeting test.
+  - A strong answer hits: Thirty to sixty seconds, in the order the day happens: Asia overnight (Nikkei, China, yen), Europe (Stoxx, Bunds, the euro), then US futures, Treasuries (2y/10y), the dollar, oil and gold. One driver per stop and one thing to watch today.
+  - Red flags: Only US equities; no levels; no 'why'.
+- **Q81 [Fit, 1]** Why a bulge bracket like this, and not a boutique?
+  - Testing: Whether you understand what S&T needs.
+  - A strong answer hits: Boutiques advise; they don't run trading floors. S&T needs a balance sheet to make markets, client flow across products, and breadth (you can rotate to the right desk). Name what's specific to this bank from the Banks tab.
+  - Red flags: 'Prestige'; 'better pay'.
+- **Q82 [Fit, 1]** What traits make a good trader, and what's the biggest mistake traders make?
+  - Testing: Self-awareness about risk.
+  - A strong answer hits: Traits: discipline (exit set before entry), fast numbers, intellectual honesty (cut when wrong), handling pressure. The biggest mistake: letting a loser run because you're attached to the thesis, or sizing too big. Tie it to your own trade lesson (the gold trade: stop set before the entry).
+  - Red flags: 'Being aggressive'; 'loving the thrill'.
+- **Q83 [Fit, 1]** Where do you see yourself in five years?
+  - Testing: Commitment to the seat.
+  - A strong answer hits: On the desk, owning a product or a client book, having earned risk, and further along in the markets ([desk] specifically). Show ambition inside S&T, not a plan to leave.
+  - Red flags: 'Running my startup' or 'at a hedge fund' (reads as a flight risk).
+
+## Rubric (21)
+
+- axis: Technical accuracy | weight: 0.35 | 1_weak: Wrong or missing the core concept. | 3_fine: Right answer, missing a nuance or the second-order effect. | 5_desk_ready: Right, complete, and anticipates the interviewer's follow-up.
+- axis: Structure | weight: 0.25 | 1_weak: Rambling; no clear point. | 3_fine: Has a point but the order wanders. | 5_desk_ready: Answer-first, then 2-3 supports, then close. Could be cut to 30 seconds.
+- axis: Market awareness | weight: 0.2 | 1_weak: No reference to current levels or events where they mattered. | 3_fine: Generally aware, stale or vague levels. | 5_desk_ready: Current levels, what's priced, and a view.
+- axis: Delivery | weight: 0.2 | 1_weak: Hesitant, filler words, or way over time. | 3_fine: Clear but flat or long. | 5_desk_ready: Confident, concise, sounds like a desk conversation.
+- axis: Total (must = 100%)
+- axis: Verdict bands: >= 4.5 Hire / >= 3.75 Strong / >= 3.0 Borderline / below = No hire. Re-drill anything under 3.75, refresh after 21 days.
+- axis: Example scored answer (format reference)
+- axis: Question | weight: Answer given | 1_weak: Tech | 3_fine: Struct | 5_desk_ready: Market
+- axis: A bond has modified duration 7. Yields rise 50bp. Roughly what happens to price? | weight: Down about 3.5%, 7 times 0.5. A bit less in practice because of convexity. | 1_weak: 5 | 3_fine: 5 | 5_desk_ready: 3
+- axis: Progress by category
+- axis: Category | weight: Questions | 1_weak: Attempted | 3_fine: Avg score | 5_desk_ready: Below 3.75
+- axis: Fit
+- axis: Markets
+- axis: Rates
+- axis: Credit
+- axis: FX
+- axis: Options
+- axis: Equities
+- axis: Commodities
+- axis: Math
+- axis: Desk
+
+## Banks: interview intel (32)
+
+- **J.P. Morgan** (Bulge bracket (US), New York; target: #1 target)
+  - Known for: Top-ranked global markets franchise in both FICC and equities: rates, FX, credit, prime brokerage, electronic trading.
+  - Unique things to say: 'Fortress balance sheet': the capital lets Markets keep making prices in stress (2008, March 2020, March 2023 when it bought First Republic). Markets sits in the Commercial & Investment Bank (CIB and Commercial Banking combined in 2024). Kinexys (formerly Onyx) is its blockchain payments unit.
+  - Interview / culture: Video first round is common for students; superday = fit + markets + a trade idea. Expect 'Why JPM over GS/MS?'
+  - Your angle: Your #1 target. You have replied threads with a JPM equity-trading ED and a cross-asset derivatives trader: name the conversations in 'Why JPM'.
+  - Smart question to ask: How has the Markets business used the balance sheet differently from peers when volatility spikes?
+- **J.P. Morgan Asset Management** (Buy-side (bank-owned), New York; target: #2 target)
+  - Known for: One of the largest active managers: fixed income, multi-asset, ETFs (active ETFs a growth area).
+  - Unique things to say: Part of Asset & Wealth Management. Buy-side trading here = execution for PMs, not market making. Publishes the widely used quarterly 'Guide to the Markets': read the latest one before you interview.
+  - Interview / culture: Fund/strategy you follow + markets views; less brainteaser-heavy than sell-side.
+  - Your angle: Second target: same firm, different seat. Apply to both programs.
+  - Smart question to ask: How does the desk decide between working an order with algos vs. taking a broker's risk price?
+- **Goldman Sachs** (Bulge bracket (US), New York; target: JPM peer)
+  - Known for: Historically the top equities franchise (derivatives, prime brokerage); strong FICC. Marquee is its client analytics/trading platform.
+  - Unique things to say: IB and Markets combined into Global Banking & Markets in 2022. Pulled back from consumer banking (Marcus) to refocus on GBM and Asset & Wealth Management. Strats culture: heavy quant/engineering on desks.
+  - Interview / culture: Video first round common; superday is technical and fast. 'Why GS' must go beyond prestige.
+  - Your angle: Math Finance + building software = the strats-adjacent pitch.
+  - Smart question to ask: How has the financing business (prime, repo) changed the desk's revenue mix vs. 10 years ago?
+- **Morgan Stanley** (Bulge bracket (US), New York; target: JPM peer)
+  - Known for: Elite equities franchise (cash, derivatives, prime brokerage) inside Institutional Securities.
+  - Unique things to say: Pivoted to wealth & asset management after 2009: Smith Barney, E*TRADE (2020), Eaton Vance (2021). MUFG has held a large stake since 2008. Stable wealth revenue steadies the institutional side.
+  - Interview / culture: Fit- and culture-heavy; expect 'walk me through a recent market move'.
+  - Your angle: If you want equities (cash or derivatives), MS is the equities pitch.
+  - Smart question to ask: How does the wealth business change the flow the institutional equities desk sees?
+- **Bank of America** (Bulge bracket (US), Charlotte; target: JPM peer)
+  - Known for: BofA Securities: deep FICC (rates, mortgages, munis), strong credit and equities.
+  - Unique things to say: Bought Merrill Lynch in 2009: the markets franchise is the old Merrill. A huge US consumer deposit base funds the balance sheet. Strong in municipal bonds.
+  - Interview / culture: Behavioral + markets; often asks which product you'd want to trade.
+  - Your angle: Rates/munis angle if you want FICC.
+  - Smart question to ask: How does the deposit franchise affect how the rates desk thinks about risk?
+- **Citi** (Bulge bracket (US), New York; target: JPM peer)
+  - Known for: Most global footprint of the US banks; FX leader; strong rates, EM, and Services (Treasury & Trade Solutions).
+  - Unique things to say: Jane Fraser reorganized Citi into five businesses (Services, Markets, Banking, Wealth, US Personal Banking) and exited most international consumer banking. FX and emerging-markets coverage are the differentiators.
+  - Interview / culture: Markets questions plus 'why Citi given the restructuring'.
+  - Your angle: FX/EM pitch; global footprint.
+  - Smart question to ask: Which desks benefit most from the Services business flow?
+- **Wells Fargo** (Large US bank (growing CIB), San Francisco; target: )
+  - Known for: Building out its corporate & investment bank; strong in US fixed income and credit.
+  - Unique things to say: The Fed lifted the asset cap imposed after the fake-accounts scandal (2025, verify), so it can grow the balance sheet again; many senior hires from bulge brackets.
+  - Interview / culture: More relaxed; fit + motivation.
+  - Your angle: Growth story = more responsibility earlier.
+  - Smart question to ask: What changed on the trading floor once the asset cap came off?
+- **Barclays** (European bulge bracket (UK), London (big NY presence); target: )
+  - Known for: Rates, credit and US investment-grade; large US presence from buying Lehman's US business in 2008.
+  - Unique things to say: The old 'Barclays Agg' bond indices were sold to Bloomberg in 2016 (now the Bloomberg US Aggregate). Transatlantic model: US and UK both core.
+  - Interview / culture: Markets + fit.
+  - Your angle: Credit/rates pitch.
+  - Smart question to ask: How has the Lehman US legacy shaped the US credit franchise?
+- **Deutsche Bank** (European bank (Germany), Frankfurt (big NY presence); target: )
+  - Known for: Fixed Income & Currencies: rates, FX, credit, financing.
+  - Unique things to say: Exited equities sales & trading in its 2019 restructuring (prime brokerage went to BNP Paribas). S&T at DB means FIC.
+  - Interview / culture: Technical FIC questions: know rates/FX cold.
+  - Your angle: Pure FICC pitch.
+  - Smart question to ask: What did FIC keep and build after the 2019 restructuring?
+- **UBS** (European bank (Switzerland), Zurich (big US presence); target: )
+  - Known for: World's largest wealth manager; strong equities and FX; smaller FICC by design.
+  - Unique things to say: Took over Credit Suisse in an emergency deal in March 2023; integration is the story. Sergio Ermotti returned as CEO to run it.
+  - Interview / culture: Fit + markets.
+  - Your angle: Equities/FX pitch; wealth-driven flow.
+  - Smart question to ask: How has the Credit Suisse integration changed which desks are growing?
+- **BNP Paribas** (European bank (France), Paris (NY presence); target: )
+  - Known for: Largest eurozone bank: FX, rates, equity derivatives / structured products, prime brokerage.
+  - Unique things to say: Took over Deutsche Bank's prime brokerage and electronic equities in 2019; took full ownership of Exane (equities) in 2021.
+  - Interview / culture: Technical; derivatives questions likely.
+  - Your angle: Equity derivatives / structured products pitch.
+  - Smart question to ask: How has the Deutsche prime brokerage transfer changed the equities business?
+- **HSBC** (Global bank (UK HQ, Asia-weighted), London; target: )
+  - Known for: FX, rates, emerging markets, trade finance; Asia is the profit center.
+  - Unique things to say: Restructured under Georges Elhedery (CEO from 2024), including a wind-down of much of its M&A/ECM in the US, UK and Europe (verify); markets/FX and transaction banking stayed core.
+  - Interview / culture: Global macro; Asia awareness helps.
+  - Your angle: FX / EM / Asia macro pitch.
+  - Smart question to ask: How does the Asia franchise drive the FX desk's flow in New York?
+- **Societe Generale** (European bank (France), Paris; target: )
+  - Known for: Historically a pioneer in equity derivatives and structured products.
+  - Unique things to say: Equity derivatives heritage: know a payoff diagram for an autocallable or capital-protected note.
+  - Interview / culture: Derivatives-heavy technicals.
+  - Your angle: Derivatives/structuring pitch from Math Finance.
+  - Smart question to ask: Which structured products are clients actually buying right now?
+- **Santander (US Capital Markets / CIB)** (European bank building a US CIB, Madrid (NY presence); target: )
+  - Known for: Santander US Capital Markets: fixed income (securitized, rates, credit) from the 2023 Amherst Pierpont acquisition; expanding US CIB.
+  - Unique things to say: Bought Amherst Pierpont (fixed-income broker-dealer) in 2023 and has been building US corporate & investment banking with senior hires (verify scale).
+  - Interview / culture: Smaller process; relationships matter more.
+  - Your angle: Your warmest bank: you have an FX sales MD who replied and a coverage contact there.
+  - Smart question to ask: What does the US build-out mean for analyst seats over the next two years?
+- **RBC Capital Markets** (Canadian bank, Toronto (big NY presence); target: )
+  - Known for: Largest Canadian bank; strong US fixed income, munis and energy.
+  - Unique things to say: Capital markets is a large share of its US presence.
+  - Interview / culture: Fit + markets; collegial reputation.
+  - Your angle: Munis/fixed income pitch.
+  - Smart question to ask: How does the Canadian franchise feed the US desks?
+- **BMO Capital Markets** (Canadian bank, Toronto (Chicago/NY presence); target: )
+  - Known for: Metals & mining and energy expertise; rates and FX.
+  - Unique things to say: Bought Bank of the West in 2023. Runs a Fall Spotlight series for students (it's in your action queue).
+  - Interview / culture: Fit-heavy.
+  - Your angle: Commodities/metals angle.
+  - Smart question to ask: Which commodity desks see the most client flow?
+- **TD Securities** (Canadian bank, Toronto (NY presence); target: )
+  - Known for: Rates, FX, commodities; US equities via TD Cowen.
+  - Unique things to say: Bought Cowen in 2023 (now TD Cowen) for US equities and research.
+  - Interview / culture: Fit + markets.
+  - Your angle: Rates pitch.
+  - Smart question to ask: How has Cowen changed TD's US equities flow?
+- **Jefferies** (Independent investment bank (US), New York; target: )
+  - Known for: Largest independent full-service investment bank; equities and leveraged finance.
+  - Unique things to say: Strategic alliance with SMBC since 2021, including an equity stake (verify current size). Entrepreneurial culture; earlier responsibility.
+  - Interview / culture: Fit-heavy, hustle-oriented.
+  - Your angle: Founder story fits the culture.
+  - Smart question to ask: How does the SMBC alliance show up on the trading floor?
+- **Nomura** (Japanese bank, Tokyo (NY presence); target: )
+  - Known for: Rates, securitized products, FX; owns Instinet (agency equities execution).
+  - Unique things to say: Bought Lehman's Asia and Europe operations in 2008. Instinet gives it an agency-execution equities business.
+  - Interview / culture: Markets + fit.
+  - Your angle: Rates/securitized pitch.
+  - Smart question to ask: How do Instinet and Nomura's equity desks work together?
+- **Mizuho** (Japanese bank, Tokyo (NY presence); target: )
+  - Known for: Growing US capital markets; fixed income and FX.
+  - Unique things to say: Bought Greenhill (advisory) in 2023 to build out US investment banking.
+  - Interview / culture: Smaller process.
+  - Your angle: Growth platform.
+  - Smart question to ask: What's the US markets build-out priority?
+- **MUFG / SMBC** (Japanese banks, Tokyo; target: )
+  - Known for: Balance-sheet-heavy; growing US capital markets.
+  - Unique things to say: MUFG holds a large stake in Morgan Stanley (since 2008); SMBC partners with Jefferies. Smaller analyst classes = a less crowded door into markets.
+  - Interview / culture: Smaller process.
+  - Your angle: Less competitive entry point.
+  - Smart question to ask: How does the partnership with MS / Jefferies affect your US desks?
+- **Stifel / KBW** (Middle-market (US), St. Louis; target: )
+  - Known for: Fixed income (munis, institutional) and Keefe, Bruyette & Woods, the bank-stock specialist.
+  - Unique things to say: KBW is the go-to research/IB shop for financial institutions.
+  - Interview / culture: Fit-heavy.
+  - Your angle: Munis and financials pitch.
+  - Smart question to ask: How does KBW's bank coverage feed the equity desk?
+- **Cantor Fitzgerald** (Primary dealer / broker, New York; target: )
+  - Known for: US Treasuries (primary dealer), fixed income, equities.
+  - Unique things to say: One of the primary dealers that bid at Treasury auctions. Lost 658 employees on 9/11: be respectful if it comes up.
+  - Interview / culture: Fit + rates.
+  - Your angle: Treasuries pitch.
+  - Smart question to ask: How does being a primary dealer shape the desk's day around auctions?
+- **BlackRock** (Buy-side, New York; target: )
+  - Known for: World's largest asset manager; iShares ETFs; Aladdin risk platform.
+  - Unique things to say: Aladdin runs risk for many other institutions: a technology company inside an asset manager. Expanding into private markets: GIP (infrastructure), HPS (private credit), Preqin (data) (verify closings).
+  - Interview / culture: Markets views + fit; tech-curious answers land well.
+  - Your angle: Your Auctus/AI build experience maps onto Aladdin.
+  - Smart question to ask: How does the trading desk use Aladdin day to day?
+- **Vanguard / Fidelity / Capital Group** (Buy-side, PA / Boston / LA; target: )
+  - Known for: Vanguard = index investing, owned by its funds' shareholders; Fidelity = private, active + brokerage; Capital Group = American Funds, multi-manager system.
+  - Unique things to say: Ownership structure is the unique point: none is a public company.
+  - Interview / culture: Fit + investment views.
+  - Your angle: Long-term investor angle.
+  - Smart question to ask: How does your ownership structure change how traders are measured?
+- **PIMCO** (Buy-side (bond specialist), Newport Beach; target: )
+  - Known for: One of the largest fixed-income managers; owned by Allianz.
+  - Unique things to say: Known for macro-driven bond investing and its secular/cyclical outlook forums.
+  - Interview / culture: Very rates/macro technical.
+  - Your angle: Rates pitch.
+  - Smart question to ask: How does the secular forum translate into portfolio positioning?
+- **State Street** (Buy-side + custody, Boston; target: )
+  - Known for: Custody giant; State Street Global Advisors runs SPDR ETFs. SPY (1993) was the first US-listed ETF.
+  - Unique things to say: Custody + ETFs + institutional FX.
+  - Interview / culture: Fit-heavy.
+  - Your angle: ETF / market-structure angle.
+  - Smart question to ask: How do custody flows inform the FX desk?
+- **AllianceBernstein / Lazard AM / Wellington / T. Rowe** (Buy-side (active), Nashville / NY / Boston / Baltimore; target: )
+  - Known for: Active managers across equity and fixed income.
+  - Unique things to say: AB moved its HQ to Nashville; Wellington is a private partnership; Lazard AM is the asset-management arm of the advisory firm.
+  - Interview / culture: Investment views + fit.
+  - Your angle: You have contacts at AB and Lazard AM (incl. a replied thread).
+  - Smart question to ask: How do PMs and traders split decisions on execution?
+- **Citadel Securities** (Market maker, Miami; target: )
+  - Known for: One of the largest market makers in US equities and options; growing in rates/FX.
+  - Unique things to say: A separate firm from Citadel (the hedge fund); both founded by Ken Griffin. Big in retail order flow (the payment-for-order-flow debate).
+  - Interview / culture: Very quantitative: probability, mental math, coding.
+  - Your angle: Quant / market-making pitch.
+  - Smart question to ask: How do you think about adverse selection across client segments?
+- **Jane Street** (Market maker / prop, New York; target: )
+  - Known for: Global market maker; dominant in ETF and bond-ETF liquidity.
+  - Unique things to say: Uses OCaml internally; famous for probability puzzles and a collaborative, flat culture.
+  - Interview / culture: Probability games, betting, mental math, making markets under uncertainty.
+  - Your angle: Math Finance + puzzles.
+  - Smart question to ask: How do you teach new traders to size bets?
+- **Susquehanna (SIG)** (Market maker / prop, Bala Cynwyd, PA; target: )
+  - Known for: Options market making; game-theory culture.
+  - Unique things to say: Uses poker and decision-making under uncertainty in training.
+  - Interview / culture: Probability, expected value, poker-style decisions.
+  - Your angle: Decision-science pitch.
+  - Smart question to ask: How does the poker training show up in real trading decisions?
+- **Optiver / IMC / HRT / Jump / DRW / Akuna** (Market makers / prop, Amsterdam / Chicago / NY; target: )
+  - Known for: Electronic market making and algorithmic trading.
+  - Unique things to say: Optiver's numerical test ('80 in 8' mental math) is well known; HRT and Jump are heavily algorithmic.
+  - Interview / culture: Speed-math tests, probability, coding.
+  - Your angle: Practice mental math daily.
+  - Smart question to ask: What separates the traders who make it in year one from the ones who don't?
+
+## Seats (7)
+
+- **seat:** Sales (institutional) | **what they do:** Owns client relationships (asset managers, hedge funds, pensions, insurers, corporates). Brings the desk's ideas and market color to clients, takes their orders/RFQs to the traders. | **skills:** Communication, product knowledge, relationship building, knowing what each client cares about. | **day shape:** Pre-open: read overnight + morning meeting, then client calls all day; entertainment after hours. | **paid on:** Paid on client revenue (credits) the relationships generate. | **interview angle:** Show you can explain a market move in 30 seconds to a busy PM.
+- **seat:** Trading (flow / market making) | **what they do:** Makes prices for clients, manages the resulting inventory and risk, hedges. Earns bid-ask and manages positions within risk limits. | **skills:** Speed, quantitative judgment, risk management, discipline. | **day shape:** Pre-open risk review, pricing all day, end-of-day P&L and risk reports. | **paid on:** Paid on desk P&L and risk-adjusted performance. | **interview angle:** Mental math, making markets, a trade you'd put on and how you'd size it.
+- **seat:** Sales-trading | **what they do:** Hybrid, mostly in equities: executes clients' orders, works blocks, gives real-time color on flows. | **skills:** Execution knowledge, speed, client touch. | **day shape:** Glued to the tape and the phone during market hours. | **paid on:** Commission / execution revenue. | **interview angle:** Know high-touch vs low-touch and what an algo order is.
+- **seat:** Structuring | **what they do:** Designs bespoke products (structured notes, exotic derivatives, solutions) for client needs; bridges sales and trading. | **skills:** Derivatives math, product design, legal/regulatory understanding. | **day shape:** Project-based, client solution pitches. | **paid on:** Tied to structured product revenue. | **interview angle:** Explain a payoff diagram and who'd want it.
+- **seat:** Strats / quants (desk) | **what they do:** Build pricing models, risk tools, and trading algorithms for the desk. | **skills:** Coding (Python/C++), stochastic calc, statistics. | **day shape:** Development + desk support. | **paid on:** Engineering-style comp, desk-linked bonus. | **interview angle:** Coding + probability; your Math Finance coursework is the hook.
+- **seat:** Research (markets) | **what they do:** Publishes views on macro, rates, FX, credit, equities that sales uses with clients. | **skills:** Writing, modeling, a defendable view. | **day shape:** Publish, present to clients, take client calls. | **paid on:** Ranked by client votes (e.g. Institutional Investor surveys). | **interview angle:** A written view with a number in it.
+- **seat:** Buy-side trader (asset management, e.g. JPM AM) | **what they do:** Executes the PM's decisions with best execution and minimum market impact; picks brokers, algos, timing. | **skills:** Market microstructure, execution analytics (TCA), patience. | **day shape:** Order book from PMs; work orders across brokers. | **paid on:** Lower variance than sell-side; firm-level bonus. | **interview angle:** Know implementation shortfall, VWAP, why market impact matters.
+
+## Products (26)
+
+- **asset class:** Rates | **product:** US Treasuries (bills, notes, bonds) | **what it is:** US government debt: bills < 1y, notes 2-10y, bonds 20-30y. | **how it s quoted:** Price in 32nds or yield; bills on discount yield. | **key risk measure:** Duration / DV01, curve risk. | **what moves it:** Fed policy, inflation, growth, Treasury supply/auctions, flight-to-quality. | **desk at a bank:** Rates / Govies desk (FICC).
+- **asset class:** Rates | **product:** TIPS | **what it is:** Inflation-protected Treasuries; principal indexed to CPI. | **how it s quoted:** Real yield. | **key risk measure:** Real-yield duration, inflation breakeven. | **what moves it:** Inflation expectations, real rates. | **desk at a bank:** Inflation / linkers desk.
+- **asset class:** Rates | **product:** Interest rate swaps | **what it is:** Exchange fixed vs floating (SOFR) payments on a notional. | **how it s quoted:** Swap rate (%), swap spread vs Treasuries. | **key risk measure:** DV01, curve, basis. | **what moves it:** Fed path, hedging flows, corporate issuance. | **desk at a bank:** Swaps / rates derivatives desk.
+- **asset class:** Rates | **product:** Swaptions / caps / floors | **what it is:** Options on swaps; options on floating rates. | **how it s quoted:** Normal (bp) vol. | **key risk measure:** Vega, gamma. | **what moves it:** Rate vol, mortgage hedging. | **desk at a bank:** Rates options / exotics.
+- **asset class:** Rates | **product:** Treasury & SOFR futures | **what it is:** Exchange-traded futures on Treasuries / short rates. | **how it s quoted:** Price; SOFR futures = 100 - rate. | **key risk measure:** DV01, basis vs cash. | **what moves it:** Fed expectations, hedging. | **desk at a bank:** Rates desk / futures.
+- **asset class:** Rates | **product:** Repo | **what it is:** Collateralized short-term lending of securities. | **how it s quoted:** Repo rate. | **key risk measure:** Funding, counterparty. | **what moves it:** Fed balance sheet, reserves, quarter-end. | **desk at a bank:** Repo / financing desk.
+- **asset class:** Rates | **product:** Agency MBS | **what it is:** Pools of mortgages guaranteed by Fannie/Freddie/Ginnie. | **how it s quoted:** Price; spread / OAS. | **key risk measure:** Negative convexity, prepayment. | **what moves it:** Rates, refi activity, Fed holdings. | **desk at a bank:** Securitized products / MBS desk.
+- **asset class:** Rates | **product:** Munis | **what it is:** State and local government bonds, often tax-exempt. | **how it s quoted:** Yield; ratio to Treasuries. | **key risk measure:** Duration, credit, tax. | **what moves it:** Rates, tax policy, issuance. | **desk at a bank:** Public finance / muni trading.
+- **asset class:** Credit | **product:** Investment-grade corporate bonds | **what it is:** Debt of BBB- or better issuers. | **how it s quoted:** Spread over Treasury. | **key risk measure:** Spread duration, credit. | **what moves it:** Earnings, macro, issuance, rates. | **desk at a bank:** IG credit desk.
+- **asset class:** Credit | **product:** High-yield bonds | **what it is:** Debt rated below BBB-. | **how it s quoted:** Price or yield; spread. | **key risk measure:** Default, liquidity. | **what moves it:** Risk sentiment, defaults, oil (energy-heavy). | **desk at a bank:** HY / distressed desk.
+- **asset class:** Credit | **product:** Leveraged loans / CLOs | **what it is:** Senior secured floating-rate loans; CLOs repackage them in tranches. | **how it s quoted:** Price (par = 100); discount margin. | **key risk measure:** Credit, prepayment. | **what moves it:** LBO activity, rates. | **desk at a bank:** Loan trading / securitized.
+- **asset class:** Credit | **product:** CDS and CDX/iTraxx indices | **what it is:** Insurance-like contracts on default; indices on baskets. | **how it s quoted:** Spread (bp) or upfront. | **key risk measure:** Jump-to-default, spread. | **what moves it:** Credit sentiment, hedging. | **desk at a bank:** Credit derivatives / index desk.
+- **asset class:** FX | **product:** Spot FX | **what it is:** Immediate exchange of currencies (T+2 for most pairs). | **how it s quoted:** Pairs: EUR/USD = USD per EUR; pips. | **key risk measure:** Delta / FX exposure. | **what moves it:** Rate differentials, flows, risk sentiment, intervention. | **desk at a bank:** FX spot (G10 / EM).
+- **asset class:** FX | **product:** FX forwards & swaps | **what it is:** Exchange at a future date; FX swap = spot + opposite forward. | **how it s quoted:** Forward points. | **key risk measure:** Rate differential. | **what moves it:** Interest-rate differentials, funding. | **desk at a bank:** FX forwards / STIR.
+- **asset class:** FX | **product:** FX options | **what it is:** Options on currency pairs. | **how it s quoted:** Implied vol, risk reversals, butterflies. | **key risk measure:** Vega, gamma, skew. | **what moves it:** Event risk, elections, central banks. | **desk at a bank:** FX options desk.
+- **asset class:** FX | **product:** EM FX / NDFs | **what it is:** Emerging-market currencies, often non-deliverable forwards. | **how it s quoted:** Forward / NDF points. | **key risk measure:** Liquidity, convertibility, political. | **what moves it:** Commodities, USD, local policy. | **desk at a bank:** EM desk.
+- **asset class:** Equities | **product:** Cash equities | **what it is:** Stocks and ETFs. | **how it s quoted:** Price; bid/ask. | **key risk measure:** Delta, market impact. | **what moves it:** Earnings, macro, flows. | **desk at a bank:** Cash equities / high-touch / electronic.
+- **asset class:** Equities | **product:** Equity index futures | **what it is:** Futures on S&P 500 (ES), Nasdaq-100 (NQ), etc. | **how it s quoted:** Index points. | **key risk measure:** Delta, basis. | **what moves it:** Macro, hedging flows. | **desk at a bank:** Delta one / futures.
+- **asset class:** Equities | **product:** Delta one (swaps, ETFs, index arb) | **what it is:** Linear products: total return swaps, ETF baskets, index arbitrage. | **how it s quoted:** Financing spread. | **key risk measure:** Funding, dividend, basis. | **what moves it:** Financing rates, index rebalances. | **desk at a bank:** Delta one desk.
+- **asset class:** Equities | **product:** Listed & OTC equity options | **what it is:** Calls/puts on stocks and indices; variance swaps. | **how it s quoted:** Implied vol. | **key risk measure:** Greeks, skew. | **what moves it:** Earnings, vol regime. | **desk at a bank:** Equity derivatives / flow vol / exotics.
+- **asset class:** Equities | **product:** Convertible bonds | **what it is:** Bonds convertible into equity. | **how it s quoted:** Price; implied vol; premium. | **key risk measure:** Credit + equity delta + vol. | **what moves it:** Issuance, vol, credit. | **desk at a bank:** Converts desk.
+- **asset class:** Equities | **product:** Prime brokerage / securities lending | **what it is:** Financing, leverage, custody and stock loan for hedge funds. | **how it s quoted:** Financing spread; borrow fee. | **key risk measure:** Counterparty, funding. | **what moves it:** Hedge fund leverage, short demand. | **desk at a bank:** Prime services (not a trading seat but in Markets).
+- **asset class:** Commodities | **product:** Crude oil (WTI, Brent) | **what it is:** Benchmark oil futures. | **how it s quoted:** $/bbl. | **key risk measure:** Delta, curve (contango/backwardation). | **what moves it:** OPEC+, inventories (EIA weekly), geopolitics, demand. | **desk at a bank:** Commodities / energy desk.
+- **asset class:** Commodities | **product:** Natural gas | **what it is:** Henry Hub futures. | **how it s quoted:** $/MMBtu. | **key risk measure:** Seasonality, weather. | **what moves it:** Storage reports, weather, LNG exports. | **desk at a bank:** Energy desk.
+- **asset class:** Commodities | **product:** Gold / metals | **what it is:** Precious and base metals. | **how it s quoted:** $/oz, $/lb. | **key risk measure:** Delta, real rates. | **what moves it:** Real yields, USD, central-bank buying, China. | **desk at a bank:** Metals desk.
+- **asset class:** Commodities | **product:** Agricultural | **what it is:** Corn, wheat, soybeans, etc. | **how it s quoted:** cents/bushel. | **key risk measure:** Weather, seasonality. | **what moves it:** USDA reports, weather, trade. | **desk at a bank:** Ags (smaller at banks).
+
+## Trader types (11)
+
+- **type:** Flow trader | **what they do:** Makes markets for client orders in liquid products; earns spread, manages inventory. | **where they sit:** Sell-side bank desks (most entry-level seats).
+- **type:** Exotics / structured trader | **what they do:** Prices and risk-manages complex, bespoke derivatives. | **where they sit:** Bank derivatives desks.
+- **type:** Delta one trader | **what they do:** Linear products, financing, index arb. | **where they sit:** Bank equities.
+- **type:** Volatility trader | **what they do:** Trades implied vs realized vol; manages Greeks. | **where they sit:** Bank derivatives, hedge funds, prop shops.
+- **type:** Macro trader | **what they do:** Directional views on rates, FX, commodities from economic analysis. | **where they sit:** Hedge funds (discretionary macro), bank macro desks.
+- **type:** Relative value trader | **what they do:** Trades mispricings between related instruments (curve, basis, swap spreads). | **where they sit:** Hedge funds, bank RV desks.
+- **type:** Systematic / quant trader | **what they do:** Rules-based or model-driven strategies. | **where they sit:** Quant funds, prop firms, bank e-trading.
+- **type:** Electronic market maker | **what they do:** Algorithmic, high-volume quoting across venues. | **where they sit:** Citadel Securities, Jane Street, Virtu; bank e-trading.
+- **type:** Sales trader | **what they do:** Executes client orders, provides color; high-touch. | **where they sit:** Bank equities, brokers.
+- **type:** Buy-side execution trader | **what they do:** Implements PM orders with best execution. | **where they sit:** Asset managers (JPM AM, BlackRock), pensions.
+- **type:** Prop trader | **what they do:** Trades the firm's own capital; largely gone from banks post-Volcker. | **where they sit:** Prop firms (SIG, Optiver, IMC), hedge funds.
+
+## Data calendar (12)
+
+- **release event:** Nonfarm payrolls (Employment Situation) | **when typical et:** Usually first Friday of the month, 8:30 ET (BLS). | **why it matters:** Labor market -> Fed path. | **most sensitive:** 2y Treasury, USD, equities.
+- **release event:** CPI | **when typical et:** Mid-month, 8:30 ET (BLS). | **why it matters:** Inflation -> Fed path; most-watched print. | **most sensitive:** 2y/breakevens, USD, growth stocks.
+- **release event:** PCE price index | **when typical et:** End of month, 8:30 ET (BEA). | **why it matters:** The Fed's preferred inflation gauge. | **most sensitive:** Front-end rates.
+- **release event:** FOMC decision | **when typical et:** 8 scheduled meetings/yr, 2:00 ET statement, 2:30 ET press conference. | **why it matters:** Policy rate, guidance, dot plot (4x/yr). | **most sensitive:** Everything.
+- **release event:** FOMC minutes | **when typical et:** 3 weeks after each meeting, 2:00 ET. | **why it matters:** Detail on the debate. | **most sensitive:** Rates.
+- **release event:** Retail sales | **when typical et:** Mid-month, 8:30 ET (Census). | **why it matters:** Consumer demand. | **most sensitive:** Rates, consumer stocks.
+- **release event:** ISM Manufacturing / Services PMI | **when typical et:** First business days of the month, 10:00 ET. | **why it matters:** Activity + prices paid. | **most sensitive:** Rates, cyclicals.
+- **release event:** Jobless claims | **when typical et:** Every Thursday, 8:30 ET (DOL). | **why it matters:** High-frequency labor read. | **most sensitive:** Front-end rates.
+- **release event:** GDP (advance) | **when typical et:** Quarterly, ~4 weeks after quarter-end, 8:30 ET (BEA). | **why it matters:** Growth. | **most sensitive:** Rates, equities.
+- **release event:** Treasury auctions | **when typical et:** Weekly schedule (bills, 2/5/7/10/20/30y). | **why it matters:** Supply absorption; tails = weak demand. | **most sensitive:** Rates curve.
+- **release event:** EIA crude inventories | **when typical et:** Wednesdays 10:30 ET. | **why it matters:** Oil supply/demand. | **most sensitive:** WTI, energy equities.
+- **release event:** Earnings season | **when typical et:** ~2-6 weeks after quarter-end; banks report first. | **why it matters:** Corporate fundamentals; bank results show markets revenue. | **most sensitive:** Equities, credit.
+
+## Formulas (13)
+
+- **concept:** Bond price | **formula:** P = sum CF_t / (1+y)^t | **use:** PV of coupons + principal at the yield.
+- **concept:** Modified duration | **formula:** %dP ~ -ModDur x dy | **use:** Price sensitivity to yield.
+- **concept:** DV01 | **formula:** DV01 = ModDur x Price x Notional x 0.0001 | **use:** $ change per 1bp.
+- **concept:** Convexity adjustment | **formula:** %dP ~ -D dy + 1/2 C dy^2 | **use:** Second-order term.
+- **concept:** Real yield / breakeven | **formula:** Breakeven = Nominal - Real (TIPS) | **use:** Market-implied inflation.
+- **concept:** FX forward (CIP) | **formula:** F = S x (1 + r_quote t)/(1 + r_base t) | **use:** No-arbitrage forward.
+- **concept:** Put-call parity | **formula:** C - P = S - K e^(-rT) | **use:** European, no dividends.
+- **concept:** Expected move from implied vol | **formula:** Move ~ S x IV x sqrt(T in years) | **use:** 1-sd; 1 day ~ IV/16 (sqrt(252) ~ 16).
+- **concept:** VIX to monthly move | **formula:** ~ VIX / sqrt(12) ~ VIX/3.5 | **use:** Expected 1-month S&P move %.
+- **concept:** Carry | **formula:** Carry = income earned - funding cost over holding period | **use:** What you earn if nothing moves.
+- **concept:** Sharpe ratio | **formula:** (R - Rf) / sigma | **use:** Risk-adjusted return.
+- **concept:** Rule of 72 | **formula:** Years to double ~ 72 / rate% | **use:** Compounding shortcut.
+- **concept:** Fractions in 32nds | **formula:** 1/32 = 0.03125; 1/16 = 0.0625; 1/8 = 0.125 | **use:** Treasury price ticks.
+
+## Glossary (42)
+
+- **term:** Bid / Ask (offer) | **meaning:** Price a dealer will buy at / sell at. Spread = ask - bid.
+- **term:** Basis point (bp) | **meaning:** 0.01%. 25bp = a quarter-point.
+- **term:** Axe | **meaning:** A dealer's inventory interest - what they want to buy or sell.
+- **term:** RFQ | **meaning:** Request for quote; client asks multiple dealers for a price.
+- **term:** Risk price vs agency | **meaning:** Bank takes the position at a set price (principal) vs. works the order for a commission.
+- **term:** Hit / lift | **meaning:** Sell on the bid / buy on the offer.
+- **term:** Size / depth | **meaning:** How much can trade at a given price.
+- **term:** Long / short | **meaning:** Own (benefit if price rises) / sold (benefit if it falls).
+- **term:** P&L | **meaning:** Profit and loss; marked daily.
+- **term:** VaR | **meaning:** Value-at-Risk: loss threshold at a confidence level over a horizon.
+- **term:** Mark-to-market | **meaning:** Valuing positions at current market prices.
+- **term:** Carry / roll-down | **meaning:** Income from holding a position; roll-down = price gain as a bond ages down an upward curve.
+- **term:** Curve steepener / flattener | **meaning:** Bet the spread between long and short yields widens / narrows.
+- **term:** Bull / bear steepener | **meaning:** Steepening led by front-end yields falling / long-end yields rising.
+- **term:** On-the-run / off-the-run | **meaning:** Most recently issued Treasury of a maturity (most liquid) / older issues.
+- **term:** SOFR | **meaning:** Secured Overnight Financing Rate; USD floating benchmark that replaced LIBOR.
+- **term:** Fed funds | **meaning:** Overnight interbank rate the FOMC targets.
+- **term:** Term premium | **meaning:** Extra yield for holding long bonds vs rolling short ones.
+- **term:** Tail (auction) | **meaning:** Auction clears at a higher yield than when-issued = weak demand.
+- **term:** IG / HY | **meaning:** Investment grade (BBB- and up) / high yield (below).
+- **term:** OAS | **meaning:** Option-adjusted spread; spread after removing embedded option value (MBS, callables).
+- **term:** Pip | **meaning:** Smallest standard FX increment, usually 0.0001.
+- **term:** G10 / EM | **meaning:** Major developed currencies / emerging markets.
+- **term:** Risk-on / risk-off | **meaning:** Market appetite for risky assets rising / falling.
+- **term:** Implied vs realized vol | **meaning:** Vol priced into options vs vol the asset actually delivered.
+- **term:** Skew / smile | **meaning:** Implied vol differences across strikes.
+- **term:** Gamma scalping | **meaning:** Rebalancing a delta hedge on a long-gamma position to harvest realized vol.
+- **term:** Greeks | **meaning:** Delta, gamma, vega, theta, rho - option sensitivities.
+- **term:** Delta one | **meaning:** Products with ~1:1 price exposure to the underlying.
+- **term:** Contango / backwardation | **meaning:** Futures above / below spot.
+- **term:** Volcker Rule | **meaning:** Post-2008 rule limiting bank proprietary trading.
+- **term:** FICC | **meaning:** Fixed Income, Currencies & Commodities - the macro/credit half of Markets.
+- **term:** Prime brokerage | **meaning:** Financing, stock loan, custody services to hedge funds.
+- **term:** Best execution | **meaning:** Obligation to get clients the most favorable terms reasonably available.
+- **term:** VWAP / TWAP | **meaning:** Volume-/time-weighted average price - common algo benchmarks.
+- **term:** Implementation shortfall | **meaning:** Difference between decision price and final execution price.
+- **term:** Market impact | **meaning:** How much your own trading moves the price.
+- **term:** Color | **meaning:** Qualitative market info: who's buying, what's flowing.
+- **term:** Run | **meaning:** A trader's list of indicative prices sent to clients.
+- **term:** Credits | **meaning:** Internal revenue attribution that sales comp is built on.
+- **term:** Superday | **meaning:** Final-round back-to-back interviews.
+- **term:** Rotational program | **meaning:** Summer analyst program where you rotate across 2-3 desks before placement.
+
+## Firm notes (4)
+
+- **firm division:** J.P. Morgan - Commercial & Investment Bank (Markets) | **what to know:** Markets sits inside the Commercial & Investment Bank (CIB and Commercial Banking combined in 2024). Two halves: Fixed Income Markets and Equity Markets; Securities Services alongside. Consistently at or near the top of global markets revenue league tables. Know the latest quarterly markets revenue from the most recent earnings release before any JPM conversation. | **verify at:** jpmorganchase.com investor relations (quarterly earnings supplement); careers.jpmorgan.com
+- **firm division:** J.P. Morgan - Sales & Trading summer analyst | **what to know:** Typically rotational across desks, placement at the end. Applications for the following summer historically open in mid-summer to fall of the prior year - check timing every year; it shifts earlier. | **verify at:** careers.jpmorgan.com (Students & Graduates)
+- **firm division:** J.P. Morgan Asset Management | **what to know:** Part of Asset & Wealth Management. Buy-side: PMs, research, and trading/execution seats. Summer analyst program in AM is separate from the CIB program - apply to both. | **verify at:** am.jpmorgan.com; careers.jpmorgan.com
+- **firm division:** Recruiting calendar (general) | **what to know:** Bulge-bracket S&T summer analyst recruiting for rising seniors runs well over a year ahead; sophomore programs and insight/diversity events are the earlier entry points. Your target: Summer 2028 SA class. | **verify at:** Each bank's careers site; track in hunter's pipeline (areas/career/roles).

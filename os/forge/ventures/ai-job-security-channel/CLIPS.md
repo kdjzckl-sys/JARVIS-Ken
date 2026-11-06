@@ -3,6 +3,20 @@
 **Picked:** 2026-11-06, for Kenneth's review before anything moves forward. **Status:** draft render jobs queued (see the update below). Nothing posted.
 **Inputs:** `episodes/ep0{1..5}/clips.md` and `script.md`. Format per STRATEGY section 3: vertical 9:16, 20-45 s, burned-in captions, pass-colour top bar (Manual amber, AI blue, Both green, errors red).
 
+## Update 2026-11-06 PM (Kenneth's review): both picks replaced by standalone clips
+
+Kenneth watched the first renders of ep01 C3 and ep04 C1 and said: "I don't understand the reel at all." The diagnosis:
+- **ep01 C3 starts in the middle of check 3.** It never says what the task was, what the AI said, or what was at stake. A cold viewer gets a dashboard with no story.
+- **ep04 C1 is about HTML escaping.** That's opaque to anyone who isn't a developer, and Branch B ("I couldn't break it") has no payoff for them.
+
+Both picks are now **clip 4** in their episode's `scenes.json`, built to a standalone template: stakes with a number, then the task in plain words, then what the AI did, then the check that caught it, then a one-line lesson.
+- `ajs-clip1-ep01c4`: "AI said $3,002.50, its formula gave $2,627.50" (about 43 s).
+- `ajs-clip2-ep02c4`: the customer reply that added a rule the policy doesn't have, opening on Moffatt v. Air Canada (about 45 s).
+
+Every number and quote comes from that episode's own run record. The v2 jobs for C3 and C1 are parked in the queue's `jobs-hold/`, not deleted.
+
+**Rule for every future clip:** someone who has never seen the channel must know the task and the stakes within 5 seconds. A clip cut from the middle of a long-form fails that by default.
+
 ## Update 2026-11-06 (judging pass): the AI runs now exist, and both picks changed shape
 
 Everything below this section was written before the pass 2 runs. The runs are now recorded verbatim in `episodes/ep0N/ai-run.md`, so the two picks render from `scenes.json` as motion-graphics drafts, not as cuts from screen recordings.

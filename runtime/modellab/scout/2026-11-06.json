@@ -1,39 +1,35 @@
 {
   "date": "2026-11-06",
-  "generated_at": "2026-11-06T16:01:50.187Z",
+  "generated_at": "2026-11-06T21:28:32.035Z",
   "dry": false,
   "last_bench": "2026-08-31T01-41-36",
   "providers": {
     "nvidia": {
       "ok": true,
       "count": 84,
-      "ms": 336,
+      "ms": 466,
       "added": [],
-      "removed": [
-        "meta/llama-3.2-11b-vision-instruct"
-      ]
+      "removed": []
     },
     "mistral": {
       "ok": true,
       "count": 55,
-      "ms": 526,
+      "ms": 269,
       "added": [],
       "removed": []
     },
     "cerebras": {
       "ok": true,
       "count": 2,
-      "ms": 109,
+      "ms": 124,
       "added": [],
       "removed": []
     },
     "gemini": {
       "ok": true,
       "count": 61,
-      "ms": 172,
-      "added": [
-        "gemini-omni-1.2-flash"
-      ],
+      "ms": 162,
+      "added": [],
       "removed": []
     }
   },
@@ -110,7 +106,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 1397,
+      "ms": 197,
       "listed": true,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
     },
@@ -129,7 +125,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 213,
+      "ms": 178,
       "listed": true,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
     },
@@ -144,7 +140,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 311,
+      "ms": 280,
       "listed": true,
       "error": null
     },
@@ -159,7 +155,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 509,
+      "ms": 307,
       "listed": true,
       "error": null
     },
@@ -174,7 +170,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 183,
+      "ms": 232,
       "listed": true,
       "error": "{\"object\":\"error\",\"message\":\"Rate limit exceeded\",\"type\":\"rate_limited\",\"param\":null,\"code\":\"1300\",\"raw_status_code\":429}"
     },
@@ -191,7 +187,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 892,
+      "ms": 616,
       "listed": true,
       "error": null
     },
@@ -210,7 +206,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 778,
+      "ms": 705,
       "listed": true,
       "error": null
     },
@@ -225,7 +221,7 @@
       "alive": false,
       "kind": "hang",
       "status": 0,
-      "ms": 45016,
+      "ms": 45015,
       "listed": true,
       "error": "no answer in 45000ms"
     },
@@ -240,7 +236,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 750,
+      "ms": 467,
       "listed": true,
       "error": null
     },
@@ -255,7 +251,7 @@
       "alive": false,
       "kind": "rate_limited",
       "status": 429,
-      "ms": 140,
+      "ms": 135,
       "listed": true,
       "error": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: "
     },
@@ -270,7 +266,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 467,
+      "ms": 1716,
       "listed": true,
       "error": null
     },
@@ -285,7 +281,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 1728,
+      "ms": 2020,
       "listed": true,
       "error": null
     },
@@ -300,7 +296,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 642,
+      "ms": 556,
       "listed": true,
       "error": null
     },
@@ -315,7 +311,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 6949,
+      "ms": 1782,
       "listed": true,
       "error": null
     },
@@ -328,11 +324,11 @@
       ],
       "pinned": false,
       "alive": false,
-      "kind": "hang",
-      "status": 0,
-      "ms": 45009,
+      "kind": "http",
+      "status": 503,
+      "ms": 25850,
       "listed": true,
-      "error": "no answer in 45000ms"
+      "error": "{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"statu"
     },
     {
       "provider": "nvidia",
@@ -347,7 +343,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 9385,
+      "ms": 921,
       "listed": true,
       "error": null
     },
@@ -362,7 +358,7 @@
       "alive": false,
       "kind": "gone",
       "status": 410,
-      "ms": 63,
+      "ms": 110,
       "listed": false,
       "error": "{\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'meta/llama-3.3-70b-instruct' has reached its end of life on 2026-08-26T09:00:00Z and is n"
     },
@@ -377,7 +373,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 7028,
+      "ms": 20911,
       "listed": true,
       "error": null
     },
@@ -392,7 +388,7 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 99,
+      "ms": 146,
       "listed": true,
       "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ac74040f-9fc9-4c5e-ac74-279ba5161d69': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'"
     },
@@ -407,7 +403,7 @@
       "alive": true,
       "kind": "ok",
       "status": 200,
-      "ms": 2217,
+      "ms": 2737,
       "listed": true,
       "error": null
     },
@@ -422,7 +418,7 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 38,
+      "ms": 40,
       "listed": true,
       "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '2b2dcd47-c858-425a-9c04-4cacf2eac993': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'"
     },
@@ -437,7 +433,7 @@
       "alive": false,
       "kind": "hang",
       "status": 0,
-      "ms": 45027,
+      "ms": 45073,
       "listed": true,
       "error": "no answer in 45000ms"
     },
@@ -452,7 +448,7 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 38,
+      "ms": 56,
       "listed": true,
       "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '00bdd0a7-e38f-4423-9007-c4d8730a3f78': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'"
     },
@@ -467,7 +463,7 @@
       "alive": false,
       "kind": "gone",
       "status": 404,
-      "ms": 54,
+      "ms": 52,
       "listed": true,
       "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '316490c6-f1ed-41f9-9da8-3fa9e885653b': Not found for account 'pOS8h4ELlfXkITybzBoaLkCmPjpV3_oXmVwz5YVJCcc'"
     },
@@ -482,7 +478,7 @@
       "alive": false,
       "kind": "http",
       "status": 402,
-      "ms": 84,
+      "ms": 100,
       "listed": true,
       "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}"
     },
@@ -497,7 +493,7 @@
       "alive": false,
       "kind": "http",
       "status": 402,
-      "ms": 96,
+      "ms": 150,
       "listed": true,
       "error": "{\"message\":\"Payment required to access this resource. Visit your billing tab.\",\"type\":\"payment_required_error\",\"param\":\"quota\",\"code\":\"payment_required\"}"
     }
@@ -515,7 +511,7 @@
   "best": [
     {
       "ref": "mistral:ministral-14b-latest",
-      "ms": 509,
+      "ms": 307,
       "det_pass": 1,
       "det_n": 3,
       "bench": "2026-08-30T18-28-42",
@@ -525,7 +521,7 @@
     },
     {
       "ref": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-      "ms": 2217,
+      "ms": 2737,
       "det_pass": 1,
       "det_n": 3,
       "bench": "2026-08-30T18-28-42",
@@ -534,18 +530,8 @@
       ]
     },
     {
-      "ref": "nvidia:google/gemma-4-31b-it",
-      "ms": 7028,
-      "det_pass": null,
-      "det_n": 0,
-      "bench": null,
-      "roles": [
-        "candidate"
-      ]
-    },
-    {
       "ref": "nvidia:google/diffusiongemma-26b-a4b-it",
-      "ms": 9385,
+      "ms": 921,
       "det_pass": null,
       "det_n": 0,
       "bench": null,
@@ -554,11 +540,21 @@
         "cockpit:/api/lambo/script",
         "cockpit:/api/markets/ask"
       ]
+    },
+    {
+      "ref": "nvidia:google/gemma-4-31b-it",
+      "ms": 20911,
+      "det_pass": null,
+      "det_n": 0,
+      "bench": null,
+      "roles": [
+        "candidate"
+      ]
     }
   ],
   "bench_queue": [
-    "nvidia:google/gemma-4-31b-it",
-    "nvidia:google/diffusiongemma-26b-a4b-it"
+    "nvidia:google/diffusiongemma-26b-a4b-it",
+    "nvidia:google/gemma-4-31b-it"
   ],
   "mirror_drift": [
     {
@@ -572,7 +568,5 @@
       "real": "mistral-medium-latest"
     }
   ],
-  "alerts": [
-    "ALERT: MODEL PIN BROKEN (2026-11-06) - meta/llama-3.3-70b-instruct (gone 410) -> cockpit:/api/trainer/rep. Digest: runtime/modellab/scout/2026-11-06.md"
-  ]
+  "alerts": []
 }

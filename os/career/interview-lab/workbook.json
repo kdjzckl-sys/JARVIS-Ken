@@ -1,0 +1,2058 @@
+{
+ "meta": {
+  "source": "os/career/st-workbook/ST-Recruiting-Workbook.xlsx",
+  "exported": "2026-11-06",
+  "tabs": {
+   "Question Bank": {
+    "rows": 83,
+    "columns": [
+     "col",
+     "category",
+     "difficulty",
+     "question",
+     "what_they_re_testing",
+     "a_strong_answer_hits",
+     "red_flags",
+     "your_answer",
+     "technical_1_5",
+     "structure_1_5",
+     "market_1_5",
+     "delivery_1_5",
+     "weighted_score",
+     "verdict",
+     "last_attempt",
+     "attempts",
+     "re_drill",
+     "grader_notes"
+    ]
+   },
+   "Rubric": {
+    "rows": 21,
+    "columns": [
+     "axis",
+     "weight",
+     "1_weak",
+     "3_fine",
+     "5_desk_ready"
+    ]
+   },
+   "Banks - Interview Intel": {
+    "rows": 32,
+    "columns": [
+     "firm",
+     "target",
+     "type",
+     "hq",
+     "known_for_in_markets",
+     "unique_things_to_say",
+     "recent_context_verify_week_of",
+     "interview_culture",
+     "your_angle",
+     "smart_question_to_ask_them",
+     "avoid",
+     "your_connections_linkedin_warm",
+     "replied_before",
+     "in_outreach_tracker",
+     "your_why_this_firm_answer",
+     "score_1_5",
+     "verify_at"
+    ]
+   },
+   "KB - Seats": {
+    "rows": 7,
+    "columns": [
+     "seat",
+     "what_they_do",
+     "skills",
+     "day_shape",
+     "paid_on",
+     "interview_angle"
+    ]
+   },
+   "KB - Products": {
+    "rows": 26,
+    "columns": [
+     "asset_class",
+     "product",
+     "what_it_is",
+     "how_it_s_quoted",
+     "key_risk_measure",
+     "what_moves_it",
+     "desk_at_a_bank"
+    ]
+   },
+   "KB - Trader Types": {
+    "rows": 11,
+    "columns": [
+     "type",
+     "what_they_do",
+     "where_they_sit"
+    ]
+   },
+   "KB - Calendar": {
+    "rows": 12,
+    "columns": [
+     "release_event",
+     "when_typical_et",
+     "why_it_matters",
+     "most_sensitive"
+    ]
+   },
+   "KB - Formulas": {
+    "rows": 13,
+    "columns": [
+     "concept",
+     "formula",
+     "use"
+    ]
+   },
+   "KB - Glossary": {
+    "rows": 42,
+    "columns": [
+     "term",
+     "meaning"
+    ]
+   },
+   "KB - Firms": {
+    "rows": 4,
+    "columns": [
+     "firm_division",
+     "what_to_know",
+     "verify_at"
+    ]
+   }
+  },
+  "redacted_fields": 0,
+  "dropped_fields": 0,
+  "never_exported": [
+   "CRM Map",
+   "Connections - Help Now",
+   "Dashboard",
+   "Networking Playbook",
+   "Outreach Tracker",
+   "README",
+   "Small Firm 2027"
+  ],
+  "identity_terms": 3026,
+  "public_org_terms_allowed": 63
+ },
+ "question_bank": [
+  {
+   "col": "1",
+   "category": "Fit",
+   "difficulty": "1",
+   "question": "Walk me through your resume.",
+   "what_they_re_testing": "Can you tell a 60-90 second story that ends at S&T, not a chronological list.",
+   "a_strong_answer_hits": "Hook (Math Finance at Seton Hall) -> 2-3 proof points that point at markets (Hall Street Fund pitch, sector book, M&A sourcing internship, building Auctus) -> the through-line (you like fast, priced, quantitative decisions) -> why this desk now. Under 90 seconds.",
+   "red_flags": "Reads the resume line by line; over 2 minutes; ends without saying why S&T."
+  },
+  {
+   "col": "2",
+   "category": "Fit",
+   "difficulty": "1",
+   "question": "Why sales & trading and not investment banking?",
+   "what_they_re_testing": "Do you understand the actual day-to-day difference, or is S&T your IB fallback.",
+   "a_strong_answer_hits": "Specific contrast: real-time feedback and P&L vs. months-long deal cycles; risk taken on the bank's book vs. advisory fees; you've seen both (M&A sourcing internship) and you chose the faster loop. One concrete moment that made you choose.",
+   "red_flags": "'I like fast-paced environments' with nothing behind it; trashing IB."
+  },
+  {
+   "col": "3",
+   "category": "Fit",
+   "difficulty": "1",
+   "question": "Why sales vs. trading? Which seat do you want?",
+   "what_they_re_testing": "Self-awareness and knowledge of the two seats.",
+   "a_strong_answer_hits": "Pick one and defend it. Sales = client relationships, idea generation, explaining the market to a PM; Trading = pricing, risk management, inventory. Tie to evidence of your own (e.g. Auctus outbound = sales instinct; pricing/quant work = trading). Show you would be useful in either.",
+   "red_flags": "'Whatever you need' with no preference; can't describe what a salesperson does all day."
+  },
+  {
+   "col": "4",
+   "category": "Fit",
+   "difficulty": "1",
+   "question": "Why J.P. Morgan?",
+   "what_they_re_testing": "Did you do firm-specific homework and talk to people there.",
+   "a_strong_answer_hits": "Name people you spoke with and what they told you; balance-sheet strength / fortress balance sheet lets the markets business keep making prices in stress; leading market share in FICC and equities markets revenue (verify current league tables before the interview); a specific desk you want and why.",
+   "red_flags": "Generic 'prestigious / great culture'; no names; facts you can't back up."
+  },
+  {
+   "col": "5",
+   "category": "Fit",
+   "difficulty": "2",
+   "question": "Why asset management vs. a sell-side trading seat?",
+   "what_they_re_testing": "Do you know buy-side vs. sell-side.",
+   "a_strong_answer_hits": "Sell-side makes markets and provides liquidity to clients; buy-side (JPM AM) trades to implement a PM's portfolio decisions - execution quality, minimizing market impact, best execution. State which fits you and why.",
+   "red_flags": "Thinks buy-side traders take prop risk like a hedge fund."
+  },
+  {
+   "col": "6",
+   "category": "Fit",
+   "difficulty": "1",
+   "question": "Tell me about a time you failed.",
+   "what_they_re_testing": "Ownership and learning loop - the core trader trait.",
+   "a_strong_answer_hits": "Real failure with a number (e.g. 50 cold emails, 1 reply - and what you changed: verified addresses, specific ask, follow-ups). STAR, 60 seconds, end on the measured change.",
+   "red_flags": "Fake failure ('I work too hard'); blames others; no lesson."
+  },
+  {
+   "col": "7",
+   "category": "Fit",
+   "difficulty": "2",
+   "question": "Tell me about a time you took a risk.",
+   "what_they_re_testing": "Risk appetite and judgment - did you size it.",
+   "a_strong_answer_hits": "A bet with a defined downside you chose to take (starting Auctus, a position in your sector book). Say what you risked, what you'd have done if wrong, and the outcome.",
+   "red_flags": "A reckless risk with no thought about downside."
+  },
+  {
+   "col": "8",
+   "category": "Fit",
+   "difficulty": "1",
+   "question": "What do you do outside of school?",
+   "what_they_re_testing": "Are you interesting and will you survive 12 hours next to me.",
+   "a_strong_answer_hits": "Two real things with depth (training/sprinting/lacrosse; building Alt. Ego). Connect one to a desk trait (discipline, competition) without forcing it.",
+   "red_flags": "'Hanging out with friends'; a list of 6 things with no depth."
+  },
+  {
+   "col": "9",
+   "category": "Fit",
+   "difficulty": "2",
+   "question": "You're a sophomore / younger than the class. Why should we take you now?",
+   "what_they_re_testing": "Can you reframe class year as an advantage.",
+   "a_strong_answer_hits": "Concede it plainly, then evidence: you have already done what juniors do (live pitch, internship, ran a book, built companies); you're recruiting earlier because you're committed to this seat.",
+   "red_flags": "Getting defensive; lying about grad year (never)."
+  },
+  {
+   "col": "10",
+   "category": "Fit",
+   "difficulty": "2",
+   "question": "What's the hardest thing about this job, and why will you be good at it?",
+   "what_they_re_testing": "Realism.",
+   "a_strong_answer_hits": "Hours start pre-open; you're wrong often and must cut losses fast; you're judged daily. Give evidence you handle being wrong publicly (sprint times, cold-call rejection rate).",
+   "red_flags": "Romanticized view of trading."
+  },
+  {
+   "col": "11",
+   "category": "Markets",
+   "difficulty": "1",
+   "question": "Pitch me a stock.",
+   "what_they_re_testing": "Thesis structure, variant view, catalyst, risk.",
+   "a_strong_answer_hits": "Name + 1-line thesis -> why the market is wrong (variant view) -> 2-3 drivers with numbers -> catalyst with a date -> valuation (multiple vs. peers) -> what kills the thesis / where you'd stop out. 2 minutes max.",
+   "red_flags": "Describes the company instead of the trade; no catalyst; no downside."
+  },
+  {
+   "col": "12",
+   "category": "Markets",
+   "difficulty": "1",
+   "question": "Pitch me a trade that's not a single stock (rates, FX, commodity, or a spread).",
+   "what_they_re_testing": "Can you think beyond long equities - essential for S&T.",
+   "a_strong_answer_hits": "Instrument + direction + entry level + target + stop + catalyst + carry (do you get paid or pay to wait?). Example structure: curve steepener, long a currency vs. another into a central-bank divergence. Must know the current levels before saying it.",
+   "red_flags": "No levels; doesn't know what carry is on the trade."
+  },
+  {
+   "col": "13",
+   "category": "Markets",
+   "difficulty": "1",
+   "question": "Where is the S&P 500, the 10-year Treasury yield, and WTI crude right now?",
+   "what_they_re_testing": "Do you read the tape every morning.",
+   "a_strong_answer_hits": "Levels within a reasonable band, plus the direction of the last week and one reason why. Check :3001/markets the morning of.",
+   "red_flags": "Not knowing within a reasonable range. Instant ding."
+  },
+  {
+   "col": "14",
+   "category": "Markets",
+   "difficulty": "2",
+   "question": "What did the Fed do at its last meeting and what's priced for the next one?",
+   "what_they_re_testing": "Macro literacy and knowing market pricing vs. opinion.",
+   "a_strong_answer_hits": "Decision + dot/statement tone + what fed funds futures imply for the next meeting (probability) + your view of whether the market is right. Use /fed for the reaction-function read.",
+   "red_flags": "Confuses the Fed with Treasury; no idea what's priced."
+  },
+  {
+   "col": "15",
+   "category": "Markets",
+   "difficulty": "2",
+   "question": "What's the shape of the yield curve right now and what is it telling you?",
+   "what_they_re_testing": "Rates fundamentals.",
+   "a_strong_answer_hits": "2s10s spread level and sign; inverted = market expects cuts / slowdown; steepening from the front (bull steepener, cuts) vs. from the back (bear steepener, term premium / supply). State which is happening now.",
+   "red_flags": "Can't name the 2s10s spread or what inversion means."
+  },
+  {
+   "col": "16",
+   "category": "Markets",
+   "difficulty": "2",
+   "question": "Tell me about something you read in markets news this week that matters.",
+   "what_they_re_testing": "Can you go from a headline to second-order effects.",
+   "a_strong_answer_hits": "One story -> the first-order move -> the second-order trade (who else is affected, which asset class) -> what you'd watch next.",
+   "red_flags": "Recites a headline with no 'so what'."
+  },
+  {
+   "col": "17",
+   "category": "Markets",
+   "difficulty": "2",
+   "question": "If the jobs report comes in much hotter than expected, what happens to equities, the 2-year, the dollar, and gold?",
+   "what_they_re_testing": "Cross-asset reaction-function thinking.",
+   "a_strong_answer_hits": "Hot jobs -> fewer cuts priced -> front-end yields up (2y moves most) -> USD up -> gold down (higher real yields, stronger USD) -> equities ambiguous: growth good, rates bad; usually rate-sensitive growth names lag.",
+   "red_flags": "Says 'stocks go up because the economy is good' without the rates channel."
+  },
+  {
+   "col": "18",
+   "category": "Markets",
+   "difficulty": "3",
+   "question": "What's the relationship between real yields and gold / long-duration tech?",
+   "what_they_re_testing": "Discount-rate intuition.",
+   "a_strong_answer_hits": "Gold has no yield, so higher real yields raise its opportunity cost; long-duration equities (cash flows far out) are more sensitive to the discount rate, so rising real yields compress their multiples.",
+   "red_flags": "Confuses nominal and real."
+  },
+  {
+   "col": "19",
+   "category": "Markets",
+   "difficulty": "2",
+   "question": "What is VIX and what does it mean when it's high?",
+   "what_they_re_testing": "Basic vol literacy.",
+   "a_strong_answer_hits": "Implied vol of 30-day S&P 500 options (from SPX option prices), annualized. High = market paying up for protection; roughly VIX/sqrt(12) ~ expected 1-month move %. Spikes in selloffs; equity-vol correlation is negative.",
+   "red_flags": "Calls it 'the fear index' with nothing else."
+  },
+  {
+   "col": "20",
+   "category": "Markets",
+   "difficulty": "3",
+   "question": "Which asset class would you want to trade and what moves it?",
+   "what_they_re_testing": "Depth in at least one area.",
+   "a_strong_answer_hits": "Pick one (e.g. rates): drivers = Fed path, inflation data, Treasury supply/auctions, term premium, risk sentiment. Name the key data releases and one current theme.",
+   "red_flags": "Picks one and can't name drivers."
+  },
+  {
+   "col": "21",
+   "category": "Rates",
+   "difficulty": "1",
+   "question": "What happens to bond prices when yields rise? Why?",
+   "what_they_re_testing": "Absolute basics.",
+   "a_strong_answer_hits": "Prices fall. Fixed coupons are worth less when new bonds pay more; price = PV of cash flows discounted at the yield.",
+   "red_flags": "Hesitation."
+  },
+  {
+   "col": "22",
+   "category": "Rates",
+   "difficulty": "2",
+   "question": "What is duration? What's DV01?",
+   "what_they_re_testing": "Core rates risk measure.",
+   "a_strong_answer_hits": "Modified duration = % price change for a 1% (100bp) yield change. DV01 = dollar price change for a 1bp move = Mod Dur x Price x 0.0001 (x notional). Longer maturity / lower coupon = higher duration.",
+   "red_flags": "Only knows Macaulay as 'weighted average time' and can't apply it."
+  },
+  {
+   "col": "23",
+   "category": "Rates",
+   "difficulty": "2",
+   "question": "A bond has modified duration 7. Yields rise 50bp. Roughly what happens to price?",
+   "what_they_re_testing": "Applying duration.",
+   "a_strong_answer_hits": "~ -7 x 0.50% = -3.5%. Mention convexity makes the actual loss slightly smaller.",
+   "red_flags": "Can't do it in 5 seconds."
+  },
+  {
+   "col": "24",
+   "category": "Rates",
+   "difficulty": "2",
+   "question": "What is convexity and why do investors like positive convexity?",
+   "what_they_re_testing": "Second-order rates risk.",
+   "a_strong_answer_hits": "Curvature of price-yield. Positive convexity: price rises more when yields fall than it falls when yields rise. Callable bonds / MBS have negative convexity (prepayments).",
+   "red_flags": "Can't connect to MBS."
+  },
+  {
+   "col": "25",
+   "category": "Rates",
+   "difficulty": "2",
+   "question": "What's a repo and why does it matter?",
+   "what_they_re_testing": "Funding plumbing.",
+   "a_strong_answer_hits": "Sale of a security with agreement to repurchase = collateralized loan. How dealers fund inventory; SOFR is based on overnight Treasury repo. Stress in repo = funding stress across markets.",
+   "red_flags": "Never heard of it."
+  },
+  {
+   "col": "26",
+   "category": "Rates",
+   "difficulty": "3",
+   "question": "Explain an interest rate swap. Who uses one and why?",
+   "what_they_re_testing": "Derivatives fundamentals.",
+   "a_strong_answer_hits": "Exchange fixed for floating (SOFR) on a notional. A corporate with floating debt pays fixed to lock its cost; a bank receives fixed to add duration. Swap spread = swap rate minus Treasury yield.",
+   "red_flags": "Thinks notional is exchanged."
+  },
+  {
+   "col": "27",
+   "category": "Rates",
+   "difficulty": "3",
+   "question": "Construct a 2s10s steepener. When would you put it on?",
+   "what_they_re_testing": "Curve trading + DV01 neutrality.",
+   "a_strong_answer_hits": "Long 2y / short 10y, DV01-weighted (more 2y notional) so you're neutral to parallel moves. Put on when you expect cuts (front falls faster) or term premium to rise (back sells off).",
+   "red_flags": "Equal notional on both legs."
+  },
+  {
+   "col": "28",
+   "category": "Rates",
+   "difficulty": "2",
+   "question": "What's the difference between nominal and real yields, and what is a breakeven?",
+   "what_they_re_testing": "Inflation literacy.",
+   "a_strong_answer_hits": "Real yield = TIPS yield. Breakeven = nominal - real = market-implied inflation. Rising breakevens = inflation expectations up.",
+   "red_flags": "Mixes them up."
+  },
+  {
+   "col": "29",
+   "category": "Credit",
+   "difficulty": "2",
+   "question": "What is a credit spread and what widens it?",
+   "what_they_re_testing": "Credit basics.",
+   "a_strong_answer_hits": "Yield over a risk-free benchmark compensating default + liquidity risk. Widens on recession fears, weaker issuer fundamentals, risk-off flows, heavy supply. IG vs HY behave differently in stress.",
+   "red_flags": "No idea about IG/HY distinction."
+  },
+  {
+   "col": "30",
+   "category": "Credit",
+   "difficulty": "2",
+   "question": "What's a CDS?",
+   "what_they_re_testing": "Credit derivatives.",
+   "a_strong_answer_hits": "Protection buyer pays a running premium (spread) to the seller; seller pays par minus recovery on a credit event. Used to hedge or express a view on default risk without owning the bond. CDX/iTraxx are the indices.",
+   "red_flags": "Thinks it's only a 2008 thing."
+  },
+  {
+   "col": "31",
+   "category": "Credit",
+   "difficulty": "3",
+   "question": "Why might a company's bond and its stock move in different directions?",
+   "what_they_re_testing": "Capital-structure thinking.",
+   "a_strong_answer_hits": "Events that move value between stakeholders: a debt-funded buyback / LBO is good for equity and bad for bonds; deleveraging does the reverse. Equity is a call option on the firm's assets (Merton).",
+   "red_flags": "Assumes they always move together."
+  },
+  {
+   "col": "32",
+   "category": "FX",
+   "difficulty": "2",
+   "question": "What drives exchange rates?",
+   "what_they_re_testing": "FX framework.",
+   "a_strong_answer_hits": "Rate differentials (carry), growth differentials, current account/flows, risk sentiment (USD/JPY/CHF safe havens), central-bank policy, intervention.",
+   "red_flags": "Only 'supply and demand'."
+  },
+  {
+   "col": "33",
+   "category": "FX",
+   "difficulty": "2",
+   "question": "EUR/USD is 1.10. The euro strengthens 2%. New level? What does it mean for a US importer of European goods?",
+   "what_they_re_testing": "Quote conventions.",
+   "a_strong_answer_hits": "1.10 x 1.02 = 1.122. EUR/USD quoted as USD per 1 EUR, so higher = stronger euro. US importer pays more dollars - worse for them.",
+   "red_flags": "Gets the direction of the quote wrong."
+  },
+  {
+   "col": "34",
+   "category": "FX",
+   "difficulty": "3",
+   "question": "What's covered interest parity? How do you price an FX forward?",
+   "what_they_re_testing": "Forward pricing.",
+   "a_strong_answer_hits": "F = S x (1 + r_quote x t) / (1 + r_base x t). The higher-yielding currency trades at a forward discount. Deviations = cross-currency basis.",
+   "red_flags": "Thinks the forward is a forecast of the spot."
+  },
+  {
+   "col": "35",
+   "category": "FX",
+   "difficulty": "2",
+   "question": "What's a carry trade and how does it blow up?",
+   "what_they_re_testing": "Risk awareness.",
+   "a_strong_answer_hits": "Borrow low-yielder, buy high-yielder, earn the differential. Blows up on sudden risk-off / unwinds when the funding currency rallies (e.g. yen carry unwinds).",
+   "red_flags": "Doesn't see the tail risk."
+  },
+  {
+   "col": "36",
+   "category": "Options",
+   "difficulty": "1",
+   "question": "What's a call option? A put?",
+   "what_they_re_testing": "Basics.",
+   "a_strong_answer_hits": "Call = right, not obligation, to buy at strike before/at expiry. Put = right to sell. Buyer pays premium; max loss = premium.",
+   "red_flags": "Confuses buyer/seller obligations."
+  },
+  {
+   "col": "37",
+   "category": "Options",
+   "difficulty": "2",
+   "question": "What are the main factors in an option's price?",
+   "what_they_re_testing": "Black-Scholes inputs.",
+   "a_strong_answer_hits": "Spot, strike, time, volatility, rates, dividends. Volatility is the only unobservable input - which is why options trade in vol terms.",
+   "red_flags": "Leaves out vol."
+  },
+  {
+   "col": "38",
+   "category": "Options",
+   "difficulty": "2",
+   "question": "Explain delta, gamma, vega, and theta.",
+   "what_they_re_testing": "Greeks.",
+   "a_strong_answer_hits": "Delta = price sensitivity to spot (~ hedge ratio); Gamma = change in delta per spot move (highest ATM near expiry); Vega = sensitivity to implied vol; Theta = time decay. Long options: +gamma +vega -theta.",
+   "red_flags": "Can't say the sign for a long option position."
+  },
+  {
+   "col": "39",
+   "category": "Options",
+   "difficulty": "2",
+   "question": "State put-call parity. Why does it hold?",
+   "what_they_re_testing": "No-arbitrage.",
+   "a_strong_answer_hits": "C - P = S - K e^(-rT) (adjust for dividends). If violated you can lock a riskless profit with a conversion/reversal.",
+   "red_flags": "Can't explain the arbitrage."
+  },
+  {
+   "col": "40",
+   "category": "Options",
+   "difficulty": "3",
+   "question": "You're long a straddle. What do you want to happen? What's your Greek profile?",
+   "what_they_re_testing": "Applying Greeks to a position.",
+   "a_strong_answer_hits": "Want a big move either way (realized vol > implied paid). Long gamma, long vega, short theta, ~zero delta at inception.",
+   "red_flags": "Thinks direction matters."
+  },
+  {
+   "col": "41",
+   "category": "Options",
+   "difficulty": "3",
+   "question": "What's volatility skew and why do equity index options have it?",
+   "what_they_re_testing": "Market structure.",
+   "a_strong_answer_hits": "OTM puts trade at higher implied vol than OTM calls: crash protection demand, and vol rises when markets fall (spot-vol correlation). 'Smile' more common in FX.",
+   "red_flags": "Has never heard of skew."
+  },
+  {
+   "col": "42",
+   "category": "Options",
+   "difficulty": "3",
+   "question": "You sold a call to a client. How do you hedge? What risk remains?",
+   "what_they_re_testing": "Market-maker thinking - core to a derivatives desk.",
+   "a_strong_answer_hits": "Delta hedge by buying delta x shares; rebalance as spot moves (you're short gamma so you buy high / sell low). Remaining: gamma, vega, jump risk.",
+   "red_flags": "Says 'buy the stock' with no rebalancing concept."
+  },
+  {
+   "col": "43",
+   "category": "Equities",
+   "difficulty": "2",
+   "question": "What's the difference between high-touch and low-touch (electronic) trading?",
+   "what_they_re_testing": "Equities desk structure.",
+   "a_strong_answer_hits": "High-touch: sales traders work large/complex orders by hand for clients. Low-touch: algos (VWAP, TWAP, implementation shortfall), DMA. Client pays less commission for low-touch.",
+   "red_flags": "No idea what an algo order is."
+  },
+  {
+   "col": "44",
+   "category": "Equities",
+   "difficulty": "2",
+   "question": "What is a block trade and what risk does the bank take?",
+   "what_they_re_testing": "Risk-capital vs agency.",
+   "a_strong_answer_hits": "Large trade negotiated off-exchange. Risk bid: bank buys the whole block at a discount and works it out, taking market risk. Agency: bank just executes.",
+   "red_flags": "Doesn't know principal vs agency."
+  },
+  {
+   "col": "45",
+   "category": "Equities",
+   "difficulty": "2",
+   "question": "What's an ETF creation/redemption and why does it keep the ETF near NAV?",
+   "what_they_re_testing": "Arbitrage mechanics.",
+   "a_strong_answer_hits": "Authorized participants deliver the basket to create ETF shares (or redeem). If ETF > NAV, APs create and sell ETF; if < NAV they buy and redeem. Arbitrage keeps price near NAV.",
+   "red_flags": "Doesn't know APs exist."
+  },
+  {
+   "col": "46",
+   "category": "Commodities",
+   "difficulty": "2",
+   "question": "What's contango vs. backwardation?",
+   "what_they_re_testing": "Futures curves.",
+   "a_strong_answer_hits": "Contango: futures > spot (storage/financing costs, ample supply); long-only rolls lose money. Backwardation: futures < spot (tight supply); rolling earns.",
+   "red_flags": "Gets the roll yield sign wrong."
+  },
+  {
+   "col": "47",
+   "category": "Commodities",
+   "difficulty": "3",
+   "question": "How would an OPEC+ production cut move the oil curve?",
+   "what_they_re_testing": "Supply shock reasoning.",
+   "a_strong_answer_hits": "Front of the curve rallies most; curve moves toward backwardation; energy equities and inflation breakevens up; currency effects for oil exporters/importers.",
+   "red_flags": "Says only 'oil goes up'."
+  },
+  {
+   "col": "48",
+   "category": "Math",
+   "difficulty": "1",
+   "question": "What's 17 x 23?",
+   "what_they_re_testing": "Speed and composure.",
+   "a_strong_answer_hits": "391. (20x20 - 3x3 = 400 - 9 - shortcut: (20-3)(20+3)).",
+   "red_flags": "Over 10 seconds; panicking."
+  },
+  {
+   "col": "49",
+   "category": "Math",
+   "difficulty": "1",
+   "question": "What's 15% of 840?",
+   "what_they_re_testing": "Speed.",
+   "a_strong_answer_hits": "126 (10% = 84, 5% = 42).",
+   "red_flags": "Writes it down."
+  },
+  {
+   "col": "50",
+   "category": "Math",
+   "difficulty": "1",
+   "question": "What's 1/8 as a percent? 3/16? 7/8?",
+   "what_they_re_testing": "Fractions you must know cold (bond prices quoted in 32nds).",
+   "a_strong_answer_hits": "12.5%, 18.75%, 87.5%.",
+   "red_flags": "Hesitation."
+  },
+  {
+   "col": "51",
+   "category": "Math",
+   "difficulty": "2",
+   "question": "A stock goes up 10% then down 10%. Where is it?",
+   "what_they_re_testing": "Compounding.",
+   "a_strong_answer_hits": "Down 1% (1.1 x 0.9 = 0.99).",
+   "red_flags": "Says flat."
+  },
+  {
+   "col": "52",
+   "category": "Math",
+   "difficulty": "2",
+   "question": "Rule of 72: at 6% a year, how long to double?",
+   "what_they_re_testing": "Compounding shortcut.",
+   "a_strong_answer_hits": "~12 years.",
+   "red_flags": "Doesn't know the rule."
+  },
+  {
+   "col": "53",
+   "category": "Math",
+   "difficulty": "2",
+   "question": "What's the square root of 200, roughly?",
+   "what_they_re_testing": "Estimation.",
+   "a_strong_answer_hits": "~14.14 (14^2 = 196).",
+   "red_flags": "No estimate at all."
+  },
+  {
+   "col": "54",
+   "category": "Math",
+   "difficulty": "2",
+   "question": "What's the expected value of rolling one fair die? Of the max of two dice?",
+   "what_they_re_testing": "Probability.",
+   "a_strong_answer_hits": "3.5. Max of two: 161/36 ~ 4.47.",
+   "red_flags": "Can't set up the second."
+  },
+  {
+   "col": "55",
+   "category": "Math",
+   "difficulty": "3",
+   "question": "I roll a die and pay you the number showing. You can re-roll once. What's the game worth?",
+   "what_they_re_testing": "Optimal stopping - classic trader question.",
+   "a_strong_answer_hits": "Keep 4, 5, 6 (> 3.5). Value = (1/2)(5) + (1/2)(3.5) = 4.25.",
+   "red_flags": "Doesn't use the re-roll EV as the threshold."
+  },
+  {
+   "col": "56",
+   "category": "Math",
+   "difficulty": "3",
+   "question": "Make me a market on the number of cars in New Jersey.",
+   "what_they_re_testing": "Market-making under uncertainty, Fermi estimation.",
+   "a_strong_answer_hits": "Build it: ~9-9.5M people, ~0.7-0.8 cars per person -> ~6-7M. Give a bid/ask with a width you're comfortable with (e.g. 5.5 / 7.5M); tighten when given information; take the trade if someone hits you.",
+   "red_flags": "Refuses to quote; quotes a zero-width market."
+  },
+  {
+   "col": "57",
+   "category": "Math",
+   "difficulty": "3",
+   "question": "Two coins: one fair, one double-headed. You pick one at random, flip it, get heads. Probability it's the double-headed one?",
+   "what_they_re_testing": "Bayes.",
+   "a_strong_answer_hits": "P = 1 x 0.5 / (0.5 + 0.25) = 2/3.",
+   "red_flags": "Says 1/2."
+  },
+  {
+   "col": "58",
+   "category": "Math",
+   "difficulty": "2",
+   "question": "How many times a day do a clock's hands overlap?",
+   "what_they_re_testing": "Logic.",
+   "a_strong_answer_hits": "22 (11 times every 12 hours).",
+   "red_flags": "Says 24."
+  },
+  {
+   "col": "59",
+   "category": "Math",
+   "difficulty": "3",
+   "question": "You flip a coin until you get two heads in a row. Expected number of flips?",
+   "what_they_re_testing": "Markov / recursion.",
+   "a_strong_answer_hits": "6.",
+   "red_flags": "Can't set up states."
+  },
+  {
+   "col": "60",
+   "category": "Desk",
+   "difficulty": "2",
+   "question": "A client calls asking for a price on 5,000 shares of an illiquid stock. What do you consider?",
+   "what_they_re_testing": "Market-maker judgment.",
+   "a_strong_answer_hits": "Size vs. ADV, current spread, who the client is (informed?), your inventory, hedging ability, how long it takes to work out, news. Quote wider for size/illiquidity.",
+   "red_flags": "Quotes the screen."
+  },
+  {
+   "col": "61",
+   "category": "Desk",
+   "difficulty": "2",
+   "question": "You're down money on a position and your thesis hasn't changed. What do you do?",
+   "what_they_re_testing": "Discipline.",
+   "a_strong_answer_hits": "Re-check if the thesis is actually intact vs. hope; respect the pre-defined stop; size down if risk limits/conviction warrant. 'The market can stay irrational' - money management first.",
+   "red_flags": "Doubles down because 'it's cheaper now'."
+  },
+  {
+   "col": "62",
+   "category": "Desk",
+   "difficulty": "2",
+   "question": "It's 7am. What do you do before the open?",
+   "what_they_re_testing": "Do you know the routine.",
+   "a_strong_answer_hits": "Overnight moves (Asia/Europe, futures, FX, rates), news + earnings + data calendar, positions/risk, morning meeting notes, prep the 3 things to tell clients.",
+   "red_flags": "No routine."
+  },
+  {
+   "col": "63",
+   "category": "Desk",
+   "difficulty": "3",
+   "question": "Your MD gives you a $1M risk limit and asks for one trade for the week. Walk me through it.",
+   "what_they_re_testing": "Putting it all together: thesis, sizing, risk.",
+   "a_strong_answer_hits": "Thesis + catalyst -> instrument choice (cheapest/most direct expression) -> sizing so the stop loss is within limit -> exit plan -> what would make you wrong.",
+   "red_flags": "No sizing logic."
+  },
+  {
+   "col": "64",
+   "category": "Desk",
+   "difficulty": "2",
+   "question": "What's the difference between a market maker and a proprietary trader?",
+   "what_they_re_testing": "Business model.",
+   "a_strong_answer_hits": "Market maker earns the bid-ask spread providing client liquidity and hedges inventory; post-Volcker, banks largely do client-facing market making, not pure prop.",
+   "red_flags": "Thinks bank traders just bet on direction."
+  },
+  {
+   "col": "65",
+   "category": "Desk",
+   "difficulty": "2",
+   "question": "What does a salesperson actually do all day?",
+   "what_they_re_testing": "Seat knowledge.",
+   "a_strong_answer_hits": "Morning call to clients with the desk's color, relay trade ideas, take orders/RFQs, provide market color, entertain/maintain relationships, connect clients with research/structuring.",
+   "red_flags": "'Sells stocks'."
+  },
+  {
+   "col": "66",
+   "category": "Math",
+   "difficulty": "3",
+   "question": "I roll three dice and sum them. Make me a market on the sum.",
+   "what_they_re_testing": "Expected value under pressure, then quoting around it and moving on flow.",
+   "a_strong_answer_hits": "EV = 3 x 3.5 = 10.5. Range 3-18; SD = sqrt(3 x 35/12) = about 2.96. Quote tight around 10.5, e.g. 10 @ 11, and say how you'd adjust: lift the bid if they keep buying (they may know something), widen if you can't hedge.",
+   "red_flags": "Quotes before computing EV; a market wider than the whole range; no idea what to do when hit."
+  },
+  {
+   "col": "67",
+   "category": "Options",
+   "difficulty": "2",
+   "question": "What does a 1-year at-the-money straddle on a $100 stock cost if implied vol is 30%?",
+   "what_they_re_testing": "The ATM shortcut and mental math.",
+   "a_strong_answer_hits": "ATM call is roughly 0.4 x S x vol x sqrt(T) = 0.4 x 100 x 0.30 x 1 = $12. The put is about the same, so the straddle is about $24 (about 0.8 x S x vol x sqrt(T)). Say it's an approximation that ignores rates and dividends.",
+   "red_flags": "Reaches for the full Black-Scholes formula and stalls; prices only the call."
+  },
+  {
+   "col": "68",
+   "category": "Options",
+   "difficulty": "2",
+   "question": "What are the key assumptions behind Black-Scholes, and which ones break in real markets?",
+   "what_they_re_testing": "Whether you know the model's limits, not just the formula.",
+   "a_strong_answer_hits": "Lognormal prices (geometric Brownian motion), constant volatility and rates, continuous frictionless trading and hedging, no arbitrage, European exercise, no or known dividends. What breaks: vol isn't constant (skew/smile), prices jump, hedging is discrete and costs money.",
+   "red_flags": "Can list inputs but not assumptions; thinks the model is 'wrong' so useless."
+  },
+  {
+   "col": "69",
+   "category": "Options",
+   "difficulty": "2",
+   "question": "Explain Black-Scholes intuitively, without the formula.",
+   "what_they_re_testing": "Intuition over memorization.",
+   "a_strong_answer_hits": "Call value = what you get (stock, weighted by how likely you exercise: N(d1)) minus what you pay (the strike, discounted, times the risk-neutral chance you exercise: N(d2)). It's the cost of a self-financing delta-hedge that replicates the option.",
+   "red_flags": "Recites symbols with no meaning."
+  },
+  {
+   "col": "70",
+   "category": "Options",
+   "difficulty": "2",
+   "question": "What's the relationship between implied and realized volatility, and how would you trade the gap?",
+   "what_they_re_testing": "The core of vol trading.",
+   "a_strong_answer_hits": "Implied is the price the market charges for future volatility; realized is what actually happens. Implied usually sits above realized (a variance risk premium: sellers want paying for crash risk). If you think realized will beat implied: buy options and delta-hedge; you earn roughly 1/2 x gamma x S^2 x (realized^2 - implied^2) per unit time. Sell if the reverse.",
+   "red_flags": "Treats them as the same thing; trades the view by buying calls unhedged."
+  },
+  {
+   "col": "71",
+   "category": "Options",
+   "difficulty": "2",
+   "question": "Why does a 25-delta put trade at a higher implied vol than the at-the-money option?",
+   "what_they_re_testing": "Skew, which every equity-derivs interviewer asks.",
+   "a_strong_answer_hits": "Equity index skew: steady demand for downside protection from long holders, spot and vol move opposite ways (stocks fall, vol jumps), and crash/jump risk the lognormal model underprices. It has been persistent since 1987.",
+   "red_flags": "Says 'puts are riskier' with no mechanism."
+  },
+  {
+   "col": "72",
+   "category": "Options",
+   "difficulty": "3",
+   "question": "Given a full implied vol surface for an index, how do you find the fair strike of a variance swap?",
+   "what_they_re_testing": "Replication, for a stretch desk-depth question.",
+   "a_strong_answer_hits": "A variance swap is replicated by a static strip of out-of-the-money options across all strikes, weighted 1/K^2, plus a delta hedge (the log-contract). Price the strip off the surface and that gives the fair variance. Because of skew, the variance strike sits above ATM vol.",
+   "red_flags": "Says 'average the vols'."
+  },
+  {
+   "col": "73",
+   "category": "Options",
+   "difficulty": "2",
+   "question": "What happens to a call option's value if interest rates rise? And a put's?",
+   "what_they_re_testing": "Rho, and whether you understand carry.",
+   "a_strong_answer_hits": "Call up, put down (call rho is positive). Higher rates raise the forward price and lower the present value of the strike you pay later. The effect is small for short-dated equity options and bigger for long-dated ones.",
+   "red_flags": "Guesses; says rates don't matter to options."
+  },
+  {
+   "col": "74",
+   "category": "Rates",
+   "difficulty": "2",
+   "question": "Rates rise from 4% to 5%. What happens to the duration of a 5-year zero-coupon bond?",
+   "what_they_re_testing": "Duration mechanics, and a trick.",
+   "a_strong_answer_hits": "Macaulay duration of a zero equals its maturity: still 5 years, unchanged. Modified duration = Macaulay / (1 + y) falls slightly (about 4.81 to 4.76 with annual compounding). The price falls, roughly 4.8% for that 1% move.",
+   "red_flags": "Says duration goes up; confuses price and duration."
+  },
+  {
+   "col": "75",
+   "category": "Rates",
+   "difficulty": "2",
+   "question": "You bought Ford corporate bonds. How do you hedge the interest-rate risk, and what risk is left?",
+   "what_they_re_testing": "Separating rates from credit.",
+   "a_strong_answer_hits": "Short Treasury futures or pay fixed on an interest-rate swap, sized so the hedge's DV01 matches the bond's DV01. What's left is credit-spread risk (Ford widening), which you'd hedge separately with Ford CDS or a credit index.",
+   "red_flags": "Sells the bond; hedges notional not DV01; forgets credit."
+  },
+  {
+   "col": "76",
+   "category": "Commodities",
+   "difficulty": "2",
+   "question": "Where is oil right now, what moved it over the last three to six months, and where does it go?",
+   "what_they_re_testing": "Whether you actually follow a market.",
+   "a_strong_answer_hits": "Level (Brent and WTI) checked the same morning. Two or three drivers: OPEC+ supply decisions, demand (China, global growth), US inventories, geopolitics and shipping, the dollar. Then a view with a catalyst and what would make you wrong.",
+   "red_flags": "Wrong or stale level; a headline list with no view."
+  },
+  {
+   "col": "77",
+   "category": "Commodities",
+   "difficulty": "2",
+   "question": "Is gold expensive or cheap right now?",
+   "what_they_re_testing": "A framework, not a vibe.",
+   "a_strong_answer_hits": "Name the drivers: real yields (gold falls when they rise, since it pays nothing), the dollar, central-bank buying, ETF flows, safe-haven demand. Compare the level with what those drivers imply, and say which way you lean and why. Note when the usual real-yield link has broken.",
+   "red_flags": "'It's at a record so it's expensive'."
+  },
+  {
+   "col": "78",
+   "category": "Commodities",
+   "difficulty": "3",
+   "question": "Walk me through basis trading across different delivery points.",
+   "what_they_re_testing": "Physical commodity markets, the trading-house question.",
+   "a_strong_answer_hits": "Basis = local price minus the benchmark (e.g. a regional gas hub vs Henry Hub, or Midland or Houston crude vs WTI Cushing). It's set by transport cost and capacity (pipelines, storage), local supply and demand, and quality. The trade: when the basis is wider than the cost to move the barrel or molecule, buy where it's cheap, ship it, and sell where it's dear, or trade the basis spread directly.",
+   "red_flags": "Thinks one price clears everywhere."
+  },
+  {
+   "col": "79",
+   "category": "Equities",
+   "difficulty": "2",
+   "question": "How do you hedge an ETF position, and how much do you hedge?",
+   "what_they_re_testing": "Delta one, the escalating chain TD and others run.",
+   "a_strong_answer_hits": "Hedge with the underlying basket (exact) or an index future (cheaper, with tracking error). Futures contracts = position value x beta / (futures price x multiplier). Then: what's the residual risk (tracking, dividends, basis), and when do you re-hedge?",
+   "red_flags": "Hedges dollar-for-dollar ignoring beta; doesn't know a futures multiplier."
+  },
+  {
+   "col": "80",
+   "category": "Markets",
+   "difficulty": "2",
+   "question": "Walk me around the world and tell me about the markets as you go.",
+   "what_they_re_testing": "The morning-meeting test.",
+   "a_strong_answer_hits": "Thirty to sixty seconds, in the order the day happens: Asia overnight (Nikkei, China, yen), Europe (Stoxx, Bunds, the euro), then US futures, Treasuries (2y/10y), the dollar, oil and gold. One driver per stop and one thing to watch today.",
+   "red_flags": "Only US equities; no levels; no 'why'."
+  },
+  {
+   "col": "81",
+   "category": "Fit",
+   "difficulty": "1",
+   "question": "Why a bulge bracket like this, and not a boutique?",
+   "what_they_re_testing": "Whether you understand what S&T needs.",
+   "a_strong_answer_hits": "Boutiques advise; they don't run trading floors. S&T needs a balance sheet to make markets, client flow across products, and breadth (you can rotate to the right desk). Name what's specific to this bank from the Banks tab.",
+   "red_flags": "'Prestige'; 'better pay'."
+  },
+  {
+   "col": "82",
+   "category": "Fit",
+   "difficulty": "1",
+   "question": "What traits make a good trader, and what's the biggest mistake traders make?",
+   "what_they_re_testing": "Self-awareness about risk.",
+   "a_strong_answer_hits": "Traits: discipline (exit set before entry), fast numbers, intellectual honesty (cut when wrong), handling pressure. The biggest mistake: letting a loser run because you're attached to the thesis, or sizing too big. Tie it to your own trade lesson (the gold trade: stop set before the entry).",
+   "red_flags": "'Being aggressive'; 'loving the thrill'."
+  },
+  {
+   "col": "83",
+   "category": "Fit",
+   "difficulty": "1",
+   "question": "Where do you see yourself in five years?",
+   "what_they_re_testing": "Commitment to the seat.",
+   "a_strong_answer_hits": "On the desk, owning a product or a client book, having earned risk, and further along in the markets ([desk] specifically). Show ambition inside S&T, not a plan to leave.",
+   "red_flags": "'Running my startup' or 'at a hedge fund' (reads as a flight risk)."
+  }
+ ],
+ "rubric": [
+  {
+   "axis": "Technical accuracy",
+   "weight": "0.35",
+   "1_weak": "Wrong or missing the core concept.",
+   "3_fine": "Right answer, missing a nuance or the second-order effect.",
+   "5_desk_ready": "Right, complete, and anticipates the interviewer's follow-up."
+  },
+  {
+   "axis": "Structure",
+   "weight": "0.25",
+   "1_weak": "Rambling; no clear point.",
+   "3_fine": "Has a point but the order wanders.",
+   "5_desk_ready": "Answer-first, then 2-3 supports, then close. Could be cut to 30 seconds."
+  },
+  {
+   "axis": "Market awareness",
+   "weight": "0.2",
+   "1_weak": "No reference to current levels or events where they mattered.",
+   "3_fine": "Generally aware, stale or vague levels.",
+   "5_desk_ready": "Current levels, what's priced, and a view."
+  },
+  {
+   "axis": "Delivery",
+   "weight": "0.2",
+   "1_weak": "Hesitant, filler words, or way over time.",
+   "3_fine": "Clear but flat or long.",
+   "5_desk_ready": "Confident, concise, sounds like a desk conversation."
+  },
+  {
+   "axis": "Total (must = 100%)"
+  },
+  {
+   "axis": "Verdict bands: >= 4.5 Hire / >= 3.75 Strong / >= 3.0 Borderline / below = No hire. Re-drill anything under 3.75, refresh after 21 days."
+  },
+  {
+   "axis": "Example scored answer (format reference)"
+  },
+  {
+   "axis": "Question",
+   "weight": "Answer given",
+   "1_weak": "Tech",
+   "3_fine": "Struct",
+   "5_desk_ready": "Market"
+  },
+  {
+   "axis": "A bond has modified duration 7. Yields rise 50bp. Roughly what happens to price?",
+   "weight": "Down about 3.5%, 7 times 0.5. A bit less in practice because of convexity.",
+   "1_weak": "5",
+   "3_fine": "5",
+   "5_desk_ready": "3"
+  },
+  {
+   "axis": "Progress by category"
+  },
+  {
+   "axis": "Category",
+   "weight": "Questions",
+   "1_weak": "Attempted",
+   "3_fine": "Avg score",
+   "5_desk_ready": "Below 3.75"
+  },
+  {
+   "axis": "Fit"
+  },
+  {
+   "axis": "Markets"
+  },
+  {
+   "axis": "Rates"
+  },
+  {
+   "axis": "Credit"
+  },
+  {
+   "axis": "FX"
+  },
+  {
+   "axis": "Options"
+  },
+  {
+   "axis": "Equities"
+  },
+  {
+   "axis": "Commodities"
+  },
+  {
+   "axis": "Math"
+  },
+  {
+   "axis": "Desk"
+  }
+ ],
+ "banks": [
+  {
+   "firm": "J.P. Morgan",
+   "target": "#1 target",
+   "type": "Bulge bracket (US)",
+   "hq": "New York",
+   "known_for_in_markets": "Top-ranked global markets franchise in both FICC and equities: rates, FX, credit, prime brokerage, electronic trading.",
+   "unique_things_to_say": "'Fortress balance sheet': the capital lets Markets keep making prices in stress (2008, March 2020, March 2023 when it bought First Republic). Markets sits in the Commercial & Investment Bank (CIB and Commercial Banking combined in 2024). Kinexys (formerly Onyx) is its blockchain payments unit.",
+   "recent_context_verify_week_of": "Dimon succession is a live topic (verify). Know last quarter's Markets revenue and whether FICC or equities drove it.",
+   "interview_culture": "Video first round is common for students; superday = fit + markets + a trade idea. Expect 'Why JPM over GS/MS?'",
+   "your_angle": "Your #1 target. You have replied threads with a JPM equity-trading ED and a cross-asset derivatives trader: name the conversations in 'Why JPM'.",
+   "smart_question_to_ask_them": "How has the Markets business used the balance sheet differently from peers when volatility spikes?",
+   "avoid": "Generic 'biggest bank' answers. Confusing the markets business with Chase consumer banking.",
+   "verify_at": "jpmorganchase.com/ir ; careers.jpmorgan.com"
+  },
+  {
+   "firm": "J.P. Morgan Asset Management",
+   "target": "#2 target",
+   "type": "Buy-side (bank-owned)",
+   "hq": "New York",
+   "known_for_in_markets": "One of the largest active managers: fixed income, multi-asset, ETFs (active ETFs a growth area).",
+   "unique_things_to_say": "Part of Asset & Wealth Management. Buy-side trading here = execution for PMs, not market making. Publishes the widely used quarterly 'Guide to the Markets': read the latest one before you interview.",
+   "recent_context_verify_week_of": "Active ETF growth (verify current flows).",
+   "interview_culture": "Fund/strategy you follow + markets views; less brainteaser-heavy than sell-side.",
+   "your_angle": "Second target: same firm, different seat. Apply to both programs.",
+   "smart_question_to_ask_them": "How does the desk decide between working an order with algos vs. taking a broker's risk price?",
+   "avoid": "Describing market making as if it were the AM trading job.",
+   "verify_at": "am.jpmorgan.com ; careers.jpmorgan.com"
+  },
+  {
+   "firm": "Goldman Sachs",
+   "target": "JPM peer",
+   "type": "Bulge bracket (US)",
+   "hq": "New York",
+   "known_for_in_markets": "Historically the top equities franchise (derivatives, prime brokerage); strong FICC. Marquee is its client analytics/trading platform.",
+   "unique_things_to_say": "IB and Markets combined into Global Banking & Markets in 2022. Pulled back from consumer banking (Marcus) to refocus on GBM and Asset & Wealth Management. Strats culture: heavy quant/engineering on desks.",
+   "recent_context_verify_week_of": "David Solomon CEO. Know the latest equities financing / prime results (verify).",
+   "interview_culture": "Video first round common; superday is technical and fast. 'Why GS' must go beyond prestige.",
+   "your_angle": "Math Finance + building software = the strats-adjacent pitch.",
+   "smart_question_to_ask_them": "How has the financing business (prime, repo) changed the desk's revenue mix vs. 10 years ago?",
+   "avoid": "Leading with 1MDB or Marcus as criticism.",
+   "verify_at": "goldmansachs.com/investor-relations ; goldmansachs.com/careers"
+  },
+  {
+   "firm": "Morgan Stanley",
+   "target": "JPM peer",
+   "type": "Bulge bracket (US)",
+   "hq": "New York",
+   "known_for_in_markets": "Elite equities franchise (cash, derivatives, prime brokerage) inside Institutional Securities.",
+   "unique_things_to_say": "Pivoted to wealth & asset management after 2009: Smith Barney, E*TRADE (2020), Eaton Vance (2021). MUFG has held a large stake since 2008. Stable wealth revenue steadies the institutional side.",
+   "recent_context_verify_week_of": "Ted Pick CEO since January 2024.",
+   "interview_culture": "Fit- and culture-heavy; expect 'walk me through a recent market move'.",
+   "your_angle": "If you want equities (cash or derivatives), MS is the equities pitch.",
+   "smart_question_to_ask_them": "How does the wealth business change the flow the institutional equities desk sees?",
+   "avoid": "Mixing it up with JPMorgan (know the 1935 Glass-Steagall split that created MS).",
+   "verify_at": "morganstanley.com/about-us-ir ; morganstanley.com/careers"
+  },
+  {
+   "firm": "Bank of America",
+   "target": "JPM peer",
+   "type": "Bulge bracket (US)",
+   "hq": "Charlotte",
+   "known_for_in_markets": "BofA Securities: deep FICC (rates, mortgages, munis), strong credit and equities.",
+   "unique_things_to_say": "Bought Merrill Lynch in 2009: the markets franchise is the old Merrill. A huge US consumer deposit base funds the balance sheet. Strong in municipal bonds.",
+   "recent_context_verify_week_of": "Brian Moynihan CEO; succession discussed (verify).",
+   "interview_culture": "Behavioral + markets; often asks which product you'd want to trade.",
+   "your_angle": "Rates/munis angle if you want FICC.",
+   "smart_question_to_ask_them": "How does the deposit franchise affect how the rates desk thinks about risk?",
+   "avoid": "Talking about Merrill as if it were still a separate firm.",
+   "verify_at": "investor.bankofamerica.com ; campus.bankofamerica.com"
+  },
+  {
+   "firm": "Citi",
+   "target": "JPM peer",
+   "type": "Bulge bracket (US)",
+   "hq": "New York",
+   "known_for_in_markets": "Most global footprint of the US banks; FX leader; strong rates, EM, and Services (Treasury & Trade Solutions).",
+   "unique_things_to_say": "Jane Fraser reorganized Citi into five businesses (Services, Markets, Banking, Wealth, US Personal Banking) and exited most international consumer banking. FX and emerging-markets coverage are the differentiators.",
+   "recent_context_verify_week_of": "Transformation / regulatory remediation still in progress (verify status).",
+   "interview_culture": "Markets questions plus 'why Citi given the restructuring'.",
+   "your_angle": "FX/EM pitch; global footprint.",
+   "smart_question_to_ask_them": "Which desks benefit most from the Services business flow?",
+   "avoid": "Calling the restructuring a failure.",
+   "verify_at": "citigroup.com/global/investors ; jobs.citi.com"
+  },
+  {
+   "firm": "Wells Fargo",
+   "type": "Large US bank (growing CIB)",
+   "hq": "San Francisco",
+   "known_for_in_markets": "Building out its corporate & investment bank; strong in US fixed income and credit.",
+   "unique_things_to_say": "The Fed lifted the asset cap imposed after the fake-accounts scandal (2025, verify), so it can grow the balance sheet again; many senior hires from bulge brackets.",
+   "recent_context_verify_week_of": "Growth push post-asset-cap (verify).",
+   "interview_culture": "More relaxed; fit + motivation.",
+   "your_angle": "Growth story = more responsibility earlier.",
+   "smart_question_to_ask_them": "What changed on the trading floor once the asset cap came off?",
+   "avoid": "Leading with the scandal.",
+   "verify_at": "wellsfargo.com/about/investor-relations ; wellsfargojobs.com"
+  },
+  {
+   "firm": "Barclays",
+   "type": "European bulge bracket (UK)",
+   "hq": "London (big NY presence)",
+   "known_for_in_markets": "Rates, credit and US investment-grade; large US presence from buying Lehman's US business in 2008.",
+   "unique_things_to_say": "The old 'Barclays Agg' bond indices were sold to Bloomberg in 2016 (now the Bloomberg US Aggregate). Transatlantic model: US and UK both core.",
+   "recent_context_verify_week_of": "C.S. Venkatakrishnan CEO; returns targets (verify).",
+   "interview_culture": "Markets + fit.",
+   "your_angle": "Credit/rates pitch.",
+   "smart_question_to_ask_them": "How has the Lehman US legacy shaped the US credit franchise?",
+   "avoid": "Treating it as just a UK retail bank.",
+   "verify_at": "home.barclays/investor-relations ; search.jobs.barclays"
+  },
+  {
+   "firm": "Deutsche Bank",
+   "type": "European bank (Germany)",
+   "hq": "Frankfurt (big NY presence)",
+   "known_for_in_markets": "Fixed Income & Currencies: rates, FX, credit, financing.",
+   "unique_things_to_say": "Exited equities sales & trading in its 2019 restructuring (prime brokerage went to BNP Paribas). S&T at DB means FIC.",
+   "recent_context_verify_week_of": "Christian Sewing CEO (verify recent results).",
+   "interview_culture": "Technical FIC questions: know rates/FX cold.",
+   "your_angle": "Pure FICC pitch.",
+   "smart_question_to_ask_them": "What did FIC keep and build after the 2019 restructuring?",
+   "avoid": "Asking about equities trading roles.",
+   "verify_at": "investor-relations.db.com ; careers.db.com"
+  },
+  {
+   "firm": "UBS",
+   "type": "European bank (Switzerland)",
+   "hq": "Zurich (big US presence)",
+   "known_for_in_markets": "World's largest wealth manager; strong equities and FX; smaller FICC by design.",
+   "unique_things_to_say": "Took over Credit Suisse in an emergency deal in March 2023; integration is the story. Sergio Ermotti returned as CEO to run it.",
+   "recent_context_verify_week_of": "Integration and Swiss capital rules (verify).",
+   "interview_culture": "Fit + markets.",
+   "your_angle": "Equities/FX pitch; wealth-driven flow.",
+   "smart_question_to_ask_them": "How has the Credit Suisse integration changed which desks are growing?",
+   "avoid": "Gloating about Credit Suisse.",
+   "verify_at": "ubs.com/investors ; ubs.com/careers"
+  },
+  {
+   "firm": "BNP Paribas",
+   "type": "European bank (France)",
+   "hq": "Paris (NY presence)",
+   "known_for_in_markets": "Largest eurozone bank: FX, rates, equity derivatives / structured products, prime brokerage.",
+   "unique_things_to_say": "Took over Deutsche Bank's prime brokerage and electronic equities in 2019; took full ownership of Exane (equities) in 2021.",
+   "recent_context_verify_week_of": "Global Markets share gains (verify).",
+   "interview_culture": "Technical; derivatives questions likely.",
+   "your_angle": "Equity derivatives / structured products pitch.",
+   "smart_question_to_ask_them": "How has the Deutsche prime brokerage transfer changed the equities business?",
+   "avoid": "Treating it as a small player.",
+   "verify_at": "invest.bnpparibas ; group.bnpparibas/en/careers"
+  },
+  {
+   "firm": "HSBC",
+   "type": "Global bank (UK HQ, Asia-weighted)",
+   "hq": "London",
+   "known_for_in_markets": "FX, rates, emerging markets, trade finance; Asia is the profit center.",
+   "unique_things_to_say": "Restructured under Georges Elhedery (CEO from 2024), including a wind-down of much of its M&A/ECM in the US, UK and Europe (verify); markets/FX and transaction banking stayed core.",
+   "recent_context_verify_week_of": "Asia pivot (verify).",
+   "interview_culture": "Global macro; Asia awareness helps.",
+   "your_angle": "FX / EM / Asia macro pitch.",
+   "smart_question_to_ask_them": "How does the Asia franchise drive the FX desk's flow in New York?",
+   "avoid": "Pitching yourself for M&A there.",
+   "verify_at": "hsbc.com/investors ; hsbc.com/careers"
+  },
+  {
+   "firm": "Societe Generale",
+   "type": "European bank (France)",
+   "hq": "Paris",
+   "known_for_in_markets": "Historically a pioneer in equity derivatives and structured products.",
+   "unique_things_to_say": "Equity derivatives heritage: know a payoff diagram for an autocallable or capital-protected note.",
+   "recent_context_verify_week_of": "Restructuring / cost cuts (verify).",
+   "interview_culture": "Derivatives-heavy technicals.",
+   "your_angle": "Derivatives/structuring pitch from Math Finance.",
+   "smart_question_to_ask_them": "Which structured products are clients actually buying right now?",
+   "avoid": "Bringing up the 2008 rogue-trader loss.",
+   "verify_at": "investors.societegenerale.com ; careers.societegenerale.com"
+  },
+  {
+   "firm": "Santander (US Capital Markets / CIB)",
+   "type": "European bank building a US CIB",
+   "hq": "Madrid (NY presence)",
+   "known_for_in_markets": "Santander US Capital Markets: fixed income (securitized, rates, credit) from the 2023 Amherst Pierpont acquisition; expanding US CIB.",
+   "unique_things_to_say": "Bought Amherst Pierpont (fixed-income broker-dealer) in 2023 and has been building US corporate & investment banking with senior hires (verify scale).",
+   "recent_context_verify_week_of": "US build-out = new seats (verify).",
+   "interview_culture": "Smaller process; relationships matter more.",
+   "your_angle": "Your warmest bank: you have an FX sales MD who replied and a coverage contact there.",
+   "smart_question_to_ask_them": "What does the US build-out mean for analyst seats over the next two years?",
+   "avoid": "Treating it as a retail bank.",
+   "verify_at": "santander.com (shareholders & investors; careers)"
+  },
+  {
+   "firm": "RBC Capital Markets",
+   "type": "Canadian bank",
+   "hq": "Toronto (big NY presence)",
+   "known_for_in_markets": "Largest Canadian bank; strong US fixed income, munis and energy.",
+   "unique_things_to_say": "Capital markets is a large share of its US presence.",
+   "interview_culture": "Fit + markets; collegial reputation.",
+   "your_angle": "Munis/fixed income pitch.",
+   "smart_question_to_ask_them": "How does the Canadian franchise feed the US desks?",
+   "verify_at": "rbc.com/investor-relations ; jobs.rbc.com"
+  },
+  {
+   "firm": "BMO Capital Markets",
+   "type": "Canadian bank",
+   "hq": "Toronto (Chicago/NY presence)",
+   "known_for_in_markets": "Metals & mining and energy expertise; rates and FX.",
+   "unique_things_to_say": "Bought Bank of the West in 2023. Runs a Fall Spotlight series for students (it's in your action queue).",
+   "interview_culture": "Fit-heavy.",
+   "your_angle": "Commodities/metals angle.",
+   "smart_question_to_ask_them": "Which commodity desks see the most client flow?",
+   "verify_at": "bmo.com investor relations ; jobs.bmo.com"
+  },
+  {
+   "firm": "TD Securities",
+   "type": "Canadian bank",
+   "hq": "Toronto (NY presence)",
+   "known_for_in_markets": "Rates, FX, commodities; US equities via TD Cowen.",
+   "unique_things_to_say": "Bought Cowen in 2023 (now TD Cowen) for US equities and research.",
+   "interview_culture": "Fit + markets.",
+   "your_angle": "Rates pitch.",
+   "smart_question_to_ask_them": "How has Cowen changed TD's US equities flow?",
+   "verify_at": "td.com/investor-relations ; jobs.td.com"
+  },
+  {
+   "firm": "Jefferies",
+   "type": "Independent investment bank (US)",
+   "hq": "New York",
+   "known_for_in_markets": "Largest independent full-service investment bank; equities and leveraged finance.",
+   "unique_things_to_say": "Strategic alliance with SMBC since 2021, including an equity stake (verify current size). Entrepreneurial culture; earlier responsibility.",
+   "recent_context_verify_week_of": "Alliance deepening (verify).",
+   "interview_culture": "Fit-heavy, hustle-oriented.",
+   "your_angle": "Founder story fits the culture.",
+   "smart_question_to_ask_them": "How does the SMBC alliance show up on the trading floor?",
+   "verify_at": "ir.jefferies.com ; jefferies.com/careers"
+  },
+  {
+   "firm": "Nomura",
+   "type": "Japanese bank",
+   "hq": "Tokyo (NY presence)",
+   "known_for_in_markets": "Rates, securitized products, FX; owns Instinet (agency equities execution).",
+   "unique_things_to_say": "Bought Lehman's Asia and Europe operations in 2008. Instinet gives it an agency-execution equities business.",
+   "interview_culture": "Markets + fit.",
+   "your_angle": "Rates/securitized pitch.",
+   "smart_question_to_ask_them": "How do Instinet and Nomura's equity desks work together?",
+   "verify_at": "nomuraholdings.com/investor ; nomura.com careers"
+  },
+  {
+   "firm": "Mizuho",
+   "type": "Japanese bank",
+   "hq": "Tokyo (NY presence)",
+   "known_for_in_markets": "Growing US capital markets; fixed income and FX.",
+   "unique_things_to_say": "Bought Greenhill (advisory) in 2023 to build out US investment banking.",
+   "interview_culture": "Smaller process.",
+   "your_angle": "Growth platform.",
+   "smart_question_to_ask_them": "What's the US markets build-out priority?",
+   "verify_at": "mizuhogroup.com/investors ; mizuhogroup.com careers"
+  },
+  {
+   "firm": "MUFG / SMBC",
+   "type": "Japanese banks",
+   "hq": "Tokyo",
+   "known_for_in_markets": "Balance-sheet-heavy; growing US capital markets.",
+   "unique_things_to_say": "MUFG holds a large stake in Morgan Stanley (since 2008); SMBC partners with Jefferies. Smaller analyst classes = a less crowded door into markets.",
+   "interview_culture": "Smaller process.",
+   "your_angle": "Less competitive entry point.",
+   "smart_question_to_ask_them": "How does the partnership with MS / Jefferies affect your US desks?",
+   "verify_at": "mufg.jp/english/ir ; smfg.co.jp/english/investor"
+  },
+  {
+   "firm": "Stifel / KBW",
+   "type": "Middle-market (US)",
+   "hq": "St. Louis",
+   "known_for_in_markets": "Fixed income (munis, institutional) and Keefe, Bruyette & Woods, the bank-stock specialist.",
+   "unique_things_to_say": "KBW is the go-to research/IB shop for financial institutions.",
+   "interview_culture": "Fit-heavy.",
+   "your_angle": "Munis and financials pitch.",
+   "smart_question_to_ask_them": "How does KBW's bank coverage feed the equity desk?",
+   "verify_at": "ir.stifel.com ; stifel.com/careers"
+  },
+  {
+   "firm": "Cantor Fitzgerald",
+   "type": "Primary dealer / broker",
+   "hq": "New York",
+   "known_for_in_markets": "US Treasuries (primary dealer), fixed income, equities.",
+   "unique_things_to_say": "One of the primary dealers that bid at Treasury auctions. Lost 658 employees on 9/11: be respectful if it comes up.",
+   "recent_context_verify_week_of": "Leadership change after Howard Lutnick joined the US government in 2025 (verify).",
+   "interview_culture": "Fit + rates.",
+   "your_angle": "Treasuries pitch.",
+   "smart_question_to_ask_them": "How does being a primary dealer shape the desk's day around auctions?",
+   "verify_at": "cantor.com (careers)"
+  },
+  {
+   "firm": "BlackRock",
+   "type": "Buy-side",
+   "hq": "New York",
+   "known_for_in_markets": "World's largest asset manager; iShares ETFs; Aladdin risk platform.",
+   "unique_things_to_say": "Aladdin runs risk for many other institutions: a technology company inside an asset manager. Expanding into private markets: GIP (infrastructure), HPS (private credit), Preqin (data) (verify closings).",
+   "recent_context_verify_week_of": "Private markets push (verify).",
+   "interview_culture": "Markets views + fit; tech-curious answers land well.",
+   "your_angle": "Your Auctus/AI build experience maps onto Aladdin.",
+   "smart_question_to_ask_them": "How does the trading desk use Aladdin day to day?",
+   "avoid": "Calling it 'just an ETF company'.",
+   "verify_at": "ir.blackrock.com ; careers.blackrock.com"
+  },
+  {
+   "firm": "Vanguard / Fidelity / Capital Group",
+   "type": "Buy-side",
+   "hq": "PA / Boston / LA",
+   "known_for_in_markets": "Vanguard = index investing, owned by its funds' shareholders; Fidelity = private, active + brokerage; Capital Group = American Funds, multi-manager system.",
+   "unique_things_to_say": "Ownership structure is the unique point: none is a public company.",
+   "interview_culture": "Fit + investment views.",
+   "your_angle": "Long-term investor angle.",
+   "smart_question_to_ask_them": "How does your ownership structure change how traders are measured?",
+   "verify_at": "Each firm's careers site"
+  },
+  {
+   "firm": "PIMCO",
+   "type": "Buy-side (bond specialist)",
+   "hq": "Newport Beach",
+   "known_for_in_markets": "One of the largest fixed-income managers; owned by Allianz.",
+   "unique_things_to_say": "Known for macro-driven bond investing and its secular/cyclical outlook forums.",
+   "interview_culture": "Very rates/macro technical.",
+   "your_angle": "Rates pitch.",
+   "smart_question_to_ask_them": "How does the secular forum translate into portfolio positioning?",
+   "verify_at": "pimco.com/careers"
+  },
+  {
+   "firm": "State Street",
+   "type": "Buy-side + custody",
+   "hq": "Boston",
+   "known_for_in_markets": "Custody giant; State Street Global Advisors runs SPDR ETFs. SPY (1993) was the first US-listed ETF.",
+   "unique_things_to_say": "Custody + ETFs + institutional FX.",
+   "interview_culture": "Fit-heavy.",
+   "your_angle": "ETF / market-structure angle.",
+   "smart_question_to_ask_them": "How do custody flows inform the FX desk?",
+   "verify_at": "investors.statestreet.com ; careers.statestreet.com"
+  },
+  {
+   "firm": "AllianceBernstein / Lazard AM / Wellington / T. Rowe",
+   "type": "Buy-side (active)",
+   "hq": "Nashville / NY / Boston / Baltimore",
+   "known_for_in_markets": "Active managers across equity and fixed income.",
+   "unique_things_to_say": "AB moved its HQ to Nashville; Wellington is a private partnership; Lazard AM is the asset-management arm of the advisory firm.",
+   "interview_culture": "Investment views + fit.",
+   "your_angle": "You have contacts at AB and Lazard AM (incl. a replied thread).",
+   "smart_question_to_ask_them": "How do PMs and traders split decisions on execution?",
+   "verify_at": "Each firm's careers site"
+  },
+  {
+   "firm": "Citadel Securities",
+   "type": "Market maker",
+   "hq": "Miami",
+   "known_for_in_markets": "One of the largest market makers in US equities and options; growing in rates/FX.",
+   "unique_things_to_say": "A separate firm from Citadel (the hedge fund); both founded by Ken Griffin. Big in retail order flow (the payment-for-order-flow debate).",
+   "interview_culture": "Very quantitative: probability, mental math, coding.",
+   "your_angle": "Quant / market-making pitch.",
+   "smart_question_to_ask_them": "How do you think about adverse selection across client segments?",
+   "avoid": "Mixing up Citadel and Citadel Securities.",
+   "verify_at": "citadelsecurities.com/careers"
+  },
+  {
+   "firm": "Jane Street",
+   "type": "Market maker / prop",
+   "hq": "New York",
+   "known_for_in_markets": "Global market maker; dominant in ETF and bond-ETF liquidity.",
+   "unique_things_to_say": "Uses OCaml internally; famous for probability puzzles and a collaborative, flat culture.",
+   "interview_culture": "Probability games, betting, mental math, making markets under uncertainty.",
+   "your_angle": "Math Finance + puzzles.",
+   "smart_question_to_ask_them": "How do you teach new traders to size bets?",
+   "verify_at": "janestreet.com/join-jane-street"
+  },
+  {
+   "firm": "Susquehanna (SIG)",
+   "type": "Market maker / prop",
+   "hq": "Bala Cynwyd, PA",
+   "known_for_in_markets": "Options market making; game-theory culture.",
+   "unique_things_to_say": "Uses poker and decision-making under uncertainty in training.",
+   "interview_culture": "Probability, expected value, poker-style decisions.",
+   "your_angle": "Decision-science pitch.",
+   "smart_question_to_ask_them": "How does the poker training show up in real trading decisions?",
+   "verify_at": "careers.sig.com"
+  },
+  {
+   "firm": "Optiver / IMC / HRT / Jump / DRW / Akuna",
+   "type": "Market makers / prop",
+   "hq": "Amsterdam / Chicago / NY",
+   "known_for_in_markets": "Electronic market making and algorithmic trading.",
+   "unique_things_to_say": "Optiver's numerical test ('80 in 8' mental math) is well known; HRT and Jump are heavily algorithmic.",
+   "interview_culture": "Speed-math tests, probability, coding.",
+   "your_angle": "Practice mental math daily.",
+   "smart_question_to_ask_them": "What separates the traders who make it in year one from the ones who don't?",
+   "verify_at": "Each firm's careers site"
+  }
+ ],
+ "seats": [
+  {
+   "seat": "Sales (institutional)",
+   "what_they_do": "Owns client relationships (asset managers, hedge funds, pensions, insurers, corporates). Brings the desk's ideas and market color to clients, takes their orders/RFQs to the traders.",
+   "skills": "Communication, product knowledge, relationship building, knowing what each client cares about.",
+   "day_shape": "Pre-open: read overnight + morning meeting, then client calls all day; entertainment after hours.",
+   "paid_on": "Paid on client revenue (credits) the relationships generate.",
+   "interview_angle": "Show you can explain a market move in 30 seconds to a busy PM."
+  },
+  {
+   "seat": "Trading (flow / market making)",
+   "what_they_do": "Makes prices for clients, manages the resulting inventory and risk, hedges. Earns bid-ask and manages positions within risk limits.",
+   "skills": "Speed, quantitative judgment, risk management, discipline.",
+   "day_shape": "Pre-open risk review, pricing all day, end-of-day P&L and risk reports.",
+   "paid_on": "Paid on desk P&L and risk-adjusted performance.",
+   "interview_angle": "Mental math, making markets, a trade you'd put on and how you'd size it."
+  },
+  {
+   "seat": "Sales-trading",
+   "what_they_do": "Hybrid, mostly in equities: executes clients' orders, works blocks, gives real-time color on flows.",
+   "skills": "Execution knowledge, speed, client touch.",
+   "day_shape": "Glued to the tape and the phone during market hours.",
+   "paid_on": "Commission / execution revenue.",
+   "interview_angle": "Know high-touch vs low-touch and what an algo order is."
+  },
+  {
+   "seat": "Structuring",
+   "what_they_do": "Designs bespoke products (structured notes, exotic derivatives, solutions) for client needs; bridges sales and trading.",
+   "skills": "Derivatives math, product design, legal/regulatory understanding.",
+   "day_shape": "Project-based, client solution pitches.",
+   "paid_on": "Tied to structured product revenue.",
+   "interview_angle": "Explain a payoff diagram and who'd want it."
+  },
+  {
+   "seat": "Strats / quants (desk)",
+   "what_they_do": "Build pricing models, risk tools, and trading algorithms for the desk.",
+   "skills": "Coding (Python/C++), stochastic calc, statistics.",
+   "day_shape": "Development + desk support.",
+   "paid_on": "Engineering-style comp, desk-linked bonus.",
+   "interview_angle": "Coding + probability; your Math Finance coursework is the hook."
+  },
+  {
+   "seat": "Research (markets)",
+   "what_they_do": "Publishes views on macro, rates, FX, credit, equities that sales uses with clients.",
+   "skills": "Writing, modeling, a defendable view.",
+   "day_shape": "Publish, present to clients, take client calls.",
+   "paid_on": "Ranked by client votes (e.g. Institutional Investor surveys).",
+   "interview_angle": "A written view with a number in it."
+  },
+  {
+   "seat": "Buy-side trader (asset management, e.g. JPM AM)",
+   "what_they_do": "Executes the PM's decisions with best execution and minimum market impact; picks brokers, algos, timing.",
+   "skills": "Market microstructure, execution analytics (TCA), patience.",
+   "day_shape": "Order book from PMs; work orders across brokers.",
+   "paid_on": "Lower variance than sell-side; firm-level bonus.",
+   "interview_angle": "Know implementation shortfall, VWAP, why market impact matters."
+  }
+ ],
+ "products": [
+  {
+   "asset_class": "Rates",
+   "product": "US Treasuries (bills, notes, bonds)",
+   "what_it_is": "US government debt: bills < 1y, notes 2-10y, bonds 20-30y.",
+   "how_it_s_quoted": "Price in 32nds or yield; bills on discount yield.",
+   "key_risk_measure": "Duration / DV01, curve risk.",
+   "what_moves_it": "Fed policy, inflation, growth, Treasury supply/auctions, flight-to-quality.",
+   "desk_at_a_bank": "Rates / Govies desk (FICC)."
+  },
+  {
+   "asset_class": "Rates",
+   "product": "TIPS",
+   "what_it_is": "Inflation-protected Treasuries; principal indexed to CPI.",
+   "how_it_s_quoted": "Real yield.",
+   "key_risk_measure": "Real-yield duration, inflation breakeven.",
+   "what_moves_it": "Inflation expectations, real rates.",
+   "desk_at_a_bank": "Inflation / linkers desk."
+  },
+  {
+   "asset_class": "Rates",
+   "product": "Interest rate swaps",
+   "what_it_is": "Exchange fixed vs floating (SOFR) payments on a notional.",
+   "how_it_s_quoted": "Swap rate (%), swap spread vs Treasuries.",
+   "key_risk_measure": "DV01, curve, basis.",
+   "what_moves_it": "Fed path, hedging flows, corporate issuance.",
+   "desk_at_a_bank": "Swaps / rates derivatives desk."
+  },
+  {
+   "asset_class": "Rates",
+   "product": "Swaptions / caps / floors",
+   "what_it_is": "Options on swaps; options on floating rates.",
+   "how_it_s_quoted": "Normal (bp) vol.",
+   "key_risk_measure": "Vega, gamma.",
+   "what_moves_it": "Rate vol, mortgage hedging.",
+   "desk_at_a_bank": "Rates options / exotics."
+  },
+  {
+   "asset_class": "Rates",
+   "product": "Treasury & SOFR futures",
+   "what_it_is": "Exchange-traded futures on Treasuries / short rates.",
+   "how_it_s_quoted": "Price; SOFR futures = 100 - rate.",
+   "key_risk_measure": "DV01, basis vs cash.",
+   "what_moves_it": "Fed expectations, hedging.",
+   "desk_at_a_bank": "Rates desk / futures."
+  },
+  {
+   "asset_class": "Rates",
+   "product": "Repo",
+   "what_it_is": "Collateralized short-term lending of securities.",
+   "how_it_s_quoted": "Repo rate.",
+   "key_risk_measure": "Funding, counterparty.",
+   "what_moves_it": "Fed balance sheet, reserves, quarter-end.",
+   "desk_at_a_bank": "Repo / financing desk."
+  },
+  {
+   "asset_class": "Rates",
+   "product": "Agency MBS",
+   "what_it_is": "Pools of mortgages guaranteed by Fannie/Freddie/Ginnie.",
+   "how_it_s_quoted": "Price; spread / OAS.",
+   "key_risk_measure": "Negative convexity, prepayment.",
+   "what_moves_it": "Rates, refi activity, Fed holdings.",
+   "desk_at_a_bank": "Securitized products / MBS desk."
+  },
+  {
+   "asset_class": "Rates",
+   "product": "Munis",
+   "what_it_is": "State and local government bonds, often tax-exempt.",
+   "how_it_s_quoted": "Yield; ratio to Treasuries.",
+   "key_risk_measure": "Duration, credit, tax.",
+   "what_moves_it": "Rates, tax policy, issuance.",
+   "desk_at_a_bank": "Public finance / muni trading."
+  },
+  {
+   "asset_class": "Credit",
+   "product": "Investment-grade corporate bonds",
+   "what_it_is": "Debt of BBB- or better issuers.",
+   "how_it_s_quoted": "Spread over Treasury.",
+   "key_risk_measure": "Spread duration, credit.",
+   "what_moves_it": "Earnings, macro, issuance, rates.",
+   "desk_at_a_bank": "IG credit desk."
+  },
+  {
+   "asset_class": "Credit",
+   "product": "High-yield bonds",
+   "what_it_is": "Debt rated below BBB-.",
+   "how_it_s_quoted": "Price or yield; spread.",
+   "key_risk_measure": "Default, liquidity.",
+   "what_moves_it": "Risk sentiment, defaults, oil (energy-heavy).",
+   "desk_at_a_bank": "HY / distressed desk."
+  },
+  {
+   "asset_class": "Credit",
+   "product": "Leveraged loans / CLOs",
+   "what_it_is": "Senior secured floating-rate loans; CLOs repackage them in tranches.",
+   "how_it_s_quoted": "Price (par = 100); discount margin.",
+   "key_risk_measure": "Credit, prepayment.",
+   "what_moves_it": "LBO activity, rates.",
+   "desk_at_a_bank": "Loan trading / securitized."
+  },
+  {
+   "asset_class": "Credit",
+   "product": "CDS and CDX/iTraxx indices",
+   "what_it_is": "Insurance-like contracts on default; indices on baskets.",
+   "how_it_s_quoted": "Spread (bp) or upfront.",
+   "key_risk_measure": "Jump-to-default, spread.",
+   "what_moves_it": "Credit sentiment, hedging.",
+   "desk_at_a_bank": "Credit derivatives / index desk."
+  },
+  {
+   "asset_class": "FX",
+   "product": "Spot FX",
+   "what_it_is": "Immediate exchange of currencies (T+2 for most pairs).",
+   "how_it_s_quoted": "Pairs: EUR/USD = USD per EUR; pips.",
+   "key_risk_measure": "Delta / FX exposure.",
+   "what_moves_it": "Rate differentials, flows, risk sentiment, intervention.",
+   "desk_at_a_bank": "FX spot (G10 / EM)."
+  },
+  {
+   "asset_class": "FX",
+   "product": "FX forwards & swaps",
+   "what_it_is": "Exchange at a future date; FX swap = spot + opposite forward.",
+   "how_it_s_quoted": "Forward points.",
+   "key_risk_measure": "Rate differential.",
+   "what_moves_it": "Interest-rate differentials, funding.",
+   "desk_at_a_bank": "FX forwards / STIR."
+  },
+  {
+   "asset_class": "FX",
+   "product": "FX options",
+   "what_it_is": "Options on currency pairs.",
+   "how_it_s_quoted": "Implied vol, risk reversals, butterflies.",
+   "key_risk_measure": "Vega, gamma, skew.",
+   "what_moves_it": "Event risk, elections, central banks.",
+   "desk_at_a_bank": "FX options desk."
+  },
+  {
+   "asset_class": "FX",
+   "product": "EM FX / NDFs",
+   "what_it_is": "Emerging-market currencies, often non-deliverable forwards.",
+   "how_it_s_quoted": "Forward / NDF points.",
+   "key_risk_measure": "Liquidity, convertibility, political.",
+   "what_moves_it": "Commodities, USD, local policy.",
+   "desk_at_a_bank": "EM desk."
+  },
+  {
+   "asset_class": "Equities",
+   "product": "Cash equities",
+   "what_it_is": "Stocks and ETFs.",
+   "how_it_s_quoted": "Price; bid/ask.",
+   "key_risk_measure": "Delta, market impact.",
+   "what_moves_it": "Earnings, macro, flows.",
+   "desk_at_a_bank": "Cash equities / high-touch / electronic."
+  },
+  {
+   "asset_class": "Equities",
+   "product": "Equity index futures",
+   "what_it_is": "Futures on S&P 500 (ES), Nasdaq-100 (NQ), etc.",
+   "how_it_s_quoted": "Index points.",
+   "key_risk_measure": "Delta, basis.",
+   "what_moves_it": "Macro, hedging flows.",
+   "desk_at_a_bank": "Delta one / futures."
+  },
+  {
+   "asset_class": "Equities",
+   "product": "Delta one (swaps, ETFs, index arb)",
+   "what_it_is": "Linear products: total return swaps, ETF baskets, index arbitrage.",
+   "how_it_s_quoted": "Financing spread.",
+   "key_risk_measure": "Funding, dividend, basis.",
+   "what_moves_it": "Financing rates, index rebalances.",
+   "desk_at_a_bank": "Delta one desk."
+  },
+  {
+   "asset_class": "Equities",
+   "product": "Listed & OTC equity options",
+   "what_it_is": "Calls/puts on stocks and indices; variance swaps.",
+   "how_it_s_quoted": "Implied vol.",
+   "key_risk_measure": "Greeks, skew.",
+   "what_moves_it": "Earnings, vol regime.",
+   "desk_at_a_bank": "Equity derivatives / flow vol / exotics."
+  },
+  {
+   "asset_class": "Equities",
+   "product": "Convertible bonds",
+   "what_it_is": "Bonds convertible into equity.",
+   "how_it_s_quoted": "Price; implied vol; premium.",
+   "key_risk_measure": "Credit + equity delta + vol.",
+   "what_moves_it": "Issuance, vol, credit.",
+   "desk_at_a_bank": "Converts desk."
+  },
+  {
+   "asset_class": "Equities",
+   "product": "Prime brokerage / securities lending",
+   "what_it_is": "Financing, leverage, custody and stock loan for hedge funds.",
+   "how_it_s_quoted": "Financing spread; borrow fee.",
+   "key_risk_measure": "Counterparty, funding.",
+   "what_moves_it": "Hedge fund leverage, short demand.",
+   "desk_at_a_bank": "Prime services (not a trading seat but in Markets)."
+  },
+  {
+   "asset_class": "Commodities",
+   "product": "Crude oil (WTI, Brent)",
+   "what_it_is": "Benchmark oil futures.",
+   "how_it_s_quoted": "$/bbl.",
+   "key_risk_measure": "Delta, curve (contango/backwardation).",
+   "what_moves_it": "OPEC+, inventories (EIA weekly), geopolitics, demand.",
+   "desk_at_a_bank": "Commodities / energy desk."
+  },
+  {
+   "asset_class": "Commodities",
+   "product": "Natural gas",
+   "what_it_is": "Henry Hub futures.",
+   "how_it_s_quoted": "$/MMBtu.",
+   "key_risk_measure": "Seasonality, weather.",
+   "what_moves_it": "Storage reports, weather, LNG exports.",
+   "desk_at_a_bank": "Energy desk."
+  },
+  {
+   "asset_class": "Commodities",
+   "product": "Gold / metals",
+   "what_it_is": "Precious and base metals.",
+   "how_it_s_quoted": "$/oz, $/lb.",
+   "key_risk_measure": "Delta, real rates.",
+   "what_moves_it": "Real yields, USD, central-bank buying, China.",
+   "desk_at_a_bank": "Metals desk."
+  },
+  {
+   "asset_class": "Commodities",
+   "product": "Agricultural",
+   "what_it_is": "Corn, wheat, soybeans, etc.",
+   "how_it_s_quoted": "cents/bushel.",
+   "key_risk_measure": "Weather, seasonality.",
+   "what_moves_it": "USDA reports, weather, trade.",
+   "desk_at_a_bank": "Ags (smaller at banks)."
+  }
+ ],
+ "trader_types": [
+  {
+   "type": "Flow trader",
+   "what_they_do": "Makes markets for client orders in liquid products; earns spread, manages inventory.",
+   "where_they_sit": "Sell-side bank desks (most entry-level seats)."
+  },
+  {
+   "type": "Exotics / structured trader",
+   "what_they_do": "Prices and risk-manages complex, bespoke derivatives.",
+   "where_they_sit": "Bank derivatives desks."
+  },
+  {
+   "type": "Delta one trader",
+   "what_they_do": "Linear products, financing, index arb.",
+   "where_they_sit": "Bank equities."
+  },
+  {
+   "type": "Volatility trader",
+   "what_they_do": "Trades implied vs realized vol; manages Greeks.",
+   "where_they_sit": "Bank derivatives, hedge funds, prop shops."
+  },
+  {
+   "type": "Macro trader",
+   "what_they_do": "Directional views on rates, FX, commodities from economic analysis.",
+   "where_they_sit": "Hedge funds (discretionary macro), bank macro desks."
+  },
+  {
+   "type": "Relative value trader",
+   "what_they_do": "Trades mispricings between related instruments (curve, basis, swap spreads).",
+   "where_they_sit": "Hedge funds, bank RV desks."
+  },
+  {
+   "type": "Systematic / quant trader",
+   "what_they_do": "Rules-based or model-driven strategies.",
+   "where_they_sit": "Quant funds, prop firms, bank e-trading."
+  },
+  {
+   "type": "Electronic market maker",
+   "what_they_do": "Algorithmic, high-volume quoting across venues.",
+   "where_they_sit": "Citadel Securities, Jane Street, Virtu; bank e-trading."
+  },
+  {
+   "type": "Sales trader",
+   "what_they_do": "Executes client orders, provides color; high-touch.",
+   "where_they_sit": "Bank equities, brokers."
+  },
+  {
+   "type": "Buy-side execution trader",
+   "what_they_do": "Implements PM orders with best execution.",
+   "where_they_sit": "Asset managers (JPM AM, BlackRock), pensions."
+  },
+  {
+   "type": "Prop trader",
+   "what_they_do": "Trades the firm's own capital; largely gone from banks post-Volcker.",
+   "where_they_sit": "Prop firms (SIG, Optiver, IMC), hedge funds."
+  }
+ ],
+ "calendar": [
+  {
+   "release_event": "Nonfarm payrolls (Employment Situation)",
+   "when_typical_et": "Usually first Friday of the month, 8:30 ET (BLS).",
+   "why_it_matters": "Labor market -> Fed path.",
+   "most_sensitive": "2y Treasury, USD, equities."
+  },
+  {
+   "release_event": "CPI",
+   "when_typical_et": "Mid-month, 8:30 ET (BLS).",
+   "why_it_matters": "Inflation -> Fed path; most-watched print.",
+   "most_sensitive": "2y/breakevens, USD, growth stocks."
+  },
+  {
+   "release_event": "PCE price index",
+   "when_typical_et": "End of month, 8:30 ET (BEA).",
+   "why_it_matters": "The Fed's preferred inflation gauge.",
+   "most_sensitive": "Front-end rates."
+  },
+  {
+   "release_event": "FOMC decision",
+   "when_typical_et": "8 scheduled meetings/yr, 2:00 ET statement, 2:30 ET press conference.",
+   "why_it_matters": "Policy rate, guidance, dot plot (4x/yr).",
+   "most_sensitive": "Everything."
+  },
+  {
+   "release_event": "FOMC minutes",
+   "when_typical_et": "3 weeks after each meeting, 2:00 ET.",
+   "why_it_matters": "Detail on the debate.",
+   "most_sensitive": "Rates."
+  },
+  {
+   "release_event": "Retail sales",
+   "when_typical_et": "Mid-month, 8:30 ET (Census).",
+   "why_it_matters": "Consumer demand.",
+   "most_sensitive": "Rates, consumer stocks."
+  },
+  {
+   "release_event": "ISM Manufacturing / Services PMI",
+   "when_typical_et": "First business days of the month, 10:00 ET.",
+   "why_it_matters": "Activity + prices paid.",
+   "most_sensitive": "Rates, cyclicals."
+  },
+  {
+   "release_event": "Jobless claims",
+   "when_typical_et": "Every Thursday, 8:30 ET (DOL).",
+   "why_it_matters": "High-frequency labor read.",
+   "most_sensitive": "Front-end rates."
+  },
+  {
+   "release_event": "GDP (advance)",
+   "when_typical_et": "Quarterly, ~4 weeks after quarter-end, 8:30 ET (BEA).",
+   "why_it_matters": "Growth.",
+   "most_sensitive": "Rates, equities."
+  },
+  {
+   "release_event": "Treasury auctions",
+   "when_typical_et": "Weekly schedule (bills, 2/5/7/10/20/30y).",
+   "why_it_matters": "Supply absorption; tails = weak demand.",
+   "most_sensitive": "Rates curve."
+  },
+  {
+   "release_event": "EIA crude inventories",
+   "when_typical_et": "Wednesdays 10:30 ET.",
+   "why_it_matters": "Oil supply/demand.",
+   "most_sensitive": "WTI, energy equities."
+  },
+  {
+   "release_event": "Earnings season",
+   "when_typical_et": "~2-6 weeks after quarter-end; banks report first.",
+   "why_it_matters": "Corporate fundamentals; bank results show markets revenue.",
+   "most_sensitive": "Equities, credit."
+  }
+ ],
+ "formulas": [
+  {
+   "concept": "Bond price",
+   "formula": "P = sum CF_t / (1+y)^t",
+   "use": "PV of coupons + principal at the yield."
+  },
+  {
+   "concept": "Modified duration",
+   "formula": "%dP ~ -ModDur x dy",
+   "use": "Price sensitivity to yield."
+  },
+  {
+   "concept": "DV01",
+   "formula": "DV01 = ModDur x Price x Notional x 0.0001",
+   "use": "$ change per 1bp."
+  },
+  {
+   "concept": "Convexity adjustment",
+   "formula": "%dP ~ -D dy + 1/2 C dy^2",
+   "use": "Second-order term."
+  },
+  {
+   "concept": "Real yield / breakeven",
+   "formula": "Breakeven = Nominal - Real (TIPS)",
+   "use": "Market-implied inflation."
+  },
+  {
+   "concept": "FX forward (CIP)",
+   "formula": "F = S x (1 + r_quote t)/(1 + r_base t)",
+   "use": "No-arbitrage forward."
+  },
+  {
+   "concept": "Put-call parity",
+   "formula": "C - P = S - K e^(-rT)",
+   "use": "European, no dividends."
+  },
+  {
+   "concept": "Expected move from implied vol",
+   "formula": "Move ~ S x IV x sqrt(T in years)",
+   "use": "1-sd; 1 day ~ IV/16 (sqrt(252) ~ 16)."
+  },
+  {
+   "concept": "VIX to monthly move",
+   "formula": "~ VIX / sqrt(12) ~ VIX/3.5",
+   "use": "Expected 1-month S&P move %."
+  },
+  {
+   "concept": "Carry",
+   "formula": "Carry = income earned - funding cost over holding period",
+   "use": "What you earn if nothing moves."
+  },
+  {
+   "concept": "Sharpe ratio",
+   "formula": "(R - Rf) / sigma",
+   "use": "Risk-adjusted return."
+  },
+  {
+   "concept": "Rule of 72",
+   "formula": "Years to double ~ 72 / rate%",
+   "use": "Compounding shortcut."
+  },
+  {
+   "concept": "Fractions in 32nds",
+   "formula": "1/32 = 0.03125; 1/16 = 0.0625; 1/8 = 0.125",
+   "use": "Treasury price ticks."
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Bid / Ask (offer)",
+   "meaning": "Price a dealer will buy at / sell at. Spread = ask - bid."
+  },
+  {
+   "term": "Basis point (bp)",
+   "meaning": "0.01%. 25bp = a quarter-point."
+  },
+  {
+   "term": "Axe",
+   "meaning": "A dealer's inventory interest - what they want to buy or sell."
+  },
+  {
+   "term": "RFQ",
+   "meaning": "Request for quote; client asks multiple dealers for a price."
+  },
+  {
+   "term": "Risk price vs agency",
+   "meaning": "Bank takes the position at a set price (principal) vs. works the order for a commission."
+  },
+  {
+   "term": "Hit / lift",
+   "meaning": "Sell on the bid / buy on the offer."
+  },
+  {
+   "term": "Size / depth",
+   "meaning": "How much can trade at a given price."
+  },
+  {
+   "term": "Long / short",
+   "meaning": "Own (benefit if price rises) / sold (benefit if it falls)."
+  },
+  {
+   "term": "P&L",
+   "meaning": "Profit and loss; marked daily."
+  },
+  {
+   "term": "VaR",
+   "meaning": "Value-at-Risk: loss threshold at a confidence level over a horizon."
+  },
+  {
+   "term": "Mark-to-market",
+   "meaning": "Valuing positions at current market prices."
+  },
+  {
+   "term": "Carry / roll-down",
+   "meaning": "Income from holding a position; roll-down = price gain as a bond ages down an upward curve."
+  },
+  {
+   "term": "Curve steepener / flattener",
+   "meaning": "Bet the spread between long and short yields widens / narrows."
+  },
+  {
+   "term": "Bull / bear steepener",
+   "meaning": "Steepening led by front-end yields falling / long-end yields rising."
+  },
+  {
+   "term": "On-the-run / off-the-run",
+   "meaning": "Most recently issued Treasury of a maturity (most liquid) / older issues."
+  },
+  {
+   "term": "SOFR",
+   "meaning": "Secured Overnight Financing Rate; USD floating benchmark that replaced LIBOR."
+  },
+  {
+   "term": "Fed funds",
+   "meaning": "Overnight interbank rate the FOMC targets."
+  },
+  {
+   "term": "Term premium",
+   "meaning": "Extra yield for holding long bonds vs rolling short ones."
+  },
+  {
+   "term": "Tail (auction)",
+   "meaning": "Auction clears at a higher yield than when-issued = weak demand."
+  },
+  {
+   "term": "IG / HY",
+   "meaning": "Investment grade (BBB- and up) / high yield (below)."
+  },
+  {
+   "term": "OAS",
+   "meaning": "Option-adjusted spread; spread after removing embedded option value (MBS, callables)."
+  },
+  {
+   "term": "Pip",
+   "meaning": "Smallest standard FX increment, usually 0.0001."
+  },
+  {
+   "term": "G10 / EM",
+   "meaning": "Major developed currencies / emerging markets."
+  },
+  {
+   "term": "Risk-on / risk-off",
+   "meaning": "Market appetite for risky assets rising / falling."
+  },
+  {
+   "term": "Implied vs realized vol",
+   "meaning": "Vol priced into options vs vol the asset actually delivered."
+  },
+  {
+   "term": "Skew / smile",
+   "meaning": "Implied vol differences across strikes."
+  },
+  {
+   "term": "Gamma scalping",
+   "meaning": "Rebalancing a delta hedge on a long-gamma position to harvest realized vol."
+  },
+  {
+   "term": "Greeks",
+   "meaning": "Delta, gamma, vega, theta, rho - option sensitivities."
+  },
+  {
+   "term": "Delta one",
+   "meaning": "Products with ~1:1 price exposure to the underlying."
+  },
+  {
+   "term": "Contango / backwardation",
+   "meaning": "Futures above / below spot."
+  },
+  {
+   "term": "Volcker Rule",
+   "meaning": "Post-2008 rule limiting bank proprietary trading."
+  },
+  {
+   "term": "FICC",
+   "meaning": "Fixed Income, Currencies & Commodities - the macro/credit half of Markets."
+  },
+  {
+   "term": "Prime brokerage",
+   "meaning": "Financing, stock loan, custody services to hedge funds."
+  },
+  {
+   "term": "Best execution",
+   "meaning": "Obligation to get clients the most favorable terms reasonably available."
+  },
+  {
+   "term": "VWAP / TWAP",
+   "meaning": "Volume-/time-weighted average price - common algo benchmarks."
+  },
+  {
+   "term": "Implementation shortfall",
+   "meaning": "Difference between decision price and final execution price."
+  },
+  {
+   "term": "Market impact",
+   "meaning": "How much your own trading moves the price."
+  },
+  {
+   "term": "Color",
+   "meaning": "Qualitative market info: who's buying, what's flowing."
+  },
+  {
+   "term": "Run",
+   "meaning": "A trader's list of indicative prices sent to clients."
+  },
+  {
+   "term": "Credits",
+   "meaning": "Internal revenue attribution that sales comp is built on."
+  },
+  {
+   "term": "Superday",
+   "meaning": "Final-round back-to-back interviews."
+  },
+  {
+   "term": "Rotational program",
+   "meaning": "Summer analyst program where you rotate across 2-3 desks before placement."
+  }
+ ],
+ "firm_notes": [
+  {
+   "firm_division": "J.P. Morgan - Commercial & Investment Bank (Markets)",
+   "what_to_know": "Markets sits inside the Commercial & Investment Bank (CIB and Commercial Banking combined in 2024). Two halves: Fixed Income Markets and Equity Markets; Securities Services alongside. Consistently at or near the top of global markets revenue league tables. Know the latest quarterly markets revenue from the most recent earnings release before any JPM conversation.",
+   "verify_at": "jpmorganchase.com investor relations (quarterly earnings supplement); careers.jpmorgan.com"
+  },
+  {
+   "firm_division": "J.P. Morgan - Sales & Trading summer analyst",
+   "what_to_know": "Typically rotational across desks, placement at the end. Applications for the following summer historically open in mid-summer to fall of the prior year - check timing every year; it shifts earlier.",
+   "verify_at": "careers.jpmorgan.com (Students & Graduates)"
+  },
+  {
+   "firm_division": "J.P. Morgan Asset Management",
+   "what_to_know": "Part of Asset & Wealth Management. Buy-side: PMs, research, and trading/execution seats. Summer analyst program in AM is separate from the CIB program - apply to both.",
+   "verify_at": "am.jpmorgan.com; careers.jpmorgan.com"
+  },
+  {
+   "firm_division": "Recruiting calendar (general)",
+   "what_to_know": "Bulge-bracket S&T summer analyst recruiting for rising seniors runs well over a year ahead; sophomore programs and insight/diversity events are the earlier entry points. Your target: Summer 2028 SA class.",
+   "verify_at": "Each bank's careers site; track in hunter's pipeline (areas/career/roles)."
+  }
+ ]
+}

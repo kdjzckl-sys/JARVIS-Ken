@@ -60,7 +60,7 @@ describe("cron route auth", () => {
       process.env.KEEL_COOKIE_SECRET = "c".repeat(64);
       const ok = await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: `Bearer ${SECRET}` } }));
       expect(ok.status).toBe(200);
-      expect(await ok.json()).toEqual({ ok: true, users: 0, drafted: 0, paused: 0, errors: 0 });
+      expect(await ok.json()).toEqual({ ok: true, users: 0, drafted: 0, paused: 0, errors: 0, scheduledPushes: 0 });
     });
 
     // ultron R-2 (b): a missing fingerprint secret stops the worker, but never the 24 h body purge.
