@@ -2,6 +2,10 @@ import { monthToDateSpendUsd } from "../budget/guard";
 import { googleTestingMode } from "../config";
 import { accessClock } from "../google-access";
 import { executedOutcome, failedOutcome, handoffOutcome } from "../copy";
+import { describeGrant } from "../grant";
+import { groupLoops } from "../loops";
+import { listFactsTx } from "../profile/repo";
+import { sentByKeelTx } from "../receipt";
 import { type Db, type Queryable, isUuid, withUser } from "../db/client";
 import { allowedRecipients, buildHandoff, gmailMessageUrl } from "../send/handoff";
 import { cleanOutbound } from "../sanitize/untrusted";
@@ -145,8 +149,14 @@ export async function accountViewTx(
   env: NodeJS.ProcessEnv = process.env,
 ): Promise<AccountView> {
   const c = (
-    await tx.query<{ status: AccountView["connection"]; google_email: string; skipped_before_ms: string | null; consented_at: Date | string }>(
-      `select status, google_email, consented_at,
+    await tx.query<{
+      status: AccountView["connection"];
+      google_email: string;
+      skipped_before_ms: string | null;
+      consented_at: Date | string;
+      scopes: string[];
+    }>(
+      `select status, google_email, consented_at, scopes,
               case when skipped_at > $2::timestamptz - interval '7 days' then skipped_before_ms::text end as skipped_before_ms
          from keel.google_connections where user_id = $1`,
       [userId, now.toISOString()],
@@ -164,6 +174,9 @@ export async function accountViewTx(
     onboarded: !!s?.onboarded_at,
     skippedMailBefore: skipped,
     reconsentBy: clock?.bannerDue ? clock.endsAt.toISOString() : null,
+    // From the scopes Google returned and Keel stored, never a hardcoded "read-only".
+    grant: c ? describeGrant(c.scopes ?? []) : null,
+    sentByKeel: await sentByKeelTx(tx, userId),
   };
 }
 
@@ -212,10 +225,14 @@ export async function listQueue(db: Db, userId: string, opts: QueueOptions): Pro
     ).rows[0];
     const spent = await monthToDateSpendUsd(tx, userId, opts.now);
     const cap = u.budget ?? opts.defaultBudgetUsd;
+    const pendingViews = pending.rows.map((r) => toView(r, u.timezone, true, account.googleEmail));
+    // Grouped by the user's roles in code; no model call happens on a read.
+    const loops = groupLoops(pendingViews, await listFactsTx(tx, userId), opts.now);
 
     return {
       user: { displayName: u.display_name, email: u.email },
-      pending: pending.rows.map((r) => toView(r, u.timezone, true, account.googleEmail)),
+      pending: pendingViews,
+      loops,
       recent: recent.rows.map((r) => toView(r, u.timezone, false, account.googleEmail)),
       lastRun: run
         ? {

@@ -3,74 +3,18 @@ import { googleOAuthEnabled, googleTestingMode } from "./config";
 import { decryptToken, parseKeyRing, tokenAad } from "./crypto/tokens";
 import { type Db, type Queryable, isUuid, withUser } from "./db/client";
 import { TESTING_TOKEN_LIFE_MS, accessClock } from "./google-access";
+import { type GrantView, describeGrant } from "./grant";
+import { sentByKeelTx } from "./receipt";
 import { claimRunSlot } from "./worker/pass";
 
 // The Connections screen: what Keel is connected to, what the grant can actually do, and the
 // connect / reconnect / disconnect controls. One real connection exists: Google (Gmail read-only and
 // Calendar read-only, one consent). Nothing here is a placeholder for a connector that isn't built.
 //
-// "Keel cannot send" is shown, not asserted: every capability line below is DERIVED from the scopes
-// stored on the user's connection, which are grantedScopes() of what Google itself returned at the
-// callback and on every refresh. If the stored list ever carried gmail.send, "Send mail" would read
-// "Can" here (tests/connections.test.ts pins that).
+// "Keel cannot send" is shown, not asserted: the capability lines are DERIVED from the stored scopes
+// by lib/grant.ts (tests/connections.test.ts and tests/permissions.test.ts pin that).
 
-const G = "https://www.googleapis.com/auth/";
-const FULL_MAIL = "https://mail.google.com/";
-
-export interface Capability {
-  id: "read_mail" | "read_calendar" | "send_mail" | "change_mail" | "forward_mail" | "change_calendar";
-  label: string;
-  /** The granted scopes that confer this capability; empty = not granted. */
-  via: string[];
-}
-
-const CAPABILITY_SCOPES: Array<{ id: Capability["id"]; label: string; scopes: string[] }> = [
-  { id: "read_mail", label: "Read your mail", scopes: [FULL_MAIL, `${G}gmail.readonly`, `${G}gmail.modify`, `${G}gmail.metadata`] },
-  {
-    id: "read_calendar",
-    label: "Read your calendar",
-    scopes: [`${G}calendar`, `${G}calendar.readonly`, `${G}calendar.events`, `${G}calendar.events.readonly`],
-  },
-  // Every scope Gmail's messages.send and drafts.send accept.
-  {
-    id: "send_mail",
-    label: "Send mail as you",
-    scopes: [FULL_MAIL, `${G}gmail.modify`, `${G}gmail.compose`, `${G}gmail.send`, `${G}gmail.addons.current.action.compose`],
-  },
-  {
-    id: "change_mail",
-    label: "Label, archive, draft or delete mail",
-    scopes: [FULL_MAIL, `${G}gmail.modify`, `${G}gmail.compose`, `${G}gmail.labels`, `${G}gmail.insert`],
-  },
-  { id: "forward_mail", label: "Set up forwarding", scopes: [FULL_MAIL, `${G}gmail.settings.sharing`, `${G}gmail.settings.basic`] },
-  { id: "change_calendar", label: "Create, move or delete events", scopes: [`${G}calendar`, `${G}calendar.events`] },
-];
-
-const SCOPE_LABEL: Record<string, string> = {
-  openid: "Sign you in with your Google account",
-  email: "See your email address",
-  [`${G}userinfo.email`]: "See your email address",
-  [`${G}gmail.readonly`]: "Read your mail and its settings",
-  [`${G}calendar.readonly`]: "Read your calendar",
-};
-
-export interface GrantView {
-  /** Each granted scope exactly as Google returned it, with plain words. */
-  scopes: Array<{ scope: string; label: string; known: boolean }>;
-  /** What the grant allows (via non-empty) and what it doesn't (via empty), in one list. */
-  capabilities: Capability[];
-  canSend: boolean;
-}
-
-export function describeGrant(scopes: readonly string[]): GrantView {
-  const granted = new Set(scopes);
-  const capabilities = CAPABILITY_SCOPES.map((c) => ({ id: c.id, label: c.label, via: c.scopes.filter((s) => granted.has(s)) }));
-  return {
-    scopes: [...granted].map((s) => ({ scope: s, label: SCOPE_LABEL[s] ?? "A permission Keel doesn't recognize", known: s in SCOPE_LABEL })),
-    capabilities,
-    canSend: capabilities.some((c) => c.id === "send_mail" && c.via.length > 0),
-  };
-}
+export { type Capability, type GrantView, describeGrant, grantProof } from "./grant";
 
 export type ConnectionStatus = "active" | "needs_reconsent" | "revoked" | "error";
 
@@ -91,6 +35,8 @@ export interface ConnectionsView {
   /** Can this server start a Google consent at all (OAuth configured)? */
   googleAvailable: boolean;
   google: GoogleConnectionView | null;
+  /** Executions by a real executor, all time (lib/receipt.ts). */
+  sentByKeel: number;
 }
 
 function iso(v: Date | string | null): string | null {
@@ -125,7 +71,12 @@ export async function connectionsViewTx(tx: Queryable, userId: string, now: Date
       grant: describeGrant(c.scopes),
     };
   }
-  return { kind: c || u?.google_sub ? "google" : "fixture", googleAvailable: googleOAuthEnabled(env), google };
+  return {
+    kind: c || u?.google_sub ? "google" : "fixture",
+    googleAvailable: googleOAuthEnabled(env),
+    google,
+    sentByKeel: await sentByKeelTx(tx, userId),
+  };
 }
 
 export async function connectionsView(db: Db, userId: string, now: Date, env: NodeJS.ProcessEnv = process.env): Promise<ConnectionsView> {

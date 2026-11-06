@@ -458,3 +458,4 @@ All gate checks on the HVAC batch were confirmed clean on Nov 1 and Nov 3. No re
 [2026-11-06 16:49] Vision->Ultron (Wire 2): os-sandboxing-agent-tool-execution-windows applies to jarvis, auctus, alt-ego - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-11-06-os-sandboxing-agent-tool-execution-windows.md
 [2026-11-06 16:50] vision ran — JARVIS/wiki/raw/agents/vision/2026-11-06-os-sandboxing-agent-tool-execution-windows.md (turns=37, cost=$3.012)
 [2026-11-06 16:52] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-06-markets-close.md (turns=13, cost=$1.5684)
+[2026-11-06 17:01] chairman FAILED — API budget_exhausted: budget_exhausted

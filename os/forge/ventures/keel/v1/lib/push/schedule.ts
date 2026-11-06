@@ -5,6 +5,7 @@ import { weeklyReceiptTx } from "../receipt";
 import {
   type LocalClock,
   type NotificationPrefs,
+  type WeeklyCounts,
   awaitingPayload,
   localClock,
   mayNotify,
@@ -44,7 +45,7 @@ export interface ScheduleInput {
   waiting: number;
   followUps: number;
   /** Only read on a Sunday evening (it costs a query). */
-  week: { drafted: number; handedOff: number; held: number; killed: number; sentByKeel: number } | null;
+  week: WeeklyCounts | null;
   connection: { status: string; consentedAt: Date } | null;
   testingMode: boolean;
   /** Kinds already logged for their current period. */

@@ -43,12 +43,29 @@ export default async function ReceiptPage() {
           <dd className="receipt-n">{r.sentByKeel}</dd>
         </div>
       </dl>
+      <h2 className="set-subtitle" style={{ marginTop: 28 }}>
+        Open loops
+      </h2>
+      <dl className="receipt">
+        <div className="receipt-row">
+          <dt>
+            <span className="receipt-label">Closed this week</span>
+            <span className="receipt-what">Replies and follow-ups you opened in Gmail or killed.</span>
+          </dt>
+          <dd className="receipt-n">{r.loopsClosed}</dd>
+        </div>
+        <div className="receipt-row">
+          <dt>
+            <span className="receipt-label">Still quiet</span>
+            <span className="receipt-what">{`Open for more than ${QUIET_LOOP_DAYS} days: someone is waiting on you, or you on them.`}</span>
+          </dt>
+          <dd className="receipt-n">{r.quietLoops}</dd>
+        </div>
+      </dl>
       <p className="set-line" style={{ marginTop: 20 }}>
         {r.stillWaiting === 0
           ? "Nothing is waiting on you right now."
-          : `${r.stillWaiting} ${r.stillWaiting === 1 ? "decision is" : "decisions are"} waiting on you now${
-              r.quietLoops > 0 ? `, ${r.quietLoops} of them ${r.quietLoops === 1 ? "a follow-up" : "follow-ups"} quiet for more than ${QUIET_LOOP_DAYS} days` : ""
-            }.`}{" "}
+          : `${r.stillWaiting} ${r.stillWaiting === 1 ? "decision is" : "decisions are"} waiting on you now.`}{" "}
         <a className="inline-link" href="/">
           Open the queue
         </a>

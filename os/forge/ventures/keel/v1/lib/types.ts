@@ -64,6 +64,49 @@ export interface DecisionContext {
   suspicious: boolean;
   facts?: Array<[string, string]>;
   day?: { label: string; blocks: DayBlock[] };
+  /**
+   * The triage step's guess at which of the user's roles this mail belongs to: a role fact KEY,
+   * picked from an enum of the user's own keys at triage time. Fallback only: code maps the
+   * counterpart's relation first (lib/loops.ts), and a hint that no longer names a role is ignored.
+   */
+  roleHint?: string;
+}
+
+/** One capability a Google grant confers (or doesn't). Derived from the stored scopes, never hardcoded. */
+export interface Capability {
+  id: "read_mail" | "read_calendar" | "send_mail" | "change_mail" | "forward_mail" | "change_calendar";
+  label: string;
+  /** The granted scopes that confer this capability; empty = not granted. */
+  via: string[];
+}
+
+export interface GrantView {
+  /** Each granted scope exactly as Google returned it, with plain words. */
+  scopes: Array<{ scope: string; label: string; known: boolean }>;
+  /** What the grant allows (via non-empty) and what it doesn't (via empty), in one list. */
+  capabilities: Capability[];
+  canSend: boolean;
+  /**
+   * The grant carries a scope beyond Keel's read-only set: the same test the OAuth callback and
+   * every refresh use to revoke and refuse (scopeViolation === "excess_scopes").
+   */
+  excess: boolean;
+}
+
+/**
+ * "Still open in your head": one tab per role from the user's profile, holding the pending
+ * decisions (replies, follow-ups, calendar moves) whose counterpart maps to it. Empty roles are
+ * not listed, so a tab disappears once it is cleared.
+ */
+export interface LoopTab {
+  /** A role fact key, or "other". */
+  key: string;
+  label: string;
+  count: number;
+  /** Whole days since the oldest loop in the tab started (the mail arrived or was sent). */
+  oldestDays: number;
+  /** Pending decision ids in queue order. */
+  ids: string[];
 }
 
 export interface DecisionView {
@@ -112,6 +155,10 @@ export interface AccountView {
    * banner); otherwise null.
    */
   reconsentBy: string | null;
+  /** What the stored Google grant can do, from its scopes. null: no Google connection. */
+  grant: GrantView | null;
+  /** Executions by a real executor, all time. The schema allows only 'fake', so this reads 0. */
+  sentByKeel: number;
 }
 
 export interface RunView {
@@ -125,6 +172,8 @@ export interface RunView {
 export interface QueueView {
   user: { displayName: string | null; email: string };
   pending: DecisionView[];
+  /** The pending decisions grouped by role (lib/loops.ts). */
+  loops: LoopTab[];
   recent: DecisionView[];
   lastRun: RunView | null;
   budget: { spentUsd: number; capUsd: number; paused: boolean };

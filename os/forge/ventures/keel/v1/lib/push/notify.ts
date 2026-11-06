@@ -173,12 +173,22 @@ export interface WeeklyCounts {
   held: number;
   killed: number;
   sentByKeel: number;
+  loopsClosed: number;
+  quietLoops: number;
 }
 
+/** brand/BRAND.md: a push body fits a lock screen. */
+const PUSH_BODY_MAX = 90;
+
 export function weeklyReceiptPayload(c: WeeklyCounts): PushPayload {
+  const head = `${plural(c.drafted, "draft", "drafts")}: ${c.handedOff} to Gmail, ${c.held} held, ${c.killed} killed.`;
+  const loops = ` ${plural(c.loopsClosed, "loop", "loops")} closed, ${c.quietLoops} quiet.`;
+  const proof = ` Sent by Keel: ${c.sentByKeel}.`;
+  // "Sent by Keel" always stays; the loop line goes first if the counts are too long for a lock screen.
+  const full = `${head}${loops}${proof}`;
   return {
     title: "Your week with Keel",
-    body: `${plural(c.drafted, "draft", "drafts")}, ${c.handedOff} opened in Gmail, ${c.held} held, ${c.killed} killed. Sent by Keel: ${c.sentByKeel}.`,
+    body: full.length <= PUSH_BODY_MAX ? full : `${head}${proof}`,
     tag: "keel-week",
     url: "/receipt",
   };

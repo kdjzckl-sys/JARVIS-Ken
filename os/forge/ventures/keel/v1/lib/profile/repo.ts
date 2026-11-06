@@ -3,6 +3,7 @@ import { fingerprint } from "../crypto/tokens";
 import { type Db, type Queryable, isUuid, withUser } from "../db/client";
 import type { ProfileHints } from "../model/prompts";
 import { cleanName, cleanSingleLine } from "../sanitize/untrusted";
+import { type RoleRef, roleRefs } from "../loops";
 import type { ProfileFactView, ProfileKind } from "../types";
 import { type NewFact, cleanLabel } from "./derive";
 
@@ -122,11 +123,14 @@ export async function markOnboarded(db: Db, userId: string, now: Date): Promise<
 export interface DraftProfile {
   style: Omit<ProfileHints, "senderRelation" | "senderIsKeyPerson">;
   people: Map<string, { relation: string | null }>;
+  /** The user's roles (areas of work), in profile order: the triage step may tag mail with one of these keys. */
+  roles: RoleRef[];
 }
 
 export function draftProfile(facts: ProfileFactView[]): DraftProfile {
   const style: DraftProfile["style"] = {};
   const people = new Map<string, { relation: string | null }>();
+  const roles = roleRefs(facts);
   for (const f of facts) {
     const text = typeof f.value.text === "string" ? f.value.text : null;
     if (f.kind === "style" && text) {
@@ -138,7 +142,7 @@ export function draftProfile(facts: ProfileFactView[]): DraftProfile {
       people.set(f.key, { relation: typeof f.value.relation === "string" ? f.value.relation : null });
     }
   }
-  return { style, people };
+  return { style, people, roles };
 }
 
 export function hintsFor(p: DraftProfile | null, addr: string): ProfileHints | undefined {

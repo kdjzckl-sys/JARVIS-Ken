@@ -5,6 +5,7 @@ import { ProviderConfigError } from "@/lib/model/types";
 import { workerDepsFromEnv } from "@/lib/runtime";
 import { getDb } from "@/lib/db";
 import { runScheduledNotifications } from "@/lib/push/schedule";
+import { recordWeeklyReceipts } from "@/lib/receipt-log";
 import { deadlineFor, runPurgeSweep, runWorkerPass } from "@/lib/worker/pass";
 
 export const runtime = "nodejs";
@@ -35,6 +36,9 @@ export async function GET(req: Request) {
   const results = await runWorkerPass(deps, "cron");
   // After the pass, so the morning brief counts what this pass just drafted. Same deadline.
   const scheduled = await runScheduledNotifications(deps.db, deps.push, deps.now(), { deadlineAt });
+  // Sunday from 18:00 local: the week's receipt counts and model cost into keel.weekly_receipts
+  // (internal; every user, with or without a device). Same deadline; once per user per Sunday.
+  await recordWeeklyReceipts(deps.db, deps.now(), { deadlineAt });
   return NextResponse.json(
     {
       ok: results.every((r) => r.status !== "error"),

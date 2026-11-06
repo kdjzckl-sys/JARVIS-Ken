@@ -30,6 +30,7 @@ export const WIPED_TABLES = [
   "keel.push_subscriptions",
   "keel.notification_prefs",
   "keel.notification_log",
+  "keel.weekly_receipts",
   "keel.worker_runs",
   "keel.google_connections",
 ] as const;
