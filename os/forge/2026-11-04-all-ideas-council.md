@@ -221,3 +221,5 @@ Status values: queued / clerk / seats / tally / verdict / done.
   FPDS.gov folded into SAM.gov 02-24; the 12-15 kill check exists only as "proposed" in TEST-PLAN, not in decisions/; landing page has
   "[CONTACT TBD]" and no form. 19:33: 1,342 MB free (BELOW), commit 88%, AC 50%: **seat 1 graham HELD** on the two-read watch.
   Seal dir will be os/forge/ventures/defense-intel/council/.sealed-2026-11-04/. **Resume point: defense-intel seat 1 graham (sealed 0/7).**
+  19:34:59 the watch CLEARED (1,813 MB, AC). 19:35:07 re-check 1,839 MB, commit 88.2%, AC 53%: **seat 1 graham DISPATCHED** (exact template;
+  the run dir held only PITCH + FACTS). If the seat dies or stalls with no r1-graham.md, re-dispatch fresh; a partial file gets deleted first.
