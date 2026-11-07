@@ -408,3 +408,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-07 07:11] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-11-07-birth-chart-cohort-money-positioning.md (turns=40, cost=$2.9439)
 - [2026-11-07 07:12] feed-puller dropped 1 new clipping(s) into the triage queue
 [2026-11-07 07:51] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-07-markets-premarket.md (turns=13, cost=$1.5827)
+[2026-11-07 07:52] lambo FAILED — API budget_exhausted: budget_exhausted
+- [2026-11-07 15:25] feed-puller dropped 1 new clipping(s) into the triage queue
+[2026-11-07 15:26] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-11-07-build-out-names-break-into-their-tiers-and-the-local-services-screen.md (turns=31, cost=$12.1089)

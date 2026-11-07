@@ -36,6 +36,25 @@ export const VOICE_BRIEFS = {
   lolo: "precise polished older female manager, calm, clipped consonants, quietly menacing politeness",
   interviewer: "neutral friendly adult in their thirties, warm clear conversational delivery, American",
   narrator: "neutral warm adult narrator, steady storyteller pacing, American",
+  host: "casual man in his late twenties who explains spreadsheets to coworkers every day, easy and a little amused, American",
+};
+
+// "Talk" direction. Kenneth 2026-11-07: "the reels should be like real people talk but its ai".
+// Passed as Gemini TTS director's notes (kept out of the transcript, so never read aloud) when a caller
+// sets settings.talk to a scene key. TALK_VERSION goes into callers' cache hashes so a change re-voices.
+export const TALK_VERSION = "talk-v1";
+export const TALK_NOTES = {
+  style:
+    "Unscripted and spoken, like a screen-share with a friend or a voice memo, not a read. Real human texture: small breaths, leaning on the one word that matters, dropping the voice a little on asides, a hint of amusement. Never announcer-smooth, never audiobook, never salesy.",
+  pacing:
+    "Uneven like real speech: quicker through the obvious parts, a short beat before the important bit, slower on numbers and names so they land. Questions go up at the end like real questions.",
+  accent: "General American, casual.",
+};
+export const TALK_SCENES = {
+  host:
+    "He is sitting beside a friend at their desk, laptop open between them, showing them something he figured out at work. Relaxed. He genuinely wants them to get it, so he checks in with them as he goes.",
+  sitcom:
+    "Coworkers who know each other far too well, mid-conversation in an office. Each line reacts to the one before it; they pick up each other's cues fast and never sound like they are reading. Deadpan characters stay deadpan, but still sound like people, not narrators.",
 };
 
 export function parseEnvFile(file) {

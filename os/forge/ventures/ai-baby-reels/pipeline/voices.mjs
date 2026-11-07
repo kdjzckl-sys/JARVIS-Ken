@@ -14,10 +14,12 @@ import { VOICES_FILE, GEMINI_TTS_MODEL, GEMINI_TTS_CHAIN, ELEVEN_MODEL, elevenKe
 // bright fast male, crisp older female, neutral friendly, warm narrator).
 const GEMINI_VOICES = {
   barry: "Charon", margot: "Gacrux", gus: "Puck", lolo: "Kore", interviewer: "Achird", narrator: "Sadaltager",
+  host: "Zubenelgenubi", // the channel's talker (2026-11-07 "like real people talk"); Gemini lists it as "Casual"
 };
 const SAMPLE = {
   barry: "Circle back after my nap.", margot: "Respectfully? No.", gus: "Is this a learning opportunity?",
   lolo: "Per my last email.", interviewer: "What is your best advice for adults?", narrator: "Previously, at Diaper and Company.",
+  host: "Okay, so this one's actually easy.",
 };
 
 let voices = {};

@@ -4,7 +4,7 @@
 // gemini-tts (free tier on the existing Gemini key; prebuilt voices steered by a style prefix).
 import fs from "node:fs";
 import path from "node:path";
-import { env, geminiKey, fetchJson, readJson, PIPELINE, VOICE_BRIEFS } from "../lib/common.mjs";
+import { env, geminiKey, fetchJson, readJson, PIPELINE, VOICE_BRIEFS, TALK_NOTES, TALK_SCENES } from "../lib/common.mjs";
 import { pcmToMp3, toMp3, probe } from "../lib/media.mjs";
 
 export const VOICES_FILE = path.join(PIPELINE, "voices.json");
@@ -82,13 +82,105 @@ async function synthEleven({ speaker, text, settings = {}, outPath }, voices) {
   };
 }
 
-async function synthGemini({ speaker, text, outPath }, voices) {
+// Director's notes for the "talk" style (TALK_* in common.mjs). The notes sit above the transcript
+// heading so the model performs them instead of reading them out.
+function talkNotes(sceneKey) {
+  const scene = TALK_SCENES[sceneKey] || TALK_SCENES.host;
+  return `## THE SCENE\n${scene}\n\n### DIRECTOR'S NOTES\nStyle: ${TALK_NOTES.style}\nPacing: ${TALK_NOTES.pacing}\nAccent: ${TALK_NOTES.accent}`;
+}
+
+/**
+ * Two-speaker conversation in ONE Gemini call (multiSpeakerVoiceConfig, max 2 speakers), so the
+ * second voice actually reacts to the first instead of each line being voiced alone.
+ * turns: [{ speaker, text }]. Returns one mp3 for the whole exchange.
+ */
+export async function synthDialog({ turns, outPath, scene = "sitcom" }) {
+  const voices = loadVoices();
+  const g = voices?.["gemini-tts"];
+  if (!g) throw new Error("no gemini-tts voices");
+  const k = geminiKey();
+  if (!k) throw new Error("no Gemini key");
+  const names = [...new Set(turns.map((t) => t.speaker))];
+  if (names.length > 2) throw new Error(`synthDialog takes at most 2 speakers, got ${names.length}`);
+  for (const n of names) if (!g.voices[n]) throw new Error(`no gemini voice for "${n}"`);
+  const label = (n) => n.charAt(0).toUpperCase() + n.slice(1);
+  const profiles = names.map((n) => `${label(n)}: a ${VOICE_BRIEFS[n] || "natural adult"} voice.`).join("\n");
+  const transcript = turns.map((t) => `${label(t.speaker)}: ${t.text}`).join("\n");
+  const prompt = `# AUDIO PROFILE\n${profiles}\nReal people talking, not voice actors reading.\n\n${talkNotes(scene)}\n\n#### TRANSCRIPT\n${transcript}`;
+  const speechConfig = {
+    multiSpeakerVoiceConfig: {
+      speakerVoiceConfigs: names.map((n) => ({ speaker: label(n), voiceConfig: { prebuiltVoiceConfig: { voiceName: g.voices[n] } } })),
+    },
+  };
+  const { res, model } = await geminiCall(g, k, prompt, speechConfig);
+  writeGeminiAudio(res, outPath);
+  return {
+    path: outPath, duration_s: probe(outPath).duration_s, provider: "gemini-tts", model, voice_id: names.map((n) => g.voices[n]).join("+"),
+    usd: 0, chars: transcript.length, words: null, request_id: null,
+  };
+}
+
+// Free tier: ~10 requests/day PER MODEL. Walk the model chain; a short per-minute 429 is waited out,
+// a per-day 429 (retry hint in hours) moves on to the next model.
+async function geminiCall(g, k, prompt, speechConfig) {
+  const chain = g.models || [g.model];
+  let res, usedModel = chain[0];
+  outer: for (const model of chain) {
+    usedModel = model;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      res = await fetchJson(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: { "x-goog-api-key": k.key, "content-type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["AUDIO"], speechConfig } }),
+        },
+        120000,
+      );
+      if (res.status !== 429) break outer;
+      const msg = res.json?.error?.message || "";
+      const secs = (() => { const m = /retry in (?:(\d+)h)?(?:(\d+)m)?([\d.]+)s/i.exec(msg); return m ? (+(m[1] || 0)) * 3600 + (+(m[2] || 0)) * 60 + Number(m[3]) : 20; })();
+      if (secs > 90 || /per day/i.test(msg)) continue outer;
+      await new Promise((r) => setTimeout(r, (secs + 1) * 1000));
+    }
+  }
+  if (!res.ok) throw new Error(`gemini tts ${res.status}: ${(res.json?.error?.message || res.text || "").slice(0, 200)}`);
+  return { res, model: usedModel };
+}
+
+function writeGeminiAudio(res, outPath) {
+  const part = res.json?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+  if (!part) throw new Error("gemini tts returned no audio");
+  const buf = Buffer.from(part.inlineData.data, "base64");
+  const mime = part.inlineData.mimeType || "";
+  if (/wav|wave/.test(mime)) {
+    const raw = `${outPath}.src.wav`;
+    fs.writeFileSync(raw, buf);
+    toMp3(raw, outPath);
+    fs.unlinkSync(raw);
+  } else {
+    pcmToMp3(buf, Number(/rate=(\d+)/.exec(mime)?.[1] || 24000), outPath);
+  }
+}
+
+async function synthGemini({ speaker, text, outPath, settings = {} }, voices) {
   const g = voices["gemini-tts"];
   const voiceName = g.voices[speaker];
   const k = geminiKey();
   if (!k) throw new Error("no Gemini key");
   const brief = VOICE_BRIEFS[speaker] || "";
   // Director's-notes style: the style line is kept apart from the transcript so it is not read aloud.
+  // settings.talk = a TALK_SCENES key -> full scene + director's notes ("like real people talk").
+  if (settings.talk) {
+    const prompt = `# AUDIO PROFILE\nA ${brief} voice. A real person talking, not a voice actor reading.\n\n${talkNotes(settings.talk)}\n\n#### TRANSCRIPT\n${text}`;
+    const { res, model } = await geminiCall(g, k, prompt, { voiceConfig: { prebuiltVoiceConfig: { voiceName } } });
+    g.model = model;
+    writeGeminiAudio(res, outPath);
+    return {
+      path: outPath, duration_s: probe(outPath).duration_s, provider: "gemini-tts", model, voice_id: voiceName,
+      usd: 0, chars: text.length, words: null, request_id: null, style: settings.talk,
+    };
+  }
   const prompt = `# AUDIO PROFILE\nA ${brief} voice. Natural adult human delivery.\n\n# TRANSCRIPT\n${text}`;
   // Free tier: ~10 requests/day PER MODEL. Walk the model chain; a short per-minute 429 is waited out,
   // a per-day 429 (retry hint in hours) moves on to the next model.
