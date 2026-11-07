@@ -11,7 +11,7 @@ This sheet authorizes nothing. Nothing deploys and nothing is consented until ul
    **Re-gate of that pass: DONE 2026-11-07, SHIP, 0 P0 / 0 P1 / 0 P2 / 1 P3** (`os/forge/audits/2026-11-07-keel-morning-pass-regate.md`).
    **Step 3 is cleared**, run exactly as written: default target (it must not exist yet), add origin with the printed
    command, `--apply` again. No hand commits inside keel-deploy, and no `--target=` until the new P3-1 is fixed.
-3. **Publish the code:** in the keel folder, `node scripts/publish-repo.mjs --apply`. Then run `git -C C:/Users/lionelke/Downloads/keel-deploy remote add origin https://github.com/kdjzckl-sys/keel-app.git` once, and run `--apply` again to push.
+3. **Publish the code: DONE** (JARVIS, 2026-11-07, Kenneth approved the push). `kdjzckl-sys/keel-app` main = `1cb399a` (JARVIS `e3af1932`): 186 files, private, secret scan clean, no agent briefs; working copy `C:/Users/lionelke/Downloads/keel-deploy`. For later publishes: in the keel folder, `node scripts/publish-repo.mjs --apply`. Then run `git -C C:/Users/lionelke/Downloads/keel-deploy remote add origin https://github.com/kdjzckl-sys/keel-app.git` once, and run `--apply` again to push.
 4. **Make production secrets:** `node scripts/prod-env.mjs --contact=<your email>` writes `%USERPROFILE%\keel-prod.env`. Never put it in a repo or a sync folder.
 5. **Neon string:** Neon console > keel > Connect > role `keel_owner`, **Pooled**. Paste it as `DATABASE_URL` after deleting `?sslmode=require&channel_binding=require`.
 6. **Google OAuth client:** Web application, External, Testing, 4 scopes (section 4), test users = you plus testers. Put the ID and secret in the env file.
