@@ -1,0 +1,31 @@
+# Run plan: Keel re-pitch, 2026-11-07 (chair: ANVIL, non-voting)
+
+Status: STAGED. Free RAM was 868 MB at 11-07 staging, under the 1,500 MB floor, so nothing has been dispatched.
+Launch only after `py -3 -I os/forge/bench/preflight.py --json` exits 0 and free RAM holds at or above 1,500 MB.
+
+Mode `--full`: prototype, then the clerk, then seven seats, then round 2 every time.
+If RAM still won't allow parallel seats, run them one at a time and seal each file the way the 10-29 run did: hash it, move it into `.sealed-2026-11-07/`, re-hash it, and unseal all seven together. Write that in VERDICT.md's procedure disclosure.
+
+## Step 2: prototype (stark, one pass)
+
+Write only to `os/forge/ventures/keel/prototype/voice/index.html`. **Never touch `prototype/index.html`**: it is the founder-test link.
+
+- Self-contained, dark, no backend, no real data, no PII. Invented names only.
+- **No live microphone.** The browser speech API sends audio to a third party, so the transcript is scripted. Offer a "type instead" box as well.
+- It must show the core moment as three beats:
+  1. **First screen:** "Tell Keel how you work", with a hold-to-talk button.
+  2. **The action:** a scripted 2-3 minute setup transcript, played back quickly.
+  3. **The result:** the rules Keel wrote, each editable as text, in four groups (urgent, ignore, how drafts sound, also watch). Show at least one rule that needs a connector Keel lacks today, with a "connect" chip naming the read scope it would need.
+- Then a "hold to change" beat: "stop showing me recruiters" produces a visible before/after on that rule.
+- Then one queue card rendered under the new rules: approve, hold or kill. Nothing sends.
+
+## Step 3: clerk asks (FACTS.md: facts only, every line sourced or UNSOURCED)
+
+1. Who already ships an assistant you program in plain language or by voice: Lindy, Shortwave, Superhuman, Fyxer, Cora, Town, Gemini in Gmail, ChatGPT agents or custom GPTs. For each, record whether it uses voice, text or neither, its price, and its link. Check each one; don't assume.
+2. Where setup audio goes on each transcription path: browser speech APIs, phone keyboard dictation, server speech-to-text. Note which paths keep Keel's "one model provider, Class A" promise.
+3. What "its whole job" costs in connectors: the read scopes for the likely next tools, and Google's restricted-scope verification for anything beyond `gmail.readonly` and `calendar.readonly`.
+4. The founder: the same facts as 10-29, plus founder test 0/10, kill check 11-28, the v1.3 state, and the 11-07 gate (SHIP-WITH-FIXES, 0 P0/P1).
+
+## Seats
+
+Seats get PITCH.md, FACTS.md and `prototype/voice/`. They may read the 10-29 VERDICT.md, because the re-pitch answers it. They may not read any 11-07 `r1-*.md` or the sealed folder.
