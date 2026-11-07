@@ -6,6 +6,34 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-07, stark, 44th pass)
+Re-verified, no change from the 43rd pass earlier today - nothing to check off. Lessons ledgers
+named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
+still do not exist at those paths - direct Read on both returned "File does not exist." Session
+opened under another handoff pulse warning (hook's cached figure: 1613MB free, floor 1500, commit
+90%); live-checked rather than trusting the cache - `Get-CimInstance Win32_OperatingSystem` +
+`Get-Counter '\Memory\% Committed Bytes In Use'` showed **1135MB free (15,817MB total), commit
+90.2%, battery 100%/charging** - below the 1500 floor outright, inside the same unsafe band every
+pass since the 29th (845-2822MB) has deferred `npm`/`tsc`/`next build`/the smoke gate in. Per that
+established practice and this turn's pulse-hook instruction (avoid starting new subagents or
+renders until it clears), did not run any build/typecheck/gate commands and did not start any
+subagents. Did git-only/MCP-read verification only: worktree (`wso-worktree-stark`) confirmed
+clean on `feat/accounts-connectors` @ `d8517dd` (the 41st pass's exclusivity-primitive commit),
+unchanged - `lib/exclusivity/types.ts` and `lib/exclusivity/index.ts` still exist exactly as that
+pass left them, `scripts/check-exclusivity.ts` still does not exist, and a grep of
+`lib/db/localStore.ts`/`lib/outreach/cadence.ts` for `claimHold`/`checkAvailable` found zero
+matches - no wiring into `queryCompanies`/`pipeline()`/`moveStage`/`startCadence` has happened.
+`mcp__neon__list_projects` (unscoped, 50): still exactly the same 6 projects (Auctus-Portal /
+Alt-Ego / auctus-portal-verify / WOW Brand Cockpit / Rev Engine / keel), no wall-street-os -
+Postgres parity (checklist's literal first unchecked item) stays blocked on Kenneth's hands item 4.
+Nothing to check off this pass. Flagged the RAM condition to Kenneth directly rather than silently
+working around it. **Next pass with real RAM headroom:** pick up R2 exactly where the 41st pass
+left it - wire `claimHold`/`checkAvailable` into
+`LocalOriginationStore.queryCompanies`/`.pipeline()`/`.moveStage` and `startCadence`, write
+`scripts/check-exclusivity.ts`, run `npm run typecheck && powershell -File
+bin/loops/gates/wall-street-os-smoke.ps1 -AppDir C:\Users\lionelke\Downloads\wso-worktree-stark`, and
+check the box off only if everything stays green.
+
 ## Status note (2026-11-07, stark, 43rd pass)
 Re-verified, no change from the 42nd pass earlier today - nothing to check off. Lessons ledgers
 named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
