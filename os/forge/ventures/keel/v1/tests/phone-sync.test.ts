@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterDecide } from "@/lib/client/after-decide";
 import { handoffPath } from "@/lib/client/device";
 import { GoogleConnector } from "@/lib/connectors/google";
 import { FixtureConnector, demoSnapshot, devAccountSnapshot } from "@/lib/connectors/fixture";
@@ -392,5 +393,36 @@ describe("the console keeps itself current on two devices", () => {
     expect(css).toMatch(/\.queue \{ order: 2;/);
     expect(src).toMatch(/aria-label="Previous decision"/);
     expect(src).toMatch(/aria-label="Next decision"/);
+  });
+});
+
+describe("KQ-R1-01: after a decide tap, Keel never opens another card by itself", () => {
+  const q = [{ id: "a" }, { id: "b" }, { id: "c" }];
+  it("a lost answer parks on the tapped card, whatever the action", () => {
+    for (const action of ["approve", "hold", "kill"] as const) {
+      expect(afterDecide(action, "lost", q, "b")).toEqual({ parked: true, selectedId: null });
+    }
+  });
+  it("an approve, or a result another device wrote, parks", () => {
+    expect(afterDecide("approve", "ok", q, "a")).toEqual({ parked: true, selectedId: null });
+    expect(afterDecide("approve", "refused", q, "a")).toEqual({ parked: true, selectedId: null });
+    expect(afterDecide("hold", "already_decided", q, "a")).toEqual({ parked: true, selectedId: null });
+    expect(afterDecide("kill", "already_decided", q, "c")).toEqual({ parked: true, selectedId: null });
+  });
+  it("a hold or kill the server answered steps to the neighbour", () => {
+    expect(afterDecide("hold", "ok", q, "a")).toEqual({ parked: false, selectedId: "b" });
+    expect(afterDecide("kill", "ok", q, "c")).toEqual({ parked: false, selectedId: "b" });
+    expect(afterDecide("kill", "refused", [{ id: "a" }], "a")).toEqual({ parked: false, selectedId: null });
+  });
+  it("the console's lost-answer path parks through afterDecide and closes the editor", () => {
+    const src = fs.readFileSync(path.join(process.cwd(), "components", "Console.tsx"), "utf8");
+    const start = src.indexOf("// The answer was lost");
+    const end = src.indexOf("deciding.current = false;", start);
+    expect(start).toBeGreaterThan(0);
+    const lost = src.slice(start, end);
+    expect(lost).toMatch(/afterDecide\(action, "lost", pending, current\.id\)/);
+    expect(lost).toMatch(/setParked\(next\.parked\);/);
+    expect(lost).toMatch(/setSelectedId\(next\.selectedId\);/);
+    expect(lost).toMatch(/setEditing\(false\);/);
   });
 });

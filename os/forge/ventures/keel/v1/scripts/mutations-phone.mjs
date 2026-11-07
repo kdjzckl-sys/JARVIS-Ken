@@ -169,4 +169,23 @@ export const PHONE_MUTATIONS = [
     tests: T,
     edits: [{ file: "components/Console.tsx", find: "      if (!current || busy || offline || deciding.current) return;", replace: "      if (!current || busy || offline) return;" }],
   },
+  // ---- KQ-R1-01: a lost answer parks (round 2)
+  {
+    id: "ph22",
+    invariant: "a lost answer parks on the tapped card (mutant: lost falls through to stepping ahead)",
+    tests: T,
+    edits: [{ file: "lib/client/after-decide.ts", find: `if (settled === "lost" || settled === "already_decided" || action === "approve")`, replace: `if (settled === "already_decided" || action === "approve")` }],
+  },
+  {
+    id: "ph23",
+    invariant: "the console's catch path parks (mutant: it only sets the error and reloads, as before KQ-R1-01)",
+    tests: T,
+    edits: [{ file: "components/Console.tsx", find: `        const next = afterDecide(action, "lost", pending, current.id);`, replace: `        const next = { parked: false, selectedId: null as string | null };` }],
+  },
+  {
+    id: "ph24",
+    invariant: "a hold the server answered steps to the next card first (mutant: neighbour order flipped)",
+    tests: T,
+    edits: [{ file: "lib/client/after-decide.ts", find: "(pending[idx + 1] ?? pending[idx - 1])", replace: "(pending[idx - 1] ?? pending[idx + 1])" }],
+  },
 ];

@@ -3,6 +3,7 @@
 import { Fragment, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BULB_D, FIN_D, WATERLINE_RECT } from "@/lib/brand/icons";
 import { findClaims, unseenClaims } from "@/lib/claims";
+import { afterDecide } from "@/lib/client/after-decide";
 import { deviceHandoffPath } from "@/lib/client/device";
 import {
   APPROVE_SUB_BY_PATH,
@@ -534,19 +535,20 @@ export function Console({ initial = null }: { initial?: QueueView | null }) {
           delete n[current.id];
           return n;
         });
-        if (action === "approve" || r.code === "already_decided") {
-          // Never auto-advance after an approve: the next card is the user's choice.
-          setParked(true);
-          setSelectedId(null);
-        } else {
-          const idx = pending.findIndex((d) => d.id === current.id);
-          setSelectedId((pending[idx + 1] ?? pending[idx - 1])?.id ?? null);
-        }
+        // Never auto-advance after an approve: the next card is the user's choice.
+        const next = afterDecide(action, r.ok ? "ok" : r.code === "already_decided" ? "already_decided" : "refused", pending, current.id);
+        setParked(next.parked);
+        setSelectedId(next.selectedId);
         await load();
       } catch {
         // The answer was lost, not necessarily the request. The reload shows what the server has;
-        // a retry of a tap that did land gets already_decided, never a second hand-off.
+        // a retry of a tap that did land gets already_decided, never a second hand-off. Park on
+        // the tapped card so this line stays on screen and no other card opens by itself.
         setLast({ outcome: "error", title: current.title, message: "Couldn't reach Keel. Nothing was sent from here. Check the queue, then try again." });
+        const next = afterDecide(action, "lost", pending, current.id);
+        setParked(next.parked);
+        setSelectedId(next.selectedId);
+        setEditing(false);
         void load();
       } finally {
         deciding.current = false;
