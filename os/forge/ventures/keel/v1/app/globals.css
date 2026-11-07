@@ -425,10 +425,12 @@ a.brand { min-height: var(--k-touch); padding-right: var(--k-space-3); text-deco
   display: inline-flex; align-items: center; justify-content: center; gap: var(--k-space-3);
   min-height: var(--k-touch); padding: 0 20px; border-radius: var(--k-radius-button);
   font-size: var(--k-text-body); font-weight: 600; line-height: 1.25; text-align: center;
-  transition: transform var(--k-dur-press) var(--k-ease-standard), background-color var(--k-dur-state) var(--k-ease-standard);
+  transition: background-color var(--k-dur-state) var(--k-ease-standard);
 }
 a.btn { text-decoration: none; }
-.btn:active:not(:disabled) { transform: scale(0.98); }
+/* The press eases in over 90 ms and lets go at once: a release never leaves the box mid-shrink, so the
+   control is its full 48 px the moment the finger lifts (measured: a 90 ms ease back read 47 px). */
+.btn:active:not(:disabled) { transform: scale(0.98); transition: transform var(--k-dur-press) var(--k-ease-standard), background-color var(--k-dur-state) var(--k-ease-standard); }
 /* Disabled: a dashed edge and an ink-3 label, never a faded fill. The reason is always written next to it. */
 .btn:disabled {
   cursor: not-allowed; background: transparent; color: var(--k-ink-3);

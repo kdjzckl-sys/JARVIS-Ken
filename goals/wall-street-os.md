@@ -16,6 +16,28 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-07, stark, 35th pass)
+Re-verified, no change from the 34th pass yesterday — nothing to check off. Lessons ledgers named
+in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
+still do not exist at those paths — only `bin/loops/lessons/stark-ui.md` exists (library-adoption
+evidence discipline, not applicable to this pass's read-only verification work). Session opened
+under another handoff pulse warning (hook's cached figure: 1600MB free, floor 1500, commit 90%);
+live-checked rather than trusting the cache — `Get-CimInstance Win32_OperatingSystem` +
+`Get-Counter '\Memory\% Committed Bytes In Use'` showed **1459MB free (15,817MB total), commit
+90.7%, battery 100%/charging** — below the 1500 floor outright, in the same unsafe territory every
+recent pass (29th-34th) has deferred build work in, even with the laptop plugged in this time. The
+pulse hook again explicitly instructed no subagents/workflows/renders this pass. Did git-only/MCP-
+read verification only: worktree (`wso-worktree-stark`) confirmed clean on `feat/accounts-connectors`
+@ `da7e71a`, unchanged since the W1 commit. `mcp__neon__list_projects` (unscoped, 50): **6 projects
+now, not 5** — a new project named `keel` appeared (created 2026-11-07T04:08:07Z, today, org
+`org-summer-waterfall-55914025`) alongside the prior Auctus-Portal / Alt-Ego / auctus-portal-verify
+/ WOW Brand Cockpit / Rev Engine. `keel` is unrelated to this goal (matches the separate Keel EA
+product's own Neon project per memory) — still no project named wall-street-os, so Postgres parity
+(checklist's literal first unchecked item) stays blocked on Kenneth's hands item 4. Did not touch
+anything build-related, so did not attempt R2 (Exclusivity ledger) — that needs real RAM headroom
+this session still doesn't have, even plugged in and charged. Nothing to check off this pass. Next
+pass with real RAM headroom: start R2 per the checklist line verbatim.
+
 ## Status note (2026-11-06, stark, 34th pass)
 Re-verified, no change from the 33rd pass earlier today — nothing to check off. Lessons ledgers
 named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
