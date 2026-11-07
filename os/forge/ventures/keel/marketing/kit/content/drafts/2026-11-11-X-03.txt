@@ -1,0 +1,5 @@
+If an AI tool is connected to your Gmail, Google shows you exactly what it's allowed to do: go to myaccount.google.com/linkedapps, pick the app, then "See details".
+
+You can remove it there.
+
+Worth a look before you trust any inbox tool, mine included.

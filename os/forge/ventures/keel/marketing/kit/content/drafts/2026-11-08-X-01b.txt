@@ -1,0 +1,5 @@
+Building Keel, an inbox tool for founders with no assistant.
+
+It reads Gmail and drafts replies. It can't send. The grant is read-only, so the only one who can press send is you, after you've read the draft.
+
+I'm testing it with 10 founders this month and I'll post the count.

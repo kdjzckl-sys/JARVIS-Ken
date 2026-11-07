@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keel beta</title>
+<meta name="description" content="Reads and drafts. Cannot send. An inbox tool for founders with no assistant.">
+<meta property="og:title" content="Keel">
+<meta property="og:description" content="Reads and drafts. Cannot send. An inbox tool for founders with no assistant.">
+<meta property="og:image" content="social/og-1200x630.png">
+<meta name="theme-color" content="#091d1f">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 width=%2216%22 height=%2216%22 role=%22img%22 aria-labelledby=%22t%22%3E %3Ctitle id=%22t%22%3EKeel%3C/title%3E %3Crect width=%2216%22 height=%2216%22 rx=%223.5%22 fill=%22%23091d1f%22/%3E %3Crect y=%224%22 width=%2216%22 height=%221%22 fill=%22%23e7f1ee%22/%3E %3Cpath d=%22M5.5 6H9.5L9 10.25H7Z%22 fill=%22%23e7f1ee%22/%3E %3Cpath d=%22M2.5 11.5C2.5 10.65 3.3 10 4.25 10H9.5C11.3 10 12.9 10.7 14 11.5C12.9 12.3 11.3 13 9.5 13H4.25C3.3 13 2.5 12.35 2.5 11.5Z%22 fill=%22%23e4bb65%22/%3E %3C/svg%3E">
+<style>
+/* Keel brand tokens v1. GENERATED from tokens.json by tools/build-tokens.mjs. Do not hand-edit. */
+/* Theme: follows the system; data-theme="light" | "dark" on <html> forces one. Dark is Keel's home theme. */
+/* Every color ships as an sRGB hex first, then OKLCH where supported (Safari 15.4+, Chrome 111+). */
+
+:root {
+  color-scheme: light dark;
+  --k-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --k-font-serif: ui-serif, "New York", "Iowan Old Style", "Sitka Text", Charter, "Bitstream Charter", Cambria, Georgia, serif;
+  --k-text-caption: 12px;
+  --k-leading-caption: 1.4;
+  --k-weight-caption: 600;
+  --k-tracking-caption: 0.01em;
+  --k-text-meta: 14px;
+  --k-leading-meta: 1.45;
+  --k-weight-meta: 400;
+  --k-tracking-meta: 0em;
+  --k-text-body: 16px;
+  --k-leading-body: 1.5;
+  --k-weight-body: 400;
+  --k-tracking-body: 0em;
+  --k-text-letter: 18px;
+  --k-leading-letter: 1.65;
+  --k-weight-letter: 400;
+  --k-tracking-letter: 0em;
+  --k-text-lede: 18px;
+  --k-leading-lede: 1.5;
+  --k-weight-lede: 400;
+  --k-tracking-lede: -0.003em;
+  --k-text-section: 21px;
+  --k-leading-section: 1.3;
+  --k-weight-section: 600;
+  --k-tracking-section: -0.008em;
+  --k-text-title: 24px;
+  --k-leading-title: 1.2;
+  --k-weight-title: 600;
+  --k-tracking-title: -0.012em;
+  --k-text-display: 36px;
+  --k-leading-display: 1.1;
+  --k-weight-display: 600;
+  --k-tracking-display: -0.02em;
+  --k-text-hero: 48px;
+  --k-leading-hero: 1.04;
+  --k-weight-hero: 600;
+  --k-tracking-hero: -0.025em;
+  --k-space-1: 2px;
+  --k-space-2: 4px;
+  --k-space-3: 8px;
+  --k-space-4: 12px;
+  --k-space-5: 16px;
+  --k-space-6: 24px;
+  --k-space-7: 32px;
+  --k-space-8: 48px;
+  --k-space-9: 64px;
+  --k-space-10: 96px;
+  --k-touch: 48px;
+  --k-measure: 66ch;
+  --k-content: 1120px;
+  --k-radius-mark: 4px;
+  --k-radius-control: 10px;
+  --k-radius-button: 12px;
+  --k-radius-card: 16px;
+  --k-radius-sheet: 24px;
+  --k-radius-pill: 999px;
+  --k-dur-press: 90ms;
+  --k-dur-state: 160ms;
+  --k-dur-settle: 280ms;
+  --k-dur-tide: 480ms;
+  --k-ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --k-ease-standard: cubic-bezier(0.3, 0, 0.2, 1);
+  --k-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* light (default) */
+:root {
+  --k-bg: #f1f7f7;
+  --k-bg-sunk: #e5eded;
+  --k-surface: #fafcfc;
+  --k-surface-raised: #ffffff;
+  --k-line: #d3dddd;
+  --k-line-strong: #708587;
+  --k-ink: #0e262a;
+  --k-ink-2: #364c50;
+  --k-ink-3: #52686b;
+  --k-accent: #e3ad4b;
+  --k-accent-hover: #d99f36;
+  --k-on-accent: #2c1b04;
+  --k-accent-edge: #ac731a;
+  --k-accent-text: #875814;
+  --k-hold: #296086;
+  --k-hold-tint: #e2f1fa;
+  --k-kill: #a73e37;
+  --k-kill-tint: #ffebe9;
+  --k-fill-in: #f9e6bb;
+  --k-fill-in-ink: #643e03;
+  --k-focus: #875814;
+  --k-ballast: #b27617;
+  --k-elev-0: none;
+  --k-elev-1: 0 1px 2px oklch(0.25 0.03 210 / 0.08);
+  --k-elev-2: 0 10px 28px -14px oklch(0.25 0.03 210 / 0.22);
+  --k-elev-3: 0 24px 56px -22px oklch(0.25 0.03 210 / 0.3);
+}
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --k-bg: oklch(0.972 0.006 195);
+    --k-bg-sunk: oklch(0.94 0.009 195);
+    --k-surface: oklch(0.99 0.003 195);
+    --k-surface-raised: oklch(1 0 0);
+    --k-line: oklch(0.89 0.011 200);
+    --k-line-strong: oklch(0.6 0.024 205);
+    --k-ink: oklch(0.25 0.03 210);
+    --k-ink-2: oklch(0.4 0.028 210);
+    --k-ink-3: oklch(0.5 0.026 208);
+    --k-accent: oklch(0.78 0.13 80);
+    --k-accent-hover: oklch(0.74 0.135 78);
+    --k-on-accent: oklch(0.24 0.045 72);
+    --k-accent-edge: oklch(0.6 0.12 72);
+    --k-accent-text: oklch(0.5 0.1 70);
+    --k-hold: oklch(0.47 0.085 242);
+    --k-hold-tint: oklch(0.95 0.02 235);
+    --k-kill: oklch(0.51 0.14 27);
+    --k-kill-tint: oklch(0.955 0.022 25);
+    --k-fill-in: oklch(0.93 0.06 88);
+    --k-fill-in-ink: oklch(0.4 0.085 70);
+    --k-focus: oklch(0.5 0.1 70);
+    --k-ballast: oklch(0.615 0.125 72);
+  }
+}
+
+/* dark: system preference unless light is forced, or forced */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --k-bg: #091d1f;
+    --k-bg-sunk: #051416;
+    --k-surface: #0f2628;
+    --k-surface-raised: #173033;
+    --k-line: #2a4245;
+    --k-line-strong: #638182;
+    --k-ink: #e7f1ee;
+    --k-ink-2: #b8ccc9;
+    --k-ink-3: #93aaa8;
+    --k-accent: #e4bb65;
+    --k-accent-hover: #eec976;
+    --k-on-accent: #2d1f05;
+    --k-accent-edge: #e4bb65;
+    --k-accent-text: #e4bb65;
+    --k-hold: #90c2e3;
+    --k-hold-tint: #183440;
+    --k-kill: #ef958e;
+    --k-kill-tint: #422424;
+    --k-fill-in: #4c3a13;
+    --k-fill-in-ink: #f7db98;
+    --k-focus: #e4bb65;
+    --k-ballast: #e4bb65;
+    --k-elev-0: none;
+    --k-elev-1: 0 0 0 1px oklch(0.36 0.03 205);
+    --k-elev-2: 0 14px 34px -16px oklch(0.1 0.02 205 / 0.7);
+    --k-elev-3: 0 24px 60px -20px oklch(0.08 0.02 205 / 0.85);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --k-bg: #091d1f;
+  --k-bg-sunk: #051416;
+  --k-surface: #0f2628;
+  --k-surface-raised: #173033;
+  --k-line: #2a4245;
+  --k-line-strong: #638182;
+  --k-ink: #e7f1ee;
+  --k-ink-2: #b8ccc9;
+  --k-ink-3: #93aaa8;
+  --k-accent: #e4bb65;
+  --k-accent-hover: #eec976;
+  --k-on-accent: #2d1f05;
+  --k-accent-edge: #e4bb65;
+  --k-accent-text: #e4bb65;
+  --k-hold: #90c2e3;
+  --k-hold-tint: #183440;
+  --k-kill: #ef958e;
+  --k-kill-tint: #422424;
+  --k-fill-in: #4c3a13;
+  --k-fill-in-ink: #f7db98;
+  --k-focus: #e4bb65;
+  --k-ballast: #e4bb65;
+  --k-elev-0: none;
+  --k-elev-1: 0 0 0 1px oklch(0.36 0.03 205);
+  --k-elev-2: 0 14px 34px -16px oklch(0.1 0.02 205 / 0.7);
+  --k-elev-3: 0 24px 60px -20px oklch(0.08 0.02 205 / 0.85);
+}
+@supports (color: oklch(0 0 0)) {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --k-bg: oklch(0.215 0.026 205);
+      --k-bg-sunk: oklch(0.18 0.022 205);
+      --k-surface: oklch(0.25 0.029 205);
+      --k-surface-raised: oklch(0.29 0.031 205);
+      --k-line: oklch(0.36 0.03 205);
+      --k-line-strong: oklch(0.58 0.034 200);
+      --k-ink: oklch(0.95 0.012 175);
+      --k-ink-2: oklch(0.83 0.022 185);
+      --k-ink-3: oklch(0.72 0.026 190);
+      --k-accent: oklch(0.81 0.115 84);
+      --k-accent-hover: oklch(0.85 0.11 86);
+      --k-on-accent: oklch(0.25 0.045 78);
+      --k-accent-edge: oklch(0.81 0.115 84);
+      --k-accent-text: oklch(0.81 0.115 84);
+      --k-hold: oklch(0.79 0.07 238);
+      --k-hold-tint: oklch(0.31 0.04 228);
+      --k-kill: oklch(0.76 0.11 25);
+      --k-kill-tint: oklch(0.30 0.045 20);
+      --k-fill-in: oklch(0.36 0.06 84);
+      --k-fill-in-ink: oklch(0.90 0.09 88);
+      --k-focus: oklch(0.81 0.115 84);
+      --k-ballast: oklch(0.81 0.115 84);
+    }
+  }
+  :root[data-theme="dark"] {
+    --k-bg: oklch(0.215 0.026 205);
+    --k-bg-sunk: oklch(0.18 0.022 205);
+    --k-surface: oklch(0.25 0.029 205);
+    --k-surface-raised: oklch(0.29 0.031 205);
+    --k-line: oklch(0.36 0.03 205);
+    --k-line-strong: oklch(0.58 0.034 200);
+    --k-ink: oklch(0.95 0.012 175);
+    --k-ink-2: oklch(0.83 0.022 185);
+    --k-ink-3: oklch(0.72 0.026 190);
+    --k-accent: oklch(0.81 0.115 84);
+    --k-accent-hover: oklch(0.85 0.11 86);
+    --k-on-accent: oklch(0.25 0.045 78);
+    --k-accent-edge: oklch(0.81 0.115 84);
+    --k-accent-text: oklch(0.81 0.115 84);
+    --k-hold: oklch(0.79 0.07 238);
+    --k-hold-tint: oklch(0.31 0.04 228);
+    --k-kill: oklch(0.76 0.11 25);
+    --k-kill-tint: oklch(0.30 0.045 20);
+    --k-fill-in: oklch(0.36 0.06 84);
+    --k-fill-in-ink: oklch(0.90 0.09 88);
+    --k-focus: oklch(0.81 0.115 84);
+    --k-ballast: oklch(0.81 0.115 84);
+  }
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --k-dur-press: 0ms; --k-dur-state: 0ms; --k-dur-settle: 0ms; --k-dur-tide: 120ms; }
+}
+/* Keel marketing kit, shared page styles. Inlined into every page by tools/build.py after brand/tokens.css.
+   Colors, type, space, radius and motion come only from the --k- tokens. No web font, no external request. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--k-bg);
+  color: var(--k-ink);
+  font-family: var(--k-font-sans);
+  font-size: var(--k-text-body);
+  line-height: var(--k-leading-body);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+img, svg { display: block; max-width: 100%; }
+p, ul, ol, figure, blockquote, h1, h2, h3, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+/* layout */
+.wrap { width: 100%; max-width: var(--k-content); margin-inline: auto; padding-inline: var(--k-space-5); }
+@media (min-width: 768px) { .wrap { padding-inline: var(--k-space-7); } }
+.measure { max-width: var(--k-measure); }
+
+/* type, Bringhurst steps from the tokens */
+.t-hero { font-size: var(--k-text-display); line-height: var(--k-leading-display); font-weight: var(--k-weight-display); letter-spacing: var(--k-tracking-display); }
+@media (min-width: 768px) { .t-hero { font-size: var(--k-text-hero); line-height: var(--k-leading-hero); letter-spacing: var(--k-tracking-hero); } }
+.t-display { font-size: var(--k-text-title); line-height: var(--k-leading-title); font-weight: var(--k-weight-title); letter-spacing: var(--k-tracking-title); }
+@media (min-width: 768px) { .t-display { font-size: var(--k-text-display); line-height: var(--k-leading-display); letter-spacing: var(--k-tracking-display); } }
+.t-title { font-size: var(--k-text-title); line-height: var(--k-leading-title); font-weight: var(--k-weight-title); letter-spacing: var(--k-tracking-title); }
+.t-section { font-size: var(--k-text-section); line-height: var(--k-leading-section); font-weight: var(--k-weight-section); letter-spacing: var(--k-tracking-section); }
+.t-lede { font-size: var(--k-text-lede); line-height: var(--k-leading-lede); letter-spacing: var(--k-tracking-lede); color: var(--k-ink-2); }
+.t-meta { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-3); }
+.t-ink2 { color: var(--k-ink-2); }
+/* the second voice: words that go out under a person's name are set in the serif (BRAND section 3, rule 9) */
+.letter { font-family: var(--k-font-serif); font-size: var(--k-text-letter); line-height: var(--k-leading-letter); max-width: var(--k-measure); white-space: pre-wrap; }
+
+/* logo: the drawn files, inlined as they are; one copy per theme */
+.logo { display: inline-flex; align-items: center; min-height: var(--k-touch); color: var(--k-ink); text-decoration: none; }
+.logo svg { height: 32px; width: auto; }
+.logo .on-dark, .sym .on-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo .on-light, :root:not([data-theme="light"]) .sym .on-light { display: none; }
+  :root:not([data-theme="light"]) .logo .on-dark, :root:not([data-theme="light"]) .sym .on-dark { display: block; }
+}
+:root[data-theme="dark"] .logo .on-light, :root[data-theme="dark"] .sym .on-light { display: none; }
+:root[data-theme="dark"] .logo .on-dark, :root[data-theme="dark"] .sym .on-dark { display: block; }
+
+/* links and controls: 48 px targets, brass only on the one decision per screen */
+a { color: var(--k-ink); text-decoration-color: var(--k-line-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--k-ink); }
+:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; border-radius: var(--k-radius-mark); }
+.tlink { display: inline-flex; align-items: center; min-height: var(--k-touch); min-width: var(--k-touch); padding-block: var(--k-space-2); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--k-space-3);
+  min-height: var(--k-touch); padding: var(--k-space-3) 20px; border-radius: var(--k-radius-button);
+  font: inherit; font-size: var(--k-text-body); font-weight: 600; line-height: 1.25; text-decoration: none; text-align: center;
+  border: 1px solid var(--k-line-strong); background: var(--k-surface-raised); color: var(--k-ink); cursor: pointer;
+  transition: transform var(--k-dur-press) var(--k-ease-standard), background-color var(--k-dur-state) var(--k-ease-standard);
+}
+.btn:active { transform: scale(0.98); }
+.btn-approve { background: var(--k-accent); color: var(--k-on-accent); border-color: var(--k-accent-edge); }
+.btn-approve:hover { background: var(--k-accent-hover); }
+.btn-ghost { background: transparent; }
+.btn-hold { background: transparent; color: var(--k-hold); }
+.btn-kill { background: transparent; color: var(--k-kill); border-color: transparent; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--k-space-4); }
+
+/* the fill-in wash: a blank nobody should guess (BRAND section 7) */
+.fill { background: var(--k-fill-in); color: var(--k-fill-in-ink); border-radius: var(--k-radius-mark); padding: 0 var(--k-space-2); }
+
+/* waterline: the page is split the way the mark is. Above the line is surface, below is the page. */
+.above { background: var(--k-surface); }
+:root { --u: 3px; }
+@media (min-width: 768px) { :root { --u: 5px; } }
+.waterline-row { position: relative; }
+.waterline { height: calc(2 * var(--u)); background: var(--k-ink); }
+.waterline-row .sym { position: absolute; top: calc(-4 * var(--u)); right: max(var(--k-space-5), calc((100% - var(--k-content)) / 2 + var(--k-space-7))); width: calc(32 * var(--u)); height: calc(32 * var(--u)); pointer-events: none; }
+.waterline-row .sym svg { width: 100%; height: 100%; }
+.below-keel { padding-top: calc(24 * var(--u)); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; } }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--k-space-4); padding-block: var(--k-space-3); }
+.top nav { display: flex; gap: var(--k-space-5); }
+.hero { padding-block: var(--k-space-8) var(--k-space-8); }
+.hero h1 { max-width: 14ch; }
+.hero .t-lede { margin-top: var(--k-space-5); max-width: 52ch; }
+.hero .actions { margin-top: var(--k-space-6); }
+.side { display: grid; gap: var(--k-space-3); margin-top: var(--k-space-7); max-width: 52ch; }
+.side h2 { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); font-weight: 600; color: var(--k-ink-3); }
+.side li { display: flex; gap: var(--k-space-4); align-items: baseline; }
+.side li::before { content: ""; flex: none; width: var(--k-space-4); height: 2px; background: var(--k-ink-3); transform: translateY(-4px); }
+.keelside { padding-bottom: var(--k-space-8); }
+.keelside .side { margin-top: 0; }
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--k-space-8); align-items: end; }
+  .hero .side { margin-top: 0; }
+  .keelside { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--k-space-8); padding-top: var(--k-space-6); min-height: calc(28 * var(--u)); }
+  .keelside .side { grid-column: 2; }
+  .waterline-row .sym { right: auto; left: max(var(--k-space-7), calc((100% - var(--k-content)) / 2 + var(--k-space-7))); }
+}
+section.block { padding-block: var(--k-space-8); border-top: 1px solid var(--k-line); }
+section.block > .wrap > h2 { max-width: 24ch; }
+.pillars { display: grid; gap: var(--k-space-7); margin-top: var(--k-space-7); }
+@media (min-width: 900px) { .pillars { grid-template-columns: repeat(3, 1fr); gap: var(--k-space-7); } }
+.pillar { border-top: 2px solid var(--k-ink); padding-top: var(--k-space-5); }
+.pillar p { margin-top: var(--k-space-3); color: var(--k-ink-2); }
+.pillar .proof { margin-top: var(--k-space-4); font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-3); }
+.steps { counter-reset: step; display: grid; gap: var(--k-space-5); margin-top: var(--k-space-6); max-width: 60ch; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: var(--k-space-7) 1fr; gap: var(--k-space-4); }
+.steps li::before { content: counter(step); font-size: var(--k-text-section); font-weight: 600; line-height: 1.2; color: var(--k-ink-3); }
+.src { margin-top: var(--k-space-6); max-width: 66ch; }
+.two { display: grid; gap: var(--k-space-7); margin-top: var(--k-space-6); }
+@media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } }
+.two h3 { margin-bottom: var(--k-space-3); }
+.two p + p { margin-top: var(--k-space-3); }
+/* example decision card (BRAND section 10) */
+.card { margin-top: var(--k-space-6); max-width: 720px; background: var(--k-surface); border-radius: var(--k-radius-card); padding: var(--k-space-5); box-shadow: var(--k-elev-2); }
+@media (min-width: 768px) { .card { padding: var(--k-space-6); } }
+.card .head { display: flex; flex-wrap: wrap; gap: var(--k-space-3) var(--k-space-4); align-items: center; }
+.chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--k-space-3); border-radius: var(--k-radius-mark); background: var(--k-surface-raised); border: 1px solid var(--k-line); font-size: var(--k-text-meta); font-weight: 600; }
+.card h3 { margin-top: var(--k-space-4); }
+.card .why { margin-top: var(--k-space-2); color: var(--k-ink-2); }
+.well { margin-top: var(--k-space-5); background: var(--k-surface-raised); border-radius: var(--k-radius-control); padding: var(--k-space-5); }
+.ifapprove { margin-top: var(--k-space-4); font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-2); }
+.bar { display: grid; grid-template-columns: auto auto 1fr; gap: var(--k-space-3); margin-top: var(--k-space-5); }
+.bar .mock { display: flex; flex-direction: column; justify-content: center; min-height: var(--k-touch); padding: var(--k-space-2) var(--k-space-5); border-radius: var(--k-radius-button); font-weight: 600; line-height: 1.25; border: 1px solid var(--k-line-strong); }
+.bar .mock.kill { color: var(--k-kill); border-color: transparent; }
+.bar .mock.hold { color: var(--k-hold); }
+.bar .mock.approve { background: var(--k-accent); color: var(--k-on-accent); border-color: var(--k-accent-edge); text-align: right; }
+.bar .mock.approve small { font-weight: 400; font-size: var(--k-text-caption); line-height: 1.3; }
+figcaption { margin-top: var(--k-space-4); }
+/* status */
+.facts { display: grid; gap: var(--k-space-4); margin-top: var(--k-space-6); max-width: 66ch; }
+.facts div { display: grid; gap: var(--k-space-1); }
+@media (min-width: 768px) { .facts div { grid-template-columns: 14rem 1fr; gap: var(--k-space-5); } }
+.facts dt { font-weight: 600; }
+.facts dd { color: var(--k-ink-2); }
+/* form */
+form { display: grid; gap: var(--k-space-5); margin-top: var(--k-space-6); max-width: 560px; }
+.field { display: grid; gap: var(--k-space-2); }
+label, legend { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); font-weight: 600; color: var(--k-ink); }
+input[type="text"], input[type="email"] { width: 100%; min-height: var(--k-touch); padding: var(--k-space-3) var(--k-space-4); font: inherit; font-size: var(--k-text-body); color: var(--k-ink); background: var(--k-surface-raised); border: 1px solid var(--k-line-strong); border-radius: var(--k-radius-control); }
+fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: var(--k-space-2); }
+legend { padding: 0; margin-bottom: var(--k-space-2); }
+.choice { display: flex; align-items: center; gap: var(--k-space-4); min-height: var(--k-touch); padding: var(--k-space-2) var(--k-space-4); border: 1px solid var(--k-line); border-radius: var(--k-radius-control); background: var(--k-surface); font-weight: 400; font-size: var(--k-text-body); cursor: pointer; }
+.choice input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--k-ink); }
+.hint { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-3); font-weight: 400; }
+.fine { display: grid; gap: var(--k-space-3); max-width: 560px; margin-top: var(--k-space-5); }
+/* seats: shipped hidden until the founder test passes and the hosted build is live (STRATEGY section 5.2) */
+.seats .count { font-size: var(--k-text-hero); line-height: 1; font-weight: 600; letter-spacing: var(--k-tracking-hero); }
+.seats p { margin-top: var(--k-space-4); max-width: 60ch; color: var(--k-ink-2); }
+footer { border-top: 1px solid var(--k-line); padding-block: var(--k-space-7) var(--k-space-8); background: var(--k-bg-sunk); }
+footer .row { display: grid; gap: var(--k-space-5); }
+@media (min-width: 900px) { footer .row { grid-template-columns: 1fr auto; align-items: start; } }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--k-space-6); }
+footer p { max-width: 60ch; color: var(--k-ink-2); }
+footer .t-meta { color: var(--k-ink-3); }
+</style>
+</head>
+<body>
+<!-- REVIEW M7: do not share this page until /api/waitlist exists and is hosted with it. The form below posts there. -->
+<header class="above">
+  <div class="wrap top">
+    <a class="logo" href="#top" aria-label="Keel, top of page"><svg class="on-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 3 97 26" width="119.4" height="32" role="img" aria-label="Keel" focusable="false">
+  <g transform="translate(-2.182 -0.364) scale(1.0909)">
+    <g fill="#0e262a">
+      <rect x="2" y="4" width="28" height="2"/>
+      <path d="M11 8H19L18 20.5H14Z"/>
+    </g>
+    <g fill="#b27617">
+      <path d="M5 23C5 21.3 6.6 20 8.5 20H19C22.6 20 25.8 21.4 28 23C25.8 24.6 22.6 26 19 26H8.5C6.6 26 5 24.7 5 23Z"/>
+    </g>
+  </g>
+  <g transform="translate(39.5 0)" fill="#0e262a">
+    <rect x="0" y="4" width="3.4" height="24"/>
+    <path d="M11.9 4H16.19L1.7 22.81V17.24Z"/>
+    <path d="M7.204 12.882L9.554 9.831L17.81 28H14.08Z"/>
+    <path d="M32.6 20A7.8 8.4 0 1 0 30.315 25.94L27.911 23.536A4.4 5 0 1 1 29.2 20Z"/>
+    <rect x="19.8" y="18.6" width="12.7" height="2.8"/>
+    <path d="M50.8 20A7.8 8.4 0 1 0 48.515 25.94L46.111 23.536A4.4 5 0 1 1 47.4 20Z"/>
+    <rect x="38" y="18.6" width="12.7" height="2.8"/>
+    <rect x="53.6" y="3.4" width="3.4" height="24.6"/>
+  </g>
+</svg>
+<svg class="on-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 3 97 26" width="119.4" height="32" role="img" aria-label="Keel" focusable="false">
+  <g transform="translate(-2.182 -0.364) scale(1.0909)">
+    <g fill="#e7f1ee">
+      <rect x="2" y="4" width="28" height="2"/>
+      <path d="M11 8H19L18 20.5H14Z"/>
+    </g>
+    <g fill="#e4bb65">
+      <path d="M5 23C5 21.3 6.6 20 8.5 20H19C22.6 20 25.8 21.4 28 23C25.8 24.6 22.6 26 19 26H8.5C6.6 26 5 24.7 5 23Z"/>
+    </g>
+  </g>
+  <g transform="translate(39.5 0)" fill="#e7f1ee">
+    <rect x="0" y="4" width="3.4" height="24"/>
+    <path d="M11.9 4H16.19L1.7 22.81V17.24Z"/>
+    <path d="M7.204 12.882L9.554 9.831L17.81 28H14.08Z"/>
+    <path d="M32.6 20A7.8 8.4 0 1 0 30.315 25.94L27.911 23.536A4.4 5 0 1 1 29.2 20Z"/>
+    <rect x="19.8" y="18.6" width="12.7" height="2.8"/>
+    <path d="M50.8 20A7.8 8.4 0 1 0 48.515 25.94L46.111 23.536A4.4 5 0 1 1 47.4 20Z"/>
+    <rect x="38" y="18.6" width="12.7" height="2.8"/>
+    <rect x="53.6" y="3.4" width="3.4" height="24.6"/>
+  </g>
+</svg></a>
+    <nav aria-label="Keel pages">
+      <a class="tlink" href="principles.html">What Keel won't do</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="above">
+    <div class="wrap hero">
+      <div>
+      <h1 class="t-hero">Reads and drafts. Cannot send.</h1>
+      <p class="t-lede">An inbox tool for founders with no assistant. Keel reads your inbox, drafts the replies and shows the loops you left open. It cannot send. You press send.</p>
+      <div class="actions">
+        <a class="btn btn-approve" href="#seat">Ask about the beta</a>
+        <a class="btn btn-ghost" href="manifesto.html">Read the manifesto</a>
+      </div>
+      </div>
+      <div class="side" aria-labelledby="above-h">
+        <h2 id="above-h">Above the line, your side</h2>
+        <ul>
+          <li>You read every draft before it goes anywhere.</li>
+          <li>You press send, in Gmail.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="waterline-row" aria-hidden="true">
+    <div class="waterline"></div>
+    <div class="sym"><svg class="on-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Keel" focusable="false">
+  <g fill="#0e262a">
+    <rect x="2" y="4" width="28" height="2"/>
+    <path d="M11 8H19L18 20.5H14Z"/>
+  </g>
+  <g fill="#b27617">
+    <path d="M5 23C5 21.3 6.6 20 8.5 20H19C22.6 20 25.8 21.4 28 23C25.8 24.6 22.6 26 19 26H8.5C6.6 26 5 24.7 5 23Z"/>
+  </g>
+</svg>
+<svg class="on-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Keel" focusable="false">
+  <g fill="#e7f1ee">
+    <rect x="2" y="4" width="28" height="2"/>
+    <path d="M11 8H19L18 20.5H14Z"/>
+  </g>
+  <g fill="#e4bb65">
+    <path d="M5 23C5 21.3 6.6 20 8.5 20H19C22.6 20 25.8 21.4 28 23C25.8 24.6 22.6 26 19 26H8.5C6.6 26 5 24.7 5 23Z"/>
+  </g>
+</svg></div>
+  </div>
+  <div class="wrap keelside below-keel">
+    <div class="side" aria-labelledby="below-h">
+      <h2 id="below-h">Below the line, Keel's side</h2>
+      <ul>
+        <li>Reads your mail and calendar, with a read-only grant.</li>
+        <li>Drafts the replies.</li>
+        <li>Shows the loops you left open.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="hold-h">
+    <div class="wrap">
+      <h2 id="hold-h" class="t-display">Three things Keel holds to</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <h3 class="t-section">A grant, not a promise</h3>
+          <p>What Keel can't do is fixed by the permission it holds, not by a setting someone could switch on later. It cannot send, forward, label or delete.</p>
+          <p class="proof">The Google grant is read-only mail and calendar. A token carrying any other permission is revoked and refused.</p>
+        </div>
+        <div class="pillar">
+          <h3 class="t-section">Your name, your recipients</h3>
+          <p>Keel never picks who a reply goes to. The address comes from the thread's own headers.</p>
+          <p class="proof">You read the draft, and you press send in Gmail.</p>
+        </div>
+        <div class="pillar">
+          <h3 class="t-section">What Keel learned about you, on one page</h3>
+          <p>Keel shows everything it learned about you, with the source of each fact, and you can delete any of it.</p>
+          <p class="proof">Mail bodies are gone within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="check-h">
+    <div class="wrap">
+      <h2 id="check-h" class="t-display">Check it yourself</h2>
+      <p class="t-lede measure" style="margin-top: var(--k-space-4)">You don't have to take Keel's word for the grant. Google lists it on your own account page.</p>
+      <ol class="steps">
+        <li><span>After you connect Keel, open myaccount.google.com/linkedapps.</span></li>
+        <li><span>Under "Access to your Google Account", pick Keel and choose "See details". Google lists the access it holds.</span></li>
+        <li><span>Choose "Remove access" to remove it, any time.</span></li>
+      </ol>
+      <p class="src t-meta">Source: Google Account Help, "Manage connections between your Google Account and third parties", support.google.com/accounts/answer/13533235 (undated page, read 2026-11-07).</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="ex-h">
+    <div class="wrap">
+      <h2 id="ex-h" class="t-display">One decision, as Keel shows it</h2>
+      <figure>
+        <div class="card">
+          <div class="head"><span class="chip">Nudge</span><span class="t-meta">Example thread, not a real one</span></div>
+          <h3 class="t-title">No answer from an investor in 15 days</h3>
+          <p class="why">You sent the deck on Oct 23. Nothing has come back since.</p>
+          <div class="well"><p class="letter">Following up on the deck I sent on the 23rd. Glad to walk you through it if that's useful.</p></div>
+          <p class="ifapprove">If you approve: Gmail opens this reply, addressed from the thread's own headers. You press send.</p>
+          <div class="bar" aria-hidden="true">
+            <span class="mock kill">Kill</span>
+            <span class="mock hold">Hold</span>
+            <span class="mock approve">Approve<small>Opens Gmail. You press send.</small></span>
+          </div>
+        </div>
+        <figcaption class="t-meta">The draft is set in the serif because it goes out under your name. Keel's own words are in the sans.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="who-h">
+    <div class="wrap">
+      <h2 id="who-h" class="t-display">Who Keel is for</h2>
+      <div class="two">
+        <div>
+          <h3 class="t-section">For you if</h3>
+          <p class="t-ink2">You're a founder or solo exec with no EA, and your inbox holds a raise, a board, or a client's trust.</p>
+          <p class="t-ink2">You read everything that goes out under your name.</p>
+        </div>
+        <div>
+          <h3 class="t-section">Not for you if</h3>
+          <p class="t-ink2">You want replies gone without reading them. Keel drafts, and nothing shows up in Gmail on its own.</p>
+          <p class="t-ink2">You live in Outlook. Keel works with Gmail and Google Calendar only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="now-h">
+    <div class="wrap">
+      <h2 id="now-h" class="t-display">Where Keel is today</h2>
+      <dl class="facts">
+        <div><dt>Stage</dt><dd>A prototype, being tested with founders by hand. Calls done: <span class="fill">[[fill: n]]</span> of 10. The hosted beta is not live.</dd></div>
+        <div><dt>Beta size</dt><dd>Google's Testing mode allows 100 named testers until Keel passes Google's verification and security review.</dd></div>
+        <div><dt>Reconnecting</dt><dd>In Testing mode, Google ends each connection after 7 days, so you reconnect once a week.</dd></div>
+        <div><dt>Price</dt><dd>None yet. Nothing is promised about price.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block seats" id="seats" aria-labelledby="seats-h" hidden data-gate="founder test PASS and hosted build live">
+    <div class="wrap">
+      <h2 id="seats-h" class="t-display">100 founding seats</h2>
+      <p>Keel's real-inbox test runs in Google's Testing mode. Google allows 100 named people in that mode and ends each connection after 7 days, so you reconnect once a week.</p>
+      <p>That makes 100 seats, numbered in the order they're given. Each seat goes to someone Kenneth has talked with for 15 minutes. Seat 1 is his. Seats given so far: <span class="fill">[[fill: count]]</span>.</p>
+      <p>Nothing is promised about price.</p>
+    </div>
+  </section>
+
+  <section class="block" id="seat" aria-labelledby="form-h">
+    <div class="wrap">
+      <h2 id="form-h" class="t-display">Ask about the beta</h2>
+      <p class="t-lede measure" style="margin-top: var(--k-space-4)">There is no beta to join yet. If Keel's founder test passes, up to 100 seats go out, each after a 15-minute call with Kenneth. Leave your details and he'll write back.</p>
+      <form action="/api/waitlist" method="post" accept-charset="utf-8">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
+          <span class="hint">The Gmail address you would connect, if it's different, can wait for the call.</span>
+        </div>
+        <div class="field">
+          <label for="f-role">What you do</label>
+          <input id="f-role" name="role" type="text" autocomplete="organization-title" maxlength="160" aria-describedby="f-role-hint">
+          <span class="hint" id="f-role-hint">Your role and company, like founder at a seed-stage fintech.</span>
+        </div>
+        <fieldset>
+          <legend>Does anyone else handle your email today?</legend>
+          <label class="choice"><input type="radio" name="handled_by" value="no_one" required> No, just me</label>
+          <label class="choice"><input type="radio" name="handled_by" value="ea_or_va"> An EA or a VA</label>
+          <label class="choice"><input type="radio" name="handled_by" value="team"> Someone on my team</label>
+        </fieldset>
+        <label class="choice"><input type="checkbox" name="build_log" value="yes"> Also send me the Friday build log</label>
+        <div><button class="btn btn-approve" type="submit">Send</button></div>
+      </form>
+      <div class="fine t-meta">
+        <p>Kenneth reads what you send and shares it with no one. You get the build log only if you tick the box, and every issue says how to stop it.</p>
+        <p>Keel is Gmail and Google Calendar only, for now.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <p>Keel is built by Kenneth, a Seton Hall freshman in mathematical finance who founded Auctus Systems & Ops and Alt. Ego.</p>
+      <p class="t-meta" style="margin-top: var(--k-space-3)">Keel works below the waterline. The course is yours.</p>
+    </div>
+    <nav aria-label="More about Keel">
+      <a class="tlink" href="manifesto.html">Manifesto</a>
+      <a class="tlink" href="principles.html">What Keel won't do</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

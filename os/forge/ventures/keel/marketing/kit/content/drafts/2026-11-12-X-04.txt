@@ -1,0 +1,5 @@
+Several inbox agents that shipped this year can send as you, behind an approval step. Keel doesn't ask for that.
+
+It drafts. You press send in Gmail.
+
+The cost: nothing shows up in Gmail on its own. I'm testing whether founders with a board thread in their inbox take that trade.

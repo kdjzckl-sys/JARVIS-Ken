@@ -1,6 +1,8 @@
 # Keel: audience and brand strategy (2026-11-06, for a start on 2026-11-07)
 
-Status: research, pre-revenue. Council KILL 0-7, held by Kenneth for the founder test. Founder test is 0 of 10, with no names written down yet. Kill check 2026-11-28, aim 2026-11-15.
+Status: research, pre-revenue. Council KILL 0-7, held by Kenneth for the founder test. Founder test is 0 of 10, with no names written down yet. Kill check 2026-11-28 (unchanged). Target: 10 calls done by 2026-11-24, test closed by 2026-11-28. The earlier 11-15 aim didn't survive LinkedIn's note limit (REVIEW M1, §4).
+
+**Revised 2026-11-07** to apply the fresh-eyes review's must-fixes M1 to M11 (`REVIEW.md`, "Fixes applied"). Changed: the answer point 3, §2.3 pillar 3, §2.5, §4 ranks 1 to 3, §6, §8, §9 item 4, appendix D1b, D6 and D7, and the addendum.
 Inputs read in full: `brand/BRAND.md`, `ANGLE-2026-11-06.md`, `competitors/2026-11-06-startups.md` and `-bundled.md`, `council/2026-10-29/VERDICT.md`, `founder-test/TEST.md`, and the three lane files in `marketing/research/` (`competitor-gtm.md`, `audience-playbooks.md`, `voice-of-customer.md`). I also read `v1/` without changing it, to check what is in the code today (§2.4).
 Every outward draft is in the appendix with its slop score. Nothing was posted, sent, DM'd, scheduled or submitted. No account was signed into and no connector was used.
 
@@ -12,7 +14,7 @@ Every outward draft is in the appendix with its slop score. Nothing was posted, 
 
 1. **Who.** No-EA founders and solo execs who already hold the rule "if it goes out under my name, I read it first". The research found that rule unprompted in five places. Keel doesn't have to teach it to anyone. It has to agree with it, and then prove the agreement.
 2. **What we say.** *Reads and drafts. Cannot send.* (BRAND.md's short form), and every time it's said, the proof goes with it: the grant is read-only, and the founder can see that on their own Google Account page. "Can't send" alone isn't ours to own. Cora said "Cora will never send an email for you" on 2024-12-17, and Town's CEO says its assistant may "only leave a draft". The provable part is what Keel can claim: a read-only grant, a recipient taken from the thread's headers, and a 24-hour purge.
-3. **How the 10 founders come.** By hand, through Kenneth-opened LinkedIn conversations. It's the only channel with a measured yield: 89 of 213 threads Kenneth opened got a reply, against 0 calls from 66 cold emails and 0 booked from 53 cold-call connects. Two multipliers sit on top: an intro ask at the end of every call, and two founder rooms in NJ/NY. That means 100 hand-written openers sent 11-08 to 11-12, a checkpoint on 11-10, and 10 named, booked, in-segment, non-friend founders by 11-15. The calls run to 11-20, with a buffer to 11-28.
+3. **How the 10 founders come.** By hand, through Kenneth-opened LinkedIn conversations. It's the only channel with a measured yield: 89 of 213 threads Kenneth opened got a reply, against 0 calls from 66 cold emails and 0 booked from 53 cold-call connects. Warm rungs go first: first-degree founders, then intro asks to people Kenneth already knows. Strangers come second, in two steps, because a free LinkedIn account can attach a note to only 3 connection requests a month (§4): a blank connection request, then the ask once it's accepted. Every request goes out on 11-07 or 11-08, so the acceptance lag runs early. The 11-10 checkpoint counts acceptances as well as replies. An intro ask closes every call, and three founder rooms in NJ/NY sit on top. **Target: 10 calls done by 11-24, test closed by 11-28.** The kill check stays 11-28.
 4. **How the audience starts.** One loop: call, then the logged words, then the Friday build log (test counts, the founder count, "Sent by Keel: 0"), then replies, then the next call. People join by replying "in". Nobody is added from a contact list. The link in every message goes to one page, "What Keel will not do". After a test pass, the 100 Google Testing seats become 100 numbered founding seats, and each one costs a 15-minute call.
 5. **North star:** in-segment people who chose to hear from Keel. Targets are **20 by 2026-12-07, 50 by 2027-01-06 and 100 by 2027-02-05**, with stop rules in §7. **Marketing does not move the founder test's pass line.** A KILL on 11-28 parks this plan too.
 6. **Cost:** $0 committed. The only optional spend is an $8 event ticket (§8). Kenneth's time is about 22 hours over the 14 days (§6).
@@ -65,7 +67,9 @@ Claim check, line by line. "Read-only... revokes it and refuses it" is claims-ta
 |---|---|---|
 | **A grant, not a promise** | What Keel can't do is fixed by the permission it holds, not by a policy or a toggle. | Grant is `openid email gmail.readonly calendar.readonly`. A token with any other scope is revoked and refused (`tests/crypto-oauth.test.ts`, 13/13 on 2026-11-01 per ANGLE §0). The founder can check it on myaccount.google.com/linkedapps (§2.5). |
 | **Your name, your recipients** | Keel never decides who hears from you or when. | `to` comes only from the thread's own headers, with Reply-To excluded (`tests/handoff.test.ts`, 14/14 per ANGLE §0). The founder presses send in Gmail. |
-| **Nothing kept that you can't see** | Keel shows what it knows and forgets what it doesn't need. | "What Keel knows about you": every fact has its source and can be deleted (personal 18/18). Mail bodies are purged within 24 hours. |
+| **What Keel learned about you, on one page** | Keel shows everything it learned about you, and the mail itself doesn't stay. | "What Keel knows about you": every fact has its source and can be deleted (personal 18/18). Mail bodies are gone within 24 hours. |
+
+Renamed 2026-11-07 (REVIEW M3). The old name, "Nothing kept that you can't see", was false in the code: after a body is purged, Keel still keeps subject lines, counterpart addresses, participants, drafts and a per-user cost ledger the user isn't shown. The pillar now claims only claims-table rows 4 and 5. §9 item 4 proposes a "what Keel keeps" row so the copy can say the rest out loud.
 
 ### 2.4 Proof points, and the three that are built but not claimable
 
@@ -76,7 +80,7 @@ Proof points are the five rows of BRAND.md's "What the brand claims" table, and 
 
 ### 2.5 The checkable proof: Google's own page
 
-Google's help page says a user can go to myaccount.google.com/linkedapps, pick an app under "Access to your Google Account", "See details and review the access it has", and remove it (https://support.google.com/accounts/answer/13533235, undated page, read 2026-11-06, primary). This is the strongest asset in the kit. The proof lives on Google's page, not on Keel's, so the founder doesn't have to take Keel's word for it. Google's scope table describes `gmail.readonly` as "View email messages and settings" (https://developers.google.com/workspace/gmail/api/auth/scopes, undated, read 2026-11-06 by the VoC lane).
+Google's help page says a user can go to myaccount.google.com/linkedapps, pick an app under "Access to your Google Account", choose **"See details"** to see the access it holds, and choose **"Remove access"** to remove it (https://support.google.com/accounts/answer/13533235, undated page, read 2026-11-06, labels re-read 2026-11-07 by the review, primary). The kit's three steps: (1) after you connect Keel, open myaccount.google.com/linkedapps; (2) under "Access to your Google Account", pick Keel and choose "See details". Google lists the access it holds; (3) choose "Remove access" to remove it, any time. An earlier draft quoted "See details and review the access it has", which isn't the control's label (REVIEW M5). This is the strongest asset in the kit. The proof lives on Google's page, not on Keel's, so the founder doesn't have to take Keel's word for it. Google's scope table describes `gmail.readonly` as "View email messages and settings" (https://developers.google.com/workspace/gmail/api/auth/scopes, undated, read 2026-11-06 by the VoC lane).
 
 **Don't** turn the scope table into a comparison. Google says writing a draft into Gmail needs `gmail.compose`, `gmail.modify` or full access, and it describes all three as able to send. Concluding from that that a named competitor "can send" is our inference, and neither Cora's nor Town's scopes are sourced (`voice-of-customer.md` §0.3, §6.7). Keel's copy states its own grant and stops there.
 
@@ -133,9 +137,13 @@ Read dates for every source in this section: 2026-11-06 (lane files). "Hours" me
 
 | Rank | Channel | Why it ranks here | Expected yield, honest | Used for |
 |---|---|---|---|---|
-| 1 | **Kenneth-opened LinkedIn conversations with founders he doesn't know** (second degree: Seton Hall alumni founders, NJ/NY founders). Typed by hand, one at a time. No automation: CLAUDE.md §6 bars headless LinkedIn work. | The only measured channel. | Prior 42% reply. ASSUMPTION: halve it for strangers who are founders, so 20-25%. ASSUMPTION: 80% of repliers pass the no-EA screen and half of those book. So 100 openers give 20-25 replies, 16-20 qualified, and **8-10 calls**. Recompute on 11-10 from the first 40. | Founder test, then the list |
-| 2 | **Intros from each call** (D4) | Peer word of mouth is how Granola spread among founders (TechCrunch 2024-10-23). Each intro arrives warm, which LinkedIn's 42% says is what works for Kenneth. | UNSOURCED. ASSUMPTION: 0.3 intros per call, half of which book, so about 1-2 calls from the first 10. | Founder test |
-| 3 | **Two in-person founder rooms**: TechUnited:NJ's Ship 'n Run, a run club for founders and builders in Hoboken, on 11-13 and 11-20 (https://luma.com/techunited, read 2026-11-06 by the VoC lane). NYC Coffee Club and the AI Founders & Investors Meetup, both free, Fri 11-20 (https://superscout.co/events/city/new-york-city, secondary; confirm on the organizer's page). | Small rooms of founders, a short line (D10), and a name and face before any DM. | UNSOURCED. Kenneth has no measured in-person rate with founders. Plan 0-3 named people per event. | Test (11-13), then list and seats (11-20) |
+| 1a | **Warm rung: first-degree founders and solo execs** already connected to Kenneth, messaged with D1 (`kit/outreach/first-degree.txt`). Kenneth counts them on 11-07 (N1). | No acceptance step, so the 42% prior applies most directly. | ASSUMPTION: N1 × 0.42 reply × 0.4 (pass the screen and book). If N1 = 20, about 3.4 calls. | Founder test |
+| 1b | **Warm rung: intro asks to people Kenneth already knows** who aren't subjects themselves: Seton Hall faculty and mentors, E-Club, prior S&T contacts. Auctus clients and prospects stay out. `kit/outreach/intro-ask.txt`. | A contact's founder friend isn't a friend of the project (rule below), and every intro arrives warm. | UNSOURCED. ASSUMPTION: 30 asked, 1 in 3 introduce, half of those book: about 5 calls. | Founder test |
+| 1c | **Strangers, in two steps** (second degree: Seton Hall alumni founders, NJ/NY founders from the frozen pool). Step 1: a connection request, **blank**, except 3 notes (`kit/outreach/connect-note.txt`, under 200 characters) on the three best-fit pool rows. LinkedIn: "You can add a personalized message to up to three connection requests per month", and "Each message can be up to 200 characters" (https://www.linkedin.com/help/linkedin/answer/46662, "Last updated: 6 months ago", read 2026-11-07 by the review, primary, SINGLE). Step 2: once accepted, the ask (`kit/outreach/linkedin-note.txt`). **All requests go out on 11-07 or 11-08**, so the acceptance lag runs early. Typed by hand, one at a time. No automation: CLAUDE.md §6 bars headless LinkedIn work. | The only measured channel, but the strangers half of it has an acceptance step the prior never measured. | Requests × A × R × 0.8 × 0.5. **A (acceptance) is an ASSUMPTION**, measured from the first batch. R: prior 42%, halved for strangers who are founders, so 20-25% (ASSUMPTION). 80% pass the no-EA screen, half of those book (ASSUMPTION). At A = 0.4: 100 requests × 0.4 × 0.225 × 0.4 ≈ **3.6 calls**. At A = 0.3 it's 2.7. LinkedIn doesn't publish a weekly invitation cap (third-party figures conflict, UNSOURCED). | Founder test, then the list |
+| 2 | **Intros from each call** (D4) | Peer word of mouth is how Granola spread among founders (TechCrunch 2024-10-23). Each intro arrives warm, which LinkedIn's 42% says is what works for Kenneth. | UNSOURCED. ASSUMPTION: 0.3 intros per call, half of which book, so about 1-2 calls from the first 10. They lag, because they come out of calls. | Founder test |
+| 3 | **Three in-person founder rooms**: TechUnited:NJ's Ship 'n Run, a run club for founders and builders in Hoboken, on Fri 11-13 and Fri 11-20 (https://luma.com/techunited, read 2026-11-06 by the VoC lane, re-read 2026-11-07 by the review); the plan uses 11-13 only, and 11-20 goes to the Coffee Club. NYC Coffee Club \| Early-Stage B2B Founders & Funders, **Fri 11-20, 10:00, free**. NYC B2B: AI Founders & Investors Meetup, **Tue 11-24, 18:00** (both https://superscout.co/events/city/new-york-city, live page, read 2026-11-07 by the review, secondary). Confirm both NYC events on the organizers' own Luma pages before going. | Small rooms of founders, a short line (D10), and a name and face before any DM. | UNSOURCED. Kenneth has no measured in-person rate with founders. Plan 0-3 named people per event. | Test (11-13, 11-20, 11-24), then the list |
+
+**The arithmetic, with the acceptance step (all ASSUMPTIONS, recompute on 11-10).** 1a ≈ 3.4, 1b ≈ 5, 1c ≈ 3.6, rooms 0-3: about 12 calls in total. Acceptances and intros lag by days, so 11-15 can't carry that. Hence the target: **10 calls done by 11-24, test closed by 11-28.** Without the warm rungs, strangers alone would need about 222 requests at A = 0.5, or 370 at A = 0.3, to reach 10 (REVIEW §4), and that's not a plan. If fewer than 4 calls are booked by 11-13, that is the finding (§6).
 | 4 | **Kenneth's LinkedIn posts** (D5 recruit, D7 belief essay, D6 build log) | Reach is his existing network, which is mostly finance, so few readers are in-segment. | UNSOURCED. Plan 0-2 founder replies per post, and treat any as upside. The value is that each post is a link in the DMs: a stranger can see the work before replying. | List, credibility |
 | 5 | **The opt-in email list** (Buttondown, §8) | People who asked to hear from Keel. It's the north star, not an acquisition channel. | Starts at 0. | Owned audience |
 | — | **Not used:** cold email (0 calls of 66), cold calls (0 booked of 53), Product Hunt, Hacker News self-posts, paid, newsletters Keel doesn't own. | Measured zero, or reach Keel can't serve under the 100-tester cap. | — | — |
@@ -173,26 +181,27 @@ Weekdays: 11-07 is a Saturday. Kenneth's Auctus call days are Friday and Saturda
 
 | Date | What Kenneth does | Time | Drafted for him |
 |---|---|---|---|
-| **Sat 11-07** | (1) Read every draft aloud and edit anything that doesn't sound like him. (2) Write and timestamp the **frozen pool of about 100 candidates**: name, role, why in-segment, source (alumni search, NJ/NY founder lists, event pages), with friends excluded by the §4 rule. Commit before any message. (3) Two calls that are his: accept or reject the pool rule (§4), and ANGLE §7 Q5 (add "Keel cannot send; it only reads" to the prototype before call 1, or never). (4) Add TEST.md log columns: `source`, `ask version`, `Q4 send-access`, `Q5 read-only`, `feature requests`, `bugs`. | 2.5 h | D0-D12 for review. Pool and columns are his. |
-| **Sun 11-08** | Send batch 1: **20 openers** (D1) to pool rows 1-20. Share the D8 page as a link. | 1.25 h | D1, D8 |
-| **Mon 11-09** | Post **D5** on LinkedIn. Send batch 2 (20, D1). Answer every yes with **D2** (no-EA screen, three slots in ET). | 1.5 h | D5, D1, D2 |
-| **Tue 11-10** | **Checkpoint on 40 openers.** If fewer than 5 replies, or fewer than 2 booked, *change the ask, not the volume*: batch 3 goes out as **D1b** (names the segment), and the version gets logged. Otherwise batch 3 stays D1. Run calls 1-2 (they drive, Kenneth watches, TEST.md script). Send D4 after each call. | 2 h | D1 or D1b, D2, D4 |
-| **Wed 11-11** | Send batch 4 (20). Send **D3** once to batch-1 non-repliers. Run calls 3-4, then D4. | 2.25 h | D1/D1b, D3, D4 |
-| **Thu 11-12** | Post **D7** (the belief essay; it says "before Nov 15", so it posts before then). Send batch 5 (20; total 100). Run calls 5-6, then D4. Set up the free Buttondown list and add only the people who replied "in". | 2.25 h | D7, D1/D1b, D4 |
-| **Fri 11-13** | Ship 'n Run, Hoboken: say **D10**, and get a name and email only when someone asks for the prototype. Post **build log #1 (D6)** on LinkedIn and email it to the list. Send D3 to batch-2 non-repliers. If the run clashes with Auctus calls, he decides; the log matters more than the run. | 2 h | D10, D6, D3 |
+| **Sat 11-07** | (1) Read every draft aloud and edit anything that doesn't sound like him. (2) Write and timestamp the **frozen pool of about 100 candidates**: name, role, why in-segment, source (alumni search, NJ/NY founder lists, event pages), with friends excluded by the §4 rule. Commit before any message. (3) **Warm rungs:** count first-degree founders and solo execs (N1) and message each with D1 (`first-degree.txt`); send intro asks (`intro-ask.txt`) to about 30 people he already knows. (4) **Start the connection requests**, blank, to the pool, with the 3 notes on the three best-fit rows (`connect-note.txt`). Start the opener log: one row per request (sent, accepted, messaged, replied, screened, booked, ask version, source). (5) Three calls that are his: the pool rule (§4); ANGLE §7 Q5 (add "Keel cannot send; it only reads" to the prototype before call 1, or never); and whether X-01a and X-01b go up before call 1 or after call 10 (REVIEW M11). (6) Add TEST.md log columns: `source`, `ask version`, `Q4 send-access`, `Q5 read-only`, `feature requests`, `bugs`, and `saw a Keel post before the call (y/n/unknown)`, asked after Q6 so the scoring window doesn't change. | 3.5 h | D0-D12 for review, plus the warm-rung and connect-note drafts. Pool, log and columns are his. |
+| **Sun 11-08** | **Finish every connection request today.** Message each acceptance with D1 (`linkedin-note.txt`). Share the D8 page as a link. | 1.5 h | D1, D8 |
+| **Mon 11-09** | Post **D5** on LinkedIn. Message new acceptances. Answer every yes with **D2** (no-EA screen, three slots in ET). | 1.25 h | D5, D1, D2 |
+| **Tue 11-10** | **Checkpoint.** From the opener log: requests sent, acceptances (this measures A), messages sent, replies, bookings, plus warm-rung replies and intros. Recompute §4 with the real A. If fewer than 5 replies, or fewer than 2 booked, *change the ask, not the volume*: later messages go out as **D1b** (names the segment, a message after acceptance, never a note), and the version gets logged. Run calls 1-2 (they drive, Kenneth watches, TEST.md script). Send D4 after each call. | 2 h | D1 or D1b, D2, D4 |
+| **Wed 11-11** | Message new acceptances. Send **D3** once to anyone messaged three or more days ago with no reply. Run calls 3-4, then D4. | 1.75 h | D1/D1b, D3, D4 |
+| **Thu 11-12** | Post **D7** (the belief essay; no dated promise in it). Message new acceptances. Run calls 5-6, then D4. Set up the free Buttondown list and add only the people who replied "in". | 2 h | D7, D1/D1b, D4 |
+| **Fri 11-13** | Ship 'n Run, Hoboken: say **D10**, and get a name and email only when someone asks for the prototype. Post **build log #1 (D6)** on LinkedIn and email it to the list. Send D3 where due. If the run clashes with Auctus calls, he decides; the log matters more than the run. | 2 h | D10, D6, D3 |
 | **Sat 11-14** | Log hygiene: every call row filled the same day, intros logged in their own column. No calls (Auctus day). | 0.5 h | none |
-| **Sun 11-15** | **Target: 10 named, booked, in-segment, non-friend founders.** Run calls 7-8. If fewer than 10 are booked: book from intros and event contacts first, then pool rows 101+ with D1b. The pool can be extended (dated) but never re-ordered. | 1.5 h | D2, D4 |
-| **Mon 11-16** | Run calls 9-10. Send D3 to batch 3-5 non-repliers. | 1.25 h | D3, D4 |
-| **Tue 11-17** | Buffer calls for no-shows. Ignite opens (11-17 to 11-20): check whether Microsoft, Duet or Gemini added a read-only or draft-only mode (ANGLE §7 Q4). If one did, §8 says what changes. | 1 h | D4 |
-| **Wed 11-18** | Buffer calls. ANVIL tallies the asks against the exact words in the log. | 0.75 h | none |
+| **Sun 11-15** | Run calls 7-8 if booked. If the bookings won't reach 10 by 11-24: book from intros and event contacts first, then pool rows 101+. The pool can be extended (dated) but never re-ordered. | 1.5 h | D2, D4 |
+| **Mon 11-16** | Run calls 9-10 if booked. Send D3 where due. Post the mid-test note (LI-04) only if 5 or more calls are done, and with no Q5 tally in it. | 1.25 h | D3, D4 |
+| **Tue 11-17** | Calls as booked. Ignite opens (11-17 to 11-20): check whether Microsoft, Duet or Gemini added a read-only or draft-only mode (ANGLE §7 Q4). If one did, §8 says what changes. | 1 h | D4 |
+| **Wed 11-18** | Calls as booked. ANVIL tallies the asks against the exact words in the log, as calls land. | 0.75 h | none |
 | **Thu 11-19** | Answer list replies by hand. Fill build log #2's numbers. | 0.75 h | D6 format |
-| **Fri 11-20** | Post **build log #2** and email the list. Go to one NYC founder room (Coffee Club or AI Founders & Investors; confirm on the organizer page) for the list and future seats, not the test. | 2.5 h | D6 format, D10 |
+| **Fri 11-20** | Post **build log #2** and email the list. **NYC Coffee Club** (Early-Stage B2B Founders & Funders, 10:00, free) only; confirm on the organizer's Luma page. | 2.5 h | D6 format, D10 |
+| *After the 14 days* | **Tue 11-24:** AI Founders & Investors Meetup, 18:00 (confirm on the organizer's Luma page). **Target: 10 calls done by 11-24.** 11-25 to 11-28: buffer for no-shows, ANVIL's final tally, test closed by 11-28 (kill check). | — | D10, D4 |
 
-**Total: about 22 hours over 14 days.** 100 openers at about 3 minutes each comes to 5 hours. 10-12 calls at 30 minutes including the log come to 6 hours. The rest is posts, events and the pool.
+**Total: about 22 hours over 14 days.** About 100 connection requests and 40-60 messages at 2 to 3 minutes each come to about 5 hours, plus about 1 hour of warm-rung messages. 10-12 calls at 30 minutes including the log come to 6 hours. The rest is posts, events and the pool.
 
-**How this produces the test.** Openers go out 11-08 to 11-12, so replies land while there is still time to book. The 11-10 checkpoint changes the ask by day 4, not day 9. Ten bookings by 11-15 put the calls by 11-16, with 11-17 to 11-28 left as buffer for no-shows and for a second own-inbox session, but only if a founder asked for one *and* the hosted build is live (ANGLE §5). Scoring stays ANVIL's, from the exact words. Only an ask *they* make counts.
+**How this produces the test.** Warm rungs go out on 11-07, before strangers, because they skip the acceptance step. Every connection request goes out 11-07 to 11-08, so acceptances land while there is still time to book. The 11-10 checkpoint measures A and changes the ask by day 4, not day 9. Calls run as they book, through 11-24, with 11-25 to 11-28 as buffer for no-shows and for a second own-inbox session, but only if a founder asked for one *and* the hosted build is live (ANGLE §5). Scoring stays ANVIL's, from the exact words. Only an ask *they* make counts.
 
-**If the funnel undershoots.** If 100 openers yield fewer than 6 bookings by 11-13, the LinkedIn prior didn't carry over to founders. Write that number into build log #1 as the finding. Don't double the volume.
+**If the funnel undershoots.** If fewer than 4 calls are booked by 11-13, the LinkedIn prior didn't carry over to founders. Write that number into build log #1 as the finding. Don't double the volume.
 
 ---
 
@@ -211,7 +220,7 @@ Weekdays: 11-07 is a Saturday. Kenneth's Auctus call days are Friday and Saturda
 
 How the targets were built (ASSUMPTIONS, recompute monthly). About half of watched calls opt in, and about 1 in 10 LinkedIn repliers who never book opt in. 20 calls plus about 100 replies gives about 20 by day 30. The 90-day number lands exactly on Buttondown's free limit (100 subscribers) and on Google's 100-tester cap. That's a coincidence of caps, and a sign that verification and CASA, not marketing, is the ceiling after day 90.
 
-**Leading indicators (weekly):** reply rate on openers (prior 42%, plan 20-25%); bookings per 20 openers; intros per call; share of the list that replies to a log in any 30-day window (≥25%); founders who repeat "reads and drafts, cannot send" unprompted; seat requests from people Kenneth hasn't spoken to.
+**Leading indicators (weekly):** acceptance rate on connection requests (A, measured from the first batch); reply rate on messages (prior 42%, plan 20-25% for strangers); bookings per 20 messages; warm-rung replies and intros; intros per call; share of the list that replies to a log in any 30-day window (≥25%); founders who repeat "reads and drafts, cannot send" unprompted; seat requests from people Kenneth hasn't spoken to.
 
 **Stop rules.**
 1. **Day 30:** fewer than 10 in-segment opt-ins means the log is a diary, not a channel. Cut posts to every two weeks and put the hours into calls and intros.
@@ -232,13 +241,13 @@ How the targets were built (ASSUMPTIONS, recompute monthly). About half of watch
 | Principles page and prototype | $0 (a claude.ai private link, as TEST.md already uses) | TEST.md | Yes |
 | TechUnited AI Demo Night #14/#15 | $8, no date shown | https://luma.com/techunited, read 2026-11-06 by the VoC lane | Optional |
 | Ship 'n Run, Hoboken | Price not shown: UNSOURCED | same | Check Luma before going |
-| NYC Coffee Club; AI Founders & Investors Meetup | Free (aggregator) | https://superscout.co/events/city/new-york-city, secondary | Confirm on the organizer's page |
+| NYC Coffee Club (Fri 11-20, 10:00); AI Founders & Investors Meetup (Tue 11-24, 18:00) | Coffee Club free (aggregator); Meetup price not shown on the aggregator row the review cited: UNSOURCED | https://superscout.co/events/city/new-york-city, live page, read 2026-11-07 by the review, secondary | Confirm both on the organizers' own Luma pages |
 | LinkedIn Premium, ads, tools | Not used | — | No |
 
 **Risks.**
 - **A platform ships read-only or draft-only.** Watch Ignite (2026-11-17 to 11-20) and Duet GA. If one does, pillar 1 can't lead, and the house leans on recipients and the 24-hour purge (ANGLE §7 Q4).
 - **The prior doesn't carry over.** 42% came from S&T recruiting and mixes in relationships. Founders may answer at a fraction of that. The 11-10 checkpoint catches it on day 4.
-- **Instrument contamination.** D1b and D5 name the read-only angle before the call, which tilts who answers. The `ask version` and `source` columns let ANVIL read the effect. D1 (TEST.md's own words) stays the default.
+- **Instrument contamination.** D1b, D5, D7 and the X bio and pinned post name the read-only angle before the call, which tilts who answers. The `ask version` and `source` columns let ANVIL read the effect, and the `saw a Keel post before the call (y/n/unknown)` column, asked after Q6, records who saw the angle first (REVIEW M11). The Q5 tally stays out of every post until the 10th call is logged. Kenneth decides on 11-07 whether X-01a and X-01b go up before call 1 or after call 10. D1 (TEST.md's own words) stays the default.
 - **The hosted build isn't live by 11-28** (DEPLOY-READY: Kenneth's accounts, the cron choice, live checks). Founding seats and own-inbox sessions wait. The test runs on the static prototype, as designed.
 - **7-day reconnects.** Testing mode ends connections weekly, and the 47% approval-fatigue finding (Ping, secondary) points the same way. Disclose it in D9. Count reconnects later as a retention signal.
 - **Claim drift.** A log number that didn't come from a test, or a built-but-unclaimed feature named in copy. The rule in §2.6 and stop rule 4 cover it.
@@ -260,6 +269,7 @@ None of the three lane files holds **any evidence that the visual identity reads
 1. **Lead public copy with the short form, not the category line.** BRAND §4 reserves "inbox chief of staff" for marketing. Cora already markets itself as "the $150,000 chief of staff that only costs $20 per month" (cora.computer, undated, read 2026-11-06 by the GTM lane). The audience's own words are "assistant" and "EA", never "chief of staff" (`voice-of-customer.md` T1 to T5, 0 of the banked quotes). *Proposal:* public copy says "an inbox tool for founders with no assistant" plus *Reads and drafts. Cannot send.* "Inbox chief of staff" stays internal. All drafts here already follow this.
 2. **Add three rows to the claims table once the hosted build passes its live checks:** the Permissions panel (scopes from the stored token), the weekly receipt with "Sent by Keel", and open loops by role. Each is built and tested locally (BUILDLOG 2026-11-06). The trigger is a live check, not a local test, because "in the code today" should mean the code people can run.
 3. **Pin the fill-in gate on the hand-off path** before row 3 is used in copy (§2.4). It's one test for stark. Until then, row 3 stays out of every draft.
+4. **Add a "what Keel keeps" row to the claims table** (REVIEW M3; Proton's lesson, §3). For Kenneth and the brand owner; this lane doesn't edit BRAND.md. Proposed wording, to be checked against the code before it's ratified: *"After a mail body is purged, Keel keeps the thread's subject line, the counterpart's address and the participants, the drafts it wrote, and a per-user record of model cost."* Where it's true, per the review's read of `v1/`: `keel.inbox_items` (`subject`, `counterpart_addr`, `payload`), `keel.decisions` (`draft`), `keel.usage_ledger`. Open question for the owner: whether the cost record is shown to the user, since ANGLE §4 change 3 says it isn't. Until a row like this exists, copy claims only rows 4 and 5 and never says Keel keeps nothing.
 
 ---
 
@@ -288,7 +298,9 @@ Scored with `py -3 -I bin/slop/score.py <file> --no-limits` on 2026-11-06, from 
 > Hey [name], I'm building a tool for founders without an assistant and I'd value 15 minutes of your honest reaction to a prototype.
 > No pitch, I just want to watch you use it. Any time this week or next work?
 
-**D1b. LinkedIn opener (names the segment; log as "ask version B")**
+D1 is about 205 characters, so it can't be a connection note (LinkedIn's limit is 200). It's the message after acceptance (`kit/outreach/linkedin-note.txt`, with a thank-you line) and the first-degree message (`kit/outreach/first-degree.txt`, unchanged).
+
+**D1b. LinkedIn message after acceptance (names the segment; log as "ask version B"). About 250 characters: never a connection note.**
 > Hey [name], I'm building an inbox tool for founders who would never let an AI send email as them. It reads and drafts, and you press send in Gmail.
 > I'd value 15 minutes of your honest reaction to the prototype. No pitch. Any time this week or next?
 
@@ -315,15 +327,17 @@ Scored with `py -3 -I bin/slop/score.py <file> --no-limits` on 2026-11-06, from 
 > Founder calls: [[fill: number]] of 10 done, and [[fill: number]] asked to keep using it. The bar is 3.
 > Scope test: [[fill: pass count from the latest run]]. If Google hands Keel a token with any permission beyond read-only mail and calendar, Keel revokes it and refuses it.
 > Recipient test: [[fill: pass count from the latest run]]. The to-address comes from the thread's own headers.
-> Live for testers: not yet, because the hosted build is still waiting on Google's test-user setup and I won't connect anyone's inbox before that is done.
+> Live for testers: not yet. The hosted build is waiting on a security re-review and its live checks, and I won't connect anyone's inbox before both pass.
 > Sent by Keel: 0. It can't send.
+
+The "Live for testers" line follows `v1/DEPLOY-READY.md` (2026-11-07): the blockers are ultron's re-gate and the live and on-device checks, plus Kenneth's accounts. Re-read it before each log (REVIEW M9).
 
 The pass counts are blanks on purpose. Use the latest run of `tests/crypto-oauth.test.ts` and `tests/handoff.test.ts` from BUILDLOG, never a remembered number.
 
-**D7. Belief essay (Thu 11-12; must post before 11-15)**
+**D7. Belief essay (Thu 11-12; no dated promise, REVIEW M10)**
 > Several inbox agents that shipped this year can send as you, with an approval step in front of it.
 > Keel doesn't ask for that permission. Its Google grant is read-only, so nothing needs approving: it drafts, and you press send in Gmail yourself.
-> That has a cost. No draft appears in Gmail on its own, and a long one becomes a Copy button. My bet is that a founder whose inbox holds a raise or a board thread will take that trade, and I'm testing it with 10 founders before Nov 15. I'll post the count either way.
+> That has a cost. No draft appears in Gmail on its own, and a long one becomes a Copy button. My bet is that a founder whose inbox holds a raise or a board thread will take that trade, and I'm testing it with 10 founders this month. I'll post the count either way.
 
 Sources for line 1: ANGLE §1 (Duet, claude.com 2026-10-21; Gemini Spark, blog.google 2026-05-19; Claude's Gmail connector, secondary 2026-08-19). "A long one becomes a Copy button" is the roughly 1,800-character fallback in ANGLE §0, stated as a cost.
 
@@ -365,3 +379,15 @@ Sources for line 1: ANGLE §1 (Duet, claude.com 2026-10-21; Gemini Spark, blog.g
 This whole file scored SLOP 27.8 [watch] on the first pass. Of that, 5.0 points was one vague attribution ("research shows" in §9), since rewritten. The final file scores **SLOP 18.8 [clean]**. The only remaining hits are "seamless" and "unlock" inside §2.6's list of banned words, where they're quoted on purpose.
 
 Written only to `os/forge/ventures/keel/marketing/`. `brand/`, `v1/`, `founder-test/` and the registry were read, not edited. No browser render ran, so the heavy lock and preflight weren't needed, and the render-queue PAUSE file wasn't touched. No install. Nothing posted, sent, DM'd, scheduled or submitted. No sign-in, and no connector used.
+
+---
+
+## Addendum 2026-11-07: the kit, and what hosting needs
+
+The brand kit built from this plan is in `kit/` (review page `kit/index.html`, notes in `kit/README.md`). It adds no claim beyond BRAND.md's claims table, and every draft in it is the appendix's text or a re-scored variant of it.
+
+**Hosting handoff (stark's job, at hosting time, not before):**
+- **Don't share `kit/landing.html` until `/api/waitlist` exists and is hosted with it** (REVIEW M7). Until then the shareable pages are `principles.html` (D8) and `manifesto.html`; neither links to the form, and the principles footer says how to reach Kenneth instead.
+- `kit/landing.html` has an "Ask about the beta" form (REVIEW M8: no beta to join yet, seats only if the test passes, no dates) that posts to **`/api/waitlist`**, which does not exist yet. It takes `name`, `email`, `role`, `handled_by` (`no_one` / `ea_or_va` / `team`) and `build_log` (`yes` or absent). It stores the request for Kenneth to read, shares it with no one and sends nothing; the page promises both. The `handled_by` answer is the §4 no-EA screen, asked before the call.
+- The founding-seats section (`#seats`) ships with the `hidden` attribute. It stays hidden until the founder test passes and the hosted build is live (§5.2).
+- Link previews need `social/og-1200x630.svg` rasterized to `og-1200x630.png`, which the pages already reference.

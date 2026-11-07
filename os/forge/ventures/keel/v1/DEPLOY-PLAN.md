@@ -4,6 +4,11 @@
 for him plus named test users. Stack per his 10-29 picks: **Vercel + Supabase**. Drafts-only stays: Approve opens Gmail, he sends.
 Model on the hosted instance: Anthropic (Class A stays on Anthropic; his 10-29 "fine use claude for this").
 
+**Superseded on 2026-11-06 (JARVIS, on Kenneth's "do this for me"; `STARK-DEPLOY-PREP-BRIEF.md`):** the database is **Neon**, not
+Supabase, because both free Supabase slots are taken. The 15-minute trigger is a **Cloudflare Worker cron**, because Vercel Hobby
+refuses `*/15`. Keel deploys from its own private repo **`kdjzckl-sys/keel-app`**, never from JARVIS-Ken. Kenneth's current step list is the top of
+`DEPLOY-READY.md`; the steps below are kept as the record.
+
 Nothing deploys until every gate below is green. The order matters: each step's output is the next step's input.
 
 ## 1. Verify what is written (ANVIL, needs AC + commit < 90%)
@@ -23,13 +28,16 @@ the deployed URL) and **G12** (`pg_stat_ssl` shows TLS on the real project, `KEE
 instance before this gate passes.
 
 ## 4. Kenneth creates (accounts are his; ANVIL hands him click paths)
-- **Supabase project** (free tier is enough for the pilot). Gives `DATABASE_URL` (pooled) and the project CA for `KEEL_DB_CA_PEM`.
-  Migrations in `supabase/migrations/` apply in name order; nothing applies them automatically in production.
+- **Neon project** `keel` (free tier; created 2026-11-06, all 8 migrations applied as `keel_owner`). Gives `DATABASE_URL` (pooled,
+  ssl/channel_binding parameters removed). `KEEL_DB_CA_PEM` is ISRG Root X1, written by `scripts/prod-env.mjs`. Migrations in
+  `supabase/migrations/` (folder name kept for the PGlite migrator) apply in name order; nothing applies them automatically.
 - **Production Google OAuth client** (Web application, External, Testing; separate from the localhost client, S3/V11-11): exactly ONE
   redirect URI `https://<prod-domain>/api/auth/google/callback`, no JS origins. Test users = Kenneth + each named tester (max 100 in
   Testing). Testing refresh tokens die after 7 days: plan the re-consent on days 5-6. gmail.readonly is RESTRICTED: going past
   named testers needs Google verification + a CASA assessment (weeks, and money). That is a later decision, not this deploy.
-- **Vercel project** pointed at this folder.
+- **Vercel project** (Hobby for the closed beta, Pro before the first paying user) imported from `kdjzckl-sys/keel-app` by Git
+  integration, Root Directory = repo root. `scripts/publish-repo.mjs` fills that repo from this folder's tracked files.
+- **Cloudflare Worker** `keel-cron` (`deploy/cron-worker/`): calls `/api/cron/worker` every 15 minutes with the Bearer `CRON_SECRET`.
 
 ## 5. Vercel environment (production only; never import `.env.local`, which carries KEEL_DEV_LOGIN)
 `DATABASE_URL`, `KEEL_DB_CA_PEM`, `KEEL_APP_URL=https://<prod-domain>`, `KEEL_GOOGLE_OAUTH_ENABLED=true`, `GOOGLE_CLIENT_ID`,

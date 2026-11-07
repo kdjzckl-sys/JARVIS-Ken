@@ -1,0 +1,5 @@
+I'm building Keel, an inbox tool for founders who don't have an EA. It reads Gmail and Calendar and drafts replies, but it can't send: you press send in Gmail.
+
+I'm looking for founders to try the prototype for 15 minutes while I watch. No pitch. No signup.
+
+If you handle your own email, reply here or message me.

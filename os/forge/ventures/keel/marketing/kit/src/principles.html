@@ -41,8 +41,7 @@ footer p { color: var(--k-ink-2); max-width: 60ch; }
 <body>
 <header class="above">
   <div class="wrap top">
-    <a class="logo" href="landing.html" aria-label="Keel home">{{LOCKUP}}</a>
-    <a class="tlink" href="landing.html#seat">Request a beta seat</a>
+    <span class="logo">{{LOCKUP}}</span>
   </div>
 </header>
 <main>
@@ -50,7 +49,7 @@ footer p { color: var(--k-ink-2); max-width: 60ch; }
     <div class="wrap open">
       <h1 class="t-hero">What Keel will not do</h1>
       <p class="t-lede">Every line on this page is true in Keel's code today, and each one says where. If a line here ever stops being true, the correction goes first in the next Friday build log.</p>
-      <p class="t-meta">Last checked against the code on 2026-11-06.</p>
+      <p class="t-meta">Last checked against the code on 2026-11-07.</p>
     </div>
   </div>
   <div class="wrap rules">
@@ -69,16 +68,16 @@ footer p { color: var(--k-ink-2); max-width: 60ch; }
       </div>
     </div>
     <div class="rule">
-      <h2 class="t-title">Keel keeps nothing about you that you can't see.</h2>
+      <h2 class="t-title">Keel shows everything it learned about you.</h2>
       <div>
         <p>"What Keel knows about you" shows everything Keel learned about you, with the source of each fact, and you can delete any of it.</p>
         <p class="where">Where it's true: the profile page and its tests</p>
       </div>
     </div>
     <div class="rule">
-      <h2 class="t-title">Keel doesn't keep your mail.</h2>
+      <h2 class="t-title">Mail bodies are gone within 24 hours.</h2>
       <div>
-        <p>Mail bodies are gone within 24 hours.</p>
+        <p>Keel reads a message to draft from it. Within 24 hours, the body of that message is deleted.</p>
         <p class="where">Where it's true: the retention purge</p>
       </div>
     </div>
@@ -95,10 +94,10 @@ footer p { color: var(--k-ink-2); max-width: 60ch; }
       <h2 id="check-h" class="t-display">Check it yourself</h2>
       <ol class="steps">
         <li><span>After you connect Keel, open myaccount.google.com/linkedapps.</span></li>
-        <li><span>Under "Access to your Google Account", pick Keel and choose "See details and review the access it has".</span></li>
-        <li><span>Remove Keel's access there, any time you want.</span></li>
+        <li><span>Under "Access to your Google Account", pick Keel and choose "See details". Google lists the access it holds.</span></li>
+        <li><span>Choose "Remove access" to remove it, any time.</span></li>
       </ol>
-      <p class="src t-meta">Source: Google Account Help, support.google.com/accounts/answer/13533235 (undated page, read 2026-11-06).</p>
+      <p class="src t-meta">Source: Google Account Help, support.google.com/accounts/answer/13533235 (undated page, read 2026-11-07).</p>
     </div>
   </section>
 
@@ -107,7 +106,7 @@ footer p { color: var(--k-ink-2); max-width: 60ch; }
       <h2 id="yet-h" class="t-display">What Keel doesn't do yet</h2>
       <ul class="plain">
         <li>Outlook. Keel works with Gmail and Google Calendar only.</li>
-        <li>A hosted beta. Keel is a prototype in a test with 10 founders.</li>
+        <li>Stage: a prototype, being tested with founders by hand. Calls done: <span class="fill">[[fill: n]]</span> of 10. The hosted beta is not live.</li>
         <li>More than 100 testers. Google's Testing mode allows 100 named people until Keel passes Google's verification and security review, and it ends each connection after 7 days.</li>
         <li>A price. Nothing is promised about one.</li>
       </ul>
@@ -128,9 +127,9 @@ footer p { color: var(--k-ink-2); max-width: 60ch; }
 <footer>
   <div class="wrap">
     <p>Keel is built by Kenneth, a Seton Hall freshman in mathematical finance who founded Auctus Systems & Ops and Alt. Ego.</p>
+    <p style="margin-top: var(--k-space-3)">To try the prototype, reply to Kenneth's message, or find him on LinkedIn: <span class="fill">[[fill: LinkedIn URL]]</span>.</p>
     <nav aria-label="More about Keel" style="margin-top: var(--k-space-4)">
       <a class="tlink" href="manifesto.html">Manifesto</a>
-      <a class="tlink" href="landing.html">Keel home</a>
     </nav>
   </div>
 </footer>

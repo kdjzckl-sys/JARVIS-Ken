@@ -1,0 +1,5 @@
+Several inbox agents that shipped this year can send as you, with an approval step in front of it.
+
+Keel doesn't ask for that permission. Its Google grant is read-only, so nothing needs approving: it drafts, and you press send in Gmail yourself.
+
+That has a cost. No draft appears in Gmail on its own, and a long one becomes a Copy button. My bet is that a founder whose inbox holds a raise or a board thread will take that trade, and I'm testing it with 10 founders this month. I'll post the count either way.

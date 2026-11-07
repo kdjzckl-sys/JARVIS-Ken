@@ -1,0 +1,1 @@
+I'm building an inbox tool for founders who don't have an assistant: it reads Gmail, drafts the replies, and can't send anything. I need 10 founders to try the prototype for 15 minutes. Do you have an EA?

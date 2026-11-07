@@ -1,0 +1,7 @@
+I built Keel for founders who read everything that goes out under their name.
+
+It holds a read-only Google grant. Mail and calendar, nothing else. A token with any other permission is revoked and refused. Replies are addressed from the thread's own headers, and mail bodies are gone within 24 hours. You can check the access Keel holds on your own Google Account page, and remove it there whenever you want.
+
+The trade is real. Nothing shows up in your drafts folder on its own, so if you want replies gone without reading them, Keel is the wrong tool.
+
+I read every comment and answer them myself.

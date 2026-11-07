@@ -50,7 +50,7 @@ ul, ol { padding: 0; list-style: none; }
 a { color: var(--k-ink); text-decoration-color: var(--k-line-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-color: var(--k-ink); }
 :focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; border-radius: var(--k-radius-mark); }
-.tlink { display: inline-flex; align-items: center; min-height: var(--k-touch); padding-block: var(--k-space-2); }
+.tlink { display: inline-flex; align-items: center; min-height: var(--k-touch); min-width: var(--k-touch); padding-block: var(--k-space-2); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--k-space-3);
   min-height: var(--k-touch); padding: var(--k-space-3) 20px; border-radius: var(--k-radius-button);
@@ -71,8 +71,9 @@ a:hover { text-decoration-color: var(--k-ink); }
 
 /* waterline: the page is split the way the mark is. Above the line is surface, below is the page. */
 .above { background: var(--k-surface); }
-.waterline-row { position: relative; --u: 3px; }
-@media (min-width: 768px) { .waterline-row { --u: 5px; } }
+:root { --u: 3px; }
+@media (min-width: 768px) { :root { --u: 5px; } }
+.waterline-row { position: relative; }
 .waterline { height: calc(2 * var(--u)); background: var(--k-ink); }
 .waterline-row .sym { position: absolute; top: calc(-4 * var(--u)); right: max(var(--k-space-5), calc((100% - var(--k-content)) / 2 + var(--k-space-7))); width: calc(32 * var(--u)); height: calc(32 * var(--u)); pointer-events: none; }
 .waterline-row .sym svg { width: 100%; height: 100%; }

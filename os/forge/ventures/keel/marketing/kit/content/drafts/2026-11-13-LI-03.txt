@@ -1,0 +1,11 @@
+Keel build log, week of Nov 9.
+
+Founder calls: [[fill: number]] of 10 done, and [[fill: number]] asked to keep using it. The bar is 3.
+
+Scope test: [[fill: pass count from the latest run]]. If Google hands Keel a token with any permission beyond read-only mail and calendar, Keel revokes it and refuses it.
+
+Recipient test: [[fill: pass count from the latest run]]. The to-address comes from the thread's own headers.
+
+Live for testers: not yet. The hosted build is waiting on a security re-review and its live checks, and I won't connect anyone's inbox before both pass.
+
+Sent by Keel: 0. It can't send.

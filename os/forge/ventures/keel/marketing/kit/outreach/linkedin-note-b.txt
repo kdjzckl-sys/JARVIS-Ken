@@ -1,0 +1,3 @@
+Hey [name], I'm building an inbox tool for founders who would never let an AI send email as them. It reads and drafts, and you press send in Gmail.
+
+I'd value 15 minutes of your honest reaction to the prototype. No pitch. Any time this week or next?

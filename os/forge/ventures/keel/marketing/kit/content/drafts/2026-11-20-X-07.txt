@@ -1,0 +1,7 @@
+Keel build log, week of Nov 16.
+
+Founder calls: [[fill: n]] of 10, and [[fill: n]] asked to keep using it. The bar is 3.
+Scope test: [[fill: n]] passed. Recipient test: [[fill: n]] passed.
+Live for testers: [[fill: yes, or not yet]].
+
+Sent by Keel: 0.

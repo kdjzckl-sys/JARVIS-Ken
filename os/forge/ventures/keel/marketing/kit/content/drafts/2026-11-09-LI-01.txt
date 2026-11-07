@@ -1,0 +1,7 @@
+I'm building Keel, an inbox tool for founders who don't have an assistant.
+
+It reads Gmail and Calendar and drafts replies. It can't send. The Google grant is read-only, and Keel refuses any token that carries more than that. You press send in Gmail.
+
+I'm looking for 10 founders with no EA to try the prototype for 15 minutes while I watch. No pitch. If you've ever turned off an AI tool's access to send, I want your reaction most.
+
+Reply here if that's you.

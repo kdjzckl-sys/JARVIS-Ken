@@ -24,7 +24,7 @@
 .stanza.firm { color: var(--k-ink); font-weight: 600; }
 .turn { padding-block: var(--k-space-2); }
 .turn p { max-width: 16ch; }
-.last { padding-block: 0 var(--k-space-9); }
+.last { padding-bottom: var(--k-space-9); }
 .last p { max-width: 20ch; }
 .src { border-top: 1px solid var(--k-line); padding-block: var(--k-space-6) var(--k-space-8); background: var(--k-bg-sunk); }
 .src h2 { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); font-weight: 600; color: var(--k-ink-2); }
@@ -36,8 +36,7 @@
 <body>
 <header class="above">
   <div class="wrap top">
-    <a class="logo" href="landing.html" aria-label="Keel home">{{LOCKUP}}</a>
-    <a class="tlink" href="landing.html#seat">Request a beta seat</a>
+    <span class="logo">{{LOCKUP}}</span>
   </div>
 </header>
 <main>
@@ -70,9 +69,9 @@
       <li>Gemini Spark asks permission before "sending emails": blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app, published 2026-05-19, read 2026-11-06.</li>
       <li>Google's linked-apps page lists each app's access and lets you remove it: support.google.com/accounts/answer/13533235, undated, read 2026-11-06.</li>
     </ul>
+    <p class="t-meta" style="margin-top: var(--k-space-5)">To try the prototype, reply to Kenneth's message, or find him on LinkedIn: <span class="fill">[[fill: LinkedIn URL]]</span>.</p>
     <nav aria-label="More about Keel">
       <a class="tlink" href="principles.html">What Keel won't do</a>
-      <a class="tlink" href="landing.html">Keel home</a>
     </nav>
   </div>
 </footer>

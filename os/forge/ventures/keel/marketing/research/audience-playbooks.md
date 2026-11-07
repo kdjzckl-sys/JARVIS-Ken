@@ -137,7 +137,9 @@ Slop score: **0.0, clean** (66 words, short floor). The "Not built yet" line is 
 
 > Several inbox agents that shipped this year can send as you, with an approval step in front of it.
 > Keel doesn't ask for that permission. Its Google grant is read-only, so nothing needs approving: it drafts, and you press send in Gmail yourself.
-> That has a cost. No draft appears in Gmail on its own, and a long one becomes a Copy button. My bet is that a founder whose inbox holds a raise or a board thread will take that trade, and I'm testing it with 10 founders before Nov 15. I'll post the count either way.
+> That has a cost. No draft appears in Gmail on its own, and a long one becomes a Copy button. My bet is that a founder whose inbox holds a raise or a board thread will take that trade, and I'm testing it with 10 founders this month. I'll post the count either way.
+
+Corrected 2026-11-07 (REVIEW M10): "before Nov 15" became "this month", because the calls now run to 11-24 and a dated public promise that misses breaks the numbers-from-a-log rule. Re-scored in the kit as LI-02: 0.0 clean.
 
 Slop score: **0.0, clean** (96 words, short floor). First draft scored 87.7 (heavy) on sentence-length variance and was rewritten. Source for "several inbox agents can send behind approval": ANGLE §1 item 1, which cites Duet (claude.com, 2026-10-21), Gemini Spark (blog.google, 2026-05-19) and Claude's Gmail connector ([S], 2026-08-19). "A long one becomes a Copy button" is the ~1,800-character limit in ANGLE §0. It is a cost, stated as one.
 
@@ -191,6 +193,8 @@ Cost is cash. Time is Kenneth's hours in the first week. The verdict is for the 
 Targets in this section are **PROPOSALS**. They are not evidence. The only measured inputs are Kenneth's: LinkedIn-opened conversations 89 of 213 (41.8%), cold email 0 of 66, and Auctus cold calls 53 connects to 0 booked. All three come from other lanes and other buyers.
 
 **(a) Ten named, in-segment, non-friend founders by 2026-11-15.**
+
+Corrected 2026-11-07 (REVIEW M1): the funnel below skips LinkedIn's acceptance step. A free account can attach a note to only 3 connection requests a month, 200 characters each (https://www.linkedin.com/help/linkedin/answer/46662, "Last updated: 6 months ago", read 2026-11-07 by the review, primary, SINGLE), so "openers" to strangers are blank requests first, and the ask follows acceptance. STRATEGY §4 now runs warm rungs first (first-degree founders, intro asks), then strangers in two steps, and the target is 10 calls done by 2026-11-24, test closed by 2026-11-28. The arithmetic below is kept as the lane wrote it on 2026-11-06.
 - Channel: LinkedIn-opened conversations, the only measured channel. Cold email and calls measured zero. Rate in this segment: unknown.
 - Funnel arithmetic. ASSUMPTION: the 41.8% open rate carries over to founders, and 1 in 4 opened conversations becomes a call. Ten calls then need about 40 opened conversations, which is about 96 openers. Compute the real rate after the first 20 openers.
 - The ask is TEST.md's draft, plus one link to the M1 refusal page. A second version (M7 draft above) names the segment: "If you've ever turned off an AI tool's access to send, I want your reaction most." Kenneth decides which to send.

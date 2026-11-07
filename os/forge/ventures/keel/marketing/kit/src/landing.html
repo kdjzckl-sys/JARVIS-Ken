@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Keel beta seats</title>
+<title>Keel beta</title>
 <meta name="description" content="Reads and drafts. Cannot send. An inbox tool for founders with no assistant.">
 <meta property="og:title" content="Keel">
 <meta property="og:description" content="Reads and drafts. Cannot send. An inbox tool for founders with no assistant.">
@@ -25,6 +25,13 @@
 .side li::before { content: ""; flex: none; width: var(--k-space-4); height: 2px; background: var(--k-ink-3); transform: translateY(-4px); }
 .keelside { padding-bottom: var(--k-space-8); }
 .keelside .side { margin-top: 0; }
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--k-space-8); align-items: end; }
+  .hero .side { margin-top: 0; }
+  .keelside { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--k-space-8); padding-top: var(--k-space-6); min-height: calc(28 * var(--u)); }
+  .keelside .side { grid-column: 2; }
+  .waterline-row .sym { right: auto; left: max(var(--k-space-7), calc((100% - var(--k-content)) / 2 + var(--k-space-7))); }
+}
 section.block { padding-block: var(--k-space-8); border-top: 1px solid var(--k-line); }
 section.block > .wrap > h2 { max-width: 24ch; }
 .pillars { display: grid; gap: var(--k-space-7); margin-top: var(--k-space-7); }
@@ -85,6 +92,7 @@ footer .t-meta { color: var(--k-ink-3); }
 </style>
 </head>
 <body>
+<!-- REVIEW M7: do not share this page until /api/waitlist exists and is hosted with it. The form below posts there. -->
 <header class="above">
   <div class="wrap top">
     <a class="logo" href="#top" aria-label="Keel, top of page">{{LOCKUP}}</a>
@@ -97,11 +105,13 @@ footer .t-meta { color: var(--k-ink-3); }
 <main id="top">
   <div class="above">
     <div class="wrap hero">
+      <div>
       <h1 class="t-hero">Reads and drafts. Cannot send.</h1>
       <p class="t-lede">An inbox tool for founders with no assistant. Keel reads your inbox, drafts the replies and shows the loops you left open. It cannot send. You press send.</p>
       <div class="actions">
-        <a class="btn btn-approve" href="#seat">Request a beta seat</a>
+        <a class="btn btn-approve" href="#seat">Ask about the beta</a>
         <a class="btn btn-ghost" href="manifesto.html">Read the manifesto</a>
+      </div>
       </div>
       <div class="side" aria-labelledby="above-h">
         <h2 id="above-h">Above the line, your side</h2>
@@ -142,7 +152,7 @@ footer .t-meta { color: var(--k-ink-3); }
           <p class="proof">You read the draft, and you press send in Gmail.</p>
         </div>
         <div class="pillar">
-          <h3 class="t-section">Nothing kept that you can't see</h3>
+          <h3 class="t-section">What Keel learned about you, on one page</h3>
           <p>Keel shows everything it learned about you, with the source of each fact, and you can delete any of it.</p>
           <p class="proof">Mail bodies are gone within 24 hours.</p>
         </div>
@@ -156,10 +166,10 @@ footer .t-meta { color: var(--k-ink-3); }
       <p class="t-lede measure" style="margin-top: var(--k-space-4)">You don't have to take Keel's word for the grant. Google lists it on your own account page.</p>
       <ol class="steps">
         <li><span>After you connect Keel, open myaccount.google.com/linkedapps.</span></li>
-        <li><span>Under "Access to your Google Account", pick Keel and choose "See details and review the access it has".</span></li>
-        <li><span>Remove Keel's access there, any time you want.</span></li>
+        <li><span>Under "Access to your Google Account", pick Keel and choose "See details". Google lists the access it holds.</span></li>
+        <li><span>Choose "Remove access" to remove it, any time.</span></li>
       </ol>
-      <p class="src t-meta">Source: Google Account Help, "Manage connections between your Google Account and third parties", support.google.com/accounts/answer/13533235 (undated page, read 2026-11-06).</p>
+      <p class="src t-meta">Source: Google Account Help, "Manage connections between your Google Account and third parties", support.google.com/accounts/answer/13533235 (undated page, read 2026-11-07).</p>
     </div>
   </section>
 
@@ -168,10 +178,10 @@ footer .t-meta { color: var(--k-ink-3); }
       <h2 id="ex-h" class="t-display">One decision, as Keel shows it</h2>
       <figure>
         <div class="card">
-          <div class="head"><span class="chip">Reply</span><span class="t-meta">Example thread, not a real one</span></div>
-          <h3 class="t-title">An investor asks to move Thursday's call</h3>
-          <p class="why">They proposed 10 AM instead of 2 PM. Your calendar is free at 10.</p>
-          <div class="well"><p class="letter">Thanks for the heads-up. 10 AM Thursday works for me. Talk then.</p></div>
+          <div class="head"><span class="chip">Nudge</span><span class="t-meta">Example thread, not a real one</span></div>
+          <h3 class="t-title">No answer from an investor in 15 days</h3>
+          <p class="why">You sent the deck on Oct 23. Nothing has come back since.</p>
+          <div class="well"><p class="letter">Following up on the deck I sent on the 23rd. Glad to walk you through it if that's useful.</p></div>
           <p class="ifapprove">If you approve: Gmail opens this reply, addressed from the thread's own headers. You press send.</p>
           <div class="bar" aria-hidden="true">
             <span class="mock kill">Kill</span>
@@ -195,7 +205,7 @@ footer .t-meta { color: var(--k-ink-3); }
         </div>
         <div>
           <h3 class="t-section">Not for you if</h3>
-          <p class="t-ink2">You want replies gone without reading them. Keel drafts, and nothing lands in Gmail on its own.</p>
+          <p class="t-ink2">You want replies gone without reading them. Keel drafts, and nothing shows up in Gmail on its own.</p>
           <p class="t-ink2">You live in Outlook. Keel works with Gmail and Google Calendar only.</p>
         </div>
       </div>
@@ -206,7 +216,7 @@ footer .t-meta { color: var(--k-ink-3); }
     <div class="wrap">
       <h2 id="now-h" class="t-display">Where Keel is today</h2>
       <dl class="facts">
-        <div><dt>Stage</dt><dd>A prototype in a test with 10 founders. The hosted beta is not live yet.</dd></div>
+        <div><dt>Stage</dt><dd>A prototype, being tested with founders by hand. Calls done: <span class="fill">[[fill: n]]</span> of 10. The hosted beta is not live.</dd></div>
         <div><dt>Beta size</dt><dd>Google's Testing mode allows 100 named testers until Keel passes Google's verification and security review.</dd></div>
         <div><dt>Reconnecting</dt><dd>In Testing mode, Google ends each connection after 7 days, so you reconnect once a week.</dd></div>
         <div><dt>Price</dt><dd>None yet. Nothing is promised about price.</dd></div>
@@ -225,8 +235,8 @@ footer .t-meta { color: var(--k-ink-3); }
 
   <section class="block" id="seat" aria-labelledby="form-h">
     <div class="wrap">
-      <h2 id="form-h" class="t-display">Request a beta seat</h2>
-      <p class="t-lede measure" style="margin-top: var(--k-space-4)">Kenneth reads every request and answers by hand. A seat follows a 15-minute call.</p>
+      <h2 id="form-h" class="t-display">Ask about the beta</h2>
+      <p class="t-lede measure" style="margin-top: var(--k-space-4)">There is no beta to join yet. If Keel's founder test passes, up to 100 seats go out, each after a 15-minute call with Kenneth. Leave your details and he'll write back.</p>
       <form action="/api/waitlist" method="post" accept-charset="utf-8">
         <div class="field">
           <label for="f-name">Your name</label>
@@ -240,7 +250,7 @@ footer .t-meta { color: var(--k-ink-3); }
         <div class="field">
           <label for="f-role">What you do</label>
           <input id="f-role" name="role" type="text" autocomplete="organization-title" maxlength="160" aria-describedby="f-role-hint">
-          <span class="hint" id="f-role-hint">For example: founder, seed-stage fintech.</span>
+          <span class="hint" id="f-role-hint">Your role and company, like founder at a seed-stage fintech.</span>
         </div>
         <fieldset>
           <legend>Does anyone else handle your email today?</legend>
@@ -249,10 +259,10 @@ footer .t-meta { color: var(--k-ink-3); }
           <label class="choice"><input type="radio" name="handled_by" value="team"> Someone on my team</label>
         </fieldset>
         <label class="choice"><input type="checkbox" name="build_log" value="yes"> Also send me the Friday build log</label>
-        <div><button class="btn btn-approve" type="submit">Request a beta seat</button></div>
+        <div><button class="btn btn-approve" type="submit">Send</button></div>
       </form>
       <div class="fine t-meta">
-        <p>Kenneth reads your request and shares it with no one. You get the build log only if you tick the box, and every issue says how to stop it.</p>
+        <p>Kenneth reads what you send and shares it with no one. You get the build log only if you tick the box, and every issue says how to stop it.</p>
         <p>Keel is Gmail and Google Calendar only, for now.</p>
       </div>
     </div>

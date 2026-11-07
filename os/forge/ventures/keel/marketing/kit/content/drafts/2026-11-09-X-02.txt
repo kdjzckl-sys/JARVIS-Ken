@@ -1,0 +1,5 @@
+Looking for 10 founders with no EA to try a prototype for 15 minutes while I watch.
+
+It reads Gmail and drafts replies. It can't send: the Google grant is read-only. You press send.
+
+No pitch. Reply if that's you.

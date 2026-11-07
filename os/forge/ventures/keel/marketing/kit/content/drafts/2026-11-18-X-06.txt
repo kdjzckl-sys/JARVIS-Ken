@@ -1,0 +1,5 @@
+The one page I link in every message about Keel: what it will not do.
+
+It can't send, forward, label or delete. It never picks who a reply goes to. Mail bodies are gone within 24 hours.
+
+[[fill: principles page link]]
