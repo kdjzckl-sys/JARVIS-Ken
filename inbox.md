@@ -483,3 +483,10 @@ All gate checks on the HVAC batch were confirmed clean on Nov 1 and Nov 3. No re
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-07)
 [2026-11-07 03:04] bmw FAILED — API max_turns: max_turns
+[2026-11-07T04:10:51] [P1] chairman escalation — jarvis: 5 OSes with live fleet errors simultaneously (stark 10/7d, kenny 6/7d, chairman 5/7d, bmw 3/7d, lambo 3/3 7d, bugatti, ferrari, pirate)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md
+[2026-11-07T04:10:51] [P1] chairman escalation — self: Gym 16d unconfirmed — 4x/week non-negotiable missed 3+ consecutive weeks; this outranks every business gap  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md
+[2026-11-07T04:10:51] [P1] chairman escalation — auctus: Name + scope + deposit on -50k/mo commercial lending deal before signing — unnamed, unscoped, no deposit  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md
+[2026-11-07T04:10:51] [P1] chairman escalation — auctus: Fire email batch — DMARC PASS, physical_address SET, 397 drafts + HVAC staged; Kenneth must run the send command per decisions/2026-09-28-auctus-email-auto-send.md  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md
+[2026-11-07T04:10:51] [P1] chairman escalation — career: Evercore ISI S&T + SC Spring Insight close 2026-11-15 (8d) — packets ready, 0 submitted  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md
+[2026-11-07T04:10:51] [P1] chairman escalation — altego: Midas PERM LOCKOUT Day 99 halt — entire Alt. Ego content chain dead; Stark fix is only unlock  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md
+[2026-11-07 04:13] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md (turns=32, cost=$1.8714)
