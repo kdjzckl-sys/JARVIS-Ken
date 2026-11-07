@@ -2,7 +2,7 @@
 source_id: 2026-11-06-streammembench-streaming-evaluation-of-agent-memory-for-futu
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-06-streammembench-streaming-evaluation-of-agent-memory-for-futu.md
 queued: 2026-11-06 22:52:54
-status: pending
+status: ingested
 ---
 
 # Brief: StreamMemBench — Streaming Evaluation of Agent Memory
