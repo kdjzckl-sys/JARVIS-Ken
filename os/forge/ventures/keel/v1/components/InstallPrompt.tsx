@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { deviceFlag, installEvent, isIos, isStandalone, onInstallChange, promptInstall } from "@/lib/client/device";
 import { Mark } from "./Icons";
 
@@ -18,6 +18,7 @@ type Mode = null | "android" | "ios";
 
 export function InstallPrompt() {
   const [mode, setMode] = useState<Mode>(null);
+  const cardRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (isStandalone() || deviceFlag.get(SEEN) === "1") return;
@@ -39,12 +40,31 @@ export function InstallPrompt() {
     });
   }, []);
 
+  // The card is fixed over the bottom of the page and not modal, so while it shows the page gets that
+  // much room at its end: everything under the card can still be scrolled up into view and tapped.
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = cardRef.current;
+    if (!mode || !el) {
+      root.style.removeProperty("--k-install-pad");
+      return;
+    }
+    const set = () => root.style.setProperty("--k-install-pad", `${Math.ceil(el.getBoundingClientRect().height) + 32}px`);
+    set();
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(set) : null;
+    ro?.observe(el);
+    return () => {
+      ro?.disconnect();
+      root.style.removeProperty("--k-install-pad");
+    };
+  }, [mode]);
+
   if (!mode) return null;
 
   const close = () => setMode(null);
 
   return (
-    <aside className="install-card" role="dialog" aria-modal="false" aria-labelledby="install-title">
+    <aside ref={cardRef} className="install-card" role="dialog" aria-modal="false" aria-labelledby="install-title">
       <div className="install-head">
         <span className="push-icon">
           <Mark size={24} />

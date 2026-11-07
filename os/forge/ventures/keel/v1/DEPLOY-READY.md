@@ -25,9 +25,22 @@ Vercel Hobby is for non-commercial use. **Move to Vercel Pro before the first pa
    `scripts/prod-env.mjs`, `scripts/publish-repo.mjs`, D-2 (subscription cap + push deadline), D-3 (stale-VAPID resubscribe),
    the Neon TLS path (`lib/db/client.ts`: ISRG Root X1 pin, channel binding, the `channel_binding` refusal, pooled endpoint) and
    the new privacy wording (Neon, Cloudflare).
+1b. **ultron re-gate of the 2026-11-07 phone-first pass, round 1** (`/audit`; see `PHONE.md` and BUILDLOG). Surfaces:
+   - `GET /api/queue/version` (the cross-device poll);
+   - the decide route's 409 `already_decided` answer;
+   - `GET /api/push/devices` and `DELETE /api/push/devices/[id]` (Settings > Devices);
+   - the phone hand-off links (`mailto:` and the Android `intent:` with its `S.browser_fallback_url`), built in
+     `lib/send/handoff.ts`;
+   - the console's first view server-rendered into the page HTML (`app/page.tsx`);
+   - the viewport's `interactive-widget`.
+   The OAuth flow, the CSP and the session code are unchanged. **No migration was added.**
 2. **G12 from the app's own connection** (section 3). The MCP path cannot prove it: Neon's HTTP proxy terminates TLS there.
 3. **On-device:** iOS 16.4+ home-screen install, a real push through APNs/FCM, safe areas, and Google sign-in from the
    installed iOS app (whether the callback cookie lands in the standalone app's jar). None of these can be proven on this box.
+   The full phone checklist is in `PHONE.md`. It adds:
+   - the `mailto:` and Gmail-app hand-offs on a real iPhone and Android phone;
+   - the action bar above the iOS keyboard;
+   - Android back from the console.
 
 Settled by this pass: the cron/plan choice (Hobby + a Cloudflare Worker, ultron D-4), D-1 (`.vercelignore`, plus deploying from
 `keel-app` by Git integration), D-2 and D-3.

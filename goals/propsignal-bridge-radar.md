@@ -787,6 +787,39 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       a real signal that the curated PRIVATE_BRIDGE lender list (checklist item 1, 8 named lenders) is too
       narrow for citywide recent filings and needs widening before a live fire is even possible -- a decision
       for Kenneth, not something this pass should guess at.
+      **ANSWERED OPTION (b) 2026-11-07 (stark):** lessons ledgers checked first -- both still absent, nothing to
+      apply. Pre-flight before each live call: `py -3 -I bin/agents/ram-floor.py --check` reported 2576-2636 MB
+      free throughout (floor 1500, ok, re-checked before every network call); `Get-Volume -DriveLetter C` ~4.66 GB
+      free, well clear; main checkout at `Prop-Signal-AI` confirmed via `git worktree list` still on
+      `goal/2026-10-28-masterpiece`, untouched, before and after. Took option (b) from the note above rather than
+      (a) (page further blind) or (c) (guess the list is too narrow without measuring): wrote
+      `scripts/diagnose_prefilter_clauses.py` (read-only, no production code touched -- reuses
+      `discover_bridge_signals.fetch_mtge_candidates`/`fetch_parties_by_doc` unchanged, adds no new SoQL shape),
+      which separately counts, for the same candidate pool, how many pass the PRIVATE_BRIDGE-lender clause alone,
+      how many pass the entity-borrower clause alone, and how many pass both (the real prefilter's AND) --
+      counts only, no names, Class A unchanged. Verified myself offline first: a hand-built 4-row fixture (one
+      candidate in each quadrant: both clauses, lender-only, borrower-only, neither) confirmed `measure()` counts
+      each bucket correctly before any live call. Ran it live, same already-scanned offsets (0 and 25) this
+      item's own prior passes already exhausted: offset 0 hit two transient Socrata 503s in a row (Parties
+      dataset `636b-3b5g`, then Master `bnx9-e6tj`) -- same documented flakiness as the "RAN LIVE FOR REAL" pass,
+      discarded both, not counted as evidence. A third attempt at offset 0 came back clean, and offset 25 came
+      back clean on the first try. **Answer: across 50 real candidates (offsets 0+25), 0 matched the
+      PRIVATE_BRIDGE-lender clause, 18/50 (36%) matched the entity-borrower clause, 0 matched both.** The zero
+      checklist item 7's live runs have hit is driven entirely by PRIVATE_BRIDGE-lender scarcity, not by the AND
+      of both clauses -- entity borrowers are common in this window; the curated 8-name lender list (checklist
+      item 1) simply hasn't matched any of the 50 most recent citywide MTGE filings' lenders. This is evidence
+      for option (c) from the note above (the list may be too narrow for citywide recent filings), measured
+      rather than guessed. Committed on `feat/bridge-radar` (`ff48042`, worktree only -- push, merge and send all
+      untouched).
+      **Item still stays unchecked**, and this pass deliberately did not widen `lender_classify.PRIVATE_BRIDGE`
+      itself -- that list was curated from a named, dated sample (the 2026-11-02 audit's 8 names) and adding a
+      lender to it is exactly the kind of judgment call this goal's "Never guess a person" / fail-closed
+      discipline extends to lenders too: a wrong addition would start firing false "Private Loan Maturing"
+      signals on ordinary institutional lending. Kenneth: the diagnostic evidence now says the list is the
+      bottleneck, not the borrower-entity rate -- if you want to widen `PRIVATE_BRIDGE` with more named lenders
+      (same closed-world, curated-only discipline as the original 8), that's the next unblocking step toward a
+      real live-fire exclusivity-gate proof; a licensed data vendor remains the other named lever (checklist item
+      5's open question) if a free-registry widening still doesn't produce one.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before

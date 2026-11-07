@@ -35,6 +35,9 @@ body {
    Scrollers keep their scroll to themselves, and the installed app does not rubber-band the page
    or pull-to-refresh it (the queue refreshes itself). */
 html { -webkit-tap-highlight-color: transparent; }
+/* While the one-time install card covers the bottom of the page, the page ends that much later
+   (components/InstallPrompt.tsx sets the height), so nothing under the card is out of reach. */
+body { padding-bottom: var(--k-install-pad, 0px); }
 @media (display-mode: standalone) { html, body { overscroll-behavior-y: none; } }
 @media (hover: none) {
   .q-row:active, .tab:active, .ghost-btn:active, .subnav-link:active, .edit-btn:active:not(:disabled),
@@ -244,7 +247,8 @@ a.brand { min-height: var(--k-touch); padding-right: var(--k-space-3); text-deco
   .grid-q { grid-template-columns: 290px minmax(0, 1fr); }
   .stage, .queue { order: 0; }
   .queue { border-top: 0; border-right: 1px solid var(--k-line); padding: var(--k-space-5) 10px; }
-  .queue-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  /* The column speaks for itself here; the heading still names the nav (aria-labelledby reads hidden text). */
+  .queue-head { display: none; }
 }
 .queue-list { display: flex; flex-direction: column; gap: 2px; }
 .q-row {
