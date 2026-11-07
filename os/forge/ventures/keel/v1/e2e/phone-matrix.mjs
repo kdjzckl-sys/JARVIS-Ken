@@ -290,6 +290,7 @@ class Harness {
       const err = req.failure()?.errorText ?? "";
       const route = this.route;
       if (this.external && this.external.has(u)) return; // already recorded as external
+      if (this.expectedFail && this.expectedFail.has(u)) return; // a deliberately dropped answer (g3 lost answer)
       if (this.offlineWindow) {
         this.offlineNoise.push(`requestfailed ${req.method()} ${u} ${err}`);
         return;
@@ -1527,9 +1528,64 @@ async function runG3(browser) {
       const rec = after.recent.filter((x) => x.id === d.id);
       if (rec.length !== 1) defect("P0", "g3", "/api/queue [race]", "approve-race", `${rec.length} recent rows for the raced decision`, "exactly one");
       if (wins === 1) {
-        const loser = ja.ok ? { page: pp, H: HP } : { page: dp, H: HD };
+        const loser = ja.ok ? { page: dp, H: HD, j: jb, r: b } : { page: pp, H: HP, j: ja, r: a };
+        if (loser.r.status !== 409 || loser.j.code !== "already_decided") defect("P1", loser.H.label, "/api/decisions/[id]/decide [race]", "approve-race-loser", `${loser.r.status} ${loser.j.code}`, "409 already_decided");
+        if (loser.j.handoff) defect("P0", loser.H.label, "/api/decisions/[id]/decide [race]", "approve-race-loser", "the losing Approve carried hand-off links", "no hand-off on the loser");
+        const line = await loser.page
+          .waitForFunction(() => document.querySelector(".parked .status")?.textContent?.trim() || "", null, { timeout: 5000 })
+          .then((h) => h.jsonValue(), () => "");
+        if (!/^Already decided on another device or window: /.test(line)) defect("P2", loser.H.label, "/ [race loser]", "approve-race-loser", `line "${line}"`, "Already decided on another device or window: ...");
+        const opened = await loser.page.evaluate(() => (window.__keelOpened || []).length);
+        if (opened) defect("P0", loser.H.label, "/ [race loser]", "approve-race-loser", `the loser opened ${opened} window(s)`, "nothing opens on the loser");
+        if (loser.page.locator && (await loser.page.locator(".handoff-actions").count())) defect("P0", loser.H.label, "/ [race loser]", "approve-race-loser", "hand-off buttons on the loser", "none");
         await loser.H.audit(loser.page, "g3-race-loser");
       }
+    });
+
+    await scenario(HP, "g3: a lost answer (decide landed, response dropped) never decides twice", async () => {
+      // The server decides; the network drops the answer on the way back. The phone must say so,
+      // show the truth after its reload, and a second tap must not hand off again.
+      await pp.reload({ waitUntil: "load" });
+      await waitForConsole(pp);
+      const v = await pendingOf(pp);
+      const d = v.pending.find((x) => !x.context.suspicious && !FILL_RE.test(bodyOf(x)));
+      if (!d) return notTestable.add("lost answer: no approvable decision left after the race");
+      await openCard(HP, pp, d);
+      await approveEnabled(pp);
+      const url = `${BASE}/api/decisions/${d.id}/decide`;
+      let upstream = null;
+      HP.expectedFail = new Set([url]);
+      probesExpected.push({ console: (t, at) => /Failed to load resource|ERR_FAILED|ERR_CONNECTION/.test(t) && at.includes(`/api/decisions/${d.id}/decide`), reason: "Chromium's log line for the deliberately dropped answer" });
+      await pc.route(url, async (route) => {
+        const resp = await route.fetch();
+        upstream = { status: resp.status(), body: await resp.json().catch(() => null) };
+        await route.abort("connectionreset");
+      });
+      const mark = await apiMark(pp);
+      await HP.press(pp.locator(".actionbar .btn-approve"));
+      const line = await pp
+        .waitForFunction(() => /Couldn't reach Keel\. Nothing was sent from here\./.test(document.body.innerText), null, { timeout: 10_000 })
+        .then(() => true, () => false);
+      await pc.unroute(url);
+      if (!upstream) throw new Error("the decide request never reached the server");
+      if (!line) defect("P2", "g3-phone", "/ [lost answer]", "lost-answer", "no retry message after the answer was lost", "Couldn't reach Keel. Nothing was sent from here. Check the queue, then try again.");
+      const gone = await waitGone(pp, d.title, 8000);
+      if (gone === null) defect("P1", "g3-phone", "/ [lost answer]", "lost-answer", "the decided card is still in the list after the reload", "the reload shows what the server has");
+      const after = await pendingOf(pp);
+      const rec = after.recent.filter((x) => x.id === d.id);
+      if (rec.length !== 1) defect("P0", "g3", "/api/queue [lost answer]", "lost-answer", `${rec.length} recent rows`, "exactly one");
+      // The retry a person would make: the same decide again answers already_decided, no hand-off.
+      probesExpected.push({ match: (m, u, s) => m === "POST" && u.includes(`/api/decisions/${d.id}/decide`) && s === 409, reason: "the retry after a lost answer" });
+      probesExpected.push({ console: (t, at) => /status of 409/.test(t) && at.includes(`/api/decisions/${d.id}/decide`), reason: "Chromium's log line for that retry's 409" });
+      const retry = await pp.evaluate(async ([id, ver]) => {
+        const r = await fetch(`/api/decisions/${id}/decide`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "approve", draftVersion: ver }) });
+        return { status: r.status, body: await r.json().catch(() => null) };
+      }, [d.id, d.draftVersion]);
+      if (retry.status !== 409 || retry.body?.code !== "already_decided" || retry.body?.handoff) defect("P0", "g3", "/api/decisions/[id]/decide [retry]", "lost-answer", `${retry.status} ${JSON.stringify(retry.body).slice(0, 160)}`, "409 already_decided with no hand-off");
+      g3.lostAnswer = { upstream: `${upstream.status} ${upstream.body?.status ?? upstream.body?.code}`, retry: `${retry.status} ${retry.body?.code}` };
+      void mark;
+      HP.expectedFail = null;
+      await HP.audit(pp, "g3-lost-answer");
     });
   } finally {
     await pc.close().catch(() => undefined);
