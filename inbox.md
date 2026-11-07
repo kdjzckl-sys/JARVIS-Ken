@@ -286,6 +286,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **ai-baby-reels auto-post NO-GO re-gate (Ultron 2026-11-06)** — `approve.mjs` defaults `--by kenneth` and skips gate check; poster does not bind master to approved spec (both demonstrated, nothing live today). Brief: `JARVIS/wiki/raw/agents/ultron/2026-11-06-ai-baby-reels-regate.md`
 - **Manual ingest needed: Integrating Triaxial IMU Sensors and Ensemble Learning for Effective Parkinson Disease Severity Classification** — Auto-ingest SKIPPED (low signal, no live thread); run `/ingest 2026-11-06-integrating-triaxial-imu-sensors-and-ensemble-learning-for-e` manually. File: `queue/clippings/2026-11-06-integrating-triaxial-imu-sensors-and-ensemble-learning-for-e.md`
 - **Manual ingest needed: Show HN: Backwords — Let AI teach you how to speak in reverse** — Auto-ingest SKIPPED (low signal, no live thread); run `/ingest 2026-11-06-show-hn-backwords-let-ai-teach-you-how-to-speak-in-reverse` manually. File: `queue/clippings/2026-11-06-show-hn-backwords-let-ai-teach-you-how-to-speak-in-reverse.md`
+- **Vision queue lifetime cap (2026-11-07)** — 50/50 lifetime cap reached; 2 topics left (runs dry after 2026-11-09). Add topics or raise the cap in `bin/agents/prompts/vision-daily.md`.
 
 ---
 
@@ -400,9 +401,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-20 15:17 -- "Wait, what do you mean? It's fine. It's not the desktop is not turning down. What's your meaning? It's why it always works. I don't know. I'm trying to." (ambient voice; no work content)
 [?] [2026-10-22 14:41] "I don't know what to say." (ambient voice; no context)
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
-[2026-11-07 05:38] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-07T05-29-27.log) (turns=13, cost=$1.4298)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-07): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-07 05:58] vision queue at lifetime cap (50/50, no refill): 2 topics left (1 standard + 1 cap-exempt Ultron), so it runs dry after 2026-11-09. Add topics or raise the cap in bin/agents/prompts/vision-daily.md.
-[2026-11-07 05:58] vision ran — JARVIS/wiki/raw/agents/vision/2026-11-07-threat-modeling-dfd-stride-attack-trees.md (turns=31, cost=$2.7124)
-[2026-11-07 06:20] chairman SKIPPED — daily budget $2 hit (today: $2.2425816)
 [2026-11-07 06:35] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-07T06-33-19.log) (turns=14, cost=$0.8451)
+[2026-11-07 06:37] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-07T06-35-31.log) (turns=7, cost=$0.7671)
