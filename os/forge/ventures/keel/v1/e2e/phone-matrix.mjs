@@ -17,6 +17,7 @@
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 // ---------------------------------------------------------------------------------------------
 // Setup
@@ -513,7 +514,8 @@ function loopsFirst(view) {
 
 /** The ids this viewport can open directly: all of them with the queue list, else the first of each tab. */
 function reachableIds(H, view) {
-  if (H.project.device.viewport.width >= 900) return new Set(view.pending.map((d) => d.id));
+  // H.listShown: measured on this context (first read / g3 sign-in). Since KP-04 the list shows on phones too.
+  if (H.listShown || H.project.device.viewport.width >= 900) return new Set(view.pending.map((d) => d.id));
   return new Set(loopsFirst(view).map((l) => l.first));
 }
 
@@ -729,6 +731,7 @@ async function runProject(browser, project) {
       }
       // Can this viewport open any pending decision, or only the first of each tab?
       const listShown = await page.locator(".q-row").first().isVisible();
+      H.listShown = listShown;
       const reach = reachableIds(H, v);
       const hidden = v.pending.filter((d) => !reach.has(d.id));
       if (!listShown && hidden.length) {
