@@ -472,3 +472,4 @@ All gate checks on the HVAC batch were confirmed clean on Nov 1 and Nov 3. No re
 - [2026-11-06 19:11] clipping ingested (auto): **Can Linguistic Reasoning Vectors Enhance Multimodal Reasoning Ability?**
 - [2026-11-06 19:19] clipping ingested (auto): **Diagnosing and Improving Probabilistic Reasoning in Large Language Models**
 - [2026-11-06 19:30] clipping ingested (auto): **From Siloed Algorithms to Compliance-First Agentic Platforms: A Multi-Layered Architecture for Hospital AI Systems**
+- [2026-11-06 19:39] clipping ingested (auto): **MOF-VERIFY: A Failure-Aware Agentic Harness for MOF Hypothesis Verification**

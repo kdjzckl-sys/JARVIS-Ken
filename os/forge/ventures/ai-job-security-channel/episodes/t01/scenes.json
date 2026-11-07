@@ -578,8 +578,8 @@
     {
       "id": "l1-a",
       "pass": "manual",
-      "duration_s": 53,
-      "vo": "Searches for AI help in Excel are rising fast. Searches for the skill itself are falling, but there are still far more of them. So that's where we start. Open the practice file. The sheet is called Data. Each row is one order: a date, a region, a product, units, and revenue. Sixty rows, January to March. Step one: name the question before you touch a formula. Your manager wants net revenue by region by month, for the first quarter. That tells you three things. You add up Revenue, in column E. You group by Region, in column B. And you group by month, which you'll make from the date in column A. Product and Units don't matter for this question. Write the question at the top of your notes. Every later step serves it.",
+      "duration_s": 52,
+      "vo": "Searches for Copilot in Excel are rising fast. Searches for the skill itself are falling, but there are still far more of them. So that's where we start. Open the practice file. The sheet is called Data. Each row is one order: a date, a region, a product, units, and revenue. Sixty rows, January to March. Step one: name the question before you touch a formula. Your manager wants net revenue by region by month, for the first quarter. That tells you three things. You add up Revenue, in column E. You group by Region, in column B. And you group by month, which you'll make from the date in column A. Product and Units don't matter for this question. Write the question at the top of your notes. Every later step serves it.",
       "elements": [
         {
           "kind": "source_card",
@@ -588,7 +588,7 @@
           "date": "2026-11-06",
           "tag": "MEASURED",
           "at": 0,
-          "until": 11.2
+          "until": 10.8
         },
         {
           "kind": "spreadsheet",
@@ -1070,23 +1070,23 @@
               "at": 26.9
             }
           ],
-          "at": 11.2
+          "at": 10.8
         },
         {
           "kind": "title_card",
           "title": "Step 1 of 9",
           "subtitle": "Name the question",
           "color": "amber",
-          "at": 21.9,
-          "until": 23.1
+          "at": 21.5,
+          "until": 22.7
         },
         {
           "kind": "motion_text",
           "text": "Net revenue by region by month, Q1",
           "size": "small",
           "color": "amber",
-          "at": 23.1,
-          "until": 30.8
+          "at": 22.7,
+          "until": 30.4
         },
         {
           "kind": "checklist",
@@ -1095,18 +1095,18 @@
             {
               "text": "1 Name the question",
               "state": "pass",
-              "at": 15.7
+              "at": 15.8
             }
           ],
-          "at": 30.8
+          "at": 30.4
         }
       ]
     },
     {
       "id": "l1-b",
       "pass": "manual",
-      "duration_s": 67,
-      "vo": "Step two: check the rows before you trust them. Four quick checks. One: open the Region filter. You should see exactly four names: East, North, South and West. No typos, no extra spaces. Two: Revenue should line up on the right side of its cells. That means Excel reads it as numbers, not text. Three: look for rows that repeat exactly. The file is sorted by date, so a repeat sits right under its twin. There's one: January 19, East, a desk chair, $447. With no order ID, you can't tell a second order from a double entry. Keep it, and make a note to ask. Four: sort Revenue smallest first. Three rows are negative. Those are refunds, and they stay in. Net means sales minus refunds. Step three: get your control total. Click E2, then press Control, Shift and the down arrow to select every revenue value. Look at the status bar at the bottom. Sum: $25,226. Count: 60. Write both down. Every total you build later has to match this number.",
+      "duration_s": 80,
+      "vo": "Step two: check the rows before you trust them. Four quick checks. One: click any cell in the data, then choose Data, Filter. Open the Region filter. You should see exactly four names: East, North, South and West. No typos, no extra spaces. Two: Revenue should line up on the right side of its cells. That means Excel reads it as numbers, not text. Three: look for rows that repeat exactly. The file is sorted by date, so a repeat sits right under its twin. There's one: January 19, East, a desk chair, $447. With no order ID, you can't tell a second order from a double entry. Keep it, and make a note to ask. Four: open the Revenue filter and sort smallest to largest. Three rows are negative. Those are refunds, and they stay in. Net means sales minus refunds. Then press Control Z to undo the sort, so the rows go back to the file's order. Step three: get your control total. Click E2, then press Control, Shift and the down arrow to select every revenue value. Look at the status bar at the bottom. Sum: $25,226. Count: 60. Write both down. Every total you build later has to match this number.",
       "elements": [
         {
           "kind": "title_card",
@@ -1118,11 +1118,19 @@
         },
         {
           "kind": "motion_text",
-          "text": "Region filter: East, North, South, West",
+          "text": "Data > Filter. Region: 4 names",
           "size": "medium",
           "color": "amber",
           "at": 1.2,
-          "until": 12.7
+          "until": 10.4
+        },
+        {
+          "kind": "motion_text",
+          "text": "East, North, South, West",
+          "size": "medium",
+          "color": "amber",
+          "at": 10.4,
+          "until": 16.5
         },
         {
           "kind": "spreadsheet",
@@ -1581,8 +1589,8 @@
               "at": 0.5
             }
           ],
-          "at": 12.7,
-          "until": 20.8
+          "at": 16.5,
+          "until": 24.6
         },
         {
           "kind": "spreadsheet",
@@ -1696,11 +1704,11 @@
                 "E13"
               ],
               "color": "amber",
-              "at": 8.0
+              "at": 8.1
             }
           ],
-          "at": 20.8,
-          "until": 40.8
+          "at": 24.6,
+          "until": 44.6
         },
         {
           "kind": "spreadsheet",
@@ -2134,7 +2142,7 @@
             ]
           ],
           "visible_rows": 8,
-          "caption": "Sorted smallest first: 3 refunds",
+          "caption": "Revenue filter: smallest to largest",
           "highlights": [
             {
               "cells": [
@@ -2143,19 +2151,455 @@
                 "E4"
               ],
               "color": "amber",
-              "at": 1.9
+              "at": 3.9
             }
           ],
-          "at": 40.8,
-          "until": 48.8
+          "at": 44.6,
+          "until": 54.6
+        },
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Revenue"
+          ],
+          "rows": [
+            [
+              "2026-01-02",
+              "North",
+              "Pens",
+              34,
+              "425.00"
+            ],
+            [
+              "2026-01-02",
+              "North",
+              "Toner",
+              7,
+              "623.00"
+            ],
+            [
+              "2026-01-02",
+              "East",
+              "Pens",
+              21,
+              "262.50"
+            ],
+            [
+              "2026-01-05",
+              "South",
+              "Pens",
+              28,
+              "350.00"
+            ],
+            [
+              "2026-01-06",
+              "North",
+              "Labels",
+              4,
+              "96.00"
+            ],
+            [
+              "2026-01-07",
+              "North",
+              "Labels",
+              3,
+              "72.00"
+            ],
+            [
+              "2026-01-08",
+              "North",
+              "Toner",
+              8,
+              "712.00"
+            ],
+            [
+              "2026-01-09",
+              "South",
+              "Desk chair",
+              3,
+              "447.00"
+            ],
+            [
+              "2026-01-13",
+              "South",
+              "Toner",
+              9,
+              "801.00"
+            ],
+            [
+              "2026-01-15",
+              "West",
+              "Labels",
+              14,
+              "336.00"
+            ],
+            [
+              "2026-01-19",
+              "East",
+              "Desk chair",
+              3,
+              "447.00"
+            ],
+            [
+              "2026-01-19",
+              "East",
+              "Desk chair",
+              3,
+              "447.00"
+            ],
+            [
+              "2026-01-20",
+              "North",
+              "Desk chair",
+              4,
+              "596.00"
+            ],
+            [
+              "2026-01-21",
+              "South",
+              "Labels",
+              14,
+              "336.00"
+            ],
+            [
+              "2026-01-22",
+              "South",
+              "Toner",
+              2,
+              "178.00"
+            ],
+            [
+              "2026-01-22",
+              "East",
+              "Stapler",
+              8,
+              "128.00"
+            ],
+            [
+              "2026-01-22",
+              "West",
+              "Binders",
+              16,
+              "288.00"
+            ],
+            [
+              "2026-01-23",
+              "East",
+              "Pens",
+              4,
+              "50.00"
+            ],
+            [
+              "2026-01-23",
+              "West",
+              "Labels",
+              21,
+              "504.00"
+            ],
+            [
+              "2026-01-27",
+              "East",
+              "Toner",
+              -2,
+              "-178.00"
+            ],
+            [
+              "2026-02-02",
+              "North",
+              "Toner",
+              9,
+              "801.00"
+            ],
+            [
+              "2026-02-02",
+              "North",
+              "Toner",
+              14,
+              "1,246.00"
+            ],
+            [
+              "2026-02-02",
+              "East",
+              "Stapler",
+              7,
+              "112.00"
+            ],
+            [
+              "2026-02-06",
+              "South",
+              "Copy paper",
+              26,
+              "1,092.00"
+            ],
+            [
+              "2026-02-11",
+              "West",
+              "Binders",
+              8,
+              "144.00"
+            ],
+            [
+              "2026-02-13",
+              "South",
+              "Copy paper",
+              20,
+              "840.00"
+            ],
+            [
+              "2026-02-13",
+              "East",
+              "Desk chair",
+              3,
+              "447.00"
+            ],
+            [
+              "2026-02-18",
+              "North",
+              "Desk chair",
+              -2,
+              "-298.00"
+            ],
+            [
+              "2026-02-18",
+              "West",
+              "Labels",
+              18,
+              "432.00"
+            ],
+            [
+              "2026-02-19",
+              "South",
+              "Toner",
+              7,
+              "623.00"
+            ],
+            [
+              "2026-02-23",
+              "North",
+              "Stapler",
+              18,
+              "288.00"
+            ],
+            [
+              "2026-02-23",
+              "East",
+              "Pens",
+              25,
+              "312.50"
+            ],
+            [
+              "2026-02-23",
+              "East",
+              "Stapler",
+              13,
+              "208.00"
+            ],
+            [
+              "2026-02-24",
+              "North",
+              "Copy paper",
+              31,
+              "1,302.00"
+            ],
+            [
+              "2026-02-24",
+              "East",
+              "Toner",
+              3,
+              "267.00"
+            ],
+            [
+              "2026-02-25",
+              "West",
+              "Desk chair",
+              4,
+              "596.00"
+            ],
+            [
+              "2026-02-26",
+              "North",
+              "Toner",
+              8,
+              "712.00"
+            ],
+            [
+              "2026-02-27",
+              "South",
+              "Labels",
+              19,
+              "456.00"
+            ],
+            [
+              "2026-02-27",
+              "West",
+              "Desk chair",
+              2,
+              "298.00"
+            ],
+            [
+              "2026-03-02",
+              "South",
+              "Toner",
+              10,
+              "890.00"
+            ],
+            [
+              "2026-03-03",
+              "East",
+              "Pens",
+              6,
+              "75.00"
+            ],
+            [
+              "2026-03-04",
+              "North",
+              "Desk chair",
+              5,
+              "745.00"
+            ],
+            [
+              "2026-03-04",
+              "North",
+              "Labels",
+              11,
+              "264.00"
+            ],
+            [
+              "2026-03-04",
+              "North",
+              "Toner",
+              11,
+              "979.00"
+            ],
+            [
+              "2026-03-04",
+              "South",
+              "Binders",
+              4,
+              "72.00"
+            ],
+            [
+              "2026-03-04",
+              "South",
+              "Copy paper",
+              11,
+              "462.00"
+            ],
+            [
+              "2026-03-05",
+              "East",
+              "Desk chair",
+              3,
+              "447.00"
+            ],
+            [
+              "2026-03-09",
+              "West",
+              "Pens",
+              19,
+              "237.50"
+            ],
+            [
+              "2026-03-10",
+              "South",
+              "Desk chair",
+              4,
+              "596.00"
+            ],
+            [
+              "2026-03-11",
+              "North",
+              "Stapler",
+              14,
+              "224.00"
+            ],
+            [
+              "2026-03-11",
+              "East",
+              "Labels",
+              13,
+              "312.00"
+            ],
+            [
+              "2026-03-12",
+              "West",
+              "Copy paper",
+              25,
+              "1,050.00"
+            ],
+            [
+              "2026-03-17",
+              "West",
+              "Labels",
+              7,
+              "168.00"
+            ],
+            [
+              "2026-03-18",
+              "East",
+              "Desk chair",
+              4,
+              "596.00"
+            ],
+            [
+              "2026-03-19",
+              "North",
+              "Pens",
+              35,
+              "437.50"
+            ],
+            [
+              "2026-03-24",
+              "South",
+              "Copy paper",
+              -5,
+              "-210.00"
+            ],
+            [
+              "2026-03-25",
+              "West",
+              "Labels",
+              2,
+              "48.00"
+            ],
+            [
+              "2026-03-27",
+              "South",
+              "Pens",
+              18,
+              "225.00"
+            ],
+            [
+              "2026-03-30",
+              "West",
+              "Pens",
+              22,
+              "275.00"
+            ],
+            [
+              "2026-03-31",
+              "West",
+              "Toner",
+              6,
+              "534.00"
+            ]
+          ],
+          "visible_rows": 8,
+          "caption": "Ctrl+Z: back in the file's order",
+          "at": 54.6,
+          "until": 61.2
         },
         {
           "kind": "title_card",
           "title": "Step 3 of 9",
           "subtitle": "Get your control total",
           "color": "amber",
-          "at": 48.8,
-          "until": 50.0
+          "at": 61.2,
+          "until": 62.4
         },
         {
           "kind": "spreadsheet",
@@ -2603,19 +3047,19 @@
                 "E9"
               ],
               "color": "amber",
-              "at": 2.3
+              "at": 1.8
             }
           ],
           "caption": "E2, then Ctrl+Shift+Down",
-          "at": 50.0,
-          "until": 56.9
+          "at": 62.4,
+          "until": 69.2
         },
         {
           "kind": "motion_text",
           "text": "Status bar: Sum 25,226.00  Count 60",
           "size": "medium",
           "color": "amber",
-          "at": 56.9
+          "at": 69.2
         },
         {
           "kind": "checklist",
@@ -2629,23 +3073,23 @@
             {
               "text": "2 Check the rows",
               "state": "pass",
-              "at": 36.1
+              "at": 44.7
             },
             {
               "text": "3 Get your control total",
               "state": "pass",
-              "at": 50.0
+              "at": 58.5
             }
           ],
-          "at": 12.7
+          "at": 16.5
         }
       ]
     },
     {
       "id": "l1-c",
       "pass": "manual",
-      "duration_s": 58,
-      "vo": "Step four: add a Month column. In F1, type Month. In F2, use the TEXT function to turn the date into year and month. You can read the exact formula in the formula bar. Then double-click the small square at the corner of the cell to fill it down. You'll see 2026-01, 2026-02 and 2026-03. Why text? Every order in the same month now carries the same label, and that label is what your formula will match. Step five: lay out the summary. Add a new sheet and name it Summary. Type the four regions down column A, from A2 to A5. Across row 1, type the three months, exactly as the Month column shows them. One catch: Excel likes to turn 2026-01 into a date. Type an apostrophe first, and it stays text. Then type Total at the end of row 1, and under the last region.",
+      "duration_s": 66,
+      "vo": "Step four: add a Month column. In F1, type Month. In F2, use the TEXT function to turn the date into year and month. You can read the exact formula in the formula bar. Then double-click the small square at the corner of the cell to fill it down. You'll see 2026-01, 2026-02 and 2026-03. Why text? Every order in the same month now carries the same label, and that label is what your formula will match. Now choose Data, Filter twice, to turn the filter off and on. That way it covers the new Month column too. Step five: lay out the summary. Add a new sheet and name it Summary. Type the four regions down column A, from A2 to A5. Across row 1, type the three months, exactly as the Month column shows them. Type an apostrophe first. It tells Excel to keep each month as plain text, like the Month column. Then type Total at the end of row 1, and under the last region.",
       "elements": [
         {
           "kind": "title_card",
@@ -3174,12 +3618,523 @@
           "until": 29.6
         },
         {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Revenue",
+            "Month"
+          ],
+          "rows": [
+            [
+              "2026-01-02",
+              "North",
+              "Pens",
+              34,
+              "425.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-02",
+              "North",
+              "Toner",
+              7,
+              "623.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-02",
+              "East",
+              "Pens",
+              21,
+              "262.50",
+              "2026-01"
+            ],
+            [
+              "2026-01-05",
+              "South",
+              "Pens",
+              28,
+              "350.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-06",
+              "North",
+              "Labels",
+              4,
+              "96.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-07",
+              "North",
+              "Labels",
+              3,
+              "72.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-08",
+              "North",
+              "Toner",
+              8,
+              "712.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-09",
+              "South",
+              "Desk chair",
+              3,
+              "447.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-13",
+              "South",
+              "Toner",
+              9,
+              "801.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-15",
+              "West",
+              "Labels",
+              14,
+              "336.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-19",
+              "East",
+              "Desk chair",
+              3,
+              "447.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-19",
+              "East",
+              "Desk chair",
+              3,
+              "447.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-20",
+              "North",
+              "Desk chair",
+              4,
+              "596.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-21",
+              "South",
+              "Labels",
+              14,
+              "336.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-22",
+              "South",
+              "Toner",
+              2,
+              "178.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-22",
+              "East",
+              "Stapler",
+              8,
+              "128.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-22",
+              "West",
+              "Binders",
+              16,
+              "288.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-23",
+              "East",
+              "Pens",
+              4,
+              "50.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-23",
+              "West",
+              "Labels",
+              21,
+              "504.00",
+              "2026-01"
+            ],
+            [
+              "2026-01-27",
+              "East",
+              "Toner",
+              -2,
+              "-178.00",
+              "2026-01"
+            ],
+            [
+              "2026-02-02",
+              "North",
+              "Toner",
+              9,
+              "801.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-02",
+              "North",
+              "Toner",
+              14,
+              "1,246.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-02",
+              "East",
+              "Stapler",
+              7,
+              "112.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-06",
+              "South",
+              "Copy paper",
+              26,
+              "1,092.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-11",
+              "West",
+              "Binders",
+              8,
+              "144.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-13",
+              "South",
+              "Copy paper",
+              20,
+              "840.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-13",
+              "East",
+              "Desk chair",
+              3,
+              "447.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-18",
+              "North",
+              "Desk chair",
+              -2,
+              "-298.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-18",
+              "West",
+              "Labels",
+              18,
+              "432.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-19",
+              "South",
+              "Toner",
+              7,
+              "623.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-23",
+              "North",
+              "Stapler",
+              18,
+              "288.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-23",
+              "East",
+              "Pens",
+              25,
+              "312.50",
+              "2026-02"
+            ],
+            [
+              "2026-02-23",
+              "East",
+              "Stapler",
+              13,
+              "208.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-24",
+              "North",
+              "Copy paper",
+              31,
+              "1,302.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-24",
+              "East",
+              "Toner",
+              3,
+              "267.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-25",
+              "West",
+              "Desk chair",
+              4,
+              "596.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-26",
+              "North",
+              "Toner",
+              8,
+              "712.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-27",
+              "South",
+              "Labels",
+              19,
+              "456.00",
+              "2026-02"
+            ],
+            [
+              "2026-02-27",
+              "West",
+              "Desk chair",
+              2,
+              "298.00",
+              "2026-02"
+            ],
+            [
+              "2026-03-02",
+              "South",
+              "Toner",
+              10,
+              "890.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-03",
+              "East",
+              "Pens",
+              6,
+              "75.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-04",
+              "North",
+              "Desk chair",
+              5,
+              "745.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-04",
+              "North",
+              "Labels",
+              11,
+              "264.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-04",
+              "North",
+              "Toner",
+              11,
+              "979.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-04",
+              "South",
+              "Binders",
+              4,
+              "72.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-04",
+              "South",
+              "Copy paper",
+              11,
+              "462.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-05",
+              "East",
+              "Desk chair",
+              3,
+              "447.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-09",
+              "West",
+              "Pens",
+              19,
+              "237.50",
+              "2026-03"
+            ],
+            [
+              "2026-03-10",
+              "South",
+              "Desk chair",
+              4,
+              "596.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-11",
+              "North",
+              "Stapler",
+              14,
+              "224.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-11",
+              "East",
+              "Labels",
+              13,
+              "312.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-12",
+              "West",
+              "Copy paper",
+              25,
+              "1,050.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-17",
+              "West",
+              "Labels",
+              7,
+              "168.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-18",
+              "East",
+              "Desk chair",
+              4,
+              "596.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-19",
+              "North",
+              "Pens",
+              35,
+              "437.50",
+              "2026-03"
+            ],
+            [
+              "2026-03-24",
+              "South",
+              "Copy paper",
+              -5,
+              "-210.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-25",
+              "West",
+              "Labels",
+              2,
+              "48.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-27",
+              "South",
+              "Pens",
+              18,
+              "225.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-30",
+              "West",
+              "Pens",
+              22,
+              "275.00",
+              "2026-03"
+            ],
+            [
+              "2026-03-31",
+              "West",
+              "Toner",
+              6,
+              "534.00",
+              "2026-03"
+            ]
+          ],
+          "visible_rows": 8,
+          "highlights": [
+            {
+              "cells": [
+                "A1",
+                "B1",
+                "C1",
+                "D1",
+                "E1",
+                "F1"
+              ],
+              "color": "amber",
+              "at": 0.5
+            }
+          ],
+          "caption": "Data > Filter twice: Month gets a filter too",
+          "at": 29.6,
+          "until": 37.7
+        },
+        {
           "kind": "title_card",
           "title": "Step 5 of 9",
           "subtitle": "Lay out the summary",
           "color": "amber",
-          "at": 29.6,
-          "until": 30.8
+          "at": 37.7,
+          "until": 38.9
         },
         {
           "kind": "spreadsheet",
@@ -3258,8 +4213,8 @@
               "at": 20.7
             }
           ],
-          "caption": "Type '2026-01 so it stays text",
-          "at": 30.8
+          "caption": "Type '2026-01: the ' keeps it as text",
+          "at": 38.9
         },
         {
           "kind": "checklist",
@@ -3283,12 +4238,12 @@
             {
               "text": "4 Add a Month column",
               "state": "pass",
-              "at": 28.4
+              "at": 36.5
             },
             {
               "text": "5 Lay out the summary",
               "state": "pass",
-              "at": 52.8
+              "at": 60.9
             }
           ],
           "at": 1.2
@@ -3298,8 +4253,8 @@
     {
       "id": "l1-d",
       "pass": "manual",
-      "duration_s": 64,
-      "vo": "Step six: write one SUMIFS and fill it. Click B2. SUMIFS adds up a column, but only on rows that pass every test you give it. Here: add up Revenue where the region matches this row, and the month matches this column. The formula bar shows it. The dollar signs lock what must not move. The region always comes from column A as you fill right. The month always comes from row 1 as you fill down. Fill right to D2, then down to row 5. Twelve cells, one formula. North in January: $2,524. Step seven: add totals and the tie-out. In column E, add up each row. In row 6, add up each column. E6 is your grand total: $25,226. Now type your control total into B8. In B9, subtract B8 from E6. It reads zero. That zero is your proof. If it ever isn't zero, go back. Step two finds missing or text rows. Step four finds months that didn't match.",
+      "duration_s": 71,
+      "vo": "Step six: write one SUMIFS and fill it. Click B2. SUMIFS adds up a column, but only on rows that pass every test you give it. Here: add up Revenue where the region matches this row, and the month matches this column. The formula bar shows it. The dollar signs lock what must not move. The region always comes from column A as you fill right. The month always comes from row 1 as you fill down. Fill right to D2, then down to row 5. Twelve cells, one formula. North in January: $2,524. Step seven: add totals and the tie-out. In column E, add up each row. In row 6, add up each column. E6 is your grand total: $25,226. Now type your control total into B8. In B9, subtract B8 from E6. It reads zero. That zero is your proof. If it ever isn't zero, go back. Step two finds missing or text rows. Step four finds months that didn't match. Last, select B2 to E9 and press Control, Shift and 1. Now every number shows two decimals and commas.",
       "elements": [
         {
           "kind": "title_card",
@@ -3321,7 +4276,7 @@
           "rows": [
             [
               "North",
-              "2,524.00",
+              "2524",
               "",
               "",
               ""
@@ -3391,30 +4346,30 @@
           "rows": [
             [
               "North",
-              "2,524.00",
-              "4,051.00",
-              "2,649.50",
+              "2524",
+              "4051",
+              "2649.5",
               ""
             ],
             [
               "South",
-              "2,112.00",
-              "3,011.00",
-              "2,035.00",
+              "2112",
+              "3011",
+              "2035",
               ""
             ],
             [
               "East",
-              "1,156.50",
-              "1,346.50",
-              "1,430.00",
+              "1156.5",
+              "1346.5",
+              "1430",
               ""
             ],
             [
               "West",
-              "1,128.00",
-              "1,470.00",
-              "2,312.50",
+              "1128",
+              "1470",
+              "2312.5",
               ""
             ],
             [
@@ -3460,6 +4415,118 @@
           "color": "amber",
           "at": 36.2,
           "until": 37.4
+        },
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Region",
+            "2026-01",
+            "2026-02",
+            "2026-03",
+            "Total"
+          ],
+          "rows": [
+            [
+              "North",
+              "2524",
+              "4051",
+              "2649.5",
+              "9224.5"
+            ],
+            [
+              "South",
+              "2112",
+              "3011",
+              "2035",
+              "7158"
+            ],
+            [
+              "East",
+              "1156.5",
+              "1346.5",
+              "1430",
+              "3933"
+            ],
+            [
+              "West",
+              "1128",
+              "1470",
+              "2312.5",
+              "4910.5"
+            ],
+            [
+              "Total",
+              "6920.5",
+              "9878.5",
+              "8427",
+              "25226"
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Control",
+              "25226",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Check",
+              "0",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "selected": "B9",
+          "formulas": {
+            "B9": "=E6-B8",
+            "E6": "=SUM(E2:E5)"
+          },
+          "highlights": [
+            {
+              "cells": [
+                "E2",
+                "E3",
+                "E4",
+                "E5"
+              ],
+              "color": "amber",
+              "at": 1.4
+            },
+            {
+              "cells": [
+                "B6",
+                "C6",
+                "D6",
+                "E6"
+              ],
+              "color": "amber",
+              "at": 4.1
+            },
+            {
+              "cells": [
+                "B8"
+              ],
+              "color": "amber",
+              "at": 9.1
+            },
+            {
+              "cells": [
+                "B9"
+              ],
+              "color": "amber",
+              "at": 11.8
+            }
+          ],
+          "caption": "Check = grand total - control total",
+          "at": 37.4,
+          "until": 62.7
         },
         {
           "kind": "spreadsheet",
@@ -3530,47 +4597,50 @@
           ],
           "selected": "B9",
           "formulas": {
-            "B9": "=E6-B8",
-            "E6": "=SUM(E2:E5)"
+            "B9": "=E6-B8"
           },
           "highlights": [
             {
               "cells": [
+                "B2",
+                "C2",
+                "D2",
                 "E2",
+                "B3",
+                "C3",
+                "D3",
                 "E3",
+                "B4",
+                "C4",
+                "D4",
                 "E4",
-                "E5"
-              ],
-              "color": "amber",
-              "at": 1.4
-            },
-            {
-              "cells": [
+                "B5",
+                "C5",
+                "D5",
+                "E5",
                 "B6",
                 "C6",
                 "D6",
-                "E6"
+                "E6",
+                "B7",
+                "C7",
+                "D7",
+                "E7",
+                "B8",
+                "C8",
+                "D8",
+                "E8",
+                "B9",
+                "C9",
+                "D9",
+                "E9"
               ],
               "color": "amber",
-              "at": 4.1
-            },
-            {
-              "cells": [
-                "B8"
-              ],
-              "color": "amber",
-              "at": 9.1
-            },
-            {
-              "cells": [
-                "B9"
-              ],
-              "color": "amber",
-              "at": 11.8
+              "at": 2.3
             }
           ],
-          "caption": "Check = grand total - control total",
-          "at": 37.4
+          "caption": "Ctrl+Shift+1: two decimals and commas",
+          "at": 62.7
         },
         {
           "kind": "checklist",
@@ -3847,8 +4917,8 @@
     {
       "id": "l2-a",
       "pass": "ai",
-      "duration_s": 65,
-      "vo": "In level two you still do every step. The AI helps with each one. One rule: ask for a hint, an explanation or a check. Don't ask for the whole job, because then you don't learn it. Step one goes with level one, steps one and two. Paste the header and the first ten rows. Ask what to add up, what to group by, and what to check first. Tell it not to build the summary. Here's the real reply. Add up Revenue. Group by Region and a month made from Date. Then a sharp point: every sample row is units times a list price, so it can't tell if Revenue is net. Check how refunds show up. Now run each check yourself, on all sixty rows. It also suggests a duplicates check. That one applies here, and finds the January 19 repeat. Step two is yours, no AI. Get the control total yourself. Everything after it gets checked against it, so you never hand it off.",
+      "duration_s": 76,
+      "vo": "In level two you still do every step. The AI helps with each one. One rule: ask for a hint, an explanation or a check. Don't ask for the whole job, because then you don't learn it. Step one goes with level one, steps one and two. Paste the header and the first ten rows. Ask what to add up, what to group by, and what to check first. Tell it not to build the summary. Here's the real reply. Add up Revenue. Group by Region and a month made from Date. Then a sharp point: every sample row is units times a list price. So it suspects Revenue is gross, and tells you to check how refunds show up. Now run each check yourself, on all sixty rows. Sort the full file by Revenue, and three negative rows come up. Those are the refunds, so the column's sum is already net of them. It also suggests a duplicates check. That one applies here, and finds the January 19 repeat. Step two is yours, no AI. Get the control total yourself. Everything after it gets checked against it, so you never hand it off.",
       "elements": [
         {
           "kind": "motion_text",
@@ -3872,13 +4942,578 @@
           "prompt": "I have a sheet of sales orders. My manager wants net revenue by region by month for the first quarter. Here are the header row and the first 10 rows:\nDate\tRegion\tProduct\tUnits\tRevenue\n2026-01-02\tNorth\tPens\t34\t425.00\n[...]\nBefore I build anything: which column should I add up, which columns do I group by, and what should I check in the data first? Give me a short checklist. Don't build the summary for me.",
           "response": "**Sum:** `Revenue`, but with a caveat. In every sample row, Revenue is exactly Units × a fixed list price\n[...]\nThat suggests it's **gross** revenue, not net.\n[...]\n**Group by:** `Region` and a **month** derived from `Date`\n[...]\n1. **Define \"net.\"** Ask what should be deducted. Then check whether returns or credits appear as negative Units/Revenue rows\n[...]\n5. **Duplicates.** Check for identical rows that may be double entries.\n[...]\n7. **Totals tie out.**\n[...]",
           "at": 15.4,
-          "until": 55.0
+          "until": 46.2
+        },
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Revenue"
+          ],
+          "rows": [
+            [
+              "2026-02-18",
+              "North",
+              "Desk chair",
+              -2,
+              "-298.00"
+            ],
+            [
+              "2026-03-24",
+              "South",
+              "Copy paper",
+              -5,
+              "-210.00"
+            ],
+            [
+              "2026-01-27",
+              "East",
+              "Toner",
+              -2,
+              "-178.00"
+            ],
+            [
+              "2026-03-25",
+              "West",
+              "Labels",
+              2,
+              "48.00"
+            ],
+            [
+              "2026-01-23",
+              "East",
+              "Pens",
+              4,
+              "50.00"
+            ],
+            [
+              "2026-01-07",
+              "North",
+              "Labels",
+              3,
+              "72.00"
+            ],
+            [
+              "2026-03-04",
+              "South",
+              "Binders",
+              4,
+              "72.00"
+            ],
+            [
+              "2026-03-03",
+              "East",
+              "Pens",
+              6,
+              "75.00"
+            ],
+            [
+              "2026-01-06",
+              "North",
+              "Labels",
+              4,
+              "96.00"
+            ],
+            [
+              "2026-02-02",
+              "East",
+              "Stapler",
+              7,
+              "112.00"
+            ],
+            [
+              "2026-01-22",
+              "East",
+              "Stapler",
+              8,
+              "128.00"
+            ],
+            [
+              "2026-02-11",
+              "West",
+              "Binders",
+              8,
+              "144.00"
+            ],
+            [
+              "2026-03-17",
+              "West",
+              "Labels",
+              7,
+              "168.00"
+            ],
+            [
+              "2026-01-22",
+              "South",
+              "Toner",
+              2,
+              "178.00"
+            ],
+            [
+              "2026-02-23",
+              "East",
+              "Stapler",
+              13,
+              "208.00"
+            ],
+            [
+              "2026-03-11",
+              "North",
+              "Stapler",
+              14,
+              "224.00"
+            ],
+            [
+              "2026-03-27",
+              "South",
+              "Pens",
+              18,
+              "225.00"
+            ],
+            [
+              "2026-03-09",
+              "West",
+              "Pens",
+              19,
+              "237.50"
+            ],
+            [
+              "2026-01-02",
+              "East",
+              "Pens",
+              21,
+              "262.50"
+            ],
+            [
+              "2026-03-04",
+              "North",
+              "Labels",
+              11,
+              "264.00"
+            ],
+            [
+              "2026-02-24",
+              "East",
+              "Toner",
+              3,
+              "267.00"
+            ],
+            [
+              "2026-03-30",
+              "West",
+              "Pens",
+              22,
+              "275.00"
+            ],
+            [
+              "2026-01-22",
+              "West",
+              "Binders",
+              16,
+              "288.00"
+            ],
+            [
+              "2026-02-23",
+              "North",
+              "Stapler",
+              18,
+              "288.00"
+            ],
+            [
+              "2026-02-27",
+              "West",
+              "Desk chair",
+              2,
+              "298.00"
+            ],
+            [
+              "2026-03-11",
+              "East",
+              "Labels",
+              13,
+              "312.00"
+            ],
+            [
+              "2026-02-23",
+              "East",
+              "Pens",
+              25,
+              "312.50"
+            ],
+            [
+              "2026-01-15",
+              "West",
+              "Labels",
+              14,
+              "336.00"
+            ],
+            [
+              "2026-01-21",
+              "South",
+              "Labels",
+              14,
+              "336.00"
+            ],
+            [
+              "2026-01-05",
+              "South",
+              "Pens",
+              28,
+              "350.00"
+            ],
+            [
+              "2026-01-02",
+              "North",
+              "Pens",
+              34,
+              "425.00"
+            ],
+            [
+              "2026-02-18",
+              "West",
+              "Labels",
+              18,
+              "432.00"
+            ],
+            [
+              "2026-03-19",
+              "North",
+              "Pens",
+              35,
+              "437.50"
+            ],
+            [
+              "2026-01-09",
+              "South",
+              "Desk chair",
+              3,
+              "447.00"
+            ],
+            [
+              "2026-01-19",
+              "East",
+              "Desk chair",
+              3,
+              "447.00"
+            ],
+            [
+              "2026-01-19",
+              "East",
+              "Desk chair",
+              3,
+              "447.00"
+            ],
+            [
+              "2026-02-13",
+              "East",
+              "Desk chair",
+              3,
+              "447.00"
+            ],
+            [
+              "2026-03-05",
+              "East",
+              "Desk chair",
+              3,
+              "447.00"
+            ],
+            [
+              "2026-02-27",
+              "South",
+              "Labels",
+              19,
+              "456.00"
+            ],
+            [
+              "2026-03-04",
+              "South",
+              "Copy paper",
+              11,
+              "462.00"
+            ],
+            [
+              "2026-01-23",
+              "West",
+              "Labels",
+              21,
+              "504.00"
+            ],
+            [
+              "2026-03-31",
+              "West",
+              "Toner",
+              6,
+              "534.00"
+            ],
+            [
+              "2026-01-20",
+              "North",
+              "Desk chair",
+              4,
+              "596.00"
+            ],
+            [
+              "2026-02-25",
+              "West",
+              "Desk chair",
+              4,
+              "596.00"
+            ],
+            [
+              "2026-03-10",
+              "South",
+              "Desk chair",
+              4,
+              "596.00"
+            ],
+            [
+              "2026-03-18",
+              "East",
+              "Desk chair",
+              4,
+              "596.00"
+            ],
+            [
+              "2026-01-02",
+              "North",
+              "Toner",
+              7,
+              "623.00"
+            ],
+            [
+              "2026-02-19",
+              "South",
+              "Toner",
+              7,
+              "623.00"
+            ],
+            [
+              "2026-01-08",
+              "North",
+              "Toner",
+              8,
+              "712.00"
+            ],
+            [
+              "2026-02-26",
+              "North",
+              "Toner",
+              8,
+              "712.00"
+            ],
+            [
+              "2026-03-04",
+              "North",
+              "Desk chair",
+              5,
+              "745.00"
+            ],
+            [
+              "2026-01-13",
+              "South",
+              "Toner",
+              9,
+              "801.00"
+            ],
+            [
+              "2026-02-02",
+              "North",
+              "Toner",
+              9,
+              "801.00"
+            ],
+            [
+              "2026-02-13",
+              "South",
+              "Copy paper",
+              20,
+              "840.00"
+            ],
+            [
+              "2026-03-02",
+              "South",
+              "Toner",
+              10,
+              "890.00"
+            ],
+            [
+              "2026-03-04",
+              "North",
+              "Toner",
+              11,
+              "979.00"
+            ],
+            [
+              "2026-03-12",
+              "West",
+              "Copy paper",
+              25,
+              "1,050.00"
+            ],
+            [
+              "2026-02-06",
+              "South",
+              "Copy paper",
+              26,
+              "1,092.00"
+            ],
+            [
+              "2026-02-02",
+              "North",
+              "Toner",
+              14,
+              "1,246.00"
+            ],
+            [
+              "2026-02-24",
+              "North",
+              "Copy paper",
+              31,
+              "1,302.00"
+            ]
+          ],
+          "visible_rows": 8,
+          "caption": "All 60 rows, Revenue smallest first",
+          "highlights": [
+            {
+              "cells": [
+                "E2",
+                "E3",
+                "E4"
+              ],
+              "color": "blue",
+              "at": 6.1
+            }
+          ],
+          "at": 46.2,
+          "until": 59.2
+        },
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Date",
+            "Region",
+            "Product",
+            "Units",
+            "Revenue"
+          ],
+          "rows": [
+            [
+              "2026-01-02",
+              "North",
+              "Pens",
+              34,
+              "425.00"
+            ],
+            [
+              "2026-01-02",
+              "North",
+              "Toner",
+              7,
+              "623.00"
+            ],
+            [
+              "2026-01-02",
+              "East",
+              "Pens",
+              21,
+              "262.50"
+            ],
+            [
+              "2026-01-05",
+              "South",
+              "Pens",
+              28,
+              "350.00"
+            ],
+            [
+              "2026-01-06",
+              "North",
+              "Labels",
+              4,
+              "96.00"
+            ],
+            [
+              "2026-01-07",
+              "North",
+              "Labels",
+              3,
+              "72.00"
+            ],
+            [
+              "2026-01-08",
+              "North",
+              "Toner",
+              8,
+              "712.00"
+            ],
+            [
+              "2026-01-09",
+              "South",
+              "Desk chair",
+              3,
+              "447.00"
+            ],
+            [
+              "2026-01-13",
+              "South",
+              "Toner",
+              9,
+              "801.00"
+            ],
+            [
+              "2026-01-15",
+              "West",
+              "Labels",
+              14,
+              "336.00"
+            ],
+            [
+              "2026-01-19",
+              "East",
+              "Desk chair",
+              3,
+              "447.00"
+            ],
+            [
+              "2026-01-19",
+              "East",
+              "Desk chair",
+              3,
+              "447.00"
+            ]
+          ],
+          "visible_rows": 12,
+          "caption": "Its duplicates check: rows 12 and 13",
+          "highlights": [
+            {
+              "cells": [
+                "A12",
+                "B12",
+                "C12",
+                "D12",
+                "E12",
+                "A13",
+                "B13",
+                "C13",
+                "D13",
+                "E13"
+              ],
+              "color": "blue",
+              "at": 2.3
+            }
+          ],
+          "at": 59.2,
+          "until": 65.4
         },
         {
           "kind": "checklist",
           "title": "Do this with the answer",
-          "at": 45.4,
-          "until": 55.0,
+          "at": 46.2,
+          "until": 65.4,
           "items": [
             {
               "text": "Run its checks on all rows -> L1 Step 2",
@@ -3886,14 +5521,14 @@
               "at": 0.5
             },
             {
-              "text": "Negative rows = refunds: keep them",
+              "text": "3 refunds: the sum is already net",
               "state": "pass",
-              "at": 3.4
+              "at": 8.0
             },
             {
               "text": "Duplicates check fits: Jan 19 repeat",
               "state": "pass",
-              "at": 5.8
+              "at": 15.3
             }
           ]
         },
@@ -3902,20 +5537,20 @@
           "title": "Step 2 of 5",
           "subtitle": "Control total: yours",
           "color": "blue",
-          "at": 55.0,
-          "until": 56.2
+          "at": 65.4,
+          "until": 66.6
         },
         {
           "kind": "motion_text",
           "text": "No AI here: Sum 25,226.00, Count 60",
           "size": "medium",
           "color": "amber",
-          "at": 56.2
+          "at": 66.6
         },
         {
           "kind": "checklist",
           "title": "This one's yours",
-          "at": 56.2,
+          "at": 66.6,
           "items": [
             {
               "text": "Control total by hand -> L1 Step 3",
@@ -3929,8 +5564,8 @@
     {
       "id": "l2-b",
       "pass": "ai",
-      "duration_s": 51,
-      "vo": "Step three helps with level one, steps four to six. Tell the AI exactly where things live: Region in B, Revenue in E, Month in F, and how the Summary sheet is laid out. Ask for the one formula for B2, explained in plain words, with where the dollar signs go. Here's what came back: the same SUMIFS you built by hand, then one plain line for each part. It even warns that Excel can turn 2026-01 into a date. Now the important part. Type the formula yourself. Don't paste it. Say each part out loud as you type. Fill it right and down. Then spot-check one cell. Filter Data to West and March, select the Revenue cells, and read the Sum in the status bar: $2,312.50. It matches D5.",
+      "duration_s": 55,
+      "vo": "Step three helps with level one, steps four to six. Tell the AI exactly where things live: Region in B, Revenue in E, Month in F, and how the Summary sheet is laid out. Ask for the one formula for B2, explained in plain words, with where the dollar signs go. Here's what came back: the same SUMIFS you built by hand, then one plain line for each part. It also says Excel sometimes turns 2026-01 into a date. In our test it stayed text, but the apostrophe makes sure. Now the important part. Type the formula yourself. Don't paste it. Say each part out loud as you type. Fill it right and down. Then spot-check one cell. Filter Data to West and March, select the Revenue cells, and read the Sum in the status bar: $2,312.50. It matches D5.",
       "elements": [
         {
           "kind": "title_card",
@@ -3946,12 +5581,12 @@
           "prompt": "I'm in Excel. On a sheet called Data, Region is in column B, Revenue is in column E, and I added a Month column in F with text like 2026-01. On a sheet called Summary, region names are in A2:A5 and months are in B1:D1, typed the same way. Write the one formula for Summary!B2 that adds up Revenue for that row's region and that column's month. Explain each part in plain words, and where the $ signs go so I can fill it right and down.",
           "response": "Put this in **Summary!B2**:\n\n```excel\n=SUMIFS(Data!$E:$E, Data!$B:$B, $A2, Data!$F:$F, B$1)\n```\n\nThen fill it right to D2 and down to row 5.\n[...]\n| `Data!$E:$E` | The numbers to add: the Revenue column on the Data sheet. |\n| `Data!$B:$B, $A2` | Test 1: the Region in column B must match the region name at the start of this row on Summary. |\n| `Data!$F:$F, B$1` | Test 2: the Month in column F must match the month at the top of this column on Summary. |\n[...]\nExcel sometimes turns `2026-01` into a real date when you type it.\n[...]\nRetype it as `'2026-01` (with a leading apostrophe) so it stays text\n[...]",
           "at": 1.2,
-          "until": 40.0
+          "until": 43.8
         },
         {
           "kind": "checklist",
           "title": "Do this with the answer",
-          "at": 30.8,
+          "at": 34.6,
           "items": [
             {
               "text": "Type it yourself -> L1 Step 6",
@@ -3971,7 +5606,7 @@
             {
               "text": "Spot-check West, March = D5",
               "state": "pass",
-              "at": 18.0
+              "at": 18.1
             }
           ]
         },
@@ -3980,7 +5615,7 @@
           "text": "West, 2026-03: status bar Sum 2,312.50",
           "size": "small",
           "color": "blue",
-          "at": 40.0
+          "at": 43.8
         }
       ]
     },
@@ -4118,8 +5753,8 @@
     {
       "id": "l3-a",
       "pass": "both",
-      "duration_s": 46,
-      "vo": "Level three. One handoff. This time the AI can open files and run code. It gets a folder with only the practice file in it. The prompt restates your level one rules. Refunds count, because you want net revenue. Build the Summary with SUMIFS that point at the data, and a Check sheet. Then write down every step: which column, how you got the month, how many rows, what you did with negative rows, and your control total. That last part matters most. It turns the AI's work into something you can read. It took about two minutes. Back came a workbook, the table as a CSV file, its steps, and its script. Plus one question for you.",
+      "duration_s": 48,
+      "vo": "Level three. One handoff. This time the AI can open files and run code. It gets a folder with only the practice file in it. The full prompt is in the description. It restates your level one rules: refunds count, because you want net revenue. Here's the core of it. Build the summary by region and month, with totals. Then write down every step: which column, the month, how many rows, the negative rows, your control total, and how you checked the total. That list matters most. It turns the AI's work into something you can read. It took about two minutes. Back came a workbook, the table as a CSV file, its steps, and its script. Plus one question for you.",
       "elements": [
         {
           "kind": "motion_text",
@@ -4127,15 +5762,15 @@
           "size": "medium",
           "color": "green",
           "at": 0,
-          "until": 9.6
+          "until": 17.3
         },
         {
           "kind": "chat",
           "model_label": "claude-opus-5-5",
-          "prompt": "In this folder is sales_q1.csv: one row per order for a made-up company, with Date, Region, Product, Units and Revenue. Refunds are rows with negative Revenue, and they count: I want net revenue.\n[...]\nSave summary.xlsx with three sheets: Data (the rows as given, plus a Month column), Summary (SUMIFS formulas that point at Data), and Check\n[...]\nThen write steps.md: what you did, as numbered steps in plain words.\n[...]",
+          "prompt": "[...]\nBuild a summary of net revenue by Region (rows) and month (columns) for January to March 2026, with row totals, column totals and a grand total.\n[...]\nThen write steps.md: what you did, as numbered steps in plain words. Include which column you added up, how you got the month, how many rows and regions you found, how you treated the negative rows, your control total, and how you checked the grand total.\n[...]",
           "response": "I've built the summary: **Q1 2026 net revenue is 25,226.00**, and the grand total matches the sum of the Revenue column with a difference of 0.00.\n[...]\n- **Data:** there are 60 rows across 4 regions, all dated January to March 2026. The 3 refund rows (−686.00 in total) are kept as they are, so they reduce the totals.\n[...]\n**Decision for you:** one row appears twice with identical values (2026-01-19, East, Desk chair, 3 units, 447.00). Two identical orders on the same day are possible, so I kept both.\n[...]\nShould I drop it?",
-          "at": 9.6,
-          "until": 43.7
+          "at": 17.3,
+          "until": 45.2
         },
         {
           "kind": "spreadsheet",
@@ -4193,15 +5828,15 @@
             }
           ],
           "caption": "The AI's Summary sheet, regions A to Z",
-          "at": 43.7
+          "at": 45.2
         }
       ]
     },
     {
       "id": "l3-b",
       "pass": "both",
-      "duration_s": 96,
-      "vo": "Now read what it did, step by step, against your nine. It named Revenue as the column to add up. That's your step one. It counted sixty rows and four regions, with no spelling variants. It found the three refunds, kept them, and said they reduce the totals. It also found the January 19 repeat, kept both rows, and asked you whether to drop one. That's your step two. Its control total is $25,226. That's step three, and it matches yours to the cent. It made a Month column from the date. Your step four. One difference: it stored real dates shown as year and month, not text. A different route to the same three months. Its Summary lists regions A to Z, like your PivotTable. That's step five, so compare by name. Click B2 and you'll see a SUMIFS over Revenue, matching region and month. Step six. Its Check sheet subtracts the column's sum from the grand total, and it works out to OK. Step seven. Instead of a PivotTable, it added the table up a second way in code. That's its version of step eight. We compared its numbers with yours by code: all twenty match. Its takeaway: February was the strongest month, and North the biggest region at $9,224.50, about 37 percent of the total. North's share works out to 36.6 percent, so that holds. Step nine. One caution: its file stores formulas without results, so open it in Excel before you send it.",
+      "duration_s": 137,
+      "vo": "Now read what it did, step by step, against your nine. It named Revenue as the column to add up. That's your step one. It counted sixty rows and four regions, with no spelling variants. It found the three refunds, kept them, and said they reduce the totals. It also found the January 19 repeat, kept both rows, and asked you whether to drop one. That's your step two. Its control total is $25,226. That's step three, and it matches yours to the cent. It made a Month column from the date. Your step four. One difference: it stored real dates shown as year and month, not text. A different route to the same three months. Here's its Summary sheet. It lists regions A to Z, like your PivotTable. That's step five, so compare by name. Its B2 is East in January, not North. The formula bar shows its SUMIFS: Revenue, matching region and month. Step six. One choice differs from yours. Its ranges stop at the last row of today's file. Yours use whole columns. We tried it in Excel. One more order below the last row, and its total stayed at $25,226. Now its Check sheet, step seven. It compares the grand total with a sum of the same rows, and says OK. Yours compares it with a total you typed in. A live sum moves with the data. So when that extra order came in, its Check still said OK. When we deleted an order, it said OK again. Your Check cell showed a number both times. If this file will grow, ask it for whole columns and a typed control total. Instead of a PivotTable, it added the table up a second way in code. That's its version of step eight. We compared its numbers with yours by code: all twenty match. Its takeaway: February was the strongest month, and North the biggest region at $9,224.50, about 37 percent of the total. North's share works out to 36.6 percent, so that holds. Step nine. One caution: its file stores formulas without results, so open it in Excel before you send it.",
       "elements": [
         {
           "kind": "checklist",
@@ -4254,51 +5889,246 @@
           }
         },
         {
+          "kind": "spreadsheet",
+          "columns": [
+            "Region",
+            "Jan 2026",
+            "Feb 2026",
+            "Mar 2026",
+            "Total"
+          ],
+          "rows": [
+            [
+              "East",
+              "1,156.50",
+              "1,346.50",
+              "1,430.00",
+              "3,933.00"
+            ],
+            [
+              "North",
+              "2,524.00",
+              "4,051.00",
+              "2,649.50",
+              "9,224.50"
+            ],
+            [
+              "South",
+              "2,112.00",
+              "3,011.00",
+              "2,035.00",
+              "7,158.00"
+            ],
+            [
+              "West",
+              "1,128.00",
+              "1,470.00",
+              "2,312.50",
+              "4,910.50"
+            ],
+            [
+              "Total",
+              "6,920.50",
+              "9,878.50",
+              "8,427.00",
+              "25,226.00"
+            ]
+          ],
+          "selected": "B2",
+          "formulas": {
+            "B2": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A2,Data!$F$2:$F$61,B$1)"
+          },
+          "highlights": [
+            {
+              "cells": [
+                "A2",
+                "A3",
+                "A4",
+                "A5"
+              ],
+              "color": "green",
+              "at": 1.6
+            },
+            {
+              "cells": [
+                "A2",
+                "B1"
+              ],
+              "color": "green",
+              "at": 7.7
+            }
+          ],
+          "caption": "Its Summary: regions A to Z, so B2 is East, Jan",
+          "at": 44.6,
+          "until": 60.4
+        },
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Region",
+            "Jan 2026",
+            "Feb 2026",
+            "Mar 2026",
+            "Total"
+          ],
+          "rows": [
+            [
+              "East",
+              "1,156.50",
+              "1,346.50",
+              "1,430.00",
+              "3,933.00"
+            ],
+            [
+              "North",
+              "2,524.00",
+              "4,051.00",
+              "2,649.50",
+              "9,224.50"
+            ],
+            [
+              "South",
+              "2,112.00",
+              "3,011.00",
+              "2,035.00",
+              "7,158.00"
+            ],
+            [
+              "West",
+              "1,128.00",
+              "1,470.00",
+              "2,312.50",
+              "4,910.50"
+            ],
+            [
+              "Total",
+              "6,920.50",
+              "9,878.50",
+              "8,427.00",
+              "25,226.00"
+            ]
+          ],
+          "selected": "B2",
+          "formulas": {
+            "B2": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A2,Data!$F$2:$F$61,B$1)"
+          },
+          "caption": "Its ranges stop at row 61. Yours use whole columns.",
+          "at": 60.4,
+          "until": 74.6
+        },
+        {
+          "kind": "spreadsheet",
+          "columns": [
+            "Item",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Grand total (Summary)",
+              "25226"
+            ],
+            [
+              "Sum of Data Revenue column",
+              "25226"
+            ],
+            [
+              "Difference",
+              "0"
+            ],
+            [
+              "Status",
+              "OK"
+            ]
+          ],
+          "selected": "B3",
+          "formulas": {
+            "B2": "=Summary!E6",
+            "B3": "=SUM(Data!E2:E61)"
+          },
+          "highlights": [
+            {
+              "cells": [
+                "B5"
+              ],
+              "color": "green",
+              "at": 6.9
+            }
+          ],
+          "caption": "Its Check: a live sum of the same rows",
+          "at": 74.6,
+          "until": 100.0
+        },
+        {
+          "kind": "compare",
+          "at": 88.8,
+          "until": 100.0,
+          "left": {
+            "label": "Your Check, +1 order",
+            "value": "50.00",
+            "color": "amber",
+            "sub": "L1 Step 7, B9"
+          },
+          "right": {
+            "label": "Its Check, +1 order",
+            "value": "OK",
+            "color": "green",
+            "sub": "tested in Excel"
+          }
+        },
+        {
           "kind": "checklist",
           "title": "What the AI did, continued",
-          "at": 44.6,
+          "at": 100.0,
           "items": [
             {
               "text": "Regions A to Z by month -> L1 Step 5",
               "state": "pass",
-              "at": 3.9
+              "at": 0.0
             },
             {
-              "text": "SUMIFS in each cell -> L1 Step 6",
+              "text": "SUMIFS to row 61 only -> L1 Step 6",
               "state": "pass",
-              "at": 11.6
+              "at": 0.0
             },
             {
-              "text": "Totals and Check = OK -> L1 Step 7",
+              "text": "Checks a live sum, not yours -> L1 Step 7",
               "state": "pass",
-              "at": 18.9
+              "at": 0.0
             },
             {
               "text": "Added it up again in code -> L1 Step 8",
               "state": "pass",
-              "at": 25.0
+              "at": 11.2
             },
             {
               "text": "Takeaway with numbers -> L1 Step 9",
               "state": "pass",
-              "at": 43.1
+              "at": 29.2
             }
           ]
+        },
+        {
+          "kind": "motion_text",
+          "text": "Ask for whole columns and a typed total",
+          "size": "small",
+          "color": "white",
+          "at": 100.0,
+          "until": 105.8
         },
         {
           "kind": "motion_text",
           "text": "20 of 20 numbers match yours",
           "size": "medium",
           "color": "green",
-          "at": 71.9,
-          "until": 88.5
+          "at": 113.5,
+          "until": 130.0
         },
         {
           "kind": "motion_text",
           "text": "Open it in Excel before you send it",
           "size": "small",
           "color": "white",
-          "at": 88.5
+          "at": 130.0
         }
       ]
     },
@@ -4532,17 +6362,17 @@
     },
     {
       "n": 2,
-      "title": "What the AI did when we asked for revenue by region",
+      "title": "How to read an AI's revenue table, step by step",
       "sections": [
         {
           "id": "c2-ai-map",
           "pass": "both",
-          "duration_s": 39,
-          "vo": "We handed an AI sixty rows of sales and asked for net revenue by region by month. Here's what it actually did, step by step. It added up the Revenue column and counted sixty rows and four regions. It kept the three refunds, because the question was net revenue. It flagged one row that repeats exactly, and asked before dropping it. It made a month from each date, then wrote one SUMIFS per cell. Last, it checked its grand total against the column's sum: $25,226, a difference of zero. All twenty of its numbers match the table built by hand.",
+          "duration_s": 43,
+          "vo": "Here's how to read an AI's spreadsheet work, step by step. We gave an AI sixty rows of sales and asked for net revenue by region by month. It added up the Revenue column and counted sixty rows and four regions. It kept the three refunds, because the question was net revenue. It flagged one row that repeats exactly, and asked before dropping it. It made a month from each date, then wrote one SUMIFS per cell. Last, it checked its grand total against the column's sum: $25,226, a difference of zero. All twenty of its numbers, totals included, match a table built by hand from the same file.",
           "elements": [
             {
               "kind": "motion_text",
-              "text": "What the AI actually did",
+              "text": "Read an AI's revenue table",
               "size": "huge",
               "color": "green",
               "at": 0,
@@ -4552,32 +6382,32 @@
               "kind": "checklist",
               "title": "What the AI did",
               "at": 3,
-              "until": 34.2,
+              "until": 35.4,
               "items": [
                 {
                   "text": "Added up Revenue: 60 rows",
                   "state": "pass",
-                  "at": 6.6
+                  "at": 7.8
                 },
                 {
                   "text": "Kept the 3 refunds (net)",
                   "state": "pass",
-                  "at": 11.6
+                  "at": 12.8
                 },
                 {
                   "text": "Flagged 1 exact repeat, asked",
                   "state": "pass",
-                  "at": 15.8
+                  "at": 17.0
                 },
                 {
                   "text": "Month from date, SUMIFS per cell",
                   "state": "pass",
-                  "at": 20.5
+                  "at": 21.6
                 },
                 {
                   "text": "Total - column sum = 0",
                   "state": "pass",
-                  "at": 25.5
+                  "at": 26.6
                 }
               ]
             },
@@ -4621,7 +6451,7 @@
                   "8,427.00"
                 ]
               ],
-              "caption": "Its table: all 20 numbers match yours",
+              "caption": "15 shown. All 20 match a hand-built table.",
               "highlights": [
                 {
                   "cells": [
@@ -4645,7 +6475,7 @@
                   "at": 0.3
                 }
               ],
-              "at": 34.2
+              "at": 35.4
             }
           ]
         }

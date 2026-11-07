@@ -10,7 +10,7 @@ Every prompt and reply below is copied by `tools/write_ai_run.py` from the files
 - A fresh, empty temp dir outside the repo (`%TEMP%/ajs-t01-<step>-*`). Level 2 dirs held nothing; the Level 3 dir held only `sales_q1.csv`.
 - `claude -p --model claude-opus-5-5 --safe-mode --setting-sources local --no-session-persistence --output-format stream-json --verbose`, prompt on stdin. `--safe-mode` turns off CLAUDE.md files, hooks, plugins, MCP servers and skills, and `--setting-sources local` skips user and project settings, so no repo or user instructions reach the model. The parent Claude session's environment variables were removed from the child.
 - Level 2 runs: `--tools ""` (no tools at all: a plain chat, like pasting into a chat AI).
-- Level 3 run: `--tools Read,Write,Edit,Bash --allowedTools "Read,Write,Edit,Bash(python:*),Bash(py:*)" --permission-mode dontAsk --permission-prompts none`. Anything outside that list was refused automatically.
+- Level 3 run: `--tools Read,Write,Edit,Bash --allowedTools "Read,Write,Edit,Bash(python:*),Bash(py:*)" --permission-mode dontAsk --permission-prompts none`. Pre-approved: the Read, Write and Edit tools, and shell (Bash) commands that start with `python` or `py`. Shell commands that only read also ran without being refused: calls 1 and 2 below ran `ls`, `head`, `wc`, `cat`, `sort` and `uniq` (call 1 also ran `py -3`). The transcript shows that they ran; we have not checked which Claude Code rule let them through. Two calls were refused automatically: call 3 (`mkdir` and writing a script into a folder outside its run dir) and call 6 (a search for LibreOffice with `where` and `ls`, then `py -3`). So "limited to Read, Write, Edit and Python" would be wrong: read-only shell commands were allowed too.
 - Effort level: the CLI default (not set; user settings not loaded). Default Claude Code system prompt (no custom system prompt).
 - Cost figures are what the CLI reported (`total_cost_usd`), for scale only.
 
@@ -261,10 +261,10 @@ Files are in the working folder:
 
 1. `Bash`: `cd "<run dir>" && ls -la && head -5 sales_q1.csv && wc -l sales_q1.csv && py -3 -c "`
 2. `Bash`: `cd "<run dir>" && cat sales_q1.csv | sort | uniq -d; cat -A sales_q1.csv | head -3`
-3. `Bash` **(refused by the sandbox)**: `mkdir -p "C:/Users/lionelke/AppData/Local/Temp/ajs-scripts" && cat > "C:/Users/lionelke/AppData/Local/Temp/ajs-scripts/build.py" <<'EOF'`
+3. `Bash` **(refused automatically)**: `mkdir -p "C:/Users/lionelke/AppData/Local/Temp/ajs-scripts" && cat > "C:/Users/lionelke/AppData/Local/Temp/ajs-scripts/build.py" <<'EOF'`
 4. `Write`: `<run dir>\build_summary.py`
 5. `Bash`: `cd "<run dir>" && py -3 build_summary.py . && cat summary.csv`
-6. `Bash` **(refused by the sandbox)**: `cd "<run dir>" && (where soffice 2>/dev/null; ls "/c/Program Files/LibreOffice/program/soffice.exe" 2>/dev/null); py -3 -c "`
+6. `Bash` **(refused automatically)**: `cd "<run dir>" && (where soffice 2>/dev/null; ls "/c/Program Files/LibreOffice/program/soffice.exe" 2>/dev/null); py -3 -c "`
 7. `Bash`: `cd "<run dir>" && py -3 -c "`
 8. `Edit`: `<run dir>\build_summary.py`
 9. `Edit`: `<run dir>\build_summary.py`
@@ -335,9 +335,10 @@ Files it left in its run dir (copied to `ai-output/`): build_summary.py, sales_q
 
 - Its Summary formulas, e.g. B2: `=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A2,Data!$F$2:$F$61,B$1)`. Its month cells are real dates (`2026-01-01 00:00:00`, format `yyyy-mm`), not text; its Summary header row holds the same dates shown as `mmm yyyy`, and `summary.csv` labels them Jan 2026, Feb 2026, Mar 2026.
 - It lists regions A to Z (East, North, South, West), the way a PivotTable does. The answer key lists North, South, East, West. The compare matches by name.
-- None of its 24 formula cells has a stored result (openpyxl writes formulas only), so the numbers above come from evaluating its formulas with our own evaluator, not from Excel. Opening the file in Excel is still a to-do (`NOTES.md`).
-- Two of its commands were refused by the sandbox: writing a script to a folder outside its run dir, and looking for LibreOffice to recalculate the workbook. It then wrote the script inside its run dir and checked the formulas by reading them back in Python.
-- It changed its own approach mid-run: the first build used a text "Month key" helper row; it then switched the Month column and headers to real dates. Its stated reason (in its final reply) is that Excel can read text like "2026-01" as a date inside a SUMIFS condition. We have not tested that claim in Excel, so the episode does not repeat it as fact.
+- None of its 24 formula cells has a stored result (openpyxl writes formulas only), so the compare above evaluates its formulas with our own evaluator. **Then we opened it in Excel** 16.0 build 20527.0 (`tools/excel_check.py` -> `data/excel_check.json`, on a copy): Summary E6 = 25,226.00, B2 (East, January) = 1,156.50, and the Check sheet shows 25226, 25226, 0, OK (B2 to B5; General format, so 0 rather than 0.00). Same numbers as the key.
+- What its fixed ranges mean, tested in Excel: with one more order (50.00) added in Data row 62, its Summary total stays 25,226.00 and its Check still says OK. With Data row 30 deleted, its ranges shrink to row 60, the total drops to 24,794.00, and its Check still says OK (difference 0). Its Check compares the grand total with a live `SUM(Data!E2:E61)` of the same rows, not with a typed control total, so it cannot see rows that are added below the range or deleted. The prompt did not ask for either, so this is how its workbook works, not a broken result.
+- Two of its commands were refused: writing a script to a folder outside its run dir, and looking for LibreOffice to recalculate the workbook. It then wrote the script inside its run dir and checked the formulas by reading them back in Python.
+- It changed its own approach mid-run: the first build used a text "Month key" helper row; it then switched the Month column and headers to real dates. Its stated reason (in its final reply) is that Excel can read text like "2026-01" as a date inside a SUMIFS condition, "which could make the formulas miss rows". We tested the Level 1 text-month method in Excel: text months from `TEXT()` matched against apostrophe headers give all 12 cells exactly ([2524, 4051, 2649.5] for North, and so on), so in this Excel the text method misses no rows. The episode does not repeat its claim.
 - It found one row repeated exactly (2026-01-19, East, Desk chair, 3, 447.00), kept both copies and asked whether to drop one. `make_data.py` confirms the repeat by code (`manual-key.md`, Step 2). It was not planted: the seeded draw produced it, and nobody had noticed it before this run.
 
 ---

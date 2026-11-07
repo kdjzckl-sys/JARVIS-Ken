@@ -82,10 +82,11 @@ def at(vo: str, phrase: str, offset: float = 0.0) -> float:
     """Seconds into the section where `phrase` starts, at 2.6 words/s."""
     w = words(vo)
     p = phrase.split()
-    for i in range(len(w) - len(p) + 1):
-        if [x.strip(".,:;!?\"'()").lower() for x in w[i:i + len(p)]] == [x.strip(".,:;!?\"'()").lower() for x in p]:
-            return round(i / WPS + offset, 1)
-    raise AssertionError(f"phrase not in VO: {phrase!r}")
+    norm = lambda xs: [x.strip(".,:;!?\"'()").lower() for x in xs]  # noqa: E731
+    hits = [i for i in range(len(w) - len(p) + 1) if norm(w[i:i + len(p)]) == norm(p)]
+    assert hits, f"phrase not in VO: {phrase!r}"
+    assert len(hits) == 1, f"phrase occurs {len(hits)} times in its VO, so its time is ambiguous: {phrase!r}"
+    return round(hits[0] / WPS + offset, 1)
 
 
 def dur(vo: str) -> float:
@@ -241,9 +242,10 @@ VO["l2-d"] = (
 )
 VO["l3-a"] = (
     "Level three. One handoff. This time the AI can open files and run code. It gets a folder with only the practice file in it. "
-    "The prompt restates your level one rules. Refunds count, because you want net revenue. Build the summary by region and month, "
-    "with totals. Use SUMIFS that point at the data, and add a Check sheet. Then write down every step: which column, how you got the month, how many rows, "
-    "what you did with negative rows, and your control total. That last part matters most. It turns the AI's work into "
+    "The full prompt is in the description. It restates your level one rules: refunds count, because you want net revenue. "
+    "Here's the core of it. Build the summary by region and month, with totals. Then write down every step: "
+    "which column, the month, how many rows, the negative rows, your control total, "
+    "and how you checked the total. That list matters most. It turns the AI's work into "
     "something you can read. It took about two minutes. Back came a workbook, the table as a CSV file, its steps, "
     "and its script. Plus one question for you."
 )
@@ -340,10 +342,10 @@ CHAT["l2-5"] = (
 )
 CHAT["l3"] = (
     cut(P["l3"], [
-        "In this folder is sales_q1.csv: one row per order for a made-up company, with Date, Region, Product, Units and Revenue. Refunds are rows with negative Revenue, and they count: I want net revenue.",
-        "Save summary.xlsx with three sheets: Data (the rows as given, plus a Month column), Summary (SUMIFS formulas that point at Data), and Check",
-        "Then write steps.md: what you did, as numbered steps in plain words.",
-    ], trail=True),
+        "Build a summary of net revenue by Region (rows) and month (columns) for January to March 2026, with row totals, column totals and a grand total.",
+        "Then write steps.md: what you did, as numbered steps in plain words. Include which column you added up, how you got the month, "
+        "how many rows and regions you found, how you treated the negative rows, your control total, and how you checked the grand total.",
+    ], lead=True, trail=True),
     cut(A["l3"], [
         "I've built the summary: **Q1 2026 net revenue is 25,226.00**, and the grand total matches the sum of the Revenue column with a difference of 0.00.",
         "- **Data:** there are 60 rows across 4 regions, all dated January to March 2026. The 3 refund rows (−686.00 in total) are kept as they are, so they reduce the totals.",
@@ -439,22 +441,25 @@ S.append({"id": "l1-a", "pass": "manual", "duration_s": dur(v), "vo": v, "elemen
 
 # ---------------- l1-b: step 2 (four checks) + step 3
 v = VO["l1-b"]
-t_two, t_three, t_four = at(v, "Two: Revenue"), at(v, "Three: look"), at(v, "Four: sort")
+t_two, t_three, t_four = at(v, "Two: Revenue"), at(v, "Three: look"), at(v, "Four: open")
+t_undo = at(v, "Then press Control Z")
 t_s3 = at(v, "Step three")
 by_rev = sorted(rows, key=lambda r: float(r[4]))
 dup_rows = key["exact_duplicates"][0]["grid_rows"]
 S.append({"id": "l1-b", "pass": "manual", "duration_s": dur(v), "vo": v, "elements": [
     card(2, 9, "Check the rows", "amber", 0),
-    {"kind": "motion_text", "text": "Region filter: East, North, South, West", "size": "medium", "color": "amber", "at": 1.2, "until": t_two},
+    {"kind": "motion_text", "text": "Data > Filter. Region: 4 names", "size": "medium", "color": "amber", "at": 1.2, "until": at(v, "You should see exactly")},
+    {"kind": "motion_text", "text": "East, North, South, West", "size": "medium", "color": "amber", "at": at(v, "You should see exactly"), "until": t_two},
     sheet(COLS, grid_data(), t_two, t_three, visible_rows=8, caption="Numbers sit on the right",
           highlights=[{"cells": col_cells("D", 2, 9) + col_cells("E", 2, 9), "color": "amber", "at": 0.5}]),
     sheet(COLS, grid_data(n_rows=12), t_three, t_four, visible_rows=12, caption="Rows 12 and 13 repeat exactly",
           highlights=[{"cells": [f"{c}{r}" for r in dup_rows for c in "ABCDE"], "color": "amber", "at": round(at(v, "There's one") - t_three, 1)}]),
-    sheet(COLS, grid_data(order=by_rev), t_four, t_s3, visible_rows=8, caption="Sorted smallest first: 3 refunds",
+    sheet(COLS, grid_data(order=by_rev), t_four, t_undo, visible_rows=8, caption="Revenue filter: smallest to largest",
           highlights=[{"cells": ["E2", "E3", "E4"], "color": "amber", "at": round(at(v, "Three rows are negative") - t_four, 1)}]),
+    sheet(COLS, grid_data(), t_undo, t_s3, visible_rows=8, caption="Ctrl+Z: back in the file's order"),
     card(3, 9, "Get your control total", "amber", t_s3),
     sheet(COLS, grid_data(), round(t_s3 + 1.2, 1), at(v, "Look at the status bar"), visible_rows=8, selected="E2",
-          highlights=[{"cells": col_cells("E", 2, 9), "color": "amber", "at": round(at(v, "press Control") - t_s3 - 1.2, 1)}],
+          highlights=[{"cells": col_cells("E", 2, 9), "color": "amber", "at": round(at(v, "then press Control Shift") - t_s3 - 1.2, 1)}],
           caption="E2, then Ctrl+Shift+Down"),
     {"kind": "motion_text", "text": "Status bar: Sum 25,226.00  Count 60", "size": "medium", "color": "amber", "at": at(v, "Look at the status bar")},
     l1_list([1], {2: at(v, "Step three"), 3: at(v, "Every total you build")}, t_two),
@@ -463,18 +468,22 @@ S.append({"id": "l1-b", "pass": "manual", "duration_s": dur(v), "vo": v, "elemen
 # ---------------- l1-c: step 4 + step 5
 v = VO["l1-c"]
 t_s5 = at(v, "Step five")
+t_refilter = at(v, "Now choose Data, Filter twice")
 S.append({"id": "l1-c", "pass": "manual", "duration_s": dur(v), "vo": v, "elements": [
     card(4, 9, "Add a Month column", "amber", 0),
-    sheet(COLS + ["Month"], grid_data(with_month=True), 1.2, t_s5, visible_rows=8, selected="F2",
+    sheet(COLS + ["Month"], grid_data(with_month=True), 1.2, t_refilter, visible_rows=8, selected="F2",
           formulas={"F2": '=TEXT(A2,"yyyy-mm")'},
           highlights=[{"cells": col_cells("F", 1, 9), "color": "amber", "at": round(at(v, "You'll see 2026-01") - 1.2, 1)}],
           caption="F2: TEXT turns the date into a month"),
+    sheet(COLS + ["Month"], grid_data(with_month=True), t_refilter, t_s5, visible_rows=8,
+          highlights=[{"cells": [f"{c}1" for c in "ABCDEF"], "color": "amber", "at": 0.5}],
+          caption="Data > Filter twice: Month gets a filter too"),
     card(5, 9, "Lay out the summary", "amber", t_s5),
     sheet(SUM_COLS, summary_rows(fill="none"), round(t_s5 + 1.2, 1), selected="B1", formula_bar="'2026-01",
           highlights=[{"cells": ["A2", "A3", "A4", "A5"], "color": "amber", "at": round(at(v, "Type the four regions") - t_s5 - 1.2, 1)},
                       {"cells": ["B1", "C1", "D1"], "color": "amber", "at": round(at(v, "Across row 1") - t_s5 - 1.2, 1)},
                       {"cells": ["E1", "A6"], "color": "amber", "at": round(at(v, "Then type Total") - t_s5 - 1.2, 1)}],
-          caption="Type '2026-01 so it stays text"),
+          caption="Type '2026-01: the ' keeps it as text"),
     l1_list([1, 2, 3], {4: t_s5, 5: at(v, "Then type Total") + 2.5}, 1.2),
 ]})
 
@@ -482,22 +491,26 @@ S.append({"id": "l1-c", "pass": "manual", "duration_s": dur(v), "vo": v, "elemen
 v = VO["l1-d"]
 t_fill = at(v, "Twelve cells")
 t_s7 = at(v, "Step seven")
+t_fmt = at(v, "Last, select B2")
 S.append({"id": "l1-d", "pass": "manual", "duration_s": dur(v), "vo": v, "elements": [
     card(6, 9, "Write one SUMIFS, fill it", "amber", 0),
-    sheet(SUM_COLS, summary_rows(fill="b2"), 1.2, t_fill, selected="B2", formulas={"B2": SUMIFS_B2},
+    sheet(SUM_COLS, summary_rows(fill="b2", raw=True), 1.2, t_fill, selected="B2", formulas={"B2": SUMIFS_B2},
           highlights=[{"cells": ["A2"], "color": "amber", "at": round(at(v, "The region always comes") - 1.2, 1)},
                       {"cells": ["B1"], "color": "amber", "at": round(at(v, "The month always comes") - 1.2, 1)}],
           caption="One formula in B2"),
-    sheet(SUM_COLS, summary_rows(fill="all"), t_fill, t_s7, selected="B2", formulas={"B2": SUMIFS_B2},
+    sheet(SUM_COLS, summary_rows(fill="all", raw=True), t_fill, t_s7, selected="B2", formulas={"B2": SUMIFS_B2},
           highlights=[{"cells": [f"{c}{r}" for r in range(2, 6) for c in "BCD"], "color": "amber", "at": 0}],
           caption="Filled right, then down: 12 cells"),
     card(7, 9, "Totals and a Check of 0", "amber", t_s7),
-    sheet(SUM_COLS, summary_rows(totals=True, control=True), round(t_s7 + 1.2, 1), selected="B9", formulas={"B9": "=E6-B8", "E6": "=SUM(E2:E5)"},
+    sheet(SUM_COLS, summary_rows(totals=True, control=True, raw=True), round(t_s7 + 1.2, 1), t_fmt, selected="B9", formulas={"B9": "=E6-B8", "E6": "=SUM(E2:E5)"},
           highlights=[{"cells": ["E2", "E3", "E4", "E5"], "color": "amber", "at": round(at(v, "In column E") - t_s7 - 1.2, 1)},
                       {"cells": ["B6", "C6", "D6", "E6"], "color": "amber", "at": round(at(v, "In row 6") - t_s7 - 1.2, 1)},
                       {"cells": ["B8"], "color": "amber", "at": round(at(v, "Now type your control") - t_s7 - 1.2, 1)},
                       {"cells": ["B9"], "color": "amber", "at": round(at(v, "In B9") - t_s7 - 1.2, 1)}],
           caption="Check = grand total - control total"),
+    sheet(SUM_COLS, summary_rows(totals=True, control=True), t_fmt, selected="B9", formulas={"B9": "=E6-B8"},
+          highlights=[{"cells": [f"{c}{r}" for r in range(2, 10) for c in "BCDE"], "color": "amber", "at": round(at(v, "press Control, Shift and 1") - t_fmt, 1)}],
+          caption="Ctrl+Shift+1: two decimals and commas"),
     l1_list([1, 2, 3, 4, 5], {6: t_fill, 7: at(v, "That zero is your proof")}, 1.2),
 ]})
 
@@ -536,10 +549,14 @@ t_s2 = at(v, "Step two is yours")
 S.append({"id": "l2-a", "pass": "ai", "duration_s": dur(v), "vo": v, "elements": [
     {"kind": "motion_text", "text": "Ask for a hint, an explanation, a check", "size": "medium", "color": "blue", "at": 0, "until": t_s1},
     card(1, 5, "Ask what to check first", "blue", t_s1),
-    chat("l2-1", round(t_s1 + 1.2, 1), t_s2),
+    chat("l2-1", round(t_s1 + 1.2, 1), t_run),
+    sheet(COLS, grid_data(order=by_rev), t_run, at(v, "It also suggests"), visible_rows=8, caption="All 60 rows, Revenue smallest first",
+          highlights=[{"cells": ["E2", "E3", "E4"], "color": "blue", "at": round(at(v, "three negative rows come up") - t_run, 1)}]),
+    sheet(COLS, grid_data(n_rows=12), at(v, "It also suggests"), t_s2, visible_rows=12, caption="Its duplicates check: rows 12 and 13",
+          highlights=[{"cells": [f"{c}{r}" for r in dup_rows for c in "ABCDE"], "color": "blue", "at": round(at(v, "That one applies") - at(v, "It also suggests"), 1)}]),
     {"kind": "checklist", "title": "Do this with the answer", "at": t_run, "until": t_s2, "items": [
         {"text": "Run its checks on all rows -> L1 Step 2", "state": "pass", "at": 0.5},
-        {"text": "Negative rows = refunds: keep them", "state": "pass", "at": round(at(v, "It also suggests") - t_run, 1)},
+        {"text": "3 refunds: the sum is already net", "state": "pass", "at": round(at(v, "Those are the refunds") - t_run, 1)},
         {"text": "Duplicates check fits: Jan 19 repeat", "state": "pass", "at": round(at(v, "That one applies") - t_run, 1)},
     ]},
     card(2, 5, "Control total: yours", "blue", t_s2),
@@ -597,17 +614,25 @@ S.append({"id": "lvl3", "pass": "both", "duration_s": 2, "vo": "", "elements": [
 
 v = VO["l3-a"]
 t_back = at(v, "Back came")
+t_core = at(v, "Here's the core of it")
 ai_rows = [[g] + [mc(T[g][m]) for m in M] + [mc(RT[g])] for g in key["pivot_row_order"]]
 ai_rows.append(["Total"] + [mc(CT[m]) for m in M] + [mc(GRAND)])
+assert AI_ROWS_SHOWN == ai_rows, "Excel's display of the AI's Summary differs from the key"
+AI_COLS = XC["Summary_shown_as"][0]
 S.append({"id": "l3-a", "pass": "both", "duration_s": dur(v), "vo": v, "elements": [
-    {"kind": "motion_text", "text": "One folder. One file. One prompt.", "size": "medium", "color": "green", "at": 0, "until": at(v, "The prompt restates")},
-    chat("l3", at(v, "The prompt restates"), t_back + 6),
-    sheet(["Region", "Jan 2026", "Feb 2026", "Mar 2026", "Total"], ai_rows, round(t_back + 6, 1),
+    {"kind": "motion_text", "text": "One folder. One file. One prompt.", "size": "medium", "color": "green", "at": 0, "until": t_core},
+    chat("l3", t_core, t_back + 6),
+    sheet(AI_COLS, AI_ROWS_SHOWN, round(t_back + 6, 1),
           highlights=[{"cells": ["E6"], "color": "green", "at": 0.6}], caption="The AI's Summary sheet, regions A to Z"),
 ]})
 
 v = VO["l3-b"]
-t_half = at(v, "Its Summary lists")
+t_sum = at(v, "Here's its Summary sheet")
+t_ranges = at(v, "One choice differs")
+t_check = at(v, "Now its Check sheet")
+t_cmp2 = at(v, "So when that extra order")
+t_ask = at(v, "If this file will grow")
+t_code = at(v, "Instead of a PivotTable")
 items_a = [
     ("Added up Revenue -> L1 Step 1", at(v, "That's your step one")),
     ("Rows, regions, refunds -> L1 Step 2", at(v, "It also found")),
@@ -616,20 +641,35 @@ items_a = [
     ("Month from Date (real dates) -> L1 Step 4", at(v, "A different route")),
 ]
 items_b = [
-    ("Regions A to Z by month -> L1 Step 5", at(v, "That's step five")),
-    ("SUMIFS in each cell -> L1 Step 6", at(v, "Step six")),
-    ("Totals and Check = OK -> L1 Step 7", at(v, "Step seven")),
+    ("Regions A to Z by month -> L1 Step 5", t_ask),
+    ("SUMIFS to row 61 only -> L1 Step 6", t_ask),
+    ("Checks a live sum, not yours -> L1 Step 7", t_ask),
     ("Added it up again in code -> L1 Step 8", at(v, "That's its version")),
     ("Takeaway with numbers -> L1 Step 9", at(v, "Step nine")),
 ]
+check_rows = [r for r in AI_CHECK_SHOWN[1:]]
 S.append({"id": "l3-b", "pass": "both", "duration_s": dur(v), "vo": v, "elements": [
-    {"kind": "checklist", "title": "What the AI did, step by step", "at": 0, "until": t_half,
+    {"kind": "checklist", "title": "What the AI did, step by step", "at": 0, "until": t_sum,
      "items": [{"text": t, "state": "pass", "at": a} for t, a in items_a]},
-    {"kind": "compare", "at": at(v, "Its control total"), "until": t_half,
+    {"kind": "compare", "at": at(v, "Its control total"), "until": t_sum,
      "left": {"label": "Your control total", "value": mc(CONTROL), "color": "amber", "sub": "L1 Step 3"},
      "right": {"label": "AI's control total", "value": "25,226.00", "color": "green", "sub": "its steps.md, step 6"}},
-    {"kind": "checklist", "title": "What the AI did, continued", "at": t_half,
-     "items": [{"text": t, "state": "pass", "at": round(a - t_half, 1)} for t, a in items_b]},
+    # The AI's Summary sheet is shown alone, so its 66-character formula fits the formula bar.
+    sheet(AI_COLS, AI_ROWS_SHOWN, t_sum, t_ranges, selected="B2", formulas={"B2": AI_B2},
+          highlights=[{"cells": ["A2", "A3", "A4", "A5"], "color": "green", "at": round(at(v, "It lists regions") - t_sum, 1)},
+                      {"cells": ["A2", "B1"], "color": "green", "at": round(at(v, "Its B2 is East") - t_sum, 1)}],
+          caption="Its Summary: regions A to Z, so B2 is East, Jan"),
+    sheet(AI_COLS, AI_ROWS_SHOWN, t_ranges, t_check, selected="B2", formulas={"B2": AI_B2},
+          caption="Its ranges stop at row 61. Yours use whole columns."),
+    sheet(AI_CHECK_SHOWN[0], check_rows, t_check, t_ask, selected="B3", formulas={"B2": "=Summary!E6", "B3": "=SUM(Data!E2:E61)"},
+          highlights=[{"cells": ["B5"], "color": "green", "at": round(at(v, "and says OK") - t_check, 1)}],
+          caption="Its Check: a live sum of the same rows"),
+    {"kind": "compare", "at": t_cmp2, "until": t_ask,
+     "left": {"label": "Your Check, +1 order", "value": f"{GROW_L1['B9_check']:,.2f}", "color": "amber", "sub": "L1 Step 7, B9"},
+     "right": {"label": "Its Check, +1 order", "value": GROW_AI["Check_B5_status"], "color": "green", "sub": "tested in Excel"}},
+    {"kind": "checklist", "title": "What the AI did, continued", "at": t_ask,
+     "items": [{"text": t, "state": "pass", "at": round(a - t_ask, 1)} for t, a in items_b]},
+    {"kind": "motion_text", "text": "Ask for whole columns and a typed total", "size": "small", "color": "white", "at": t_ask, "until": t_code},
     {"kind": "motion_text", "text": "20 of 20 numbers match yours", "size": "medium", "color": "green", "at": at(v, "We compared its numbers"),
      "until": at(v, "One caution")},
     {"kind": "motion_text", "text": "Open it in Excel before you send it", "size": "small", "color": "white", "at": at(v, "One caution")},
@@ -638,7 +678,7 @@ S.append({"id": "l3-b", "pass": "both", "duration_s": dur(v), "vo": v, "elements
 v = VO["recap"]
 S.append({"id": "recap", "pass": "outro", "duration_s": dur(v), "vo": v, "elements": [
     {"kind": "checklist", "title": "You can now", "at": 0, "items": [
-        {"text": "By hand: SUMIFS + a Check of 0", "state": "pass", "at": at(v, "By hand")},
+        {"text": "By hand: SUMIFS + a Check of 0", "state": "pass", "at": at(v, "By hand: one")},
         {"text": "With AI: hints and checks, you type", "state": "pass", "at": at(v, "With AI")},
         {"text": "Handed off: read its steps vs your 9", "state": "pass", "at": at(v, "Handed off")},
     ]},
@@ -674,7 +714,7 @@ t_end = at(v, "All twenty")
 c2_rows = [[g] + [mc(T[g][m]) for m in M] for g in key["pivot_row_order"]]
 c2_rows.append(["Total"] + [mc(CT[m]) for m in M])
 clip2 = {"id": "c2-ai-map", "pass": "both", "duration_s": dur(v), "vo": v, "elements": [
-    {"kind": "motion_text", "text": "What the AI actually did", "size": "huge", "color": "green", "at": 0, "until": 3},
+    {"kind": "motion_text", "text": "Read an AI's revenue table", "size": "huge", "color": "green", "at": 0, "until": 3},
     {"kind": "checklist", "title": "What the AI did", "at": 3, "until": t_end, "items": [
         {"text": "Added up Revenue: 60 rows", "state": "pass", "at": round(at(v, "It added up") - 3, 1)},
         {"text": "Kept the 3 refunds (net)", "state": "pass", "at": round(at(v, "It kept the three") - 3, 1)},
@@ -682,7 +722,7 @@ clip2 = {"id": "c2-ai-map", "pass": "both", "duration_s": dur(v), "vo": v, "elem
         {"text": "Month from date, SUMIFS per cell", "state": "pass", "at": round(at(v, "It made a month") - 3, 1)},
         {"text": "Total - column sum = 0", "state": "pass", "at": round(at(v, "Last, it checked") - 3, 1)},
     ]},
-    sheet(["Region", "Jan 2026", "Feb 2026", "Mar 2026"], c2_rows, t_end, caption="Its table: all 20 numbers match yours",
+    sheet(["Region", "Jan 2026", "Feb 2026", "Mar 2026"], c2_rows, t_end, caption="15 shown. All 20 match a hand-built table.",
           highlights=[{"cells": [f"{c}{r}" for r in range(2, 7) for c in "BCD"], "color": "green", "at": 0.3}]),
 ]}
 
@@ -695,7 +735,7 @@ scenes = {
     "sections": S,
     "clips": [
         {"n": 1, "title": "One SUMIFS formula fills a whole summary table", "sections": [clip1]},
-        {"n": 2, "title": "What the AI did when we asked for revenue by region", "sections": [clip2]},
+        {"n": 2, "title": "How to read an AI's revenue table, step by step", "sections": [clip2]},
     ],
 }
 (EP / "scenes.json").write_text(json.dumps(scenes, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
