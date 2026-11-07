@@ -2,7 +2,7 @@
 source_id: 2026-11-06-from-siloed-algorithms-to-compliance-first-agentic-platforms
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-06-from-siloed-algorithms-to-compliance-first-agentic-platforms.md
 queued: 2026-11-06 19:30:23
-status: pending
+status: ingested
 ---
 
 # Brief: Compliance-First Agentic Architecture for Hospital AI

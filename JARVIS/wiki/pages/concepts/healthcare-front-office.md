@@ -2,8 +2,8 @@
 title: Healthcare front-office (independent practice segment)
 type: concept
 created: 2026-05-20
-last_updated: 2026-10-27
-sources: [2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-28-making-clinical-language-models-auditable-concept-guided-fin, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex, 2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar, 2026-09-16-fairness-at-every-intersection-uncovering-and-mitigating-int, 2026-10-08-a-case-study-in-assuring-ai-written-software, 2026-10-27-healthagentbench-a-unified-benchmark-suite-of-realistic-agen]
+last_updated: 2026-11-06
+sources: [2026-11-06-from-siloed-algorithms-to-compliance-first-agentic-platforms, 2026-05-19-mercedes-healthcare-front-office-wedge, 2026-05-19-bmw-healthcare-front-office-leads, 2026-05-19-aston-healthcare-front-office-linkedin, 2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro, 2026-08-28-making-clinical-language-models-auditable-concept-guided-fin, 2026-09-07-a-structured-debate-mixture-of-agents-framework-for-complex, 2026-09-15-k-bench-a-clinically-calibrated-benchmark-for-evaluating-lar, 2026-09-16-fairness-at-every-intersection-uncovering-and-mitigating-int, 2026-10-08-a-case-study-in-assuring-ai-written-software, 2026-10-27-healthagentbench-a-unified-benchmark-suite-of-realistic-agen]
 tags: [auctus, healthcare, gtm, sub-vertical]
 status: draft
 ---
@@ -54,6 +54,12 @@ The Auctus marketing rules for this segment are in [[auctus-marketing-rules]].
 
 - **Henry J. Austin Health Center (Trenton, NJ FQHC).** Open Call Center Patient Service Rep posting whose JD explicitly says "utilizes automated computer software to schedule appointments." Named DM: Nora Brown (Dir. Patient Access). Source: [[2026-05-19-bmw-healthcare-front-office-leads]]. *(Time-bounded — verify still live before outreach.)*
 
+## Enterprise hospital tier
+
+The existing wiki focus is on **independent physician practices (5–25 providers) and FQHCs** — the small-end wedge Auctus is entering. arXiv:2608.06112 ([[2026-11-06-from-siloed-algorithms-to-compliance-first-agentic-platforms]]) describes the **enterprise hospital tier**: large hospital systems adopting AI for clinical, operational, and financial workflows. These are the same institutions rolling up the independent practices in the pool-shrinking dynamic noted above.
+
+Key distinction: enterprise hospital AI fails at the **governance layer** (70-80% pilot failure rate, uncited), not at capability. The compliance-first agentic platform architecture — Agent Orchestration + Compliance/Policy layer (policy-as-code for HIPAA, GDPR, EU AI Act) + Privacy-Preserving Data Fabric (federated learning, differential privacy) — is the proposed fix. Auctus's current wedge is below this tier; the architecture context matters for understanding where the wedge sits in the larger market. See [[hospital-ai-governance-architecture]].
+
 ## Sources
 
 - [[2026-08-26-strokeguard-a-multi-agent-guided-system-for-prehospital-stro]] — StrokeGuard (arXiv:2608.24555); real-world multi-agent deployment in prehospital stroke screening for non-clinical users; validates dual-channel agent architecture (formal assessment vs. procedural guidance) in a clinical workflow context; MATES-9 UX evaluation; 23.8% relative improvement vs. paper FAST form. Auctus delivery checklist surface #25.
@@ -63,12 +69,14 @@ The Auctus marketing rules for this segment are in [[auctus-marketing-rules]].
 ## Related
 
 - [[auctus-systems-and-ops]] — the venture this sub-vertical serves
+- [[hospital-ai-governance-architecture]] — enterprise hospital tier; compliance-first three-layer architecture pattern for the larger market these practices are being rolled into
 - [[gtm]] — outbound / sales-led / founder-led patterns at the wedge scale
 - [[auctus-marketing-rules]] — how to write to this audience
 - [[hudson-county-real-estate]] — sister sub-vertical (second wedge)
 - [[llm-mental-health-safety]] — evaluation domain for LLMs in high-risk mental health conversations; K-Bench is the benchmark entity
 - [[k-bench]] — benchmark entity for LLM mental health safety evaluation
 - [[2026-09-16-fairness-at-every-intersection-uncovering-and-mitigating-int]] — arXiv:2412.00606v2; intersectional subgroup bias in multimodal EHR-based clinical AI (MIMIC-Eye1 + MIMIC-IV ED); load-bearing: single-attribute mitigation is statistically invalid at intersectional subgroup cells; multimodal EHR inputs require per-modality fairness analysis before shipping; [[intersectional-bias]] founding source; Auctus delivery surface #64; paper #138 in JARVIS cluster.
+- [[2026-11-06-from-siloed-algorithms-to-compliance-first-agentic-platforms]] — arXiv:2608.06112v2; compliance-first multi-layered agentic platform for enterprise hospital AI; three-layer architecture (Orchestration + Policy + Data Fabric); 70-80% pilot failure rate claim (uncited in source). Auctus delivery surface #138. Paper #213 in JARVIS cluster.
 - [[2026-05-19-mercedes-healthcare-front-office-wedge]] — the wedge thesis
 - [[2026-05-19-bmw-healthcare-front-office-leads]] — the named-account list
 - [[2026-05-19-aston-healthcare-front-office-linkedin]] — the LinkedIn content

@@ -30,6 +30,28 @@ T = key["table_cents"]
 RT, CT = key["row_totals_cents"], key["col_totals_cents"]
 GRAND, CONTROL = key["grand_total_cents"], key["control_total_cents"]
 
+# Real Excel (tools/excel_check.py -> data/excel_check.json): every Level 1 number, the AI's workbook and the
+# "what if the file changes" tests. The build refuses to run if Excel disagrees with the answer key.
+XL = json.loads((EP / "data" / "excel_check.json").read_text(encoding="utf-8"))
+XA, XB, XC = XL["A_level1_fresh_copy"], XL["B_solved_file"], XL["C_ai_workbook"]
+assert "aborted" not in XL, "Excel check did not run"
+assert XA["step6_B2_D5_values"] == [[T[g][m] / 100 for m in M] for g in R], "Excel Step 6 != key"
+assert XA["step7_E2_E6_values"] == [RT[g] / 100 for g in R] + [GRAND / 100] and XA["step7_B9_value"] == 0
+assert XA["step3_E2_E61"]["SUM"] * 100 == CONTROL and XA["step3_E2_E61"]["COUNTA (status bar Count)"] == 60
+assert XA["step8_grand_total"] * 100 == GRAND and XA["step8_values_function"] == "Sum"
+assert XA["l2_step3_spot_check_west_2026_03"]["SUBTOTAL_109 (status bar Sum of visible cells)"] * 100 == T["West"]["2026-03"]
+assert XA["step4_filter_range_after_toggling_twice"] == "$A$1:$F$61"
+assert XB["B9"] == 0 and XB["B2"] * 100 == T["North"]["2026-01"]
+assert XC["Check_values"] == [GRAND / 100, CONTROL / 100, 0, "OK"]
+assert XL["sort"]["negative_rows_at_top"] == 3
+AI_B2 = XC["Summary_B2_formula"]
+AI_ROWS_SHOWN = [r for r in XC["Summary_shown_as"][1:]]  # Excel's own display text, regions A to Z
+AI_CHECK_SHOWN = XC["Check_shown_as"]
+GROW_AI, GROW_L1 = XC["after_adding_one_order_below_row_61"], XB["after_adding_one_order_below_row_61"]
+DEL_AI, DEL_L1 = XC["after_deleting_data_row_30"], XB["after_deleting_data_row_30"]
+assert GROW_AI["Summary_E6"] * 100 == GRAND and GROW_AI["Check_B5_status"] == "OK" and GROW_L1["B9_check"] == 50
+assert DEL_AI["Check_B5_status"] == "OK" and DEL_AI["Check_B4_difference"] == 0 and DEL_L1["B9_check"] != 0
+
 
 def mc(c: int) -> str:
     s = "-" if c < 0 else ""
@@ -85,23 +107,29 @@ def grid_data(n_rows=None, with_month=False, order=None):
 COLS = ["Date", "Region", "Product", "Units", "Revenue"]
 
 
-def summary_rows(fill="all", totals=False, control=False, order=R, labels_total="Total"):
+RAW = {r[0]: r[1:] for r in XA["step7_shown_as_unformatted"][1:]}  # Excel's display before Step 7's number format
+
+
+def summary_rows(fill="all", totals=False, control=False, order=R, labels_total="Total", raw=False):
+    """raw=True draws what a fresh Excel sheet shows before Step 7's Ctrl+Shift+! (General format: 2524, 2649.5),
+    read from Excel itself (data/excel_check.json). raw=False draws the formatted sheet (2,524.00)."""
     out = []
     for g in order:
+        cells = RAW[g] if raw else [mc(T[g][m]) for m in M] + [mc(RT[g])]
         if fill == "none":
             out.append([g, "", "", "", ""])
         elif fill == "b2":
-            out.append([g, mc(T[g]["2026-01"]) if g == order[0] else "", "", "", ""])
+            out.append([g, cells[0] if g == order[0] else "", "", "", ""])
         else:
-            out.append([g] + [mc(T[g][m]) for m in M] + [mc(RT[g]) if totals else ""])
+            out.append([g] + cells[:3] + [cells[3] if totals else ""])
     if fill == "all" and totals:
-        out.append([labels_total] + [mc(CT[m]) for m in M] + [mc(GRAND)])
+        out.append([labels_total] + (RAW["Total"] if raw else [mc(CT[m]) for m in M] + [mc(GRAND)]))
     else:
         out.append([labels_total, "", "", "", ""])
     if control:
         out.append(["", "", "", "", ""])
-        out.append(["Control", mc(CONTROL), "", "", ""])
-        out.append(["Check", mc(GRAND - CONTROL), "", "", ""])
+        out.append(["Control", f"{CONTROL // 100}" if raw else mc(CONTROL), "", "", ""])
+        out.append(["Check", XA["step7_B9_shown_as"] if raw else mc(GRAND - CONTROL), "", "", ""])
     return out
 
 
@@ -118,7 +146,7 @@ VO["open"] = (
     "The practice file is in the description, so you can follow along."
 )
 VO["l1-a"] = (
-    "Searches for AI help in Excel are rising fast. Searches for the skill itself are falling, but there are still far more of them. "
+    "Searches for Copilot in Excel are rising fast. Searches for the skill itself are falling, but there are still far more of them. "
     "So that's where we start. "
     "Open the practice file. The sheet is called Data. Each row is one order: a date, a region, a product, units, and revenue. "
     "Sixty rows, January to March. "
@@ -129,12 +157,15 @@ VO["l1-a"] = (
 )
 VO["l1-b"] = (
     "Step two: check the rows before you trust them. Four quick checks. "
-    "One: open the Region filter. You should see exactly four names: East, North, South and West. No typos, no extra spaces. "
+    "One: click any cell in the data, then choose Data, Filter. Open the Region filter. "
+    "You should see exactly four names: East, North, South and West. No typos, no extra spaces. "
     "Two: Revenue should line up on the right side of its cells. That means Excel reads it as numbers, not text. "
     "Three: look for rows that repeat exactly. The file is sorted by date, so a repeat sits right under its twin. "
     "There's one: January 19, East, a desk chair, $447. With no order ID, you can't tell a second order from a double entry. "
     "Keep it, and make a note to ask. "
-    "Four: sort Revenue smallest first. Three rows are negative. Those are refunds, and they stay in. Net means sales minus refunds. "
+    "Four: open the Revenue filter and sort smallest to largest. Three rows are negative. "
+    "Those are refunds, and they stay in. Net means sales minus refunds. "
+    "Then press Control Z to undo the sort, so the rows go back to the file's order. "
     "Step three: get your control total. Click E2, then press Control, Shift and the down arrow to select every revenue value. "
     "Look at the status bar at the bottom. Sum: $25,226. Count: 60. Write both down. "
     "Every total you build later has to match this number."
@@ -144,9 +175,10 @@ VO["l1-c"] = (
     "You can read the exact formula in the formula bar. Then double-click the small square at the corner of the cell to fill it down. "
     "You'll see 2026-01, 2026-02 and 2026-03. Why text? Every order in the same month now carries the same label, "
     "and that label is what your formula will match. "
+    "Now choose Data, Filter twice, to turn the filter off and on. That way it covers the new Month column too. "
     "Step five: lay out the summary. Add a new sheet and name it Summary. Type the four regions down column A, from A2 to A5. "
     "Across row 1, type the three months, exactly as the Month column shows them. "
-    "One catch: Excel likes to turn 2026-01 into a date. Type an apostrophe first, and it stays text. "
+    "Type an apostrophe first. It tells Excel to keep each month as plain text, like the Month column. "
     "Then type Total at the end of row 1, and under the last region."
 )
 VO["l1-d"] = (
@@ -158,7 +190,8 @@ VO["l1-d"] = (
     "Step seven: add totals and the tie-out. In column E, add up each row. In row 6, add up each column. "
     "E6 is your grand total: $25,226. Now type your control total into B8. In B9, subtract B8 from E6. It reads zero. "
     "That zero is your proof. If it ever isn't zero, go back. Step two finds missing or text rows. "
-    "Step four finds months that didn't match."
+    "Step four finds months that didn't match. "
+    "Last, select B2 to E9 and press Control, Shift and 1. Now every number shows two decimals and commas."
 )
 VO["l1-e"] = (
     "Step eight: build the same table as a PivotTable. Click any cell in Data. Choose Insert, then PivotTable, then New Worksheet. "
@@ -176,8 +209,9 @@ VO["l2-a"] = (
     "Don't ask for the whole job, because then you don't learn it. "
     "Step one goes with level one, steps one and two. Paste the header and the first ten rows. Ask what to add up, "
     "what to group by, and what to check first. Tell it not to build the summary. Here's the real reply. "
-    "Add up Revenue. Group by Region and a month made from Date. Then a sharp point: every sample row is units times a list price, "
-    "so it can't tell if Revenue is net. Check how refunds show up. Now run each check yourself, on all sixty rows. "
+    "Add up Revenue. Group by Region and a month made from Date. Then a sharp point: every sample row is units times a list price. "
+    "So it suspects Revenue is gross, and tells you to check how refunds show up. Now run each check yourself, on all sixty rows. "
+    "Sort the full file by Revenue, and three negative rows come up. Those are the refunds, so the column's sum is already net of them. "
     "It also suggests a duplicates check. That one applies here, and finds the January 19 repeat. "
     "Step two is yours, no AI. Get the control total yourself. Everything after it gets checked against it, so you never hand it off."
 )
@@ -185,7 +219,8 @@ VO["l2-b"] = (
     "Step three helps with level one, steps four to six. Tell the AI exactly where things live: Region in B, Revenue in E, "
     "Month in F, and how the Summary sheet is laid out. Ask for the one formula for B2, explained in plain words, "
     "with where the dollar signs go. Here's what came back: the same SUMIFS you built by hand, then one plain line for each part. "
-    "It even warns that Excel can turn 2026-01 into a date. Now the important part. Type the formula yourself. Don't paste it. "
+    "It also says Excel sometimes turns 2026-01 into a date. In our test it stayed text, but the apostrophe makes sure. "
+    "Now the important part. Type the formula yourself. Don't paste it. "
     "Say each part out loud as you type. Fill it right and down. Then spot-check one cell. Filter Data to West and March, "
     "select the Revenue cells, and read the Sum in the status bar: $2,312.50. It matches D5."
 )
@@ -206,8 +241,8 @@ VO["l2-d"] = (
 )
 VO["l3-a"] = (
     "Level three. One handoff. This time the AI can open files and run code. It gets a folder with only the practice file in it. "
-    "The prompt restates your level one rules. Refunds count, because you want net revenue. Build the Summary with SUMIFS "
-    "that point at the data, and a Check sheet. Then write down every step: which column, how you got the month, how many rows, "
+    "The prompt restates your level one rules. Refunds count, because you want net revenue. Build the summary by region and month, "
+    "with totals. Use SUMIFS that point at the data, and add a Check sheet. Then write down every step: which column, how you got the month, how many rows, "
     "what you did with negative rows, and your control total. That last part matters most. It turns the AI's work into "
     "something you can read. It took about two minutes. Back came a workbook, the table as a CSV file, its steps, "
     "and its script. Plus one question for you."
@@ -218,9 +253,16 @@ VO["l3-b"] = (
     "reduce the totals. It also found the January 19 repeat, kept both rows, and asked you whether to drop one. "
     "That's your step two. Its control total is $25,226. That's step three, and it matches yours to the cent. "
     "It made a Month column from the date. Your step four. One difference: it stored real dates shown as year and month, "
-    "not text. A different route to the same three months. Its Summary lists regions A to Z, like your PivotTable. "
-    "That's step five, so compare by name. Click B2 and you'll see a SUMIFS over Revenue, matching region and month. Step six. "
-    "Its Check sheet subtracts the column's sum from the grand total, and it works out to OK. Step seven. "
+    "not text. A different route to the same three months. "
+    "Here's its Summary sheet. It lists regions A to Z, like your PivotTable. That's step five, so compare by name. "
+    "Its B2 is East in January, not North. The formula bar shows its SUMIFS: Revenue, matching region and month. Step six. "
+    "One choice differs from yours. Its ranges stop at the last row of today's file. Yours use whole columns. "
+    "We tried it in Excel. One more order below the last row, and its total stayed at $25,226. "
+    "Now its Check sheet, step seven. It compares the grand total with a sum of the same rows, and says OK. "
+    "Yours compares it with a total you typed in. A live sum moves with the data. "
+    "So when that extra order came in, its Check still said OK. When we deleted an order, it said OK again. "
+    "Your Check cell showed a number both times. "
+    "If this file will grow, ask it for whole columns and a typed control total. "
     "Instead of a PivotTable, it added the table up a second way in code. That's its version of step eight. "
     "We compared its numbers with yours by code: all twenty match. Its takeaway: February was the strongest month, and North "
     "the biggest region at $9,224.50, about 37 percent of the total. North's share works out to 36.6 percent, so that holds. "
@@ -243,11 +285,12 @@ CLIP_VO["c1"] = (
     "Step four: add a total, and subtract your column's sum. It should read zero."
 )
 CLIP_VO["c2"] = (
-    "We handed an AI sixty rows of sales and asked for net revenue by region by month. Here's what it actually did, step by step. "
+    "Here's how to read an AI's spreadsheet work, step by step. "
+    "We gave an AI sixty rows of sales and asked for net revenue by region by month. "
     "It added up the Revenue column and counted sixty rows and four regions. It kept the three refunds, because the question "
     "was net revenue. It flagged one row that repeats exactly, and asked before dropping it. It made a month from each date, "
     "then wrote one SUMIFS per cell. Last, it checked its grand total against the column's sum: $25,226, a difference of zero. "
-    "All twenty of its numbers match the table built by hand."
+    "All twenty of its numbers, totals included, match a table built by hand from the same file."
 )
 
 # ---------------------------------------------------------------- chat excerpts (verbatim cuts)

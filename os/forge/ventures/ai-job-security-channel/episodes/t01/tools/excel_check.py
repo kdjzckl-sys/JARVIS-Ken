@@ -214,6 +214,11 @@ def main() -> None:
         A["step8_row_order"] = [r[0] for r in grid if r[0] in ("East", "North", "South", "West")]
         gt_row = next(r for r in grid if r[0] == "Grand Total")
         A["step8_grand_total"] = gt_row[-1]
+        A["step8_pivot_shown_as"] = texts(p, pt.TableRange1.Address)
+        # Step 7's last line: Ctrl+Shift+! applies the Number format with two decimals and a thousands separator
+        # (Microsoft's shortcut list). COM cannot press keys, so the same format string is applied here.
+        s.Range("B2:E9").NumberFormat = "#,##0.00"
+        A["step7_shown_as_after_number_format"] = texts(s, "A1:E9")
         res["A_level1_fresh_copy"] = A
         wb.Close(False)
 
