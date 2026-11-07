@@ -104,7 +104,7 @@ Microsoft's Autopilot also takes instructions: "Give it a name, a role and a goa
   - 2025-05-29: Slack limits non-Marketplace apps (W38).
   - Stripe closed Connect extensions to new builds (date not on the page) (W35).
   - Google's 12-month assessment is unchanged since 2019 (W31, via R3).
-- PITCH.md: "Why now. UNKNOWN." (R1)
+- PITCH.md (v1): "Why now. UNKNOWN." (R1)
 
 ## 7. The founder (repo files only)
 
@@ -192,14 +192,14 @@ Not shown: real speech capture; how the transcript becomes rules (only the keywo
 W1 https://claude.com/product/claude-duet · W2 https://www.producthunt.com/products/april/launches · W3 https://superhuman.com/ai · W4 https://blog.superhuman.com/superhuman-ai-feature-showcase/ · W5 https://www.shortwave.com/pricing · W6 https://www.shortwave.com/ · W7 https://www.lindy.ai/pricing · W8 https://www.lindy.ai · W9 https://cora.computer · W10 https://www.fyxer.com/pricing · W11 https://town.com/ · W12 https://www.producthunt.com/products/town · W13 https://fortune.com/2026/06/03/towns-ai-assistants-andreessen-horowitz-forerunner-55-million/ (search title only) · W14 https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/ · W15 https://www.androidauthority.com/gmail-help-me-write-voice-prompts-instant-polish-3432525 (search summary) · W16 https://chatgpt.com/features/agent/ · W17 https://beginnersinai.org/chatgpt-custom-gpts/ (secondary) · W18 https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition · W19 https://community.brave.com/t/years-of-brave-failing-google-voice-search-with-no-internet-connection-error/395749/2 (secondary) · W20 https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API · W21 https://groups.google.com/a/chromium.org/g/blink-dev/c/VNOok2dbmHM · W22 https://learn.microsoft.com/en-us/microsoft-edge/web-platform/speech-recognition-api · W23 https://webkit.org/blog/11648/new-webkit-features-in-safari-14-1/ · W24 https://www.apple.com/legal/privacy/data/en/ask-siri-dictation/ · W25 https://developer.apple.com/forums/thread/690575 · W26 https://www.yaps.ai/blog/is-voice-typing-private (vendor, secondary) · W27 https://platform.claude.com/docs/en/api/messages · W28 https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile · W29 https://developers.google.com/workspace/gmail/api/auth/scopes · W30 https://developers.google.com/workspace/calendar/api/auth · W31 https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification · W32 https://developers.google.com/identity/protocols/oauth2 · W33 https://docs.stripe.com/connect/oauth-reference · W34 https://docs.stripe.com/connect/oauth-changes-for-standard-platforms · W35 https://docs.stripe.com/building-extensions · W36 https://docs.stripe.com/stripe-apps/reference/permissions · W37 https://docs.slack.dev/reference/scopes/channels.history · W38 https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps · W39 https://appdefensealliance.dev/casa
 
 **Repo**
-R1 `council/2026-11-07/PITCH.md` · R2 `council/2026-11-07/RUN.md` · R3 `council/2026-10-29/FACTS.md` · R4 `council/2026-10-29/VERDICT.md` · R5 `os/forge/ventures/registry.json` (keel status 2026-11-07) · R6 `compass.md` · R7 `os/forge/audits/2026-11-07-keel-phone-deploy-gate.md` · R8 `keel/founder-test/TEST.md` · R9 `keel/prototype/voice/index.html` · R10 `keel/marketing/research/competitor-gtm.md` · R11 `keel/marketing/research/voice-of-customer.md` · R12 `keel/competitors/2026-11-06-bundled.md` · R13 `keel/competitors/2026-11-06-startups.md` · R14 `keel/marketing/REVIEW.md` · R15 `JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md` · R16 `journal/daily/2026-11-07.md` · R17 `keel/workflows/keel-webapp-brand-build.js` (line 15) · R18 `CLAUDE.md` §8 · R19 `decisions/` (grep "keel": 0 files) · R20 `os/forge/ventures/council/council.json`
+R1 `council/2026-11-07/PITCH.md` (v1 text when §1–9 were written; now v2) · R2 `council/2026-11-07/RUN.md` · R3 `council/2026-10-29/FACTS.md` · R4 `council/2026-10-29/VERDICT.md` · R5 `os/forge/ventures/registry.json` (keel status 2026-11-07) · R6 `compass.md` · R7 `os/forge/audits/2026-11-07-keel-phone-deploy-gate.md` · R8 `keel/founder-test/TEST.md` · R9 `keel/prototype/voice/index.html` · R10 `keel/marketing/research/competitor-gtm.md` · R11 `keel/marketing/research/voice-of-customer.md` · R12 `keel/competitors/2026-11-06-bundled.md` · R13 `keel/competitors/2026-11-06-startups.md` · R14 `keel/marketing/REVIEW.md` · R15 `JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md` · R16 `journal/daily/2026-11-07.md` · R17 `keel/workflows/keel-webapp-brand-build.js` (line 15) · R18 `CLAUDE.md` §8 · R19 `decisions/` (grep "keel": 0 files) · R20 `os/forge/ventures/council/council.json`
 
 These are the distinct UNSOURCED claims:
 1. What founders use instead, by count.
 2. The Chrome stable version that ships `processLocally`.
 3. Safari's web-API audio destination.
 4. Keyboard dictation reaching a page as text.
-5. The `calendar.readonly` classification.
+5. The `calendar.readonly` classification. This one now has a secondary source; see A3.
 6. A current CASA price.
 7. Stripe App install review.
 8. The 100K–200K buyer segment.
@@ -207,4 +207,68 @@ These are the distinct UNSOURCED claims:
 10. Speech-to-text cost per user.
 11. A failed voice-programmed assistant.
 
-Sources: 59 cited, 11 UNSOURCED.
+Sources (§1–9): 59 cited, 11 UNSOURCED.
+
+---
+
+## Addendum, PITCH v2 (2026-11-07)
+
+This addendum was read against PITCH.md v2 (R1) and USE-CASES.md (R21). New web sources are N1–N22, all read 2026-11-07. It holds facts only.
+
+### A1. Products where you build your own assistant by conversation
+
+| Product | Setup by voice? | Mail and calendar | Acts alone, or drafts | Several at once | Price | Source |
+|---|---|---|---|---|---|---|
+| **ChatGPT GPT Builder / custom GPTs** | The builder runs as a chat conversation (secondary). OpenAI hasn't confirmed voice setup; its help pages returned 403 (`UNSOURCED`). | Gmail, Google Calendar and Contacts connectors reported from 2025-08 (secondary). One source says a GPT can't use both Actions and Apps. | ChatGPT Work runs scheduled and triggered tasks and "checks in when judgment or approval matters" (W16). Whether sends need approval is "inconsistent across sources" (via R12). | Yes, there is a "My GPTs" list (secondary) | The builder needs a paid plan. Plus is $20 (secondary). | W16, W17, N4 |
+| **Gemini Gems** | No. You click "New Gem" and enter "a name and instructions", with optional Knowledge files. | The page names Drive files only. Gmail and Calendar aren't mentioned (`UNSOURCED`). | Chat only, as the page describes it | Yes, a "My Gems" list | The page doesn't say which plans. AI Plus $4.99, Pro $19.99, Ultra $99.99+ (via R12). The page also says "Gems will soon transition to skills" and that from November 2026 Gems "will go away on personal Google accounts". | N1 |
+| **Claude Projects + instructions** | Setup is typed instructions plus knowledge files. Voice mode is on every plan but isn't described as a way to set up a project. | Connectors are on every plan; the pricing page doesn't name Gmail or Calendar. The Gmail connector can draft and send behind approval (competitor blogs, via R12). | Chat. Sending needs approval by default (via R12). | Yes. Free allows up to 5 projects; paid plans state no limit. | Free. Pro $20/mo ($17 annual). Max $100. Ultra $200. Team $20–25 per seat. | N2, N3 |
+| **Claude Duet** | **Yes**: "through text or voice" (W1) | Gmail, Calendar, Slack and 6,000+ connectors | It watches on its own. Before it "sends a message, makes a payment, signs a document, or deletes anything", it waits for approval (via R12). | Not stated (`UNSOURCED`) | Included in Pro, Max and Ultra; US waitlist | W1, R12 |
+| **Lindy** | Text: "Describe what you need in a conversation". No voice setup. | Gmail, Calendar and 1,500+ integrations | Routines run "on a schedule or when something happens". "Anything with outside impact waits for your OK", and once trusted it can run a job end to end (via R10). | Not stated (`UNSOURCED`) | Free with $50 in credits; Team from $29.99 | N5, W7, W8, R10 |
+
+### A2. Tools that already run the Pipeline job on their own
+
+| Tool | What runs without a tap | Price | Source |
+|---|---|---|---|
+| **HubSpot Sales Hub** | **Sequences:** an automated email step will "Automatically send an email to the contact enrolled", after a delay of up to 90 business days. Contacts are unenrolled by default when they reply or book. A manual email task "will not be sent automatically". Sequences need Professional or Enterprise. **AI:** the Customer Agent answers "across every channel". The Prospecting Agent "delivers personalized outreach strategies"; the page doesn't say it sends. | Free (2 users). Starter $7. Professional $90 (+$1,500 onboarding). Enterprise $150 (+$3,500). Per seat/mo. | N10, N11 |
+| **Apollo** | Each step is either "Automatic email" or "Manual email". Automatic steps send without a per-email action by the rep. That detail comes from a help-center search summary (the page fetch returned 403) plus secondary sources. The pricing page says it can "Run agents that work in the background". | Basic $49 annual / $59 monthly. Professional $79 / $99 per user/mo. Both from secondary sources; Apollo's own page shows no prices. | N12, N13, N14 |
+| **Outreach** | AI agents "automate follow-ups and pipeline updates" (Plus plan). Sequences start at Core. | Not public: "Request pricing" | N15 |
+| **Attio** | Sequences are on Pro ("Personalized outreach at scale"). Whether steps send on their own isn't stated (`UNSOURCED`). Workflows and agents run on credits. | Free (3 seats). Plus $35 annual / $44. Pro $79 / $99. Per seat/mo. | N16 |
+| **Clay** | It enriches data and pushes it to CRMs and sequencers. It can also "Send emails via Clay or integrations" through a "Clay Sequencer". Scheduled enrichment starts on Launch. | Free. Launch from $54 annual / $60. Growth from $185 / $205. The page contradicts itself: its FAQ gives $185 and $495. | N17 |
+| **Pipedrive** | Sequence email steps have a "Send automatically" toggle: "emails that Pipedrive sends on your behalf without requiring manual action". With it off, the step is a draft. The article doesn't say a reply stops a sequence. Growth plan and up. | Lite $14, Growth ~$39, Premium $49–59, Ultimate $79, per seat/mo annual. Secondary sources conflict, and the pricing page returned 403. | N18, N19 |
+| **Reclaim** | It automatically defends Focus Time, places Habits and buffers. Smart Meetings agents "automatically monitor, prioritize, and resolve scheduling conflicts". Auto-decline is optional. Attendees of meetings booked through links get email reminders. Whether Smart Meeting invites go to attendees without a tap isn't stated (`UNSOURCED`). | Lite free. Starter $10 annual / $12. Business $15 / $18. Enterprise $22. Per seat/mo. | N20 |
+| **Motion** | "Auto-plan your day with smart scheduling", auto-scheduled Gantt charts and automatic meeting notes. Emailing other people isn't mentioned (`UNSOURCED`). | Pro AI $19, Business AI $29 per seat/mo. Both cards say "This plan is not available". | N21 |
+| **Calendly** | Reminders go out "automatically before meetings" (Standard and up). Callie, a beta add-on, can "coordinate replies, and book the meeting" when CC'd. | Free. Standard $10. Teams $16 per seat/mo. Enterprise from $15k/yr. | N22 |
+
+Howie, also CC-based, "sends invites and follow-ups itself" (via R10).
+
+### A3. Permissions
+
+- **`calendar.events` is Sensitive, not Restricted.** Google describes it as "See and edit events on all your calendars".
+  - The classification comes from the Nylas guide (N9, secondary). The same guide lists `calendar` and `calendar.readonly` as Sensitive, which gives the open §3 line a secondary source.
+  - Google lists "reading events stored in Google Calendar" as an example of a sensitive scope, and says sensitive verification "can take up to 10 days" (N8).
+  - Per Nylas, sensitive scopes need verification but no security assessment (N9).
+- **Events created with it can notify attendees.**
+  - `events.insert` accepts any one of `calendar`, `calendar.events`, `calendar.app.created` or `calendar.events.owned` (N6).
+  - Its `sendUpdates` parameter takes three values. "all": "Notifications are sent to all guests". "externalOnly": only guests not on Google Calendar. "none": "No notifications are sent", with a warning of "significant adverse effects".
+  - The default is false, and the page warns "some emails might still be sent" (N6).
+  - Whether a hold with no attendees ever emails anyone isn't stated (`UNSOURCED`).
+- **Labelling or archiving needs `gmail.modify` or broader.**
+  - Both go through `users.messages.modify`, which needs one of `https://mail.google.com/`, `gmail.modify` or `gmail.modify.restricted`. `gmail.labels` isn't on that list (N7).
+  - `gmail.modify` is Restricted, and Google describes it as "Read, compose, and send emails" (W29).
+  - `gmail.modify.restricted` didn't appear in the scope table read for §3 (W29).
+- v1.3 holds `gmail.readonly` and `calendar.readonly` (R21).
+
+**Addendum sources**
+N1 https://support.google.com/gemini/answer/15146780 · N2 https://support.claude.com/en/articles/9517075-what-are-projects · N3 https://claude.com/pricing · N4 https://betanews.com/2025/08/14/chatgpt-now-integrates-with-gmail-google-calendar-and-contacts/ (search summary, secondary) · N5 https://docs.lindy.ai/ · N6 https://developers.google.com/workspace/calendar/api/v3/reference/events/insert · N7 https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/modify · N8 https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification · N9 https://developer.nylas.com/docs/provider-guides/google/google-verification-security-assessment-guide/ (secondary) · N10 https://www.hubspot.com/pricing/sales · N11 https://knowledge.hubspot.com/sequences/create-and-edit-sequences · N12 https://www.apollo.io/pricing · N13 https://knowledge.apollo.io/hc/en-us/articles/4409231193101-Create-a-Sequence (search summary; fetch 403) · N14 https://www.landbase.com/blog/apollo-pricing (search summary, secondary) · N15 https://www.outreach.ai/pricing · N16 https://attio.com/pricing · N17 https://www.clay.com/pricing · N18 https://support.pipedrive.com/en/article/sequences · N19 https://zeeg.me/post/pipedrive-pricing (search summary, secondary) · N20 https://reclaim.ai/pricing · N21 https://www.usemotion.com/pricing · N22 https://calendly.com/pricing · R21 `council/2026-11-07/USE-CASES.md`
+
+These are the addendum's UNSOURCED claims:
+1. Voice setup for custom GPTs.
+2. Gems reaching mail and calendar.
+3. Duet running several assistants at once.
+4. Lindy running several agents at once.
+5. Attio auto-sending sequence steps.
+6. Reclaim sending Smart Meeting invites on its own.
+7. Motion emailing other people.
+8. A calendar hold with no attendees sending no email.
+
+Sources: 82 cited, 18 UNSOURCED. The addendum added 23 new sources and 8 new UNSOURCED claims, and the §3 `calendar.readonly` line is now sourced (secondary).
