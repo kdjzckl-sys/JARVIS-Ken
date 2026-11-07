@@ -155,9 +155,9 @@
         "projects/keel.md"
       ],
       "status": {
-        "date": "2026-11-06",
-        "fact": "v1.2 installable PWA (push, connections, angle changes 1-3, brand kit applied) verified on the local tree: tsc 0, vitest 259/259, next build green, 134/134 mutants caught. ultron deploy gate SHIP-WITH-FIXES, 0 P0/P1. Hosting decided: Vercel Hobby for the closed beta (Pro before the first paying user) + Neon + a Cloudflare Worker 15-min trigger. Neon project created with all 8 migrations applied, and the private deploy repo kdjzckl-sys/keel-app created (empty); nothing deployed or pushed. Overnight 11-06/07: two ANVIL workflows, phone-first to zero errors and brand/audience strategy. Council KILL 0-7 still held; founder test 0/10, kill check 2026-11-28.",
-        "source": "os/forge/ventures/keel/v1/BUILDLOG.md (ANVIL 2026-11-06 whole-tree verify); os/forge/audits/2026-11-06-keel-deploy-gate.md; os/forge/ventures/keel/v1/STARK-DEPLOY-PREP-BRIEF.md (decisions + JARVIS Addendum 2026-11-06); ANVIL-keel session 2026-11-06 (Kenneth)"
+        "date": "2026-11-07",
+        "fact": "v1.3 phone-first PWA verified on the local tree: tsc 0, vitest 312/312, next build green, 186/186 mutants caught, bundle scan clean. Phone E2E matrix 142/142 scenarios, 0 defects (baseline found 10 over 115; 2 fix rounds) on 4 emulated devices in dark and light; cross-device sync 28.8 s visible / 266 ms on focus, the Approve race hands off once. ultron re-gate SHIP-WITH-FIXES, 0 P0/P1, 1 P2 (publish-repo remote check + secret rules, blocks the first publish) and 4 P3. On-device checks (iOS install, APNs/FCM push, Gmail hand-off, sign-in in the installed app) not runnable on this box. Brand/audience plan and marketing kit written (marketing/README.md); founder-test target moved to 10 calls by 11-24. Nothing deployed or pushed. Council KILL 0-7 still held; founder test 0/10, kill check 2026-11-28.",
+        "source": "os/forge/ventures/keel/v1/BUILDLOG.md (ANVIL 2026-11-07 whole-tree verify); os/forge/audits/2026-11-07-keel-phone-deploy-gate.md; os/forge/ventures/keel/v1/PHONE.md; os/forge/ventures/keel/marketing/README.md + REVIEW.md; ANVIL workflows wf_35add355-f4d and wf_ea4e3645-6e4"
       },
       "kill_check": {
         "date": "2026-11-28",
