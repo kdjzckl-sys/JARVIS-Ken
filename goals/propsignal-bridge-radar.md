@@ -820,6 +820,29 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       (same closed-world, curated-only discipline as the original 8), that's the next unblocking step toward a
       real live-fire exclusivity-gate proof; a licensed data vendor remains the other named lever (checklist item
       5's open question) if a free-registry widening still doesn't produce one.
+      **HELD 2026-11-07 (stark, next pass):** checked lessons ledgers first (`bin/loops/lessons/propsignal-bridge-radar.md`,
+      `stark-content.md`) -- confirmed via `Read` (not just the file's own prior notes) that both are genuinely
+      absent, nothing to apply. Standing pre-flight: `py -3 -I bin/agents/ram-floor.py --check` reported 1326 MB
+      free against the 1500 MB floor -- BELOW (this session's own handoff pulse separately flagged the thread
+      critical: 1569 MB free at session start, dropping to 1326 MB by this check). `Get-Volume -DriveLetter C`
+      ~4.60 GB free -- well clear, not a blocker. Per this goal's own established discipline (every prior
+      below-floor RAM reading has held, regardless of how light the pending work looked -- see the six HELD
+      passes under checklist item 4 and the multiple 2026-11-06 holds under this same item), held rather than
+      starting anything. Separately, and independent of the RAM reading: this item's only remaining gap (a live
+      exclusivity-gate proof from a genuinely fired row, not a fixture) is itself blocked on something only
+      Kenneth can authorize -- the diagnostic from the pass directly above measured that `PRIVATE_BRIDGE`-lender
+      scarcity, not the borrower-entity rate, is the bottleneck (0/50 real candidates matched the lender clause
+      across two offsets), and this goal's own "never guess" discipline (extended explicitly to lenders in that
+      same note) forbids widening the curated 8-name list without Kenneth naming the additions. Paging further
+      today would only re-hit already-exhausted citywide windows (offsets 0/25/50/75, confirmed zero each time).
+      Did not touch any file under the worktree, did not touch the network, did not start the Coverage report
+      script (the next unchecked item) -- per instruction, the first unchecked objective gates the pass even
+      when it is blocked, rather than skipping ahead. Holding; not re-running on a timer. Kenneth: this item needs
+      one of (1) you naming lenders to add to `PRIVATE_BRIDGE` (same curated discipline as the original 8), (2)
+      waiting for new MTGE filings to shift the citywide top-N window on a later day, or (3) a licensed data
+      vendor (same open question checklist item 5 already raised) -- whichever you'd rather do, since this pass
+      cannot guess it for you. Box RAM also worth a look when convenient (1326 MB free, floor 1500 MB,
+      independent of this goal).
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
