@@ -728,6 +728,34 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       now. Re-running repeatedly today would just re-hit the same ~25 docs (and hammer an already-flaky
       Socrata endpoint) without improving the odds. Next pass: try again on a later day once new MTGE filings
       have shifted the window, or raise this limitation to Kenneth if a larger/paginated sample is wanted.
+      **ADDED --offset PAGING 2026-11-07 (stark, next pass):** lessons ledgers checked first
+      (`bin/loops/lessons/propsignal-bridge-radar.md`, `stark-content.md`) -- both still absent, nothing to
+      apply. Pre-flight: `py -3 -I bin/agents/ram-floor.py --check` reported 1947-2737 MB free across the
+      pass (floor 1500, ok throughout); `Get-Volume -DriveLetter C` ~4.71 GB free, well clear. Addressed the
+      structural note directly above rather than burning a rerun against the same unchanged top-25 window the
+      same day: threaded `pool_offset`/`--offset` through `fetch_mtge_candidates` -> `run()` -> the CLI
+      (`$offset` added to the same `$order`/`$where` SoQL query, a stable sort key so paging never reshuffles
+      rows already seen), and echoed `pool_offset` in the counts-only summary dict as a receipt of which page
+      ran (never a name -- unchanged discipline). Verified myself: added two checks to
+      `scripts/test_discover_bridge_signals.py` proving three offsets (0/1/2) against a 3-doc fixture partition
+      all three with zero overlap, plus a load-bearing mutant that drops `$offset` from the SoQL params and
+      shows every page would wrongly collapse back to the same doc without it -- 24/24 self-test checks pass
+      (`python -m scripts.test_discover_bridge_signals`), and all 12 bridge-radar suites green together via one
+      `pytest` invocation (`test_discover_bridge_signals`, `test_loan_status`, `test_bridge_signal`,
+      `test_lender_classify`, `test_llc_to_person`, `test_bridge_recheck`, `test_bridge_recheck_gate`,
+      `test_exclusivity_ledger`, `test_exclusivity_store`, `test_bridge_exclusivity_gate`,
+      `test_bridge_owner_row`, `test_bridge_discovery`). Confirmed via `git worktree list`/`git branch
+      --show-current` the main checkout at `Prop-Signal-AI` stayed on `goal/2026-10-28-masterpiece`,
+      untouched, before and after. Committed on `feat/bridge-radar` (`6d0c878`, worktree only -- push, merge
+      and send all untouched).
+      **Item still stays unchecked:** this is paging infrastructure, not a live fire -- the outstanding half of
+      blocker (2) (a real `prefilter_survivors > 0` from live ACRIS data, proving the exclusivity gate against
+      a genuine row instead of only fixtures) is still open. Next pass: with RAM/C: clear, run
+      `scripts/discover_bridge_signals.py --limit 25 --offset 25` (then `--offset 50`, etc.) to scan past the
+      window this goal's prior same-day runs already exhausted at offset 0, instead of re-hitting it. If
+      paging through the full window still turns up nothing, raise to Kenneth whether near-zero bridge-signal
+      hit rates on free NYC Open Data are an acceptable deliverable, or whether a licensed data vendor is the
+      real next lever (the same open question checklist item 5 already raised for the LLC->person tie).
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
