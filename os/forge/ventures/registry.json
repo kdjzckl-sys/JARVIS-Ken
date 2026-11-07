@@ -155,9 +155,9 @@
         "projects/keel.md"
       ],
       "status": {
-        "date": "2026-11-02",
-        "fact": "Kenneth chose a HOSTED web app (Vercel + Supabase, his real Gmail, Google sign-in for him plus named testers; drafts-only, Approve opens Gmail). v1.1 ultron gate SHIP-WITH-FIXES (0 P0/P1); ANVIL fixed V11-1/2/3/4/5/7/8/11/12/13 (written, verification run owed). Deploy needs RUN 2, V11-6/9/10, an ultron re-gate, then Kenneth's Supabase project, production OAuth client and Vercel project. Council KILL 0-7 still held; founder test 0/10, kill check 2026-11-28.",
-        "source": "ANVIL session 2026-11-02 (Kenneth, AskUserQuestion); os/forge/ventures/keel/v1/DEPLOY-PLAN.md; os/forge/audits/2026-11-02-keel-v11.md"
+        "date": "2026-11-06",
+        "fact": "v1.2 installable PWA (push, connections, angle changes 1-3, brand kit applied) verified on the local tree: tsc 0, vitest 259/259, next build green, 134/134 mutants caught. ultron deploy gate SHIP-WITH-FIXES, 0 P0/P1. Hosting decided: Vercel Hobby for the closed beta (Pro before the first paying user) + Neon + a Cloudflare Worker 15-min trigger. Neon project created with all 8 migrations applied, and the private deploy repo kdjzckl-sys/keel-app created (empty); nothing deployed or pushed. Overnight 11-06/07: two ANVIL workflows, phone-first to zero errors and brand/audience strategy. Council KILL 0-7 still held; founder test 0/10, kill check 2026-11-28.",
+        "source": "os/forge/ventures/keel/v1/BUILDLOG.md (ANVIL 2026-11-06 whole-tree verify); os/forge/audits/2026-11-06-keel-deploy-gate.md; os/forge/ventures/keel/v1/STARK-DEPLOY-PREP-BRIEF.md (decisions + JARVIS Addendum 2026-11-06); ANVIL-keel session 2026-11-06 (Kenneth)"
       },
       "kill_check": {
         "date": "2026-11-28",
