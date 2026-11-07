@@ -15,7 +15,7 @@ import {
 // tokens: waterline, fin and wordmark in currentColor (ink), the bulb in --k-ballast. The bulb is
 // brass or it is the mono color, nothing else (BRAND.md section 5).
 
-export type IconName = "check" | "clock" | "x" | "dot" | "pen" | "bell" | "download" | "out" | "play" | "mail" | "link";
+export type IconName = "check" | "clock" | "x" | "dot" | "pen" | "bell" | "download" | "out" | "play" | "mail" | "link" | "prev" | "next" | "phone";
 
 export function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
   const p = {
@@ -51,6 +51,12 @@ export function Icon({ name, size = 16 }: { name: IconName; size?: number }) {
       return <svg {...p}><rect x="2.25" y="3.75" width="11.5" height="8.5" rx="1.5" /><path d="M2.75 4.75L8 8.75l5.25-4" /></svg>;
     case "link":
       return <svg {...p}><path d="M9.25 3.25h3.5v3.5M12.5 3.5L7.5 8.5M11.25 9.5v3.25h-8v-8H6.5" /></svg>;
+    case "prev":
+      return <svg {...p}><path d="M10 3.5L5.5 8l4.5 4.5" /></svg>;
+    case "next":
+      return <svg {...p}><path d="M6 3.5L10.5 8 6 12.5" /></svg>;
+    case "phone":
+      return <svg {...p}><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75" /><path d="M7 11.75h2" /></svg>;
     default:
       return <svg {...p}><circle cx="8" cy="8" r="4.25" /></svg>;
   }

@@ -84,6 +84,8 @@ interface LastAction {
   title: string;
   message: string;
   handoff?: HandoffLinks | null;
+  /** The approved draft text, for Copy draft on a phone. */
+  draft?: string | null;
 }
 
 const OUTCOME_ICON: Record<string, IconName> = {
@@ -278,9 +280,13 @@ async function postJson(url: string, body: unknown, method = "POST"): Promise<Re
   return fetch(url, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 }
 
-export function Console() {
-  const [view, setView] = useState<QueueView | null>(null);
+export function Console({ initial = null }: { initial?: QueueView | null }) {
+  // The first view comes with the page (app/page.tsx), so the queue paints with the HTML.
+  const [view, setView] = useState<QueueView | null>(initial);
   const [offline, setOffline] = useState(false);
+  // This device's hand-off path. "gmail-web" on the server and on the first client render (they must
+  // match), then the device's own answer once mounted.
+  const [path, setPath] = useState<HandoffPath>("gmail-web");
   const [loadError, setLoadError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   // After an approve no card is open until the user picks one: approving never moves on by itself.
@@ -294,18 +300,45 @@ export function Console() {
   const [hint, setHint] = useState<string | null>(null);
   const [shownEpoch, setShownEpoch] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
-  const hasView = useRef(false);
+  const hasView = useRef(!!initial);
+  // For the loader, which outlives renders: the view on screen, the card that is open, and the
+  // decisions this device decided itself (anything else that leaves the queue was decided elsewhere).
+  const viewRef = useRef<QueueView | null>(initial);
+  const openIdRef = useRef<string | null>(null);
+  const decidedHere = useRef(new Set<string>());
+  // One load at a time. A load asked for while one runs makes that one run again when it ends, so a
+  // caller that awaits load() always sees data fetched after it asked.
+  const inflight = useRef<Promise<void> | null>(null);
+  const again = useRef(false);
+  // A decide in flight: a second tap (or a slow network and an impatient thumb) is a no-op, never a
+  // second request. State updates too late for that; a ref doesn't.
+  const deciding = useRef(false);
 
-  const load = useCallback(async () => {
+  const fetchOnce = useCallback(async () => {
     try {
       const res = await fetch("/api/queue", { cache: "no-store", headers: { accept: "application/json" } });
       if (res.status === 401) {
+        await res.text().catch(() => "");
         window.location.reload();
         return;
       }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        await res.text().catch(() => "");
+        throw new Error(`HTTP ${res.status}`);
+      }
       const v = (await res.json()) as QueueView;
+      // The card open here left the queue, and not by a tap here: say so, park, never jump ahead.
+      const open = openIdRef.current;
+      if (open && !v.pending.some((d) => d.id === open) && !decidedHere.current.has(open)) {
+        const title = viewRef.current?.pending.find((d) => d.id === open)?.title ?? "A decision";
+        const status = v.recent.find((d) => d.id === open)?.status ?? null;
+        setLast({ outcome: outcomeOf(status), title, message: decidedElsewhereLine(status ?? "decided") });
+        setParked(true);
+        setSelectedId(null);
+        setEditing(false);
+      }
       hasView.current = true;
+      viewRef.current = v;
       setView(v);
       setOffline(res.headers.get("x-keel-offline") === "1");
       setLoadError(null);
@@ -317,8 +350,48 @@ export function Console() {
     }
   }, []);
 
+  const load = useCallback((): Promise<void> => {
+    if (inflight.current) {
+      again.current = true;
+      return inflight.current;
+    }
+    const run = async () => {
+      do {
+        again.current = false;
+        await fetchOnce();
+      } while (again.current);
+    };
+    inflight.current = run().finally(() => {
+      inflight.current = null;
+    });
+    return inflight.current;
+  }, [fetchOnce]);
+
+  // The cheap check (GET /api/queue/version: a hash, no mail): reload only when another device or a
+  // worker pass changed something. Skipped offline (the "online" event reloads) and while hidden.
+  const check = useCallback(async () => {
+    if (!navigator.onLine || document.visibilityState !== "visible" || inflight.current) return;
+    try {
+      const res = await fetch("/api/queue/version", { cache: "no-store", headers: { accept: "application/json" } });
+      if (res.status === 401) {
+        await res.text().catch(() => "");
+        window.location.reload();
+        return;
+      }
+      if (!res.ok) {
+        await res.text().catch(() => "");
+        return;
+      }
+      const { version } = (await res.json()) as { version?: string };
+      if (version && version !== viewRef.current?.version) await load();
+    } catch {
+      /* the network dropped mid-check: the "online" event reloads */
+    }
+  }, [load]);
+
   useEffect(() => {
-    void load();
+    setPath(deviceHandoffPath());
+    if (!hasView.current) void load();
     const onVisible = () => {
       if (document.visibilityState === "visible") {
         // Coming back to the tab restarts the read time: a card left open in the background
@@ -327,17 +400,26 @@ export function Console() {
         void load();
       }
     };
-    const onOnline = () => void load();
+    // A computer switching windows fires focus, not visibilitychange.
+    const onFocus = () => void check();
+    const onOnline = () => {
+      setOffline(false);
+      void load();
+    };
     const onOffline = () => setOffline(true);
+    const timer = window.setInterval(() => void check(), POLL_MS);
     document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", onFocus);
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
     return () => {
+      window.clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", onFocus);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
     };
-  }, [load]);
+  }, [load, check]);
 
   // Deep link from the "follow-ups waiting" push (/?focus=nudge): open the first pending follow-up
   // once, then drop the parameter so a reload doesn't re-select it.
@@ -360,6 +442,7 @@ export function Console() {
   const needsFill = !!current && FILL_IN_RE.test(currentBody);
   const actionsOff = busy || offline || !current;
   const confirming = !!current && confirmId === current.id;
+  openIdRef.current = current?.id ?? null;
 
   // The read timer: approve unlocks APPROVE_DWELL_MS after a card (or a new version of its draft,
   // or the suspicious-message confirm) appears on screen.
@@ -388,7 +471,7 @@ export function Console() {
 
   const decide = useCallback(
     async (action: "approve" | "hold" | "kill", via: "button" | "key" = "button") => {
-      if (!current || busy || offline) return;
+      if (!current || busy || offline || deciding.current) return;
       const body = edits[current.id];
       if (action === "approve") {
         if (FILL_IN_RE.test(body ?? draftBody(current.draft))) return;
@@ -405,7 +488,10 @@ export function Console() {
           return;
         }
       }
+      deciding.current = true;
       setBusy(true);
+      // Leaving the queue because of this tap is not "decided elsewhere".
+      decidedHere.current.add(current.id);
       try {
         let version = current.draftVersion;
         if (body !== undefined && body !== draftBody(current.draft)) {
@@ -419,21 +505,22 @@ export function Console() {
         }
         const res = await postJson(`/api/decisions/${encodeURIComponent(current.id)}/decide`, { action, draftVersion: version });
         const r = (await res.json()) as DecideResponse;
-        const outcome: Outcome =
-          r.status === "executed"
-            ? "executed"
-            : r.status === "blocked"
-              ? "blocked"
-              : r.status === "handed_off"
-                ? "handed_off"
-                : r.status === "held"
-                  ? "held"
-                  : r.status === "killed"
-                    ? "killed"
-                    : "error";
-        setLast({ outcome, title: current.title, message: r.message, handoff: r.handoff ?? null });
-        if (r.status === "handed_off" && r.handoff && r.handoff.mode === "url") {
-          // Best effort while the tap still counts as a user gesture; the buttons below always work.
+        // already_decided: another device or window got there first. Show the result that exists;
+        // it carries no hand-off, so nothing opens a second time.
+        const outcome: Outcome = r.ok || r.code === "already_decided" ? outcomeOf(r.status) : "error";
+        setLast({
+          outcome,
+          title: current.title,
+          message: r.message,
+          handoff: r.ok ? (r.handoff ?? null) : null,
+          draft: r.ok ? (body ?? draftBody(current.draft)) : null,
+        });
+        // Refused here and still open: if it leaves the queue later, that was elsewhere.
+        if (!r.ok && r.code !== "already_decided") decidedHere.current.delete(current.id);
+        if (r.ok && r.status === "handed_off" && r.handoff && r.handoff.mode === "url" && path === "gmail-web") {
+          // The computer: best effort while the tap still counts as a user gesture; the buttons below
+          // always work. A phone never auto-opens (the gesture is gone after the round trip, and an
+          // app link needs the tap): its hand-off buttons wait in the panel.
           const target = current.kind === "calendar_move" ? (r.handoff.eventUrl ?? r.handoff.composeUrl) : r.handoff.composeUrl;
           if (target) window.open(target, "_blank", "noopener,noreferrer");
         }
@@ -443,7 +530,7 @@ export function Console() {
           delete n[current.id];
           return n;
         });
-        if (action === "approve") {
+        if (action === "approve" || r.code === "already_decided") {
           // Never auto-advance after an approve: the next card is the user's choice.
           setParked(true);
           setSelectedId(null);
@@ -453,12 +540,16 @@ export function Console() {
         }
         await load();
       } catch {
-        setLast({ outcome: "error", title: current.title, message: "Couldn't reach Keel. Nothing was sent." });
+        // The answer was lost, not necessarily the request. The reload shows what the server has;
+        // a retry of a tap that did land gets already_decided, never a second hand-off.
+        setLast({ outcome: "error", title: current.title, message: "Couldn't reach Keel. Nothing was sent from here. Check the queue, then try again." });
+        void load();
       } finally {
+        deciding.current = false;
         setBusy(false);
       }
     },
-    [current, busy, offline, edits, ready, confirming, pending, saveEdit, load],
+    [current, busy, offline, edits, ready, confirming, pending, saveEdit, load, path],
   );
 
   const toggleEdit = useCallback(async () => {
@@ -486,6 +577,12 @@ export function Console() {
     setSelectedId(id);
     setParked(false);
     setEditing(false);
+    // On a phone the list sits under the card: bring the card back up to the top.
+    const el = stageRef.current;
+    if (el && el.getBoundingClientRect().top < 0) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+    }
   }, []);
 
   // Shift+A approves; H and K hold and kill; E opens the draft. A bare A only says how. Ignored
@@ -561,17 +658,21 @@ export function Console() {
   }, [last]);
 
   async function signOut() {
+    // Every response body is read before the page navigates away, so no request is cut off mid-answer.
     try {
       const reg = await navigator.serviceWorker?.getRegistration();
       const sub = await reg?.pushManager?.getSubscription();
       if (sub) {
-        await postJson("/api/push/subscribe", { endpoint: sub.endpoint }, "DELETE");
+        const r = await postJson("/api/push/subscribe", { endpoint: sub.endpoint }, "DELETE");
+        await r.text().catch(() => "");
         await sub.unsubscribe();
       }
     } catch {
       /* push is optional */
     }
-    await postJson("/api/auth/signout", {}).catch(() => undefined);
+    await postJson("/api/auth/signout", {})
+      .then((r) => r.text())
+      .catch(() => undefined);
     try {
       const keys = await caches.keys();
       await Promise.all(keys.filter((k) => k.startsWith("keel-")).map((k) => caches.delete(k)));
@@ -582,7 +683,8 @@ export function Console() {
   }
 
   async function runPass() {
-    await postJson("/api/dev/run-pass", {});
+    const r = await postJson("/api/dev/run-pass", {});
+    await r.text().catch(() => "");
     await load();
   }
 
@@ -624,13 +726,14 @@ export function Console() {
   const showSource =
     !!current?.fullText && current.fullText !== current.context.excerpt ? current.fullText : null;
   const grantBad = !!view.account.grant && (view.account.grant.canSend || view.account.grant.excess);
-  const approveSub = current && current.source !== "fixture" ? APPROVE_SUB[current.kind] : null;
+  const subLine = current && current.source !== "fixture" ? approveSub(current.kind, path) : null;
+  const tz = view.user.timeZone;
 
   // Proof that Keel looked: when, and how much (the brand's empty state). Only from a finished run.
   const run = view.lastRun;
   const lastRead =
     run && run.finishedAt && run.status === "ok"
-      ? `Last read at ${fmtTime(run.finishedAt)}: ${run.itemsSeen} ${run.itemsSeen === 1 ? "message or event" : "messages and events"}, ${
+      ? `Last read at ${fmtTime(run.finishedAt, tz)}: ${run.itemsSeen} ${run.itemsSeen === 1 ? "message or event" : "messages and events"}, ${
           run.decisionsDrafted === 0 ? "none needed you" : `${run.decisionsDrafted} drafted`
         }.`
       : null;
@@ -675,7 +778,7 @@ export function Console() {
             </span>
             <span>
               <strong>Keel</strong>
-              {view.lastRun ? <span className="push-time">{fmtTime(view.lastRun.finishedAt ?? view.lastRun.startedAt)}</span> : null}
+              {view.lastRun ? <span className="push-time">{fmtTime(view.lastRun.finishedAt ?? view.lastRun.startedAt, tz)}</span> : null}
               <span className="push-body">{real ? handoffWaitingLine(n, !!view.lastRun) : waitingLine(view.executor, n, !!view.lastRun)}</span>
             </span>
           </div>
@@ -703,7 +806,7 @@ export function Console() {
             <p className="lede-meta">
               {lastRead}
               {lastRead && heldNext ? " " : ""}
-              {heldNext ? `Held decisions come back ${fmtDayTime(heldNext)}.` : ""}
+              {heldNext ? `Held decisions come back ${fmtDayTime(heldNext, tz)}.` : ""}
             </p>
           )}
         </section>
@@ -723,7 +826,7 @@ export function Console() {
         {view.account.connection === "active" && view.account.reconsentBy && (
           <div className="banner banner-info" role="status">
             <span>
-              <strong>Google&apos;s test access ends {fmtDayTime(view.account.reconsentBy)}.</strong> After that Keel can&apos;t read new
+              <strong>Google&apos;s test access ends {fmtDayTime(view.account.reconsentBy, tz)}.</strong> After that Keel can&apos;t read new
               mail until you reconnect. It takes one consent screen.
             </span>
             <a className="btn btn-quiet" href="/api/auth/google/start">
@@ -759,9 +862,7 @@ export function Console() {
             <span>
               <strong>Keel skipped some older mail.</strong> More had piled up than Keel reads in a pass (50 messages), so it skipped inbox
               mail from before{" "}
-              {new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(
-                new Date(view.account.skippedMailBefore),
-              )}
+              {fmtShortDayTime(view.account.skippedMailBefore, tz)}
               . Check Gmail for anything older that still needs you.
             </span>
           </div>
@@ -770,7 +871,7 @@ export function Console() {
         {offline && (
           <div className="banner banner-info" role="status">
             <span>
-              <strong>Offline.</strong> Showing the queue as of {fmtTime(view.fetchedAt)}. Approve, hold and kill need a connection.
+              <strong>Offline.</strong> Showing the queue as of {fmtTime(view.fetchedAt, tz)}. Approve, hold and kill need a connection.
             </span>
           </div>
         )}
@@ -812,7 +913,12 @@ export function Console() {
           <div className="panel">
             {n > 0 ? (
               <div className="grid-q">
-                <nav className="queue" aria-label="The queue">
+                {/* The whole queue. On the computer it sits left of the card; on a phone it follows the
+                    card (globals.css), so a phone opens any decision the computer can (QA KP-04). */}
+                <nav className="queue" aria-labelledby="queue-head">
+                  <h2 id="queue-head" className="queue-head">
+                    All {n} {n === 1 ? "decision" : "decisions"}
+                  </h2>
                   <ol className="queue-list">
                     {pending.map((d) => (
                       <li key={d.id}>
@@ -847,6 +953,29 @@ export function Console() {
                           <span className="card-count">
                             {position} of {n}
                           </span>
+                          {/* Phone: step through the queue with the thumb. Never moves by itself. */}
+                          {n > 1 && (
+                            <span className="card-step">
+                              <button
+                                type="button"
+                                className="step-btn"
+                                aria-label="Previous decision"
+                                disabled={position <= 1}
+                                onClick={() => position > 1 && openCard(pending[position - 2]!.id)}
+                              >
+                                <Icon name="prev" size={18} />
+                              </button>
+                              <button
+                                type="button"
+                                className="step-btn"
+                                aria-label="Next decision"
+                                disabled={position >= n}
+                                onClick={() => position < n && openCard(pending[position]!.id)}
+                              >
+                                <Icon name="next" size={18} />
+                              </button>
+                            </span>
+                          )}
                         </div>
                         <h2 id={`title-${current.id}`} className="card-title">
                           {current.title}
@@ -873,7 +1002,7 @@ export function Console() {
                         {showSource && (
                           <details className="source">
                             <summary>
-                              {SOURCE_LABEL[current.kind]} ({[...showSource].length.toLocaleString()} characters)
+                              {SOURCE_LABEL[current.kind]} ({[...showSource].length.toLocaleString("en-US")} characters)
                             </summary>
                             <p className="source-text">{showSource}</p>
                           </details>
@@ -945,7 +1074,7 @@ export function Console() {
                         )}
 
                         <p className="effect">
-                          <strong>If you approve:</strong> {effectText(current, me, view.executor, view.sendEnabled)}
+                          <strong>If you approve:</strong> {effectText(current, me, view.executor, view.sendEnabled, tz, path)}
                         </p>
                       </article>
 
@@ -979,7 +1108,7 @@ export function Console() {
                           </button>
                           <button
                             type="button"
-                            className={`btn btn-approve${approveSub ? " btn-stack" : ""}`}
+                            className={`btn btn-approve${subLine ? " btn-stack" : ""}`}
                             onClick={() => void decide("approve", "button")}
                             disabled={actionsOff || needsFill || !ready}
                             aria-keyshortcuts={confirming ? undefined : "Shift+A"}
@@ -990,7 +1119,7 @@ export function Console() {
                               {confirming ? "Confirm approve" : "Approve"}
                               {!confirming && <kbd aria-hidden="true">Shift A</kbd>}
                             </span>
-                            {approveSub && <span className="btn-sub">{approveSub}</span>}
+                            {subLine && <span className="btn-sub">{subLine}</span>}
                           </button>
                         </div>
                       </div>
@@ -1005,7 +1134,7 @@ export function Console() {
                           {last.message}
                         </p>
                       )}
-                      {last?.handoff && <HandoffActions h={last.handoff} />}
+                      {last?.handoff && <HandoffActions h={last.handoff} path={path} draft={last.draft ?? null} />}
                       <p className="l-what">Keel doesn&apos;t open the next decision by itself. Open it when you&apos;re ready.</p>
                       <div className="actions">
                         <button type="button" className="btn btn-quiet" onClick={() => openCard(pending[0]!.id)}>
@@ -1032,7 +1161,7 @@ export function Console() {
                         <div>
                           <p className="l-title">{d.title}</p>
                           <p className="l-what">{d.outcome}</p>
-                          {d.handoff && <HandoffActions h={d.handoff} />}
+                          {d.handoff && <HandoffActions h={d.handoff} path={path} draft={draftBody(d.draft)} />}
                         </div>
                       </li>
                     ))}
@@ -1047,7 +1176,7 @@ export function Console() {
                     <p className="tally" aria-live="polite">
                       {last.title}: {last.message}
                     </p>
-                    {last.handoff && <HandoffActions h={last.handoff} />}
+                    {last.handoff && <HandoffActions h={last.handoff} path={path} draft={last.draft ?? null} />}
                   </div>
                 )}
               </section>
