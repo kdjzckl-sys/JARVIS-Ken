@@ -17,7 +17,7 @@
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 // ---------------------------------------------------------------------------------------------
 // Setup
@@ -609,6 +609,56 @@ function checkHandoffUrl(H, url, d) {
   for (const a of to) if (!allowed.has(a)) defect("P0", H.label, H.route, "handoff-recipient", `recipient ${a} not on the card's thread recipients`, "recipients only from the thread headers");
 }
 
+// The product's own hand-off path rule (lib/client/device.ts handoffPath), imported as-is: that file
+// has no imports and only type syntax, which Node 22.6+ strips. The harness feeds it the signals the
+// emulated browser really reports, so the check is "what this device would do", not a re-implementation.
+let handoffPathFn;
+async function loadHandoffPath() {
+  if (handoffPathFn !== undefined) return handoffPathFn;
+  const file = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "lib", "client", "device.ts");
+  try {
+    handoffPathFn = (await import(pathToFileURL(file).href)).handoffPath;
+    if (typeof handoffPathFn !== "function") throw new Error("handoffPath is not exported");
+  } catch (e) {
+    handoffPathFn = null;
+    notTestable.add(`hand-off path rule: could not import lib/client/device.ts in Node (${String(e.message).slice(0, 120)}); per-device path not checked.`);
+  }
+  return handoffPathFn;
+}
+
+/** What the page's browser reports for the signals deviceHandoffPath() reads. */
+function pageHandoffSignals(page) {
+  return page.evaluate(() => {
+    const mm = (q) => typeof window.matchMedia === "function" && window.matchMedia(q).matches;
+    const uad = navigator.userAgentData;
+    return {
+      coarse: mm("(pointer: coarse)"),
+      hover: mm("(hover: hover)"),
+      platform: typeof uad?.platform === "string" && uad.platform ? uad.platform : null,
+      ua: navigator.userAgent,
+    };
+  });
+}
+
+/** The path a real device of this project's kind takes (PHONE.md trap 2): computer = Gmail web. */
+function expectedHandoffPath(project) {
+  if (!project.device.phone) return "gmail-web";
+  return /Android/.test(project.device.userAgent || "") ? "gmail-app" : "mail-app";
+}
+
+// A push subscription for Settings > Devices. The endpoint is a syntactically valid FCM URL that no
+// push service knows; it lives in the local PGlite only and is removed in the same scenario, before
+// any worker pass or test push could try it.
+function syntheticSubscription() {
+  const b64url = (n) => {
+    const a = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    let o = "";
+    for (let i = 0; i < n; i++) o += a[Math.floor(Math.random() * 64)];
+    return o;
+  };
+  return { endpoint: `https://fcm.googleapis.com/fcm/send/keel-e2e-${b64url(24)}`, expirationTime: null, keys: { p256dh: `B${b64url(86)}`, auth: b64url(22) } };
+}
+
 // ---------------------------------------------------------------------------------------------
 // Scenario runner
 // ---------------------------------------------------------------------------------------------
@@ -747,6 +797,103 @@ async function runProject(browser, project) {
       await H.audit(page, "queue-first-card");
     });
     if (!ok) return;
+
+    await scenario(H, "queue list + Previous / Next (any decision opens)", async () => {
+      H.route = "/ [queue list]";
+      const v = await pendingOf(page);
+      const n = v.pending.length;
+      const headEl = page.locator("#queue-head");
+      const head = ((await headEl.textContent().catch(() => "")) || "").replace(/\s+/g, " ").trim();
+      const want = `All ${n} ${n === 1 ? "decision" : "decisions"}`;
+      if (!desktop && !(await headEl.isVisible().catch(() => false))) {
+        defect("P1", H.label, H.route, "queue-list-heading", `#queue-head not visible ("${head}")`, `a visible "${want}" heading over the phone list`);
+      } else if (head !== want) defect("P2", H.label, H.route, "queue-list-heading", `heading "${head}" with ${n} pending`, want);
+      const rows = await page.locator(".q-row .q-title").allTextContents();
+      if (rows.length !== n) defect("P1", H.label, H.route, "queue-list-rows", `${rows.length} rows for ${n} pending`, "one row per pending decision");
+      if (!desktop) {
+        // Under 900 px the list follows the card.
+        const geo = await page.evaluate(() => {
+          const q = document.querySelector(".queue")?.getBoundingClientRect();
+          const c = document.querySelector(".stage")?.getBoundingClientRect();
+          return q && c ? { qTop: Math.round(q.top + scrollY), cBottom: Math.round(c.bottom + scrollY) } : null;
+        });
+        if (!geo || geo.qTop < geo.cBottom - 1) defect("P2", H.label, H.route, "queue-list-order", `list top ${geo?.qTop} vs card bottom ${geo?.cBottom}`, "the list sits below the card on a phone");
+      }
+      if (n < 2) return notTestable.add("Previous / Next: fewer than 2 pending decisions after the first read.");
+      // The LAST decision opens straight from the list, as on the computer.
+      const lastTitle = rows[rows.length - 1];
+      await openCard(H, page, { title: lastTitle });
+      await page.locator(".queue").scrollIntoViewIfNeeded();
+      await H.audit(page, "queue-list");
+      await page.locator(".card").scrollIntoViewIfNeeded();
+      const prev = page.getByRole("button", { name: "Previous decision" });
+      const next = page.getByRole("button", { name: "Next decision" });
+      if (!(await next.isDisabled())) defect("P2", H.label, H.route, "card-step", "Next enabled on the last decision", "Next disabled at the end");
+      const pos = () => page.evaluate(() => (document.querySelector(".card .card-count")?.textContent || "").replace(/\s+/g, " ").trim());
+      const p0 = await pos();
+      if (p0 !== `${n} of ${n}`) defect("P2", H.label, H.route, "card-step", `count "${p0}" on the last decision`, `${n} of ${n}`);
+      await H.press(prev);
+      const ok1 = await page.waitForFunction((t) => document.querySelector(".card .card-title")?.textContent === t, rows[rows.length - 2], { timeout: 5000 }).then(() => true, () => false);
+      if (!ok1) defect("P1", H.label, H.route, "card-step", `Previous did not open "${rows[rows.length - 2]}"`, "Previous opens the decision before");
+      await H.press(next);
+      const ok2 = await page.waitForFunction((t) => document.querySelector(".card .card-title")?.textContent === t, lastTitle, { timeout: 5000 }).then(() => true, () => false);
+      if (!ok2) defect("P1", H.label, H.route, "card-step", `Next did not open "${lastTitle}"`, "Next opens the decision after");
+      await H.audit(page, "card-step");
+      // Back to the first, through the list.
+      await openCard(H, page, { title: rows[0] });
+      if (!(await prev.isDisabled())) defect("P2", H.label, H.route, "card-step", "Previous enabled on the first decision", "Previous disabled at the start");
+    });
+
+    await scenario(H, `hand-off path + "Use Keel on your phone" (${desktop ? "shown" : "absent"})`, async () => {
+      H.route = "/ [device path]";
+      const fn = await loadHandoffPath();
+      const sig = await pageHandoffSignals(page);
+      perf[`handoffSignals-${project.id}`] = { coarse: sig.coarse, hover: sig.hover, platform: sig.platform };
+      if (fn) {
+        const got = fn(sig);
+        const want = expectedHandoffPath(project);
+        perf[`handoffPath-${project.id}`] = got;
+        if (got !== want) defect("P1", H.label, H.route, "handoff-path", `handoffPath(coarse ${sig.coarse}, hover ${sig.hover}, platform ${sig.platform}) = ${got}`, `${want} on this kind of device`);
+      }
+      const card = page.locator("section.use-phone");
+      const shown = await card.isVisible().catch(() => false);
+      if (!desktop) {
+        if (shown) defect("P2", H.label, H.route, "use-on-phone", "the 'Use Keel on your phone' card shows on a phone", "computers only");
+        return;
+      }
+      if (!shown) return defect("P1", H.label, H.route, "use-on-phone", "no 'Use Keel on your phone' card on the computer", "the card with the address and the iPhone / Android steps");
+      await card.scrollIntoViewIfNeeded();
+      const addr = ((await card.locator(".use-phone-url code").textContent().catch(() => "")) || "").trim();
+      if (addr !== ORIGIN) defect("P1", H.label, H.route, "use-on-phone", `address shown "${addr}"`, ORIGIN);
+      for (const h of ["iPhone", "Android"]) {
+        if (!(await card.locator("h3", { hasText: h }).count())) defect("P2", H.label, H.route, "use-on-phone", `no ${h} steps`, `${h} install steps`);
+      }
+      await H.press(card.getByRole("button", { name: "Copy the address" }));
+      const copied = await card
+        .getByRole("button", { name: /Address copied|Couldn't copy/ })
+        .textContent({ timeout: 5000 })
+        .catch(() => null);
+      if (!copied) defect("P2", H.label, H.route, "use-on-phone-copy", "Copy the address gave no feedback", "Address copied");
+      else if (!/Address copied/.test(copied)) defect("P2", H.label, H.route, "use-on-phone-copy", `"${copied}" with clipboard permission granted`, "Address copied");
+      else {
+        const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => null);
+        if (clip !== null && clip !== ORIGIN) defect("P2", H.label, H.route, "use-on-phone-copy", `clipboard holds "${String(clip).slice(0, 60)}"`, ORIGIN);
+      }
+      await H.audit(page, "use-on-phone");
+      await H.press(card.getByRole("button", { name: "Hide" }));
+      await card.waitFor({ state: "detached", timeout: 5000 }).catch(() => defect("P2", H.label, H.route, "use-on-phone-hide", "Hide left the card on screen", "Hide removes it"));
+      await page.reload({ waitUntil: "load" });
+      await waitForConsole(page);
+      await page.waitForTimeout(500);
+      if (await card.isVisible().catch(() => false)) defect("P2", H.label, H.route, "use-on-phone-hide", "the card came back after a reload", "Hide is remembered on this device");
+      await page.evaluate(() => {
+        try {
+          localStorage.removeItem("keel.use-on-phone.hidden");
+        } catch {
+          /* per-device convenience only */
+        }
+      });
+    });
 
     await scenario(H, "push (CDP) counts-only + deep link opens the follow-up", async () => {
       await pushScenario(H, page);
