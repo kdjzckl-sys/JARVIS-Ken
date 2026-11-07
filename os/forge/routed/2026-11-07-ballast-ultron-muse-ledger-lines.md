@@ -15,6 +15,9 @@ writing). Nothing else changes.
 
 Read them from the audit file rather than from this brief, so nothing is retyped.
 
+**Added later on 2026-11-07:** ultron's re-gate (`os/forge/audits/2026-11-07-muse-mcp-v3-regate.md`, SHIP-WITH-FIXES) adds
+one ledger line and one Vision topic, in that file's last section. Copy them the same way, verbatim from the file.
+
 ## Known
 - These are facts about open findings in ANVIL's code (`os/forge/muse-mcp/server.py`), not decisions. They close when
   ultron's re-gate says SHIP.
