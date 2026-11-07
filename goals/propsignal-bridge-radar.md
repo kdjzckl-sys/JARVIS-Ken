@@ -908,6 +908,26 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       on a timer, only on a signal that Kenneth has answered the lender-list question, or a later day's filings are
       worth a fresh page. Kenneth: this session's own memory is critical right now (1409 MB free, floor 1500) --
       worth arming the handoff lifeboat or freeing RAM before the next pass, independent of this goal.
+      **HELD 2026-11-07 (stark, next pass):** lessons ledgers re-confirmed absent (`Read` on both paths ->
+      file-not-found), nothing to apply. Pre-flight this time clear: RAM 1933 MB free (floor 1500, ok), C:
+      ~4.39 GB free (4,706,172,928 bytes, well clear of the 3 GB floor) -- so RAM/C: are not the blocker on
+      this pass either. Re-read `DECISIONS.md` in full again: still 58 lines, decisions #1-9 and R1-R3,
+      unchanged since R3 (2026-11-02) -- Kenneth still has not answered the three-way lender-list question
+      (widen the curated `PRIVATE_BRIDGE` list, wait for a later day's filings, or use a licensed data
+      vendor) every HELD pass since the diagnostic has been waiting on. Not re-paging: the diagnostic two
+      passes up already measured the bottleneck directly (0/50 real candidates matched the
+      `PRIVATE_BRIDGE`-lender clause across offsets 0+25, vs. 36% matching the entity-borrower clause alone),
+      and the four prefilter-stage runs before that (offsets 0/25/50/75, 100 candidates) were already zero --
+      paging into new offsets today, same calendar day as every prior attempt, would not plausibly shift that
+      distribution without either new filings landing or the lender list changing, neither of which this pass
+      can supply. This goal's own "never guess a person" discipline extends explicitly to lenders (stated two
+      HELD passes up) -- widening `PRIVATE_BRIDGE` without Kenneth naming the additions stays off the table.
+      Did not touch any file under the worktree, did not touch the network, did not start the Coverage report
+      script -- the first unchecked objective still gates the pass, and it is genuinely blocked on Kenneth,
+      not on this box's resources. Holding; stopping here rather than adding further near-duplicate HELD notes
+      until one of the three conditions above actually changes. Kenneth: this is the single open question
+      blocking the last remaining gap in the Exclusivity ledger item -- your call on widen-the-list /
+      wait-for-a-later-day / licensed-vendor is what unblocks the next verified increment here.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
