@@ -264,6 +264,8 @@ a.brand { min-height: var(--k-touch); padding-right: var(--k-space-3); text-deco
 
 /* ---------------------------------------------------------------- the decision card */
 .card { padding: var(--k-space-6) var(--k-space-5) var(--k-space-2); animation: k-rise var(--k-dur-settle) var(--k-ease-settle) both; }
+/* The card that came with the page is the first paint: no rise (it held the phone's LCP). */
+.card.is-static { animation: none; }
 @media (min-width: 768px) { .card { padding: var(--k-space-7) 36px 10px; } }
 .card-head { display: flex; align-items: center; gap: 10px; font-size: var(--k-text-meta); color: var(--k-ink-2); flex-wrap: wrap; }
 .kind {
@@ -428,9 +430,15 @@ a.brand { min-height: var(--k-touch); padding-right: var(--k-space-3); text-deco
   transition: background-color var(--k-dur-state) var(--k-ease-standard);
 }
 a.btn { text-decoration: none; }
-/* The press eases in over 90 ms and lets go at once: a release never leaves the box mid-shrink, so the
-   control is its full 48 px the moment the finger lifts (measured: a 90 ms ease back read 47 px). */
-.btn:active:not(:disabled) { transform: scale(0.98); transition: transform var(--k-dur-press) var(--k-ease-standard), background-color var(--k-dur-state) var(--k-ease-standard); }
+/* Press: scale 0.98 over 90 ms where there is a pointer that hovers. On touch, Chromium holds :active for
+   a minimum time after a tap, and a scaled box then measures 47 px (QA self-check 2026-11-07, profile
+   Cancel 72x47): a phone gets a pressed tone instead, and the 48 px box never moves. */
+@media (hover: hover) {
+  .btn:active:not(:disabled) { transform: scale(0.98); transition: transform var(--k-dur-press) var(--k-ease-standard), background-color var(--k-dur-state) var(--k-ease-standard); }
+}
+@media (hover: none) {
+  .btn:active:not(:disabled) { filter: brightness(0.88); }
+}
 /* Disabled: a dashed edge and an ink-3 label, never a faded fill. The reason is always written next to it. */
 .btn:disabled {
   cursor: not-allowed; background: transparent; color: var(--k-ink-3);

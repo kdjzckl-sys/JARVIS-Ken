@@ -314,6 +314,9 @@ export function Console({ initial = null }: { initial?: QueueView | null }) {
   // A decide in flight: a second tap (or a slow network and an impatient thumb) is a no-op, never a
   // second request. State updates too late for that; a ref doesn't.
   const deciding = useRef(false);
+  // The card the page arrived with is part of the first paint: it does not rise in. Every card opened
+  // after that settles in as before (the animation lives on .card; .is-static turns it off).
+  const staticCardId = useRef<string | null>(initial?.pending[0]?.id ?? null);
 
   const fetchOnce = useCallback(async () => {
     try {
@@ -575,6 +578,7 @@ export function Console({ initial = null }: { initial?: QueueView | null }) {
   }, [current, editing, edits, offline, saveEdit, load]);
 
   const openCard = useCallback((id: string) => {
+    staticCardId.current = null;
     setSelectedId(id);
     setParked(false);
     setEditing(false);
@@ -771,7 +775,9 @@ export function Console({ initial = null }: { initial?: QueueView | null }) {
           <span className="hidden sm:inline">Sign out</span>
         </button>
       </TopBar>
-      <main className="wrap tide">
+      {/* tide: the queue fading up after the splash. A view that came with the page IS the first
+          paint, so it is drawn at once: starting it at opacity 0 held the phone's LCP until hydration. */}
+      <main className={initial ? "wrap" : "wrap tide"}>
         <section className="intro" aria-labelledby="headline">
           <div className="push" role="note">
             <span className="push-icon">
@@ -947,7 +953,11 @@ export function Console({ initial = null }: { initial?: QueueView | null }) {
                 <div className="stage" ref={stageRef}>
                   {current ? (
                     <>
-                      <article key={current.id} className="card" aria-labelledby={`title-${current.id}`}>
+                      <article
+                        key={current.id}
+                        className={`card${current.id === staticCardId.current ? " is-static" : ""}`}
+                        aria-labelledby={`title-${current.id}`}
+                      >
                         <div className="card-head">
                           <span className="kind">{KIND_LABEL[current.kind]}</span>
                           {current.context.suspicious && <span className="flag">Tries to instruct Keel</span>}
