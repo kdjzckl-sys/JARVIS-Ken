@@ -113,7 +113,8 @@
   .tr-clock { margin-left: auto; font-variant-numeric: tabular-nums; }
   .tr-rate { padding: 1px 8px; border-radius: 999px; background: var(--deck); color: var(--mist); font-variant-numeric: tabular-nums; }
   .tr-scroll { max-height: min(40vh, 420px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 16px; }
-  @media (min-width: 980px) { .tr-scroll { max-height: min(56vh, 560px); } }
+  /* newest words land at the box's bottom edge, so the box must end above the fold */
+  @media (min-width: 980px) { .tr-scroll { max-height: min(560px, max(220px, calc(100vh - 600px))); } }
   .seg { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 10px; padding-top: 12px; }
   .seg-time { font-size: 12px; color: var(--fog); font-variant-numeric: tabular-nums; padding-top: 3px; }
   .seg-text { font-size: 16px; line-height: 1.55; color: var(--mist); overflow-wrap: anywhere; white-space: pre-wrap; }
@@ -176,8 +177,12 @@
 
   /* before / after */
   .diff { display: grid; gap: 8px; border-left: 2px solid var(--brass); padding: 2px 0 2px 12px; }
-  .diff-row { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 8px; }
-  .diff-k { font-size: 13px; color: var(--fog); padding-top: 3px; }
+  .diff-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .diff-k { font-size: 13px; color: var(--fog); }
+  @media (min-width: 520px) {
+    .diff-row { grid-template-columns: 50px minmax(0, 1fr); gap: 8px; }
+    .diff-k { padding-top: 3px; }
+  }
   .diff-before { font-family: var(--serif); font-size: 16px; line-height: 1.55; color: var(--fog);
                  text-decoration: line-through; text-decoration-color: rgba(239, 140, 134, .8); overflow-wrap: anywhere; }
   .diff-none { font-size: 15px; color: var(--fog); padding-top: 1px; }
@@ -221,7 +226,7 @@
 
   /* --------------------------------------------------------------- queue */
   .panel { margin-top: 16px; background: var(--hull); border-radius: 16px; }
-  .card { padding: 22px 18px 6px; }
+  .card { padding: 22px 16px 6px; }
   @media (min-width: 768px) { .card { padding: 28px 30px 10px; } }
   .card-head { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mist); }
   .kind { padding: 3px 10px; border-radius: 999px; background: var(--deck); color: var(--foam); }
@@ -234,13 +239,15 @@
   .why p { margin-top: 6px; font-size: 16px; line-height: 1.6; }
   .why .why-rule { color: var(--mist); font-size: 15px; }
   .why-rule span { font-family: var(--serif); color: var(--foam); font-size: 16px; }
-  .draft { margin-top: 20px; background: var(--deck); border-radius: 12px; padding: 14px 18px 18px; max-width: 68ch; }
+  .draft { margin-top: 20px; background: var(--deck); border-radius: 12px; padding: 14px 14px 18px; max-width: 68ch; }
+  @media (min-width: 520px) { .draft { padding: 14px 18px 18px; } }
   .fields { margin-top: 6px; display: grid; gap: 2px; font-size: 14px; }
   .fields div { display: flex; gap: 10px; }
   .fields dt { color: var(--fog); width: 58px; flex: none; }
   .fields dd { color: var(--mist); min-width: 0; overflow-wrap: anywhere; }
   .draft-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rope); font-family: var(--serif);
-                font-size: 17px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+                font-size: 16px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (min-width: 520px) { .draft-body { font-size: 17px; } }
   .effect { margin-top: 14px; font-size: 15px; color: var(--mist); max-width: 66ch; }
   .leftout { margin-top: 22px; max-width: 66ch; }
   .leftout ul { margin-top: 6px; }
@@ -676,7 +683,10 @@ Rae</p>
   HoldTalk.prototype.frame = function (t) {
     this.raf = 0;
     if (!this.playing()) return;
-    var dt = Math.min(100, Math.max(0, t - this.lastFrame));
+    /* wall-clock time, not frame count: a throttled tab (battery saver, an
+       occluded window) still plays at 8x. The cap only stops a jump after a
+       background tab comes back. */
+    var dt = Math.min(1000, Math.max(0, t - this.lastFrame));
     this.lastFrame = t;
     this.vt += (dt / 1000) * this.o.rate;
     if (this.vt >= this.o.total) { this.finish(); return; }

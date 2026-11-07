@@ -9,10 +9,17 @@ coverage/
 *.tsbuildinfo
 next-env.d.ts
 
-# Secrets and local keys (only .env.example is tracked)
+# Secrets and local keys (only .env.example is tracked). ultron 2026-11-07 P2-1: every file a deploy
+# step can drop here (keel-prod.env, .env.production, a Worker's .dev.vars, wrangler's state) is
+# ignored, because the auto-commit hook commits whatever isn't.
 .env
+.env.*
+!.env.example
+*.env
 .env*.local
 .env.*.local
+.dev.vars*
+.wrangler/
 
 # Local embedded Postgres (PGlite) data dir and its lock
 .keel-data/

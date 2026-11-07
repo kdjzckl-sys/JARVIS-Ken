@@ -20,13 +20,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import {
-  ROOT, REELS_DIR, readJson, writeJsonAtomic, sha256File, etNow, freeRamGb, visualPrompt,
+  ROOT, REELS_DIR, readJson, writeJsonAtomic, sha256File, etNow, freeRamGb, visualPrompt, TALK_VERSION,
 } from "./lib/common.mjs";
+import { dialogRuns, splitPoints, cutSegments } from "./lib/dialog.mjs";
 import { validate } from "./lib/schema.mjs";
 import { precheck, reelUsd, readSpend, totalUsd, CAP_TOTAL_USD, CAP_REEL_USD, guardedSpend } from "./lib/spend.mjs";
 import { ffmpeg, probe } from "./lib/media.mjs";
 import { makeStill } from "./stills.mjs";
-import { synth, pickProvider, estimateTtsUsd, loadVoices } from "./vendors/tts.mjs";
+import { synth, synthDialog, pickProvider, estimateTtsUsd, loadVoices } from "./vendors/tts.mjs";
 import { vendorOrder, markVendor } from "./vendors/video.mjs";
 
 const FPS = 30;
@@ -161,7 +162,43 @@ const spendIds = [];
 const beatOut = [];
 let deadVendors = new Set();
 
+// "Like real people talk" (Kenneth 2026-11-07): every line gets the sitcom talk direction, and runs of
+// lines between two characters are voiced as ONE exchange, then cut back per beat (lib/dialog.mjs).
+const talkSettings = (sp) => ({ ...(spec.voice?.[sp] || {}), talk: "sitcom" });
+const runKey = new Map(); // beat n -> cache key of its dialog-run segment
+const runLast = new Set(); // last beat n of each voiced run (it ends tight, so it gets the end gap)
+
 try {
+  {
+    const needsTts = (b) => b.speaker !== "none" && !!b.dialog && !(b.shot_type === "hero_clip" && vendor && vendor.audio === "native");
+    // the narrator breaks runs: a scene-setting line is not part of the characters' exchange
+    for (const run of dialogRuns(selBeats, (b) => needsTts(b) && b.speaker !== "narrator")) {
+      if (run.length < 2 || run.some((b) => pickProvider(b.speaker, voices) !== "gemini-tts")) continue;
+      const span = `beats ${run[0].n}-${run.at(-1).n}`;
+      const turns = run.map((b) => ({ speaker: b.speaker, text: b.dialog.trim() }));
+      const ks = run.map((_, i) => keyOf("dialog", TALK_VERSION, JSON.stringify(turns), i, voices?.active_provider));
+      const files = run.map((b) => path.join(rdir, "audio", `${b.n}.mp3`));
+      if (files.every((f, i) => fs.existsSync(f) && readKey(f)?.split("\n")[0] === ks[i])) {
+        run.forEach((b, i) => runKey.set(b.n, ks[i])); runLast.add(run.at(-1).n); log(`${span}: dialog cached`); continue;
+      }
+      const whole = path.join(rdir, "audio", `run-${run[0].n}-${run.at(-1).n}.mp3`);
+      try {
+        const t = await guardedSpend({ reelId: id, vendor: "tts", model: "tts-dialog", purpose: "tts", estUsd: 0 },
+          () => synthDialog({ turns, outPath: whole, scene: "sitcom" }));
+        const cuts = splitPoints(whole, turns.map((x) => x.text));
+        if (!cuts) { log(`${span}: the dialog cut did not look like ${run.length} turns; voicing them one by one`); continue; }
+        cutSegments(whole, cuts, files);
+        const gen = `${t.provider}:${t.model}:dialog`;
+        files.forEach((f, i) => writeKey(f, ks[i] + "\n" + JSON.stringify({ gen, words: null, run: [run[0].n, run.at(-1).n] })));
+        run.forEach((b, i) => runKey.set(b.n, ks[i])); runLast.add(run.at(-1).n);
+        log(`${span}: dialog ${t.duration_s.toFixed(1)}s, ${run.length} turns in one call`);
+      } catch (e) {
+        if (/SPEND GUARD/.test(e.message)) throw e;
+        log(`${span}: dialog failed (${String(e.message).slice(0, 120)}); voicing them one by one`);
+      }
+    }
+  }
+
   for (const b of selBeats) {
     const o = { b, kind: "still", src: null, audio: null, audioDur: 0, words: null, clipAudio: false, generator: null };
     const chars = b.characters_in_shot;
@@ -174,7 +211,7 @@ try {
     const needTtsFirst = speaks && !(wantHero && vendor.audio === "native");
     if (needTtsFirst) {
       const f = path.join(rdir, "audio", `${b.n}.mp3`);
-      const k = keyOf(b.speaker, b.dialog, JSON.stringify(spec.voice[b.speaker]), voices?.active_provider);
+      const k = runKey.get(b.n) || keyOf(b.speaker, b.dialog, JSON.stringify(spec.voice[b.speaker]), voices?.active_provider, TALK_VERSION);
       if (fs.existsSync(f) && readKey(f)?.split("\n")[0] === k) {
         const meta = (() => { try { return JSON.parse(readKey(f).split("\n")[1]); } catch { return {}; } })();
         o.audio = f; o.audioDur = probe(f).duration_s; o.words = meta.words || null;
@@ -183,7 +220,7 @@ try {
       } else {
         const t = await guardedSpend(
           { reelId: id, vendor: "elevenlabs", model: "tts", purpose: "tts", estUsd: estimateTtsUsd(pickProvider(b.speaker, voices), b.dialog) },
-          () => synth({ speaker: b.speaker, text: b.dialog, settings: spec.voice[b.speaker], outPath: f }),
+          () => synth({ speaker: b.speaker, text: b.dialog, settings: talkSettings(b.speaker), outPath: f }),
         );
         o.audio = f; o.audioDur = t.duration_s; o.words = t.words;
         const gen = `${t.provider}:${t.model}`;
@@ -224,7 +261,7 @@ try {
               // native vendor failed before TTS was made: make the TTS line now
               const f2 = path.join(rdir, "audio", `${b.n}.mp3`);
               const t = await guardedSpend({ reelId: id, vendor: "elevenlabs", model: "tts", purpose: "tts", estUsd: estimateTtsUsd(pickProvider(b.speaker, voices), b.dialog) },
-                () => synth({ speaker: b.speaker, text: b.dialog, settings: spec.voice[b.speaker], outPath: f2 }));
+                () => synth({ speaker: b.speaker, text: b.dialog, settings: talkSettings(b.speaker), outPath: f2 }));
               o.audio = f2; o.audioDur = t.duration_s; o.words = t.words;
               generators.add(`${t.provider}:${t.model}`);
             }
@@ -234,7 +271,7 @@ try {
         // no vendor at all: voice still needed
         const f2 = path.join(rdir, "audio", `${b.n}.mp3`);
         const t = await guardedSpend({ reelId: id, vendor: "tts", model: "tts", purpose: "tts", estUsd: estimateTtsUsd(pickProvider(b.speaker, voices), b.dialog) },
-          () => synth({ speaker: b.speaker, text: b.dialog, settings: spec.voice[b.speaker], outPath: f2 }));
+          () => synth({ speaker: b.speaker, text: b.dialog, settings: talkSettings(b.speaker), outPath: f2 }));
         o.audio = f2; o.audioDur = t.duration_s; o.words = t.words;
         generators.add(`${t.provider}:${t.model}`);
       }

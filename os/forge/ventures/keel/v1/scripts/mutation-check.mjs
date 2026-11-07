@@ -16,6 +16,7 @@ import os from "node:os";
 import path from "node:path";
 import { DEPLOY_PREP_MUTATIONS } from "./mutations-deploy-prep.mjs";
 import { PHONE_MUTATIONS } from "./mutations-phone.mjs";
+import { MORNING_MUTATIONS } from "./mutations-morning.mjs";
 
 const SOURCE = process.cwd();
 // The copy sits one level down (<tmp>/keel-mutants-x/v1) with the brand kit beside it (<tmp>/keel-mutants-x/brand):
@@ -1233,6 +1234,7 @@ const MUTATIONS = [
   },
   ...DEPLOY_PREP_MUTATIONS,
   ...PHONE_MUTATIONS,
+  ...MORNING_MUTATIONS,
 ];
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));

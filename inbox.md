@@ -416,3 +416,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-07 15:45] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-07-markets-preclose-2.md (turns=15, cost=$1.9196)
 [2026-11-07 15:46] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-07-hunter-daily-refire.md (turns=23, cost=$2.2313)
 [2026-11-07 15:48] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-07-extro-daily.md (turns=28, cost=$2.5779)
+[2026-11-07 15:48] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-07-extro-daily.md at 11/20, retry skipped (cap=2 median=2.77) - weakest: novelty (The brief has no list of who has gone quiet; apart from Marcelo's 211-day-old coffee offer and Andrew's 11-04 re-engage, it offers no context on why anyone went quiet, and its main insight ('the constraint is sends, not drafts') describes the pipeline, not the relationships.)

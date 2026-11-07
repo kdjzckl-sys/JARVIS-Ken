@@ -5,6 +5,7 @@ import { BULB_D, FIN_D, WATERLINE_RECT } from "@/lib/brand/icons";
 import { findClaims, unseenClaims } from "@/lib/claims";
 import { afterDecide } from "@/lib/client/after-decide";
 import { deviceHandoffPath } from "@/lib/client/device";
+import { ACTIVITY_EVENTS, type ActivityClock, POLL_MS, activityClock } from "@/lib/client/poll";
 import {
   APPROVE_SUB_BY_PATH,
   type HandoffPath,
@@ -64,8 +65,6 @@ const KIND_LABEL: Record<DecisionKind, string> = { reply: "Reply", calendar_move
 function approveSub(kind: DecisionKind, path: HandoffPath): string {
   return kind === "calendar_move" ? "Opens the event in Google Calendar. You save it." : APPROVE_SUB_BY_PATH[path];
 }
-/** How often a visible console asks whether the queue changed on another device (G3: within 35 s). */
-const POLL_MS = 30_000;
 const DRAFT_LABEL: Record<DecisionKind, string> = {
   reply: "Drafted reply",
   calendar_move: "Drafted note to attendees",
@@ -394,31 +393,47 @@ export function Console({ initial = null }: { initial?: QueueView | null }) {
     }
   }, [load]);
 
+  // ultron P3-1 (lib/client/poll.ts): the 30 s interval check runs only while someone uses this device,
+  // so a tab left visible on a second monitor stops waking Neon after 10 minutes. Created once per mount.
+  const activityRef = useRef<ActivityClock | null>(null);
   useEffect(() => {
     setPath(deviceHandoffPath());
     if (!hasView.current) void load();
+    const activity = (activityRef.current ??= activityClock(Date.now()));
+    // The first input after an idle stretch checks at once instead of waiting for the next tick.
+    const onUse = () => {
+      if (activity.touch(Date.now())) void check();
+    };
     const onVisible = () => {
       if (document.visibilityState === "visible") {
+        activity.touch(Date.now());
         // Coming back to the tab restarts the read time: a card left open in the background
         // hasn't been on screen.
         setShownEpoch((e) => e + 1);
         void load();
       }
     };
-    // A computer switching windows fires focus, not visibilitychange.
-    const onFocus = () => void check();
+    // A computer switching windows fires focus, not visibilitychange. Both always check, idle or not.
+    const onFocus = () => {
+      activity.touch(Date.now());
+      void check();
+    };
     const onOnline = () => {
       setOffline(false);
       void load();
     };
     const onOffline = () => setOffline(true);
-    const timer = window.setInterval(() => void check(), POLL_MS);
+    const timer = window.setInterval(() => {
+      if (activity.shouldPoll(Date.now())) void check();
+    }, POLL_MS);
+    for (const type of ACTIVITY_EVENTS) window.addEventListener(type, onUse, { capture: true, passive: true });
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("focus", onFocus);
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
     return () => {
       window.clearInterval(timer);
+      for (const type of ACTIVITY_EVENTS) window.removeEventListener(type, onUse, { capture: true });
       document.removeEventListener("visibilitychange", onVisible);
       window.removeEventListener("focus", onFocus);
       window.removeEventListener("online", onOnline);
