@@ -828,6 +828,9 @@ async function runProject(browser, project) {
       await openCard(H, page, { title: lastTitle });
       await page.locator(".queue").scrollIntoViewIfNeeded();
       await H.audit(page, "queue-list");
+      // Previous / Next are the phone's thumb controls (display:none at >= 900 px by design: the
+      // computer has the list beside the card and the keys).
+      if (desktop) return;
       await page.locator(".card").scrollIntoViewIfNeeded();
       const prev = page.getByRole("button", { name: "Previous decision" });
       const next = page.getByRole("button", { name: "Next decision" });

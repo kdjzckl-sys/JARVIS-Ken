@@ -6,6 +6,33 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-07, stark, 41st pass)
+Re-verified, no change from the 40th pass earlier today - nothing to check off. Lessons ledgers
+named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
+still do not exist at those paths - direct Read on both returned "File does not exist". Session
+opened under another handoff pulse warning (hook's cached figure: 1256MB free, floor 1500, commit
+90%); live-checked rather than trusting the cache - `Get-CimInstance Win32_OperatingSystem` +
+`Get-Counter '\Memory\% Committed Bytes In Use'` showed **1109MB free (15,817MB total), commit
+90.8%, battery 100%/charging** - below the 1500 floor outright, tighter than nearly every prior pass
+(29th-40th, 845-2822MB band) that deferred `npm`/`next build`/the smoke gate for exactly this
+reason, and tighter than the 40th pass's own build earlier today. Per that established practice and
+this turn's pulse-hook instruction (avoid starting new subagents or renders until it clears), did
+not run `npm`/`tsc`/`next build`/the smoke gate and did not start any subagents. Did git-only/MCP-
+read verification only: worktree (`wso-worktree-stark`) confirmed clean on `feat/accounts-connectors`
+@ `d8517dd` (the 40th pass's exclusivity-primitive commit), unchanged - `lib/exclusivity/types.ts`
+and `lib/exclusivity/index.ts` exist as that pass left them, still not wired into
+`queryCompanies`/`pipeline()`/`moveStage`/`startCadence`, and `scripts/check-exclusivity.ts` still
+does not exist. `mcp__neon__list_projects` (unscoped, 50): still exactly the same 6 projects
+(Auctus-Portal / Alt-Ego / auctus-portal-verify / WOW Brand Cockpit / Rev Engine / keel), no
+wall-street-os - Postgres parity (checklist's literal first unchecked item) stays blocked on
+Kenneth's hands item 4. Nothing to check off this pass. Flagged the RAM condition to Kenneth
+directly rather than silently working around it. **Next pass with real RAM headroom:** pick up R2
+exactly where the 40th pass left it - wire `claimHold`/`checkAvailable` into
+`LocalOriginationStore.queryCompanies`/`.pipeline()`/`.moveStage` and `startCadence`, write
+`scripts/check-exclusivity.ts`, run `npm run typecheck && powershell -File
+bin/loops/gates/wall-street-os-smoke.ps1 -AppDir C:\Users\lionelke\Downloads\wso-worktree-stark`, and
+check the box off only if everything stays green.
+
 ## Status note (2026-11-07, stark, 40th pass)
 **Not checked off — code landed, verification incomplete (ran out of session budget).**
 Lessons ledgers named in this run's brief still do not exist at
