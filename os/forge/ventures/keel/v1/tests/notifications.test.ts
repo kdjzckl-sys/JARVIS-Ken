@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { NextRequest } from "next/server";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { sessionCookieName } from "@/lib/auth/session";
@@ -19,7 +21,15 @@ import {
   writePrefs,
 } from "@/lib/push/notify";
 import { type ScheduleInput, planScheduled, runScheduledNotifications } from "@/lib/push/schedule";
-import { MAX_CONSECUTIVE_FAILURES, type PushTransport, PushSender, type StoredSubscription } from "@/lib/push/sender";
+import {
+  MAX_CONSECUTIVE_FAILURES,
+  MAX_SUBSCRIPTIONS_PER_USER,
+  type PushTransport,
+  PushSender,
+  SEND_TIMEOUT_MS,
+  type StoredSubscription,
+} from "@/lib/push/sender";
+import { subscriptionKeyMatches } from "@/lib/client/device";
 import { RECONNECT_PUSH } from "@/lib/connectors/google";
 import { weeklyReceiptTx } from "@/lib/receipt";
 import { runUserPass } from "@/lib/worker/pass";
@@ -379,6 +389,97 @@ describe("expired and dead subscriptions are cleaned up", () => {
   });
 });
 
+// ultron D-3: a subscription made under an older VAPID key is refused forever by the push service.
+// The settings screen compares the key the browser used with the server's and drops a stale one.
+describe("stale VAPID key (D-3)", () => {
+  const KEY = "BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U";
+  const bytes = (b64url: string) => {
+    const raw = Buffer.from(b64url.replace(/-/g, "+").replace(/_/g, "/"), "base64");
+    return raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer;
+  };
+  it("same key = match; any other key (or one byte off) = mismatch; no key exposed = unknown", () => {
+    expect(subscriptionKeyMatches(bytes(KEY), KEY)).toBe("match");
+    const off = new Uint8Array(bytes(KEY));
+    off[64] = (off[64]! + 1) % 256;
+    expect(subscriptionKeyMatches(off.buffer, KEY)).toBe("mismatch");
+    expect(subscriptionKeyMatches(new Uint8Array(65).buffer, KEY)).toBe("mismatch");
+    expect(subscriptionKeyMatches(bytes(KEY).slice(0, 64), KEY)).toBe("mismatch");
+    expect(subscriptionKeyMatches(null, KEY)).toBe("unknown");
+    expect(subscriptionKeyMatches(undefined, KEY)).toBe("unknown");
+  });
+  it("the settings screen unsubscribes a mismatched subscription instead of re-posting it", () => {
+    const src = readFileSync(join(process.cwd(), "components", "NotificationSettings.tsx"), "utf8");
+    const refresh = src.slice(src.indexOf("const refresh = useCallback"), src.indexOf("useEffect(() => {"));
+    const check = refresh.indexOf('subscriptionKeyMatches(sub.options.applicationServerKey, vapidPublicKey) === "mismatch"');
+    const repost = refresh.indexOf('send("/api/push/subscribe", "POST", sub.toJSON())');
+    expect(check).toBeGreaterThan(-1);
+    expect(check).toBeLessThan(repost);
+    const branch = refresh.slice(check, repost);
+    expect(branch).toContain('send("/api/push/subscribe", "DELETE", { endpoint: sub.endpoint })');
+    expect(branch).toContain("sub.unsubscribe()");
+    expect(branch).toContain('setDevice("off")');
+  });
+});
+
+// ultron D-2: a user's devices are walked in turn inside the cron, 10 s each at worst. No send starts
+// that could not finish before the deadline, on every path that pushes.
+describe("pushes stop at the deadline (D-2)", () => {
+  const E = (n: number) => `https://fcm.googleapis.com/fcm/send/device-${n}`;
+  /** Each send takes 8 s of fake wall time. */
+  class SlowTransport implements PushTransport {
+    readonly sent: string[] = [];
+    constructor(private readonly clock: { t: number }) {}
+    async send(sub: StoredSubscription): Promise<number> {
+      this.sent.push(sub.endpoint);
+      this.clock.t += 8_000;
+      return 201;
+    }
+  }
+
+  it("notifyUser: sends while one more fits (10 s each), then stops; no deadline = every device", async () => {
+    expect(SEND_TIMEOUT_MS).toBe(10_000);
+    const db = await db0();
+    const u = await makeUser(db, "a@example.com");
+    for (const n of [1, 2, 3, 4, 5]) await subscribePush(db, u.userId, E(n));
+    const clock = { t: 0 };
+    const t = new SlowTransport(clock);
+    // Starts at 0, 8 000, 16 000 (26 000 <= 30 000); the 4th would start at 24 000 and could end at 34 000.
+    expect(await new PushSender(t).notifyUser(db, u.userId, TEST_PAYLOAD, T0, { deadlineAt: 30_000, clock: () => clock.t })).toBe(3);
+    expect(t.sent).toHaveLength(3);
+    const all = new SlowTransport({ t: 0 });
+    expect(await new PushSender(all).notifyUser(db, u.userId, TEST_PAYLOAD, T0)).toBe(5);
+  });
+
+  it("the scheduled brief carries the cron's deadline into the per-device loop", async () => {
+    const db = await db0();
+    const a = await makeUser(db, "a@example.com");
+    for (const n of [1, 2, 3]) await subscribePush(db, a.userId, E(n));
+    await seedDecision(db, a.userId);
+    const clock = { t: 0 };
+    const t = new SlowTransport(clock);
+    const r = await runScheduledNotifications(db, new PushSender(t), T0, {
+      env: {} as NodeJS.ProcessEnv,
+      deadlineAt: 15_000,
+      clock: () => clock.t,
+    });
+    // The brief starts (0 + 10 000 <= 15 000) and reaches one device; the second could not finish.
+    expect(r.sent).toEqual([{ userId: a.userId, kind: "morning_brief", delivered: 1 }]);
+    expect(t.sent).toHaveLength(1);
+  });
+
+  it("the worker's drafted push carries the pass deadline", async () => {
+    const db = await db0();
+    const u = await makeUser(db, "rae@example.com");
+    await subscribePush(db, u.userId);
+    const deps = workerDeps(db);
+    // Room for the pass (the stub model's worst case is 0 ms), never for a 10 s push.
+    const r = await runUserPass({ ...deps, deadlineAt: Date.now() + 9_000 }, u.userId, "test");
+    expect(r.decisionsDrafted).toBeGreaterThan(0);
+    expect(r.pushSent).toBe(false);
+    expect((deps.transport as RecordingTransport).sent).toHaveLength(0);
+  });
+});
+
 describe("RLS on the new tables", () => {
   it("a user never sees or writes another user's preferences or log", async () => {
     const db = await db0();
@@ -454,6 +555,31 @@ describe("routes: preferences, subscribe, test push", () => {
     // Re-registering (the settings screen does on every open) refreshes it, idempotently.
     expect((await POST(req("/api/push/subscribe", "POST", user.token, sub(null)))).status).toBe(200);
     expect(await count(db, "select count(*)::int as n from keel.push_subscriptions where expires_at is null")).toBe(1);
+  });
+
+  it(`subscribe caps an account at ${MAX_SUBSCRIPTIONS_PER_USER} devices (D-2); a known device re-registers past the cap`, async () => {
+    const { db, user } = await signedIn();
+    const { POST } = await import("@/app/api/push/subscribe/route");
+    const sub = (n: number) => ({
+      endpoint: `https://fcm.googleapis.com/fcm/send/cap-${n}`,
+      expirationTime: null,
+      keys: { p256dh: "B".repeat(87), auth: "A".repeat(22) },
+    });
+    for (let n = 1; n <= MAX_SUBSCRIPTIONS_PER_USER; n++) {
+      expect((await POST(req("/api/push/subscribe", "POST", user.token, sub(n)))).status, `device ${n}`).toBe(200);
+    }
+    const over = await POST(req("/api/push/subscribe", "POST", user.token, sub(MAX_SUBSCRIPTIONS_PER_USER + 1)));
+    expect(over.status).toBe(409);
+    expect(((await over.json()) as { code: string }).code).toBe("too_many_devices");
+    expect(await count(db, "select count(*)::int as n from keel.push_subscriptions")).toBe(MAX_SUBSCRIPTIONS_PER_USER);
+    // The settings screen re-posts its own subscription on every open: never refused.
+    expect((await POST(req("/api/push/subscribe", "POST", user.token, sub(3)))).status).toBe(200);
+    // Another account's devices don't count against this one.
+    const other = await makeUser(db, "other@example.com");
+    expect((await POST(req("/api/push/subscribe", "POST", other.token, sub(99)))).status).toBe(200);
+    // A refused device took nothing from anyone: the other account's row for its endpoint stays.
+    expect((await POST(req("/api/push/subscribe", "POST", user.token, sub(99)))).status).toBe(409);
+    expect(await count(db, "select count(*)::int as n from keel.push_subscriptions where endpoint = $1", [sub(99).endpoint])).toBe(1);
   });
 
   it("the test push says plainly when push isn't configured", async () => {

@@ -397,6 +397,11 @@ describe("onboarding and the privacy statement", () => {
     expect(src).toContain(`$${DEFAULT_USER_MONTHLY_BUDGET_USD}`);
     expect(src).toContain(`$${DEFAULT_MONTHLY_BUDGET_USD}`);
     expect(src).toMatch(/Anthropic/);
+    // The processors the deploy actually uses (DEPLOY-READY): Vercel, Neon, and the Cloudflare timer.
+    expect(src).toMatch(/Vercel/);
+    expect(src).toMatch(/Postgres on Neon/);
+    expect(src).toMatch(/Cloudflare/);
+    expect(src).not.toMatch(/Supabase/);
     expect(src).toMatch(/Revokes Keel's access at Google/);
     const nodes = renderMarkdown(src);
     expect(nodes.length).toBeGreaterThan(10);

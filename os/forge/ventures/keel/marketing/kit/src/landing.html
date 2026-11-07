@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keel beta seats</title>
+<meta name="description" content="Reads and drafts. Cannot send. An inbox tool for founders with no assistant.">
+<meta property="og:title" content="Keel">
+<meta property="og:description" content="Reads and drafts. Cannot send. An inbox tool for founders with no assistant.">
+<meta property="og:image" content="social/og-1200x630.png">
+<meta name="theme-color" content="#091d1f">
+{{FAVICON}}
+<style>
+{{TOKENS}}
+{{BASE}}
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--k-space-4); padding-block: var(--k-space-3); }
+.top nav { display: flex; gap: var(--k-space-5); }
+.hero { padding-block: var(--k-space-8) var(--k-space-8); }
+.hero h1 { max-width: 14ch; }
+.hero .t-lede { margin-top: var(--k-space-5); max-width: 52ch; }
+.hero .actions { margin-top: var(--k-space-6); }
+.side { display: grid; gap: var(--k-space-3); margin-top: var(--k-space-7); max-width: 52ch; }
+.side h2 { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); font-weight: 600; color: var(--k-ink-3); }
+.side li { display: flex; gap: var(--k-space-4); align-items: baseline; }
+.side li::before { content: ""; flex: none; width: var(--k-space-4); height: 2px; background: var(--k-ink-3); transform: translateY(-4px); }
+.keelside { padding-bottom: var(--k-space-8); }
+.keelside .side { margin-top: 0; }
+section.block { padding-block: var(--k-space-8); border-top: 1px solid var(--k-line); }
+section.block > .wrap > h2 { max-width: 24ch; }
+.pillars { display: grid; gap: var(--k-space-7); margin-top: var(--k-space-7); }
+@media (min-width: 900px) { .pillars { grid-template-columns: repeat(3, 1fr); gap: var(--k-space-7); } }
+.pillar { border-top: 2px solid var(--k-ink); padding-top: var(--k-space-5); }
+.pillar p { margin-top: var(--k-space-3); color: var(--k-ink-2); }
+.pillar .proof { margin-top: var(--k-space-4); font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-3); }
+.steps { counter-reset: step; display: grid; gap: var(--k-space-5); margin-top: var(--k-space-6); max-width: 60ch; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: var(--k-space-7) 1fr; gap: var(--k-space-4); }
+.steps li::before { content: counter(step); font-size: var(--k-text-section); font-weight: 600; line-height: 1.2; color: var(--k-ink-3); }
+.src { margin-top: var(--k-space-6); max-width: 66ch; }
+.two { display: grid; gap: var(--k-space-7); margin-top: var(--k-space-6); }
+@media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } }
+.two h3 { margin-bottom: var(--k-space-3); }
+.two p + p { margin-top: var(--k-space-3); }
+/* example decision card (BRAND section 10) */
+.card { margin-top: var(--k-space-6); max-width: 720px; background: var(--k-surface); border-radius: var(--k-radius-card); padding: var(--k-space-5); box-shadow: var(--k-elev-2); }
+@media (min-width: 768px) { .card { padding: var(--k-space-6); } }
+.card .head { display: flex; flex-wrap: wrap; gap: var(--k-space-3) var(--k-space-4); align-items: center; }
+.chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--k-space-3); border-radius: var(--k-radius-mark); background: var(--k-surface-raised); border: 1px solid var(--k-line); font-size: var(--k-text-meta); font-weight: 600; }
+.card h3 { margin-top: var(--k-space-4); }
+.card .why { margin-top: var(--k-space-2); color: var(--k-ink-2); }
+.well { margin-top: var(--k-space-5); background: var(--k-surface-raised); border-radius: var(--k-radius-control); padding: var(--k-space-5); }
+.ifapprove { margin-top: var(--k-space-4); font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-2); }
+.bar { display: grid; grid-template-columns: auto auto 1fr; gap: var(--k-space-3); margin-top: var(--k-space-5); }
+.bar .mock { display: flex; flex-direction: column; justify-content: center; min-height: var(--k-touch); padding: var(--k-space-2) var(--k-space-5); border-radius: var(--k-radius-button); font-weight: 600; line-height: 1.25; border: 1px solid var(--k-line-strong); }
+.bar .mock.kill { color: var(--k-kill); border-color: transparent; }
+.bar .mock.hold { color: var(--k-hold); }
+.bar .mock.approve { background: var(--k-accent); color: var(--k-on-accent); border-color: var(--k-accent-edge); text-align: right; }
+.bar .mock.approve small { font-weight: 400; font-size: var(--k-text-caption); line-height: 1.3; }
+figcaption { margin-top: var(--k-space-4); }
+/* status */
+.facts { display: grid; gap: var(--k-space-4); margin-top: var(--k-space-6); max-width: 66ch; }
+.facts div { display: grid; gap: var(--k-space-1); }
+@media (min-width: 768px) { .facts div { grid-template-columns: 14rem 1fr; gap: var(--k-space-5); } }
+.facts dt { font-weight: 600; }
+.facts dd { color: var(--k-ink-2); }
+/* form */
+form { display: grid; gap: var(--k-space-5); margin-top: var(--k-space-6); max-width: 560px; }
+.field { display: grid; gap: var(--k-space-2); }
+label, legend { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); font-weight: 600; color: var(--k-ink); }
+input[type="text"], input[type="email"] { width: 100%; min-height: var(--k-touch); padding: var(--k-space-3) var(--k-space-4); font: inherit; font-size: var(--k-text-body); color: var(--k-ink); background: var(--k-surface-raised); border: 1px solid var(--k-line-strong); border-radius: var(--k-radius-control); }
+fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: var(--k-space-2); }
+legend { padding: 0; margin-bottom: var(--k-space-2); }
+.choice { display: flex; align-items: center; gap: var(--k-space-4); min-height: var(--k-touch); padding: var(--k-space-2) var(--k-space-4); border: 1px solid var(--k-line); border-radius: var(--k-radius-control); background: var(--k-surface); font-weight: 400; font-size: var(--k-text-body); cursor: pointer; }
+.choice input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--k-ink); }
+.hint { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-3); font-weight: 400; }
+.fine { display: grid; gap: var(--k-space-3); max-width: 560px; margin-top: var(--k-space-5); }
+/* seats: shipped hidden until the founder test passes and the hosted build is live (STRATEGY section 5.2) */
+.seats .count { font-size: var(--k-text-hero); line-height: 1; font-weight: 600; letter-spacing: var(--k-tracking-hero); }
+.seats p { margin-top: var(--k-space-4); max-width: 60ch; color: var(--k-ink-2); }
+footer { border-top: 1px solid var(--k-line); padding-block: var(--k-space-7) var(--k-space-8); background: var(--k-bg-sunk); }
+footer .row { display: grid; gap: var(--k-space-5); }
+@media (min-width: 900px) { footer .row { grid-template-columns: 1fr auto; align-items: start; } }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--k-space-6); }
+footer p { max-width: 60ch; color: var(--k-ink-2); }
+footer .t-meta { color: var(--k-ink-3); }
+</style>
+</head>
+<body>
+<header class="above">
+  <div class="wrap top">
+    <a class="logo" href="#top" aria-label="Keel, top of page">{{LOCKUP}}</a>
+    <nav aria-label="Keel pages">
+      <a class="tlink" href="principles.html">What Keel won't do</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="above">
+    <div class="wrap hero">
+      <h1 class="t-hero">Reads and drafts. Cannot send.</h1>
+      <p class="t-lede">An inbox tool for founders with no assistant. Keel reads your inbox, drafts the replies and shows the loops you left open. It cannot send. You press send.</p>
+      <div class="actions">
+        <a class="btn btn-approve" href="#seat">Request a beta seat</a>
+        <a class="btn btn-ghost" href="manifesto.html">Read the manifesto</a>
+      </div>
+      <div class="side" aria-labelledby="above-h">
+        <h2 id="above-h">Above the line, your side</h2>
+        <ul>
+          <li>You read every draft before it goes anywhere.</li>
+          <li>You press send, in Gmail.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="waterline-row" aria-hidden="true">
+    <div class="waterline"></div>
+    <div class="sym">{{SYMBOL}}</div>
+  </div>
+  <div class="wrap keelside below-keel">
+    <div class="side" aria-labelledby="below-h">
+      <h2 id="below-h">Below the line, Keel's side</h2>
+      <ul>
+        <li>Reads your mail and calendar, with a read-only grant.</li>
+        <li>Drafts the replies.</li>
+        <li>Shows the loops you left open.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="hold-h">
+    <div class="wrap">
+      <h2 id="hold-h" class="t-display">Three things Keel holds to</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <h3 class="t-section">A grant, not a promise</h3>
+          <p>What Keel can't do is fixed by the permission it holds, not by a setting someone could switch on later. It cannot send, forward, label or delete.</p>
+          <p class="proof">The Google grant is read-only mail and calendar. A token carrying any other permission is revoked and refused.</p>
+        </div>
+        <div class="pillar">
+          <h3 class="t-section">Your name, your recipients</h3>
+          <p>Keel never picks who a reply goes to. The address comes from the thread's own headers.</p>
+          <p class="proof">You read the draft, and you press send in Gmail.</p>
+        </div>
+        <div class="pillar">
+          <h3 class="t-section">Nothing kept that you can't see</h3>
+          <p>Keel shows everything it learned about you, with the source of each fact, and you can delete any of it.</p>
+          <p class="proof">Mail bodies are gone within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="check-h">
+    <div class="wrap">
+      <h2 id="check-h" class="t-display">Check it yourself</h2>
+      <p class="t-lede measure" style="margin-top: var(--k-space-4)">You don't have to take Keel's word for the grant. Google lists it on your own account page.</p>
+      <ol class="steps">
+        <li><span>After you connect Keel, open myaccount.google.com/linkedapps.</span></li>
+        <li><span>Under "Access to your Google Account", pick Keel and choose "See details and review the access it has".</span></li>
+        <li><span>Remove Keel's access there, any time you want.</span></li>
+      </ol>
+      <p class="src t-meta">Source: Google Account Help, "Manage connections between your Google Account and third parties", support.google.com/accounts/answer/13533235 (undated page, read 2026-11-06).</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="ex-h">
+    <div class="wrap">
+      <h2 id="ex-h" class="t-display">One decision, as Keel shows it</h2>
+      <figure>
+        <div class="card">
+          <div class="head"><span class="chip">Reply</span><span class="t-meta">Example thread, not a real one</span></div>
+          <h3 class="t-title">An investor asks to move Thursday's call</h3>
+          <p class="why">They proposed 10 AM instead of 2 PM. Your calendar is free at 10.</p>
+          <div class="well"><p class="letter">Thanks for the heads-up. 10 AM Thursday works for me. Talk then.</p></div>
+          <p class="ifapprove">If you approve: Gmail opens this reply, addressed from the thread's own headers. You press send.</p>
+          <div class="bar" aria-hidden="true">
+            <span class="mock kill">Kill</span>
+            <span class="mock hold">Hold</span>
+            <span class="mock approve">Approve<small>Opens Gmail. You press send.</small></span>
+          </div>
+        </div>
+        <figcaption class="t-meta">The draft is set in the serif because it goes out under your name. Keel's own words are in the sans.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="who-h">
+    <div class="wrap">
+      <h2 id="who-h" class="t-display">Who Keel is for</h2>
+      <div class="two">
+        <div>
+          <h3 class="t-section">For you if</h3>
+          <p class="t-ink2">You're a founder or solo exec with no EA, and your inbox holds a raise, a board, or a client's trust.</p>
+          <p class="t-ink2">You read everything that goes out under your name.</p>
+        </div>
+        <div>
+          <h3 class="t-section">Not for you if</h3>
+          <p class="t-ink2">You want replies gone without reading them. Keel drafts, and nothing lands in Gmail on its own.</p>
+          <p class="t-ink2">You live in Outlook. Keel works with Gmail and Google Calendar only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="now-h">
+    <div class="wrap">
+      <h2 id="now-h" class="t-display">Where Keel is today</h2>
+      <dl class="facts">
+        <div><dt>Stage</dt><dd>A prototype in a test with 10 founders. The hosted beta is not live yet.</dd></div>
+        <div><dt>Beta size</dt><dd>Google's Testing mode allows 100 named testers until Keel passes Google's verification and security review.</dd></div>
+        <div><dt>Reconnecting</dt><dd>In Testing mode, Google ends each connection after 7 days, so you reconnect once a week.</dd></div>
+        <div><dt>Price</dt><dd>None yet. Nothing is promised about price.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block seats" id="seats" aria-labelledby="seats-h" hidden data-gate="founder test PASS and hosted build live">
+    <div class="wrap">
+      <h2 id="seats-h" class="t-display">100 founding seats</h2>
+      <p>Keel's real-inbox test runs in Google's Testing mode. Google allows 100 named people in that mode and ends each connection after 7 days, so you reconnect once a week.</p>
+      <p>That makes 100 seats, numbered in the order they're given. Each seat goes to someone Kenneth has talked with for 15 minutes. Seat 1 is his. Seats given so far: <span class="fill">[[fill: count]]</span>.</p>
+      <p>Nothing is promised about price.</p>
+    </div>
+  </section>
+
+  <section class="block" id="seat" aria-labelledby="form-h">
+    <div class="wrap">
+      <h2 id="form-h" class="t-display">Request a beta seat</h2>
+      <p class="t-lede measure" style="margin-top: var(--k-space-4)">Kenneth reads every request and answers by hand. A seat follows a 15-minute call.</p>
+      <form action="/api/waitlist" method="post" accept-charset="utf-8">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
+          <span class="hint">The Gmail address you would connect, if it's different, can wait for the call.</span>
+        </div>
+        <div class="field">
+          <label for="f-role">What you do</label>
+          <input id="f-role" name="role" type="text" autocomplete="organization-title" maxlength="160" aria-describedby="f-role-hint">
+          <span class="hint" id="f-role-hint">For example: founder, seed-stage fintech.</span>
+        </div>
+        <fieldset>
+          <legend>Does anyone else handle your email today?</legend>
+          <label class="choice"><input type="radio" name="handled_by" value="no_one" required> No, just me</label>
+          <label class="choice"><input type="radio" name="handled_by" value="ea_or_va"> An EA or a VA</label>
+          <label class="choice"><input type="radio" name="handled_by" value="team"> Someone on my team</label>
+        </fieldset>
+        <label class="choice"><input type="checkbox" name="build_log" value="yes"> Also send me the Friday build log</label>
+        <div><button class="btn btn-approve" type="submit">Request a beta seat</button></div>
+      </form>
+      <div class="fine t-meta">
+        <p>Kenneth reads your request and shares it with no one. You get the build log only if you tick the box, and every issue says how to stop it.</p>
+        <p>Keel is Gmail and Google Calendar only, for now.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <p>Keel is built by Kenneth, a Seton Hall freshman in mathematical finance who founded Auctus Systems & Ops and Alt. Ego.</p>
+      <p class="t-meta" style="margin-top: var(--k-space-3)">Keel works below the waterline. The course is yours.</p>
+    </div>
+    <nav aria-label="More about Keel">
+      <a class="tlink" href="manifesto.html">Manifesto</a>
+      <a class="tlink" href="principles.html">What Keel won't do</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

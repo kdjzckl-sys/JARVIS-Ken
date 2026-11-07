@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keel manifesto</title>
+<meta name="description" content="Keel is for the founder who reads everything that goes out under their name.">
+<meta property="og:title" content="The Keel manifesto">
+<meta property="og:description" content="Keel reads and drafts. It cannot send. You press send, in Gmail.">
+<meta property="og:image" content="social/og-1200x630.png">
+<meta name="theme-color" content="#091d1f">
+{{FAVICON}}
+<style>
+{{TOKENS}}
+{{BASE}}
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--k-space-4); padding-block: var(--k-space-3); }
+.open { padding-block: var(--k-space-8) var(--k-space-9); }
+.open h1 { max-width: 22ch; }
+.open .t-meta { margin-top: var(--k-space-6); }
+.body { padding-block: var(--k-space-8) var(--k-space-8); }
+.body > * + * { margin-top: var(--k-space-7); }
+.stanza { font-size: var(--k-text-section); line-height: 1.45; letter-spacing: var(--k-tracking-section); color: var(--k-ink-2); max-width: 36ch; }
+@media (min-width: 768px) { .stanza { font-size: var(--k-text-title); line-height: 1.4; letter-spacing: var(--k-tracking-title); } }
+.stanza.firm { color: var(--k-ink); font-weight: 600; }
+.turn { padding-block: var(--k-space-2); }
+.turn p { max-width: 16ch; }
+.last { padding-block: 0 var(--k-space-9); }
+.last p { max-width: 20ch; }
+.src { border-top: 1px solid var(--k-line); padding-block: var(--k-space-6) var(--k-space-8); background: var(--k-bg-sunk); }
+.src h2 { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); font-weight: 600; color: var(--k-ink-2); }
+.src ul { display: grid; gap: var(--k-space-3); margin-top: var(--k-space-3); max-width: 70ch; }
+.src li { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-3); }
+.src nav { display: flex; flex-wrap: wrap; gap: 0 var(--k-space-6); margin-top: var(--k-space-5); }
+</style>
+</head>
+<body>
+<header class="above">
+  <div class="wrap top">
+    <a class="logo" href="landing.html" aria-label="Keel home">{{LOCKUP}}</a>
+    <a class="tlink" href="landing.html#seat">Request a beta seat</a>
+  </div>
+</header>
+<main>
+  <div class="above">
+    <div class="wrap open">
+      <h1 class="t-hero">Keel is for the founder whose inbox holds a raise, a board, or a client's trust, and who reads everything that goes out under their name.</h1>
+      <p class="t-meta">The Keel manifesto, November 2026</p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="stanza">Several inbox agents that shipped this year ask for the right to send as you, and wait for your approval before they use it. Keel doesn't ask. Its Google access is read-only mail and calendar. If a token arrives carrying any other permission, Keel revokes it and refuses it.</p>
+    <p class="stanza">So the work splits in two. Keel reads your inbox, drafts the replies and shows the loops you left open. It takes the address for a reply from the thread's own headers, never from its own judgment. It can't send, forward, label or delete.</p>
+    <div class="turn"><p class="t-hero">You read the draft. You press send, in Gmail.</p></div>
+    <p class="stanza">Keel keeps one page of everything it has learned about you, with the source of each fact, and you can delete any line of it. Mail bodies are gone within 24 hours.</p>
+    <p class="stanza firm">None of this is a setting that someone can switch on later. It is the permission Keel holds, and Google lists it on your own account page.</p>
+  </div>
+  <div class="waterline-row" aria-hidden="true">
+    <div class="waterline"></div>
+    <div class="sym">{{SYMBOL}}</div>
+  </div>
+  <div class="wrap last below-keel">
+    <p class="t-hero">Keel works below the waterline. The course is yours.</p>
+  </div>
+</main>
+<footer class="src">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <ul>
+      <li>Claude Duet "shows you exactly what it's about to do and waits for your approval": claude.com/resources/articles/claude-duet, published 2026-10-21, read 2026-11-06.</li>
+      <li>Gemini Spark asks permission before "sending emails": blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app, published 2026-05-19, read 2026-11-06.</li>
+      <li>Google's linked-apps page lists each app's access and lets you remove it: support.google.com/accounts/answer/13533235, undated, read 2026-11-06.</li>
+    </ul>
+    <nav aria-label="More about Keel">
+      <a class="tlink" href="principles.html">What Keel won't do</a>
+      <a class="tlink" href="landing.html">Keel home</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

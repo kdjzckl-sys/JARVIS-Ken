@@ -163,7 +163,7 @@ export async function runScheduledNotifications(
       if (claimed.rows.length === 0) continue;
       let delivered = 0;
       try {
-        delivered = await sender.notifyUser(db, userId, p.payload, now);
+        delivered = await sender.notifyUser(db, userId, p.payload, now, { deadlineAt: opts.deadlineAt, clock: wall });
       } catch {
         delivered = 0;
       }

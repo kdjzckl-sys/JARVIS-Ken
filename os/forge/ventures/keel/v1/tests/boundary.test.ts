@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { NextRequest } from "next/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { sessionCookieName } from "@/lib/auth/session";
@@ -247,7 +249,8 @@ describe("request guards and feature gates", () => {
 // P2-2 (code half): the database transport is pinned in code. The live pg_stat_ssl check waits
 // for a real project.
 describe("database TLS", () => {
-  const URL_PLAIN = "postgresql://keel_app:pw@db.abcdefgh.supabase.co:5432/postgres";
+  // Neon's pooled host, with the console's ?sslmode=require&channel_binding=require taken off.
+  const URL_PLAIN = "postgresql://keel_owner:pw@ep-cool-name-a1b2c3d4-pooler.us-east-1.aws.neon.tech/keel";
   const CA = "-----BEGIN CERTIFICATE-----\nMIIBnotarealcertificate\n-----END CERTIFICATE-----";
 
   it("production requires a CA and verifies TLS against it", () => {
@@ -259,6 +262,8 @@ describe("database TLS", () => {
     expect(() => pgPoolConfig(URL_PLAIN, env({ NODE_ENV: "production", KEEL_DB_CA_PEM: "not a pem" }))).toThrow(/PEM/);
     const c = pgPoolConfig(URL_PLAIN, env({ NODE_ENV: "production", KEEL_DB_CA_PEM: CA }));
     expect(c.ssl).toEqual({ ca: CA, rejectUnauthorized: true });
+    // SCRAM channel binding is pinned in code, with TLS (Neon offers SCRAM-SHA-256-PLUS).
+    expect(c.enableChannelBinding).toBe(true);
     expect(c.connectionString).toBe(URL_PLAIN);
     // An env var that holds the PEM with literal \n escapes still works.
     const escaped = pgPoolConfig(URL_PLAIN, env({ NODE_ENV: "production", KEEL_DB_CA_PEM: CA.replace(/\n/g, "\\n") }));
@@ -266,7 +271,7 @@ describe("database TLS", () => {
   });
 
   it("refuses a connection string whose TLS parameters would override the code", () => {
-    for (const q of ["sslmode=disable", "sslmode=require", "sslmode=no-verify", "ssl=false", "sslrootcert=system", "SSLMODE=disable", "uselibpqcompat=true"]) {
+    for (const q of ["sslmode=disable", "sslmode=require", "sslmode=no-verify", "ssl=false", "sslrootcert=system", "SSLMODE=disable", "uselibpqcompat=true", "channel_binding=disable", "sslmode=require&channel_binding=require"]) {
       expect(() => pgPoolConfig(`${URL_PLAIN}?${q}`, env({ NODE_ENV: "production", KEEL_DB_CA_PEM: CA }))).toThrow(/TLS parameters/);
     }
     expect(pgPoolConfig(`${URL_PLAIN}?application_name=keel`, env({ NODE_ENV: "production", KEEL_DB_CA_PEM: CA })).ssl).toEqual({
@@ -275,10 +280,37 @@ describe("database TLS", () => {
     });
   });
 
+  // Neon's pooled endpoint is PgBouncer in transaction mode: a server connection is shared between
+  // transactions. That is safe only while no session state outlives a transaction and no named
+  // prepared statement is used. The Db interface takes (sql, params) only, so node-postgres never
+  // names a statement; this pins the session-state half (DEPLOY-READY section 3, pooled vs direct).
+  it("no session state outlives a transaction, so the pooled (-pooler) endpoint is safe", () => {
+    const src: string[] = [];
+    const walk = (dir: string) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (/\.(ts|tsx|mjs)$/.test(e.name)) src.push(fs.readFileSync(p, "utf8"));
+      }
+    };
+    for (const d of ["lib", "app"]) walk(path.join(process.cwd(), d));
+    const all = src.join("\n");
+    const setConfigs = [...all.matchAll(/set_config\(([^)]*)\)/g)].map((m) => m[1]!);
+    expect(setConfigs.length).toBeGreaterThan(0);
+    for (const args of setConfigs) expect(args, "set_config must be transaction-local").toMatch(/,\s*true\s*$/);
+    expect(all).not.toMatch(/["'`]\s*set\s+(session\s+)?role\b/i);
+    expect(all).toMatch(/["'`]set local role keel_user["'`]/);
+    expect(all).not.toMatch(/pg_(try_)?advisory_lock(_shared)?\(/);
+    expect(all).not.toMatch(/["'`]\s*(listen|unlisten|prepare|declare)\s/i);
+    // Case-sensitive: the SQL here is lower-case, and user copy says "Set KEEL_MODEL_PROVIDER to ...".
+    expect(all).not.toMatch(/["'`]\s*set\s+(?!local\b)[a-z_.]+\s*(=|to)\s/);
+  });
+
   it("outside production, no CA means a plain local connection", () => {
     expect(pgPoolConfig("postgresql://localhost:5432/keel", env({})).ssl).toBeUndefined();
+    expect(pgPoolConfig("postgresql://localhost:5432/keel", env({})).enableChannelBinding).toBeUndefined();
     // V11-12: outside production, going without a CA is allowed only for a LOCAL Postgres.
     expect(pgPoolConfig("postgresql://127.0.0.1:5432/keel", env({})).ssl).toBeUndefined();
-    expect(() => pgPoolConfig("postgresql://keel_app:pw@db.abcdefgh.supabase.co:5432/postgres", env({}))).toThrow(/even in development/);
+    expect(() => pgPoolConfig(URL_PLAIN, env({}))).toThrow(/even in development/);
   });
 });

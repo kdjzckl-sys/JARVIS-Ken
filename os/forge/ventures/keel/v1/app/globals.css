@@ -195,7 +195,28 @@ a.brand { min-height: var(--k-touch); padding-right: var(--k-space-3); text-deco
 .tab.is-active .tab-count { background: var(--k-ink); color: var(--k-bg); box-shadow: none; }
 .tabs-empty { align-self: center; padding: 0 var(--k-space-3) 10px; font-size: var(--k-text-meta); color: var(--k-ink-2); }
 .panel { border-radius: 0 0 var(--k-radius-card) var(--k-radius-card); }
-@media (max-width: 519px) { .tab { padding: 0 var(--k-space-4); } }
+/* Phone width (measured at 390x844, 2026-11-06): the three kind tabs with their age chips need 434px
+   in a 343px strip, so the third tab and its count were cut off. Under 520px the age chip drops out
+   of sight (it stays in the tab's aria-label, and the card says how long it has waited) and the
+   padding tightens: three tabs need 343px. More tabs (user roles) still scroll, and the strip shows
+   it: a fade on the edge that has more (data-more-left/right, set by Console from the scroll position). */
+@media (max-width: 519px) {
+  .tabstrip { gap: 2px; padding: 10px 6px 0; }
+  .tab { padding: 0 10px; gap: 6px; }
+  .tab-age { display: none; }
+}
+.tabstrip[data-more-right] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+.tabstrip[data-more-left] {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+}
+.tabstrip[data-more-left][data-more-right] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
 
 /* ---------------------------------------------------------------- queue + stage */
 .grid-q { display: grid; grid-template-columns: minmax(0, 1fr); }

@@ -10,6 +10,7 @@ import {
   onInstallChange,
   promptInstall,
   pushSupport,
+  subscriptionKeyMatches,
 } from "@/lib/client/device";
 import type { NotificationPrefs, SwitchableKind } from "@/lib/push/notify";
 import { ShareGlyph } from "./InstallPrompt";
@@ -77,7 +78,14 @@ export function NotificationSettings({
     if (Notification.permission === "denied") return setDevice("denied");
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription();
-    if (sub) {
+    if (sub && subscriptionKeyMatches(sub.options.applicationServerKey, vapidPublicKey) === "mismatch") {
+      // Made under an older VAPID key (ultron D-3): every push to it is refused. Re-posting it would
+      // reset its failure count forever, so drop it here and on the server, and say so.
+      await send("/api/push/subscribe", "DELETE", { endpoint: sub.endpoint }).catch(() => null);
+      await sub.unsubscribe().catch(() => false);
+      setDevice("off");
+      setNote("Keel's push key changed, so pushes stopped reaching this device. Turn them on again.");
+    } else if (sub) {
       // Re-register what the browser holds: an idempotent upsert that also heals a subscription the
       // server dropped (an expiry, a 410) or one the browser rotated.
       const res = await send("/api/push/subscribe", "POST", sub.toJSON()).catch(() => null);
@@ -106,7 +114,13 @@ export function NotificationSettings({
       const res = await send("/api/push/subscribe", "POST", sub.toJSON());
       if (!res.ok) {
         await sub.unsubscribe();
-        setNote("Keel didn't accept this device's push subscription. Pushes stay off here.");
+        // 409: the account is at its device cap (ultron D-2); the server says which way out.
+        const body = (await res.json().catch(() => ({}))) as { code?: string; message?: string };
+        setNote(
+          body.code === "too_many_devices" && body.message
+            ? body.message
+            : "Keel didn't accept this device's push subscription. Pushes stay off here.",
+        );
         return;
       }
       setDevice("on");

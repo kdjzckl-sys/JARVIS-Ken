@@ -451,6 +451,43 @@ export function Console() {
     return () => window.removeEventListener("keydown", onKey);
   }, [current, decide, toggleEdit]);
 
+  // The tab strip scrolls when the tabs don't fit (user roles can add more than three). It says so: a
+  // fade on whichever edge has more (data-more-left / data-more-right, styled in globals.css), kept
+  // current on scroll, resize and when a tab appears or clears. The open card's tab is kept in view.
+  const stripEl = useRef<HTMLDivElement | null>(null);
+  const stripCleanup = useRef<(() => void) | null>(null);
+  const stripRef = useCallback((el: HTMLDivElement | null) => {
+    stripCleanup.current?.();
+    stripCleanup.current = null;
+    stripEl.current = el;
+    if (!el) return;
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      el.toggleAttribute("data-more-left", el.scrollLeft > 1);
+      el.toggleAttribute("data-more-right", el.scrollLeft < max - 1);
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(update) : null;
+    ro?.observe(el);
+    const mo = typeof MutationObserver === "function" ? new MutationObserver(update) : null;
+    mo?.observe(el, { childList: true, subtree: true, characterData: true });
+    stripCleanup.current = () => {
+      el.removeEventListener("scroll", update);
+      ro?.disconnect();
+      mo?.disconnect();
+    };
+  }, []);
+  useEffect(() => {
+    const el = stripEl.current;
+    const tab = el?.querySelector<HTMLElement>(".tab.is-active");
+    if (!el || !tab) return;
+    const s = el.getBoundingClientRect();
+    const t = tab.getBoundingClientRect();
+    if (t.left < s.left) el.scrollLeft -= s.left - t.left + 8;
+    else if (t.right > s.right) el.scrollLeft += t.right - s.right + 8;
+  }, [current?.id]);
+
   // On a phone the action bar sits low; bring the stage's top back into view.
   useEffect(() => {
     const el = stageRef.current;
@@ -686,7 +723,7 @@ export function Console() {
           Still open in your head
         </p>
         <div className="window">
-          <div className="tabstrip" role="list" aria-labelledby="strip-caption">
+          <div className="tabstrip" role="list" aria-labelledby="strip-caption" ref={stripRef}>
             {tabs.map((t) => {
               const active = !!current && t.ids.includes(current.id);
               const age = t.oldestDays >= 1 ? `${t.oldestDays}d` : null;

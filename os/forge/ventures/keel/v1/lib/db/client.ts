@@ -3,7 +3,7 @@
 //
 // One small query surface over two drivers:
 //   * PGlite (embedded WASM Postgres) for local dev and the offline tests;
-//   * node-postgres for a real Postgres (Supabase) via DATABASE_URL.
+//   * node-postgres for a real Postgres (Neon in production) via DATABASE_URL.
 // Every query in the app is parameterized ($1, $2, ...). No string-built SQL.
 
 export interface QueryResult<T> {
@@ -82,23 +82,30 @@ export interface PgPoolConfig {
   max: number;
   idleTimeoutMillis: number;
   ssl?: { ca: string; rejectUnauthorized: true };
+  /** SCRAM-SHA-256-PLUS when the server offers it (Neon does): the login is bound to this TLS session. */
+  enableChannelBinding?: true;
 }
 
 const PEM_CERT_RE = /-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/;
 
-/** Connection-string parameters node-postgres turns into TLS settings. They override `ssl`. */
+/**
+ * Connection-string parameters that would decide the transport instead of the code: node-postgres
+ * turns ssl* into TLS settings that override `ssl`, and channel_binding is libpq's spelling of what
+ * `enableChannelBinding` sets here. Neon's console string carries sslmode=require&channel_binding=require;
+ * both come off before it goes into DATABASE_URL.
+ */
 function tlsParamsIn(connectionString: string): string[] {
   const q = connectionString.indexOf("?");
   if (q === -1) return [];
   return [...new URLSearchParams(connectionString.slice(q + 1)).keys()].filter(
-    (k) => k.toLowerCase().startsWith("ssl") || k.toLowerCase() === "uselibpqcompat",
+    (k) => k.toLowerCase().startsWith("ssl") || k.toLowerCase() === "uselibpqcompat" || k.toLowerCase() === "channel_binding",
   );
 }
 
 /**
  * The connection string is the boundary, so its transport is pinned in code, not left to
  * whatever query string it carries. In production (NODE_ENV=production, or on Vercel) TLS is
- * verified against KEEL_DB_CA_PEM (the Supabase project's CA, PEM text; literal "\n" accepted)
+ * verified against KEEL_DB_CA_PEM (for Neon: Let's Encrypt's ISRG Root X1, PEM text; literal "\n" accepted)
  * with rejectUnauthorized: true, and it throws when the CA is missing or malformed. node-postgres
  * merges connection-string parameters OVER this object, so a DATABASE_URL carrying any ssl*
  * parameter (sslmode=disable would silently win) is refused. Outside production a CA, if set, is
@@ -134,6 +141,7 @@ export function pgPoolConfig(connectionString: string, env: NodeJS.ProcessEnv = 
     throw new Error(`DATABASE_URL must not carry TLS parameters (${conflicting.join(", ")}); TLS is configured in code.`);
   }
   config.ssl = { ca, rejectUnauthorized: true };
+  config.enableChannelBinding = true;
   return config;
 }
 

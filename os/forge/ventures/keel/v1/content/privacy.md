@@ -33,7 +33,8 @@ When you approve a draft, Keel opens a Gmail compose window filled in with the d
 - **Anthropic (Claude)** drafts the replies and notes and sorts which messages need you. Keel sends Anthropic one item at a time: a message's sender, subject and text, or a calendar event's title, description and guest names, plus your profile facts. A separate daily call sends the names, addresses and subject lines of your key contacts so Claude can describe how they relate to you; it never includes message text. Anthropic's commercial API terms govern how Anthropic handles these requests; Keel doesn't control that. Keel itself trains no model on your data.
 - **Google** provides your mail and calendar, under the permissions above.
 - **Web push services** (Apple, Google, Mozilla or Microsoft, depending on your device) carry the notification count.
-- In the pilot, Keel's server runs on Vercel and its database is Postgres on Supabase.
+- In the pilot, Keel's server runs on Vercel and its database is Postgres on Neon, both in the US East region. Every database connection is encrypted and checks the server's certificate.
+- **Cloudflare** runs the 15-minute timer that starts each read. It sees no mail, no calendar and no account data: it only calls Keel and gets back a status code.
 
 Keel doesn't sell your data, doesn't use it for advertising, and has no feature that shows your data to anyone but you.
 

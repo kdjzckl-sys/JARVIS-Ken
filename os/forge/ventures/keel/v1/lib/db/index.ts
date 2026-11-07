@@ -7,7 +7,7 @@ export { isUuid, withService, withUser } from "./client";
 export type { Db, Queryable } from "./client";
 
 // Process-wide database handle. Kept on globalThis so Next's dev reloads reuse it.
-//   DATABASE_URL set      -> node-postgres (Supabase). Never auto-migrated.
+//   DATABASE_URL set      -> node-postgres (Neon, pooled endpoint). Never auto-migrated.
 //   otherwise              -> PGlite at KEEL_PGLITE_DIR (default .keel-data, gitignored),
 //                             migrated on open. 'memory://' gives a throwaway database.
 // On Vercel, PGlite is refused: serverless instances do not share a disk.

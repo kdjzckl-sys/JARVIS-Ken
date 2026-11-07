@@ -3,8 +3,9 @@ import path from "node:path";
 import type { Db } from "./client";
 
 // Applies supabase/migrations/*.sql to an embedded PGlite database (local dev and tests).
-// It refuses a real Postgres: production schema changes go through `supabase db push`, by a
-// human, after ultron's gate. This runner never touches a remote database.
+// It refuses a real Postgres: production schema changes are applied to Neon one file at a time,
+// as keel_owner, after ultron's gate (DEPLOY-READY section 3). This runner never touches a remote
+// database. The folder keeps its supabase/ name; nothing here depends on Supabase.
 
 const FILE_RE = /^\d{14}_[a-z0-9_]+\.sql$/;
 
@@ -14,7 +15,7 @@ export function migrationsDir(): string {
 
 export async function migrate(db: Db, dir: string = migrationsDir()): Promise<string[]> {
   if (db.kind !== "pglite") {
-    throw new Error("migrate() only runs against PGlite. Apply migrations to Supabase with `supabase db push`.");
+    throw new Error("migrate() only runs against PGlite. Apply migrations to Neon by hand, in name order, as keel_owner (DEPLOY-READY section 3).");
   }
   await db.exec(
     "create schema if not exists keel_migrations;" +

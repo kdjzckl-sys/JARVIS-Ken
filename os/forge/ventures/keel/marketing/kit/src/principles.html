@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Keel won't do</title>
+<meta name="description" content="Keel cannot send, forward, label or delete. What Keel will not do, and where each line is true.">
+<meta property="og:title" content="What Keel will not do">
+<meta property="og:description" content="Keel cannot send, forward, label or delete. Check the grant on your own Google Account page.">
+<meta property="og:image" content="social/og-1200x630.png">
+<meta name="theme-color" content="#091d1f">
+{{FAVICON}}
+<style>
+{{TOKENS}}
+{{BASE}}
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--k-space-4); padding-block: var(--k-space-3); }
+.open { padding-block: var(--k-space-8); }
+.open .t-lede { margin-top: var(--k-space-5); max-width: 58ch; }
+.open .t-meta { margin-top: var(--k-space-4); }
+.rules { padding-block: var(--k-space-7) var(--k-space-8); display: grid; gap: 0; }
+.rule { display: grid; gap: var(--k-space-3); padding-block: var(--k-space-6); border-top: 2px solid var(--k-ink); }
+.rule:last-child { border-bottom: 1px solid var(--k-line); }
+@media (min-width: 900px) { .rule { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--k-space-7); } }
+.rule h2 { max-width: 22ch; }
+.rule p { color: var(--k-ink-2); max-width: 60ch; }
+.rule .where { margin-top: var(--k-space-4); font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-3); }
+.ref { font-size: var(--k-text-meta); background: var(--k-surface-raised); border: 1px solid var(--k-line); border-radius: var(--k-radius-mark); padding: 0 var(--k-space-2); color: var(--k-ink-2); white-space: nowrap; }
+section.block { padding-block: var(--k-space-8); border-top: 1px solid var(--k-line); }
+.steps { counter-reset: step; display: grid; gap: var(--k-space-5); margin-top: var(--k-space-6); max-width: 60ch; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: var(--k-space-7) 1fr; gap: var(--k-space-4); }
+.steps li::before { content: counter(step); font-size: var(--k-text-section); font-weight: 600; line-height: 1.2; color: var(--k-ink-3); }
+.plain { display: grid; gap: var(--k-space-4); margin-top: var(--k-space-6); max-width: 64ch; }
+.plain li { display: flex; gap: var(--k-space-4); align-items: baseline; color: var(--k-ink-2); }
+.plain li::before { content: ""; flex: none; width: var(--k-space-4); height: 2px; background: var(--k-ink-3); transform: translateY(-4px); }
+.src { margin-top: var(--k-space-6); max-width: 66ch; }
+footer { border-top: 1px solid var(--k-line); padding-block: var(--k-space-7) var(--k-space-8); background: var(--k-bg-sunk); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--k-space-6); }
+footer p { color: var(--k-ink-2); max-width: 60ch; }
+</style>
+</head>
+<body>
+<header class="above">
+  <div class="wrap top">
+    <a class="logo" href="landing.html" aria-label="Keel home">{{LOCKUP}}</a>
+    <a class="tlink" href="landing.html#seat">Request a beta seat</a>
+  </div>
+</header>
+<main>
+  <div class="above">
+    <div class="wrap open">
+      <h1 class="t-hero">What Keel will not do</h1>
+      <p class="t-lede">Every line on this page is true in Keel's code today, and each one says where. If a line here ever stops being true, the correction goes first in the next Friday build log.</p>
+      <p class="t-meta">Last checked against the code on 2026-11-06.</p>
+    </div>
+  </div>
+  <div class="wrap rules">
+    <div class="rule">
+      <h2 class="t-title">Keel cannot send, forward, label or delete.</h2>
+      <div>
+        <p>Its Google grant is read-only mail and calendar: openid, email, gmail.readonly and calendar.readonly. A token carrying any other permission is revoked and refused.</p>
+        <p class="where">Where it's true: the scope check, pinned by <span class="ref">tests/crypto-oauth.test.ts</span></p>
+      </div>
+    </div>
+    <div class="rule">
+      <h2 class="t-title">Keel never picks who a reply goes to.</h2>
+      <div>
+        <p>The address comes from the thread's own headers, never from Keel's judgment.</p>
+        <p class="where">Where it's true: the recipient lock, pinned by <span class="ref">tests/handoff.test.ts</span></p>
+      </div>
+    </div>
+    <div class="rule">
+      <h2 class="t-title">Keel keeps nothing about you that you can't see.</h2>
+      <div>
+        <p>"What Keel knows about you" shows everything Keel learned about you, with the source of each fact, and you can delete any of it.</p>
+        <p class="where">Where it's true: the profile page and its tests</p>
+      </div>
+    </div>
+    <div class="rule">
+      <h2 class="t-title">Keel doesn't keep your mail.</h2>
+      <div>
+        <p>Mail bodies are gone within 24 hours.</p>
+        <p class="where">Where it's true: the retention purge</p>
+      </div>
+    </div>
+    <div class="rule">
+      <h2 class="t-title">Keel drafts. You press send, in Gmail.</h2>
+      <div>
+        <p>Sent by Keel: 0. It can't send.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="check-h">
+    <div class="wrap">
+      <h2 id="check-h" class="t-display">Check it yourself</h2>
+      <ol class="steps">
+        <li><span>After you connect Keel, open myaccount.google.com/linkedapps.</span></li>
+        <li><span>Under "Access to your Google Account", pick Keel and choose "See details and review the access it has".</span></li>
+        <li><span>Remove Keel's access there, any time you want.</span></li>
+      </ol>
+      <p class="src t-meta">Source: Google Account Help, support.google.com/accounts/answer/13533235 (undated page, read 2026-11-06).</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="yet-h">
+    <div class="wrap">
+      <h2 id="yet-h" class="t-display">What Keel doesn't do yet</h2>
+      <ul class="plain">
+        <li>Outlook. Keel works with Gmail and Google Calendar only.</li>
+        <li>A hosted beta. Keel is a prototype in a test with 10 founders.</li>
+        <li>More than 100 testers. Google's Testing mode allows 100 named people until Keel passes Google's verification and security review, and it ends each connection after 7 days.</li>
+        <li>A price. Nothing is promised about one.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="say-h">
+    <div class="wrap">
+      <h2 id="say-h" class="t-display">What Keel won't say about itself</h2>
+      <ul class="plain">
+        <li>That it is the only tool, or the first, to draft without sending.</li>
+        <li>That it is safer, faster or smarter than any other product.</li>
+        <li>Any number that didn't come from a test, a log or a count Kenneth made himself.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Keel is built by Kenneth, a Seton Hall freshman in mathematical finance who founded Auctus Systems & Ops and Alt. Ego.</p>
+    <nav aria-label="More about Keel" style="margin-top: var(--k-space-4)">
+      <a class="tlink" href="manifesto.html">Manifesto</a>
+      <a class="tlink" href="landing.html">Keel home</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

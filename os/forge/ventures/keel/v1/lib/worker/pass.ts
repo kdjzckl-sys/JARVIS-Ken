@@ -519,7 +519,9 @@ export async function runUserPass(
       try {
         // The user's "decisions" switch and quiet hours decide (lib/push/notify.ts). Held back by
         // quiet hours = not queued: the morning brief carries the count.
-        result.pushSent = (await notifyIfAllowed(deps.push, db, userId, "decisions", draftedPayload(result.decisionsDrafted), now)) > 0;
+        // Same deadline as the pass (ultron D-2): no push starts that could outlive maxDuration.
+        result.pushSent =
+          (await notifyIfAllowed(deps.push, db, userId, "decisions", draftedPayload(result.decisionsDrafted), now, { deadlineAt: deps.deadlineAt })) > 0;
       } catch {
         result.pushSent = false;
       }

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { type Db, type Queryable, withUser } from "../db/client";
-import { type PushPayload, type PushSender, draftedPayload } from "./sender";
+import { type NotifyOptions, type PushPayload, type PushSender, draftedPayload } from "./sender";
 
 // Notification types, the user's switches for them, quiet hours, and the copy of every push.
 //
@@ -228,6 +228,7 @@ export async function notifyIfAllowed(
   kind: NotificationKind,
   payload: PushPayload,
   now: Date,
+  opts: NotifyOptions = {},
 ): Promise<number> {
   if (!sender.enabled) return 0;
   const { prefs, tz } = await withUser(db, userId, async (tx) => {
@@ -235,5 +236,5 @@ export async function notifyIfAllowed(
     return { prefs: await readPrefsTx(tx, userId), tz: u.rows[0]?.timezone ?? "America/New_York" };
   });
   if (!mayNotify(kind, prefs, localClock(now, tz))) return 0;
-  return sender.notifyUser(db, userId, payload, now);
+  return sender.notifyUser(db, userId, payload, now, opts);
 }

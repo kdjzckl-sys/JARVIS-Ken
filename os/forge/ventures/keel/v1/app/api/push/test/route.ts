@@ -7,6 +7,7 @@ import { PushSender, webPushTransportFromEnv } from "@/lib/push/sender";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 // "Send me a test push": lets the user confirm pushes reach this device (iPhone home-screen
 // installs especially). One per user per 30 seconds; in-memory, per server instance.
@@ -27,7 +28,10 @@ export async function POST(req: NextRequest) {
     return json({ ok: false, code: "push_not_configured", message: "Push isn't configured on this server (VAPID keys missing)." }, 503);
   }
   // The user asked for this one: no switch and no quiet hours apply (lib/push/notify.ts mayNotify).
-  const delivered = await sender.notifyUser(await getDb(), session.userId, TEST_PAYLOAD);
+  // At most 10 devices, each send bounded; still no send starts that could outlive maxDuration (D-2).
+  const delivered = await sender.notifyUser(await getDb(), session.userId, TEST_PAYLOAD, new Date(), {
+    deadlineAt: now + maxDuration * 1000 - 5_000,
+  });
   return json({
     ok: delivered > 0,
     delivered,

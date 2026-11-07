@@ -1,0 +1,83 @@
+/* Keel marketing kit, shared page styles. Inlined into every page by tools/build.py after brand/tokens.css.
+   Colors, type, space, radius and motion come only from the --k- tokens. No web font, no external request. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--k-bg);
+  color: var(--k-ink);
+  font-family: var(--k-font-sans);
+  font-size: var(--k-text-body);
+  line-height: var(--k-leading-body);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+img, svg { display: block; max-width: 100%; }
+p, ul, ol, figure, blockquote, h1, h2, h3, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+/* layout */
+.wrap { width: 100%; max-width: var(--k-content); margin-inline: auto; padding-inline: var(--k-space-5); }
+@media (min-width: 768px) { .wrap { padding-inline: var(--k-space-7); } }
+.measure { max-width: var(--k-measure); }
+
+/* type, Bringhurst steps from the tokens */
+.t-hero { font-size: var(--k-text-display); line-height: var(--k-leading-display); font-weight: var(--k-weight-display); letter-spacing: var(--k-tracking-display); }
+@media (min-width: 768px) { .t-hero { font-size: var(--k-text-hero); line-height: var(--k-leading-hero); letter-spacing: var(--k-tracking-hero); } }
+.t-display { font-size: var(--k-text-title); line-height: var(--k-leading-title); font-weight: var(--k-weight-title); letter-spacing: var(--k-tracking-title); }
+@media (min-width: 768px) { .t-display { font-size: var(--k-text-display); line-height: var(--k-leading-display); letter-spacing: var(--k-tracking-display); } }
+.t-title { font-size: var(--k-text-title); line-height: var(--k-leading-title); font-weight: var(--k-weight-title); letter-spacing: var(--k-tracking-title); }
+.t-section { font-size: var(--k-text-section); line-height: var(--k-leading-section); font-weight: var(--k-weight-section); letter-spacing: var(--k-tracking-section); }
+.t-lede { font-size: var(--k-text-lede); line-height: var(--k-leading-lede); letter-spacing: var(--k-tracking-lede); color: var(--k-ink-2); }
+.t-meta { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-3); }
+.t-ink2 { color: var(--k-ink-2); }
+/* the second voice: words that go out under a person's name are set in the serif (BRAND section 3, rule 9) */
+.letter { font-family: var(--k-font-serif); font-size: var(--k-text-letter); line-height: var(--k-leading-letter); max-width: var(--k-measure); white-space: pre-wrap; }
+
+/* logo: the drawn files, inlined as they are; one copy per theme */
+.logo { display: inline-flex; align-items: center; min-height: var(--k-touch); color: var(--k-ink); text-decoration: none; }
+.logo svg { height: 32px; width: auto; }
+.logo .on-dark, .sym .on-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo .on-light, :root:not([data-theme="light"]) .sym .on-light { display: none; }
+  :root:not([data-theme="light"]) .logo .on-dark, :root:not([data-theme="light"]) .sym .on-dark { display: block; }
+}
+:root[data-theme="dark"] .logo .on-light, :root[data-theme="dark"] .sym .on-light { display: none; }
+:root[data-theme="dark"] .logo .on-dark, :root[data-theme="dark"] .sym .on-dark { display: block; }
+
+/* links and controls: 48 px targets, brass only on the one decision per screen */
+a { color: var(--k-ink); text-decoration-color: var(--k-line-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--k-ink); }
+:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; border-radius: var(--k-radius-mark); }
+.tlink { display: inline-flex; align-items: center; min-height: var(--k-touch); padding-block: var(--k-space-2); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--k-space-3);
+  min-height: var(--k-touch); padding: var(--k-space-3) 20px; border-radius: var(--k-radius-button);
+  font: inherit; font-size: var(--k-text-body); font-weight: 600; line-height: 1.25; text-decoration: none; text-align: center;
+  border: 1px solid var(--k-line-strong); background: var(--k-surface-raised); color: var(--k-ink); cursor: pointer;
+  transition: transform var(--k-dur-press) var(--k-ease-standard), background-color var(--k-dur-state) var(--k-ease-standard);
+}
+.btn:active { transform: scale(0.98); }
+.btn-approve { background: var(--k-accent); color: var(--k-on-accent); border-color: var(--k-accent-edge); }
+.btn-approve:hover { background: var(--k-accent-hover); }
+.btn-ghost { background: transparent; }
+.btn-hold { background: transparent; color: var(--k-hold); }
+.btn-kill { background: transparent; color: var(--k-kill); border-color: transparent; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--k-space-4); }
+
+/* the fill-in wash: a blank nobody should guess (BRAND section 7) */
+.fill { background: var(--k-fill-in); color: var(--k-fill-in-ink); border-radius: var(--k-radius-mark); padding: 0 var(--k-space-2); }
+
+/* waterline: the page is split the way the mark is. Above the line is surface, below is the page. */
+.above { background: var(--k-surface); }
+.waterline-row { position: relative; --u: 3px; }
+@media (min-width: 768px) { .waterline-row { --u: 5px; } }
+.waterline { height: calc(2 * var(--u)); background: var(--k-ink); }
+.waterline-row .sym { position: absolute; top: calc(-4 * var(--u)); right: max(var(--k-space-5), calc((100% - var(--k-content)) / 2 + var(--k-space-7))); width: calc(32 * var(--u)); height: calc(32 * var(--u)); pointer-events: none; }
+.waterline-row .sym svg { width: 100%; height: 100%; }
+.below-keel { padding-top: calc(24 * var(--u)); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; } }

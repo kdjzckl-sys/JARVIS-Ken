@@ -140,6 +140,26 @@ describe("the console's controls", () => {
     expect(src).toContain("Approve is ready a moment after a card opens.");
     expect(src).toMatch(/aria-describedby="decide-status"/);
   });
+  // BRAND.md 2026-11-06 defect: the third tab was cut off at 390 px with its count hidden. Measured
+  // fix (BUILDLOG): under 520 px the age chip drops out of sight and three tabs fit; more tabs scroll
+  // and the strip fades the edge that has more.
+  it("at phone width the tabs fit: the age chip is hidden but still read out; overflow shows a fade", () => {
+    const phone = lf(css).match(/@media \(max-width: 519px\) \{\n([\s\S]*?)\n\}/);
+    expect(phone, "a multi-rule max-width: 519px block").not.toBeNull();
+    expect(phone![1]).toMatch(/\.tab-age \{ display: none; \}/);
+    expect(phone![1]).toMatch(/\.tab \{ padding: 0 10px; gap: 6px; \}/);
+    expect(src).toMatch(/aria-label=\{`\$\{t\.label\}: \$\{t\.count\} open\$\{age \? `, oldest/);
+    const masked = rules(css).filter(([sel]) => sel.startsWith(".tabstrip[data-more-"));
+    expect(masked.map(([s]) => s).sort()).toEqual([
+      ".tabstrip[data-more-left]",
+      ".tabstrip[data-more-left][data-more-right]",
+      ".tabstrip[data-more-right]",
+    ]);
+    for (const [, body] of masked) expect(body).toMatch(/(^|\s)mask-image: linear-gradient/);
+    expect(src).toContain('el.toggleAttribute("data-more-left", el.scrollLeft > 1);');
+    expect(src).toContain('el.toggleAttribute("data-more-right", el.scrollLeft < max - 1);');
+    expect(src).toMatch(/className="tabstrip"[^>]*ref=\{stripRef\}/);
+  });
 });
 
 describe("voice: every visible string", () => {

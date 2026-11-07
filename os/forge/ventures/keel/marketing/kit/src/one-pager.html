@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keel one-pager</title>
+<meta name="description" content="Keel on one page, for founder calls. Print on US Letter.">
+{{FAVICON}}
+<style>
+{{TOKENS}}
+{{BASE}}
+@page { size: 8.5in 11in; margin: 0; }
+body { background: var(--k-bg-sunk); }
+.sheet { background: var(--k-surface-raised); color: var(--k-ink); margin: 0 auto; padding: var(--k-space-6) var(--k-space-5) var(--k-space-7); }
+@media screen and (min-width: 880px) { .sheet { width: 8.5in; min-height: 11in; margin-block: var(--k-space-7); padding: 0.55in 0.6in; box-shadow: var(--k-elev-3); } }
+@media print {
+  body { background: #ffffff; }
+  .sheet { width: 8.5in; height: 11in; overflow: hidden; margin: 0; padding: 0.5in 0.6in; box-shadow: none; }
+}
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--k-space-3); }
+.head .logo { min-height: 0; }
+.head .logo svg { height: 28px; }
+h1 { margin-top: var(--k-space-6); }
+.pos { margin-top: var(--k-space-3); max-width: 58ch; }
+.line { position: relative; margin-top: var(--k-space-6); --u: 2px; }
+.line .waterline { height: calc(2 * var(--u)); background: var(--k-ink); }
+.line .sym { position: absolute; right: 0; top: calc(-4 * var(--u)); width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
+.line .sym svg { width: 100%; height: 100%; }
+.cols { display: grid; gap: var(--k-space-5); margin-top: var(--k-space-5); padding-right: calc(34 * 2px); }
+@media (min-width: 600px) { .cols { grid-template-columns: 1fr 1fr; } }
+@media print { .cols { grid-template-columns: 1fr 1fr; } }
+h2 { font-size: var(--k-text-body); line-height: 1.3; font-weight: 600; }
+.list { display: grid; gap: var(--k-space-1); margin-top: var(--k-space-2); }
+.list li { display: flex; gap: var(--k-space-3); align-items: baseline; font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-2); }
+.list li::before { content: ""; flex: none; width: var(--k-space-3); height: 2px; background: var(--k-ink-3); transform: translateY(-4px); }
+.pillars { display: grid; gap: var(--k-space-4); margin-top: var(--k-space-6); }
+@media (min-width: 600px) { .pillars { grid-template-columns: repeat(3, 1fr); } }
+@media print { .pillars { grid-template-columns: repeat(3, 1fr); } }
+.pillar { border-top: 2px solid var(--k-ink); padding-top: var(--k-space-3); }
+.pillar p { margin-top: var(--k-space-2); font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-2); }
+.row2 { display: grid; gap: var(--k-space-5); margin-top: var(--k-space-6); }
+@media (min-width: 600px) { .row2 { grid-template-columns: 1fr 1fr; } }
+@media print { .row2 { grid-template-columns: 1fr 1fr; } }
+.steps { counter-reset: s; display: grid; gap: var(--k-space-2); margin-top: var(--k-space-2); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 20px 1fr; gap: var(--k-space-2); font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-2); }
+.steps li::before { content: counter(s); font-weight: 600; color: var(--k-ink-3); }
+.facts { display: grid; gap: var(--k-space-2); margin-top: var(--k-space-2); }
+.facts p { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-2); }
+.facts b { color: var(--k-ink); font-weight: 600; }
+.ask { margin-top: var(--k-space-6); padding: var(--k-space-4) var(--k-space-5); background: var(--k-bg); border-radius: var(--k-radius-control); }
+.ask .letter { font-size: var(--k-text-body); line-height: 1.6; margin-top: var(--k-space-2); }
+.foot { margin-top: var(--k-space-5); display: grid; gap: var(--k-space-2); }
+.foot p { font-size: var(--k-text-meta); line-height: var(--k-leading-meta); color: var(--k-ink-2); }
+.foot .t-meta { color: var(--k-ink-3); }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="head">
+    <span class="logo" role="img" aria-label="Keel">{{LOCKUP}}</span>
+    <span class="t-meta">Prototype, November 2026</span>
+  </div>
+  <h1 class="t-hero">Reads and drafts. Cannot send.</h1>
+  <p class="t-lede pos">An inbox tool for founders with no assistant. Keel reads your inbox, drafts the replies and shows the loops you left open. It cannot send. You press send.</p>
+
+  <div class="line" aria-hidden="true"><div class="waterline"></div><div class="sym">{{SYMBOL}}</div></div>
+
+  <div class="cols">
+    <div>
+      <h2>Keel does</h2>
+      <ul class="list">
+        <li>Reads Gmail and Google Calendar, read-only.</li>
+        <li>Drafts the replies.</li>
+        <li>Shows the loops you left open.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Keel can't</h2>
+      <ul class="list">
+        <li>Send, forward, label or delete.</li>
+        <li>Pick who a reply goes to.</li>
+        <li>Keep your mail. Bodies are gone within 24 hours.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar"><h2>A grant, not a promise</h2><p>The Google grant is read-only mail and calendar. A token carrying any other permission is revoked and refused.</p></div>
+    <div class="pillar"><h2>Your name, your recipients</h2><p>The address for a reply comes from the thread's own headers. You read the draft and press send in Gmail.</p></div>
+    <div class="pillar"><h2>Nothing kept that you can't see</h2><p>Everything Keel learned about you is on one page, each fact with its source. Delete any of it.</p></div>
+  </div>
+
+  <div class="row2">
+    <div>
+      <h2>Check it yourself</h2>
+      <ol class="steps">
+        <li><span>After you connect Keel, open myaccount.google.com/linkedapps.</span></li>
+        <li><span>Pick Keel, then "See details and review the access it has".</span></li>
+        <li><span>Remove its access there, any time.</span></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Where Keel is today</h2>
+      <div class="facts">
+        <p><b>Stage.</b> A prototype in a test with 10 founders. The hosted beta is not live yet.</p>
+        <p><b>Beta.</b> Google allows 100 named testers until verification, and ends each connection after 7 days.</p>
+        <p><b>Works with.</b> Gmail and Google Calendar only. No price yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ask">
+    <h2>After today</h2>
+    <p class="letter">I post a short build log every Friday with the test numbers, including the bad ones. Reply "in" if you want it by email.</p>
+  </div>
+
+  <div class="foot">
+    <p>Kenneth, <span class="fill">[[fill: email or LinkedIn URL]]</span></p>
+    <p class="t-meta">Keel is built by Kenneth, a Seton Hall freshman in mathematical finance who founded Auctus Systems & Ops and Alt. Ego.</p>
+  </div>
+</main>
+</body>
+</html>

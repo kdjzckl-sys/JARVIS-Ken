@@ -104,6 +104,25 @@ export const deviceFlag = {
   },
 };
 
+/**
+ * Was this browser subscription made with the server's current VAPID public key (ultron D-3)? After
+ * a key change the push service refuses every send (403) while the device still reads "on".
+ * "unknown" when the browser does not expose the key it used: then nothing is assumed.
+ */
+export function subscriptionKeyMatches(subKey: ArrayBuffer | null | undefined, vapidPublicKey: string): "match" | "mismatch" | "unknown" {
+  if (!subKey) return "unknown";
+  const a = new Uint8Array(subKey);
+  let b: Uint8Array;
+  try {
+    b = b64urlToBytes(vapidPublicKey);
+  } catch {
+    return "mismatch";
+  }
+  if (a.length !== b.length) return "mismatch";
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return "mismatch";
+  return "match";
+}
+
 export function b64urlToBytes(b64url: string): Uint8Array<ArrayBuffer> {
   const pad = "=".repeat((4 - (b64url.length % 4)) % 4);
   const raw = atob((b64url + pad).replace(/-/g, "+").replace(/_/g, "/"));

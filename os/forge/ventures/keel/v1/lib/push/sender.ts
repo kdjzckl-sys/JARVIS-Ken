@@ -32,6 +32,17 @@ export interface PushTransport {
 }
 
 export const MAX_CONSECUTIVE_FAILURES = 5;
+/** One push service call's ceiling (web-push `timeout`). No send starts with less than this left. */
+export const SEND_TIMEOUT_MS = 10_000;
+/** Devices per user (ultron D-2): past this the subscribe route answers 409. */
+export const MAX_SUBSCRIPTIONS_PER_USER = 10;
+
+export interface NotifyOptions {
+  /** Epoch ms. A send that could not finish before it is not started (ultron D-2). */
+  deadlineAt?: number;
+  /** Wall clock for the deadline check; tests pass a fake. */
+  clock?: () => number;
+}
 
 interface SubRow extends StoredSubscription {
   id: string;
@@ -45,9 +56,14 @@ export class PushSender {
     return this.transport !== null;
   }
 
-  /** Delivers to every live subscription of the user. Returns how many push services accepted it. */
-  async notifyUser(db: Db, userId: string, payload: PushPayload, now: Date = new Date()): Promise<number> {
+  /**
+   * Delivers to every live subscription of the user, in turn, until the deadline: a send that could
+   * not finish before `deadlineAt` is not started, so a user with many devices cannot push the cron
+   * past maxDuration (ultron D-2). Returns how many push services accepted it.
+   */
+  async notifyUser(db: Db, userId: string, payload: PushPayload, now: Date = new Date(), opts: NotifyOptions = {}): Promise<number> {
     if (!this.transport) return 0;
+    const wall = opts.clock ?? Date.now;
     const subs = await withUser(db, userId, (tx) =>
       tx.query<SubRow>("select id, endpoint, p256dh, auth, expires_at from keel.push_subscriptions where user_id = $1", [userId]),
     );
@@ -59,6 +75,7 @@ export class PushSender {
         await this.remove(db, userId, sub.id);
         continue;
       }
+      if (opts.deadlineAt !== undefined && wall() + SEND_TIMEOUT_MS > opts.deadlineAt) break;
       let status: number;
       try {
         status = await this.transport.send(sub, body);
@@ -108,7 +125,7 @@ export async function webPushTransportFromEnv(env: NodeJS.ProcessEnv = process.e
         const res = await webpush.sendNotification(
           { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
           payload,
-          { vapidDetails: { subject, publicKey, privateKey }, TTL: 12 * 3600, urgency: "normal", timeout: 10_000 },
+          { vapidDetails: { subject, publicKey, privateKey }, TTL: 12 * 3600, urgency: "normal", timeout: SEND_TIMEOUT_MS },
         );
         return res.statusCode;
       } catch (err) {

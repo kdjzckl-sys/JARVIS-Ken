@@ -14,17 +14,19 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { DEPLOY_PREP_MUTATIONS } from "./mutations-deploy-prep.mjs";
 
 const SOURCE = process.cwd();
 const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "keel-mutants-"));
 // scripts/ too: tests/idempotency.test.ts reads scripts/worker-once.ts (N-2), and without it every
 // mutant would be "caught" by that test for the wrong reason.
 // public/ too: tests/service-worker.test.ts runs public/sw.js.
-for (const d of ["lib", "app", "components", "tests", "supabase", "content", "scripts", "public"]) {
+// deploy/ + vercel.json too: tests/cron-worker.test.ts runs the Worker and reads both trigger configs.
+for (const d of ["lib", "app", "components", "tests", "supabase", "content", "scripts", "public", "deploy"]) {
   if (fs.existsSync(path.join(SOURCE, d))) fs.cpSync(path.join(SOURCE, d), path.join(ROOT, d), { recursive: true });
 }
 // .gitignore too: tests/datadir.test.ts reads it, and without it every q-mutant would be "caught" for the wrong reason.
-for (const f of ["vitest.config.ts", "tsconfig.json", "package.json", ".gitignore"]) fs.copyFileSync(path.join(SOURCE, f), path.join(ROOT, f));
+for (const f of ["vitest.config.ts", "tsconfig.json", "package.json", ".gitignore", "vercel.json"]) fs.copyFileSync(path.join(SOURCE, f), path.join(ROOT, f));
 const NODE_MODULES_LINK = path.join(ROOT, "node_modules");
 fs.symlinkSync(path.join(SOURCE, "node_modules"), NODE_MODULES_LINK, "junction");
 function cleanup() {
@@ -1179,7 +1181,7 @@ const MUTATIONS = [
     edits: [
       {
         file: "lib/worker/pass.ts",
-        find: `notifyIfAllowed(deps.push, db, userId, "decisions", draftedPayload(result.decisionsDrafted), now)`,
+        find: `notifyIfAllowed(deps.push, db, userId, "decisions", draftedPayload(result.decisionsDrafted), now, { deadlineAt: deps.deadlineAt })`,
         replace: `deps.push.notifyUser(db, userId, draftedPayload(result.decisionsDrafted))`,
       },
     ],
@@ -1220,6 +1222,7 @@ const MUTATIONS = [
     tests: ["tests/personal.test.ts"],
     edits: [{ file: "lib/account/delete.ts", find: `  "keel.notification_log",\n`, replace: `` }],
   },
+  ...DEPLOY_PREP_MUTATIONS,
 ];
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
