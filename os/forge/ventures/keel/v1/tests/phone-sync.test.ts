@@ -81,6 +81,19 @@ describe("queue version: the poll that says whether anything changed", () => {
     expect(await queueVersion(db, a.userId, T0)).not.toBe(v);
   });
 
+  it("a hold coming due alone moves it (nothing else changes between the two reads)", async () => {
+    const d2 = await freshDb();
+    const u = await makeUser(d2, "rae@example.com");
+    await runUserPass(workerDeps(d2), u.userId, "test");
+    const [d] = (await listQueue(d2, u.userId, opts)).pending;
+    expect((await holdDecision(d2, u.userId, d!.id, T0)).ok).toBe(true);
+    // Held until tomorrow 8:00 AM New York = 2026-10-30T12:00Z. 11:50Z and 12:10Z sit either side of it.
+    const before = await queueVersion(d2, u.userId, new Date("2026-10-30T11:50:00Z"));
+    expect(await queueVersion(d2, u.userId, new Date("2026-10-30T11:55:00Z"))).toBe(before);
+    expect(await queueVersion(d2, u.userId, new Date("2026-10-30T12:10:00Z"))).not.toBe(before);
+    await d2.close();
+  });
+
   it("is per user under RLS: another account's changes never move it, and it reads none of their rows", async () => {
     const vb = await queueVersion(db, b.userId, T0);
     const q = await listQueue(db, a.userId, opts);
@@ -201,6 +214,11 @@ describe("Settings > Devices: a user sees and removes only their own", () => {
       expect(Object.keys(d).sort()).toEqual(["addedAt", "id", "label", "lastUsedAt", "tag"]);
       expect(JSON.stringify(d)).not.toMatch(/fcm|apple\.com|push/);
     }
+    // The tag is exactly what the device computes with Web Crypto (NotificationSettings endpointTag):
+    // sha256 of the endpoint, base64url, first 16 characters.
+    const web = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("https://web.push.apple.com/a-iphone")));
+    expect(endpointTag("https://web.push.apple.com/a-iphone")).toBe(Buffer.from(web).toString("base64url").slice(0, 16));
+    expect(endpointTag("x")).toHaveLength(16);
     expect(mine.map((d) => d.tag).sort()).toEqual(
       [endpointTag("https://fcm.googleapis.com/fcm/send/a-phone"), endpointTag("https://web.push.apple.com/a-iphone")].sort(),
     );
