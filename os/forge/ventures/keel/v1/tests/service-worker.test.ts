@@ -98,7 +98,9 @@ describe("the service worker never caches what belongs to an account", () => {
     expect(w.cachedUrls()).toEqual([]);
     online = false;
     const off = await w.request("https://keel.test/", "navigate");
-    expect(off!.status).toBe(503);
+    expect(off!.status).toBe(200);
+    expect(off!.headers.get("cache-control")).toBe("no-store");
+    expect(off!.headers.get("x-keel-offline")).toBe("1");
     const html = await off!.text();
     expect(html).toContain("Keel is offline.");
     expect(html).not.toContain("Ines");

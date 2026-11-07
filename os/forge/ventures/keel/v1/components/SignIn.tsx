@@ -25,6 +25,8 @@ export function SignIn({ devLogin, google, error }: { devLogin: boolean; google:
     setBusy(true);
     try {
       const res = await fetch("/api/auth/dev-login", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+      // Read the body before navigating, so the request finishes instead of being cut off (QA KP-10).
+      await res.text().catch(() => "");
       if (res.ok) window.location.replace("/");
       else setMessage("Dev sign-in is switched off on this server.");
     } catch {
@@ -58,6 +60,9 @@ export function SignIn({ devLogin, google, error }: { devLogin: boolean; google:
           </li>
         </ul>
         <div className="actions">
+          {/* A same-window, full-page navigation: never a popup, never a new tab, so the OAuth
+              round trip (state cookie, callback, session cookie) stays in this app's own context,
+              including the installed app (v1/PHONE.md trap 1). */}
           {google && (
             <a className="btn btn-approve" href="/api/auth/google/start">
               Sign in with Google
@@ -70,7 +75,7 @@ export function SignIn({ devLogin, google, error }: { devLogin: boolean; google:
           )}
         </div>
         {!google && !devLogin && <p className="note">Sign-in isn't switched on for this server yet.</p>}
-        <p className="note">
+        <p className="note note-link">
           <a className="inline-link" href="/privacy">
             What Keel reads, keeps and deletes
           </a>

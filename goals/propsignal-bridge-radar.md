@@ -669,6 +669,28 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       Next pass: re-run the RAM pre-flight first; if it clears, run `python -m pytest
       scripts/test_discover_bridge_signals.py`, then re-run all 11 prior bridge-radar suites alongside it, and
       only commit once everything is verified green together.
+      **VERIFIED AND COMMITTED 2026-11-07 (stark):** lessons ledgers checked first (`bin/loops/lessons/propsignal-bridge-radar.md`,
+      `stark-content.md`) -- both still absent, nothing to apply. Pre-flight: `py -3 -I bin/agents/ram-floor.py
+      --check` reported 2126 MB free (re-confirmed 2203 MB, then 2189 MB immediately before commit) against the
+      1500 MB floor -- ok throughout this pass, no drop this time; `Get-Volume` ~4.71 GB free -- well clear.
+      Ran `python -m pytest scripts/test_discover_bridge_signals.py` (the two files left untracked +
+      self-test-verified-only by the prior pass, after its two bug fixes): 1 passed. Re-ran all 12 bridge-radar
+      suites together (`test_loan_status`, `test_bridge_signal`, `test_lender_classify`, `test_llc_to_person`,
+      `test_bridge_recheck`, `test_bridge_recheck_gate`, `test_exclusivity_ledger`, `test_exclusivity_store`,
+      `test_bridge_exclusivity_gate`, `test_bridge_owner_row`, `test_bridge_discovery`,
+      `test_discover_bridge_signals`) via one `pytest` invocation -- all 12 green. Confirmed via
+      `git worktree list` the main checkout at `Prop-Signal-AI` stayed on `goal/2026-10-28-masterpiece`,
+      untouched, before and after (its modified/untracked `DECISIONS.md`/`RELIP-WEDGES.md`/`research/` files are
+      Kenneth's own pre-existing hand-off artifacts). Committed on `feat/bridge-radar` (`00dcdf8`, worktree only
+      -- push, merge and send all untouched): the test-fixture `document_id` fix and the deadline-clamp removal
+      from the prior pass, now verified via pytest and the full regression, not just self-test.
+      **Item stays unchecked:** this closes blocker (2)'s build-and-verify half (the live-wiring script
+      `scripts/discover_bridge_signals.py` exists, is tested against offline fixtures, and is committed), but
+      the script has still never been run against the real network/real ACRIS data -- no live "Private Loan
+      Maturing" row with a real `owner_key`/`territory` has actually been produced yet, only fixture-driven
+      ones. Next pass: with RAM/C: clear, run the script for real (small bounded batch, e.g. `--limit 10-25`,
+      per its own design) against live ACRIS + HPD, confirm it writes to `var/bridge_signals_<date>.json` with
+      counts-only on stdout (never a row), and only then check this item off.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before

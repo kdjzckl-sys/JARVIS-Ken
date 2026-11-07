@@ -32,6 +32,7 @@ import { DevicePanel } from "./DevicePanel";
 import { Icon, type IconName, Mark } from "./Icons";
 import { PermissionsPanel } from "./Permissions";
 import { TopBar } from "./TopBar";
+import { UseOnPhone } from "./UseOnPhone";
 
 // The console: approve / hold / kill, grown from the council prototype. Server state is the
 // truth; this component never decides an outcome locally. Offline it shows the last queue the
@@ -1185,6 +1186,7 @@ export function Console({ initial = null }: { initial?: QueueView | null }) {
         </div>
 
         <DevicePanel devTools={view.devTools} onRunPass={runPass} />
+        <UseOnPhone />
 
         {view.account.grant && (
           <section className="console-perm" aria-label="Permissions" id="permissions">

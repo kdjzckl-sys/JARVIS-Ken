@@ -82,10 +82,13 @@ const OFFLINE_HTML =
   "<h1>Keel is offline.</h1><p>Keel doesn't keep your mail or your queue on this device, so there is nothing to show until it can " +
   "reach the network. Nothing was sent.</p><a href=\"\">Try again</a></main></body></html>";
 
+/* 200, not 503: a 503 navigation makes the browser log "Failed to load resource" as a console error
+ * on every offline launch (QA KP-09), and the shell is a complete page, not a failure. no-store keeps
+ * any cache from mistaking it for the real page; X-Keel-Offline marks it for tests and devtools. */
 function offlineShell() {
   return new Response(OFFLINE_HTML, {
-    status: 503,
-    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+    status: 200,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-keel-offline": "1" },
   });
 }
 

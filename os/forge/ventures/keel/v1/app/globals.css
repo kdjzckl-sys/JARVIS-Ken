@@ -25,8 +25,21 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-/* clip, not hidden: hidden makes a scroll container and the sticky action bar stops sticking */
-.app { min-height: 100vh; min-height: 100dvh; overflow-x: clip; }
+/* clip, not hidden: hidden makes a scroll container and the sticky action bar stops sticking.
+   100dvh, never 100vh: on a phone 100vh is the height with the browser's toolbars hidden, so a page
+   sized to it scrolls under them. */
+.app { min-height: 100dvh; overflow-x: clip; }
+
+/* Phone feel (v1/PHONE.md trap 4). No grey iOS flash on tap: every control draws its own pressed
+   state instead (iOS applies :active only with a touchstart listener: components/PhoneShell.tsx).
+   Scrollers keep their scroll to themselves, and the installed app does not rubber-band the page
+   or pull-to-refresh it (the queue refreshes itself). */
+html { -webkit-tap-highlight-color: transparent; }
+@media (display-mode: standalone) { html, body { overscroll-behavior-y: none; } }
+@media (hover: none) {
+  .q-row:active, .tab:active, .ghost-btn:active, .subnav-link:active, .edit-btn:active:not(:disabled),
+  .step-btn:active:not(:disabled), .source summary:active, .inline-link:active, a.brand:active { background: var(--k-bg-sunk); }
+}
 
 :where(button, a, textarea, input, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--k-focus);
@@ -110,7 +123,7 @@ a.brand { min-height: var(--k-touch); padding-right: var(--k-space-3); text-deco
 /* ---------------------------------------------------------------- splash (the queue loading) */
 /* BRAND.md section 6: the waterline across the full screen at 40%, the keel hanging centered beneath,
    one line at the bottom in ink-3. No spinner. The queue then fades up over --k-dur-tide. */
-.splash { position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; background: var(--k-bg); }
+.splash { position: relative; min-height: 100dvh; overflow: hidden; background: var(--k-bg); }
 .splash-line { position: absolute; left: 0; right: 0; top: 40%; height: 6px; background: var(--k-ink); }
 .splash-keel { position: absolute; top: 40%; left: 50%; transform: translateX(-50%); color: var(--k-ink); }
 .splash-msg {
@@ -171,7 +184,8 @@ a.brand { min-height: var(--k-touch); padding-right: var(--k-space-3); text-deco
 .window { background: var(--k-surface); border-radius: var(--k-radius-card); box-shadow: var(--k-elev-1), inset 0 0 0 1px var(--k-line); }
 .tabstrip {
   display: flex; align-items: flex-end; gap: var(--k-space-2); padding: 10px 10px 0; min-height: 58px;
-  overflow-x: auto; scrollbar-width: none; background: var(--k-bg-sunk); border-radius: var(--k-radius-card) var(--k-radius-card) 0 0;
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: var(--k-bg-sunk);
+  border-radius: var(--k-radius-card) var(--k-radius-card) 0 0;
 }
 .tabstrip::-webkit-scrollbar { display: none; }
 /* A tab is a button (it opens the oldest card in that role): 48px tall, the touch floor. */
@@ -219,11 +233,18 @@ a.brand { min-height: var(--k-touch); padding-right: var(--k-space-3); text-deco
 }
 
 /* ---------------------------------------------------------------- queue + stage */
+/* The queue list. On the computer it is the left column. Under 900 px it follows the card (order 2),
+   with its own heading, so a phone can open any pending decision, not only the first of each tab
+   (QA KP-04, measured 2026-11-07: 3 of 6 were unreachable while it was display:none). */
 .grid-q { display: grid; grid-template-columns: minmax(0, 1fr); }
-.queue { display: none; }
+.stage { order: 1; }
+.queue { order: 2; border-top: 1px solid var(--k-line); padding: var(--k-space-5) 10px var(--k-space-4); }
+.queue-head { font-size: var(--k-text-meta); font-weight: 600; color: var(--k-ink-2); margin: 0 0 var(--k-space-3) 6px; }
 @media (min-width: 900px) {
   .grid-q { grid-template-columns: 290px minmax(0, 1fr); }
-  .queue { display: block; border-right: 1px solid var(--k-line); padding: var(--k-space-5) 10px; }
+  .stage, .queue { order: 0; }
+  .queue { border-top: 0; border-right: 1px solid var(--k-line); padding: var(--k-space-5) 10px; }
+  .queue-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 }
 .queue-list { display: flex; flex-direction: column; gap: 2px; }
 .q-row {
@@ -247,6 +268,14 @@ a.brand { min-height: var(--k-touch); padding-right: var(--k-space-3); text-deco
 }
 .flag { padding: 2px 8px; border-radius: var(--k-radius-mark); color: var(--k-kill); background: var(--k-kill-tint); font-weight: 600; }
 .card-count { margin-left: auto; color: var(--k-ink-3); }
+/* Previous / next on the card: phone only (the computer has the list beside the card and the keys). */
+.card-step { display: inline-flex; gap: 2px; margin-right: calc(var(--k-space-3) * -1); }
+.step-btn {
+  display: inline-grid; place-items: center; width: var(--k-touch); height: var(--k-touch); border-radius: var(--k-radius-button);
+  color: var(--k-ink); background: transparent;
+}
+.step-btn:disabled { color: var(--k-ink-3); cursor: default; }
+@media (min-width: 900px) { .card-step { display: none; } }
 .card-title {
   font-size: var(--k-text-title); line-height: var(--k-leading-title); font-weight: var(--k-weight-title);
   letter-spacing: var(--k-tracking-title); margin-top: var(--k-space-4); overflow-wrap: anywhere; max-width: 30ch;
@@ -312,7 +341,8 @@ a.brand { min-height: var(--k-touch); padding-right: var(--k-space-3); text-deco
 .source-text {
   margin-top: var(--k-space-2); padding: 2px 0 2px var(--k-space-5); box-shadow: inset 2px 0 0 var(--k-line-strong);
   font-family: var(--k-font-serif); font-size: 17px; line-height: var(--k-leading-letter);
-  color: var(--k-ink-2); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 60vh; overflow-y: auto;
+  color: var(--k-ink-2); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 60svh; overflow-y: auto;
+  overscroll-behavior: contain;
 }
 /* After an approve: no card is open until the user picks one. */
 .parked { padding: var(--k-space-6) var(--k-space-5) var(--k-space-7); }
@@ -335,10 +365,12 @@ a.brand { min-height: var(--k-touch); padding-right: var(--k-space-3); text-deco
   position: absolute; left: 52px; right: 0; border-radius: var(--k-radius-mark);
   background: repeating-linear-gradient(135deg, var(--k-kill-tint) 0 6px, transparent 6px 12px);
 }
+/* Name on one line, its time on the next, wrapping rather than clipping (QA KP-05). */
 .cal-block {
-  position: absolute; border-radius: var(--k-radius-mark); padding: 3px 8px; font-size: 12px; line-height: 1.3;
-  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  position: absolute; display: flex; flex-direction: column; border-radius: var(--k-radius-mark); padding: 3px 8px;
+  font-size: 12px; line-height: 1.3; overflow-wrap: anywhere;
 }
+.cal-time { font-variant-numeric: tabular-nums; }
 .b-other { left: 52px; width: calc((100% - 52px) / 2 - 3px); background: var(--k-bg-sunk); color: var(--k-ink); box-shadow: inset 0 0 0 1px var(--k-line); }
 .b-before, .b-after { left: calc(52px + (100% - 52px) / 2 + 3px); right: 0; }
 .b-before { border: 1.5px dashed var(--k-kill); color: var(--k-kill); background: var(--k-surface); }
@@ -357,8 +389,12 @@ a.brand { min-height: var(--k-touch); padding-right: var(--k-space-3); text-deco
    phone with a home indicator the bar's bottom edge sits under the indicator, but the 48px buttons
    start 16px above the edge and remain tappable. Ugly, not unusable. The real inset is on-device
    unverified. */
+/* Above the keyboard: --k-kb is the height the on-screen keyboard covers (components/PhoneShell.tsx,
+   from VisualViewport). Without VisualViewport, or while zoomed, it is 0px and the bar sits at the
+   bottom as before. Android Chrome resizes the layout viewport instead (viewport interactive-widget),
+   so there it reads 0px too and sticky does the work. */
 .actionbar {
-  position: sticky; bottom: 0; z-index: 5; margin-top: var(--k-space-5); padding: var(--k-space-4) var(--k-space-5);
+  position: sticky; bottom: var(--k-kb, 0px); z-index: 5; margin-top: var(--k-space-5); padding: var(--k-space-4) var(--k-space-5);
   padding-bottom: max(var(--k-space-5), env(safe-area-inset-bottom));
   background: var(--k-surface); border-top: 1px solid var(--k-line);
 }
@@ -459,6 +495,20 @@ a.btn { text-decoration: none; }
 .device h2 { font-size: var(--k-text-body); font-weight: 600; color: var(--k-ink); }
 .device p { margin-top: 6px; font-size: var(--k-text-meta); color: var(--k-ink-2); line-height: var(--k-leading-meta); max-width: 62ch; }
 .device-actions { margin-top: var(--k-space-4); display: flex; flex-wrap: wrap; gap: 10px; }
+/* "Use Keel on your phone" (computers only). */
+.use-phone h2 { display: flex; align-items: center; gap: var(--k-space-3); }
+.use-phone-url code { font-size: var(--k-text-body); color: var(--k-ink); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.use-phone-steps { display: grid; gap: var(--k-space-4) var(--k-space-7); margin-top: var(--k-space-4); }
+@media (min-width: 768px) { .use-phone-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.use-phone .install-steps { font-size: var(--k-text-meta); }
+
+/* Settings > Devices. */
+.dev-list { margin-top: 10px; border-top: 1px solid var(--k-line); }
+.dev-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--k-space-3) var(--k-space-5); padding: 12px 0; border-bottom: 1px solid var(--k-line); }
+.dev-main { min-width: 0; flex: 1 1 24ch; }
+.dev-label { color: var(--k-ink); overflow-wrap: anywhere; }
+.dev-when { font-size: var(--k-text-meta); color: var(--k-ink-2); margin-top: 2px; }
+.dev-this { font-size: var(--k-text-meta); font-weight: 600; color: var(--k-ink); margin-left: var(--k-space-3); }
 
 /* ---------------------------------------------------------------- sign in */
 .signin { max-width: 640px; margin: 0 auto; padding: 0 var(--k-space-5) var(--k-space-8); }
@@ -473,6 +523,8 @@ a.btn { text-decoration: none; }
 .signin .actions { margin-top: var(--k-space-7); }
 .signin .note { margin-top: var(--k-space-5); font-size: var(--k-text-meta); color: var(--k-ink-2); }
 .signin .note[role="alert"] { color: var(--k-kill); }
+/* A link that is the whole line (not a link inside a sentence): a 48px target (QA KP-06: 218x19). */
+.note-link .inline-link { display: inline-flex; align-items: center; min-height: var(--k-touch); }
 .claims { margin-top: var(--k-space-7); border-top: 2px solid var(--k-ink); }
 .claims li { padding: var(--k-space-4) 0; border-bottom: 1px solid var(--k-line); font-size: var(--k-text-body); color: var(--k-ink); }
 .claims li span { display: block; font-size: var(--k-text-meta); color: var(--k-ink-2); margin-top: 2px; }
@@ -502,6 +554,8 @@ a.btn { text-decoration: none; }
 .doc ul { padding-left: 1.2em; list-style: disc; }
 .doc ol { padding-left: 1.4em; list-style: decimal; }
 .doc strong { color: var(--k-ink); font-weight: 600; }
+/* Scope URLs and other long code run past a 360 px screen otherwise (QA KP-03). */
+.doc code { overflow-wrap: anywhere; word-break: break-word; }
 .doc a { color: var(--k-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--k-line-strong); }
 .doc .lede { margin-top: var(--k-space-4); }
 .doc .perm { margin-top: var(--k-space-4); padding: var(--k-space-5); border: 0; border-radius: var(--k-radius-card); background: var(--k-surface); box-shadow: inset 0 0 0 1px var(--k-line); }
@@ -589,7 +643,9 @@ a.btn { text-decoration: none; }
 /* The one-time install card: a sheet (radius 24). Browser tab only (never the installed app).
    bottom = max(16px, inset): where env() wrongly reads 0px the 16px floor still keeps it off the edge. */
 .install-card {
-  position: fixed; z-index: 40; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom));
+  position: fixed; z-index: 40; bottom: max(16px, env(safe-area-inset-bottom));
+  /* Landscape: the side insets too. A 0px reading leaves the 16px gutter. */
+  left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right));
   max-width: 440px; margin: 0 auto; padding: var(--k-space-5) var(--k-space-6) var(--k-space-5);
   border-radius: var(--k-radius-sheet); background: var(--k-surface-raised);
   box-shadow: var(--k-elev-3), inset 0 0 0 1px var(--k-line);
@@ -630,7 +686,7 @@ a.btn { text-decoration: none; }
 .perm-raw { margin-top: 10px; font-size: var(--k-text-meta); color: var(--k-ink-2); }
 .perm-raw summary { display: inline-flex; align-items: center; min-height: var(--k-touch); cursor: pointer; color: var(--k-ink-2); }
 .perm-raw li { margin-top: 6px; overflow-wrap: anywhere; }
-.perm-raw code { font-size: 13px; color: var(--k-ink); }
+.perm-raw code { font-size: 13px; color: var(--k-ink); overflow-wrap: anywhere; word-break: break-word; }
 .conn-confirm { margin-top: var(--k-space-5); padding: var(--k-space-5); border-radius: var(--k-radius-button); background: var(--k-kill-tint); box-shadow: inset 0 0 0 1px var(--k-kill); }
 .conn-confirm .set-line { color: var(--k-ink-2); }
 .receipt { margin-top: 20px; border-top: 2px solid var(--k-ink); }
