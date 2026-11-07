@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { Img, cancelRender, continueRender, delayRender, staticFile, useVideoConfig } from "remotion";
 import { Stage, StudioLights, type CameraPose } from "./Stage";
 import { Text3D } from "./Text3D";
-import { wrapText } from "./font";
+import { sizeForCap, wrapText } from "./font";
 import { softDot } from "./DepthField";
 import { DEG, clamp01, easeInOutSine, easeOutCubic, hashSeed, lerp, mulberry32, pxDistance, settle } from "./util";
 import { STAGE_FOV } from "./Stage";
@@ -21,15 +21,15 @@ import { STAGE_FOV } from "./Stage";
 type Move = { yaw: [number, number]; pitch: [number, number]; dolly: [number, number]; truck: [number, number]; zoom: [number, number]; pan: [number, number, number, number]; wobble?: boolean };
 // zoom/pan = Ken-Burns inside the slab (UV); yaw/pitch/dolly/truck = the 3D camera around it
 const MOVES: Record<string, Move> = {
-  static_medium: { yaw: [-4, 4], pitch: [1.5, -1.5], dolly: [1.0, 0.975], truck: [0, 0], zoom: [1.02, 1.05], pan: [0, 0, 0, 0] },
-  close_up: { yaw: [3, -3], pitch: [-3, 0], dolly: [0.985, 0.95], truck: [0, 0], zoom: [1.1, 1.16], pan: [0, 0, 0, -0.01] },
-  two_shot: { yaw: [-7, 7], pitch: [0, 0], dolly: [1.0, 0.98], truck: [-0.035, 0.035], zoom: [1.0, 1.04], pan: [-0.01, 0.01, 0, 0] },
-  slow_push_in: { yaw: [-2, 2], pitch: [2, 0], dolly: [1.0, 0.91], truck: [0, 0], zoom: [1.03, 1.12], pan: [0, 0, 0, 0] },
-  slow_pull_out: { yaw: [2, -2], pitch: [0, 2], dolly: [0.91, 1.0], truck: [0, 0], zoom: [1.12, 1.03], pan: [0, 0, 0, 0] },
-  over_shoulder: { yaw: [-10, -4], pitch: [0, 0], dolly: [0.99, 0.965], truck: [-0.03, -0.01], zoom: [1.03, 1.08], pan: [-0.012, 0.012, 0, 0] },
-  wide_establishing: { yaw: [5, -3], pitch: [7, 0], dolly: [1.03, 1.0], truck: [0.02, -0.02], zoom: [1.0, 1.05], pan: [0.012, -0.012, 0, 0] },
-  handheld_interview: { yaw: [-1, 1], pitch: [0, 0], dolly: [0.99, 0.975], truck: [0, 0], zoom: [1.05, 1.08], pan: [0.004, -0.004, 0.003, -0.003], wobble: true },
-  insert_object: { yaw: [0, 0], pitch: [-3, 0], dolly: [0.97, 0.9], truck: [0, 0], zoom: [1.1, 1.18], pan: [0, 0, 0, 0] },
+  static_medium: { yaw: [-8, 8], pitch: [3, -2], dolly: [1.0, 0.975], truck: [0, 0], zoom: [1.02, 1.05], pan: [0, 0, 0, 0] },
+  close_up: { yaw: [7, -5], pitch: [-5, 1], dolly: [0.985, 0.95], truck: [0, 0], zoom: [1.1, 1.16], pan: [0, 0, 0, -0.01] },
+  two_shot: { yaw: [-12, 12], pitch: [2, 2], dolly: [1.0, 0.98], truck: [-0.012, 0.012], zoom: [1.0, 1.04], pan: [-0.01, 0.01, 0, 0] },
+  slow_push_in: { yaw: [-6, 4], pitch: [4, 0], dolly: [1.0, 0.91], truck: [0, 0], zoom: [1.03, 1.12], pan: [0, 0, 0, 0] },
+  slow_pull_out: { yaw: [5, -5], pitch: [0, 4], dolly: [0.91, 1.0], truck: [0, 0], zoom: [1.12, 1.03], pan: [0, 0, 0, 0] },
+  over_shoulder: { yaw: [-15, -7], pitch: [2, 1], dolly: [0.99, 0.965], truck: [-0.012, -0.004], zoom: [1.03, 1.08], pan: [-0.012, 0.012, 0, 0] },
+  wide_establishing: { yaw: [8, -4], pitch: [10, 1], dolly: [1.03, 1.0], truck: [0.01, -0.01], zoom: [1.0, 1.05], pan: [0.012, -0.012, 0, 0] },
+  handheld_interview: { yaw: [-4, 4], pitch: [1, 1], dolly: [0.99, 0.975], truck: [0, 0], zoom: [1.05, 1.08], pan: [0.004, -0.004, 0.003, -0.003], wobble: true },
+  insert_object: { yaw: [4, -4], pitch: [-6, 0], dolly: [0.97, 0.9], truck: [0, 0], zoom: [1.1, 1.18], pan: [0, 0, 0, 0] },
 };
 
 /** Soft-edged rectangle alpha, for the slab's contact shadow. */
@@ -105,7 +105,7 @@ const Motes: React.FC<{ seed: number; W: number; H: number; f: number; D: number
   useEffect(() => () => geo.dispose(), [geo]);
   return (
     <points geometry={geo} position={[Math.sin(f / 37 + seed) * W * 0.01, Math.sin(f / 53) * H * 0.006 + f * 0.25, 0]}>
-      <pointsMaterial map={softDot()} color={color} size={Math.max(W, H) / 70} sizeAttenuation transparent opacity={0.42} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+      <pointsMaterial map={softDot()} color={color} size={Math.max(W, H) / 50} sizeAttenuation transparent opacity={0.5} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
     </points>
   );
 };
@@ -139,7 +139,7 @@ export const PhotoBeat3D: React.FC<{ src: string; W: number; H: number; f: numbe
   }
   const mats = useMemo(() => {
     if (!tex) return null;
-    const edge = new THREE.MeshStandardMaterial({ color: "#2a1f3d", roughness: 0.6, metalness: 0.1 });
+    const edge = new THREE.MeshStandardMaterial({ color: "#f3e6d4", roughness: 0.55, metalness: 0.05 });
     return [edge, edge, edge, edge, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }), edge];
   }, [tex]);
   useEffect(() => () => mats?.forEach((x) => x.dispose()), [mats]);
@@ -166,7 +166,7 @@ export const PhotoBeat3D: React.FC<{ src: string; W: number; H: number; f: numbe
             <meshBasicMaterial map={softRect()} transparent opacity={0.75} depthWrite={false} toneMapped={false} />
           </mesh>
           <mesh material={mats}>
-            <boxGeometry args={[side, side, side * 0.03]} />
+            <boxGeometry args={[side, side, side * 0.05]} />
           </mesh>
           <Motes seed={seed} W={W} H={Hc} f={f} D={pxDistance(Hc, STAGE_FOV)} color="#fff1d0" />
         </Stage>
@@ -216,7 +216,15 @@ export const CardBeat3D: React.FC<{ text: string; W: number; H: number; f: numbe
   const { fps } = useVideoConfig();
   const wide = W > H;
   const cap = wide ? 66 : 92;
-  const L = useMemo(() => wrapText(text.toUpperCase(), cap, W * (wide ? 0.7 : 0.84), 5), [text, cap, W, wide]);
+  // " - " separates series and episode ("DIAPER & CO. - EPISODE 1: ..."): it is a hard line break, so no line starts with a dash
+  const L = useMemo(() => {
+    const segs = text.toUpperCase().split(/\s+[-–—]\s+/).filter(Boolean);
+    const maxW = W * (wide ? 0.7 : 0.84);
+    const parts = segs.map((s) => wrapText(s, cap, maxW, 5));
+    const capUsed = Math.min(...parts.map((p) => p.cap));
+    const fit = parts.map((p, i) => (p.cap === capUsed ? p : wrapText(segs[i], capUsed, maxW, 5, capUsed)));
+    return { lines: fit.flatMap((p) => p.lines), size: fit[0]?.size ?? sizeForCap(cap), cap: capUsed };
+  }, [text, cap, W, wide]);
   const gap = (L.cap / 0.7) * 1.12;
   const blockH = (L.lines.length - 1) * gap + L.cap;
   const cyTop = H * (wide ? 0.47 : 0.42);
