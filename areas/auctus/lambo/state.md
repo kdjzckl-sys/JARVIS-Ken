@@ -2335,3 +2335,4 @@ Items 1-17 (Blue Wolf through Ed Ryan, 2026-08-28 through 2026-09-22 group) are 
 
 3. **Stanton Company REALTORS** (proposal) — next_touch 2026-11-07 (tomorrow). Trial UNSIGNED; no fee locked; Kenneth confirmed Stanton NEVER paid on 08-24 verbal close. Open question: "have the trial terms been put to him yet?" Pre-call prep needed today for tomorrow's touch.
 
+- 2026-11-07 04:14 | Board regen + commercial deal intake: open a deal row for the unnamed -50k/mo co | slug: board-regen-commercial-deal-intake-open-a-deal-r

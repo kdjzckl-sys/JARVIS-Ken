@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-11-06",
+  "updated": "2026-11-07",
   "deals": [
     {
       "id": "bond-new-york",
@@ -45367,6 +45367,35 @@
       "notes": "ADV CRD 170010: NY, ACTIVE, ADV filed 2026-03-31; site (120 Fifth Ave 3rd Fl) and ADV phone agree. DM corroborated: deloscap.com/team + Private Equity Wire (advisory-arm hires). Good shape: LMM control buyouts with add-ons (Le Sueur / LSI bought Craft Pattern & Mold Dec 2023; Onelife Fitness exit Oct 2024); Fund 2 raise mentioned undated. Day-to-day ops: Jillian Scheidler (no formal title) and accounting/tax: Eileen Kavanagh - neither in title family. Other MPs: Andrew Schweibold, Ari Lefkovits. At 12 heads the MP is the default buyer. · Signal: name-only (no signal) · BMW fit 3 / signal 1 / reach 3 · New York, NY",
       "created": "2026-11-06",
       "updated": "2026-11-06"
+    },
+    {
+      "id": "unnamed-commercial-lending-client-nov2026",
+      "title": "Unnamed Commercial Lending Client",
+      "subtitle": "[Company + contact — Kenneth to provide before deal advances]",
+      "stage": "proposal",
+      "acv": null,
+      "next_action": "Get: (1) client name + contact, (2) written delivery spec, (3) deposit / month-1 scope before signing — hardware gap blocks full delivery",
+      "next_touch": "2026-11-07",
+      "source": "kenneth",
+      "priority": "green",
+      "qual": {
+        "fit": 40,
+        "intent": 45,
+        "score": 85,
+        "band": "hot",
+        "checklist": {
+          "budget": true,
+          "authority": false,
+          "need": true,
+          "timeline": false
+        },
+        "disqualified": false,
+        "reason": ""
+      },
+      "channels": {},
+      "notes": "UNNAMED — Kenneth must provide company name + contact before deal can advance (Authority box blank = not advanceable). Quoted: $35-50k/mo for 50,000 business-needs-capital leads/month, sourced from SEC filings + web signals. Client HAS heard the price (Kenneth, 11-01). HIGH-INTENT / PARTIAL-FIT: Authority unknown — time sink risk if not resolved fast. HARD BLOCKER: cannot deliver at this volume on current hardware (Kenneth 11-01). Required before signing: written delivery spec + deposit / month-1 scope to fund compute. No contract without a name. Source: os/auctus/2026-11-01-hot-pipeline.md",
+      "created": "2026-11-07",
+      "updated": "2026-11-07"
     }
   ]
 }
