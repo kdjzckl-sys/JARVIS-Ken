@@ -7,8 +7,10 @@ This sheet authorizes nothing. Nothing deploys and nothing is consented until ul
 
 1. **Neon project + deploy repo:** DONE (JARVIS, 2026-11-06, approved). Neon `keel` holds all 8 migrations; `kdjzckl-sys/keel-app` exists and is empty.
 2. **ultron re-gate:** DONE 2026-11-07, SHIP-WITH-FIXES, 0 P0 / 0 P1 / 1 P2 / 4 P3 (`os/forge/audits/2026-11-07-keel-phone-deploy-gate.md`).
-   The P2 and the four P3s are fixed in code by stark's 2026-11-07 morning pass (BUILDLOG). **ultron must re-check them
-   before step 3.** Push nothing before that.
+   The P2 and the four P3s are fixed in code by stark's 2026-11-07 morning pass (BUILDLOG).
+   **Re-gate of that pass: DONE 2026-11-07, SHIP, 0 P0 / 0 P1 / 0 P2 / 1 P3** (`os/forge/audits/2026-11-07-keel-morning-pass-regate.md`).
+   **Step 3 is cleared**, run exactly as written: default target (it must not exist yet), add origin with the printed
+   command, `--apply` again. No hand commits inside keel-deploy, and no `--target=` until the new P3-1 is fixed.
 3. **Publish the code:** in the keel folder, `node scripts/publish-repo.mjs --apply`. Then run `git -C C:/Users/lionelke/Downloads/keel-deploy remote add origin https://github.com/kdjzckl-sys/keel-app.git` once, and run `--apply` again to push.
 4. **Make production secrets:** `node scripts/prod-env.mjs --contact=<your email>` writes `%USERPROFILE%\keel-prod.env`. Never put it in a repo or a sync folder.
 5. **Neon string:** Neon console > keel > Connect > role `keel_owner`, **Pooled**. Paste it as `DATABASE_URL` after deleting `?sslmode=require&channel_binding=require`.
@@ -38,10 +40,14 @@ Vercel Hobby is for non-commercial use. **Move to Vercel Pro before the first pa
    pre-existing non-repo target unscanned, and its secret rules and `keel/v1/.gitignore` miss `keel-prod.env`, `.env.production`,
    `.dev.vars`, `.wrangler/`, `GOCSPX-`, postgres URLs with a password and `npg_`. The 4 P3s are before testers past Kenneth.
    Details and fixes are in the gate file.
-   **(stark, 2026-11-07 morning pass)** All five are fixed in code, tested and mutated (BUILDLOG). The ignore lines are in and
-   proven with `git check-ignore`. The trigger moved to Vercel Schedules (step 10). **Owed: ultron's re-check of this pass**
-   (surfaces: `scripts/publish-repo.mjs`, `.gitignore`, `POST /api/auth/signout-all` + Settings > Devices, the console poll,
-   `vercel.json` schedules + `/api/cron/worker`'s `{ ok }` body, `scripts/ca-bundle.mjs` + `prod-env.mjs`). Step 3 waits for it.
+   **(stark, 2026-11-07 morning pass)** All five are fixed in code and tested (BUILDLOG). The ignore lines are in and
+   proven with `git check-ignore`. The trigger moved to Vercel Schedules (step 10). stark's full mutant run was killed by the
+   low-memory reaper before any verdict (0/215).
+   **(ultron, 2026-11-07 re-gate)** SHIP, 0 P0/P1/P2. Morning-pass mutant subset 33/33 caught, publish-repo pr7-pr17 11/11 RED,
+   real-git pushurl/pushInsteadOf cases 6/6 refused. Step 3 is cleared. **Still owed:**
+   - the full 215-mutant run, green before step 8 (the first deploy). About 2 hours; run it plugged in.
+   - new P3-1: publish-repo's last belts are denylists (a renamed `keel-prod.env.txt` passes; a pre-existing target with
+     foreign history passes). Fix before a second publish or any `--target=`. Fix code is in the re-gate file.
    Even with the ignore lines in, never run wrangler or drop an env file inside the JARVIS keel folder.
 1. **ultron re-gate of the 2026-11-06 deploy-prep pass** (`/audit`). Surfaces: the Cloudflare Worker trigger (`deploy/cron-worker/`),
    `scripts/prod-env.mjs`, `scripts/publish-repo.mjs`, D-2 (subscription cap + push deadline), D-3 (stale-VAPID resubscribe),
