@@ -129,7 +129,13 @@ const masterDir = path.join(VENTURE, "renders", ep);
 const voiced = list.filter((s) => s.vo.trim());
 if (voiced.length > MAX_TTS_CALLS) die(2, `${voiced.length} voiced sections > ${MAX_TTS_CALLS}: merge sections (one TTS call per section, free-tier quota).`);
 
-const hashOf = (s) => crypto.createHash("sha256").update(s.vo.trim()).digest("hex").slice(0, 16);
+// Voice = "host" with the talk direction. Kenneth 2026-11-07: "the reels should be like real people
+// talk but its ai" (was "narrator", an audiobook read). The speaker and TALK_VERSION are in the cache
+// hash, so a voice or direction change re-voices instead of reusing the old read.
+const { TALK_VERSION } = await import(pathToFileURL(path.join(BABY, "lib", "common.mjs")).href);
+const SPEAKER = "host";
+const VOICE_TAG = `${SPEAKER}:${TALK_VERSION}`;
+const hashOf = (s) => crypto.createHash("sha256").update(`${VOICE_TAG}\n${s.vo.trim()}`).digest("hex").slice(0, 16);
 const estS = (s) => s.vo.trim().split(/\s+/).filter(Boolean).length / WPS;
 const buildProps = (audio, voiceNote) => {
   let from = 0;
@@ -172,9 +178,9 @@ if (DRY) {
 // ---------- voiceover: Gemini TTS via the ai-baby-reels adapter, SAPI fallback ----------
 const { synth, pickProvider } = await import(pathToFileURL(path.join(BABY, "vendors", "tts.mjs")).href);
 const { toMp3, probe } = await import(pathToFileURL(path.join(BABY, "lib", "media.mjs")).href);
-const provider = pickProvider("narrator");
+const provider = pickProvider(SPEAKER);
 if (voiced.length && provider !== "gemini-tts")
-  die(2, `narrator would be spoken by "${provider}", not the free gemini-tts. Refusing: this venture spends $0.`);
+  die(2, `${SPEAKER} would be spoken by "${provider}", not the free gemini-tts. Refusing: this venture spends $0.`);
 
 function sapi(text, outMp3) {
   const txt = `${outMp3}.txt`, wav = `${outMp3}.wav`;
@@ -211,7 +217,7 @@ for (const [i, s] of list.entries()) {
   let rec;
   try {
     ttsCalls++;
-    const r = await synth({ speaker: "narrator", text: s.vo.trim(), outPath: out });
+    const r = await synth({ speaker: SPEAKER, text: s.vo.trim(), outPath: out, settings: { talk: "host" } });
     rec = { hash: h, provider: "gemini-tts", model: r.model, duration_s: r.duration_s };
     log(`${key}: gemini-tts ${r.model} ${r.duration_s.toFixed(1)}s`);
   } catch (e) {
