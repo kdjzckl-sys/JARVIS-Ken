@@ -1,36 +1,36 @@
 Practice files, made-up data: [PRACTICE FILE LINK: add before publishing]. Checked in Excel for Windows; Google Sheets not tested.
 
 0:00 What you'll make
-1:02 L1 Step 1: Name the question
-1:33 L1 Step 2: Check the rows
-2:36 L1 Step 3: Get your control total
-2:55 L1 Step 4: Add a Month column
-3:33 L1 Step 5: Lay out the summary
-4:01 L1 Step 6: Write one SUMIFS, fill it
-4:37 L1 Step 7: Totals and a Check of 0
-5:12 L1 Step 8: Same table as a PivotTable
-5:38 L1 Step 9: Write the takeaway
-6:09 Level 2: the one rule
-6:25 L2 Step 1: Ask what to check first
-7:16 L2 Step 2: Control total: yours
-7:27 L2 Step 3: Ask for the formula, explained
-8:22 L2 Step 4: Ask for the PivotTable clicks
-8:59 L2 Step 5: Ask it to check your totals
-9:48 L3: Hand it over
-10:38 L3: What the AI did, step by step
-13:00 Recap
+1:04 L1 Step 1: Name the question
+1:35 L1 Step 2: Check the rows
+2:39 L1 Step 3: Get your control total
+2:58 L1 Step 4: Add a Month column
+3:36 L1 Step 5: Lay out the summary
+4:04 L1 Step 6: Write one SUMIFS, fill it
+4:42 L1 Step 7: Totals and a Check of 0
+5:16 L1 Step 8: Same table as a PivotTable
+5:42 L1 Step 9: Write the takeaway
+6:15 Level 2: the one rule
+6:32 L2 Step 1: Ask what to check first
+7:25 L2 Step 2: Control total: yours
+7:35 L2 Step 3: Ask for the formula, explained
+8:29 L2 Step 4: Ask for the PivotTable clicks
+9:06 L2 Step 5: Ask it to check your totals
+9:55 L3: Hand it over
+10:46 L3: What the AI did, step by step
+13:08 Recap
 
 What the AI did -> your Level 1 step:
-AI 1 = Step 1 (1:02) added up Revenue
-AI 2 = Step 2 (1:33) 60 rows, 4 regions
-AI 3 = Step 2 (1:33) kept 3 refunds, asked about the repeat
-AI 4 = Step 3 (2:36) control total 25,226.00
-AI 5 = Step 4 (2:55) Month from Date, as real dates
-AI 6 = Step 5 (3:33) regions A to Z
-AI 7 = Step 6 (4:01) SUMIFS per cell, ranges stop at row 61
-AI 8 = Step 7 (4:37) Check vs a live sum, not a typed total
-AI 9 = Step 8 (5:12) re-added the table in code
-AI 10 = Step 9 (5:38) takeaway with numbers
+AI 1 = Step 1 (1:04) added up Revenue
+AI 2 = Step 2 (1:35) 60 rows, 4 regions
+AI 3 = Step 2 (1:35) kept 3 refunds, asked about the repeat
+AI 4 = Step 3 (2:39) control total 25,226.00
+AI 5 = Step 4 (2:58) Month from Date, as real dates
+AI 6 = Step 5 (3:36) regions A to Z
+AI 7 = Step 6 (4:04) SUMIFS per cell, ranges stop at row 61
+AI 8 = Step 7 (4:42) Check vs a live sum, not a typed total
+AI 9 = Step 8 (5:16) re-added the table in code
+AI 10 = Step 9 (5:42) takeaway with numbers
 
 Prompts, exactly as run:
 L2 Step 1:

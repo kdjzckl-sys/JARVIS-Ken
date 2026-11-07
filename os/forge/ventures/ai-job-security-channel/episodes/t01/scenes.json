@@ -11,8 +11,8 @@
     {
       "id": "open",
       "pass": "intro",
-      "duration_s": 37,
-      "vo": "This is sixty rows of sales orders from a made-up company. By the end of this video, you'll turn them into this: net revenue by region and by month, with totals, and a check cell that reads zero. You'll do it three ways. First by hand, with one formula and a PivotTable. Then with AI helping at every step, while you stay in charge. Then you'll hand the whole job to an AI, and read what it did, step by step. The practice file is in the description, so you can follow along.",
+      "duration_s": 39,
+      "vo": "This is sixty rows of sales orders, from a made-up company. And by the end of this video, you're going to turn them into this: net revenue by region and by month, with totals, and a check cell that reads zero. You'll do it three ways. First by hand, with one formula and a PivotTable. Then with AI helping at every step, but you're still the one in charge. And then you'll hand the whole job to an AI, and read what it did, step by step. The practice file's in the description, so grab it and follow along.",
       "elements": [
         {
           "kind": "title_card",
@@ -456,7 +456,7 @@
           "visible_rows": 8,
           "caption": "Data: 60 orders, January to March",
           "at": 0,
-          "until": 8.5
+          "until": 9.6
         },
         {
           "kind": "spreadsheet",
@@ -531,31 +531,31 @@
                 "B9"
               ],
               "color": "green",
-              "at": 3.8000000000000007
+              "at": 3.9000000000000004
             }
           ],
           "caption": "What you'll build: the Summary sheet",
-          "at": 8.5
+          "at": 9.6
         },
         {
           "kind": "checklist",
           "title": "By the end you can",
-          "at": 14.6,
+          "at": 15.8,
           "items": [
             {
               "text": "Do it by hand",
               "state": "todo",
-              "at": 1.9000000000000004
+              "at": 1.8999999999999986
             },
             {
               "text": "Do it with AI, step by step",
               "state": "todo",
-              "at": 5.4
+              "at": 5.399999999999999
             },
             {
               "text": "Hand it to AI, read what it did",
               "state": "todo",
-              "at": 10.000000000000002
+              "at": 11.099999999999998
             }
           ]
         }
@@ -579,7 +579,7 @@
       "id": "l1-a",
       "pass": "manual",
       "duration_s": 54,
-      "vo": "Searches for Copilot in Excel are up by half on the year before. Searches for the skill itself are falling, but there are still far more of them. So that's where we start. Open the practice file. The sheet is called Data. Each row is one order: a date, a region, a product, units, and revenue. Sixty rows, January to March. Step one: name the question before you touch a formula. Your manager wants net revenue by region by month, for the first quarter. That tells you three things. You add up Revenue, in column E. You group by Region, in column B. And you group by month, which you'll make from the date in column A. Product and Units don't matter for this question. Write the question at the top of your notes. Every later step serves it.",
+      "vo": "Searches for Copilot in Excel are up by half on the year before. Searches for the skill itself are falling, but there are still way more of them. So that's where we start. Open the practice file. The sheet's called Data. Each row is one order: a date, a region, a product, units, and revenue. Sixty rows, January to March. Step one: name the question before you touch a formula. Your manager wants net revenue by region by month, for the first quarter. That tells you three things. You add up Revenue, that's column E. You group by Region, column B. And you group by month, which you'll make from the date in column A. Product and Units? They don't matter for this question. Write the question at the top of your notes. Every step after this serves it.",
       "elements": [
         {
           "kind": "source_card",
@@ -1037,7 +1037,7 @@
                 "E9"
               ],
               "color": "amber",
-              "at": 21.5
+              "at": 21.1
             },
             {
               "cells": [
@@ -1052,7 +1052,7 @@
                 "B9"
               ],
               "color": "amber",
-              "at": 24.2
+              "at": 23.8
             },
             {
               "cells": [
@@ -1067,7 +1067,7 @@
                 "A9"
               ],
               "color": "amber",
-              "at": 26.9
+              "at": 26.1
             }
           ],
           "at": 12.7
@@ -1077,16 +1077,16 @@
           "title": "Step 1 of 9",
           "subtitle": "Name the question",
           "color": "amber",
-          "at": 23.5,
-          "until": 24.7
+          "at": 23.1,
+          "until": 24.3
         },
         {
           "kind": "motion_text",
           "text": "Net revenue by region by month, Q1",
           "size": "small",
           "color": "amber",
-          "at": 24.7,
-          "until": 32.3
+          "at": 24.3,
+          "until": 31.9
         },
         {
           "kind": "checklist",
@@ -1098,15 +1098,15 @@
               "at": 15.8
             }
           ],
-          "at": 32.3
+          "at": 31.9
         }
       ]
     },
     {
       "id": "l1-b",
       "pass": "manual",
-      "duration_s": 82,
-      "vo": "Step two: check the rows before you trust them. Four quick checks. One: click any cell in the data, then choose Data, Filter. Open the Region filter. You should see exactly four names: East, North, South and West. No typos, no extra spaces. Two: Revenue should line up on the right side of its cells. That means Excel reads it as numbers, not text. Three: look for rows that repeat exactly. The file is sorted by date, so a repeat sits among that day's orders. Here it's right under its twin. There's one: January 19, East, a desk chair, $447. With no order ID, you can't tell a second order from a double entry. Keep it, and make a note to ask. Four: open the Revenue filter and sort smallest to largest. Three rows are negative. Those are refunds, and they stay in. Net means sales minus refunds. Then press Control Z to undo the sort, so the rows go back to the file's order. Step three: get your control total. Click E2, then press Control, Shift and the down arrow to select every revenue value. Look at the status bar at the bottom. Sum: $25,226. Count: 60. Write both down. Every total you build later has to match this number.",
+      "duration_s": 83,
+      "vo": "Step two: check the rows before you trust them. Four quick checks. One: click any cell in the data, then go Data, Filter. Open the Region filter. You should see exactly four names: East, North, South and West. No typos, no extra spaces. Two: Revenue should sit on the right side of its cells. That means Excel's reading it as numbers, not text. Three: look for rows that repeat exactly. The file's sorted by date, so a repeat sits among that day's orders. Here it's right under its twin. There's one: January 19, East, a desk chair, $447. And with no order ID, you can't tell a second order from a double entry. So keep it, and make a note to ask. Four: open the Revenue filter and sort smallest to largest. Three rows are negative. Those are refunds, and they stay in, because net means sales minus refunds. Then press Control Z to undo the sort, so the rows go back to the file's order. Step three: get your control total. Click E2, then press Control, Shift and the down arrow. That selects every revenue value. Now look at the status bar at the bottom. Sum: $25,226. Count: 60. Write both down. Every total you build from here has to match this number.",
       "elements": [
         {
           "kind": "title_card",
@@ -1590,7 +1590,7 @@
             }
           ],
           "at": 16.5,
-          "until": 24.6
+          "until": 24.2
         },
         {
           "kind": "spreadsheet",
@@ -1704,10 +1704,10 @@
                 "E13"
               ],
               "color": "amber",
-              "at": 10.4
+              "at": 10.0
             }
           ],
-          "at": 24.6,
+          "at": 24.2,
           "until": 46.9
         },
         {
@@ -2155,7 +2155,7 @@
             }
           ],
           "at": 46.9,
-          "until": 56.9
+          "until": 57.3
         },
         {
           "kind": "spreadsheet",
@@ -2590,16 +2590,16 @@
           ],
           "visible_rows": 8,
           "caption": "Ctrl+Z: back in the file's order",
-          "at": 56.9,
-          "until": 63.5
+          "at": 57.3,
+          "until": 63.8
         },
         {
           "kind": "title_card",
           "title": "Step 3 of 9",
           "subtitle": "Get your control total",
           "color": "amber",
-          "at": 63.5,
-          "until": 64.7
+          "at": 63.8,
+          "until": 65.0
         },
         {
           "kind": "spreadsheet",
@@ -3047,19 +3047,19 @@
                 "E9"
               ],
               "color": "amber",
-              "at": 1.8
+              "at": 1.9
             }
           ],
           "caption": "E2, then Ctrl+Shift+Down",
-          "at": 64.7,
-          "until": 71.5
+          "at": 65.0,
+          "until": 72.3
         },
         {
           "kind": "motion_text",
           "text": "Status bar: Sum 25,226.00  Count 60",
           "size": "medium",
           "color": "amber",
-          "at": 71.5
+          "at": 72.3
         },
         {
           "kind": "checklist",
@@ -3073,12 +3073,12 @@
             {
               "text": "2 Check the rows",
               "state": "pass",
-              "at": 47.0
+              "at": 47.3
             },
             {
               "text": "3 Get your control total",
               "state": "pass",
-              "at": 60.8
+              "at": 61.6
             }
           ],
           "at": 16.5
@@ -3089,7 +3089,7 @@
       "id": "l1-c",
       "pass": "manual",
       "duration_s": 66,
-      "vo": "Step four: add a Month column. In F1, type Month. In F2, use the TEXT function to turn the date into year and month. You can read the exact formula in the formula bar. Then double-click the small square at the corner of the cell to fill it down. You'll see 2026-01, 2026-02 and 2026-03. Why text? Every order in the same month now carries the same label, and that label is what your formula will match. Now choose Data, Filter twice, to turn the filter off and on. That way it covers the new Month column too. Step five: lay out the summary. Add a new sheet and name it Summary. Type the four regions down column A, from A2 to A5. Across row 1, type the three months, exactly as the Month column shows them. Type an apostrophe first. It tells Excel to keep each month as plain text, like the Month column. Then type Total at the end of row 1, and under the last region.",
+      "vo": "Step four: add a Month column. In F1, type Month. In F2, use the TEXT function to turn the date into year and month. The exact formula's right there in the formula bar. Then double-click the little square at the corner of the cell to fill it down. You'll see 2026-01, 2026-02 and 2026-03. Why text? Because now every order in the same month carries the same label. And that label is what your formula's going to match. Now choose Data, Filter twice, to turn the filter off and on. That way it covers the new Month column too. Step five: lay out the summary. Add a new sheet, and name it Summary. Type the four regions down column A, A2 to A5. Across row 1, type the three months, exactly how the Month column shows them. Type an apostrophe first. That tells Excel to keep each month as plain text, same as the Month column. Then type Total at the end of row 1, and under the last region.",
       "elements": [
         {
           "kind": "title_card",
@@ -3610,12 +3610,12 @@
                 "F9"
               ],
               "color": "amber",
-              "at": 17.6
+              "at": 17.3
             }
           ],
           "caption": "F2: TEXT turns the date into a month",
           "at": 1.2,
-          "until": 29.6
+          "until": 30.0
         },
         {
           "kind": "spreadsheet",
@@ -4125,16 +4125,16 @@
             }
           ],
           "caption": "Data > Filter twice: Month gets a filter too",
-          "at": 29.6,
-          "until": 37.7
+          "at": 30.0,
+          "until": 38.1
         },
         {
           "kind": "title_card",
           "title": "Step 5 of 9",
           "subtitle": "Lay out the summary",
           "color": "amber",
-          "at": 37.7,
-          "until": 38.9
+          "at": 38.1,
+          "until": 39.3
         },
         {
           "kind": "spreadsheet",
@@ -4202,7 +4202,7 @@
                 "D1"
               ],
               "color": "amber",
-              "at": 8.4
+              "at": 8.0
             },
             {
               "cells": [
@@ -4214,7 +4214,7 @@
             }
           ],
           "caption": "Type '2026-01: the ' keeps it as text",
-          "at": 38.9
+          "at": 39.3
         },
         {
           "kind": "checklist",
@@ -4238,12 +4238,12 @@
             {
               "text": "4 Add a Month column",
               "state": "pass",
-              "at": 36.5
+              "at": 36.9
             },
             {
               "text": "5 Lay out the summary",
               "state": "pass",
-              "at": 60.9
+              "at": 61.3
             }
           ],
           "at": 1.2
@@ -4253,8 +4253,8 @@
     {
       "id": "l1-d",
       "pass": "manual",
-      "duration_s": 71,
-      "vo": "Step six: write one SUMIFS and fill it. Click B2. SUMIFS adds up a column, but only on rows that pass every test you give it. Here: add up Revenue where the region matches this row, and the month matches this column. The formula bar shows it. The dollar signs lock what must not move. The region always comes from column A as you fill right. The month always comes from row 1 as you fill down. Fill right to D2, then down to row 5. Twelve cells, one formula. North in January: $2,524. Step seven: add totals and the tie-out. In column E, add up each row. In row 6, add up each column. E6 is your grand total: $25,226. Now type your control total into B8. In B9, subtract B8 from E6. It reads zero. That zero is your proof. If it ever isn't zero, go back. Step two finds missing or text rows. Step four finds months that didn't match. Last, select B2 to E9 and press Control, Shift and 1. Now every number shows two decimals and commas.",
+      "duration_s": 72,
+      "vo": "Step six: write one SUMIFS and fill it. Click B2. SUMIFS adds up a column, but only on the rows that pass every test you give it. So here: add up Revenue where the region matches this row, and the month matches this column. You can see it in the formula bar. The dollar signs lock what must not move. The region always comes from column A as you fill right. The month always comes from row 1 as you fill down. Fill right to D2, then down to row 5. Twelve cells, one formula. North in January: $2,524. Step seven: totals and the tie-out. In column E, add up each row. In row 6, add up each column. E6 is your grand total: $25,226. Now type your control total into B8. In B9, subtract B8 from E6. It reads zero. That zero is your proof. If it's ever not zero, go back. Step two finds missing or text rows. Step four finds months that didn't match. Last, select B2 to E9 and press Control, Shift and 1. Now every number shows two decimals and commas.",
       "elements": [
         {
           "kind": "title_card",
@@ -4320,19 +4320,19 @@
                 "A2"
               ],
               "color": "amber",
-              "at": 20.0
+              "at": 21.9
             },
             {
               "cells": [
                 "B1"
               ],
               "color": "amber",
-              "at": 24.2
+              "at": 26.1
             }
           ],
           "caption": "One formula in B2",
           "at": 1.2,
-          "until": 33.1
+          "until": 35.0
         },
         {
           "kind": "spreadsheet",
@@ -4405,16 +4405,16 @@
             }
           ],
           "caption": "Filled right, then down: 12 cells",
-          "at": 33.1,
-          "until": 36.2
+          "at": 35.0,
+          "until": 38.1
         },
         {
           "kind": "title_card",
           "title": "Step 7 of 9",
           "subtitle": "Totals and a Check of 0",
           "color": "amber",
-          "at": 36.2,
-          "until": 37.4
+          "at": 38.1,
+          "until": 39.3
         },
         {
           "kind": "spreadsheet",
@@ -4497,7 +4497,7 @@
                 "E5"
               ],
               "color": "amber",
-              "at": 1.4
+              "at": 1.1
             },
             {
               "cells": [
@@ -4507,26 +4507,26 @@
                 "E6"
               ],
               "color": "amber",
-              "at": 4.1
+              "at": 3.8
             },
             {
               "cells": [
                 "B8"
               ],
               "color": "amber",
-              "at": 9.1
+              "at": 8.8
             },
             {
               "cells": [
                 "B9"
               ],
               "color": "amber",
-              "at": 11.8
+              "at": 11.5
             }
           ],
           "caption": "Check = grand total - control total",
-          "at": 37.4,
-          "until": 62.7
+          "at": 39.3,
+          "until": 64.2
         },
         {
           "kind": "spreadsheet",
@@ -4640,7 +4640,7 @@
             }
           ],
           "caption": "Ctrl+Shift+1: two decimals and commas",
-          "at": 62.7
+          "at": 64.2
         },
         {
           "kind": "checklist",
@@ -4674,12 +4674,12 @@
             {
               "text": "6 Write one SUMIFS, fill it",
               "state": "pass",
-              "at": 31.9
+              "at": 33.8
             },
             {
               "text": "7 Totals and a Check of 0",
               "state": "pass",
-              "at": 51.5
+              "at": 53.0
             }
           ],
           "at": 1.2
@@ -4689,8 +4689,8 @@
     {
       "id": "l1-e",
       "pass": "manual",
-      "duration_s": 57,
-      "vo": "Step eight: build the same table as a PivotTable. Click any cell in Data. Choose Insert, then PivotTable, then New Worksheet. Drag Region to Rows, Month to Columns, and Revenue to Values. Make sure Values says Sum, not Count. The grand total is $25,226 again. Two methods, one answer. Notice the PivotTable sorts regions A to Z, so East comes first. Compare by name, not by row. Step nine: write the takeaway. One sentence, two numbers, both from your table. Who led the quarter? Look down column E: North, with $9,224.50. Who grew fastest from January to March? Work it out yourself: March minus January, divided by January. West went from $1,128 to $2,312.50. That's up 105 percent. So: North led Q1 with $9,224.50 in net revenue, while West grew fastest, up 105 percent. That's level one. You built it, proved it, and said what it means.",
+      "duration_s": 59,
+      "vo": "Step eight: build the same table as a PivotTable. Click any cell in Data. Choose Insert, then PivotTable, then New Worksheet. Drag Region to Rows, Month to Columns, and Revenue to Values. Make sure Values says Sum, not Count. The grand total is $25,226 again. Two methods, one answer. Notice the PivotTable sorts regions A to Z, so East comes first. So compare by name, not by row. Step nine: write the takeaway. One sentence, two numbers, both from your table. Who led the quarter? Look down column E: North, with $9,224.50. Who grew fastest from January to March? Work it out yourself: March minus January, divided by January. West went from $1,128 to $2,312.50. That's up 105 percent. So: North led Q1 with $9,224.50 in net revenue, while West grew fastest, up 105 percent. And that's level one. You built it, you proved it, and you said what it means.",
       "elements": [
         {
           "kind": "title_card",
@@ -4772,15 +4772,15 @@
           ],
           "caption": "PivotTable: Region rows, Month columns, Sum of Revenue",
           "at": 8.1,
-          "until": 25.8
+          "until": 26.2
         },
         {
           "kind": "title_card",
           "title": "Step 9 of 9",
           "subtitle": "Write the takeaway",
           "color": "amber",
-          "at": 25.8,
-          "until": 27.0
+          "at": 26.2,
+          "until": 27.4
         },
         {
           "kind": "spreadsheet",
@@ -4846,15 +4846,15 @@
             }
           ],
           "caption": "North led Q1. West grew fastest, +105%.",
-          "at": 27.0
+          "at": 27.4
         },
         {
           "kind": "motion_text",
           "text": "(2,312.50 - 1,128.00) / 1,128.00 = +105%",
           "size": "small",
           "color": "amber",
-          "at": 37.7,
-          "until": 51.5
+          "at": 38.1,
+          "until": 52.3
         },
         {
           "kind": "checklist",
@@ -4896,7 +4896,7 @@
               "at": 0.5
             }
           ],
-          "at": 51.5
+          "at": 52.3
         }
       ]
     },
@@ -4917,8 +4917,8 @@
     {
       "id": "l2-a",
       "pass": "ai",
-      "duration_s": 76,
-      "vo": "In level two you still do every step. The AI helps with each one. One rule: ask for a hint, an explanation or a check. Don't ask for the whole job, because then you don't learn it. Step one goes with level one, steps one and two. Paste the header and the first ten rows. Ask what to add up, what to group by, and what to check first. Tell it not to build the summary. Here's the real reply. Add up Revenue. Group by Region and a month made from Date. Then a sharp point: every sample row is units times a list price. So it suspects Revenue is gross, and tells you to check how refunds show up. Now run each check yourself, on all sixty rows. Sort the full file by Revenue, and three negative rows come up. Those are the refunds, so the column's sum is already net of them. It also suggests a duplicates check. That one applies here, and finds the January 19 repeat. Step two is yours, no AI. Get the control total yourself. Everything after it gets checked against it, so you never hand it off.",
+      "duration_s": 78,
+      "vo": "In level two, you still do every step. The AI just helps with each one. One rule: ask for a hint, an explanation, or a check. Don't ask it for the whole job, because then you don't learn it. Step one goes with level one, steps one and two. Paste in the header and the first ten rows. Ask what to add up, what to group by, and what to check first. And tell it not to build the summary. Here's the real reply. Add up Revenue. Group by Region and a month made from Date. And then a sharp point: every sample row is units times a list price. So it suspects Revenue is gross, and tells you to check how refunds show up. Now run each check yourself, on all sixty rows. Sort the full file by Revenue, and three negative rows come up. Those are the refunds, so the column's sum is already net of them. It also suggests a duplicates check. That one applies here, and it finds the January 19 repeat. Step two is yours. No AI. Get the control total yourself. Everything after it gets checked against it, so you never hand that off.",
       "elements": [
         {
           "kind": "motion_text",
@@ -4926,23 +4926,23 @@
           "size": "medium",
           "color": "blue",
           "at": 0,
-          "until": 14.2
+          "until": 15.0
         },
         {
           "kind": "title_card",
           "title": "Step 1 of 5",
           "subtitle": "Ask what to check first",
           "color": "blue",
-          "at": 14.2,
-          "until": 15.4
+          "at": 15.0,
+          "until": 16.2
         },
         {
           "kind": "chat",
           "model_label": "claude-opus-5-5",
           "prompt": "I have a sheet of sales orders. My manager wants net revenue by region by month for the first quarter. Here are the header row and the first 10 rows:\nDate\tRegion\tProduct\tUnits\tRevenue\n2026-01-02\tNorth\tPens\t34\t425.00\n[...]\nBefore I build anything: which column should I add up, which columns do I group by, and what should I check in the data first? Give me a short checklist. Don't build the summary for me.",
           "response": "**Sum:** `Revenue`, but with a caveat. In every sample row, Revenue is exactly Units × a fixed list price\n[...]\nThat suggests it's **gross** revenue, not net.\n[...]\n**Group by:** `Region` and a **month** derived from `Date`\n[...]\n1. **Define \"net.\"** Ask what should be deducted. Then check whether returns or credits appear as negative Units/Revenue rows\n[...]\n5. **Duplicates.** Check for identical rows that may be double entries.\n[...]\n7. **Totals tie out.**\n[...]",
-          "at": 15.4,
-          "until": 46.2
+          "at": 16.2,
+          "until": 48.1
         },
         {
           "kind": "spreadsheet",
@@ -5388,8 +5388,8 @@
               "at": 6.1
             }
           ],
-          "at": 46.2,
-          "until": 59.2
+          "at": 48.1,
+          "until": 61.2
         },
         {
           "kind": "spreadsheet",
@@ -5506,14 +5506,14 @@
               "at": 2.3
             }
           ],
-          "at": 59.2,
-          "until": 65.4
+          "at": 61.2,
+          "until": 67.7
         },
         {
           "kind": "checklist",
           "title": "Do this with the answer",
-          "at": 46.2,
-          "until": 65.4,
+          "at": 48.1,
+          "until": 67.7,
           "items": [
             {
               "text": "Run its checks on all rows -> L1 Step 2",
@@ -5523,12 +5523,12 @@
             {
               "text": "3 refunds: the sum is already net",
               "state": "pass",
-              "at": 8.0
+              "at": 8.1
             },
             {
               "text": "Duplicates check fits: Jan 19 repeat",
               "state": "pass",
-              "at": 15.3
+              "at": 15.4
             }
           ]
         },
@@ -5537,20 +5537,20 @@
           "title": "Step 2 of 5",
           "subtitle": "Control total: yours",
           "color": "blue",
-          "at": 65.4,
-          "until": 66.6
+          "at": 67.7,
+          "until": 68.9
         },
         {
           "kind": "motion_text",
           "text": "No AI here: Sum 25,226.00, Count 60",
           "size": "medium",
           "color": "amber",
-          "at": 66.6
+          "at": 68.9
         },
         {
           "kind": "checklist",
           "title": "This one's yours",
-          "at": 66.6,
+          "at": 68.9,
           "items": [
             {
               "text": "Control total by hand -> L1 Step 3",
@@ -5564,8 +5564,8 @@
     {
       "id": "l2-b",
       "pass": "ai",
-      "duration_s": 55,
-      "vo": "Step three helps with level one, steps four to six. Tell the AI exactly where things live: Region in B, Revenue in E, Month in F, and how the Summary sheet is laid out. Ask for the one formula for B2, explained in plain words, with where the dollar signs go. Here's what came back: the same SUMIFS you built by hand, then one plain line for each part. It also says Excel sometimes turns 2026-01 into a date. In our test it stayed text, but the apostrophe makes sure. Now the important part. Type the formula yourself. Don't paste it. Say each part out loud as you type. Fill it right and down. Then spot-check one cell. Filter Data to West and March, select the Revenue cells, and read the Sum in the status bar: $2,312.50. It matches D5.",
+      "duration_s": 54,
+      "vo": "Step three helps with level one, steps four to six. Tell the AI exactly where things live: Region in B, Revenue in E, Month in F, and how the Summary sheet's laid out. Ask for the one formula for B2, explained in plain words, with where the dollar signs go. Here's what came back: the same SUMIFS you built by hand, then one plain line for each part. It also says Excel sometimes turns 2026-01 into a date. In our test it stayed text, but the apostrophe makes sure. Now the important part. Type the formula yourself. Don't paste it. Say each part out loud as you type. Fill it right and down. Then spot-check one cell. Filter Data to West and March, select the Revenue cells, and read the Sum in the status bar: $2,312.50. It matches D5.",
       "elements": [
         {
           "kind": "title_card",
@@ -5581,12 +5581,12 @@
           "prompt": "I'm in Excel. On a sheet called Data, Region is in column B, Revenue is in column E, and I added a Month column in F with text like 2026-01. On a sheet called Summary, region names are in A2:A5 and months are in B1:D1, typed the same way. Write the one formula for Summary!B2 that adds up Revenue for that row's region and that column's month. Explain each part in plain words, and where the $ signs go so I can fill it right and down.",
           "response": "Put this in **Summary!B2**:\n\n```excel\n=SUMIFS(Data!$E:$E, Data!$B:$B, $A2, Data!$F:$F, B$1)\n```\n\nThen fill it right to D2 and down to row 5.\n[...]\n| `Data!$E:$E` | The numbers to add: the Revenue column on the Data sheet. |\n| `Data!$B:$B, $A2` | Test 1: the Region in column B must match the region name at the start of this row on Summary. |\n| `Data!$F:$F, B$1` | Test 2: the Month in column F must match the month at the top of this column on Summary. |\n[...]\nExcel sometimes turns `2026-01` into a real date when you type it.\n[...]\nRetype it as `'2026-01` (with a leading apostrophe) so it stays text\n[...]",
           "at": 1.2,
-          "until": 43.8
+          "until": 43.5
         },
         {
           "kind": "checklist",
           "title": "Do this with the answer",
-          "at": 34.6,
+          "at": 34.2,
           "items": [
             {
               "text": "Type it yourself -> L1 Step 6",
@@ -5596,7 +5596,7 @@
             {
               "text": "Say each part out loud",
               "state": "pass",
-              "at": 4.2
+              "at": 4.3
             },
             {
               "text": "Fill right to D, down to row 5",
@@ -5615,7 +5615,7 @@
           "text": "West, 2026-03: status bar Sum 2,312.50",
           "size": "small",
           "color": "blue",
-          "at": 43.8
+          "at": 43.5
         }
       ]
     },
@@ -5623,7 +5623,7 @@
       "id": "l2-c",
       "pass": "ai",
       "duration_s": 37,
-      "vo": "Step four helps with level one, step eight. Ask for the exact clicks to build the PivotTable, numbered, nothing extra. You get twelve short clicks. Click a cell in your data, then Insert, PivotTable, OK. Drag Region to Rows, Month to Columns, Revenue to Values. And one thing that trips people up: if Values says Count, switch it to Sum in Value Field Settings. Follow the clicks yourself. Then compare the pivot's grand total with your control total. Both read $25,226. If they ever differ, stop and find out why before you go on.",
+      "vo": "Step four helps with level one, step eight. Ask for the exact clicks to build the PivotTable. Numbered, nothing extra. You get twelve short clicks. Click a cell in your data, then Insert, PivotTable, OK. Drag Region to Rows, Month to Columns, Revenue to Values. And one thing that trips people up: if Values says Count, switch it to Sum in Value Field Settings. Follow the clicks yourself. Then compare the pivot's grand total with your control total. Both read $25,226. And if they ever differ, stop, and find out why before you go on.",
       "elements": [
         {
           "kind": "title_card",
@@ -5685,7 +5685,7 @@
       "id": "l2-d",
       "pass": "ai",
       "duration_s": 49,
-      "vo": "Step five helps with level one, steps seven and nine. Paste your finished table and ask two things. Check my totals. Then suggest two takeaways that quote exact numbers. It added every row and column and found nothing off. Good. But your Check cell decides, not the chat. Its takeaways: the March dip came from North and South, and West more than doubled, from $1,128 to $2,312.50. Now check its work the way you'd check a coworker's. Find each number it quoted in your table. They're all there. Redo the percent yourself: up 105 percent. One word is loose. It says West's March overtook East, but your table shows West passed East in February. Then write the takeaway you pick in your own words.",
+      "vo": "Step five helps with level one, steps seven and nine. Paste in your finished table and ask two things. Check my totals. Then suggest two takeaways that quote exact numbers. It added every row and column and found nothing off. Good. But your Check cell decides, not the chat. Its takeaways: the March dip came from North and South, and West more than doubled, from $1,128 to $2,312.50. Now check its work the way you'd check a coworker's. Find each number it quoted in your table. They're all there. Redo the percent yourself: up 105 percent. One word is loose, though. It says West's March overtook East, but your table shows West passed East in February. Then write the takeaway you pick, in your own words.",
       "elements": [
         {
           "kind": "title_card",
@@ -5705,7 +5705,7 @@
         {
           "kind": "checklist",
           "title": "Do this with the answer",
-          "at": 15.4,
+          "at": 15.8,
           "items": [
             {
               "text": "Your Check cell decides -> L1 Step 7",
@@ -5730,7 +5730,7 @@
             {
               "text": "Rewrite it in your own words",
               "state": "pass",
-              "at": 28.4
+              "at": 28.8
             }
           ]
         }
@@ -5753,8 +5753,8 @@
     {
       "id": "l3-a",
       "pass": "both",
-      "duration_s": 48,
-      "vo": "Level three. One handoff. This time the AI can open files and run code. It gets a folder with only the practice file in it. The full prompt is in the description. It restates your level one rules: refunds count, because you want net revenue. Here's the core of it. Build the summary by region and month, with totals. Then write down every step: which column, the month, how many rows, the negative rows, your control total, and how you checked the total. That list matters most. It turns the AI's work into something you can read. It took about two minutes. Back came a workbook, the table as a CSV file, its steps, and its script. Plus one question for you.",
+      "duration_s": 49,
+      "vo": "Level three. One handoff. This time the AI can open files and run code. It gets a folder with only the practice file in it. The full prompt's in the description. It restates your level one rules: refunds count, because you want net revenue. Here's the core of it. Build the summary by region and month, with totals. Then write down every step: which column, the month, how many rows, the negative rows, your control total, and how you checked the total. That list is the part that matters most. It turns the AI's work into something you can actually read. It took about two minutes. Back came a workbook, the table as a CSV file, its steps, and its script. Plus one question for you.",
       "elements": [
         {
           "kind": "motion_text",
@@ -5762,15 +5762,15 @@
           "size": "medium",
           "color": "green",
           "at": 0,
-          "until": 17.3
+          "until": 16.9
         },
         {
           "kind": "chat",
           "model_label": "claude-opus-5-5",
           "prompt": "[...]\nBuild a summary of net revenue by Region (rows) and month (columns) for January to March 2026, with row totals, column totals and a grand total.\n[...]\nThen write steps.md: what you did, as numbered steps in plain words. Include which column you added up, how you got the month, how many rows and regions you found, how you treated the negative rows, your control total, and how you checked the grand total.\n[...]",
           "response": "I've built the summary: **Q1 2026 net revenue is 25,226.00**, and the grand total matches the sum of the Revenue column with a difference of 0.00.\n[...]\n- **Data:** there are 60 rows across 4 regions, all dated January to March 2026. The 3 refund rows (−686.00 in total) are kept as they are, so they reduce the totals.\n[...]\n**Decision for you:** one row appears twice with identical values (2026-01-19, East, Desk chair, 3 units, 447.00). Two identical orders on the same day are possible, so I kept both.\n[...]\nShould I drop it?",
-          "at": 17.3,
-          "until": 45.2
+          "at": 16.9,
+          "until": 46.8
         },
         {
           "kind": "spreadsheet",
@@ -5828,7 +5828,7 @@
             }
           ],
           "caption": "The AI's Summary sheet, regions A to Z",
-          "at": 45.2
+          "at": 46.8
         }
       ]
     },
@@ -5836,7 +5836,7 @@
       "id": "l3-b",
       "pass": "both",
       "duration_s": 142,
-      "vo": "Now read what it did, step by step, against your nine. It named Revenue as the column to add up. That's your step one. It counted sixty rows and four regions, with no spelling variants. It found the three refunds, kept them, and said they reduce the totals. It also found the January 19 repeat, kept both rows, and asked you whether to drop one. That's your step two. Its control total is $25,226. That's step three, and it matches yours to the cent. It made a Month column from the date. Your step four. One difference: it stored real dates shown as year and month, not text. A different route to the same three months. Here's its Summary sheet. It lists regions A to Z, like your PivotTable. That's step five, so compare by name. Its B2 is East in January, not North. The formula bar shows its SUMIFS: Revenue, matching region and month. Step six. One choice differs from yours. Its ranges stop at the last row of today's file. Yours use whole columns. We tried it in Excel. One more order below the last row, and its total stayed at $25,226. Now its Check sheet, step seven. That's what our prompt asked for: the grand total next to the sum of the Revenue column. It summed the same fixed rows, and says OK. Yours compares it with a total you typed in. A live sum moves with the data. So when that extra order came in, its Check still said OK. When we deleted an order, it said OK again. Your Check cell showed a number both times. If this file will grow, ask it for whole columns and a typed control total. Instead of a PivotTable, it added the table up a second way in code. That's its version of step eight. We compared its numbers with yours by code: all twenty match. Its takeaway: February was the strongest month, and North the biggest region at $9,224.50, about 37 percent of the total. North's share works out to 36.6 percent, so that holds. Step nine. One caution: its file stores formulas without results, so open it in Excel before you send it.",
+      "vo": "Now read what it did, step by step, against your nine. It named Revenue as the column to add up. That's your step one. It counted sixty rows and four regions, with no spelling variants. It found the three refunds, kept them, and said they reduce the totals. It also found the January 19 repeat, kept both rows, and asked you whether to drop one. That's your step two. Its control total is $25,226. That's step three, and it matches yours to the cent. It made a Month column from the date. Your step four. One difference: it stored real dates shown as year and month, not text. A different route to the same three months. Here's its Summary sheet. It lists regions A to Z, like your PivotTable. That's step five, so compare by name. Its B2 is East in January, not North. The formula bar shows its SUMIFS: Revenue, matching region and month. Step six. One choice differs from yours, though. Its ranges stop at the last row of today's file. Yours use whole columns. We tried it in Excel. One more order below the last row, and its total stayed at $25,226. Now its Check sheet, step seven. That's what our prompt asked for: the grand total next to the sum of the Revenue column. It summed the same fixed rows, and says OK. Yours compares it with a total you typed in. A live sum moves with the data. So when that extra order came in, its Check still said OK. When we deleted an order? OK again. Your Check cell showed a number both times. So if this file will grow, ask it for whole columns and a typed control total. Instead of a PivotTable, it added the table up a second way, in code. That's its version of step eight. We compared its numbers with yours by code, and all twenty match. Its takeaway: February was the strongest month, and North the biggest region at $9,224.50, about 37 percent of the total. North's share works out to 36.6 percent, so that holds. Step nine. One caution: its file stores formulas without results, so open it in Excel before you send it.",
       "elements": [
         {
           "kind": "checklist",
@@ -6014,7 +6014,7 @@
           },
           "caption": "Its ranges stop at row 61. Yours use whole columns.",
           "at": 60.4,
-          "until": 74.6
+          "until": 75.0
         },
         {
           "kind": "spreadsheet",
@@ -6055,12 +6055,12 @@
             }
           ],
           "caption": "Its Check: a live sum of the same rows",
-          "at": 74.6,
+          "at": 75.0,
           "until": 104.2
         },
         {
           "kind": "compare",
-          "at": 93.1,
+          "at": 93.5,
           "until": 104.2,
           "left": {
             "label": "Your Check, +1 order",
@@ -6103,7 +6103,7 @@
             {
               "text": "Takeaway with numbers -> L1 Step 9",
               "state": "pass",
-              "at": 29.3
+              "at": 29.6
             }
           ]
         },
@@ -6121,14 +6121,14 @@
           "size": "medium",
           "color": "green",
           "at": 117.7,
-          "until": 134.2
+          "until": 134.6
         },
         {
           "kind": "motion_text",
           "text": "Open it in Excel before you send it",
           "size": "small",
           "color": "white",
-          "at": 134.2
+          "at": 134.6
         }
       ]
     },
@@ -6136,7 +6136,7 @@
       "id": "recap",
       "pass": "outro",
       "duration_s": 48,
-      "vo": "Here's what you can do now. By hand: one SUMIFS fills the whole table, and a Check cell proves it ties out. With AI: you ask for hints, explanations and checks, and you still type every step. Handed off: you read the AI's steps against your nine, so you know where to look. Try it tomorrow with the practice file. Do level one by hand once first. Then use level three on files like this, and read its steps every time. Microsoft reported that its own Excel agent scored 57.2 percent on SpreadsheetBench, a public test of 912 spreadsheet tasks. Our take: the person who can prove a table ties out is the one who can sign off on the AI's version.",
+      "vo": "So here's what you can do now. By hand: one SUMIFS fills the whole table, and a Check cell proves it ties out. With AI: you ask for hints, explanations and checks, and you still type every step. Handed off: you read the AI's steps against your nine, so you know where to look. Try it tomorrow with the practice file. Do level one by hand once, first. Then use level three on files like this, and read its steps, every time. Microsoft reported that its own Excel agent scored 57.2 percent on SpreadsheetBench, a public test of 912 spreadsheet tasks. Our take? The person who can prove a table ties out is the one who can sign off on the AI's version.",
       "elements": [
         {
           "kind": "checklist",
@@ -6146,17 +6146,17 @@
             {
               "text": "By hand: SUMIFS + a Check of 0",
               "state": "pass",
-              "at": 2.3
+              "at": 2.7
             },
             {
               "text": "With AI: hints and checks, you type",
               "state": "pass",
-              "at": 8.5
+              "at": 8.8
             },
             {
               "text": "Handed off: read its steps vs your 9",
               "state": "pass",
-              "at": 14.2
+              "at": 14.6
             }
           ]
         },
@@ -6165,8 +6165,8 @@
           "text": "Try it tomorrow: practice file below",
           "size": "small",
           "color": "white",
-          "at": 20.4,
-          "until": 31.2
+          "at": 20.8,
+          "until": 31.5
         },
         {
           "kind": "source_card",
@@ -6174,7 +6174,7 @@
           "source": "Microsoft Excel blog, Building Agent Mode in Excel",
           "date": "2025-09-29",
           "tag": "FETCHED",
-          "at": 31.2
+          "at": 31.5
         }
       ]
     }
@@ -6187,8 +6187,8 @@
         {
           "id": "c1-sumifs",
           "pass": "manual",
-          "duration_s": 42,
-          "vo": "Here's how one formula fills a whole summary table: revenue by region by month. Your data needs a Month column, like 2026-01. Step one: on a new sheet, put the regions down column A and the months across row 1. Type an apostrophe before each month, so it stays text. Step two: in B2, write one SUMIFS. It adds up Revenue only where the region matches this row and the month matches this column. Step three: the dollar signs lock column A and row 1, so you can fill right, then down. Step four: add a total, and subtract your column's sum. It should read zero.",
+          "duration_s": 47,
+          "vo": "Okay, so one formula fills this whole summary table: revenue by region by month. First, your data needs a Month column, something like 2026-01. Step one: on a new sheet, put the regions down column A, and the months across row 1. Put an apostrophe before each month, so Excel keeps it as text. Step two: in B2, you write one SUMIFS. All it says is: add up Revenue. But only where the region matches this row, and the month matches this column. Step three: see the dollar signs? They lock column A and row 1. So you fill right, fill down, done. Step four, and don't skip it: add a total, and subtract your column's sum. It should read zero.",
           "elements": [
             {
               "kind": "motion_text",
@@ -6242,7 +6242,7 @@
                     "A5"
                   ],
                   "color": "amber",
-                  "at": 7.8
+                  "at": 8.5
                 },
                 {
                   "cells": [
@@ -6251,18 +6251,18 @@
                     "D1"
                   ],
                   "color": "amber",
-                  "at": 10.5
+                  "at": 11.2
                 },
                 {
                   "cells": [
                     "B2"
                   ],
                   "color": "amber",
-                  "at": 16.2
+                  "at": 17.8
                 }
               ],
               "at": 3,
-              "until": 28.5
+              "until": 31.9
             },
             {
               "kind": "spreadsheet",
@@ -6319,20 +6319,20 @@
                 }
               ],
               "caption": "Filled right, then down: 12 cells",
-              "at": 28.5
+              "at": 31.9
             },
             {
               "kind": "motion_text",
               "text": "=SUMIFS(Data!$E:$E, Data!$B:$B, $A2, Data!$F:$F, B$1)",
               "size": "small",
               "color": "amber",
-              "at": 19.2,
-              "until": 35.4
+              "at": 20.8,
+              "until": 39.6
             },
             {
               "kind": "checklist",
               "title": "Revenue by region by month",
-              "at": 35.4,
+              "at": 39.6,
               "items": [
                 {
                   "text": "1 Regions down, months across",
@@ -6352,7 +6352,7 @@
                 {
                   "text": "4 Total minus your sum = 0",
                   "state": "pass",
-                  "at": 3.8
+                  "at": 5.4
                 }
               ]
             }
@@ -6367,8 +6367,8 @@
         {
           "id": "c2-ai-map",
           "pass": "both",
-          "duration_s": 43,
-          "vo": "Here's how to read an AI's spreadsheet work, step by step. We gave an AI sixty rows of sales and asked for net revenue by region by month. It added up the Revenue column and counted sixty rows and four regions. It kept the three refunds, because the question was net revenue. It flagged one row that repeats exactly, and asked before dropping it. It made a month from each date, then wrote one SUMIFS per cell. Last, it checked its grand total against the column's sum: $25,226, a difference of zero. All twenty of its numbers, totals included, match a table built by hand from the same file.",
+          "duration_s": 46,
+          "vo": "So here's how you read an AI's spreadsheet work, step by step. We gave an AI sixty rows of sales and said: net revenue by region by month. It added up the Revenue column, and counted. Sixty rows, four regions. Good. It kept the three refunds, which is right, because we asked for net revenue. It flagged one row that repeats exactly, and asked us before dropping it. That's what you want. It made a month from each date, then wrote one SUMIFS per cell. Last, it checked itself: grand total against the column's sum. $25,226, off by zero. All twenty of its numbers, totals included? They match a table we built by hand, from the same file.",
           "elements": [
             {
               "kind": "motion_text",
@@ -6382,7 +6382,7 @@
               "kind": "checklist",
               "title": "What the AI did",
               "at": 3,
-              "until": 35.4,
+              "until": 38.1,
               "items": [
                 {
                   "text": "Added up Revenue: 60 rows",
@@ -6397,17 +6397,17 @@
                 {
                   "text": "Flagged 1 exact repeat, asked",
                   "state": "pass",
-                  "at": 17.0
+                  "at": 18.2
                 },
                 {
                   "text": "Month from date, SUMIFS per cell",
                   "state": "pass",
-                  "at": 21.6
+                  "at": 24.7
                 },
                 {
                   "text": "Total - column sum = 0",
                   "state": "pass",
-                  "at": 26.6
+                  "at": 29.7
                 }
               ]
             },
@@ -6475,7 +6475,7 @@
                   "at": 0.3
                 }
               ],
-              "at": 35.4
+              "at": 38.1
             }
           ]
         }
