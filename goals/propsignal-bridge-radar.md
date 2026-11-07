@@ -843,6 +843,19 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       vendor (same open question checklist item 5 already raised) -- whichever you'd rather do, since this pass
       cannot guess it for you. Box RAM also worth a look when convenient (1326 MB free, floor 1500 MB,
       independent of this goal).
+      **HELD 2026-11-07 (stark, next pass):** lessons ledgers checked first (`bin/loops/lessons/propsignal-bridge-radar.md`,
+      `stark-content.md`) -- confirmed via `Read`, both still genuinely absent, nothing to apply. Standing
+      pre-flight: `py -3 -I bin/agents/ram-floor.py --check` reported 1360 MB free against the 1500 MB floor --
+      BELOW (this session's own handoff pulse separately flagged the same: 1375 MB free, floor 1500, commit 91%).
+      `Get-Volume -DriveLetter C` ~4.59 GB free (4,931,293,184 bytes) -- well clear, not a blocker. Per this goal's
+      own established discipline (every prior below-floor RAM reading has held), held rather than starting
+      anything. Independent of RAM: this item's only remaining gap (a live exclusivity-gate proof from a
+      genuinely fired row) is still blocked on the same unresolved choice the pass directly above named --
+      Kenneth naming lenders to widen `PRIVATE_BRIDGE`, waiting for a later day's filings, or a licensed data
+      vendor -- none of which this pass can decide. No new paging attempt made (would only re-hit the four
+      already-exhausted citywide windows at offsets 0/25/50/75). Did not touch any file under the worktree, did
+      not touch the network, did not start the Coverage report script. Holding; not re-running on a timer, only
+      on a signal that RAM has recovered AND/OR Kenneth has answered the lender-list question above.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
