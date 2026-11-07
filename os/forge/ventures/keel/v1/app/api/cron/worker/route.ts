@@ -12,8 +12,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-// Vercel Cron: GET with `Authorization: Bearer ${CRON_SECRET}` (vercel.json schedules it every 15
-// minutes). One pass over every user. The response carries counts only, never mail content.
+// The 15-minute trigger is a Cloudflare Worker cron (deploy/cron-worker/), not Vercel Cron: Hobby
+// refuses a */15 schedule. It sends GET with `Authorization: Bearer ${CRON_SECRET}` and is the only
+// holder of that secret (ultron D-4). One pass over every user. The response carries counts only, never mail content.
 export async function GET(req: Request) {
   const auth = checkCronAuth(req.headers.get("authorization"), process.env.CRON_SECRET);
   if (auth === "not_configured") return new NextResponse("Cron is not configured", { status: 503 });
