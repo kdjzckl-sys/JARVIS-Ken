@@ -874,6 +874,24 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       first unchecked objective gates the pass even when it is blocked, rather than skipping ahead. Holding; not
       re-running on a timer, only on a signal that Kenneth has answered the lender-list question above, or a later
       day's filings are worth a fresh page.
+      **HELD 2026-11-07 (stark, next pass):** lessons ledgers checked first (confirmed via directory listing of
+      `bin/loops/lessons/` -- 20 files present, neither `propsignal-bridge-radar.md` nor `stark-content.md` among
+      them) -- both still genuinely absent, nothing to apply. Standing pre-flight: `py -3 -I bin/agents/ram-floor.py
+      --check` reported 1320 MB free against the 1500 MB floor -- BELOW (this session's own handoff pulse
+      separately flagged the same: 1404 MB free, floor 1500, commit 93%). `Get-Volume -DriveLetter C` ~4.39 GB free
+      (4,716,232,704 bytes) -- well clear, not a blocker. Per this goal's own established discipline (every prior
+      below-floor RAM reading has held), held rather than starting anything. Confirmed via `git worktree list` +
+      `git branch --show-current` the main checkout at `Prop-Signal-AI` is still on `goal/2026-10-28-masterpiece`,
+      untouched; the bridge worktree sits clean at `ff48042` on `feat/bridge-radar`. Independent of RAM: re-read
+      `DECISIONS.md` (58 lines, decisions #1-9 and R1-R3) -- unchanged since R3 (2026-11-02); Kenneth has not yet
+      answered the lender-list question the prior passes raised (widen the curated `PRIVATE_BRIDGE` list, wait for
+      a later day's filings, or use a licensed data vendor). This item's only remaining gap (a live exclusivity-gate
+      proof from a genuinely fired row, not a fixture) stays blocked on that same three-way choice. Did not touch
+      any file under the worktree, did not touch the network, did not start the Coverage report script -- the first
+      unchecked objective still gates the pass. Holding; not re-running on a timer, only on a signal that Kenneth
+      has answered the lender-list question, RAM has recovered well above floor, or a later day's filings are worth
+      a fresh page. Kenneth: box is under memory pressure again this session (1320-1404 MB free, floor 1500 MB,
+      commit 93%) -- worth a look when convenient, independent of this goal.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
