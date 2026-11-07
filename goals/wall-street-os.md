@@ -16,6 +16,26 @@ Repo: `C:\Users\lionelke\Downloads\wall-street-os`, branch `feat/accounts-connec
 Ultron audit's 5 P1s and P2-1/2/3/5/6 — see docs/SECURITY.md; 43/43 live smoke). **Commit each verified increment locally on that branch - never push, never
 merge to master, never deploy, never send any email.**
 
+## Status note (2026-11-07, stark, 39th pass)
+Re-verified, no change from the 38th pass earlier today — nothing to check off. Lessons ledgers
+named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
+still do not exist at those paths — direct Read on both returned "File does not exist." Session
+opened under another handoff pulse warning (box under memory pressure, told to avoid starting new
+subagents or renders until it clears); live-checked rather than trusting the cache —
+`Get-CimInstance Win32_OperatingSystem` + `Get-Counter '\Memory\% Committed Bytes In Use'` showed
+**1845MB free (15,817MB total), commit 88.7%, battery 100%/charging** — a ~345MB margin over the
+1500 floor, the loosest reading in the 29th-39th run but still inside the same band (sub-2000MB)
+every one of those passes treated as unsafe for `npm`/`next build`/the smoke gate, so did the same
+here per the pulse hook's explicit instruction: no subagents, no build, no npm install. Did
+git-only/MCP-read verification only: worktree (`wso-worktree-stark`) confirmed clean on
+`feat/accounts-connectors` @ `da7e71a`, unchanged since the 27th pass. `mcp__neon__list_projects`
+(unscoped, 50): still 6 projects, same as the 35th-38th passes (Auctus-Portal / Alt-Ego /
+auctus-portal-verify / WOW Brand Cockpit / Rev Engine / keel) — still no project named
+wall-street-os, so Postgres parity (checklist's literal first unchecked item) stays blocked on
+Kenneth's hands item 4. Did not touch anything build-related, so did not attempt R2 (Exclusivity
+ledger) — that needs real RAM headroom this session still doesn't have. Nothing to check off this
+pass. Next pass with real RAM headroom: start R2 per the checklist line verbatim.
+
 ## Status note (2026-11-07, stark, 38th pass)
 Re-verified, no change from the 37th pass earlier today — nothing to check off. Lessons ledgers
 named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
