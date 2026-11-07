@@ -703,6 +703,8 @@ async function newContext(browser, project, extra = {}) {
   const ctx = await browser.newContext(opts);
   ctx.setDefaultTimeout(15_000);
   await ctx.grantPermissions(["notifications"], { origin: ORIGIN }).catch(() => undefined);
+  // Copy the address / Copy draft write the clipboard; a person's browser allows that on a tap.
+  await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: ORIGIN }).catch(() => undefined);
   // Records the app's own /api/ fetches with their JSON bodies (see apiWait). Observes only.
   await ctx.addInitScript(() => {
     window.__keelApi = [];
@@ -1044,7 +1046,25 @@ async function runProject(browser, project) {
           const d = k[kind];
           if (!d) continue;
           await openCard(H, page, d);
-          const r = await decideVia(H, page, d, action, desktop ? "key" : "button");
+          let r;
+          if (!desktop && action === "hold" && kind === "reply") {
+            // An impatient thumb: two taps on Hold before the answer. Exactly one decide for this card.
+            const mark = await apiMark(page);
+            const b = page.locator(".actionbar .btn-hold");
+            await b.scrollIntoViewIfNeeded();
+            await H.press(page.locator(".card .card-title")); // hydration wait (a harmless tap on the title)
+            // Both taps land in one task, before React re-renders: only the ref guard can stop the second.
+            await page.evaluate(() => {
+              const el = document.querySelector(".actionbar .btn-hold");
+              el.click();
+              el.click();
+            });
+            r = await apiWait(page, mark, `/api/decisions/${d.id}/decide`, "POST");
+            r = { status: r.status, body: r.body ?? {} };
+            await page.waitForTimeout(800);
+            const sent = await page.evaluate(([m, id]) => window.__keelApi.slice(m).filter((x) => x.path === `/api/decisions/${id}/decide`).length, [mark, d.id]);
+            if (sent !== 1) defect("P0", H.label, H.route, "double-decide", `${sent} decide requests for one card after a double tap`, "exactly one (the ref guard)");
+          } else r = await decideVia(H, page, d, action, desktop ? "key" : "button");
           const want = action === "hold" ? "held" : "killed";
           if (!r.body.ok || r.body.status !== want) defect("P0", H.label, H.route, action, `${kind}: ${r.status} ${JSON.stringify(r.body).slice(0, 200)}`, `status ${want}`);
           await page.waitForFunction((t) => ![...document.querySelectorAll(".q-title")].some((e) => e.textContent === t), d.title, { timeout: 10_000 }).catch(() =>
@@ -1100,6 +1120,70 @@ async function runProject(browser, project) {
       });
       if (tp.status !== 200 || !tp.body || typeof tp.body.message !== "string") defect("P1", H.label, H.route, "test-push", `POST /api/push/test -> ${tp.status} ${JSON.stringify(tp.body)}`, "200 with a message");
       notTestable.add("Settings 'Send a test push' button: appears only after pushManager.subscribe, which needs a real push service (FCM/APNs). Route checked with no subscription only.");
+    });
+
+    await scenario(H, "settings > Devices: list, no endpoint shown, Remove", async () => {
+      H.route = "/settings [devices]";
+      const api = (method, url, body) =>
+        page.evaluate(
+          async ([m, u, b]) => {
+            const r = await fetch(u, { method: m, headers: { "content-type": "application/json", accept: "application/json" }, body: b === null ? undefined : JSON.stringify(b) });
+            return { status: r.status, cc: r.headers.get("cache-control"), body: await r.json().catch(() => null) };
+          },
+          [method, url, body ?? null],
+        );
+      const sub = syntheticSubscription();
+      let added = [];
+      try {
+        const l0 = await api("GET", "/api/push/devices");
+        if (l0.status !== 200 || !Array.isArray(l0.body?.devices)) throw new Error(`GET /api/push/devices -> ${l0.status}`);
+        if (!/no-store/.test(l0.cc || "")) defect("P2", H.label, H.route, "devices-cache", `cache-control "${l0.cc}"`, "private, no-store");
+        for (const d of l0.body.devices) await api("DELETE", `/api/push/devices/${encodeURIComponent(d.id)}`);
+        const reg = await api("POST", "/api/push/subscribe", sub);
+        if (reg.status !== 200 && reg.status !== 201) throw new Error(`register a device -> ${reg.status} ${JSON.stringify(reg.body).slice(0, 120)}`);
+        const l1 = await api("GET", "/api/push/devices");
+        added = l1.body?.devices || [];
+        if (added.length !== 1) defect("P1", H.label, H.route, "devices-list", `${added.length} devices after one registration`, "exactly one");
+        const raw = JSON.stringify(l1.body);
+        if (raw.includes(sub.endpoint) || raw.includes("fcm.googleapis.com") || added.some((d) => "endpoint" in d || "p256dh" in d || "auth" in d))
+          defect("P0", H.label, "/api/push/devices", "devices-endpoint-leak", "the device list carries the endpoint or keys", "label, dates and a 16-character tag only");
+        for (const d of added) if (typeof d.tag !== "string" || d.tag.length !== 16) defect("P2", H.label, "/api/push/devices", "devices-tag", `tag "${d.tag}"`, "16 characters");
+        const wantLabel = !project.device.phone ? / on Windows$/ : /Android/.test(project.device.userAgent) ? /^Chrome on Android$/ : /^Safari on iPhone$/;
+        if (added[0] && !wantLabel.test(added[0].label)) defect("P2", H.label, H.route, "devices-label", `label "${added[0].label}"`, String(wantLabel));
+        await page.goto(`${BASE}/settings`, { waitUntil: "load" });
+        await page.getByRole("heading", { name: "Devices" }).waitFor();
+        await page.waitForFunction(() => !/Checking this device/.test(document.querySelector(".set-line")?.textContent || ""), null, { timeout: 8000 }).catch(() => undefined);
+        const rowsN = await page.locator(".dev-row").count();
+        if (rowsN !== 1) defect("P1", H.label, H.route, "devices-list", `${rowsN} rows on screen`, "one row per device");
+        const html = await page.evaluate(() => document.documentElement.outerHTML);
+        if (html.includes(sub.endpoint) || html.includes("fcm.googleapis.com/fcm/send")) defect("P0", H.label, H.route, "devices-endpoint-leak", "the settings page HTML holds the push endpoint", "never the endpoint");
+        await page.locator("#devices-title").scrollIntoViewIfNeeded();
+        await H.audit(page, "settings-devices-one");
+        const isDel = (r) => r.request().method() === "DELETE" && new URL(r.url()).pathname.startsWith("/api/push/devices/");
+        const del = page.waitForResponse(isDel);
+        await H.press(page.locator(".dev-row").first().getByRole("button", { name: /^Remove / }));
+        const dr = await del;
+        if (dr.status() !== 200) defect("P1", H.label, H.route, "devices-remove", `DELETE -> ${dr.status()}`, "200");
+        const gone = await page
+          .waitForFunction(() => document.querySelectorAll(".dev-row").length === 0 && /No device gets Keel's pushes yet/.test(document.body.innerText), null, { timeout: 8000 })
+          .then(() => true, () => false);
+        if (!gone) defect("P1", H.label, H.route, "devices-remove", "the row stayed (or the empty line never showed) after Remove", "the list empties");
+        const note = await page.evaluate(() => document.querySelector("#devices-title")?.parentElement?.querySelector(".set-note")?.textContent || "");
+        if (!/Removed/.test(note)) defect("P3", H.label, H.route, "devices-remove", `note "${note}"`, "a Removed confirmation");
+        await H.audit(page, "settings-devices-removed");
+        // Deliberate probe: the same id again is gone (404).
+        if (added[0]) {
+          const id = added[0].id;
+          probesExpected.push({ match: (m, u, s) => m === "DELETE" && u.includes(`/api/push/devices/${id}`) && s === 404, reason: "removing an already-removed device must 404" });
+          probesExpected.push({ console: (t, at) => /status of 404/.test(t) && at.includes(`/api/push/devices/${id}`), reason: "Chromium's log line for that 404 probe" });
+          const again = await api("DELETE", `/api/push/devices/${encodeURIComponent(id)}`);
+          if (again.status !== 404) defect("P2", H.label, "/api/push/devices/[id]", "devices-remove", `second DELETE -> ${again.status}`, "404 not_found");
+        }
+      } finally {
+        // Never leave the synthetic endpoint behind for a pass or a test push to try.
+        const left = await api("GET", "/api/push/devices").catch(() => null);
+        for (const d of left?.body?.devices || []) await api("DELETE", `/api/push/devices/${encodeURIComponent(d.id)}`).catch(() => undefined);
+      }
     });
 
     await scenario(H, "connections + permissions", async () => {
@@ -1182,6 +1266,13 @@ async function runProject(browser, project) {
       const text = await page.evaluate(() => document.body.innerText).catch(() => "");
       if (!/Keel is offline\./.test(text)) defect("P1", H.label, "/settings [offline]", "offline-shell", `navigation offline showed: ${text.slice(0, 120)} ${resp?.error ?? ""}`, "the offline shell");
       for (const s of FIXTURE_PII) if (text.includes(s)) defect("P0", H.label, "/settings [offline]", "offline-shell-data", `offline shell contains "${s}"`, "no account data offline");
+      // KP-09: the shell answers 200, no-store, X-Keel-Offline: 1 (so nothing caches it as the page).
+      if (resp && typeof resp.status === "function") {
+        const hdr = await resp.allHeaders().catch(() => ({}));
+        if (resp.status() !== 200) defect("P2", H.label, "/settings [offline]", "offline-shell-status", `status ${resp.status()}`, "200");
+        if (hdr["x-keel-offline"] !== "1") defect("P2", H.label, "/settings [offline]", "offline-shell-header", `x-keel-offline "${hdr["x-keel-offline"]}"`, "1");
+        if (!/no-store/.test(hdr["cache-control"] || "")) defect("P2", H.label, "/settings [offline]", "offline-shell-cache", `cache-control "${hdr["cache-control"]}"`, "no-store");
+      }
       H.offlineWindow = false;
       await H.audit(page, "offline-shell");
       H.offlineWindow = true;
@@ -1337,17 +1428,54 @@ async function runG3(browser) {
       const a = await titles(pp);
       const b = await titles(dp);
       if (a.length === 0 || a.join("|") !== b.join("|")) throw new Error(`phone sees ${a.length}, desktop ${b.length}`);
+      HP.listShown = await pp.locator(".q-row").first().isVisible();
+      HD.listShown = await dp.locator(".q-row").first().isVisible();
     });
     if (!ready) return;
+
+    await scenario(HP, "g3: /api/queue/version is a bare hash, no-store, 401 signed out", async () => {
+      HP.route = "/api/queue/version";
+      const r = await pp.request.get(`${BASE}/api/queue/version`, { headers: { accept: "application/json" } });
+      const body = await r.json().catch(() => null);
+      if (r.status() !== 200 || !body || typeof body.version !== "string" || !body.version) defect("P1", "g3-phone", HP.route, "queue-version", `${r.status()} ${JSON.stringify(body).slice(0, 120)}`, "200 { version }");
+      else if (Object.keys(body).length !== 1) defect("P2", "g3-phone", HP.route, "queue-version", `extra fields ${Object.keys(body).join(",")}`, "the hash and nothing else");
+      if (!/no-store/.test(r.headers()["cache-control"] || "")) defect("P2", "g3-phone", HP.route, "queue-version-cache", `cache-control "${r.headers()["cache-control"]}"`, "private, no-store");
+      const anon = await fetch(`${BASE}/api/queue/version`, { headers: { accept: "application/json" } });
+      await anon.text().catch(() => "");
+      if (anon.status !== 401) defect("P0", "g3", HP.route, "queue-version-auth", `signed out -> ${anon.status}`, "401");
+    });
 
     await scenario(HP, "g3: kill on the computer shows on the phone while visible (<= 35 s, no reload)", async () => {
       const v = await pendingOf(dp);
       const d = pickKinds(v).reply || v.pending[0];
+      // The phone has the same card open: it must park with the calm line, never jump to another card.
+      await openCard(HP, pp, d);
+      const vBefore = (await (await pp.request.get(`${BASE}/api/queue/version`)).json().catch(() => ({}))).version;
+      const markP = await apiMark(pp);
+      await pp.evaluate(() => (window.__keelNavs = performance.getEntriesByType("navigation").length));
       await openCard(HD, dp, d);
       await decideVia(HD, dp, d, "kill", "button");
+      const vAfter = (await (await pp.request.get(`${BASE}/api/queue/version`)).json().catch(() => ({}))).version;
+      if (!vBefore || vBefore === vAfter) defect("P1", "g3", "/api/queue/version", "queue-version", `version ${vBefore ? "unchanged" : "missing"} after a kill`, "the version changes when the queue does");
       const ms = await waitGone(pp, d.title, SYNC_WINDOW_MS);
       g3.syncVisibleMs = ms;
       if (ms === null) defect("P1", "g3-phone", "/ [g3 visible]", "cross-device-sync", `a decision killed on the computer was still on the phone after ${SYNC_WINDOW_MS / 1000} s with no reload`, "the phone shows it within 35 s while visible");
+      else {
+        const calls = await pp.evaluate((m) => window.__keelApi.slice(m).map((x) => `${x.method} ${x.path}`), markP);
+        g3.visibleCalls = { version: calls.filter((c) => c === "GET /api/queue/version").length, queue: calls.filter((c) => c === "GET /api/queue").length };
+        if (g3.visibleCalls.version < 1) defect("P2", "g3-phone", "/ [g3 visible]", "sync-mechanism", `no GET /api/queue/version before the change showed (${calls.join(", ")})`, "the cheap version poll");
+        if (g3.visibleCalls.queue > 1) defect("P3", "g3-phone", "/ [g3 visible]", "sync-cost", `${g3.visibleCalls.queue} full /api/queue loads for one change`, "one reload per version change");
+        const reloaded = await pp.evaluate(() => window.__keelNavs === undefined);
+        if (reloaded) defect("P1", "g3-phone", "/ [g3 visible]", "cross-device-sync", "the page reloaded to show the change", "no reload");
+        const st = await pp.evaluate(() => ({
+          card: !!document.querySelector(".card"),
+          line: document.querySelector(".parked .status")?.textContent?.trim() || "",
+        }));
+        if (st.card) defect("P1", "g3-phone", "/ [g3 decided elsewhere]", "decided-elsewhere", "another card opened by itself after the open one was decided on the computer", "park; never jump ahead");
+        if (st.line !== "Decided on another device or window: Killed. Nothing was sent from here.")
+          defect("P2", "g3-phone", "/ [g3 decided elsewhere]", "decided-elsewhere", `line "${st.line}"`, "Decided on another device or window: Killed. Nothing was sent from here.");
+        await HP.audit(pp, "g3-phone-decided-elsewhere");
+      }
       const back = await (async () => {
         await simulateReturn(pp);
         return waitGone(pp, d.title, FOCUS_WINDOW_MS);
