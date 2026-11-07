@@ -972,6 +972,50 @@ class TestChannel(ChannelBase):
         r = self.ch.decide(d["hash16"], "approve", GOOD_CODE)
         self.assertEqual(r["decision"], "approve")
 
+    def test_a_delete_pending_lock_file_is_retried(self):
+        """Windows: creating a lock file that another thread just deleted can raise PermissionError while the delete is
+        pending (Defender holds a handle). That is "busy, retry", never a crash."""
+        real_open, hits = os.open, []
+
+        def flaky(path, *a, **k):
+            if str(path).endswith("channel.lock") and len(hits) < 2:
+                hits.append(path)
+                raise PermissionError(13, "delete pending")
+            return real_open(path, *a, **k)
+        S.os.open = flaky
+        try:
+            t = self.ch.send({"kind": "note", "text": "x"})
+        finally:
+            S.os.open = real_open
+        self.assertEqual(len(hits), 2)
+        self.assertTrue(t["id"].startswith("t"))
+
+    def test_an_error_inside_the_lock_never_wedges_the_queue(self):
+        """An exception raised while taking the lock must give the in-process lock back. Otherwise a handler thread
+        that died there would block every later queue call forever."""
+        saved = S._StateLock._tlock
+        S._StateLock._tlock = threading.RLock()  # a private lock, so a leak can't hang the rest of the suite
+        real_open = os.open
+
+        def broken(path, *a, **k):
+            if str(path).endswith("channel.lock"):
+                raise OSError(5, "I/O error")
+            return real_open(path, *a, **k)
+        try:
+            S.os.open = broken
+            worker = threading.Thread(target=lambda: self.assertRaises(OSError, self.ch.send, {"kind": "note", "text": "x"}))
+            worker.start()
+            worker.join(10)
+            S.os.open = real_open
+            done = []
+            follower = threading.Thread(target=lambda: done.append(self.ch.send({"kind": "note", "text": "y"})), daemon=True)
+            follower.start()
+            follower.join(5)
+            self.assertEqual(len(done), 1, "the queue stayed wedged after an error inside the lock")
+        finally:
+            S.os.open = real_open
+            S._StateLock._tlock = saved
+
     def test_a_closed_task_leaves_no_brief_on_disk(self):
         t, d = self.drafted()
         bp = self.ch._brief_path(t["id"])

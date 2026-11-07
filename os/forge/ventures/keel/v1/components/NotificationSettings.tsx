@@ -434,7 +434,7 @@ export function NotificationSettings({
         <div className="set-signout">
           <h3 className="set-subtitle">Sign out everywhere</h3>
           <p className="set-line">
-            Lost a phone? Remove it above, then sign out everywhere. Signing out alone doesn&apos;t stop a device&apos;s pushes (counts, never
+            Lost a phone? Remove it above, then sign out everywhere. Signing another device out doesn&apos;t stop its pushes (counts, never
             content); removing it does.
           </p>
           {!confirmAll ? (

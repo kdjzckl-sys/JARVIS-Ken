@@ -122,9 +122,15 @@ MUTANTS = [
     ("sd2", "node inherits the full environment", "env = child_env(DL_MJS=str(DENYLIST_MJS), DL_ROOT=str(root))",
      "env = dict(os.environ, DL_MJS=str(DENYLIST_MJS), DL_ROOT=str(root))"),
     ("f3", "a state dir inside the repo is allowed", "        if bad_state:\n", "        if False:\n"),
+    # found by this pass's own mutant runs (two hung past 300 s): the in-process queue lock
+    ("lk1", "an error inside the lock leaks it (queue wedges)",
+     "        except BaseException:\n            # Any error here must give the in-process lock back.",
+     "        except ZeroDivisionError:\n            # Any error here must give the in-process lock back."),
+    ("lk2", "a delete-pending lock file isn't retried", "except (FileExistsError, PermissionError):",
+     "except FileExistsError:"),
 ]
 NEW_1107 = ["c01", "c41", "g1a", "g1b", "g1c", "g1d", "g1e", "a1", "a2", "a3", "b1", "cx1", "cx2", "d1", "d2", "d3", "e1",
-            "f1", "sd1", "sd2", "f3"]
+            "f1", "sd1", "sd2", "f3", "lk1", "lk2"]
 
 
 def run(code: str) -> tuple[int, str]:

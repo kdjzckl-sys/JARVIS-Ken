@@ -681,25 +681,30 @@ class _StateLock:
 
     def __enter__(self):
         self._tlock.acquire()
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        t0 = time.monotonic()
-        while True:
-            try:
-                fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL)
-                os.write(fd, str(os.getpid()).encode("ascii"))
-                os.close(fd)
-                return self
-            except FileExistsError:
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            t0 = time.monotonic()
+            while True:
                 try:
-                    if time.time() - self.path.stat().st_mtime > self.stale_s:
-                        self.path.unlink(missing_ok=True)  # a writer died holding it
-                        continue
-                except OSError:
-                    pass
-                if time.monotonic() - t0 > self.wait_s:
-                    self._tlock.release()
-                    raise ChannelError("the queue is busy; try again in a minute")
-                time.sleep(0.05)
+                    fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL)
+                    os.write(fd, str(os.getpid()).encode("ascii"))
+                    os.close(fd)
+                    return self
+                except (FileExistsError, PermissionError):  # Windows: a just-deleted lock file can sit delete-pending
+                    try:
+                        if time.time() - self.path.stat().st_mtime > self.stale_s:
+                            self.path.unlink(missing_ok=True)  # a writer died holding it
+                            continue
+                    except OSError:
+                        pass
+                    if time.monotonic() - t0 > self.wait_s:
+                        raise ChannelError("the queue is busy; try again in a minute")
+                    time.sleep(0.05)
+        except BaseException:
+            # Any error here must give the in-process lock back. A thread that died holding it would wedge every
+            # later queue call in the gateway until a restart (found 11-07: two mutant runs hung past 300 s).
+            self._tlock.release()
+            raise
 
     def __exit__(self, *exc):
         try:

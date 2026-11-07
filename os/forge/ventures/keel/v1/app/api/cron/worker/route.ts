@@ -16,7 +16,8 @@ export const maxDuration = 60;
 // allows */15 with a fixed 15-minute jitter window; legacy Vercel Cron Jobs (`crons`) would refuse it. The
 // scheduler sends GET (requestMethod) with `Authorization: Bearer ${CRON_SECRET}` on every run
 // (vercel.com/docs/schedules/handle-runs, read 2026-11-07). deploy/cron-worker/ is an undeployed fallback.
-// One pass over every user. Runs never retry and can arrive twice or late, so the pass is idempotent.
+// One pass over every user. Runs never retry and can arrive twice, late or overlapping; the pass is safe to repeat
+// (tests/idempotency.test.ts: a rerun drafts nothing, overlapping passes draft each item once).
 // The scheduler gets `{ ok }` and nothing else (ultron 2026-11-07 P3-3): no counts leave the function.
 export async function GET(req: Request) {
   const auth = checkCronAuth(req.headers.get("authorization"), process.env.CRON_SECRET);
