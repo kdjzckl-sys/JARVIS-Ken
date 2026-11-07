@@ -114,9 +114,9 @@ def main() -> None:
         wb = app.Workbooks.Open(Filename=str(files["sortcopy"]), UpdateLinks=0, ReadOnly=False, IgnoreReadOnlyRecommended=True, Notify=False, AddToMru=False)
         ws = wb.Worksheets("Data")
         orig = [tuple(clean(x) for x in r) for r in vals(ws.Range("A2:E61"))]
-        ws.Range("A1:E61").Sort(Key1=ws.Range("E1"), Order1=XL_ASC, Header=XL_YES)
+        ws.Range("A2:E61").Sort(ws.Range("E2"), XL_ASC)  # data rows only (the Header keyword did not reach Excel through pywin32)
         by_rev = [tuple(clean(x) for x in r) for r in vals(ws.Range("A2:E61"))]
-        ws.Range("A1:E61").Sort(Key1=ws.Range("A1"), Order1=XL_ASC, Header=XL_YES)
+        ws.Range("A2:E61").Sort(ws.Range("A2"), XL_ASC)
         by_date = [tuple(clean(x) for x in r) for r in vals(ws.Range("A2:E61"))]
         moved = [i + 2 for i, (a, b) in enumerate(zip(orig, by_date)) if a != b]
         res["sort"] = {

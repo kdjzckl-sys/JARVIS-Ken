@@ -1,0 +1,15 @@
+# Ultron 2026-11-06 deploy gate, D-1 (P2). .gitignore only guards the Git path;
+# a `vercel deploy` from this folder uploads the working tree by these rules.
+# Never ship local secrets or the local mail DB as deployment source.
+.env
+.env.*
+!.env.example
+.keel-data*
+.next
+node_modules
+.vercel
+coverage
+*.log
+*.tsbuildinfo
+tests
+scripts/mutation-check.mjs

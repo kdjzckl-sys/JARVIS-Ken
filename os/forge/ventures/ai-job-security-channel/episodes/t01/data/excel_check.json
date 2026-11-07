@@ -1,16 +1,23 @@
 {
   "written_by": "tools/excel_check.py",
-  "started": "2026-11-06T19:29:07-05:00",
-  "scratch_dir": "C:\\Users\\lionelke\\AppData\\Local\\Temp\\ajs-t01-excel-dbrkzn2u",
+  "started": "2026-11-06T19:31:01-05:00",
+  "scratch_dir": "C:\\Users\\lionelke\\AppData\\Local\\Temp\\ajs-t01-excel-ofkyyudk",
   "excel_pids_already_running": [
     45540
   ],
-  "our_excel_pid": 8056,
+  "our_excel_pid": 45916,
   "excel_version": "16.0 build 20527.0",
   "excel_os": "Windows (64-bit) NT 10.00",
   "decimal_separator": ".",
   "sort": {
     "after_sort_revenue_smallest_first_rows_2_4": [
+      [
+        "date 2026-02-18",
+        "North",
+        "Desk chair",
+        -2,
+        -298
+      ],
       [
         "date 2026-03-24",
         "South",
@@ -24,30 +31,23 @@
         "Toner",
         -2,
         -178
-      ],
-      [
-        "date 2026-03-25",
-        "West",
-        "Labels",
-        2,
-        48
       ]
     ],
-    "negative_rows_at_top": 2,
-    "after_sorting_date_oldest_first_rows_in_a_different_place_than_the_file": 49,
+    "negative_rows_at_top": 3,
+    "after_sorting_date_oldest_first_rows_in_a_different_place_than_the_file": 21,
     "example_rows_moved": [
+      2,
+      3,
       4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      13,
-      14
+      16,
+      17,
+      22,
+      23,
+      24,
+      27,
+      28
     ],
-    "same_set_of_rows": false
+    "same_set_of_rows": true
   },
   "A_level1_fresh_copy": {
     "step2_filter_range": "$A$1:$E$61",
@@ -421,5 +421,5 @@
   "excel_pids_after": [
     45540
   ],
-  "ended": "2026-11-06T19:29:17-05:00"
+  "ended": "2026-11-06T19:31:12-05:00"
 }

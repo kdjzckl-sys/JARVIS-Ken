@@ -26,12 +26,12 @@ of steps is still `DEPLOY-PLAN.md`. This sheet is the checklist that goes with i
      This is one more holder of that secret.
 
    Not changed here; it is a cost and product call.
-2. **ultron `/audit`** is still owed on everything that came after the 11-06 re-gate:
-   - the v1.2 push, service worker, Connections, disconnect/revoke and the new RLS tables;
-   - the angle changes (triage prompt + schema, `weekly_receipts`, the Permissions panel);
-   - the brand pass's `copy.ts` chip.
-3. **R-3 belt check:** run `git check-ignore -v os/forge/ventures/keel/v1/.keel-data/x` from the repo root. It must name the root
-   `.gitignore` line. It was not run because git is barred in this pass.
+2. **ultron `/audit`: DONE 2026-11-06, SHIP-WITH-FIXES, no P0/P1** (`os/forge/audits/2026-11-06-keel-deploy-gate.md`).
+   - D-1 (P2): `.vercelignore` added 2026-11-06 (JARVIS). Deploy by Git integration with Root Directory `os/forge/ventures/keel/v1`, not the CLI.
+   - D-2, D-3 (P3, XS): push subscription cap + `notifyUser` deadline; stale-VAPID resubscribe. Next stark pass, before any tester past Kenneth.
+   - D-4 (P3): input to the cron/plan choice in item 1. Option (b) stretches the 24 h body purge to ~48 h, against privacy.md.
+3. **R-3 belt check: DONE 2026-11-06 (JARVIS).** `git check-ignore -v` ignores `.keel-data/x`, `.keel-data.lock` and `.env.local`.
+   Git reports the nearer v1 `.gitignore` lines (18, 20, 14); the root belt (`.gitignore:247-248`, `**/.keel-data*/`) is also present.
 
 ## 1. Vercel environment: Production only, names only
 
@@ -111,6 +111,7 @@ After step 8, checks:
 
 ## 5. Live checks after deploy (in this order; stop on any red)
 
+0. **Source tab (D-1):** open the deployment's Source tab in Vercel. Neither `.env.local` nor `.keel-data` may be listed. If either is, delete the deployment and rotate every key in `.env.local`.
 1. **G11:** `POST https://<prod-domain>/api/auth/dev-login` and `POST /api/dev/run-pass` both return 404.
 2. **G12:** the `pg_stat_ssl` check above from the app's connection, with `KEEL_DB_CA_PEM` pinned. Also confirm a `DATABASE_URL`
    with `?sslmode=disable` added is refused. Test that on a Preview copy, never on Production.
