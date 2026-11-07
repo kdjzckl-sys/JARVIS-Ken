@@ -7,6 +7,7 @@ Inputs: ai-runs/<step>.prompt.txt, .response.txt, .meta.json; ai-output/steps.md
 ai-runs/check-numbers.json.
 """
 import json
+import re
 from pathlib import Path
 
 EP = Path(__file__).resolve().parents[1]
@@ -115,5 +116,14 @@ L.append(f"- L2 Step 5 says West's March figure \"overtook East's 1,430.00\". We
 L.append(f"- L2 Step 5 says the March dip came from North and South: total Feb to Mar {rc['Total Feb to Mar change']:+,.2f}; North {rc['North Feb to Mar change']:+,.2f}; South {rc['South Feb to Mar change']:+,.2f}. East and West rose.")
 L.append(f"- Level 3 takeaway: North \"about 37% of the total\". Recomputed: {rc['North share of Q1 %']}%. February the strongest month: {rc['February is the biggest month']}.")
 L.append(f"- The Level 1 solved workbook (`data/sales_q1_solved.xlsx`), evaluated the same way: {'all 12 SUMIFS cells, E6 and the Check cell match the key' if all(x['match'] for x in chk['solved_workbook']) else 'DIFFERENCES, see check-numbers.json'}.")
-(EP / "ai-run.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-print("wrote ai-run.md", len("\n".join(L)), "chars")
+text = "\n".join(L) + "\n"
+# Publishing (NOTES.md open item, 11-06): the Windows user name sits in the recorded run-dir paths. It is the ONE
+# change from the recorded text, and the file says so at the top. The raw ai-runs/ files keep the original.
+user = Path.home().name
+text, n_paths = re.subn(r"(?i)([A-Z]:)[\\/]+Users[\\/]+" + re.escape(user) + r"(?=[\\/\"'`\s]|$)", r"\1/Users/<user>", text)
+assert user.lower() not in text.lower(), f"the user name is still in ai-run.md outside a C:/Users path: fix the scrub"
+if n_paths:
+    note = f"**One redaction:** the Windows user folder in {n_paths} file paths reads `C:/Users/<user>`. Everything else is verbatim.\n"
+    text = text.replace("\n\n", "\n\n" + note + "\n", 1)  # right under the title
+(EP / "ai-run.md").write_text(text, encoding="utf-8")
+print("wrote ai-run.md", len(text), "chars;", n_paths, "user paths redacted")

@@ -1,5 +1,7 @@
 # t01 AI runs, verbatim
 
+**One redaction:** the Windows user folder in 7 file paths reads `C:/Users/<user>`. Everything else is verbatim.
+
 Every prompt and reply below is copied by `tools/write_ai_run.py` from the files `tools/run_ai.py` saved during the run. Nothing is retyped, tidied or fixed. Each run happened once; no run was repeated, discarded or picked from several.
 
 **Model:** `claude-opus-5-5`, pinned with `--model`, and confirmed in each transcript (`models_in_transcript`). **Recorded:** 2026-11-06 (US Eastern).
@@ -32,7 +34,7 @@ L2 Step 2 (the control total) is done by hand, with no AI, by design (`FORMAT.md
 
 - Started 2026-11-06T18:46:47-05:00, ended 2026-11-06T18:47:03-05:00, 16.2 s wall clock (11011 ms reported by the CLI), 1 turn(s).
 - Model in transcript: claude-opus-5-5. Tools available: none.
-- Run dir: `C:/Users/lionelke/AppData/Local/Temp/ajs-t01-l2-1-i_zdoo1_`, files at start: none.
+- Run dir: `C:/Users/<user>/AppData/Local/Temp/ajs-t01-l2-1-i_zdoo1_`, files at start: none.
 - Transcript: `ai-runs/l2-1.transcript.stream.jsonl`.
 - Prompt changes from PLAN.md: PLAN.md wording unchanged. `[PASTE: ...]` filled with the header and the first 10 data rows of `data/sales_q1.csv`, tab-separated.
 
@@ -78,7 +80,7 @@ Before I build anything: which column should I add up, which columns do I group 
 
 - Started 2026-11-06T18:47:21-05:00, ended 2026-11-06T18:47:34-05:00, 12.2 s wall clock (10117 ms reported by the CLI), 1 turn(s).
 - Model in transcript: claude-opus-5-5. Tools available: none.
-- Run dir: `C:/Users/lionelke/AppData/Local/Temp/ajs-t01-l2-3-c4uspwyx`, files at start: none.
+- Run dir: `C:/Users/<user>/AppData/Local/Temp/ajs-t01-l2-3-c4uspwyx`, files at start: none.
 - Transcript: `ai-runs/l2-3.transcript.stream.jsonl`.
 - Prompt changes from PLAN.md: PLAN.md wording, with the column letters changed to match this practice file: Region **B** (PLAN: C), Revenue **E** (PLAN: H), Month **F** (PLAN: I). Reason in `NOTES.md` (the renderer draws column letters from A, so the file has 5 columns).
 
@@ -132,7 +134,7 @@ A quick way to remember it: the region labels run **down column A**, so you lock
 
 - Started 2026-11-06T18:47:36-05:00, ended 2026-11-06T18:47:41-05:00, 5.5 s wall clock (3448 ms reported by the CLI), 1 turn(s).
 - Model in transcript: claude-opus-5-5. Tools available: none.
-- Run dir: `C:/Users/lionelke/AppData/Local/Temp/ajs-t01-l2-4-1xmslojk`, files at start: none.
+- Run dir: `C:/Users/<user>/AppData/Local/Temp/ajs-t01-l2-4-1xmslojk`, files at start: none.
 - Transcript: `ai-runs/l2-4.transcript.stream.jsonl`.
 - Prompt changes from PLAN.md: PLAN.md wording unchanged.
 
@@ -165,7 +167,7 @@ In Excel, give me the exact clicks to make a PivotTable from my Data sheet with 
 
 - Started 2026-11-06T18:47:44-05:00, ended 2026-11-06T18:47:56-05:00, 12.1 s wall clock (9915 ms reported by the CLI), 1 turn(s).
 - Model in transcript: claude-opus-5-5. Tools available: none.
-- Run dir: `C:/Users/lionelke/AppData/Local/Temp/ajs-t01-l2-5-ev2iicne`, files at start: none.
+- Run dir: `C:/Users/<user>/AppData/Local/Temp/ajs-t01-l2-5-ev2iicne`, files at start: none.
 - Transcript: `ai-runs/l2-5.transcript.stream.jsonl`.
 - Prompt changes from PLAN.md: PLAN.md wording unchanged. `[PASTE: ...]` filled with Summary!A1:E6 from the answer key (`manual-key.md`), tab-separated.
 
@@ -217,7 +219,7 @@ None of the totals are off.
 
 - Started 2026-11-06T18:48:27-05:00, ended 2026-11-06T18:50:25-05:00, 118.2 s wall clock (115184 ms reported by the CLI), 13 turn(s).
 - Model in transcript: claude-opus-5-5. Tools available: ['Bash', 'Edit', 'Read', 'Write'].
-- Run dir: `C:/Users/lionelke/AppData/Local/Temp/ajs-t01-l3-ezrhu919`, files at start: ['sales_q1.csv'].
+- Run dir: `C:/Users/<user>/AppData/Local/Temp/ajs-t01-l3-ezrhu919`, files at start: ['sales_q1.csv'].
 - Transcript: `ai-output/l3.transcript.stream.jsonl`.
 - Prompt changes from PLAN.md: PLAN.md wording with three changes: (1) "Attached is" became "In this folder is", because the run reads the file from its working folder; (2) the column list is this file's (Date, Region, Product, Units, Revenue; PLAN listed Order ID, Rep and Unit Price too); (3) one environment line was added at the end, "On this computer, run Python as `py -3` (it has openpyxl).", because on this box plain `python` is a different install without openpyxl. That line is production plumbing, not part of the lesson; on screen it is trimmed with "[...]".
 
@@ -261,7 +263,7 @@ Files are in the working folder:
 
 1. `Bash`: `cd "<run dir>" && ls -la && head -5 sales_q1.csv && wc -l sales_q1.csv && py -3 -c "`
 2. `Bash`: `cd "<run dir>" && cat sales_q1.csv | sort | uniq -d; cat -A sales_q1.csv | head -3`
-3. `Bash` **(refused automatically)**: `mkdir -p "C:/Users/lionelke/AppData/Local/Temp/ajs-scripts" && cat > "C:/Users/lionelke/AppData/Local/Temp/ajs-scripts/build.py" <<'EOF'`
+3. `Bash` **(refused automatically)**: `mkdir -p "C:/Users/<user>/AppData/Local/Temp/ajs-scripts" && cat > "C:/Users/<user>/AppData/Local/Temp/ajs-scripts/build.py" <<'EOF'`
 4. `Write`: `<run dir>\build_summary.py`
 5. `Bash`: `cd "<run dir>" && py -3 build_summary.py . && cat summary.csv`
 6. `Bash` **(refused automatically)**: `cd "<run dir>" && (where soffice 2>/dev/null; ls "/c/Program Files/LibreOffice/program/soffice.exe" 2>/dev/null); py -3 -c "`

@@ -19,6 +19,20 @@ Write only to `os/forge/ventures/keel/prototype/voice/index.html`. **Never touch
 - Then a "hold to change" beat: "stop showing me recruiters" produces a visible before/after on that rule.
 - Then one queue card rendered under the new rules: approve, hold or kill. Nothing sends.
 
+## Step 2b: prototype revision for PITCH v2 (stark, same file)
+
+Kenneth clarified the idea: "create your own assistant tailored to you similar to how i created you". So the setup creates an **assistant with a charter**, not only a rule list. Revise `prototype/voice/index.html` in place; `prototype/index.html` stays untouched.
+
+- The setup transcript now covers: a name (optional, and "Keel" is fine), its job in one line, what it watches, what it may do on its own, what always waits for the founder, how it sounds and when it interrupts, and what to remember.
+- The result is **the charter**: one readable page in those sections. Each line can be edited as text, and each shows where it was heard. "Nothing goes out until you approve it" stays locked.
+- The current rule groups become charter sections. Keep the connect chip, the hold-to-change before/after and the queue card.
+- Add one memory line the founder can delete ("Forget this").
+- Keep the same rules as step 2: no microphone, scripted only, invented names, no network, at least 44 px targets, working at 390 px.
+
+## Step 3b: clerk addendum (append to FACTS.md under "Addendum, PITCH v2")
+
+Products that let a user create a personal assistant conversationally: ChatGPT's GPT Builder and custom GPTs, Gemini Gems, Claude Projects and custom instructions, Claude Duet, and Lindy's agent builder. For each, record whether setup can be done by voice, whether it reaches mail and calendar, whether it can act or only draft, price, and links. Facts only.
+
 ## Step 3: clerk asks (FACTS.md: facts only, every line sourced or UNSOURCED)
 
 1. Who already ships an assistant you program in plain language or by voice: Lindy, Shortwave, Superhuman, Fyxer, Cora, Town, Gemini in Gmail, ChatGPT agents or custom GPTs. For each, record whether it uses voice, text or neither, its price, and its link. Check each one; don't assume.
