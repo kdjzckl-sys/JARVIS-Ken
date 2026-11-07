@@ -26,6 +26,7 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | none | none stated | Simular - GTM Intern, Growth Operations | yes | 78 | SALES | pending | no | [simular-gtm-intern-growth-ops](simular-gtm-intern-growth-ops.md) |
 | none | none stated | Robert W. Baird & Co. - Institutional Equities Sales & Trading Shadow Week (May 2027 | yes | 76 | S&T | pending | no | [baird-institutional-equities-st-shadow-week-may-2027](baird-institutional-equities-st-shadow-week-may-2027.md) |
 | none | none stated | Gemini - Product Management Intern (Winter 2027) | yes | 75 | AI FOUNDER | pending | no | [gemini-product-management-intern-winter-2027](gemini-product-management-intern-winter-2027.md) |
+| none | none stated | Loop Capital Markets LLC - Municipal Sales & Trading 2027 Summer Intern | yes | 74 | S&T | pending | no | [loop-capital-municipal-sales-trading-intern-2027](loop-capital-municipal-sales-trading-intern-2027.md) |
 | none | none stated | Revise Robotics - Business Development Intern – Summer/Fall 2026 | yes | 74 | SALES | pending | no | [revise-robotics-bd-intern](revise-robotics-bd-intern.md) |
 | none | none stated | Rilla - Generalist Intern, 2027 | yes | 74 | SALES | pending | no | [rilla-generalist-intern-2027](rilla-generalist-intern-2027.md) |
 | none | none stated | Auctor - Software Engineering Intern | yes | 72 | AI FOUNDER | pending | no | [auctor-swe-intern](auctor-swe-intern.md) |
@@ -36,12 +37,11 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | rolling | rolling | HOF Capital - Venture Capital Investment Intern Fall 2026 | yes | 80 | AI FOUNDER | pending | no | [hof-capital-vc-investment-intern](hof-capital-vc-investment-intern.md) |
 | rolling | rolling | Sponsors for Educational Opportunity (SEO) - SEO Career | yes | 78 | S&T | pending | no | [seo-career-financial-services](seo-career-financial-services.md) |
 | rolling | rolling | Flow Traders - Quantitative Trading Intern Summer 2027 | yes | 75 | S&T | pending | no | [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md) |
-| rolling | rolling | Brownstone Investment Group, LLC - Internships (rolling; resume and cover letter to interns@bro | yes | 70 | S&T | pending | no | [brownstone-investment-group-internship-2027](brownstone-investment-group-internship-2027.md) |
 | rolling | rolling | Capula Investment Management - 2027 Trading and Research Summer Internship | no | 43 | BUYSIDE-SELLSIDE | pending | no | [capula-2027-trading-and-research-summer-internship](capula-2027-trading-and-research-summer-internship.md) |
 
 ## Live roles scoring >=70 with NO packet (hunter owes these)
 
-- Loop Capital Markets LLC - Municipal Sales & Trading 2027 Summer Intern (score 74, eligible yes, closes none) - `areas/career/roles/loop-capital-municipal-sales-trading-intern-2027.md`
+- Brownstone Investment Group, LLC - Internships (rolling; resume and cover letter to interns@bro (score 70, eligible yes, closes rolling) - `areas/career/roles/brownstone-investment-group-internship-2027.md`
 
 ## Live roles with no packet BY DESIGN (score <70 -- ROLE-SPEC gates packets at 70)
 
@@ -71,6 +71,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [blackstone-future-leaders](blackstone-future-leaders.md)
 - [bmo-capital-markets-spotlight-series-2026](bmo-capital-markets-spotlight-series-2026.md)
 - [bracebridge-capital-sophomore-winternship-2027](bracebridge-capital-sophomore-winternship-2027.md)
+- [brownstone-investment-group-internship-2027](brownstone-investment-group-internship-2027.md)
 - [churchill-portfolio-analytics-intern-2027](churchill-portfolio-analytics-intern-2027.md)
 - [citi-early-identification](citi-early-identification.md)
 - [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md)
@@ -95,7 +96,6 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [junior-swe-intern-fall-2026](junior-swe-intern-fall-2026.md)
 - [kleiner-perkins-fellows](kleiner-perkins-fellows.md)
 - [kpmg-advisory-talent-program-2027](kpmg-advisory-talent-program-2027.md)
-- [loop-capital-municipal-sales-trading-intern-2027](loop-capital-municipal-sales-trading-intern-2027.md)
 - [moelis-discovery-and-ldp](moelis-discovery-and-ldp.md)
 - [moelis-leadership-development-program-2026](moelis-leadership-development-program-2026.md)
 - [morgan-stanley-early-insights](morgan-stanley-early-insights.md)

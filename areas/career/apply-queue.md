@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-11-07 07:09 ET (hunter daily pass. Same five; every close re-read first-party today. Dow Jones reviewed + revised once. Countdown recomputed from Saturday 11-07.)
+generated: 2026-11-07 15:46 ET (hunter re-fire. Same five, same closes as the 07:09 pass. Evercore ISI S&T packet lost five more Stillman Exchange / weekly-column claims the attached PDF does not print.)
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) by build_queue.py on 2026-11-06. Order = close date. SIG 11259 carries an ESTIMATED close (its sibling 11148's stated 2026-11-16), labelled in the role file.
 cap: 5
 ---
@@ -32,6 +32,8 @@ Days are counted from **Saturday 11-07**. Where a packet's own wording differs, 
 | 5 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | 2026-11-16 (ESTIMATED: 11259 states none; sibling 11148 stated) | Mon 11-09 (revisit) | **9** | - | - | S&T | ~15 min |
 
 **Total: ~50 minutes of stated submit time across the five** (items without a stated estimate excluded). That is one evening. Nothing on this list has been submitted yet, and 0 of 33 drafted packets on the board have been submitted.
+
+**Re-fire 15:46: fix this before you paste Evercore ISI S&T.** A pdftotext scan of every live packet against the PDF it attaches found five more lines in item 2 citing the Stillman Exchange or a weekly column: a bullet, the old one-liner, and three short answers. Neither the tailored `S&T (Evercore ISI).pdf` nor the generic S&T page prints that. All five are cut and nothing replaces them. If you copied item 2 text before this note, re-copy it. Items 1, 3, 4 and 5 came back clean.
 
 **What changed since 11-05.** Nothing in the lineup; only the clock. Evercore's Oleeo pages rendered on the first try today and both state "close November 15, 2026". Standard Chartered states "Posting End Date: 15/11/2026". Dow Jones still states "Application Deadline: November 13, 2026". SIG req 11259 still states no date; it now sorts on its sibling's stated 11-16 close, labelled as an estimate. The earlier date is the safe one.
 

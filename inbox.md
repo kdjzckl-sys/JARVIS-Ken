@@ -414,3 +414,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-07 15:26] [CLIP-REVIEW] **The end of Microsoft Research's AI Frontiers group** -- auto-ingest returned no verdict (`SKIPPED — empty capture (body = "Comments" only); article needs re-clipping from hunch.net directly.`), run `/ingest 2026-11-07-the-end-of-microsoft-researchs-ai-frontiers-group` manually
 [2026-11-07 15:35] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-07-markets-preclose.md (turns=25, cost=$1.1554)
 [2026-11-07 15:45] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-07-markets-preclose-2.md (turns=15, cost=$1.9196)
+[2026-11-07 15:46] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-07-hunter-daily-refire.md (turns=23, cost=$2.2313)

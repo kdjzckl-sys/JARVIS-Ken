@@ -122,8 +122,8 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 #### The one-liner to lead with
 
 > Class of 2029, BS Mathematical Finance, 3.8 expected GPA. I write the research and I run the room it gets
-> presented in - Co-VP of Seton Hall's student-managed fund, covering healthcare, and a weekly
-> macro and policy column. What I have never done is say a view to someone who can trade against it.
+> presented in - Co-VP of Seton Hall's student-managed fund, covering healthcare.
+> What I have never done is say a view to someone who can trade against it.
 
 #### Tailored resume bullets - every line traces to `Lionel, Kenneth Resume - S&T.pdf`
 
@@ -136,10 +136,6 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
   against committee challenge.** *(The leadership half leads deliberately. The posting's stated
   qualification is "strong interpersonal skills and ability to articulate ideas" - this is the only
   evidence on the page for it, and the first draft of this packet cut it.)*
-- **Staff Writer, Stillman Exchange** - publish equity and macro research on market-moving events -
-  **rate decisions, earnings and policy** - translating them into concise, thesis-driven analysis
-  **on a weekly deadline.** *(Evercore ISI's own page says coverage spans macro and policy as well
-  as sector. This is the closest line on the page to what ISI actually sells.)*
 - **Point72 Equity Research Case Study (Oct 2025) - Li Auto Inc. (NASDAQ: LI)** - built a
   three-statement model, DCF and comparable company analysis; **owned the valuation build and the
   sensitivity case, stress-testing the price target against delivery volume and gross-margin
@@ -201,7 +197,7 @@ Evercore's own posting.)*
 
 **Sales or trading - which one, and commit.**
 > Sales. The thing I can already evidence is holding a view and defending it to someone who is
-> allowed to disagree - that is a fund committee twice a semester and a column every week, and it is
+> allowed to disagree - that is a fund committee twice a semester, and it is
 > the sales job in miniature, and at WOW Brand this past summer I closed $3M+ in payment processing. Trading I would be starting from zero, and I would rather say that than
 > claim a preference I cannot support. If the rotation shows me I am wrong about myself, that is a
 > good outcome and cheap to find out.
@@ -219,13 +215,13 @@ Evercore's own posting.)*
 > `belfort` the moment this converts.
 
 **What is a market view you hold right now?** **YOURS - and it has a shelf life.**
-> Anything written here would be stale by the interview. Build it off the beat you already write on
-> for the Stillman Exchange, because it is defensible that you actually follow it. Refresh it the
-> week of any conversation.
+> Anything written here would be stale by the interview. Build it off the healthcare coverage you
+> already pitch to the Hall Street Fund committee, because it is defensible that you actually follow it.
+> Refresh it the week of any conversation.
 
 **Why should we take a sophomore?**
 > Because the objection to a sophomore is markets knowledge, and I would rather answer that than talk
-> about work ethic. I do not have markets knowledge yet - I have a weekly macro and policy column, a
+> about work ethic. I do not have markets knowledge yet - I have a
 > healthcare sector I cover properly, the BofA Global Markets S&T and Citi Markets Quantitative
 > Analysis Forage programmes, which are exercises and not experience, and no tape time. What I do
 > have is two full years of runway to fix that before a full-time seat, which is more than a junior

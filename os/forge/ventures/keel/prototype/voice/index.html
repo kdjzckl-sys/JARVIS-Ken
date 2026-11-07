@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Keel voice setup</title>
+<meta name="description" content="Prototype for the Pitch Council: a founder tells Keel how he works, Keel writes that down as rules he can read and edit, he changes one by voice, and the next queue card follows the new rules. Scripted, invented data; nothing is sent.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M2.5 8.5h21l-5 7.5h-11z' fill='%23E5BC5C'/%3E%3Cpath d='M11.6 16h2.8l-.6 8h-1.6z' fill='%23E5BC5C'/%3E%3C/svg%3E">
+<!--
+  PROTOTYPE, forge OS Pitch Council (keel re-pitch, 2026-11-07). Sibling of ../index.html,
+  which is the live founder-test link and is not touched by this file.
+
+  Self-contained: inline CSS and JS, no network requests of any kind, no storage.
+  No microphone and no Web Speech API: browser speech recognition sends audio to a
+  third party, so the setup is a script played back at 8x. Text typed into this page
+  never leaves it; it is sorted by keyword, not understood.
+
+  Every person, company and address is invented and uses the reserved .example TLD
+  (RFC 2606). Stripe and Slack are named only as examples of tools Keel would need
+  to connect; nothing connects. Type is Sitka and Segoe UI (both ship with Windows)
+  with Apple and serif fallbacks, so no font is fetched.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --harbor: #0F1F22;   /* page */
+    --frame: #0A1719;    /* below the waterline: transcript well */
+    --hull: #162D30;     /* panels */
+    --deck: #1D383C;     /* raised */
+    --rope: #284649;     /* hairlines */
+    --rope-2: #3A5F63;   /* strong lines */
+    --foam: #EAF1ED;     /* ink */
+    --mist: #AFC3BE;     /* secondary ink */
+    --fog: #88A39D;      /* tertiary ink, AA on hull and deck */
+    --brass: #E5BC5C;    /* the one accent: talk, approve */
+    --brass-ink: #1E1705;
+    --sky: #93BEDA;      /* waiting, hold */
+    --coral: #EF8C86;    /* kill, struck-through */
+    --serif: "Sitka Text", "Iowan Old Style", Charter, "Palatino Linotype", Georgia, serif;
+    --display: "Sitka Display", "Sitka Heading", "Iowan Old Style", Charter, Georgia, serif;
+    --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { background: var(--harbor); color: var(--foam); font-family: var(--sans); line-height: 1.5;
+         -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  h1, h2, h3, h4, p, ol, ul, dl, dd { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  svg { display: block; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+             clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  :where(button, a, textarea, input, [tabindex]):focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  [tabindex="-1"]:focus { outline: none; }
+
+  .app { min-height: 100vh; overflow-x: clip; }
+
+  /* top bar, same as the founder-test prototype */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+            max-width: 1120px; margin: 0 auto; padding: 18px 16px 10px;
+            padding-top: max(18px, env(safe-area-inset-top)); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .wordmark { font-family: var(--display); font-size: 23px; font-weight: 600; letter-spacing: .01em; }
+  .demo-tag { font-size: 13px; color: var(--fog); text-align: right; max-width: 30ch; line-height: 1.35; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+  @media (min-width: 768px) { .wrap, .topbar { padding-left: 32px; padding-right: 32px; } }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; padding-top: 14px; }
+  @media (min-width: 980px) {
+    .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
+  }
+
+  /* ---------------------------------------------------------------- talk */
+  .headline { font-family: var(--display); font-weight: 600; font-size: clamp(36px, 5.2vw, 56px);
+              line-height: 1.04; letter-spacing: -.015em; text-wrap: balance; }
+  .lede { margin-top: 14px; font-size: 17px; line-height: 1.55; color: var(--mist); max-width: 46ch; }
+  @media (min-width: 768px) { .lede { font-size: 18px; } }
+
+  .talk { display: flex; align-items: center; gap: 18px; margin-top: 26px; }
+  .talk-btn { flex: none; width: 116px; height: 116px; border-radius: 50%; display: grid; place-items: center;
+              background: var(--deck); color: var(--brass);
+              box-shadow: inset 0 0 0 2px var(--brass), 0 0 0 9px rgba(229, 188, 92, .07);
+              touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+              transition: transform .12s ease, background-color .15s ease, color .15s ease; }
+  @media (min-width: 980px) { .talk-btn { width: 132px; height: 132px; } }
+  .talk-btn:hover:not(:disabled) { background: #24434A; }
+  .talk-btn.is-live, .talk-btn.is-live:hover { background: var(--brass); color: var(--brass-ink); transform: scale(.97);
+              box-shadow: inset 0 0 0 2px var(--brass), 0 0 0 9px rgba(229, 188, 92, .16); }
+  .talk-btn:disabled { cursor: default; background: var(--hull); box-shadow: inset 0 0 0 1.5px var(--rope-2); }
+  .bars { display: none; gap: 5px; align-items: center; height: 40px; }
+  .is-live .bars { display: flex; }
+  .is-live .mic, .talk-btn:disabled .mic { display: none; }
+  .bars i { display: block; width: 5px; height: 45%; border-radius: 3px; background: currentColor; transition: height .09s linear; }
+  .done-ico { display: none; }
+  .talk-btn:disabled .done-ico { display: block; }
+  .talk-side { min-width: 0; }
+  .talk-label { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .talk-hint { margin-top: 4px; font-size: 14px; color: var(--mist); line-height: 1.4; }
+
+  .talk-note { margin-top: 16px; font-size: 13px; color: var(--fog); max-width: 52ch; }
+  .text-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px; margin-left: -12px;
+              color: var(--brass); font-size: 15px; font-weight: 600; border-radius: 10px; }
+  .text-btn:hover { background: rgba(229, 188, 92, .08); }
+
+  /* transcript */
+  .transcript { margin-top: 20px; background: var(--frame); border: 1px solid var(--rope); border-radius: 14px; }
+  .tr-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--rope);
+             font-size: 13px; color: var(--fog); }
+  .tr-title { font-size: 13px; font-weight: 600; color: var(--mist); }
+  .tr-clock { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .tr-rate { padding: 1px 8px; border-radius: 999px; background: var(--deck); color: var(--mist); font-variant-numeric: tabular-nums; }
+  .tr-scroll { max-height: min(40vh, 420px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 16px; }
+  @media (min-width: 980px) { .tr-scroll { max-height: min(56vh, 560px); } }
+  .seg { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 10px; padding-top: 12px; }
+  .seg-time { font-size: 12px; color: var(--fog); font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .seg-text { font-size: 16px; line-height: 1.55; color: var(--mist); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .seg-wrote { grid-column: 2; display: flex; gap: 6px; align-items: flex-start; margin-top: 6px; font-size: 13px; color: var(--brass); line-height: 1.4; }
+  .seg-wrote svg { flex: none; margin-top: 1px; }
+  .tr-done { padding: 14px 16px 16px; border-top: 1px solid var(--rope); }
+  .tr-done p { font-size: 15px; color: var(--foam); }
+
+  /* type instead */
+  .type-box { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--rope); }
+  .field-label { display: block; font-size: 14px; font-weight: 600; color: var(--mist); margin-bottom: 8px; }
+  .input { display: block; width: 100%; min-height: 48px; padding: 12px 14px; font-size: 16px; line-height: 1.5;
+           background: var(--hull); border: 1px solid var(--rope-2); border-radius: 10px; color: var(--foam); }
+  textarea.input { min-height: 96px; resize: vertical; }
+  .input::placeholder { color: var(--fog); }
+  .type-row { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .type-note { font-size: 13px; color: var(--fog); }
+
+  /* buttons, same family as the founder-test prototype */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+         padding: 0 18px; border-radius: 12px; font-size: 16px; font-weight: 600;
+         transition: transform .12s ease, background-color .15s ease; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn-quiet { background: var(--deck); color: var(--foam); box-shadow: inset 0 0 0 1px var(--rope-2); }
+  .btn-quiet:hover:not(:disabled) { background: #24434A; }
+  .btn-brass { background: var(--brass); color: var(--brass-ink); }
+  .btn-brass:hover:not(:disabled) { background: #EDC873; }
+
+  /* --------------------------------------------------------------- rules */
+  .section-title { font-family: var(--display); font-size: clamp(26px, 3vw, 32px); font-weight: 600;
+                   line-height: 1.15; letter-spacing: -.01em; scroll-margin-top: 16px; }
+  .section-sub { margin-top: 6px; font-size: 15px; color: var(--mist); max-width: 60ch; }
+  .always { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px;
+            border-radius: 12px; background: var(--frame); border: 1px solid var(--rope); }
+  .always svg { flex: none; margin-top: 4px; color: var(--brass); }
+  .always-text { font-family: var(--serif); font-size: 17px; line-height: 1.5; }
+  .always-meta { font-size: 13px; color: var(--fog); margin-top: 2px; }
+  .groups { margin-top: 14px; display: grid; gap: 14px; }
+  .group { background: var(--hull); border-radius: 14px; padding: 16px 16px 4px; }
+  .group-head { display: flex; align-items: baseline; gap: 10px; }
+  .group-title { font-size: 17px; font-weight: 600; }
+  .group-count { margin-left: auto; font-size: 13px; color: var(--fog); font-variant-numeric: tabular-nums; }
+  .group-sub { margin-top: 2px; font-size: 14px; color: var(--fog); }
+  .group-empty { padding: 10px 0 12px; font-size: 14px; color: var(--fog); }
+  .rule-list { margin-top: 10px; }
+  .rule { margin: 0 -8px; padding: 12px 8px; border-top: 1px solid var(--rope); scroll-margin: 90px 0; }
+  .rule.is-new { animation: arrive .9s ease-out; }
+  @keyframes arrive { from { background: rgba(229, 188, 92, .14); } to { background: transparent; } }
+  .rule-main { display: flex; gap: 10px; align-items: flex-start; }
+  .rule-body { flex: 1; min-width: 0; }
+  .rule-text { font-family: var(--serif); font-size: 17px; line-height: 1.6; overflow-wrap: anywhere; }
+  .rule-edit { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; min-width: 48px;
+               margin: -10px -8px -10px 0; padding: 0 10px; border-radius: 8px; color: var(--brass); font-size: 14px; }
+  .rule-edit:hover { background: rgba(229, 188, 92, .08); }
+  .rule-meta { margin-top: 4px; font-size: 13px; color: var(--fog); }
+  .rule-meta.is-waiting { color: var(--sky); }
+  .rule-input { font-family: var(--serif); font-size: 17px; min-height: 88px; }
+  .edit-actions { margin-top: 10px; display: flex; gap: 10px; }
+
+  /* before / after */
+  .diff { display: grid; gap: 8px; border-left: 2px solid var(--brass); padding: 2px 0 2px 12px; }
+  .diff-row { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 8px; }
+  .diff-k { font-size: 13px; color: var(--fog); padding-top: 3px; }
+  .diff-before { font-family: var(--serif); font-size: 16px; line-height: 1.55; color: var(--fog);
+                 text-decoration: line-through; text-decoration-color: rgba(239, 140, 134, .8); overflow-wrap: anywhere; }
+  .diff-none { font-size: 15px; color: var(--fog); padding-top: 1px; }
+  .diff-after { font-family: var(--serif); font-size: 17px; line-height: 1.6; color: var(--foam); overflow-wrap: anywhere; }
+  .diff-foot { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--brass); }
+  .diff-foot .text-btn { font-size: 14px; }
+
+  /* connectors */
+  .needs { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 999px;
+          color: var(--sky); font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 1.5px rgba(147, 190, 218, .5); }
+  .chip:hover { background: rgba(147, 190, 218, .08); }
+  .chip[aria-expanded="true"] { background: rgba(147, 190, 218, .1); }
+  .scope { font-size: 13px; color: var(--mist); }
+  .sheet { margin-top: 10px; padding: 14px 16px 8px; border-radius: 12px; background: var(--deck);
+           font-size: 15px; color: var(--mist); max-width: 62ch; }
+  .sheet strong { color: var(--foam); font-weight: 600; }
+
+  /* -------------------------------------------------------------- change */
+  .block { margin-top: 44px; }
+  .hold-row { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .hold-pill { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 22px 0 16px;
+               border-radius: 999px; background: var(--deck); color: var(--foam); font-size: 16px; font-weight: 600;
+               box-shadow: inset 0 0 0 2px var(--brass);
+               touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+               transition: transform .12s ease, background-color .15s ease; }
+  .hold-pill:hover { background: #24434A; }
+  .hold-pill .ico { color: var(--brass); }
+  .hold-pill .bars { height: 22px; gap: 3px; }
+  .hold-pill .bars i { width: 3px; }
+  .hold-pill.is-live, .hold-pill.is-live:hover { background: var(--brass); color: var(--brass-ink); transform: scale(.98); }
+  .hold-pill.is-live .ico { color: var(--brass-ink); }
+  .said { font-size: 15px; color: var(--mist); }
+  .said q { font-family: var(--serif); font-size: 17px; color: var(--foam); quotes: "\201C" "\201D"; }
+  .change-type { margin-top: 18px; }
+  .inline-row { display: flex; gap: 10px; }
+  .inline-row .input { flex: 1; min-width: 0; }
+  .change-result { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--frame);
+                   border: 1px solid var(--rope); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+  .change-result p { font-size: 15px; color: var(--foam); }
+
+  /* --------------------------------------------------------------- queue */
+  .panel { margin-top: 16px; background: var(--hull); border-radius: 16px; }
+  .card { padding: 22px 18px 6px; }
+  @media (min-width: 768px) { .card { padding: 28px 30px 10px; } }
+  .card-head { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mist); }
+  .kind { padding: 3px 10px; border-radius: 999px; background: var(--deck); color: var(--foam); }
+  .card-time { margin-left: auto; color: var(--fog); font-variant-numeric: tabular-nums; }
+  .card-title { font-family: var(--display); font-size: clamp(26px, 3vw, 32px); line-height: 1.12;
+                font-weight: 600; margin-top: 14px; letter-spacing: -.01em; }
+  .card-who { color: var(--mist); font-size: 15px; margin-top: 6px; }
+  .mini { font-size: 13px; font-weight: 600; color: var(--mist); }
+  .why { margin-top: 20px; max-width: 66ch; }
+  .why p { margin-top: 6px; font-size: 16px; line-height: 1.6; }
+  .why .why-rule { color: var(--mist); font-size: 15px; }
+  .why-rule span { font-family: var(--serif); color: var(--foam); font-size: 16px; }
+  .draft { margin-top: 20px; background: var(--deck); border-radius: 12px; padding: 14px 18px 18px; max-width: 68ch; }
+  .fields { margin-top: 6px; display: grid; gap: 2px; font-size: 14px; }
+  .fields div { display: flex; gap: 10px; }
+  .fields dt { color: var(--fog); width: 58px; flex: none; }
+  .fields dd { color: var(--mist); min-width: 0; overflow-wrap: anywhere; }
+  .draft-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rope); font-family: var(--serif);
+                font-size: 17px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .effect { margin-top: 14px; font-size: 15px; color: var(--mist); max-width: 66ch; }
+  .leftout { margin-top: 22px; max-width: 66ch; }
+  .leftout ul { margin-top: 6px; }
+  .leftout li { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid var(--rope); font-size: 15px; color: var(--mist); }
+  .leftout li:first-child { border-top: 0; }
+  .lo-n { flex: none; width: 20px; color: var(--foam); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .lo-what { min-width: 0; }
+  .lo-changed { display: block; margin-top: 2px; font-size: 13px; color: var(--brass); }
+  .lo-was { color: var(--fog); text-decoration: line-through; text-decoration-color: rgba(239, 140, 134, .8); }
+  .lo-waiting { color: var(--sky); }
+
+  .actionbar { margin-top: 16px; padding: 14px 18px 18px; border-top: 1px solid var(--rope); }
+  @media (min-width: 768px) { .actionbar { padding: 16px 30px 22px; } }
+  .status { font-size: 14px; color: var(--fog); margin-bottom: 12px; max-width: 64ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-approve { flex: 1 1 100%; background: var(--brass); color: var(--brass-ink); }
+  .btn-approve:hover { background: #EDC873; }
+  .btn-hold { flex: 1 1 0; color: var(--sky); box-shadow: inset 0 0 0 1.5px rgba(147, 190, 218, .45); }
+  .btn-hold:hover { background: rgba(147, 190, 218, .08); }
+  .btn-kill { flex: 1 1 0; color: var(--coral); box-shadow: inset 0 0 0 1.5px rgba(239, 140, 134, .4); }
+  .btn-kill:hover { background: rgba(239, 140, 134, .08); }
+  @media (min-width: 520px) {
+    .btn-approve { flex: 0 1 auto; min-width: 190px; }
+    .btn-hold, .btn-kill { flex: 0 1 auto; min-width: 120px; }
+  }
+  .result-line { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5; margin-bottom: 14px; max-width: 62ch; }
+  .result-line svg { flex: none; margin-top: 3px; }
+  .o-approved { color: var(--brass); }
+  .o-held { color: var(--sky); }
+  .o-killed { color: var(--coral); }
+  .result-line span { color: var(--foam); }
+
+  .foot { margin-top: 48px; font-size: 13px; color: var(--fog); max-width: 72ch; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .talk-btn, .hold-pill, .bars i { transition: none; }
+    .btn:active:not(:disabled), .talk-btn.is-live, .hold-pill.is-live { transform: none; }
+    .rule.is-new { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+        <path d="M2.5 8.5h21l-5 7.5h-11z" fill="#E5BC5C"/>
+        <path d="M11.6 16h2.8l-.6 8h-1.6z" fill="#E5BC5C"/>
+        <path d="M0.5 12.25h25" stroke="#0F1F22" stroke-opacity=".6" stroke-width="1.25"/>
+      </svg>
+      <span class="wordmark">Keel</span>
+    </div>
+    <p class="demo-tag">Prototype. No microphone, every name is invented, and nothing on this page sends.</p>
+  </header>
+
+  <main class="wrap">
+    <div class="layout">
+
+      <!-- ===================================================== talk column -->
+      <section class="talk-col" aria-labelledby="headline">
+        <h1 id="headline" class="headline" tabindex="-1">Tell Keel how you work.</h1>
+        <p class="lede">Talk for two or three minutes: who matters, what's urgent, what to ignore, how you write, and what else to watch. Keel writes it down as rules you can read and change.</p>
+
+        <div class="talk">
+          <button id="talk-btn" class="talk-btn" type="button" aria-labelledby="talk-label" aria-describedby="talk-hint talk-note">
+            <svg class="mic" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+            <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <svg class="done-ico" width="36" height="36" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>
+          </button>
+          <div class="talk-side">
+            <p id="talk-label" class="talk-label">Hold to talk</p>
+            <p id="talk-hint" class="talk-hint">Let go to pause. Tap once to play it hands-free.</p>
+          </div>
+        </div>
+
+        <section id="transcript" class="transcript" aria-labelledby="tr-title" hidden>
+          <div class="tr-head">
+            <h2 id="tr-title" class="tr-title">Your setup</h2>
+            <span id="tr-clock" class="tr-clock">0:00 of 2:35</span>
+            <span class="tr-rate" aria-label="Played at 8 times speed">8x</span>
+          </div>
+          <div id="tr-scroll" class="tr-scroll">
+            <ol id="tr-list"></ol>
+          </div>
+          <div id="tr-done" class="tr-done" hidden>
+            <p id="tr-done-text"></p>
+            <button type="button" class="text-btn" data-action="read-rules">Read the rules</button>
+          </div>
+        </section>
+
+        <p id="talk-note" class="talk-note">There's no microphone in this prototype. Holding plays a sample setup from Rae Calder, an invented founder, at 8x speed.</p>
+        <button id="skip-btn" type="button" class="text-btn" data-action="skip">Show it all at once</button>
+
+        <div id="type-box" class="type-box">
+          <label class="field-label" for="type-text">Or type it</label>
+          <textarea id="type-text" class="input" rows="3" placeholder="Who matters, what's urgent, what to ignore, how you write"></textarea>
+          <div class="type-row">
+            <button id="type-go" type="button" class="btn btn-quiet" data-action="type-go" disabled>Write my rules</button>
+            <span class="type-note">What you type stays on this page.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================== rules column -->
+      <div class="rules-col">
+        <section id="rules" aria-labelledby="rules-title">
+          <h2 id="rules-title" class="section-title" tabindex="-1">The rules Keel wrote</h2>
+          <p id="rules-sub" class="section-sub">They show up here as you talk.</p>
+          <div class="always">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+            <div>
+              <p class="always-text">Nothing goes out until you approve it.</p>
+              <p class="always-meta">Always on. This one can't be edited.</p>
+            </div>
+          </div>
+          <div id="groups" class="groups"></div>
+        </section>
+
+        <section id="change" class="block" aria-labelledby="change-title" hidden>
+          <h2 id="change-title" class="section-title">Change a rule</h2>
+          <p class="section-sub">Hold and say it, any time. Try "stop showing me recruiters."</p>
+          <div class="hold-row">
+            <button id="change-btn" type="button" class="hold-pill" aria-labelledby="change-label" aria-describedby="change-hint">
+              <svg class="ico mic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+              <span class="ico bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span id="change-label">Hold to change a rule</span>
+            </button>
+            <p id="change-said" class="said" hidden>You said <q id="change-said-q"></q></p>
+          </div>
+          <p id="change-hint" class="sr-only">Plays a scripted request: stop showing me recruiters.</p>
+
+          <div class="change-type">
+            <label class="field-label" for="change-text">Or type a change</label>
+            <div class="inline-row">
+              <input id="change-text" class="input" type="text" placeholder="Stop showing me recruiters" autocomplete="off" enterkeyhint="done">
+              <button id="change-go" type="button" class="btn btn-quiet" data-action="change-go" disabled>Change it</button>
+            </div>
+          </div>
+
+          <div id="change-result" class="change-result" role="status" hidden>
+            <p id="change-result-text"></p>
+            <button id="change-see" type="button" class="text-btn" data-action="see-change">See the change</button>
+          </div>
+        </section>
+
+        <section id="queue" class="block" aria-labelledby="queue-title" hidden>
+          <h2 id="queue-title" class="section-title">Today's queue, under these rules</h2>
+          <p class="section-sub">One decision is drafted. Change a rule above and this card follows it.</p>
+          <div class="panel">
+            <article class="card" aria-labelledby="card-title">
+              <div class="card-head"><span class="kind">Reply</span><span>Urgent</span><span class="card-time">7:40 am</span></div>
+              <h3 id="card-title" class="card-title">Reply to Ines Halvorsen</h3>
+              <p class="card-who">Ines Halvorsen, partner at Fabrikam Capital</p>
+
+              <div class="why">
+                <h4 class="mini">Why it's here</h4>
+                <p>Ines asked on Monday for the updated data room and a call before her Friday partner meeting.</p>
+                <p class="why-rule">Your rule: <span id="q-rule"></span></p>
+              </div>
+
+              <section class="draft" aria-label="Drafted reply">
+                <h4 class="mini">Drafted reply</h4>
+                <dl class="fields">
+                  <div><dt>To</dt><dd>ines@fabrikam.example</dd></div>
+                  <div><dt>Subject</dt><dd>Re: Lumen Pantry, next steps</dd></div>
+                </dl>
+                <p class="draft-body">Hi Ines,
+
+Here is the updated data room, with October numbers added:
+dataroom.lumen.example/fabrikam
+
+I'll send the customer list by Wednesday at noon. Thursday at 2:30 pm works for a 30-minute call.
+
+Rae</p>
+              </section>
+              <p class="effect">Drafted to your rules: short, signed Rae, the link on its own line, and it says what you're sending and by when.</p>
+
+              <div class="leftout">
+                <h4 class="mini">Kept out of this queue</h4>
+                <ul id="q-leftout"></ul>
+              </div>
+            </article>
+
+            <div class="actionbar">
+              <div id="q-open">
+                <p class="status">Approve opens it in your mail app to send. Hold brings it back tomorrow at 8:00 am. Kill throws the draft away.</p>
+                <div class="actions">
+                  <button type="button" class="btn btn-approve" data-action="decide" data-o="approved">
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>Approve
+                  </button>
+                  <button type="button" class="btn btn-hold" data-action="decide" data-o="held" aria-label="Hold until tomorrow, 8:00 am">
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.75"/><path d="M8 5v3.25l2 1.25"/></svg>Hold
+                  </button>
+                  <button type="button" class="btn btn-kill" data-action="decide" data-o="killed" aria-label="Kill this draft">
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>Kill
+                  </button>
+                </div>
+              </div>
+              <div id="q-done" hidden>
+                <p id="q-result" class="result-line" tabindex="-1"></p>
+                <div class="actions">
+                  <button type="button" class="btn btn-quiet" data-action="undo-decision">Undo</button>
+                  <button type="button" class="btn btn-quiet" data-action="reset">Start over</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="announce" class="sr-only" aria-live="polite"></div>
+
+    <footer class="foot">
+      Keel prototype for the Pitch Council. Rae Calder, Lumen Pantry and everyone else on this page are invented, and every
+      address is on the reserved .example domain. There is no microphone and no speech service: the setup is a script played
+      back fast, and anything you type is sorted by keyword on this page, not sent anywhere. Stripe and Slack are named only
+      as examples of tools Keel would need to connect; nothing connects. This page makes no network calls.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ data
+     Everything is invented. Timestamps are where the sample founder said it,
+     in seconds into a 2 min 35 s setup. */
+
+  var RATE = 8;
+  var TOTAL = 155;
+  var REDUCED = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var GROUPS = [
+    { id: 'urgent', label: 'Urgent', sub: 'Goes to the top of your queue.' },
+    { id: 'ignore', label: 'Ignore', sub: 'Kept out of your queue.' },
+    { id: 'drafts', label: 'How drafts sound', sub: 'Every draft follows these.' },
+    { id: 'watch', label: 'Also watch', sub: 'Work beyond mail. Some of it needs a tool connected.' }
+  ];
+  var GROUP_LABEL = {};
+  GROUPS.forEach(function (g) { GROUP_LABEL[g.id] = g.label; });
+
+  var TOOLS = {
+    stripe: {
+      name: 'Stripe',
+      scope: 'Read only: invoices',
+      ask: 'one permission: read invoices',
+      can: 'It could see who owes you and how late they are.',
+      cannot: 'It could not charge a card, issue a refund or email a customer.'
+    },
+    slack: {
+      name: 'Slack',
+      scope: 'Read only: #support (channels:history)',
+      ask: 'channels:history, which reads messages only in channels you add Keel to',
+      can: "You'd add it to #support and nowhere else.",
+      cannot: 'It could not post or read anything else.'
+    }
+  };
+
+  var RECRUITER_AFTER = "Recruiters: don't show them at all. Leave them unread in Gmail, and don't draft replies.";
+
+  var SEGMENTS = [
+    { t: 0, text: "Okay. I run Lumen Pantry. We're twelve people, we sell restock software to independent grocers, and I'm raising a seed round, so that's most of my week right now.", rules: [] },
+    { t: 14, text: "Urgent is any investor I'm actively talking to. Right now that's Fabrikam Capital, so Ines Halvorsen and anyone else there. If they ask for something, I want it in front of me the same morning.",
+      rules: [{ id: 'u1', group: 'urgent', text: 'Anyone at Fabrikam Capital, Ines Halvorsen included: in front of you the same morning.' }] },
+    { t: 31, text: "Also urgent: my team, when they're stuck. Mostly Dev and Mara. If one of them says blocked, or waiting on me, that goes straight to the top.",
+      rules: [{ id: 'u2', group: 'urgent', text: "Dev or Mara says they're blocked or waiting on you: straight to the top." }] },
+    { t: 44, text: "And anything going out with my name on it. A press quote, a deck someone's forwarding, a post that tags me. I read those before anything else.",
+      rules: [{ id: 'u3', group: 'urgent', text: 'Anything going out with your name on it, like a press quote, a forwarded deck or a post that tags you: you read it first.' }] },
+    { t: 58, text: "Things to ignore. Newsletters, unless I've actually opened that one this month. Conference invites, unless I've replied to the organizer before. Cold sales pitches, always.",
+      rules: [
+        { id: 'i1', group: 'ignore', text: "Newsletters, unless you've opened that one in the last 30 days." },
+        { id: 'i2', group: 'ignore', text: "Conference invites, unless you've replied to the organizer before." },
+        { id: 'i3', group: 'ignore', text: 'Cold sales pitches. Always.' }
+      ] },
+    { t: 72, text: "Recruiters, I don't need them pushed at me, but I do look on Fridays. Put those in a roundup.",
+      rules: [{ id: 'i4', group: 'ignore', text: "Recruiters: don't push them. Save them for a Friday roundup." }] },
+    { t: 83, text: "How I write. Short. First name, and sign it Rae. No \"hope this finds you well,\" no exclamation marks. Links go on their own line.",
+      rules: [
+        { id: 'd1', group: 'drafts', text: 'Short. Open with their first name and sign it Rae.' },
+        { id: 'd2', group: 'drafts', text: 'No "hope this finds you well", and no exclamation marks.' },
+        { id: 'd3', group: 'drafts', text: 'Links go on their own line.' }
+      ] },
+    { t: 97, text: "If I'm saying no, say no in the first sentence and offer one other option. Investors get full sentences, and always say what I'm sending and by when.",
+      rules: [
+        { id: 'd4', group: 'drafts', text: 'A no goes in the first sentence, with one other option.' },
+        { id: 'd5', group: 'drafts', text: "Investors get full sentences, and say what you're sending and by when." }
+      ] },
+    { t: 112, text: "Other things to watch. Invoices. If a customer is more than ten days late, draft me a nudge. That lives in Stripe, not in email.",
+      rules: [{ id: 'w1', group: 'watch', text: 'A customer invoice more than 10 days late: draft a nudge.', needs: 'stripe' }] },
+    { t: 126, text: "Board meetings. A week before one, tell me what the deck is still missing.",
+      rules: [{ id: 'w2', group: 'watch', text: 'A board meeting is 7 days out: list what the deck is still missing.', uses: 'Uses Google Calendar, already connected, read only.' }] },
+    { t: 134, text: "And Slack, but only the support channel. If a customer posts there and nobody's answered in an hour, I want to know. Not the rest of Slack.",
+      rules: [{ id: 'w3', group: 'watch', text: 'A customer post in Slack #support with no answer after an hour: tell you. Ignore the rest of Slack.', needs: 'slack' }] },
+    { t: 148, text: "That's it, I think. Don't send anything without me. I'll tap.", rules: [],
+      note: 'Already true: nothing goes out until you approve it.' }
+  ];
+  SEGMENTS.forEach(function (s, i) {
+    var end = i + 1 < SEGMENTS.length ? SEGMENTS[i + 1].t : TOTAL;
+    s.dur = (end - s.t) * 0.88;
+    s.words = s.text.split(' ');
+  });
+  var SAMPLE_COUNT = SEGMENTS.reduce(function (n, s) { return n + s.rules.length; }, 0);
+
+  var CHANGE_SCRIPT = 'Stop showing me recruiters.';
+  var CHANGE_WORDS = CHANGE_SCRIPT.split(' ');
+  var CHANGE_TOTAL = 1.8;
+
+  /* --------------------------------------------------------------- helpers */
+
+  function $(id) { return document.getElementById(id); }
+  function now() { return performance.now(); }
+  function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === 'class') el.className = v;
+        else if (k === 'text') el.textContent = v;
+        else if (k === 'svg') el.innerHTML = v; /* static icon strings only, never user text */
+        else el.setAttribute(k, v === true ? '' : String(v));
+      });
+    }
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined || c === false) return;
+      el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return el;
+  }
+
+  var SVG_OPEN = '<svg width="WIDTH" height="WIDTH" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+  var ICON_PATHS = {
+    check: '<path d="M3.5 8.5l3 3 6-7"/>',
+    clock: '<circle cx="8" cy="8" r="5.75"/><path d="M8 5v3.25l2 1.25"/>',
+    x: '<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>',
+    pen: '<path d="M10.5 3.25l2.25 2.25-7 7H3.5v-2.25z"/>',
+    plug: '<path d="M6 2.5v3M10 2.5v3M4.5 5.5h7V8a3.5 3.5 0 0 1-7 0zM8 11.5v2"/>'
+  };
+  function icon(name, size) {
+    var span = document.createElement('span');
+    span.style.display = 'contents';
+    span.innerHTML = SVG_OPEN.replace(/WIDTH/g, String(size || 16)) + ICON_PATHS[name] + '</svg>';
+    return span;
+  }
+
+  var announceEl = $('announce');
+  function announce(msg) {
+    announceEl.textContent = '';
+    window.setTimeout(function () { announceEl.textContent = msg; }, 40);
+  }
+
+  function scrollToEl(el, block) {
+    el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: block || 'start' });
+  }
+
+  /* ------------------------------------------------------- hold-to-talk
+     Press and hold plays while held and pauses on release. A short tap
+     (under 300 ms) latches: it plays hands-free until the next tap. Space
+     and Enter behave like a press. A click with no pointer or key press
+     before it (a screen reader double-tap) toggles. */
+
+  function HoldTalk(btn, opts) {
+    var self = this;
+    this.btn = btn;
+    this.o = opts;
+    this.vt = 0;
+    this.state = 'idle';
+    this.pressAt = 0;
+    this.swallow = false;
+    this.lastInput = -1e9;
+    this.raf = 0;
+    this.lastFrame = 0;
+
+    btn.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      try { btn.setPointerCapture(e.pointerId); } catch (err) { /* older engines */ }
+      self.lastInput = now();
+      self.press();
+    });
+    btn.addEventListener('pointerup', function () { self.lastInput = now(); self.release(false); });
+    btn.addEventListener('pointercancel', function () { self.lastInput = now(); self.release(true); });
+    btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      e.preventDefault();
+      if (e.repeat) return;
+      self.lastInput = now();
+      self.press();
+    });
+    btn.addEventListener('keyup', function (e) {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      e.preventDefault();
+      self.lastInput = now();
+      self.release(false);
+    });
+    btn.addEventListener('click', function () {
+      if (now() - self.lastInput < 800) return;
+      self.toggle();
+    });
+  }
+  HoldTalk.prototype.playing = function () { return this.state === 'holding' || this.state === 'latched'; };
+  HoldTalk.prototype.set = function (s) {
+    this.state = s;
+    this.o.onState(s, this);
+    if (this.playing() && !this.raf) {
+      var self = this;
+      this.lastFrame = now();
+      this.raf = requestAnimationFrame(function (t) { self.frame(t); });
+    }
+  };
+  HoldTalk.prototype.press = function () {
+    if (this.state === 'done' || this.btn.disabled) return;
+    if (this.state === 'latched') { this.swallow = true; this.set('paused'); return; }
+    this.pressAt = now();
+    this.set('holding');
+  };
+  HoldTalk.prototype.release = function (cancelled) {
+    if (this.swallow) { this.swallow = false; return; }
+    if (this.state !== 'holding') return;
+    if (!cancelled && now() - this.pressAt < 300) this.set('latched');
+    else this.set('paused');
+  };
+  HoldTalk.prototype.toggle = function () {
+    if (this.state === 'done' || this.btn.disabled) return;
+    this.set(this.playing() ? 'paused' : 'latched');
+  };
+  HoldTalk.prototype.frame = function (t) {
+    this.raf = 0;
+    if (!this.playing()) return;
+    var dt = Math.min(100, Math.max(0, t - this.lastFrame));
+    this.lastFrame = t;
+    this.vt += (dt / 1000) * this.o.rate;
+    if (this.vt >= this.o.total) { this.finish(); return; }
+    this.o.onTick(this.vt, true);
+    var self = this;
+    this.raf = requestAnimationFrame(function (tt) { self.frame(tt); });
+  };
+  HoldTalk.prototype.finish = function () {
+    if (this.state === 'done') return;
+    if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+    this.vt = this.o.total;
+    this.o.onTick(this.vt, false);
+    this.set('done');
+    this.o.onDone(this);
+  };
+  HoldTalk.prototype.reset = function () {
+    if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+    this.vt = 0;
+    this.swallow = false;
+    this.set('idle');
+  };
+
+  var lastBars = 0;
+  function wiggle(container, live) {
+    var bars = container.querySelectorAll('.bars i');
+    if (!live || REDUCED) {
+      for (var i = 0; i < bars.length; i++) bars[i].style.height = REDUCED && live ? '55%' : '45%';
+      return;
+    }
+    var t = now();
+    if (t - lastBars < 90) return;
+    lastBars = t;
+    for (var j = 0; j < bars.length; j++) bars[j].style.height = (22 + Math.random() * 78).toFixed(0) + '%';
+  }
+
+  /* ----------------------------------------------------------------- state */
+
+  var S;
+  var seq = 0;
+  function freshState() {
+    return { rules: [], segEls: [], decision: null, lastChangeId: null };
+  }
+
+  function ruleById(id) {
+    for (var i = 0; i < S.rules.length; i++) if (S.rules[i].id === id) return S.rules[i];
+    return null;
+  }
+
+  /* --------------------------------------------------------------- groups */
+
+  var groupEls = {};
+  function buildGroups() {
+    var wrap = $('groups');
+    wrap.textContent = '';
+    GROUPS.forEach(function (g) {
+      var count = h('span', { class: 'group-count', text: '0' });
+      var list = h('ol', { class: 'rule-list', 'aria-labelledby': 'g-' + g.id });
+      var empty = h('p', { class: 'group-empty', text: 'Nothing yet.' });
+      var sec = h('section', { class: 'group', 'aria-labelledby': 'g-' + g.id }, [
+        h('div', { class: 'group-head' }, [h('h3', { class: 'group-title', id: 'g-' + g.id, text: g.label }), count]),
+        h('p', { class: 'group-sub', text: g.sub }),
+        list,
+        empty
+      ]);
+      wrap.appendChild(sec);
+      groupEls[g.id] = { list: list, count: count, empty: empty };
+    });
+  }
+
+  function refreshGroups() {
+    GROUPS.forEach(function (g) {
+      var n = S.rules.filter(function (r) { return r.group === g.id; }).length;
+      var el = groupEls[g.id];
+      el.count.textContent = String(n);
+      el.count.setAttribute('aria-label', plural(n, 'rule', 'rules'));
+      el.empty.hidden = n > 0;
+      el.list.hidden = n === 0;
+    });
+    refreshCounts();
+  }
+
+  /* ---------------------------------------------------------------- rules */
+
+  function metaText(r) {
+    var parts = [];
+    if (r.source === 'heard') parts.push('Heard at ' + fmt(r.at) + '.');
+    else if (r.source === 'typed') parts.push('You typed this.');
+    if (r.edited) parts.push('Edited by you.');
+    return parts.join(' ');
+  }
+
+  function buildRule(r) {
+    var li = h('li', { class: 'rule' + (r.fresh ? ' is-new' : ''), id: 'rule-' + r.id, tabindex: '-1' });
+    r.fresh = false;
+
+    if (r.editing) {
+      var ta = h('textarea', { class: 'input rule-input', id: 'edit-' + r.id, rows: '2', 'data-id': r.id, 'aria-label': 'Edit this rule' });
+      ta.value = r.draft;
+      li.appendChild(ta);
+      li.appendChild(h('div', { class: 'edit-actions' }, [
+        h('button', { type: 'button', class: 'btn btn-brass', 'data-action': 'save', 'data-id': r.id, text: 'Save' }),
+        h('button', { type: 'button', class: 'btn btn-quiet', 'data-action': 'cancel', 'data-id': r.id, text: 'Cancel' })
+      ]));
+      return li;
+    }
+
+    var body;
+    if (r.change) {
+      body = h('div', { class: 'diff' }, [
+        h('div', { class: 'diff-row' }, [
+          h('span', { class: 'diff-k', text: 'Before' }),
+          r.change.kind === 'new'
+            ? h('p', { class: 'diff-none', text: 'No rule.' })
+            : h('p', { class: 'diff-before', text: r.change.before })
+        ]),
+        h('div', { class: 'diff-row' }, [
+          h('span', { class: 'diff-k', text: 'Now' }),
+          h('p', { class: 'diff-after', text: r.text })
+        ])
+      ]);
+    } else {
+      body = h('p', { class: 'rule-text', text: r.text });
+    }
+
+    var edit = h('button', { type: 'button', class: 'rule-edit', 'data-action': 'edit', 'data-id': r.id, 'aria-label': 'Edit rule: ' + r.text },
+      [icon('pen', 15), 'Edit']);
+    var bodyWrap = h('div', { class: 'rule-body' }, [body]);
+    li.appendChild(h('div', { class: 'rule-main' }, [bodyWrap, edit]));
+
+    var meta = metaText(r);
+    if (r.change) {
+      var how = r.change.via === 'typed' ? 'what you typed' : 'what you said';
+      bodyWrap.appendChild(h('div', { class: 'diff-foot' }, [
+        h('span', { text: (r.change.kind === 'new' ? 'Added' : 'Changed') + ' just now, from ' + how + '.' }),
+        h('button', { type: 'button', class: 'text-btn', 'data-action': 'undo-change', 'data-id': r.id, text: 'Undo' })
+      ]));
+    } else if (meta) {
+      bodyWrap.appendChild(h('p', { class: 'rule-meta', text: meta }));
+    }
+
+    if (r.uses) bodyWrap.appendChild(h('p', { class: 'rule-meta', text: r.uses }));
+
+    if (r.needs) {
+      var tool = TOOLS[r.needs];
+      var sheetId = 'sheet-' + r.id;
+      bodyWrap.appendChild(h('p', { class: 'rule-meta is-waiting', text: 'Waiting on ' + tool.name + '. This rule stays off until you connect it.' }));
+      bodyWrap.appendChild(h('div', { class: 'needs' }, [
+        h('button', { type: 'button', class: 'chip', 'data-action': 'connect', 'data-id': r.id, 'aria-expanded': r.sheetOpen ? 'true' : 'false', 'aria-controls': sheetId },
+          [icon('plug', 16), 'Connect ' + tool.name]),
+        h('span', { class: 'scope', text: tool.scope })
+      ]));
+      var sheet = h('div', { class: 'sheet', id: sheetId }, [
+        h('p', {}, [h('strong', { text: 'Keel would ask ' + tool.name + ' for ' + tool.ask + '.' }), ' ' + tool.can + ' ' + tool.cannot]),
+        h('p', { style: 'margin-top:8px', text: "Connecting isn't part of this prototype, so this rule stays off." }),
+        h('button', { type: 'button', class: 'text-btn', 'data-action': 'connect', 'data-id': r.id, text: 'Close' })
+      ]);
+      sheet.hidden = !r.sheetOpen;
+      bodyWrap.appendChild(sheet);
+    }
+    return li;
+  }
+
+  function addRule(r) {
+    r.fresh = true;
+    S.rules.push(r);
+    groupEls[r.group].list.appendChild(buildRule(r));
+    refreshGroups();
+  }
+
+  function rerenderRule(r, focusSel) {
+    var old = $('rule-' + r.id);
+    if (!old) return;
+    var fresh = buildRule(r);
+    old.replaceWith(fresh);
+    if (focusSel) {
+      var target = fresh.querySelector(focusSel);
+      if (target) target.focus();
+    }
+    return fresh;
+  }
+
+  function removeRule(r) {
+    S.rules = S.rules.filter(function (x) { return x !== r; });
+    var el = $('rule-' + r.id);
+    if (el) el.remove();
+    refreshGroups();
+  }
+
+  /* ----------------------------------------------------------- transcript */
+
+  var trList = $('tr-list');
+  var trScroll = $('tr-scroll');
+
+  function showTranscript() { $('transcript').hidden = false; }
+
+  function ensureSeg(i) {
+    if (S.segEls[i]) return S.segEls[i];
+    var seg = SEGMENTS[i];
+    var text = h('p', { class: 'seg-text' });
+    var li = h('li', { class: 'seg' }, [h('span', { class: 'seg-time', text: fmt(seg.t) }), text]);
+    trList.appendChild(li);
+    S.segEls[i] = { li: li, text: text, shown: 0, done: false };
+    return S.segEls[i];
+  }
+
+  function wroteLine(seg) {
+    if (seg.note) return seg.note;
+    if (!seg.rules.length) return null;
+    var n = seg.rules.length;
+    var line = 'Wrote ' + plural(n, 'rule', 'rules') + ' under ' + GROUP_LABEL[seg.rules[0].group] + '.';
+    var needing = seg.rules.filter(function (r) { return r.needs; })[0];
+    if (needing) line += ' It needs ' + TOOLS[needing.needs].name + '.';
+    return line;
+  }
+
+  function stickToBottom(fn) {
+    var atBottom = trScroll.scrollTop + trScroll.clientHeight >= trScroll.scrollHeight - 32;
+    fn();
+    if (atBottom) trScroll.scrollTop = trScroll.scrollHeight;
+  }
+
+  function setupTick(vt, live) {
+    $('tr-clock').textContent = fmt(Math.min(vt, TOTAL)) + ' of ' + fmt(TOTAL);
+    stickToBottom(function () {
+      for (var i = 0; i < SEGMENTS.length; i++) {
+        var seg = SEGMENTS[i];
+        if (vt < seg.t) break;
+        var el = ensureSeg(i);
+        var frac = Math.min(1, (vt - seg.t) / seg.dur);
+        var n = Math.ceil(frac * seg.words.length);
+        if (n !== el.shown) { el.text.textContent = seg.words.slice(0, n).join(' '); el.shown = n; }
+        if (frac >= 1 && !el.done) {
+          el.done = true;
+          seg.rules.forEach(function (r) {
+            addRule({ id: r.id, group: r.group, text: r.text, original: r.text, at: seg.t, source: 'heard', needs: r.needs, uses: r.uses });
+          });
+          var line = wroteLine(seg);
+          if (line) el.li.appendChild(h('p', { class: 'seg-wrote' }, [icon('check', 14), line]));
+        }
+      }
+    });
+    wiggle(talkBtn, live);
+  }
+
+  /* --------------------------------------------------------- setup control */
+
+  var talkBtn = $('talk-btn');
+  var TALK_COPY = {
+    idle: ['Hold to talk', 'Let go to pause. Tap once to play it hands-free.'],
+    holding: ['Listening', 'Let go to pause.'],
+    latched: ['Playing hands-free', 'Tap to pause.'],
+    paused: ['Hold to keep going', null],
+    done: ['Setup done', null]
+  };
+
+  function setupState(s, ctl) {
+    var copy = TALK_COPY[s];
+    var live = s === 'holding' || s === 'latched';
+    talkBtn.classList.toggle('is-live', live);
+    talkBtn.disabled = s === 'done';
+    $('talk-label').textContent = copy[0];
+    if (s === 'paused') $('talk-hint').textContent = 'Paused at ' + fmt(ctl.vt) + '. Tap once to play it hands-free.';
+    else if (s !== 'done') $('talk-hint').textContent = copy[1];
+    if (live) showTranscript();
+    wiggle(talkBtn, live);
+    refreshCounts();
+  }
+
+  function setupDone() {
+    showTranscript();
+    $('skip-btn').hidden = true;
+    $('type-box').hidden = true;
+    $('tr-done').hidden = false;
+    $('change').hidden = false;
+    $('queue').hidden = false;
+    renderQueue();
+    refreshCounts();
+    announce('Setup done. Keel wrote ' + plural(S.rules.length, 'rule', 'rules') + '. They are listed under The rules Keel wrote.');
+  }
+
+  function refreshCounts() {
+    var n = S ? S.rules.length : 0;
+    var done = setup && setup.state === 'done';
+    var started = setup && setup.state !== 'idle';
+    $('rules-sub').textContent = done
+      ? 'Each one is plain text. Tap Edit to change the words, or change one by voice below.'
+      : started ? 'Keel has written ' + plural(n, 'rule', 'rules') + ' so far.' : 'They show up here as you talk.';
+    if (done) {
+      $('talk-hint').textContent = fmt(TOTAL).replace(':', ' min ') + ' s, played in ' + Math.round(TOTAL / RATE) + ' seconds. Keel wrote ' + plural(n, 'rule', 'rules') + '.';
+      $('tr-done-text').textContent = 'Keel wrote ' + plural(n, 'rule', 'rules') + ' from that. Read them, and change anything that is wrong.';
+    }
+  }
+
+  var setup = new HoldTalk(talkBtn, { total: TOTAL, rate: RATE, onTick: setupTick, onState: setupState, onDone: setupDone });
+
+  /* --------------------------------------------------------- type instead */
+
+  function classify(s) {
+    var t = s.toLowerCase();
+    if (/\b(ignore|skip|never show|don't show|do not show|stop showing|hide|mute|filter out|newsletters?|spam|unsubscribe)\b/.test(t)) return 'ignore';
+    if (/\b(sound|tone|write|writing|wording|sign|signature|formal|casual|exclamation|greeting|emoji|short|brief)\b/.test(t)) return 'drafts';
+    if (/\b(urgent|asap|immediately|right away|first|top|priority|important|vip|same day|same morning)\b/.test(t)) return 'urgent';
+    return 'watch';
+  }
+  function asRule(s) {
+    var m = s.match(/^(?:please\s+)?(?:stop showing me|don't show me|do not show me|hide)\s+(.+)$/i);
+    var text = m ? m[1].replace(/[.!?]+$/, '') + ": don't show them at all" : s;
+    text = text.charAt(0).toUpperCase() + text.slice(1);
+    return /[.!?]$/.test(text) ? text : text + '.';
+  }
+  function sentences(raw) {
+    return raw.split(/[\n.!?]+/).map(function (p) { return p.trim(); }).filter(function (p) { return p.length > 2; }).slice(0, 12);
+  }
+
+  function submitTyped() {
+    var input = $('type-text');
+    var raw = input.value.trim();
+    if (!raw) return;
+    showTranscript();
+    if (setup.state !== 'done') setup.finish();
+    var parts = sentences(raw);
+    var li = h('li', { class: 'seg' }, [h('span', { class: 'seg-time', text: 'Typed' }), h('p', { class: 'seg-text', text: raw })]);
+    parts.forEach(function (p) {
+      addRule({ id: 't' + (++seq), group: classify(p), text: asRule(p), original: asRule(p), source: 'typed', fresh: true });
+    });
+    li.appendChild(h('p', { class: 'seg-wrote' }, [icon('check', 14),
+      'Sorted into ' + plural(parts.length, 'rule', 'rules') + ' by keyword, marked "You typed this". This prototype doesn\'t read for meaning, so the sample rules stay in place.']));
+    trList.appendChild(li);
+    trScroll.scrollTop = trScroll.scrollHeight;
+    input.value = '';
+    refreshCounts();
+    announce('Added ' + plural(parts.length, 'rule', 'rules') + ' from what you typed.');
+  }
+
+  /* --------------------------------------------------------------- change */
+
+  var changeBtn = $('change-btn');
+  var CHANGE_COPY = {
+    idle: 'Hold to change a rule',
+    holding: 'Listening',
+    latched: 'Listening',
+    paused: 'Hold to keep going',
+    done: 'Hold to change a rule'
+  };
+
+  function changeTick(vt, live) {
+    var n = Math.min(CHANGE_WORDS.length, Math.ceil((vt / (CHANGE_TOTAL * 0.85)) * CHANGE_WORDS.length));
+    $('change-said').hidden = n === 0;
+    $('change-said-q').textContent = CHANGE_WORDS.slice(0, n).join(' ');
+    wiggle(changeBtn, live);
+  }
+  function changeState(s) {
+    var live = s === 'holding' || s === 'latched';
+    changeBtn.classList.toggle('is-live', live);
+    $('change-label').textContent = CHANGE_COPY[s];
+    wiggle(changeBtn, live);
+  }
+  var change = new HoldTalk(changeBtn, {
+    total: CHANGE_TOTAL, rate: 1, onTick: changeTick, onState: changeState,
+    onDone: function (ctl) {
+      applyRecruiters('voice');
+      window.setTimeout(function () { ctl.reset(); }, 0);
+    }
+  });
+
+  function showChangeResult(text, ruleId) {
+    S.lastChangeId = ruleId;
+    $('change-result-text').textContent = text;
+    $('change-see').hidden = !ruleId;
+    $('change-result').hidden = false;
+  }
+
+  function applyRecruiters(via) {
+    var r = ruleById('i4');
+    if (!r) { showChangeResult('There is no recruiter rule to change.', null); return; }
+    if (r.change && r.change.kind === 'changed') {
+      showChangeResult('That rule already says this. Nothing changed.', r.id);
+      return;
+    }
+    r.change = { kind: 'changed', before: r.text, via: via };
+    r.text = RECRUITER_AFTER;
+    r.editing = false;
+    r.fresh = true;
+    rerenderRule(r);
+    renderQueue();
+    showChangeResult('Keel changed 1 rule under Ignore. Today\'s queue follows it.', r.id);
+    announce('Changed the recruiter rule under Ignore. Before: ' + r.change.before + ' Now: ' + r.text);
+  }
+
+  function submitChangeTyped() {
+    var input = $('change-text');
+    var raw = input.value.trim();
+    if (!raw) return;
+    input.value = '';
+    $('change-go').disabled = true;
+    $('change-said').hidden = false;
+    $('change-said-q').textContent = raw;
+    if (/recruit/i.test(raw)) { applyRecruiters('typed'); return; }
+    var g = classify(raw);
+    var r = { id: 't' + (++seq), group: g, text: asRule(raw), original: asRule(raw), source: 'typed', change: { kind: 'new', via: 'typed' } };
+    addRule(r);
+    renderQueue();
+    showChangeResult('Keel added 1 rule under ' + GROUP_LABEL[g] + '. It sorted your words by keyword; edit the rule if it landed in the wrong group.', r.id);
+    announce('Added a rule under ' + GROUP_LABEL[g] + ': ' + r.text);
+  }
+
+  /* ---------------------------------------------------------------- queue */
+
+  var RESULT = {
+    approved: { icon: 'check', text: 'Approved. It opens in your mail app to send, with the draft filled in. This page sent nothing.' },
+    held: { icon: 'clock', text: 'Held until tomorrow, 8:00 am. It comes back to your queue then. Nothing sent.' },
+    killed: { icon: 'x', text: "Killed. The draft is gone, nothing was sent, and Keel won't raise it again." }
+  };
+
+  function renderQueue() {
+    if ($('queue').hidden) return;
+    var u1 = ruleById('u1');
+    $('q-rule').textContent = u1 ? u1.text : 'Anyone at Fabrikam Capital: in front of you the same morning.';
+
+    var rec = ruleById('i4');
+    var changed = !!(rec && rec.change && rec.change.kind === 'changed');
+    var list = $('q-leftout');
+    list.textContent = '';
+    function row(n, kids) { list.appendChild(h('li', {}, [h('span', { class: 'lo-n', text: n }), h('span', { class: 'lo-what' }, kids)])); }
+    row('6', ["newsletters you haven't opened in 30 days"]);
+    row('2', ['cold sales pitches']);
+    row('1', ["conference invite, from an organizer you've never replied to"]);
+    if (changed) {
+      row('1', ['recruiter email, from Hollis Talent: hidden and left unread in Gmail',
+        h('span', { class: 'lo-changed' }, ['Changed just now. Was: ', h('span', { class: 'lo-was', text: "saved for Friday's roundup" })])]);
+    } else {
+      row('1', ["recruiter email, from Hollis Talent: saved for Friday's roundup"]);
+    }
+    list.appendChild(h('li', {}, [h('span', { class: 'lo-n' }, [icon('clock', 15)]),
+      h('span', { class: 'lo-what lo-waiting', text: 'Invoice nudges are off until Stripe is connected.' })]));
+
+    var d = S.decision;
+    $('q-open').hidden = !!d;
+    $('q-done').hidden = !d;
+    if (d) {
+      var res = $('q-result');
+      res.textContent = '';
+      res.className = 'result-line o-' + d;
+      res.appendChild(icon(RESULT[d].icon, 18));
+      res.appendChild(h('span', { text: RESULT[d].text }));
+    }
+  }
+
+  /* ------------------------------------------------------- click routing */
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-action]');
+    if (!t) return;
+    var a = t.getAttribute('data-action');
+    var id = t.getAttribute('data-id');
+    var r = id ? ruleById(id) : null;
+
+    if (a === 'skip') { showTranscript(); setup.finish(); return; }
+    if (a === 'type-go') { submitTyped(); return; }
+    if (a === 'read-rules') { scrollToEl($('rules-title')); $('rules-title').focus({ preventScroll: true }); return; }
+    if (a === 'change-go') { submitChangeTyped(); return; }
+    if (a === 'see-change') {
+      var el = S.lastChangeId && $('rule-' + S.lastChangeId);
+      if (el) { scrollToEl(el, 'center'); el.focus({ preventScroll: true }); }
+      return;
+    }
+    if (a === 'decide') {
+      S.decision = t.getAttribute('data-o');
+      renderQueue();
+      $('q-result').focus();
+      announce(RESULT[S.decision].text);
+      return;
+    }
+    if (a === 'undo-decision') {
+      S.decision = null;
+      renderQueue();
+      var first = document.querySelector('#q-open .btn-approve');
+      if (first) first.focus();
+      return;
+    }
+    if (a === 'reset') { resetAll(); return; }
+
+    if (!r) return;
+    if (a === 'edit') {
+      r.editing = true;
+      r.draft = r.text;
+      var li = rerenderRule(r);
+      var ta = li && li.querySelector('textarea');
+      if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+      return;
+    }
+    if (a === 'save') { saveRule(r); return; }
+    if (a === 'cancel') { r.editing = false; rerenderRule(r, '.rule-edit'); return; }
+    if (a === 'connect') {
+      r.sheetOpen = !r.sheetOpen;
+      rerenderRule(r, r.sheetOpen ? '.sheet .text-btn' : '.chip');
+      return;
+    }
+    if (a === 'undo-change') {
+      if (r.change && r.change.kind === 'new') {
+        removeRule(r);
+        showChangeResult('Undone. That rule is gone.', null);
+      } else if (r.change) {
+        r.text = r.change.before;
+        r.change = null;
+        rerenderRule(r, '.rule-edit');
+        showChangeResult('Undone. The recruiter rule is back the way it was.', r.id);
+      }
+      renderQueue();
+      announce('Change undone.');
+    }
+  });
+
+  function saveRule(r) {
+    var ta = $('edit-' + r.id);
+    var next = (ta ? ta.value : r.draft).replace(/\s+/g, ' ').trim();
+    r.editing = false;
+    if (next && next !== r.text) {
+      r.text = next;
+      r.edited = true;
+      announce('Rule saved.');
+    }
+    rerenderRule(r, '.rule-edit');
+    renderQueue();
+  }
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.id === 'type-text') $('type-go').disabled = !t.value.trim();
+    else if (t.id === 'change-text') $('change-go').disabled = !t.value.trim();
+    else if (t.classList.contains('rule-input')) { var r = ruleById(t.getAttribute('data-id')); if (r) r.draft = t.value; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains('rule-input')) {
+      var r = ruleById(t.getAttribute('data-id'));
+      if (!r) return;
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); saveRule(r); }
+      else if (e.key === 'Escape') { e.preventDefault(); r.editing = false; rerenderRule(r, '.rule-edit'); }
+    } else if (t.id === 'change-text' && e.key === 'Enter') {
+      e.preventDefault(); submitChangeTyped();
+    } else if (t.id === 'type-text' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault(); submitTyped();
+    }
+  });
+
+  /* ---------------------------------------------------------------- reset */
+
+  function resetAll() {
+    S = freshState();
+    setup.reset();
+    change.reset();
+    trList.textContent = '';
+    $('tr-clock').textContent = '0:00 of ' + fmt(TOTAL);
+    $('transcript').hidden = true;
+    $('tr-done').hidden = true;
+    $('skip-btn').hidden = false;
+    $('type-box').hidden = false;
+    $('type-text').value = '';
+    $('type-go').disabled = true;
+    $('change').hidden = true;
+    $('queue').hidden = true;
+    $('change-result').hidden = true;
+    $('change-said').hidden = true;
+    $('change-text').value = '';
+    $('change-go').disabled = true;
+    buildGroups();
+    refreshGroups();
+    window.scrollTo(0, 0);
+    $('headline').focus({ preventScroll: true });
+  }
+
+  S = freshState();
+  buildGroups();
+  refreshGroups();
+})();
+</script>
+</body>
+</html>

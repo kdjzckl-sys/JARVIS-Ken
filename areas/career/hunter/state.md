@@ -289,3 +289,7 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-11-07 07:09 | sourced 0 / packets 1 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 1 -->
   [daily] Clock moved, board didn't: DJ 6d / Evercore ISI S&T + ER 8d / SC 8d / SIG 9d (11259 still ESTIMATED from siblings 11148 + 11491). All closes re-read first-party. Sweep 0 net-new. No web sourcing: 33 drafted / 0 submitted. Dow Jones reviewed for the first time: NOT READY ('nobody asked me' unsupported, Primerica->WOW timeline backwards), revised once. Rilla GPA leftovers fixed. Evercore ISI S&T Stillman sentence cut. Loop Muni -> drafted-stale (owed). Brief: JARVIS/wiki/raw/agents/hunter/2026-11-07-hunter-daily.md
+
+- 2026-11-07 15:46 | sourced 0 / packets 2 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 2 -->
+  [re-fire] Claims audit by pdftotext against each attached PDF. Evercore ISI S&T (queue #2, 8d) lost 5 more Stillman Exchange / weekly-column lines in the role file and the queue copy. Loop Capital Municipal rebuilt (Stillman + WOW Brand defects, posting re-read live, CRM path corrected), reviewer NOT run. Brownstone -> drafted-stale (WOW opener on S&T attach). Queue unchanged: DJ 6d / EVR S&T + ER 8d / SC 8d / SIG 9d est. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-07-hunter-daily-refire.md
