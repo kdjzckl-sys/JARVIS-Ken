@@ -22,15 +22,15 @@ source_urls:
   - https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d05ebffe4f015ec51feda94112&id=8a7887a19fd3ba9001a01add43940fbc&source=&lang=en
   - https://reports.adviserinfo.sec.gov/reports/ADV/43098/PDF/43098.pdf
 lead_urls: []
-crm_link: ""
-packet: drafted-stale
+crm_link: "areas/network/contacts/loop-capital-recruiting.md"
+packet: drafted
 cv_variant: "S&T"
 ats: "pass (2026-10-15) - S&T page, 5,692 chars, all contact fields parse; 23.3% coverage, misses are municipal, fixed income, bond, sales and Loop nouns; none added (not on the page)"
 reviewed: "2026-10-15"
 sourced: 2026-10-09
 applied: ""
 revisit: ""
-resume_as_of: 2026-11-04
+resume_as_of: 2026-11-07
 ---
 
 # Loop Capital Markets LLC — Municipal Sales & Trading 2027 Summer Intern
@@ -48,7 +48,10 @@ and executing trades, and managing risk". Weaker hook than Taxable: he has done 
 
 ## Referral path
 
-None in CRM (grep of `areas/network/contacts/` and `alumni/`, 2026-10-09 and 2026-10-15). Cold application.
+Corrected 2026-11-07: the CRM does hold Loop contacts (the 10-09 and 10-15 greps predate both files).
+- `areas/network/contacts/loop-capital-recruiting.md`: hr@loopcapital.com, cold, first touch sent 2026-10-27 from Outlook for the Taxable seat. It's a firm inbox, so one thread covers both desks. Don't open a second one for this seat.
+- `areas/network/contacts/kevin-di-russa.md`: MD, Head of Taxable Sales, Trading and Syndicate. Cold, sourced for the Taxable seat. That file records that Loop's people page names **Mark Grimmig** as head of municipal sales. He isn't in the CRM and hasn't been gate-verified.
+- No new ask was generated this pass, because extro's unsent queue is saturated. If Kenneth wants one muni-desk touch, it's Grimmig, sourced by extro first.
 
 ## Packet
 
@@ -91,17 +94,19 @@ Expect Paycor's standard fields:
 | Cover letter / additional documents | The letter below as a PDF. If there's no cover-letter slot, attach it wherever the form takes additional documents. |
 | Address, EEO, anything else | ⚠ **YOURS**, on the day |
 
-### Cover letter (save as PDF) (~215 words)
+### Cover letter (save as PDF) (~230 words; rebuilt 2026-11-07 against the S&T PDF text)
 
 > Dear Loop Capital Recruiting Team,
 >
-> Most of my experience so far is on the sales side of a desk like yours, and I'd like to learn the trading side. As a business development intern at WOW Brand this summer I built 1,100+ individually researched outreach packets, each an invite email and a call script grounded in a specific detail about that owner's business. The work taught me that a buyer listens when you bring them something specific to them. Municipal sales looks like the institutional version: the bond funds, insurance companies, hedge funds and ETFs your posting names each need the issue that fits their book.
+> I'm applying to the municipal desk because it puts rates, credit and the buyer in one seat, and the work I've done so far touches each of them separately.
 >
-> On the trading side, my closest work is a model of the Federal Reserve's reaction function: an ordered logit fitted on 36 years of FOMC decisions, scored walk-forward across 233 meetings, with 84.6% directional accuracy against a 68.7% always-hold baseline. Against the fed funds futures strip it lost. At the same false-alarm rate, the market caught 18.5 percentage points more of the Fed's actual moves. I published that result. Munis add what that model never touches: the issuer's credit and the tax treatment that decides who buys.
+> On rates, I built an ordered-logit model of the Federal Reserve's reaction function, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. I benchmarked it against the fed funds futures strip, and the market priced moves 18.5 points better at equal false-alarm cost. I published that result.
 >
-> I'm used to daily market reading. As a Stillman Exchange staff writer I publish macro and equity analysis that carries an explicit view, and I pitch investment ideas to the Hall Street Fund's investment committee.
+> On credit, as a deal-sourcing intern at Acquisition Network I worked through CIMs, P&Ls and full financial statements for 300+ lower middle-market companies, assessing earnings durability and customer concentration. Munis add what that work never touched: an issuer that is a government or a project, and the tax treatment that decides who buys.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, a rising junior next summer.
+> On the buyer, I pitch investment ideas to the Hall Street Fund's investment committee as Co-Vice President and defend them against committee challenge. Your sales team brings Loop's origination product to bond funds, insurance companies, hedge funds and ETFs, and I'd like to learn how that's done on a muni desk.
+>
+> I'm a Mathematical Finance sophomore at Seton Hall with an expected 3.8 GPA, and a rising junior next summer. The summer is full time and in person; during the academic semester I can work hybrid or remote only.
 >
 > Sincerely,
 > Kenneth Lionel
@@ -109,7 +114,7 @@ Expect Paycor's standard fields:
 ### Short-answer bank (phone screen)
 
 **Why municipal, and why apply to both desks?**
-> On the muni desk, a bond's price depends on rates, the issuer's credit and the tax treatment all at once. Loop also underwrites munis, so the desk can see an issue from origination all the way to the buyer. My outbound work at WOW was about matching a specific pitch to a specific buyer, and that's what a muni salesperson does with a new issue. I applied to both desks because I want the fixed-income division, and on this desk the sales half is the half I've actually practiced.
+> A muni's price moves on rates, the issuer's credit and the tax treatment at once, and Loop also underwrites munis, so the desk sees an issue from origination to the buyer. I've worked those inputs one at a time: a Fed model on rates, financial statements on 300+ private companies, and investment ideas pitched to a committee that pushes back. I applied to both fixed-income desks because I want the division, and each letter names its own desk.
 
 **What makes a muni different from a Treasury?** ⚠ **Learn it before the call; don't recite it from here.** The basics to be able to explain: tax-exempt interest (and why that changes who buys), general obligation versus revenue bonds, and credit that depends on a government or project rather than a corporation.
 
@@ -134,3 +139,4 @@ Expect Paycor's standard fields:
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
 - 2026-11-07 07:09 hunter daily: drafted -> drafted-stale. A short answer cites 'As a Stillman Exchange staff writer', and the S&T PDF it attaches doesn't print Stillman Exchange (same defect as Citi / Flow Traders). Undated, outside the cap. Rebuild owed.
+- 2026-11-07 re-fire hunter: Paycor Job Id 417 re-read first-party (HTTP 200): 'Municipal Sales & Trading 2027 Summer Intern', 1 opening, $22.00 - $30.00 per hour, June 7 - August 13, 2027, 'rising college Junior or Senior in Summer of 2027', no close stated. REBUILT against the S&T PDF's own text (pdftotext). Two defects, not one: the 'Stillman Exchange staff writer' line AND the WOW Brand 1,100+ opener (WOW is not on the S&T PDF either). The letter now runs on rates (FOMC, wording matched to the PDF's '18.5 points better at equal false-alarm cost'), credit (Acquisition Network 300+, with 'never touched' kept honest), and the buyer (Hall Street Fund committee). The short answer is rebuilt the same way. The referral path is corrected: two CRM files exist. drafted-stale -> drafted, resume_as_of 2026-11-07. **The fresh-context reviewer was NOT run on this rebuild.** `reviewed: 2026-10-15` refers to the superseded text, so read the letter once before pasting. Taxable goes first, unchanged.

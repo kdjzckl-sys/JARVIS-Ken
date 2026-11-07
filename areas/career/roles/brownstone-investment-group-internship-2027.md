@@ -23,7 +23,7 @@ source_urls:
   - https://www.brownstone.com/our-firm
 lead_urls: []
 crm_link: "areas/network/contacts/tony-mcdevitt.md"
-packet: drafted
+packet: drafted-stale
 cv_variant: "S&T"
 ats: "pass (2026-10-15) - S&T page, 5,692 chars, all contact fields parse; 13.3% coverage vs the join-us + firm page (bios, not a posting)"
 reviewed: "2026-10-15"
@@ -117,3 +117,4 @@ and the cover letter below saved as `Lionel, Kenneth - Cover Letter - Brownstone
 - 2026-10-28 (hunter via JARVIS): LIVE. www.brownstone.com/join-us returns 200 and still reads 'Please send a resume and cover letter to: Internships: interns@brownstone.com'. No posting, no date; closes stays rolling.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
+- 2026-11-07 re-fire hunter claims scan: drafted -> drafted-stale. The cover letter's coverage half opens on 'business development intern at WOW Brand ... 1,100+ outreach packets', and the S&T PDF it attaches doesn't print WOW Brand (pdftotext, 11-07). Undated and outside the cap. Rebuild owed: either re-angle the coverage half onto lines the S&T page prints, or Kenneth decides this seat should carry a tailored page.

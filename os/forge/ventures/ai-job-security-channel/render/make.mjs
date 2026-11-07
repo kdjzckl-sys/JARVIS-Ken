@@ -137,15 +137,32 @@ const SPEAKER = "host";
 const VOICE_TAG = `${SPEAKER}:${TALK_VERSION}`;
 const hashOf = (s) => crypto.createHash("sha256").update(`${VOICE_TAG}\n${s.vo.trim()}`).digest("hex").slice(0, 16);
 const estS = (s) => s.vo.trim().split(/\s+/).filter(Boolean).length / WPS;
+// Element times (at / until / items[].at / highlights[].at) are planned from word position at WPS words/s.
+// Real TTS reads at its own pace (the talk voice runs ~2.7-2.8 w/s), so once a section has audio, stretch
+// its times by audio/estimate. Otherwise a quicker read leaves the picture behind the voice and ends on dead air.
+const scaleT = (t, k, cap) => (typeof t === "number" ? Math.min(cap, Math.round(t * k * 100) / 100) : t);
+const retime = (els, k, cap) =>
+  els.map((e) => {
+    const o = { ...e, at: scaleT(e.at, k, cap), until: scaleT(e.until, k, cap) };
+    if (e.at === undefined) delete o.at;
+    if (e.until === undefined) delete o.until;
+    for (const key of ["items", "highlights"])
+      if (Array.isArray(e[key])) o[key] = e[key].map((x) => (x && typeof x.at === "number" ? { ...x, at: scaleT(x.at, k, cap) } : x));
+    return o;
+  });
 const buildProps = (audio, voiceNote) => {
   let from = 0;
   const sections = list.map((s, i) => {
     const a = audio[i];
-    const dur = Math.max(s.duration_s, a ? a.duration_s + TAIL_S : (s.vo.trim() ? estS(s) + TAIL_S : 0));
+    const est = s.vo.trim() ? estS(s) : 0;
+    // with real audio the section is as long as the read; without it, the planned length
+    const dur = a ? a.duration_s + TAIL_S : Math.max(s.duration_s, est ? est + TAIL_S : 0);
     const frames = Math.max(FPS, Math.ceil(dur * FPS));
+    const k = a && est > 0 ? a.duration_s / est : 1;
+    const elements = k === 1 ? s.elements : retime(s.elements, k, Math.max(0, dur - 0.1));
     // vo + vo_frames drive the burned-in captions (char-weighted timing; Gemini TTS gives no word timings)
-    const voFrames = a ? Math.round(a.duration_s * FPS) : s.vo.trim() ? Math.round(estS(s) * FPS) : 0;
-    const o = { id: s.id, pass: s.pass, from, frames, audio: a ? a.rel : null, elements: s.elements, vo: s.vo.trim(), vo_frames: Math.min(frames, voFrames) };
+    const voFrames = a ? Math.round(a.duration_s * FPS) : est ? Math.round(est * FPS) : 0;
+    const o = { id: s.id, pass: s.pass, from, frames, audio: a ? a.rel : null, elements, vo: s.vo.trim(), vo_frames: Math.min(frames, voFrames), retime: Math.round(k * 1000) / 1000 };
     from += frames;
     return o;
   });

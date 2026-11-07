@@ -450,3 +450,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-06 16:46 | close read (v3): corrected P/E mechanics (1.8 turns/+25bp, not 0.9x), energy CPI -0.53pp (arithmetic shown: -11.3% × 0.7 × 6.7%), 10Y real via TIPS BEI not 5Y5Y, AMD +4% vs prior close, 2027 NTM EPS, SOFR/futures 19pp gap at Dec 9 flagged | slug: markets-close-3
 - 2026-11-07 07:46 | premarket read: midterms moratorium + NFP +165K two-day structural overhang; AI basket partial bounce unresolved, 10Y 4.858% approaching 4.90% ceiling | slug: markets-premarket
 - 2026-11-07 15:28 | preclose read: Saturday closed — Oct NFP +165K vs ~60K consensus (2.7x beat) sets CPI Tue Nov 10 as week binary; SPX +0.31% at 7,376.86 Fri close, 10Y ~4.88%, Dec hike odds rising | slug: markets-preclose
+- 2026-11-07 15:36 | preclose read: FOMC fallback confirmed — Dec 9 hike 78.9% (ZQ futures, snapshot 10-27), AI regulation sweep worst wk since Apr 2025, CPI Tue Nov 10 is binary | slug: markets-preclose-2
