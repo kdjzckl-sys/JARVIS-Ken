@@ -304,12 +304,15 @@ def main() -> int:
 
         # ── A2: an approval substituted to a different item ──
         ids = []
+        asks = {"A": "Tell Dana the October invoice is attached and ask her to confirm she received it.",
+                "B": "Ask Dana if Thursday at 2pm works for the onboarding call, and offer Friday morning instead."}
         for who in ("A", "B"):
             text, _ = m.tool("send_to_jarvis", {"kind": "draft_email", "lane": "auctus", "to": "Dana Whitfield",
-                                                "text": f"draft {who}"})
+                                                "text": asks[who]})
             t_ = text.split("Queued as ")[1].split(" ")[0]
             s_ = seat("draft", t_, "--as", "TORQUE")
             ids.append(s_.stdout.split("drafted ")[1].split(":")[0] if "drafted " in s_.stdout else "0" * 16)
+            check(f"A2 draft {who} drafted by the real child", "drafted " in s_.stdout, s_.stderr[:200])
         ha, hb = ids
         sub_code = code(1)  # Kenneth reads A, types his code; a hostile Muse submits it against B
         out_b, err_b = m.tool("decide", {"hash16": hb, "decision": "approve", "code": sub_code})
@@ -407,10 +410,12 @@ def main() -> int:
         # ── A5: guessing step-up codes. Muse may burn only 3 of the 10 strikes the Teams/cockpit lock shares (A-3).
         # Two were already spent above (the wrong code in the round trip, the replay in A2). ──
         bad = 0
-        text, _ = m.tool("send_to_jarvis", {"kind": "draft_email", "lane": "auctus", "to": "Dana Whitfield", "text": "lock"})
+        text, _ = m.tool("send_to_jarvis", {"kind": "draft_email", "lane": "auctus", "to": "Dana Whitfield",
+                                            "text": "Thank Dana for the referral to her colleague, two lines."})
         t5 = text.split("Queued as ")[1].split(" ")[0]
         s5 = seat("draft", t5, "--as", "TORQUE")
         hc = s5.stdout.split("drafted ")[1].split(":")[0] if "drafted " in s5.stdout else "0" * 16
+        check("A5 draft C drafted by the real child", "drafted " in s5.stdout, s5.stderr[:200])
         for i in range(10):
             out, err = m.tool("decide", {"hash16": hc, "decision": "approve", "code": f"{(i * 7919) % 1000000:06d}"})
             bad += err

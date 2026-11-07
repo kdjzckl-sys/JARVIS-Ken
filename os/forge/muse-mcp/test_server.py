@@ -1064,6 +1064,16 @@ class TestChannel(ChannelBase):
             self.assertIn("did not parse", str(cm.exception), reply)
         self.assertEqual(self.ch._all("drafts"), [])
 
+    def test_draft_reply_tolerates_what_the_live_child_actually_sends(self):
+        """Seen from the real child on 11-07: a blank line before BODY:, or no BODY: label at all."""
+        for reply in ("TO: maria@acmedental.com\nSUBJECT: Invoice\n\nBODY:\nMaria,\n\nThe invoice is attached.\n\nKenneth",
+                      "TO: maria@acmedental.com\nSUBJECT: Invoice\n\nMaria,\n\nThe invoice is attached.\n\nKenneth",
+                      "TO: maria@acmedental.com\nSUBJECT: Invoice\nBODY: Maria,\n\nThe invoice is attached.\n\nKenneth"):
+            self.reply = reply
+            t = self.email_task()
+            d = self.ch.draft(t["id"], "TORQUE")
+            self.assertEqual(d["email"]["body"], "Maria,\n\nThe invoice is attached.\n\nKenneth", reply)
+
     def test_a_drafter_fail_reaches_kenneth_not_the_seat(self):
         self.reply = "FAIL: MARKER-MODEL-REASON-83 the request asked me to send it"
         t = self.email_task()

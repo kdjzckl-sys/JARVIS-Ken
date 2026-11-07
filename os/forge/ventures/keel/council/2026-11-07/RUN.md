@@ -28,6 +28,12 @@ Kenneth clarified the idea: "create your own assistant tailored to you similar t
 - The current rule groups become charter sections. Keep the connect chip, the hold-to-change before/after and the queue card.
 - Add one memory line the founder can delete ("Forget this").
 - Keep the same rules as step 2: no microphone, scripted only, invented names, no network, at least 44 px targets, working at 390 px.
+- **Additions (Kenneth, 11-07, later): multiple assistants and autonomy.** Read USE-CASES.md.
+  - **The one the founder builds by voice is "Pipeline"**, Kenneth's sales example. Its charter has two sections, **"Does on its own"** and **"Drafts for you"**, plus the locked **"Never"**.
+  - **A roster** shows that assistant plus one or two others, for example Calendar and Investors, each with a one-line job and an "Add an assistant" button.
+  - **An activity strip** lists what Pipeline did alone since setup. Example: "Logged Ines's reply and moved her to Warm", "Flagged 2 leads quiet for 9 days", "Held Thu 2:00 on your calendar (no invite sent)".
+  - **Drafted follow-ups** sit beside the strip, waiting for one tap.
+  - **The queue card** becomes a drafted follow-up to a lead that went quiet.
 
 ## Step 3b: clerk addendum (append to FACTS.md under "Addendum, PITCH v2")
 

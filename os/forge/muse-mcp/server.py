@@ -875,7 +875,11 @@ def run_drafter(system: str, prompt: str) -> str:
     return str(j.get("result") or "")
 
 
-_REPLY_EMAIL_RX = re.compile(r"\ATO:[ \t]*(?P<to>[^\n]+)\nSUBJECT:[ \t]*(?P<subject>[^\n]+)\nBODY:[ \t]*\n(?P<body>.*\S.*)\Z", re.S)
+# TO first, SUBJECT second, then the body. The live child (11-07 e2e) sometimes leaves a blank line before BODY: or drops
+# the label, so both are tolerated. A chatty preamble, a code fence, or a missing TO or SUBJECT still fails, and the body
+# can never be the bare label itself.
+_REPLY_EMAIL_RX = re.compile(r"\ATO:[ \t]*(?P<to>[^\n]+)\nSUBJECT:[ \t]*(?P<subject>[^\n]+)\n(?:[ \t]*\n)*"
+                             r"(?:BODY:[ \t]*(?:\n(?:[ \t]*\n)*)?)?(?P<body>(?!BODY:).*\S.*)\Z", re.S)
 _REPLY_FAIL_RX = re.compile(r"\AFAIL:[ \t]*(?P<why>[^\n]{1,300})\Z")
 
 
