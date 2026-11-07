@@ -1,0 +1,7 @@
+# Keel council 2026-11-07: seal log
+
+Each vote file is hashed, moved byte-exact into .sealed-2026-11-07/, and re-hashed before the next seat runs.
+
+| file | sealed at | sha256 pre | sha256 post | equal |
+|---|---|---|---|---|
+| r1-graham.md | 2026-11-07 17:29:36 | fd533320cf8794a9ef56a9ab32d9c248fb11a730c49d4146c71e6ed0356a198f | fd533320cf8794a9ef56a9ab32d9c248fb11a730c49d4146c71e6ed0356a198f | yes |
