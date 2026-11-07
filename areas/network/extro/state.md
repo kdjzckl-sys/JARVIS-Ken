@@ -1184,4 +1184,31 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   unchanged — a reschedule, not a new send-ready message).** Nothing sent, queued, scheduled, or
   automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/`
   untouched. Files written: `ryan-logan.md`, `goals/network-outreach.md` (this addendum), this file.
+- 2026-11-07 (goal-run, 2nd invocation today) — No checklist box open (12/12). Gate re-run
+  independently: `powershell ... network-outreach.ps1` → `people=822/20 PASS (contacts=690
+  alumni=132), draftsToday=0/2 FAIL`, unchanged from the 01:16 ET entry above. `connect/queue.json`
+  still stamped `generated: 2026-11-06T09:57:53`, already fully checked across several prior
+  entries — re-sweeping it would be the padding les-00071 bans. Checked for files newer than the
+  last checkpoint (`find areas/network/contacts -newermt "2026-11-07 01:16"`): only `ryan-logan.md`,
+  which is the fix the entry above already made — no new ground. Instead read the three other files
+  from the 11-06 17:49 batch not yet individually audited for lesson compliance beyond les-00076
+  (`allan-garcia.md`, `danielle-zanzalari.md`, `zeena-bazzaz.md`). Found a real, previously-unflagged
+  defect in `allan-garcia.md`: its 2026-11-06 touchpoint logged a `score.py --stdin` verdict of
+  **REWRITE** (ANCHOR flag, "cannot judge: no facts on file for this recipient") with no
+  disposition — left ambiguous whether a draft scheduled to send Mon 2026-11-09 actually needed
+  rewriting. Read `os/career/outreach/score.py` directly (lines 362-394): `anchor_judgeable` is
+  always `false` under `--stdin` because that mode has no contact file to check a fact against —
+  it is a mode limitation, not a finding that the draft lacks a checkable fact. Verified the
+  draft's actual anchor (BBVA CIB's H1 2026 record revenue) against its cited source
+  (bbva.com/en/economy-and-finance/bbva-cib-closes-the-first-half-of-2026-with-record-revenues...)
+  and against `denzel-boateng.md`, which cites the identical fact and source — confirmed real and
+  recipient-relevant (Allan works inside BBVA's Institutional Client Group). Same flag class
+  already dismissed, with explanation, on `zeena-bazzaz.md`'s own entry; `allan-garcia.md` was the
+  one file in the batch where the dismissal had never been written down. **This is a real verified
+  increment — resolving an ambiguous, unexplained gate-verdict log entry on a draft 2 days from its
+  planned send date, not a new checklist box (none open) and not a new draft (`draftsToday` still
+  0/2 — a clarifying annotation on an existing draft, not a rewrite or a new send-ready message).**
+  Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `allan-garcia.md`,
+  `goals/network-outreach.md` (this addendum), this file.
 <!-- draft-count: 0 -->

@@ -3,7 +3,18 @@
 import { Fragment, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BULB_D, FIN_D, WATERLINE_RECT } from "@/lib/brand/icons";
 import { findClaims, unseenClaims } from "@/lib/claims";
-import { chipText, effectSuffix, handoffChip, handoffEffect, handoffWaitingLine, waitingLine } from "@/lib/copy";
+import { deviceHandoffPath } from "@/lib/client/device";
+import {
+  APPROVE_SUB_BY_PATH,
+  type HandoffPath,
+  chipText,
+  decidedElsewhereLine,
+  effectSuffix,
+  handoffChip,
+  handoffEffect,
+  handoffWaitingLine,
+  waitingLine,
+} from "@/lib/copy";
 import {
   type DecideResponse,
   type DecisionKind,
@@ -43,12 +54,16 @@ import { TopBar } from "./TopBar";
 
 // Product nouns from brand/BRAND.md section 4.
 const KIND_LABEL: Record<DecisionKind, string> = { reply: "Reply", calendar_move: "Calendar move", nudge: "Nudge" };
-/** Approve carries its consequence under the label, for the user's own mail and calendar. */
-const APPROVE_SUB: Record<DecisionKind, string> = {
-  reply: "Opens Gmail. You press send.",
-  nudge: "Opens Gmail. You press send.",
-  calendar_move: "Opens the event in Google Calendar. You save it.",
-};
+/**
+ * Approve carries its consequence under the label, for the user's own mail and calendar. For mail it
+ * names the path this device hands off to (lib/copy.ts APPROVE_SUB_BY_PATH): on the computer
+ * "Opens Gmail. You press send.", on a phone the Gmail app or the mail app. True for each path.
+ */
+function approveSub(kind: DecisionKind, path: HandoffPath): string {
+  return kind === "calendar_move" ? "Opens the event in Google Calendar. You save it." : APPROVE_SUB_BY_PATH[path];
+}
+/** How often a visible console asks whether the queue changed on another device (G3: within 35 s). */
+const POLL_MS = 30_000;
 const DRAFT_LABEL: Record<DecisionKind, string> = {
   reply: "Drafted reply",
   calendar_move: "Drafted note to attendees",
@@ -90,16 +105,24 @@ const OUTCOME_LABEL: Record<string, string> = {
   failed: "Failed",
 };
 
-/** What Approve handed over: the user sends from Gmail and moves the event in Google Calendar. */
-function HandoffActions({ h }: { h: HandoffLinks }) {
+/**
+ * What Approve handed over: the user sends from Gmail (or their mail app) and moves the event in
+ * Google Calendar. One brass fill: the primary link for this device's path. A phone also gets the
+ * other paths (a wrong guess still works) and always gets Copy draft. Every link was built on the
+ * server from the thread's headers (lib/send/handoff.ts); this component only chooses among them.
+ */
+function HandoffActions({ h, path, draft }: { h: HandoffLinks; path: HandoffPath; draft: string | null }) {
   const [copied, setCopied] = useState<"no" | "yes" | "failed">("no");
-  const copy = h.copyBody ? (
+  const phone = path !== "gmail-web";
+  const copyText = h.copyBody ?? (phone ? draft : null);
+  const primaryCopy = h.mode === "copy";
+  const copy = copyText ? (
     <button
       type="button"
-      className={`btn ${h.mode === "copy" ? "btn-approve" : "btn-quiet"}`}
+      className={`btn ${primaryCopy ? "btn-approve" : "btn-quiet"}`}
       onClick={async () => {
         try {
-          await navigator.clipboard.writeText(h.copyBody as string);
+          await navigator.clipboard.writeText(copyText);
           setCopied("yes");
         } catch {
           setCopied("failed");
@@ -109,30 +132,71 @@ function HandoffActions({ h }: { h: HandoffLinks }) {
       {copied === "yes" ? "Draft copied" : copied === "failed" ? "Couldn't copy: select the draft and copy it" : "Copy draft"}
     </button>
   ) : null;
+  // The primary mail link for this device. Same tab for app links (the OS hands it to the app);
+  // a new tab for Gmail's web compose so Keel stays open behind it.
+  const links: Array<{ href: string; label: string; web: boolean }> = [];
+  if (h.composeUrl) {
+    const app = path === "gmail-app" && h.androidIntentUrl ? { href: h.androidIntentUrl, label: "Open in the Gmail app", web: false } : null;
+    const mail = h.mailtoUrl ? { href: h.mailtoUrl, label: "Open in your mail app", web: false } : null;
+    const web = { href: h.composeUrl, label: phone ? "Open Gmail in the browser" : "Open in Gmail", web: true };
+    if (path === "gmail-app") links.push(...[app, mail, web].filter((x): x is NonNullable<typeof x> => !!x));
+    else if (path === "mail-app") links.push(...[mail, web].filter((x): x is NonNullable<typeof x> => !!x));
+    else links.push(web);
+  }
   return (
     <div className="actions handoff-actions">
-      {h.mode === "copy" && copy}
-      {h.composeUrl && (
-        <a className={`btn ${h.mode === "copy" ? "btn-quiet" : "btn-approve"}`} href={h.composeUrl} target="_blank" rel="noopener noreferrer">
-          Open in Gmail
+      {primaryCopy && copy}
+      {links.map((l, i) => (
+        <a
+          key={l.href}
+          className={`btn ${i === 0 && !primaryCopy ? "btn-approve" : "btn-quiet"}`}
+          href={l.href}
+          {...(l.web ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {l.label}
         </a>
-      )}
+      ))}
       {h.eventUrl && (
         <a className="btn btn-quiet" href={h.eventUrl} target="_blank" rel="noopener noreferrer">
           Open the event in Google Calendar
         </a>
       )}
-      {h.mode !== "copy" && copy}
+      {!primaryCopy && copy}
     </div>
   );
 }
 
-function fmtTime(iso: string): string {
-  return new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date(iso));
+// Times on the console are the account's zone in a fixed locale (the server renders the first view,
+// the device takes over: both must print the same string, and Keel's copy is en-US).
+function fmtTime(iso: string, timeZone: string): string {
+  return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone }).format(new Date(iso));
 }
 
-function fmtDayTime(iso: string): string {
-  return new Intl.DateTimeFormat(undefined, { weekday: "long", hour: "numeric", minute: "2-digit" }).format(new Date(iso));
+function fmtDayTime(iso: string, timeZone: string): string {
+  return new Intl.DateTimeFormat("en-US", { weekday: "long", hour: "numeric", minute: "2-digit", timeZone }).format(new Date(iso));
+}
+
+function fmtShortDayTime(iso: string, timeZone: string): string {
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone }).format(new Date(iso));
+}
+
+/** A decided status as the console's outcome styles name it. */
+function outcomeOf(status: string | null | undefined): Outcome {
+  switch (status) {
+    case "handed_off":
+      return "handed_off";
+    case "executed":
+    case "approved":
+      return "executed";
+    case "blocked":
+      return "blocked";
+    case "held":
+      return "held";
+    case "killed":
+      return "killed";
+    default:
+      return "error";
+  }
 }
 
 function partyNames(ps: Party[]): string {
@@ -154,16 +218,16 @@ function subjectOf(d: DecisionView): string {
   return d.draft.kind === "calendar_move" ? d.draft.notify.subject : d.draft.subject;
 }
 
-function effectText(d: DecisionView, me: string, executor: ExecutorName, sendEnabled: boolean): string {
+function effectText(d: DecisionView, me: string, executor: ExecutorName, sendEnabled: boolean, tz: string, path: HandoffPath): string {
   // The user's own mail or calendar: a hand-off, whatever executor is wired. Keel never sends it.
   if (d.source !== "fixture") {
     const hasNote = d.draft.kind !== "calendar_move" || (d.draft.notify.to.length > 0 && !!d.draft.notify.body);
-    return handoffEffect(d.kind, partyNames(recipientsOf(d)), hasNote);
+    return handoffEffect(d.kind, partyNames(recipientsOf(d)), hasNote, path);
   }
   let what: string;
   if (d.draft.kind === "calendar_move") {
     const { event, notify } = d.draft;
-    what = `Moves "${event.title}" from ${fmtTime(event.from.start)} to ${fmtTime(event.to.start)}${
+    what = `Moves "${event.title}" from ${fmtTime(event.from.start, tz)} to ${fmtTime(event.to.start, tz)}${
       notify.to.length ? ` and sends this note to ${partyNames(notify.to)}.` : ". No one else is invited, so no note is sent."
     }`;
   } else {

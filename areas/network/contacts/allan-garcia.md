@@ -80,6 +80,7 @@ If no reply 7 days after the actual send, stop. LinkedIn silence carries near-ze
 - 2026-10-06: Entered from the LinkedIn export (1st-degree, never messaged). LinkedIn message drafted. Nothing sent.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch), Kenneth's 10-10 BBVA order: ends in a 10-minute call ask (Thu 10/29 or Wed 11/4). Old draft's 10/20-10/21 days moved with the send. Old draft retired, not deleted. Send 10-09 -> 10-26 (a BBVA-email-free day; Denzel first 10-15). Gate vp: SEND. Nothing sent.
 - 2026-11-06 — Fixed in place (connect queue linkedin_note, open_draft): never sent; call days 10/29 + 11/4 had passed; 61 words over the 60 cap; the gate flagged the '10 minutes' ask as CLICHE. Now a one-line question with the phone call offered second (Tue 11/17 / Wed 11/18). Send Mon 11-09. Nothing sent.
+- 2026-11-07 — Resolved the unexplained REWRITE/ANCHOR verdict the 11-06 rewrite left logged with no disposition (goal-run, network-outreach). Traced it to `score.py`'s `--stdin` mode, which cannot see the contact file and always reports "cannot judge" on anchor — confirmed by reading `os/career/outreach/score.py`, not assumed. Verified the draft's BBVA H1 2026 record-revenue fact against its cited source (bbva.com) and its sibling file (`denzel-boateng.md`), same fact, same source. No rewrite needed; draft stands as SEND. Nothing sent.
 
 ## Notes
 
@@ -96,6 +97,7 @@ Hey Allan, trade finance sales inside BBVA's Institutional Client Group is a par
 
 *Length (len(), 2026-11-06):* 316 characters, 56 words (was 334 / 61 on 10-15).
 *Gate, 2026-11-06 (score.py --stdin --level vp): stdin vp 10 0% 59 2m REWRITE. Flags: * ANCHOR (cannot judge: no facts on file for this recipient): nothing here is true only of*
+*Resolved 2026-11-07: the ANCHOR flag is a `--stdin` artifact, not a real defect — `score.py` (os/career/outreach/score.py:362-394) marks `anchor_judgeable: false` ("cannot judge") whenever it is run on raw text with no contact file to check facts against; it is not a finding that the draft lacks a checkable fact. The draft does carry one: BBVA CIB's H1 2026 record revenue, sourced first-party to bbva.com (https://www.bbva.com/en/economy-and-finance/bbva-cib-closes-the-first-half-of-2026-with-record-revenues-of-e4-251-billion/), the same fact and source `denzel-boateng.md` uses, and it is specific to Allan's own employer's Institutional Client Group, not a generic line. Same dismissal already applied to this flag class on `zeena-bazzaz.md` (2026-11-06). No rewrite needed; the 2026-10-15 SEND verdict stands as the operative one. Send date 2026-11-09 unchanged.*
 *Gate, 2026-10-15 (score.py --level vp): MASS 35 / SIGNAL 84 / boilerplate 0% / SEND.*
 Call days are tied to send date 2026-10-26. If it goes out later, swap in the next Tue/Wed/Thu pair at least 4 days out before sending.
 **Follow-up:** If no reply 7 days after it actually goes out, stop. Do not nudge a VP twice on LinkedIn.

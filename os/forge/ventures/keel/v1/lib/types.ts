@@ -28,6 +28,15 @@ export interface HandoffLinks {
   copyBody: string | null;
   /** Google Calendar's own page for the event (calendar moves): the user moves it there. */
   eventUrl: string | null;
+  /**
+   * The phone paths (docs: v1/PHONE.md trap 2). Same recipients as composeUrl, every value encoded,
+   * built by the same code from the thread's headers. null where composeUrl is null.
+   *   mailtoUrl         RFC 6068 mailto: (the device's mail app; iPhone, any phone)
+   *   androidIntentUrl  intent: for the Gmail app's compose (Android Chrome), falling back to composeUrl
+   * In "copy" mode both carry To and Subject only, like composeUrl.
+   */
+  mailtoUrl?: string | null;
+  androidIntentUrl?: string | null;
 }
 
 export interface Party {

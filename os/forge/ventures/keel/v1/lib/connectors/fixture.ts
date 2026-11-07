@@ -161,6 +161,66 @@ export function demoSnapshot(user: ConnectorUser, now: Date): ConnectorSnapshot 
   };
 }
 
+/**
+ * The dev sign-in's account (rae@example.com): the demo inbox plus what "What Keel knows about you"
+ * is derived from, so the profile view, edit and delete can be exercised on any device (QA KP-07).
+ * lib/profile/derive.ts keeps a person only with sent mail to them or 2+ inbound, learns style from
+ * SENT mail only, and commitments from recurring events. So: two messages Rae sent (to Ines and to
+ * Dev), their texts, and a weekly standup she organizes, on the day BEFORE the fixture day so the
+ * calendar move and its clash are unchanged. Sign-offs are a bare name line (no "Thanks,"), so the
+ * stub's drafts read exactly as before. demoSnapshot itself is unchanged: tests count on it.
+ */
+export function devAccountSnapshot(user: ConnectorUser, now: Date): ConnectorSnapshot {
+  const base = demoSnapshot(user, now);
+  const tz = user.timezone;
+  const day = fixtureDay(now, tz);
+  const prev = addDays(day.year, day.month, day.day, -1);
+  const ago = (ms: number) => new Date(now.getTime() - ms);
+  return {
+    ...base,
+    sentMeta: [
+      {
+        externalId: "fx-sent-ines-walkthrough",
+        sentAt: ago(3 * DAY),
+        to: [{ email: "ines.halvorsen@example.com", name: "Ines Halvorsen" }],
+        subject: "Lumen Pantry walkthrough",
+      },
+      {
+        externalId: "fx-sent-dev-restock",
+        sentAt: ago(4 * DAY),
+        to: [{ email: "dev.okoro@example.com", name: "Dev Okoro" }],
+        subject: "Restock flow, round two",
+      },
+    ],
+    sentSamples: [
+      {
+        externalId: "fx-sent-ines-walkthrough",
+        sentAt: ago(3 * DAY),
+        body: "Hi Ines,\n\nThanks for the time today. The deck and the October model are in the folder I shared.\n\nRae",
+      },
+      {
+        externalId: "fx-sent-dev-restock",
+        sentAt: ago(4 * DAY),
+        body: "Hi Dev,\n\nRound two looks close. Can we keep the same room for the review?\n\nRae",
+      },
+    ],
+    events: [
+      ...base.events,
+      {
+        externalId: "fx-evt-standup-prev",
+        recurringEventId: "fx-series-standup",
+        title: "Team standup",
+        description: null,
+        start: at(prev, 9, 0, tz),
+        end: at(prev, 9, 15, tz),
+        organizerSelf: true,
+        selfResponse: "accepted",
+        attendees: [{ email: "dev.okoro@example.com", name: "Dev Okoro" }],
+      },
+    ],
+  };
+}
+
 export class FixtureConnector implements Connector {
   readonly source = "fixture" as const;
 

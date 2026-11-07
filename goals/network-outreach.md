@@ -552,6 +552,24 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
   `compass.md`/`memory.md`/`decisions/` untouched. Files written: `ryan-logan.md`,
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-07 (goal-run, 2nd invocation today).** No checklist box open
+  (12/12). Gate re-run independently: `people=822/20 PASS (contacts=690 alumni=132),
+  draftsToday=0/2 FAIL`, unchanged. `connect/queue.json` still stamped
+  `generated: 2026-11-06T09:57:53`, already fully checked — no re-sweep (les-00071). Audited the
+  remaining 11-06 17:49-batch files not yet checked beyond les-00076 and found a real defect:
+  `allan-garcia.md`'s 2026-11-06 touchpoint logged a `score.py --stdin` **REWRITE** verdict
+  (ANCHOR flag) with no disposition, left ambiguous 2 days before its planned 11-09 send. Read
+  `os/career/outreach/score.py:362-394` directly: `anchor_judgeable` is always false under
+  `--stdin` (no contact file to check a fact against) — a mode limitation, not a real defect.
+  Verified the draft's BBVA H1 2026 record-revenue anchor against its cited bbva.com source and
+  against `denzel-boateng.md`'s identical citation — real, recipient-relevant. Same flag class
+  already dismissed, with explanation, on `zeena-bazzaz.md`; `allan-garcia.md` was the one file
+  where that resolution had never been written down. **A real verified increment — resolving an
+  ambiguous, unexplained gate-verdict log entry on a draft close to its send date — not a new
+  checklist box (none open) and not a new draft (`draftsToday` still 0/2, unchanged).** Nothing
+  sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `allan-garcia.md`,
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is

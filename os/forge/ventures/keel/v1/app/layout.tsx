@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { InstallPrompt } from "@/components/InstallPrompt";
+import { PhoneShell } from "@/components/PhoneShell";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorker";
 import { BRAND, iconUrl } from "@/lib/brand/icons";
 // Brand tokens first (a byte copy of brand/tokens.css, pinned by tests/brand-ui.test.ts), then the app sheet.
@@ -37,6 +38,9 @@ export const viewport: Viewport = {
   // waterline's color (BRAND.md section 6); the page itself follows the system below it.
   themeColor: BRAND.bg,
   colorScheme: "light dark",
+  // Android Chrome: the keyboard resizes the layout viewport, so the sticky action bar rides above
+  // it with no script. iOS ignores this; components/PhoneShell.tsx measures the visual viewport there.
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -47,6 +51,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <InstallPrompt />
         <ServiceWorkerRegistrar />
+        <PhoneShell />
       </body>
     </html>
   );

@@ -86,6 +86,40 @@ export async function promptInstall(): Promise<boolean> {
   return choice.outcome === "accepted";
 }
 
+export interface HandoffSignals {
+  /** matchMedia("(pointer: coarse)"): the primary pointer is a finger. */
+  coarse: boolean;
+  /** matchMedia("(hover: hover)"): the primary pointer can hover (a mouse or trackpad). */
+  hover: boolean;
+  /** navigator.userAgentData.platform where the browser has it (Chromium), else null. */
+  platform: string | null;
+  ua: string;
+}
+
+/**
+ * Which hand-off Approve uses on this device (v1/PHONE.md trap 2). Feature detection decides
+ * phone or computer: a touch-first device with no hover is a phone. Only then does the platform
+ * pick the app: Android Chrome takes an intent: to the Gmail app (with the web compose as Chrome's
+ * own fallback), anything else touch-first takes mailto: (the device's mail app). A wrong guess
+ * still works: the hand-off panel always offers mailto:, the web compose and Copy draft as well.
+ */
+export function handoffPath(s: HandoffSignals): "gmail-web" | "gmail-app" | "mail-app" {
+  if (!s.coarse || s.hover) return "gmail-web";
+  const android = s.platform !== null ? /^android$/i.test(s.platform) : /\bAndroid\b/.test(s.ua);
+  return android ? "gmail-app" : "mail-app";
+}
+
+export function deviceHandoffPath(): "gmail-web" | "gmail-app" | "mail-app" {
+  const mm = (q: string) => typeof window.matchMedia === "function" && window.matchMedia(q).matches;
+  const uad = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData;
+  return handoffPath({
+    coarse: mm("(pointer: coarse)"),
+    hover: mm("(hover: hover)"),
+    platform: typeof uad?.platform === "string" && uad.platform ? uad.platform : null,
+    ua: navigator.userAgent,
+  });
+}
+
 /** localStorage that never throws (private mode, blocked storage): a per-device convenience only. */
 export const deviceFlag = {
   get(key: string): string | null {

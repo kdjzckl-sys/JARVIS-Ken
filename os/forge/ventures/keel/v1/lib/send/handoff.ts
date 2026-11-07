@@ -63,6 +63,31 @@ export function composeUrl(p: { to: string[]; subject: string; body: string | nu
   return `${GMAIL_COMPOSE}?${q.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
 }
 
+/**
+ * RFC 6068 mailto: for the phone hand-off. Addresses go in the path (each percent-encoded, comma
+ * separated), subject and body in the query (percent-encoded; line breaks as %0D%0A, as 6068 asks).
+ * The same `to` list as composeUrl: the caller passes the recipient-checked addresses only.
+ */
+export function mailtoUrl(p: { to: string[]; subject: string; body: string | null }): string {
+  const q: Array<[string, string]> = [["subject", p.subject]];
+  if (p.body !== null) q.push(["body", p.body.replace(/\r?\n/g, "\r\n")]);
+  return `mailto:${p.to.map((a) => encodeURIComponent(a)).join(",")}?${q.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
+}
+
+/** The Gmail app's Android package. An intent naming it opens nowhere else. */
+export const GMAIL_ANDROID_PACKAGE = "com.google.android.gm";
+
+/**
+ * An Android intent: URL (developer.chrome.com/docs/android/intents) that hands the mailto: data to the
+ * Gmail app's compose screen. Chrome launches it only from a user gesture. If Gmail is not installed,
+ * Chrome opens S.browser_fallback_url: the web compose URL (https://mail.google.com only). Every
+ * value is percent-encoded, so no field can add a ';' and smuggle in another intent extra.
+ */
+export function androidGmailIntentUrl(mailto: string, fallbackComposeUrl: string): string {
+  const rest = mailto.slice("mailto:".length);
+  return `intent:${rest}#Intent;scheme=mailto;package=${GMAIL_ANDROID_PACKAGE};S.browser_fallback_url=${encodeURIComponent(fallbackComposeUrl)};end`;
+}
+
 /** The addresses a draft may go to: whoever is in the thread's headers or the event's attendee list. */
 export function allowedRecipients(item: { kind: string; counterpart_addr: string | null; payload: Record<string, unknown> | null }): Set<string> {
   const out = new Set<string>();
@@ -113,11 +138,18 @@ export function buildHandoff(draft: Draft, allowed: ReadonlySet<string>, authuse
   if (draft.kind === "calendar_move" && !hasNote) {
     return { ok: true, links: { composeUrl: null, mode: "url", copyBody: null, eventUrl } };
   }
+  const phone = (compose: string, withBody: string | null) => {
+    const mailto = mailtoUrl({ to: addrs, subject, body: withBody });
+    return { mailtoUrl: mailto, androidIntentUrl: androidGmailIntentUrl(mailto, compose) };
+  };
   const full = composeUrl({ to: addrs, subject, body, authuser });
-  if (full.length <= MAX_COMPOSE_URL) return { ok: true, links: { composeUrl: full, mode: "url", copyBody: null, eventUrl } };
+  if (full.length <= MAX_COMPOSE_URL) {
+    return { ok: true, links: { composeUrl: full, mode: "url", copyBody: null, eventUrl, ...phone(full, body) } };
+  }
+  const bare = composeUrl({ to: addrs, subject, body: null, authuser });
   return {
     ok: true,
-    links: { composeUrl: composeUrl({ to: addrs, subject, body: null, authuser }), mode: "copy", copyBody: body, eventUrl },
+    links: { composeUrl: bare, mode: "copy", copyBody: body, eventUrl, ...phone(bare, null) },
   };
 }
 

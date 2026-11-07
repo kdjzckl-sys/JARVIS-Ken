@@ -1,6 +1,6 @@
 import { type Db, withUser } from "../db/client";
 import type { PushSender } from "../push/sender";
-import { FIXTURE_USER, FixtureConnector } from "./fixture";
+import { FIXTURE_USER, FixtureConnector, devAccountSnapshot } from "./fixture";
 import { GoogleConnector } from "./google";
 import type { Connector, ConnectorUser } from "./types";
 
@@ -25,6 +25,6 @@ export async function connectorForUser(deps: ResolverDeps, user: ConnectorUser):
     return { status: conn.rows[0]?.status ?? null, email: u.rows[0]?.email ?? null, googleSub: u.rows[0]?.google_sub ?? null };
   });
   if (r.status === "active") return new GoogleConnector({ db: deps.db, env: deps.env, fetch: deps.fetch, push: deps.push });
-  if (r.status === null && r.googleSub === null && r.email === FIXTURE_USER.email) return new FixtureConnector();
+  if (r.status === null && r.googleSub === null && r.email === FIXTURE_USER.email) return new FixtureConnector(devAccountSnapshot);
   return null;
 }
