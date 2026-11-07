@@ -411,3 +411,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-07 07:52] lambo FAILED — API budget_exhausted: budget_exhausted
 - [2026-11-07 15:25] feed-puller dropped 1 new clipping(s) into the triage queue
 [2026-11-07 15:26] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-11-07-build-out-names-break-into-their-tiers-and-the-local-services-screen.md (turns=31, cost=$12.1089)
+- [2026-11-07 15:26] [CLIP-REVIEW] **The end of Microsoft Research's AI Frontiers group** -- auto-ingest returned no verdict (`SKIPPED — empty capture (body = "Comments" only); article needs re-clipping from hunch.net directly.`), run `/ingest 2026-11-07-the-end-of-microsoft-researchs-ai-frontiers-group` manually

@@ -2,7 +2,7 @@
 source_id: 2026-11-07-the-end-of-microsoft-researchs-ai-frontiers-group
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-07-the-end-of-microsoft-researchs-ai-frontiers-group.md
 queued: 2026-11-07 15:26:36
-status: pending
+status: ingest-error
 ---
 
 **SKIPPED — Failed clip; no extractable content, source URL invalid, body empty.**
