@@ -482,3 +482,4 @@ All gate checks on the HVAC batch were confirmed clean on Nov 1 and Nov 3. No re
 [2026-11-07 02:41] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-06-markets-close.md (turns=14, cost=$1.1145)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-07)
+[2026-11-07 03:04] bmw FAILED — API max_turns: max_turns

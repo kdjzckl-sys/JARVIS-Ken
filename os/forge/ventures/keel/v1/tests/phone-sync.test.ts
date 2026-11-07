@@ -411,6 +411,7 @@ describe("KQ-R1-01: after a decide tap, Keel never opens another card by itself"
   });
   it("a hold or kill the server answered steps to the neighbour", () => {
     expect(afterDecide("hold", "ok", q, "a")).toEqual({ parked: false, selectedId: "b" });
+    expect(afterDecide("hold", "ok", q, "b")).toEqual({ parked: false, selectedId: "c" });
     expect(afterDecide("kill", "ok", q, "c")).toEqual({ parked: false, selectedId: "b" });
     expect(afterDecide("kill", "refused", [{ id: "a" }], "a")).toEqual({ parked: false, selectedId: null });
   });
