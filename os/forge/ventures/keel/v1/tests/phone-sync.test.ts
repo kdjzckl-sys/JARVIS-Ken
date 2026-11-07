@@ -3,6 +3,7 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { afterDecide } from "@/lib/client/after-decide";
 import { handoffPath } from "@/lib/client/device";
+import { ACTIVITY_EVENTS, IDLE_AFTER_MS, POLL_MS, activityClock } from "@/lib/client/poll";
 import { GoogleConnector } from "@/lib/connectors/google";
 import { FixtureConnector, demoSnapshot, devAccountSnapshot } from "@/lib/connectors/fixture";
 import { APPROVE_SUB_BY_PATH, alreadyDecidedMessage, decidedElsewhereLine, handoffEffect } from "@/lib/copy";
@@ -374,13 +375,47 @@ describe("the dev account's fixture yields a profile to edit and delete (QA KP-0
 
 describe("the console keeps itself current on two devices", () => {
   const src = fs.readFileSync(path.join(process.cwd(), "components", "Console.tsx"), "utf8");
-  it("polls the version every 30 s while visible, checks on focus, reloads on visibilitychange", () => {
-    expect(src).toMatch(/const POLL_MS = 30_000;/);
-    expect(src).toMatch(/window\.setInterval\(\(\) => void check\(\), POLL_MS\)/);
+  it("polls the version every 30 s while visible and in use, checks on focus, reloads on visibilitychange", () => {
+    expect(POLL_MS).toBe(30_000);
+    expect(src).toMatch(/import \{ ACTIVITY_EVENTS, type ActivityClock, POLL_MS, activityClock \} from "@\/lib\/client\/poll";/);
+    expect(src).toMatch(/window\.setInterval\(\(\) => \{\n\s+if \(activity\.shouldPoll\(Date\.now\(\)\)\) void check\(\);\n\s+\}, POLL_MS\)/);
     expect(src).toMatch(/window\.addEventListener\("focus", onFocus\)/);
     expect(src).toMatch(/document\.visibilityState !== "visible"/);
     expect(src).toMatch(/fetch\("\/api\/queue\/version"/);
     expect(src).toMatch(/if \(version && version !== viewRef\.current\?\.version\) await load\(\)/);
+  });
+
+  // ultron P3-1: a visible tab nobody touches stops waking Neon after 10 minutes; G3 holds for anyone using it.
+  it("the interval check stops after 10 minutes with no input and resumes on the next one", () => {
+    expect(IDLE_AFTER_MS).toBe(10 * 60_000);
+    expect([...ACTIVITY_EVENTS]).toEqual(["pointerdown", "keydown", "touchstart"]);
+    const t0 = 1_000_000;
+    const c = activityClock(t0);
+    // A fresh load counts as use: G3's 35 s window holds from the first second.
+    expect(c.shouldPoll(t0)).toBe(true);
+    expect(c.shouldPoll(t0 + POLL_MS)).toBe(true);
+    expect(c.shouldPoll(t0 + IDLE_AFTER_MS - 1)).toBe(true);
+    expect(c.shouldPoll(t0 + IDLE_AFTER_MS)).toBe(false);
+    expect(c.shouldPoll(t0 + 6 * 60 * 60_000)).toBe(false);
+    // An input inside the window just moves the clock; the first one after an idle stretch says "check now".
+    const d = activityClock(t0);
+    expect(d.touch(t0 + 5 * 60_000)).toBe(false);
+    expect(d.shouldPoll(t0 + 14 * 60_000)).toBe(true);
+    expect(d.shouldPoll(t0 + 15 * 60_000)).toBe(false);
+    expect(d.touch(t0 + 40 * 60_000)).toBe(true);
+    expect(d.shouldPoll(t0 + 40 * 60_000 + POLL_MS)).toBe(true);
+  });
+
+  it("every input, focus and a return to the tab feed the clock; focus and visibility check whatever it says", () => {
+    expect(src).toMatch(/for \(const type of ACTIVITY_EVENTS\) window\.addEventListener\(type, onUse, \{ capture: true, passive: true \}\);/);
+    expect(src).toMatch(/for \(const type of ACTIVITY_EVENTS\) window\.removeEventListener\(type, onUse, \{ capture: true \}\);/);
+    expect(src).toMatch(/const onUse = \(\) => \{\n\s+if \(activity\.touch\(Date\.now\(\)\)\) void check\(\);\n\s+\};/);
+    expect(src).toMatch(/const onFocus = \(\) => \{\n\s+activity\.touch\(Date\.now\(\)\);\n\s+void check\(\);\n\s+\};/);
+    const visible = src.slice(src.indexOf("const onVisible = () => {"), src.indexOf("const onFocus = () => {"));
+    expect(visible).toMatch(/activity\.touch\(Date\.now\(\)\);/);
+    expect(visible).toMatch(/void load\(\);/);
+    // One clock per mount, so an effect re-run can't reset an idle tab to "in use".
+    expect(src).toMatch(/const activity = \(activityRef\.current \?\?= activityClock\(Date\.now\(\)\)\);/);
   });
   it("a second tap while a decide is in flight is a no-op; a lost race never opens Gmail", () => {
     expect(src).toMatch(/if \(!current \|\| busy \|\| offline \|\| deciding\.current\) return;/);

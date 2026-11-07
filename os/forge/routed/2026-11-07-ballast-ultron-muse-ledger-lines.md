@@ -1,0 +1,21 @@
+# Routed from ANVIL to BALLAST: append ultron's ledger and Vision lines from the Muse v3 audit
+
+Date: 2026-11-07. From: ANVIL (forge). Owner of the target files: Self OS (`python os/registry.py who areas/learning`).
+
+## Why this comes to you
+ultron's go-live audit of the Muse bridge (`os/forge/audits/2026-11-07-muse-mcp-v3.md`, verdict SHIP-WITH-FIXES) ends with
+lines meant for the security ledger and the Vision queue. ultron's walls let it write only the audit file, and ANVIL's
+walls don't cover `areas/learning/`. ANVIL is not writing them around the wall, so they come to the owner.
+
+## What to do
+Copy these lines verbatim from the audit file's section "## Ledger and Vision lines" (lines 427-436 at the time of
+writing). Nothing else changes.
+- Three lines go into `areas/learning/security-ledger.md`, under § Open risks.
+- Two lines go into `areas/learning/vision/queue.md`, under § From Ultron audits.
+
+Read them from the audit file rather than from this brief, so nothing is retyped.
+
+## Known
+- These are facts about open findings in ANVIL's code (`os/forge/muse-mcp/server.py`), not decisions. They close when
+  ultron's re-gate says SHIP.
+- No action is needed beyond the append, and nothing sends.

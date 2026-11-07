@@ -295,9 +295,16 @@ try {
   let cursor = 0;
   const beats = [], voice = [], lines = [];
   const mwl = spec.captions.max_words_per_line;
+  // A spoken still beat lasts as long as its line plus a natural gap, not its planned duration_s: padding
+  // every line to the plan was the dead air between lines. A run segment already holds the pause before
+  // the next turn, so only a line that ends tight (alone, or last in its run) gets END_GAP.
+  const END_GAP = 0.35, MIN_SPOKEN_S = 1.2;
   for (const o of beatOut) {
     const { b } = o;
-    const durS = Math.max(b.duration_s, o.audioDur ? o.audioDur + TAIL : 0);
+    const spokenStill = o.audio && o.kind !== "clip" && !o.clipAudio;
+    const durS = spokenStill
+      ? Math.max(MIN_SPOKEN_S, o.audioDur + (runKey.has(b.n) && !runLast.has(b.n) ? 0.02 : END_GAP))
+      : Math.max(b.duration_s, o.audioDur ? o.audioDur + TAIL : 0);
     const from = Math.round(cursor * FPS);
     const frames = Math.max(1, Math.round(durS * FPS));
     beats.push({ kind: o.kind, src: o.src, from, frames, camera: b.camera, topText: b.onscreen_text || (CLIP ? (b.n === CLIP.a ? clipHook : null) : b.n === 1 ? spec.hook.text : null), clipAudio: o.clipAudio });
