@@ -420,3 +420,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-07 16:09] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-07-pirate-alumni.md (turns=21, cost=$10.9037)
 [2026-11-07 17:15] kenny FAILED — API budget_exhausted: budget_exhausted
 - [2026-11-07 18:31] The brother and parton's father just passed away a few months before we went to the alcohol.
+[2026-11-07 18:35] kenny SKIPPED — daily budget $7 hit (today: $7.254133505)

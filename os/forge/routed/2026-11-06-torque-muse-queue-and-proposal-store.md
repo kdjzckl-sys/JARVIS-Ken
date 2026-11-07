@@ -13,7 +13,12 @@ stable code"). Research → implement → test → build. What the gateway needs
   over exactly the returned text. The gateway re-hashes, and refuses a store whose sha256 doesn't match its own text.
 - proposal_id matches `^\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]{0,63}$`; version is an int from 1.
 - The module is a `.py` inside `os/auctus/`, named by `MUSE_MCP_PROPOSAL_STORE`, and loaded BY PATH under `py -3 -I` (no script
-  dir on `sys.path`). If it imports siblings, it adds its own dir itself.
+  dir on `sys.path`).
+  - **Keep it self-contained: stdlib only, no sibling imports.** Corrected 2026-11-07 on ultron's third gate,
+    `os/forge/audits/2026-11-07-muse-mcp-v3-gate3.md` Q3.
+  - The gate pins the store file itself, not what it imports.
+  - The store's own gate will pin a manifest of every file in its directory, and refuse anything the manifest doesn't
+    cover.
 - `stage(proposal_id, version, sha256)` is YOUR seat's call, never the gateway's. Make it after `queue release` (below), with the
   fields release prints. It refuses a sha256 that doesn't match the version on disk, and refuses `client_terms_checked: false`.
 

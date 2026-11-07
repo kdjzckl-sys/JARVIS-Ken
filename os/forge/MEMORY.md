@@ -230,6 +230,12 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
     - The 79-mutant run is in the background (scratchpad muse-mutants-n1.log), and ultron's third gate is running (REGATE-2-BRIEF.md → os/forge/audits/2026-11-07-muse-mcp-v3-gate3.md), both at ~2.9 GB free.
     - Drain docs: os/forge/muse-mcp/DRAIN.md (all seats). Routed briefs rewritten: TORQUE §2, OUTCRY, new PRISM/BALLAST (2026-11-07-prism-ballast-muse-lanes.md), and the JARVIS kernel drain (2026-11-07-jarvis-install-muse-drafter.md, nothing to install). None delivered yet; they go out after a SHIP.
     - The FORGE lane is ANVIL's own. After a SHIP, add `queue list --as ANVIL` to ANVIL's open ritual.
+  - GATE 3 = SHIP (11-07, os/forge/audits/2026-11-07-muse-mcp-v3-gate3.md): 0 P0, 0 P1, 0 P2, 3 P3. ANVIL verified the six exact lines, the pins against disk, and that the real audit_gate clears c3fb02f1 on the live tree. Phase 4 step 1 is DONE.
+    - G3-1: the child's isolation rests on CLI flags that aren't checked at run time, and the CLI auto-updates. Fix: --safe-mode, plus refuse unless the stream-json init event shows tools [] and mcp_servers [].
+    - G3-2: clean_text the contact record before the brief.
+    - G3-3: cmd_queue doesn't call audit_gate. Until it lands, DON'T edit server.py while serve runs and seats drain.
+    - Any P3 fix changes server.py, so it needs gate 4.
+  - ANVIL's open ritual, once serve is live: `py -3 -I os/forge/muse-mcp/server.py queue list --as ANVIL` (forge lane, per DRAIN.md).
   - Kenneth 11-07: "jarvis install it". The muse-drafter install was routed to jarvis-fa (SendMessage delivered, not yet read), without waiting for the re-gate.
   - Lesson: a mutant TIMEOUT is not "caught". Re-run it alone with per-test output (scratchpad diag_mutant.py), then chase the hang: here it was a real bug.
   - Lesson: mutants.py's copy must sit at <tmp>/code/os/forge/muse-mcp/. The old <tmp>/a/b made CODE_ROOT the system temp dir, so the new state-dir guard failed the control.

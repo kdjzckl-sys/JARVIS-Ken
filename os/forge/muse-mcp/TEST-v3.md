@@ -95,7 +95,14 @@ Adversarial, each must fail closed: all PASS.
 - The LLM drafter's behaviour on injected text. The structure is tested (fences, datamark, rules outside, bounded context,
   `get_draft` filter, no send verb). Whether a seat obeys the rules is a model property, not a test result.
 
-## 5. Phase 4 (build fully): next, now that Phase 3 is green
+## 5. Phase 4 (build fully)
+**Step 1 is DONE, 2026-11-07.** It took three ultron gates:
+- `2026-11-07-muse-mcp-v3.md`: SHIP-WITH-FIXES.
+- `-regate.md`: SHIP-WITH-FIXES, N-1.
+- `-gate3.md`: **SHIP**, with 3 open P3s.
+
+The real `audit_gate` clears server.py `c3fb02f1`. The fixes are recorded in `FIXPASS-2026-11-07.md`, and the drain in
+`DRAIN.md`. Next are Kenneth's steps (2 below).
 1. ultron audits the whole surface into `os/forge/audits/`, with `server.py` and `scope.json` pinned by sha256 (decision
    condition 5). stark never self-certifies, and neither does ANVIL.
 2. Kenneth, before the token: the Muse training opt-out OFF with a screenshot; the echo-endpoint test; disable node key expiry
