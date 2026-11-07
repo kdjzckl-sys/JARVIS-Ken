@@ -1602,6 +1602,58 @@ async function runG3(browser) {
       HP.expectedFail = null;
       await HP.audit(pp, "g3-lost-answer");
     });
+
+    await scenario(HP, "g3: a lost Kill with the editor open parks on the tapped card and closes the editor", async () => {
+      // r2 (KQ-R1-01, lib/client/after-decide.ts): a lost answer parks for EVERY action, not only
+      // Approve. A Kill the server answered steps to the next card; a lost one must not, because
+      // the founder can't tell whether it landed. The catch path also closes the editor.
+      await pp.reload({ waitUntil: "load" });
+      await waitForConsole(pp);
+      const v = await pendingOf(pp);
+      if (v.pending.length < 2) return notTestable.add("lost Kill: fewer than 2 pending decisions left, so 'no other card opened' cannot be told apart from 'nothing left'");
+      const d = v.pending.find((x) => x.kind === "reply" && !x.context.suspicious);
+      if (!d) return notTestable.add("lost Kill: no non-suspicious reply decision left");
+      await openCard(HP, pp, d);
+      await HP.press(pp.locator(".edit-btn"));
+      await pp.locator("textarea.draft-edit").waitFor({ timeout: 5000 });
+      const url = `${BASE}/api/decisions/${d.id}/decide`;
+      let upstream = null;
+      HP.expectedFail = new Set([url]);
+      probesExpected.push({ console: (t, at) => /Failed to load resource|ERR_FAILED|ERR_CONNECTION/.test(t) && at.includes(`/api/decisions/${d.id}/decide`), reason: "Chromium's log line for the deliberately dropped Kill answer" });
+      await pc.route(url, async (route) => {
+        const resp = await route.fetch();
+        upstream = { status: resp.status(), body: await resp.json().catch(() => null) };
+        await route.abort("connectionreset");
+      });
+      const kill = pp.locator(".actionbar .btn-kill");
+      await kill.scrollIntoViewIfNeeded();
+      await HP.press(kill);
+      const line = await pp
+        .waitForFunction(() => /Couldn't reach Keel\. Nothing was sent from here\./.test(document.body.innerText), null, { timeout: 10_000 })
+        .then(() => true, () => false);
+      await pc.unroute(url);
+      if (!upstream) throw new Error("the Kill request never reached the server");
+      if (!line) defect("P2", "g3-phone", "/ [lost kill]", "lost-answer", "no retry message after the Kill answer was lost", "Couldn't reach Keel. Nothing was sent from here. Check the queue, then try again.");
+      await waitGone(pp, d.title, 8000);
+      await pp.waitForTimeout(1500);
+      const end = await pp.evaluate(() => ({
+        card: document.querySelector(".card .card-title")?.textContent || null,
+        editor: !!document.querySelector("textarea.draft-edit"),
+        status: (document.querySelector(".parked .status")?.textContent || document.querySelector("#decide-status")?.textContent || "").trim(),
+        body: document.body.innerText.replace(/\s+/g, " "),
+      }));
+      if (end.card) defect("P1", "g3-phone", "/ [lost kill]", "lost-answer-auto-advance", `after a lost Kill a different card opened by itself ("${end.card}")`, "a lost answer parks for every action (afterDecide 'lost'); never open the next card by itself");
+      if (end.editor) defect("P2", "g3-phone", "/ [lost kill]", "lost-answer-editor", "the draft editor is still open after the lost answer", "the catch path closes the editor");
+      if (!end.body.includes(d.title) || !/Couldn't reach Keel|Killed|Decided|already/i.test(end.status)) {
+        defect("P2", "g3-phone", "/ [lost kill]", "lost-answer-explained", `the screen no longer says what happened to "${d.title}" (status "${end.status.slice(0, 100)}")`, "the tapped card's title with the retry message stays on screen");
+      }
+      const after = await pendingOf(pp);
+      const rec = after.recent.filter((x) => x.id === d.id);
+      if (rec.length !== 1) defect("P0", "g3", "/api/queue [lost kill]", "lost-answer", `${rec.length} recent rows`, "exactly one");
+      g3.lostKill = { upstream: `${upstream.status} ${upstream.body?.status ?? upstream.body?.code}`, parked: !end.card, editorClosed: !end.editor };
+      HP.expectedFail = null;
+      await HP.audit(pp, "g3-lost-kill");
+    });
   } finally {
     await pc.close().catch(() => undefined);
     await dc.close().catch(() => undefined);

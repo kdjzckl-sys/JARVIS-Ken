@@ -18,7 +18,13 @@ import { DEPLOY_PREP_MUTATIONS } from "./mutations-deploy-prep.mjs";
 import { PHONE_MUTATIONS } from "./mutations-phone.mjs";
 
 const SOURCE = process.cwd();
-const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "keel-mutants-"));
+// The copy sits one level down (<tmp>/keel-mutants-x/v1) with the brand kit beside it (<tmp>/keel-mutants-x/brand):
+// tests/brand-ui.test.ts reads ../brand, and without it every brand-ui test fails, so ui1/ui2 were "caught" for
+// the wrong reason (ANVIL 2026-11-07). `--baseline` proves every test file is GREEN on the unmutated copy.
+const PARENT = fs.mkdtempSync(path.join(os.tmpdir(), "keel-mutants-"));
+const ROOT = path.join(PARENT, "v1");
+fs.mkdirSync(ROOT);
+if (fs.existsSync(path.join(SOURCE, "..", "brand"))) fs.cpSync(path.join(SOURCE, "..", "brand"), path.join(PARENT, "brand"), { recursive: true });
 // scripts/ too: tests/idempotency.test.ts reads scripts/worker-once.ts (N-2), and without it every
 // mutant would be "caught" by that test for the wrong reason.
 // public/ too: tests/service-worker.test.ts runs public/sw.js.
@@ -36,7 +42,7 @@ function cleanup() {
   } catch {
     /* already gone */
   }
-  if (!fs.existsSync(NODE_MODULES_LINK)) fs.rmSync(ROOT, { recursive: true, force: true });
+  if (!fs.existsSync(NODE_MODULES_LINK)) fs.rmSync(PARENT, { recursive: true, force: true });
 }
 process.on("exit", cleanup);
 const VITEST = path.join(ROOT, "node_modules", "vitest", "vitest.mjs");
@@ -1232,6 +1238,22 @@ const MUTATIONS = [
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
 const only = onlyArg ? onlyArg.slice("--only=".length).split(",") : null;
 const results = [];
+
+// --baseline: every test file a mutant relies on must be GREEN on the UNMUTATED copy, or a RED proves nothing.
+if (process.argv.includes("--baseline")) {
+  const files = [...new Set(MUTATIONS.filter((x) => !only || only.includes(x.id)).flatMap((m) => m.tests))];
+  let red = 0;
+  for (const f of files) {
+    const t0 = Date.now();
+    const r = spawnSync(process.execPath, [VITEST, "run", f, "--reporter=dot"], { cwd: ROOT, encoding: "utf8", timeout: 240_000, env: { ...process.env, NO_COLOR: "1", FORCE_COLOR: "0" } });
+    const out = `${r.stdout ?? ""}\n${r.stderr ?? ""}`;
+    const ok = !r.signal && r.status === 0;
+    if (!ok) red++;
+    console.log(`${ok ? "GREEN" : "RED  "} ${f} ${(out.match(/Tests\s+[^\n]+/) ?? ["(no summary)"])[0].trim()} [${Math.round((Date.now() - t0) / 1000)}s]`);
+  }
+  console.log(`\nbaseline: ${files.length - red}/${files.length} test files green on the unmutated copy.`);
+  process.exit(red ? 1 : 0);
+}
 
 for (const m of MUTATIONS.filter((x) => !only || only.includes(x.id))) {
   const originals = new Map();

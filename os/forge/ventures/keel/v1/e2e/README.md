@@ -124,6 +124,12 @@ G3 also checks (round 1 additions):
   (`route.abort("connectionreset")`). The phone must say "Couldn't reach Keel. Nothing was sent from here.", its reload
   must drop the card, `/api/queue` must hold exactly one recent row, and a retry of the same decide must be 409
   `already_decided` with no hand-off. The dropped request and Chromium's log line for it are registered probes.
+  After the reload no other card may be open (P1 `lost-answer-auto-advance`) and the tapped card's title with the
+  retry line must still be on screen.
+- Lost Kill (r2, KQ-R1-01): same drop, on a Kill pressed with the draft editor open and at least 2 pending decisions
+  (else not testable: "no other card" cannot be told from "nothing left"). A Kill the server answers steps to the next
+  card; a lost one must park on the tapped card, close the editor, keep its title and the retry line, and leave
+  exactly one recent row.
 
 "A fresh queue" = `POST /api/account/delete` from the page (the app's own route), sign in again, one worker pass.
 
