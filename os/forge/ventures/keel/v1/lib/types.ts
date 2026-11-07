@@ -170,7 +170,10 @@ export interface RunView {
 }
 
 export interface QueueView {
-  user: { displayName: string | null; email: string };
+  /** timeZone: the account's IANA zone. Every time on the console is formatted in it, on the server and the device alike. */
+  user: { displayName: string | null; email: string; timeZone: string };
+  /** lib/queue/sync.ts queueVersion() of the data this view was built from: the poll compares against it. */
+  version: string;
   pending: DecisionView[];
   /** The pending decisions grouped by role (lib/loops.ts). */
   loops: LoopTab[];

@@ -67,15 +67,62 @@ export function handoffChip(): { text: string; off: boolean } {
   return { text: "Read-only. Can't send.", off: false };
 }
 
+/**
+ * Where Approve hands a draft over on this device (components/Console.tsx picks it by feature detection):
+ *   gmail-web  Gmail's compose page in the browser (the computer);
+ *   gmail-app  the Gmail app's compose screen (Android, through an intent that falls back to gmail-web);
+ *   mail-app   the device's mail app through mailto: (iPhone and other phones; Gmail if it is the default).
+ * Each path's sentence is true for that path: the user presses send there, never Keel.
+ */
+export type HandoffPath = "gmail-web" | "gmail-app" | "mail-app";
+
+const PATH_OPENS: Record<HandoffPath, string> = {
+  "gmail-web": "Opens in Gmail; you send it.",
+  "gmail-app": "Opens in the Gmail app; you send it.",
+  "mail-app": "Opens in your mail app; you send it.",
+};
+
+/** The consequence under the Approve label, per path (brand/BRAND.md section 10). */
+export const APPROVE_SUB_BY_PATH: Record<HandoffPath, string> = {
+  "gmail-web": "Opens Gmail. You press send.",
+  "gmail-app": "Opens the Gmail app. You press send.",
+  "mail-app": "Opens your mail app. You press send.",
+};
+
 /** "If you approve: ..." for a real-source decision. */
-export function handoffEffect(kind: DecisionKind, to: string, hasNote: boolean): string {
+export function handoffEffect(kind: DecisionKind, to: string, hasNote: boolean, path: HandoffPath = "gmail-web"): string {
   if (kind === "calendar_move") {
     return hasNote
-      ? `Opens the event in Google Calendar for you to move, plus a note to ${to}. To: from the event's attendee list. Opens in Gmail; you send it.`
+      ? `Opens the event in Google Calendar for you to move, plus a note to ${to}. To: from the event's attendee list. ${PATH_OPENS[path]}`
       : "Opens the event in Google Calendar for you to move. No one else is invited, so there is no note.";
   }
   // The recipient is taken from the thread's own headers in code (lib/send/handoff.ts), never by a model.
-  return `Addressed to ${to}. To: from this thread's headers. Opens in Gmail; you send it.`;
+  return `Addressed to ${to}. To: from this thread's headers. ${PATH_OPENS[path]}`;
+}
+
+const RESULT_WORD: Record<string, string> = {
+  handed_off: "In Gmail",
+  executed: "Approved",
+  approved: "Approved",
+  blocked: "Approved",
+  held: "Held",
+  killed: "Killed",
+};
+
+/**
+ * The second of two racing taps (two devices, or two windows) gets the result that already exists.
+ * It never opens Gmail again: that response carries no hand-off links.
+ */
+export function alreadyDecidedMessage(status: string): string {
+  const word = RESULT_WORD[status] ?? "Decided";
+  return status === "handed_off"
+    ? `Already decided on another device or window: ${word}. Keel opened nothing new, and nothing was sent.`
+    : `Already decided on another device or window: ${word}. Nothing was sent.`;
+}
+
+/** The line a device shows when a decision it had open was decided somewhere else. */
+export function decidedElsewhereLine(status: string): string {
+  return `Decided on another device or window: ${RESULT_WORD[status] ?? "Decided"}. Nothing was sent from here.`;
 }
 
 /** The approve response for a hand-off. */

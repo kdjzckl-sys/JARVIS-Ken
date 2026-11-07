@@ -9,6 +9,7 @@ import { sentByKeelTx } from "../receipt";
 import { type Db, type Queryable, isUuid, withUser } from "../db/client";
 import { allowedRecipients, buildHandoff, gmailMessageUrl } from "../send/handoff";
 import { cleanOutbound } from "../sanitize/untrusted";
+import { queueVersionTx } from "./sync";
 import { addDays, formatClock, formatDay, zonedParts, zonedToUtc } from "../time";
 import {
   type AccountView,
@@ -230,7 +231,9 @@ export async function listQueue(db: Db, userId: string, opts: QueueOptions): Pro
     const loops = groupLoops(pendingViews, await listFactsTx(tx, userId), opts.now);
 
     return {
-      user: { displayName: u.display_name, email: u.email },
+      user: { displayName: u.display_name, email: u.email, timeZone: u.timezone },
+      // In the same transaction as the rows above, so a poll that matches it saw this exact data.
+      version: await queueVersionTx(tx, userId, opts.now),
       pending: pendingViews,
       loops,
       recent: recent.rows.map((r) => toView(r, u.timezone, false, account.googleEmail)),

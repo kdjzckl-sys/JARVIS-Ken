@@ -531,6 +531,27 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   (`draftsToday` still 0/2, unchanged). Nothing sent, queued, scheduled, or automated on any channel;
   no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written:
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-07 (goal-run, 01:16 ET).** No checklist box open (12/12). Gate
+  re-run independently: `people=822/20 PASS (contacts=690 alumni=132), draftsToday=0/2 FAIL` —
+  correctly 0, nothing drafted yet today (the 11-06 17:49 `extro-daily` run's 5 drafts count
+  toward 11-06). `connect/queue.json` unchanged since the 11-06 entries above already fully
+  checked it (les-00071: no re-sweep of unchanged state). Checked instead for files newer than
+  the last checkpoint and found the 10 files from the 11-06 17:49 `extro-daily` run, which no
+  goal-run entry had yet audited against the lessons ledger. Applying les-00076 (look-alike
+  pairs need >=10 days between sends) to that batch found a real defect: `ryan-logan.md` and
+  `terrell-anderson.md` — same firm (ClearBridge Investments), same desk, same role (Trader),
+  differing only by seniority — had been spaced 7 days apart (11-10/11-17) under a narrower
+  "one-firm-per-week" house rule that doesn't meet les-00076's 10-day floor. **Fixed:** moved
+  `ryan-logan.md`'s send from 2026-11-17 to 2026-11-20 (exactly 10 days after terrell-anderson's
+  11-10) and its follow-up trigger from 12-01 to 12-04, after sweeping `next_touch` 11-15
+  through 11-23 for collisions (11-20 already carries `chris-kramvis.md`/`julia-grugan.md`,
+  neither a lookalike). Checked `zeena-bazzaz.md` against the same lesson — different firm and
+  tier, not a lookalike with the ClearBridge pair, no fix needed. **A real verified increment —
+  a scheduling defect fix on an already-shipped draft — not a new checklist box (none open) and
+  not a new draft (`draftsToday` still 0/2, a reschedule not a send-ready message).** Nothing
+  sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `ryan-logan.md`,
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is

@@ -1156,3 +1156,32 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 
 - 2026-11-06 17:49 | sourced 3 / drafted 5 | slug: extro-daily
 <!-- draft-count: 5 -->
+
+- 2026-11-07 (goal-run, 01:16 ET) — No checklist box open (12/12). Gate re-run independently:
+  `people=822/20 PASS (contacts=690 alumni=132), draftsToday=0/2 FAIL` — correctly 0 since nothing
+  has drafted yet today (the 11-06 17:49 extro-daily run's 5 drafts count toward 11-06, not today).
+  `connect/queue.json` unchanged since the 11-06 goal-run entries already fully checked it (same
+  `generated: 2026-11-06T09:57:53`) — re-sweeping it would be the padding les-00071 bans. Checked
+  for files newer than the last checkpoint instead: `find ... -newermt "2026-11-06 10:00"` surfaced
+  the 10 files from yesterday's 17:49 extro-daily run, none of which any goal-run entry had yet
+  audited against the lessons ledger. Applying les-00076 (look-alike pairs need >=10 days between
+  sends) to that batch found a real defect: `ryan-logan.md` and `terrell-anderson.md` are a
+  look-alike pair — same firm (ClearBridge Investments), same desk (centralized equity trading),
+  same role type (Trader), differing only by seniority (VP vs AVP) — and the 11-06 pass had spaced
+  them 7 days apart (11-10 / 11-17) under a narrower "one-firm-per-week" house rule that does not
+  satisfy les-00076's stricter 10-day look-alike-pair minimum. **Fixed:** moved `ryan-logan.md`'s
+  `planned_first_touch`/`next_touch`/`Suggested send` from 2026-11-17 to 2026-11-20 (exactly 10
+  days after terrell-anderson's 11-10) and its follow-up trigger from 2026-12-01 to 2026-12-04 (same
+  14-day-after-send offset, recomputed). Verified the new date against a `next_touch` sweep of
+  2026-11-15 through 2026-11-23 across the full CRM before picking it: 11-20 carries two existing
+  touches (`chris-kramvis.md`, `julia-grugan.md`), neither a trader-seat lookalike, so no new
+  collision. Logged the fix and its reasoning in `ryan-logan.md`'s own `## Touchpoints`. Checked
+  `zeena-bazzaz.md` (Trading Analyst, Jupiter, London) against the same lesson: different firm,
+  different tier (analyst vs vp/associate), not a role-type lookalike with the ClearBridge pair, so
+  no fix needed there. **This is a real verified increment — a scheduling defect fix on an
+  already-shipped draft, caught by applying an existing lesson the 11-06 pass itself never checked
+  against — not a new checklist box (none open) and not a new draft (`draftsToday` still 0/2,
+  unchanged — a reschedule, not a new send-ready message).** Nothing sent, queued, scheduled, or
+  automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/`
+  untouched. Files written: `ryan-logan.md`, `goals/network-outreach.md` (this addendum), this file.
+<!-- draft-count: 0 -->
