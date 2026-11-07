@@ -106,13 +106,23 @@ export async function synthDialog({ turns, outPath, scene = "sitcom" }) {
   const label = (n) => n.charAt(0).toUpperCase() + n.slice(1);
   const profiles = names.map((n) => `${label(n)}: a ${VOICE_BRIEFS[n] || "natural adult"} voice.`).join("\n");
   const transcript = turns.map((t) => `${label(t.speaker)}: ${t.text}`).join("\n");
-  const prompt = `# AUDIO PROFILE\n${profiles}\nReal people talking, not voice actors reading.\n\n${talkNotes(scene)}\n\n#### TRANSCRIPT\n${transcript}`;
   const speechConfig = {
     multiSpeakerVoiceConfig: {
       speakerVoiceConfigs: names.map((n) => ({ speaker: label(n), voiceConfig: { prebuiltVoiceConfig: { voiceName: g.voices[n] } } })),
     },
   };
-  const { res, model } = await geminiCall(g, k, prompt, speechConfig);
+  // gemini-3.8 TTS (verified 2026-11-07): multi-speaker needs one text part per turn tagged with
+  // speechMetadata.speaker, and rejects both an untagged notes part and systemInstruction. So the
+  // turn-taking comes from voicing the exchange in one call; the dialog text carries the naturalness.
+  // Older models take the classic one-part "Name: line" transcript with director's notes on top.
+  let out;
+  try {
+    out = await geminiCall(g, k, [{ parts: turns.map((t) => ({ text: t.text, speechMetadata: { speaker: label(t.speaker) } })) }], speechConfig);
+  } catch (e) {
+    const prompt = `# AUDIO PROFILE\n${profiles}\nReal people talking, not voice actors reading.\n\n${talkNotes(scene)}\n\n#### TRANSCRIPT\n${transcript}`;
+    out = await geminiCall(g, k, [{ parts: [{ text: prompt }] }], speechConfig);
+  }
+  const { res, model } = out;
   writeGeminiAudio(res, outPath);
   return {
     path: outPath, duration_s: probe(outPath).duration_s, provider: "gemini-tts", model, voice_id: names.map((n) => g.voices[n]).join("+"),
@@ -122,7 +132,8 @@ export async function synthDialog({ turns, outPath, scene = "sitcom" }) {
 
 // Free tier: ~10 requests/day PER MODEL. Walk the model chain; a short per-minute 429 is waited out,
 // a per-day 429 (retry hint in hours) moves on to the next model.
-async function geminiCall(g, k, prompt, speechConfig) {
+async function geminiCall(g, k, promptOrContents, speechConfig) {
+  const contents = typeof promptOrContents === "string" ? [{ parts: [{ text: promptOrContents }] }] : promptOrContents;
   const chain = g.models || [g.model];
   let res, usedModel = chain[0];
   outer: for (const model of chain) {
@@ -133,7 +144,7 @@ async function geminiCall(g, k, prompt, speechConfig) {
         {
           method: "POST",
           headers: { "x-goog-api-key": k.key, "content-type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["AUDIO"], speechConfig } }),
+          body: JSON.stringify({ contents, generationConfig: { responseModalities: ["AUDIO"], speechConfig } }),
         },
         120000,
       );

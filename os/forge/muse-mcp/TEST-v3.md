@@ -4,30 +4,42 @@
 command-channel fix 3. Re-run any of this with the commands below. Nothing here touched the real step-up counter, the real
 state dir or any seat.
 
-## Status: NOT YET DONE. 3 mutants are owed, then Phase 3 closes
+## Status: DONE. Phase 3 closed 2026-11-07: control PASS, all 46 mutants caught
+Code under test, pinned for the Phase 4 audit (sha256):
+- `server.py` `f498b442e319bb12bafa58c502cc667d74f79c74a148344f49616bf13ea2cf79`
+- `test_server.py` `0d1e97fb7a1b7c58ef3cdddb308f879ad6b9faea703872b17000a0ef1bcf8bb3`
+- `mutants.py` `36ab46aaf1ccf7efecb61c71b50e2e9de2214ea56edc3293ac7de69b0017ec0e`
+
+If `server.py` changes before the audit, these results no longer cover it. Re-run the suite and the mutants first.
+
 The first mutant pass was stopped by Claude Code's low-memory reaper at 41 of 46. The re-run of the 10 owed (Kenneth's
-"continue on this", 2026-11-06 evening, memory-gated runner, one process at a time) was reaped too, after 7 of 10. Neither
-stop was a fault in the run, and neither restarts without a go.
+"continue on this", 11-06 evening) was reaped too, after 7 of 10. Neither stop was a fault in the run. Kenneth then said "run
+the mutants" (11-07), and the last 5 ran in the foreground: memory-gated runner, one process at a time, free RAM
+0.77-1.41 GB. 5/5 caught, each by its own targeted test.
 
-Re-run results (control PASS, 77 tests, 27 s):
-| Mutant | What it breaks | Result | First failing test |
+Results for the 10 owed (control PASS on both days, 77 tests, 27-28 s):
+| Mutant | What it breaks | Result | Failing tests |
 |---|---|---|---|
-| c15 | prefix may match several drafts | **CAUGHT** (1 failure) | `test_a_prefix_matching_two_drafts_is_refused` (the test added for it) |
-| c26 | staged without re-verifying | CAUGHT (3 failures) | `test_trickling_client...` (see note) |
-| c27 | step-up code audited | **CAUGHT** (1) | `test_round_trip_over_http_filters_other_clients_and_audits_no_text` |
-| c28 | relayed text audited verbatim | **CAUGHT** (1) | same round-trip audit test |
-| c29 | raw args audited | **CAUGHT** (1) | same round-trip audit test |
-| c33 | proposal store loaded from anywhere | **CAUGHT** (1) | `test_store_path_must_be_torques` |
-| f2b | no connection cap | CAUGHT (2 failures) | `test_trickling_client...` (see note) |
+| c15 | prefix may match several drafts | **CAUGHT** (1 failure, 11-06) | `test_a_prefix_matching_two_drafts_is_refused` (the test added for it) |
+| c27 | step-up code audited | **CAUGHT** (1, 11-06) | `test_round_trip_over_http_filters_other_clients_and_audits_no_text` |
+| c28 | relayed text audited verbatim | **CAUGHT** (1, 11-06) | same round-trip audit test |
+| c29 | raw args audited | **CAUGHT** (1, 11-06) | same round-trip audit test |
+| c33 | proposal store loaded from anywhere | **CAUGHT** (1, 11-06) | `test_store_path_must_be_torques` |
+| f2d | suppressed count dropped | **CAUGHT** (1 error, 11-07) | `test_preauth_audit_is_capped_and_counts_what_it_dropped` |
+| c21 | step binding not checked at release | **CAUGHT** (1, 11-07) | `test_release_refuses_a_step_bound_elsewhere_or_bytes_moved` |
+| c35 | claim re-opens a decided task | **CAUGHT** (1, 11-07) | `test_claim_refuses_a_task_past_queued` |
+| c26 | staged without re-verifying | **CAUGHT** (2, 11-07) | `test_an_approval_copied_from_another_draft_is_refused`, `test_staged_refuses_a_forged_approval` |
+| f2b | no connection cap | **CAUGHT** (2, 11-07) | `test_connection_over_the_cap_is_closed_and_the_server_recovers`, `test_trickling_client_is_cut_by_the_total_deadline` |
 
-Note on c26 and f2b: the runner printed only ONE failing test (the last FAIL line). It now names every failing test
-(`mutants.py` `run()`, fixed 11-06 evening). For both, the one shown was the timing-sensitive trickle test,
-which passed in the control but failed under load (free RAM 1.66-1.70 GB at the time). The other failures (2 for c26, 1 for
-f2b) are very likely the targeted tests, but the log doesn't name them. So c26 and f2b count as caught but need one quiet
-re-run that names every failure before Phase 3 closes.
+Note on c26 and f2b. On 11-06 the runner printed only one failing test (the last FAIL line), and for both mutants that was the
+timing-sensitive trickle test. `mutants.py` `run()` now names every failure (fixed 11-06 evening). With that, the 11-07 run
+shows each mutant caught by its targeted test:
+- c26 failed 3 tests on 11-06 and 2 on 11-07. The third on 11-06 was the trickle test, which passed with c26 on 11-07: a
+  load flake.
+- f2b failed the trickle test on both days, while the control passed on both days. That failure is probably real: the
+  trickle test leans on the connection cap. This wasn't investigated further, and it doesn't change the verdict.
 
-Still owed: **f2d, c21, c35** (never reached), plus that naming re-run for **c26, f2b**. Command, about 3 min:
-`py -3 -I os/forge/muse-mcp/mutants.py f2d c21 c35 c26 f2b`
+Re-run command: `py -3 -I os/forge/muse-mcp/mutants.py` (all 46, about 25 min one at a time; it needs memory headroom).
 
 ## 1. Unit suites
 | Suite | Result |
@@ -42,7 +54,7 @@ Flakes found and fixed (test-side, Windows under memory pressure; product behavi
 
 ## 2. Mutants (`os/forge/muse-mcp/mutants.py`, 46 total, temp copies only)
 - Control: PASS (76 tests at the time).
-- Fix 1 (search oracle) f1a-f1d: 4/4 caught. Fix 2 (hardening) f2a-f2f: 6/6 reported caught (f2b, f2d to re-confirm).
+- Fix 1 (search oracle) f1a-f1d: 4/4 caught. Fix 2 (hardening) f2a-f2f: 6/6 caught (f2b, f2d re-confirmed 11-07).
 - v3 channel c01-c25, c30-c32, c34-c36, c40, c41: 30 of 31 caught. **c15 SURVIVED** ("prefix may match several drafts"):
   nothing had two drafts sharing a 16-hex prefix. Added `test_a_prefix_matching_two_drafts_is_refused` (same shape as the core's
   `test_two_matches_refused`); the 11-06 evening re-run CAUGHT c15 with exactly that test.
@@ -83,7 +95,7 @@ Adversarial, each must fail closed: all PASS.
 - The LLM drafter's behaviour on injected text. The structure is tested (fences, datamark, rules outside, bounded context,
   `get_draft` filter, no send verb). Whether a seat obeys the rules is a model property, not a test result.
 
-## 5. Phase 4 (build fully), once the owed mutants are green
+## 5. Phase 4 (build fully): next, now that Phase 3 is green
 1. ultron audits the whole surface into `os/forge/audits/`, with `server.py` and `scope.json` pinned by sha256 (decision
    condition 5). stark never self-certifies, and neither does ANVIL.
 2. Kenneth, before the token: the Muse training opt-out OFF with a screenshot; the echo-endpoint test; disable node key expiry
