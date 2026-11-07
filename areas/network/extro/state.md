@@ -1302,3 +1302,42 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   `compass.md`/`memory.md`/`decisions/` untouched. Files written: `banu-guler.md`,
   `goals/network-outreach.md` (this addendum), this file.
 <!-- draft-count: 0 -->
+
+**2026-11-07 (goal-run, 6th invocation today).** No checklist box open (12/12). Gate re-run
+  independently: `people=824/20 PASS (contacts=692 alumni=132), draftsToday=0/2 FAIL`, unchanged
+  from the 5th invocation. `connect/queue.json` still `generated: 2026-11-06T09:57:53` — already
+  fully checked across five prior entries today; no re-sweep (les-00071). Checked lane sizes
+  fresh rather than trusting yesterday's figures (`grep -rl "^network: <lane>$"`): auctus 50,
+  s-and-t 427, alt-ego 29, college 71, faculty 55, personal 39 — alt-ego stays the thinnest
+  sourceable lane (the `work` lane is 0 but is out of scope for extro sourcing — README taxonomy
+  runs it on text/in-person, `entry: known` only, Kenneth's own hands, same as the standing
+  "Naming `entry: known` contacts" item). Attempted a CRM-wide les-00076 lookalike/collision
+  sweep across all 693 `next_touch` dates as the next genuinely-new check, but this session is
+  under an active RAM-floor warning (free memory below the 1500 MB floor) — a 693-file sweep is
+  disproportionate to a bounded single-pass increment and was deferred rather than rushed, per
+  the same judgment call the 11-06 2nd-invocation entry made on `li:ray-brugueras`/`li:sadie-owens`
+  ("left for a dedicated pass"). Did bounded, genuinely new sourcing instead — the lane's standing
+  mandate. Sourced **Nir Eyal**, author of *Hooked: How to Build Habit-Forming Products* and
+  *Indistractable: How to Control Your Attention and Choose Your Life* (combined 1M+ copies,
+  30+ languages), former Stanford GSB / Hasso Plattner Institute of Design lecturer, now an
+  independent behavior-design author/consultant. Verified title and bio against The Conference
+  Board's own bio page (title line "Author & Consultant," body text on his Stanford lecturing
+  and behavior-design consulting work); cross-checked education/background against Wikipedia.
+  His own first-party site (`nirandfar.com`) returned a Cloudflare bot-block on direct `curl`
+  fetch — logged as a blocked surface, not silently treated as first-party, per the spirit of
+  les-00078. Checked the CRM for an existing Eyal/Hooked/Indistractable contact (none — not a
+  duplicate of any of the four existing habit/gamification-practitioner files, BJ Fogg/Amy Jo
+  Kim/Yu-kai Chou/the founder set). Searched for a LinkedIn/X/email channel by public search:
+  none surfaced directly (a Crunchbase profile references an X link without exposing the handle)
+  — logged `channel_verified: none`, same Kenneth's-own-logged-in-search resolution path as
+  `banu-guler.md`/`lisa-donovan.md`/`molly-owens.md`. Wrote `nir-eyal.md`: all five gate fields
+  pass, **deliberately not drafted** — `blocked_by: alt-ego-lane-throughput`, same precedent
+  (CRM-wide `sends_ever: 0` on this lane; a 9th drafted-but-unsent alt-ego message would be the
+  exact padding `goals/network-outreach.md`'s "Kenneth's hands" section warns against). Gate
+  re-run independently after the write: `people=825/20 PASS (contacts=693 alumni=132),
+  draftsToday=0/2 FAIL` — count moved 824→825, confirming a genuine new increment, not a
+  re-count. No checklist box touched (none open — lane-growth sourcing, the goal's standing
+  mandate). Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of
+  any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written: `nir-eyal.md`,
+  `goals/network-outreach.md` (this addendum), this file.
+<!-- draft-count: 0 -->

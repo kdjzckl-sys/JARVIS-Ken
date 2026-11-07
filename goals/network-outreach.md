@@ -641,6 +641,32 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
   `compass.md`/`memory.md`/`decisions/` untouched. Files written: `banu-guler.md`,
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-07 (goal-run, 6th invocation today).** No checklist box open
+  (12/12). Gate re-run independently: `people=824/20 PASS (contacts=692 alumni=132),
+  draftsToday=0/2 FAIL`, unchanged. `connect/queue.json` still `generated: 2026-11-06T09:57:53`,
+  already fully checked across five prior entries today — no re-sweep (les-00071). Checked lane
+  sizes fresh: auctus 50, s-and-t 427, alt-ego 29, college 71, faculty 55, personal 39 — alt-ego
+  stays thinnest (`work` is 0 but out of scope, README-gated to `entry: known` only, Kenneth's
+  hands). Considered a CRM-wide les-00076 lookalike/collision sweep across all 693 `next_touch`
+  dates but deferred it — this session is operating under an active RAM-floor warning, and a
+  693-file sweep is disproportionate to one bounded increment (same judgment the 11-06
+  2nd-invocation entry used to defer `li:ray-brugueras`/`li:sadie-owens` drafting). Did bounded
+  sourcing instead: **Nir Eyal**, author of *Hooked* and *Indistractable* (1M+ combined copies,
+  30+ languages), former Stanford GSB/Hasso Plattner lecturer, now an independent behavior-design
+  author/consultant — directly relevant to the habit-formation/attention mechanics Alt. Ego's own
+  gamified identity product has to get right. Verified via The Conference Board's own bio page
+  (his first-party site `nirandfar.com` returned a Cloudflare block on direct fetch, logged not
+  assumed). Checked CRM for a duplicate (none). Searched for a channel (none found publicly) —
+  `channel_verified: none`, same resolution path as the other alt-ego founders already on file.
+  Wrote `nir-eyal.md`: all five gate fields pass, **deliberately not drafted** —
+  `blocked_by: alt-ego-lane-throughput`, same precedent as `molly-owens.md`/`lisa-donovan.md`/
+  `banu-guler.md` (CRM-wide `sends_ever: 0` on this lane). Gate re-run independently after the
+  write: `people=825/20 PASS (contacts=693 alumni=132), draftsToday=0/2 FAIL` — count moved
+  824→825, confirming a genuine new increment, not a re-count. No checklist box touched (none
+  open — lane-growth sourcing, the goal's standing mandate). Nothing sent, queued, scheduled, or
+  automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/`
+  untouched. Files written: `nir-eyal.md`, `goals/network-outreach.md` (this addendum),
+  `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is
