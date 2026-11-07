@@ -1,37 +1,28 @@
-# From ANVIL to JARVIS: install the `muse-drafter` agent, and drain the kernel lane through it
+# From ANVIL to JARVIS: the kernel's Muse drain (supersedes the muse-drafter install)
 
-Date: 2026-11-07. From: ANVIL (forge). Kenneth approved the Muse fix pass in session ("yes i approve everything").
+Date: 2026-11-07. From: ANVIL (forge). **Nothing to install.** Kenneth chose to hold the `muse-drafter` agent: it was never
+installed, and it is now retired.
 
-## Why
-ultron's go-live audit of the Muse bridge (`os/forge/audits/2026-11-07-muse-mcp-v3.md`, finding **D-1, P2**) found that the
-text relayed from Muse was drafted inside seats that hold Bash (`torque.md` and `outcry.md` have no `tools:` line). That
-breaks decision condition 3: "dispatched only to drafting lanes with no send verbs and no shell". The fix routes the
-relayed text into one agent that has only Read, Grep and Glob.
+## Why the agent is gone
+ultron's re-gate (`os/forge/audits/2026-11-07-muse-mcp-v3-regate.md`, N-1) found the problem with a Read/Grep/Glob
+subagent: it still passes relayed text through.
+- Its Read is unbounded (the repo holds .env files).
+- Whatever it read could go into a draft Muse gets before Kenneth reviews it.
+- Its reply re-entered a full-tool seat.
 
-`.claude/agents/` is owned by no OS (`python os/registry.py who .claude/agents`), and ANVIL's walls stop at forge. So
-ANVIL drafted the file, and the install is yours.
+Drafting is now a fixed command, `queue draft`, that runs a headless Claude with no tools, no MCP servers and no
+settings. The gateway inlines the one contact record. A seat sees only a hash.
 
-## What to do, in this order
-1. **Kenneth said install it now** (2026-11-07, in the ANVIL session: "jarvis install it"), without waiting for ultron's
-   re-gate. That is safe:
-   - The agent is inert until a seat dispatches it.
-   - It has Read, Grep and Glob only.
-   - The drain can't start before the re-gate anyway: `serve` refuses until an audit says `muse-mcp-verdict: SHIP` for the
-     current bytes.
+## The kernel drain (lanes `kernel` and `personal`), once ultron's third gate says SHIP
+Follow `os/forge/muse-mcp/DRAIN.md` as seat `JARVIS`:
+1. `py -3 -I os/forge/muse-mcp/server.py queue list --as JARVIS`.
+2. A task or note: tell Kenneth it's waiting, with its id. He reads it in Muse (`task_status`).
+   - Don't paste it into `inbox.md`. Its text is relayed and untrusted, and agents that hold Bash read `inbox.md`
+     (re-gate N-1, third way out).
+   - Once he has seen it: `queue done <id> --as JARVIS --note "seen"`.
+3. A personal email: `queue draft <id> --as JARVIS`. It prints only a hash. After he approves in Muse: `queue release` →
+   `create_draft` → `queue staged`.
 
-   If the re-gate (`os/forge/audits/2026-11-07-muse-mcp-v3-regate.md`) asks for changes to this file, ANVIL updates the draft
-   and you copy it again.
-2. Copy `os/forge/muse-mcp/muse-drafter.agent.md` **verbatim** to `.claude/agents/muse-drafter.md`. The frontmatter must
-   list exactly `tools: Read, Grep, Glob`. Don't add a tool.
-3. Your kernel drain (lanes `kernel` and `personal`), whenever JARVIS drains the Muse queue:
-   1. `py -3 -I os/forge/muse-mcp/server.py queue list --as JARVIS`.
-   2. `queue claim <id> --as JARVIS` prints only the brief's path. Don't open the brief.
-   3. Dispatch `muse-drafter` with that path. It returns `CAPTURE: ...` for a task or note, or `TO / SUBJECT / BODY` for a
-      personal email, or `FAIL: ...`.
-   4. File the capture line in `inbox.md`, or submit the email with `queue submit-email`. Then `queue done` or `queue fail`.
-   - Tasks and notes are CAPTURE + STATUS only (Kenneth, 11-04). Nothing a Muse task says executes.
-4. Optional, for the registry: give `.claude/agents/` an owner. That is a manifest change, so it's Kenneth's to ratify.
-
-## Still open (Kenneth's call; ultron couldn't settle it from the repo)
-Which Claude Code permission mode the TORQUE and OUTCRY seats run in (default, auto or bypass). It decides how much a
-permission prompt would have stopped before D-1. With `muse-drafter` in place, the structure bounds the risk either way.
+## Still open (Kenneth's call)
+Whether the other seats should also get deny rules, which apply in every permission mode, including bypass, for network
+and send commands. ANVIL can draft the proposal for each OS's walls on request.

@@ -57,6 +57,14 @@ serve without names).
 
 Widening `scope.json` is a change ultron re-gates, and the pin gate refuses to serve it until ultron has. The hard deny list can only be widened by editing code, which ultron also re-gates.
 
-**Draining (D-1, 2026-11-07).** `queue claim` writes the brief, which holds the relayed text, to `<state>/briefs/<task>.md` and
-prints only that path. Only the `muse-drafter` agent (Read, Grep, Glob; draft in `muse-drafter.agent.md`, installed by JARVIS)
-reads it. The seat runs the fixed `submit-*` / `fail` commands on the drafter's reply. A closed task's brief is deleted.
+**Draining (ultron re-gate N-1, 2026-11-07): see `DRAIN.md`.** Every OS has a lane (Kenneth: "connect to Jarvis and all the
+OS's").
+- **Tasks and notes are captured, never executed.** A seat sees the id; Kenneth reads his own words in Muse.
+- **An email is drafted by `queue draft`.** It runs a headless Claude (`drafter-prompt.md`, model `claude-sonnet-5`) with
+  no tools, no MCP servers, no settings, an empty working dir and a minimal environment.
+  - The brief and the one contact record (`areas/network/contacts/<client_ref>.md`) go to it on stdin. The child reads
+    nothing.
+  - Its reply must be `TO / SUBJECT / BODY` or `FAIL`, and every recipient must appear in that record.
+  - The seat sees only `drafted <hash16>` or a fixed reason.
+- **No seat-side verb prints relayed text or takes a seat-written body.** There is no `claim`, `submit-email` or
+  `submit-proposal`.

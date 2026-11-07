@@ -224,7 +224,12 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
     - The P3s: N-2 (variation selectors etc.), N-3 (pins add stepup.py, denylist.mjs, drafter-prompt.md), N-4 (token expiry per request), F-3 (the `\\?\` spelling); plus approvals-off is printed and audited, and `check` shows the budget.
   - The probe showed `--bare` breaks the login ("Not logged in"), so it isn't used. The probe child: 3.8 s, about $0.002, TOOLS NONE, can't read files.
   - Unit 113/113. e2e was edited for the real drafter (about 5 Sonnet calls) but NOT RUN yet. 79 mutants apply.
-  - NEXT: run e2e; run the mutants (the new n1a-n1h, n2, n3, n4, f3b, plus the re-anchored c01, c06, d1, sd1); re-pin; rewrite the routed briefs (TORQUE, OUTCRY, plus new PRISM, BALLAST and JARVIS drain = `queue list` / `queue draft` / release / staged / done); a REGATE-2 brief; then ultron.
+  - N-1 PASS BUILT (11-07 evening):
+    - server.py is c3fb02f1 (2135 lines); the re-gated bytes are commit 26605786. Unit 114/114. e2e 42/42 on the REAL child (about 5 Sonnet calls).
+    - The live child broke the strict shape twice (a blank line before BODY:, or no BODY: label). The parser tolerates exactly those, and TO/SUBJECT must still come first.
+    - The 79-mutant run is in the background (scratchpad muse-mutants-n1.log), and ultron's third gate is running (REGATE-2-BRIEF.md → os/forge/audits/2026-11-07-muse-mcp-v3-gate3.md), both at ~2.9 GB free.
+    - Drain docs: os/forge/muse-mcp/DRAIN.md (all seats). Routed briefs rewritten: TORQUE §2, OUTCRY, new PRISM/BALLAST (2026-11-07-prism-ballast-muse-lanes.md), and the JARVIS kernel drain (2026-11-07-jarvis-install-muse-drafter.md, nothing to install). None delivered yet; they go out after a SHIP.
+    - The FORGE lane is ANVIL's own. After a SHIP, add `queue list --as ANVIL` to ANVIL's open ritual.
   - Kenneth 11-07: "jarvis install it". The muse-drafter install was routed to jarvis-fa (SendMessage delivered, not yet read), without waiting for the re-gate.
   - Lesson: a mutant TIMEOUT is not "caught". Re-run it alone with per-test output (scratchpad diag_mutant.py), then chase the hang: here it was a real bug.
   - Lesson: mutants.py's copy must sit at <tmp>/code/os/forge/muse-mcp/. The old <tmp>/a/b made CODE_ROOT the system temp dir, so the new state-dir guard failed the control.
