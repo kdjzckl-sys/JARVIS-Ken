@@ -43,11 +43,20 @@ serve without names).
 
 ## Go-live order (each step is Kenneth's or the kernel's, never ANVIL's)
 1. `/board` on the proposal. Kenneth ratifies, and JARVIS writes `decisions/2026-11-xx-muse-mcp.md` with `## Ratification`.
-2. ultron audits this folder (pin the sha256 of server.py + scope.json) and returns SHIP.
-3. `py -3 -I os/forge/muse-mcp/server.py init-token`, then `check`, which must say `serve: would start`.
+2. ultron audits this folder and returns SHIP. Since 2026-11-07 this step is **enforced in code**: `serve` refuses unless a
+   file `os/forge/audits/*muse-mcp*.md` carries these exact full lines for the bytes on disk:
+   `muse-mcp-pin: server.py <sha256>`, `muse-mcp-pin: scope.json <sha256>`, `muse-mcp-pin: store <sha256>` (only when a
+   proposal store is set), and `muse-mcp-verdict: SHIP`. Pins are exact, so any change to the bridge needs a new audit.
+   A non-SHIP verdict on the same bytes vetoes.
+3. `py -3 -I os/forge/muse-mcp/server.py init-token`, then `check`, which must say `serve: would start`. The token expires
+   after 30 days: `serve` refuses an older one. `rotate-token` writes a fresh one; paste it into Muse, then restart `serve`.
 4. `py -3 -I os/forge/muse-mcp/server.py serve` (port 3391; `MUSE_MCP_PORT` to change).
 5. Public HTTPS: Muse runs on Meta's cloud, so it needs a tunnel, e.g. Tailscale Funnel to `http://127.0.0.1:3391`. Exposing a public endpoint is Kenneth's command.
 6. In Muse: add the URL plus the `Authorization: Bearer <token>` header. Third-party write-ups say Muse Code takes MCP servers in a settings file and the consumer app builds its own connectors. Unverified against Meta's docs.
 7. Off: `server.py kill`, then take the tunnel down.
 
-Widening `scope.json` is a change ultron re-gates. The hard deny list can only be widened by editing code, which ultron also re-gates.
+Widening `scope.json` is a change ultron re-gates, and the pin gate refuses to serve it until ultron has. The hard deny list can only be widened by editing code, which ultron also re-gates.
+
+**Draining (D-1, 2026-11-07).** `queue claim` writes the brief, which holds the relayed text, to `<state>/briefs/<task>.md` and
+prints only that path. Only the `muse-drafter` agent (Read, Grep, Glob; draft in `muse-drafter.agent.md`, installed by JARVIS)
+reads it. The seat runs the fixed `submit-*` / `fail` commands on the drafter's reply. A closed task's brief is deleted.
