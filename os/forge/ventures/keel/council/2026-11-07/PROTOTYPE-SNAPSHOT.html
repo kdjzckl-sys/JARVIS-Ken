@@ -1,0 +1,1587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Keel assistant setup</title>
+<meta name="description" content="Prototype for the Pitch Council, Keel pitch v2: a founder talks an assistant called Pipeline into existence, Keel writes its charter as one editable page, the founder changes a line by voice, and Pipeline's work shows up as an activity strip and drafted follow-ups that wait for one tap. Scripted, invented data; nothing is sent.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M2.5 8.5h21l-5 7.5h-11z' fill='%23E5BC5C'/%3E%3Cpath d='M11.6 16h2.8l-.6 8h-1.6z' fill='%23E5BC5C'/%3E%3C/svg%3E">
+<!--
+  PROTOTYPE, forge OS Pitch Council (keel re-pitch v2, 2026-11-07). Sibling of ../index.html,
+  which is the live founder-test link and is not touched by this file.
+
+  Self-contained: inline CSS and JS, no network requests of any kind, no storage.
+  No microphone and no Web Speech API: browser speech recognition sends audio to a
+  third party, so the setup is a script played back at 8x. Text typed into this page
+  never leaves it; it is sorted by keyword, not understood.
+
+  Every person, company and address is invented and uses the reserved .example TLD
+  (RFC 2606). Gmail, Google Calendar and HubSpot are named only as examples of tools
+  an assistant would read; nothing connects. Type is Sitka and Segoe UI (both ship
+  with Windows) with Apple and serif fallbacks, so no font is fetched.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --harbor: #0F1F22;   /* page */
+    --frame: #0A1719;    /* below the waterline: transcript, activity */
+    --hull: #162D30;     /* panels */
+    --deck: #1D383C;     /* raised */
+    --rope: #284649;     /* hairlines */
+    --rope-2: #3A5F63;   /* strong lines */
+    --foam: #EAF1ED;     /* ink */
+    --mist: #AFC3BE;     /* secondary ink */
+    --fog: #88A39D;      /* tertiary ink, AA on hull and deck */
+    --brass: #E5BC5C;    /* the one accent: talk, approve, what's new */
+    --brass-ink: #1E1705;
+    --sky: #93BEDA;      /* waiting, hold */
+    --coral: #EF8C86;    /* kill, struck-through */
+    --serif: "Sitka Text", "Iowan Old Style", Charter, "Palatino Linotype", Georgia, serif;
+    --display: "Sitka Display", "Sitka Heading", "Iowan Old Style", Charter, Georgia, serif;
+    --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { background: var(--harbor); color: var(--foam); font-family: var(--sans); line-height: 1.5;
+         -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  h1, h2, h3, h4, p, ol, ul, dl, dd { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  svg { display: block; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+             clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  :where(button, a, textarea, input, [tabindex]):focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  [tabindex="-1"]:focus { outline: none; }
+
+  .app { min-height: 100vh; overflow-x: clip; }
+
+  /* top bar, same as the founder-test prototype */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+            max-width: 1120px; margin: 0 auto; padding: 18px 16px 10px;
+            padding-top: max(18px, env(safe-area-inset-top)); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .wordmark { font-family: var(--display); font-size: 23px; font-weight: 600; letter-spacing: .01em; }
+  .demo-tag { font-size: 13px; color: var(--fog); text-align: right; max-width: 30ch; line-height: 1.35; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+  @media (min-width: 768px) { .wrap, .topbar { padding-left: 32px; padding-right: 32px; } }
+
+  .layout, .run-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  @media (min-width: 980px) {
+    .layout, .run-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
+  }
+
+  /* -------------------------------------------------------------- roster */
+  .roster { padding: 6px 0 30px; }
+  .roster-title { font-size: 13px; font-weight: 600; color: var(--mist); }
+  .roster-strip { margin: 10px -16px 0; padding: 0 16px 4px; display: flex; gap: 10px; overflow-x: auto;
+                  scroll-snap-type: x mandatory; scroll-padding-left: 16px; scrollbar-width: none; }
+  .roster-strip::-webkit-scrollbar { display: none; }
+  .as-card { flex: 0 0 72%; max-width: 270px; scroll-snap-align: start; padding: 12px 14px;
+             border-radius: 14px; background: var(--hull); display: flex; flex-direction: column; gap: 2px; }
+  .as-card.is-new { box-shadow: inset 0 0 0 1.5px var(--brass); }
+  .as-name { font-size: 16px; font-weight: 600; }
+  .as-job { font-size: 13px; color: var(--mist); line-height: 1.4; overflow: hidden; display: -webkit-box;
+            -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .as-status { margin-top: auto; padding-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fog); }
+  .as-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--fog); }
+  .is-new .as-status { color: var(--brass); }
+  .is-new .as-status i { background: var(--brass); }
+  .as-add { flex: 0 0 auto; scroll-snap-align: start; }
+  .add-btn { height: 100%; min-height: 48px; padding: 0 18px; border-radius: 14px; display: inline-flex; align-items: center; gap: 8px;
+             color: var(--brass); font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--rope-2); white-space: nowrap; }
+  .add-btn:hover { background: rgba(229, 188, 92, .07); }
+  @media (min-width: 768px) {
+    .roster-strip { margin: 10px 0 0; padding: 0; overflow: visible;
+                    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+    .as-card { max-width: none; }
+  }
+
+  /* ---------------------------------------------------------------- talk */
+  .headline { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 4.6vw, 50px);
+              line-height: 1.05; letter-spacing: -.015em; text-wrap: balance; }
+  .lede { margin-top: 12px; font-size: 17px; line-height: 1.55; color: var(--mist); max-width: 46ch; }
+
+  .talk { display: flex; align-items: center; gap: 18px; margin-top: 24px; }
+  .talk-btn { flex: none; width: 116px; height: 116px; border-radius: 50%; display: grid; place-items: center;
+              background: var(--deck); color: var(--brass);
+              box-shadow: inset 0 0 0 2px var(--brass), 0 0 0 9px rgba(229, 188, 92, .07);
+              touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+              transition: transform .12s ease, background-color .15s ease, color .15s ease; }
+  @media (min-width: 980px) { .talk-btn { width: 128px; height: 128px; } }
+  .talk-btn:hover:not(:disabled) { background: #24434A; }
+  .talk-btn.is-live, .talk-btn.is-live:hover { background: var(--brass); color: var(--brass-ink); transform: scale(.97);
+              box-shadow: inset 0 0 0 2px var(--brass), 0 0 0 9px rgba(229, 188, 92, .16); }
+  .talk-btn:disabled { cursor: default; background: var(--hull); box-shadow: inset 0 0 0 1.5px var(--rope-2); }
+  .bars { display: none; gap: 5px; align-items: center; height: 40px; }
+  .is-live .bars { display: flex; }
+  .is-live .mic, .talk-btn:disabled .mic { display: none; }
+  .bars i { display: block; width: 5px; height: 45%; border-radius: 3px; background: currentColor; transition: height .09s linear; }
+  .done-ico { display: none; }
+  .talk-btn:disabled .done-ico { display: block; }
+  .talk-side { min-width: 0; }
+  .talk-label { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+  .talk-hint { margin-top: 4px; font-size: 14px; color: var(--mist); line-height: 1.4; }
+
+  .talk-note { margin-top: 16px; font-size: 13px; color: var(--fog); max-width: 52ch; }
+  .text-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px; margin-left: -12px;
+              color: var(--brass); font-size: 15px; font-weight: 600; border-radius: 10px; }
+  .text-btn:hover { background: rgba(229, 188, 92, .08); }
+  .text-btn.is-quiet { color: var(--mist); font-weight: 600; }
+  .text-btn.is-quiet:hover { background: rgba(255, 255, 255, .05); }
+
+  /* transcript */
+  .transcript { margin-top: 20px; background: var(--frame); border: 1px solid var(--rope); border-radius: 14px; }
+  .tr-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--rope);
+             font-size: 13px; color: var(--fog); }
+  .tr-title { font-size: 13px; font-weight: 600; color: var(--mist); }
+  .tr-clock { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .tr-rate { padding: 1px 8px; border-radius: 999px; background: var(--deck); color: var(--mist); font-variant-numeric: tabular-nums; }
+  /* newest words land at the box's bottom edge, so the box must end above the fold */
+  .tr-scroll { max-height: min(420px, max(190px, calc(100vh - 620px))); overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 16px; }
+  @media (min-width: 980px) { .tr-scroll { max-height: min(560px, max(200px, calc(100vh - 700px))); } }
+  .seg { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 10px; padding-top: 12px; }
+  .seg-time { font-size: 12px; color: var(--fog); font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .seg-text { font-size: 16px; line-height: 1.55; color: var(--mist); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .seg-wrote { grid-column: 2; display: flex; gap: 6px; align-items: flex-start; margin-top: 6px; font-size: 13px; color: var(--brass); line-height: 1.4; }
+  .seg-wrote svg { flex: none; margin-top: 1px; }
+  .tr-done { padding: 14px 16px 16px; border-top: 1px solid var(--rope); }
+  .tr-done p { font-size: 15px; color: var(--foam); }
+
+  /* type instead */
+  .type-box { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--rope); }
+  .field-label { display: block; font-size: 14px; font-weight: 600; color: var(--mist); margin-bottom: 8px; }
+  .input { display: block; width: 100%; min-height: 48px; padding: 12px 14px; font-size: 16px; line-height: 1.5;
+           background: var(--hull); border: 1px solid var(--rope-2); border-radius: 10px; color: var(--foam); }
+  textarea.input { min-height: 96px; resize: vertical; }
+  .input::placeholder { color: var(--fog); }
+  .type-row { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .type-note { font-size: 13px; color: var(--fog); }
+
+  /* buttons, same family as the founder-test prototype */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+         padding: 0 18px; border-radius: 12px; font-size: 16px; font-weight: 600;
+         transition: transform .12s ease, background-color .15s ease; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn-quiet { background: var(--deck); color: var(--foam); box-shadow: inset 0 0 0 1px var(--rope-2); }
+  .btn-quiet:hover:not(:disabled) { background: #24434A; }
+  .btn-brass { background: var(--brass); color: var(--brass-ink); }
+  .btn-brass:hover:not(:disabled) { background: #EDC873; }
+
+  /* ------------------------------------------------------------- charter */
+  .section-title { font-family: var(--display); font-size: clamp(26px, 3vw, 32px); font-weight: 600;
+                   line-height: 1.15; letter-spacing: -.01em; scroll-margin-top: 16px; }
+  .section-sub { margin-top: 6px; font-size: 15px; color: var(--mist); max-width: 60ch; }
+  .charter { margin-top: 16px; background: var(--hull); border-radius: 16px; padding: 4px 16px 6px; }
+  @media (min-width: 768px) { .charter { padding: 6px 24px 10px; } }
+  .ch-sec { padding: 16px 0 4px; border-top: 1px solid var(--rope); }
+  .ch-sec:first-child { border-top: 0; }
+  .ch-head { display: flex; align-items: baseline; gap: 10px; }
+  .ch-label { font-size: 15px; font-weight: 600; }
+  .ch-count { margin-left: auto; font-size: 13px; color: var(--fog); font-variant-numeric: tabular-nums; }
+  .ch-sub { margin-top: 1px; font-size: 13px; color: var(--fog); }
+  .ch-empty { padding: 6px 0 12px; font-size: 14px; color: var(--fog); }
+  .ch-list { margin-top: 4px; }
+  .line { margin: 0 -8px; padding: 10px 8px; scroll-margin: 90px 0; }
+  .line + .line { border-top: 1px solid rgba(40, 70, 73, .7); }
+  .line.is-new { animation: arrive .9s ease-out; }
+  @keyframes arrive { from { background: rgba(229, 188, 92, .14); } to { background: transparent; } }
+  .line-main { display: flex; gap: 10px; align-items: flex-start; }
+  .line-body { flex: 1; min-width: 0; }
+  .line-text { font-family: var(--serif); font-size: 17px; line-height: 1.6; overflow-wrap: anywhere; }
+  .line-text.is-name { font-family: var(--display); font-size: 30px; font-weight: 600; line-height: 1.2; }
+  .line-text.is-job { font-size: 18px; }
+  .line-text.is-gone { color: var(--fog); text-decoration: line-through; text-decoration-color: rgba(239, 140, 134, .8); }
+  .line-edit { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; min-width: 48px;
+               margin: -10px -8px -10px 0; padding: 0 10px; border-radius: 8px; color: var(--brass); font-size: 14px; }
+  .line-edit:hover { background: rgba(229, 188, 92, .08); }
+  .line-lock { flex: none; color: var(--brass); padding-top: 6px; }
+  .line-meta { margin-top: 3px; font-size: 13px; color: var(--fog); }
+  .line-meta.is-waiting { color: var(--sky); }
+  .line-input { font-family: var(--serif); font-size: 17px; min-height: 88px; }
+  .edit-actions { margin-top: 10px; display: flex; gap: 10px; }
+  .line-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+
+  /* before / after */
+  .diff { display: grid; gap: 8px; border-left: 2px solid var(--brass); padding: 2px 0 2px 12px; }
+  .diff-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .diff-k { font-size: 13px; color: var(--fog); }
+  @media (min-width: 520px) {
+    .diff-row { grid-template-columns: 50px minmax(0, 1fr); gap: 8px; }
+    .diff-k { padding-top: 3px; }
+  }
+  .diff-before { font-family: var(--serif); font-size: 16px; line-height: 1.55; color: var(--fog);
+                 text-decoration: line-through; text-decoration-color: rgba(239, 140, 134, .8); overflow-wrap: anywhere; }
+  .diff-none { font-size: 15px; color: var(--fog); padding-top: 1px; }
+  .diff-after { font-family: var(--serif); font-size: 17px; line-height: 1.6; color: var(--foam); overflow-wrap: anywhere; }
+  .diff-foot { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-size: 13px; color: var(--brass); }
+
+  /* connectors */
+  .needs { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border-radius: 999px;
+          color: var(--sky); font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 1.5px rgba(147, 190, 218, .5); }
+  .chip:hover { background: rgba(147, 190, 218, .08); }
+  .chip[aria-expanded="true"] { background: rgba(147, 190, 218, .1); }
+  .scope { font-size: 13px; color: var(--mist); }
+  .sheet { margin-top: 10px; padding: 14px 16px 6px; border-radius: 12px; background: var(--deck);
+           font-size: 15px; color: var(--mist); max-width: 62ch; }
+  .sheet strong { color: var(--foam); font-weight: 600; }
+  .sheet p + p { margin-top: 8px; }
+
+  /* -------------------------------------------------------------- change */
+  .block { margin-top: 44px; }
+  .hold-row { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .hold-pill { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 22px 0 16px;
+               border-radius: 999px; background: var(--deck); color: var(--foam); font-size: 16px; font-weight: 600;
+               box-shadow: inset 0 0 0 2px var(--brass);
+               touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+               transition: transform .12s ease, background-color .15s ease; }
+  .hold-pill:hover { background: #24434A; }
+  .hold-pill .ico { color: var(--brass); }
+  .hold-pill .bars { height: 22px; gap: 3px; }
+  .hold-pill .bars i { width: 3px; }
+  .hold-pill.is-live, .hold-pill.is-live:hover { background: var(--brass); color: var(--brass-ink); transform: scale(.98); }
+  .hold-pill.is-live .ico { color: var(--brass-ink); }
+  .said { font-size: 15px; color: var(--mist); }
+  .said q { font-family: var(--serif); font-size: 17px; color: var(--foam); quotes: "\201C" "\201D"; }
+  .change-type { margin-top: 18px; }
+  .inline-row { display: flex; gap: 10px; }
+  .inline-row .input { flex: 1; min-width: 0; }
+  .change-result { margin-top: 16px; padding: 12px 14px 4px; border-radius: 12px; background: var(--frame); border: 1px solid var(--rope); }
+  .change-result p { font-size: 15px; color: var(--foam); max-width: 62ch; }
+
+  /* ----------------------------------------------------------- running */
+  .run-head { margin-bottom: 18px; }
+  .sub-title { font-size: 17px; font-weight: 600; }
+  .sub-note { margin-top: 2px; font-size: 14px; color: var(--fog); }
+  .activity { margin-top: 12px; background: var(--frame); border: 1px solid var(--rope); border-radius: 14px; padding: 2px 16px 12px; }
+  .act { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-top: 1px solid var(--rope); }
+  .act:first-child { border-top: 0; }
+  .act-time { font-size: 12px; color: var(--fog); font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .act-text { font-size: 15px; line-height: 1.5; color: var(--foam); }
+  .act-changed { display: block; margin-top: 3px; font-size: 13px; color: var(--brass); }
+  .act-was { color: var(--fog); text-decoration: line-through; text-decoration-color: rgba(239, 140, 134, .8); }
+  .act-foot { padding-top: 12px; border-top: 1px solid var(--rope); font-size: 13px; color: var(--mist); }
+
+  .dq { margin-top: 12px; display: flex; flex-direction: column; gap: 2px; }
+  .dq-row { width: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 12px; min-height: 56px;
+            border-radius: 10px; color: var(--foam); }
+  .dq-row:hover { background: rgba(255, 255, 255, .035); }
+  .dq-row.is-current, .dq-row.is-current:hover { background: var(--deck); }
+  .dq-row.is-done { color: var(--fog); }
+  .dq-status { flex: none; width: 22px; height: 22px; display: grid; place-items: center; margin-top: 1px; color: var(--fog); }
+  .dq-title { display: block; font-size: 15px; line-height: 1.3; }
+  .dq-meta { display: block; font-size: 13px; color: var(--fog); margin-top: 2px; }
+  .dq-new { margin-left: 6px; font-size: 12px; color: var(--brass); white-space: nowrap; }
+  .s-approved { color: var(--brass); }
+  .s-held { color: var(--sky); }
+  .s-killed { color: var(--coral); }
+
+  /* the decision card */
+  .panel { margin-top: 12px; background: var(--hull); border-radius: 16px; }
+  .card { padding: 22px 16px 6px; }
+  @media (min-width: 768px) { .card { padding: 28px 30px 10px; } }
+  .card-head { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mist); }
+  .kind { padding: 3px 10px; border-radius: 999px; background: var(--deck); color: var(--foam); }
+  .card-time { margin-left: auto; color: var(--fog); font-variant-numeric: tabular-nums; }
+  .card-title { font-family: var(--display); font-size: clamp(26px, 3vw, 32px); line-height: 1.12;
+                font-weight: 600; margin-top: 14px; letter-spacing: -.01em; }
+  .card-who { color: var(--mist); font-size: 15px; margin-top: 6px; }
+  .mini { font-size: 13px; font-weight: 600; color: var(--mist); }
+  .why { margin-top: 20px; max-width: 66ch; }
+  .why p { margin-top: 6px; font-size: 16px; line-height: 1.6; }
+  .why .why-rule { color: var(--mist); font-size: 15px; }
+  .why-rule span { font-family: var(--serif); color: var(--foam); font-size: 16px; }
+  .draft { margin-top: 20px; background: var(--deck); border-radius: 12px; padding: 14px 14px 18px; max-width: 68ch; }
+  @media (min-width: 520px) { .draft { padding: 14px 18px 18px; } }
+  .fields { margin-top: 6px; display: grid; gap: 2px; font-size: 14px; }
+  .fields div { display: flex; gap: 10px; }
+  .fields dt { color: var(--fog); width: 58px; flex: none; }
+  .fields dd { color: var(--mist); min-width: 0; overflow-wrap: anywhere; }
+  .draft-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rope); font-family: var(--serif);
+                font-size: 16px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (min-width: 520px) { .draft-body { font-size: 17px; } }
+  .effect { margin-top: 14px; font-size: 15px; color: var(--mist); max-width: 66ch; }
+
+  .actionbar { margin-top: 16px; padding: 14px 16px 18px; border-top: 1px solid var(--rope); }
+  @media (min-width: 768px) { .actionbar { padding: 16px 30px 22px; } }
+  .status { font-size: 14px; color: var(--fog); margin-bottom: 12px; max-width: 64ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-approve { flex: 1 1 100%; background: var(--brass); color: var(--brass-ink); }
+  .btn-approve:hover { background: #EDC873; }
+  .btn-hold { flex: 1 1 0; color: var(--sky); box-shadow: inset 0 0 0 1.5px rgba(147, 190, 218, .45); }
+  .btn-hold:hover { background: rgba(147, 190, 218, .08); }
+  .btn-kill { flex: 1 1 0; color: var(--coral); box-shadow: inset 0 0 0 1.5px rgba(239, 140, 134, .4); }
+  .btn-kill:hover { background: rgba(239, 140, 134, .08); }
+  @media (min-width: 520px) {
+    .btn-approve { flex: 0 1 auto; min-width: 190px; }
+    .btn-hold, .btn-kill { flex: 0 1 auto; min-width: 120px; }
+  }
+  .result-line { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5; margin-bottom: 14px; max-width: 62ch; }
+  .result-line svg { flex: none; margin-top: 3px; }
+  .result-line span { color: var(--foam); }
+  .o-approved { color: var(--brass); }
+  .o-held { color: var(--sky); }
+  .o-killed { color: var(--coral); }
+
+  .foot { margin-top: 48px; font-size: 13px; color: var(--fog); max-width: 72ch; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .talk-btn, .hold-pill, .bars i { transition: none; }
+    .btn:active:not(:disabled), .talk-btn.is-live, .hold-pill.is-live { transform: none; }
+    .line.is-new { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+        <path d="M2.5 8.5h21l-5 7.5h-11z" fill="#E5BC5C"/>
+        <path d="M11.6 16h2.8l-.6 8h-1.6z" fill="#E5BC5C"/>
+        <path d="M0.5 12.25h25" stroke="#0F1F22" stroke-opacity=".6" stroke-width="1.25"/>
+      </svg>
+      <span class="wordmark">Keel</span>
+    </div>
+    <p class="demo-tag">Prototype. No microphone, every name is invented, and nothing on this page sends.</p>
+  </header>
+
+  <main class="wrap">
+    <!-- ================================================================ roster -->
+    <section class="roster" aria-labelledby="roster-title">
+      <h2 id="roster-title" class="roster-title">Your assistants</h2>
+      <ul id="roster-list" class="roster-strip"></ul>
+      <div id="add-sheet" class="sheet" hidden>
+        <p><strong>Every assistant starts the same way:</strong> hold the button and say what it's for. A founder might add Customers, Money, Hiring or Meetings next, each with its own charter.</p>
+        <p>Adding a fourth isn't part of this prototype.</p>
+        <button type="button" class="text-btn" data-action="add-close">Close</button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- ========================================================== talk column -->
+      <section class="talk-col" aria-labelledby="headline">
+        <h1 id="headline" class="headline" tabindex="-1">Tell Keel what this assistant is for.</h1>
+        <p class="lede">Talk for two or three minutes about a job you want off your plate. Keel writes its charter as you talk.</p>
+
+        <div class="talk">
+          <button id="talk-btn" class="talk-btn" type="button" aria-labelledby="talk-label" aria-describedby="talk-hint talk-note">
+            <svg class="mic" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+            <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <svg class="done-ico" width="36" height="36" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>
+          </button>
+          <div class="talk-side">
+            <p id="talk-label" class="talk-label">Hold to talk</p>
+            <p id="talk-hint" class="talk-hint">Let go to pause. Tap once to play it hands-free.</p>
+          </div>
+        </div>
+
+        <section id="transcript" class="transcript" aria-labelledby="tr-title" hidden>
+          <div class="tr-head">
+            <h2 id="tr-title" class="tr-title">Your setup</h2>
+            <span id="tr-clock" class="tr-clock">0:00 of 2:20</span>
+            <span class="tr-rate" aria-label="Played at 8 times speed">8x</span>
+          </div>
+          <div id="tr-scroll" class="tr-scroll">
+            <ol id="tr-list"></ol>
+          </div>
+          <div id="tr-done" class="tr-done" hidden>
+            <p id="tr-done-text"></p>
+            <button type="button" class="text-btn" data-action="read-charter">Read the charter</button>
+          </div>
+        </section>
+
+        <p id="talk-note" class="talk-note">There's no microphone in this prototype. Holding plays a sample setup from Rae Calder, an invented founder who sells restock software to grocers, at 8x speed.</p>
+        <button id="skip-btn" type="button" class="text-btn" data-action="skip">Show it all at once</button>
+
+        <div id="type-box" class="type-box">
+          <label class="field-label" for="type-text">Or type it</label>
+          <textarea id="type-text" class="input" rows="3" placeholder="What it's for, what it watches, what it can do alone, how it sounds"></textarea>
+          <div class="type-row">
+            <button id="type-go" type="button" class="btn btn-quiet" data-action="type-go" disabled>Write the charter</button>
+            <span class="type-note">What you type stays on this page.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= charter column -->
+      <div class="charter-col">
+        <section id="charter-sec" aria-labelledby="charter-title">
+          <h2 id="charter-title" class="section-title" tabindex="-1">The charter</h2>
+          <p id="charter-sub" class="section-sub">Keel writes it as you talk.</p>
+          <div id="charter" class="charter"></div>
+        </section>
+
+        <section id="change" class="block" aria-labelledby="change-title" hidden>
+          <h2 id="change-title" class="section-title">Change something</h2>
+          <p class="section-sub">Hold and say it, any time. Try "make it five days of quiet, not a week."</p>
+          <div class="hold-row">
+            <button id="change-btn" type="button" class="hold-pill" aria-labelledby="change-label" aria-describedby="change-hint">
+              <svg class="ico mic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+              <span class="ico bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span id="change-label">Hold to change a line</span>
+            </button>
+            <p id="change-said" class="said" hidden>You said <q id="change-said-q"></q></p>
+          </div>
+          <p id="change-hint" class="sr-only">Plays a scripted request: make it five days of quiet, not a week.</p>
+
+          <div class="change-type">
+            <label class="field-label" for="change-text">Or type a change</label>
+            <div class="inline-row">
+              <input id="change-text" class="input" type="text" placeholder="Make it five days of quiet" autocomplete="off" enterkeyhint="done">
+              <button id="change-go" type="button" class="btn btn-quiet" data-action="change-go" disabled>Change it</button>
+            </div>
+          </div>
+
+          <div id="change-result" class="change-result" role="status" hidden>
+            <p id="change-result-text"></p>
+            <button id="change-see" type="button" class="text-btn" data-action="see-change">See the change</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- =================================================================== running -->
+    <section id="run" class="block" aria-labelledby="run-title" hidden>
+      <div class="run-head">
+        <h2 id="run-title" class="section-title">Pipeline is running</h2>
+        <p class="section-sub">What it did on its own this morning, and what's waiting for you.</p>
+      </div>
+      <div class="run-grid">
+        <section aria-labelledby="act-title">
+          <h3 id="act-title" class="sub-title">Did on its own</h3>
+          <p class="sub-note">Inside your accounts and Keel's memory only.</p>
+          <div class="activity">
+            <ol id="act-list"></ol>
+            <p class="act-foot">None of this reached anyone. Anything written to a person is waiting for your tap.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="dq-title">
+          <h3 id="dq-title" class="sub-title">Waiting for your tap</h3>
+          <p id="dq-note" class="sub-note"></p>
+          <ol id="dq-list" class="dq"></ol>
+
+          <div class="panel" id="card-panel">
+            <article class="card" aria-labelledby="card-title">
+              <div class="card-head"><span id="card-kind" class="kind">Follow-up</span><span id="card-from">Pipeline</span><span id="card-time" class="card-time"></span></div>
+              <h3 id="card-title" class="card-title" tabindex="-1"></h3>
+              <p id="card-who" class="card-who"></p>
+              <div class="why">
+                <h4 class="mini">Why it's here</h4>
+                <p id="card-why"></p>
+                <p class="why-rule">From the charter: <span id="card-rule"></span></p>
+              </div>
+              <section class="draft" aria-label="Drafted message">
+                <h4 class="mini" id="card-draft-label">Drafted follow-up</h4>
+                <dl class="fields">
+                  <div><dt>To</dt><dd id="card-to"></dd></div>
+                  <div><dt>Subject</dt><dd id="card-subject"></dd></div>
+                </dl>
+                <p id="card-body" class="draft-body"></p>
+              </section>
+              <p id="card-effect" class="effect"></p>
+            </article>
+
+            <div class="actionbar">
+              <div id="q-open">
+                <p class="status">Approve opens it in your mail app to send. Hold brings it back tomorrow at 8:00 am. Kill throws the draft away.</p>
+                <div class="actions">
+                  <button type="button" class="btn btn-approve" data-action="decide" data-o="approved">
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg>Approve
+                  </button>
+                  <button type="button" class="btn btn-hold" data-action="decide" data-o="held" aria-label="Hold until tomorrow, 8:00 am">
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.75"/><path d="M8 5v3.25l2 1.25"/></svg>Hold
+                  </button>
+                  <button type="button" class="btn btn-kill" data-action="decide" data-o="killed" aria-label="Kill this draft">
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>Kill
+                  </button>
+                </div>
+              </div>
+              <div id="q-done" hidden>
+                <p id="q-result" class="result-line" tabindex="-1"></p>
+                <div class="actions">
+                  <button id="next-btn" type="button" class="btn btn-quiet" data-action="next-draft">Next draft</button>
+                  <button type="button" class="btn btn-quiet" data-action="undo-decision">Undo</button>
+                  <button type="button" class="btn btn-quiet" data-action="reset">Start over</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div id="announce" class="sr-only" aria-live="polite"></div>
+
+    <footer class="foot">
+      Keel prototype for the Pitch Council. Rae Calder, Lumen Pantry, every lead and every company on this page are invented,
+      and every address is on the reserved .example domain. There is no microphone and no speech service: the setup is a
+      script played back fast, and anything you type is sorted by keyword on this page, not sent anywhere. Gmail, Google
+      Calendar and HubSpot are named only as examples of tools an assistant would read; nothing connects. This page makes
+      no network calls.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ data
+     Everything is invented. Timestamps are where the sample founder said it,
+     in seconds into a 2 min 20 s setup. */
+
+  var RATE = 8;
+  var TOTAL = 140;
+  var REDUCED = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var SECTIONS = [
+    { id: 'name', label: 'Name' },
+    { id: 'job', label: 'Job' },
+    { id: 'watch', label: 'Watches' },
+    { id: 'own', label: 'Does on its own', sub: 'Stays inside your accounts and Keel\'s memory. Reaches no one.' },
+    { id: 'drafts', label: 'Drafts for you', sub: 'Anything to another person waits for your tap.' },
+    { id: 'never', label: 'Never', sub: 'Locked. The same for every assistant.' },
+    { id: 'sounds', label: 'How it sounds and when it interrupts' },
+    { id: 'remember', label: 'Remembers' }
+  ];
+  var SEC_LABEL = {};
+  SECTIONS.forEach(function (s) { SEC_LABEL[s.id] = s.label; });
+
+  var LOCKED = [
+    { id: 'n1', sec: 'never', text: 'Nothing goes out until you approve it.' },
+    { id: 'n2', sec: 'never', text: 'Never moves money, signs or accepts terms, deletes mail, or shares a file outside your accounts.' }
+  ];
+
+  var TOOLS = {
+    hubspot: {
+      name: 'HubSpot',
+      scope: 'Read only: contacts and deals',
+      ask: 'crm.objects.contacts.read and crm.objects.deals.read',
+      can: 'It could see your leads and the stage each one is at.',
+      cannot: 'It could not change a record or email anyone.',
+      until: 'Until then, Pipeline keeps its own list of leads from your mail.'
+    }
+  };
+
+  var SEGMENTS = [
+    { t: 0, text: "Okay, this one is for sales. Call it Pipeline. I do the cold outreach myself, that's the part I'm good at. Everything after the first email is where my leads die.",
+      lines: [{ id: 'name', sec: 'name', text: 'Pipeline' }], wrote: 'Named it Pipeline.' },
+    { t: 15, text: "So its job is everything after the first touch. Every lead I've emailed, keep it moving until they say yes or no.",
+      lines: [{ id: 'job', sec: 'job', text: 'Keeps every lead moving after your first cold email, until they say yes or no.' }], wrote: 'Wrote its job.' },
+    { t: 26, text: "Watch my Gmail, any thread with a lead in it. My calendar. And HubSpot, that's where the lead list lives.",
+      lines: [
+        { id: 'w1', sec: 'watch', text: 'Gmail: any thread with a lead in it.', uses: 'Connected, read only.' },
+        { id: 'w2', sec: 'watch', text: 'Google Calendar: when you are free, and holds with no guests.', uses: 'Connected. Holds only, never an invite.' },
+        { id: 'w3', sec: 'watch', text: 'HubSpot: your lead list and each lead\'s stage.', needs: 'hubspot' }
+      ] },
+    { t: 37, text: "On its own, keep track. Remember every lead, when we last talked, and anything I promised them. If someone goes quiet for a week, flag it. If they reply, move them to warm.",
+      lines: [
+        { id: 'o1', sec: 'own', text: 'Remembers every lead: who they are, the last touch, and anything you promised.' },
+        { id: 'o2', sec: 'own', text: 'Flags a lead who has been quiet for 7 days.' },
+        { id: 'o3', sec: 'own', text: 'Moves a lead to Warm when they reply.' }
+      ] },
+    { t: 53, text: "If a call looks likely, hold the time on my calendar. Just a hold, nobody gets an invite. And before any call, give me one page on that lead.",
+      lines: [
+        { id: 'o4', sec: 'own', text: 'Holds time on your calendar when a call looks likely. A hold only; no one gets an invite.' },
+        { id: 'o5', sec: 'own', text: 'Before a call, puts the lead\'s history on one page.' }
+      ] },
+    { t: 68, text: "Anything that goes to a person, you draft it and I'll tap. A follow-up when someone's flagged quiet, and a last try a week after that. The reply with times when someone says yes. And a recap after calls.",
+      lines: [
+        { id: 'd1', sec: 'drafts', text: 'A follow-up when a lead is flagged quiet, and a last try a week later.' },
+        { id: 'd2', sec: 'drafts', text: 'The reply that offers a time, once a lead says yes.' },
+        { id: 'd3', sec: 'drafts', text: 'A short recap after each call.' }
+      ] },
+    { t: 87, text: "Nothing goes out without me. Ever.", lines: [], wrote: 'Already locked: nothing goes out until you approve it.' },
+    { t: 92, text: "How it sounds. Short, first name, sign it Rae. Never pushy, always give them an easy way to say no.",
+      lines: [
+        { id: 'v1', sec: 'sounds', text: 'Short. First name, signed Rae.' },
+        { id: 'v2', sec: 'sounds', text: 'Never pushy. Every follow-up gives them an easy way to say no.' }
+      ] },
+    { t: 103, text: "Only interrupt me when a lead replies. Everything else can wait for the morning.",
+      lines: [{ id: 'v3', sec: 'sounds', text: 'Interrupts you only when a lead replies. Everything else waits for your 8 am brief.' }] },
+    { t: 112, text: "Remember who's a good fit. Grocers with two to ten stores. Single stores almost never buy.",
+      lines: [{ id: 'm1', sec: 'remember', text: 'A good fit is a grocer with 2 to 10 stores. Single stores rarely buy.' }] },
+    { t: 121, text: "And start with my sent mail from the last month, so it knows who's already in play.",
+      lines: [
+        { id: 'm2', sec: 'remember', text: 'Dana Whitcomb, Harbor Street Grocers: 3 stores. You sent her the 3-store pricing on Oct 29, as promised.', learned: 'Learned from your sent mail, Oct 29.' },
+        { id: 'm3', sec: 'remember', text: 'Marisol Vega, Vega\'s Market: not buying until after the holidays. No follow-up before Jan 6.', learned: 'Learned from her reply, Oct 24.' }
+      ],
+      wrote: 'Read 30 days of your sent mail. Logged 23 leads and 2 things to remember.' },
+    { t: 131, text: "That's it, I think. Let's see what it does.", lines: [] }
+  ];
+  SEGMENTS.forEach(function (s, i) {
+    var end = i + 1 < SEGMENTS.length ? SEGMENTS[i + 1].t : TOTAL;
+    s.dur = (end - s.t) * 0.88;
+    s.words = s.text.split(' ');
+  });
+
+  var CHANGE_SCRIPT = 'Make it five days of quiet, not a week.';
+  var CHANGE_WORDS = CHANGE_SCRIPT.split(' ');
+  var CHANGE_TOTAL = 2.2;
+
+  /* Leads Pipeline knows about after reading the sent mail. `quiet` is days
+     since the last touch; `waitFor` is a memory line that holds the lead back. */
+  var LEADS = [
+    { id: 'marisol', name: 'Marisol Vega', first: 'Marisol', who: 'Marisol Vega, owner, Vega\'s Market (6 stores)', quiet: 14, waitFor: 'm3',
+      to: 'marisol@vegasmarket.example', subject: 'Re: Restock alerts for Vega\'s Market',
+      why: 'Marisol\'s last reply was Oct 24, 14 days ago. Pipeline used to remember she asked you to wait until January. You told it to forget that, so she counts as a quiet lead again.',
+      body: "Hi Marisol,\n\nChecking in on restock alerts for Vega's Market. Is this a better time to look at it?\n\nIf not, just say so and I'll leave it.\n\nRae" },
+    { id: 'dana', name: 'Dana Whitcomb', first: 'Dana', who: 'Dana Whitcomb, owner, Harbor Street Grocers (3 stores)', quiet: 9,
+      to: 'dana@harborstreet.example', subject: 'Re: Lumen Pantry pricing for 3 stores',
+      why: 'You demoed Lumen Pantry for Dana on Oct 27 and sent the 3-store pricing on Oct 29. No reply in 9 days.',
+      body: "Hi Dana,\n\nChecking in on the 3-store pricing I sent on the 29th. If restock alerts by store still matter, I can set up a two-week trial at one location so your team can try it first.\n\nIf now isn't the time, just say so and I'll close this out.\n\nRae" },
+    { id: 'theo', name: 'Theo Lindqvist', first: 'Theo', who: 'Theo Lindqvist, owner, Corner Larder (2 stores)', quiet: 8,
+      to: 'theo@cornerlarder.example', subject: 'Re: Restock alerts for Corner Larder',
+      why: 'Theo asked for a demo video after your cold email, and you sent it on Oct 30. No reply in 8 days.',
+      body: "Hi Theo,\n\nDid the demo video answer what you wanted to know? I can walk through it with your own numbers in 20 minutes this week.\n\nIf it's not a fit, a one-word reply is fine.\n\nRae" },
+    { id: 'owen', name: 'Owen Achebe', first: 'Owen', who: 'Owen Achebe, operations lead, Achebe Family Foods (4 stores)', quiet: 6,
+      to: 'owen@achebefoods.example', subject: 'Re: Cutting stockouts at Achebe Family Foods',
+      why: 'Owen asked how setup works, and you answered on Nov 1. No reply in 6 days.',
+      body: "Hi Owen,\n\nFollowing up on setup. Most grocers with a few stores are running in a day, and I can do the first store with your team on a call.\n\nIf the timing's wrong, tell me and I'll stop here.\n\nRae" },
+    { id: 'lena', name: 'Lena Ostrowski', first: 'Lena', who: 'Lena Ostrowski, owner, Ostrowski Deli & Market (2 stores)', quiet: 3,
+      to: 'lena@ostrowskideli.example', subject: 'Re: Lumen Pantry for two stores',
+      why: 'Lena asked for pricing on a call, and you emailed it on Nov 4. No reply in 3 days.',
+      body: "Hi Lena,\n\nHere's the pricing for two stores again:\nlumen.example/pricing\n\nHappy to answer anything on it. If it's a no for now, that's fine too.\n\nRae" }
+  ];
+  var PRIYA = {
+    id: 'priya', name: 'Priya Raman', who: 'Priya Raman, operations, Greenleaf Co-op (5 stores)',
+    to: 'priya@greenleafcoop.example', subject: 'Re: Restock software for Greenleaf',
+    why: 'Priya replied yesterday: "Happy to talk next week." Pipeline moved her to Warm and held Thursday at 2:00 pm on your calendar.',
+    body: "Hi Priya,\n\nThursday at 2:00 pm works on my side for 30 minutes. If another time is easier, send it over and I'll match it.\n\nRae"
+  };
+
+  var OTHER_ASSISTANTS = [
+    { name: 'Calendar', job: 'Finds time, holds it, and writes a brief before each meeting.', status: 'Suggested next' },
+    { name: 'Investors', job: 'Tracks the round and every ask, and drafts the monthly update.', status: 'Suggested next' }
+  ];
+
+  /* --------------------------------------------------------------- helpers */
+
+  function $(id) { return document.getElementById(id); }
+  function now() { return performance.now(); }
+  function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function joinNames(arr) {
+    if (arr.length <= 1) return arr.join('');
+    return arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
+  }
+
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === 'class') el.className = v;
+        else if (k === 'text') el.textContent = v;
+        else el.setAttribute(k, v === true ? '' : String(v));
+      });
+    }
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined || c === false) return;
+      el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return el;
+  }
+
+  var ICON_PATHS = {
+    check: '<path d="M3.5 8.5l3 3 6-7"/>',
+    clock: '<circle cx="8" cy="8" r="5.75"/><path d="M8 5v3.25l2 1.25"/>',
+    x: '<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>',
+    pen: '<path d="M10.5 3.25l2.25 2.25-7 7H3.5v-2.25z"/>',
+    plug: '<path d="M6 2.5v3M10 2.5v3M4.5 5.5h7V8a3.5 3.5 0 0 1-7 0zM8 11.5v2"/>',
+    lock: '<rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/>',
+    dot: '<circle cx="8" cy="8" r="4.25"/>',
+    plus: '<path d="M8 3.5v9M3.5 8h9"/>'
+  };
+  /* static icon strings only; user text never goes through innerHTML */
+  function icon(name, size) {
+    var span = document.createElement('span');
+    span.style.display = 'contents';
+    var s = String(size || 16);
+    span.innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICON_PATHS[name] + '</svg>';
+    return span;
+  }
+
+  var announceEl = $('announce');
+  function announce(msg) {
+    announceEl.textContent = '';
+    window.setTimeout(function () { announceEl.textContent = msg; }, 40);
+  }
+  function scrollToEl(el, block) {
+    el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: block || 'start' });
+  }
+
+  /* ------------------------------------------------------- hold-to-talk
+     Press and hold plays while held and pauses on release. A short tap
+     (under 300 ms) latches: it plays hands-free until the next tap. Space
+     and Enter behave like a press. A click with no pointer or key press
+     before it (a screen reader double-tap) toggles. */
+
+  function HoldTalk(btn, opts) {
+    var self = this;
+    this.btn = btn;
+    this.o = opts;
+    this.vt = 0;
+    this.state = 'idle';
+    this.pressAt = 0;
+    this.swallow = false;
+    this.lastInput = -1e9;
+    this.raf = 0;
+    this.lastFrame = 0;
+
+    btn.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      try { btn.setPointerCapture(e.pointerId); } catch (err) { /* older engines */ }
+      self.lastInput = now();
+      self.press();
+    });
+    btn.addEventListener('pointerup', function () { self.lastInput = now(); self.release(false); });
+    btn.addEventListener('pointercancel', function () { self.lastInput = now(); self.release(true); });
+    btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      e.preventDefault();
+      if (e.repeat) return;
+      self.lastInput = now();
+      self.press();
+    });
+    btn.addEventListener('keyup', function (e) {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      e.preventDefault();
+      self.lastInput = now();
+      self.release(false);
+    });
+    btn.addEventListener('click', function () {
+      if (now() - self.lastInput < 800) return;
+      self.toggle();
+    });
+  }
+  HoldTalk.prototype.playing = function () { return this.state === 'holding' || this.state === 'latched'; };
+  HoldTalk.prototype.set = function (s) {
+    this.state = s;
+    this.o.onState(s, this);
+    if (this.playing() && !this.raf) {
+      var self = this;
+      this.lastFrame = now();
+      this.raf = requestAnimationFrame(function (t) { self.frame(t); });
+    }
+  };
+  HoldTalk.prototype.press = function () {
+    if (this.state === 'done' || this.btn.disabled) return;
+    if (this.state === 'latched') { this.swallow = true; this.set('paused'); return; }
+    this.pressAt = now();
+    this.set('holding');
+  };
+  HoldTalk.prototype.release = function (cancelled) {
+    if (this.swallow) { this.swallow = false; return; }
+    if (this.state !== 'holding') return;
+    if (!cancelled && now() - this.pressAt < 300) this.set('latched');
+    else this.set('paused');
+  };
+  HoldTalk.prototype.toggle = function () {
+    if (this.state === 'done' || this.btn.disabled) return;
+    this.set(this.playing() ? 'paused' : 'latched');
+  };
+  HoldTalk.prototype.frame = function (t) {
+    this.raf = 0;
+    if (!this.playing()) return;
+    /* wall-clock time, not frame count: a throttled tab (battery saver, an
+       occluded window) still plays at 8x. The cap only stops a jump after a
+       background tab comes back. */
+    var dt = Math.min(2500, Math.max(0, t - this.lastFrame));
+    this.lastFrame = t;
+    this.vt += (dt / 1000) * this.o.rate;
+    if (this.vt >= this.o.total) { this.finish(); return; }
+    this.o.onTick(this.vt, true);
+    var self = this;
+    this.raf = requestAnimationFrame(function (tt) { self.frame(tt); });
+  };
+  HoldTalk.prototype.finish = function () {
+    if (this.state === 'done') return;
+    if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+    this.vt = this.o.total;
+    this.o.onTick(this.vt, false);
+    this.set('done');
+    this.o.onDone(this);
+  };
+  HoldTalk.prototype.reset = function () {
+    if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+    this.vt = 0;
+    this.swallow = false;
+    this.set('idle');
+  };
+
+  var lastBars = 0;
+  function wiggle(container, live) {
+    var bars = container.querySelectorAll('.bars i');
+    if (!live || REDUCED) {
+      for (var i = 0; i < bars.length; i++) bars[i].style.height = REDUCED && live ? '55%' : '45%';
+      return;
+    }
+    var t = now();
+    if (t - lastBars < 90) return;
+    lastBars = t;
+    for (var j = 0; j < bars.length; j++) bars[j].style.height = (22 + Math.random() * 78).toFixed(0) + '%';
+  }
+
+  /* ----------------------------------------------------------------- state */
+
+  var S;
+  var seq = 0;
+  function freshState() {
+    return { lines: [], segEls: [], quietDays: 7, quietWas: null, outcomes: {}, selected: 'dana',
+             newDrafts: {}, lastChangeId: null, memoryWas: false };
+  }
+  function lineById(id) {
+    for (var i = 0; i < S.lines.length; i++) if (S.lines[i].id === id) return S.lines[i];
+    return null;
+  }
+  function lineText(id, fallback) { var l = lineById(id); return l && !l.forgotten ? l.text : fallback; }
+  function memoryActive(id) { var l = lineById(id); return !!l && !l.forgotten; }
+  /* the founder can rename the assistant; every sentence follows the charter */
+  function nm() { return lineText('name', 'Pipeline'); }
+  function named(s) { return s.replace(/\bPipeline\b/g, nm()); }
+  function charterCount() { return S.lines.filter(function (l) { return l.source !== 'locked' && !l.forgotten; }).length; }
+
+  /* --------------------------------------------------------------- charter */
+
+  var secEls = {};
+  function buildCharter() {
+    var wrap = $('charter');
+    wrap.textContent = '';
+    SECTIONS.forEach(function (s) {
+      var count = h('span', { class: 'ch-count', text: '' });
+      var list = h('ol', { class: 'ch-list', 'aria-labelledby': 'ch-' + s.id });
+      var empty = h('p', { class: 'ch-empty', text: 'Nothing yet.' });
+      var sec = h('section', { class: 'ch-sec', 'aria-labelledby': 'ch-' + s.id }, [
+        h('div', { class: 'ch-head' }, [h('h3', { class: 'ch-label', id: 'ch-' + s.id, text: s.label }), count]),
+        s.sub ? h('p', { class: 'ch-sub', text: s.sub }) : null,
+        list,
+        empty
+      ]);
+      wrap.appendChild(sec);
+      secEls[s.id] = { list: list, count: count, empty: empty };
+    });
+    LOCKED.forEach(function (l) { addLine({ id: l.id, sec: l.sec, text: l.text, source: 'locked' }, true); });
+  }
+
+  function refreshSections() {
+    SECTIONS.forEach(function (s) {
+      var n = S.lines.filter(function (l) { return l.sec === s.id; }).length;
+      var el = secEls[s.id];
+      el.count.textContent = (s.id === 'name' || s.id === 'job' || n === 0) ? '' : String(n);
+      el.empty.hidden = n > 0;
+      el.list.hidden = n === 0;
+    });
+    refreshCounts();
+  }
+
+  function metaText(l) {
+    var parts = [];
+    if (l.source === 'heard') parts.push('Heard at ' + fmt(l.at) + '.');
+    else if (l.source === 'typed') parts.push('You typed this.');
+    else if (l.source === 'learned') parts.push(l.learned);
+    if (l.edited) parts.push('Edited by you.');
+    return parts.join(' ');
+  }
+
+  function buildLine(l) {
+    var li = h('li', { class: 'line' + (l.fresh ? ' is-new' : ''), id: 'line-' + l.id, tabindex: '-1' });
+    l.fresh = false;
+    var textCls = 'line-text' + (l.sec === 'name' ? ' is-name' : '') + (l.sec === 'job' ? ' is-job' : '');
+
+    if (l.source === 'locked') {
+      li.appendChild(h('div', { class: 'line-main' }, [
+        h('span', { class: 'line-lock' }, [icon('lock', 15)]),
+        h('div', { class: 'line-body' }, [h('p', { class: textCls, text: l.text }), h('p', { class: 'line-meta', text: "Locked. Can't be edited." })])
+      ]));
+      return li;
+    }
+
+    if (l.forgotten) {
+      li.appendChild(h('p', { class: textCls + ' is-gone', text: l.text }));
+      li.appendChild(h('div', { class: 'line-acts' }, [
+        h('span', { class: 'line-meta', text: 'Forgotten. ' + nm() + ' no longer knows this.' }),
+        h('button', { type: 'button', class: 'text-btn', 'data-action': 'unforget', 'data-id': l.id, text: 'Undo' })
+      ]));
+      return li;
+    }
+
+    if (l.editing) {
+      var ta = h('textarea', { class: 'input line-input', id: 'edit-' + l.id, rows: '2', 'data-id': l.id, 'aria-label': 'Edit this line of the charter' });
+      ta.value = l.draft;
+      li.appendChild(ta);
+      li.appendChild(h('div', { class: 'edit-actions' }, [
+        h('button', { type: 'button', class: 'btn btn-brass', 'data-action': 'save', 'data-id': l.id, text: 'Save' }),
+        h('button', { type: 'button', class: 'btn btn-quiet', 'data-action': 'cancel', 'data-id': l.id, text: 'Cancel' })
+      ]));
+      return li;
+    }
+
+    var body;
+    if (l.change) {
+      body = h('div', { class: 'diff' }, [
+        h('div', { class: 'diff-row' }, [
+          h('span', { class: 'diff-k', text: 'Before' }),
+          l.change.kind === 'new' ? h('p', { class: 'diff-none', text: 'Not in the charter.' }) : h('p', { class: 'diff-before', text: l.change.before })
+        ]),
+        h('div', { class: 'diff-row' }, [h('span', { class: 'diff-k', text: 'Now' }), h('p', { class: 'diff-after', text: l.text })])
+      ]);
+    } else {
+      body = h('p', { class: textCls, text: l.text });
+    }
+    var edit = h('button', { type: 'button', class: 'line-edit', 'data-action': 'edit', 'data-id': l.id, 'aria-label': 'Edit: ' + l.text }, [icon('pen', 15), 'Edit']);
+    var bodyWrap = h('div', { class: 'line-body' }, [body]);
+    li.appendChild(h('div', { class: 'line-main' }, [bodyWrap, edit]));
+
+    if (l.change) {
+      var how = l.change.via === 'typed' ? 'what you typed' : 'what you said';
+      bodyWrap.appendChild(h('div', { class: 'diff-foot' }, [
+        h('span', { text: (l.change.kind === 'new' ? 'Added' : 'Changed') + ' just now, from ' + how + '.' }),
+        h('button', { type: 'button', class: 'text-btn', 'data-action': 'undo-change', 'data-id': l.id, text: 'Undo' })
+      ]));
+    } else {
+      var meta = metaText(l);
+      if (meta) bodyWrap.appendChild(h('p', { class: 'line-meta', text: meta }));
+    }
+    if (l.uses) bodyWrap.appendChild(h('p', { class: 'line-meta', text: l.uses }));
+    if (l.source === 'learned') {
+      bodyWrap.appendChild(h('div', { class: 'line-acts' }, [
+        h('button', { type: 'button', class: 'text-btn is-quiet', 'data-action': 'forget', 'data-id': l.id, 'aria-label': 'Forget this: ' + l.text }, [icon('x', 14), 'Forget this'])
+      ]));
+    }
+    if (l.needs) {
+      var tool = TOOLS[l.needs];
+      var sheetId = 'sheet-' + l.id;
+      bodyWrap.appendChild(h('p', { class: 'line-meta is-waiting', text: 'Not connected. ' + nm() + ' works without it for now.' }));
+      bodyWrap.appendChild(h('div', { class: 'needs' }, [
+        h('button', { type: 'button', class: 'chip', 'data-action': 'connect', 'data-id': l.id, 'aria-expanded': l.sheetOpen ? 'true' : 'false', 'aria-controls': sheetId },
+          [icon('plug', 16), 'Connect ' + tool.name]),
+        h('span', { class: 'scope', text: tool.scope })
+      ]));
+      var sheet = h('div', { class: 'sheet', id: sheetId }, [
+        h('p', {}, [h('strong', { text: 'Keel would ask ' + tool.name + ' for ' + tool.ask + '.' }), ' ' + tool.can + ' ' + tool.cannot]),
+        h('p', { text: named(tool.until) + " Connecting isn't part of this prototype." }),
+        h('button', { type: 'button', class: 'text-btn', 'data-action': 'connect', 'data-id': l.id, text: 'Close' })
+      ]);
+      sheet.hidden = !l.sheetOpen;
+      bodyWrap.appendChild(sheet);
+    }
+    return li;
+  }
+
+  function addLine(l, quiet) {
+    l.fresh = !quiet;
+    S.lines.push(l);
+    secEls[l.sec].list.appendChild(buildLine(l));
+    refreshSections();
+  }
+  function rerenderLine(l, focusSel) {
+    var old = $('line-' + l.id);
+    if (!old) return null;
+    var fresh = buildLine(l);
+    old.replaceWith(fresh);
+    if (focusSel) { var t = fresh.querySelector(focusSel); if (t) t.focus(); }
+    return fresh;
+  }
+  function removeLine(l) {
+    S.lines = S.lines.filter(function (x) { return x !== l; });
+    var el = $('line-' + l.id);
+    if (el) el.remove();
+    refreshSections();
+  }
+
+  /* ---------------------------------------------------------------- roster */
+
+  function renderRoster() {
+    var list = $('roster-list');
+    list.textContent = '';
+    var done = setup && setup.state === 'done';
+    var name = lineText('name', 'New assistant');
+    var job = done ? lineText('job', '') : 'Being set up by voice, right here.';
+    list.appendChild(h('li', { class: 'as-card is-new' }, [
+      h('p', { class: 'as-name', text: done ? name : 'New assistant' }),
+      h('p', { class: 'as-job', text: job }),
+      h('p', { class: 'as-status' }, [h('i'), done ? 'Set up just now' : 'Setting up'])
+    ]));
+    OTHER_ASSISTANTS.forEach(function (a) {
+      list.appendChild(h('li', { class: 'as-card' }, [
+        h('p', { class: 'as-name', text: a.name }),
+        h('p', { class: 'as-job', text: a.job }),
+        h('p', { class: 'as-status' }, [h('i'), a.status])
+      ]));
+    });
+    if (done) {
+      list.appendChild(h('li', { class: 'as-add' }, [
+        h('button', { type: 'button', class: 'add-btn', 'data-action': 'add', 'aria-expanded': $('add-sheet').hidden ? 'false' : 'true', 'aria-controls': 'add-sheet' },
+          [icon('plus', 16), 'Add an assistant'])
+      ]));
+    }
+    $('run-title').textContent = name + ' is running';
+  }
+
+  /* ------------------------------------------------------------ transcript */
+
+  var trList = $('tr-list');
+  var trScroll = $('tr-scroll');
+  /* Newest words land at the box's bottom edge, so the box must end above the
+     fold. Its top moves with everything above it (the roster, the lede), so
+     measure it rather than guess in CSS. */
+  function fitTranscript() {
+    if ($('transcript').hidden) return;
+    var top = trScroll.getBoundingClientRect().top;
+    var cap = window.innerWidth >= 980 ? 560 : 420;
+    trScroll.style.maxHeight = Math.max(170, Math.min(cap, window.innerHeight - top - 16)) + 'px';
+  }
+  function showTranscript() {
+    if (!$('transcript').hidden) return;
+    $('transcript').hidden = false;
+    fitTranscript();
+  }
+  window.addEventListener('resize', fitTranscript);
+
+  function ensureSeg(i) {
+    if (S.segEls[i]) return S.segEls[i];
+    var seg = SEGMENTS[i];
+    var text = h('p', { class: 'seg-text' });
+    var li = h('li', { class: 'seg' }, [h('span', { class: 'seg-time', text: fmt(seg.t) }), text]);
+    trList.appendChild(li);
+    S.segEls[i] = { li: li, text: text, shown: 0, done: false };
+    return S.segEls[i];
+  }
+
+  function wroteLine(seg) {
+    if (seg.wrote) return seg.wrote;
+    if (!seg.lines.length) return null;
+    var n = seg.lines.length;
+    var line = 'Wrote ' + plural(n, 'line', 'lines') + ' under ' + SEC_LABEL[seg.lines[0].sec] + '.';
+    var needing = seg.lines.filter(function (l) { return l.needs; })[0];
+    if (needing) line += ' One needs ' + TOOLS[needing.needs].name + '.';
+    return line;
+  }
+
+  function stickToBottom(fn) {
+    var atBottom = trScroll.scrollTop + trScroll.clientHeight >= trScroll.scrollHeight - 32;
+    fn();
+    if (atBottom) trScroll.scrollTop = trScroll.scrollHeight;
+  }
+
+  function setupTick(vt, live) {
+    $('tr-clock').textContent = fmt(Math.min(vt, TOTAL)) + ' of ' + fmt(TOTAL);
+    stickToBottom(function () {
+      for (var i = 0; i < SEGMENTS.length; i++) {
+        var seg = SEGMENTS[i];
+        if (vt < seg.t) break;
+        var el = ensureSeg(i);
+        var frac = Math.min(1, (vt - seg.t) / seg.dur);
+        var n = Math.ceil(frac * seg.words.length);
+        if (n !== el.shown) { el.text.textContent = seg.words.slice(0, n).join(' '); el.shown = n; }
+        if (frac >= 1 && !el.done) {
+          el.done = true;
+          seg.lines.forEach(function (l) {
+            addLine({ id: l.id, sec: l.sec, text: l.text, at: seg.t, source: l.learned ? 'learned' : 'heard',
+                      learned: l.learned, needs: l.needs, uses: l.uses });
+          });
+          if (seg.lines.some(function (l) { return l.sec === 'name'; })) renderRoster();
+          var w = wroteLine(seg);
+          if (w) el.li.appendChild(h('p', { class: 'seg-wrote' }, [icon('check', 14), w]));
+        }
+      }
+    });
+    wiggle(talkBtn, live);
+  }
+
+  /* --------------------------------------------------------- setup control */
+
+  var talkBtn = $('talk-btn');
+  var TALK_COPY = {
+    idle: ['Hold to talk', 'Let go to pause. Tap once to play it hands-free.'],
+    holding: ['Listening', 'Let go to pause.'],
+    latched: ['Playing hands-free', 'Tap to pause.'],
+    paused: ['Hold to keep going', null],
+    done: ['Setup done', null]
+  };
+
+  function setupState(s, ctl) {
+    var live = s === 'holding' || s === 'latched';
+    talkBtn.classList.toggle('is-live', live);
+    talkBtn.disabled = s === 'done';
+    $('talk-label').textContent = TALK_COPY[s][0];
+    if (s === 'paused') $('talk-hint').textContent = 'Paused at ' + fmt(ctl.vt) + '. Tap once to play it hands-free.';
+    else if (s !== 'done') $('talk-hint').textContent = TALK_COPY[s][1];
+    if (live) showTranscript();
+    wiggle(talkBtn, live);
+    refreshCounts();
+  }
+
+  function setupDone() {
+    showTranscript();
+    $('skip-btn').hidden = true;
+    $('type-box').hidden = true;
+    $('tr-done').hidden = false;
+    $('change').hidden = false;
+    $('run').hidden = false;
+    renderRoster();
+    renderRun();
+    refreshCounts();
+    announce('Setup done. Keel wrote a charter for ' + lineText('name', 'the assistant') + ', and it has started work. ' +
+             plural(draftList().length, 'draft is', 'drafts are') + ' waiting for your tap.');
+  }
+
+  function refreshCounts() {
+    var n = S ? charterCount() : 0;
+    var done = setup && setup.state === 'done';
+    var started = setup && setup.state !== 'idle';
+    var name = S ? lineText('name', 'the assistant') : 'the assistant';
+    $('charter-title').textContent = done ? name + "'s charter" : 'The charter';
+    $('charter-sub').textContent = done
+      ? 'One page. Every line is plain text: tap Edit to change the words, or change one by voice below.'
+      : started ? 'Keel has written ' + plural(n, 'line', 'lines') + ' so far.' : 'Keel writes it as you talk.';
+    if (done) {
+      $('talk-hint').textContent = fmt(TOTAL).replace(':', ' min ') + ' s, played in ' + Math.round(TOTAL / RATE) + ' seconds. Keel wrote its charter: ' + plural(n, 'line', 'lines') + '.';
+      $('tr-done-text').textContent = 'Keel wrote ' + name + "'s charter from that: " + plural(n, 'line', 'lines') + '. Read it, and change anything that is wrong.';
+    }
+  }
+
+  var setup = new HoldTalk(talkBtn, { total: TOTAL, rate: RATE, onTick: setupTick, onState: setupState, onDone: setupDone });
+
+  /* --------------------------------------------------------- type instead */
+
+  /* Style and "tell me" come first: they are about how it sounds or reaches
+     the founder. Then anything that reaches another person goes to Drafts,
+     before "own" is ever checked, so typed text that means writing to someone
+     can never land under "Does on its own". */
+  function classify(s) {
+    var t = s.toLowerCase();
+    if (/\b(sound|tone|short|shorter|formal|casual|sign|signed|interrupt|ping|notify|exclamation|text me|send me|alert me|tell me)\b/.test(t) ||
+        /\bunder \w+ (lines|words|sentences)\b/.test(t)) return 'sounds';
+    if (/\b(send|email|e-mail|reply|replies|write|draft|message|text|follow[- ]?ups?|recap|invite|book)\b/.test(t)) return 'drafts';
+    if (/\b(remember|forget|keep in mind)\b/.test(t)) return 'remember';
+    if (/\b(track|flag|log|hold|move|sort|rank|tag|prepare|summari[sz]e|watch for)\b/.test(t)) return 'own';
+    return 'watch';
+  }
+  function asLine(s) {
+    var text = s.charAt(0).toUpperCase() + s.slice(1);
+    return /[.!?]$/.test(text) ? text : text + '.';
+  }
+  function sentences(raw) {
+    return raw.split(/[\n.!?]+/).map(function (p) { return p.trim(); }).filter(function (p) { return p.length > 2; }).slice(0, 12);
+  }
+
+  function submitTyped() {
+    var input = $('type-text');
+    var raw = input.value.trim();
+    if (!raw) return;
+    showTranscript();
+    if (setup.state !== 'done') setup.finish();
+    var parts = sentences(raw);
+    var li = h('li', { class: 'seg' }, [h('span', { class: 'seg-time', text: 'Typed' }), h('p', { class: 'seg-text', text: raw })]);
+    parts.forEach(function (p) { addLine({ id: 't' + (++seq), sec: classify(p), text: asLine(p), source: 'typed' }); });
+    li.appendChild(h('p', { class: 'seg-wrote' }, [icon('check', 14),
+      'Sorted into ' + plural(parts.length, 'line', 'lines') + ' by keyword, marked "You typed this". This prototype doesn\'t read for meaning, so the sample charter stays in place.']));
+    trList.appendChild(li);
+    trScroll.scrollTop = trScroll.scrollHeight;
+    input.value = '';
+    refreshCounts();
+    var next = document.querySelector('#tr-done .text-btn');
+    if (next) next.focus({ preventScroll: true });
+    announce('Added ' + plural(parts.length, 'line', 'lines') + ' to the charter from what you typed.');
+  }
+
+  /* ---------------------------------------------------------------- change */
+
+  var changeBtn = $('change-btn');
+  var CHANGE_COPY = { idle: 'Hold to change a line', holding: 'Listening', latched: 'Listening', paused: 'Hold to keep going', done: 'Hold to change a line' };
+
+  function changeTick(vt, live) {
+    var n = Math.min(CHANGE_WORDS.length, Math.ceil((vt / (CHANGE_TOTAL * 0.85)) * CHANGE_WORDS.length));
+    $('change-said').hidden = n === 0;
+    $('change-said-q').textContent = CHANGE_WORDS.slice(0, n).join(' ');
+    wiggle(changeBtn, live);
+  }
+  function changeState(s) {
+    var live = s === 'holding' || s === 'latched';
+    changeBtn.classList.toggle('is-live', live);
+    $('change-label').textContent = CHANGE_COPY[s];
+    wiggle(changeBtn, live);
+  }
+  var change = new HoldTalk(changeBtn, {
+    total: CHANGE_TOTAL, rate: 1, onTick: changeTick, onState: changeState,
+    onDone: function (ctl) {
+      applyQuiet(5, 'voice');
+      window.setTimeout(function () { ctl.reset(); }, 0);
+    }
+  });
+
+  function showChangeResult(text, lineId) {
+    S.lastChangeId = lineId;
+    $('change-result-text').textContent = text;
+    $('change-see').hidden = !lineId;
+    $('change-result').hidden = false;
+  }
+
+  var NUMS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fourteen: 14 };
+  function parseDays(s) {
+    var t = s.toLowerCase();
+    var m = t.match(/\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fourteen)\s+days?\b/);
+    if (m) { var n = NUMS[m[1]] || parseInt(m[1], 10); if (n >= 1 && n <= 30) return n; }
+    if (/\btwo weeks\b/.test(t)) return 14;
+    return null;
+  }
+  function quietText(n) { return 'Flags a lead who has been quiet for ' + plural(n, 'day', 'days') + '.'; }
+
+  function draftIds() { return draftList().map(function (d) { return d.id; }); }
+  function markNew(before) {
+    draftIds().forEach(function (id) { if (before.indexOf(id) < 0) S.newDrafts[id] = true; });
+  }
+
+  function applyQuiet(n, via) {
+    var l = lineById('o2');
+    if (!l) { showChangeResult('There is no quiet-lead line to change.', null); return; }
+    if (S.quietDays === n) { showChangeResult('That line already says ' + plural(n, 'day', 'days') + '. Nothing changed.', 'o2'); return; }
+    var before = draftIds();
+    var wasCount = flaggedLeads().length;
+    if (!S.quietWas) S.quietWas = { days: S.quietDays, count: wasCount };
+    if (!l.change) l.change = { kind: 'changed', before: l.text, via: via };
+    else l.change.via = via;
+    l.text = quietText(n);
+    l.editing = false;
+    l.fresh = true;
+    S.quietDays = n;
+    rerenderLine(l);
+    markNew(before);
+    renderRun();
+    var diff = flaggedLeads().length - wasCount;
+    var effect = diff > 0 ? ' ' + nm() + ' flagged ' + plural(diff, 'more lead', 'more leads') + ' and drafted ' + (diff === 1 ? 'a follow-up' : 'follow-ups') + ' for you.'
+      : diff < 0 ? ' ' + nm() + ' now flags ' + plural(-diff, 'fewer lead', 'fewer leads') + ', and ' + (diff === -1 ? 'that draft is' : 'those drafts are') + ' gone.'
+      : ' No lead moved today.';
+    showChangeResult('Keel changed 1 line under Does on its own.' + effect, 'o2');
+    announce('Changed: ' + l.text + effect);
+  }
+
+  function submitChangeTyped() {
+    var input = $('change-text');
+    var raw = input.value.trim();
+    if (!raw) return;
+    input.value = '';
+    $('change-go').disabled = true;
+    $('change-said').hidden = false;
+    $('change-said-q').textContent = raw;
+    var days = parseDays(raw);
+    if (days) { applyQuiet(days, 'typed'); return; }
+    var sec = classify(raw);
+    var l = { id: 't' + (++seq), sec: sec, text: asLine(raw), source: 'typed', change: { kind: 'new', via: 'typed' } };
+    addLine(l);
+    showChangeResult('Keel added 1 line under ' + SEC_LABEL[sec] + '. It sorted your words by keyword; edit the line if it landed in the wrong place.', l.id);
+    announce('Added a line under ' + SEC_LABEL[sec] + ': ' + l.text);
+  }
+
+  /* --------------------------------------------------------------- running */
+
+  function flaggedLeads() {
+    return LEADS.filter(function (l) {
+      return l.quiet >= S.quietDays && !(l.waitFor && memoryActive(l.waitFor));
+    }).sort(function (a, b) { return b.quiet - a.quiet; });
+  }
+  function draftList() {
+    var list = flaggedLeads().map(function (l) { return { id: l.id, kind: 'follow', lead: l }; });
+    list.push({ id: 'priya', kind: 'time', lead: PRIYA });
+    return list;
+  }
+
+  var RESULT = {
+    approved: { icon: 'check', text: 'Approved. It opens in your mail app to send, with the draft filled in. This page sent nothing.' },
+    held: { icon: 'clock', text: 'Held until tomorrow, 8:00 am. It comes back here then. Nothing sent.' },
+    killed: { icon: 'x', text: "Killed. The draft is gone, nothing was sent, and Pipeline won't draft this one again." }
+  };
+  var OUTCOME_ICON = { approved: 'check', held: 'clock', killed: 'x' };
+  var OUTCOME_WORD = { approved: 'approved', held: 'held', killed: 'killed' };
+
+  function renderActivity() {
+    var list = $('act-list');
+    list.textContent = '';
+    function row(time, kids) {
+      list.appendChild(h('li', { class: 'act' }, [h('span', { class: 'act-time', text: time }), h('p', { class: 'act-text' }, kids)]));
+    }
+    var flagged = flaggedLeads();
+    row('6:02 am', ['Logged 23 leads from 30 days of your sent mail.']);
+    row('6:03 am', ["Logged Priya Raman's reply and moved her to Warm."]);
+    row('6:03 am', ['Held Thu 2:00 pm on your calendar for a call with Priya. No invite sent.']);
+    var flagText = 'Flagged ' + plural(flagged.length, 'lead', 'leads') + ' quiet for ' + S.quietDays + '+ days: ' + joinNames(flagged.map(function (l) { return l.name; })) + '.';
+    if (S.quietWas && S.quietWas.days !== S.quietDays) {
+      row('6:04 am', [flagText, h('span', { class: 'act-changed' }, ['Changed just now. Was: ',
+        h('span', { class: 'act-was', text: plural(S.quietWas.count, 'lead', 'leads') + ', ' + S.quietWas.days + '+ days' })])]);
+    } else {
+      row('6:04 am', [flagText]);
+    }
+    if (memoryActive('m3')) {
+      row('6:04 am', ['Left Marisol Vega alone: she asked for no follow-up before Jan 6.']);
+    } else {
+      row('6:04 am', ['Marisol Vega is a quiet lead again.', h('span', { class: 'act-changed', text: 'You told ' + nm() + ' to forget why it was waiting.' })]);
+    }
+    row('6:05 am', ["Put Priya's history on one page for Thursday's call."]);
+  }
+
+  function currentDraft(list) {
+    var pick = null;
+    list.forEach(function (d) { if (d.id === S.selected) pick = d; });
+    if (!pick) {
+      list.forEach(function (d) { if (!pick && !S.outcomes[d.id]) pick = d; });
+      pick = pick || list[0];
+      S.selected = pick.id;
+    }
+    return pick;
+  }
+
+  function renderDrafts() {
+    var list = draftList();
+    var cur = currentDraft(list);
+    var pending = list.filter(function (d) { return !S.outcomes[d.id]; }).length;
+    $('dq-note').textContent = pending ? plural(pending, 'draft', 'drafts') + '. Each one opens in your mail app only if you approve it.' : 'Nothing left waiting. ' + nm() + ' will tell you when a lead replies.';
+    var ol = $('dq-list');
+    ol.textContent = '';
+    list.forEach(function (d) {
+      var o = S.outcomes[d.id];
+      var meta = d.kind === 'time' ? 'Reply with a time' : 'Follow-up, quiet ' + d.lead.quiet + ' days';
+      if (o) meta += ', ' + OUTCOME_WORD[o];
+      ol.appendChild(h('li', {}, [
+        h('button', { type: 'button', class: 'dq-row' + (d === cur ? ' is-current' : '') + (o ? ' is-done' : ''), 'data-action': 'select', 'data-id': d.id, 'aria-current': d === cur ? 'true' : null }, [
+          h('span', { class: 'dq-status ' + (o ? 's-' + o : '') }, [icon(o ? OUTCOME_ICON[o] : 'dot', 14)]),
+          h('span', {}, [
+            h('span', { class: 'dq-title' }, [d.lead.name, S.newDrafts[d.id] ? h('span', { class: 'dq-new', text: 'New' }) : null]),
+            h('span', { class: 'dq-meta', text: meta })
+          ])
+        ])
+      ]));
+    });
+
+    var lead = cur.lead;
+    var isTime = cur.kind === 'time';
+    $('card-kind').textContent = isTime ? 'Reply' : 'Follow-up';
+    $('card-from').textContent = nm();
+    $('card-time').textContent = isTime ? 'Warm' : 'Quiet ' + lead.quiet + ' days';
+    $('card-title').textContent = isTime ? 'Offer ' + lead.name + ' a time' : 'Follow up with ' + lead.name;
+    $('card-who').textContent = lead.who;
+    $('card-why').textContent = named(lead.why);
+    $('card-rule').textContent = isTime ? lineText('d2', 'The reply that offers a time.') : lineText('o2', quietText(S.quietDays));
+    $('card-draft-label').textContent = isTime ? 'Drafted reply' : 'Drafted follow-up';
+    $('card-to').textContent = lead.to;
+    $('card-subject').textContent = lead.subject;
+    $('card-body').textContent = lead.body;
+    $('card-effect').textContent = isTime
+      ? 'If you approve, it opens in your mail app to send. The hold on your calendar stays a hold; no invite goes out.'
+      : 'Drafted to the charter: short, first name, signed Rae, and an easy way to say no.';
+
+    var o = S.outcomes[cur.id];
+    $('q-open').hidden = !!o;
+    $('q-done').hidden = !o;
+    if (o) {
+      var res = $('q-result');
+      res.textContent = '';
+      res.className = 'result-line o-' + o;
+      res.appendChild(icon(RESULT[o].icon, 18));
+      res.appendChild(h('span', { text: named(RESULT[o].text) }));
+      $('next-btn').hidden = !nextPending(list, cur);
+    }
+  }
+
+  function nextPending(list, cur) {
+    var at = list.indexOf(cur);
+    var order = list.slice(at + 1).concat(list.slice(0, at));
+    for (var i = 0; i < order.length; i++) if (!S.outcomes[order[i].id]) return order[i];
+    return null;
+  }
+
+  function renderRun() {
+    if ($('run').hidden) return;
+    renderActivity();
+    renderDrafts();
+  }
+
+  /* ------------------------------------------------------- click routing */
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-action]');
+    if (!t) return;
+    var a = t.getAttribute('data-action');
+    var id = t.getAttribute('data-id');
+
+    if (a === 'skip') { showTranscript(); setup.finish(); return; }
+    if (a === 'type-go') { submitTyped(); return; }
+    if (a === 'read-charter') { scrollToEl($('charter-title')); $('charter-title').focus({ preventScroll: true }); return; }
+    if (a === 'change-go') { submitChangeTyped(); return; }
+    if (a === 'add') {
+      var sh = $('add-sheet');
+      sh.hidden = !sh.hidden;
+      t.setAttribute('aria-expanded', sh.hidden ? 'false' : 'true');
+      return;
+    }
+    if (a === 'add-close') {
+      $('add-sheet').hidden = true;
+      var ab = document.querySelector('[data-action="add"]');
+      if (ab) { ab.setAttribute('aria-expanded', 'false'); ab.focus(); }
+      return;
+    }
+    if (a === 'see-change') {
+      var el = S.lastChangeId && $('line-' + S.lastChangeId);
+      if (el) { scrollToEl(el, 'center'); el.focus({ preventScroll: true }); }
+      return;
+    }
+    if (a === 'select') {
+      S.selected = id;
+      renderDrafts();
+      var card = $('card-panel');
+      if (card.getBoundingClientRect().top > window.innerHeight * 0.7) scrollToEl(card);
+      $('card-title').focus({ preventScroll: true });
+      return;
+    }
+    if (a === 'decide') {
+      S.outcomes[S.selected] = t.getAttribute('data-o');
+      renderDrafts();
+      $('q-result').focus();
+      announce(named(RESULT[S.outcomes[S.selected]].text));
+      return;
+    }
+    if (a === 'undo-decision') {
+      delete S.outcomes[S.selected];
+      renderDrafts();
+      var ap = document.querySelector('#q-open .btn-approve');
+      if (ap) ap.focus();
+      return;
+    }
+    if (a === 'next-draft') {
+      var list = draftList();
+      var nx = nextPending(list, currentDraft(list));
+      if (nx) { S.selected = nx.id; renderDrafts(); $('card-title').focus(); }
+      return;
+    }
+    if (a === 'reset') { resetAll(); return; }
+
+    var l = id ? lineById(id) : null;
+    if (!l) return;
+    if (a === 'edit') {
+      l.editing = true;
+      l.draft = l.text;
+      var li = rerenderLine(l);
+      var ta = li && li.querySelector('textarea');
+      if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+      return;
+    }
+    if (a === 'save') { saveLine(l); return; }
+    if (a === 'cancel') { l.editing = false; rerenderLine(l, '.line-edit'); return; }
+    if (a === 'connect') { l.sheetOpen = !l.sheetOpen; rerenderLine(l, l.sheetOpen ? '.sheet .text-btn' : '.chip'); return; }
+    if (a === 'forget' || a === 'unforget') {
+      var before = draftIds();
+      l.forgotten = a === 'forget';
+      rerenderLine(l, l.forgotten ? '[data-action="unforget"]' : '[data-action="forget"]');
+      if (l.forgotten) markNew(before);
+      else delete S.newDrafts.marisol;
+      refreshSections();
+      renderRun();
+      announce(l.forgotten ? 'Forgotten. ' + nm() + ' no longer knows this.' : 'Remembered again.');
+      return;
+    }
+    if (a === 'undo-change') {
+      if (l.change && l.change.kind === 'new') {
+        removeLine(l);
+        showChangeResult('Undone. That line is gone.', null);
+      } else if (l.change) {
+        l.text = l.change.before;
+        l.change = null;
+        if (l.id === 'o2' && S.quietWas) { S.quietDays = S.quietWas.days; S.quietWas = null; S.newDrafts = {}; }
+        rerenderLine(l, '.line-edit');
+        showChangeResult('Undone. The line is back the way it was.', l.id);
+      }
+      renderRun();
+      announce('Change undone.');
+    }
+  });
+
+  function saveLine(l) {
+    var ta = $('edit-' + l.id);
+    var next = (ta ? ta.value : l.draft).replace(/\s+/g, ' ').trim();
+    l.editing = false;
+    if (next && next !== l.text) {
+      l.text = next;
+      l.edited = true;
+      /* the quiet-lead line drives what gets flagged, so a typed number counts */
+      if (l.id === 'o2') {
+        var d = parseDays(next);
+        if (d && d !== S.quietDays) {
+          var before = draftIds();
+          if (!S.quietWas) S.quietWas = { days: S.quietDays, count: flaggedLeads().length };
+          S.quietDays = d;
+          markNew(before);
+        }
+      }
+      announce('Saved.');
+    }
+    rerenderLine(l, '.line-edit');
+    if (l.sec === 'name') S.lines.forEach(function (x) { if (x !== l && !x.editing) rerenderLine(x); });
+    if (l.sec === 'name' || l.sec === 'job') { renderRoster(); refreshCounts(); }
+    renderRun();
+  }
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.id === 'type-text') $('type-go').disabled = !t.value.trim();
+    else if (t.id === 'change-text') $('change-go').disabled = !t.value.trim();
+    else if (t.classList.contains('line-input')) { var l = lineById(t.getAttribute('data-id')); if (l) l.draft = t.value; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains('line-input')) {
+      var l = lineById(t.getAttribute('data-id'));
+      if (!l) return;
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); saveLine(l); }
+      else if (e.key === 'Escape') { e.preventDefault(); l.editing = false; rerenderLine(l, '.line-edit'); }
+    } else if (t.id === 'change-text' && e.key === 'Enter') {
+      e.preventDefault(); submitChangeTyped();
+    } else if (t.id === 'type-text' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault(); submitTyped();
+    }
+  });
+
+  /* ---------------------------------------------------------------- reset */
+
+  function resetAll() {
+    S = freshState();
+    setup.reset();
+    change.reset();
+    trList.textContent = '';
+    $('tr-clock').textContent = '0:00 of ' + fmt(TOTAL);
+    $('transcript').hidden = true;
+    $('tr-done').hidden = true;
+    $('skip-btn').hidden = false;
+    $('type-box').hidden = false;
+    $('type-text').value = '';
+    $('type-go').disabled = true;
+    $('change').hidden = true;
+    $('run').hidden = true;
+    $('add-sheet').hidden = true;
+    $('change-result').hidden = true;
+    $('change-said').hidden = true;
+    $('change-text').value = '';
+    $('change-go').disabled = true;
+    buildCharter();
+    renderRoster();
+    window.scrollTo(0, 0);
+    $('headline').focus({ preventScroll: true });
+  }
+
+  S = freshState();
+  buildCharter();
+  renderRoster();
+})();
+</script>
+</body>
+</html>

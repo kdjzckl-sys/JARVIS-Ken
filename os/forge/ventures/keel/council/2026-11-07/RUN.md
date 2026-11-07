@@ -49,3 +49,7 @@ Products that let a user create a personal assistant conversationally: ChatGPT's
 ## Seats
 
 Seats get PITCH.md, FACTS.md and `prototype/voice/`. They may read the 10-29 VERDICT.md, because the re-pitch answers it. They may not read any 11-07 `r1-*.md` or the sealed folder.
+
+## Prototype snapshot (judged by every v2 seat)
+
+`PROTOTYPE-SNAPSHOT.html` is a byte-exact copy of `prototype/voice/index.html` taken 2026-11-07 18:29, sha256 `9daec26a42e2cb94e623717bbc7626dadcee8de88b8851ca37ae107768d3c471`. That is stark's v2 revision plus the chair's "Suggested next" relabel. Seats from thiel on read the snapshot; graham read the live file before any further edit. `prototype/voice/index.html` keeps changing for Kenneth's own testing after this point. Those changes are not what the council judged.
