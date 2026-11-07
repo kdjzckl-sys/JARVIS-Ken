@@ -144,6 +144,8 @@ Microsoft's Autopilot also takes instructions: "Give it a name, a role and a goa
 
 ## 8. The prototype
 
+> **Chair's note (2026-11-07, not a clerk fact):** this section describes the first build of the prototype (rules, the recruiter change, the Ines Halvorsen card). PITCH v2 is judged on the v2 revision, which has Pipeline's charter, the assistant roster, the activity strip and the quiet-lead follow-up. It is frozen as `PROTOTYPE-SNAPSHOT.html` in this run directory. Where this section and the snapshot disagree, judge the snapshot.
+
 Path: `os/forge/ventures/keel/prototype/voice/index.html`. One file with inline CSS and JS. No network calls, no storage, no microphone, no speech API. Every name is invented and uses `.example` addresses (R9).
 
 1. **Top bar:** "Prototype. No microphone, every name is invented, and nothing on this page sends."

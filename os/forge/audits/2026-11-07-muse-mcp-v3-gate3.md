@@ -39,12 +39,12 @@ Base: `git show 26605786:os/forge/muse-mcp/server.py | sha256sum` = `afbac7ba...
 | Item | Ruling | Severity if open | Notes |
 |---|---|---|---|
 | N-1 | PENDING | | |
-| N-2 | PENDING | | |
-| N-3 | PENDING | | |
-| N-4 | PENDING | | |
-| F-3 | PENDING | | |
-| F-2 note | PENDING | | |
-| Q4 note | PENDING | | |
+| N-2 | CLOSED | | `_invisible_extra` `:636-640` covers U+FE00-FE0F, U+E0100-E01EF, U+115F, U+1160, U+3164, U+FFA0, U+2800, U+17B4, U+17B5, plus U+180E and U+034F. `strip_invisible` `:648` applies it after the Cf pass. It runs in `clean_text` (Muse-borne fields), on the drafter's reply (`:1335`) and on the email body before the hash (`:1419`). NFKC maps U+3164 and U+FFA0 to U+1160, which is stripped. As specified. Proposal text still isn't stripped: the store is inert, so this carries to the store's gate. |
+| N-3 | CLOSED | | `audit_gate` `:528-533` pins `stepup.py`, `denylist.mjs` and `drafter-prompt.md` beside server.py and scope.json. All five pins match what I computed. The residual is empty today: stepup.py imports only stdlib (`:41-52`), denylist.mjs only `node:fs` and `node:path` (`:28-29`), and server.py loads stepup by path under `-I`. The store residual is Q3 below; no store is set. |
+| N-4 | CLOSED | | `Gateway.token_expired` `:1597-1598` is checked in `_gate` on every request, before the bearer compare. It answers 401 "token expired" and audits it through the rate-limited pre-auth path. `token_issued` is taken once at start from the token file's mtime (`:2021`), so touching the file later can't extend it. Residual, documented: `rotate-token` doesn't revoke the token a running serve holds. Its own message says "then restart serve" (`:1957`). That is the same as before, and the old token still dies on its own 30-day schedule. |
+| F-3 | CLOSED | | `_plain_path` `:108-115`. Probed (scratch, pure path compare, nothing created). REFUSED: plain, `\\?\C:`, lowercase `\\?\c:`, forward-slash `//?/C:/` (pathlib normalizes it before the prefix check), `\\.\C:`, and the 8.3 short name. A `..` path out of the repo is correctly ALLOWED. Observation, not counted: the SMB loopback admin-share spellings (`\\localhost\C$\...\JARVIS\x`, and `\\?\UNC\` or lowercase `\\?\unc\` forms of it) are ALLOWED. No one types that by accident, and it needs admin-share access. The spelling-proof form, if ever wanted: walk the state dir's existing ancestors and compare `os.stat` `(st_dev, st_ino)` with the repo root's. |
+| F-2 note | CLOSED | | `secure_seed` `:826-838` returns None or why approvals are off, and still pops the seed in both cases. `cmd_serve` prints `WARNING: approvals are OFF (...)` and audits `stepup` (`:2037-2040`). |
+| Q4 note | CLOSED | | `cmd_check` prints `budget: N/3` and the locked state, read through `_budget_used`, where an unreadable file counts as spent. It also prints the drafter's model and prompt status and whether `claude` is on PATH. |
 | New lanes | PENDING | | |
 | New issues | PENDING | | |
 

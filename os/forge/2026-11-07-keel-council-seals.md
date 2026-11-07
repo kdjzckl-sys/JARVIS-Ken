@@ -8,3 +8,4 @@ Each vote file is hashed, moved byte-exact into .sealed-2026-11-07/, and re-hash
 | r1-thiel.md | 2026-11-07 17:32:18 | 991ed58c28f6c7c4e58d9e9d2080540006e176b7abc82debe9f6638961163a71 | 991ed58c28f6c7c4e58d9e9d2080540006e176b7abc82debe9f6638961163a71 | yes |
 
 **2026-11-07 17:49** r1-graham.md and r1-thiel.md (both cast on PITCH v1) moved byte-exact to .superseded-pitch-v1/ after Kenneth clarified the idea mid-round ("create your own assistant tailored to you, similar to how i created you"). Kept on file, not counted. PITCH v1 copied there as PITCH-v1.md.
+| r1-graham.md | 2026-11-07 18:32:27 | 266e6de97e67f05ebb8ab848f278fb3799d6c49c235a33d9597fbf08ee21ffc6 | 266e6de97e67f05ebb8ab848f278fb3799d6c49c235a33d9597fbf08ee21ffc6 | yes |
