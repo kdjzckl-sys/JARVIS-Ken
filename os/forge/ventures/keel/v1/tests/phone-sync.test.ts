@@ -273,6 +273,8 @@ describe("the phone hand-off paths", () => {
     expect(parts.map((x) => x.split("=")[0])).toEqual(["scheme", "package", "S.browser_fallback_url", "end"]);
     expect(parts[0]).toBe("scheme=mailto");
     expect(parts[1]).toBe(`package=${GMAIL_ANDROID_PACKAGE}`);
+    // The fallback is one percent-encoded value: no raw separator of its own.
+    expect(parts[2]!.slice("S.browser_fallback_url=".length)).not.toMatch(/[?&=:/#]/);
     const fallback = decodeURIComponent(parts[2]!.slice("S.browser_fallback_url=".length));
     expect(fallback).toBe(composeUrl);
     expect(new URL(fallback).origin).toBe("https://mail.google.com");

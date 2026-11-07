@@ -15,6 +15,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { DEPLOY_PREP_MUTATIONS } from "./mutations-deploy-prep.mjs";
+import { PHONE_MUTATIONS } from "./mutations-phone.mjs";
 
 const SOURCE = process.cwd();
 const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "keel-mutants-"));
@@ -637,7 +638,8 @@ const MUTATIONS = [
     id: "h5",
     invariant: "over 1,800 characters the link drops the body and the console offers Copy draft",
     tests: ["tests/handoff.test.ts"],
-    edits: [{ file: "lib/send/handoff.ts", find: `  if (full.length <= MAX_COMPOSE_URL) return`, replace: `  if (true) return` }],
+    // Retargeted 2026-11-07 (phone pass: the url branch now also builds the phone links).
+    edits: [{ file: "lib/send/handoff.ts", find: `  if (full.length <= MAX_COMPOSE_URL) {`, replace: `  if (true) {` }],
   },
   {
     id: "h6",
@@ -667,7 +669,8 @@ const MUTATIONS = [
     id: "u6",
     invariant: "no hand-off string says a real-source item was sent",
     tests: ["tests/handoff.test.ts"],
-    edits: [{ file: "lib/copy.ts", find: "  return `Addressed to ${to}. To: from this thread's headers. Opens in Gmail; you send it.`;", replace: "  return `Approved and sent to ${to}.`;" }],
+    // Retargeted 2026-11-07 (phone pass: the reply line's tail is now per hand-off path).
+    edits: [{ file: "lib/copy.ts", find: `  "gmail-web": "Opens in Gmail; you send it.",`, replace: `  "gmail-web": "Approved and sent to them.",` }],
   },
   {
     id: "u7",
@@ -1223,6 +1226,7 @@ const MUTATIONS = [
     edits: [{ file: "lib/account/delete.ts", find: `  "keel.notification_log",\n`, replace: `` }],
   },
   ...DEPLOY_PREP_MUTATIONS,
+  ...PHONE_MUTATIONS,
 ];
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));

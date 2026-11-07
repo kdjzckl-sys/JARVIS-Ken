@@ -756,6 +756,37 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       paging through the full window still turns up nothing, raise to Kenneth whether near-zero bridge-signal
       hit rates on free NYC Open Data are an acceptable deliverable, or whether a licensed data vendor is the
       real next lever (the same open question checklist item 5 already raised for the LLC->person tie).
+      **PAGED FURTHER, STILL ZERO 2026-11-07 (stark):** lessons ledgers checked first -- both still absent,
+      nothing to apply. Pre-flight before each live call: `py -3 -I bin/agents/ram-floor.py --check` reported
+      1713/1638/1689 MB free across the pass (floor 1500, ok throughout, re-checked before every network call
+      per this goal's own discipline); `Get-Volume -DriveLetter C` ~4.67 GB free, well clear. Confirmed worktree
+      clean (`git status --short` empty) and main checkout at `Prop-Signal-AI` still on
+      `goal/2026-10-28-masterpiece`, untouched, before and after (its modified/untracked `DECISIONS.md`/
+      `RELIP-WEDGES.md`/`research/` files are Kenneth's own pre-existing hand-off artifacts). Ran
+      `scripts/discover_bridge_signals.py` for real against three further pages past the offset-0 window this
+      goal's 2026-11-07 "RAN LIVE FOR REAL" pass already exhausted: `--limit 25 --offset 25`
+      (`PROPSIGNAL_BRIDGE_SIGNAL=1` -- the first offset-25 attempt was run flag-off by mistake, confirmed
+      `flag_enabled: false` in its own counts-only output, then immediately re-run with the flag set so the
+      result is trustworthy), `--limit 25 --offset 50`, and `--limit 100 --offset 75` (this last one hit a
+      transient Socrata 503 on the Parties dataset `636b-3b5g` mid-run -- confirmed the script's documented
+      tolerant-degradation behavior, not a bug: it printed the transport error inline, fell back to 25
+      candidates scanned instead of 100, and still completed with a valid counts-only summary, consistent with
+      the fail-open-on-candidate-fetch / fail-closed-on-BBL-fetch split this item's own prior passes already
+      verified). All three runs: `prefilter_survivors: 0`, `signals_fired: 0`, no file written. Combined with
+      the prior pass's clean `--limit 10 --offset 0` run, this is now four live windows (~85-100 of the
+      citywide newest MTGE filings, offsets 0/25/50/75, ~2024-11 to ~2026-02 recording window) with zero
+      PRIVATE_BRIDGE-lender + entity-borrower candidates surfacing at the prefilter stage -- an honest,
+      widening zero, not a crash or a narrow fluke. No new files, no commit this pass (ran the existing,
+      already-committed script unchanged; nothing to check in). **Item still stays unchecked**: the live
+      exclusivity-gate proof-of-concept (a genuine fired row, not a fixture) still has not happened. Kenneth:
+      four consecutive live windows citywide have now turned up zero PRIVATE_BRIDGE-lender bridge candidates --
+      worth deciding whether to (a) keep paging on future days as new MTGE filings land (per the structural
+      note two passes up: this dataset has no stable long-tail pagination, it's a daily-shifting newest-N
+      window), (b) widen the net (e.g. drop the "entity borrower" prefilter clause temporarily just to measure
+      how much of the zero is PRIVATE_BRIDGE-lender scarcity vs. the AND of both clauses), or (c) treat this as
+      a real signal that the curated PRIVATE_BRIDGE lender list (checklist item 1, 8 named lenders) is too
+      narrow for citywide recent filings and needs widening before a live fire is even possible -- a decision
+      for Kenneth, not something this pass should guess at.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
