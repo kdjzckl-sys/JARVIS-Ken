@@ -129,7 +129,9 @@ NEW_1107 = ["c01", "c41", "g1a", "g1b", "g1c", "g1d", "g1e", "a1", "a2", "a3", "
 
 def run(code: str) -> tuple[int, str]:
     with tempfile.TemporaryDirectory(prefix="muse-mut-") as d:
-        sp = Path(d) / "a" / "b" / "server.py"
+        # The real layout, so the copy's CODE_ROOT is <d>/code. (The old <d>/a/b layout made CODE_ROOT the system temp
+        # dir, which the state-dir guard, F-3, rightly refuses: every test state dir sits under it.)
+        sp = Path(d) / "code" / "os" / "forge" / "muse-mcp" / "server.py"
         sp.parent.mkdir(parents=True)
         sp.write_text(code, encoding="utf-8")
         env = dict(os.environ, MUSE_MCP_SERVER_PY=str(sp),
