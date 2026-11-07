@@ -235,6 +235,7 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
     - G3-2: clean_text the contact record before the brief.
     - G3-3: cmd_queue doesn't call audit_gate. Until it lands, DON'T edit server.py while serve runs and seats drain.
     - Any P3 fix changes server.py, so it needs gate 4.
+  - The mutant run on the SHIP bytes was REAPED at 51/79 (idle, ~2.2 GB free). 51/51 caught, including all 16 new. The 28 not reached are listed in FIXPASS, and all were caught on afbac7ba. Don't restart unasked. Next time, run it in the FOREGROUND in batches of ~12.
   - ANVIL's open ritual, once serve is live: `py -3 -I os/forge/muse-mcp/server.py queue list --as ANVIL` (forge lane, per DRAIN.md).
   - Kenneth 11-07: "jarvis install it". The muse-drafter install was routed to jarvis-fa (SendMessage delivered, not yet read), without waiting for the re-gate.
   - Lesson: a mutant TIMEOUT is not "caught". Re-run it alone with per-test output (scratchpad diag_mutant.py), then chase the hang: here it was a real bug.

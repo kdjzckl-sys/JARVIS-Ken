@@ -1485,7 +1485,11 @@
       added.push(l);
       firstId = firstId || l.id;
     });
-    if (renamed) { renderRoster(); renderRun(a); refreshCounts(); }
+    if (renamed) {
+      a.lines.forEach(function (x) { if (x.id !== 'name' && !x.editing) rerenderLine(a, x); });
+      renderRoster(); renderRun(a); refreshCounts();
+      $('headline').textContent = nm(a) + (a.source === 'voice' ? ', set up by voice.' : ', set up from your words.');
+    }
     var bySec = {};
     added.forEach(function (l) { bySec[l.sec] = (bySec[l.sec] || 0) + 1; });
     var parts = Object.keys(bySec).map(function (k) { return bySec[k] + ' under ' + SEC_LABEL[k]; });
@@ -1855,7 +1859,8 @@
       var before = draftIds(a);
       l.forgotten = act === 'forget';
       rerenderLine(a, l, l.forgotten ? '[data-action="unforget"]' : '[data-action="forget"]');
-      if (l.forgotten) markNew(a, before); else a.newDrafts = {};
+      if (l.forgotten) markNew(a, before);
+      else { var ids = draftIds(a); Object.keys(a.newDrafts).forEach(function (k) { if (ids.indexOf(k) < 0) delete a.newDrafts[k]; }); }
       refreshSections(a);
       renderRun(a);
       announce(l.forgotten ? 'Forgotten. ' + nm(a) + ' no longer knows this.' : 'Remembered again.');
