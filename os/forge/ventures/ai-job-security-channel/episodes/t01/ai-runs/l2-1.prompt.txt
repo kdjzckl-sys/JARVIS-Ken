@@ -1,0 +1,13 @@
+I have a sheet of sales orders. My manager wants net revenue by region by month for the first quarter. Here are the header row and the first 10 rows:
+Date	Region	Product	Units	Revenue
+2026-01-02	North	Pens	34	425.00
+2026-01-02	North	Toner	7	623.00
+2026-01-02	East	Pens	21	262.50
+2026-01-05	South	Pens	28	350.00
+2026-01-06	North	Labels	4	96.00
+2026-01-07	North	Labels	3	72.00
+2026-01-08	North	Toner	8	712.00
+2026-01-09	South	Desk chair	3	447.00
+2026-01-13	South	Toner	9	801.00
+2026-01-15	West	Labels	14	336.00
+Before I build anything: which column should I add up, which columns do I group by, and what should I check in the data first? Give me a short checklist. Don't build the summary for me.

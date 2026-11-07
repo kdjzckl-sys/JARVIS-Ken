@@ -2,8 +2,8 @@
 title: MLLM Spatial Reasoning
 type: concept
 created: 2026-08-11
-last_updated: 2026-11-03
-sources: [2026-11-03-fine-tuning-vlm-for-enhancing-ais-spatial-intelligence-under, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason, 2026-08-19-ha-vln-2-0-an-open-benchmark-and-leaderboard-for-human-aware]
+last_updated: 2026-11-06
+sources: [2026-11-06-can-linguistic-reasoning-vectors-enhance-multimodal-reasonin, 2026-11-03-fine-tuning-vlm-for-enhancing-ais-spatial-intelligence-under, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason, 2026-08-19-ha-vln-2-0-an-open-benchmark-and-leaderboard-for-human-aware]
 tags: [mllm, spatial-reasoning, benchmarking, planning]
 status: stub
 ---
@@ -38,6 +38,16 @@ Scope note: This remediation applies specifically to rotation detection, not to 
 
 Source: [[2026-11-03-fine-tuning-vlm-for-enhancing-ais-spatial-intelligence-under]]. See [[google-deepmind]] for the Gemma-4 model family.
 
+## Adjacent failure axis: reasoning degradation during multimodal alignment (2026-11-06)
+
+arXiv:2609.31140 adds a distinct VLM failure mode: multimodal alignment does not merely fail to teach spatial skills — it actively degrades the language-side reasoning capability the base LLM originally had. The aligned VLM cannot reliably access reasoning it previously possessed.
+
+Proposed fix: LIFT (Language-side reasonIng Facilitation and Transfer — [[lift-method]]) injects Reasoning Vectors (base LLM hidden-state differences between CoT and no-CoT paths) into the aligned VLM at inference time, recovering degraded reasoning without backbone retraining. Evaluated on 2 VLMs across 6 benchmarks; LLM-derived vectors outperform VLM-derived vectors.
+
+**Scope distinction**: this axis is about language-side reasoning recovery, not spatial competence recovery. The spatial deficits documented above (NeSy-Route, LEGO-Puzzles, HA-VLN 2.0) arise from task difficulty; reasoning degradation arises from the alignment process itself. See [[vlm-reasoning-degradation]] for the concept page.
+
+Source: [[2026-11-06-can-linguistic-reasoning-vectors-enhance-multimodal-reasonin]].
+
 ## Connections
 
 - [[agentic-evaluation]] — D14 (NeSy-Route) and D24 (LEGO-Puzzles) are the primary evaluation anchors
@@ -47,3 +57,5 @@ Source: [[2026-11-03-fine-tuning-vlm-for-enhancing-ais-spatial-intelligence-unde
 - [[ha-vln]] — founding entity for D33 (HA-VLN 2.0); VLN benchmark adding social-awareness constraints
 - [[vision-language-navigation]] — concept hub for the VLN domain; social-awareness gap as the third axis of spatial failure
 - [[google-deepmind]] — Gemma-4 MoE as evaluated remediation substrate (rotation sub-task)
+- [[vlm-reasoning-degradation]] — adjacent failure axis: reasoning degradation during multimodal alignment
+- [[lift-method]] — vector-injection method for recovering degraded VLM reasoning

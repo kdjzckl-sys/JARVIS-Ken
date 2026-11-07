@@ -1,0 +1,24 @@
+# Total check: all correct
+
+**Row totals** (Jan + Feb + Mar)
+- North: 2,524.00 + 4,051.00 + 2,649.50 = **9,224.50** ✓
+- South: 2,112.00 + 3,011.00 + 2,035.00 = **7,158.00** ✓
+- East: 1,156.50 + 1,346.50 + 1,430.00 = **3,933.00** ✓
+- West: 1,128.00 + 1,470.00 + 2,312.50 = **4,910.50** ✓
+
+**Column totals** (North + South + East + West)
+- 2026-01: 2,524.00 + 2,112.00 + 1,156.50 + 1,128.00 = **6,920.50** ✓
+- 2026-02: 4,051.00 + 3,011.00 + 1,346.50 + 1,470.00 = **9,878.50** ✓
+- 2026-03: 2,649.50 + 2,035.00 + 1,430.00 + 2,312.50 = **8,427.00** ✓
+
+**Grand total**
+- From the column totals: 6,920.50 + 9,878.50 + 8,427.00 = **25,226.00** ✓
+- From the row totals: 9,224.50 + 7,158.00 + 3,933.00 + 4,910.50 = **25,226.00** ✓
+
+None of the totals are off.
+
+# Two takeaways for a sales manager
+
+1. **The March dip came from the two biggest regions.** Total revenue fell from 9,878.50 in February to 8,427.00 in March because North dropped from 4,051.00 to 2,649.50 and South dropped from 3,011.00 to 2,035.00.
+
+2. **West is the growth story.** West more than doubled over the quarter, rising from 1,128.00 in January to 2,312.50 in March, and its March figure overtook East's 1,430.00.

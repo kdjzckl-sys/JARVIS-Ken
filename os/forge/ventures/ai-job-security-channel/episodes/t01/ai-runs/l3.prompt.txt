@@ -1,0 +1,5 @@
+In this folder is sales_q1.csv: one row per order for a made-up company, with Date, Region, Product, Units and Revenue. Refunds are rows with negative Revenue, and they count: I want net revenue.
+Build a summary of net revenue by Region (rows) and month (columns) for January to March 2026, with row totals, column totals and a grand total.
+Save summary.xlsx with three sheets: Data (the rows as given, plus a Month column), Summary (SUMIFS formulas that point at Data), and Check (the grand total next to the sum of the Revenue column, and their difference). Also save the same table with computed values as summary.csv.
+Then write steps.md: what you did, as numbered steps in plain words. Include which column you added up, how you got the month, how many rows and regions you found, how you treated the negative rows, your control total, and how you checked the grand total. End with one takeaway sentence that quotes numbers from the summary.
+On this computer, run Python as `py -3` (it has openpyxl).

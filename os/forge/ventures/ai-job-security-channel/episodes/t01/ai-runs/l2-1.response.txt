@@ -1,0 +1,13 @@
+**Sum:** `Revenue`, but with a caveat. In every sample row, Revenue is exactly Units × a fixed list price (Pens 12.50, Toner 89.00, Labels 24.00, Desk chair 149.00). That suggests it's **gross** revenue, not net. Before you sum it as "net," confirm with your manager what "net" should exclude (returns, discounts, refunds, tax?) and where those amounts live.
+
+**Group by:** `Region` and a **month** derived from `Date` (e.g., a helper column with `=TEXT(A2,"yyyy-mm")`). Don't group on the raw date.
+
+**Checklist before building:**
+
+1. **Define "net."** Ask what should be deducted. Then check whether returns or credits appear as negative Units/Revenue rows, or whether discounts are in another sheet or column you haven't shown.
+2. **Dates are real dates.** Make sure they're not text. Check that they're all in one format, with none blank, and filter to Jan 1 – Mar 31, 2026 only.
+3. **Region values are clean.** Look for spelling and case variants, trailing spaces ("North " vs "North"), and blanks. A quick unique list or filter dropdown will show them.
+4. **Revenue is numeric.** Look for numbers stored as text, currency symbols, blanks, and mixed currencies.
+5. **Duplicates.** Check for identical rows that may be double entries. There's no order ID, so ask whether one exists.
+6. **Spot-check price consistency.** Revenue ÷ Units should match the list price. Rows that don't may be discounts (relevant to "net") or errors.
+7. **Totals tie out.** After summarizing, the grand total should equal the sum of the filtered Q1 rows. If there's a finance figure, compare against it too.

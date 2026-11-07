@@ -1,0 +1,61 @@
+Date,Region,Product,Units,Revenue
+2026-01-02,North,Pens,34,425.00
+2026-01-02,North,Toner,7,623.00
+2026-01-02,East,Pens,21,262.50
+2026-01-05,South,Pens,28,350.00
+2026-01-06,North,Labels,4,96.00
+2026-01-07,North,Labels,3,72.00
+2026-01-08,North,Toner,8,712.00
+2026-01-09,South,Desk chair,3,447.00
+2026-01-13,South,Toner,9,801.00
+2026-01-15,West,Labels,14,336.00
+2026-01-19,East,Desk chair,3,447.00
+2026-01-19,East,Desk chair,3,447.00
+2026-01-20,North,Desk chair,4,596.00
+2026-01-21,South,Labels,14,336.00
+2026-01-22,South,Toner,2,178.00
+2026-01-22,East,Stapler,8,128.00
+2026-01-22,West,Binders,16,288.00
+2026-01-23,East,Pens,4,50.00
+2026-01-23,West,Labels,21,504.00
+2026-01-27,East,Toner,-2,-178.00
+2026-02-02,North,Toner,9,801.00
+2026-02-02,North,Toner,14,1246.00
+2026-02-02,East,Stapler,7,112.00
+2026-02-06,South,Copy paper,26,1092.00
+2026-02-11,West,Binders,8,144.00
+2026-02-13,South,Copy paper,20,840.00
+2026-02-13,East,Desk chair,3,447.00
+2026-02-18,North,Desk chair,-2,-298.00
+2026-02-18,West,Labels,18,432.00
+2026-02-19,South,Toner,7,623.00
+2026-02-23,North,Stapler,18,288.00
+2026-02-23,East,Pens,25,312.50
+2026-02-23,East,Stapler,13,208.00
+2026-02-24,North,Copy paper,31,1302.00
+2026-02-24,East,Toner,3,267.00
+2026-02-25,West,Desk chair,4,596.00
+2026-02-26,North,Toner,8,712.00
+2026-02-27,South,Labels,19,456.00
+2026-02-27,West,Desk chair,2,298.00
+2026-03-02,South,Toner,10,890.00
+2026-03-03,East,Pens,6,75.00
+2026-03-04,North,Desk chair,5,745.00
+2026-03-04,North,Labels,11,264.00
+2026-03-04,North,Toner,11,979.00
+2026-03-04,South,Binders,4,72.00
+2026-03-04,South,Copy paper,11,462.00
+2026-03-05,East,Desk chair,3,447.00
+2026-03-09,West,Pens,19,237.50
+2026-03-10,South,Desk chair,4,596.00
+2026-03-11,North,Stapler,14,224.00
+2026-03-11,East,Labels,13,312.00
+2026-03-12,West,Copy paper,25,1050.00
+2026-03-17,West,Labels,7,168.00
+2026-03-18,East,Desk chair,4,596.00
+2026-03-19,North,Pens,35,437.50
+2026-03-24,South,Copy paper,-5,-210.00
+2026-03-25,West,Labels,2,48.00
+2026-03-27,South,Pens,18,225.00
+2026-03-30,West,Pens,22,275.00
+2026-03-31,West,Toner,6,534.00

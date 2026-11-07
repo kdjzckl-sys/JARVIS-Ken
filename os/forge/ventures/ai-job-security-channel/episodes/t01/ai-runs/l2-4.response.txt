@@ -1,0 +1,12 @@
+1. Click the **Data** sheet tab.
+2. Click any cell inside your data.
+3. Click **Insert** on the ribbon.
+4. Click **PivotTable**.
+5. Click **OK**.
+6. In the PivotTable Fields pane, drag **Region** to the **Rows** box.
+7. Drag **Month** to the **Columns** box.
+8. Drag **Revenue** to the **Values** box.
+9. If it shows "Count of Revenue," click **Count of Revenue** in the Values box.
+10. Click **Value Field Settings**.
+11. Click **Sum**.
+12. Click **OK**.

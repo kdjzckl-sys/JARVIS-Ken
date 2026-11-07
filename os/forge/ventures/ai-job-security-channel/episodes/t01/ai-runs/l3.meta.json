@@ -1,0 +1,77 @@
+{
+  "step": "l3",
+  "model_requested": "claude-opus-5-5",
+  "models_in_transcript": [
+    "claude-opus-5-5"
+  ],
+  "init_model": "claude-opus-5-5",
+  "init_tools": [
+    "Bash",
+    "Edit",
+    "Read",
+    "Write"
+  ],
+  "cwd": "C:/Users/lionelke/AppData/Local/Temp/ajs-t01-l3-ezrhu919",
+  "run_dir_files_before": [
+    "sales_q1.csv"
+  ],
+  "run_dir_files_after": [
+    "build_summary.py",
+    "sales_q1.csv",
+    "steps.md",
+    "summary.csv",
+    "summary.xlsx"
+  ],
+  "started_at": "2026-11-06T18:48:27-05:00",
+  "ended_at": "2026-11-06T18:50:25-05:00",
+  "duration_s": 118.2,
+  "exit_code": 0,
+  "result_subtype": "success",
+  "is_error": false,
+  "num_turns": 13,
+  "duration_ms_reported": 115184,
+  "total_cost_usd_reported": 0.3254068,
+  "command": [
+    "C:\\Users\\lionelke\\.local\\bin\\claude.EXE",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--safe-mode",
+    "--setting-sources",
+    "local",
+    "--no-session-persistence",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Read,Write,Edit,Bash",
+    "--allowedTools",
+    "Read,Write,Edit,Bash(python:*),Bash(py:*)",
+    "--permission-mode",
+    "dontAsk",
+    "--permission-prompts",
+    "none",
+    "--max-budget-usd",
+    "10"
+  ],
+  "prompt_file": "ai-runs/l3.prompt.txt",
+  "transcript": "ai-output/l3.transcript.stream.jsonl",
+  "preflight": {
+    "verdict": "GO",
+    "free_mb": 1956,
+    "commit_pct": 86.4,
+    "at": "2026-11-06T18:48:27-05:00"
+  },
+  "env_removed": [
+    "CLAUDECODE",
+    "CLAUDE_CODE_CHILD_SESSION",
+    "CLAUDE_CODE_SESSION_ID",
+    "CLAUDE_PID",
+    "CLAUDE_EFFORT",
+    "CLAUDE_CODE_MESSAGING_SOCKET",
+    "CLAUDE_CODE_MESSAGING_TOKEN",
+    "CLAUDE_CODE_SESSION_ATTENDED",
+    "CLAUDE_CODE_ENTRYPOINT",
+    "CLAUDE_CODE_EXECPATH"
+  ]
+}

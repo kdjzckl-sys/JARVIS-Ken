@@ -1,0 +1,163 @@
+{
+  "file": "sales_q1.csv",
+  "seed": 20261106,
+  "columns": [
+    "Date",
+    "Region",
+    "Product",
+    "Units",
+    "Revenue"
+  ],
+  "rows": 60,
+  "count_revenue": 60,
+  "regions_found": [
+    "East",
+    "North",
+    "South",
+    "West"
+  ],
+  "months_found": [
+    "2026-01",
+    "2026-02",
+    "2026-03"
+  ],
+  "refunds": [
+    {
+      "date": "2026-01-27",
+      "region": "East",
+      "product": "Toner",
+      "units": -2,
+      "revenue": "-178.00"
+    },
+    {
+      "date": "2026-02-18",
+      "region": "North",
+      "product": "Desk chair",
+      "units": -2,
+      "revenue": "-298.00"
+    },
+    {
+      "date": "2026-03-24",
+      "region": "South",
+      "product": "Copy paper",
+      "units": -5,
+      "revenue": "-210.00"
+    }
+  ],
+  "refund_count": 3,
+  "refund_total_cents": -68600,
+  "gross_sales_cents": 2591200,
+  "control_total_cents": 2522600,
+  "table_cents": {
+    "North": {
+      "2026-01": 252400,
+      "2026-02": 405100,
+      "2026-03": 264950
+    },
+    "South": {
+      "2026-01": 211200,
+      "2026-02": 301100,
+      "2026-03": 203500
+    },
+    "East": {
+      "2026-01": 115650,
+      "2026-02": 134650,
+      "2026-03": 143000
+    },
+    "West": {
+      "2026-01": 112800,
+      "2026-02": 147000,
+      "2026-03": 231250
+    }
+  },
+  "rows_per_cell": {
+    "North": {
+      "2026-01": 6,
+      "2026-02": 6,
+      "2026-03": 5
+    },
+    "South": {
+      "2026-01": 5,
+      "2026-02": 4,
+      "2026-03": 6
+    },
+    "East": {
+      "2026-01": 6,
+      "2026-02": 5,
+      "2026-03": 4
+    },
+    "West": {
+      "2026-01": 3,
+      "2026-02": 4,
+      "2026-03": 6
+    }
+  },
+  "row_totals_cents": {
+    "North": 922450,
+    "South": 715800,
+    "East": 393300,
+    "West": 491050
+  },
+  "col_totals_cents": {
+    "2026-01": 692050,
+    "2026-02": 987850,
+    "2026-03": 842700
+  },
+  "grand_total_cents": 2522600,
+  "check_cents": 0,
+  "growth": {
+    "North": {
+      "jan_feb_pct": 60.5,
+      "feb_mar_pct": -34.6,
+      "jan_mar_pct": 5.0,
+      "grows_every_month": false
+    },
+    "South": {
+      "jan_feb_pct": 42.6,
+      "feb_mar_pct": -32.4,
+      "jan_mar_pct": -3.6,
+      "grows_every_month": false
+    },
+    "East": {
+      "jan_feb_pct": 16.4,
+      "feb_mar_pct": 6.2,
+      "jan_mar_pct": 23.6,
+      "grows_every_month": true
+    },
+    "West": {
+      "jan_feb_pct": 30.3,
+      "feb_mar_pct": 57.3,
+      "jan_mar_pct": 105.0,
+      "grows_every_month": true
+    }
+  },
+  "leader": "North",
+  "second": "South",
+  "fastest_jan_mar": "West",
+  "pivot_row_order": [
+    "East",
+    "North",
+    "South",
+    "West"
+  ],
+  "rows_per_month": {
+    "2026-01": 20,
+    "2026-02": 19,
+    "2026-03": 21
+  },
+  "exact_duplicates": [
+    {
+      "row": {
+        "Date": "2026-01-19",
+        "Region": "East",
+        "Product": "Desk chair",
+        "Units": "3",
+        "Revenue": "447.00"
+      },
+      "grid_rows": [
+        12,
+        13
+      ]
+    }
+  ]
+}

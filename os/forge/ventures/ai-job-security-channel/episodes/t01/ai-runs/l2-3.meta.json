@@ -1,0 +1,58 @@
+{
+  "step": "l2-3",
+  "model_requested": "claude-opus-5-5",
+  "models_in_transcript": [
+    "claude-opus-5-5"
+  ],
+  "init_model": "claude-opus-5-5",
+  "init_tools": [],
+  "cwd": "C:/Users/lionelke/AppData/Local/Temp/ajs-t01-l2-3-c4uspwyx",
+  "run_dir_files_before": [],
+  "run_dir_files_after": null,
+  "started_at": "2026-11-06T18:47:21-05:00",
+  "ended_at": "2026-11-06T18:47:34-05:00",
+  "duration_s": 12.2,
+  "exit_code": 0,
+  "result_subtype": "success",
+  "is_error": false,
+  "num_turns": 1,
+  "duration_ms_reported": 10117,
+  "total_cost_usd_reported": 0.0235784,
+  "command": [
+    "C:\\Users\\lionelke\\.local\\bin\\claude.EXE",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--safe-mode",
+    "--setting-sources",
+    "local",
+    "--no-session-persistence",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "",
+    "--max-budget-usd",
+    "3"
+  ],
+  "prompt_file": "ai-runs/l2-3.prompt.txt",
+  "transcript": "ai-runs/l2-3.transcript.stream.jsonl",
+  "preflight": {
+    "verdict": "GO",
+    "free_mb": 2622,
+    "commit_pct": 84.4,
+    "at": "2026-11-06T18:47:21-05:00"
+  },
+  "env_removed": [
+    "CLAUDECODE",
+    "CLAUDE_CODE_CHILD_SESSION",
+    "CLAUDE_CODE_SESSION_ID",
+    "CLAUDE_PID",
+    "CLAUDE_EFFORT",
+    "CLAUDE_CODE_MESSAGING_SOCKET",
+    "CLAUDE_CODE_MESSAGING_TOKEN",
+    "CLAUDE_CODE_SESSION_ATTENDED",
+    "CLAUDE_CODE_ENTRYPOINT",
+    "CLAUDE_CODE_EXECPATH"
+  ]
+}

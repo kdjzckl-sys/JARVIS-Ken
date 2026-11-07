@@ -1,0 +1,499 @@
+{
+  "files": [
+    "build_summary.py",
+    "compare.json",
+    "l3.transcript.stream.jsonl",
+    "sales_q1.csv",
+    "steps.md",
+    "summary.csv",
+    "summary.xlsx"
+  ],
+  "checks": [
+    {
+      "check": "summary.csv North 2026-01",
+      "answer_key": 252400,
+      "ai": 252400,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv North 2026-02",
+      "answer_key": 405100,
+      "ai": 405100,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv North 2026-03",
+      "answer_key": 264950,
+      "ai": 264950,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv North Total",
+      "answer_key": 922450,
+      "ai": 922450,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv South 2026-01",
+      "answer_key": 211200,
+      "ai": 211200,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv South 2026-02",
+      "answer_key": 301100,
+      "ai": 301100,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv South 2026-03",
+      "answer_key": 203500,
+      "ai": 203500,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv South Total",
+      "answer_key": 715800,
+      "ai": 715800,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv East 2026-01",
+      "answer_key": 115650,
+      "ai": 115650,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv East 2026-02",
+      "answer_key": 134650,
+      "ai": 134650,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv East 2026-03",
+      "answer_key": 143000,
+      "ai": 143000,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv East Total",
+      "answer_key": 393300,
+      "ai": 393300,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv West 2026-01",
+      "answer_key": 112800,
+      "ai": 112800,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv West 2026-02",
+      "answer_key": 147000,
+      "ai": 147000,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv West 2026-03",
+      "answer_key": 231250,
+      "ai": 231250,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv West Total",
+      "answer_key": 491050,
+      "ai": 491050,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv Total 2026-01",
+      "answer_key": 692050,
+      "ai": 692050,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv Total 2026-02",
+      "answer_key": 987850,
+      "ai": 987850,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv Total 2026-03",
+      "answer_key": 842700,
+      "ai": 842700,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "summary.csv grand total",
+      "answer_key": 2522600,
+      "ai": 2522600,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "xlsx has sheets Data, Summary, Check",
+      "answer_key": [
+        "Data",
+        "Summary",
+        "Check"
+      ],
+      "ai": [
+        "Data",
+        "Summary",
+        "Check"
+      ],
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "Data sheet data rows",
+      "answer_key": 60,
+      "ai": 60,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "Data sheet Revenue sum (control total)",
+      "answer_key": 2522600,
+      "ai": 2522600,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "Data sheet negative rows kept",
+      "answer_key": 3,
+      "ai": 3,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "Data Month column values",
+      "answer_key": [
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ],
+      "ai": [
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ],
+      "match": true,
+      "note": "F2 holds datetime.datetime(2026, 1, 1, 0, 0)"
+    },
+    {
+      "check": "Month agrees with Date on every row",
+      "answer_key": 0,
+      "ai": 0,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "Recompute from its Data sheet (Region x Month)",
+      "answer_key": "4x3 table",
+      "ai": "4x3 table",
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "Summary B3 (North 2026-01) evaluated",
+      "answer_key": 252400,
+      "ai": 252400,
+      "match": true,
+      "note": "SUMIFS"
+    },
+    {
+      "check": "Summary C3 (North 2026-02) evaluated",
+      "answer_key": 405100,
+      "ai": 405100,
+      "match": true,
+      "note": "SUMIFS"
+    },
+    {
+      "check": "Summary D3 (North 2026-03) evaluated",
+      "answer_key": 264950,
+      "ai": 264950,
+      "match": true,
+      "note": "SUMIFS"
+    },
+    {
+      "check": "Summary B4 (South 2026-01) evaluated",
+      "answer_key": 211200,
+      "ai": 211200,
+      "match": true,
+      "note": "SUMIFS"
+    },
+    {
+      "check": "Summary C4 (South 2026-02) evaluated",
+      "answer_key": 301100,
+      "ai": 301100,
+      "match": true,
+      "note": "SUMIFS"
+    },
+    {
+      "check": "Summary D4 (South 2026-03) evaluated",
+      "answer_key": 203500,
+      "ai": 203500,
+      "match": true,
+      "note": "SUMIFS"
+    },
+    {
+      "check": "Summary B2 (East 2026-01) evaluated",
+      "answer_key": 115650,
+      "ai": 115650,
+      "match": true,
+      "note": "SUMIFS"
+    },
+    {
+      "check": "Summary C2 (East 2026-02) evaluated",
+      "answer_key": 134650,
+      "ai": 134650,
+      "match": true,
+      "note": "SUMIFS"
+    },
+    {
+      "check": "Summary D2 (East 2026-03) evaluated",
+      "answer_key": 143000,
+      "ai": 143000,
+      "match": true,
+      "note": "SUMIFS"
+    },
+    {
+      "check": "Summary B5 (West 2026-01) evaluated",
+      "answer_key": 112800,
+      "ai": 112800,
+      "match": true,
+      "note": "SUMIFS"
+    },
+    {
+      "check": "Summary C5 (West 2026-02) evaluated",
+      "answer_key": 147000,
+      "ai": 147000,
+      "match": true,
+      "note": "SUMIFS"
+    },
+    {
+      "check": "Summary D5 (West 2026-03) evaluated",
+      "answer_key": 231250,
+      "ai": 231250,
+      "match": true,
+      "note": "SUMIFS"
+    },
+    {
+      "check": "Summary grand total E6 evaluated",
+      "answer_key": 2522600,
+      "ai": 2522600,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "Check sheet has a difference that evaluates to 0",
+      "answer_key": 0,
+      "ai": [
+        "B4"
+      ],
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "steps.md money figures all appear in the answer key",
+      "answer_key": "all in key",
+      "ai": "all in key",
+      "match": true,
+      "note": "27 money figures found"
+    },
+    {
+      "check": "steps.md states the control total",
+      "answer_key": 2522600,
+      "ai": true,
+      "match": true,
+      "note": ""
+    },
+    {
+      "check": "steps.md says 60 rows",
+      "answer_key": 60,
+      "ai": true,
+      "match": true,
+      "note": ""
+    }
+  ],
+  "summary_csv_header": [
+    "Region",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Total"
+  ],
+  "summary_csv_rows": [
+    [
+      "Region",
+      "Jan 2026",
+      "Feb 2026",
+      "Mar 2026",
+      "Total"
+    ],
+    [
+      "East",
+      "1156.50",
+      "1346.50",
+      "1430.00",
+      "3933.00"
+    ],
+    [
+      "North",
+      "2524.00",
+      "4051.00",
+      "2649.50",
+      "9224.50"
+    ],
+    [
+      "South",
+      "2112.00",
+      "3011.00",
+      "2035.00",
+      "7158.00"
+    ],
+    [
+      "West",
+      "1128.00",
+      "1470.00",
+      "2312.50",
+      "4910.50"
+    ],
+    [
+      "Total",
+      "6920.50",
+      "9878.50",
+      "8427.00",
+      "25226.00"
+    ]
+  ],
+  "sheets": [
+    "Data",
+    "Summary",
+    "Check"
+  ],
+  "data_header": [
+    "Date",
+    "Region",
+    "Product",
+    "Units",
+    "Revenue",
+    "Month"
+  ],
+  "month_cell_F2_raw": "2026-01-01 00:00:00",
+  "month_cell_F2_type": "datetime",
+  "month_cell_F2_number_format": "yyyy-mm",
+  "summary_layout": {
+    "rows": {
+      "East": 2,
+      "North": 3,
+      "South": 4,
+      "West": 5,
+      "_total_row": 6
+    },
+    "cols": {
+      "2026-01": "B",
+      "2026-02": "C",
+      "2026-03": "D",
+      "_total_col": "E"
+    }
+  },
+  "summary_formulas": {
+    "B3": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A3,Data!$F$2:$F$61,B$1)",
+    "C3": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A3,Data!$F$2:$F$61,C$1)",
+    "D3": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A3,Data!$F$2:$F$61,D$1)",
+    "B4": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A4,Data!$F$2:$F$61,B$1)",
+    "C4": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A4,Data!$F$2:$F$61,C$1)",
+    "D4": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A4,Data!$F$2:$F$61,D$1)",
+    "B2": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A2,Data!$F$2:$F$61,B$1)",
+    "C2": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A2,Data!$F$2:$F$61,C$1)",
+    "D2": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A2,Data!$F$2:$F$61,D$1)",
+    "B5": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A5,Data!$F$2:$F$61,B$1)",
+    "C5": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A5,Data!$F$2:$F$61,C$1)",
+    "D5": "=SUMIFS(Data!$E$2:$E$61,Data!$B$2:$B$61,$A5,Data!$F$2:$F$61,D$1)"
+  },
+  "summary_grand_total_cell": {
+    "addr": "E6",
+    "raw": "=SUM(E2:E5)"
+  },
+  "check_sheet": [
+    {
+      "addr": "A1",
+      "raw": "Item",
+      "evaluated": "Item"
+    },
+    {
+      "addr": "B1",
+      "raw": "Value",
+      "evaluated": "Value"
+    },
+    {
+      "addr": "A2",
+      "raw": "Grand total (Summary)",
+      "evaluated": "Grand total (Summary)"
+    },
+    {
+      "addr": "B2",
+      "raw": "=Summary!E6",
+      "evaluated": 25226.0
+    },
+    {
+      "addr": "A3",
+      "raw": "Sum of Data Revenue column",
+      "evaluated": "Sum of Data Revenue column"
+    },
+    {
+      "addr": "B3",
+      "raw": "=SUM(Data!E2:E61)",
+      "evaluated": 25226.0
+    },
+    {
+      "addr": "A4",
+      "raw": "Difference",
+      "evaluated": "Difference"
+    },
+    {
+      "addr": "B4",
+      "raw": "=ROUND(B2-B3,2)",
+      "evaluated": 0.0
+    },
+    {
+      "addr": "A5",
+      "raw": "Status",
+      "evaluated": "Status"
+    },
+    {
+      "addr": "B5",
+      "raw": "=IF(B4=0,\"OK\",\"MISMATCH\")",
+      "evaluated": "OK"
+    }
+  ],
+  "formula_cells": 24,
+  "formula_cells_with_cached_values": 0,
+  "steps_md_chars": 2957,
+  "steps_md_percentages": [
+    "37"
+  ],
+  "passed": 44,
+  "total": 44
+}

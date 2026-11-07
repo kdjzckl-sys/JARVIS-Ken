@@ -1,0 +1,21 @@
+I've built the summary: **Q1 2026 net revenue is 25,226.00**, and the grand total matches the sum of the Revenue column with a difference of 0.00.
+
+| Region | Jan | Feb | Mar | Total |
+|---|---:|---:|---:|---:|
+| East | 1,156.50 | 1,346.50 | 1,430.00 | 3,933.00 |
+| North | 2,524.00 | 4,051.00 | 2,649.50 | 9,224.50 |
+| South | 2,112.00 | 3,011.00 | 2,035.00 | 7,158.00 |
+| West | 1,128.00 | 1,470.00 | 2,312.50 | 4,910.50 |
+| **Total** | 6,920.50 | 9,878.50 | 8,427.00 | **25,226.00** |
+
+- **Data:** there are 60 rows across 4 regions, all dated January to March 2026. The 3 refund rows (−686.00 in total) are kept as they are, so they reduce the totals.
+- **Checking:** Excel isn't available here, so I couldn't open the workbook and let it calculate. Instead I read the saved file back and applied each SUMIFS rule to the Data rows; every cell matched `summary.csv`. The Check sheet should show 0.00 and "OK" once Excel calculates it.
+- **Dates:** I stored Date and Month as real Excel dates rather than text like "2026-01". Excel can read text like that as a date when it's used as a SUMIFS condition, which could make the formulas miss rows. Month is the first day of each month, shown as `yyyy-mm`.
+
+**Decision for you:** one row appears twice with identical values (2026-01-19, East, Desk chair, 3 units, 447.00). Two identical orders on the same day are possible, so I kept both. If it's a duplicate entry, East's January figure and the grand total are 447.00 too high. Should I drop it?
+
+Files are in the working folder:
+- summary.xlsx
+- summary.csv
+- steps.md
+- build_summary.py (the script that builds the workbook and CSV; re-run with `py -3 build_summary.py .`)

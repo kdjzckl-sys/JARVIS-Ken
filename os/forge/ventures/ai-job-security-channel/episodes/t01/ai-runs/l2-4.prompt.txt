@@ -1,0 +1,1 @@
+In Excel, give me the exact clicks to make a PivotTable from my Data sheet with Region as rows, Month as columns, and the sum of Revenue as values. Numbered clicks only, no extra explanation.

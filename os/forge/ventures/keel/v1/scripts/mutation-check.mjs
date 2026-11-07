@@ -765,7 +765,9 @@ const MUTATIONS = [
     id: "r4",
     invariant: "DB: a stored body can be purged, never rewritten",
     tests: ["tests/personal.test.ts"],
-    edits: [{ file: V11, find: `  if new.body_text is distinct from old.body_text and new.body_text is not null then`, replace: `  if false then` }],
+    // The LIVE guard: 20261102000100 and then 20261106000100 each re-create this function, so a
+    // mutant in the 20261101000100 copy is dead code and survives (seen 2026-11-06 ANVIL run).
+    edits: [{ file: "supabase/migrations/20261106000100_keel_v11_drop_body_fingerprint.sql", find: `  if new.body_text is distinct from old.body_text and new.body_text is not null then`, replace: `  if false then` }],
   },
   {
     id: "d2",

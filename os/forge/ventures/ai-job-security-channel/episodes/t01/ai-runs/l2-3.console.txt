@@ -1,0 +1,39 @@
+[preflight] GO free_mb=2622 at 2026-11-06T18:47:21-05:00
+[lock] took C:\Users\lionelke\AppData\Local\jarvis\ajs-ai-run.lock
+[run] l2-3 in C:\Users\lionelke\AppData\Local\Temp\ajs-t01-l2-3-c4uspwyx with [] at 2026-11-06T18:47:21-05:00
+{"step": "l2-3", "models_in_transcript": ["claude-opus-5-5"], "duration_s": 12.2, "exit_code": 0, "result_subtype": "success", "num_turns": 1, "total_cost_usd_reported": 0.0235784}
+----- reply -----
+Put this in **Summary!B2**:
+
+```excel
+=SUMIFS(Data!$E:$E, Data!$B:$B, $A2, Data!$F:$F, B$1)
+```
+
+Then fill it right to D2 and down to row 5.
+
+## What each part does
+
+| Part | Plain meaning |
+|---|---|
+| `SUMIFS(` | Add up numbers, but only the rows that pass every test listed after. |
+| `Data!$E:$E` | The numbers to add: the Revenue column on the Data sheet. |
+| `Data!$B:$B, $A2` | Test 1: the Region in column B must match the region name at the start of this row on Summary. |
+| `Data!$F:$F, B$1` | Test 2: the Month in column F must match the month at the top of this column on Summary. |
+
+A row on Data is counted only if it passes **both** tests.
+
+## Where the $ signs go and why
+
+A `$` "pins" the part right after it, so it doesn't shift when you fill.
+
+- **`Data!$E:$E`, `$B:$B`, `$F:$F`**: these are fully pinned. The data columns must never move, whichever way you fill.
+- **`$A2`**: the `$` is before the **A**. The column stays on A, where the region names are, when you fill right. The row number has no `$`, so it changes to 3, 4, 5 as you fill down. Each row picks up its own region.
+- **`B$1`**: the `$` is before the **1**. The row stays on 1, where the months are, when you fill down. The column letter has no `$`, so it changes to C and D as you fill right. Each column picks up its own month.
+
+A quick way to remember it: the region labels run **down column A**, so you lock the column. The month labels run **across row 1**, so you lock the row.
+
+## If you get zeros
+
+- **Months converted to dates:** Excel sometimes turns `2026-01` into a real date when you type it. If one sheet holds text and the other holds dates, they won't match. Check by selecting a cell. If the formula bar shows something like `1/1/2026`, it's a date. Retype it as `'2026-01` (with a leading apostrophe) so it stays text, and do the same on both sheets.
+- **Extra spaces:** a region typed as `"West "` with a trailing space won't match `"West"`.
+[lock] released

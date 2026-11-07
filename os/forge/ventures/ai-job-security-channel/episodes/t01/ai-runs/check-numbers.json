@@ -1,0 +1,150 @@
+{
+  "solved_workbook": [
+    {
+      "cell": "Summary!B2",
+      "region": "North",
+      "month": "2026-01",
+      "evaluated_cents": 252400,
+      "key_cents": 252400,
+      "match": true
+    },
+    {
+      "cell": "Summary!C2",
+      "region": "North",
+      "month": "2026-02",
+      "evaluated_cents": 405100,
+      "key_cents": 405100,
+      "match": true
+    },
+    {
+      "cell": "Summary!D2",
+      "region": "North",
+      "month": "2026-03",
+      "evaluated_cents": 264950,
+      "key_cents": 264950,
+      "match": true
+    },
+    {
+      "cell": "Summary!B3",
+      "region": "South",
+      "month": "2026-01",
+      "evaluated_cents": 211200,
+      "key_cents": 211200,
+      "match": true
+    },
+    {
+      "cell": "Summary!C3",
+      "region": "South",
+      "month": "2026-02",
+      "evaluated_cents": 301100,
+      "key_cents": 301100,
+      "match": true
+    },
+    {
+      "cell": "Summary!D3",
+      "region": "South",
+      "month": "2026-03",
+      "evaluated_cents": 203500,
+      "key_cents": 203500,
+      "match": true
+    },
+    {
+      "cell": "Summary!B4",
+      "region": "East",
+      "month": "2026-01",
+      "evaluated_cents": 115650,
+      "key_cents": 115650,
+      "match": true
+    },
+    {
+      "cell": "Summary!C4",
+      "region": "East",
+      "month": "2026-02",
+      "evaluated_cents": 134650,
+      "key_cents": 134650,
+      "match": true
+    },
+    {
+      "cell": "Summary!D4",
+      "region": "East",
+      "month": "2026-03",
+      "evaluated_cents": 143000,
+      "key_cents": 143000,
+      "match": true
+    },
+    {
+      "cell": "Summary!B5",
+      "region": "West",
+      "month": "2026-01",
+      "evaluated_cents": 112800,
+      "key_cents": 112800,
+      "match": true
+    },
+    {
+      "cell": "Summary!C5",
+      "region": "West",
+      "month": "2026-02",
+      "evaluated_cents": 147000,
+      "key_cents": 147000,
+      "match": true
+    },
+    {
+      "cell": "Summary!D5",
+      "region": "West",
+      "month": "2026-03",
+      "evaluated_cents": 231250,
+      "key_cents": 231250,
+      "match": true
+    },
+    {
+      "cell": "Summary!E6",
+      "evaluated_cents": 2522600,
+      "key_cents": 2522600,
+      "match": true
+    },
+    {
+      "cell": "Summary!B9 (Check)",
+      "evaluated_cents": 0,
+      "key_cents": 0,
+      "match": true
+    },
+    {
+      "cell": "Data!F2",
+      "evaluated": "2026-01",
+      "expected": "2026-01",
+      "match": true
+    }
+  ],
+  "replies": {
+    "l2-5": {
+      "money_figures": 49,
+      "not_in_key": [],
+      "percentages": []
+    },
+    "l3-steps.md": {
+      "money_figures": 36,
+      "not_in_key": [],
+      "percentages": [
+        "37"
+      ]
+    },
+    "l3-final-reply": {
+      "money_figures": 26,
+      "not_in_key": [],
+      "percentages": []
+    }
+  },
+  "recomputed": {
+    "West Jan to Mar %": 105.0,
+    "West more than doubled (Mar >= 2 x Jan)": true,
+    "North share of Q1 %": 36.6,
+    "February is the biggest month": true,
+    "Total Feb to Mar change": -1451.5,
+    "North Feb to Mar change": -1401.5,
+    "South Feb to Mar change": -976.0,
+    "West above East in Jan": false,
+    "West above East in Feb": true,
+    "West above East in Mar": true,
+    "East Jan to Mar %": 23.6
+  }
+}
