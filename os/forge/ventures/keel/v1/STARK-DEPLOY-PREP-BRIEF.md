@@ -89,3 +89,18 @@ the shortest possible list of steps that only he can do. Build mode, one pass, n
 - Nothing in the foreground longer than about 8 minutes.
 - No git in JARVIS. No npm install (web-push and pg are already deps; wrangler runs via npx at Kenneth's time).
 - No deploys, no accounts, no network calls to Neon, Vercel, Cloudflare or Google. Never print a secret value.
+
+## Addendum (JARVIS, 2026-11-06 ~23:10 ET): done since this brief was written, with Kenneth's approval
+
+- **Neon project created:** `keel`, id `little-night-77397512`, aws-us-east-1, PG 17, branch `main`, database `keel`, owner role
+  `keel_owner`. **All 8 migrations are applied** through the Neon MCP as `keel_owner`, one transaction per file.
+  Checks passed: 17 tables in `keel`, 0 without RLS, 0 users. `keel_owner` can SET ROLE `keel_user`. `keel_user` is NOLOGIN
+  and NOBYPASSRLS. PUBLIC has no usage on `keel`. A `set local role keel_user` smoke test sees 0 users and cannot insert into
+  `keel.users`. `pg_stat_ssl` reads false on the MCP's own path (Neon's HTTP proxy terminates TLS); G12 still has to be
+  checked from the app's connection. Task 4's "JARVIS applies the migrations" is DONE: document it, don't redo it.
+- **Deploy repo created:** `kdjzckl-sys/keel-app`, private, EMPTY. `kdjzckl-sys/keel` already exists and is a DIFFERENT, older
+  project (Aug 29 "read-only attention layer over the JARVIS repo"). Never push to it. Task 7's `publish-repo.mjs` targets
+  `keel-app`. Nothing has been pushed yet: push only after Ultron gates this pass.
+- **Shared heavy-step lock:** a JARVIS 3D-render agent is working in `jarvis-reels/` (not in keel/v1). It takes
+  `mkdir "$LOCALAPPDATA/jarvis/heavy.lock"` before each heavy step and owns the render-queue PAUSE file it creates. Take the
+  same lock before your heavy steps so the two runs never stack on RAM.

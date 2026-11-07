@@ -147,7 +147,7 @@ VO["open"] = (
     "The practice file is in the description, so you can follow along."
 )
 VO["l1-a"] = (
-    "Searches for Copilot in Excel are rising fast. Searches for the skill itself are falling, but there are still far more of them. "
+    "Searches for Copilot in Excel are up by half on the year before. Searches for the skill itself are falling, but there are still far more of them. "
     "So that's where we start. "
     "Open the practice file. The sheet is called Data. Each row is one order: a date, a region, a product, units, and revenue. "
     "Sixty rows, January to March. "
@@ -161,7 +161,7 @@ VO["l1-b"] = (
     "One: click any cell in the data, then choose Data, Filter. Open the Region filter. "
     "You should see exactly four names: East, North, South and West. No typos, no extra spaces. "
     "Two: Revenue should line up on the right side of its cells. That means Excel reads it as numbers, not text. "
-    "Three: look for rows that repeat exactly. The file is sorted by date, so a repeat sits right under its twin. "
+    "Three: look for rows that repeat exactly. The file is sorted by date, so a repeat sits among that day's orders. Here it's right under its twin. "
     "There's one: January 19, East, a desk chair, $447. With no order ID, you can't tell a second order from a double entry. "
     "Keep it, and make a note to ask. "
     "Four: open the Revenue filter and sort smallest to largest. Three rows are negative. "
@@ -260,7 +260,7 @@ VO["l3-b"] = (
     "Its B2 is East in January, not North. The formula bar shows its SUMIFS: Revenue, matching region and month. Step six. "
     "One choice differs from yours. Its ranges stop at the last row of today's file. Yours use whole columns. "
     "We tried it in Excel. One more order below the last row, and its total stayed at $25,226. "
-    "Now its Check sheet, step seven. It compares the grand total with a sum of the same rows, and says OK. "
+    "Now its Check sheet, step seven. That's what our prompt asked for: the grand total next to the sum of the Revenue column. It summed the same fixed rows, and says OK. "
     "Yours compares it with a total you typed in. A live sum moves with the data. "
     "So when that extra order came in, its Check still said OK. When we deleted an order, it said OK again. "
     "Your Check cell showed a number both times. "

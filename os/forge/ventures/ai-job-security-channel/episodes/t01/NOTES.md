@@ -85,3 +85,13 @@ Not tested, because COM sets cells and calls Excel's methods but presses no keys
 6. **Where the practice files and the AI-run record are hosted.** `description.txt` has two placeholders, `[PRACTICE FILE LINK: add before publishing]` and `[AI-RUN RECORD LINK: add before publishing]`. Nothing was posted or uploaded. **The episode can't be published until both are real links.** `ai-run.md` is the record to link. Before it goes public, decide about the 6 local paths in it that show the Windows user name (`C:/Users/<name>/AppData/Local/Temp/ajs-t01-*`, the run dirs); we did not scrub them, because the file is generated verbatim from the run logs.
 7. **Locale.** `TEXT(A2,"yyyy-mm")` uses English format letters. Pinned comment when the episode goes up?
 8. **The Level 3 fixed-range point.** The episode teaches it as "how its workbook works; ask for whole columns and a typed total if the file will grow", from the one recorded run. The other option is a second, disclosed Level 3 run with that request added, to show the fix. Recommendation: don't re-run for t01. One honest run is the format, and the point lands without it.
+
+## 2026-11-06 ~23:20 ET: judge recheck follow-up (JARVIS)
+The recheck still said FAIL. Both clips now PASS the 5-second cold-viewer test, and teaching passes; the open items were wording and pre-record checks. Done:
+- l1-a VO: "rising fast" became "up by half on the year before" (the series fell over the last two quarters).
+- l1-b VO and script: "a repeat sits right under its twin" (false as a general rule) became "a repeat sits among that day's orders. Here it's right under its twin."
+- l3-b VO: the Check sheet now says it is what our prompt asked for, and that the AI summed the same fixed rows. The script no longer says "the prompt never asked for either".
+- Rebuilt: build_scenes.py gives 13.80 min, clips 41.2 s and 42.3 s, no sentence over 20 words. lint gives jsonschema valid, 0 problems, the same 2 known warnings.
+Still open before RECORDING: the 10-minute hand pass in real Excel for the four UI states (status-bar Sum/Count, the filtered West+March sum, Ctrl+Z after the sort, Ctrl+Shift+1).
+Still open before PUBLISHING: the two links in description.txt, and scrubbing the Windows user name from the run-dir paths in ai-run.md.
+Render: held until the 3D renderer pass lands (Kenneth 11-06: "3d not 2d"), so t01 renders once, not twice.

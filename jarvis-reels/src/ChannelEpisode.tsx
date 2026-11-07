@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { DepthField, HugeText3D, LEVEL_RE, LevelBadge3D, Stage, TitleCard3D, clamp01, mixHex, settle, type Box3D } from "./three";
 
 /**
  * ChannelEpisode: AI Job Security channel composition (ai-job-security-channel venture).
@@ -56,6 +57,13 @@ export type ChannelProps = {
   sections: ChSection[];
   disclosure: { label: string; model_label?: string; voice_note?: string };
   synthetic: boolean;
+  /**
+   * Optional render mode, never written by make.mjs, so every existing props.json gets the default "3d":
+   *   "3d"   = WebGL title cards / huge text / level badge + WebGL depth background + CSS-3D panel moves
+   *   "hero" = same, minus the always-on WebGL background (the cheap fallback if 3D cost is too high)
+   *   "2d"   = the original flat renderer, unchanged
+   */
+  fx?: "3d" | "hero" | "2d";
 };
 
 export const channelDuration = (p: ChannelProps) => Math.max(1, p.durationInFrames);
@@ -78,10 +86,10 @@ const SANS = `"Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif`;
 const MONO = `Consolas, "Cascadia Mono", "Courier New", monospace`;
 const PASS_COLOR: Record<ChSection["pass"], string> = { intro: C.white, manual: C.amber, ai: C.blue, both: C.green, outro: C.white };
 
-type Ctx = { k: number; portrait: boolean; accent: string; fps: number };
+type Ctx = { k: number; portrait: boolean; accent: string; fps: number; fx: "3d" | "hero" | "2d"; W: number; H: number };
 const sec = (n: number | undefined, fps: number, d: number) => Math.round((n ?? d) * fps);
 
-/** Fade/slide wrapper driven by the section-relative frame. Returns null outside the element's window. */
+/** Fade/slide wrapper driven by the section-relative frame. Returns null outside the element's window. (2D mode) */
 const Timed: React.FC<{ el: Timing; frames: number; ctx: Ctx; style?: React.CSSProperties; children: React.ReactNode }> = ({ el, frames, ctx, style, children }) => {
   const f = useCurrentFrame();
   const start = sec(el.at, ctx.fps, 0);
@@ -91,6 +99,32 @@ const Timed: React.FC<{ el: Timing; frames: number; ctx: Ctx; style?: React.CSSP
   const fout = interpolate(f, [end - 7, end], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const y = (1 - fin) * 14 * ctx.k;
   return <div style={{ opacity: Math.min(fin, fout), transform: `translateY(${y}px)`, ...style }}>{children}</div>;
+};
+
+/**
+ * 3D wrapper. "panel": the element swings in from depth on a spring (tilted back, turned, pushed away), lands on an
+ * exact identity rotation so text is read flat, holds with a slow camera dolly (pure push-in, no skew), and tilts
+ * away on exit. "fade": opacity only (the WebGL overlays animate themselves). Not mounted outside its window.
+ */
+const Timed3D: React.FC<{ el: Timing; frames: number; ctx: Ctx; mode: "panel" | "fade"; idx?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ el, frames, ctx, mode, idx = 0, style, children }) => {
+  const f = useCurrentFrame();
+  const start = sec(el.at, ctx.fps, 0);
+  const end = el.until === undefined ? frames : sec(el.until, ctx.fps, 0);
+  if (f < start || f >= end) return null;
+  const fin = interpolate(f, [start, start + 9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const fout = interpolate(f, [end - 7, end], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (mode === "fade") return <div style={{ opacity: Math.min(fin, fout), ...style }}>{children}</div>;
+  const { k } = ctx;
+  const p = settle(f - start, ctx.fps, { damping: 15, stiffness: 105, mass: 0.9 });
+  const q = interpolate(f, [end - 9, end], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const dir = idx % 2 === 0 ? 1 : -1;
+  const rx = (1 - p) * 34 - q * 22;
+  const ry = (1 - p) * -16 * dir;
+  const z = (1 - p) * -560 * k - q * 320 * k + interpolate(f, [start + 30, Math.max(start + 31, end)], [0, 36 * k], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const y = (1 - p) * 60 * k;
+  const flat = rx === 0 && ry === 0;
+  const transform = flat && z === 0 && y === 0 ? undefined : `perspective(${1700 * k}px) translate3d(0, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  return <div style={{ opacity: Math.min(fin, fout, clamp01(p * 2.5)), transform, transformOrigin: "50% 65%", ...style }}>{children}</div>;
 };
 
 /** Frames elapsed since an element appeared (>= 0). */
@@ -318,6 +352,51 @@ const Compare: React.FC<{ el: Extract<ChElement, { kind: "compare" }>; ctx: Ctx 
   );
 };
 
+/**
+ * Compare in 3D space: the two panels fly in from depth on opposite sides, swing round and land facing each other at
+ * a shallow 5 degree V (readable: numbers keep about 99% of their width), the gap pill pops forward toward the
+ * camera, and the camera drifts across the pair so the panels and the pill parallax against each other.
+ */
+const Compare3D: React.FC<{ el: Extract<ChElement, { kind: "compare" }>; ctx: Ctx }> = ({ el, ctx }) => {
+  const { k, portrait, fps } = ctx;
+  const f = useLocal(el, ctx);
+  const pL = settle(f, fps, { damping: 15, stiffness: 95 });
+  const pR = settle(f, fps, { damping: 15, stiffness: 95 }, 8);
+  const pG = settle(f, fps, { damping: 11, stiffness: 140 }, 18);
+  const drift = interpolate(f, [24, 24 + 8 * fps], [40, 60], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const ANG = 5;
+  const Side: React.FC<{ s: typeof el.left; p: number; dir: 1 | -1 }> = ({ s, p, dir }) => (
+    <Panel
+      k={k}
+      style={{
+        flex: 1, padding: `${24 * k}px ${20 * k}px`, textAlign: "center", borderColor: col(s.color, "muted"),
+        opacity: clamp01(p * 1.8), transformOrigin: dir === 1 ? "100% 50%" : "0% 50%",
+        transform: `translate3d(${(1 - p) * -300 * k * dir}px, 0, ${(1 - p) * -760 * k}px) rotateY(${dir * (ANG + (1 - p) * 62)}deg)`,
+        boxShadow: `0 ${24 * k}px ${60 * k}px rgba(0,0,0,0.45)`,
+      }}
+    >
+      <div style={{ fontSize: 26 * k, color: C.muted, fontWeight: 700, letterSpacing: 1 * k, textTransform: "uppercase" }}>{s.label}</div>
+      <div style={{ fontSize: (portrait ? 70 : 82) * k, fontWeight: 800, color: col(s.color), margin: `${10 * k}px 0`, fontVariantNumeric: "tabular-nums" }}>{String(s.value)}</div>
+      {s.sub ? <div style={{ fontSize: 26 * k, color: C.muted }}>{s.sub}</div> : null}
+    </Panel>
+  );
+  return (
+    <div style={{ width: "100%", perspective: 1500 * k, perspectiveOrigin: `${drift}% 45%` }}>
+      <div style={{ display: "flex", gap: 30 * k, alignItems: "stretch", transformStyle: "preserve-3d" }}>
+        <Side s={el.left} p={pL} dir={1} />
+        <Side s={el.right} p={pR} dir={-1} />
+      </div>
+      {el.gap ? (
+        <div style={{ textAlign: "center", marginTop: 26 * k, opacity: clamp01(pG * 2), transform: `translate3d(0, ${(1 - pG) * 50 * k}px, ${(1 - pG) * -500 * k + pG * 90 * k}px) rotateX(${(1 - pG) * 70}deg)` }}>
+          <span style={{ display: "inline-block", boxShadow: `0 ${16 * k}px ${40 * k}px rgba(0,0,0,0.5)`, borderRadius: 999 }}>
+            <Pill color={col(el.gap.color, "red")} k={k * 1.5} solid>{el.gap.label}</Pill>
+          </span>
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
 /* ---------------- element: source card ---------------- */
 const SourceCard: React.FC<{ el: Extract<ChElement, { kind: "source_card" }>; ctx: Ctx }> = ({ el, ctx }) => {
   const { k } = ctx;
@@ -342,7 +421,7 @@ const Element: React.FC<{ el: ChElement; ctx: Ctx }> = ({ el, ctx }) => {
     case "spreadsheet": return <Spreadsheet el={el} ctx={ctx} />;
     case "chat": return <Chat el={el} ctx={ctx} />;
     case "checklist": return <Checklist el={el} ctx={ctx} />;
-    case "compare": return <Compare el={el} ctx={ctx} />;
+    case "compare": return ctx.fx === "2d" ? <Compare el={el} ctx={ctx} /> : <Compare3D el={el} ctx={ctx} />;
     case "source_card": return <SourceCard el={el} ctx={ctx} />;
   }
 };
@@ -399,6 +478,28 @@ const Captions: React.FC<{ s: ChSection; ctx: Ctx; top: number }> = ({ s, ctx, t
 
 const isOverlay = (e: ChElement) => e.kind === "title_card" || (e.kind === "motion_text" && e.size === "huge");
 
+const LEVEL_COLOR: Record<string, string> = { "1": C.amber, "2": C.blue, "3": C.green };
+const PASS_LABEL: Record<string, string> = { "1": "By hand", "2": "With AI", "3": "AI does it" };
+
+/** A title card or huge motion text drawn in WebGL. "Level N" / "PASS N" title cards become the 3D level badge. */
+const Overlay3D: React.FC<{ el: ChElement; ctx: Ctx; box: Box3D; frames: number; pass: ChSection["pass"] }> = ({ el, ctx, box, frames, pass }) => {
+  const start = sec(el.at, ctx.fps, 0);
+  const end = el.until === undefined ? frames : sec(el.until, ctx.fps, 0);
+  const f = useCurrentFrame() - start;
+  const span = Math.max(1, end - start);
+  if (el.kind === "title_card") {
+    const m = LEVEL_RE.exec(el.title);
+    if (m) {
+      const label = m[2].trim() || PASS_LABEL[m[1]];
+      return <LevelBadge3D box={box} f={f} span={span} digit={m[1]} label={label} subtitle={el.subtitle} color={LEVEL_COLOR[m[1]]} />;
+    }
+    const side = el.color && el.color !== "white" ? col(el.color) : PASS_COLOR[pass] === C.white ? "#6b7896" : PASS_COLOR[pass];
+    return <TitleCard3D box={box} f={f} span={span} title={el.title} subtitle={el.subtitle} bar={col(el.color, "white")} side={side} />;
+  }
+  if (el.kind === "motion_text") return <HugeText3D box={box} f={f} span={span} text={el.text} face={col(el.color)} />;
+  return null;
+};
+
 const SectionBody: React.FC<{ s: ChSection; ctx: Ctx; bodyTop: number; capTop: number }> = ({ s, ctx, bodyTop, capTop }) => {
   const { k, portrait } = ctx;
   // Vertical clips are watched on a phone: elements render about 28% larger so they fill the frame.
@@ -408,6 +509,28 @@ const SectionBody: React.FC<{ s: ChSection; ctx: Ctx; bodyTop: number; capTop: n
   const wide = (e: ChElement) => (e.kind === "spreadsheet" ? 2 : 1);
   // the body stops above the caption band (portrait: also clear of the Shorts/Reels UI at the bottom)
   const bodyBottom = (portrait ? 610 : 200) * k;
+  if (ctx.fx !== "2d") {
+    const box: Box3D = { w: ctx.W, h: ctx.H - bodyTop - bodyBottom, k: ectx.k, portrait, fps: ctx.fps, text: C.text, muted: C.muted };
+    return (
+      <>
+        {flow.length > 0 ? (
+          <div style={{ position: "absolute", left: 0, right: 0, top: bodyTop, bottom: bodyBottom, padding: `0 ${(portrait ? 36 : 72) * k}px`, display: "flex", flexDirection: portrait ? "column" : "row", gap: 28 * k, alignItems: portrait ? "stretch" : "center", justifyContent: "center" }}>
+            {flow.map((e, i) => (
+              <Timed3D key={i} el={e} frames={s.frames} ctx={ectx} mode="panel" idx={i} style={{ flex: portrait ? "0 0 auto" : wide(e), minWidth: 0, display: "flex", justifyContent: "center", alignItems: "center" }}>
+                <Element el={e} ctx={ectx} />
+              </Timed3D>
+            ))}
+          </div>
+        ) : null}
+        {overlays.map((e, i) => (
+          <Timed3D key={`o${i}`} el={e} frames={s.frames} ctx={ectx} mode="fade" style={{ position: "absolute", left: 0, right: 0, top: bodyTop, bottom: bodyBottom, background: flow.length > 0 ? `linear-gradient(to bottom, ${C.bg}00 0%, ${C.bg}f2 6%, ${C.bg}f2 94%, ${C.bg}00 100%)` : "transparent" }}>
+            <Overlay3D el={e} ctx={ectx} box={box} frames={s.frames} pass={s.pass} />
+          </Timed3D>
+        ))}
+        <Captions s={s} ctx={ctx} top={capTop} />
+      </>
+    );
+  }
   return (
     <>
       {flow.length > 0 ? (
@@ -442,21 +565,35 @@ export const ChannelEpisode: React.FC<ChannelProps> = (props) => {
   const portrait = height > width;
   const k = portrait ? width / 1080 : width / 1920;
   const fps = CH_FPS;
+  const curIdx = Math.max(0, sections.findIndex((s) => frame >= s.from && frame < s.from + s.frames));
   const cur = sections.find((s) => frame >= s.from && frame < s.from + s.frames) ?? sections[sections.length - 1];
   const accent = PASS_COLOR[cur.pass];
-  const ctx: Ctx = { k, portrait, accent, fps };
+  const fx = props.fx ?? "3d";
+  const ctx: Ctx = { k, portrait, accent, fps, fx, W: width, H: height };
   const barH = (portrait ? 84 : 78) * k;
   const footTop = portrait; // portrait: disclosure sits under the pass bar, clear of the shorts UI at the bottom
   const bodyTop = barH + (portrait ? 64 * k : 8 * k);
+  // 3D: the depth field's tint cross-fades from the previous pass color over 20 frames; the active pass pill flips in
+  const prev = sections[curIdx - 1];
+  const since = frame - cur.from;
+  const gridTint = (c: string) => (c === C.white ? "#6b7896" : c);
+  const fieldTint = prev && prev.pass !== cur.pass ? mixHex(gridTint(PASS_COLOR[prev.pass]), gridTint(accent), clamp01(since / 20)) : gridTint(accent);
+  const flip = fx !== "2d" && prev && prev.pass !== cur.pass ? 1 - settle(since, fps, { damping: 12, stiffness: 140 }) : 0;
   return (
     <AbsoluteFill style={{ background: C.bg, fontFamily: SANS, color: C.text }}>
+      {fx === "3d" ? (
+        <Stage width={width} height={height} pose={{ yaw: Math.sin(frame / 260) * 2.2, pitch: Math.cos(frame / 330) * 1.2, dolly: 1 - 0.02 * Math.sin(frame / 400) }}>
+          <DepthField width={width} height={height} frame={frame} accent={fieldTint} bg={C.bg} />
+        </Stage>
+      ) : null}
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 0%, ${accent}1a 0%, transparent 62%)` }} />
       {/* top bar: three passes */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: barH, display: "flex", alignItems: "center", gap: 14 * k, padding: `0 ${(portrait ? 36 : 64) * k}px`, borderBottom: `${2 * k}px solid ${C.line}` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: barH, display: "flex", alignItems: "center", gap: 14 * k, padding: `0 ${(portrait ? 36 : 64) * k}px`, borderBottom: `${2 * k}px solid ${C.line}`, background: fx === "3d" ? `${C.bg}cc` : undefined }}>
         {PASSES.map((p) => {
           const on = cur.pass === p.id;
+          const tf = on && flip > 0.001 ? `perspective(${420 * k}px) rotateX(${flip * -120}deg)` : undefined;
           return (
-            <span key={p.id} style={{ fontSize: 24 * k, fontWeight: 800, letterSpacing: 2 * k, padding: `${7 * k}px ${18 * k}px`, borderRadius: 999, color: on ? C.bg : C.muted, background: on ? p.color : "transparent", border: `${2 * k}px solid ${on ? p.color : C.line}` }}>
+            <span key={p.id} style={{ display: "inline-block", transform: tf, fontSize: 24 * k, fontWeight: 800, letterSpacing: 2 * k, padding: `${7 * k}px ${18 * k}px`, borderRadius: 999, color: on ? C.bg : C.muted, background: on ? p.color : "transparent", border: `${2 * k}px solid ${on ? p.color : C.line}` }}>
               {p.label}
             </span>
           );

@@ -578,8 +578,8 @@
     {
       "id": "l1-a",
       "pass": "manual",
-      "duration_s": 52,
-      "vo": "Searches for Copilot in Excel are rising fast. Searches for the skill itself are falling, but there are still far more of them. So that's where we start. Open the practice file. The sheet is called Data. Each row is one order: a date, a region, a product, units, and revenue. Sixty rows, January to March. Step one: name the question before you touch a formula. Your manager wants net revenue by region by month, for the first quarter. That tells you three things. You add up Revenue, in column E. You group by Region, in column B. And you group by month, which you'll make from the date in column A. Product and Units don't matter for this question. Write the question at the top of your notes. Every later step serves it.",
+      "duration_s": 54,
+      "vo": "Searches for Copilot in Excel are up by half on the year before. Searches for the skill itself are falling, but there are still far more of them. So that's where we start. Open the practice file. The sheet is called Data. Each row is one order: a date, a region, a product, units, and revenue. Sixty rows, January to March. Step one: name the question before you touch a formula. Your manager wants net revenue by region by month, for the first quarter. That tells you three things. You add up Revenue, in column E. You group by Region, in column B. And you group by month, which you'll make from the date in column A. Product and Units don't matter for this question. Write the question at the top of your notes. Every later step serves it.",
       "elements": [
         {
           "kind": "source_card",
@@ -588,7 +588,7 @@
           "date": "2026-11-06",
           "tag": "MEASURED",
           "at": 0,
-          "until": 10.8
+          "until": 12.7
         },
         {
           "kind": "spreadsheet",
@@ -1070,23 +1070,23 @@
               "at": 26.9
             }
           ],
-          "at": 10.8
+          "at": 12.7
         },
         {
           "kind": "title_card",
           "title": "Step 1 of 9",
           "subtitle": "Name the question",
           "color": "amber",
-          "at": 21.5,
-          "until": 22.7
+          "at": 23.5,
+          "until": 24.7
         },
         {
           "kind": "motion_text",
           "text": "Net revenue by region by month, Q1",
           "size": "small",
           "color": "amber",
-          "at": 22.7,
-          "until": 30.4
+          "at": 24.7,
+          "until": 32.3
         },
         {
           "kind": "checklist",
@@ -1098,15 +1098,15 @@
               "at": 15.8
             }
           ],
-          "at": 30.4
+          "at": 32.3
         }
       ]
     },
     {
       "id": "l1-b",
       "pass": "manual",
-      "duration_s": 80,
-      "vo": "Step two: check the rows before you trust them. Four quick checks. One: click any cell in the data, then choose Data, Filter. Open the Region filter. You should see exactly four names: East, North, South and West. No typos, no extra spaces. Two: Revenue should line up on the right side of its cells. That means Excel reads it as numbers, not text. Three: look for rows that repeat exactly. The file is sorted by date, so a repeat sits right under its twin. There's one: January 19, East, a desk chair, $447. With no order ID, you can't tell a second order from a double entry. Keep it, and make a note to ask. Four: open the Revenue filter and sort smallest to largest. Three rows are negative. Those are refunds, and they stay in. Net means sales minus refunds. Then press Control Z to undo the sort, so the rows go back to the file's order. Step three: get your control total. Click E2, then press Control, Shift and the down arrow to select every revenue value. Look at the status bar at the bottom. Sum: $25,226. Count: 60. Write both down. Every total you build later has to match this number.",
+      "duration_s": 82,
+      "vo": "Step two: check the rows before you trust them. Four quick checks. One: click any cell in the data, then choose Data, Filter. Open the Region filter. You should see exactly four names: East, North, South and West. No typos, no extra spaces. Two: Revenue should line up on the right side of its cells. That means Excel reads it as numbers, not text. Three: look for rows that repeat exactly. The file is sorted by date, so a repeat sits among that day's orders. Here it's right under its twin. There's one: January 19, East, a desk chair, $447. With no order ID, you can't tell a second order from a double entry. Keep it, and make a note to ask. Four: open the Revenue filter and sort smallest to largest. Three rows are negative. Those are refunds, and they stay in. Net means sales minus refunds. Then press Control Z to undo the sort, so the rows go back to the file's order. Step three: get your control total. Click E2, then press Control, Shift and the down arrow to select every revenue value. Look at the status bar at the bottom. Sum: $25,226. Count: 60. Write both down. Every total you build later has to match this number.",
       "elements": [
         {
           "kind": "title_card",
@@ -1704,11 +1704,11 @@
                 "E13"
               ],
               "color": "amber",
-              "at": 8.1
+              "at": 10.4
             }
           ],
           "at": 24.6,
-          "until": 44.6
+          "until": 46.9
         },
         {
           "kind": "spreadsheet",
@@ -2154,8 +2154,8 @@
               "at": 3.9
             }
           ],
-          "at": 44.6,
-          "until": 54.6
+          "at": 46.9,
+          "until": 56.9
         },
         {
           "kind": "spreadsheet",
@@ -2590,16 +2590,16 @@
           ],
           "visible_rows": 8,
           "caption": "Ctrl+Z: back in the file's order",
-          "at": 54.6,
-          "until": 61.2
+          "at": 56.9,
+          "until": 63.5
         },
         {
           "kind": "title_card",
           "title": "Step 3 of 9",
           "subtitle": "Get your control total",
           "color": "amber",
-          "at": 61.2,
-          "until": 62.4
+          "at": 63.5,
+          "until": 64.7
         },
         {
           "kind": "spreadsheet",
@@ -3051,15 +3051,15 @@
             }
           ],
           "caption": "E2, then Ctrl+Shift+Down",
-          "at": 62.4,
-          "until": 69.2
+          "at": 64.7,
+          "until": 71.5
         },
         {
           "kind": "motion_text",
           "text": "Status bar: Sum 25,226.00  Count 60",
           "size": "medium",
           "color": "amber",
-          "at": 69.2
+          "at": 71.5
         },
         {
           "kind": "checklist",
@@ -3073,12 +3073,12 @@
             {
               "text": "2 Check the rows",
               "state": "pass",
-              "at": 44.7
+              "at": 47.0
             },
             {
               "text": "3 Get your control total",
               "state": "pass",
-              "at": 58.5
+              "at": 60.8
             }
           ],
           "at": 16.5
@@ -5835,8 +5835,8 @@
     {
       "id": "l3-b",
       "pass": "both",
-      "duration_s": 137,
-      "vo": "Now read what it did, step by step, against your nine. It named Revenue as the column to add up. That's your step one. It counted sixty rows and four regions, with no spelling variants. It found the three refunds, kept them, and said they reduce the totals. It also found the January 19 repeat, kept both rows, and asked you whether to drop one. That's your step two. Its control total is $25,226. That's step three, and it matches yours to the cent. It made a Month column from the date. Your step four. One difference: it stored real dates shown as year and month, not text. A different route to the same three months. Here's its Summary sheet. It lists regions A to Z, like your PivotTable. That's step five, so compare by name. Its B2 is East in January, not North. The formula bar shows its SUMIFS: Revenue, matching region and month. Step six. One choice differs from yours. Its ranges stop at the last row of today's file. Yours use whole columns. We tried it in Excel. One more order below the last row, and its total stayed at $25,226. Now its Check sheet, step seven. It compares the grand total with a sum of the same rows, and says OK. Yours compares it with a total you typed in. A live sum moves with the data. So when that extra order came in, its Check still said OK. When we deleted an order, it said OK again. Your Check cell showed a number both times. If this file will grow, ask it for whole columns and a typed control total. Instead of a PivotTable, it added the table up a second way in code. That's its version of step eight. We compared its numbers with yours by code: all twenty match. Its takeaway: February was the strongest month, and North the biggest region at $9,224.50, about 37 percent of the total. North's share works out to 36.6 percent, so that holds. Step nine. One caution: its file stores formulas without results, so open it in Excel before you send it.",
+      "duration_s": 142,
+      "vo": "Now read what it did, step by step, against your nine. It named Revenue as the column to add up. That's your step one. It counted sixty rows and four regions, with no spelling variants. It found the three refunds, kept them, and said they reduce the totals. It also found the January 19 repeat, kept both rows, and asked you whether to drop one. That's your step two. Its control total is $25,226. That's step three, and it matches yours to the cent. It made a Month column from the date. Your step four. One difference: it stored real dates shown as year and month, not text. A different route to the same three months. Here's its Summary sheet. It lists regions A to Z, like your PivotTable. That's step five, so compare by name. Its B2 is East in January, not North. The formula bar shows its SUMIFS: Revenue, matching region and month. Step six. One choice differs from yours. Its ranges stop at the last row of today's file. Yours use whole columns. We tried it in Excel. One more order below the last row, and its total stayed at $25,226. Now its Check sheet, step seven. That's what our prompt asked for: the grand total next to the sum of the Revenue column. It summed the same fixed rows, and says OK. Yours compares it with a total you typed in. A live sum moves with the data. So when that extra order came in, its Check still said OK. When we deleted an order, it said OK again. Your Check cell showed a number both times. If this file will grow, ask it for whole columns and a typed control total. Instead of a PivotTable, it added the table up a second way in code. That's its version of step eight. We compared its numbers with yours by code: all twenty match. Its takeaway: February was the strongest month, and North the biggest region at $9,224.50, about 37 percent of the total. North's share works out to 36.6 percent, so that holds. Step nine. One caution: its file stores formulas without results, so open it in Excel before you send it.",
       "elements": [
         {
           "kind": "checklist",
@@ -6051,17 +6051,17 @@
                 "B5"
               ],
               "color": "green",
-              "at": 6.9
+              "at": 11.2
             }
           ],
           "caption": "Its Check: a live sum of the same rows",
           "at": 74.6,
-          "until": 100.0
+          "until": 104.2
         },
         {
           "kind": "compare",
-          "at": 88.8,
-          "until": 100.0,
+          "at": 93.1,
+          "until": 104.2,
           "left": {
             "label": "Your Check, +1 order",
             "value": "50.00",
@@ -6078,7 +6078,7 @@
         {
           "kind": "checklist",
           "title": "What the AI did, continued",
-          "at": 100.0,
+          "at": 104.2,
           "items": [
             {
               "text": "Regions A to Z by month -> L1 Step 5",
@@ -6103,7 +6103,7 @@
             {
               "text": "Takeaway with numbers -> L1 Step 9",
               "state": "pass",
-              "at": 29.2
+              "at": 29.3
             }
           ]
         },
@@ -6112,23 +6112,23 @@
           "text": "Ask for whole columns and a typed total",
           "size": "small",
           "color": "white",
-          "at": 100.0,
-          "until": 105.8
+          "at": 104.2,
+          "until": 110.0
         },
         {
           "kind": "motion_text",
           "text": "20 of 20 numbers match yours",
           "size": "medium",
           "color": "green",
-          "at": 113.5,
-          "until": 130.0
+          "at": 117.7,
+          "until": 134.2
         },
         {
           "kind": "motion_text",
           "text": "Open it in Excel before you send it",
           "size": "small",
           "color": "white",
-          "at": 130.0
+          "at": 134.2
         }
       ]
     },

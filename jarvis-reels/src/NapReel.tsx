@@ -9,6 +9,7 @@ import {
   staticFile,
   useCurrentFrame,
 } from "remotion";
+import { CardBeat3D, PhotoBeat3D } from "./three";
 
 /**
  * NapReel: Nap Time Network (ai-baby-reels venture) composition.
@@ -38,6 +39,12 @@ export type NapReelProps = {
   captionPosition: "lower_third" | "center";
   music: { src: string; gainDb: number } | null;
   aiTag: string;
+  /**
+   * Optional, never written by pipeline/make.mjs, so existing props.json files render "3d":
+   * stills become a 3D photo slab with multi-plane parallax, cards an extruded title. "2d" = the original Ken Burns.
+   * Clips (real video) are identical in both modes.
+   */
+  fx?: "3d" | "2d";
 };
 
 export const NAP_FPS = 30;
@@ -59,8 +66,10 @@ const CAM: Record<string, { s0: number; s1: number; dx: number; dy: number }> = 
   insert_object: { s0: 1.12, s1: 1.2, dx: 0, dy: 0 },
 };
 
-const BeatView: React.FC<{ beat: NapBeat; W: number; H: number }> = ({ beat, W, H }) => {
+const BeatView: React.FC<{ beat: NapBeat; W: number; H: number; fx: "3d" | "2d" }> = ({ beat, W, H, fx }) => {
   const f = useCurrentFrame();
+  if (fx === "3d" && beat.kind === "card") return <CardBeat3D text={beat.topText ?? ""} W={W} H={H} f={f} frames={beat.frames} />;
+  if (fx === "3d" && beat.kind === "still" && beat.src) return <PhotoBeat3D src={beat.src} W={W} H={H} f={f} frames={beat.frames} camera={beat.camera} />;
   const t = beat.frames > 1 ? f / (beat.frames - 1) : 0;
   const cam = CAM[beat.camera] ?? CAM.static_medium;
   const scale = interpolate(t, [0, 1], [cam.s0, cam.s1]);
@@ -137,12 +146,14 @@ const Captions: React.FC<{ caps: NapCaption[]; position: "lower_third" | "center
 
 export const NapReel: React.FC<NapReelProps> = (p) => {
   const gain = p.music ? Math.pow(10, p.music.gainDb / 20) : 0;
+  const fx = p.fx ?? "3d";
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {p.beats.map((b, i) => (
         <Sequence key={i} from={b.from} durationInFrames={Math.max(1, b.frames)}>
-          <BeatView beat={b} W={p.width} H={p.height} />
-          {b.topText ? <TopText text={b.topText} wide={p.width > p.height} /> : null}
+          <BeatView beat={b} W={p.width} H={p.height} fx={fx} />
+          {/* a 3D card draws its top text as the extruded title, so the flat copy is skipped there */}
+          {b.topText && !(fx === "3d" && b.kind === "card") ? <TopText text={b.topText} wide={p.width > p.height} /> : null}
         </Sequence>
       ))}
       <Captions caps={p.captions} position={p.captionPosition} wide={p.width > p.height} H={p.height} />
