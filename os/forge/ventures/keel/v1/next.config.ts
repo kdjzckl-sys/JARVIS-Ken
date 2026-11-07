@@ -23,6 +23,13 @@ const config: NextConfig = {
   // No next/image in this app. Turning the optimizer off removes the /_next/image endpoint, so the
   // optional sharp/libvips dependency is never reachable at runtime.
   images: { unoptimized: true },
+  experimental: {
+    // The one stylesheet (~47 KB raw) goes into the page's <head> instead of a separate request. On a
+    // phone on slow 4G that request was a full round trip in front of the first paint, which the async
+    // framework scripts then raced (measured 2026-11-07, 4x CPU + 562 ms RTT: FCP 2.4-3.2 s with the
+    // HTML in at 0.94 s). The CSP already allows inline styles (style-src 'unsafe-inline').
+    inlineCss: true,
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

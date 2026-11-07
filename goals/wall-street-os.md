@@ -6,6 +6,48 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-07, stark, 40th pass)
+**Not checked off — code landed, verification incomplete (ran out of session budget).**
+Lessons ledgers named in this run's brief still do not exist at
+`bin/loops/lessons/wall-street-os.md` / `bin/loops/lessons/stark-content.md`. Live RAM check
+first (per every prior pass's practice, since the handoff pulse hook's cached figure
+undercounts): `Get-CimInstance Win32_OperatingSystem` + `Get-Counter '\Memory\% Committed Bytes
+In Use'` showed **2518MB free (15,817MB total), commit 87.1%, battery 100%/charging** — looser
+than most of the 29th-39th passes' readings (845-2000MB band), tight enough on commit% that I
+chose to proceed carefully rather than defer again. Postgres parity (checklist's literal first
+unchecked item) reconfirmed still blocked on Kenneth's hands item 4 (no re-check of
+`mcp__neon__list_projects` this pass — no reason to expect it changed since the 39th pass).
+Worked the next workable item: **Exclusivity ledger (R2)**. Worktree (`wso-worktree-stark`)
+confirmed clean on `feat/accounts-connectors` @ `da7e71a` before touching anything. Scoped the
+design: every workspace's market book is a clone of the SAME primary-org companies by id
+(`cloneMarketBook`), so "held back from every other workspace in the same territory" collapses
+to a hold keyed on companyId alone — a company has one territory, so a global per-id hold
+already covers it; no separate state-matching layer is needed. Built `lib/exclusivity/types.ts`
+(pure: `ExclusivityHold`, `isActive`, `isAvailableTo`, `filterAvailable`) and
+`lib/exclusivity/index.ts` (CAS-backed `claimHold`/`checkAvailable`/`allHolds`/`releaseExpired`
+via the same `readDoc`/`updateDoc` docstore primitive as radar/cadence — works on both backends
+with no new pg path, per R1's precedent — releases/expiries logged to the radar activity log).
+`npx tsc --noEmit`: **exit 0, clean.** Committed (d8517dd) on `feat/accounts-connectors`.
+**Did NOT wire this into `queryCompanies`/`pipeline()`/`moveStage` (lib/db/localStore.ts) or
+`startCadence` (lib/outreach/cadence.ts) yet, did NOT write the offline check script
+(`scripts/check-exclusivity.ts`), and did NOT run the smoke gate** — session USD budget ran out
+right after the typecheck confirmed the primitive compiles. Per this project's own
+no-unverified-green rule (every other DONE item on this checklist required real enforcement +
+an offline test + a green smoke gate, not just a clean typecheck of an unwired module),
+**leaving the R2 checklist box unchecked** — the stated Check ("workspace B cannot surface,
+export or start a cadence on a company workspace A holds") is not yet true of the running app.
+**Next pass:** wire `claimHold`/`checkAvailable` into (1) `LocalOriginationStore.queryCompanies`
++ `.pipeline()` (filter held-by-another rows via `filterAvailable`, which also covers the
+`export` route's "book"/"pipeline" datasets for free since both go through those two methods),
+(2) `.moveStage` (claim a hold when `fromStage === "new" && toStage !== "new"`), and (3)
+`startCadence` in `lib/outreach/cadence.ts` (check availability before writing the record,
+claim on success, refuse with no hint of the holder on conflict) — then write
+`scripts/check-exclusivity.ts` (same shape as `check-radar.ts`/`check-cadence.ts`: hold
+creation/renewal/expiry, cross-workspace block, same-workspace pass-through, a mutant that
+skips the hold check fails), run `npm run typecheck && powershell -File
+bin/loops/gates/wall-street-os-smoke.ps1 -AppDir C:\Users\lionelke\Downloads\wso-worktree-stark`,
+and check the box off only if everything stays green.
+
 Reopened 2026-10-15 on Kenneth's instruction: "the only one i want working is Wall Street OS and
 make it a fully functional software that can actually do everything ... signup with gmail,
 connect connectors like gmail, excel etc." v1 (origination engine) is archived at
