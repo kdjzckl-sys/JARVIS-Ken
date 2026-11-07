@@ -1,0 +1,76 @@
+Practice files, made-up data: [PRACTICE FILE LINK: add before publishing]. Checked in Excel for Windows; Google Sheets not tested.
+
+0:00 What you'll make
+1:00 L1 Step 1: Name the question
+1:31 L1 Step 2: Check the rows
+2:32 L1 Step 3: Get your control total
+2:51 L1 Step 4: Add a Month column
+3:29 L1 Step 5: Lay out the summary
+3:57 L1 Step 6: Write one SUMIFS, fill it
+4:33 L1 Step 7: Totals and a Check of 0
+5:08 L1 Step 8: Same table as a PivotTable
+5:34 L1 Step 9: Write the takeaway
+6:05 Level 2: the one rule
+6:21 L2 Step 1: Ask what to check first
+7:12 L2 Step 2: Control total: yours
+7:23 L2 Step 3: Ask for the formula, explained
+8:18 L2 Step 4: Ask for the PivotTable clicks
+8:55 L2 Step 5: Ask it to check your totals
+9:44 L3: Hand it over
+10:34 L3: What the AI did, step by step
+12:51 Recap
+
+What the AI did -> your Level 1 step:
+AI 1 = Step 1 (1:00) added up Revenue
+AI 2 = Step 2 (1:31) 60 rows, 4 regions
+AI 3 = Step 2 (1:31) kept 3 refunds, asked about the repeat
+AI 4 = Step 3 (2:32) control total 25,226.00
+AI 5 = Step 4 (2:51) Month from Date, as real dates
+AI 6 = Step 5 (3:29) regions A to Z
+AI 7 = Step 6 (3:57) SUMIFS per cell, ranges stop at row 61
+AI 8 = Step 7 (4:33) Check vs a live sum, not a typed total
+AI 9 = Step 8 (5:08) re-added the table in code
+AI 10 = Step 9 (5:34) takeaway with numbers
+
+Prompts, exactly as run:
+L2 Step 1:
+I have a sheet of sales orders. My manager wants net revenue by region by month for the first quarter. Here are the header row and the first 10 rows:
+Date	Region	Product	Units	Revenue
+2026-01-02	North	Pens	34	425.00
+2026-01-02	North	Toner	7	623.00
+2026-01-02	East	Pens	21	262.50
+2026-01-05	South	Pens	28	350.00
+2026-01-06	North	Labels	4	96.00
+2026-01-07	North	Labels	3	72.00
+2026-01-08	North	Toner	8	712.00
+2026-01-09	South	Desk chair	3	447.00
+2026-01-13	South	Toner	9	801.00
+2026-01-15	West	Labels	14	336.00
+Before I build anything: which column should I add up, which columns do I group by, and what should I check in the data first? Give me a short checklist. Don't build the summary for me.
+
+L2 Step 3:
+I'm in Excel. On a sheet called Data, Region is in column B, Revenue is in column E, and I added a Month column in F with text like 2026-01. On a sheet called Summary, region names are in A2:A5 and months are in B1:D1, typed the same way. Write the one formula for Summary!B2 that adds up Revenue for that row's region and that column's month. Explain each part in plain words, and where the $ signs go so I can fill it right and down.
+
+L2 Step 4:
+In Excel, give me the exact clicks to make a PivotTable from my Data sheet with Region as rows, Month as columns, and the sum of Revenue as values. Numbered clicks only, no extra explanation.
+
+L2 Step 5:
+Here is my finished summary of net revenue by region and month, with totals:
+Region	2026-01	2026-02	2026-03	Total
+North	2,524.00	4,051.00	2,649.50	9,224.50
+South	2,112.00	3,011.00	2,035.00	7,158.00
+East	1,156.50	1,346.50	1,430.00	3,933.00
+West	1,128.00	1,470.00	2,312.50	4,910.50
+Total	6,920.50	9,878.50	8,427.00	25,226.00
+First, check my row totals, column totals and grand total, and tell me if any are off. Then suggest two one-sentence takeaways a sales manager would care about. Each takeaway must quote the exact numbers from the table it rests on.
+
+Level 3 (an AI that opens files and runs code; we used Claude Code). Chat app: attach the CSV, start "Attached is sales_q1.csv:", skip the last line.
+In this folder is sales_q1.csv: one row per order for a made-up company, with Date, Region, Product, Units and Revenue. Refunds are rows with negative Revenue, and they count: I want net revenue.
+Build a summary of net revenue by Region (rows) and month (columns) for January to March 2026, with row totals, column totals and a grand total.
+Save summary.xlsx with three sheets: Data (the rows as given, plus a Month column), Summary (SUMIFS formulas that point at Data), and Check (the grand total next to the sum of the Revenue column, and their difference). Also save the same table with computed values as summary.csv.
+Then write steps.md: what you did, as numbered steps in plain words. Include which column you added up, how you got the month, how many rows and regions you found, how you treated the negative rows, your control total, and how you checked the grand total. End with one takeaway sentence that quotes numbers from the summary.
+On this computer, run Python as `py -3` (it has openpyxl).
+
+AI replies shown are real runs (claude-opus-5-5, 2026-11-06), verbatim. Full record: [AI-RUN RECORD LINK: add before publishing]. AI voice. Made-up data.
+Search trend (YouTube US, measured 2026-11-06): https://trends.google.com/trends/explore?date=today%205-y&geo=US&gprop=youtube&q=pivot%20table,copilot%20excel,excel%20ai,chatgpt%20excel
+Agent Mode 57.2% (Microsoft, 2025-09-29): https://techcommunity.microsoft.com/blog/excelblog/building-agent-mode-in-excel/4457320

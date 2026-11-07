@@ -186,7 +186,6 @@ def write(EP: Path, scenes: dict, plan: list, VO: dict, CLIP_VO: dict, clip1: di
                 chapters.append((t, f"{lvl} Step {m.group(1)}: {e.get('subtitle', '')}"))
                 if lvl == "L1":
                     l1_time[int(m.group(1))] = t
-    chapters.insert(1, (start["lvl1"], "Level 1: the practice file"))
     chapters.append((start["lvl2"], "Level 2: the one rule"))
     chapters.append((start["lvl3"], "L3: Hand it over"))
     chapters.append((start["l3-b"], "L3: What the AI did, step by step"))
@@ -205,7 +204,7 @@ def write(EP: Path, scenes: dict, plan: list, VO: dict, CLIP_VO: dict, clip1: di
     L.append("- **For:** accountants, bookkeeping clerks, financial and management analysts, business operations specialists, market research analysts, sales-ops staff, office admins who keep the sales sheet, business and accounting students (7.57M workers in the matched occupations, BLSX, MEASURED; not shown on screen). Beginners in the skill.")
     L.append("- **Deliverable:** a Summary sheet of net revenue by region (rows) and month (columns) built with SUMIFS, with row and column totals, a grand total and a Check cell that reads 0 against the control total; the same table as a PivotTable; one takeaway sentence with two numbers.")
     L.append("- **Practice file:** `data/sales_q1.csv` and `data/sales_q1.xlsx` (sheet Data): 60 orders, 2026-01-02 to 2026-03-31, columns A Date, B Region, C Product, D Units, E Revenue. The solved file is `data/sales_q1_solved.xlsx` (no PivotTable: openpyxl cannot make one).")
-    L.append(f"- **Tools:** Excel for Windows. Every Level 1 number, click result and screen value was checked in Excel {xl['excel_version']} by `tools/excel_check.py` (XL); Google Sheets was not tested, so the episode does not offer it. A chat AI for Level 2. For Level 3, an AI that can open files and run code: recorded with `claude -p` (claude-opus-5-5) in a temp folder holding only `sales_q1.csv`, with the Read, Write and Edit tools and a shell where only `python` and `py` commands were pre-approved. Shell commands that only read (`ls`, `head`, `wc`, `cat`, `sort`, `uniq` in its calls 1 and 2) also ran without being refused; two other calls were refused (`ai-run.md`).\n")
+    L.append(f"- **Tools:** Excel for Windows. Every Level 1 number, the result of each step and the AI workbook's values were checked in Excel {xl['excel_version']} by `tools/excel_check.py` (XL: a script driving Excel, not keystrokes; see `NOTES.md` for what that leaves untested); Google Sheets was not tested, so the episode does not offer it. A chat AI for Level 2. For Level 3, an AI that can open files and run code: recorded with `claude -p` (claude-opus-5-5) in a temp folder holding only `sales_q1.csv`, with the Read, Write and Edit tools and a shell where only `python` and `py` commands were pre-approved. Shell commands that only read (`ls`, `head`, `wc`, `cat`, `sort`, `uniq` in its calls 1 and 2) also ran without being refused; two other calls were refused (`ai-run.md`).\n")
     L.append("## Run order\n")
     L.append("| Section | Level | Starts | Length | VO words |")
     L.append("|---|---|---|---|---|")
@@ -275,22 +274,22 @@ def write(EP: Path, scenes: dict, plan: list, VO: dict, CLIP_VO: dict, clip1: di
     # ---- the description, exactly as it would be pasted (also written to description.txt)
     prompts = {s: (EP / "ai-runs" / f"{s}.prompt.txt").read_text(encoding="utf-8") for s in ("l2-1", "l2-3", "l2-4", "l2-5", "l3")}
     # YouTube allows 5,000 characters, and the five prompts alone are about 2,900, so the prose here is kept short.
-    D = ["Net revenue by region by month from 60 sales rows: by hand (SUMIFS, PivotTable), with AI at each step, then handed to an AI and read step by step."]
+    D = []
     D.append("Practice files, made-up data: [PRACTICE FILE LINK: add before publishing]. Checked in Excel for Windows; Google Sheets not tested.")
     D.append("")
     D += [f"{mmss(t)} {name}" for t, name in chapters]
     D.append("")
     D.append("What the AI did -> your Level 1 step:")
-    D += [f"AI {i} -> L1 Step {MAP[i - 1][2]} ({mmss(l1_time[MAP[i - 1][2]])}): {txt}" for i, txt in enumerate(MAP_SHORT, 1)]
+    D += [f"AI {i} = Step {MAP[i - 1][2]} ({mmss(l1_time[MAP[i - 1][2]])}) {txt}" for i, txt in enumerate(MAP_SHORT, 1)]
     D.append("")
     D.append("Prompts, exactly as run:")
     for s, label in (("l2-1", "L2 Step 1"), ("l2-3", "L2 Step 3"), ("l2-4", "L2 Step 4"), ("l2-5", "L2 Step 5")):
         D += [f"{label}:", prompts[s].rstrip("\n"), ""]
-    D.append("Level 3 needs an AI that can open files and run code (we used Claude Code). In a chat app, attach the CSV and start with \"Attached is sales_q1.csv:\". Skip the last line (it was for our computer).")
+    D.append("Level 3 (an AI that opens files and runs code; we used Claude Code). Chat app: attach the CSV, start \"Attached is sales_q1.csv:\", skip the last line.")
     D += [prompts["l3"].rstrip("\n"), ""]
-    D.append("AI replies on screen are real runs (claude-opus-5-5, 2026-11-06), verbatim, trimmed with [...]. Full record: [AI-RUN RECORD LINK: add before publishing]. AI voice. Made-up data; not financial advice.")
-    D.append(f"Search interest (Google Trends, YouTube US, measured 2026-11-06): {TRENDS_URL}")
-    D.append(f"Excel Agent Mode, 57.2% (Microsoft Excel blog, 2025-09-29): {SSB_URL}")
+    D.append("AI replies shown are real runs (claude-opus-5-5, 2026-11-06), verbatim. Full record: [AI-RUN RECORD LINK: add before publishing]. AI voice. Made-up data.")
+    D.append(f"Search trend (YouTube US, measured 2026-11-06): {TRENDS_URL}")
+    D.append(f"Agent Mode 57.2% (Microsoft, 2025-09-29): {SSB_URL}")
     desc = "\n".join(D) + "\n"
     (EP / "description.txt").write_text(desc, encoding="utf-8")
     n_desc = len(desc.rstrip("\n"))

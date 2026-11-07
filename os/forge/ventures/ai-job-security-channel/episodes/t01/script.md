@@ -12,7 +12,7 @@
 - **For:** accountants, bookkeeping clerks, financial and management analysts, business operations specialists, market research analysts, sales-ops staff, office admins who keep the sales sheet, business and accounting students (7.57M workers in the matched occupations, BLSX, MEASURED; not shown on screen). Beginners in the skill.
 - **Deliverable:** a Summary sheet of net revenue by region (rows) and month (columns) built with SUMIFS, with row and column totals, a grand total and a Check cell that reads 0 against the control total; the same table as a PivotTable; one takeaway sentence with two numbers.
 - **Practice file:** `data/sales_q1.csv` and `data/sales_q1.xlsx` (sheet Data): 60 orders, 2026-01-02 to 2026-03-31, columns A Date, B Region, C Product, D Units, E Revenue. The solved file is `data/sales_q1_solved.xlsx` (no PivotTable: openpyxl cannot make one).
-- **Tools:** Excel for Windows. Every Level 1 number, click result and screen value was checked in Excel 16.0 build 20527.0 by `tools/excel_check.py` (XL); Google Sheets was not tested, so the episode does not offer it. A chat AI for Level 2. For Level 3, an AI that can open files and run code: recorded with `claude -p` (claude-opus-5-5) in a temp folder holding only `sales_q1.csv`, with the Read, Write and Edit tools and a shell where only `python` and `py` commands were pre-approved. Shell commands that only read (`ls`, `head`, `wc`, `cat`, `sort`, `uniq` in its calls 1 and 2) also ran without being refused; two other calls were refused (`ai-run.md`).
+- **Tools:** Excel for Windows. Every Level 1 number, the result of each step and the AI workbook's values were checked in Excel 16.0 build 20527.0 by `tools/excel_check.py` (XL: a script driving Excel, not keystrokes; see `NOTES.md` for what that leaves untested); Google Sheets was not tested, so the episode does not offer it. A chat AI for Level 2. For Level 3, an AI that can open files and run code: recorded with `claude -p` (claude-opus-5-5) in a temp folder holding only `sales_q1.csv`, with the Read, Write and Edit tools and a shell where only `python` and `py` commands were pre-approved. Shell commands that only read (`ls`, `head`, `wc`, `cat`, `sort`, `uniq` in its calls 1 and 2) also ran without being refused; two other calls were refused (`ai-run.md`).
 
 ## Run order
 
@@ -391,7 +391,6 @@ Its workbook stores formulas without results (openpyxl writes formulas only). Ex
 ## Chapters (planned, from the 2.6 words/s estimate; refresh after TTS)
 
 - 0:00 What you'll make
-- 0:37 Level 1: the practice file
 - 1:00 L1 Step 1: Name the question
 - 1:31 L1 Step 2: Check the rows
 - 2:32 L1 Step 3: Get your control total
@@ -415,14 +414,12 @@ Every chapter is 10 s or longer.
 
 ## Description (draft)
 
-Written to `description.txt` by the same build. **5,261 characters** against YouTube's 5,000-character limit (OVER by 261: see NOTES.md). Two placeholders must be replaced before publishing: the practice-file link and the AI-run record link (`NOTES.md`, open question 6). The prompts are byte-for-byte the files in `ai-runs/` (the L2 Step 1 and Step 5 prompts carry tab-separated rows).
+Written to `description.txt` by the same build. **4,904 characters** against YouTube's 5,000-character limit (fits). Two placeholders must be replaced before publishing: the practice-file link and the AI-run record link (`NOTES.md`, open question 6). The prompts are byte-for-byte the files in `ai-runs/` (the L2 Step 1 and Step 5 prompts carry tab-separated rows).
 
 ````text
-Net revenue by region by month from 60 sales rows: by hand (SUMIFS, PivotTable), with AI at each step, then handed to an AI and read step by step.
 Practice files, made-up data: [PRACTICE FILE LINK: add before publishing]. Checked in Excel for Windows; Google Sheets not tested.
 
 0:00 What you'll make
-0:37 Level 1: the practice file
 1:00 L1 Step 1: Name the question
 1:31 L1 Step 2: Check the rows
 2:32 L1 Step 3: Get your control total
@@ -443,16 +440,16 @@ Practice files, made-up data: [PRACTICE FILE LINK: add before publishing]. Check
 12:51 Recap
 
 What the AI did -> your Level 1 step:
-AI 1 -> L1 Step 1 (1:00): added up Revenue
-AI 2 -> L1 Step 2 (1:31): 60 rows, 4 regions
-AI 3 -> L1 Step 2 (1:31): kept 3 refunds, asked about the repeat
-AI 4 -> L1 Step 3 (2:32): control total 25,226.00
-AI 5 -> L1 Step 4 (2:51): Month from Date, as real dates
-AI 6 -> L1 Step 5 (3:29): regions A to Z
-AI 7 -> L1 Step 6 (3:57): SUMIFS per cell, ranges stop at row 61
-AI 8 -> L1 Step 7 (4:33): Check vs a live sum, not a typed total
-AI 9 -> L1 Step 8 (5:08): re-added the table in code
-AI 10 -> L1 Step 9 (5:34): takeaway with numbers
+AI 1 = Step 1 (1:00) added up Revenue
+AI 2 = Step 2 (1:31) 60 rows, 4 regions
+AI 3 = Step 2 (1:31) kept 3 refunds, asked about the repeat
+AI 4 = Step 3 (2:32) control total 25,226.00
+AI 5 = Step 4 (2:51) Month from Date, as real dates
+AI 6 = Step 5 (3:29) regions A to Z
+AI 7 = Step 6 (3:57) SUMIFS per cell, ranges stop at row 61
+AI 8 = Step 7 (4:33) Check vs a live sum, not a typed total
+AI 9 = Step 8 (5:08) re-added the table in code
+AI 10 = Step 9 (5:34) takeaway with numbers
 
 Prompts, exactly as run:
 L2 Step 1:
@@ -486,16 +483,16 @@ West	1,128.00	1,470.00	2,312.50	4,910.50
 Total	6,920.50	9,878.50	8,427.00	25,226.00
 First, check my row totals, column totals and grand total, and tell me if any are off. Then suggest two one-sentence takeaways a sales manager would care about. Each takeaway must quote the exact numbers from the table it rests on.
 
-Level 3 needs an AI that can open files and run code (we used Claude Code). In a chat app, attach the CSV and start with "Attached is sales_q1.csv:". Skip the last line (it was for our computer).
+Level 3 (an AI that opens files and runs code; we used Claude Code). Chat app: attach the CSV, start "Attached is sales_q1.csv:", skip the last line.
 In this folder is sales_q1.csv: one row per order for a made-up company, with Date, Region, Product, Units and Revenue. Refunds are rows with negative Revenue, and they count: I want net revenue.
 Build a summary of net revenue by Region (rows) and month (columns) for January to March 2026, with row totals, column totals and a grand total.
 Save summary.xlsx with three sheets: Data (the rows as given, plus a Month column), Summary (SUMIFS formulas that point at Data), and Check (the grand total next to the sum of the Revenue column, and their difference). Also save the same table with computed values as summary.csv.
 Then write steps.md: what you did, as numbered steps in plain words. Include which column you added up, how you got the month, how many rows and regions you found, how you treated the negative rows, your control total, and how you checked the grand total. End with one takeaway sentence that quotes numbers from the summary.
 On this computer, run Python as `py -3` (it has openpyxl).
 
-AI replies on screen are real runs (claude-opus-5-5, 2026-11-06), verbatim, trimmed with [...]. Full record: [AI-RUN RECORD LINK: add before publishing]. AI voice. Made-up data; not financial advice.
-Search interest (Google Trends, YouTube US, measured 2026-11-06): https://trends.google.com/trends/explore?date=today%205-y&geo=US&gprop=youtube&q=pivot%20table,copilot%20excel,excel%20ai,chatgpt%20excel
-Excel Agent Mode, 57.2% (Microsoft Excel blog, 2025-09-29): https://techcommunity.microsoft.com/blog/excelblog/building-agent-mode-in-excel/4457320
+AI replies shown are real runs (claude-opus-5-5, 2026-11-06), verbatim. Full record: [AI-RUN RECORD LINK: add before publishing]. AI voice. Made-up data.
+Search trend (YouTube US, measured 2026-11-06): https://trends.google.com/trends/explore?date=today%205-y&geo=US&gprop=youtube&q=pivot%20table,copilot%20excel,excel%20ai,chatgpt%20excel
+Agent Mode 57.2% (Microsoft, 2025-09-29): https://techcommunity.microsoft.com/blog/excelblog/building-agent-mode-in-excel/4457320
 ````
 
 ## Clips (1080x1920, inline sections in `scenes.json` "clips")
