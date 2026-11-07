@@ -480,3 +480,5 @@ All gate checks on the HVAC batch were confirmed clean on Nov 1 and Nov 3. No re
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-07): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 [2026-11-07 02:04] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-06-markets-close.md (turns=11, cost=$1.105)
 [2026-11-07 02:41] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-06-markets-close.md (turns=14, cost=$1.1145)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-07)

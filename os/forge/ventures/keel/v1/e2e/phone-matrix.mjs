@@ -1574,6 +1574,18 @@ async function runG3(browser) {
       if (!line) defect("P2", "g3-phone", "/ [lost answer]", "lost-answer", "no retry message after the answer was lost", "Couldn't reach Keel. Nothing was sent from here. Check the queue, then try again.");
       const gone = await waitGone(pp, d.title, 8000);
       if (gone === null) defect("P1", "g3-phone", "/ [lost answer]", "lost-answer", "the decided card is still in the list after the reload", "the reload shows what the server has");
+      // After the reload settles: what does the person see? Approve never moves on by itself (Console
+      // rule), and the screen must still say what happened to the card they tapped.
+      await pp.waitForTimeout(1500);
+      const end = await pp.evaluate(() => ({
+        card: document.querySelector(".card .card-title")?.textContent || null,
+        status: (document.querySelector(".parked .status")?.textContent || document.querySelector("#decide-status")?.textContent || "").trim(),
+        body: document.body.innerText.replace(/\s+/g, " "),
+      }));
+      if (end.card) defect("P1", "g3-phone", "/ [lost answer]", "lost-answer-auto-advance", `after the lost answer's reload a different card opened by itself ("${end.card}"); the status line now reads "${end.status}"`, "park on the tapped card's result, as after any Approve; never open the next card by itself");
+      if (!end.body.includes(d.title) || !/Couldn't reach Keel|Approved|Decided|already/i.test(end.status)) {
+        defect("P2", "g3-phone", "/ [lost answer]", "lost-answer-explained", `once the reload landed the screen no longer says what happened to "${d.title}" (status "${end.status.slice(0, 100)}")`, "the tapped card's title with its result (or the retry message) stays on screen");
+      }
       const after = await pendingOf(pp);
       const rec = after.recent.filter((x) => x.id === d.id);
       if (rec.length !== 1) defect("P0", "g3", "/api/queue [lost answer]", "lost-answer", `${rec.length} recent rows`, "exactly one");
