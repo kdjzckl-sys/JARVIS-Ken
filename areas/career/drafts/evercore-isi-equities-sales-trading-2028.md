@@ -172,8 +172,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 > have to hold under challenge. I also run the fund's pitch process and its external programming -
 > speaker events, office visits, networking nights - so the half of this desk that is talking to
 > people is the half I already do every week. On a Point72 case I owned the valuation build and the
-> sensitivity work on Li Auto. And I write on rate decisions, earnings and policy weekly for the
-> Stillman Exchange, which is ISI's macro and policy beat at a student's scale.
+> sensitivity work on Li Auto.
 >
 > Straight about the gap: two real pitches, not dozens, and no trading experience at all. What I am
 > offering is the research half done properly and a year of having to say it in a room. Evercore ISI's

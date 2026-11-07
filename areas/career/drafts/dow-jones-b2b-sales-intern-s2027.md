@@ -71,15 +71,15 @@ The posting fixes the summer: *"You must be available to work full-time, in-offi
 - **Founder, Auctus Systems & Ops** (Jan 2026 – Present). Built the outbound engine end to end, producing **970+ verified NJ/NY targets** and advancing **210+** into active outreach. Owns every stage of the sale: positioning, pricing, cold email sequences and call scripts, discovery calls, and proposals. Has carried self-sourced leads through to proposal.
 - **Investment Banking Intern – Deal Sourcing, Acquisition Network** (Oct 2025 – Mar 2026). Screened **300+** lower middle-market targets through CIMs, P&Ls and full financial statements, and advanced **100+** to the pre-LOI stage.
 
-### Cover letter — paste, or save as PDF and upload (~205 words)
+### Cover letter — paste, or save as PDF and upload (~215 words; revised 2026-11-07 after the reviewer pass)
 
-> I'm a Mathematical Finance sophomore at Seton Hall applying for the Summer 2027 B2B Sales internship on the Risk Sales team.
+> Outbound is most of my week. I'm a Mathematical Finance sophomore at Seton Hall applying for the Summer 2027 B2B Sales internship on the Risk Sales team.
 >
-> Most of what I've done this year is outbound. At WOW Brand, as a business development intern, I rebuilt guest acquisition from manual prospecting into a sourcing process and grew the verified pool of New York small-business owners from 61 to 1,100+, each with a named owner, a direct line and a researched hook. Since August I've been a financial services representative at Primerica, generating my own appointment flow at 100+ outbound contacts a week and running 10–15 appointments.
+> This summer, as a business development intern at WOW Brand, I rebuilt guest acquisition from manual prospecting into a systematic sourcing process and grew the verified pool of New York small-business owners from 61 to 1,100+, each with a named owner, a direct phone line and a sourced hook. Since August I've been a financial services representative at Primerica, generating my own appointment flow at 100+ outbound contacts a week and running 10–15 appointments.
 >
-> I also founded Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end, with 970+ verified NJ/NY targets and 210+ in active outreach. I own the sale from positioning and pricing through discovery calls and proposals.
+> I also founded Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end, with 970+ verified NJ/NY targets and 210+ in active outreach, and I own the sale from positioning and pricing through discovery calls and proposals. I run it alongside Primerica and my role as Co-Vice President of the Hall Street Fund, so prioritizing several projects without someone setting my week is normal for me.
 >
-> Before that I screened 300+ lower middle-market companies as a deal-sourcing intern at Acquisition Network, so reading a company's financials before the first call is familiar work. I don't know your product from the inside yet. The motion is one I already run, and I want to learn it with a brand and a team behind it.
+> As a deal-sourcing intern at Acquisition Network, from October 2025 to March 2026, I screened 300+ lower middle-market companies through CIMs, P&Ls and financial statements, so reading a business before the first call is familiar work. Selling Dow Jones's products would be new to me. Finding the right person, earning the first conversation and following up until something moves is not.
 >
 > I'm available full time and in office June 7 to August 13, 2027.
 >
@@ -88,13 +88,13 @@ The posting fixes the summer: *"You must be available to work full-time, in-offi
 ### Short-answer bank — for the form's free-text boxes and the first phone screen
 
 **Why Dow Jones / why this internship?**
-> The posting lists the job as working with Sales on special projects, helping with focused sales campaigns, selling to customers and finding future opportunities. I already do that work, at a small scale and without a brand behind me: 100+ outbound contacts a week at Primerica, and a 970+ target pipeline I built for my own consultancy. What I don't have is a seat on a team that sells a product customers already know by name. I want to learn how that sale differs, and how Risk Sales decides which account comes next.
+> Finding future opportunities is the part of this job I've practised most. I built a 970+ target pipeline from scratch for my own consultancy, and I generate my own appointment flow at Primerica. But Primerica sells to households, and my consultancy is a one-person sales team. I want to learn the B2B version of the sale inside an established sales organization, where campaigns are planned and the pipeline is reviewed by people who have run it for years.
 
 **Tell us about a time you handled rejection / sold something hard.**
-> At Primerica I make 100+ outbound contacts a week to run 10–15 appointments, so most of my week is people saying no. What I've learned is that the fix sits upstream of the call. At WOW Brand the team was running generic templates by hand, so I built the process behind 1,100+ individually researched outreach packets, each an invite email plus a call script grounded in a specific detail about that owner's business. The no's don't go away. What changes is how much each conversation is worth.
+> At Primerica I make 100+ outbound contacts a week to run 10–15 appointments, so most of my week is people saying no or not picking up. When the ratio slips, I check the list before I touch the script. That habit comes from WOW Brand this summer, before Primerica: the team had been prospecting by hand with generic templates, and I built the process behind 1,100+ individually researched outreach packets, each an invite email plus a call script built on a sourced detail about that owner's business. Every call opens on something specific to that person, and I keep calling.
 
 **The posting asks for "a high level of initiative and ability to work in a team." Give an example of each.**
-> Initiative: nobody asked me to rebuild WOW Brand's prospecting. I grew the verified pool from 61 to 1,100+ owners because the manual version couldn't scale. Team: I'm Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund. I oversee the pitch process and interview incoming analysts alongside the Presidents. My research there goes in front of an investment committee that challenges it, so I'm used to work that has to survive other people.
+> Initiative: I founded Auctus Systems & Ops and built its outbound engine myself, from sourcing 970+ verified NJ/NY targets to running discovery calls and writing proposals. I run it alongside a Primerica role and an officer seat at the student-managed fund, without a manager setting my week. Team: as Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I interview incoming analysts alongside the Presidents, and I run the fund's pitch process, general meetings, speaker events, office visits and networking nights.
 
 **Previous relevant internship or part-time work** *(the posting's own requirement)*
 > Business Development Intern – Outbound, WOW Brand (May – Aug 2026); Financial Services Representative, Primerica (Aug 2026 – present); Investment Banking Intern – Deal Sourcing, Acquisition Network (Oct 2025 – Mar 2026).
@@ -107,6 +107,7 @@ The posting fixes the summer: *"You must be available to work full-time, in-offi
 **ATS 2026-11-05: exit 0, hard checks PASS** (SALES PDF vs the live 55863 text). Keyword coverage is 20.0% of the top 30 terms. That number is a report, not an instruction: add nothing that is not on the page.
 
 ### What's missing — you must supply
+0. **Two gaps the reviewer found that only you can close.** (a) The posting asks for *"Competency with the Microsoft Suite (Excel, Word, and PowerPoint)"*, and the SALES PDF prints Excel only. If the form asks, answer from what you actually use. (b) It asks for *"motivated by results"* and *"sell to customers"*, and the page has no closed sale. Auctus stops at "through to proposal". If you have a real booked meeting or close you can name, it's the strongest line you could add to the rejection answer. If you don't, leave it out.
 1. **The Workday account** (email and password). Creating it is your click, by rule.
 2. **The requisition choice.** 55863 is recommended (Risk Sales). Don't file all five.
 3. **Transcript GPA.** If the form asks for cumulative GPA, type what the transcript says. The PDF prints "Expected GPA: 3.8 / 4.0".

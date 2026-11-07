@@ -269,8 +269,7 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 > have to hold under challenge. I also run the fund's pitch process and its external programming -
 > speaker events, office visits, networking nights - so the half of this desk that is talking to
 > people is the half I already do every week. On a Point72 case I owned the valuation build and the
-> sensitivity work on Li Auto. And I write on rate decisions, earnings and policy weekly for the
-> Stillman Exchange, which is ISI's macro and policy beat at a student's scale.
+> sensitivity work on Li Auto.
 >
 > Straight about the gap: two real pitches, not dozens, and no trading experience at all. What I am
 > offering is the research half done properly and a year of having to say it in a room. Evercore ISI's
@@ -457,3 +456,4 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 - 2026-11-05 08:30 hunter daily: Re-check: Oleeo returns "Quick Check Needed" (bot wall) to the automated read. Last first-party read 2026-11-04 23:45 ("close November 15, 2026") stands. closes 2026-11-15. Open in a real browser.
 - 2026-11-06 - Re-verified first-party (Oleeo page rendered on first try): 'Applications open September 9, 2026, and close November 15, 2026'. 9 days.
 - 2026-11-06 - GPA wording aligned to the PDF ('Expected GPA: 3.8 / 4.0'): every packet '3.8' now reads 'expected'. No other text changed.
+- 2026-11-07 07:09 hunter daily: cut the short-answer sentence citing the Stillman Exchange (true in content.py, but NOT printed on the S&T PDF this packet attaches; same defect the 10-27 v2 note removed from the letter). Nothing added.

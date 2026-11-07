@@ -81,7 +81,7 @@ The posting asks for *"Evidence that you've done hard things and figured stuff o
 
 Rilla sells to companies that sell offline, to buyers who are not tech companies. That is the work I already do, plus the software behind it.
 
-I'm a sophomore at Seton Hall studying Mathematical Finance (3.9). Since January I've run Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end - sourcing, decision-maker verification and multi-channel outreach - and it has produced 970+ verified NJ/NY targets and moved 210+ into active outreach. I own the sale after that too: pricing, call scripts, discovery calls and proposals.
+I'm a sophomore at Seton Hall studying Mathematical Finance (3.8 expected GPA). Since January I've run Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end - sourcing, decision-maker verification and multi-channel outreach - and it has produced 970+ verified NJ/NY targets and moved 210+ into active outreach. I own the sale after that too: pricing, call scripts, discovery calls and proposals.
 
 The rest is selling with no software in front of it. At Primerica I run 10–15 in-person appointments a week with households I sourced myself, off 100+ outbound contacts. At WOW Brand I rebuilt guest acquisition and took the verified pool of NY small-business owners from 61 to 1,100+, each with a named owner, a direct line and a researched hook. At Acquisition Network I screened 300+ lower middle-market companies through CIMs and full financials, so the finance side of a generalist seat is not new either.
 
@@ -105,7 +105,7 @@ Auctus has 210+ prospects in active outreach and I have carried self-sourced lea
 At WOW Brand I replaced generic-template outreach with 1,100+ individually researched packets - an invite email plus a call script, each grounded in a specific detail about that owner's business. Small-business owners can tell when you have not looked at what they do.
 
 **Why are you a fit for a generalist role?**
-I already split my week across sales (Primerica, WOW, Auctus), finance (300+ lower middle-market companies screened from CIMs and financials at Acquisition Network, a 3.9 in Mathematical Finance) and building (the outbound system behind Auctus, on Next.js, Node and Postgres). None of that is a specialty yet; all of it is real output.
+I already split my week across sales (Primerica, WOW, Auctus), finance (300+ lower middle-market companies screened from CIMs and financials at Acquisition Network, a 3.8 expected GPA in Mathematical Finance) and building (the outbound system behind Auctus, on Next.js, Node and Postgres). None of that is a specialty yet; all of it is real output.
 
 **School / degree / graduation date.**
 Seton Hall University, Stillman School of Business - Bachelor of Science in Mathematical Finance, GPA 3.8/4.0, expected May 2029.

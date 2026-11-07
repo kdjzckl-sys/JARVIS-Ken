@@ -1,17 +1,27 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-11-06
-last_verified: 2026-11-06
-next_pass: 2026-11-07
+last_pass: 2026-11-07
+last_verified: 2026-11-07
+next_pass: 2026-11-08
 board_status: live
 roles_total: 286
 queue_live: 5
-queue_method: "2026-11-06 17:40 daily: same five, every close re-read first-party. DJ 11-13 (7d), Evercore ISI S&T + ER 11-15 (9d), SC 11-15 (9d), SIG 11259 11-16 ESTIMATED from sibling 11148 (10d). Thrive/Fox/Graham deferred, not killed."
-sweep_status: "2026-11-06 17:10: 55 boards, 6344 postings, 13 net-new (all killed: 6 new kill files, 7 re-posts of existing kills). Drift 12, all known. Old Mission unreachable."
+queue_method: "2026-11-07 daily: same five, every close re-read first-party. DJ 11-13 (6d), Evercore ISI S&T + ER 11-15 (8d), SC 11-15 (8d), SIG 11259 11-16 ESTIMATED from siblings 11148 + 11491 (9d). Thrive (12-11, 34d) and Fox (01-10, 64d) deferred above the cap, not killed."
+sweep_status: "2026-11-07 06:40: 55 boards, 6346 postings, 0 net-new. Drift 12, all previously known. Old Mission unreachable."
 ---
 
 # Career - opportunity board
+
+## Pass 2026-11-07 07:09 (hunter daily)
+
+**(A) Deadlines, re-read first-party before anything else.** Dow Jones B2B Sales: "Application Deadline: November 13, 2026", canApply true (**6 days**, Friday). Evercore ISI S&T (3260) and Equity Research (3262): "Applications open September 9, 2026, and close November 15, 2026", and both Oleeo pages rendered on the first try (**8 days**, Sunday). Standard Chartered: "Posting End Date: 15/11/2026" (**8 days**). SIG: 11148 Quant Trading and 11491 Trading System Engineer both state "Applications will close November 16, 2026". 11259 Capital Markets still states no date, so its 11-16 stays a labelled ESTIMATE (**9 days**). Thrive: "Application Deadline December 11, 2026" (34 days). Sweep drift: 12 lines, all previously known. Nothing on the board moved.
+
+**(B) Sourcing.** Sweep: 0 net-new across 55 boards and 6,346 postings. **No open-web sourcing, on purpose.** 33 packets are drafted and 0 are submitted, and all five queue slots close inside 9 days. More inventory would repeat extro's failure. Empty lanes are unchanged: remote-paid has no dated packet, and bulge-bracket SA seats stay class-year blocked until the Summer 2028 cycle opens (~early-mid 2027).
+
+**(C) Packets.** **Dow Jones finally got its reviewer pass** (RAM 1,934 MB free, above the hook floor). Verdict: NOT READY, with two blocking defects. "Nobody asked me to rebuild WOW Brand's prospecting" isn't on the page. The rejection answer had Primerica (Aug) teaching the lesson behind WOW (May-Aug), which runs the dates backwards. It was revised once, and the role file and queue carry the new text verbatim. Two gaps only Kenneth can close are flagged in the packet: Word/PowerPoint (the PDF prints Excel only) and no closed sale on the page. Claims sweep (`cv_route.py claims` still can't load bin/resume, so hunter scanned the Packet sections directly): Rilla had 2 leftover "3.9" lines from the 11-05 rebuild, now fixed to "3.8 expected GPA". **Evercore ISI S&T** carried one short-answer sentence citing the Stillman Exchange, which the S&T PDF doesn't print. It's cut, nothing added. **Loop Capital Municipal S&T** (74, undated) cites Stillman Exchange too, so it goes `drafted-stale` and a rebuild is owed. **Under-delivered:** Loop Muni is now an open score-70+ role without a current packet.
+
+**Queue split (paid, counted):** 0 remote / 1 hybrid (Dow Jones $28.00) / 2 in-person (Evercore ISI x2, $115,000 base). SC (unpaid, insight exemption) and SIG (insight programme) sit outside the split. Remote stays empty. CRM: no contact at Dow Jones, Evercore, Standard Chartered or SIG. Cold applications.
 
 ## Pass 2026-11-06 17:40 (hunter daily)
 
