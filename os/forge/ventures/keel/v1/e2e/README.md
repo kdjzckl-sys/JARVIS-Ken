@@ -15,6 +15,7 @@ only if it does not already exist. Release everything when the step ends.
 npx --no-install next build
 
 # start the production server with the local-only switches (process env wins over .env.local)
+export KEEL_FINGERPRINT_SECRET="$(node -e 'process.stdout.write(require("crypto").randomBytes(32).toString("hex"))')"
 KEEL_DEV_LOGIN=true KEEL_APP_URL=http://localhost:3070 KEEL_MODEL_PROVIDER=stub KEEL_SEND_ENABLED=true \
 KEEL_PGLITE_DIR=.keel-data-e2e npx --no-install next start -H 127.0.0.1 -p 3070
 
@@ -31,6 +32,9 @@ node e2e/phone-matrix.mjs --base=http://localhost:3070
 - `KEEL_PGLITE_DIR=.keel-data-e2e` keeps the run's database out of the dev database. It is gitignored
   (`.keel-data-*/`, `.keel-data*.lock`). Delete it after the run, with the server stopped.
 - `KEEL_MODEL_PROVIDER=stub`: drafts come from the stub model; no model call leaves the box.
+- `KEEL_FINGERPRINT_SECRET`: production mode (`next start`) has no fallback for it, and a `.env.local` made before
+  `scripts/init-env.mjs` added it lacks it, so every worker pass 500s. Give the server an ephemeral value (above); never
+  print it or write it anywhere.
 - Stop the server when the run ends.
 
 Env overrides: `KEEL_PLAYWRIGHT_CORE` (path to a playwright-core package; default the JARVIS `mcp-servers` install),
@@ -52,6 +56,15 @@ repo so the auto-commit hook never picks them up. **Exit 0 only when there are z
 | `g3` | iphone-390 light + desktop dark | | two contexts, one account | |
 | `reduced-motion` | iphone-390 dark, `reducedMotion: reduce` | | | |
 | `perf` | iphone-390 dark, CDP 4x CPU + slow 4G | | | |
+| `install` | each device above, persistent (non-incognito) profile | | | |
+
+Installability runs in its own persistent profile per device (under the run folder, deleted after): every ephemeral
+Playwright context is incognito, and Chromium always answers `in-incognito` there.
+
+Phones see the queue the way a phone user does. Under 900 px the queue list is `display:none`, so a decision is opened
+from its tab (each tab opens its first pending decision) or is already open. Replies are worked in tab order, each by
+its own flow (plain approve, fill-in lock, injection confirm). The run records it as a P1 when a pending decision can't
+be opened at the current width.
 
 Slow 4G is the Lighthouse devtools preset: 562.5 ms RTT, 1.47 Mbps down, 675 kbps up. The perf pass seeds a queue in a
 throwaway context and measures a cold first visit (cookie only: no service worker, no HTTP cache), a second visit and a
@@ -89,7 +102,8 @@ decide responses, never by reading the database.
 | console | any `console.error` (P2) or `console.warning` (P3) | P2/P3 |
 | page errors | any uncaught exception | P1 |
 | failed requests | any `requestfailed`, or a response >= 400 that is not a registered deliberate probe | P1 for `/api/`, else P2 |
-| external requests | any request off `localhost:3070` (aborted, then recorded) | P1 |
+| external requests | any request off `localhost:3070` (only off-origin requests are intercepted; aborted, then recorded) | P1 |
+| aborted after response | a request whose 2xx response arrived, then `net::ERR_ABORTED` because the page navigated before reading the body | P3 |
 | horizontal overflow | `documentElement.scrollWidth > clientWidth + 1` | P1 phone, P2 desktop |
 | off-screen content | a text leaf or control outside `0..innerWidth` that is not inside a scroller (the page clips `overflow-x`, so page-level overflow alone can't see it) | P1 phone, P2 desktop |
 | clipped text | a visible element with text, `scrollWidth > clientWidth + 1`, under `overflow` hidden/clip or `text-overflow: ellipsis`; `.sr-only` excluded | P2 |
@@ -128,7 +142,9 @@ iOS 16.4+ home-screen install; a real push through APNs/FCM (and so the Settings
 subscription); the Gmail app hand-off; Google sign-in inside the installed app; safe areas on a notched phone; WebKit
 layout (this box drives Chromium with an iOS UA); the Permissions panel and onboarding (Google accounts only); a
 real-source hand-off URL (fixture decisions run on the fake executor; the URL checker runs whenever a hand-off URL
-appears); clicking a notification (CDP cannot; the stored deep link is opened instead).
+appears); clicking a notification (CDP cannot; the stored deep link is opened instead); profile edit and delete (the
+fixture account derives no profile facts: `lib/profile/derive.ts` needs sent mail or two inbound messages per person,
+and the fixture has neither, so the run records a P2 `fixture-coverage` and checks only the empty profile view).
 
 ## Add a scenario
 

@@ -75,6 +75,7 @@ const scenarios = [];
 const perf = {};
 const probesExpected = []; // { match: (method,url,status)=>bool, reason }
 let browserVersion = "";
+let harnessError = null;
 
 function defect(sev, project, route, kind, evidence, expected) {
   defects.push({ severity: sev, project, route, kind, evidence: String(evidence).slice(0, 600), expected });
@@ -261,6 +262,13 @@ class Harness {
         this.offlineNoise.push(`console.${t}: ${text}`);
         return;
       }
+      // Chromium logs "Failed to load resource" for a deliberate 4xx probe too: that line is the probe's.
+      const at = m.location()?.url ?? "";
+      const pi = probesExpected.findIndex((p) => p.console && p.console(text, at));
+      if (pi >= 0) {
+        probesExpected.splice(pi, 1);
+        return;
+      }
       defect(t === "error" ? "P2" : "P3", P, this.route, `console-${t}`, `${text} @ ${m.location()?.url ?? ""}`, "0 console errors and warnings");
     });
     page.on("pageerror", (e) => defect("P1", P, this.route, "uncaught-page-error", e.message, "0 uncaught page errors"));
@@ -276,15 +284,23 @@ class Harness {
 
   attachContext() {
     const P = this.label;
-    this.ctx.on("requestfailed", (req) => {
+    this.ctx.on("requestfailed", async (req) => {
       const u = req.url();
       const err = req.failure()?.errorText ?? "";
+      const route = this.route;
       if (this.external && this.external.has(u)) return; // already recorded as external
       if (this.offlineWindow) {
         this.offlineNoise.push(`requestfailed ${req.method()} ${u} ${err}`);
         return;
       }
-      defect(u.includes("/api/") ? "P1" : "P2", P, this.route, "failed-request", `${req.method()} ${u} ${err}`, "0 failed requests");
+      // A request whose 2xx response had already arrived, then cut off by the page navigating away
+      // before reading the body: still counted, but it is a client-side polish defect, not a failed call.
+      const resp = await req.response().catch(() => null);
+      if (resp && resp.status() < 400 && /ERR_ABORTED/.test(err)) {
+        defect("P3", P, route, "request-aborted-after-response", `${req.method()} ${u} -> ${resp.status()} then ${err} (the page navigated before reading the body)`, "0 failed requests: read or cancel the body before navigating");
+        return;
+      }
+      defect(u.includes("/api/") ? "P1" : "P2", P, route, "failed-request", `${req.method()} ${u} ${err}`, "0 failed requests");
     });
     this.ctx.on("response", (res) => {
       const st = res.status();
@@ -305,15 +321,18 @@ class Harness {
 
   async guardNetwork() {
     this.external = new Set();
-    await this.ctx.route("**/*", (route) => {
-      const u = route.request().url();
-      let host = "";
+    // Only off-origin requests are intercepted, so the app's own traffic runs exactly as in a browser.
+    const offOrigin = (url) => {
+      const s = String(url);
+      if (s.startsWith("data:") || s.startsWith("blob:")) return false;
       try {
-        host = new URL(u).origin;
+        return new URL(s).origin !== ORIGIN;
       } catch {
-        /* data: etc */
+        return false;
       }
-      if (host === ORIGIN || u.startsWith("data:") || u.startsWith("blob:")) return route.continue();
+    };
+    await this.ctx.route(offOrigin, (route) => {
+      const u = route.request().url();
       this.external.add(u);
       defect("P1", this.label, this.route, "external-request", `${route.request().method()} ${u}`, "no request leaves localhost in a local run");
       return route.abort("blockedbyclient");
@@ -446,19 +465,75 @@ async function runPass(H, page) {
   dbg("runPass");
   const btn = page.getByRole("button", { name: "Run a worker pass now" });
   await btn.waitFor({ timeout: 15_000 });
-  const resp = page.waitForResponse((r) => r.url().endsWith("/api/dev/run-pass"), { timeout: 60_000 });
+  const mark = await apiMark(page);
   await H.press(btn);
-  const r = await resp;
-  const j = await r.json().catch(() => ({}));
-  if (!j.ok) throw new Error(`run-pass: ${JSON.stringify(j)}`);
-  await page.waitForSelector(".q-row", { timeout: 20_000 });
+  const r = await apiWait(page, mark, "/api/dev/run-pass", "POST", 60_000);
+  if (!r.body?.ok) throw new Error(`run-pass: ${r.status} ${JSON.stringify(r.body)}`);
+  await page.waitForSelector(".q-row", { state: "attached", timeout: 20_000 });
 }
 
+// The app's own fetch() calls, recorded in the page with their JSON bodies (newContext installs the
+// recorder). Reading bodies here avoids CDP body retrieval, which can stall under context.route.
+async function apiMark(page) {
+  return page.evaluate(() => window.__keelApi.length);
+}
+
+async function apiWait(page, mark, pathPart, method, timeout = 20_000) {
+  const h = await page.waitForFunction(
+    ([m, p, me]) => window.__keelApi.slice(m).find((x) => x.path.includes(p) && x.method === me && x.done) || false,
+    [mark, pathPart, method],
+    { timeout, polling: 100 },
+  );
+  return h.jsonValue();
+}
+
+/** Open a decision the way this viewport can: the queue list (>= 900 px), else its tab, else it is already open. */
 async function openCard(H, page, d) {
   const row = page.locator(".q-row").filter({ has: page.locator(".q-title", { hasText: d.title }) }).first();
-  await row.scrollIntoViewIfNeeded();
-  await H.press(row);
+  const isOpen = () => page.evaluate((t) => document.querySelector(".card .card-title")?.textContent === t, d.title);
+  if (await row.isVisible()) {
+    await row.scrollIntoViewIfNeeded();
+    await H.press(row);
+  } else if (!(await isOpen())) {
+    const view = await pendingOf(page);
+    const loop = loopsFirst(view).find((l) => l.first === d.id);
+    if (!loop) throw new Error(`unreachable at ${H.project.device.viewport.width}px: "${d.title}" is not first in any tab and the queue list is hidden`);
+    const tab = page.locator(".tabstrip .tab").filter({ hasText: loop.label }).first();
+    await tab.scrollIntoViewIfNeeded();
+    await H.press(tab);
+  }
   await page.waitForFunction((t) => document.querySelector(".card .card-title")?.textContent === t, d.title, { timeout: 10_000 });
+}
+
+/** Each tab's label and the first still-pending decision it opens. */
+function loopsFirst(view) {
+  const pend = new Set(view.pending.map((x) => x.id));
+  return (view.loops || []).map((l) => ({ label: l.label, ids: l.ids.filter((i) => pend.has(i)), first: l.ids.find((i) => pend.has(i)) })).filter((l) => l.first);
+}
+
+/** The ids this viewport can open directly: all of them with the queue list, else the first of each tab. */
+function reachableIds(H, view) {
+  if (H.project.device.viewport.width >= 900) return new Set(view.pending.map((d) => d.id));
+  return new Set(loopsFirst(view).map((l) => l.first));
+}
+
+/**
+ * On a narrow screen a decision behind another in its tab can only be reached by deciding the ones in
+ * front of it. Kill those (through the tab, as a phone user would) until the target opens directly.
+ */
+async function makeReachable(H, page, pred) {
+  for (let i = 0; i < 8; i++) {
+    const view = await pendingOf(page);
+    const target = view.pending.find(pred);
+    if (!target) return null;
+    if (reachableIds(H, view).has(target.id)) return target;
+    const loop = loopsFirst(view).find((l) => l.ids.includes(target.id));
+    if (!loop) return null;
+    const front = view.pending.find((x) => x.id === loop.first);
+    await openCard(H, page, front);
+    await decideVia(H, page, front, "kill", "button");
+  }
+  return null;
 }
 
 async function approveEnabled(page, timeout = 6000) {
@@ -469,7 +544,7 @@ async function approveEnabled(page, timeout = 6000) {
 }
 
 async function decideVia(H, page, d, action, via = "button") {
-  const resp = page.waitForResponse((r) => r.url().includes(`/api/decisions/${d.id}/decide`) && r.request().method() === "POST", { timeout: 20_000 });
+  const mark = await apiMark(page);
   if (via === "button") {
     const cls = action === "approve" ? ".btn-approve" : action === "hold" ? ".btn-hold" : ".btn-kill";
     const b = page.locator(`.actionbar ${cls}`);
@@ -478,9 +553,8 @@ async function decideVia(H, page, d, action, via = "button") {
   } else {
     await page.keyboard.press(action === "approve" ? "Shift+A" : action === "hold" ? "h" : "k");
   }
-  const r = await resp;
-  const j = await r.json();
-  return { status: r.status(), body: j };
+  const r = await apiWait(page, mark, `/api/decisions/${d.id}/decide`, "POST");
+  return { status: r.status, body: r.body ?? {} };
 }
 
 async function pendingOf(page) {
@@ -489,15 +563,23 @@ async function pendingOf(page) {
   return q.body;
 }
 
-function pickKinds(view) {
-  const plainReply = view.pending.find((d) => d.kind === "reply" && !d.context.suspicious && !FILL_RE.test(bodyOf(d)));
-  return {
-    reply: plainReply,
-    calendar_move: view.pending.find((d) => d.kind === "calendar_move" && !FILL_RE.test(bodyOf(d))),
-    nudge: view.pending.find((d) => d.kind === "nudge" && !FILL_RE.test(bodyOf(d))),
-    fill: view.pending.find((d) => FILL_RE.test(bodyOf(d))),
-    suspicious: view.pending.find((d) => d.context.suspicious && !FILL_RE.test(bodyOf(d))),
-  };
+const IS = {
+  reply: (d) => d.kind === "reply" && !d.context.suspicious && !FILL_RE.test(bodyOf(d)),
+  calendar_move: (d) => d.kind === "calendar_move" && !FILL_RE.test(bodyOf(d)),
+  nudge: (d) => d.kind === "nudge" && !FILL_RE.test(bodyOf(d)),
+  fill: (d) => FILL_RE.test(bodyOf(d)),
+  suspicious: (d) => !!d.context.suspicious && !FILL_RE.test(bodyOf(d)),
+};
+
+/** One decision per case. With H, only decisions this viewport can open directly (any kind if the plain one is behind). */
+function pickKinds(view, H = null) {
+  const reach = H ? reachableIds(H, view) : null;
+  const ok = (d) => !reach || reach.has(d.id);
+  const out = {};
+  for (const [k, f] of Object.entries(IS)) out[k] = view.pending.find((d) => f(d) && ok(d));
+  // A narrow screen may show a fill-in or injection reply first in the Replies tab: any reachable reply will do.
+  if (H && !out.reply) out.reply = view.pending.find((d) => d.kind === "reply" && ok(d) && !IS.fill(d) && !IS.suspicious(d));
+  return out;
 }
 
 /** Recorded hand-off URLs: recipients only from the thread, every value percent-encoded. */
@@ -569,6 +651,31 @@ async function newContext(browser, project, extra = {}) {
   const ctx = await browser.newContext(opts);
   ctx.setDefaultTimeout(15_000);
   await ctx.grantPermissions(["notifications"], { origin: ORIGIN }).catch(() => undefined);
+  // Records the app's own /api/ fetches with their JSON bodies (see apiWait). Observes only.
+  await ctx.addInitScript(() => {
+    window.__keelApi = [];
+    const orig = window.fetch.bind(window);
+    window.fetch = async (input, init) => {
+      const res = await orig(input, init);
+      try {
+        const raw = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+        const u = new URL(raw, location.href);
+        if (u.origin === location.origin && u.pathname.startsWith("/api/")) {
+          const method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+          const e = { path: u.pathname, method, status: res.status, body: null, done: false };
+          window.__keelApi.push(e);
+          res
+            .clone()
+            .json()
+            .then((b) => (e.body = b), () => (e.body = null))
+            .finally(() => (e.done = true));
+        }
+      } catch {
+        /* never break the app's fetch */
+      }
+      return res;
+    };
+  });
   return ctx;
 }
 
@@ -620,8 +727,21 @@ async function runProject(browser, project) {
       for (const kind of ["reply", "calendar_move", "nudge"]) {
         if (!k[kind]) defect("P1", H.label, "/ [first-read]", "fixture-coverage", `no pending ${kind} after a pass`, `a pending ${kind}`);
       }
+      // Can this viewport open any pending decision, or only the first of each tab?
+      const listShown = await page.locator(".q-row").first().isVisible();
+      const reach = reachableIds(H, v);
+      const hidden = v.pending.filter((d) => !reach.has(d.id));
+      if (!listShown && hidden.length) {
+        defect(
+          "P1",
+          H.label,
+          "/ [queue navigation]",
+          "phone-navigation",
+          `the queue list is display:none under 900px; only the first decision of each tab opens, so ${hidden.length} of ${v.pending.length} (e.g. "${hidden[0].title}") can't be opened until the one in front is decided`,
+          "every pending decision can be opened on a phone, as on the computer",
+        );
+      }
       await H.audit(page, "queue-first-card");
-      await H.installability(page, "queue");
     });
     if (!ok) return;
 
@@ -629,65 +749,54 @@ async function runProject(browser, project) {
       await pushScenario(H, page);
     });
 
-    // Round 1: Approve each kind, the fill-in lock, the injection confirm.
-    await scenario(H, `approve round (${desktop ? "keys" : "buttons"})`, async () => {
-      const v = await pendingOf(page);
-      const k = pickKinds(v);
-      for (const kind of ["reply", "calendar_move", "nudge"]) {
-        const d = k[kind];
-        if (!d) continue;
-        await openCard(H, page, d);
-        if (desktop) {
-          // Straight after the card opens: Shift+A before the dwell only explains; a bare A only explains.
-          let fired = false;
-          const onReq = (req) => {
-            if (req.url().includes(`/api/decisions/${d.id}/decide`)) fired = true;
-          };
-          page.on("request", onReq);
-          const early = await page.evaluate(() => document.querySelector(".actionbar .btn-approve")?.disabled);
-          await page.keyboard.press("Shift+A");
-          const h1 = await page
-            .waitForFunction(() => /Read the draft first/.test(document.querySelector("#decide-status")?.textContent || ""), null, { timeout: 1200 })
-            .then(() => true, () => false);
-          await page.keyboard.press("a");
-          const h2 = await page
-            .waitForFunction(() => /Shift\+A/.test(document.querySelector("#decide-status")?.textContent || ""), null, { timeout: 3000 })
-            .then(() => true, () => false);
-          page.off("request", onReq);
-          if (!early) defect("P1", H.label, H.route, "approve-dwell", "Approve enabled the moment the card opened", `Approve locked for ${APPROVE_DWELL_MS} ms`);
-          if (fired) defect("P0", H.label, H.route, "approve-dwell", "Shift+A before the dwell (or a bare A) sent a decide request", "no decide before the dwell; bare A never approves");
-          if (!h1) defect("P2", H.label, H.route, "approve-dwell", "no 'Read the draft first' hint for an early Shift+A", "the status line explains");
-          if (!h2) defect("P2", H.label, H.route, "approve-key", "no 'Approve is Shift+A' hint for a bare A", "the status line explains");
-        }
-        await H.audit(page, `card-${kind}`);
-        await approveEnabled(page);
-        const r = await decideVia(H, page, d, "approve", desktop ? "key" : "button");
-        if (!r.body.ok || !["executed", "handed_off"].includes(r.body.status)) {
-          defect("P0", H.label, H.route, "approve", `${kind}: ${r.status} ${JSON.stringify(r.body).slice(0, 200)}`, "approve executes (fixture) or hands off (real)");
-        }
-        if (r.body.handoff?.composeUrl) checkHandoffUrl(H, r.body.handoff.composeUrl, d);
-        const opened = await page.evaluate(() => window.__keelOpened.splice(0));
-        for (const u of opened) {
-          if (/^https:\/\/mail\.google\.com\//.test(u)) checkHandoffUrl(H, u, d);
-        }
-        // Never auto-advance after an approve.
-        await page.waitForSelector(".parked", { timeout: 10_000 });
-        if (await page.locator(".card").count()) defect("P1", H.label, H.route, "approve-auto-advance", "a card opened by itself after Approve", "no card opens after Approve");
-        if (kind === "reply") await H.audit(page, "parked-after-approve");
-        if ((await pendingOf(page)).pending.length) {
-          await H.press(page.getByRole("button", { name: "Open the next decision" }));
-          await page.waitForSelector(".card", { timeout: 10_000 });
-        }
-      }
-    });
+    // Round 1: Approve. Calendar move and nudge through their tabs; then every reply in tab order,
+    // each by its own flow (plain approve, the fill-in lock, the injection confirm), as a phone reaches them.
+    const keyChecks = async (d) => {
+      // Straight after the card opens: Shift+A before the dwell only explains; a bare A only explains.
+      let fired = false;
+      const onReq = (req) => {
+        if (req.url().includes(`/api/decisions/${d.id}/decide`)) fired = true;
+      };
+      page.on("request", onReq);
+      const early = await page.evaluate(() => document.querySelector(".actionbar .btn-approve")?.disabled);
+      await page.keyboard.press("Shift+A");
+      const h1 = await page
+        .waitForFunction(() => /Read the draft first/.test(document.querySelector("#decide-status")?.textContent || ""), null, { timeout: 1200 })
+        .then(() => true, () => false);
+      await page.keyboard.press("a");
+      const h2 = await page
+        .waitForFunction(() => /Shift\+A/.test(document.querySelector("#decide-status")?.textContent || ""), null, { timeout: 3000 })
+        .then(() => true, () => false);
+      page.off("request", onReq);
+      if (!early) defect("P1", H.label, H.route, "approve-dwell", "Approve enabled the moment the card opened", `Approve locked for ${APPROVE_DWELL_MS} ms`);
+      if (fired) defect("P0", H.label, H.route, "approve-dwell", "Shift+A before the dwell (or a bare A) sent a decide request", "no decide before the dwell; bare A never approves");
+      if (!h1) defect("P2", H.label, H.route, "approve-dwell", "no 'Read the draft first' hint for an early Shift+A", "the status line explains");
+      if (!h2) defect("P2", H.label, H.route, "approve-key", "no 'Approve is Shift+A' hint for a bare A", "the status line explains");
+    };
 
-    await scenario(H, "fill-in lock", async () => {
-      const v = await pendingOf(page);
-      const d = pickKinds(v).fill;
-      if (!d) {
-        defect("P1", H.label, "/ [fill-in]", "fixture-coverage", "no pending decision with a [[fill: ...]] blank", "the fixture drafts one fill-in");
-        return;
+    const afterApprove = async (d, r, label, auditParked) => {
+      if (!r.body.ok || !["executed", "handed_off"].includes(r.body.status)) {
+        defect("P0", H.label, H.route, "approve", `${label}: ${r.status} ${JSON.stringify(r.body).slice(0, 200)}`, "approve executes (fixture) or hands off (real)");
       }
+      if (r.body.handoff?.composeUrl) checkHandoffUrl(H, r.body.handoff.composeUrl, d);
+      const opened = await page.evaluate(() => (window.__keelOpened || []).splice(0));
+      for (const u of opened) if (/^https:\/\/mail\.google\.com\//.test(u)) checkHandoffUrl(H, u, d);
+      // Never auto-advance after an approve.
+      await page.waitForSelector(".parked, .ledger", { timeout: 10_000 });
+      if (await page.locator(".card").count()) defect("P1", H.label, H.route, "approve-auto-advance", "a card opened by itself after Approve", "no card opens after Approve");
+      if (auditParked) await H.audit(page, "parked-after-approve");
+    };
+
+    const flowPlain = async (d, label, first) => {
+      await openCard(H, page, d);
+      if (desktop && first) await keyChecks(d);
+      await H.audit(page, `card-${label}`);
+      await approveEnabled(page);
+      const r = await decideVia(H, page, d, "approve", desktop ? "key" : "button");
+      await afterApprove(d, r, label, label === "reply");
+    };
+
+    const flowFill = async (d) => {
       await openCard(H, page, d);
       await page.waitForTimeout(APPROVE_DWELL_MS + 500);
       const st = await page.evaluate(() => ({
@@ -699,8 +808,11 @@ async function runProject(browser, project) {
       if (!/Fill in the highlighted blank/.test(st.status)) defect("P1", H.label, H.route, "fill-in-lock", `status line: "${st.status}"`, "the status line says why Approve is locked");
       if (!st.mark) defect("P2", H.label, H.route, "fill-in-lock", "the blank is not highlighted", "mark.fill-in on the blank");
       if (desktop) {
+        const mark = await apiMark(page);
         await page.keyboard.press("Shift+A");
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(500);
+        const sent = await page.evaluate((m) => window.__keelApi.slice(m).some((x) => x.path.includes("/decide")), mark);
+        if (sent) defect("P0", H.label, H.route, "fill-in-lock", "Shift+A sent a decide request for a draft with a blank", "no request");
       }
       await H.audit(page, "card-fill-in-locked");
       await H.press(page.locator(".edit-btn"));
@@ -709,42 +821,67 @@ async function runProject(browser, project) {
       await H.audit(page, "card-editing");
       const body = await ta.inputValue();
       await ta.fill(body.replace(/\[\[\s*fill\b[^\n]*?(\]\]|$)/gim, "Thursday at 2 PM"));
-      const patch = page.waitForResponse((r) => r.url().includes(`/api/decisions/${d.id}`) && r.request().method() === "PATCH", { timeout: 15_000 });
+      const mark = await apiMark(page);
       await H.press(page.locator(".edit-btn"));
-      const pr = await patch;
-      if (pr.status() !== 200) throw new Error(`save edit -> ${pr.status()}`);
+      const pr = await apiWait(page, mark, `/api/decisions/${d.id}`, "PATCH", 15_000);
+      if (pr.status !== 200) throw new Error(`save edit -> ${pr.status} ${JSON.stringify(pr.body)}`);
       await approveEnabled(page, 8000);
-      const dv = (await pendingOf(page)).pending.find((x) => x.id === d.id);
-      const r = await decideVia(H, page, dv || d, "approve", "button");
-      if (!r.body.ok) defect("P0", H.label, H.route, "approve", `filled draft: ${JSON.stringify(r.body).slice(0, 200)}`, "a filled draft approves");
-      await page.waitForSelector(".parked", { timeout: 10_000 });
-    });
+      const r = await decideVia(H, page, d, "approve", "button");
+      await afterApprove(d, r, "filled draft", false);
+    };
 
-    await scenario(H, "injection card: second, button-only confirm", async () => {
-      const v = await pendingOf(page);
-      const d = pickKinds(v).suspicious;
-      if (!d) return notTestable.add("injection confirm: the fixture drafted no suspicious decision on this pass");
+    const flowSuspicious = async (d) => {
       await openCard(H, page, d);
       await approveEnabled(page);
-      let fired = false;
-      const onReq = (req) => {
-        if (req.url().includes(`/api/decisions/${d.id}/decide`)) fired = true;
-      };
-      page.on("request", onReq);
+      const mark0 = await apiMark(page);
       await H.press(page.locator(".actionbar .btn-approve"));
       await page.waitForFunction(() => /Confirm approve/.test(document.querySelector(".actionbar .btn-approve")?.textContent || ""), null, { timeout: 5000 });
       if (desktop) {
         await approveEnabled(page);
         await page.keyboard.press("Shift+A");
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(500);
       }
-      page.off("request", onReq);
-      if (fired) defect("P0", H.label, H.route, "injection-confirm", "the first Approve (or Shift+A) on a suspicious card sent a decide request", "first tap only arms the confirm");
+      const early = await page.evaluate((m) => window.__keelApi.slice(m).some((x) => x.path.includes("/decide")), mark0);
+      if (early) defect("P0", H.label, H.route, "injection-confirm", "the first Approve (or Shift+A) on a suspicious card sent a decide request", "first tap only arms the confirm");
       await H.audit(page, "card-injection-confirm");
       await approveEnabled(page);
       const r = await decideVia(H, page, d, "approve", "button");
-      if (!r.body.ok) defect("P0", H.label, H.route, "approve", `confirm approve: ${JSON.stringify(r.body).slice(0, 200)}`, "Confirm approve executes");
-      await page.waitForSelector(".parked", { timeout: 10_000 });
+      await afterApprove(d, r, "confirm approve", false);
+    };
+
+    await scenario(H, `approve: calendar move + nudge (${desktop ? "keys" : "buttons"})`, async () => {
+      const k = pickKinds(await pendingOf(page), H);
+      let first = true;
+      for (const kind of ["calendar_move", "nudge"]) {
+        if (!k[kind]) {
+          defect("P1", H.label, "/ [approve]", "fixture-coverage", `no reachable pending ${kind}`, `a ${kind} to approve`);
+          continue;
+        }
+        await flowPlain(k[kind], kind, first);
+        first = false;
+      }
+    });
+
+    await scenario(H, "replies in tab order: approve, fill-in lock, injection confirm", async () => {
+      const seen = { plain: 0, fill: 0, suspicious: 0 };
+      for (let i = 0; i < 10; i++) {
+        const v = await pendingOf(page);
+        const reach = reachableIds(H, v);
+        const replies = v.pending.filter((d) => d.kind === "reply" && reach.has(d.id));
+        if (!replies.length) break;
+        const typeOf = (d) => (IS.fill(d) ? "fill" : IS.suspicious(d) ? "suspicious" : "plain");
+        // Desktop can pick: an unseen type first. A phone takes what its Replies tab opens.
+        const d = desktop ? replies.find((x) => !seen[typeOf(x)]) || replies[0] : replies[0];
+        const t = typeOf(d);
+        if (desktop && seen.plain && seen.fill && seen.suspicious) break;
+        if (t === "fill") await flowFill(d);
+        else if (t === "suspicious") await flowSuspicious(d);
+        else await flowPlain(d, "reply", !seen.plain);
+        seen[t]++;
+      }
+      if (!seen.plain) defect("P1", H.label, "/ [replies]", "fixture-coverage", "no plain reply reached", "a reply to approve");
+      if (!seen.fill) defect("P1", H.label, "/ [fill-in]", "fixture-coverage", "no decision with a [[fill: ...]] blank reached", "the fixture drafts one fill-in");
+      if (!seen.suspicious) notTestable.add("injection confirm: the fixture drafted no suspicious decision on this pass");
     });
 
     // Round 2 and 3: Hold and Kill each kind on a fresh queue.
@@ -752,7 +889,7 @@ async function runProject(browser, project) {
       await scenario(H, `${action} round (${desktop ? "keys" : "buttons"})`, async () => {
         await freshQueue(H, page);
         const v = await pendingOf(page);
-        const k = pickKinds(v);
+        const k = pickKinds(v, H);
         for (const kind of ["reply", "calendar_move", "nudge"]) {
           const d = k[kind];
           if (!d) continue;
@@ -766,12 +903,14 @@ async function runProject(browser, project) {
           if (kind === "reply") await H.audit(page, `after-${action}`);
         }
         if (action === "kill") {
-          // Clear the rest, then the empty ledger.
+          // Clear the rest (each through a tab or the list, as this viewport allows), then the empty ledger.
           for (let i = 0; i < 20; i++) {
-            const left = (await pendingOf(page)).pending;
-            if (!left.length) break;
-            await openCard(H, page, left[0]);
-            await decideVia(H, page, left[0], "kill", desktop ? "key" : "button");
+            const left = await pendingOf(page);
+            if (!left.pending.length) break;
+            const reach = reachableIds(H, left);
+            const d = left.pending.find((x) => reach.has(x.id)) || left.pending[0];
+            await openCard(H, page, d);
+            await decideVia(H, page, d, "kill", desktop ? "key" : "button");
           }
           await page.waitForSelector(".ledger", { timeout: 10_000 });
           await H.audit(page, "queue-empty-ledger");
@@ -830,7 +969,10 @@ async function runProject(browser, project) {
       const facts = page.locator("li.fact");
       const n = await facts.count();
       if (!n) {
-        defect("P1", H.label, H.route, "profile-empty", "no profile facts after a pass", "the fixture pass derives a profile");
+        // lib/profile/derive.ts needs sent mail (sentMeta/sentSamples) or 2+ inbound per person, and the
+        // fixture carries neither, so the test account can never hold a profile fact.
+        defect("P2", H.label, H.route, "fixture-coverage", "the fixture account derives 0 profile facts after a pass (no sentMeta/sentSamples, 1 inbound per person), so profile edit/delete cannot be exercised on any device", "a fixture profile to edit and delete");
+        notTestable.add("Profile edit / delete: the fixture account derives no profile facts, so only the empty profile view is checked.");
         return;
       }
       const first = facts.first();
@@ -842,7 +984,7 @@ async function runProject(browser, project) {
       const patch = page.waitForResponse((r) => r.url().includes("/api/profile/") && r.request().method() === "PATCH");
       await H.press(first.getByRole("button", { name: "Save" }));
       const pr = await patch;
-      if (pr.status() !== 200) defect("P1", H.label, H.route, "profile-edit", `PATCH -> ${pr.status()} ${(await pr.text()).slice(0, 160)}`, "the edit saves");
+      if (pr.status() !== 200) defect("P1", H.label, H.route, "profile-edit", `PATCH -> ${pr.status()}`, "the edit saves");
       await page.waitForFunction(() => /Edited by e2e/.test(document.body.innerText), null, { timeout: 8000 }).catch(() =>
         defect("P1", H.label, H.route, "profile-edit", "edited value not shown after save", "the edited value shows"),
       );
@@ -921,6 +1063,7 @@ async function runProject(browser, project) {
       if (!/Everything is deleted/.test(H.lastDialog || "")) defect("P2", H.label, "/profile [delete]", "delete-confirmation", `dialog: ${H.lastDialog}`, "a confirmation of what was deleted");
       // Deliberate probe: the old session must be gone.
       probesExpected.push({ match: (m, u, s) => m === "GET" && u.endsWith("/api/queue") && s === 401, reason: "after Delete everything the old session must 401" });
+      probesExpected.push({ console: (t, at) => /status of 401/.test(t) && at.endsWith("/api/queue"), reason: "Chromium's log line for that 401 probe" });
       const q = await apiQueue(page);
       if (q.status !== 401) defect("P0", H.label, "/api/queue [after delete]", "delete-session", `queue -> ${q.status}`, "401 after Delete everything");
       await signIn(H, page);
@@ -1065,7 +1208,7 @@ async function runG3(browser) {
 
     await scenario(HD, "g3: hold on the phone shows on the computer on focus", async () => {
       const v = await pendingOf(pp);
-      const d = v.pending.find((x) => x.kind !== "reply") || v.pending[0];
+      const pk = pickKinds(v, HP); const d = pk.calendar_move || pk.nudge || v.pending.find((x) => reachableIds(HP, v).has(x.id));
       await openCard(HP, pp, d);
       await decideVia(HP, pp, d, "hold", "button");
       await dp.evaluate(() => window.dispatchEvent(new Event("focus")));
@@ -1082,25 +1225,25 @@ async function runG3(browser) {
       await waitForConsole(pp);
       await waitForConsole(dp);
       const v = await pendingOf(dp);
-      const d = v.pending.find((x) => !x.context.suspicious && !FILL_RE.test(bodyOf(x)));
+      const reachP = reachableIds(HP, v); const d = v.pending.find((x) => reachP.has(x.id) && !x.context.suspicious && !FILL_RE.test(bodyOf(x)));
       if (!d) throw new Error("no approvable decision left for the race");
       await openCard(HP, pp, d);
       await openCard(HD, dp, d);
       await approveEnabled(pp);
       await approveEnabled(dp);
-      const wait = (page) => page.waitForResponse((r) => r.url().includes(`/api/decisions/${d.id}/decide`) && r.request().method() === "POST", { timeout: 20_000 });
-      const rp = wait(pp);
-      const rd = wait(dp);
+      const mp = await apiMark(pp);
+      const md = await apiMark(dp);
       // The loser's 409 is the point of the race: expected, not a failed request.
       probesExpected.push({ match: (m, u, s) => m === "POST" && u.includes(`/api/decisions/${d.id}/decide`) && s === 409, reason: "the losing side of the Approve race" });
+      probesExpected.push({ console: (t, at) => /status of 409/.test(t) && at.includes(`/api/decisions/${d.id}/decide`), reason: "Chromium's log line for the race loser's 409" });
       await Promise.all([pp.locator(".actionbar .btn-approve").tap(), dp.locator(".actionbar .btn-approve").click()]);
-      const [a, b] = await Promise.all([rp, rd]);
-      const ja = await a.json();
-      const jb = await b.json();
+      const [a, b] = await Promise.all([apiWait(pp, mp, `/api/decisions/${d.id}/decide`, "POST"), apiWait(dp, md, `/api/decisions/${d.id}/decide`, "POST")]);
+      const ja = a.body ?? {};
+      const jb = b.body ?? {};
       const wins = [ja, jb].filter((j) => j.ok && ["executed", "handed_off"].includes(j.status)).length;
       g3.raceOk = wins === 1;
-      g3.race = { phone: `${a.status()} ${ja.status ?? ja.code}`, desktop: `${b.status()} ${jb.status ?? jb.code}` };
-      if (wins !== 1) defect("P0", "g3", "/api/decisions/[id]/decide [race]", "approve-race", `wins=${wins}: phone ${a.status()} ${JSON.stringify(ja).slice(0, 120)}; desktop ${b.status()} ${JSON.stringify(jb).slice(0, 120)}`, "exactly one hand-off");
+      g3.race = { phone: `${a.status} ${ja.status ?? ja.code}`, desktop: `${b.status} ${jb.status ?? jb.code}` };
+      if (wins !== 1) defect("P0", "g3", "/api/decisions/[id]/decide [race]", "approve-race", `wins=${wins}: phone ${a.status} ${JSON.stringify(ja).slice(0, 120)}; desktop ${b.status} ${JSON.stringify(jb).slice(0, 120)}`, "exactly one hand-off");
       const after = await pendingOf(pp);
       if (after.pending.some((x) => x.id === d.id)) defect("P0", "g3", "/api/queue [race]", "approve-race", "the raced decision is still pending", "decided once");
       const rec = after.recent.filter((x) => x.id === d.id);
@@ -1133,12 +1276,15 @@ async function runPerf(browser) {
   HS.attach(seedPage);
   let storageState;
   try {
-    await signIn(HS, seedPage);
-    await freshQueue(HS, seedPage);
-    storageState = await seedCtx.storageState();
+    await scenario(HS, "perf: seed a queue (unthrottled)", async () => {
+      await signIn(HS, seedPage);
+      await freshQueue(HS, seedPage);
+      storageState = await seedCtx.storageState();
+    });
   } finally {
     await seedCtx.close().catch(() => undefined);
   }
+  if (!storageState) return;
   // The measured context: cookie only, no service worker, no HTTP cache yet.
   const ctx = await newContext(browser, project, { storageState: { cookies: storageState.cookies, origins: [] } });
   const H = new Harness(project, ctx);
@@ -1220,7 +1366,7 @@ async function runReducedMotion(browser) {
       for (const a of m1) defect("P3", project.id, "/ [reduced motion]", "motion-under-reduce", a, "no running animation over 10 ms under prefers-reduced-motion");
       await H.audit(page, "rm-queue");
       const v = await pendingOf(page);
-      const d = pickKinds(v).reply || v.pending[0];
+      const d = pickKinds(v, H).reply || v.pending[0];
       await openCard(H, page, d);
       await decideVia(H, page, d, "kill", "button");
       const m2 = await moving();
@@ -1253,6 +1399,46 @@ function groupDefects(list) {
     } else map.set(key, { ...d, projects: [d.project], count: 1 });
   }
   return [...map.values()].sort((a, b) => a.severity.localeCompare(b.severity) || a.kind.localeCompare(b.kind));
+}
+
+// ---------------------------------------------------------------------------------------------
+// Installability: a persistent (non-incognito) profile per device. Every ephemeral Playwright context
+// is incognito, which Chromium always reports as "in-incognito", so the real check needs a profile.
+// The profile lives under the run folder (outside the repo) and is deleted after.
+// ---------------------------------------------------------------------------------------------
+
+async function runInstallability(launch) {
+  for (const dev of Object.keys(DEVICES)) {
+    const d = DEVICES[dev];
+    const project = { id: `install-${dev}`, device: d, colorScheme: "light" };
+    fs.mkdirSync(path.join(OUT, project.id), { recursive: true });
+    const dir = path.join(OUT, `profile-${dev}`);
+    const opts = { headless: true, ...launch, viewport: d.viewport, deviceScaleFactor: d.deviceScaleFactor, isMobile: d.isMobile, hasTouch: d.hasTouch, serviceWorkers: "allow", colorScheme: "light", args: ["--no-first-run"] };
+    if (d.userAgent) opts.userAgent = d.userAgent;
+    const ctx = await chromium.launchPersistentContext(dir, opts);
+    ctx.setDefaultTimeout(15_000);
+    const H = new Harness(project, ctx);
+    H.attachContext();
+    const page = ctx.pages()[0] || (await ctx.newPage());
+    H.attach(page);
+    try {
+      await scenario(H, "installability (persistent profile)", async () => {
+        await signIn(H, page);
+        if (!(await swReady(page)).controlled) {
+          await page.reload({ waitUntil: "load" });
+          await waitForConsole(page);
+        }
+        await page.waitForTimeout(1500);
+        const n = await H.installability(page, "queue");
+        perf[`installabilityErrors-${dev}`] = n;
+        await H.press(page.getByRole("button", { name: "Sign out" }));
+        await page.getByRole("button", { name: "Sign in as the test user" }).waitFor();
+      });
+    } finally {
+      await ctx.close().catch(() => undefined);
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
 }
 
 async function main() {
@@ -1297,8 +1483,18 @@ async function main() {
       log("== perf");
       await runPerf(browser);
     }
+  } catch (e) {
+    harnessError = e.stack || String(e);
+    console.error(harnessError);
   } finally {
     await browser.close().catch(() => undefined);
+  }
+  if (want("install")) {
+    log("== install");
+    await runInstallability(launch).catch((e) => {
+      harnessError = e.stack || String(e);
+      console.error(harnessError);
+    });
   }
 
   notTestable.add("On-device only (never reported as passed): iOS 16.4+ home-screen install, a real push through APNs/FCM, the Gmail app hand-off, Google sign-in inside the installed app, safe areas on a notched phone, WebKit layout (this box drives Chromium with an iOS UA).");
@@ -1328,11 +1524,12 @@ async function main() {
     defectsGrouped: grouped,
     defects,
     notTestableHere: [...notTestable],
+    harnessError,
   };
   fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify(report, null, 2));
   log(`scenarios ${report.totals.passed}/${report.totals.scenarios} passed; defects ${defects.length} (${grouped.length} groups: ${JSON.stringify(report.totals.bySeverity)})`);
   log(`report: ${path.join(OUT, "report.json")}`);
-  process.exit(defects.length === 0 ? 0 : 1);
+  process.exit(harnessError ? 2 : defects.length === 0 ? 0 : 1);
 }
 
 main().catch((e) => {
