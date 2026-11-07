@@ -1008,6 +1008,9 @@ Rae</p>
     trScroll.scrollTop = trScroll.scrollHeight;
     input.value = '';
     refreshCounts();
+    /* the type box just hid itself; put focus somewhere real */
+    var next = document.querySelector('#tr-done .text-btn');
+    if (next) next.focus({ preventScroll: true });
     announce('Added ' + plural(parts.length, 'rule', 'rules') + ' from what you typed.');
   }
 

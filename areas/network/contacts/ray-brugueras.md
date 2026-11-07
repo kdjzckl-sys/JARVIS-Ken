@@ -44,6 +44,7 @@ source_urls:
 Junior seat, already connected, one touch already sent with no reply. A second message with a real hook (desk/group) would be a legitimate follow-up; a second generic message would not — the gap is the hook, not the contact.
 
 ## Touchpoints
+- 2026-11-07: Queue move held again: no hook. A web search for name plus Blackstone returned nothing about him. Needs the desk or group from his profile.
 - 2025-09-20 — Connected (export date).
 - (unknown date) — One LinkedIn message sent, no reply (`graph-gap.csv` state: SENT-NO-REPLY, 1 msg).
 - 2026-11-06 — Entered by extro from `connect/queue.json` (`li:ray-brugueras`, linkedin_note, queue lane `finance`). **Not drafted: no hook on file.** "Associate" at a large multi-desk firm gives no desk or group, and a title hundreds of people share isn't a hook under the kenneth-t1 ladder. Nothing sent.

@@ -44,6 +44,7 @@ source_urls:
 Junior seat, already connected, never messaged: the cheapest door the lane has. Associates run first-round interviews and remember who they talked to.
 
 ## Touchpoints
+- 2026-11-07: Queue move held again: no hook. A web search for name plus Prudential returned only an unrelated 2013 obituary. Needs the desk or group from her profile.
 - 2025-10-23 — Connected (export date). Never messaged.
 - 2026-11-06 — Entered by extro from `connect/queue.json` (`li:sadie-owens`, linkedin_note, queue lane `finance`). **Not drafted: no hook on file.** "Associate" at a large multi-desk firm gives no desk or group, and a title hundreds of people share isn't a hook under the kenneth-t1 ladder. Nothing sent.
 

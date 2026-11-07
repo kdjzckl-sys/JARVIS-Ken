@@ -1341,3 +1341,5 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written: `nir-eyal.md`,
   `goals/network-outreach.md` (this addendum), this file.
 <!-- draft-count: 0 -->
+- 2026-11-07 15:47 | sourced 1 / drafted 5 | slug: extro-daily
+<!-- draft-count: 5 -->

@@ -42,8 +42,13 @@ queued_at: "2026-10-20"
 Not on file: his school, class year, or how the connection came about. None of it is used in the draft.
 
 ## Draft
-Live text is in `areas/network/connect/drafts/2026-10-20.md`, section `li:steven-joseph` (LinkedIn message, 295 characters). Send Thu 2026-10-22. Pre-send: if the profile title has moved past "incoming", rewrite the first sentence to match it.
+**Fixed in place 2026-11-07** (the 10-20 text in `connect/drafts/2026-10-20.md` was never sent; its call days passed). Only the days changed.
+
+> Hey Steven, your profile had you as an incoming investment banking summer analyst at Baird. I'm a Mathematical Finance sophomore at Seton Hall and I source M&A deals at Acquisition Network. How did you recruit for Baird, and what did the interviews test? Could I call you Tue 11/17 or Thu 11/19?
+
+**Send:** Tue 2026-11-10. 295 characters, 52 words. Gate `--level analyst`: OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60 | id                      level       MASS  boiler  SIGNAL    ask  verdict | -------------------------------------------------------------------------- | stdin                   analyst        4      0%      59     2m  REWRITE | 1 of 1 would not clear the gate. | --- stdin (analyst) | * ANCHOR (cannot judge: no facts on file for this r Pre-send: if the profile title has moved past "incoming", rewrite the first sentence to match it.
 
 ## Touchpoints
+- 2026-11-07: Draft re-dated (call Tue 11/17 or Thu 11/19). Nothing sent.
 - 2025-10-17: Connected on LinkedIn.
 - 2026-10-20: Entered from the connect queue (`li:steven-joseph`, linkedin_note). Drafted. Nothing sent.

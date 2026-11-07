@@ -98,6 +98,7 @@ Kenneth Lionel
 - Northland is one door: no other Northland Securities or Northland Capital Markets contact may be opened while this is live.
 
 ## Touchpoints
+- 2026-11-07: Exchange-feature ask drafted (`connect/drafts/2026-11-07.md`). It supersedes the unsent 10-20 call-ask and is gated on the Stillman Exchange editor confirming a slot. Send Tue 11-10. Nothing sent.
 - 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
 
 ## Notes

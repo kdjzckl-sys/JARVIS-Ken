@@ -58,6 +58,7 @@ The queue issued `report_back`. **Nothing on file says whether the 2026-04-17 ca
 **Kenneth's step:** two lines here: did the call happen, and the one thing he said that stuck. The draft follows the same day. If the call never happened, the honest message is a reset that owns the miss, and the shared-fund hook (SMIF Portfolio Manager, verified above) carries it.
 
 ## Touchpoints
+- 2026-11-07: Intro ask for alexander-duerr staged (`connect/drafts/2026-11-07.md`). It sends only after Andrew answers the 11-04 re-engage. Nothing sent.
 - 2026-04-07: Kenneth cold template; Andrew replied in under 3 hours.
 - 2026-04-13: Call set for Fri 2026-04-17, 3pm. Outcome not recorded.
 - 2026-10-06: Entered from the connect queue (`li:andrew-youngberg`, report_back). SMIF Portfolio Manager role verified on SHU's own page. Held: nothing to report back on file. Nothing sent.

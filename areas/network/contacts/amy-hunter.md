@@ -59,6 +59,7 @@ Faculty lane: no chase email. Office-hours visit instead (see the follow-up cale
 file). Offices (Arocho, Oliveira, Calechman) get one follow-up email, dated in the outreach file.
 
 ## Touchpoints
+- 2026-11-07: office_hours move held: her published office hours aren't on file. The open draft (Hult recruit, C3) is left alone.
 
 - 2026-10-07 - Sourced by extro for the Hult retention venture recruit push (Kenneth: "Do outreach for the first 3"). Seat verified on the shu.edu page(s) above. No contact made.
 
