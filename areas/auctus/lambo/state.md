@@ -2336,3 +2336,43 @@ Items 1-17 (Blue Wolf through Ed Ryan, 2026-08-28 through 2026-09-22 group) are 
 3. **Stanton Company REALTORS** (proposal) — next_touch 2026-11-07 (tomorrow). Trial UNSIGNED; no fee locked; Kenneth confirmed Stanton NEVER paid on 08-24 verbal close. Open question: "have the trial terms been put to him yet?" Pre-call prep needed today for tomorrow's touch.
 
 - 2026-11-07 04:14 | Board regen + commercial deal intake: open a deal row for the unnamed -50k/mo co | slug: board-regen-commercial-deal-intake-open-a-deal-r
+
+---
+## 2026-11-07 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 20 explicit next_touch dates past. Stale-callback tier (7+ consecutive sweeps, no logged dial): items 1–17 below (Blue Wolf through Ed Ryan, next_touch range 2026-08-28→2026-09-22). These are DECIDE items, not call items. Live overdue (not yet stale-callback tier, 3 items):
+
+Stale-callback tier — DECIDE (one final attempt or log terminal outcome):
+
+1. **Blue Wolf Capital Partners LLC** — 71d overdue (next_touch 2026-08-28). (212) 488-1340. Intent=0. 7+ sweeps unchanged.
+2. **Stone-Goff Partners** — 71d overdue. 215-805-7634. Intent=0. 7+ sweeps.
+3. **Atlantic Westchester, Inc.** — 71d overdue. (914) 666-2268. DM change flag: Bud Hammer reportedly no longer present — redirect to Thomas J. McCarthy (VP Business Ops). 7+ sweeps.
+4. **The Agency Rutherford** — 69d overdue. (201) 939-7500. 7+ sweeps.
+5. **O'Neill Logistics** — 68d overdue. 732-340-1200. Email sreilly@oneilllogistics.com. 7+ sweeps.
+6. **MidCap Advisors, LLC** — 68d overdue. 212-722-6547. 7+ sweeps.
+7. **CSG Partners, LLC** — 67d overdue. (646) 867-2783. 7+ sweeps.
+8. **Levitt-Fuirst Associates, Ltd.** — 67d overdue. 914-457-4200. 7+ sweeps.
+9. **Thalle Industries, Inc.** — 67d overdue. (845) 896-5156. 7+ sweeps.
+10. **Clarion Capital Partners, LLC** — 66d overdue. (212) 821-0111. 7+ sweeps.
+
+(Items 11–17: Tompkins, Murphy Brothers, Thompson & Bender, Garnett Station Partners, A Neumann & Associates, Librett Real Estate Group, KeyVest LLC — 60–66d overdue, 7+ sweeps each.)
+
+Live overdue — these should still be called:
+
+1. **Stanton Company REALTORS** — next_touch = 2026-11-07 (TODAY). Trial scope drafted per 11-05 log. UNSIGNED. Kenneth verbal 11-01: 10 free leads → $3k/mo (then revised "not fully determined, 5–10k/mo") for Stanton + 2 unnamed realtors. No money, no signature. One job on this call: get the trial terms put in front of him and walk away with a yes/no or a date. 917-536-8257 (cell) / 973-746-1313 (office). Highest urgency by stage.
+2. **Carollo Management** — 22d overdue (next_touch 2026-10-16). Anthony Carollo 718-366-6636. HPD lapse opener; multi-borough PM; compliance risk angle. Appeared in 2 prior sweeps — not yet stale-callback tier.
+3. **TKR Property Services, Inc.** — 15d overdue (next_touch 2026-10-23). Howard Mandel (718) 788-7900. MDL s.325 compliance angle. Email sent 10-19 (howard@tkrmgmt.com). HPD urgency window expired 10-20; rent-recovery bar still live. Appeared in 2 prior sweeps.
+
+**Stale deals** — thresholds applied: Contacted >10d = stale; Proposal >7d = stale; Meeting >5d = stale. Sourced backlog not tracked (awaiting first touch by design).
+
+- **Proposal (5):** Stanton — next_touch = today (0d, NOT stale by date but needs the call). Unnamed Commercial Lender / Conroy — delivery-blocked (compute gap, cannot deliver 50k leads/mo on current hardware); cannot advance without hardware commitment or deposit. Brown Harris Stevens NJ - Hoboken — stage discrepancy from 11-06 log persists (see Signals); 63d+ since last real activity. Sawyer Smith — unnamed, cannot advance.
+- **Meeting (1):** EFK Group — 11-06 log confirmed disqualified ("via /pipeline board · disqualified"); deals.json not updated, board still shows EFK at Meeting(1). Data cleanup needed: set stage=lost in deals.json.
+- **Contacted (250):** Entire pool stale (10d+ threshold). Most recent: Silversons Realty LLC, Homes By Mara Realty, John Savoretti Realty (routed + drafted 11-05, email not confirmed sent — <3d, edge case). Structural gap: follow-up discipline is the lever.
+
+**Signal changes (since 2026-11-06 sweep):**
+
+1. **EFK Group** (deals.json shows meeting; log.csv 2026-11-06) — fragment: "stage-change,lost,meeting,bmw:2026-08-27-njny-ai-investment-signal,via /pipeline board · disqualified." Confirmed disqualified on the /pipeline board. Board still shows meeting:1 because deals.json not updated. ACTION: set stage=lost manually.
+
+2. **Brown Harris Stevens NJ - Hoboken** (deals.json shows proposal) — two conflicting log.csv entries on 2026-11-06: (a) "stage-change,lost,meeting — disqualified"; (b) "stage-change,meeting,proposal — via /pipeline board." Net per final entry: restored to meeting. Board shows BHS in proposal(5). Data inconsistency persists for a 2nd sweep. No logged dial attempt since 10-04 dispatches. Last real activity: 2026-08-20 warm convo with Richard Woodhold (pain named, proposal never sent). Now 79d stale. ACTION: confirm stage in deals.json and either call Richard Woodhold 551-655-4130 to test pulse, or log terminal.
+
+3. **Stanton Company REALTORS** (proposal) — log 2026-11-05 fragment: "next_touch overdue 11-03 advanced to 11-07; Stanton trial scope drafted." Trial scope exists; next_touch = today. This is the call.
