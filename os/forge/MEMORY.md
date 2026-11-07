@@ -211,6 +211,20 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
     - ultron's fix: a `queue draft` CLI verb running a headless child with no tools and no MCP, the one record inlined by client_ref, the reply parsed strictly, the seat seeing only a hash. Ultron: specifying Read/Grep/Glob was its own error.
     - P3s: F-3 `\\?\` path spelling; N-2 variation selectors, Hangul fillers and the braille blank survive; N-3 the pins skip stepup.py and denylist.mjs; N-4 token age checked only at start; plus print when stepup fails to load, and budget state in `check`.
     - The installed CLI has --tools, --strict-mcp-config, --bare, --setting-sources and --no-session-persistence, so the fix is buildable.
+  - 67/67 mutants caught on afbac7ba, with no timeouts, after the lock fix.
+  - KENNETH 11-07, his answers:
+    - Build N-1's fix.
+    - Record = the contact file areas/network/contacts/<client_ref or slug(to)>.md.
+    - HOLD the JARVIS install (JARVIS confirmed it was never installed and it's waiting).
+    - "The connector should connect to Jarvis and all the OS's".
+  - N-1 PASS IN PROGRESS. DONE in server.py:
+    - Lanes for all 6 OSes; tasks and notes are CAPTURE only (the seat sees ids; Kenneth reads the text in Muse via task_status).
+    - `queue draft` runs a no-tools headless child via run_drafter: `--tools ""`, `--strict-mcp-config`, an empty mcp.json, `--setting-sources ""`, an empty cwd, child_env, model claude-sonnet-5, num_turns==1 enforced. The prompt is drafter-prompt.md.
+    - The reply is parsed strictly (TO/SUBJECT/BODY or FAIL), and TO must be ⊆ the record's addresses. The claim, submit-email and submit-proposal CLI verbs are removed. muse-drafter.agent.md is deleted.
+    - The P3s: N-2 (variation selectors etc.), N-3 (pins add stepup.py, denylist.mjs, drafter-prompt.md), N-4 (token expiry per request), F-3 (the `\\?\` spelling); plus approvals-off is printed and audited, and `check` shows the budget.
+  - The probe showed `--bare` breaks the login ("Not logged in"), so it isn't used. The probe child: 3.8 s, about $0.002, TOOLS NONE, can't read files.
+  - Unit 113/113. e2e was edited for the real drafter (about 5 Sonnet calls) but NOT RUN yet. 79 mutants apply.
+  - NEXT: run e2e; run the mutants (the new n1a-n1h, n2, n3, n4, f3b, plus the re-anchored c01, c06, d1, sd1); re-pin; rewrite the routed briefs (TORQUE, OUTCRY, plus new PRISM, BALLAST and JARVIS drain = `queue list` / `queue draft` / release / staged / done); a REGATE-2 brief; then ultron.
   - Kenneth 11-07: "jarvis install it". The muse-drafter install was routed to jarvis-fa (SendMessage delivered, not yet read), without waiting for the re-gate.
   - Lesson: a mutant TIMEOUT is not "caught". Re-run it alone with per-test output (scratchpad diag_mutant.py), then chase the hang: here it was a real bug.
   - Lesson: mutants.py's copy must sit at <tmp>/code/os/forge/muse-mcp/. The old <tmp>/a/b made CODE_ROOT the system temp dir, so the new state-dir guard failed the control.

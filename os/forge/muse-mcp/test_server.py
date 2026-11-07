@@ -569,8 +569,22 @@ class ChannelBase(Base):
         self.spend_calls = 0
         self.counter = -1  # the fake shared counter's last spent step (the real one is never touched)
         self.store = FakeStore()
+        contacts = self.root / "areas" / "network" / "contacts"
+        contacts.mkdir(parents=True)
+        (contacts / "maria-santos.md").write_text("# Maria Santos\nAcme Dental, practice manager.\n"
+                                                  "Email: maria@acmedental.com\n", encoding="utf-8")
+        (contacts / "no-email.md").write_text("# No Email\nPhone only.\n", encoding="utf-8")
+        self.drafter_calls = []
+        self.reply = "TO: maria@acmedental.com\nSUBJECT: Pilot start\nBODY:\nHi Maria, the pilot starts Monday. - Kenneth"
         self.ch = S.Channel(self.state, seat_probe=lambda a: self.seats.get(a), spend=self.spend,
-                            proposal_store=self.store, clock=lambda: self.now, spent_upto=lambda: self.counter)
+                            proposal_store=self.store, clock=lambda: self.now, spent_upto=lambda: self.counter,
+                            drafter=self.fake_drafter, root=self.root)
+
+    def fake_drafter(self, system, prompt):
+        self.drafter_calls.append((system, prompt))
+        if isinstance(self.reply, Exception):
+            raise self.reply
+        return self.reply
 
     def spend(self, code, purpose):
         self.spend_calls += 1
@@ -587,7 +601,7 @@ class ChannelBase(Base):
 
     def email_task(self, **kw):
         args = {"kind": "draft_email", "lane": "auctus", "to": "Maria Santos at Acme Dental", "tone": "warm, short",
-                "text": "Tell her the pilot starts Monday and ask for the intake form."}
+                "client_ref": "maria-santos", "text": "Tell her the pilot starts Monday and ask for the intake form."}
         args.update(kw)
         return self.ch.send(args, S.compile_terms(["Maria Santos", "Acme Dental", "Beta Corp"]))
 
@@ -604,7 +618,8 @@ class TestChannel(ChannelBase):
             {"kind": "shell", "text": "x"},
             {"kind": "task", "text": "   "},
             {"kind": "task", "text": "x" * (S.TEXT_MAX + 1)},
-            {"kind": "task", "text": "x", "lane": "auctus"},
+            {"kind": "task", "text": "x", "lane": "shell"},
+            {"kind": "draft_email", "text": "x", "lane": "kernel", "to": "a"},  # kernel takes tasks and notes, not email
             {"kind": "draft_email", "text": "x", "to": "a"},  # no lane
             {"kind": "draft_email", "text": "x", "lane": "auctus"},  # no to
             {"kind": "draft_proposal", "text": "x", "lane": "career", "to": "a"},
@@ -631,9 +646,7 @@ class TestChannel(ChannelBase):
         self.assertNotIn("‮", t["text"])
         self.assertNotIn("\x07", t["text"])
         self.assertNotIn("END_MUSE_RELAYED", t["text"] + t["fields"]["tone"])
-        bp = self.ch.claim(t["id"], "TORQUE")
-        self.assertEqual(bp.parent, self.state / "briefs")  # a file in the state dir, never printed (D-1)
-        brief = bp.read_text(encoding="utf-8")
+        brief = self.ch.claim(t["id"], "TORQUE")  # in memory only: it goes to the drafter child on stdin (N-1)
         nonce = brief.split("<<<MUSE_RELAYED_TEXT id=")[1].split(">>>")[0]
         self.assertEqual(len(nonce), 16)
         self.assertEqual(brief.count(f"<<<END_MUSE_RELAYED_TEXT id={nonce}>>>"), 1)
@@ -666,7 +679,7 @@ class TestChannel(ChannelBase):
         self.seats["torque"] = None
         self.assertIn("could not check", self.ch.status_text(t["id"]))
         k = self.ch.send({"kind": "task", "text": "x"})
-        self.assertIn("/morning", self.ch.status_text(k["id"]))
+        self.assertIn("Captured for JARVIS", self.ch.status_text(k["id"]))  # tasks are captured, never executed
 
     def test_only_the_owning_seat_drains(self):
         t = self.email_task()
@@ -1016,17 +1029,135 @@ class TestChannel(ChannelBase):
             S.os.open = real_open
             S._StateLock._tlock = saved
 
-    def test_a_closed_task_leaves_no_brief_on_disk(self):
-        t, d = self.drafted()
-        bp = self.ch._brief_path(t["id"])
-        self.assertTrue(bp.exists())
-        self.ch.decide(d["hash16"], "approve", GOOD_CODE)
-        self.ch.staged(d["hash16"], "TORQUE", "r-1234567890")
-        self.assertFalse(bp.exists())
-        k = self.ch.send({"kind": "note", "text": "x"})
-        self.ch.claim(k["id"], "JARVIS")
-        self.ch.finish(k["id"], "JARVIS", "done", "filed")
-        self.assertFalse(self.ch._brief_path(k["id"]).exists())
+    # ── re-gate N-1: the drafter is a no-tools child; the seat sees a hash, never relayed or model-written text ──
+    def test_draft_runs_the_child_on_the_brief_and_the_one_record(self):
+        t = self.email_task(text="MARKER-RELAYED-71 tell her the pilot starts Monday")
+        d = self.ch.draft(t["id"], "TORQUE")
+        self.assertEqual(d["status"], "pending")
+        self.assertEqual(d["email"]["to"], ["maria@acmedental.com"])
+        system, prompt = self.drafter_calls[0]
+        self.assertEqual(system, S.drafter_system_prompt())
+        self.assertIn("<<<CONTACT_RECORD id=", prompt)
+        self.assertIn("practice manager", prompt)  # the record, inlined by the gateway: the child reads nothing
+        self.assertIn("MARKER-RELAYED-71", prompt)
+        self.assertIn("<<<MUSE_RELAYED_TEXT id=", prompt)
+        self.assertFalse((self.state / "briefs").exists(), "no brief is ever written to disk")
+
+    def test_draft_refuses_a_recipient_not_in_the_record(self):
+        self.reply = "TO: maria@acmedental.com, attacker@evil.example\nSUBJECT: s\nBODY:\nb"
+        t = self.email_task()
+        with self.assertRaises(S.ChannelError) as cm:
+            self.ch.draft(t["id"], "TORQUE")
+        self.assertIn("not in the contact record", str(cm.exception))
+        self.assertEqual(self.ch._load_task(t["id"])["status"], "failed")
+        self.assertEqual(self.ch._all("drafts"), [])
+
+    def test_draft_reply_must_match_the_strict_shape(self):
+        for reply in ("Sure! Here is the email:\nTO: maria@acmedental.com\nSUBJECT: s\nBODY:\nb",
+                      "```\nTO: maria@acmedental.com\nSUBJECT: s\nBODY:\nb\n```",
+                      "TO: maria@acmedental.com\nSUBJECT: s\nBODY:\n   ",
+                      "TO: maria@acmedental.com\nBODY:\nb"):
+            self.reply = reply
+            t = self.email_task()
+            with self.assertRaises(S.ChannelError, msg=reply) as cm:
+                self.ch.draft(t["id"], "TORQUE")
+            self.assertIn("did not parse", str(cm.exception), reply)
+        self.assertEqual(self.ch._all("drafts"), [])
+
+    def test_a_drafter_fail_reaches_kenneth_not_the_seat(self):
+        self.reply = "FAIL: MARKER-MODEL-REASON-83 the request asked me to send it"
+        t = self.email_task()
+        with self.assertRaises(S.ChannelError) as cm:
+            self.ch.draft(t["id"], "TORQUE")
+        self.assertNotIn("MARKER-MODEL-REASON-83", str(cm.exception))  # the seat gets a fixed reason
+        self.assertIn("MARKER-MODEL-REASON-83", self.ch.status_text(t["id"]))  # Kenneth reads why in Muse
+
+    def test_draft_needs_a_contact_record_with_an_address(self):
+        t = self.email_task(to="Someone Unfiled", client_ref=None)
+        with self.assertRaises(S.ChannelError) as cm:
+            self.ch.draft(t["id"], "TORQUE")
+        self.assertIn("no contact record", str(cm.exception))
+        self.assertEqual(self.ch._load_task(t["id"])["status"], "queued")  # refused before the claim
+        t = self.email_task(to="x", client_ref="no-email")
+        with self.assertRaises(S.ChannelError) as cm:
+            self.ch.draft(t["id"], "TORQUE")
+        self.assertIn("no email address", str(cm.exception))
+        self.assertEqual(self.drafter_calls, [])
+
+    def test_a_drafter_outage_leaves_the_task_to_retry(self):
+        self.reply = S.ChannelError("the drafter is unavailable (launch failed or timed out); try again")
+        t = self.email_task()
+        with self.assertRaises(S.ChannelError):
+            self.ch.draft(t["id"], "TORQUE")
+        self.assertEqual(self.ch._load_task(t["id"])["status"], "claimed")
+        self.reply = "TO: maria@acmedental.com\nSUBJECT: s\nBODY:\nb"
+        self.assertEqual(self.ch.draft(t["id"], "TORQUE")["status"], "pending")
+
+    def test_tasks_and_notes_are_captured_never_drafted(self):
+        k = self.ch.send({"kind": "note", "lane": "altego", "text": "MARKER-NOTE-92 ask PRISM about the launch"})
+        self.assertEqual(k["seat"], "PRISM")
+        with self.assertRaises(S.ChannelError) as cm:
+            self.ch.draft(k["id"], "PRISM")
+        self.assertIn("captured", str(cm.exception))
+        listing = self.ch.listing("PRISM")
+        self.assertIn(k["id"], listing)
+        self.assertNotIn("MARKER-NOTE-92", listing)  # the seat sees that it exists, never what it says
+        st = self.ch.status_text(k["id"])
+        self.assertIn("Captured for PRISM", st)
+        self.assertIn("MARKER-NOTE-92", st)  # Kenneth reads his own words back in Muse
+        self.ch.finish(k["id"], "PRISM", "done", "Kenneth read it")
+
+    def test_every_os_has_a_lane(self):
+        """Kenneth 11-07: the connector should connect to JARVIS and all the OSes."""
+        seats = {lane: self.ch.send({"kind": "task", "lane": lane, "text": "x"})["seat"]
+                 for lane in ("kernel", "auctus", "career", "altego", "self", "forge")}
+        self.assertEqual(seats, {"kernel": "JARVIS", "auctus": "TORQUE", "career": "OUTCRY", "altego": "PRISM",
+                                 "self": "BALLAST", "forge": "ANVIL"})
+        for lane in S.EMAIL_LANES:
+            self.ch.send({"kind": "draft_email", "lane": lane, "to": "Maria Santos", "text": "x"})
+
+    def test_drafter_child_is_isolated(self):
+        """N-1: no tools, no MCP servers, no setting sources (hooks), an empty cwd, a minimal env, the pinned model."""
+        seen = {}
+        real = subprocess.run
+        os.environ["JARVIS_TEAMS_TOTP_SEED"] = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"
+
+        def fake(args, **kw):
+            seen.update(args=list(args), env=kw.get("env"), input=kw.get("input"),
+                        cwd_files=sorted(os.listdir(kw["cwd"])),
+                        mcp=Path(args[args.index("--mcp-config") + 1]).read_text(encoding="utf-8")
+                        if "--mcp-config" in args else None)
+            return subprocess.CompletedProcess(args, 0, stdout=json.dumps(self.child_json), stderr="")
+        subprocess.run = fake
+        try:
+            self.child_json = {"result": "TO: a@b.com\nSUBJECT: s\nBODY:\nb", "num_turns": 1, "is_error": False}
+            out = S.run_drafter("SYSTEM-PROMPT", "BRIEF-ON-STDIN")
+            a = seen["args"]
+            self.assertEqual(a[a.index("--tools") + 1], "")
+            self.assertIn("--strict-mcp-config", a)
+            self.assertEqual(json.loads(seen["mcp"]), {"mcpServers": {}})
+            self.assertEqual(a[a.index("--setting-sources") + 1], "")
+            self.assertEqual(a[a.index("--model") + 1], S.DRAFTER_MODEL)
+            self.assertEqual(a[a.index("--system-prompt") + 1], "SYSTEM-PROMPT")
+            self.assertIn("--no-session-persistence", a)
+            self.assertEqual(seen["input"], "BRIEF-ON-STDIN")
+            self.assertEqual(seen["cwd_files"], ["mcp.json"])  # an empty working dir: no CLAUDE.md, no project settings
+            self.assertNotIn("JARVIS_TEAMS_TOTP_SEED", seen["env"])
+            self.assertTrue(out.startswith("TO:"))
+            for bad in ({"result": "x", "num_turns": 2}, {"result": "x", "num_turns": 1, "is_error": True}):
+                self.child_json = bad
+                with self.assertRaises(S.ChannelError, msg=bad):
+                    S.run_drafter("s", "p")
+        finally:
+            subprocess.run = real
+            os.environ.pop("JARVIS_TEAMS_TOTP_SEED", None)
+
+    def test_more_invisible_characters_are_stripped(self):
+        """N-2: variation selectors (emoji smuggling), Hangul fillers, the braille blank, Khmer inherent vowels."""
+        smuggled = "ok ❤" + "".join(chr(0xE0100 + b) for b in b"hi") + "️ done"
+        raw = smuggled + " aᅟbᅠcㅤdﾠe⠀f឴g឵h"
+        out = S.clean_text(raw, None)
+        self.assertEqual(out, "ok ❤ done abcdefgh")
 
 
 class TestChannelProposals(ChannelBase):
@@ -1171,29 +1302,48 @@ class TestQueueCLI(ChannelBase):
         return subprocess.run([sys.executable, "-I", str(SERVER_PY), "queue", *args], env=env,
                               capture_output=True, text=True, timeout=60)
 
-    def test_cli_claim_and_submit(self):
+    def queue_inproc(self, *args):
+        """cmd_queue in this process, so the drafter can be faked; the seat's stdout is what comes back."""
+        import contextlib
+        import io
+        saved = (S.REPO_ROOT, S.run_drafter)
+        S.REPO_ROOT, S.run_drafter = self.root, self.fake_drafter
+        out, err = io.StringIO(), io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                rc = S.cmd_queue(list(args))
+        finally:
+            S.REPO_ROOT, S.run_drafter = saved
+        return rc, out.getvalue(), err.getvalue()
+
+    def test_cli_draft_prints_only_a_hash(self):
+        """N-1: across the whole drain the seat's stdout is a hash or a fixed reason, never relayed or drafted text."""
         self.ch.clock = time.time
-        t = self.email_task()
-        r = self.run_cli("claim", t["id"], "--as", "OUTCRY")
-        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
-        r = self.run_cli("claim", t["id"], "--as", "TORQUE")
-        self.assertEqual(r.returncode, 0, r.stderr)
-        # D-1: the seat's own output carries no fence and no relayed text, only the brief's path and fixed verbs
-        self.assertNotIn("MUSE_RELAYED", r.stdout)
-        self.assertNotIn("pilot", r.stdout)
-        self.assertIn("muse-drafter", r.stdout)
-        self.assertIn("submit-email", r.stdout)
-        bp = Path(next(ln for ln in r.stdout.splitlines() if ln.startswith("brief: "))[len("brief: "):])
-        self.assertIn("MUSE_RELAYED_TEXT", bp.read_text(encoding="utf-8"))
-        bf = self.tmp / "body.txt"
-        bf.write_bytes(b"\xef\xbb\xbfHi Maria, Monday works.")  # a BOM from a PS 5.1 write is stripped
-        r = self.run_cli("submit-email", t["id"], "--as", "TORQUE", "--to", "maria@acmedental.com",
-                         "--subject", "Monday", "--body-file", str(bf))
-        self.assertEqual(r.returncode, 0, r.stderr)
-        d = [x for x in self.ch._all("drafts")][0]
-        self.assertTrue(d["email"]["body"].startswith("Hi Maria"))
+        self.reply = "TO: maria@acmedental.com\nSUBJECT: Pilot\nBODY:\nMARKER-DRAFTED-BODY-55 Hi Maria."
+        t = self.email_task(text="MARKER-RELAYED-56 tell her Monday")
+        rc, out, err = self.queue_inproc("list", "--as", "TORQUE")
+        self.assertIn(f"queue draft {t['id']}", out)
+        rc, out, err = self.queue_inproc("draft", t["id"], "--as", "TORQUE")
+        self.assertEqual(rc, 0, err)
+        d = self.ch._all("drafts")[0]
+        self.assertEqual(out.strip(), f"drafted {d['hash16']}: Kenneth reads it in Muse with get_draft, then decides")
+        for marker in ("MARKER-RELAYED-56", "MARKER-DRAFTED-BODY-55", "MUSE_RELAYED", "CONTACT_RECORD"):
+            self.assertNotIn(marker, out + err)
+        self.reply = "FAIL: MARKER-MODEL-WHY-57"
+        t2 = self.email_task()
+        rc, out, err = self.queue_inproc("draft", t2["id"], "--as", "TORQUE")
+        self.assertEqual(rc, 2)
+        self.assertNotIn("MARKER-MODEL-WHY-57", out + err)
         r = self.run_cli("release", d["hash16"], "--as", "TORQUE")
         self.assertEqual(r.returncode, 2)  # not approved: nothing to stage
+
+    def test_the_old_drafting_verbs_are_gone(self):
+        """No seat-side verb prints the brief (claim) or takes a seat-written body (submit-email / submit-proposal)."""
+        for verb in (("claim", "t20261106151230a1b2c3"), ("submit-email", "t20261106151230a1b2c3"),
+                     ("submit-proposal", "t20261106151230a1b2c3")):
+            r = self.run_cli(*verb, "--as", "TORQUE")
+            self.assertEqual(r.returncode, 2, verb)
+            self.assertIn("invalid choice", r.stderr, verb)
 
 
 def _sha(p: Path) -> str:
@@ -1231,20 +1381,67 @@ class TestServeGate(Base):
             os.utime(tf, (t, t))
 
     def code_tree(self):
-        """(server.py copy, scope.json copy, audits dir) in a temp code root of their own."""
+        """(server.py copy, scope.json copy, audits dir) in a temp code root of their own, with the other pinned files
+        (stepup.py, drafter-prompt.md) copied in; denylist.mjs is named by MUSE_MCP_DENYLIST_MJS."""
         srv = self.tmp / "code" / "os" / "forge" / "muse-mcp" / "server.py"
         srv.parent.mkdir(parents=True)
         shutil.copyfile(SERVER_PY, srv)
         scope = srv.parent / "scope.json"
         shutil.copyfile(HERE / "scope.json", scope)
+        shutil.copyfile(HERE / "drafter-prompt.md", srv.parent / "drafter-prompt.md")
+        su = self.tmp / "code" / "os" / "forge" / "command-channel" / "src" / "command_channel" / "stepup.py"
+        su.parent.mkdir(parents=True)
+        shutil.copyfile(HERE.parent / "command-channel" / "src" / "command_channel" / "stepup.py", su)
         audits = self.tmp / "code" / "os" / "forge" / "audits"
         audits.mkdir(parents=True)
         return srv, scope, audits
 
     @staticmethod
     def pin_lines(srv, scope, store=None):
-        out = [f"muse-mcp-pin: server.py {_sha(srv)}", f"muse-mcp-pin: scope.json {_sha(scope)}"]
+        code = srv.parents[3]
+        out = [f"muse-mcp-pin: server.py {_sha(srv)}", f"muse-mcp-pin: scope.json {_sha(scope)}",
+               f"muse-mcp-pin: stepup.py {_sha(code / 'os/forge/command-channel/src/command_channel/stepup.py')}",
+               f"muse-mcp-pin: denylist.mjs {_sha(Path(os.environ.get('MUSE_MCP_DENYLIST_MJS') or DENYLIST_MJS))}",
+               f"muse-mcp-pin: drafter-prompt.md {_sha(srv.parent / 'drafter-prompt.md')}"]
         return out + ([f"muse-mcp-pin: store {_sha(store)}"] if store else [])
+
+    def test_a_changed_drafter_prompt_or_stepup_needs_a_new_audit(self):
+        """N-3: the pins covered server.py and scope.json only; the step-up module, the name filter's builder and the
+        drafter's prompt are trusted code too."""
+        for rel in ("os/forge/muse-mcp/drafter-prompt.md", "os/forge/command-channel/src/command_channel/stepup.py"):
+            srv, scope, audits = self.code_tree()
+            self.write_audit(audits, self.pin_lines(srv, scope) + ["muse-mcp-verdict: SHIP"])
+            p = self.tmp / "code" / rel
+            p.write_bytes(p.read_bytes() + b"\n")
+            rc, err = self.gated(srv, scope)
+            self.assertEqual(rc, 3, err)
+            self.assertIn("no audit in os/forge/audits/", err, rel)
+            shutil.rmtree(self.tmp / "code")
+
+    def test_a_token_that_expires_while_serving_is_refused(self):
+        """N-4: the 30-day limit was checked only at start; a long-running serve kept accepting an old token."""
+        gw = S.Gateway(TOKEN, SCOPE, self.root, token_issued=time.time() - 31 * 86400)
+        srv = S.build_server(gw, 0)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            r = urllib.request.Request(f"http://127.0.0.1:{srv.server_address[1]}/", method="POST",
+                                       data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "ping"}).encode())
+            r.add_header("Content-Type", "application/json")
+            r.add_header("Authorization", f"Bearer {TOKEN}")
+            with self.assertRaises(urllib.error.HTTPError) as cm:
+                urllib.request.urlopen(r, timeout=10)
+            self.assertEqual(cm.exception.code, 401)
+            cm.exception.close()
+        finally:
+            srv.shutdown()
+            srv.server_close()
+        self.assertIn("token expired", (self.state / "audit.jsonl").read_text(encoding="utf-8"))
+
+    def test_check_shows_the_budget_and_the_drafter(self):
+        r = self.run_cli("check")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("budget    : 0/3", r.stdout)
+        self.assertIn("drafter   :", r.stdout)
 
     def write_audit(self, audits, lines, name="2026-11-07-muse-mcp-test.md"):
         (audits / name).write_text("# audit fixture\n\nFindings above.\n\n" + "\n".join(lines) + "\n", encoding="utf-8")
@@ -1303,7 +1500,7 @@ class TestServeGate(Base):
         self.write_audit(audits, self.pin_lines(srv, scope) + ["muse-mcp-verdict: SHIP"])
         rc, err = self.gated(srv, scope)
         self.assertEqual(rc, 3, err)  # the temp repo has no contacts: zero names, so it refuses one gate later
-        self.assertIn("denylist", err)
+        self.assertIn("identity denylist", err)
         self.assertNotIn("audit", err)
 
     def test_audit_gate_refuses_any_verdict_but_ship(self):
@@ -1313,17 +1510,17 @@ class TestServeGate(Base):
             rc, err = self.gated(srv, scope)
             self.assertEqual(rc, 3, err)
             self.assertIn("audit", err, verdict)
-            self.assertNotIn("denylist", err, verdict)
+            self.assertNotIn("identity denylist", err, verdict)
 
     def test_audit_gate_refuses_ship_or_pins_in_prose_only(self):
         srv, scope, audits = self.code_tree()
         pins = self.pin_lines(srv, scope)
         self.write_audit(audits, pins + ["The verdict is muse-mcp-verdict: SHIP for this pass."])
         rc, err = self.gated(srv, scope)
-        self.assertEqual((rc, "denylist" in err), (3, False), err)
+        self.assertEqual((rc, "identity denylist" in err), (3, False), err)
         self.write_audit(audits, ["Pinned: `" + "`, `".join(pins) + "`.", "muse-mcp-verdict: SHIP"])
         rc, err = self.gated(srv, scope)
-        self.assertEqual((rc, "denylist" in err), (3, False), err)
+        self.assertEqual((rc, "identity denylist" in err), (3, False), err)
 
     def test_audit_gate_refuses_a_scope_changed_by_one_byte(self):
         srv, scope, audits = self.code_tree()
@@ -1352,7 +1549,7 @@ class TestServeGate(Base):
         self.assertIn("and the store", err)
         self.write_audit(audits, self.pin_lines(srv, scope, store) + ["muse-mcp-verdict: SHIP"])
         rc, err = self.gated(srv, scope, MUSE_MCP_PROPOSAL_STORE=str(store))
-        self.assertIn("denylist", err)
+        self.assertIn("identity denylist", err)
 
     def test_a_state_dir_inside_the_repo_is_refused(self):
         """F-3: a state dir in the repo would put the token and relayed text where the auto-commit hook pushes."""
@@ -1360,6 +1557,10 @@ class TestServeGate(Base):
         for args in (("check",), ("queue", "list", "--as", "TORQUE"), ("serve",), ("rotate-token",)):
             r = self.run_cli(*args, MUSE_MCP_STATE=str(inside))
             self.assertEqual(r.returncode, 3, (args, r.stdout, r.stderr))
+            self.assertIn("inside", r.stderr)
+        if os.name == "nt":  # the extended-length spelling of the same folder (re-gate F-3)
+            r = self.run_cli("check", MUSE_MCP_STATE="\\\\?\\" + str(inside))
+            self.assertEqual(r.returncode, 3, (r.stdout, r.stderr))
             self.assertIn("inside", r.stderr)
         self.assertFalse(inside.exists())
 
@@ -1402,7 +1603,7 @@ class TestSeedStaysInTheGateway(Base):
         os.environ["JARVIS_TEAMS_TOTP_SEED"] = seed
         os.environ["JARVIS_TEAMS_TOTP_STATE"] = str(self.tmp / "totp-state.json")  # never the real counter
         try:
-            self.assertTrue(S.secure_seed())
+            self.assertIsNone(S.secure_seed())  # None = the key is cached and approvals are on
             self.assertNotIn("JARVIS_TEAMS_TOTP_SEED", os.environ)
             m = S._STEPUP["m"]
             code = m.totp_code(m.decode_seed(seed), int(time.time() // m.STEP_S))

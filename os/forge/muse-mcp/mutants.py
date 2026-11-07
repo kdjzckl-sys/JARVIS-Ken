@@ -41,13 +41,13 @@ MUTANTS = [
      "stale = [s for s, t0 in self._live.items() if now - t0 > self._deadline]", "stale = []"),
     # v3 intake: Muse-borne text is untrusted data (condition 3)
     ("c01", "invisible characters kept (zero-width, bidi, tags, soft hyphen)",
-     'return "".join(ch for ch in t if unicodedata.category(ch) != "Cf" and ch not in _INVISIBLE_EXTRA)', "return t"),
+     'return "".join(ch for ch in t if unicodedata.category(ch) != "Cf" and not _invisible_extra(ch))', "return t"),
     ("c02", "fence forgery not neutralized", 't = _FENCE_FORGERY.sub("[fence-marker-removed]", t)', "t = t"),
     ("c03", "no datamarking", 'return re.sub(r"[ \\t]+", DATAMARK, text)', "return text"),
     ("c04", "control characters kept",
      't = "".join(ch for ch in t if ch in "\\n\\t" or not (ord(ch) < 0x20 or 0x7F <= ord(ch) <= 0x9F))', "t = t"),
     ("c05", "no cap on open tasks", "if open_n >= MAX_OPEN_TASKS:", "if False:"),
-    ("c06", "a task can claim a drafting lane", 'if lane not in (None, "kernel"):', "if False:"),
+    ("c06", "a task can name a lane that doesn't exist", "elif lane not in LANES:", "elif False:"),
     ("c07", "any seat drains any lane", 'if by != rec.get("seat"):', "if False:"),
     ("c08", "allowed names uncapped", "allow = allow[:MAX_ALLOW_TERMS]", "allow = allow"),
     ("c09", "get_draft shows every name", "if m.group(0).lower() in keep:", "if True:"),
@@ -111,14 +111,15 @@ MUTANTS = [
      'out, is_err = f"blocked by the egress filter ({\', \'.join(blocked)})", True'),
     ("cx1", "deny name parts on the file name only", 'for comp in p.split("/"):', 'for comp in p.split("/")[-1:]:'),
     ("cx2", "memory.md / inbox.md not denied", "if p in DENY_EXACT:", "if False:"),
-    ("d1", "claim prints the relayed text to the seat", 'print(f"brief: {bp}")', 'print(bp.read_text(encoding="utf-8"))'),
+    ("d1", "draft prints the drafted body to the seat",
+     "print(f\"drafted {d['hash16']}: Kenneth reads it in Muse with get_draft, then decides\")", 'print(d["email"]["body"])'),
     ("d2", "email body keeps invisible characters", 'body = strip_invisible(body.replace("\\r\\n", "\\n"))',
      'body = body.replace("\\r\\n", "\\n")'),
     ("d3", "text cap checked before NFKC (truncates)", "body = clean_text(text, None)  #", "body = clean_text(text, TEXT_MAX)  #"),
     ("e1", "an unspent step is accepted at release", 'if fields["step"] > upto:', "if False:"),
     ("f1", "string arguments audited verbatim", 'return f"<{len(str(args))} chars, not an object>"', "return str(args)[:200]"),
-    ("sd1", "the seed stays in serve's environment", '    os.environ.pop("JARVIS_TEAMS_TOTP_SEED", None)\n    return have\n',
-     "    return have\n"),
+    ("sd1", "the seed stays in serve's environment", '    os.environ.pop("JARVIS_TEAMS_TOTP_SEED", None)\n    return why\n',
+     "    return why\n"),
     ("sd2", "node inherits the full environment", "env = child_env(DL_MJS=str(DENYLIST_MJS), DL_ROOT=str(root))",
      "env = dict(os.environ, DL_MJS=str(DENYLIST_MJS), DL_ROOT=str(root))"),
     ("f3", "a state dir inside the repo is allowed", "        if bad_state:\n", "        if False:\n"),
@@ -128,6 +129,25 @@ MUTANTS = [
      "        except ZeroDivisionError:\n            # Any error here must give the in-process lock back."),
     ("lk2", "a delete-pending lock file isn't retried", "except (FileExistsError, PermissionError):",
      "except FileExistsError:"),
+    # re-gate 2026-11-07 (os/forge/audits/2026-11-07-muse-mcp-v3-regate.md): N-1 the no-tools drafter child, N-2..N-4, F-3
+    ("n1a", "the drafter child gets tools", '"--tools", "",', '"--tools", "default",'),
+    ("n1b", "the drafter child loads MCP servers", '"--strict-mcp-config", "--mcp-config", str(mcp),', ""),
+    ("n1c", "the drafter child loads settings (hooks)", '"--setting-sources", "",', ""),
+    ("n1d", "a multi-turn child reply is accepted", 'if j.get("num_turns") != 1:', "if False:"),
+    ("n1e", "recipients aren't checked against the record", "if not rcpts or not all(a in addrs for a in rcpts):",
+     "if not rcpts:"),
+    ("n1f", "a model-written FAIL reason reaches the seat",
+     'raise ChannelError("the drafter declined; Kenneth sees why in Muse")',
+     'raise ChannelError("the drafter declined: " + m_fail.group("why"))'),
+    ("n1g", "notes get drafted", 'raise ChannelError("tasks and notes are captured as they are; nothing drafts them")',
+     "pass"),
+    ("n1h", "the child's reply shape isn't enforced", "        if not m:\n            self.finish(tid, by, \"failed\", \"the drafter's reply did not parse\")",
+     "        if False:\n            self.finish(tid, by, \"failed\", \"the drafter's reply did not parse\")"),
+    ("n2", "variation selectors / fillers kept",
+     "return 0xFE00 <= o <= 0xFE0F or 0xE0100 <= o <= 0xE01EF or o in _INVISIBLE_POINTS", "return o in (0x180E, 0x034F)"),
+    ("n3", "stepup.py isn't pinned", '"stepup.py": _sha_file(STEPUP_PY), ', ""),
+    ("n4", "token expiry not checked while serving", "if gw.token_expired():", "if False:"),
+    ("f3b", "the extended-length path spelling isn't undone", "        raw = raw[4:]\n", "        pass\n"),
 ]
 NEW_1107 = ["c01", "c41", "g1a", "g1b", "g1c", "g1d", "g1e", "a1", "a2", "a3", "b1", "cx1", "cx2", "d1", "d2", "d3", "e1",
             "f1", "sd1", "sd2", "f3", "lk1", "lk2"]
@@ -140,6 +160,7 @@ def run(code: str) -> tuple[int, str]:
         sp = Path(d) / "code" / "os" / "forge" / "muse-mcp" / "server.py"
         sp.parent.mkdir(parents=True)
         sp.write_text(code, encoding="utf-8")
+        (sp.parent / "drafter-prompt.md").write_bytes((HERE / "drafter-prompt.md").read_bytes())  # the child's prompt
         env = dict(os.environ, MUSE_MCP_SERVER_PY=str(sp),
                    MUSE_MCP_DENYLIST_MJS=str(REPO / "bin" / "revolver" / "lib" / "denylist.mjs"))
         try:
