@@ -24,8 +24,11 @@ export async function queueVersionTx(tx: Queryable, userId: string, now: Date): 
       order by d.id`,
     [userId, at, RECENT],
   );
+  // How many passes, and the newest one's state: a new pass always moves the count, even when two
+  // passes share a start time (the console's "Last read at" comes from the newest run).
   const run = await tx.query<{ id: string; status: string; finished_at: Date | string | null }>(
-    "select id, status, finished_at from keel.worker_runs where user_id = $1 order by started_at desc limit 1",
+    `select (select count(*) from keel.worker_runs where user_id = $1)::text as id, status, finished_at
+       from keel.worker_runs where user_id = $1 order by started_at desc limit 1`,
     [userId],
   );
   const conn = await tx.query<{ status: string | null; scopes: string[] | null }>(

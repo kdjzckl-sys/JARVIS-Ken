@@ -135,7 +135,13 @@ describe("the console's controls", () => {
     expect(h).toBeLessThan(a);
   });
   it("Approve says its consequence; the reason for a locked Approve is written beside it", () => {
-    expect(src).toContain("Opens Gmail. You press send.");
+    // Mail's consequence is per hand-off path (computer: Gmail; phone: the Gmail app or the mail app),
+    // written once in lib/copy.ts and picked by the console from the device's own path.
+    const copy = read(ROOT, "lib", "copy.ts");
+    expect(copy).toContain('"gmail-web": "Opens Gmail. You press send."');
+    expect(copy).toContain('"gmail-app": "Opens the Gmail app. You press send."');
+    expect(copy).toContain('"mail-app": "Opens your mail app. You press send."');
+    expect(src).toMatch(/: APPROVE_SUB_BY_PATH\[path\];/);
     expect(src).toContain("Opens the event in Google Calendar. You save it.");
     expect(src).toContain("Approve is ready a moment after a card opens.");
     expect(src).toMatch(/aria-describedby="decide-status"/);

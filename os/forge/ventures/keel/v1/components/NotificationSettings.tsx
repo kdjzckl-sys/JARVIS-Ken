@@ -12,6 +12,7 @@ import {
   pushSupport,
   subscriptionKeyMatches,
 } from "@/lib/client/device";
+import type { DeviceView } from "@/lib/push/devices";
 import type { NotificationPrefs, SwitchableKind } from "@/lib/push/notify";
 import { ShareGlyph } from "./InstallPrompt";
 import { Icon } from "./Icons";
@@ -46,15 +47,37 @@ async function send(url: string, method: string, body: unknown): Promise<Respons
   return fetch(url, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 }
 
+/** The same tag lib/push/devices.ts endpointTag() stores: sha256(endpoint), base64url, 16 characters. */
+async function endpointTag(endpoint: string): Promise<string | null> {
+  try {
+    const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(endpoint)));
+    let bin = "";
+    for (const b of d) bin += String.fromCharCode(b);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "").slice(0, 16);
+  } catch {
+    return null;
+  }
+}
+
+function fmtDate(iso: string, timeZone: string): string {
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone }).format(new Date(iso));
+}
+
 export function NotificationSettings({
   vapidPublicKey,
   initialPrefs,
   timeZone,
+  initialDevices = [],
 }: {
   vapidPublicKey: string | null;
   initialPrefs: NotificationPrefs;
   timeZone: string;
+  initialDevices?: DeviceView[];
 }) {
+  const [devices, setDevices] = useState<DeviceView[]>(initialDevices);
+  const [thisTag, setThisTag] = useState<string | null>(null);
+  const [devNote, setDevNote] = useState("");
+  const [removing, setRemoving] = useState<string | null>(null);
   const [device, setDevice] = useState<DeviceState>("checking");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -67,6 +90,16 @@ export function NotificationSettings({
   const [installed, setInstalled] = useState(false);
   const [ios, setIos] = useState(false);
 
+  const reloadDevices = useCallback(async () => {
+    try {
+      const res = await fetch("/api/push/devices", { cache: "no-store", headers: { accept: "application/json" } });
+      const body = (await res.json()) as { ok?: boolean; devices?: DeviceView[] };
+      if (body.ok && Array.isArray(body.devices)) setDevices(body.devices);
+    } catch {
+      /* the list on screen stays as it was */
+    }
+  }, []);
+
   const refresh = useCallback(async () => {
     setInstalled(isStandalone());
     setIos(isIos());
@@ -78,6 +111,7 @@ export function NotificationSettings({
     if (Notification.permission === "denied") return setDevice("denied");
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription();
+    setThisTag(sub ? await endpointTag(sub.endpoint) : null);
     if (sub && subscriptionKeyMatches(sub.options.applicationServerKey, vapidPublicKey) === "mismatch") {
       // Made under an older VAPID key (ultron D-3): every push to it is refused. Re-posting it would
       // reset its failure count forever, so drop it here and on the server, and say so.
@@ -125,6 +159,8 @@ export function NotificationSettings({
       }
       setDevice("on");
       setNote("Pushes are on for this device.");
+      setThisTag(await endpointTag(sub.endpoint));
+      void reloadDevices();
     } catch {
       setNote("This browser refused to turn pushes on. Pushes stay off here.");
     } finally {
@@ -143,10 +179,36 @@ export function NotificationSettings({
       }
       setDevice("off");
       setNote("Pushes are off for this device.");
+      setThisTag(null);
+      void reloadDevices();
     } catch {
       setNote("Couldn't reach Keel. Pushes may still be on here; try again.");
     } finally {
       setBusy(false);
+    }
+  }
+
+  /** Stop pushing to one device. For this device, also drop the browser's own subscription. */
+  async function removeDev(d: DeviceView) {
+    setRemoving(d.id);
+    setDevNote("");
+    try {
+      const res = await fetch(`/api/push/devices/${encodeURIComponent(d.id)}`, { method: "DELETE", headers: { "content-type": "application/json" } });
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
+      if (d.tag === thisTag) {
+        const reg = await navigator.serviceWorker?.ready;
+        const sub = await reg?.pushManager?.getSubscription();
+        await sub?.unsubscribe().catch(() => false);
+        setThisTag(null);
+        setDevice("off");
+        setNote("Pushes are off for this device.");
+      }
+      setDevNote(body.message ?? (res.ok ? "Removed." : "That device wasn't removed. Try again."));
+      await reloadDevices();
+    } catch {
+      setDevNote("Couldn't reach Keel. That device still gets pushes; try again.");
+    } finally {
+      setRemoving(null);
     }
   }
 
@@ -282,6 +344,46 @@ export function NotificationSettings({
           </div>
         )}
         {installed && <p className="set-note">Keel is installed on this device.</p>}
+      </section>
+
+      <section className="set-block" aria-labelledby="devices-title">
+        <h2 id="devices-title" className="set-title">
+          Devices
+        </h2>
+        <p className="set-line">
+          {devices.length === 0
+            ? "No device gets Keel's pushes yet. Turn pushes on from each phone or computer you want them on."
+            : `Keel pushes to ${devices.length === 1 ? "one device" : `${devices.length} devices`} on this account. Removing one stops its pushes; turn them on again from that device.`}
+        </p>
+        {devices.length > 0 && (
+          <ul className="dev-list">
+            {devices.map((d) => (
+              <li key={d.id} className="dev-row">
+                <span className="dev-main">
+                  <span className="dev-label">
+                    {d.label}
+                    {d.tag === thisTag && <span className="dev-this">This device</span>}
+                  </span>
+                  <span className="dev-when" style={{ display: "block" }}>
+                    Added {fmtDate(d.addedAt, timeZone)}. {d.lastUsedAt ? `Last push ${fmtDate(d.lastUsedAt, timeZone)}.` : "No push has reached it yet."}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-quiet"
+                  onClick={() => void removeDev(d)}
+                  disabled={removing !== null}
+                  aria-label={`Remove ${d.label}, added ${fmtDate(d.addedAt, timeZone)}`}
+                >
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="set-note" aria-live="polite">
+          {devNote}
+        </p>
       </section>
 
       <section className="set-block" aria-labelledby="kinds-title">

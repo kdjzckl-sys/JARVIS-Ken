@@ -33,7 +33,8 @@ describe("queue", () => {
     expect(q.pending).toHaveLength(6);
     // Oldest first: the 12-day-old Contoso nudge leads.
     expect(q.pending[0]!.kind).toBe("nudge");
-    expect(q.user).toEqual({ displayName: "Rae Calder", email: "rae@example.com" });
+    expect(q.user).toEqual({ displayName: "Rae Calder", email: "rae@example.com", timeZone: "America/New_York" });
+    expect(q.version).toMatch(/^[A-Za-z0-9_-]{22}$/);
     const move = q.pending.find((d) => d.kind === "calendar_move");
     expect(move?.context.day?.blocks.find((b) => b.role === "after")).toMatchObject({ start: 15, end: 16 });
     const injected = q.pending.find((d) => d.title === "Reply to Accounts Desk");

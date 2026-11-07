@@ -691,6 +691,43 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       ones. Next pass: with RAM/C: clear, run the script for real (small bounded batch, e.g. `--limit 10-25`,
       per its own design) against live ACRIS + HPD, confirm it writes to `var/bridge_signals_<date>.json` with
       counts-only on stdout (never a row), and only then check this item off.
+      **RAN LIVE FOR REAL, FOUND + FIXED A REAL BUG 2026-11-07 (stark):** lessons ledgers checked first --
+      both still absent, nothing to apply. Pre-flight ok throughout (RAM 2043-2577 MB free, floor 1500;
+      `Get-Volume -DriveLetter C` 4.71-9.53 GB free, well clear). Ran `scripts/discover_bridge_signals.py`
+      against the real network for the first time ever (five attempts, `--limit 10` and `--limit 25`):
+      every run completed end-to-end with counts-only JSON on stdout, never a row -- confirmed. NYC Open
+      Data's Socrata endpoint was flaky today: 4 of 5 attempts hit a transient HTTP 500/503 on either the
+      Master (`bnx9-e6tj`) or Parties (`636b-3b5g`) dataset mid-run. This is NOT a script bug -- both
+      `fetch_mtge_candidates` and `fetch_parties_by_doc` are deliberately tolerant (`_acris_soda`, fails open
+      to fewer candidates, by design, per their own docstrings: "a transport failure here just means fewer
+      candidates this run, not a wrong answer"), unlike the BBL-level lot-history/HPD fetches which fail
+      closed. Confirmed this distinction is real and correctly implemented, not a gap. One clean run
+      (`--limit 10`, no transient errors) scanned 10 real MTGE docs recorded in the last ~90 days citywide:
+      `prefilter_survivors == 0` -- an honest real-world zero (no PRIVATE_BRIDGE-lender + entity-borrower
+      candidate in that window), not a crash or a fabricated result.
+      While verifying this, nearly mistook a leftover `var/bridge_signals_2026-11-06.json` for genuine live
+      output -- traced it to a real bug: `scripts/test_discover_bridge_signals.py`'s two mutant cases
+      (`mutant`/`mutant2`, lines ~234/268) deliberately fire a signal and call `dbs.run()` with no explicit
+      `out_path`, so they wrote fixture rows (`BROADVIEW CAPITAL` / `999 FOURTH AVE LLC` / `DOC-5` -- fake
+      data) straight to the exact production default path real live runs use
+      (`var/bridge_signals_<TODAY>.json`), and never cleaned up. Fixed: added `_DEFAULT_OUT_PATH` + cleanup
+      before, after each firing mutant, and at the end of `main()`. Re-ran `python -m
+      scripts.test_discover_bridge_signals` (20/20 checks pass, `var/` confirmed empty after) and the full
+      12-suite regression via one `pytest` invocation (all green). Committed on `feat/bridge-radar` (`a66b8bd`,
+      worktree only -- main checkout at `Prop-Signal-AI` confirmed still on `goal/2026-10-28-masterpiece` via
+      `git worktree list`; push, merge and send all untouched).
+      **Item still stays unchecked:** the live script now has five real-network runs behind it with
+      verifiably correct behavior (counts-only stdout, tolerant degradation on transient Socrata errors,
+      fail-closed BBL-level guards untouched, no test contamination of the live output path), but no run has
+      yet produced `prefilter_survivors > 0`, so `var/bridge_signals_<date>.json` has never actually been
+      written from real ACRIS data -- only the fixture-driven write path is proven. Structural note for
+      Kenneth/next pass: `fetch_mtge_candidates` has no offset/pagination -- every run re-scans the SAME
+      newest-`N` MTGE docs citywide (ordered `recorded_datetime DESC`, `$limit` only), so re-running the
+      script today doesn't sample new candidates; a real hit depends on the citywide top-25 window
+      containing a PRIVATE_BRIDGE lender, which may take new filings landing over days, not more reruns right
+      now. Re-running repeatedly today would just re-hit the same ~25 docs (and hammer an already-flaky
+      Socrata endpoint) without improving the odds. Next pass: try again on a later day once new MTGE filings
+      have shifted the window, or raise this limitation to Kenneth if a larger/paginated sample is wanted.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
