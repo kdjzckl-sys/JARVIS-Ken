@@ -1,0 +1,18 @@
+---
+title: "StreamMemBench: Streaming Evaluation of Agent Memory for Future-Oriented Assistance"
+source: "https://arxiv.org/abs/2606.14571"
+author:
+published:
+created: 2026-11-06
+description:
+tags:
+  - "clippings"
+  - "auto-feed"
+---
+
+## StreamMemBench: Streaming Evaluation of Agent Memory for Future-Oriented Assistance
+
+_Auto-clipped from arXiv cs.AI (ai-research). Source: https://arxiv.org/abs/2606.14571_
+
+arXiv:2606.14571v3 Announce Type: replace 
+Abstract: A central role of personal-agent memory is to turn stored information and prior interactions into future-oriented assistance. In daily use, useful cues come from what the agent observes and how the user interacts with the agent, and the agent must carry them forward from the current request to similar future tasks. Existing memory benchmarks usually test dialogue recall or task improvement in isolation, leaving the trajectory from streaming observations to later assistance largely untested. We introduce StreamMemBench, a streaming benchmark that constructs a two-step task sequence around each evidence anchor from EgoLife egocentric streams. The initial task tests evidence use, while the follow-up task tests whether feedback and interaction experience are reused. Four metrics diagnose evidence recall, initial evidence use, feedback incorporation, and follow-up reuse. Experiments with eight memory systems across two backbones show that current systems often fail to use observed evidence or turn feedback into reliable follow-up behavior, even when evidence is stored or feedback is incorporated locally. StreamMemBench is publicly available at https://github.com/landian60/StreamMemBench.

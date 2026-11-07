@@ -4,12 +4,30 @@
 command-channel fix 3. Re-run any of this with the commands below. Nothing here touched the real step-up counter, the real
 state dir or any seat.
 
-## Status: NOT YET DONE. 10 mutants are owed, then Phase 3 closes
-The mutant pass was stopped by Claude Code's low-memory reaper at 41 of 46 (not a fault in the run). It does not restart
-without a go. Owed: **c15** (survived; a test was added after, unproven), **c26, c27, c28, c29, c33** (never ran), and **f2b,
-f2d, c21, c35** (reported caught, but each failure count included the trickle-test flake fixed below, so the real catch is
-unconfirmed). Command, about 6 min, one process at a time:
-`py -3 -I os/forge/muse-mcp/mutants.py c15 c26 c27 c28 c29 c33 f2b f2d c21 c35`
+## Status: NOT YET DONE. 3 mutants are owed, then Phase 3 closes
+The first mutant pass was stopped by Claude Code's low-memory reaper at 41 of 46. The re-run of the 10 owed (Kenneth's
+"continue on this", 2026-11-06 evening, memory-gated runner, one process at a time) was reaped too, after 7 of 10. Neither
+stop was a fault in the run, and neither restarts without a go.
+
+Re-run results (control PASS, 77 tests, 27 s):
+| Mutant | What it breaks | Result | First failing test |
+|---|---|---|---|
+| c15 | prefix may match several drafts | **CAUGHT** (1 failure) | `test_a_prefix_matching_two_drafts_is_refused` (the test added for it) |
+| c26 | staged without re-verifying | CAUGHT (3 failures) | `test_trickling_client...` (see note) |
+| c27 | step-up code audited | **CAUGHT** (1) | `test_round_trip_over_http_filters_other_clients_and_audits_no_text` |
+| c28 | relayed text audited verbatim | **CAUGHT** (1) | same round-trip audit test |
+| c29 | raw args audited | **CAUGHT** (1) | same round-trip audit test |
+| c33 | proposal store loaded from anywhere | **CAUGHT** (1) | `test_store_path_must_be_torques` |
+| f2b | no connection cap | CAUGHT (2 failures) | `test_trickling_client...` (see note) |
+
+Note on c26 and f2b: the runner printed only ONE failing test (the last FAIL line). It now names every failing test
+(`mutants.py` `run()`, fixed 11-06 evening). For both, the one shown was the timing-sensitive trickle test,
+which passed in the control but failed under load (free RAM 1.66-1.70 GB at the time). The other failures (2 for c26, 1 for
+f2b) are very likely the targeted tests, but the log doesn't name them. So c26 and f2b count as caught but need one quiet
+re-run that names every failure before Phase 3 closes.
+
+Still owed: **f2d, c21, c35** (never reached), plus that naming re-run for **c26, f2b**. Command, about 3 min:
+`py -3 -I os/forge/muse-mcp/mutants.py f2d c21 c35 c26 f2b`
 
 ## 1. Unit suites
 | Suite | Result |
@@ -27,7 +45,7 @@ Flakes found and fixed (test-side, Windows under memory pressure; product behavi
 - Fix 1 (search oracle) f1a-f1d: 4/4 caught. Fix 2 (hardening) f2a-f2f: 6/6 reported caught (f2b, f2d to re-confirm).
 - v3 channel c01-c25, c30-c32, c34-c36, c40, c41: 30 of 31 caught. **c15 SURVIVED** ("prefix may match several drafts"):
   nothing had two drafts sharing a 16-hex prefix. Added `test_a_prefix_matching_two_drafts_is_refused` (same shape as the core's
-  `test_two_matches_refused`); it needs the re-run.
+  `test_two_matches_refused`); the 11-06 evening re-run CAUGHT c15 with exactly that test.
 - Command-channel fix 3: M43, M43b, M43c, M43d, M51 killed (`tests/mutants.py --ids ...`, 5/5).
 - Layers deliberately left without a mutant, because a deeper check already refuses the same input (recorded for ultron):
   `type(step) is not int` in `_verify_approval` (no MAC-valid approve marker can lack a step), and the `_seat_ok` call in
@@ -65,7 +83,7 @@ Adversarial, each must fail closed: all PASS.
 - The LLM drafter's behaviour on injected text. The structure is tested (fences, datamark, rules outside, bounded context,
   `get_draft` filter, no send verb). Whether a seat obeys the rules is a model property, not a test result.
 
-## 5. Phase 4 (build fully), once the 10 mutants are green
+## 5. Phase 4 (build fully), once the owed mutants are green
 1. ultron audits the whole surface into `os/forge/audits/`, with `server.py` and `scope.json` pinned by sha256 (decision
    condition 5). stark never self-certifies, and neither does ANVIL.
 2. Kenneth, before the token: the Muse training opt-out OFF with a screenshot; the echo-endpoint test; disable node key expiry

@@ -473,4 +473,5 @@ All gate checks on the HVAC batch were confirmed clean on Nov 1 and Nov 3. No re
 - [2026-11-06 19:19] clipping ingested (auto): **Diagnosing and Improving Probabilistic Reasoning in Large Language Models**
 - [2026-11-06 19:30] clipping ingested (auto): **From Siloed Algorithms to Compliance-First Agentic Platforms: A Multi-Layered Architecture for Hospital AI Systems**
 - [2026-11-06 19:39] clipping ingested (auto): **MOF-VERIFY: A Failure-Aware Agentic Harness for MOF Hypothesis Verification**
-- [2026-11-06 19:46] clipping ingested (auto): **openJiuwen: Beyond Static Harnesses for Long-Horizon Coding Agents**
+- [2026-11-06 19:46] clipping ingested (auto): **openJiuwen: Beyond Static Harnesses for Long-Horizon Coding Agents**- [2026-11-06 22:49] feed-puller dropped 5 new clipping(s) into the triage queue
+- [2026-11-06 22:50] [CLIP-REVIEW] **Show HN: Backwords – Let AI teach you how to speak in reverse** -- auto-ingest returned no verdict (`SKIPPED — low signal (empty clipping body, no content captured, novelty tool unrelated to any active thread)`), run `/ingest 2026-11-06-show-hn-backwords-let-ai-teach-you-how-to-speak-in-reverse` manually

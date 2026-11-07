@@ -109,8 +109,12 @@ def run(code: str) -> tuple[int, str]:
                                capture_output=True, text=True, timeout=TIMEOUT_S)
         except subprocess.TimeoutExpired:
             return -1, "TIMEOUT"
-        tail = [ln for ln in (r.stdout + r.stderr).splitlines() if ln.startswith(("FAIL:", "ERROR:", "Ran ", "OK", "FAILED"))]
-        return r.returncode, " | ".join(tail[-3:])
+        lines = (r.stdout + r.stderr).splitlines()
+        # Name EVERY failing test, not just one: a timing-sensitive test failing under load must not be the only
+        # evidence that a mutant was caught (2026-11-06: c26 and f2b showed only the trickle test).
+        fails = [ln for ln in lines if ln.startswith(("FAIL:", "ERROR:"))]
+        summary = [ln for ln in lines if ln.startswith(("Ran ", "OK", "FAILED"))]
+        return r.returncode, " | ".join(fails + summary[-2:])
 
 
 def main(argv: list[str]) -> int:

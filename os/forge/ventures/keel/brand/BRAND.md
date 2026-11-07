@@ -247,3 +247,18 @@ Node built-ins only. No install.
 - `v1/app/manifest.ts`: `background_color` and `theme_color` change to `#091d1f`, and `description` becomes the short form. The icons get regenerated from `logo/keel-app-icon*.svg` and `keel-favicon-16.svg` with `next/og` `ImageResponse` (a Next built-in, no dependency).
 - `v1/lib/push/sender.ts` already sends "N decisions drafted, nothing sent." That matches. The weekly receipt and access-ended pushes use the table in section 3.
 - The Permissions panel and the "If you approve" recipient line are product change 1 in `ANGLE-2026-11-06.md`. They need stark and ultron, not a brand pass.
+
+## Decisions 2026-11-06 (JARVIS, on Kenneth's delegation: "do this for me")
+
+Reviewed `brand-kit.html`, the rendered app icon (`any-512`) and the 390 px console in dark. All four open calls are settled as the kit proposed:
+
+1. **Symbol: kept.** A waterline, a raked fin and a brass ballast bulb read as a keel at 512 px and hold at 16 px (the redrawn favicon). Literal is right for a product whose promise is stability, not cleverness.
+2. **Brass only on Approve: kept.** It is the product thesis in color: the one action with consequences is the only warm thing on the screen, and you press it, not Keel.
+3. **Dark as home: kept.** Light follows the device setting. Dark stays the default and the installed-app splash.
+4. **System fonts: kept.** Zero font bytes offline. Sans for Keel's voice, serif for mail and drafts, so you can always tell whose words you are reading.
+
+Two UI defects seen in the 390 px console, queued for the next stark pass (not brand changes):
+- The third queue tab ("Follow-ups") is cut off at the right edge with its count hidden. Either all tabs fit at 390 px or the strip shows that it scrolls.
+- The decision card leaves about 150 px of empty space under the "If you approve" line. The card should end at its content.
+
+Kenneth can overturn any of these; nothing above is a hard rule.
