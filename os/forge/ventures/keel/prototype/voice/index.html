@@ -1189,6 +1189,13 @@
         h('button', { type: 'button', class: 'add-btn', 'data-action': 'add' }, [icon('plus', 16), 'Add an assistant'])
       ]));
     }
+    /* on a phone the roster scrolls sideways: keep the one on screen in view, without moving the page */
+    var curCard = list.querySelector('.is-current');
+    if (curCard && list.scrollWidth > list.clientWidth) {
+      var li = curCard.parentNode;
+      var left = li.offsetLeft - list.offsetLeft - parseFloat(getComputedStyle(list).paddingLeft || '0');
+      if (left < list.scrollLeft || li.offsetLeft - list.offsetLeft + li.offsetWidth > list.scrollLeft + list.clientWidth) list.scrollLeft = Math.max(0, left);
+    }
   }
 
   /* ----------------------------------------------------------- transcript */
@@ -1292,12 +1299,14 @@
       $('tr-rate').hidden = true;
       var li2 = h('li', { class: 'seg' }, [h('span', { class: 'seg-time', text: 'Typed' }), h('p', { class: 'seg-text', text: a.typedText })]);
       li2.appendChild(h('p', { class: 'seg-wrote' }, [icon('check', 14),
-        'Sorted into ' + plural(a.typedCount, 'line', 'lines') + ' by keyword. The real Keel would use Claude to read it for meaning.']));
+        'Sorted into ' + plural(charterCount(a), 'line', 'lines') + ' by keyword. The real Keel would use Claude to read it for meaning.']));
       trList.appendChild(li2);
     }
     $('tr-done').hidden = false;
     fitTranscript();
-    trScroll.scrollTop = trScroll.scrollHeight;
+    /* straight after a live setup, stay where the words were landing; otherwise start at the top */
+    trScroll.scrollTop = S.justFinished === a.id ? trScroll.scrollHeight : 0;
+    S.justFinished = null;
   }
 
   /* --------------------------------------------------------- setup control */
@@ -1331,6 +1340,7 @@
     a.kind = S.sample;
     a.built = true;
     a.source = 'voice';
+    S.justFinished = a.id;
     renderAll();
     announce('Setup done. Keel wrote ' + nm(a) + "'s charter, and it has started work. " +
              plural(draftsFor(a).length, 'draft is', 'drafts are') + ' waiting for your tap.');
