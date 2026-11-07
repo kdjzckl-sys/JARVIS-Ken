@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 83
 closes: 2026-11-16
-days_left: 10
+days_left: 9
 apply_url: https://careers-sig.icims.com/jobs/11259/login
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/sig-discovery-program.md
-generated: 2026-11-06
+generated: 2026-11-07
 review: pending
 reviewed_on: ""
 submitted: ""

@@ -11,7 +11,7 @@ apply_url: https://forms.seo-usa.org/4937761
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/seo-career-financial-services.md
-generated: 2026-11-06
+generated: 2026-11-07
 review: pending
 reviewed_on: ""
 submitted: ""

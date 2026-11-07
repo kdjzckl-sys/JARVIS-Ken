@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 82
 closes: 2026-11-13
-days_left: 7
+days_left: 6
 apply_url: https://dowjones.wd1.myworkdayjobs.com/Dow_Jones_Career/job/NYC---1211-Ave-of-the-Americas/Summer-2027-Internship-Program---B2B-Sales-Intern_Job_Req_55863
 cv_variant: "SALES"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf"
 source_role_file: areas/career/roles/dow-jones-b2b-sales-intern-s2027.md
-generated: 2026-11-06
+generated: 2026-11-07
 review: pending
 reviewed_on: ""
 submitted: ""

@@ -76,3 +76,9 @@ _inbox-processor update 2026-10-10_
 
 ## Open threads (added)
 - **Autoresearch overwrites rotating-lane bmw slugs** — `_autoresearch.ps1` retries fold the newest bmw brief into the OLD slug and delete it; on 2026-10-09 hedgefund-st got overwritten by IB/PE. Fix: skip rotating-lane agents in autoresearch or pass lane/slug in the improvement hint. `hedgefund-st` missed its 10-09 sweep and needs its own run. (bmw diagnostic 2026-10-09)
+
+---
+_inbox-processor update 2026-11-07_
+
+## Recent context (added)
+2026-11-07 — **[cruise] DMARC/batch status (Nov 6 brief):** DMARC PASS — `_dmarc.auctussystemsops.com` live, `p=none` (monitoring), SPF + DKIM aligned. Graduation target: `p=quarantine` after 2–4 clean `rua` weeks. Physical address confirmed SET since Oct 19. Email batch did NOT auto-fire (rule: Kenneth must run the send command per decisions/2026-09-28-auctus-email-auto-send.md). Total live sends since Oct 20: **7** (all from 2026-10-20 w43-followup batch). **185 pending messages** across 13 batches (10/day cap ≈ 19 days to clear). HVAC batch (9 msgs, NJ plumbing/HVAC): gates confirmed clean Nov 1 + Nov 3, NOT yet in autosend-queue.json — add it to the queue or run directly: `python bin/outbound/auctus_autosend.py areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json`. Full brief: `areas/auctus/cruise/2026-11-03-physical-address-is-confirmed-set-oct-19-run-dma/brief.md`.

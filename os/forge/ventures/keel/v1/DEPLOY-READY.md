@@ -1,4 +1,4 @@
-# Keel v1: deploy-ready sheet (ANVIL, updated 2026-11-07 by stark's deploy-prep pass)
+# Keel v1: deploy-ready sheet (ANVIL, updated 2026-11-07 by stark's deploy-prep pass; numbers re-proven by ANVIL 2026-11-07 03:38-05:20)
 
 This sheet authorizes nothing. Nothing deploys and nothing is consented until ultron re-gates the 2026-11-06 deploy-prep pass
 (listed under "Not green yet") and Kenneth says deploy. Evidence for every claim is in `BUILDLOG.md`.
@@ -6,7 +6,8 @@ This sheet authorizes nothing. Nothing deploys and nothing is consented until ul
 ## Kenneth's steps (in order; the rest of this file is reference)
 
 1. **Neon project + deploy repo:** DONE (JARVIS, 2026-11-06, approved). Neon `keel` holds all 8 migrations; `kdjzckl-sys/keel-app` exists and is empty.
-2. **Wait for ultron's re-gate** of this pass (the Worker trigger, prod-env.mjs, D-2/D-3, the Neon TLS path). Push nothing before it.
+2. **ultron re-gate:** DONE 2026-11-07, SHIP-WITH-FIXES, 0 P0 / 0 P1 / 1 P2 / 4 P3 (`os/forge/audits/2026-11-07-keel-phone-deploy-gate.md`).
+   **The P2 (publish-repo's remote check and secret rules) must be fixed and re-checked before step 3.** Push nothing before that.
 3. **Publish the code:** in the keel folder, `node scripts/publish-repo.mjs --apply`. Then run `git -C C:/Users/lionelke/Downloads/keel-deploy remote add origin https://github.com/kdjzckl-sys/keel-app.git` once, and run `--apply` again to push.
 4. **Make production secrets:** `node scripts/prod-env.mjs --contact=<your email>` writes `%USERPROFILE%\keel-prod.env`. Never put it in a repo or a sync folder.
 5. **Neon string:** Neon console > keel > Connect > role `keel_owner`, **Pooled**. Paste it as `DATABASE_URL` after deleting `?sslmode=require&channel_binding=require`.
@@ -16,11 +17,18 @@ This sheet authorizes nothing. Nothing deploys and nothing is consented until ul
 9. **Domain:** set `KEEL_APP_URL=https://<domain>` in Vercel, add `https://<domain>/api/auth/google/callback` as the client's only redirect URI, then redeploy.
 10. **Cron:** in `deploy/cron-worker` run `npx wrangler@4.152.0 login`, then `deploy`, then `secret put CRON_SECRET` (the same value) and `secret put KEEL_WORKER_URL`.
 11. **Live checks:** run section 5 in order and stop on the first red.
+12. **On-device checks:** work the "On-device checks" list below on your iPhone and an Android phone. Record each result; none is passed until a real device shows it.
 
 Vercel Hobby is for non-commercial use. **Move to Vercel Pro before the first paying user.**
 
 ## Not green yet (blocks deploy)
 
+0. **(ANVIL, 2026-11-07 05:45)** Items 1 and 1b below were gated by ultron on 2026-11-07: SHIP-WITH-FIXES, 0 P0/P1. What still
+   blocks step 3 is the gate's P2: publish-repo.mjs matches the remote as a substring and never reads the push URL, commits a
+   pre-existing non-repo target unscanned, and its secret rules and `keel/v1/.gitignore` miss `keel-prod.env`, `.env.production`,
+   `.dev.vars`, `.wrangler/`, `GOCSPX-`, postgres URLs with a password and `npg_`. Until the ignore lines land, never run wrangler
+   or drop an env file inside the JARVIS keel folder: the auto-commit hook commits anything not ignored. The 4 P3s are before
+   testers past Kenneth. Details and fixes are in the gate file.
 1. **ultron re-gate of the 2026-11-06 deploy-prep pass** (`/audit`). Surfaces: the Cloudflare Worker trigger (`deploy/cron-worker/`),
    `scripts/prod-env.mjs`, `scripts/publish-repo.mjs`, D-2 (subscription cap + push deadline), D-3 (stale-VAPID resubscribe),
    the Neon TLS path (`lib/db/client.ts`: ISRG Root X1 pin, channel binding, the `channel_binding` refusal, pooled endpoint) and
@@ -45,16 +53,70 @@ Vercel Hobby is for non-commercial use. **Move to Vercel Pro before the first pa
 Settled by this pass: the cron/plan choice (Hobby + a Cloudflare Worker, ultron D-4), D-1 (`.vercelignore`, plus deploying from
 `keel-app` by Git integration), D-2 and D-3.
 
-## Proven on this tree (local, 2026-11-06/07)
+## Proven on this tree (local, ANVIL 2026-11-07 03:38-05:20, every check re-run by the verifier)
 
-- `tsc --noEmit --incremental false` exit 0. vitest: 25 files, 283/283 green. `next build` green.
-- The client bundle scan is clean. `.next/static` holds no secret name and no `.env.local` value, and no `NEXT_PUBLIC_` variable exists.
-- Mutation harness: the 28 new mutants plus the retargeted pw10 are 29/29 caught. All 162 find strings match once. The earlier 133
-  were 134/134 on 2026-11-06 and were not re-run.
-- `publish-repo.mjs` dry run: 160 tracked files, 1,168 KiB, secret scan clean, 7 agent briefs left out, no origin so no push.
-- PWA on `next start` (2026-11-06 ANVIL): manifest, icons, service worker, no cached account data, local CDP push.
-- Phone width 390x844 (Playwright, light and dark): all three queue tabs fit with their counts, every tab is 48 px tall, and
-  the page has no horizontal overflow. More tabs scroll, with a fade on the edge that has more.
+- `npx --no-install tsc --noEmit --incremental false` exit 0.
+- vitest `--maxWorkers=1`, **all 26 files, 312/312 green** (4 chunks).
+- `next build` green. **Bundle secret scan clean** (46 files in `.next/static`, 53 prerendered): 0 `.env.local` values, 0 of 12
+  secret names, 0 sk-ant- / PEM private key / postgres-URL-with-password / GOCSPX-, and no `NEXT_PUBLIC_` anywhere.
+- **Mutation harness, full: 186/186 caught.** Find strings checked first: 186 unique ids, every find matches once. The harness
+  was fixed tonight: the temp copy lacked `../brand`, so ui1/ui2 had been caught for the wrong reason. `--baseline` now proves
+  every mutant's test file is green unmutated (24/24).
+- **Phone matrix, run of record `2026-11-07T10-06-03-905Z`: 142/142 scenarios, 0 defects** (P0-P3 all 0).
+  - Covers iPhone 390x844, Android 360x800, 414x896 and desktop 1280x900, each dark and light, plus G3, reduced motion, perf
+    and install. 254 states audited.
+  - Every count is 0: console errors and warnings, page errors, failed requests outside the deliberate probes, horizontal
+    overflow, clipped text, tap targets under 48 px, inputs under 16 px, unnamed controls, installability errors (all 4 devices).
+  - G3: a kill on the computer showed on the phone in 28.8 s while visible, 5 ms on visibility, 266 ms on focus. The Approve
+    race handed off once (phone 409). A lost answer retried to 409 `already_decided`.
+  - Perf, iPhone at 4x CPU + slow 4G: LCP 1,484 ms cold, 284 ms second visit, 248 ms warm.
+- **PWA on `next start`:** manifest and all 6 icons right, `sw.js` no-store, SW scope `/`. After a signed-in walk, Cache Storage
+  holds 18 entries (manifest, icons, `/_next/static`): 0 HTML, 0 `/api`, 0 account data. Offline shell and the CDP push with the
+  deep-link allowlist pass in the matrix.
+- `prod-env.mjs` into a temp path: 16 names, stdout carries no value, no overwrite, an in-repo `--out` refused.
+- `publish-repo.mjs` dry run: 180 tracked files, 1,451 KiB, scan clean, no write, no push. `kdjzckl-sys/keel` refused.
+
+**Goals (2026-11-07 night):**
+- **G1 met in emulation.** Chromium with iOS and Android UAs on all four viewports, both themes. WebKit itself is on-device only.
+- **G2 met.** 0 on every count above.
+- **G3 met in emulation** (28.8 s / 266 ms / one hand-off). The two-real-device check is on-device.
+- **G4 not fully met on this box.** It cannot render four things with the fixture account: onboarding, the Permissions panel and
+  Google card, "Send a test push" with a real subscription (only the route ran), and the real hand-off links. Everything else in
+  G4 passed on every phone, profile edit and delete included.
+- **G5 not met.** Everything mechanical is green. ultron's re-gate of the deploy-prep pass and phone r1+r2 is still owed.
+
+Reported tonight, not changed: `publish-repo.mjs`'s content scan has no GOCSPX- or postgres-URL-with-password rule; the client
+bundle carries the dev-login copy (dead text in production, P3). Both are for ultron's re-gate.
+
+## On-device checks (Kenneth, real hardware; never reported as passed from this box)
+
+1. iPhone, iOS 16.4+: Add to Home Screen, sign out, then sign in with Google from the home-screen icon. Does the app end signed
+   in, or show "That sign-in link expired" (the state cookie in another jar)? Record whether Google opened in place or in a sheet.
+2. Android Chrome: install, then sign in from the icon. Expected: signed in, sharing Chrome's session.
+3. Approve on an iPhone (Safari and the installed app): does "Open in your mail app" (`mailto:`) open Mail or Gmail with To,
+   Subject and paragraph breaks intact?
+4. Approve on Android (Chrome and the installed app): does "Open in the Gmail app" (`intent:`) open Gmail's compose filled in?
+   Uninstall or disable Gmail and confirm the fallback opens the web compose.
+5. On a phone, does "Open Gmail in the browser" (the mail.google.com compose URL) keep the compose fields, or land in the
+   mobile UI or app without them?
+6. A real web push through APNs (installed iPhone) and FCM (Android), using Settings > Send a test push. Also the iOS
+   permission prompt, from the tap.
+7. Settings > Devices on two real devices: the labels, "This device", and Remove on the other device stops its pushes.
+8. Editing a draft on an iPhone: the Kill / Hold / Approve bar stays above the keyboard. The same on Android with
+   `resizes-content`.
+9. Safe areas on a notched iPhone in portrait and landscape: the status band, the top bar, the action bar, the install card.
+   Also Android WebView < 140.
+10. Android back gesture from the console (expected: leaves the app, the root screen). On iOS standalone, every sub-screen's
+    in-app way back. Also the iOS in-app sheet for Gmail and Calendar links from the installed app.
+11. Phone and computer on one real account: a decision on one shows on the other within 35 s while visible, and immediately on
+    focus.
+12. WebKit layout in general: this box drives Chromium with an iOS user agent.
+13. iOS: install to the home screen, and push through APNs.
+14. The Gmail app hand-off from Approve, on iOS and Android.
+15. Google sign-in inside the installed app (the OAuth hand-back; watch for `state_missing`).
+16. A lost answer on a real phone with flaky signal (airplane mode mid-Approve): the phone stays parked on the tapped card, and
+    a retry shows the existing result with no second hand-off.
+17. Onboarding and the Permissions panel with a real Google account (the fixture account never renders them).
 
 ## 1. Vercel environment: Production only, names only
 

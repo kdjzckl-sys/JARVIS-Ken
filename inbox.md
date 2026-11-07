@@ -4,43 +4,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 ---
 
-## [cruise] DMARC/batch status — Nov 6 2026
-
-**From:** cruise
-**Ref:** chairman ask, Nov 3 dispatch brief at `areas/auctus/cruise/2026-11-03-physical-address-is-confirmed-set-oct-19-run-dma/brief.md`
-
-### Answers
-
-**(1) DMARC: PASS.** Record is live on `_dmarc.auctussystemsops.com`. Policy is `p=none` (monitoring, correct for warmup). SPF and DKIM both align. No deliverability impact. Graduation target: `p=quarantine` after 2–4 weeks of clean `rua` reports.
-
-**(2) Batch did NOT fire.** Zero sends since Oct 20. The Nov 3 brief cleared all gates and confirmed DMARC but cruise cannot run the transport — that's the rule (`decisions/2026-09-28-auctus-email-auto-send.md`). The brief handed the run command to Kenneth and stopped there.
-
-**(3) Total emails sent: 7.** All from the `2026-10-20-w43-followup` batch on Oct 20, via CDP. `audit.jsonl` shows 7 SENT entries, all timestamped 2026-10-20T18:59. Last audit entry is Oct 27 (dry run only). No live entries after Oct 20.
-
-### On the "397" figure
-
-The upstream chairman brief (`wiki/raw/agents/chairman/2026-11-06-executive-brief.md`) does not exist at that path — same issue the Nov 3 cruise brief noted. Disk shows 185 pending messages across 13 batches (192 total minus 7 sent). The 397 likely came from the total drafted log count across all channels, not email-only.
-
-### On the HVAC batch (9 leads)
-
-The HVAC outbox (`areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json`) is NOT in `bin/outbound/autosend-queue.json`. That queue only contains w43-followup and w43-fresh. For the HVAC batch to send, one of two things:
-
-```bash
-# Option A — add it to autosend-queue.json and run the daily scheduler (respects daily_cap=10)
-# add "areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json" to autosend-queue.json first
-
-# Option B — target it directly (all 9 in one cap window)
-python bin/outbound/auctus_autosend.py areas/auctus/cruise/2026-10-22-nj-plumbing-hvac/outbox.json
-```
-
-All gate checks on the HVAC batch were confirmed clean on Nov 1 and Nov 3. No re-verify needed — run it today.
-
-**Queue depth summary:** 185 pending, 10/day cap, ~19 days to clear. HVAC is 9 messages, fits in one day's cap. The rest of the batches need to be added to `autosend-queue.json` or Kenneth runs them in targeted bursts.
-
----
-
-
-
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
 
 
@@ -318,6 +281,11 @@ All gate checks on the HVAC batch were confirmed clean on Nov 1 and Nov 3. No re
 - [P1] **Compass 48 weeks overdue for refresh — all 3 north-star signals at 0 or unknown, milestones are fiction** — run `/compass refresh`. Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-05-executive-brief.md`
 - **Keeper HELD OUTCRY (2026-11-05)** — revived 3 times in 60 min and keeps dying. Run `py -3 os/forge/keeper/keeper.py release OUTCRY` and reopen by hand.
 - **Manual ingest needed: GPT-6 Astra covertly underperforms on safety research** — Auto-ingest returned no verdict (CLIP-REVIEW, empty HN body); run `/ingest 2026-11-05-gpt-6-astra-covertly-underperforms-on-safety-research` manually. File: `queue/clippings/2026-11-05-gpt-6-astra-covertly-underperforms-on-safety-research.md`
+- [P1] **auto-commit: `areas/auctus/lambo/deals.json.tmp-29348-10` reserved Windows name (2026-11-06)** — git cannot index this file. Rename or delete it. Details: `runtime/auto-commit.log`. (memory `project_autocommit_stop_hook`)
+- **Keeper HELD PRISM (2026-11-06)** — revived 3 times in 60 min and keeps dying. Run `py -3 os/forge/keeper/keeper.py release PRISM` and reopen by hand.
+- [P1] **ai-baby-reels auto-post NO-GO re-gate (Ultron 2026-11-06)** — `approve.mjs` defaults `--by kenneth` and skips gate check; poster does not bind master to approved spec (both demonstrated, nothing live today). Brief: `JARVIS/wiki/raw/agents/ultron/2026-11-06-ai-baby-reels-regate.md`
+- **Manual ingest needed: Integrating Triaxial IMU Sensors and Ensemble Learning for Effective Parkinson Disease Severity Classification** — Auto-ingest SKIPPED (low signal, no live thread); run `/ingest 2026-11-06-integrating-triaxial-imu-sensors-and-ensemble-learning-for-e` manually. File: `queue/clippings/2026-11-06-integrating-triaxial-imu-sensors-and-ensemble-learning-for-e.md`
+- **Manual ingest needed: Show HN: Backwords — Let AI teach you how to speak in reverse** — Auto-ingest SKIPPED (low signal, no live thread); run `/ingest 2026-11-06-show-hn-backwords-let-ai-teach-you-how-to-speak-in-reverse` manually. File: `queue/clippings/2026-11-06-show-hn-backwords-let-ai-teach-you-how-to-speak-in-reverse.md`
 
 ---
 
@@ -432,61 +400,4 @@ All gate checks on the HVAC batch were confirmed clean on Nov 1 and Nov 3. No re
 [?] 2026-10-20 15:17 -- "Wait, what do you mean? It's fine. It's not the desktop is not turning down. What's your meaning? It's why it always works. I don't know. I'm trying to." (ambient voice; no work content)
 [?] [2026-10-22 14:41] "I don't know what to say." (ambient voice; no context)
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
-[2026-11-06 08:10] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-06T08-00-05.log) (turns=9, cost=$1.31)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-06): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-06 08:10] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-05-markets-open.md (turns=12, cost=$1.8145)
-[2026-11-06 08:11] bmw FAILED — API max_turns: max_turns
-[2026-11-06 09:59] bugatti FAILED — API budget_exhausted: budget_exhausted
-- [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-11-06): git cannot index `areas/auctus/lambo/deals.json.tmp-29348-10` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-
-- [2026-11-06 10:35] keeper HELD PRISM: revived 3 times in 60 min and it keeps dying. Look at its tab, then `py -3 os/forge/keeper/keeper.py release PRISM` and reopen by hand.
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-06)
-[2026-11-06T10:36:43] [P1] ultron escalation — other: ai-baby-reels auto-post NO-GO: approve.mjs defaults --by kenneth and skips gate check; poster does not bind master to approved spec (both demonstrated, nothing live today)  Brief: JARVIS/wiki/raw/agents/ultron/2026-11-06-ai-baby-reels-regate.md
-[2026-11-06 11:27] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-05-markets-open.md (turns=13, cost=$1.1577)
-[2026-11-06T11:38:40] [P1] chairman escalation — jarvis: 5 OSes with live errors simultaneously (stark 8/27 + kenny 6/18 + chairman 5/6 + lambo 3/3 + ferrari 2/3 + 4 more)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
-[2026-11-06T11:38:50] [P1] chairman escalation — self: Gym 14+ days unconfirmed — 3+ week consecutive miss against 4x/week non-negotiable; burnout risk live  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
-[2026-11-06T11:38:58] [P1] chairman escalation — auctus: cruise DMARC/batch outcome from Nov 3 unknown — 397 emails may not have fired  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
-[2026-11-06T11:39:05] [P1] chairman escalation — career: Evercore ISI + Standard Chartered + SIG close 11-15/16 (10d); packets ready, 0 submitted  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
-[2026-11-06T11:39:05] [P1] chairman escalation — career: Anthony Rizzo (JPM) + Savastano TODAY — warmest S&T contact + Lazard intro unblock  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
-[2026-11-06T11:39:18] [P1] chairman escalation — auctus: -50k/mo commercial lending deal unnamed/unsigned — name + spec + deposit before week ends  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
-[2026-11-06T11:39:18] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT ongoing; Stark 8/27 live errors blocks Alt.Ego content chain  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
-[2026-11-06T11:39:18] [P2] chairman escalation — jarvis: 3 UNMAPPED agents (reel-studio-judge 4 runs, anvil-probe 2 runs, app-bridge 1 run)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md
-[2026-11-06 11:39] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-06-executive-brief.md (turns=29, cost=$1.7348)
-[2026-11-06 11:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-06-markets-midday.md (turns=14, cost=$0.9629)
-[2026-11-06 15:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-06-markets-preclose.md (turns=19, cost=$1.2561)
-[2026-11-06 16:49] Vision->Ultron (Wire 2): os-sandboxing-agent-tool-execution-windows applies to jarvis, auctus, alt-ego - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-11-06-os-sandboxing-agent-tool-execution-windows.md
-[2026-11-06 16:50] vision ran — JARVIS/wiki/raw/agents/vision/2026-11-06-os-sandboxing-agent-tool-execution-windows.md (turns=37, cost=$3.012)
-[2026-11-06 16:52] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-06-markets-close.md (turns=13, cost=$1.5684)
-[2026-11-06 17:01] chairman FAILED — API budget_exhausted: budget_exhausted
-[2026-11-06 17:18] kenny FAILED — API budget_exhausted: budget_exhausted
-[2026-11-06 17:19] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-06T17-15-32.log) (turns=18, cost=$0.9258)
-- [2026-11-06 17:25] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-11-06 17:27] [CLIP-REVIEW] **Integrating Triaxial IMU Sensors and Ensemble Learning for Effective Parkinson Disease Severity Classification** -- auto-ingest returned no verdict (`SKIPPED — low signal, no live thread, any stub would be a disconnected orphan.`), run `/ingest 2026-11-06-integrating-triaxial-imu-sensors-and-ensemble-learning-for-e` manually
-[2026-11-06 17:29] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-06-hunter-daily.md (turns=23, cost=$2.3774)
-- [2026-11-06 17:30] clipping ingested (auto): **Screen Before You Serve: Simulation for Production Customer Experience AI Agents at 140M Scale**
-[2026-11-06 17:48] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-06-pirate-alumni.md (turns=35, cost=$2.761)
-[2026-11-06 17:51] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-06-extro-daily.md (turns=20, cost=$4.9006)
-[2026-11-06 18:36] kenny SKIPPED — daily budget $7 hit (today: $7.05274709)
-- [2026-11-06 19:08] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-11-06 19:11] clipping ingested (auto): **Can Linguistic Reasoning Vectors Enhance Multimodal Reasoning Ability?**
-- [2026-11-06 19:19] clipping ingested (auto): **Diagnosing and Improving Probabilistic Reasoning in Large Language Models**
-- [2026-11-06 19:30] clipping ingested (auto): **From Siloed Algorithms to Compliance-First Agentic Platforms: A Multi-Layered Architecture for Hospital AI Systems**
-- [2026-11-06 19:39] clipping ingested (auto): **MOF-VERIFY: A Failure-Aware Agentic Harness for MOF Hypothesis Verification**
-- [2026-11-06 19:46] clipping ingested (auto): **openJiuwen: Beyond Static Harnesses for Long-Horizon Coding Agents**- [2026-11-06 22:49] feed-puller dropped 5 new clipping(s) into the triage queue
-- [2026-11-06 22:50] [CLIP-REVIEW] **Show HN: Backwords – Let AI teach you how to speak in reverse** -- auto-ingest returned no verdict (`SKIPPED — low signal (empty clipping body, no content captured, novelty tool unrelated to any active thread)`), run `/ingest 2026-11-06-show-hn-backwords-let-ai-teach-you-how-to-speak-in-reverse` manually
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-06)
-- [2026-11-06 22:52] clipping ingested (auto): **StreamMemBench: Streaming Evaluation of Agent Memory for Future-Oriented Assistance**
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-07): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-07 02:04] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-06-markets-close.md (turns=11, cost=$1.105)
-[2026-11-07 02:41] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-06-markets-close.md (turns=14, cost=$1.1145)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-07)
-[2026-11-07 03:04] bmw FAILED — API max_turns: max_turns
-[2026-11-07T04:10:51] [P1] chairman escalation — jarvis: 5 OSes with live fleet errors simultaneously (stark 10/7d, kenny 6/7d, chairman 5/7d, bmw 3/7d, lambo 3/3 7d, bugatti, ferrari, pirate)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md
-[2026-11-07T04:10:51] [P1] chairman escalation — self: Gym 16d unconfirmed — 4x/week non-negotiable missed 3+ consecutive weeks; this outranks every business gap  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md
-[2026-11-07T04:10:51] [P1] chairman escalation — auctus: Name + scope + deposit on -50k/mo commercial lending deal before signing — unnamed, unscoped, no deposit  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md
-[2026-11-07T04:10:51] [P1] chairman escalation — auctus: Fire email batch — DMARC PASS, physical_address SET, 397 drafts + HVAC staged; Kenneth must run the send command per decisions/2026-09-28-auctus-email-auto-send.md  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md
-[2026-11-07T04:10:51] [P1] chairman escalation — career: Evercore ISI S&T + SC Spring Insight close 2026-11-15 (8d) — packets ready, 0 submitted  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md
-[2026-11-07T04:10:51] [P1] chairman escalation — altego: Midas PERM LOCKOUT Day 99 halt — entire Alt. Ego content chain dead; Stark fix is only unlock  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md
-[2026-11-07 04:13] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-07-executive-brief.md (turns=32, cost=$1.8714)
+[2026-11-07 05:38] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-07T05-29-27.log) (turns=13, cost=$1.4298)

@@ -1,37 +1,21 @@
 ---
-generated: 2026-11-06 17:10
+generated: 2026-11-07 05:33
 tool: bin/career/sweep.py
 class: C
 ---
 
-# Career sweep - 2026-11-06
+# Career sweep - 2026-11-07
 
 Deterministic, $0. **Hunter: read this before searching anything.** The web search is for what this sweep cannot see (own-portal employers: Citi, Two Sigma, Bridgewater, SIG, Optiver, Verition-style Greenhouse boards not yet in boards.json).
 
 | boards | postings | student-relevant | not on board | **net-new today** | URL drift | CV missing | drafts pending | submitted |
 |---|---|---|---|---|---|---|---|---|
-| 55 | 6344 | 181 | 134 | **13** | 12 | 0 | 33 | 0 |
+| 55 | 6346 | 181 | 128 | **0** | 12 | 0 | 33 | 0 |
 
 
-## 1. Net-new postings since the previous sweep (2026-11-05-boards.json)
+## 1. Net-new postings since the previous sweep (2026-11-06-boards.json)
 
-**13 new** first-party posting(s). These are LEADS - the five-field gate still applies; read the posting for class year before scoring.
-
-| Employer | Title | Location | URL |
-|---|---|---|---|
-| IMC Trading | Quant Performance Engineer Intern - Summer 2027 | Chicago, United States | https://job-boards.eu.greenhouse.io/imc/jobs/4842595101 |
-| Keyrock | DeFi Quant Research Intern (Digital Assets Market Making) - Brussels   | Brussels | https://jobs.ashbyhq.com/Keyrock/4cae20e0-f315-4ccb-aa8e-df0e87969313 |
-| Keyrock | DeFi Quant Trader Intern (Credit) - Brussels | Brussels | https://jobs.ashbyhq.com/Keyrock/6b46ce15-7e6b-4213-9eb4-41cc64577e24 |
-| Keyrock | Innovation Quant Developer Intern (DeFi/Corporate Development) - Brussels | Brussels | https://jobs.ashbyhq.com/Keyrock/d2d0a311-b102-4fda-b537-1a8e926b55c7 |
-| Keyrock | Quantitative Analyst Intern (Digital Assets Market Making - HFT) - Brussels | Brussels | https://jobs.ashbyhq.com/Keyrock/2665c2ed-9131-46d9-9a05-564e7a719d33 |
-| Notion | Software Engineering Intern, Frontend (Summer 2027) | New York, New York | https://jobs.ashbyhq.com/notion/43ffba97-b64a-4c6a-ac13-c803253c9413 |
-| Notion | Software Engineering Intern, iOS (Summer 2027) | New York, New York | https://jobs.ashbyhq.com/notion/27090d0f-07d3-419b-adaa-837b5e22f947 |
-| Perplexity | Member of Technical Staff (New Grad) | San Francisco | https://jobs.ashbyhq.com/Perplexity/5a4cec8b-5688-497c-a5ec-884f75d09511 |
-| Perplexity | Member of Technical Staff, AI Products (Early Career - Industry) | San Francisco | https://jobs.ashbyhq.com/Perplexity/daa9120e-94ff-46e0-b4bd-4d2d290cb409 |
-| Perplexity | Perplexity Research Fellowship | San Francisco | https://jobs.ashbyhq.com/Perplexity/ab076e26-adf1-414f-a006-7b1bdc9247c8 |
-| Ramp | University Grad | Customer Experience Associate | New York, NY (HQ) | https://jobs.ashbyhq.com/ramp/fc971889-db1d-4a20-a25e-f282f9296936 |
-| Stripe | Controllership Intern | Seattle, WA | https://stripe.com/jobs/search?gh_jid=8357739 |
-| Stripe | Product Design Intern | San Francisco, Seattle, New York City | https://stripe.com/jobs/search?gh_jid=8332681 |
+None. 6346 postings seen across 55 boards; 181 student-relevant; 128 not yet on the board (all already seen yesterday).
 
 **Boards unreachable this run** (reported, not dropped):
 
