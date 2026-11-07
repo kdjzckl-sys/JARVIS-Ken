@@ -73,3 +73,17 @@ One line per finished item. The box sleeps without warning; this is the recovery
 - 2026-11-07 07:02-07:04 stark PHONE r1 subset (iphone-390-dark, perf, reduced-motion): 15/16. Profile Cancel fixed. Cold LCP 3,604 -> 2,528 ms (time-to-queue 1,055; second 460; warm 368). Suspect the iOS install card (fixed, timed 1.5 s after mount) becoming the largest paint: it now waits for the first tap, key or scroll, then 1.5 s.
 - 2026-11-07 07:1x stark PHONE r1 LCP probe (scratch lcp-probe.mjs, same throttle as QA perf, 3 cold runs): HTML 29 KB in by 0.94 s, but FCP 2.40-3.21 s and the LCP element is p.lede at FCP. The render-blocking stylesheet (one 47 KB file, one more 562 ms round trip) races the async framework scripts. next.config experimental.inlineCss = true.
 - 2026-11-07 07:12-07:20 stark PHONE r1 FULL self-check (run 2026-11-07T07-12-07-385Z; build with inlineCss green under lock, preflight GO; server stopped, .keel-data-e2e removed, port 3070 free): 115/115 scenarios, 0 defects (P0 0, P1 0, P2 0, P3 0), exit 0. G3 visible 29,858 ms / visibility 9 ms / focus 263 ms / race 1 win (phone 409 executed). Perf iPhone 390 4x CPU + slow 4G: LCP cold 1,868 / second 328 / warm 276 ms; time-to-queue 1,018 / 190 / 196. Installability errors 0 on all 4 devices. LCP probe: inlineCss took FCP from 2.40-3.21 s to 1.65-2.09 s. QA's run is the record; this is the self-check.
+- 2026-11-07 07:2x stark PHONE r1 proof + close.
+  - tsc --noEmit --incremental false: exit 0.
+  - vitest (--maxWorkers=1, lock + preflight GO each chunk): all 26 files, 307/307 on the mid-pass tree. After the last edits (Console, InstallPrompt, globals.css, next.config, phone-sync), brand-ui, phone-sync, pwa, service-worker, console-logic and boundary re-ran: 75/75. phone-sync is now 25 tests.
+  - Mutants (temp copy only): ph1-ph21 21/21 RED. ph2 and ph9 survived the first time, so their tests were tightened: a due-hold-only test, and a Web Crypto vector for the device tag. h5 and u6 were retargeted: 8/8 RED with a8, u1, u5, h3, h6, u7. pw1-4, pg4, d3a-b and ui1-2: 9/9 RED. ui1-2 use brand-ui, which reads ../brand, and the temp copy lacks that folder, so treat those two as weak. Find check: 183 mutants, every find matches once, ids unique.
+  - next build green, with inlineCss.
+  - Bundle scan: 46 files in .next/static, 0 secret names, 0 of 7 .env.local values, no NEXT_PUBLIC_.
+  - Self-check matrix: 115/115, 0 defects (entry above).
+  - Box left clean: no heavy.lock, no PAUSE of mine, port 3070 free, .keel-data-e2e removed.
+  - No migration. No git writes. No network beyond localhost, except the WebFetch/WebSearch research in PHONE.md.
+  - OWED:
+    - ultron /audit of this pass (DEPLOY-READY "Not green yet" 1b);
+    - QA's own matrix run, which is the record;
+    - the PHONE.md on-device checklist;
+    - the iOS installed-app OAuth hand-back, if a device shows state_missing.

@@ -856,6 +856,24 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       already-exhausted citywide windows at offsets 0/25/50/75). Did not touch any file under the worktree, did
       not touch the network, did not start the Coverage report script. Holding; not re-running on a timer, only
       on a signal that RAM has recovered AND/OR Kenneth has answered the lender-list question above.
+      **HELD 2026-11-07 (stark, next pass):** lessons ledgers checked first (`bin/loops/lessons/propsignal-bridge-radar.md`,
+      `stark-content.md`) -- confirmed via `Read`, both still genuinely absent, nothing to apply. Standing
+      pre-flight this time cleared: `py -3 -I bin/agents/ram-floor.py --check` reported 1707 MB free against the
+      1500 MB floor -- ok (this session's own handoff pulse separately flagged 1163 MB free at session start,
+      floor 1500, commit 93% -- worth a look when convenient, independent of this goal). `Get-Volume -DriveLetter C`
+      ~4.72 GB free (4,719,120,384 bytes) -- well clear. So RAM/C: are no longer the blocker on this pass. Re-checked
+      whether Kenneth had answered the lender-list question the prior two HELD passes raised: read
+      `Prop-Signal-AI/docs/goal-2026-10-28/DECISIONS.md` in full (57 lines, decisions #1-9 and R1-R3) -- no entry
+      answers "widen `PRIVATE_BRIDGE`", "wait for a later day", or "use a licensed vendor"; the file is unchanged
+      since R3 (2026-11-02). This item's only remaining gap (a live exclusivity-gate proof from a genuinely fired
+      row, not a fixture) is still blocked on that same three-way choice -- none of which this pass can decide for
+      Kenneth, and the diagnostic two passes up already measured the bottleneck is `PRIVATE_BRIDGE`-lender scarcity
+      (0/50 real candidates matched the lender clause across offsets 0+25), not sample size, so re-paging the same
+      citywide top-N window again without new reasoning would not change that result. Did not touch any file under
+      the worktree, did not touch the network, did not start the Coverage report script -- per instruction, the
+      first unchecked objective gates the pass even when it is blocked, rather than skipping ahead. Holding; not
+      re-running on a timer, only on a signal that Kenneth has answered the lender-list question above, or a later
+      day's filings are worth a fresh page.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
