@@ -657,8 +657,8 @@
   };
 
   var OTHER_ASSISTANTS = [
-    { name: 'Calendar', job: 'Finds time, holds it, and writes a brief before each meeting.', status: 'Running since Oct 30' },
-    { name: 'Investors', job: 'Tracks the round and every ask, and drafts the monthly update.', status: 'Running since Nov 2' }
+    { name: 'Calendar', job: 'Finds time, holds it, and writes a brief before each meeting.', status: 'Suggested next' },
+    { name: 'Investors', job: 'Tracks the round and every ask, and drafts the monthly update.', status: 'Suggested next' }
   ];
 
   /* --------------------------------------------------------------- helpers */
@@ -1155,12 +1155,15 @@
 
   /* --------------------------------------------------------- type instead */
 
-  /* Anything that reaches a person is checked first, so typed text can never
-     land under "Does on its own" if it means writing to someone. */
+  /* Style and "tell me" come first: they are about how it sounds or reaches
+     the founder. Then anything that reaches another person goes to Drafts,
+     before "own" is ever checked, so typed text that means writing to someone
+     can never land under "Does on its own". */
   function classify(s) {
     var t = s.toLowerCase();
+    if (/\b(sound|tone|short|shorter|formal|casual|sign|signed|interrupt|ping|notify|exclamation|text me|send me|alert me|tell me)\b/.test(t) ||
+        /\bunder \w+ (lines|words|sentences)\b/.test(t)) return 'sounds';
     if (/\b(send|email|e-mail|reply|replies|write|draft|message|text|follow[- ]?ups?|recap|invite|book)\b/.test(t)) return 'drafts';
-    if (/\b(sound|tone|short|formal|casual|sign|signed|interrupt|ping|notify|brief|exclamation)\b/.test(t)) return 'sounds';
     if (/\b(remember|forget|keep in mind)\b/.test(t)) return 'remember';
     if (/\b(track|flag|log|hold|move|sort|rank|tag|prepare|summari[sz]e|watch for)\b/.test(t)) return 'own';
     return 'watch';
@@ -1522,6 +1525,7 @@
       announce('Saved.');
     }
     rerenderLine(l, '.line-edit');
+    if (l.sec === 'name') S.lines.forEach(function (x) { if (x !== l && !x.editing) rerenderLine(x); });
     if (l.sec === 'name' || l.sec === 'job') { renderRoster(); refreshCounts(); }
     renderRun();
   }

@@ -50,6 +50,27 @@ Base: `git show 26605786:os/forge/muse-mcp/server.py | sha256sum` = `afbac7ba...
 
 ## Detail
 
+### Evidence: the drafter child on this CLI (re-derived by ultron, fictional data only, 4 calls, about $0.02)
+- `claude` resolves to `C:\Users\lionelke\.local\bin\claude.EXE` from both the repo cwd and a scratch cwd. It is an
+  .exe, not a .cmd, so cmd.exe never parses the argv. The relayed text goes on stdin, never argv.
+- `claude --version` = 2.1.319. User settings have `autoUpdatesChannel: latest`, so the CLI changes under the gate.
+- The exact `run_drafter` flags, plus `--output-format stream-json --verbose --debug-file` (output options only), give
+  this init event: `tools: []`, `mcp_servers: []`, `permissionMode: default`, `apiKeySource: none` (OAuth). Plugins: only
+  the four `@builtin` ones. The user's two `enabledPlugins` are not loaded, and agents and skills are bundled only. The
+  user settings source is therefore NOT loaded.
+- Hooks: no managed settings on the box (no `Program Files\ClaudeCode\managed-settings.json`, no HKLM/HKCU policy
+  key). There are no user-level hooks today. Debug says `Registered 0 hooks from 4 plugins`. Only the builtin native
+  modules ran (telemetry to api.anthropic.com, agents-md, privacy, plugin-authoring). They are part of the binary and
+  stay inside Anthropic.
+- MCP: `--strict-mcp-config` stops the Artifacts server ("not added: strict_mcp_config"). The claude.ai connector LIST
+  is still fetched from api.anthropic.com ("Fetched 12 servers"). On a 17 s turn none attached: no connect lines, no
+  tool_use, `num_turns: 1`. That is metadata inside Anthropic, not a tool.
+- At rest: nothing persisted. No `~/.claude/projects/*drafter*` dir exists from my runs or ANVIL's, and no file under
+  `~/.claude` holds the probe's prompt text (the only hit is this audit session's own transcript). `memory_paths.auto`
+  is announced but never created.
+- `--safe-mode` (documented: disables CLAUDE.md, skills, installed plugins, hooks, MCP, custom agents) also works with
+  OAuth on this box. It also drops `memory_paths`. `--bare` cannot be used here (ANVIL: "Not logged in").
+
 PENDING
 
 ## Answers to ANVIL
