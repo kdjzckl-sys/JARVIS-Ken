@@ -22,22 +22,37 @@ export function InstallPrompt() {
 
   useEffect(() => {
     if (isStandalone() || deviceFlag.get(SEEN) === "1") return;
+    let timer = 0;
+    let off: (() => void) | null = null;
     const show = (m: Exclude<Mode, null>) => {
       deviceFlag.set(SEEN, "1");
       setMode(m);
     };
-    if (isIos()) {
-      // Give the page a moment first: a prompt on top of first paint reads as an ad.
-      const t = window.setTimeout(() => show("ios"), 1500);
-      return () => window.clearTimeout(t);
-    }
-    if (installEvent()) {
-      show("android");
-      return;
-    }
-    return onInstallChange(() => {
-      if (installEvent()) show("android");
-    });
+    // Never on top of the first paint: a prompt there reads as an ad, and it covered the page (and
+    // became its largest paint on a slow phone). It waits for the person's first tap, key or scroll on
+    // the page, then a moment more.
+    const arm = () => {
+      window.removeEventListener("pointerdown", arm);
+      window.removeEventListener("keydown", arm);
+      window.removeEventListener("scroll", arm);
+      timer = window.setTimeout(() => {
+        if (isIos()) return show("ios");
+        if (installEvent()) return show("android");
+        off = onInstallChange(() => {
+          if (installEvent()) show("android");
+        });
+      }, 1500);
+    };
+    window.addEventListener("pointerdown", arm, { passive: true });
+    window.addEventListener("keydown", arm);
+    window.addEventListener("scroll", arm, { passive: true });
+    return () => {
+      window.removeEventListener("pointerdown", arm);
+      window.removeEventListener("keydown", arm);
+      window.removeEventListener("scroll", arm);
+      window.clearTimeout(timer);
+      off?.();
+    };
   }, []);
 
   // The card is fixed over the bottom of the page and not modal, so while it shows the page gets that
