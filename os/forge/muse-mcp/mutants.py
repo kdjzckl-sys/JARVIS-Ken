@@ -40,7 +40,8 @@ MUTANTS = [
     ("f2f", "no total per-connection deadline",
      "stale = [s for s, t0 in self._live.items() if now - t0 > self._deadline]", "stale = []"),
     # v3 intake: Muse-borne text is untrusted data (condition 3)
-    ("c01", "zero-width / bidi kept", 't = _ZW_BIDI.sub("", t)', "t = t"),
+    ("c01", "invisible characters kept (zero-width, bidi, tags, soft hyphen)",
+     'return "".join(ch for ch in t if unicodedata.category(ch) != "Cf" and ch not in _INVISIBLE_EXTRA)', "return t"),
     ("c02", "fence forgery not neutralized", 't = _FENCE_FORGERY.sub("[fence-marker-removed]", t)', "t = t"),
     ("c03", "no datamarking", 'return re.sub(r"[ \\t]+", DATAMARK, text)', "return text"),
     ("c04", "control characters kept",
@@ -51,7 +52,7 @@ MUTANTS = [
     ("c08", "allowed names uncapped", "allow = allow[:MAX_ALLOW_TERMS]", "allow = allow"),
     ("c09", "get_draft shows every name", "if m.group(0).lower() in keep:", "if True:"),
     ("c10", "recipient not let through", "if lit in text:", "if False:"),
-    ("c41", "over-long text silently truncated", "if len(text) > TEXT_MAX:", "if False:"),
+    ("c41", "text over the cap accepted", "if len(body) > TEXT_MAX:", "if False:"),
     # v3 drafts: what is decided is what is on file
     ("c11", "email bytes not re-hashed", 'if sha256_hex(canonical(rec)) != d["sha256"]:', "if False:"),
     ("c12", "proposal bytes not re-hashed",
@@ -94,7 +95,36 @@ MUTANTS = [
     ("c28", "relayed text audited verbatim", "elif k in _AUDIT_VERBATIM and isinstance(v, str) and len(v) <= 80:",
      "elif True:"),
     ("c29", "raw args audited", "info.update(tool=name, args=audit_args(name, args))", "info.update(tool=name, args=args)"),
+    # fix pass 2026-11-07 (os/forge/audits/2026-11-07-muse-mcp-v3.md): one mutant per new check
+    ("g1a", "serve skips the audit pin gate", "    if not aud:\n", "    if False:\n"),
+    ("g1b", "verdict matched as a substring", 'if verdicts == ["SHIP"]:', 'if "muse-mcp-verdict: SHIP" in text:'),
+    ("g1c", "pins matched as substrings",
+     'if not all(re.search(rf"^muse-mcp-pin: {re.escape(k)} {v}$", text, re.M) for k, v in pins.items()):',
+     'if not all(f"muse-mcp-pin: {k} {v}" in text for k, v in pins.items()):'),
+    ("g1d", "a non-SHIP verdict on the same bytes doesn't veto", "    if vetoes:\n", "    if False:\n"),
+    ("g1e", "the proposal store isn't pinned", '        pins["store"] = _sha_file(store)\n', "        pass\n"),
+    ("a1", "token age not checked", "if age is None or age > TOKEN_MAX_AGE_S:", "if False:"),
+    ("a2", "no header deadline",
+     "if s not in self._headed and s not in stale and now - t0 > self._header_deadline]", "if False]"),
+    ("a3", "no gateway step-up budget", "if self._budget_used(day) >= GATEWAY_STEPUP_BUDGET:", "if False:"),
+    ("b1", "block error names the credential type", 'out, is_err = "blocked by the egress filter", True',
+     'out, is_err = f"blocked by the egress filter ({\', \'.join(blocked)})", True'),
+    ("cx1", "deny name parts on the file name only", 'for comp in p.split("/"):', 'for comp in p.split("/")[-1:]:'),
+    ("cx2", "memory.md / inbox.md not denied", "if p in DENY_EXACT:", "if False:"),
+    ("d1", "claim prints the relayed text to the seat", 'print(f"brief: {bp}")', 'print(bp.read_text(encoding="utf-8"))'),
+    ("d2", "email body keeps invisible characters", 'body = strip_invisible(body.replace("\\r\\n", "\\n"))',
+     'body = body.replace("\\r\\n", "\\n")'),
+    ("d3", "text cap checked before NFKC (truncates)", "body = clean_text(text, None)  #", "body = clean_text(text, TEXT_MAX)  #"),
+    ("e1", "an unspent step is accepted at release", 'if fields["step"] > upto:', "if False:"),
+    ("f1", "string arguments audited verbatim", 'return f"<{len(str(args))} chars, not an object>"', "return str(args)[:200]"),
+    ("sd1", "the seed stays in serve's environment", '    os.environ.pop("JARVIS_TEAMS_TOTP_SEED", None)\n    return have\n',
+     "    return have\n"),
+    ("sd2", "node inherits the full environment", "env = child_env(DL_MJS=str(DENYLIST_MJS), DL_ROOT=str(root))",
+     "env = dict(os.environ, DL_MJS=str(DENYLIST_MJS), DL_ROOT=str(root))"),
+    ("f3", "a state dir inside the repo is allowed", "        if bad_state:\n", "        if False:\n"),
 ]
+NEW_1107 = ["c01", "c41", "g1a", "g1b", "g1c", "g1d", "g1e", "a1", "a2", "a3", "b1", "cx1", "cx2", "d1", "d2", "d3", "e1",
+            "f1", "sd1", "sd2", "f3"]
 
 
 def run(code: str) -> tuple[int, str]:

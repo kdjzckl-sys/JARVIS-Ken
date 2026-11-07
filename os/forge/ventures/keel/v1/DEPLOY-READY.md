@@ -1,4 +1,4 @@
-# Keel v1: deploy-ready sheet (ANVIL, updated 2026-11-07 by stark's deploy-prep pass; numbers re-proven by ANVIL 2026-11-07 03:38-05:20)
+# Keel v1: deploy-ready sheet (ANVIL, updated 2026-11-07 by stark's deploy-prep pass; numbers re-proven by ANVIL 2026-11-07 03:38-05:20; steps 2, 8, 10 and sections 1, 3, 5 updated by stark's 2026-11-07 morning pass)
 
 This sheet authorizes nothing. Nothing deploys and nothing is consented until ultron re-gates the 2026-11-06 deploy-prep pass
 (listed under "Not green yet") and Kenneth says deploy. Evidence for every claim is in `BUILDLOG.md`.
@@ -7,15 +7,25 @@ This sheet authorizes nothing. Nothing deploys and nothing is consented until ul
 
 1. **Neon project + deploy repo:** DONE (JARVIS, 2026-11-06, approved). Neon `keel` holds all 8 migrations; `kdjzckl-sys/keel-app` exists and is empty.
 2. **ultron re-gate:** DONE 2026-11-07, SHIP-WITH-FIXES, 0 P0 / 0 P1 / 1 P2 / 4 P3 (`os/forge/audits/2026-11-07-keel-phone-deploy-gate.md`).
-   **The P2 (publish-repo's remote check and secret rules) must be fixed and re-checked before step 3.** Push nothing before that.
+   The P2 and the four P3s are fixed in code by stark's 2026-11-07 morning pass (BUILDLOG). **ultron must re-check them
+   before step 3.** Push nothing before that.
 3. **Publish the code:** in the keel folder, `node scripts/publish-repo.mjs --apply`. Then run `git -C C:/Users/lionelke/Downloads/keel-deploy remote add origin https://github.com/kdjzckl-sys/keel-app.git` once, and run `--apply` again to push.
 4. **Make production secrets:** `node scripts/prod-env.mjs --contact=<your email>` writes `%USERPROFILE%\keel-prod.env`. Never put it in a repo or a sync folder.
 5. **Neon string:** Neon console > keel > Connect > role `keel_owner`, **Pooled**. Paste it as `DATABASE_URL` after deleting `?sslmode=require&channel_binding=require`.
 6. **Google OAuth client:** Web application, External, Testing, 4 scopes (section 4), test users = you plus testers. Put the ID and secret in the env file.
 7. **Anthropic key:** a new key for Keel only, with a monthly spend limit set in the console. Put it in `ANTHROPIC_API_KEY`. Set `KEEL_ALLOWED_EMAILS` to your Gmail.
-8. **Vercel (Hobby):** import `kdjzckl-sys/keel-app` with Root Directory = repo root. Paste the env file into Production only, then deploy.
-9. **Domain:** set `KEEL_APP_URL=https://<domain>` in Vercel, add `https://<domain>/api/auth/google/callback` as the client's only redirect URI, then redeploy.
-10. **Cron:** in `deploy/cron-worker` run `npx wrangler@4.152.0 login`, then `deploy`, then `secret put CRON_SECRET` (the same value) and `secret put KEEL_WORKER_URL`.
+8. **Vercel (Hobby):** import `kdjzckl-sys/keel-app` with Root Directory = repo root. Paste the env file into Production only and
+   **mark every variable Sensitive** (Vercel then never shows the value again, to anyone). Deploy. This is the last step that reads
+   the file: **delete `keel-prod.env`.** Vercel holds every value now, and the file is a third copy of every production secret.
+9. **Domain:** set `KEEL_APP_URL=https://<domain>` in Vercel (Sensitive too), add `https://<domain>/api/auth/google/callback` as the client's only redirect URI, then redeploy.
+10. **Schedule:** confirm the schedule in the Vercel dashboard and one logged run. Nothing to install: `vercel.json` declares it
+    (`schedules.keel-worker`, `*/15 * * * *`, `GET /api/cron/worker`) and Vercel creates it when the deployment goes live.
+    - Project > **Schedules**: `keel-worker` is listed and **Active** on Production. Preview branches start Inactive, by design.
+    - Click **Run Schedule** once. Its execution history shows a **200**. A 401 means `CRON_SECRET` is missing from the
+      deployment: set it, redeploy. A 503 means the app is missing a key (the body purge still ran).
+    - Wait for one scheduled run: it lands within the 15-minute jitter window and also shows 200.
+    - Hobby allows 5,000 runs per billing period. `*/15` uses about 2,976 in a 31-day month, and manual runs count too.
+    The Cloudflare Worker is a fallback only (Appendix A). Never run both: each pass would run twice.
 11. **Live checks:** run section 5 in order and stop on the first red.
 12. **On-device checks:** work the "On-device checks" list below on your iPhone and an Android phone. Record each result; none is passed until a real device shows it.
 
@@ -26,9 +36,13 @@ Vercel Hobby is for non-commercial use. **Move to Vercel Pro before the first pa
 0. **(ANVIL, 2026-11-07 05:45)** Items 1 and 1b below were gated by ultron on 2026-11-07: SHIP-WITH-FIXES, 0 P0/P1. What still
    blocks step 3 is the gate's P2: publish-repo.mjs matches the remote as a substring and never reads the push URL, commits a
    pre-existing non-repo target unscanned, and its secret rules and `keel/v1/.gitignore` miss `keel-prod.env`, `.env.production`,
-   `.dev.vars`, `.wrangler/`, `GOCSPX-`, postgres URLs with a password and `npg_`. Until the ignore lines land, never run wrangler
-   or drop an env file inside the JARVIS keel folder: the auto-commit hook commits anything not ignored. The 4 P3s are before
-   testers past Kenneth. Details and fixes are in the gate file.
+   `.dev.vars`, `.wrangler/`, `GOCSPX-`, postgres URLs with a password and `npg_`. The 4 P3s are before testers past Kenneth.
+   Details and fixes are in the gate file.
+   **(stark, 2026-11-07 morning pass)** All five are fixed in code, tested and mutated (BUILDLOG). The ignore lines are in and
+   proven with `git check-ignore`. The trigger moved to Vercel Schedules (step 10). **Owed: ultron's re-check of this pass**
+   (surfaces: `scripts/publish-repo.mjs`, `.gitignore`, `POST /api/auth/signout-all` + Settings > Devices, the console poll,
+   `vercel.json` schedules + `/api/cron/worker`'s `{ ok }` body, `scripts/ca-bundle.mjs` + `prod-env.mjs`). Step 3 waits for it.
+   Even with the ignore lines in, never run wrangler or drop an env file inside the JARVIS keel folder.
 1. **ultron re-gate of the 2026-11-06 deploy-prep pass** (`/audit`). Surfaces: the Cloudflare Worker trigger (`deploy/cron-worker/`),
    `scripts/prod-env.mjs`, `scripts/publish-repo.mjs`, D-2 (subscription cap + push deadline), D-3 (stale-VAPID resubscribe),
    the Neon TLS path (`lib/db/client.ts`: ISRG Root X1 pin, channel binding, the `channel_binding` refusal, pooled endpoint) and
@@ -51,7 +65,8 @@ Vercel Hobby is for non-commercial use. **Move to Vercel Pro before the first pa
    - Android back from the console.
 
 Settled by this pass: the cron/plan choice (Hobby + a Cloudflare Worker, ultron D-4), D-1 (`.vercelignore`, plus deploying from
-`keel-app` by Git integration), D-2 and D-3.
+`keel-app` by Git integration), D-2 and D-3. **Superseded 2026-11-07 (morning pass, Kenneth's "yes"):** the trigger is Vercel
+Schedules on Hobby (step 10); the Worker stays in `deploy/cron-worker/` as an undeployed fallback (Appendix A).
 
 ## Proven on this tree (local, ANVIL 2026-11-07 03:38-05:20, every check re-run by the verifier)
 
@@ -85,8 +100,9 @@ Settled by this pass: the cron/plan choice (Hobby + a Cloudflare Worker, ultron 
   G4 passed on every phone, profile edit and delete included.
 - **G5 not met.** Everything mechanical is green. ultron's re-gate of the deploy-prep pass and phone r1+r2 is still owed.
 
-Reported tonight, not changed: `publish-repo.mjs`'s content scan has no GOCSPX- or postgres-URL-with-password rule; the client
-bundle carries the dev-login copy (dead text in production, P3). Both are for ultron's re-gate.
+Reported tonight, not changed: `publish-repo.mjs`'s content scan has no GOCSPX- or postgres-URL-with-password rule (fixed in the
+2026-11-07 morning pass, with `npg_`); the client bundle carries the dev-login copy (dead text in production, P3; ultron ruled it
+not a finding).
 
 ## On-device checks (Kenneth, real hardware; never reported as passed from this box)
 
@@ -101,7 +117,8 @@ bundle carries the dev-login copy (dead text in production, P3). Both are for ul
    mobile UI or app without them?
 6. A real web push through APNs (installed iPhone) and FCM (Android), using Settings > Send a test push. Also the iOS
    permission prompt, from the tap.
-7. Settings > Devices on two real devices: the labels, "This device", and Remove on the other device stops its pushes.
+7. Settings > Devices on two real devices: the labels, "This device", and Remove on the other device stops its pushes. Then
+   **Sign out everywhere** from one: both land on sign-in at their next request, and the removed device can't turn pushes back on.
 8. Editing a draft on an iPhone: the Kill / Hold / Approve bar stays above the keyboard. The same on Android with
    `resizes-content`.
 9. Safe areas on a notched iPhone in portrait and landscape: the status band, the top bar, the action bar, the install card.
@@ -126,7 +143,7 @@ has. Never import `.env.local`: it carries `KEEL_DEV_LOGIN` and local secrets.
 | Name | What it is |
 |---|---|
 | `DATABASE_URL` | Neon **pooled** string for `keel_owner` (host ends `-pooler`), server-side only. It must carry NO `ssl*` or `channel_binding` parameter: the app refuses one, then sets TLS and channel binding in code. |
-| `KEEL_DB_CA_PEM` | ISRG Root X1, the root Neon's certificates chain to. PEM text with literal `\n`, written by prod-env.mjs. Without it, production refuses to open the pool. |
+| `KEEL_DB_CA_PEM` | ISRG Root X1 + X2 (Let's Encrypt's RSA and ECDSA roots). Neon chains to X1 today; X2 is there so a chain move is not an outage (ultron P3-4). PEM text with literal `\n`, written by prod-env.mjs after it checks both SHA-256 pins (`scripts/ca-bundle.mjs`). Without it, production refuses to open the pool. |
 | `KEEL_APP_URL` | `https://<prod-domain>`, no trailing slash. Redirects and the same-origin check use it. |
 | `KEEL_GOOGLE_OAUTH_ENABLED` | `true` |
 | `GOOGLE_CLIENT_ID` | From the production OAuth client (section 4) |
@@ -135,7 +152,7 @@ has. Never import `.env.local`: it carries `KEEL_DEV_LOGIN` and local secrets.
 | `KEEL_TOKEN_KEYS` | `1:<base64 of 32 random bytes>`: AES-256-GCM for OAuth tokens at rest |
 | `KEEL_COOKIE_SECRET` | 32 random bytes (hex): session cookie and token sealing |
 | `KEEL_FINGERPRINT_SECRET` | Its own 32 random bytes. Production has no fallback. Never rotate it without re-keying `profile_suppressions`. |
-| `CRON_SECRET` | 32 random bytes (hex). The `keel-cron` Cloudflare Worker sends it as the Bearer token and is its only other holder (ultron D-4). |
+| `CRON_SECRET` | 32 random bytes (hex). Vercel Schedules sends it as the Bearer token on every run of `keel-worker`. Vercel is its only holder (ultron D-4). |
 | `VAPID_PUBLIC_KEY` | Web Push key pair, generated once by prod-env.mjs. Never rotate it without a re-subscribe (D-3 now detects a stale device). |
 | `VAPID_PRIVATE_KEY` | Same pair |
 | `VAPID_SUBJECT` | `mailto:<the --contact address>` |
@@ -194,7 +211,9 @@ The folder keeps its `supabase/` name because the local PGlite migrator reads it
 X1 certificate issued by Let's Encrypt". They recommend `verify-full` and `channel_binding=require`. The PEM comes from
 `https://letsencrypt.org/certs/isrgrootx1.pem`. Its SHA-256 is
 `96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6`, which matches crt.sh id
-9314791. prod-env.mjs re-checks that fingerprint before it writes the PEM. The app verifies against it with
+9314791. Since the 2026-11-07 morning pass (ultron P3-4) prod-env.mjs writes ISRG Root X1 + X2 and checks both SHA-256 pins
+before it writes anything (`scripts/ca-bundle.mjs`; X2 is
+`69:72:9B:8E:15:A8:6E:FC:17:7A:57:AF:B7:17:1D:FC:64:AD:D2:8C:2F:CA:8C:F1:50:7E:34:45:3C:CB:14:70`). The app verifies against it with
 `rejectUnauthorized: true`. That is the `verify-full` equivalent: node checks the chain and the host name, and pg sends SNI. The app
 also sets `enableChannelBinding: true`, so pg 8.23.1 uses SCRAM-SHA-256-PLUS whenever the server offers it.
 
@@ -235,10 +254,11 @@ Use the direct endpoint only for future migrations.
    - `/` returns `Cache-Control: private, no-store` and a nonce CSP.
    - `/sw.js` returns `no-store` and `application/javascript`.
    - `/manifest.webmanifest` parses, and `/brand-icon/any-512.png` returns 200.
-4. **Cron:**
+4. **Schedule:**
    - `GET /api/cron/worker` without the Bearer returns 401.
-   - Cloudflare > keel-cron > Cron Events shows a success every 15 minutes, and the Logs tab reads `keel-cron: status 200`.
-   - The Worker has no `workers.dev` URL.
+   - Vercel > Schedules > `keel-worker`: the execution history shows a 200 about every 15 minutes (each inside its 15-minute
+     jitter window). A gap longer than about 30 minutes means a run was skipped: check the Hobby run count first.
+   - The project has no Cron Jobs (the legacy `crons`): a second trigger would run each pass twice.
 5. **Sign in as Kenneth.**
    - The consent screen lists read-only Gmail and Calendar only.
    - The Permissions panel shows the granted scopes and "cannot send".
@@ -251,6 +271,31 @@ Use the direct endpoint only for future migrations.
    - Check the queue tabs at the phone's width: every tab and its count must be visible, or the strip must fade at the edge.
 7. **Delete everything once.** Google shows Keel's access revoked, and the queue and profile are empty. Then sign in again.
 8. **Only then add testers.** Each one goes in the Google test users list and in `KEEL_ALLOWED_EMAILS`.
+
+**Runbook: a TLS error on connect = check Neon's chain first.** Errors like `self-signed certificate in certificate chain` or
+`unable to get local issuer certificate` mean the server's chain no longer ends at a root in `KEEL_DB_CA_PEM`. Never fix it by
+turning off verification or dropping the pin.
+1. See which root Neon chains to now: `openssl s_client -starttls postgres -connect <host>:5432 -showcerts` (OpenSSL 1.1.1 or
+   newer; Git Bash ships one). The last certificate's issuer should be ISRG Root X1 or ISRG Root X2. Check Neon's
+   connect-securely docs and status page too.
+2. If it chains to a root outside the bundle, add that root to `scripts/ca-bundle.mjs` with its published SHA-256 (ultron gates
+   the change). Then replace `KEEL_DB_CA_PEM` alone in Vercel and redeploy. Never re-run prod-env.mjs for this: it makes fresh
+   secrets for everything.
+
+## Appendix A: the Cloudflare Worker (FALLBACK only, undeployed)
+
+Use this only if Vercel Schedules stops working: the beta ends, the Hobby limits change, or runs stop appearing in the execution
+history. Full instructions are in `deploy/cron-worker/README.md`. In short:
+
+1. Remove the `schedules` block from `vercel.json` and redeploy first, or each pass runs twice.
+2. In the **keel-app** working copy (never in JARVIS: wrangler writes `.wrangler/` state), from `deploy/cron-worker`, run
+   `npx wrangler@4.152.0 login`, then `deploy`, then `secret put CRON_SECRET` and `secret put KEEL_WORKER_URL`.
+   `keel-prod.env` is deleted by then and Vercel's copy is Sensitive, so make a fresh `CRON_SECRET`, set it in Vercel, redeploy,
+   then `secret put` the same value.
+3. Put the Cloudflare line back in `content/privacy.md`: "runs the 15-minute timer that starts each read. It sees a status
+   code, never mail, names or addresses."
+4. Live checks: Cloudflare > keel-cron > Cron Events shows a success every 15 minutes, the Logs tab reads
+   `keel-cron: status 200`, and the Worker has no `workers.dev` URL.
 
 ## Not changed by this
 

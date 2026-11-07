@@ -7437,3 +7437,93 @@ No dated event is short on asks. The one open slot (Zoom B overflow, Tue 12-08 7
 None. Neither draft names one of Kenneth's companies.
 
 **Correction (same pass, 2026-11-06):** Matthew Salzillo already appears 13 times in this file, so he's a re-surface of an existing name, not a new lead. His duplicate row was removed from `unverified.md`. The delta's net-new yield is **one** markets name (Murphy, unverified on year).
+
+
+---
+
+## 2026-11-07: SEVEN VERIFIED (FIVE NET-NEW FROM FILED ADV BROCHURES, TWO PROMOTIONS). DRAFTS DI (CIPRIANO), DJ (VECCHIO), DK (LEANZA)
+
+**The door that opened: small-RIA Form ADV filings, bulk.** IAPD's firm endpoint (`api.adviserinfo.sec.gov/search/firm` with `lat`/`lon`/`r`) lists every small NJ adviser near an anchor town. `search/firm/<CRD>` returns brochure version IDs, and `files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=<id>` serves the filed PDF. It needs a browser User-Agent; a custom one 404s. Small firms bundle the Part 2B supplement into the filing, and 2B **prints education with years**. PyMuPDF (`py`, `import fitz`) parses them on this box, which closes the 10-06 note that there was no PDF library. **Scan: 474 small active NJ firms (8 or fewer branches) within ~10 miles of 12 anchor towns, 602 brochures dated 2025-26, 13 firms / 14 people with a Seton Hall hit.** Manhattan was not scanned, so it's the next run's door. JARVIS re-read the printed lines for Cipriano, Keller, Vecchio, Schram, Godeanu and Pacilio from the parsed text this run.
+
+**Seat honesty, up front:** these are RIA principals, mostly tier 3. Two of them, Cipriano (Credit Suisse/Citi prime finance sales) and Vecchio (17 years as a Director of Equity Trading), carry real sell-side careers, and that is what the fund's S&T-bound analysts are short on.
+
+### NET-NEW VERIFIED: FIVE · PROMOTED FROM `unverified.md`: TWO
+
+| Name | Firm | Seat | SHU tie | Status | Last touch | Next touch | Source |
+|---|---|---|---|---|---|---|---|
+| **Paul M. Cipriano**: net-new verified 2026-11-07 | **Cipriano Wealth Management LLC**, Whippany, NJ (~20 min from campus). IAPD **CRD 2638449**, active at the firm since 3/16/2021. $18.67M discretionary AUM at 12/31/2025 (2A) | **Managing Member and Chief Compliance Officer.** Before that: **Managing Director, Prime Finance Sales, Credit Suisse**; Citi Regional Product Head of Sales / **Citigroup MD (2012-16)**; Merrill Lynch (2005-12). **Seat honesty: tier 3 today, tier 1 career (sell-side prime services sales). The best S&T story the pipeline has added since Scott.** The 2B shows the CS role "to Present", but the 2A and IAPD both end it 3/19/2021, so **no draft says he is at Credit Suisse** | **"Seton Hall University, BS in Business – Finance: 1992": PRINTED** in his 2B (dated March 9, 2026). Also NYU Stern MBA 1998. The 2B also prints "Born: 1970", which is consistent | `status: drafted` (DI) | none | **DI Wed 2026-11-11** → follow-up Mon 11-30 → quiet by Wed 12-09 = next touch fall 2027 | 2B: https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1015933 · 2A: `BRCHR_VRSN_ID=1015932` · IAPD: https://api.adviserinfo.sec.gov/search/individual/2638449. Email **paul@ciprianowealth.com is printed in the filed 2B** |
+| **Joseph E. Vecchio**: net-new verified 2026-11-07 | **Shore Financial Planning LLC**, Monmouth Beach, NJ (~35 mi, the edge of the radius). IAPD **CRD 2979722**, active since 2/8/2019. $44.1M discretionary AUM | **Principal Owner / President** (fee-only, tax-focused planning). Before that: **Director of Equity Trading, Biltmore International (2002-2019)**; **Senior Equity Trader, Oscar Gruss**; equity trader, Hill Thompson Magid. **Seat honesty: tier 3 today, tier 1 career (17 years running an equity trading desk)** | **"B.S. – Bachelor of Science (Accounting), Seton Hall University 1994 - 1995": PRINTED as a range.** Treat it as **c. 1995**, not a clean class year. **NO DRAFT ASSERTS A YEAR** | `status: drafted` (DJ) | none | **DJ Mon 2026-11-16** → follow-up Tue 12-01 → quiet by Tue 12-15 = next touch fall 2027 | https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=969632 (submitted 3/31/2026; cover "March 31, 2024", no material change as of 3/31/2025). Email **joe@shorefp.com is printed in the filed 2B** |
+| **Michael P. Leanza, CFP**: net-new verified 2026-11-07 | **The GenWealth Group, Inc.**, 6 Inwood Place, Maplewood, NJ (**~10 min from campus**, the closest firm in this CRM). IAPD **CRD 2330470**, IA active at GenWealth since 10/21/2010; the firm was founded 2008. Per the ADV, he and Cherie Leanza own 48% each | **President and Chief Executive Officer.** Industry start **Lehman Brothers, 4/11/1993** (IAPD), then Smith Barney, Quick & Reilly, Banc of America Investment Services, LPL. **Seat honesty: tier 3-4 (wealth RIA principal). No page names him as portfolio manager** | **"He is a graduate of Seton Hall University (BS 1989/MBA 1991)": PRINTED** on the firm's live team page | `status: drafted` (DK) | none | **DK Tue 2026-11-17** → follow-up Wed 12-02 → quiet by Wed 12-16 = next touch fall 2027 | https://thegenwealthgroup.com/our-firm/our-team · ADV 2A (3/29/2026): https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1030500 · SHU Advancement partner page: https://advancement.shu.edu/the-genwealth-group.html. Email **michael@thegenwealthgroup.com is printed on the 2A cover** |
+| **William D. Keller**: net-new verified 2026-11-07 | **Keller Wealth Management LLC**, Morristown, NJ. IAPD **CRD 6085562**. $5.53M AUM at 12/31/2025 | **Managing Member / Principal Executive Officer**, 100% owner; founded the firm in 2020. The brochure says it uses fundamental and cyclical analysis. He was also a manager at Mondelez 2018-2025, ex-Primerica. **Seat honesty: tier 3, a micro-RIA. On the list as a near-peer founder ('13), not as a markets seat. No draft this run** | **"Seton Hall University; Bachelor of Science – Finance; 2013": PRINTED** (2B dated 03.31.2025). Also Rutgers MBA Finance 2019 | `status: sourced` | none | hold; spring 2027 near-peer lane | https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1046974 (filed 6/2/2026). Email William@Kellerwealthmanagement.com is printed in the filing |
+| **David B. Schram**: net-new verified 2026-11-07 | **Elements 5 Investment Management LLC**, Bridgewater, NJ. IAPD **CRD 6191719**, active since 7/10/2013. $13.78M discretionary AUM | **Managing Member and Chief Compliance Officer.** The strategy is strategic asset allocation, with quantitative and technical tools only as a supplement. He trained as a biologist first (Rutgers MS 1994). **Seat honesty: tier 3, small RIA. No draft this run** | **"Seton Hall University School of Law—J.D., 1998": PRINTED.** It's a **law tie, not Stillman** (undergrad Lafayette; Yale SOM 2017). It counts under the Cannone precedent | `status: sourced` | none | hold | https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1030468 (submitted 3/28/2026). Email elements5ria@outlook.com is printed in the filing |
+| **Ken (Cang T.) Nguyen**: **PROMOTED from `unverified.md`** 2026-11-07 | **Financial Solutions Partners**, New York (FINRA branch 680 Fifth Ave). Registered rep of **Westport Financial Services**, NYC, since 2013 | **"Managing Director overseeing all aspects relating to third-party portfolio management of the separate accounts"** (manager oversight, stable value and rate modelling for bank-owned life insurance clients). Earlier: **intermediate PM, taxable fixed income, Dreyfus (BNY Mellon), $10bn across 40 funds**. **Seat honesty: tier 2-3** | **"attended Seton Hall University and graduated with an accounting degree": PRINTED.** **Class c. 1996, DERIVED, NOT PRINTED**, from the bio's printed career start: *"began his career with Morgan Stanley Dean Witter in 1996"*. That's the Ogrodnick handling. **NO DRAFT ASSERTS A YEAR**, and no draft quotes "Morgan Stanley Dean Witter 1996" back to him (that name only dates from the 1997 merger). **Correction:** the 10-01 note that FINRA has no match was wrong. He is **CRD 2770141** under his legal name, alias "KEN T NGUYEN". His Series 65 (11/2005) matches his 2005 FSP start | `status: sourced` | none | spring 2027 Zoom lane: first claim on Spring Zoom 3, 7:30pm | https://www.fspnyc.com/our-team/ · https://api.brokercheck.finra.org/search/individual/2770141 |
+| **Sean N. Pezza**: **PROMOTED from `unverified.md`** 2026-11-07 | **BBR Partners**, 55 E 52nd St, New York | **Director of Portfolio & Wealth Advisory** (day-to-day client portfolio management). Earlier: Registered Associate at Morgan Stanley, Florham Park (investment analysis, portfolio construction, trading). **Seat honesty: tier 4** | **B.S. Finance, cum laude, Stillman, plus an IT certificate: PRINTED.** **Class c. 2014-16, DERIVED, NOT PRINTED**, from his FINRA first registration and Series 7 (both **8/12/2016**, Morgan Stanley), with Morgan Stanley the only prior employer: the Furey handling. His CRD 6275784 looks issued around 2013-14, so the band is honest at 2014-16. **The Glory-row caution ("a bound, not a year") is noted. Pezza clears only because no earlier employer is printed anywhere. NO DRAFT ASSERTS A YEAR** | `status: sourced` | none | hold | https://bbrpartners.com/?p=2825 · https://api.adviserinfo.sec.gov/search/individual/6275784 |
+
+### DRAFTS WRITTEN: DI (Cipriano), DJ (Vecchio), DK (Leanza). Three cold first touches, all on email to filing-printed addresses, all spring Zoom
+
+**Why cold, and why spring.** The warm queue is already drafted and dated: CV Mon 11-09, DE Tue 11-10, DF Thu 11-12, then DG/DH. No fall evening is short on asks, and the one open fall seat (B overflow, Tue 12-08 7:30pm) has a claim order. The new names go to spring, matched to cold temperature: 30 minutes on Zoom with two analysts, a 15-minute phone fallback, and a one-line out. **Shared gate, applying to all three:** the spring calendar is still unconfirmed with the fund (the same open item as O'Brien 1-28 and Spring Zoom 2). **Confirm Thu 2-04 and Thu 2-11 evenings with the fund before any of these go out.** If those dates move, re-date once and keep the text.
+
+### DRAFT DI: Paul M. Cipriano · Cipriano Wealth Management (ex-MD Prime Finance Sales, Credit Suisse) · COLD FIRST TOUCH · email to paul@ciprianowealth.com · send **Wed 2026-11-11**
+
+- **Ask:** Spring Zoom 2, **Thu 2027-02-04, 6:45pm ET, 30 min, two Hall Street Fund analysts.** **Fallback:** 15 min by phone with one analyst, the week of Mon 1-25. **Out:** one-line no, one follow-up at most.
+- **Why him:** he's the only prime-services sales career in this CRM, and the fund's analysts are mostly S&T-bound.
+- **Guardrails:** no class year, no "currently at Credit Suisse", no Auctus, no Alt. Ego.
+- **Follow-up trigger:** no reply by **Mon 11-30**, then a two-line follow-up in thread. Quiet by **Wed 12-09** marks him `quiet`; next touch fall 2027.
+
+> **Subject:** Hall Street Fund: 30 minutes on prime finance sales, Thu Feb 4
+>
+> Mr. Cipriano,
+>
+> I'm an analyst and PM at Hall Street Fund, the student-managed investment fund at Seton Hall's Stillman School of Business. Most of our analysts want sales and trading seats, and almost none of them know what a prime finance sales desk does all day.
+>
+> You were a managing director in prime finance sales at Credit Suisse, after Citi and Merrill Lynch, and then started your own firm in Whippany. Would you give two of our analysts 30 minutes on Zoom on Thursday, February 4 at 6:45pm ET, as part of our spring alumni series? We'd ask how that desk earns its revenue, what a first-year does, and why you left the Street.
+>
+> If that's too much, 15 minutes by phone with one analyst any day the week of January 25 works just as well. If it's a no, a one-line reply is plenty, and I'll follow up only once.
+>
+> Kenneth Lionel
+> Equity Research Analyst & Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+### DRAFT DJ: Joseph E. Vecchio · Shore Financial Planning (ex-Director of Equity Trading, Biltmore International) · COLD FIRST TOUCH · email to joe@shorefp.com · send **Mon 2026-11-16**
+
+- **Ask:** Spring Zoom 3 (new), **Thu 2027-02-11, 6:00pm ET, 30 min, two analysts.** **Fallback:** 15 min by phone, the week of Mon 1-25. **Out:** one-line no.
+- **Why him:** 17 years as a Director of Equity Trading is the execution-desk view the fund has never had in the room.
+- **Guardrails:** no class year (the printed "1994 - 1995" is a range), no Auctus, no Alt. Ego.
+- **Follow-up trigger:** no reply by **Tue 12-01**, then one follow-up. Quiet by **Tue 12-15** marks him `quiet`; next touch fall 2027.
+
+> **Subject:** Hall Street Fund: 30 minutes on the equity trading desk, Thu Feb 11
+>
+> Mr. Vecchio,
+>
+> I'm an analyst and PM at Hall Street Fund, the student-managed investment fund at Seton Hall's Stillman School of Business. We pitch names and run a live book, but none of us has seen how an order actually gets worked on a desk.
+>
+> You were Director of Equity Trading at Biltmore International for seventeen years, after trading at Oscar Gruss, and now run Shore Financial Planning. Would you give two of our analysts 30 minutes on Zoom on Thursday, February 11 at 6pm ET, as part of our spring alumni series? We'd ask how you worked a large order, what you expected from a new trader, and why you moved into planning.
+>
+> If that's a lot, 15 minutes by phone with one analyst the week of January 25 works too. If it's a no, one line back is enough, and I'll follow up only once.
+>
+> Kenneth Lionel
+> Equity Research Analyst & Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+### DRAFT DK: Michael P. Leanza · The GenWealth Group, President & CEO (Maplewood) · COLD FIRST TOUCH (institutionally warm firm) · email to michael@thegenwealthgroup.com · send **Tue 2026-11-17**
+
+- **Ask:** Spring Zoom 3, **Thu 2027-02-11, 6:45pm ET, 30 min, two analysts.** **Fallback:** 15 min by phone, the week of Mon 1-25. **Out:** one-line no.
+- **Why him:** he's ten minutes from campus, his firm already partners with SHU Advancement, and he went from a Lehman start to running an independent RIA. If he says yes, he's the most likely of the three to come in person next fall, so don't spend that ask now.
+- **Guardrails:** no class year, no "Pirates Helping Pirates" tagline quoted back, no claim that he founded the firm (it isn't printed), and no use of Cherie Leanza as a door. No Auctus, no Alt. Ego.
+- **Follow-up trigger:** no reply by **Wed 12-02**, then one follow-up. Quiet by **Wed 12-16** marks him `quiet`; next touch fall 2027.
+
+> **Subject:** Hall Street Fund: 30 minutes on going independent, Thu Feb 11
+>
+> Mr. Leanza,
+>
+> I'm an analyst and PM at Hall Street Fund, the student-managed investment fund at Seton Hall's Stillman School of Business. GenWealth sits ten minutes from campus and already works with Seton Hall Advancement, so you were an obvious first call for our spring alumni series.
+>
+> You started at Lehman Brothers, went through Smith Barney and Banc of America, and now lead GenWealth as President and CEO. Would you give two of our analysts 30 minutes on Zoom on Thursday, February 11 at 6:45pm ET? We'd ask what the wirehouse years taught you, how you decided to go independent, and what a client is actually paying an adviser for.
+>
+> If that's a lot, 15 minutes by phone with one analyst the week of January 25 works too. If it's a no, one line back is plenty, and I'll follow up only once.
+>
+> Kenneth Lionel
+> Equity Research Analyst & Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+Weekdays checked with Python datetime: Wed 11-11, Mon 11-16, Tue 11-17, Mon 11-30, Tue 12-01, Thu 2027-02-04, Thu 2027-02-11. Wed 12-02, Wed 12-09, Tue 12-15 and Wed 12-16 are +7n days from those.

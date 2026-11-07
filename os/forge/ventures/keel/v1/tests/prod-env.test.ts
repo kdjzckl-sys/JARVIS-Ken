@@ -3,8 +3,13 @@ import { X509Certificate } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import tls from "node:tls";
 import { afterAll, describe, expect, it } from "vitest";
 import { pgPoolConfig } from "@/lib/db/client";
+import { CA_BUNDLE, ISRG_ROOTS, caBundleProblem, pemBlocks } from "../scripts/ca-bundle.mjs";
+
+const X1_SHA256 = "96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6";
+const X2_SHA256 = "69:72:9B:8E:15:A8:6E:FC:17:7A:57:AF:B7:17:1D:FC:64:AD:D2:8C:2F:CA:8C:F1:50:7E:34:45:3C:CB:14:70";
 
 // scripts/prod-env.mjs: fresh production secrets into a file outside the repo, names-only output,
 // never an overwrite, never a name DEPLOY-READY section 2 bans.
@@ -72,17 +77,26 @@ describe("scripts/prod-env.mjs", () => {
       expect(env.get(k), k).toBe("");
     }
 
-    // The CA: one line with literal \n, ISRG Root X1 by its published SHA-256, and the app accepts it.
+    // The CA: one line with literal \n, ISRG Root X1 then X2 by their published SHA-256s (P3-4), and the app accepts it.
     const caLine = env.get("KEEL_DB_CA_PEM")!;
     expect(caLine).not.toContain("\n");
-    const cert = new X509Certificate(caLine.replace(/\\n/g, "\n"));
-    expect(cert.fingerprint256).toBe("96:BC:EC:06:26:49:76:F3:74:60:77:9A:CF:28:C5:A7:CF:E8:A3:C0:AA:E1:1A:8F:FC:EE:05:C0:BD:DF:08:C6");
+    const blocks = pemBlocks(caLine.replace(/\\n/g, "\n"));
+    expect(blocks.map((b) => new X509Certificate(b).fingerprint256)).toEqual([X1_SHA256, X2_SHA256]);
+    expect(blocks.map((b) => new X509Certificate(b).subject.split("\n").at(-1))).toEqual(["CN=ISRG Root X1", "CN=ISRG Root X2"]);
     const cfg = pgPoolConfig("postgresql://keel_owner:pw@ep-x-pooler.us-east-1.aws.neon.tech/keel", {
       NODE_ENV: "production",
       KEEL_DB_CA_PEM: caLine,
     } as NodeJS.ProcessEnv);
     expect(cfg.ssl?.rejectUnauthorized).toBe(true);
     expect(cfg.ssl?.ca).toContain("-----BEGIN CERTIFICATE-----\nMIIFazCCA1Og");
+    expect(cfg.ssl?.ca).toContain("-----BEGIN CERTIFICATE-----\nMIICGzCCAaGg");
+    expect(pemBlocks(cfg.ssl!.ca)).toHaveLength(2);
+    // node takes the concatenated bundle as one `ca` value, which is what pg passes to tls.connect.
+    expect(() => tls.createSecureContext({ ca: cfg.ssl!.ca })).not.toThrow();
+
+    // P3-3: the last thing it says is to mark the variables Sensitive and delete the file.
+    expect(first.out).toMatch(/mark every variable Sensitive, and DELETE /);
+    expect(first.out).toContain(file);
 
     // Names only: no generated value, no contact address, on stdout or stderr.
     for (const [k, v] of env) if (v.length >= 8 && k !== "KEEL_GOOGLE_OAUTH_ENABLED") expect(first.out, k).not.toContain(v);
@@ -116,5 +130,50 @@ describe("scripts/prod-env.mjs", () => {
       expect(r.code, JSON.stringify(bad)).toBe(1);
       expect(fs.existsSync(other)).toBe(false);
     }
+  });
+});
+
+// ultron 2026-11-07 P3-4: two roots, so a Neon chain move to Let's Encrypt's ECDSA root is not an outage, and
+// each one checked against its pin, so a wrong certificate in the bundle never reaches Vercel.
+describe("the CA bundle (scripts/ca-bundle.mjs)", () => {
+  const [x1, x2] = ISRG_ROOTS.map((r) => r.pem) as [string, string];
+  const otherRoot = tls.rootCertificates.find((p) => !/CN=ISRG Root/.test(new X509Certificate(p).subject))!;
+
+  it("is ISRG Root X1 then X2, each matching its published SHA-256", () => {
+    expect(ISRG_ROOTS.map((r) => [r.cn, r.sha256])).toEqual([
+      ["ISRG Root X1", X1_SHA256],
+      ["ISRG Root X2", X2_SHA256],
+    ]);
+    expect(caBundleProblem(CA_BUNDLE)).toBeNull();
+    expect(pemBlocks(CA_BUNDLE)).toEqual([x1, x2]);
+    // Node's own Mozilla root list carries the same two certificates.
+    const bundled = tls.rootCertificates.map((p) => new X509Certificate(p).fingerprint256);
+    expect(bundled).toEqual(expect.arrayContaining([X1_SHA256, X2_SHA256]));
+  });
+
+  it("refuses a bundle with a wrong fingerprint, a missing or extra root, the wrong order or a damaged PEM", () => {
+    expect(caBundleProblem(`${x1}\n${otherRoot}`)).toBe("ISRG Root X2: SHA-256 does not match its pin");
+    expect(caBundleProblem(`${otherRoot}\n${x2}`)).toBe("ISRG Root X1: SHA-256 does not match its pin");
+    expect(caBundleProblem(`${x1}\n${x1}`)).toBe("ISRG Root X2: SHA-256 does not match its pin");
+    expect(caBundleProblem(`${x2}\n${x1}`)).toBe("ISRG Root X1: SHA-256 does not match its pin");
+    expect(caBundleProblem(x1)).toBe("expected 2 certificates, found 1");
+    expect(caBundleProblem(`${x1}\n${x2}\n${otherRoot}`)).toBe("expected 2 certificates, found 3");
+    expect(caBundleProblem("")).toBe("expected 2 certificates, found 0");
+    // One base64 character changed inside X2's signature: it parses, but it is not the pinned certificate.
+    const i = x2.indexOf("FfLn");
+    const flipped = `${x2.slice(0, i)}FfLo${x2.slice(i + 4)}`;
+    expect(caBundleProblem(`${x1}\n${flipped}`)).toMatch(/^(ISRG Root X2: SHA-256 does not match its pin|certificate 2 \(ISRG Root X2\) does not parse)$/);
+    // The right certificates against a wrong pin are refused too: the pin is what decides.
+    const wrongPin = ISRG_ROOTS.map((r, k) => (k === 1 ? { ...r, sha256: X1_SHA256 } : r));
+    expect(caBundleProblem(CA_BUNDLE, wrongPin)).toBe("ISRG Root X2: SHA-256 does not match its pin");
+  });
+
+  it("prod-env checks the bundle before it writes anything, and writes that bundle", () => {
+    const src = fs.readFileSync(path.join(ROOT, "scripts", "prod-env.mjs"), "utf8");
+    const check = src.indexOf("const caProblem = caBundleProblem(CA_BUNDLE);");
+    expect(check).toBeGreaterThan(0);
+    expect(src).toMatch(/if \(caProblem\) fail\(/);
+    expect(check).toBeLessThan(src.indexOf("fs.writeFileSync(out"));
+    expect(src).toContain('["KEEL_DB_CA_PEM", CA_BUNDLE.replace(/\\n/g, "\\\\n")],');
   });
 });

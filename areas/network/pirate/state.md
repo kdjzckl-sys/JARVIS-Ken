@@ -196,3 +196,5 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 2 -->
 - 2026-11-06 17:47 | sourced 0 / drafted 2 (DG Glory nudge, LinkedIn 257/300, Tue 11-24; DH CV follow-up to Advancement, Mon 11-23); EDGAR delta 10-06 to 11-06 = 6 hits, 2 to unverified (Murphy/T. Rowe, Salzillo/SLC) | slug: pirate-alumni
 <!-- draft-count: 2 -->
+- 2026-11-07 16:09 | sourced 7 / drafted 3 (DI Cipriano email Wed 11-11; DJ Vecchio email Mon 11-16; DK Leanza email Tue 11-17; all spring Zoom, gated on fund confirming Thu 2-04/2-11); door = small-RIA ADV 2B sweep, 474 NJ firms / 602 brochures; 13 near-misses to unverified | slug: pirate-alumni
+<!-- draft-count: 3 -->

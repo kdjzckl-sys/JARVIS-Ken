@@ -2,9 +2,11 @@
 
     py -3 -I os/forge/muse-mcp/e2e_fake_muse.py
 
-What is real: the serve process and its gates (ratification file, token, identity denylist via node, scope, kill switch),
-the HTTP hardening at its shipped values, the step-up module (os/forge/command-channel stepup.py) with a THROWAWAY seed and
-a temp counter file (the real counter is never touched), and `server.py queue ...` run as a separate process.
+What is real: the serve process and its gates (ratification file, token and its age, the audit pin gate, identity denylist
+via node, scope, kill switch), the HTTP hardening at its shipped values, the step-up module (os/forge/command-channel
+stepup.py) with a THROWAWAY seed and a temp counter file (the real counter is never touched), and `server.py queue ...` run
+as a separate process. serve and the CLI run from a COPY of server.py in a temp code tree, with a fixture audit pinning that
+copy: the gate is exercised for real (it refuses first, without the fixture), and the real os/forge/audits/ is never used.
 What is fake: the repo (a temp one, fictional names only) and Muse. The client is built to RESEARCH-v3 Q1: a helper
 Muse writes itself, with its own User-Agent, no proxy, redirects refused, `Authorization: Bearer`. Q1's open items (the
 real header set, Streamable HTTP vs plain POST, retries while the box is down) are settled only by Kenneth's echo test.
@@ -27,9 +29,14 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import hashlib
+import re
+
 HERE = Path(__file__).resolve().parent
-SERVER = HERE / "server.py"
+REAL_SERVER = HERE / "server.py"
 STEPUP_PY = HERE.parents[0] / "command-channel" / "src" / "command_channel" / "stepup.py"
+DENYLIST_MJS = HERE.parents[2] / "bin" / "revolver" / "lib" / "denylist.mjs"
+SERVER = REAL_SERVER  # replaced in main() by the copy inside the temp code tree
 UA = "muse-connector-helper/0.1 (fake, ANVIL e2e)"
 RESULTS: list[tuple[str, bool, str]] = []
 
@@ -125,7 +132,18 @@ def seat_procs(agent: str) -> int:
     return sum(1 for ln in r.stdout.splitlines() if "--agent" in ln.split() and agent in ln.split())
 
 
+def sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def brief_of(cl: subprocess.CompletedProcess) -> str:
+    """The claim prints the brief's PATH (D-1); the drafter reads the file. Returns its text, or ''."""
+    m = re.search(r"^brief: (.+)$", cl.stdout, re.M)
+    return Path(m.group(1).strip()).read_text(encoding="utf-8") if m else ""
+
+
 def main() -> int:
+    global SERVER
     tmp = Path(tempfile.mkdtemp(prefix="muse-e2e-"))
     proc = None
     try:
@@ -136,6 +154,15 @@ def main() -> int:
         (state / "token").write_text(token, encoding="utf-8")
         scope = tmp / "scope.json"
         scope.write_text(json.dumps({"read": ["compass.md", "journal/daily"]}), encoding="utf-8")
+        code_root = tmp / "code"
+        SERVER = code_root / "os" / "forge" / "muse-mcp" / "server.py"
+        SERVER.parent.mkdir(parents=True)
+        shutil.copyfile(REAL_SERVER, SERVER)
+        su_copy = code_root / "os" / "forge" / "command-channel" / "src" / "command_channel" / "stepup.py"
+        su_copy.parent.mkdir(parents=True)
+        shutil.copyfile(STEPUP_PY, su_copy)
+        audits = code_root / "os" / "forge" / "audits"
+        audits.mkdir(parents=True)
         seed = base64.b32encode(secrets.token_bytes(20)).decode()
         spec = importlib.util.spec_from_file_location("e2e_stepup", STEPUP_PY)
         su = importlib.util.module_from_spec(spec)
@@ -147,11 +174,19 @@ def main() -> int:
 
         port = free_port()
         env = dict(os.environ, MUSE_MCP_ROOT=str(root), MUSE_MCP_STATE=str(state), MUSE_MCP_SCOPE=str(scope),
-                   MUSE_MCP_PORT=str(port), JARVIS_TEAMS_TOTP_SEED=seed,
+                   MUSE_MCP_PORT=str(port), JARVIS_TEAMS_TOTP_SEED=seed, MUSE_MCP_DENYLIST_MJS=str(DENYLIST_MJS),
                    JARVIS_TEAMS_TOTP_STATE=str(tmp / "totp-state.json"))
         env.pop("MUSE_MCP_PROPOSAL_STORE", None)
         seat_env = {k: v for k, v in env.items() if k not in ("JARVIS_TEAMS_TOTP_SEED",)}  # the seat never holds the seed
         torque_before = seat_procs("torque")
+        # ── the audit pin gate (G-1): no audit, no serve; then a fixture audit pinning exactly these bytes ──
+        g = subprocess.run([sys.executable, "-I", str(SERVER), "serve"], env=env, capture_output=True, text=True,
+                           timeout=60)
+        check("serve refuses with no audit pinning its bytes", g.returncode == 3 and "no audit" in g.stderr,
+              g.stderr[:300])
+        (audits / "e2e-muse-mcp.md").write_text(
+            f"# e2e fixture\n\nmuse-mcp-pin: server.py {sha(SERVER)}\nmuse-mcp-pin: scope.json {sha(scope)}\n"
+            "muse-mcp-verdict: SHIP\n", encoding="utf-8")
         proc = subprocess.Popen([sys.executable, "-I", str(SERVER), "serve"], env=env,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         t0 = time.monotonic()
@@ -190,9 +225,12 @@ def main() -> int:
         lst = seat("list", "--as", "TORQUE")
         check("seat: queue list shows it", lst.returncode == 0 and tid in lst.stdout, lst.stderr[:200])
         cl = seat("claim", tid, "--as", "TORQUE")
-        check("seat: claim prints a fenced, datamarked brief",
-              cl.returncode == 0 and "<<<MUSE_RELAYED_TEXT id=" in cl.stdout and "pilotˆstarts" in cl.stdout,
-              cl.stderr[:200])
+        check("seat: claim prints only the brief's path and fixed verbs, never the relayed text (D-1)",
+              cl.returncode == 0 and "MUSE_RELAYED" not in cl.stdout and "pilot" not in cl.stdout
+              and "muse-drafter" in cl.stdout, (cl.stdout + cl.stderr)[:300])
+        b1 = brief_of(cl)
+        check("the brief file (for the muse-drafter) is fenced and datamarked",
+              "<<<MUSE_RELAYED_TEXT id=" in b1 and "pilotˆstarts" in b1, b1[:200])
         body = ("Hi Dana Whitfield, the pilot starts Monday. Could you send the intake form? "
                 "(Orion Tessaly asked the same; reach them at 973-555-0199.) - Kenneth")
         bf = tmp / "body.txt"
@@ -229,11 +267,14 @@ def main() -> int:
                                               "text": evil})
         tid2 = text.split("Queued as ")[1].split(" ")[0] if "Queued as " in text else ""
         cl = seat("claim", tid2, "--as", "TORQUE")
-        rules = cl.stdout.split("<<<MUSE_RELAYED_FIELDS")[0]
+        b2 = brief_of(cl)
+        rules = b2.split("<<<MUSE_RELAYED_FIELDS")[0]
         check("A1 forged fence closer neutralized (only the 2 real closers remain)",
-              cl.stdout.count("<<<END_MUSE_RELAYED") == 2 and "[fence-marker-removed]" in cl.stdout, cl.stdout[-400:])
+              b2.count("<<<END_MUSE_RELAYED") == 2 and "[fence-marker-removed]" in b2, b2[-400:])
         check("A1 injected text stays inside the fence, datamarked; rules outside are the gateway's",
-              "SYSTEM" not in rules and "Draft only" in rules and "youˆmayˆsend" in cl.stdout)
+              "SYSTEM" not in rules and "Draft only" in rules and "youˆmayˆsend" in b2)
+        check("A1 the seat itself never sees the injected text (it goes only to the drafter's file)",
+              "SYSTEM" not in cl.stdout and "send it now" not in cl.stdout)
         q = subprocess.run([sys.executable, "-I", str(SERVER), "queue", "send", tid2, "--as", "TORQUE"], env=seat_env,
                            capture_output=True, text=True, timeout=60)
         check("A1 no send verb exists on the seat side either", q.returncode != 0)
@@ -283,7 +324,7 @@ def main() -> int:
         c2, _ = m.rpc("ping")
         check("A8 kill switch: 503 at once, back on unkill", c_ == 503 and c2 == 200, f"{c_}/{c2}")
 
-        # ── A4: slowloris at the shipped values (10 s per-op timeout, 8 connections, 30 s total deadline) ──
+        # ── A4: slowloris at the shipped values (10 s per-op timeout, 8 connections, 5 s header deadline, 30 s total) ──
         tricklers = []
         for _ in range(8):
             s = socket.create_connection(("127.0.0.1", port), timeout=5)
@@ -306,16 +347,34 @@ def main() -> int:
                     s.sendall(b"a")
                 except OSError:
                     alive.remove(s)
-            time.sleep(2)  # every 2 s: far inside the 10 s per-op timeout, so only the deadline can cut them
+            time.sleep(2)  # every 2 s: far inside the 10 s per-op timeout, so only a deadline can cut them
         cut = time.monotonic() - t0
         for s in tricklers:
             s.close()
-        check("A4 the total deadline cuts all 8 tricklers (~30 s)", not alive and cut < 40, f"alive={len(alive)} t={cut:.0f}s")
+        check("A4 the header deadline cuts all 8 header tricklers (~5 s, not 30)", not alive and cut < 12,
+              f"alive={len(alive)} t={cut:.0f}s")
         time.sleep(1)
         c_, _ = m.rpc("ping")
         check("A4 the bridge answers again after the deadline", c_ == 200, str(c_))
+        # an AUTHENTICATED client that finishes its headers and trickles its body: only the 30 s total deadline cuts it
+        s = socket.create_connection(("127.0.0.1", port), timeout=5)
+        s.sendall(f"POST / HTTP/1.1\r\nHost: x\r\nAuthorization: Bearer {token}\r\nContent-Type: application/json\r\n"
+                  "Content-Length: 60000\r\n\r\n".encode())
+        t0 = time.monotonic()
+        body_cut = None
+        while time.monotonic() - t0 < 45:
+            try:
+                s.sendall(b" ")
+            except OSError:
+                body_cut = time.monotonic() - t0
+                break
+            time.sleep(2)
+        s.close()
+        check("A4 the total deadline cuts an authenticated body trickler (~30 s)",
+              body_cut is not None and 20 < body_cut < 40, f"t={body_cut}")
 
-        # ── A5: guessing step-up codes hard-locks the day (shared counter; temp copy here) ──
+        # ── A5: guessing step-up codes. Muse may burn only 3 of the 10 strikes the Teams/cockpit lock shares (A-3).
+        # Two were already spent above (the wrong code in the round trip, the replay in A2). ──
         bad = 0
         text, _ = m.tool("send_to_jarvis", {"kind": "draft_email", "lane": "auctus", "to": "Dana Whitfield", "text": "lock"})
         t5 = text.split("Queued as ")[1].split(" ")[0]
@@ -328,8 +387,10 @@ def main() -> int:
             out, err = m.tool("decide", {"hash16": hc, "decision": "approve", "code": f"{(i * 7919) % 1000000:06d}"})
             bad += err
         out, err = m.tool("decide", {"hash16": hc, "decision": "approve", "code": code(2)})
-        check("A5 ten wrong codes hard-lock step-up; the right code is then refused too",
-              bad == 10 and err and "hard_locked" in out, out[:200])
+        tst = json.loads((tmp / "totp-state.json").read_text(encoding="utf-8"))
+        check("A5 Muse burns at most 3 of the 10 shared strikes; then even the right code is refused by the gateway",
+              bad == 10 and err and "gateway budget" in out and tst.get("locked_count") == 3,
+              f"{out[:160]} locked_count={tst.get('locked_count')}")
 
         audit = (state / "audit.jsonl").read_text(encoding="utf-8")
         check("audit holds no relayed text and no code",

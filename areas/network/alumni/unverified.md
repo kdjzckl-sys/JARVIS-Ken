@@ -2700,3 +2700,32 @@ Batch 2 drew on two shu.edu rosters: the Center of Innovation and Entrepreneursh
 | **Walter Meyer**, M.B.A. '68 | Founded Eastern Digital Systems in 1982. | **Retired 2004** (his own SHU profile). Fails the 2-year current-title rule. Closed; don't respend. | shu.edu/business/alumni-walter-meyer.html |
 
 Note: the Alumni Leaders entry "Brian Fitzpatrick, M.B.A. '03, President and CEO, Bentley Laboratories" matches the B.S.B. '75 Regent already in contacts (brian-t-fitzpatrick.md). CB Insights and the CIE profile name Brian T. Fitzpatrick as Bentley's CEO; his M.B.A. is from Adelphi. The "M.B.A. '03" tag on that page looks like a CMS error. No new file.
+
+
+## 2026-11-07 additions (pirate-alumni pass): small-RIA ADV sweep near-misses + lane re-checks
+
+| Name | What we have | Missing / why held | Source |
+|---|---|---|---|
+| **Michael R. Godeanu** | President/owner, **Luxe Capital Management Inc.** (Elizabeth, NJ), founded 2024. **"Seton Hall University, B.S. Business Management, Minor Legal Studies - 2015": PRINTED.** IAPD CRD 6670884, active 6/30/2025 | **Seat unproven:** $0 AUM reported as of 4/28/2025. The only filed email is a personal gmail, which no draft ever uses | ADV `BRCHR_VRSN_ID=978245` (2B 5/16/2025), `982240` (6/18/2025) |
+| **James Pacilio** | CEO, **Kingsbridge Advisors** (Fair Lawn, NJ). **"Seton Hall University, Bachelor of Science, Economics, 1974": PRINTED** in his 2B (YOB 1951) | Current IAPD registration not re-read this run. Re-read it and he promotes | `BRCHR_VRSN_ID=1016509` |
+| **P. Jeffrey Christakos** / **Anna Christakos** | President / Financial Advisor, **Westfield Wealth Management** (Cranford). Both printed as BS Accounting 1978, Seton Hall. Jeffrey is also a Monmouth University accounting professor | **Stale:** the supplements are stamped "Updated: April 19, 2023", so the seat isn't current-dated | `BRCHR_VRSN_ID=845248` (and the 3/2026 filing set) |
+| **George Loucas** | Managing Member, **NYM Advisors** (River Vale). BS Accounting 1986, Seton Hall (2B dated 7/2/2026) | **Seat:** his primary role is partner at a CPA firm | IAPD filing set, firm CRD in `Temp/pirate-adv3/firms.json` |
+| **Gregory Shaw** | **H&S Tax and Wealth Advisors** (Red Bank). BS Business 1989, Seton Hall | **Title not captured** | IAPD filing set |
+| **Derrick Horvath** | Owner & CCO, **Amber Wealth Advisors** (Woodland Park). BS Accounting 2003, Seton Hall | **Seat:** his day job is tax manager at Follett | IAPD filing set |
+| **George Cleffi** | **Jeffrey Matthews Wealth Management** (Florham Park). SHU degree in his 2B | **No year printed** | IAPD filing set |
+| **Theodore Fiore Jr.** | **DPS Advisors** (Roseland). Seton Hall Law J.D. 1997 | **Seat:** adviser rep only | IAPD filing set |
+| **William Somers** | **The Investment Connection** (Bridgewater). Seton Hall M.S. Taxation 1997 | **Seat:** adviser rep only | IAPD filing set |
+| **Susan L. Portnoi, CPA/PFS** | Sr. Wealth Advisor, **Mercer Advisors** (Morristown). Seton Hall Master of Taxation | **No year; seat** is wealth with no PM role | https://www.merceradvisors.com/meet-our-team/susan-l-portnoi/ |
+| **Andrew King** | AVP / Private Banker, Deutsche Asset & Wealth Mgmt (NYC); BA Econ + MBA Finance, Seton Hall | **Stale** (old CFA Society NY bio, seen only as a search snippet); no year | https://cfany.org/private-bank-and-private-wealth-management-bios/ |
+| **Joseph Signorello '10** | COO, Pyyne. Class year printed on the Alumni Board page | **Degree not printed. Seat** is a tech consultancy for energy/commodity trading, not a markets seat | https://advancement.shu.edu/about/alumni-board.html |
+| **Martin Okner** | CEO, Fromm International (since 1/2024); former ACG Global chair. "a BA in Political Science from Seton Hall University" | **No year. Seat** is an operating-company CEO | https://www.smartbusinessdealmakers.com/new-york/event-2025/ |
+
+**Re-checks this pass (no change in status):**
+- **James M. Murphy (T. Rowe)** still fails. His tie is the MBA, which no career start bounds. A search summary (not a source) names him lead PM of T. Rowe's High Income Municipal ETF, which would be the hook if he ever clears.
+- **Jorge Suarez:** his Aureana registration ended 2025-08-12, so the current seat is **unconfirmed**.
+- **Godwin, Lithgow, Curran, Cassanelli, Horbacz, Mortensen, Pescetto, Pemati:** re-checked, still blocked on the same field.
+- **Nigro (Provident) and Allorto (PennantPark):** still waiting on the age-in-proxy ruling.
+- **Cherie Leanza (GenWealth):** the ADV shows she and **Michael P. Leanza** (now in `pipeline.md`) own 48% each, which resolves the "other founders" thread at line ~2322. This file holds two contradictory notes on whether her own SHU tie is printed (line ~2322 vs ~2673). **Unresolved; do not use her as a door.**
+- **Ken Nguyen and Sean Pezza:** promoted to `pipeline.md` on 2026-11-07.
+
+**Next doors:** (1) the same ADV sweep pointed at Manhattan small RIAs (`lat`/`lon`/`r` on IAPD /search/firm); (2) BrokerCheck `search/individual?firm=<CRD>&nrows=50` lists a whole firm's registered roster in one call; (3) the Morgan Stanley 184-MD release (Jan 8 2026) is an untouched name pool, but each name needs its own SHU source.

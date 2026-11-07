@@ -89,12 +89,13 @@ export const DEPLOY_PREP_MUTATIONS = [
     edits: [{ file: PRODENV, find: "  if (inside(out, root)) fail(", replace: "  if (false) fail(" }],
   },
   {
+    // Rewritten 2026-11-07 (morning pass, P3-4): the PEM is now the X1 + X2 bundle from scripts/ca-bundle.mjs.
     id: "pe5",
-    invariant: "prod-env's KEEL_DB_CA_PEM is ISRG Root X1 (mutant: the fingerprint check gone and the PEM truncated)",
+    invariant: "prod-env's KEEL_DB_CA_PEM is the pinned ISRG X1 + X2 bundle (mutant: the check gone and the PEM truncated)",
     tests: ["tests/prod-env.test.ts"],
     edits: [
-      { file: PRODENV, find: "if (ca.fingerprint256 !== ISRG_ROOT_X1_SHA256 || ", replace: "if (false && " },
-      { file: PRODENV, find: `  ["KEEL_DB_CA_PEM", ISRG_ROOT_X1_PEM.replace(/\\n/g, "\\\\n")],`, replace: `  ["KEEL_DB_CA_PEM", "-----BEGIN CERTIFICATE-----"],` },
+      { file: PRODENV, find: "if (caProblem) fail(", replace: "if (false) fail(" },
+      { file: PRODENV, find: `  ["KEEL_DB_CA_PEM", CA_BUNDLE.replace(/\\n/g, "\\\\n")],`, replace: `  ["KEEL_DB_CA_PEM", "-----BEGIN CERTIFICATE-----"],` },
     ],
   },
   // ---- task 4: the Neon transport

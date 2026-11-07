@@ -8,6 +8,8 @@ const SYNC_T = ["tests/phone-sync.test.ts"];
 const SO_ROUTE = "app/api/auth/signout-all/route.ts";
 const SO_T = ["tests/signout-all.test.ts"];
 const CW_T = ["tests/cron-worker.test.ts"];
+const CA = "scripts/ca-bundle.mjs";
+const PE_T = ["tests/prod-env.test.ts"];
 
 export const MORNING_MUTATIONS = [
   // ---- item 1, P2-1: publish-repo.mjs
@@ -181,6 +183,31 @@ export const MORNING_MUTATIONS = [
     invariant: "the fallback Worker waits past the route's 60 s maxDuration (mutant: the old 55 s abort)",
     tests: CW_T,
     edits: [{ file: "deploy/cron-worker/worker.js", find: "export const TIMEOUT_MS = 70_000;", replace: "export const TIMEOUT_MS = 55_000;" }],
+  },
+  // ---- item 6, P3-4: the CA bundle
+  {
+    id: "ca1",
+    invariant: "P3-4 each root in the bundle must match its pinned SHA-256 (mutant: the fingerprint check is gone)",
+    tests: PE_T,
+    edits: [{ file: CA, find: "    if (cert.fingerprint256 !== roots[i].sha256) return `${roots[i].cn}: SHA-256 does not match its pin`;\n", replace: "" }],
+  },
+  {
+    id: "ca2",
+    invariant: "P3-4 KEEL_DB_CA_PEM carries X1 and X2 (mutant: X1 only, the single-root pin)",
+    tests: PE_T,
+    edits: [{ file: CA, find: `export const CA_BUNDLE = ISRG_ROOTS.map((r) => r.pem).join("\\n");`, replace: "export const CA_BUNDLE = ISRG_ROOTS[0].pem;" }],
+  },
+  {
+    id: "ca3",
+    invariant: "P3-4 prod-env refuses to write when the bundle fails its pins (mutant: the refusal is skipped)",
+    tests: PE_T,
+    edits: [{ file: "scripts/prod-env.mjs", find: "if (caProblem) fail(", replace: "if (false) fail(" }],
+  },
+  {
+    id: "ca4",
+    invariant: "P3-3 prod-env ends with the Sensitive + delete reminder (mutant: the reminder is gone)",
+    tests: PE_T,
+    edits: [{ file: "scripts/prod-env.mjs", find: "mark every variable Sensitive, and DELETE ${out}.", replace: "keep ${out} safe." }],
   },
   {
     id: "pv1",

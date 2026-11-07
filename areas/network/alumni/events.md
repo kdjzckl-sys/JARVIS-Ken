@@ -3009,3 +3009,27 @@ Weekdays checked with a script: Oct 29 Thu, Nov 2 Mon, Dec 8 Tue, Dec 9 Wed, Dec
 ## 2026-10-27 14:55: THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: zero `sent` statuses.** No dated event is short on invites, so this run didn't add a speaker. It drafted CX, an internal check on whether Zoom evenings C (Dec 9/10) hits finals, and **it gates CS (Thu 10-29)**. CW, the LinkedIn version of CU, covers Forum alumni whose email Kenneth didn't get tonight.
+
+
+## 2026-11-07: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb (0 sent), and now also the spring calendar:** three new cold asks (DI, DJ, DK) name Thu 2-04 and Thu 2-11, and the fund hasn't confirmed either evening. **Confirm both with the fund before Wed 11-11.** No fall event is short on asks.
+
+```
+### Spring Zoom 2 — 2027-02-04 (Thu), 6pm ET   [UPDATED 2026-11-07]
+format: 30-min Zoom · two Hall Street Fund analysts per alum · sequential seats
+6:00pm ET: Mortensen '92 (DB, HELD on current seat)   [UNCHANGED]
+6:45pm ET: Cipriano, ex-MD Prime Finance Sales, Credit Suisse (DI, email, send Wed 11-11)   [NEW]
+7:30pm ET: DA/DF responder overflow   [UNCHANGED]
+at risk: (1) the send verb; (2) the spring calendar is unconfirmed with the fund
+
+### Spring Zoom 3 — 2027-02-11 (Thu), 6pm ET   [NEW 2026-11-07]
+format: 30-min Zoom · two Hall Street Fund analysts per alum · sequential seats
+6:00pm ET: Vecchio, ex-Director of Equity Trading, Biltmore (DJ, email, send Mon 11-16)
+6:45pm ET: Leanza, GenWealth (Maplewood) President & CEO (DK, email, send Tue 11-17)
+7:30pm ET: open. First claim: Nguyen (sourced, ex-Dreyfus fixed-income PM)
+fallback for all three: 15-min phone, one analyst, week of Mon 2027-01-25
+at risk: (1) the send verb; (2) the spring calendar is unconfirmed with the fund
+
+### Zoom evenings A / B / C, B overflow 12-08, Spring Zoom (O'Brien) 1-28   [UNCHANGED from 11-06]
+```
