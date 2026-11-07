@@ -55,3 +55,13 @@
 4. Approve the Upload-Post purchase once Ultron clears it.
 
 **WF3 is held** until free RAM is at least 1.5 GB (it was 945 MB at 46% battery) and items 1 and 2 are done.
+
+## 2026-11-07: "like real people talk" voice pass (JARVIS)
+Kenneth: "the reels should be like real people talk but its ai". He okayed the A/B (ai-job-security-channel/renders/voice-test/3-baby-L01-*).
+- Dialog: L01 to L05 got a spoken pass (111 lines, contractions and natural phrasing; jokes, numbers and callbacks kept). Schema and gate pass on all five.
+- pipeline/lib/dialog.mjs: runs of consecutive lines between 2 characters (narrator excluded, max 8) are voiced as ONE Gemini multi-speaker call. A DP split then cuts the run back per beat, scoring pause length, character share and pauses per sentence. If the cut fails its check, those beats are voiced one by one.
+  - gemini-3.8 TTS wants per-turn parts with `speechMetadata.speaker`.
+  - It rejects systemInstruction and untagged notes, so the naturalness lives in the text.
+- make.mjs: every line gets the sitcom talk direction (TALK_VERSION is in the cache key). A spoken still beat now lasts its line plus a 0.35 s end gap (min 1.2 s), not its planned duration_s; the padding was the dead air. `--voice-only` voices and stops.
+- Effect: L01 clip 1 is 23.1 s of speech (the old render was 45 s). The long-forms will come out much shorter than duration_target_s; that's expected, since the target was the padded plan.
+- Free quota: about 96 TTS calls for all five long-forms (278 line by line). Queued as abr-*-talk (orders 52, 53, 61-65). Renders wait on the 5 GB disk floor, which needs a reboot to shrink the pagefile.

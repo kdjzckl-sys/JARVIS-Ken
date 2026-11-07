@@ -3,8 +3,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import worker, { MIN_SECRET_LENGTH, TIMEOUT_MS, trigger } from "../deploy/cron-worker/worker.js";
 
-// The Cloudflare Worker that replaces Vercel Cron (Hobby refuses */15). It must send the Bearer
-// header to the configured URL only, over https, and log nothing but a status code.
+// The 15-minute trigger is Vercel Schedules (vercel.json, 2026-11-07). The Cloudflare Worker stays as an
+// UNDEPLOYED fallback; if it is ever deployed it must send the Bearer header to the configured URL only, over
+// https, and log nothing but a status code.
 
 const SECRET = "s3cr3t-".repeat(6); // 42 chars, above the route's 32-char floor
 const URL_ = "https://keel.example.app/api/cron/worker";
@@ -43,7 +44,7 @@ describe("keel-cron worker", () => {
     expect((c.init.headers as Record<string, string>).Authorization).toBe(`Bearer ${SECRET}`);
     expect(c.init.redirect).toBe("manual");
     expect(c.init.signal).toBeInstanceOf(AbortSignal);
-    expect(TIMEOUT_MS).toBe(55_000);
+    expect(TIMEOUT_MS).toBe(70_000);
     expect(l.lines).toEqual(["keel-cron: status 200"]);
     noValueIn(l.lines);
   });
@@ -109,9 +110,35 @@ describe("keel-cron worker", () => {
 });
 
 describe("the trigger config", () => {
-  it("vercel.json schedules nothing (Hobby refuses */15); wrangler.toml carries the */15 trigger and no secret, URL or account", () => {
+  // vercel.com/docs/schedules/configuration + /limits + /handle-runs, read 2026-11-07: `schedules` is an object
+  // keyed by name; a path target defaults to POST; Hobby allows */15 at most, with jitter fixed at 15 minutes.
+  it("vercel.json: one Vercel Schedule, */15, GET to the cron route; no legacy crons block", async () => {
     const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8")) as Record<string, unknown>;
+    // Legacy Cron Jobs refuse */15 on Hobby at deploy time, and both blocks together run the pass twice.
     expect(vercel.crons).toBeUndefined();
+    expect(vercel.schedules).toEqual({
+      "keel-worker": { schedule: "*/15 * * * *", path: "/api/cron/worker", requestMethod: "GET" },
+    });
+    // No jitter key: Hobby always uses 15, and a value other than 15 is refused there.
+    expect(Object.keys((vercel.schedules as Record<string, object>)["keel-worker"]!)).not.toContain("jitter");
+    // The method the scheduler sends is the one the route answers, and the route outlasts nothing it shouldn't.
+    const route = await import("../app/api/cron/worker/route");
+    expect(typeof route.GET).toBe("function");
+    expect(Object.keys(route)).not.toContain("POST");
+    expect(route.maxDuration).toBe(60);
+    // The fallback Worker, if ever deployed, waits longer than the route may run.
+    expect(TIMEOUT_MS).toBeGreaterThan(route.maxDuration * 1000);
+  });
+
+  it("the Worker is marked an undeployed fallback, in the README and the source", () => {
+    const readme = fs.readFileSync(path.join(ROOT, "deploy/cron-worker/README.md"), "utf8");
+    expect(readme.split(/\r?\n/)[0]).toMatch(/UNDEPLOYED FALLBACK/);
+    expect(readme).toMatch(/Do not deploy this unless Vercel Schedules stops working/);
+    expect(readme).toMatch(/Never run wrangler inside the JARVIS repo/);
+    expect(fs.readFileSync(path.join(ROOT, "deploy/cron-worker/worker.js"), "utf8")).toMatch(/^\/\/ keel-cron: an UNDEPLOYED FALLBACK/);
+  });
+
+  it("wrangler.toml (fallback) carries the */15 trigger and no secret, URL or account", () => {
     const toml = fs.readFileSync(path.join(ROOT, "deploy/cron-worker/wrangler.toml"), "utf8");
     expect(toml).toMatch(/^name = "keel-cron"$/m);
     expect(toml).toMatch(/^main = "worker\.js"$/m);

@@ -78,6 +78,8 @@ export function NotificationSettings({
   const [thisTag, setThisTag] = useState<string | null>(null);
   const [devNote, setDevNote] = useState("");
   const [removing, setRemoving] = useState<string | null>(null);
+  const [confirmAll, setConfirmAll] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [device, setDevice] = useState<DeviceState>("checking");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -195,7 +197,8 @@ export function NotificationSettings({
     try {
       const res = await fetch(`/api/push/devices/${encodeURIComponent(d.id)}`, { method: "DELETE", headers: { "content-type": "application/json" } });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
-      if (d.tag === thisTag) {
+      const here = d.tag === thisTag;
+      if (here) {
         const reg = await navigator.serviceWorker?.ready;
         const sub = await reg?.pushManager?.getSubscription();
         await sub?.unsubscribe().catch(() => false);
@@ -203,12 +206,56 @@ export function NotificationSettings({
         setDevice("off");
         setNote("Pushes are off for this device.");
       }
-      setDevNote(body.message ?? (res.ok ? "Removed." : "That device wasn't removed. Try again."));
+      // This device dropped its own subscription, so it can't re-register; another one can (ultron P3-2).
+      setDevNote(
+        res.ok && here ? "Removed. Pushes are off for this device." : (body.message ?? (res.ok ? "Removed." : "That device wasn't removed. Try again.")),
+      );
       await reloadDevices();
     } catch {
       setDevNote("Couldn't reach Keel. That device still gets pushes; try again.");
     } finally {
       setRemoving(null);
+    }
+  }
+
+  /**
+   * Sign out everywhere (ultron P3-2): this device's pushes go first, while its session still works,
+   * exactly as Sign out does; then every session on the account ends and this page leaves.
+   */
+  async function signOutEverywhere() {
+    setLeaving(true);
+    setDevNote("");
+    let pushOff = false;
+    try {
+      try {
+        const reg = await navigator.serviceWorker?.getRegistration();
+        const sub = await reg?.pushManager?.getSubscription();
+        if (sub) {
+          const r = await send("/api/push/subscribe", "DELETE", { endpoint: sub.endpoint });
+          await r.text().catch(() => "");
+          await sub.unsubscribe();
+          pushOff = true;
+        }
+      } catch {
+        /* push is optional */
+      }
+      const res = await send("/api/auth/signout-all", "POST", { confirm: "everywhere" });
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
+      if (!res.ok || !body.ok) {
+        setDevNote(`${body.message ?? "Nothing was signed out."}${pushOff ? " Pushes are off for this device." : ""} Try again.`);
+        return;
+      }
+      try {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter((k) => k.startsWith("keel-")).map((k) => caches.delete(k)));
+      } catch {
+        /* no Cache Storage here */
+      }
+      window.location.replace("/");
+    } catch {
+      setDevNote(`Couldn't reach Keel. Nothing was signed out.${pushOff ? " Pushes are off for this device." : ""} Try again.`);
+    } finally {
+      setLeaving(false);
     }
   }
 
@@ -353,7 +400,7 @@ export function NotificationSettings({
         <p className="set-line">
           {devices.length === 0
             ? "No device gets Keel's pushes yet. Turn pushes on from each phone or computer you want them on."
-            : `Keel pushes to ${devices.length === 1 ? "one device" : `${devices.length} devices`} on this account. Removing one stops its pushes; turn them on again from that device.`}
+            : `Keel pushes to ${devices.length === 1 ? "one device" : `${devices.length} devices`} on this account. Removing one stops its pushes until that device opens Settings again, signed in.`}
         </p>
         {devices.length > 0 && (
           <ul className="dev-list">
@@ -384,6 +431,38 @@ export function NotificationSettings({
         <p className="set-note" aria-live="polite">
           {devNote}
         </p>
+        <div className="set-signout">
+          <h3 className="set-subtitle">Sign out everywhere</h3>
+          <p className="set-line">
+            Lost a phone? Remove it above, then sign out everywhere. Signing out alone doesn&apos;t stop a device&apos;s pushes (counts, never
+            content); removing it does.
+          </p>
+          {!confirmAll ? (
+            <div className="set-actions">
+              <button type="button" className="btn btn-danger" onClick={() => setConfirmAll(true)} disabled={leaving}>
+                Sign out everywhere
+              </button>
+            </div>
+          ) : (
+            <div className="conn-confirm" role="alertdialog" aria-labelledby="out-all-title" aria-describedby="out-all-body">
+              <p id="out-all-title" className="set-subtitle">
+                Sign out on every device?
+              </p>
+              <p id="out-all-body" className="set-line">
+                Every sign-in on this account ends now, this one included, and each device has to sign in again. A device you removed above
+                can&apos;t turn its pushes back on until someone signs in on it. Your queue, drafts and profile stay.
+              </p>
+              <div className="set-actions">
+                <button type="button" className="btn btn-quiet" onClick={() => setConfirmAll(false)} autoFocus disabled={leaving}>
+                  Stay signed in
+                </button>
+                <button type="button" className="btn btn-destructive" onClick={() => void signOutEverywhere()} disabled={leaving}>
+                  Sign out everywhere
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </section>
 
       <section className="set-block" aria-labelledby="kinds-title">

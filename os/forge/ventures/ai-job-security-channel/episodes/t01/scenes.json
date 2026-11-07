@@ -6187,8 +6187,8 @@
         {
           "id": "c1-sumifs",
           "pass": "manual",
-          "duration_s": 47,
-          "vo": "Okay, so one formula fills this whole summary table: revenue by region by month. First, your data needs a Month column, something like 2026-01. Step one: on a new sheet, put the regions down column A, and the months across row 1. Put an apostrophe before each month, so Excel keeps it as text. Step two: in B2, you write one SUMIFS. All it says is: add up Revenue. But only where the region matches this row, and the month matches this column. Step three: see the dollar signs? They lock column A and row 1. So you fill right, fill down, done. Step four, and don't skip it: add a total, and subtract your column's sum. It should read zero.",
+          "duration_s": 43,
+          "vo": "Okay, so one formula fills this whole table: revenue by region by month. Your data needs a Month column, like 2026-01. Step one: on a new sheet, put the regions down column A, and the months across row 1. An apostrophe before each month keeps it as text. Step two: in B2, write one SUMIFS. It says: add up Revenue, but only where the region matches this row and the month matches this column. Step three: see the dollar signs? They lock column A and row 1. So you fill right, fill down, done. Step four, don't skip it: add a total, subtract your column's sum. It should read zero.",
           "elements": [
             {
               "kind": "motion_text",
@@ -6242,7 +6242,7 @@
                     "A5"
                   ],
                   "color": "amber",
-                  "at": 8.5
+                  "at": 7.4
                 },
                 {
                   "cells": [
@@ -6251,18 +6251,18 @@
                     "D1"
                   ],
                   "color": "amber",
-                  "at": 11.2
+                  "at": 10.1
                 },
                 {
                   "cells": [
                     "B2"
                   ],
                   "color": "amber",
-                  "at": 17.8
+                  "at": 15.5
                 }
               ],
               "at": 3,
-              "until": 31.9
+              "until": 28.5
             },
             {
               "kind": "spreadsheet",
@@ -6319,20 +6319,20 @@
                 }
               ],
               "caption": "Filled right, then down: 12 cells",
-              "at": 31.9
+              "at": 28.5
             },
             {
               "kind": "motion_text",
               "text": "=SUMIFS(Data!$E:$E, Data!$B:$B, $A2, Data!$F:$F, B$1)",
               "size": "small",
               "color": "amber",
-              "at": 20.8,
-              "until": 39.6
+              "at": 18.5,
+              "until": 36.2
             },
             {
               "kind": "checklist",
               "title": "Revenue by region by month",
-              "at": 39.6,
+              "at": 36.2,
               "items": [
                 {
                   "text": "1 Regions down, months across",
@@ -6352,7 +6352,7 @@
                 {
                   "text": "4 Total minus your sum = 0",
                   "state": "pass",
-                  "at": 5.4
+                  "at": 4.6
                 }
               ]
             }
@@ -6367,8 +6367,8 @@
         {
           "id": "c2-ai-map",
           "pass": "both",
-          "duration_s": 46,
-          "vo": "So here's how you read an AI's spreadsheet work, step by step. We gave an AI sixty rows of sales and said: net revenue by region by month. It added up the Revenue column, and counted. Sixty rows, four regions. Good. It kept the three refunds, which is right, because we asked for net revenue. It flagged one row that repeats exactly, and asked us before dropping it. That's what you want. It made a month from each date, then wrote one SUMIFS per cell. Last, it checked itself: grand total against the column's sum. $25,226, off by zero. All twenty of its numbers, totals included? They match a table we built by hand, from the same file.",
+          "duration_s": 43,
+          "vo": "Here's how you read an AI's spreadsheet work, step by step. We gave an AI sixty rows of sales and said: net revenue by region by month. It added up the Revenue column, and counted. Sixty rows, four regions. Good. It kept the three refunds, because we asked for net revenue. It flagged one row that repeats exactly, and asked before dropping it. That's what you want. It made a month from each date, then wrote one SUMIFS per cell. Last, it checked itself: grand total against the column's sum. $25,226, off by zero. All twenty numbers, totals included? They match a table built by hand from the same file.",
           "elements": [
             {
               "kind": "motion_text",
@@ -6382,32 +6382,32 @@
               "kind": "checklist",
               "title": "What the AI did",
               "at": 3,
-              "until": 38.1,
+              "until": 36.2,
               "items": [
                 {
                   "text": "Added up Revenue: 60 rows",
                   "state": "pass",
-                  "at": 7.8
+                  "at": 7.4
                 },
                 {
                   "text": "Kept the 3 refunds (net)",
                   "state": "pass",
-                  "at": 12.8
+                  "at": 12.4
                 },
                 {
                   "text": "Flagged 1 exact repeat, asked",
                   "state": "pass",
-                  "at": 18.2
+                  "at": 16.6
                 },
                 {
                   "text": "Month from date, SUMIFS per cell",
                   "state": "pass",
-                  "at": 24.7
+                  "at": 22.8
                 },
                 {
                   "text": "Total - column sum = 0",
                   "state": "pass",
-                  "at": 29.7
+                  "at": 27.8
                 }
               ]
             },
@@ -6475,7 +6475,7 @@
                   "at": 0.3
                 }
               ],
-              "at": 38.1
+              "at": 36.2
             }
           ]
         }

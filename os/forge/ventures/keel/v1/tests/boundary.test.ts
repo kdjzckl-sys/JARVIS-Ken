@@ -47,12 +47,15 @@ describe("cron route auth", () => {
       expect(deadline).toBe(route.maxDuration * 1000 - DEADLINE_MARGIN_MS);
     });
 
-    it("503 unconfigured, 401 wrong secret, 200 with counts only when authorized", async () => {
+    // ultron 2026-11-07 P3-3: the scheduler (Vercel Schedules) gets `{ ok }` and nothing else, no counts.
+    it("503 unconfigured, 401 without or with a wrong Bearer, 200 { ok } only when authorized", async () => {
       const { GET } = await import("@/app/api/cron/worker/route");
       delete process.env.CRON_SECRET;
       expect((await GET(new Request("http://localhost/api/cron/worker"))).status).toBe(503);
       process.env.CRON_SECRET = SECRET;
+      expect((await GET(new Request("http://localhost/api/cron/worker"))).status).toBe(401);
       expect((await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: "Bearer nope" } }))).status).toBe(401);
+      expect((await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: SECRET } }))).status).toBe(401);
       process.env.KEEL_PGLITE_DIR = "memory://";
       process.env.KEEL_MODEL_PROVIDER = "stub";
       // Fails closed (V11-9): without a fingerprint secret there is no fingerprint key, so no pass runs.
@@ -62,7 +65,28 @@ describe("cron route auth", () => {
       process.env.KEEL_COOKIE_SECRET = "c".repeat(64);
       const ok = await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: `Bearer ${SECRET}` } }));
       expect(ok.status).toBe(200);
-      expect(await ok.json()).toEqual({ ok: true, users: 0, drafted: 0, paused: 0, errors: 0, scheduledPushes: 0 });
+      expect(ok.headers.get("cache-control")).toBe("no-store");
+      const body = (await ok.json()) as Record<string, unknown>;
+      expect(body).toEqual({ ok: true });
+      expect(Object.keys(body)).toEqual(["ok"]);
+    });
+
+    it("with users and drafts the scheduler still learns nothing but ok: no count leaves the function", async () => {
+      const { GET } = await import("@/app/api/cron/worker/route");
+      process.env.CRON_SECRET = SECRET;
+      process.env.KEEL_PGLITE_DIR = "memory://";
+      process.env.KEEL_MODEL_PROVIDER = "stub";
+      process.env.KEEL_COOKIE_SECRET = "c".repeat(64);
+      const db = await getDb();
+      await makeUser(db, "rae@example.com"); // the fixture user: the pass drafts for them
+      await makeUser(db, "other@example.com", "Other Person");
+      const res = await GET(new Request("http://localhost/api/cron/worker", { headers: { authorization: `Bearer ${SECRET}` } }));
+      expect(res.status).toBe(200);
+      const text = await res.text();
+      expect(JSON.parse(text)).toEqual({ ok: true });
+      expect(text).not.toMatch(/users|drafted|paused|errors|scheduledPushes|\d/);
+      // There was something to count: the pass drafted decisions, and none of that number left.
+      expect(await count(db, "select count(*)::int as n from keel.decisions")).toBeGreaterThan(0);
     });
 
     // ultron R-2 (b): a missing fingerprint secret stops the worker, but never the 24 h body purge.

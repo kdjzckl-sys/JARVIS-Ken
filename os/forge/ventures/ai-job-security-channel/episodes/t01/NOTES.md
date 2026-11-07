@@ -95,3 +95,10 @@ The recheck still said FAIL. Both clips now PASS the 5-second cold-viewer test, 
 Still open before RECORDING: the 10-minute hand pass in real Excel for the four UI states (status-bar Sum/Count, the filtered West+March sum, Ctrl+Z after the sort, Ctrl+Shift+1).
 Still open before PUBLISHING: the two links in description.txt, and scrubbing the Windows user name from the run-dir paths in ai-run.md.
 Render: held until the 3D renderer pass lands (Kenneth 11-06: "3d not 2d"), so t01 renders once, not twice.
+
+## 2026-11-07: "like real people talk" voice pass (JARVIS)
+Kenneth, after the 3D clips: "the reels should be like real people talk but its ai". He okayed the A/B in renders/voice-test/.
+- VO rewritten in spoken English (contractions, check-ins, asides). Every number, formula and click is unchanged, and every at() anchor still occurs once. Rebuilt: 13.93 min; clips 110 and 110 words (lint 75-110); lint has 0 problems and the same 2 known warnings. The pre-rewrite build_scenes.py is in the session scratchpad.
+- Voice: speaker `host` (Gemini Zubenelgenubi, "Casual") with the talk director's notes (ai-baby-reels/pipeline/lib/common.mjs TALK_*). The speaker and TALK_VERSION are in make.mjs's cache hash.
+- make.mjs: element times are stretched to the real audio length (props `retime` per section). The section length is the read, not the 2.6 w/s plan. No SAPI fallback without `--sapi-ok`; a quota miss caches the rest and stops before rendering. `--voice-only` spends TTS without rendering.
+- Render queue: ajs-t01-clip1-talk / clip2-talk (order 50/51) and ajs-t01-draft-talk (60) are queued. They are blocked by the 5 GB disk floor: C: is at 2.8 GB because the pagefile grew to 19.3 GB under today's memory pressure, and only a reboot shrinks it.

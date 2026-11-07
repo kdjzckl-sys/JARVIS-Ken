@@ -3,6 +3,11 @@
 
 const PUB = "scripts/publish-repo.mjs";
 const PT = ["tests/publish-repo.test.ts"];
+const POLL = "lib/client/poll.ts";
+const SYNC_T = ["tests/phone-sync.test.ts"];
+const SO_ROUTE = "app/api/auth/signout-all/route.ts";
+const SO_T = ["tests/signout-all.test.ts"];
+const CW_T = ["tests/cron-worker.test.ts"];
 
 export const MORNING_MUTATIONS = [
   // ---- item 1, P2-1: publish-repo.mjs
@@ -77,5 +82,117 @@ export const MORNING_MUTATIONS = [
     invariant: "P2-1 the URLs are read again right before the push (mutant: the re-check is skipped)",
     tests: PT,
     edits: [{ file: PUB, find: "  if (v !== \"ok\") throw new PublishStop(`${v} ${committed ? \"Committed locally\" : \"Nothing new committed\"}, NOT pushed.`);", replace: "  void v;" }],
+  },
+  // ---- item 2, P3-1: the console poll's idle backoff
+  {
+    id: "pl1",
+    invariant: "P3-1 an untouched visible tab stops the 30 s check after 10 minutes (mutant: it polls forever)",
+    tests: SYNC_T,
+    edits: [{ file: POLL, find: "  return now - lastUseAt < IDLE_AFTER_MS;", replace: "  return true;" }],
+  },
+  {
+    id: "pl2",
+    invariant: "P3-1 the console's interval asks the clock first (mutant: the unconditional 30 s check is back)",
+    tests: SYNC_T,
+    edits: [{ file: "components/Console.tsx", find: "      if (activity.shouldPoll(Date.now())) void check();", replace: "      void check();" }],
+  },
+  {
+    id: "pl3",
+    invariant: "P3-1 focus checks at once and counts as use (mutant: focus no longer touches the clock)",
+    tests: SYNC_T,
+    edits: [{ file: "components/Console.tsx", find: "    const onFocus = () => {\n      activity.touch(Date.now());\n", replace: "    const onFocus = () => {\n" }],
+  },
+  {
+    id: "pl4",
+    invariant: "P3-1 the first input after an idle stretch checks at once (mutant: it waits for the next tick)",
+    tests: SYNC_T,
+    edits: [{ file: POLL, find: "      const wasIdle = !inUse(last, now);", replace: "      const wasIdle = false;" }],
+  },
+  // ---- item 3, P3-2: sign out everywhere
+  {
+    id: "so1",
+    invariant: "P3-2 sign-out-everywhere ends the caller's sessions only (mutant: the user_id predicate is gone)",
+    tests: SO_T,
+    edits: [
+      {
+        file: "lib/auth/session.ts",
+        find: "where user_id = $1 and revoked_at is null returning id",
+        replace: "where revoked_at is null and $1::uuid is not null returning id",
+      },
+    ],
+  },
+  {
+    id: "so2",
+    invariant: "P3-2 sign-out-everywhere is same-origin only (mutant: the origin check is gone)",
+    tests: SO_T,
+    edits: [{ file: SO_ROUTE, find: "  if (!isSameOrigin(req)) return forbidden();\n", replace: "" }],
+  },
+  {
+    id: "so3",
+    invariant: "P3-2 sign-out-everywhere clears this browser's cookie (mutant: the cookie stays)",
+    tests: SO_T,
+    edits: [{ file: SO_ROUTE, find: "  clearSessionCookie(res);\n", replace: "" }],
+  },
+  {
+    id: "so4",
+    invariant: "P3-2 sign-out-everywhere needs the JSON confirm (mutant: any body ends every session)",
+    tests: SO_T,
+    edits: [{ file: SO_ROUTE, find: "  if (!Confirm.safeParse(await readJson(req)).success) {", replace: "  if (false) {" }],
+  },
+  {
+    id: "so5",
+    invariant: "P3-2 Remove's copy is honest (mutant: the old 'no longer pushes' line is back)",
+    tests: SO_T,
+    edits: [
+      {
+        file: "app/api/push/devices/[id]/route.ts",
+        find: `const REMOVED_MESSAGE = "Removed. Keel stops pushing to that device until that device opens Settings again. Lost the phone? Sign out everywhere.";`,
+        replace: `const REMOVED_MESSAGE = "Removed. Keel no longer pushes to that device.";`,
+      },
+    ],
+  },
+  // ---- item 4: Vercel Schedules is the trigger (ultron's x1 still guards the Bearer check itself)
+  {
+    id: "vs1",
+    invariant: "the schedule sends GET, the one method the route answers (mutant: requestMethod dropped, so POST)",
+    tests: CW_T,
+    edits: [{ file: "vercel.json", find: `      "path": "/api/cron/worker",\n      "requestMethod": "GET"\n`, replace: `      "path": "/api/cron/worker"\n` }],
+  },
+  {
+    id: "vs2",
+    invariant: "the schedule is every 15 minutes, the Hobby floor (mutant: */5, which Hobby deletes)",
+    tests: CW_T,
+    edits: [{ file: "vercel.json", find: `"schedule": "*/15 * * * *"`, replace: `"schedule": "*/5 * * * *"` }],
+  },
+  {
+    id: "cr1",
+    invariant: "P3-3 the scheduler gets { ok } only (mutant: the user count is back in the body)",
+    tests: ["tests/boundary.test.ts"],
+    edits: [
+      {
+        file: "app/api/cron/worker/route.ts",
+        find: "  return NextResponse.json({ ok: results.every((r) => r.status !== \"error\") }, {",
+        replace: "  return NextResponse.json({ ok: results.every((r) => r.status !== \"error\"), users: results.length }, {",
+      },
+    ],
+  },
+  {
+    id: "cw7",
+    invariant: "the fallback Worker waits past the route's 60 s maxDuration (mutant: the old 55 s abort)",
+    tests: CW_T,
+    edits: [{ file: "deploy/cron-worker/worker.js", find: "export const TIMEOUT_MS = 70_000;", replace: "export const TIMEOUT_MS = 55_000;" }],
+  },
+  {
+    id: "pv1",
+    invariant: "privacy.md lists no Cloudflare processor while the Worker is undeployed (mutant: the old line is back)",
+    tests: ["tests/personal.test.ts"],
+    edits: [
+      {
+        file: "content/privacy.md",
+        find: " Vercel also runs the 15-minute timer that starts each read.\n",
+        replace:
+          " Vercel also runs the 15-minute timer that starts each read.\n- **Cloudflare** runs the 15-minute timer that starts each read. It only calls Keel and gets back a status code.\n",
+      },
+    ],
   },
 ];

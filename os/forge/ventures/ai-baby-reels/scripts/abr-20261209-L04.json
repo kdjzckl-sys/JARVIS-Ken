@@ -31,7 +31,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Lolo! I have been an intern for four hundred days! Is that a record?",
+      "dialog": "Lolo! I've been an intern for four hundred days! Is that a record?",
       "duration_s": 8.8,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -46,7 +46,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "It is a milestone. Per policy, you now qualify for a promotion.",
+      "dialog": "It's a milestone. Per policy, you now qualify for a promotion.",
       "duration_s": 7.5,
       "camera": "static_medium",
       "location": "diaper_co_office",
@@ -91,7 +91,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "An intern with associates! I am going to have associates!",
+      "dialog": "An intern with associates! I'm going to have associates!",
       "duration_s": 6.3,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -106,7 +106,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "You are going to have paperwork, Gus. Barry has never promoted anyone.",
+      "dialog": "You're going to have paperwork, Gus. Barry has never promoted anyone.",
       "duration_s": 7.5,
       "camera": "static_medium",
       "location": "diaper_co_office",
@@ -224,7 +224,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "I am so proud of the laminate!",
+      "dialog": "I'm so proud of the laminate!",
       "duration_s": 4.4,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -284,7 +284,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "That is wrong. But it is directionally correct. Very senior answer.",
+      "dialog": "That's wrong. But it's directionally correct. Very senior answer.",
       "duration_s": 7.7,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
@@ -329,7 +329,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "It is already in his file. The file is laminated. Gus laminated it.",
+      "dialog": "It's already in his file. The file is laminated. Gus laminated it.",
       "duration_s": 8.2,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -374,7 +374,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Two pencils. We are not paying for the backup.",
+      "dialog": "Two pencils. We're not paying for the backup.",
       "duration_s": 6.5,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
@@ -403,7 +403,7 @@
         "barry"
       ],
       "speaker": "gus",
-      "dialog": "Boss. I would like to negotiate. Respectfully. I got advice from a man on the street.",
+      "dialog": "Boss. I'd like to negotiate. Respectfully. I got advice from a man on the street.",
       "duration_s": 10,
       "camera": "two_shot",
       "location": "diaper_co_office",
@@ -464,7 +464,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "I am blinking. I cannot stop. Name your number.",
+      "dialog": "I'm blinking. I can't stop. Name your number.",
       "duration_s": 5.7,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -554,7 +554,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "A frozen budget. A Q3 problem. Wait. It is Q4. A Q1 problem.",
+      "dialog": "A frozen budget. A Q3 problem. Wait. It's Q4. A Q1 problem.",
       "duration_s": 9,
       "camera": "slow_push_in",
       "location": "diaper_co_office",
@@ -629,7 +629,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Deal. Do not tell him.",
+      "dialog": "Deal. Don't tell him.",
       "duration_s": 4,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -644,7 +644,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "I am writing my promotion post for LinkedIn. Can I read it to you?",
+      "dialog": "I'm writing my promotion post for LinkedIn. Can I read it to you?",
       "duration_s": 8.8,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
@@ -689,7 +689,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Last month you announced Senior Intern. That promotion did not exist.",
+      "dialog": "Last month you announced Senior Intern. That promotion didn't exist.",
       "duration_s": 6.9,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
@@ -779,7 +779,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "And to Lolo, who taught me there is a form for everything. Even feelings.",
+      "dialog": "And to Lolo, who taught me there's a form for everything. Even feelings.",
       "duration_s": 8.8,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -794,7 +794,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "There is. Form nine. You have filed it forty times.",
+      "dialog": "There is. Form nine. You've filed it forty times.",
       "duration_s": 6.3,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
@@ -869,7 +869,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "I will lead them with honesty.",
+      "dialog": "I'll lead them with honesty.",
       "duration_s": 3.8,
       "camera": "close_up",
       "location": "diaper_co_boardroom",

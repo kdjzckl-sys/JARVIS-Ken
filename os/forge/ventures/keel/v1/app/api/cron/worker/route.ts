@@ -12,9 +12,12 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-// The 15-minute trigger is a Cloudflare Worker cron (deploy/cron-worker/), not Vercel Cron: Hobby
-// refuses a */15 schedule. It sends GET with `Authorization: Bearer ${CRON_SECRET}` and is the only
-// holder of that secret (ultron D-4). One pass over every user. The response carries counts only, never mail content.
+// The 15-minute trigger is Vercel Schedules (vercel.json `schedules.keel-worker`, a `path` target). Hobby
+// allows */15 with a fixed 15-minute jitter window; legacy Vercel Cron Jobs (`crons`) would refuse it. The
+// scheduler sends GET (requestMethod) with `Authorization: Bearer ${CRON_SECRET}` on every run
+// (vercel.com/docs/schedules/handle-runs, read 2026-11-07). deploy/cron-worker/ is an undeployed fallback.
+// One pass over every user. Runs never retry and can arrive twice or late, so the pass is idempotent.
+// The scheduler gets `{ ok }` and nothing else (ultron 2026-11-07 P3-3): no counts leave the function.
 export async function GET(req: Request) {
   const auth = checkCronAuth(req.headers.get("authorization"), process.env.CRON_SECRET);
   if (auth === "not_configured") return new NextResponse("Cron is not configured", { status: 503 });
@@ -36,19 +39,9 @@ export async function GET(req: Request) {
   }
   const results = await runWorkerPass(deps, "cron");
   // After the pass, so the morning brief counts what this pass just drafted. Same deadline.
-  const scheduled = await runScheduledNotifications(deps.db, deps.push, deps.now(), { deadlineAt });
+  await runScheduledNotifications(deps.db, deps.push, deps.now(), { deadlineAt });
   // Sunday from 18:00 local: the week's receipt counts and model cost into keel.weekly_receipts
   // (internal; every user, with or without a device). Same deadline; once per user per Sunday.
   await recordWeeklyReceipts(deps.db, deps.now(), { deadlineAt });
-  return NextResponse.json(
-    {
-      ok: results.every((r) => r.status !== "error"),
-      users: results.length,
-      drafted: results.reduce((n, r) => n + r.decisionsDrafted, 0),
-      paused: results.filter((r) => r.status === "paused_budget").length,
-      errors: results.filter((r) => r.status === "error").length,
-      scheduledPushes: scheduled.sent.length,
-    },
-    { headers: { "Cache-Control": "no-store" } },
-  );
+  return NextResponse.json({ ok: results.every((r) => r.status !== "error") }, { headers: { "Cache-Control": "no-store" } });
 }

@@ -219,6 +219,7 @@ const masterManifestPath = path.join(masterDir, "audio", "manifest.json");
 const masterManifest = clipN && fs.existsSync(masterManifestPath) ? readJson(masterManifestPath) : {};
 const audio = [];
 let ttsCalls = 0;
+const noVoice = []; // sections Gemini could not voice this run (no SAPI without --sapi-ok)
 for (const [i, s] of list.entries()) {
   if (!s.vo.trim()) { audio.push(null); continue; }
   const key = `${String(i + 1).padStart(2, "0")}-${s.id}`;
@@ -238,7 +239,15 @@ for (const [i, s] of list.entries()) {
     rec = { hash: h, provider: "gemini-tts", model: r.model, duration_s: r.duration_s };
     log(`${key}: gemini-tts ${r.model} ${r.duration_s.toFixed(1)}s`);
   } catch (e) {
-    log(`${key}: Gemini TTS failed (${String(e.message).slice(0, 120)}). Falling back to Windows SAPI voice.`);
+    // 2026-11-07: the robotic SAPI voice defeats "like real people talk", and a long-form with it wastes
+    // ~55 min of render. Default: keep voicing the other sections (cached), then stop before rendering.
+    if (!flag("--sapi-ok")) {
+      log(`${key}: Gemini TTS failed (${String(e.message).slice(0, 120)}). No SAPI fallback without --sapi-ok.`);
+      noVoice.push(key);
+      audio.push(null);
+      continue;
+    }
+    log(`${key}: Gemini TTS failed (${String(e.message).slice(0, 120)}). Falling back to Windows SAPI voice (--sapi-ok).`);
     try {
       sapi(s.vo.trim(), out);
       rec = { hash: h, provider: "sapi", model: "windows-sapi", duration_s: probe(out).duration_s };
@@ -250,6 +259,9 @@ for (const [i, s] of list.entries()) {
   writeJson(manifestPath, manifest);
 }
 writeJson(manifestPath, manifest);
+if (noVoice.length)
+  die(1, `${noVoice.length} section(s) have no Gemini voice yet (${noVoice.join(", ")}): free TTS quota is likely out. ` +
+    `The other ${voiced.length - noVoice.length} are cached. Re-run after the daily reset; --sapi-ok renders with the robotic fallback.`);
 
 const used = audio.filter(Boolean);
 const nSapi = used.filter((a) => a.provider === "sapi").length;
@@ -260,6 +272,13 @@ const voiceNote = !used.length ? undefined
 const props = buildProps(audio, voiceNote);
 writeJson(path.join(rdir, "props.json"), props);
 log(`props written: ${(props.durationInFrames / FPS).toFixed(1)}s, ${ttsCalls} new TTS call(s)${voiceNote ? ` | ${voiceNote}` : ""}`);
+// --voice-only: spend the free TTS quota now and render later (e.g. while the disk or RAM floor blocks a
+// render). Audio and props are cached; the same command without the flag renders with no new TTS.
+if (flag("--voice-only")) {
+  const k = props.sections.filter((s) => s.audio).map((s) => `${s.id} x${s.retime}`).join(", ");
+  log(`voice-only: done, no render. retime per section: ${k}`);
+  process.exit(0);
+}
 
 // ---------- RAM gate, then Remotion at concurrency 1 ----------
 const ram = freeRamGb();

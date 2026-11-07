@@ -397,10 +397,13 @@ describe("onboarding and the privacy statement", () => {
     expect(src).toContain(`$${DEFAULT_USER_MONTHLY_BUDGET_USD}`);
     expect(src).toContain(`$${DEFAULT_MONTHLY_BUDGET_USD}`);
     expect(src).toMatch(/Anthropic/);
-    // The processors the deploy actually uses (DEPLOY-READY): Vercel, Neon, and the Cloudflare timer.
+    // The processors the deploy actually uses (DEPLOY-READY): Vercel (server and, since 2026-11-07, the
+    // 15-minute timer) and Neon. The Cloudflare Worker is an undeployed fallback that receives nothing, so it
+    // is not listed (ultron 2026-11-07 P3-3); deploy/cron-worker/README.md says how the line comes back.
     expect(src).toMatch(/Vercel/);
     expect(src).toMatch(/Postgres on Neon/);
-    expect(src).toMatch(/Cloudflare/);
+    expect(src).toMatch(/Vercel also runs the 15-minute timer that starts each read\./);
+    expect(src).not.toMatch(/Cloudflare/);
     expect(src).not.toMatch(/Supabase/);
     expect(src).toMatch(/Revokes Keel's access at Google/);
     const nodes = renderMarkdown(src);

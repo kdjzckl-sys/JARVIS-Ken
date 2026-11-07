@@ -9,6 +9,10 @@ Supabase, because both free Supabase slots are taken. The 15-minute trigger is a
 refuses `*/15`. Keel deploys from its own private repo **`kdjzckl-sys/keel-app`**, never from JARVIS-Ken. Kenneth's current step list is the top of
 `DEPLOY-READY.md`; the steps below are kept as the record.
 
+**Superseded on 2026-11-07 (Kenneth's "yes", `STARK-MORNING-PASS-BRIEF.md` item 4):** the 15-minute trigger is **Vercel
+Schedules** (public beta; Hobby allows `*/15` with a 15-minute jitter window), declared in `vercel.json`. The Cloudflare
+Worker in `deploy/cron-worker/` stays in the repo as an undeployed fallback.
+
 Nothing deploys until every gate below is green. The order matters: each step's output is the next step's input.
 
 ## 1. Verify what is written (ANVIL, needs AC + commit < 90%)

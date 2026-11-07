@@ -36,6 +36,9 @@ const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const specArg = args.find((a) => !a.startsWith("--"));
 const DRY = flag("--dry-run");
+// --voice-only: voice every line (dialog runs + singles), cache it, and stop before stills and render, so
+// the free TTS quota can be spent while a disk/RAM floor blocks rendering. Never touches the spec status.
+const VOICE_ONLY = flag("--voice-only");
 if (!specArg) { console.error("usage: node pipeline/make.mjs <spec.json> [--dry-run] [--free] [--no-render] [--no-spec-update] [--draft] [--clip=N:A-B]"); process.exit(2); }
 
 const DRAFT = flag("--draft");
@@ -137,7 +140,7 @@ if (!hasVoices && plan.some((p) => p.voice === "NO-VOICE")) { console.error("no 
 if (DRY) { console.log("DRY RUN: no paid calls, nothing written."); process.exit(0); }
 
 // ---------- 3. build assets ----------
-const updateSpec = !CLIP && !flag("--no-spec-update") && specPath.startsWith(path.join(ROOT, "scripts"));
+const updateSpec = !CLIP && !VOICE_ONLY && !flag("--no-spec-update") && specPath.startsWith(path.join(ROOT, "scripts"));
 const setStatus = (status, note) => {
   if (!updateSpec) return;
   const s = readJson(specPath);
@@ -230,6 +233,8 @@ try {
       }
     }
 
+    if (VOICE_ONLY) { beatOut.push(o); continue; }
+
     // --- visual ---
     if (b.shot_type === "title_card") {
       o.kind = "card";
@@ -288,6 +293,13 @@ try {
       }
     }
     beatOut.push(o);
+  }
+
+  if (VOICE_ONLY) {
+    const spoken = beatOut.filter((o) => o.audio);
+    const secs = spoken.reduce((a, o) => a + o.audioDur, 0);
+    log(`voice-only: ${spoken.length} line(s) voiced, ${runKey.size} of them from ${runLast.size} dialog run(s), ${secs.toFixed(1)}s of speech. No stills, no render.`);
+    process.exit(0);
   }
 
   // ---------- 4. timeline, captions, props ----------

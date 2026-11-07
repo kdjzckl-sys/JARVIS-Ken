@@ -31,7 +31,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Team. A podcast told the world we have nine hundred crackers. We need a new image.",
+      "dialog": "Team. A podcast just told the world we have nine hundred crackers. We need a new image.",
       "duration_s": 10,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -46,7 +46,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "I already made the logo! It is a cracker! Wearing suspenders!",
+      "dialog": "I already made the logo! It's a cracker! Wearing suspenders!",
       "duration_s": 6.9,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -61,7 +61,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Gus. We are trying to move away from crackers.",
+      "dialog": "Gus. We're trying to move away from crackers.",
       "duration_s": 6.5,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
@@ -76,7 +76,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Okay! It is a cracker, moving away!",
+      "dialog": "Okay! It's a cracker, moving away!",
       "duration_s": 4.4,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -106,7 +106,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "We have a plan. It is ninety-two pages. Page one is a warning.",
+      "dialog": "We have a plan. It's ninety-two pages. Page one is a warning.",
       "duration_s": 8.2,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -164,7 +164,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Gus. That is genuinely what a startup would do.",
+      "dialog": "Gus. That's genuinely what a startup would do.",
       "duration_s": 6.5,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
@@ -179,7 +179,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "It is pronounced diaper. We have spent six minutes renaming the company Diaper.",
+      "dialog": "It's pronounced diaper. We've spent six minutes renaming the company Diaper.",
       "duration_s": 8.2,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -194,7 +194,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Then we add a dot. Diaper dot co. Investors love a dot.",
+      "dialog": "So we add a dot. Diaper dot co. Investors love a dot.",
       "duration_s": 7.5,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -224,7 +224,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "The dot raises money, Gus. Nobody knows how. That is the magic.",
+      "dialog": "The dot raises money, Gus. Nobody knows how. That's the magic.",
       "duration_s": 8.3,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -269,7 +269,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Cost so far. Forty dollars. For the dot.",
+      "dialog": "Cost so far? Forty dollars. For the dot.",
       "duration_s": 5,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -312,7 +312,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Ninety-two pages, Dolores? That is not guidelines. That is a memoir.",
+      "dialog": "Ninety-two pages, Dolores? That's not guidelines. That's a memoir.",
       "duration_s": 6.9,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -327,7 +327,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Page nine is the correct shade of lavender. Page ten explains why it is mine.",
+      "dialog": "Page nine is the correct shade of lavender. Page ten explains why it's mine.",
       "duration_s": 9.4,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -357,7 +357,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "You used the same crayon three times, Gus. That is one color. Pressed harder.",
+      "dialog": "You used the same crayon three times, Gus. That's one color. Pressed harder.",
       "duration_s": 8.8,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -417,7 +417,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "And the rebrand restores my email signature. Fourteen lines. Every line a title.",
+      "dialog": "And the rebrand brings back my email signature. Fourteen lines. Every line a title.",
       "duration_s": 8.2,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -478,7 +478,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Diaper and Co. We are all in this together! And also at lunch!",
+      "dialog": "Diaper and Co. We're all in this together! And also at lunch!",
       "duration_s": 8.2,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -523,7 +523,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Barry, you may rest boldly. Legal says you may not lead aggressively.",
+      "dialog": "Barry, you can rest boldly. Legal says you can't lead aggressively.",
       "duration_s": 7.5,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -569,7 +569,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Gus. That is the whole company. In seven words.",
+      "dialog": "Gus. That's the whole company. In seven words.",
       "duration_s": 6.5,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -584,7 +584,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "It is also already on page forty-one. Under things Barry says every day.",
+      "dialog": "It's also already on page forty-one. Under things Barry says every day.",
       "duration_s": 8.2,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
@@ -599,7 +599,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Then it is settled. Print it. Print everything.",
+      "dialog": "Then it's settled. Print it. Print everything.",
       "duration_s": 5,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -644,7 +644,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "We will always remember the copier.",
+      "dialog": "We'll always remember the copier.",
       "duration_s": 4.6,
       "camera": "slow_push_in",
       "location": "diaper_co_breakroom",
@@ -687,7 +687,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "It is a cracker. It is sad. It is wearing suspenders.",
+      "dialog": "It's a cracker. It's sad. It's wearing suspenders.",
       "duration_s": 7.7,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -747,7 +747,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "He looks like leadership. Gus, that is the nicest thing anyone has said to me.",
+      "dialog": "He looks like leadership. Gus, that's the nicest thing anyone's ever said to me.",
       "duration_s": 10.2,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
@@ -762,7 +762,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Please note. Nobody is allowed to say that again. For the record.",
+      "dialog": "Please note. Nobody's allowed to say that again. For the record.",
       "duration_s": 7.5,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -792,7 +792,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Forty dollars for the dot. One crayon. Ninety-two pages. And we are still called Diaper and Co.",
+      "dialog": "Forty dollars for the dot. One crayon. Ninety-two pages. And we're still called Diaper and Co.",
       "duration_s": 10.7,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -807,7 +807,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Then it is a success. We changed everything, and nothing moved. That is stability.",
+      "dialog": "Then it's a success. We changed everything, and nothing moved. That's stability.",
       "duration_s": 9.6,
       "camera": "close_up",
       "location": "diaper_co_boardroom",

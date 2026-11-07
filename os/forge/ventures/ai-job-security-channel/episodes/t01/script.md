@@ -499,33 +499,33 @@ Agent Mode 57.2% (Microsoft, 2025-09-29): https://techcommunity.microsoft.com/bl
 
 ### Clip 1: One SUMIFS formula fills a whole summary table
 
-Shape A (the steps to do X by hand). 121 words, about 47 s.
+Shape A (the steps to do X by hand). 110 words, about 43 s.
 
-> Okay, so one formula fills this whole summary table: revenue by region by month. First, your data needs a Month column, something like 2026-01. Step one: on a new sheet, put the regions down column A, and the months across row 1. Put an apostrophe before each month, so Excel keeps it as text. Step two: in B2, you write one SUMIFS. All it says is: add up Revenue. But only where the region matches this row, and the month matches this column. Step three: see the dollar signs? They lock column A and row 1. So you fill right, fill down, done. Step four, and don't skip it: add a total, and subtract your column's sum. It should read zero.
+> Okay, so one formula fills this whole table: revenue by region by month. Your data needs a Month column, like 2026-01. Step one: on a new sheet, put the regions down column A, and the months across row 1. An apostrophe before each month keeps it as text. Step two: in B2, write one SUMIFS. It says: add up Revenue, but only where the region matches this row and the month matches this column. Step three: see the dollar signs? They lock column A and row 1. So you fill right, fill down, done. Step four, don't skip it: add a total, subtract your column's sum. It should read zero.
 
-**Standalone check (computed at 2.6 words/s):** hook, 0 to 3 s, 5 words: "One formula fills the table". First sentence, 14 words, done by about 5.4 s: "Okay, so one formula fills this whole summary table: revenue by region by month." Task: a summary table of revenue by region by month. Payoff: one formula fills it. It ends on the filled table and the 4-step list. No channel shorthand.
+**Standalone check (computed at 2.6 words/s):** hook, 0 to 3 s, 5 words: "One formula fills the table". First sentence, 13 words, done by about 5.0 s: "Okay, so one formula fills this whole table: revenue by region by month." Task: a summary table of revenue by region by month. Payoff: one formula fills it. It ends on the filled table and the 4-step list. No channel shorthand.
 
 **On screen:**
 
 - motion text (huge) "One formula fills the table" (0s to 3s)
-- spreadsheet [Region, 2026-01, 2026-02, 2026-03], 4 of 4 rows, highlights: A2..A5 amber at +8.5s; B1..D1 amber at +11.2s; B2 amber at +17.8s, caption "Type '2026-01 so it stays text" (3s to 31.9s)
-- spreadsheet [Region, 2026-01, 2026-02, 2026-03], 4 of 4 rows, highlights: B2..D5 amber at +0.3s, caption "Filled right, then down: 12 cells" (31.9s to end)
-- motion text (small) "=SUMIFS(Data!$E:$E, Data!$B:$B, $A2, Data!$F:$F, B$1)" (20.8s to 39.6s)
-- checklist "Revenue by region by month": 1 Regions down, months across [pass at +0s]; 2 One SUMIFS in B2 [pass at +0.6s]; 3 Fill right, then down [pass at +1.2s]; 4 Total minus your sum = 0 [pass at +5.4s] (39.6s to end)
+- spreadsheet [Region, 2026-01, 2026-02, 2026-03], 4 of 4 rows, highlights: A2..A5 amber at +7.4s; B1..D1 amber at +10.1s; B2 amber at +15.5s, caption "Type '2026-01 so it stays text" (3s to 28.5s)
+- spreadsheet [Region, 2026-01, 2026-02, 2026-03], 4 of 4 rows, highlights: B2..D5 amber at +0.3s, caption "Filled right, then down: 12 cells" (28.5s to end)
+- motion text (small) "=SUMIFS(Data!$E:$E, Data!$B:$B, $A2, Data!$F:$F, B$1)" (18.5s to 36.2s)
+- checklist "Revenue by region by month": 1 Regions down, months across [pass at +0s]; 2 One SUMIFS in B2 [pass at +0.6s]; 3 Fill right, then down [pass at +1.2s]; 4 Total minus your sum = 0 [pass at +4.6s] (36.2s to end)
 
 ### Clip 2: How to read an AI's revenue table, step by step
 
-Shape C (what the AI actually did, mapped to steps). 118 words, about 46 s.
+Shape C (what the AI actually did, mapped to steps). 110 words, about 43 s.
 
-> So here's how you read an AI's spreadsheet work, step by step. We gave an AI sixty rows of sales and said: net revenue by region by month. It added up the Revenue column, and counted. Sixty rows, four regions. Good. It kept the three refunds, which is right, because we asked for net revenue. It flagged one row that repeats exactly, and asked us before dropping it. That's what you want. It made a month from each date, then wrote one SUMIFS per cell. Last, it checked itself: grand total against the column's sum. $25,226, off by zero. All twenty of its numbers, totals included? They match a table we built by hand, from the same file.
+> Here's how you read an AI's spreadsheet work, step by step. We gave an AI sixty rows of sales and said: net revenue by region by month. It added up the Revenue column, and counted. Sixty rows, four regions. Good. It kept the three refunds, because we asked for net revenue. It flagged one row that repeats exactly, and asked before dropping it. That's what you want. It made a month from each date, then wrote one SUMIFS per cell. Last, it checked itself: grand total against the column's sum. $25,226, off by zero. All twenty numbers, totals included? They match a table built by hand from the same file.
 
-**Standalone check (computed at 2.6 words/s):** hook, 0 to 3 s, 5 words: "Read an AI's revenue table". First sentence, 12 words, done by about 4.6 s: "So here's how you read an AI's spreadsheet work, step by step." Task: an AI's revenue table (net revenue by region by month). Payoff: you can read what it did, step by step. The final table shows 15 numbers, because clips allow 4 columns (Region and the three months), so the caption says 15 shown and the VO says all 20, totals included, match a table built by hand from the same file. No "yours": a cold viewer built nothing. No channel shorthand.
+**Standalone check (computed at 2.6 words/s):** hook, 0 to 3 s, 5 words: "Read an AI's revenue table". First sentence, 11 words, done by about 4.2 s: "Here's how you read an AI's spreadsheet work, step by step." Task: an AI's revenue table (net revenue by region by month). Payoff: you can read what it did, step by step. The final table shows 15 numbers, because clips allow 4 columns (Region and the three months), so the caption says 15 shown and the VO says all 20, totals included, match a table built by hand from the same file. No "yours": a cold viewer built nothing. No channel shorthand.
 
 **On screen:**
 
 - motion text (huge) "Read an AI's revenue table" (0s to 3s)
-- checklist "What the AI did": Added up Revenue: 60 rows [pass at +7.8s]; Kept the 3 refunds (net) [pass at +12.8s]; Flagged 1 exact repeat, asked [pass at +18.2s]; Month from date, SUMIFS per cell [pass at +24.7s]; Total - column sum = 0 [pass at +29.7s] (3s to 38.1s)
-- spreadsheet [Region, Jan 2026, Feb 2026, Mar 2026], 5 of 5 rows, highlights: B2..D6 green at +0.3s, caption "15 shown. All 20 match a hand-built table." (38.1s to end)
+- checklist "What the AI did": Added up Revenue: 60 rows [pass at +7.4s]; Kept the 3 refunds (net) [pass at +12.4s]; Flagged 1 exact repeat, asked [pass at +16.6s]; Month from date, SUMIFS per cell [pass at +22.8s]; Total - column sum = 0 [pass at +27.8s] (3s to 36.2s)
+- spreadsheet [Region, Jan 2026, Feb 2026, Mar 2026], 5 of 5 rows, highlights: B2..D6 green at +0.3s, caption "15 shown. All 20 match a hand-built table." (36.2s to end)
 
 ## Sources
 

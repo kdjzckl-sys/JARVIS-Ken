@@ -31,7 +31,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Dolores. The board arrives in one hour. How was the quarter?",
+      "dialog": "Dolores. The board's here in an hour. How'd the quarter go?",
       "duration_s": 6.9,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -46,7 +46,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Revenue is flat. Snack spending is up four hundred percent.",
+      "dialog": "Revenue's flat. Snack spending's up four hundred percent.",
       "duration_s": 6.3,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -61,7 +61,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Four hundred percent. That is the best number we have ever had.",
+      "dialog": "Four hundred percent? That's the best number we've ever had.",
       "duration_s": 8.3,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
@@ -76,7 +76,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "It is a cost, Barry.",
+      "dialog": "It's a cost, Barry.",
       "duration_s": 3.2,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -91,7 +91,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Not anymore. Gus, change the website. We are a snack company now.",
+      "dialog": "Not anymore. Gus! Change the website. We're a snack company now.",
       "duration_s": 7.5,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -163,7 +163,7 @@
         "lolo"
       ],
       "speaker": "barry",
-      "dialog": "Here is the story. Snacks are not spending. Snacks are an investment in morale.",
+      "dialog": "Okay, here's the story. Snacks aren't spending. Snacks are an investment in morale.",
       "duration_s": 8.8,
       "camera": "two_shot",
       "location": "diaper_co_boardroom",
@@ -178,7 +178,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Morale is not on the balance sheet, Barry. I checked. Twice. In pen.",
+      "dialog": "Morale isn't on the balance sheet, Barry. I checked. Twice. In pen.",
       "duration_s": 8.2,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -193,7 +193,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Then we add a line. Morale. Very high. Mostly crackers.",
+      "dialog": "So we add a line. Morale. Very high. Mostly crackers.",
       "duration_s": 6.3,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -208,7 +208,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "I made name tags for the board! I did not know their names, so everybody is Gus.",
+      "dialog": "I made name tags for the board! I didn't know their names, so everybody's Gus.",
       "duration_s": 10.7,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -223,7 +223,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Eight board members named Gus is a compliance issue. There is a form.",
+      "dialog": "Eight board members named Gus is a compliance issue. There's a form.",
       "duration_s": 8.2,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -253,7 +253,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "It is a team of liabilities. Peel them off, Gus. Slowly. Professionally.",
+      "dialog": "It's a team of liabilities. Peel them off, Gus. Slowly. Professionally.",
       "duration_s": 8.3,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -296,7 +296,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Slide one is you, looking at a slide. Slide two is the same, but zoomed in. For drama.",
+      "dialog": "Slide one is you, looking at a slide. Slide two's the same, but zoomed in. For drama.",
       "duration_s": 11.3,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -326,7 +326,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "The board responds to numbers, Barry. We have one. It is crackers.",
+      "dialog": "The board responds to numbers, Barry. We have one. It's crackers.",
       "duration_s": 7.5,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -369,7 +369,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Audit gently, Dolores. Some line items are personal. My calendar. My feelings. Gus.",
+      "dialog": "Audit gently, Dolores. Some of those line items are personal. My calendar. My feelings. Gus.",
       "duration_s": 8.2,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -384,7 +384,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Item one. The copier. Gus requested one copy. The copier delivered four thousand.",
+      "dialog": "Item one. The copier. Gus asked for one copy. The copier gave him four thousand.",
       "duration_s": 8.2,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -399,7 +399,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "But I recycled every one of them! Now I am in charge of recycling!",
+      "dialog": "But I recycled every single one! Now I'm in charge of recycling!",
       "duration_s": 8.8,
       "camera": "static_medium",
       "location": "diaper_co_office",
@@ -444,7 +444,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Item two. Your performance review. You took a nap at minute three.",
+      "dialog": "Item two. Your performance review. You fell asleep at minute three.",
       "duration_s": 7.5,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -459,7 +459,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "I was not asleep. I was in a meeting with my future self. He says hello.",
+      "dialog": "I wasn't asleep. I was in a meeting with my future self. He says hi.",
       "duration_s": 10,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -474,7 +474,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Your future self snores, Barry. It is in the transcript. With timestamps.",
+      "dialog": "Your future self snores, Barry. It's in the transcript. With timestamps.",
       "duration_s": 7.5,
       "camera": "static_medium",
       "location": "diaper_co_office",
@@ -550,7 +550,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "It is Q4, Barry. The crackers have followed us into Q4.",
+      "dialog": "It's Q4, Barry. The crackers have followed us into Q4.",
       "duration_s": 6.9,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -609,7 +609,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "One replacement. That is fine. That is accountability.",
+      "dialog": "One replacement. Okay. That's fine. That's accountability.",
       "duration_s": 5,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
@@ -624,7 +624,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Then I bought a backup for the replacement. And a backup for the backup. Then I had a system.",
+      "dialog": "Then I bought a backup for the replacement. And a backup for the backup. And then I had a system.",
       "duration_s": 11.9,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -682,7 +682,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Nine hundred crackers is not a mistake. Nine hundred crackers is inventory.",
+      "dialog": "Nine hundred crackers isn't a mistake. Nine hundred crackers is inventory.",
       "duration_s": 7.5,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -697,7 +697,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "Inventory is something you sell, Barry. Gus has eaten eleven of it.",
+      "dialog": "Inventory's something you sell, Barry. Gus has eaten eleven of it.",
       "duration_s": 7.5,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
@@ -727,7 +727,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Then we are a snack company with strong internal demand.",
+      "dialog": "Then we're a snack company with strong internal demand.",
       "duration_s": 7.1,
       "camera": "static_medium",
       "location": "diaper_co_breakroom",
@@ -770,7 +770,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "The board is on the line. They do not want a story. They want a number.",
+      "dialog": "The board's on the line. They don't want a story. They want a number.",
       "duration_s": 10,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -785,7 +785,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Seven. The number is seven. I feel very strongly about seven.",
+      "dialog": "Seven. The number's seven. I feel very strongly about seven.",
       "duration_s": 7.7,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -815,7 +815,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Seven is confident. Seven is a board number. It sounds like growth.",
+      "dialog": "Seven's confident. Seven's a board number. It sounds like growth.",
       "duration_s": 7.5,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
@@ -830,7 +830,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "The board accepts seven. They would like to know what seven means.",
+      "dialog": "The board accepts seven. They'd like to know what seven means.",
       "duration_s": 7.5,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -845,7 +845,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Tell them the truth. Seven means we are still here. And we have nine hundred crackers.",
+      "dialog": "Tell them the truth. Seven means we're still here. And we've got nine hundred crackers.",
       "duration_s": 10,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -860,7 +860,7 @@
         "lolo"
       ],
       "speaker": "lolo",
-      "dialog": "The quarter is approved. The board has one more question. Can they have a cracker?",
+      "dialog": "The quarter's approved. The board has one more question. Can they have a cracker?",
       "duration_s": 9.4,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -903,7 +903,7 @@
       "shot_prompt": "Wide shot of an empty boardroom at night, a speakerphone on the long low table, chairs with paper name tags, toddler-sized boardroom with pastel glass walls and a long low table, no people",
       "characters_in_shot": [],
       "speaker": "narrator",
-      "dialog": "Next time, a podcast comes to the office. Barry has agreed to be candid. Barry has never been candid.",
+      "dialog": "Next time, a podcast comes to the office. Barry's agreed to be candid. Barry has never been candid.",
       "duration_s": 11.9,
       "camera": "wide_establishing",
       "location": "diaper_co_boardroom",

@@ -1,11 +1,14 @@
 # Ultron 2026-11-06 deploy gate, D-1 (P2). .gitignore only guards the Git path;
 # a `vercel deploy` from this folder uploads the working tree by these rules. The deploy path is Git
 # integration from kdjzckl-sys/keel-app (scripts/publish-repo.mjs); this file is the belt for both.
-# deploy/ is the Cloudflare Worker trigger, not part of the Vercel build.
+# deploy/ is the undeployed Cloudflare Worker fallback, not part of the Vercel build.
 # Never ship local secrets or the local mail DB as deployment source.
 .env
 .env.*
 !.env.example
+*.env
+.dev.vars*
+.wrangler
 .keel-data*
 .next
 node_modules

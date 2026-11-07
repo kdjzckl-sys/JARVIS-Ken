@@ -625,6 +625,7 @@ a.btn { text-decoration: none; }
 .set-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
 .set-install { margin-top: var(--k-space-5); padding-top: var(--k-space-5); border-top: 1px solid var(--k-line); }
 .set-install .btn { margin-top: 10px; }
+.set-signout { margin-top: var(--k-space-5); padding-top: var(--k-space-5); border-top: 1px solid var(--k-line); }
 .set-list { margin-top: 10px; border-top: 1px solid var(--k-line); }
 .set-list li { border-bottom: 1px solid var(--k-line); }
 .switch-row { display: flex; align-items: center; justify-content: space-between; gap: var(--k-space-5); min-height: 64px; padding: 10px 0; cursor: pointer; }

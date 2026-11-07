@@ -38,14 +38,16 @@ export const DEPLOY_PREP_MUTATIONS = [
     edits: [{ file: WORKER, find: "    log(`keel-cron: request failed (${name})`);", replace: "    log(`keel-cron: request failed (${name}) ${err.message}`);" }],
   },
   {
+    // Rewritten 2026-11-07 (morning pass): the trigger is now vercel.json `schedules`; the legacy `crons`
+    // block must stay out (Hobby refuses */15 there, and both together run the pass twice).
     id: "cw6",
-    invariant: "vercel.json schedules nothing on Hobby (mutant: the */15 cron is back)",
+    invariant: "vercel.json has no legacy crons block beside the schedule (mutant: the */15 cron is back)",
     tests: ["tests/cron-worker.test.ts"],
     edits: [
       {
         file: "vercel.json",
-        find: `  "$schema": "https://openapi.vercel.sh/vercel.json"\n`,
-        replace: `  "$schema": "https://openapi.vercel.sh/vercel.json",\n  "crons": [{ "path": "/api/cron/worker", "schedule": "*/15 * * * *" }]\n`,
+        find: `  "schedules": {\n`,
+        replace: `  "crons": [{ "path": "/api/cron/worker", "schedule": "*/15 * * * *" }],\n  "schedules": {\n`,
       },
     ],
   },

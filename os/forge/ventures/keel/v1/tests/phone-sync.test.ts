@@ -378,7 +378,7 @@ describe("the console keeps itself current on two devices", () => {
   it("polls the version every 30 s while visible and in use, checks on focus, reloads on visibilitychange", () => {
     expect(POLL_MS).toBe(30_000);
     expect(src).toMatch(/import \{ ACTIVITY_EVENTS, type ActivityClock, POLL_MS, activityClock \} from "@\/lib\/client\/poll";/);
-    expect(src).toMatch(/window\.setInterval\(\(\) => \{\n\s+if \(activity\.shouldPoll\(Date\.now\(\)\)\) void check\(\);\n\s+\}, POLL_MS\)/);
+    expect(src).toMatch(/window\.setInterval\(\(\) => \{\s+if \(activity\.shouldPoll\(Date\.now\(\)\)\) void check\(\);\s+\}, POLL_MS\)/);
     expect(src).toMatch(/window\.addEventListener\("focus", onFocus\)/);
     expect(src).toMatch(/document\.visibilityState !== "visible"/);
     expect(src).toMatch(/fetch\("\/api\/queue\/version"/);
@@ -409,8 +409,8 @@ describe("the console keeps itself current on two devices", () => {
   it("every input, focus and a return to the tab feed the clock; focus and visibility check whatever it says", () => {
     expect(src).toMatch(/for \(const type of ACTIVITY_EVENTS\) window\.addEventListener\(type, onUse, \{ capture: true, passive: true \}\);/);
     expect(src).toMatch(/for \(const type of ACTIVITY_EVENTS\) window\.removeEventListener\(type, onUse, \{ capture: true \}\);/);
-    expect(src).toMatch(/const onUse = \(\) => \{\n\s+if \(activity\.touch\(Date\.now\(\)\)\) void check\(\);\n\s+\};/);
-    expect(src).toMatch(/const onFocus = \(\) => \{\n\s+activity\.touch\(Date\.now\(\)\);\n\s+void check\(\);\n\s+\};/);
+    expect(src).toMatch(/const onUse = \(\) => \{\s+if \(activity\.touch\(Date\.now\(\)\)\) void check\(\);\s+\};/);
+    expect(src).toMatch(/const onFocus = \(\) => \{\s+activity\.touch\(Date\.now\(\)\);\s+void check\(\);\s+\};/);
     const visible = src.slice(src.indexOf("const onVisible = () => {"), src.indexOf("const onFocus = () => {"));
     expect(visible).toMatch(/activity\.touch\(Date\.now\(\)\);/);
     expect(visible).toMatch(/void load\(\);/);

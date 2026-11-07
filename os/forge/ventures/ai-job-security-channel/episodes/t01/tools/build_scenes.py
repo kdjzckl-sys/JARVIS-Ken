@@ -282,20 +282,20 @@ VO["recap"] = (
 )
 CLIP_VO = {}
 CLIP_VO["c1"] = (
-    "Okay, so one formula fills this whole summary table: revenue by region by month. First, your data needs a Month column, "
-    "something like 2026-01. Step one: on a new sheet, put the regions down column A, and the months across row 1. "
-    "Put an apostrophe before each month, so Excel keeps it as text. Step two: in B2, you write one SUMIFS. All it says is: "
-    "add up Revenue. But only where the region matches this row, and the month matches this column. "
+    "Okay, so one formula fills this whole table: revenue by region by month. Your data needs a Month column, like 2026-01. "
+    "Step one: on a new sheet, put the regions down column A, and the months across row 1. "
+    "An apostrophe before each month keeps it as text. Step two: in B2, write one SUMIFS. It says: "
+    "add up Revenue, but only where the region matches this row and the month matches this column. "
     "Step three: see the dollar signs? They lock column A and row 1. So you fill right, fill down, done. "
-    "Step four, and don't skip it: add a total, and subtract your column's sum. It should read zero."
+    "Step four, don't skip it: add a total, subtract your column's sum. It should read zero."
 )
 CLIP_VO["c2"] = (
-    "So here's how you read an AI's spreadsheet work, step by step. "
+    "Here's how you read an AI's spreadsheet work, step by step. "
     "We gave an AI sixty rows of sales and said: net revenue by region by month. "
-    "It added up the Revenue column, and counted. Sixty rows, four regions. Good. It kept the three refunds, which is right, "
-    "because we asked for net revenue. It flagged one row that repeats exactly, and asked us before dropping it. That's what you want. "
+    "It added up the Revenue column, and counted. Sixty rows, four regions. Good. It kept the three refunds, "
+    "because we asked for net revenue. It flagged one row that repeats exactly, and asked before dropping it. That's what you want. "
     "It made a month from each date, then wrote one SUMIFS per cell. Last, it checked itself: grand total against the column's sum. "
-    "$25,226, off by zero. All twenty of its numbers, totals included? They match a table we built by hand, from the same file."
+    "$25,226, off by zero. All twenty numbers, totals included? They match a table built by hand from the same file."
 )
 
 # ---------------------------------------------------------------- chat excerpts (verbatim cuts)

@@ -1,14 +1,17 @@
-// keel-cron: the 15-minute trigger for Keel's worker pass (Vercel Hobby refuses a */15 cron).
+// keel-cron: an UNDEPLOYED FALLBACK trigger for Keel's worker pass. Since 2026-11-07 the 15-minute
+// trigger is Vercel Schedules (vercel.json); deploy this only if that stops working (see README.md).
 //
 // A Cloudflare Worker with a cron trigger and NO fetch handler, so it answers no HTTP request.
 // Every 15 minutes it calls GET KEEL_WORKER_URL with `Authorization: Bearer CRON_SECRET`. Both are
-// Worker secrets (`wrangler secret put`), never in wrangler.toml. It is the only holder of
-// CRON_SECRET outside Vercel (ultron D-4: a dedicated value, shared with nothing else).
+// Worker secrets (`wrangler secret put`), never in wrangler.toml. If deployed, it would be the only
+// holder of CRON_SECRET outside Vercel (ultron D-4: a dedicated value, shared with nothing else).
 //
 // It logs the HTTP status code and nothing else: never the secret, the URL or the response body
-// (the body is counts only, but the rule is simpler than the exception).
+// (the body is `{ ok }` only, but the rule is simpler than the exception).
 
-export const TIMEOUT_MS = 55_000; // under the route's maxDuration (60 s)
+// Longer than the route's maxDuration (60 s), so the Worker never aborts a pass that is still inside its
+// time limit and logs a failed run for one that finished (ultron 2026-11-07).
+export const TIMEOUT_MS = 70_000;
 export const MIN_SECRET_LENGTH = 32; // the route refuses anything shorter (lib/http/cron.ts)
 
 /**

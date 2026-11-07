@@ -1,7 +1,8 @@
 import { safeEqual } from "../crypto/tokens";
 
-// The Cloudflare Worker cron (deploy/cron-worker/worker.js) sends `Authorization: Bearer ${CRON_SECRET}`
-// every 15 minutes. It is the only caller holding the secret: vercel.json schedules nothing.
+// Vercel Schedules (vercel.json `schedules.keel-worker`, a path target) sends
+// `Authorization: Bearer ${CRON_SECRET}` on every run, every 15 minutes; Vercel is the only holder of the
+// secret. deploy/cron-worker/ is an undeployed fallback that would send the same header.
 // No secret configured (or a short one) means the route refuses to run at all: fail closed.
 
 export const MIN_CRON_SECRET_LENGTH = 32;

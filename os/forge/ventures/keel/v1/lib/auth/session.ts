@@ -50,6 +50,20 @@ export async function revokeSession(db: Db, sessionId: string): Promise<void> {
   await withService(db, (tx) => tx.query("update keel.sessions set revoked_at = now() where id = $1 and revoked_at is null", [sessionId]));
 }
 
+/**
+ * Sign out everywhere (ultron 2026-11-07 P3-2): revoke every live session of this user, the caller's
+ * own included, so a lost phone's 30-day cookie stops working. Service access, because keel_user has no
+ * grant on sessions at all; the user id in the WHERE is the only scope, so it must be the session's own.
+ * Returns how many sessions it ended.
+ */
+export async function revokeAllSessions(db: Db, userId: string): Promise<number> {
+  if (!isUuid(userId)) return 0;
+  const r = await withService(db, (tx) =>
+    tx.query<{ id: string }>("update keel.sessions set revoked_at = now() where user_id = $1 and revoked_at is null returning id", [userId]),
+  );
+  return r.rows.length;
+}
+
 /** Dev sign-in only ever touches this fictional user. */
 export async function ensureFixtureUser(db: Db, user: { email: string; displayName: string; timezone: string }): Promise<string> {
   const r = await withService(db, (tx) =>

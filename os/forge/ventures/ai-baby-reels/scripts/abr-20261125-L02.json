@@ -31,7 +31,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Margot. Welcome to the boardroom. Please excuse the chair. It is an executive chair.",
+      "dialog": "Margot. Welcome to the boardroom. Excuse the chair. It's an executive chair.",
       "duration_s": 8.8,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -46,7 +46,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "It is a highchair.",
+      "dialog": "It's a highchair.",
       "duration_s": 3.4,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -61,7 +61,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "It is an executive highchair. It reclines. It has a premium cup holder.",
+      "dialog": "It's an executive highchair. It reclines. It has a premium cup holder.",
       "duration_s": 8.2,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
@@ -76,7 +76,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "It has a tray, Barry. You are wearing the tray.",
+      "dialog": "It has a tray, Barry. You're wearing the tray.",
       "duration_s": 6.3,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -162,7 +162,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Great question. I would like to pivot from that question.",
+      "dialog": "Great question. I'd like to pivot from that question.",
       "duration_s": 6.3,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -177,7 +177,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "You cannot pivot from your own name.",
+      "dialog": "You can't pivot from your own name.",
       "duration_s": 4.4,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -192,7 +192,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "I can pivot from anything, Margot. I have been media trained.",
+      "dialog": "I can pivot from anything, Margot. I've been media trained.",
       "duration_s": 6.9,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -267,7 +267,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Let's unpack that. Slowly. What is the product?",
+      "dialog": "Let's unpack that. Slowly. What's the product?",
       "duration_s": 5,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -282,7 +282,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "I would like to circle back on the product.",
+      "dialog": "I'd like to circle back on the product.",
       "duration_s": 6.5,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
@@ -342,7 +342,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "I am going to go find someone who answers questions.",
+      "dialog": "I'm going to go find someone who answers questions.",
       "duration_s": 6.3,
       "camera": "static_medium",
       "location": "diaper_co_boardroom",
@@ -372,7 +372,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Welcome to Diaper and Co.! I am Gus. Greeter, receptionist, and also the intern.",
+      "dialog": "Welcome to Diaper and Co.! I'm Gus. Greeter, receptionist, and also the intern.",
       "duration_s": 8.8,
       "camera": "static_medium",
       "location": "diaper_co_office",
@@ -432,7 +432,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Yes! I have never been on the record! Is it a nice record?",
+      "dialog": "Yes! I've never been on the record! Is it a nice record?",
       "duration_s": 8.2,
       "camera": "close_up",
       "location": "diaper_co_office",
@@ -477,7 +477,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Gus. That is the best answer I have ever gotten on this show.",
+      "dialog": "Gus. That's the best answer I've ever gotten on this show.",
       "duration_s": 9,
       "camera": "slow_push_in",
       "location": "diaper_co_office",
@@ -552,7 +552,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Do you want to see the breakroom? There is a secret.",
+      "dialog": "Want to see the breakroom? There's a secret.",
       "duration_s": 6.9,
       "camera": "static_medium",
       "location": "diaper_co_office",
@@ -643,7 +643,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Gus. Where did Barry do his media training?",
+      "dialog": "Gus. Where'd Barry do his media training?",
       "duration_s": 5,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -688,7 +688,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "Circle back after my nap. They are very aligned.",
+      "dialog": "Circle back after my nap. They're very aligned.",
       "duration_s": 5.7,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -733,7 +733,7 @@
         "gus"
       ],
       "speaker": "gus",
-      "dialog": "I am giving it with honesty training! It is free!",
+      "dialog": "I'm giving it with honesty training! It's free!",
       "duration_s": 6.3,
       "camera": "close_up",
       "location": "diaper_co_breakroom",
@@ -779,7 +779,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "Fine. Barry, what is your biggest weakness?",
+      "dialog": "Fine. Barry, what's your biggest weakness?",
       "duration_s": 4.4,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -824,7 +824,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "I do not know what the company does. Gus knows. I have to sit with that.",
+      "dialog": "I don't know what the company does. Gus knows. I have to sit with that.",
       "duration_s": 10.8,
       "camera": "slow_push_in",
       "location": "diaper_co_boardroom",
@@ -854,7 +854,7 @@
         "barry"
       ],
       "speaker": "barry",
-      "dialog": "Terrible. I would like to pivot from my feelings.",
+      "dialog": "Terrible. I'd like to pivot from my feelings.",
       "duration_s": 5.7,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -899,7 +899,7 @@
         "margot"
       ],
       "speaker": "margot",
-      "dialog": "That was the Nap Time Pod. Smash the like button. Gently. I am tired.",
+      "dialog": "That was the Nap Time Pod. Smash the like button. Gently. I'm tired.",
       "duration_s": 8.8,
       "camera": "close_up",
       "location": "diaper_co_boardroom",
@@ -912,7 +912,7 @@
       "shot_prompt": "Wide shot of a pastel office corridor at dusk with glass walls and tiny swivel chairs, no people",
       "characters_in_shot": [],
       "speaker": "narrator",
-      "dialog": "Next time, Barry rebrands the company. Gus has already designed the logo. It is a cracker.",
+      "dialog": "Next time, Barry rebrands the company. Gus already designed the logo. It's a cracker.",
       "duration_s": 10,
       "camera": "wide_establishing",
       "location": "diaper_co_office",

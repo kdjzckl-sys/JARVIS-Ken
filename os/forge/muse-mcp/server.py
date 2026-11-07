@@ -25,7 +25,10 @@ Design (one choke point, fail closed):
 Commands (py -3 -I os/forge/muse-mcp/server.py <cmd>):
   check        print the gate status, scope and deny validation. No network.
   init-token   create the token file if missing (prints its PATH, never the token)
-  serve        start on 127.0.0.1:<MUSE_MCP_PORT or 3391>. Refuses (exit 3) without ratification or token.
+  rotate-token replace the token with a fresh one (prints its PATH, never the token); serve reads it on restart
+  serve        start on 127.0.0.1:<MUSE_MCP_PORT or 3391>. Refuses (exit 3) without ratification, without a token
+               under 30 days old, or without an ultron audit in os/forge/audits/ that pins THIS server.py and the
+               scope file by sha256 and says `muse-mcp-verdict: SHIP` (decision condition 5; ultron 2026-11-07 G-1).
   kill|unkill  create or remove the kill switch
   queue ...    the seat side of the v3 channel (list / claim / submit-email / submit-proposal / release /
                staged / done / fail, each with --as <SEAT>). Run by an OPEN seat only; see PHASE2.md.
@@ -70,6 +73,8 @@ SOCKET_TIMEOUT_S = 10
 MAX_CONNS = 8
 PREAUTH_AUDIT_PER_MIN = 10
 CONN_DEADLINE_S = 30  # total life of one connection, whatever it is doing (RESEARCH-v3 Q6)
+HEADER_DEADLINE_S = 5  # accept -> end of headers: a pre-auth trickler can't hold a slot for 30 s (ultron 11-07 A-2)
+TOKEN_MAX_AGE_S = 30 * 86400  # decision condition 5: the token rotates every 30 days (ultron 11-07 A-1)
 
 HERE = Path(__file__).resolve().parent
 CODE_ROOT = HERE.parents[2]
@@ -88,8 +93,19 @@ def state_dir() -> Path:
     return Path(base) / "jarvis" / "muse-mcp"
 
 
+def state_dir_problem() -> str | None:
+    """The state dir holds the token, the MAC key and relayed text. Inside the repo the auto-commit hook would push
+    them to GitHub, so a state dir under the code root or the repo root is refused (ultron 11-07 F-3)."""
+    sd = state_dir().resolve()
+    for root in (CODE_ROOT.resolve(), REPO_ROOT):
+        if sd == root or root in sd.parents:
+            return f"state dir {sd} is inside {root}; the auto-commit hook would push the token and relayed text"
+    return None
+
+
 # ── Hard deny list (code, not config) ─────────────────────────────────────────
 # Kenneth's own notes may go; other people's data never does. Matched on the lowercased repo-relative path.
+DENY_EXACT = ("memory.md", "inbox.md")  # kernel root files: memory, and routed items with third-party names (C-2)
 DENY_PREFIXES = (
     "areas/",                 # agent state: prospects, pipeline, CRM, contacts
     "os/",                    # every OS's working files, incl. client and recruiting pipelines
@@ -105,13 +121,17 @@ DENY_NAME_PARTS = ("contact", "deal", "crm", "lead", "prospect", "client", "secr
 def denied(rel: str) -> str | None:
     """Return the reason a repo-relative path is denied, or None."""
     p = rel.replace("\\", "/").lstrip("/").lower()
+    if p in DENY_EXACT:
+        return f"deny path {p}"
     for pre in DENY_PREFIXES:
         if p == pre.rstrip("/") or p.startswith(pre):
             return f"deny prefix {pre}"
-    name = p.rsplit("/", 1)[-1]
-    for part in DENY_NAME_PARTS:
-        if part in name:
-            return f"deny name part '{part}'"
+    # Every path component, not only the file name: a clients/ or crm/ folder under a scope root is denied
+    # too (ultron 11-07 C-1). Over-denying is the safe direction.
+    for comp in p.split("/"):
+        for part in DENY_NAME_PARTS:
+            if part in comp:
+                return f"deny name part '{part}'"
     return None
 
 
@@ -155,10 +175,23 @@ _NODE_LOADER = (
 )
 
 
+_CHILD_ENV_KEEP = ("PATH", "PATHEXT", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "COMSPEC", "TEMP", "TMP", "USERPROFILE",
+                   "APPDATA", "LOCALAPPDATA", "PROGRAMDATA", "PROGRAMFILES", "PROGRAMFILES(X86)", "PSMODULEPATH",
+                   "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE", "OS", "HOME", "LANG")
+
+
+def child_env(**extra: str) -> dict:
+    """A minimal environment for child processes: never the step-up seed, never any other secret in this
+    process's environment (ultron 11-07 F-2)."""
+    env = {k: os.environ[k] for k in _CHILD_ENV_KEEP if k in os.environ}
+    env.update(extra)
+    return env
+
+
 def build_identity_terms(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
     """(terms, problems) from bin/revolver/lib/denylist.mjs. Raises RuntimeError if node or the module fails."""
     import subprocess
-    env = dict(os.environ, DL_MJS=str(DENYLIST_MJS), DL_ROOT=str(root))
+    env = child_env(DL_MJS=str(DENYLIST_MJS), DL_ROOT=str(root))
     try:
         r = subprocess.run(["node", "--input-type=module", "-e", _NODE_LOADER], env=env,
                            capture_output=True, text=True, timeout=60)
@@ -226,9 +259,14 @@ class ScopeError(Exception):
     pass
 
 
+def scope_path() -> Path:
+    """The scope file serve loads, and the one the audit gate pins."""
+    return Path(os.environ.get("MUSE_MCP_SCOPE") or HERE / "scope.json")
+
+
 def load_scope(root: Path = REPO_ROOT, scope_file: Path | None = None) -> list[str]:
     """Load scope.json and refuse any root the deny list covers. Returns posix repo-relative roots."""
-    sf = scope_file or Path(os.environ.get("MUSE_MCP_SCOPE") or HERE / "scope.json")
+    sf = scope_file or scope_path()
     data = json.loads(sf.read_text(encoding="utf-8"))
     roots = data.get("read", [])
     if not isinstance(roots, list) or not roots:
@@ -436,6 +474,58 @@ def read_token() -> str | None:
     return t if len(t) >= 32 else None
 
 
+def token_age_s() -> float | None:
+    """Seconds since the token file was written, or None. serve refuses past TOKEN_MAX_AGE_S (ultron 11-07 A-1)."""
+    try:
+        return max(0.0, time.time() - (state_dir() / "token").stat().st_mtime)
+    except OSError:
+        return None
+
+
+AUDIT_DIR = CODE_ROOT / "os" / "forge" / "audits"
+_VERDICT_RX = re.compile(r"^muse-mcp-verdict: (\S+)$", re.M)
+
+
+def _sha_file(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def audit_gate(scope_file: Path, store: Path | None = None) -> tuple[str | None, str]:
+    """(the audit file that clears these exact bytes, "") or (None, why). Decision condition 5 in code (ultron
+    2026-11-07 G-1): serve starts only if an audit under CODE_ROOT/os/forge/audits/ (never MUSE_MCP_ROOT, so a
+    test root can't bring its own) carries these exact full lines:
+        muse-mcp-pin: server.py <sha256 of this file>
+        muse-mcp-pin: scope.json <sha256 of the scope file serve loads>
+        muse-mcp-pin: store <sha256 of the proposal-store module>    (only when one is set)
+        muse-mcp-verdict: SHIP
+    Pins are exact, so an old SHIP never covers new bytes. Any audit that pins these same bytes with a verdict
+    other than SHIP vetoes. An integrity gate against drift and accident, not against a same-user writer."""
+    pins = {"server.py": _sha_file(Path(__file__).resolve()), "scope.json": _sha_file(scope_file)}
+    if store is not None:
+        pins["store"] = _sha_file(store)
+    clears, vetoes = [], []
+    files = sorted(AUDIT_DIR.glob("*muse-mcp*.md")) if AUDIT_DIR.is_dir() else []
+    for f in files:
+        try:
+            text = f.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if not all(re.search(rf"^muse-mcp-pin: {re.escape(k)} {v}$", text, re.M) for k, v in pins.items()):
+            continue
+        verdicts = _VERDICT_RX.findall(text)
+        if verdicts == ["SHIP"]:
+            clears.append(f.name)
+        else:
+            vetoes.append(f"{f.name} ({', '.join(verdicts) or 'no verdict line'})")
+    if vetoes:
+        return None, f"an audit pinning these bytes does not say SHIP: {'; '.join(vetoes)}"
+    if clears:
+        return clears[-1], ""
+    return None, (f"no audit in os/forge/audits/ pins server.py {pins['server.py'][:12]}... and scope.json "
+                  f"{pins['scope.json'][:12]}...{' and the store' if store is not None else ''} "
+                  "with the line `muse-mcp-verdict: SHIP`")
+
+
 def killed() -> bool:
     return (state_dir() / "KILL").exists()
 
@@ -486,7 +576,9 @@ SHA_RX = re.compile(r"^[0-9a-f]{64}$")
 EMAIL_RX = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 GMAIL_ID_RX = re.compile(r"^[A-Za-z0-9_:-]{6,128}$")
 SEATS = sorted({v[1] for v in LANES.values()})
-_ZW_BIDI = re.compile("[​‌‍⁠﻿‪-‮⁦-⁩]")
+GATEWAY_STEPUP_BUDGET = 3  # failed codes per ET day Muse may spend of the 10 the Teams/cockpit lock shares (A-3)
+STEPUP_COUNTED = ("no_code", "bad_code", "replay", "hard_locked")  # the outcomes stepup.py counts toward its lock
+_INVISIBLE_EXTRA = frozenset("᠎͏")  # Mongolian vowel separator, combining grapheme joiner (D-2)
 _FENCE_FORGERY = re.compile(r"<*\s*/?\s*(?:END_)?MUSE_RELAYED_(?:TEXT|FIELDS)(?:\s+id=[^>\s]*)?\s*>*", re.I)
 STEPUP_PY = CODE_ROOT / "os" / "forge" / "command-channel" / "src" / "command_channel" / "stepup.py"
 
@@ -501,15 +593,23 @@ class StepUpError(Exception):
         self.outcome = outcome
 
 
-def clean_text(raw, limit: int) -> str:
-    """jarvis_voice.mail_sanitizer's pipeline minus transport decoding: NFKC, drop C0/C1 controls except
-    newline and tab, drop zero-width and bidi controls, neutralize fence forgery, then length-bound."""
-    t = unicodedata.normalize("NFKC", "" if raw is None else str(raw))
+def strip_invisible(t: str) -> str:
+    """Drop what a reader can't see but a model reads: C0/C1 controls except newline and tab, and every format
+    character (Unicode category Cf: zero-width, bidi, the tag block used for "ASCII smuggling", the soft hyphen,
+    the invisible operators), plus U+180E and U+034F (ultron 11-07 D-2)."""
     t = "".join(ch for ch in t if ch in "\n\t" or not (ord(ch) < 0x20 or 0x7F <= ord(ch) <= 0x9F))
-    t = _ZW_BIDI.sub("", t)
+    return "".join(ch for ch in t if unicodedata.category(ch) != "Cf" and ch not in _INVISIBLE_EXTRA)
+
+
+def clean_text(raw, limit: int | None) -> str:
+    """jarvis_voice.mail_sanitizer's pipeline minus transport decoding: NFKC, strip invisibles, neutralize fence
+    forgery. With a limit it length-bounds (seat-side fields). Muse-borne fields pass None and are refused on the
+    CLEANED length instead: NFKC can expand text past a cap checked before it (ultron 11-07 D-3)."""
+    t = unicodedata.normalize("NFKC", "" if raw is None else str(raw))
+    t = strip_invisible(t)
     t = _FENCE_FORGERY.sub("[fence-marker-removed]", t)
     t = t.replace(DATAMARK, "^")
-    if len(t) > limit:
+    if limit is not None and len(t) > limit:
         t = t[:max(0, limit - 12)] + " [truncated]"
     return t.strip()
 
@@ -528,6 +628,18 @@ def canonical(obj) -> bytes:
 
 def sha256_hex(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
+
+
+def _eastern_date(epoch: float) -> str:
+    """The ET day stepup.py locks on (same rule, no tzdata needed): the gateway's step-up budget resets with it."""
+    utc = _dt.datetime.fromtimestamp(epoch, tz=_dt.timezone.utc)
+    y = utc.year
+    mar_first_sun = 1 + (6 - _dt.date(y, 3, 1).weekday()) % 7
+    nov_first_sun = 1 + (6 - _dt.date(y, 11, 1).weekday()) % 7
+    dst_start = _dt.datetime(y, 3, mar_first_sun + 7, 7, tzinfo=_dt.timezone.utc)
+    dst_end = _dt.datetime(y, 11, nov_first_sun, 6, tzinfo=_dt.timezone.utc)
+    offset = -4 if dst_start <= utc < dst_end else -5
+    return (utc + _dt.timedelta(hours=offset)).date().isoformat()
 
 
 def _et(ts: float) -> str:
@@ -614,7 +726,7 @@ def default_seat_probe(agent: str | None) -> bool | None:
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"Name like 'node%' or Name like 'claude%'\" "
              "| ForEach-Object { $_.CommandLine }"],
-            capture_output=True, text=True, timeout=8)
+            capture_output=True, text=True, timeout=8, env=child_env())
     except Exception:
         return None
     names = set()
@@ -631,9 +743,9 @@ def default_seat_probe(agent: str | None) -> bool | None:
 _STEPUP: dict = {}
 
 
-def default_spend(code, purpose: str) -> int:
-    """Verify and spend one TOTP step on the counter the Teams unlock and the cockpit share
-    (os/forge/command-channel stepup.py, loaded by path, no package import). Fails closed."""
+def _stepup():
+    """os/forge/command-channel stepup.py (the counter the Teams unlock and the cockpit share), loaded by path
+    once, no package import. Fails closed."""
     if "m" not in _STEPUP:
         try:
             spec = importlib.util.spec_from_file_location("muse_cc_stepup", STEPUP_PY)
@@ -642,18 +754,39 @@ def default_spend(code, purpose: str) -> int:
             _STEPUP["m"] = m
         except Exception as e:
             raise StepUpError("unavailable", f"step-up module failed to load ({type(e).__name__})") from None
-    m = _STEPUP["m"]
+    return _STEPUP["m"]
+
+
+def default_spend(code, purpose: str) -> int:
+    """Verify and spend one TOTP step on the shared counter. Fails closed."""
+    m = _stepup()
     try:
         return int(m.verify_and_spend(code))
     except m.StepUpRefused as e:
         raise StepUpError(e.outcome, str(e)) from None
 
 
-def load_proposal_store(raw: str | None = None):
-    """TORQUE's proposal store module (inbox/routed/2026-11-06-torque-proposal-store.md §7), or None.
+def default_spent_upto() -> int:
+    """The shared counter's last spent step (needs no seed). An approval for a later step was never spent."""
+    return int(_stepup().read_state()["last_counter"])
 
-    The gateway only ever calls get(proposal_id, version) -> {"text", "sha256"} and re-hashes the text itself.
-    The path must be a .py inside os/auctus/ (TORQUE's code, loaded by path). Anything else refuses."""
+
+def secure_seed() -> bool:
+    """serve, first thing: cache the step-up key inside the step-up module, then remove the seed from this
+    process's environment, so node, PowerShell and TORQUE's store module never inherit it (ultron 11-07 F-2).
+    True when a key is cached. Without one, approve fails closed, as before."""
+    have = False
+    try:
+        have = _stepup().load_key() is not None
+    except StepUpError:
+        pass
+    os.environ.pop("JARVIS_TEAMS_TOTP_SEED", None)
+    return have
+
+
+def proposal_store_path(raw: str | None = None) -> Path | None:
+    """The proposal-store module's resolved path, or None when unset. The path must be a .py inside os/auctus/
+    (TORQUE's code). Anything else refuses. Resolved WITHOUT running it, so the audit gate can pin it first."""
     raw = os.environ.get("MUSE_MCP_PROPOSAL_STORE", "") if raw is None else raw
     if not raw.strip():
         return None
@@ -662,6 +795,16 @@ def load_proposal_store(raw: str | None = None):
     home = (CODE_ROOT / "os" / "auctus").resolve()
     if home not in p.parents or p.suffix != ".py" or not p.is_file():
         raise ChannelError("MUSE_MCP_PROPOSAL_STORE must be an existing .py module inside os/auctus/ (TORQUE's store)")
+    return p
+
+
+def load_proposal_store(raw: str | None = None, path: Path | None = None):
+    """TORQUE's proposal store module (inbox/routed/2026-11-06-torque-proposal-store.md §7), or None.
+
+    The gateway only ever calls get(proposal_id, version) -> {"text", "sha256"} and re-hashes the text itself."""
+    p = path if path is not None else proposal_store_path(raw)
+    if p is None:
+        return None
     spec = importlib.util.spec_from_file_location("muse_proposal_store", p)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
@@ -674,10 +817,12 @@ class Channel:
     """The queue between Muse and the seats. Muse side: send / status / pending / get_draft / decide.
     Seat side (the `queue` CLI): listing / claim / submit_email / submit_proposal / release / staged / done / fail."""
 
-    def __init__(self, state: Path | None = None, seat_probe=None, spend=None, proposal_store=None, clock=None):
+    def __init__(self, state: Path | None = None, seat_probe=None, spend=None, proposal_store=None, clock=None,
+                 spent_upto=None):
         self.state = Path(state) if state is not None else state_dir()
         self.seat_probe = seat_probe or default_seat_probe
         self.spend = spend or default_spend
+        self.spent_upto = spent_upto or default_spent_upto
         self.store = proposal_store
         self.clock = clock or time.time
 
@@ -707,6 +852,31 @@ class Channel:
 
     def _load_task(self, tid: str) -> dict:
         return self._read(self._task_path(tid))
+
+    def _brief_path(self, tid: str) -> Path:
+        self._task_path(tid)  # validates the id
+        return self.state / "briefs" / f"{tid}.md"
+
+    def _drop_brief(self, tid: str) -> None:
+        """A closed task's brief (relayed text) doesn't stay on disk."""
+        try:
+            self._brief_path(tid).unlink(missing_ok=True)
+        except (OSError, ChannelError):
+            pass
+
+    def _budget_used(self, day: str) -> int:
+        """Failed step-up codes from Muse on this ET day (ultron 11-07 A-3). An unreadable file counts as spent."""
+        p = self.state / "stepup-budget.json"
+        if not p.exists():
+            return 0
+        try:
+            b = json.loads(p.read_text(encoding="utf-8"))
+            return int(b["refused"]) if b.get("day") == day else 0
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            return GATEWAY_STEPUP_BUDGET
+
+    def _budget_bump(self, day: str) -> None:
+        _atomic_write(self.state / "stepup-budget.json", canonical({"day": day, "refused": self._budget_used(day) + 1}))
 
     def _all(self, sub: str) -> list[dict]:
         d = self.state / sub
@@ -759,6 +929,7 @@ class Channel:
             if self._effective(t, "task") == "expired" and t.get("status") != "expired":
                 self._event(t, "expired", "gateway")
                 self._save(self._task_path(t["id"]), t)
+                self._drop_brief(t["id"])
         for d in self._all("drafts"):
             if self._effective(d, "draft") == "expired" and d.get("status") != "expired":
                 d["status"] = "expired"
@@ -770,6 +941,7 @@ class Channel:
                 if t.get("draft") == d["sha256"] and t.get("status") == "drafted":
                     self._event(t, "expired", "gateway")
                     self._save(self._task_path(t["id"]), t)
+                    self._drop_brief(t["id"])
 
     # ── Muse side ──
     def send(self, args: dict, ident_rx=None) -> dict:
@@ -779,8 +951,11 @@ class Channel:
         text = args.get("text")
         if not isinstance(text, str) or not text.strip():
             raise ChannelError("text is required")
-        if len(text) > TEXT_MAX:
+        body = clean_text(text, None)  # the cap applies to what the drafter will see, after NFKC (D-3)
+        if len(body) > TEXT_MAX:
             raise ChannelError(f"text is over {TEXT_MAX:,} characters; split it")
+        if not body:
+            raise ChannelError("text is required")
         lane = args.get("lane")
         if kind in ("task", "note"):
             if lane not in (None, "kernel"):
@@ -799,9 +974,9 @@ class Channel:
                 continue
             if not isinstance(v, str):
                 raise ChannelError(f"{k} must be text")
+            v = clean_text(v, None)
             if len(v) > lim:
                 raise ChannelError(f"{k} is over {lim} characters")
-            v = clean_text(v, lim)
             if v:
                 fields[k] = v
         for k in ("client_ref", "offer"):
@@ -823,7 +998,6 @@ class Channel:
                     if t not in allow:
                         allow.append(t)
         allow = allow[:MAX_ALLOW_TERMS]
-        body = clean_text(text, TEXT_MAX)
         os_id, seat, _agent = LANES[lane]
         with self._lock():
             self._expire_all()
@@ -954,10 +1128,19 @@ class Channel:
             self._verify_draft(d)
             step = None
             if decision == "approve":
+                # Muse may burn at most GATEWAY_STEPUP_BUDGET of the 10 failed codes a day that hard-lock Kenneth's
+                # Teams unlock and cockpit approvals too: past it, refuse before the shared counter is touched.
+                day = _eastern_date(self.clock())
+                if self._budget_used(day) >= GATEWAY_STEPUP_BUDGET:
+                    self._log({"result": "REFUSED", "why": "gateway step-up budget", "draft": d["hash16"]})
+                    raise ChannelError(f"step-up refused (gateway budget: {GATEWAY_STEPUP_BUDGET} failed codes from Muse "
+                                       "today, ET; try again tomorrow)")
                 # Step-up LAST among the checks, so a code is never spent on a request that is refused anyway.
                 try:
                     step = self.spend(code, f"muse approve {d['sha256'][:16]}")
                 except StepUpError as e:
+                    if e.outcome in STEPUP_COUNTED:
+                        self._budget_bump(day)
                     self._log({"result": "REFUSED", "why": f"step-up {e.outcome}", "draft": d["hash16"]})
                     raise ChannelError(f"step-up refused ({e.outcome})") from None
                 if not _create_exclusive(self.state / "steps" / f"{int(step)}.step",
@@ -971,6 +1154,8 @@ class Channel:
             self._save(self._draft_path(d["sha256"]), d)
             self._event(t, d["status"], "muse", draft=d["hash16"])
             self._save(self._task_path(t["id"]), t)
+            if decision == "reject":
+                self._drop_brief(t["id"])
             self._log({"result": d["status"].upper(), "draft": d["hash16"], "task": t["id"], "step": step})
         if decision == "approve":
             text = (f"Approved {d['hash16']}. It will be STAGED as a Gmail draft, never sent, when the {t['seat']} "
@@ -995,7 +1180,10 @@ class Channel:
                 rows.append(f"{d['hash16']}  approved  {d['kind']:14}  STAGE IT: queue release {d['hash16']} --as {by}")
         return "\n".join(rows) if rows else f"(nothing queued for {by})"
 
-    def claim(self, tid: str, by: str) -> str:
+    def claim(self, tid: str, by: str) -> Path:
+        """Claim a task and write its brief (gateway rules + fenced, datamarked relayed text) to a file in the state
+        dir. Returns the PATH, never the text: the relayed text may enter only the muse-drafter agent (Read, Grep,
+        Glob), never a seat that holds a shell or a send verb (decision condition 3; ultron 11-07 D-1)."""
         with self._lock():
             self._expire_all()
             t = self._load_task(tid)
@@ -1005,10 +1193,25 @@ class Channel:
             if t.get("status") == "queued":
                 self._event(t, "claimed", by)
                 self._save(self._task_path(tid), t)
-        return self._brief(t, secrets.token_hex(8))
+            bp = self._brief_path(tid)
+            _atomic_write(bp, self._brief(t, secrets.token_hex(8)).encode("utf-8"))
+        return bp
+
+    def next_steps(self, t: dict) -> str:
+        """What the SEAT runs after the drafter replies: fixed verbs only, no relayed text."""
+        cmd = "py -3 -I os/forge/muse-mcp/server.py queue"
+        tid, seat = t["id"], t["seat"]
+        if t["kind"] == "draft_email":
+            out = (f"Then write the drafter's BODY to a file and run:\n  {cmd} submit-email {tid} --as {seat} "
+                   "--to ADDR --subject \"...\" --body-file PATH\n")
+        elif t["kind"] == "draft_proposal":
+            out = (f"Then create the drafter's TEXT in TORQUE's proposal store (-> proposal_id, version) and run:\n"
+                   f"  {cmd} submit-proposal {tid} --as {seat} --proposal-id ID --version N\n")
+        else:
+            out = f"Then file the drafter's CAPTURE line and run:\n  {cmd} done {tid} --as {seat} --note \"where it went\"\n"
+        return out + f"If the drafter replies FAIL: {cmd} fail {tid} --as {seat} --why \"...\"\n"
 
     def _brief(self, t: dict, nonce: str) -> str:
-        cmd = "py -3 -I os/forge/muse-mcp/server.py queue"
         rules = [
             f"MUSE TASK {t['id']} ({t['kind']}, lane {t['lane']}, for {t['seat']}), relayed from Kenneth's Muse "
             f"{_et(t['created_at'])}.",
@@ -1025,14 +1228,14 @@ class Channel:
         ]
         flds = "\n".join(f"{k}: {v}" for k, v in sorted(t["fields"].items())) or "(none)"
         out = "\n".join(rules) + "\n\n" + fence("FIELDS", flds, nonce) + "\n\n" + fence("TEXT", datamark(t["text"]), nonce)
-        out += "\n\nWhen it is ready:\n"
+        out += "\n\nReturn this as your whole reply. The seat submits it; you have no tool that can:\n"
         if t["kind"] == "draft_email":
-            out += f"  {cmd} submit-email {t['id']} --as {t['seat']} --to ADDR --subject \"...\" --body-file PATH\n"
+            out += "  TO: <1-5 email addresses>\n  SUBJECT: <one line>\n  BODY:\n  <the email body>\n"
         elif t["kind"] == "draft_proposal":
-            out += f"  {cmd} submit-proposal {t['id']} --as {t['seat']} --proposal-id ID --version N\n"
+            out += "  TITLE: <one line>\n  TEXT:\n  <the proposal, in markdown>\n"
         else:
-            out += f"  route it as usual, then: {cmd} done {t['id']} --as {t['seat']} --note \"where it went\"\n"
-        out += f"If it can't be done: {cmd} fail {t['id']} --as {t['seat']} --why \"...\"\n"
+            out += "  CAPTURE: <one line for JARVIS's inbox: what Kenneth asked for, in his words>\n"
+        out += "If it can't be done, reply only: FAIL: <why>\n"
         return out
 
     def _new_draft(self, t: dict, by: str, kind: str, payload_key: str, payload: dict, summary: dict,
@@ -1077,11 +1280,15 @@ class Channel:
         subject = clean_text(subject, SUBJECT_MAX).replace("\n", " ").replace("\t", " ")
         if not subject:
             raise ChannelError("subject is required")
-        if not isinstance(body, str) or not body.strip():
+        if not isinstance(body, str):
+            raise ChannelError("body is empty")
+        # Invisible characters ride into the Gmail draft Kenneth sends under his name; his eyes, the review
+        # control, can't see them (ultron 11-07 D-2). Stripped before the hash, so what he approves is what he sees.
+        body = strip_invisible(body.replace("\r\n", "\n"))
+        if not body.strip():
             raise ChannelError("body is empty")
         if len(body) > EMAIL_BODY_MAX:
             raise ChannelError(f"body is over {EMAIL_BODY_MAX:,} characters")
-        body = body.replace("\r\n", "\n")
         with self._lock():
             t = self._claimed_by(tid, by, "draft_email")
             email = {"to": rcpts, "subject": subject, "body": body}
@@ -1117,6 +1324,14 @@ class Channel:
             raise ChannelError("the approval does not verify under the gateway key (forged marker); refused")
         if type(fields["step"]) is not int:
             raise ChannelError("the approval carries no spent step-up step; refused")
+        # The core refuses a step the shared counter never reached (approvals.py claim); so does the gateway. A
+        # same-user writer holding approval.key could otherwise mint a marker for an unspent step (ultron 11-07 E-1).
+        try:
+            upto = int(self.spent_upto())
+        except Exception:
+            raise ChannelError("the shared step-up counter is unreadable; refused") from None
+        if fields["step"] > upto:
+            raise ChannelError("the approval's step was never spent on the shared counter; refused")
         try:
             bound = (self.state / "steps" / f"{fields['step']}.step").read_text(encoding="ascii").strip()
         except OSError:
@@ -1150,6 +1365,7 @@ class Channel:
             t = self._load_task(d["task_id"])
             self._event(t, "staged", by, gmail_draft_id=gmail_draft_id, draft=d["hash16"])
             self._save(self._task_path(t["id"]), t)
+            self._drop_brief(t["id"])
         return d
 
     def finish(self, tid: str, by: str, status: str, note: str) -> dict:
@@ -1164,6 +1380,7 @@ class Channel:
                 raise ChannelError(f"task is already {t.get('status')}")
             self._event(t, status, by, note=clean_text(note, SHORT_MAX))
             self._save(self._task_path(tid), t)
+            self._drop_brief(tid)
         return t
 
 
@@ -1210,7 +1427,9 @@ _AUDIT_VERBATIM = {"kind", "lane", "decision", "task_id", "hash16", "client_ref"
 def audit_args(name: str, args) -> object:
     """Read tools audit their args as before. Channel tools audit lengths, never relayed text, never the code."""
     if not isinstance(args, dict):
-        return str(args)[:200]
+        # A client that string-encodes `arguments` would otherwise put the relayed text, or a still-valid
+        # step-up code, verbatim into the audit log (ultron 11-07 F-1).
+        return f"<{len(str(args))} chars, not an object>"
     if name not in CHANNEL_TOOL_NAMES:
         return args
     out = {}
@@ -1343,7 +1562,9 @@ class Gateway:
                     # exists. run_tool already skips such lines; this holds if that ever regresses.
                     out, is_err = NO_RESULTS, False
                 else:
-                    out, is_err = f"blocked by the egress filter (credential-shaped content: {', '.join(blocked)})", True
+                    # One uniform answer: the rule ids (which kind of secret a note holds) go to the audit line
+                    # only, never to Meta (ultron 11-07 B-1).
+                    out, is_err = "blocked by the egress filter", True
             if len(out.encode("utf-8")) > MAX_TEXT:
                 out = out.encode("utf-8")[:MAX_TEXT].decode("utf-8", errors="ignore") + "\n[truncated at 48 KB]"
             info.update(bytes=len(out.encode("utf-8")), sha256=hashlib.sha256(out.encode("utf-8")).hexdigest(),
@@ -1361,6 +1582,11 @@ def make_handler(gw: Gateway):
 
         def log_message(self, *a):  # no request lines to stderr; the audit log is the record
             pass
+
+        def parse_request(self):
+            ok = super().parse_request()  # the headers are read by now (or refused)
+            self.server.headers_done(self.request)  # stops this connection's header deadline (A-2)
+            return ok
 
         def _send(self, code: int, body: dict | None = None, extra: dict | None = None):
             data = b"" if body is None else json.dumps(body).encode("utf-8")
@@ -1439,34 +1665,46 @@ class CappedServer(ThreadingHTTPServer):
     A connection over the cap is closed at accept, before a thread exists for it, so a flood of
     slow clients costs at most MAX_CONNS threads. The socket timeout is per OPERATION, so a client
     that trickles a byte every few seconds never trips it (RESEARCH-v3 Q6); the reaper closes any
-    connection older than CONN_DEADLINE_S whatever it is doing, so 8 tricklers can't hold the bridge.
+    connection older than CONN_DEADLINE_S whatever it is doing, so 8 tricklers can't hold the bridge for
+    long, and any connection that hasn't finished its headers HEADER_DEADLINE_S after accept, so an
+    anonymous trickler can't hold a slot for the whole 30 s either (ultron 11-07 A-2).
     """
     daemon_threads = True
 
     def __init__(self, addr, handler, gw: Gateway, max_conns: int = MAX_CONNS,
-                 deadline_s: float = CONN_DEADLINE_S):
+                 deadline_s: float = CONN_DEADLINE_S, header_deadline_s: float = HEADER_DEADLINE_S):
         super().__init__(addr, handler)
         self.gw = gw
         self._slots = threading.BoundedSemaphore(max_conns)
         self._deadline = deadline_s
+        self._header_deadline = header_deadline_s
         self._live: dict = {}  # socket -> monotonic start
+        self._headed: set = set()  # sockets whose headers are complete
         self._live_lock = threading.Lock()
         self._stop_reaper = threading.Event()
         threading.Thread(target=self._reap, daemon=True).start()
 
+    def headers_done(self, request) -> None:
+        with self._live_lock:
+            if request in self._live:
+                self._headed.add(request)
+
     def _reap(self):
-        while not self._stop_reaper.wait(min(0.5, self._deadline / 4)):
+        while not self._stop_reaper.wait(min(0.5, self._deadline / 4, self._header_deadline / 4)):
             now = time.monotonic()
             with self._live_lock:
                 stale = [s for s, t0 in self._live.items() if now - t0 > self._deadline]
-                for s in stale:
+                slow = [s for s, t0 in self._live.items()
+                        if s not in self._headed and s not in stale and now - t0 > self._header_deadline]
+                for s in stale + slow:
                     self._live.pop(s, None)
-            for s in stale:
+                    self._headed.discard(s)
+            for s, why in [(s, "connection deadline") for s in stale] + [(s, "header deadline") for s in slow]:
                 try:
                     s.shutdown(socket.SHUT_RDWR)  # the handler's next recv/send fails and its thread ends
                 except OSError:
                     pass
-                self.gw.preauth_audit({"status": 0, "why": "connection deadline"})
+                self.gw.preauth_audit({"status": 0, "why": why})
 
     def process_request(self, request, client_address):
         if not self._slots.acquire(blocking=False):
@@ -1489,6 +1727,7 @@ class CappedServer(ThreadingHTTPServer):
         finally:
             with self._live_lock:
                 self._live.pop(request, None)
+                self._headed.discard(request)
             self._slots.release()
 
     def server_close(self):
@@ -1501,9 +1740,9 @@ class CappedServer(ThreadingHTTPServer):
         self.gw.preauth_audit({"status": 0, "why": "connection error", "err": type(sys.exc_info()[1]).__name__})
 
 
-def build_server(gw: Gateway, port: int, max_conns: int = MAX_CONNS,
-                 deadline_s: float = CONN_DEADLINE_S) -> ThreadingHTTPServer:
-    return CappedServer((HOST, port), make_handler(gw), gw, max_conns, deadline_s)
+def build_server(gw: Gateway, port: int, max_conns: int = MAX_CONNS, deadline_s: float = CONN_DEADLINE_S,
+                 header_deadline_s: float = HEADER_DEADLINE_S) -> ThreadingHTTPServer:
+    return CappedServer((HOST, port), make_handler(gw), gw, max_conns, deadline_s, header_deadline_s)
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
@@ -1531,20 +1770,42 @@ def cmd_check() -> int:
         print(f"names     : REFUSED ({e})")
     rat = ratification()
     print(f"ratified  : {rat or 'NO (needs decisions/*muse-mcp*.md with ## Ratification; the kernel writes it)'}")
-    print(f"token     : {'present' if read_token() else 'missing (run init-token)'}")
+    age = token_age_s() if read_token() else None
+    fresh = age is not None and age <= TOKEN_MAX_AGE_S
+    if age is None:
+        print("token     : missing (run init-token)")
+    elif fresh:
+        print(f"token     : present, {(TOKEN_MAX_AGE_S - age) / 86400:.0f} days left (rotate-token, then update Muse)")
+    else:
+        print(f"token     : EXPIRED ({age / 86400:.0f} days old; the limit is 30): run rotate-token, then update Muse")
     print(f"kill      : {'ON (every request 503)' if killed() else 'off'}")
+    store_p, aud = None, None
     try:
-        store = load_proposal_store()
-        print(f"proposals : {'TORQUE store loaded' if store else 'no store (MUSE_MCP_PROPOSAL_STORE unset): proposal drafts refuse'}")
+        store_p = proposal_store_path()
+        print(f"proposals : {'TORQUE store at ' + store_p.name if store_p else 'no store (MUSE_MCP_PROPOSAL_STORE unset): proposal drafts refuse'}")
     except Exception as e:
         print(f"proposals : REFUSED ({e})")
+    try:
+        aud, why = audit_gate(scope_path(), store_p)
+        print(f"audit     : {'cleared by os/forge/audits/' + aud if aud else 'NOT cleared: ' + why}")
+    except OSError as e:
+        print(f"audit     : NOT cleared ({type(e).__name__})")
     seed = bool(os.environ.get("JARVIS_TEAMS_TOTP_SEED"))
     print(f"step-up   : {'seed in env' if seed else 'no seed in this process: decide(approve) fails closed'}")
     tasks = Channel()._all("tasks")
     open_n = sum(1 for t in tasks if t.get("status") in OPEN_STATUSES)
     print(f"queue     : {open_n} open of {len(tasks)} items")
-    ready = bool(scope and terms and rat and read_token() and not killed())
+    ready = bool(scope and terms and rat and fresh and aud and not killed())
     print(f"serve     : {'would start' if ready else 'would REFUSE'}")
+    return 0
+
+
+def cmd_rotate_token() -> int:
+    """Replace the token (decision condition 5: every 30 days). serve reads the token once, so restart it."""
+    tf = state_dir() / "token"
+    _atomic_write(tf, secrets.token_urlsafe(32).encode("ascii"))
+    audit({"event": "token-rotated"})
+    print(f"token rotated: {tf}  (paste the new one into Muse's connector settings, then restart serve)")
     return 0
 
 
@@ -1560,6 +1821,7 @@ def cmd_init_token() -> int:
 
 
 def cmd_serve() -> int:
+    secure_seed()  # first: nothing spawned or loaded below may inherit the step-up seed (F-2)
     rat = ratification()
     if not rat:
         print("REFUSED: no ratified decisions/*muse-mcp*.md. Class A leaves Anthropic only on a kernel decision.", file=sys.stderr)
@@ -1568,10 +1830,28 @@ def cmd_serve() -> int:
     if not token:
         print("REFUSED: no token (run init-token).", file=sys.stderr)
         return 3
+    age = token_age_s()
+    if age is None or age > TOKEN_MAX_AGE_S:
+        print(f"REFUSED: the token is older than 30 days ({'unreadable' if age is None else f'{age / 86400:.0f} days'}). "
+              "Run rotate-token, paste the new one into Muse, then serve (decision condition 5).", file=sys.stderr)
+        return 3
+    sp = scope_path()
     try:
-        scope = load_scope()
+        scope = load_scope(scope_file=sp)
     except (ScopeError, OSError, ValueError) as e:
         print(f"REFUSED: scope ({e}).", file=sys.stderr)
+        return 3
+    try:
+        store_p = proposal_store_path()
+    except ChannelError as e:  # a misconfigured store path is a visible refusal, not a silent degrade
+        print(f"REFUSED: proposal store ({e}).", file=sys.stderr)
+        return 3
+    try:
+        aud, why = audit_gate(sp, store_p)
+    except OSError as e:
+        aud, why = None, f"could not hash the files to pin ({type(e).__name__})"
+    if not aud:
+        print(f"REFUSED: {why}. Every change to the bridge is re-gated by ultron (decision condition 5).", file=sys.stderr)
         return 3
     try:
         terms, problems = build_identity_terms()
@@ -1583,9 +1863,9 @@ def cmd_serve() -> int:
         print("REFUSED: identity denylist is empty. No name filter, no egress.", file=sys.stderr)
         return 3
     try:
-        store = load_proposal_store()
-    except Exception as e:  # a misconfigured store path is a visible refusal, not a silent degrade
-        print(f"REFUSED: proposal store ({e}).", file=sys.stderr)
+        store = load_proposal_store(path=store_p) if store_p is not None else None
+    except Exception as e:
+        print(f"REFUSED: proposal store ({type(e).__name__}).", file=sys.stderr)
         return 3
     port = int(os.environ.get("MUSE_MCP_PORT", DEFAULT_PORT))
     gw = Gateway(token, scope, allowed_origins=_origins(), ident_rx=ident_rx,
@@ -1605,7 +1885,7 @@ def cmd_serve() -> int:
                 audit({"event": "terms-refresh-failed", "why": str(e)[:200]})  # keep the last good list
 
     threading.Thread(target=refresh, daemon=True).start()
-    audit({"event": "start", "port": port, "ratified_by": rat, "scope": scope, "terms": len(terms),
+    audit({"event": "start", "port": port, "ratified_by": rat, "audit": aud, "scope": scope, "terms": len(terms),
            "term_problems": len(problems)})
     print(f"{SERVER_NAME} on http://{HOST}:{port}/  scope={scope}  ratified={rat}")
     try:
@@ -1667,7 +1947,12 @@ def cmd_queue(argv: list[str]) -> int:
         if a.sub == "list":
             print(ch.listing(a.by))
         elif a.sub == "claim":
-            print(ch.claim(a.task_id, a.by))
+            bp = ch.claim(a.task_id, a.by)
+            print(f"claimed {a.task_id}")
+            print(f"brief: {bp}")
+            print("Give that path to the muse-drafter agent (Read, Grep, Glob only) and nothing else. Do NOT open the "
+                  "brief in this seat: it holds Muse-relayed text (decision condition 3).")
+            print(ch.next_steps(ch._load_task(a.task_id)), end="")
         elif a.sub == "submit-email":
             body = Path(a.body_file).read_text(encoding="utf-8-sig")
             d = ch.submit_email(a.task_id, a.by, a.to, a.subject, body)
@@ -1692,12 +1977,19 @@ def cmd_queue(argv: list[str]) -> int:
 
 def main(argv: list[str]) -> int:
     cmd = argv[1] if len(argv) > 1 else "check"
+    if cmd in ("check", "queue", "init-token", "rotate-token", "serve"):
+        bad_state = state_dir_problem()
+        if bad_state:
+            print(f"REFUSED: {bad_state}. Point MUSE_MCP_STATE outside the repo.", file=sys.stderr)
+            return 3
     if cmd == "check":
         return cmd_check()
     if cmd == "queue":
         return cmd_queue(argv[2:])
     if cmd == "init-token":
         return cmd_init_token()
+    if cmd == "rotate-token":
+        return cmd_rotate_token()
     if cmd == "serve":
         return cmd_serve()
     if cmd in ("kill", "unkill"):

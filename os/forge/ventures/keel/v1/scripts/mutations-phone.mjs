@@ -161,7 +161,8 @@ export const PHONE_MUTATIONS = [
     id: "ph20",
     invariant: "a visible console polls every 30 s (mutant: 60 s, past the 35 s G3 window)",
     tests: T,
-    edits: [{ file: "components/Console.tsx", find: "const POLL_MS = 30_000;", replace: "const POLL_MS = 60_000;" }],
+    // POLL_MS moved to lib/client/poll.ts in the 2026-11-07 morning pass (P3-1); same invariant.
+    edits: [{ file: "lib/client/poll.ts", find: "export const POLL_MS = 30_000;", replace: "export const POLL_MS = 60_000;" }],
   },
   {
     id: "ph21",
