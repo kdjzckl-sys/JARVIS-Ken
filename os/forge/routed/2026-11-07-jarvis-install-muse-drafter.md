@@ -12,8 +12,15 @@ relayed text into one agent that has only Read, Grep and Glob.
 ANVIL drafted the file, and the install is yours.
 
 ## What to do, in this order
-1. **Wait for ultron's re-gate to say SHIP.** It reviews this agent file as part of D-1. Watch for the line
-   `muse-mcp-verdict: SHIP` in a new `os/forge/audits/*muse-mcp*` file.
+1. **Kenneth said install it now** (2026-11-07, in the ANVIL session: "jarvis install it"), without waiting for ultron's
+   re-gate. That is safe:
+   - The agent is inert until a seat dispatches it.
+   - It has Read, Grep and Glob only.
+   - The drain can't start before the re-gate anyway: `serve` refuses until an audit says `muse-mcp-verdict: SHIP` for the
+     current bytes.
+
+   If the re-gate (`os/forge/audits/2026-11-07-muse-mcp-v3-regate.md`) asks for changes to this file, ANVIL updates the draft
+   and you copy it again.
 2. Copy `os/forge/muse-mcp/muse-drafter.agent.md` **verbatim** to `.claude/agents/muse-drafter.md`. The frontmatter must
    list exactly `tools: Read, Grep, Glob`. Don't add a tool.
 3. Your kernel drain (lanes `kernel` and `personal`), whenever JARVIS drains the Muse queue:
