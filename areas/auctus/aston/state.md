@@ -169,3 +169,6 @@ agen | slug: context-from-jarviswikirawagentsrolls2026-08-27
 - 2026-11-05 | Spotter-steal: C-suite role naming + no-output clause | internal copy (proposal/website) | n/a (copy assets) | slug: auctus-role-naming-no-output-clause
 - 2026-11-05 04:18 | [Context from JARVIS/wiki/raw/agents/chairman/2026-11-05-executive-brief.md]
 --- | slug: context-from-jarviswikirawagentschairman2026-11
+2026-11-08 | COPY ASSET — Monthly Sprint tier rename (Asset 3, Spotter run 13) | internal copy | n/a | slug: 2026-11-08-monthly-sprint-tier-copy
+- 2026-11-08 04:23 | [Context from JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-11
