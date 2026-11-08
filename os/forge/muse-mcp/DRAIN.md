@@ -17,10 +17,18 @@ Nothing opens a seat for a Muse item (Kenneth's pickup choice, 11-06). An item w
 ## The rule that matters
 **A seat never sees Muse-relayed text.** It holds Bash, and the seats run in auto mode with no routine prompt. Muse
 relays text it may have read anywhere, so the text is untrusted.
-- Drafting runs in a headless child with no tools, no MCP servers and no settings. It reads nothing, because the gateway
-  hands it the brief and the one contact record.
+- Drafting runs in a headless child in safe mode, with no tools, no MCP servers, no settings and nothing allowed to
+  prompt. It reads nothing, because the gateway hands it the brief and the one contact record, cleaned like relayed text.
+  The child's init event is checked on every run, and a child that isn't bare is killed before it can reply.
 - The seat sees only ids, hashes and fixed messages.
-- (ultron, `os/forge/audits/2026-11-07-muse-mcp-v3-regate.md`, N-1.)
+- Every `queue` verb runs only on bytes ultron cleared. Edited code refuses, just as `serve` does.
+- (ultron, `os/forge/audits/2026-11-07-muse-mcp-v3-regate.md` N-1, and `-gate3.md` G3-1 to G3-3.)
+
+## Two refusals mean stop, not retry
+- **`REFUSED: no audit ...` or `... does not say SHIP` (exit 3).** The code on disk isn't the code ultron cleared: a fix
+  pass is under way, or something changed. Don't drain. Tell Kenneth.
+- **`the drafter's child was not isolated (...)`.** The claude CLI changed under the gate (it auto-updates). The child
+  was killed before it replied. Don't retry. Tell Kenneth, so ultron re-gates the new CLI.
 
 ## On open (one line in your open ritual)
 `py -3 -I os/forge/muse-mcp/server.py queue list --as <SEAT>`

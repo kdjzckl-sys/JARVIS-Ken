@@ -45,9 +45,10 @@ serve without names).
 1. `/board` on the proposal. Kenneth ratifies, and JARVIS writes `decisions/2026-11-xx-muse-mcp.md` with `## Ratification`.
 2. ultron audits this folder and returns SHIP. Since 2026-11-07 this step is **enforced in code**: `serve` refuses unless a
    file `os/forge/audits/*muse-mcp*.md` carries these exact full lines for the bytes on disk:
-   `muse-mcp-pin: server.py <sha256>`, `muse-mcp-pin: scope.json <sha256>`, `muse-mcp-pin: store <sha256>` (only when a
-   proposal store is set), and `muse-mcp-verdict: SHIP`. Pins are exact, so any change to the bridge needs a new audit.
-   A non-SHIP verdict on the same bytes vetoes.
+   `muse-mcp-pin: server.py <sha256>`, `scope.json`, `stepup.py`, `denylist.mjs` and `drafter-prompt.md` lines the same
+   way, `muse-mcp-pin: store <sha256>` (only when a proposal store is set), and `muse-mcp-verdict: SHIP`. Pins are exact,
+   so any change to the bridge needs a new audit. A non-SHIP verdict on the same bytes vetoes. Since gate 3 (G3-3),
+   every seat-side `queue` verb checks the same gate, so a seat never drains with edited code.
 3. `py -3 -I os/forge/muse-mcp/server.py init-token`, then `check`, which must say `serve: would start`. The token expires
    after 30 days: `serve` refuses an older one. `rotate-token` writes a fresh one; paste it into Muse, then restart `serve`.
 4. `py -3 -I os/forge/muse-mcp/server.py serve` (port 3391; `MUSE_MCP_PORT` to change).
@@ -60,10 +61,14 @@ Widening `scope.json` is a change ultron re-gates, and the pin gate refuses to s
 **Draining (ultron re-gate N-1, 2026-11-07): see `DRAIN.md`.** Every OS has a lane (Kenneth: "connect to Jarvis and all the
 OS's").
 - **Tasks and notes are captured, never executed.** A seat sees the id; Kenneth reads his own words in Muse.
-- **An email is drafted by `queue draft`.** It runs a headless Claude (`drafter-prompt.md`, model `claude-sonnet-5`) with
-  no tools, no MCP servers, no settings, an empty working dir and a minimal environment.
-  - The brief and the one contact record (`areas/network/contacts/<client_ref>.md`) go to it on stdin. The child reads
-    nothing.
+- **An email is drafted by `queue draft`.** It runs a headless Claude (`drafter-prompt.md`, model `claude-sonnet-5`) in
+  `--safe-mode` with `--permission-mode dontAsk`, no tools, no MCP servers, no settings, an empty working dir and a
+  minimal environment.
+  - Its stream-json init event must come first and show no tools, no MCP servers, only `@builtin` plugins and
+    `dontAsk`. It is checked on every run, so a CLI auto-update can't undo it silently. A child that fails is killed
+    before it replies (gate 3 G3-1).
+  - The brief and the one contact record (`areas/network/contacts/<client_ref>.md`) go to it on stdin. The record is
+    cleaned like relayed text first (NFKC, the invisible strip, fence forgery; G3-2). The child reads nothing.
   - Its reply must be `TO / SUBJECT / BODY` or `FAIL`, and every recipient must appear in that record.
   - The seat sees only `drafted <hash16>` or a fixed reason.
 - **No seat-side verb prints relayed text or takes a seat-written body.** There is no `claim`, `submit-email` or
