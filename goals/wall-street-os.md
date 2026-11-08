@@ -6,6 +6,52 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-08, stark, 47th pass)
+**Not checked off — found unverified R2 code already sitting in the worktree from an
+uncommitted prior attempt; did not run it to green this pass (RAM).** Lessons ledgers named
+in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
+still do not exist at those paths. Live RAM check first: `Get-CimInstance Win32_OperatingSystem`
++ `Get-Counter '\Memory\% Committed Bytes In Use'` showed **2540MB free (15,817MB total), commit
+91%, battery 100%/charging** - above the 1500 floor but commit% matches the deferred cohort of
+every recent pass (29th-46th, commit 87-96%), not the ~79-82% commit band every pass that actually
+ran `npm`/`tsc`/`next build`/the smoke gate safely landed in. Per that established practice and
+this turn's pulse-hook instruction (avoid starting new subagents or renders until it clears),
+did not run typecheck, the smoke gate, or `npm run check:exclusivity`, and did not start any
+subagents.
+`mcp__neon__list_projects` (search "wall-street", 50): **zero results** - Postgres parity
+(checklist's literal first unchecked item) stays blocked on Kenneth's hands item 4, unchanged.
+Checked the worktree (`wso-worktree-stark`) next and found it is **not clean** - `git status`
+showed modifications to `lib/db/localStore.ts`, `lib/outreach/cadence.ts`, `package.json`,
+`scripts/check-cadence.ts`, `scripts/check-neutrality.ts`, plus a new untracked
+`scripts/check-exclusivity.ts`, all on top of the committed `d8517dd` (the 40th pass's
+exclusivity-primitive commit). File mtimes (02:08-02:13 today) are recent but predate this
+session - this is leftover work from an uncommitted prior attempt, not something I wrote this
+pass. Reviewed it by diff (read-only, no execution): it is exactly the R2 wiring the 40th-46th
+passes' notes called for - `claimHold`/`checkAvailable`/`filterAvailable` wired into
+`LocalOriginationStore.queryCompanies`/`.pipeline()`/`.moveStage` (a held company reads as
+"company not found", no hint of who holds it) and into `startCadence` (409 "company unavailable"
+on conflict), plus `scripts/check-exclusivity.ts` (a new, complete offline suite - pure
+isActive/isAvailableTo/filterAvailable, claimHold/checkAvailable/allHolds service coverage,
+expiry+release via a direct-write simulated 30-day pass since the service has no injectable
+clock, and the three-store integration test) and matching updates to `check-cadence.ts` (replaced
+a now-invalid "two workspaces share one company id" isolation assertion with a dedicated
+cross-workspace hold section) and `check-neutrality.ts` (added a second, deliberately-unheld
+public company so the export sanity check stays non-vacuous now that the worked company is
+correctly held and excluded). The code reads complete and internally consistent, but **it is
+unverified** - no `tsc`, no `check:exclusivity` run, no smoke gate - so per this project's own
+no-unverified-green rule I did not commit it and did not check the R2 box off. Left it exactly as
+found (uncommitted, not reverted) rather than risk discarding real work; git already tracks it so
+it isn't at risk of being lost. **Next pass with real RAM headroom (commit% in the 79-82% band,
+not just free MB over the floor):** confirm no concurrent writer touched this worktree since,
+then run `npx tsx scripts/check-exclusivity.ts`, re-run `check:cadence`/`check:neutrality`/
+`check:accounts`/`check:radar`/`check:receipts` for regressions (two of those five have their own
+assertions edited in this uncommitted diff), `npm run typecheck`, and the smoke gate - commit and
+check the R2 box off only if every one of those comes back green; if any fails, fix forward on
+this same uncommitted diff rather than starting over. **Flagged to Kenneth directly (per this
+turn's instruction):** the box is under memory pressure right now (2483MB free per the pulse
+hook's cached figure, floor 1500, commit 91%) - same condition this goal has been blocked behind
+for 18 straight passes (29th-46th).
+
 ## Status note (2026-11-07, stark, 46th pass)
 Re-verified, no change from the 45th pass earlier today - nothing to check off. Lessons ledgers
 named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
