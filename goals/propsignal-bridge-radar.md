@@ -1042,6 +1042,14 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       that pass's own stopping rule, holding without re-paging or re-running the live script again; nothing
       has changed that would make another live window worth testing on its own merits. **Item stays unchecked,
       genuinely blocked on Kenneth** -- no action this pass beyond re-confirming the block still holds.
+      **RE-CHECKED 2026-11-08 (stark, next pass):** lessons ledgers still absent (confirmed via directory
+      listing). `DECISIONS.md` tail confirmed unchanged (still ends at R3, 2026-11-02 -- no new entry
+      answers widen-lender-list / wait-for-more-days / licensed-vendor). Worktree clean at `ff48042` on
+      `feat/bridge-radar`; main checkout confirmed via `git branch --show-current` still on
+      `goal/2026-10-28-masterpiece`. RAM ok (2218 MB free, floor 1500). Same calendar day as the full-parity
+      two-day sweep -- per that pass's own stopping rule, held without re-paging or re-running the live
+      script; nothing has changed. **Item stays unchecked, genuinely blocked on Kenneth** -- same three-way
+      question as every prior re-check. No file touched, no network call, no commit this pass.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
