@@ -1,27 +1,29 @@
 # Auctus post draft
 
 **Platform:** LinkedIn
-**Date:** 2026-11-06
-**CTA keyword:** WINDOW
+**Date:** 2026-11-08
+**CTA keyword:** ADMIT
 
 ---
 
-A covered employer can shut a facility down, send 45 full-time people home in one week, and owe no federal WARN notice at all. The same employer can trim 18 people three times at one site inside eleven weeks and find the 60-day notice was already due before the first round went out.
+An employee can die from a work-related injury and you can owe OSHA no report at all. A machinist can lose the tip of one finger, drive home at the end of the shift, and put you on a 24-hour clock that started that afternoon.
 
-Same headcount logic. 20 CFR 639.
+29 CFR 1904.39.
 
-The rule does not measure a layoff. It measures a window. Paragraph 639.5(a)(1)(ii) tells an employer to "Look ahead 90 days and behind 90 days to determine whether employment actions both taken and planned each of which separately is not of sufficient size to trigger WARN coverage will, in the aggregate for any 90-day period, reach the minimum numbers for a plant closing or a mass layoff and thus trigger the notice requirement."
+The rule does not measure how bad the injury was. It measures the event type and the window it lands in. Three reportable events, two clocks: "Within eight (8) hours after the death of any employee as a result of a work-related incident" for a fatality, and "within twenty-four (24) hours after the in-patient hospitalization of one or more employees or an employee's amputation or an employee's loss of an eye" for the rest.
 
-Run the same 54 people through a 150-person site two ways. Three rounds of 18, four months apart: no notice owed, even though 54 clears the 50-employee line and clears 33 percent of the site. Three rounds of 18 inside eleven weeks: covered, because one 90-day window holds all 54. The headcount is identical. The spacing is the rule.
+Day 31 is the whole lesson on the fatality side. Paragraph (b)(6): "You must only report a fatality to OSHA if the fatality occurs within thirty (30) days of the work-related incident." A worker hurt on the job who dies on day 29 starts an 8-hour clock. The same worker, same incident, same cause, who dies on day 31 starts nothing — still recordable on the 300 log, no report owed. The window runs from the incident, not from the outcome.
 
-And the clock does not start when the math gets obvious. It starts earlier: "the date of the first individual termination within the statutory 30-day or 90-day period triggers the 60-day notice requirement." By the time round three reaches the minimum, notice was due about two months before round one. The famous 60 days is intact. The date it counts back from moved into the past.
+Now run one injury through the hospitalization test twice, changing only the variable the rule measures. Same crush injury, same employee, same ambulance, same overnight stay. Round one: the hospital formally admits them to the in-patient service for treatment. Reportable inside 24 hours — (b)(9) defines in-patient hospitalization as "a formal admission to the in-patient service of a hospital or clinic for care or treatment." Round two: the hospital keeps them the night for observation and imaging, then sends them home. Not reportable at all — (b)(10): "you do not have to report an in-patient hospitalization that involves only observation or diagnostic testing." The injury is identical. The admission type is the rule.
 
-Your HRIS is watching a different object. It watches one reduction-in-force event and the headcount inside it. The rule watches every employment loss at a single site across a rolling 90 days, and an employment loss is not only a termination. Under 639.3(f)(1)(iii) it includes "a reduction in hours of work of individual employees of more than 50% during each month of any 6-month period." A schedule change nobody filed as a layoff counts toward the threshold. One is an event. The other is a rolling window.
+And the clock is not anchored to the incident either. Under (b)(8), if you don't learn right away that the event was the result of a work-related incident, the 8 or 24 hours runs "after you or any of your agent(s) learn that the reportable fatality, in-patient hospitalization, amputation, or loss of an eye was the result of a work-related incident." A shift supervisor who hears it Tuesday morning is an agent. The company's clock started Tuesday, whether or not anyone told the safety lead.
 
-This is the check Auctus builds: an agent that reads headcount and hours changes as they post, carries the running total per site across both windows, and flags the day a window reaches the minimum. Illustrative, not a client result.
+Your system is watching a different object. It watches severity and lost days — the fields a comp intake form collects. The rule keys on event type, plus admission status, plus a date window. And under (b)(11) an amputation includes "fingertip amputations with or without bone loss." A fingertip with no bone loss and no hospital stay is reportable in 24 hours. A three-night hospital hold for observation is not reportable at all.
 
-It also has to know when to stay quiet. The same paragraph says an employer "is not, however, required under section 3(d) to give notice if the employer demonstrates that the separate employment losses are the result of separate and distinct actions and causes, and are not an attempt to evade the requirements of WARN." When three rounds trace to three unrelated causes, the agent does not flag them. It files the contemporaneous reason, because that burden sits with the employer.
+Illustrative, not a client result: the check Auctus builds reads the incident intake and the comp claim as they post, resolves each one against event type and the admission language on the hospital record, and runs the two clocks separately — 8 hours on a fatality inside 30 days, 24 hours on an amputation, a loss of an eye, or an admission for care.
 
-Then there is the deadline no tracker carries, and it is three weeks, not sixty days. Under 29 USC 2104(a)(3) the penalty of not more than $500 per day of violation, owed to the local government, "shall not apply if the employer pays to each aggrieved employee the amount for which the employer is liable to that employee within 3 weeks from the date the employer orders the shutdown or layoff." Back pay under 2104(a)(1) is capped at 60 days. The per-day penalty is the uncapped piece, and the only thing that closes it runs from the order date, not the notice date.
+It also has to stay quiet on the right ones. Observation-only holds, per (b)(10). And a motor-vehicle event on a public street, under (b)(3) — unless the accident "occurred in a construction work zone," which flips it back to reportable.
 
-Comment WINDOW and I'll send the one-pager: both aggregation windows with the 54-person case worked each way, the definitions that decide whether an hours change is an employment loss, the rolling-window check an agent runs against your HRIS, and the 3-week cure line in full.
+Then the line no tracker carries, because it isn't a deadline at all — it's a channel. (b)(1) asks whether you may report by "leaving a message on OSHA's answering machine, faxing the Area Office, or sending an email." The regulation's own answer is "No." If the Area Office is closed, only the 800 number or the reporting application on osha.gov counts. An 8-hour clock can run out while a time-stamped voicemail sits on a machine and the file looks compliant.
+
+Comment ADMIT and I'll send the one-pager: both clocks with the day-29 / day-31 fatality case worked each way, the admission language that decides whether a hospital stay is reportable, the agent-knowledge trigger in (b)(8), and the after-hours channel rule in full.

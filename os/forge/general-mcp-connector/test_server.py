@@ -960,6 +960,18 @@ class TestWorkspace(Base):
                                root=root if ws == root else self.make_root(name=f"w{i}"))
             self.assertIn("workspace not permitted", msg, str(ws))
 
+    def test_home_localappdata_and_their_parents_refused_on_their_own(self):
+        # The state dir and the server folder sit under home in every other test, which would refuse these anyway.
+        # Point both somewhere unrelated so only the home/LOCALAPPDATA rule can catch them.
+        S = self.load("docs")
+        lad = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local").resolve()
+        elsewhere = Path(Path.home().anchor) / "gmc-nonexistent-anchor"
+        with mock.patch.object(S, "STATE", elsewhere / "state"), mock.patch.object(S, "ROOT", elsewhere / "root"):
+            for ws in (Path.home().resolve(), Path.home().resolve().parent, lad, lad.parent):
+                with self.assertRaises(SystemExit, msg=str(ws)):
+                    S.check_workspace(ws)
+            self.assertEqual(S.check_workspace(self.ws), self.ws)
+
     def test_dedicated_temp_dir_starts(self):
         S = self.load("docs")
         self.assertEqual(S.WORKSPACE, self.ws)
@@ -995,14 +1007,20 @@ class TestJunctionsAndCaps(Base):
         outside = self.tmp / "outside"
         outside.mkdir()
         (outside / "secret.md").write_text("outside", encoding="utf-8")
-        for target, link in ((self.ws / ".hiddendir", self.ws / "jhid"), (outside, self.ws / "jout")):
+        (self.ws / "real").mkdir()
+        (self.ws / "real" / "a.md").write_text("a", encoding="utf-8")
+        for target, link in ((self.ws / ".hiddendir", self.ws / "jhid"), (outside, self.ws / "jout"),
+                             (self.ws / "real", self.ws / "jvis")):
             if not _junction(target, link):
                 self.skipTest("could not create a junction")
             self._junctions.append(link)
         S = self.load("docs")
-        self.assertEqual(self.unwrap(S.list_workspace_files())["content"], ["visible.md"])
+        self.assertEqual(self.unwrap(S.list_workspace_files())["content"], ["real/a.md", "visible.md"])
         self.assertEqual(S.read_workspace_file("jhid/h.md"), "Read denied: not_permitted")
         self.assertEqual(S.read_workspace_file("jout/secret.md"), "Read denied: not_permitted")
+        # A junction to a visible folder inside the workspace: only the per-component check refuses it (P3-1).
+        self.assertEqual(S.read_workspace_file("jvis/a.md"), "Read denied: not_permitted")
+        self.assertEqual(self.unwrap(S.read_workspace_file("real/a.md"))["content"], "a")
 
     def test_oversize_file_refused(self):
         S = self.docs({"big.md": "x" * 150_000})
