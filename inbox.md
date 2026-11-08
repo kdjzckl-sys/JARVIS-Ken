@@ -434,3 +434,9 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-08)
 [2026-11-08 02:59] bmw FAILED — API max_turns: max_turns
+[2026-11-08T04:18:58] [P1] chairman escalation — self: Gym 17d unconfirmed -- 3+ consecutive weeks against 4x/wk non-negotiable; this outranks every business gap in the brief  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md
+[2026-11-08T04:18:58] [P1] chairman escalation — auctus: Fire email batch today -- DMARC PASS + physical_address SET, 185 staged; Kenneth runs: python bin/outbound/auctus_autosend.py  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md
+[2026-11-08T04:18:58] [P1] chairman escalation — auctus: Name + spec + deposit on 35-50k/mo commercial lending deal before signing -- still unnamed, unscoped, no deposit  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md
+[2026-11-08T04:18:58] [P1] chairman escalation — career: Dow Jones closes 11-13 (5 days) -- packet ready, submit this weekend before it expires like the 32 others  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md
+[2026-11-08T04:18:58] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT Day 100 -- gate keyed on wrong directory; Stark re-key is the only unlock  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md
+[2026-11-08 04:19] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md (turns=27, cost=$1.7347)
