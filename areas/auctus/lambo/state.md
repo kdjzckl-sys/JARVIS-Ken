@@ -2376,3 +2376,40 @@ Live overdue — these should still be called:
 2. **Brown Harris Stevens NJ - Hoboken** (deals.json shows proposal) — two conflicting log.csv entries on 2026-11-06: (a) "stage-change,lost,meeting — disqualified"; (b) "stage-change,meeting,proposal — via /pipeline board." Net per final entry: restored to meeting. Board shows BHS in proposal(5). Data inconsistency persists for a 2nd sweep. No logged dial attempt since 10-04 dispatches. Last real activity: 2026-08-20 warm convo with Richard Woodhold (pain named, proposal never sent). Now 79d stale. ACTION: confirm stage in deals.json and either call Richard Woodhold 551-655-4130 to test pulse, or log terminal.
 
 3. **Stanton Company REALTORS** (proposal) — log 2026-11-05 fragment: "next_touch overdue 11-03 advanced to 11-07; Stanton trial scope drafted." Trial scope exists; next_touch = today. This is the call.
+
+---
+## 2026-11-08 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — thresholds: Proposal/Meeting >1d past next_touch; Contacted >1d past next_touch. Ranked by stage value × days overdue. Top 10:
+
+Proposal tier (next_touch was 2026-11-07, 1d overdue each):
+
+1. **Stanton Company REALTORS** (proposal, 1d) — Trial UNSIGNED. Scope drafted 11-05; fee range stated ($3-10k/mo, unsettled). Call 917-536-8257. Run the trial; get fee in writing.
+2. **Unnamed Commercial Lending Client** (proposal, 1d) — BLOCKED: no company name, authority blank. Cannot advance without identity from Kenneth.
+3. **Conroy** (proposal, 1d) — BLOCKED: no company name, no DM, hardware gap unresolved.
+4. **Sawyer Smith (Corcoran)** (proposal, 1d) — BLOCKED: no company name.
+
+Contacted tier (ranked by days overdue × fit):
+
+5. **Ed Ryan Real Estate Group** (contacted, 47d, fit 44/intent 45, score 89) — 631-647-4100.
+6. **Carollo Management** (contacted, 23d) — HPD lapse opener; Anthony Carollo 718-366-6636.
+7. **TKR Property Services, Inc.** (contacted, 16d) — MDL s.325 compliance angle; Howard Mandel (718) 788-7900.
+8. **Librett Real Estate Group** (contacted, 61d, fit 50) — Keel Phase-0 angle; Steve Librett 914-636-6100.
+9. **KeyVest LLC** (contacted, 61d, fit 50) — Keel Phase-0 angle; Thomas Santoro 732-597-1840.
+10. **MidCap Advisors, LLC** (contacted, 69d, fit 48) — 212-722-6547.
+
+**Stale callback tier** (67-72d overdue, 5+ consecutive sweeps — decide, do not carry as call items):
+Blue Wolf Capital Partners, Stone-Goff Partners, Atlantic Westchester, The Agency Rutherford, O'Neill Logistics, MidCap Advisors, CSG Partners, Levitt-Fuirst Associates, Thalle Industries, Clarion Capital Partners, Tompkins Excavating, Murphy Brothers Contracting, Thompson & Bender, Garnett Station Partners, A Neumann & Associates (15 deals, all intent=0). Recommendation: log terminal outcome (no contact after 72d) or identify LinkedIn DM path and switch channel.
+
+**Stale deals** — thresholds: Meeting >3d; Proposal >3d; Contacted >7d.
+
+- **Meeting (board shows 1 — EFK Group; log.csv 2026-11-06 shows close-lost):** Board inflated by 1 until deals.json updated.
+- **Brown Harris Stevens NJ - Hoboken:** deals.json = proposal; log.csv 11-06 net = meeting. Inconsistency persists (3rd sweep). Last real activity 2026-08-20 (79d stale). Not actionable until stage reconciled.
+- **Proposal (4 of 5 blocked):** Unnamed Commercial Lending Client, Conroy, Sawyer Smith — UNNAMED/UNSIGNED, cannot advance. Stanton alone is advanceable.
+- **Contacted (250 of 250):** Entire pool stale (>7d). Top by fit × recency: Ed Ryan RE (47d, intent 45), Carollo (23d), TKR (16d).
+
+**Signal changes (since 2026-11-07 sweep):**
+
+1. **EFK Group** — fragment (log 2026-11-06): "stage-change,lost,meeting...via /pipeline board · disqualified." Formally closed. Deals.json not yet updated.
+2. **Brown Harris Stevens NJ - Hoboken** — fragment (log 2026-11-06): "stage-change,lost,meeting" then "stage-change,meeting,proposal." Two conflicting entries, net stage ambiguous. 79d since last real contact.
+3. **Stanton Company REALTORS** — fragment (log 2026-11-05): "next_touch overdue 11-03 advanced to 11-07; Stanton trial scope drafted." 1d past second moved date; trial not yet launched.
