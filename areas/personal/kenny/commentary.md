@@ -1,38 +1,38 @@
 # Markets read — 2026-11-08 pre-market
 
-_As of 07:47 ET. NYSE closed (Sunday weekend read)._
+_As of 08:55 ET. NYSE dark (Sunday). Friday Nov 6 close data unless noted._
 
-**Fed-meeting odds — engine DOWN this run (ModuleNotFoundError: watch module). Fallback page (fomc-dashboard-sigma.vercel.app/fed, accessed 11/8/2026 ~07:47 ET) is a frozen snapshot from 10/27/2026, 1:38 AM ET. Dec 9 figure cross-checked against last live engine read (Nov 6 close, state log).**
-
-- **2026-10-28 (PASSED):** Outcome = hold 10-2 (state log). Pre-meeting snapshot had model at hike 82.7% / hold 17.3%; ZQ futures at hold 88% / hike 12%. Engine and futures diverged 70pp; hold was the correct call. Current range: 3.75–4.00%.
-- **2026-12-09:** 70.5% hike this meeting (engine, Nov 6 close, state log). Stale Vercel snapshot (10/27) had 78.9%. After NFP +165K on Nov 6 (2.7× prior), state log notes "Dec hike odds rising." Best current estimate: 72–79%. No SOFR options cross-check available this run.
-- **2027-01-27:** 37.1% hike cumulative (ZQ futures, 10/27 frozen snapshot — directional only).
-- **2027-03-17:** 66.4% hike cumulative (ZQ futures, 10/27 frozen snapshot — directional only).
-- _Source: FOMC engine DOWN; fallback fomc-dashboard-sigma.vercel.app/fed (data frozen 10/27/2026, 1:38 AM ET). Engine live reading (70.5%) from state log Nov 6 close._
+**Fed-meeting odds (ZQ strip via FOMC engine, fomc-engine/engine/cli.py, run 2026-11-08 08:55 ET, quote_date 2026-11-06, not stale):**
+- **Dec 9, 2026:** hike 76.1% / hold 23.9% / cut 0%; cumulative vs 375-400: higher 76.1% (SOFR options 82.3% — gap −6.3pp, within 10pp threshold)
+- **Jan 27, 2027:** hike 19.9% / hold 80.1% / cut 0%; cumulative vs 375-400: higher 80.9% (SOFR options 79.2% — gap +1.6pp)
+- **Mar 17, 2027:** hike 39.9% / hold 60.1% / cut 0%; cumulative vs 375-400: higher 88.5%
+- **Apr 28, 2027:** hike 14.1% / hold 85.9% / cut 0%; cumulative vs 375-400: higher 90.1%
+- **⚑ Instrument gap >10pp:** Jun 9, 2027 window — SOFR options 73.8% vs ZQ futures 92.7% (+18.8pp). Jul 28, 2027 window — SOFR options 70.6% vs ZQ futures 93.0% (+22.4pp). Options markets materially more skeptical about cumulative tightening past Jun 2027. (Atlanta Fed SOFR-options tracker, report_date 2026-11-05)
 
 ---
 
 ## Tape
 
-The week that mattered was regulatory regime change, not macro. A Democratic sweep followed by the Sanders/AOC AI Data Center Moratorium Act triggered what state logs record as the worst Nasdaq session since April 2025 on Thursday Nov 5 — Nasdaq -4% / VIX +39% to 23.14 — driven by AMD -12.25% on a data-center BEAT ($8.5B, +97% YoY, sold into the regulation print), QCOM -11%, and the AI-infrastructure basket demolished (GEV -9% Texas moratorium, VST -9%+, CEG hard). Friday Nov 6 brought a qualified reversal: NFP +165K (vs 29K prior, 2.7× beat), unemployment 4.1%, U Mich Sentiment 51 vs 48 prior. Nasdaq recovered +1.1–1.6%, NVDA +3.91% clawed back part of Thursday's crash — but GEV faded from $821 at the open to $778 by close, confirming the Moratorium Act ceiling is real, not a one-day flush. The week closes: S&P 7,376.86 (+0.31% Fri), Dow 51,285.73 (-0.46%), VIX 25.64 (elevated, off the Thursday spike), 10Y ~4.86%, Brent sub-$100 on Iran deal progress (-11% wk). This is not a garden-variety correction — the regulation repricing is structural and not fully digested.
+Blue-wave midterm result (~Nov 3-5) elevated the Sanders/AOC AI Data Center Moratorium Act from political noise to live legislative risk, and that's the dominant variable carrying into Monday. The week's damage: S&P 7,376 (-2.5% from Election-Day level 7,568), AI basket rout (AMD -12%+ Nov 5; GEV from $1,050+ in August to ~$778 now). Friday's tech bounce (Nasdaq +1.09%, VIX -9% intraday to 23.81) was erased into the close — VIX settled at 25.64, elevated and moving the wrong direction from the midday read. The second variable is the Nov 6 NFP blowout: +165K vs 29K prior reloads Dec 9 hike odds to 76.1% (ZQ engine) and pins 10Y at 4.86% — 14bps from the 5% psychological re-rating threshold. Brent at $98.32 is $2 from triple digits and a CPI fuse. Monday's open processes both: regulatory repricing (is the moratorium act survivable?) and rate repricing (is 5% on the 10Y the next stop?).
 
 ## Moves that matter
 
-- **GEV** ~$778 (Fri close, state log): Texas AI data center moratorium is a structural ceiling, not a temporary overhang. The CPP acquisition and $200B contracted backlog don't rerate through a permitting freeze. No recovery until the Moratorium Act is legislatively scoped or judicially challenged.
-- **10Y UST** ~4.86% (Yahoo Finance, Fri close, delayed): Absorbed NFP +165K without breaking 4.90%. The energy-disinflation signal from Brent -11% wk (Iran deal progress) is offsetting labor-market heat. CPI Nov 10 determines whether the 5.00% re-rating threshold comes back into play.
-- **WTI** $90.83 / **Brent** $98.32 (Yahoo Finance commodities, 4:59 PM EST Fri): Both sub-$100 Brent for the first time in weeks. If Iran deal firms, Nov CPI energy component gets ~-0.5–0.7pp credit (BLS 6.7% energy weight × $90–98 vs $103–110 prior-month average). Clearest near-term disinflationary force.
-- **VIX** 25.64 (-9.0% Fri / -2.54 pts) (Yahoo Finance, Fri close): Still in fear territory. 25 is not the spike — it's the floor while regulatory uncertainty on AI persists. The overhang isn't macro; it's legislative.
-- **NVDA** +3.91% (Yahoo Finance, Fri close): Partial recovery from Thursday's crash. The Moratorium Act targets data center construction/operation, not chip sales — market re-scoped the regulation impact to Hyperscaler capex decisions, not chip demand. NVDA partially decoupled; the question is whether that holds.
-- **Nikkei** -5.96% / **KOSPI** -6.02% (Yahoo Finance, undated): AI semiconductor contagion from Thursday's US selloff transmitted hard to the Korean/Japanese supply chain. Not a one-day event; the structural repricing flows through.
+- **S&P 500** 7,376.86 (+0.31% Fri): -2.5% from Nov 3 Election-Day level 7,568. Week-over-week net driven by AI basket selloff on moratorium risk. (Yahoo Finance, Nov 6 close, 4:37 PM ET)
+- **Nasdaq** 24,579.42 (+1.09% Fri): One-day bounce off the rout — midday read had it +1.60%; closed at the lower end. Prior read labeled this "19-month rout low." Moratorium act remains the structural ceiling.
+- **VIX** 25.64 (−9.01% on Fri, but up from midday 23.81 intraday): Elevated vol into a weekend with regulatory and rate uncertainty. The intraday reversal from midday lows is not a clean fear washout.
+- **10Y UST** 4.86% (+2bps Fri), **2Y** 4.51%, **5Y** 4.64%, **30Y** 5.26% (Treasury.gov, Nov 6 close); **2s10s = +35bps** (4.86 − 4.51, arithmetic from table; down from +38bps Nov 5 on mild bull-flattener).
+- **WTI** $90.83 (+0.34%) / **Brent** $98.32 (+0.03%): Both elevated. (Yahoo Finance CL=F / BZ=F, Nov 6 4:59 PM ET). Brent $1.68 from $100 — a single headline reloads the Nov CPI fuse.
+- **Gold** $4,074.90 (−0.94% Fri): Pulling back from recent highs on rate-hike repricing. (Yahoo GC=F, Nov 6)
+- **GEV** (GE Vernova) ~$778 (from midday read trajectory, Nov 6 — close not independently confirmed): Down from $821 open on Nov 5 and from $1,050+ in August. Direct hit from moratorium act on AI-power buildout thesis.
 
 ## AI-infra basket
 
-The Moratorium Act is the first genuine legislative shock to the picks-and-shovels layer, and it hit the wrong end of the stack. Power/grid (GEV, VST, CEG) took the hardest structural impact — they sell capacity to data center operators who now face permitting freezes in Texas with possible national expansion. Silicon (NVDA, AMD) partially decoupled on the read that chip sales don't require a construction permit. Networking/interconnect (ANET, VRT, CRDO) are intermediate — build-out slowdown directly hits order books (CRDO had state-log flags of -9.51% in prior sessions). REITs (DLR, EQIX) are worst-case if the permitting freeze reaches colocation expansions. No live individual name data this run (weekend, delayed quotes). NVDA's Friday +3.91% confirms the market is scoping the regulation narrowly; Monday opens that thesis to testing. Hyperscaler capex guidance (MSFT Azure already beat, AMZN/GOOGL capex intact as of Oct earnings) is the demand-side anchor. CPI Nov 10 is the macro overlay.
+The basket is structurally impaired as long as the moratorium act has credible legislative momentum. The split: power/grid (GEV, VST, CEG) = direct moratorium-act target, worst performers of the week; silicon (NVDA ~$186.64 per Yahoo unverified close, AMD recovering from -12.25% Wed rout) bounced Friday on the demand-is-intact vs regulatory-repricing thesis. ANET, CRDO, DLR, EQIX, hyperscaler levels unsourced this run. Monday's tell: does NVDA hold $186 and do power names stabilize, or does any weekend moratorium co-sponsorship news resume the rout?
 
 ## Deals & IPOs
 
-No new confirmed M&A or IPO headlines for the weekend. Prior week context: Anthropic S-1 (Goldman/MS, Oct 26) is live process. OpenAI Series D $20B (Nov 3, Yahoo unverified). The AI ecosystem IPO pipeline remains live but the Moratorium Act puts a risk-premium question on data-center-dependent valuations.
+Nothing material confirmed this run. Anthropic IPO headline visible on Yahoo (content unread). No confirmed M&A.
 
 ## The sensitivity
 
-**CPI Tuesday Nov 10 8:30 ET** is the week's binary. Hot print (core MoM ≥0.4%): 10Y breaks above 4.90% toward 5.00%+ re-rating threshold → tech multiple compression → AI basket -5–8% further from Friday's close, Dec hike odds move above 80%. In-line or soft (≤0.2%): energy disinflation (Brent -11% wk) dominant → 10Y stabilizes 4.80–4.86% → Friday's recovery extends → GEV finds floor if Moratorium Act scope narrows. The asymmetric flip: Moratorium Act struck down or narrowed by legislative amendment before the Monday open → power/grid basket gaps +10–15% (GEV back toward $850+) and the entire AI-infra selloff from this week reprices.
+**10Y at 4.86%, 14bps from 5.00%.** A sustained breach reprices the full FOMC path — ZQ futures already price 90.1% cumulative odds of a move higher vs current 375-400 range through Apr 2027, with options markets diverging sharply at 70.6-73.8% for Jun-Jul 2027 (18-22pp gap flagged). Directional trigger for Monday: a moratorium co-sponsorship announcement or any WTI print above $95 combining with the 10Y → AI basket -5-8%, power/grid -8-12%.
