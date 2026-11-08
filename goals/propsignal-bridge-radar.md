@@ -981,6 +981,38 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       the first unchecked objective still gates the pass. **Item stays unchecked, genuinely blocked on
       Kenneth** -- same open three-way question as every prior HELD pass. Holding; will not log another
       near-duplicate note until Kenneth answers, or a new live window is worth testing on its own merits.
+      **EXTENDED TODAY'S WINDOW TO FULL PARITY, STILL ZERO 2026-11-08 (stark, next pass):** lessons ledgers
+      checked first -- `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md` both confirmed
+      absent via `Read` (file-not-found both), nothing to apply. Pre-flight: `py -3 -I bin/agents/ram-floor.py
+      --check` reported 3014/2967/3003 MB free across the pass (floor 1500, ok throughout, re-checked before
+      each live call); `Get-Volume -DriveLetter C` ~5.36 GB free, well clear. Re-read `DECISIONS.md` via `git
+      diff` against the committed copy -- the only difference is Kenneth's own pre-existing unstaged R1-R3
+      hand-off content (already accounted for), no new decision answering the three-way lender-list question.
+      Confirmed worktree clean at `ff48042` on `feat/bridge-radar`; main checkout at `Prop-Signal-AI` confirmed
+      via `git branch --show-current` still on `goal/2026-10-28-masterpiece`, untouched. The prior pass tested
+      only offsets 0/25 on 2026-11-08 (partial parity with 2026-11-07's full 0/25/50/75 sweep) -- ran the
+      remaining two offsets today to complete the "wait for a later day" comparison on equal footing rather than
+      re-paging blind or guessing the lender list: `--limit 25 --offset 50` (first attempt hit a transient
+      Socrata HTTP 500 on Master `bnx9-e6tj`, `candidates_scanned: 0`, discarded per the script's documented
+      fail-open-on-candidate-fetch behavior; second attempt clean, `candidates_scanned: 25`) and
+      `--limit 25 --offset 75` (one transient 503 on Parties `636b-3b5g` logged inline and tolerated,
+      `candidates_scanned: 25` still completed per the same documented tolerant-degradation design). Both:
+      `prefilter_survivors: 0`, `signals_fired: 0`, no file written. **Result: all four offsets (0/25/50/75,
+      ~100 candidates) are now zero on 2026-11-08, the same full coverage as 2026-11-07 -- two complete
+      calendar-day sweeps, both zero.** No new files, no commit this pass (ran the existing, already-committed
+      script unchanged; zero survivors never write to disk). Did not touch any file under the worktree, did not
+      start the Coverage report script -- the first unchecked objective still gates the pass. **Item stays
+      unchecked, still genuinely blocked on Kenneth**: two full days of citywide live coverage (8 offset-windows
+      total, ~150-200 real MTGE candidates) have now produced zero `PRIVATE_BRIDGE`-lender hits, and the
+      2026-11-07 diagnostic already isolated why (lender-clause scarcity, not borrower-entity rate or sample
+      size). "Wait for a later day" has now been given a fair, full-parity test and the result held steady --
+      further unpaged re-running on its own is not a promising next lever by itself. The same three-way choice
+      stands: (1) Kenneth names lenders to add to the curated `PRIVATE_BRIDGE` list (same closed-world,
+      curated-only discipline as the original 8 -- this pass will not guess additions), (2) keep waiting for
+      filings to accumulate over more than one day before testing again, or (3) a licensed data vendor
+      (same open question checklist item 5 already raised). Holding; will not log another near-duplicate note
+      until Kenneth answers, or a new live window is worth testing on its own merits (e.g. several more days
+      have passed, not just the next single pass).
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
