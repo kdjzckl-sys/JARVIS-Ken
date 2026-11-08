@@ -453,3 +453,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-07 15:36 | preclose read: FOMC fallback confirmed — Dec 9 hike 78.9% (ZQ futures, snapshot 10-27), AI regulation sweep worst wk since Apr 2025, CPI Tue Nov 10 is binary | slug: markets-preclose-2
 
 - 2026-11-07 15:36 | preclose read (v3 retry): scored retry — gold real-yield mechanism corrected (rises not compresses), Dec hike repricing mechanism explicit, +8-12bps analog starting-level justified, beta flagged estimated | slug: markets-preclose-2
+- 2026-11-08 07:47 | premarket read: AI regulation regime change wipes basket wk (Moratorium Act), NFP 165K cements Dec hike, GEV $778 moratorium ceiling, CPI Tue Nov 10 is week binary | slug: markets-premarket
