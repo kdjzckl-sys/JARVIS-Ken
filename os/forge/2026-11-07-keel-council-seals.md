@@ -14,3 +14,8 @@ Each vote file is hashed, moved byte-exact into .sealed-2026-11-07/, and re-hash
 | r1-jobs.md | 2026-11-07 19:06:24 | 2297c3e2279cf5324f9fb39165ae6ac24778589f06a92eeb1ef92c90127b0977 | 2297c3e2279cf5324f9fb39165ae6ac24778589f06a92eeb1ef92c90127b0977 | yes |
 | r1-andreessen.md | 2026-11-07 19:13:17 | 5add0505e04f6c225be85fe0540d385b4c577d4ce0cd47a08f0c9d8b1d893efe | 5add0505e04f6c225be85fe0540d385b4c577d4ce0cd47a08f0c9d8b1d893efe | yes |
 | r1-hoffman.md | 2026-11-07 19:20:52 | f827eb688610f471e98f72aead2e9472b859400c11844853150c3f0820236b4c | f827eb688610f471e98f72aead2e9472b859400c11844853150c3f0820236b4c | yes |
+| r1-musk.md | 2026-11-07 19:25:35 | a95545523d36e2e0257d9a8aa58686a0f88e58c1067375810d8f743a8708d538 | a95545523d36e2e0257d9a8aa58686a0f88e58c1067375810d8f743a8708d538 | yes |
+
+**Cross-read key (never shown to seats):** A=hoffman, B=jobs, C=thiel, D=musk, E=graham, F=andreessen, G=bezos
+
+**2026-11-07 19:25** all seven v2 round-1 files unsealed together, re-hashed against their seal-time values: 7/7 equal.
