@@ -6,6 +6,21 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-08, stark, 52nd pass)
+**No increment — re-verified, unchanged from the 51st pass earlier today.** Lessons ledgers named
+in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
+still do not exist. Checklist grep (`^- \[[ x]\]`) confirms **still exactly one unchecked item** —
+`Postgres parity for new workspaces` (line ~1218). Re-checked the block live rather than trusting
+the 51st pass's note: `mcp__neon__list_projects` unscoped (50) returns the same 6 projects
+(keel / Auctus-Portal / Alt-Ego / auctus-portal-verify / WOW Brand Cockpit / Rev Engine) — still
+no wall-street-os project, and `search: "wall-street"` still returns zero. Worktree
+(`wso-worktree-stark`) confirmed clean on `feat/accounts-connectors` @ `689c13b` (the 50th pass's
+R2 commit), no concurrent writer. Nothing left to do on this goal until Kenneth provisions a
+Postgres host and hands over `DATABASE_URL` + `WSO_ORG_ID` — did not touch anything build-related,
+same reasoning as the 51st pass. **Also flagging per this session's pulse hook:** the box is under
+memory pressure (2583MB free, floor 1500, commit 89%) — not acted on, just surfaced once as
+instructed.
+
 ## Status note (2026-11-08, stark, 51st pass)
 **No increment — the checklist's only remaining unchecked item is confirmed still blocked on
 Kenneth's hands, nothing else to work.** Lessons ledgers named in this run's brief
