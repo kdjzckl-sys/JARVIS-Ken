@@ -6,6 +6,31 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-08, stark, 51st pass)
+**No increment — the checklist's only remaining unchecked item is confirmed still blocked on
+Kenneth's hands, nothing else to work.** Lessons ledgers named in this run's brief
+(`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`) still do not exist
+at those paths (`ls bin/loops/lessons/` — 22 files, only `stark-ui.md` is close and its two
+lessons are library-adoption evidence discipline, not applicable here). Grepped the full
+checklist (`^- \[[ x]\]`) rather than re-reading all 1350+ lines of history: **every item is `[x]`
+except one** — `Postgres parity for new workspaces` (originally logged 2026-10-20, reconfirmed
+blocked 10-27, 10-30, and through the 41st-50th passes) — confirmed the 50th pass's R2 checkoff
+landed correctly and is now the last entry. Re-verified the block live rather than trusting the
+file's history: `mcp__neon__list_projects(search: "wall-street")` → **zero results** — no Neon
+project for wall-street-os exists. Checked the worktree (`wso-worktree-stark`): clean, on
+`feat/accounts-connectors` @ `689c13b` (the 50th pass's R2 commit) — no concurrent writer touched
+it. The fix genuinely needs Kenneth to provision a Neon (or Supabase) project and set
+`DATABASE_URL` + `WSO_ORG_ID` (see the checklist item's own text at the `[ ]` line below for the
+full scope — composite PKs across all six wso_* tables) before migration 0008 can be written and
+run against a real branch; writing it speculatively against no database would be an unverified
+ALTER TABLE, which this project's own no-false-green rule rules out. **Nothing left to do on this
+goal until that happens** — did not touch anything build-related (no reason to spend RAM/budget
+re-running tsc/the smoke gate when the worktree is unchanged and clean). Flagging to Kenneth: this
+is the one item standing between Wall Street OS and "every checklist box checked" — it needs you
+to pick a Postgres host (new Neon/Supabase project, or reuse one of the existing Neon projects:
+Auctus-Portal / Alt-Ego / auctus-portal-verify / WOW Brand Cockpit / Rev Engine / keel) and hand
+over `DATABASE_URL` + `WSO_ORG_ID`.
+
 ## Status note (2026-11-08, stark, 50th pass)
 **Checked off R2 (Exclusivity ledger) — verified increment landed.** Lessons ledgers named in
 this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
