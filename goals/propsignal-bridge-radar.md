@@ -1024,6 +1024,10 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       start the Coverage report script -- the first unchecked objective still gates the pass. **Item stays
       unchecked, genuinely blocked on Kenneth** -- same open three-way question (widen `PRIVATE_BRIDGE` with
       named lenders / wait for more days to pass / licensed data vendor). No further action this pass.
+      **RE-CHECKED 2026-11-08 (stark):** lessons ledgers still absent; `DECISIONS.md` unchanged since R3;
+      worktree/main checkout untouched; RAM ok (1882 MB free). Still blocked on the same Kenneth-only
+      question, same calendar day as the full-parity sweep above -- holding per that pass's own stopping
+      rule, no new note beyond this line.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
