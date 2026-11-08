@@ -2,6 +2,20 @@
 
 > One block per weekly steer. Newest on top. What the fleet should produce against next week, and why — grounded in that week's results. Workers read this for intent; the watchlist/queue carry the literal picks.
 
+## 2026-11-08: Nobody in the birth-chart cohort claims "build yourself". Map who does. Today is Option A's input deadline.
+
+**Focus.** Bugatti's 11-07 pass answered the positioning question on evidence. Co-Star and The Pattern own "understand yourself + relationships", Nebula sells "spiritual guidance", and all three listings have zero hits for self-improvement, growth, become or best version. Co-Star raised ~$21M, had no Series B in five years, and exited to Midjourney (terms undisclosed). The open ground is the move from the read to the build. The question for next week is who already claims that build half: Purpose (AI mentor + Quests, $19.99/mo, founder-led) and ESAI ("Identity Intelligence(TM)"). On distribution, Kenneth's 11-02 Option A set today (11-08) as the deadline for ep24 plus 10 hand-sent card links, with the kill check on 11-15. `performance.jsonl` is still at 0 rows. Research stays bounded until that check reads.
+
+**Bugatti.** Wed 11-11: the career-coach cohort, Purpose first, using the same listing-text test as 11-07 (know / build / become / quest / grow) so the two passes stack. Sat 11-14: ESAI. Then Dimensional, the funding pulse (Oct 21 to Nov 14), and the Co-Star build-layer tripwire (one line, due by 12-05). Pitch-line test for every implication: if a sentence would also be true of Co-Star, it isn't Alt. Ego's line.
+
+**Ferrari.** Mon 11-09: the re-queued Co-Star decode, under the fixed prompt (skeleton brief first, no new scrapers, stop gathering at 22 turns). Thu 11-12: Purpose's founder-to-app distribution split, read after bugatti's Wed brief. It's the live comp for Kenneth's founder-lane call. Mon 11-16: ESAI's social. If Mon 11-09 dies at max_turns again, the fix belongs in the loop config, not in queue text. Report it and stop.
+
+**What midas produces against.** Nothing scheduled, by design (`bin/agents/registry.ps1:200`: on demand, no schedule). If Kenneth or PRISM dispatches it, the only job is the ep24/ep41 posting packet, number-free per Kenneth's 11-02 rule. Output goes in `os/altego/reels/` or `areas/content/altego/drafts/`, never Reel Studio. The autoresearch gate is locked out (2,453.6h vs 48h), and that blocks no post.
+
+**What pagani produces against.** Nothing, by design. If asked: 9:16 cover frames for ep24 and ep41, honest about the manual step.
+
+**Gate above all of it.** No usage numbers in any reel, caption or deck (Kenneth, 11-02). No tracker revenue for web-funnel competitors (bugatti 11-07 P2): use a filing, a complaint or a first-party number, or say it isn't known. If Alt. Ego ever charges, no part of the Nebula funnel ships (P1).
+
 ## 2026-11-01: The build moved and distribution didn't. Second week at zero posts. Keep the fleet bounded, and point it at the first post and the rebuild's Day-0 number.
 
 **Focus.** `areas/content/altego/performance.jsonl` has 0 rows. R1 (10-28) counts 1 real starter and 0 real reveals since the 10-22 deploy. The 10-25 kill question is unanswered after 7 days. Meanwhile Kenneth rebuilt the front door: birth data first, chart as the starting read (P = 1). E1 and E2 are built and unpushed. Two things move the bet this week: post ep24, and ship the rebuild through ultron and read Day-0 completion from the birth step to the Origin preview (Co-Star's 4 screens and the ~80% bar are the benchmarks). The wedge stays **16+ self-development, not companion**. The new drift risk runs toward astrology and entertainment, not companion. Every worker framing a finding should say which side of that line it lands on. The positioning question is with Kenneth.
