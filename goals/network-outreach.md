@@ -717,6 +717,40 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/
   `decisions/` untouched. Files written: `sonya-passi.md`, `goals/network-outreach.md` (this
   addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-08 (goal-run, 3rd invocation today).** No checklist box open
+  (12/12). Gate re-run independently: `people=834/20 PASS (contacts=695 alumni=139),
+  draftsToday=0/2 FAIL`, unchanged from the 2nd invocation. `connect/queue.json` unchanged since
+  that check (still `generated: 2026-11-07T15:30:42`) — no re-sweep (les-00071). Considered the
+  CRM-wide les-00076 lookalike/collision sweep the 11-06/11-07 entries explicitly deferred as
+  disproportionate under the RAM-floor advisory; this session's handoff-pulse still carries an
+  active RAM-floor warning (2454 MB free, 1500 MB floor), so a 693-file sweep stayed deferred
+  rather than rushed, same judgment call as before. Did bounded, genuinely new sourcing instead —
+  the lane's standing mandate. Checked lane sizes fresh: auctus 50, s-and-t 427, alt-ego 31,
+  college 71, faculty 55, personal 39 — alt-ego stays thinnest sourceable lane. Sourced **Amy Wu,
+  Founder & CEO of Manifest** (AI-powered self-empowerment wellness app for Gen Z, $3.4M seed from
+  a16z Speedrun + HF0/Florida Funders/Soma Capital/Stand Together Ventures Lab). Verified via a16z
+  Speedrun's own founder bio page (Cohort 003: Founder & CEO, ex-ICONIQ Growth/Player Edition
+  co-founder/a16z Marketing/Stanford Engineer) and a direct-quote TechCrunch interview
+  (2024-10-17), cross-corroborated by two further secondary sources for the funding figure. Did
+  not call WebFetch for a verbatim page pull given the active RAM-floor advisory — logged
+  explicitly, not silently substituted; relied on the search tool's reported first-party quotes
+  instead, which were internally consistent across multiple sources. Flagged a real
+  name-collision risk ("Amy Wu" surfaces several unrelated people in search — a Menlo Ventures
+  partner, an NJ state designer) directly in the file rather than resolving it silently, so a
+  future channel lookup confirms the Manifest/a16z Speedrun affiliation before treating any
+  profile as hers. Checked CRM for an existing Manifest/Amy Wu contact (none). Searched for a
+  LinkedIn/email channel: none found specifically tied to her — `channel_verified: none`, same
+  Kenneth's-own-logged-in-search resolution path as the lane's other recent entries. Wrote
+  `amy-wu-manifest.md`: all five gate fields pass, **deliberately not drafted** —
+  `blocked_by: alt-ego-lane-throughput`, same precedent (CRM-wide `sends_ever: 0` on this lane; an
+  11th drafted-but-unsent alt-ego message would be exactly the padding this file's "Kenneth's
+  hands" section warns against). Gate re-run independently after the write: `people=835/20 PASS
+  (contacts=696 alumni=139), draftsToday=0/2 FAIL` — count moved 834→835, confirming a genuine new
+  increment, not a re-count. No checklist box touched (none open — lane-growth sourcing, the
+  goal's standing mandate). Nothing sent, queued, scheduled, or automated on any channel; no
+  LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written:
+  `amy-wu-manifest.md`, `goals/network-outreach.md` (this addendum),
+  `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is

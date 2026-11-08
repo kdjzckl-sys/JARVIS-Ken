@@ -53,3 +53,11 @@ Seats get PITCH.md, FACTS.md and `prototype/voice/`. They may read the 10-29 VER
 ## Prototype snapshot (judged by every v2 seat)
 
 `PROTOTYPE-SNAPSHOT.html` is a byte-exact copy of `prototype/voice/index.html` taken 2026-11-07 18:29, sha256 `9daec26a42e2cb94e623717bbc7626dadcee8de88b8851ca37ae107768d3c471`. That is stark's v2 revision plus the chair's "Suggested next" relabel. Seats from thiel on read the snapshot; graham read the live file before any further edit. `prototype/voice/index.html` keeps changing for Kenneth's own testing after this point. Those changes are not what the council judged.
+
+## Round 2 (chair, resumed 2026-11-08)
+
+- graham's r2 was sealed 2026-11-07 19:33. The other six run one at a time, each starting only once the box is clear (preflight GO, commit under 88%, at least 2,600 MB free, two clear reads in a row). Each is sealed as soon as it lands.
+- Each seat gets graham's r2 prompt word for word, with the seat name changed. One clause is added to the "Do NOT read" list: `os/forge/ventures/keel/PRODUCT.md`, `founder-test/`, `marketing/` and anything else under `os/forge/ventures/keel/` outside this run directory.
+  - Why: PRODUCT.md (spec v2, with the use-case research applied) and the TEST.md research questions were written 2026-11-07 ~20:57, after graham's r2. Without the clause, six seats could cite facts graham never had.
+  - graham's prompt already listed the files a seat may re-open (PITCH, USE-CASES, FACTS, snapshot). The clause names the newer files explicitly; it doesn't change what a seat is allowed to read.
+- What this round judges is PITCH v2. The research-applied product in PRODUCT.md (three assistants on one memory, the earn-promotion ladder) is NOT what the council judged. The verdict says so, and a vote on it needs a new run with a new PITCH.md.
