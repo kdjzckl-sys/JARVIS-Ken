@@ -667,6 +667,32 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/`
   untouched. Files written: `nir-eyal.md`, `goals/network-outreach.md` (this addendum),
   `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-08 (goal-run).** No checklist box open (12/12). Gate re-run
+  independently: `people=833/20 PASS (contacts=694 alumni=139), draftsToday=0/2 FAIL` — a new
+  day, correctly 0 before today's daily pass fires. `connect/queue.json` had regenerated since
+  the last fully-checked timestamp (2026-11-06T09:57:53) to `generated: 2026-11-07T15:30:42`,
+  and `connect/drafts/2026-11-07.md` (written 15:48) carries 5 message texts across 8 moves —
+  **neither the queue regen nor this drafts file is referenced by any entry above**, including
+  the six 2026-11-07 goal-run invocations, which only audited the earlier 11-06 17:49 batch and
+  did new sourcing. Genuinely new, unaudited evidence, not a repeat (les-00071). Applied
+  les-00084 (recompute every char/word count with `len()` against the literal final string) to
+  all 5 drafted messages: `marcelo-espana` 424/77, `gideon-zvulon` 410/75,
+  `li:alexander-duerr`-to-Andrew 307/56, `trey-valentine` 520/85, `steven-joseph` 295/52 —
+  computed via a clean Python length/split check on the exact quoted text, **all five match the
+  file's stated figures exactly, zero drift found**. Also checked les-00076 (look-alike pairs
+  need >=10 days apart) across this batch's four send dates (Espana 11-09, Zvulon/Valentine/
+  Joseph all 11-10): no two are the same firm+desk+role differing only by seniority, so no
+  lookalike collision exists to space. **A genuine verification pass with a documented negative
+  result on a batch no prior pass had checked** — not a new checklist box (none open) and not a
+  new draft (`draftsToday` still 0/2, unchanged — a verification, not a new send-ready message).
+  Separately, three moves in this batch are correctly held with no draft
+  (`amy-hunter` — needs Kenneth to paste her office hours off the department page/door/Canvas;
+  `ray-brugueras` and `sadie-owens` — both need Kenneth to open the LinkedIn profile and paste
+  the desk/group, a public web search for each name today turned up nothing usable), consistent
+  with the standing no-fabricated-hook rule — not re-litigated here, just confirmed still
+  correctly gated. Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn
+  action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written:
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is
