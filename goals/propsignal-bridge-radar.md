@@ -928,6 +928,44 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       until one of the three conditions above actually changes. Kenneth: this is the single open question
       blocking the last remaining gap in the Exclusivity ledger item -- your call on widen-the-list /
       wait-for-a-later-day / licensed-vendor is what unblocks the next verified increment here.
+      **TESTED "WAIT FOR A LATER DAY" 2026-11-08 (stark, next pass):** lessons ledgers checked first --
+      `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md` both confirmed absent via `Read`
+      (file-not-found both), nothing to apply. Pre-flight: `py -3 -I bin/agents/ram-floor.py --check` reported
+      2195 MB free, re-confirmed 2479 MB and 2432 MB before each live call (floor 1500, ok throughout);
+      `Get-Volume -DriveLetter C` ~2.96 GB free (2,957,320,192 bytes) -- thin, just under the 3 GB
+      worktree-creation floor, but no new worktree needed (existing one reused) and this is a live script run,
+      not a build step, consistent with the standing note that this class of work is safe under disk pressure.
+      Confirmed worktree clean at `ff48042` on `feat/bridge-radar`; main checkout at `Prop-Signal-AI` confirmed
+      via `git branch --show-current` still on `goal/2026-10-28-masterpiece` (its modified `DECISIONS.md` and
+      untracked `RELIP-WEDGES.md`/`research/` are Kenneth's own pre-existing hand-off artifacts, read-only this
+      pass). Re-read `DECISIONS.md` in full (58 lines, #1-9 and R1-R3) -- still unchanged since R3 (2026-11-02);
+      Kenneth has still not answered the three-way lender-list question. Of the three options the prior pass
+      left open, this pass could independently test one without guessing: it is now 2026-11-08, a calendar day
+      later than every prior page attempt (all of which were 2026-11-07), so "wait for a later day's filings"
+      was directly testable. Ran `scripts/discover_bridge_signals.py --limit 25 --offset 0`
+      (`PROPSIGNAL_BRIDGE_SIGNAL=1`): window shifted as expected (`floor: 2024-11-08`, `ceil: 2026-02-07`, one
+      day later than the prior pass's windows) -- `prefilter_survivors: 0`, `signals_fired: 0`. Ran
+      `--limit 25 --offset 25`: first attempt hit a transient Socrata 503 on Master (`bnx9-e6tj`),
+      `candidates_scanned: 0` -- discarded, not counted as evidence, consistent with the script's documented
+      fail-open-on-candidate-fetch behavior; a second attempt came back with `candidates_scanned: 25` (one more
+      transient 503 on Parties `636b-3b5g` logged inline, tolerated per design) -- `prefilter_survivors: 0`,
+      `signals_fired: 0`. **Result: a fresh day's citywide window (offsets 0+25, 50 real candidates) is also
+      zero.** This directly answers part of Kenneth's three-way choice: "wait for a later day" has now been
+      tried once and did not produce a hit either -- it does not by itself disprove that a later day could ever
+      work (one day's shift is a small sample), but combined with the 2026-11-07 diagnostic (0/50 matched the
+      `PRIVATE_BRIDGE`-lender clause specifically, vs. 36% matching the entity-borrower clause alone), the
+      weight of evidence keeps pointing at lender-list scarcity, not timing, as the binding constraint. No file
+      written (zero survivors), no commit this pass (ran the existing, already-committed script unchanged).
+      Did not touch any file under the worktree, did not start the Coverage report script -- the first
+      unchecked objective still gates the pass. **Item still stays unchecked and still genuinely blocked on
+      Kenneth**, same as every prior HELD pass: the live exclusivity-gate proof-of-concept (a genuinely fired
+      row, not a fixture) has still never happened. Kenneth: six live windows across two calendar days
+      (2026-11-07 offsets 0/25/50/75/diagnostic, 2026-11-08 offsets 0/25) are now zero for
+      `PRIVATE_BRIDGE`-lender hits -- re-paging on its own is looking less likely to be the answer by itself;
+      your call on widening the curated lender list (same closed-world, curated-only discipline as the
+      original 8 names) or a licensed data vendor is what actually unblocks this. Separately, unrelated to this
+      goal: this session's own handoff pulse flagged the box under memory pressure (1765 MB free, floor 1500,
+      commit 92%) -- worth a look when convenient, well above this goal's own floor so not a blocker here.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before

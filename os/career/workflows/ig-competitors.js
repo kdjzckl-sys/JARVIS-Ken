@@ -27,6 +27,8 @@ const LANES = {
 const L = LANES[A.lane]
 if (!L || !L.what || !TODAY || !A.out) throw new Error('pass args.lane (altego|auctus|other), args.today, args.out (and args.other_what for lane other)')
 const AG = { ...L.agents, ...(A.agents || {}) }
+// Kenneth 2026-11-08: "high quality so use the best models" -> every stage pinned to Opus; 'fable' only on his explicit word (routing law: Fable needs a named eval)
+const M = { model: A.model || 'opus' }
 const OUT = `${A.out}${TODAY}-ig-competitors-${A.lane}.md`
 
 const IG = `Instagram ONLY: no TikTok, YouTube or X except to explain an IG funnel. Public pages and public third-party trackers only; never log in, follow, like or DM; nothing is posted. Metrics: give the number, where it was read and the date; unread = "unverified". Never invent a follower count, price or quote.`
@@ -75,7 +77,7 @@ ${task}
 ${IG}
 ${PRIORITY}
 Tag every finding with the area it informs. Write nothing; return findings.`,
-    { agentType: type, label: `research:${key}`, phase: 'Research', schema: RESEARCH })))
+    { ...M, effort: 'high', agentType: type, label: `research:${key}`, phase: 'Research', schema: RESEARCH })))
 const pack = research.filter(Boolean).map((r, i) => ({ stream: R[i] ? R[i][0] : `r${i}`, ...r }))
 if (pack.length < 3) log(`${3 - pack.length} research stream(s) failed; the board sees partial research`)
 
@@ -93,7 +95,7 @@ const seats = await parallel(SEATS.map(([key, lens]) => () =>
 ${PRIORITY}
 Research: ${JSON.stringify(pack)}
 Return challenges, at most 4 moves (each with evidence, a falsifier and a 14-day test), and the ONE research gap that most limits your conclusions. Write nothing.`,
-    { agentType: AG.board, effort: 'high', label: `seat:${key}`, phase: 'Challenge', schema: SEAT })))
+    { ...M, effort: 'xhigh', agentType: AG.board, label: `seat:${key}`, phase: 'Challenge', schema: SEAT })))
 const seatOut = seats.map((s, i) => s && { seat: SEATS[i][0], ...s }).filter(Boolean)
 
 const gapQs = seatOut.filter(s => s.seat !== 'skeptic').map(s => ({ seat: s.seat, ...s.research_gap }))
@@ -103,7 +105,7 @@ const directed = await parallel(gapQs.map(g => () =>
 Why it matters: ${g.why}. Start here: ${g.where_to_look}.
 ${IG}
 Answer it or say plainly that public IG data cannot answer it. Write nothing.`,
-    { agentType: AG.research, label: `directed:${g.seat}`, phase: 'Directed research', schema: RESEARCH })))
+    { ...M, effort: 'high', agentType: AG.research, label: `directed:${g.seat}`, phase: 'Directed research', schema: RESEARCH })))
 
 phase('Verdict')
 await agent(`Write the verdict to ${OUT} (new file).
@@ -111,6 +113,6 @@ Open with what the board could NOT resolve. Then moves ranked under (1) business
 Research: ${JSON.stringify(pack)}
 Seats: ${JSON.stringify(seatOut)}
 Directed: ${JSON.stringify(directed.filter(Boolean))}`,
-  { agentType: AG.board, effort: 'high', label: 'verdict', phase: 'Verdict' })
+  { ...M, effort: 'xhigh', agentType: AG.board, label: 'verdict', phase: 'Verdict' })
 
 return { verdict: OUT, lane: A.lane, research_streams: pack.length, seats: seatOut.length, directed: directed.filter(Boolean).length }
