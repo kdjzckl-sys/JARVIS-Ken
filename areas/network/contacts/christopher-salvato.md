@@ -214,3 +214,5 @@ Queue move `affinity_open` on student_fund. **Hook re-verified 2026-10-06** agai
 - After sending: `py -3 bin/network/mark_sent.py christopher-salvato`.
 
 - 2026-10-20: The 10-10 live send (dated 10-13) never went out (`first_touch` empty). Reviewed, text unchanged, re-dated to Wed 2026-10-21, restated in `connect/drafts/2026-10-20.md`. followup-t1 moves to 10-28. Nothing sent (extro-daily).
+
+- 2026-11-08: reviewed in place, text unchanged, re-dated to Tue 2026-11-10 (connect/drafts/2026-11-08.md). Hook expiry 2026-12-05 stands. Nothing sent (extro-daily).

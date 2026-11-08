@@ -85,3 +85,5 @@ Sent 2026-10-20. Wait for a reply; one follow-up around 2026-10-27 if quiet.
 - 2026-10-20 — Oct 20 E-Club session postponed (new date not set). Sent from Outlook (SHU) 2026-10-20.
 
 <!-- written 2026-10-20 by JARVIS on Kenneth's instruction (E-Club CRM load); extro remains the file's writer from here on -->
+
+- 2026-11-08: report_back drafted in `connect/drafts/2026-11-08.md`, **conditional**: it sends only after the Viswanathan email (staged in Outlook, unsent per viswanathan-shu.md) goes out. Nothing sent (extro-daily).

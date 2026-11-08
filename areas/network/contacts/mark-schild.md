@@ -161,3 +161,5 @@ Why: the 10-07 draft never went out and its "week of October 12" is now in the p
 - 81 words with greeting and sign-off. Gate `--level faculty` (stdin): MASS 8 / SIGNAL 59; only flag ANCHOR (stdin artifact; the anchor is his own 2025-08-29 reply telling Kenneth to book through Compass).
 - Follow-up trigger: no Compass confirmation by Fri 10-23, re-book the next open slot; no second email. At the meeting, the Hult question in Notes still applies.
 - 2026-10-18 — Rewritten by extro (connect queue move `ask_for_intro` for christine-milano). Nothing sent. After sending: `py -3 bin/network/mark_sent.py mark-schild`.
+
+- 2026-11-08: report_back drafted in `connect/drafts/2026-11-08.md` (email plus Compass booking, send Mon 11-09). It supersedes the 10-02 draft above, whose week passed unsent. Thread re-read from the export: he asked Kenneth to book in 2025 and Kenneth never did. Nothing sent (extro-daily).

@@ -5537,3 +5537,11 @@ Queue regenerated 23:40 with the same 8 moves and 23 follow-ups the 04:14 pass a
 - Queue: 8 moves. 5 texts (4 new + 1 fixed); 3 held (amy-hunter: no published hours; ray-brugueras and sadie-owens: no hook, public search empty). Follow-ups: all 23 already staged, no second text.
 - Sourced: 1 (alexander-duerr, finance/analyst). **s-and-t: 0, quota not met.** Luke Tyler and Anastasia Plank (Stillman '22, P&Q) are leads only; they failed the gate on current seat.
 - Part B: 0 (under-delivered: turn budget). Sheet: `connect/drafts/2026-11-07.md`.
+
+## 2026-11-08 extro-daily pass
+
+- Connect queue: 8 moves. 5 new drafts (mark-schild report_back; rob-weitz report_back, conditional on the Viswanathan send; li:jarod-moser, li:jacqui-russo, li:jason-da-silva linkedin_notes). Reviewed with no new text: alexander-duerr (still conditional on Andrew Youngberg), christopher-salvato (re-dated Tue 11-10; hook expires 12-05) and loop-capital-recruiting (first touch already sent 10-27).
+- Followups: 23 due, all already staged on the 11-04 to 11-07 sheets, so no new text. followups_sent = 0 on all 23. Sending is the bottleneck.
+- Sourced (A): 3 new files (jarod-moser s-and-t/unmapped, jacqui-russo finance/vp, jason-da-silva finance/vp). s-and-t junior quota NOT met (0 junior). Rejected: Dave Soltau (Northland, third-party source only) and Frank DeVito (pirate's alumni CRM).
+- Part B: 0 beyond the queue, under-delivered.
+- Drafts: areas/network/connect/drafts/2026-11-08.md. Nothing sent, nothing automated.
