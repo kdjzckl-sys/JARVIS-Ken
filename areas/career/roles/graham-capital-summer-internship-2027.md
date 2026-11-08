@@ -29,7 +29,7 @@ reviewed: "2026-10-09"
 sourced: 2026-10-09
 applied: ""
 revisit: ""
-last_verified: 2026-11-04
+last_verified: 2026-11-08
 resume_as_of: 2026-11-04
 ---
 
@@ -167,3 +167,4 @@ and the non-investment departments.
 - 2026-11-05 08:20 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 packet lines) to match every regenerated PDF ("Expected GPA: 3.8 / 4.0", bin/resume/content.py line 17). packet -> drafted, resume_as_of 2026-11-04. cv_route claims clean for this file.
 - 2026-11-05 08:30 hunter daily: Re-verified: Greenhouse API job 4721074005 live, title unchanged, deadline null (rolling), "minimum cumulative GPA of 3.5" unchanged.
 - 2026-11-06 - Re-verified first-party (Greenhouse API, updated 2026-09-24): live, 'must have completed at least two (2) years of undergraduate studies', 'A minimum cumulative GPA of 3.5'. Rolling, no close stated. Deferred above the cap; next submit after the 11-15/16 closes.
+- 2026-11-08 - Re-verified first-party (Greenhouse API job 4721074005, updated_at 2026-09-24, first_published 2026-09-14): still live, application_deadline null (rolling). Posting text unchanged: 'must have completed at least two (2) years of undergraduate studies', 'A minimum cumulative GPA of 3.5', 'Bachelors, Masters, or PhD candidate'; locations New York, NY and Norwalk, CT; pay '$40/hr to $55/hr'; in-person Mon-Fri. Gate pass, eligible yes, status open unchanged. opens stays 2026-09-14 (the 09-24 date is the posting's last edit, not an open date).

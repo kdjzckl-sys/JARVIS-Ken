@@ -10,7 +10,7 @@ location: "Virtual + bootcamp (US)"
 seat: remote
 seat_note: "virtual + bootcamp"
 opens: ""
-closes: "2026-12-01"
+closes: "2027-01-15"
 date_confidence: "stated"
 score: 66
 score_note: "Class-year match is exact and the Finance track names Sales & Trading as a specialization — MLT is one of the densest pipelines into bank S&T summer analyst seats. Capped because two criteria only Kenneth can answer (US citizenship/PR, and the 'lived experience with inequitable access' criterion) are unconfirmed, and the Finance priority deadline (2026-08-01, guaranteed bootcamp) has passed; the General deadline 2026-12-01 is what's left (Final 2027-01-15)."
@@ -26,7 +26,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-10-07
 applied: ""
-revisit: "2026-11-10"
+revisit: "2026-11-24"
 program: insight
 track_class: markets-scoped
 st_track: "Finance track, Sales & Trading specialization"
@@ -50,3 +50,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 - 2026-10-07 — Citizenship/PR criterion is SATISFIED per Kenneth's career profile (work_authorization: US citizen or permanent resident). The only open eligibility question is the 'lived experience with inequitable access to career-accelerating resources' criterion — his self-assessment, not hunter's.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=markets-scoped (multi-bank pipeline; S&T named as a specialization). Kept at watch. Apply ONLY through: Finance track, Sales & Trading specialization.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (virtual + bootcamp).
+- 2026-11-08 - Re-verify (hunter, mlt.org/career-prep fetched first-party). Deadlines as stated: "August 1, 2026 - Finance Track" (Priority, passed; guaranteed bootcamp spot), "December 1, 2026 - General", "January 15, 2027 - Final". `closes` is now the FINAL date 2027-01-15 (was the General date 2026-12-01); the plan-to date is still 2026-12-01 (General), 23 days out. Eligibility verbatim: "College sophomore graduating in" Fall 2028, Spring 2029, or Summer 2029 (Kenneth: Spring 2029, class year IN); "U.S. citizen or U.S. permanent resident (includes DACA participants)" (satisfied per profile); "Lived experience with inequitable access to career accelerating resources" (Kenneth's self-assessment, hunter will not frame it). Page says Career Prep application is open now but does not say whether Finance track needs a separate application. Page does not specify format/location for the Finance track; program-wide it lists in-person and virtual seminars hosted on corporate partner campuses and spring Industry Bootcamps, so seat=remote is unconfirmed for the in-person parts. No cost mentioned. Not a paid role: program, insight rule exempts pay. Gate: ASK Kenneth on the lived-experience criterion; eligible stays unclear. Status stays watch, packet none until he answers.

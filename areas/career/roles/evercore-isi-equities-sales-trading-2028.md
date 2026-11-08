@@ -33,8 +33,8 @@ ats: "pass (2026-09-12)"
 reviewed: 2026-10-27
 sourced: 2026-09-08
 applied: ""
-revisit: 2026-11-08
-last_verified: 2026-11-04
+revisit: ""
+last_verified: 2026-11-08
 ---
 
 # Evercore ISI — Equities: Sales & Trading Summer Intern Program (2028 cycle)
@@ -454,3 +454,4 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 - 2026-11-06 - GPA wording aligned to the PDF ('Expected GPA: 3.8 / 4.0'): every packet '3.8' now reads 'expected'. No other text changed.
 - 2026-11-07 07:09 hunter daily: cut the short-answer sentence citing the Stillman Exchange (true in content.py, but NOT printed on the S&T PDF this packet attaches; same defect the 10-27 v2 note removed from the letter). Nothing added.
 - 2026-11-07 15:46 hunter re-fire claims scan (pdftotext of the attached `S&T (Evercore ISI).pdf`, plus the generic S&T page): the 07:09 cut missed five more Stillman Exchange claims. Neither PDF prints them. All five are now cut, in the role file and in the queue copy: the 09-12 one-liner's 'and a weekly macro and policy column'; the 'Staff Writer, Stillman Exchange' bullet; 'and a column every week' in the sales-or-trading answer; the market-view answer now builds off the Hall Street Fund healthcare coverage instead of 'the beat you already write on for the Stillman Exchange'; and 'I have a weekly macro and policy column' in the sophomore answer. Nothing was added. WOW Brand '$3M+ in payment processing' checked: it's printed on the tailored PDF. Close is unchanged at 2026-11-15 (re-read 07:09 today).
+- 2026-11-08 hunter scan: re-verified first-party, tal.net opp 3260 rendered (no bot wall). Verbatim: 'Applications open September 9, 2026, and close November 15, 2026'; 'Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029'; 'Expected Base Salary Range: $115,000 - $115,000'; 'Students may submit a maximum of two applications'. Deadline unchanged, eligible yes, gate pass. 7 days. `revisit` cleared: the check it was set for is done; nothing left to revisit before the close. Packet text untouched this pass.

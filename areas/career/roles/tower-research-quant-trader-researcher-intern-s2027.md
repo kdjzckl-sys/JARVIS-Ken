@@ -7,6 +7,9 @@ term: Summer 2027
 class_years: "stated: none — \"Bachelor's, Master's, or PhD student\" · \"Majoring in computer science, mathematics, physics, electrical engineering, or related fields\""
 eligible: yes
 location: New York (also Chicago)
+work_mode: in-person
+pay: paid
+pay_note: "Anticipated New York and Chicago weekly base salary range $3,500-5,700. Benefits include: Housing accommodation"
 seat: nyc
 seat_note: "New York (also Chicago): select New York"
 opens: ""
@@ -30,7 +33,7 @@ reviewed: "2026-09-03"
 sourced: 2026-09-03
 applied: ""
 revisit: 2026-11-15
-last_verified: 2026-11-01
+last_verified: 2026-11-08
 ---
 
 # Tower Research Capital — Quantitative Trader/Researcher Intern - Summer 2027
@@ -158,3 +161,4 @@ claim.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York (also Chicago): select New York).
 - 2026-11-01 20:55 hunter-daily: Greenhouse towerresearchcapital/8024128 re-read: live, 'Quantitative Trader/Researcher Intern - Summer 2027', New York and Chicago, '$3,500-5,700' weekly, unchanged since 2026-08-12. The C++/Linux gap still caps it. Held at watch 68.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (2x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
+- 2026-11-08 hunter (verify batch): Greenhouse boards-api towerresearchcapital/8024128 HTTP 200, still live, "Quantitative Trader/Researcher Intern - Summer 2027", location "New York, Chicago", updated_at 2026-08-12T11:13:16-04:00 (unchanged). No open or close date stated: rolling in effect, date_confidence stated for "none". Eligibility verbatim unchanged: "Bachelor's, Master's, or PhD student" / "Majoring in computer science, mathematics, physics, electrical engineering, or related fields", no class year. Pay verbatim: "Anticipated New York and Chicago weekly base salary range $3,500-5,700"; benefits list "Housing accommodation". Gate: PASS (paid internship, NYC seat, prop/market-making counts as S&T). Held at watch 68: C++/Linux gap, not a rules failure. Packet still drafted-stale (GPA/Stillman reasons above); rebuild is a packet-mode job, not done here.

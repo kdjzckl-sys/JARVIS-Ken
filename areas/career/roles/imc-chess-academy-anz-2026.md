@@ -75,3 +75,4 @@ None in CRM. Not checked further; an ineligible role does not get CRM time.
   KILLED on first read.** First-party retrieved from IMC's own Greenhouse board. Score **0**.
   The path-exists test ran before scoring; this is not a re-surfaced kill.
   **One fetch, zero board additions, and that is the correct outcome for a genuinely bad lead.**
+- 2026-11-08 - Sibling posting checked, NOT filed: IMC '2027 US Chess Academy Interest Form' (Greenhouse job 4974924101, first_published 2026-09-11, updated 2026-11-05). First-party text: prospect-list form only ('you'll be added to our prospect list'), no eligibility, dates, pay, housing or S&T track; Chicago. Not a defined program, so KILLED without its own file. If IMC posts an actual US Chess Academy with dates and eligibility, source it fresh.

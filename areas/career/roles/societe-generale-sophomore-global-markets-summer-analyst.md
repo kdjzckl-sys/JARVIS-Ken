@@ -7,6 +7,9 @@ term: "Summer 2027 edition (closed); Summer 2028 edition expected"
 class_years: "First-party SocGen Americas summer-analyst page states no eligibility. Aggregator/snippet only (not a source): 'graduation date between December 2027 and June 2028… current sophomores are eligible to apply' = class of 2028."
 eligible: "no"
 location: "New York, NY"
+work_mode: unverified
+pay: unverified
+pay_note: "stated: none on first-party page; ~$100,000 is a third-party figure from a 2027 listing, not used"
 seat: nyc
 seat_note: "New York, NY"
 opens: ""
@@ -54,3 +57,5 @@ None — watch; no packet this pass (OUTCRY insight sweep, packets not requested
   edition already ran and closed (all SG offer pages 404; careers.societegenerale.com search is JS-only, not verifiable
   without a browser). Mirror only, not first-party. His next SocGen door is the standard 2028 GM SA (Dec 2028-Jun 2029
   grads), estimated to post around 12-28 (last cycle opened 2025-12-28). The revisit of 12-15 stands; the target is that req.
+
+- 2026-11-08 hunter (verify batch): no Summer 2028 posting exists to verify. americas.societegenerale.com/en/careers/summer-analyst-program/ HTTP 200: describes "Global Markets Internship: 10-week Rotational Program experience within various desks" and states no eligibility, no open date, no deadline, no 2028 edition. careers.societegenerale.com/en/sg_careers_offers_entity/88566 and 88564 HTTP 404. The "estimated 2026-12-late open / 2027-02 close" in the batch candidate comes from an Oct 2026 third-party guide, not a posting: kept as date_confidence estimated, opens/closes left blank. Gate: PASS on location (NYC); pay unverified first-party; nothing to apply to; unchanged watch, revisit 2026-12-15 stands. Not promoted.

@@ -9,11 +9,14 @@ eligible: no                      # KENNETH OVERRIDE 2026-09-03 — applying reg
 location: "New York, NY (posting: \"excited to work in our New York office\"; LinkedIn lists Hybrid)"
 seat: nyc
 seat_note: "New York office"
-opens: 2025-12-24
-closes: ""
-date_confidence: stated
+work_mode: in-person
+pay: paid
+pay_note: "Salary: $110,000; Primary Location Full Time Salary Range: $80,000.00 - $115,000.00 (annual analyst figure; no intern hourly rate stated; $80k/2080h is about $38/hr, over the $20 floor)"
+opens: 2026-11-06
+closes: 2026-11-13
+date_confidence: estimated
 score: 46
-score_note: Class-year-blocked by construction — "graduating in Fall 2027 or Spring 2028" is the class of 2028; Kenneth is May 2029. Everything else is a 10/10 — it IS the compass target, in his city, $110,000 base stated. The page prints "Anticipated Posting Close Date Dec 31, 2025" (nine months past) yet Workday still returns canApply true on 2026-09-03, so the requisition is live and the date is an artifact. His real Citi route this cycle is Early Identification (citi-early-identification.md, opens ~Nov 2026).
+score_note: Class-year-blocked by construction — "graduating in Fall 2027 or Spring 2028" is the class of 2028; Kenneth is May 2029. Everything else is a 10/10 — it IS the compass target, in his city, $110,000 base stated. REPOSTED 2026-11-06 (Workday startDate 2026-11-06, earlier 2025-12-24); the page now prints "Anticipated Posting Close Date: Nov 13, 2026" - ESTIMATED, because Citi labels it "anticipated". His real Citi route this cycle is Early Identification (citi-early-identification.md, opens ~Nov 2026).
 apply_url: https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Markets---Sales-and-Trading--Summer-Analyst--New-York-City---US--2027_25928736
 source_urls:
   - https://jobs.citi.com/job/new-york/markets-sales-and-trading-summer-analyst-new-york-city-us-2027/287/89809477504
@@ -61,9 +64,17 @@ lottery ticket; Early ID is the door with his name on it.
 | Location | New York office | Hoboken | yes |
 | Work auth | not stated on the page; Workday will ask | Authorized yes / sponsorship no (profile.yml) | yes |
 
-Deadline: the page prints *"Anticipated Posting Close Date: Dec 31, 2025."* That date is nine
-months past and the Workday JSON returns `endDate: None, canApply: true` on 2026-09-03. Recorded as
-`closes: ""` — live until pulled, no stated close that can be planned around.
+Deadline (re-verified 2026-11-08, Workday CXS JSON): the posting now prints *"Anticipated Posting
+Close Date: Nov 13, 2026"*, `startDate: 2026-11-06`, `postedOn: "Posted Yesterday"`, `endDate: None`,
+`canApply: true`. **5 days remain.** Recorded `closes: 2026-11-13`, `date_confidence: estimated`
+because Citi words it "anticipated" and Workday carries no hard end date; a Markets SA req can
+close early once the volume lands, so treat Nov 13 as the latest, not the plan. Eligibility text
+re-read verbatim 2026-11-08, unchanged: *"You are currently pursuing a Bachelor's degree (graduating
+in Fall 2027 or Spring 2028)"*, *"You currently maintain a GPA of 3.3 or above"*.
+
+**Packet is still `drafted-stale`** (cites Stillman Exchange, which the attached S&T page does not
+carry). It must be rebuilt, ATS-checked and reviewed before it is paste-ready; with 5 days left that
+is the first action on this role.
 
 ## Referral path
 
@@ -162,3 +173,4 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 - 2026-10-08 - packet: drafted-stale (cv_route claims: cites Stillman Exchange, not on the S&T page). Score 46, not queue-eligible; not rebuilt.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York office).
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines). Stays drafted-stale: still cites Stillman Exchange (not on the attached page).
+- 2026-11-08 - hunter re-verify (Workday CXS JSON, first-party): REPOSTED, startDate 2026-11-06, postedOn "Posted Yesterday", canApply true. Posting now prints "Anticipated Posting Close Date: Nov 13, 2026" (was Dec 31, 2025). closes: "" -> 2026-11-13, date_confidence estimated (5 days out). opens 2025-12-24 -> 2026-11-06. Eligibility verbatim unchanged (Fall 2027 or Spring 2028, GPA 3.3), eligible: no, Kenneth override stands. Pay re-read: Salary $110,000, range $80,000-$115,000, so paid; added pay/work_mode fields. Packet remains drafted-stale (Stillman), not rebuilt this step. Sister req 25928747 (Markets Quantitative Analysis SA NYC) stale: its close was Dec 29, 2025, not tracked.
