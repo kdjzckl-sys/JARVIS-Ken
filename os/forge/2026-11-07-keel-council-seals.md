@@ -19,3 +19,4 @@ Each vote file is hashed, moved byte-exact into .sealed-2026-11-07/, and re-hash
 **Cross-read key (never shown to seats):** A=hoffman, B=jobs, C=thiel, D=musk, E=graham, F=andreessen, G=bezos
 
 **2026-11-07 19:25** all seven v2 round-1 files unsealed together, re-hashed against their seal-time values: 7/7 equal.
+| r2-graham.md | 2026-11-07 19:33:34 | c9852b86395bef42fbba49054148e937f73a8faea006ae6ad38d8ef309b63db7 | c9852b86395bef42fbba49054148e937f73a8faea006ae6ad38d8ef309b63db7 | yes |
