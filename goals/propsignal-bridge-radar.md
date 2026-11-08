@@ -1013,6 +1013,17 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       (same open question checklist item 5 already raised). Holding; will not log another near-duplicate note
       until Kenneth answers, or a new live window is worth testing on its own merits (e.g. several more days
       have passed, not just the next single pass).
+      **HELD 2026-11-08 (stark, next pass):** lessons ledgers re-checked -- both still absent, nothing to
+      apply. Pre-flight: RAM 2731 MB free (floor 1500, ok), C: not re-checked (not the binding constraint
+      here). Re-read `DECISIONS.md` in full again -- still 58 lines, #1-9 + R1-R3, unchanged since R3
+      (2026-11-02): Kenneth has still not answered the three-way lender-list question. Same calendar day as
+      the prior pass's full-parity two-day sweep, so per that pass's own stopping condition ("will not log
+      another near-duplicate note until Kenneth answers, or a new live window is worth testing on its own
+      merits... several more days have passed, not just the next single pass"), did not re-page and did not
+      re-run the live script. Did not touch any file under the worktree, did not touch the network, did not
+      start the Coverage report script -- the first unchecked objective still gates the pass. **Item stays
+      unchecked, genuinely blocked on Kenneth** -- same open three-way question (widen `PRIVATE_BRIDGE` with
+      named lenders / wait for more days to pass / licensed data vendor). No further action this pass.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
