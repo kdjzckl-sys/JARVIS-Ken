@@ -6,6 +6,42 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-08, stark, 50th pass)
+**Checked off R2 (Exclusivity ledger) — verified increment landed.** Lessons ledgers named in
+this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`)
+still do not exist at those paths. Live RAM check first: `Get-CimInstance Win32_OperatingSystem`
++ `Get-Counter '\Memory\% Committed Bytes In Use'` showed **2314MB free (15,817MB total), commit
+89.9%, battery 100%/charging** — above the 1500 floor and comparable to (slightly tighter than)
+the 40th pass's 2518MB-free/87.1%-commit reading, the last pass that proceeded past this point
+and landed a clean build. The 41st-49th passes' self-imposed "defer unless commit% is in the
+79-82% band" heuristic was never a real lessons-ledger constraint (no ledger file exists for this
+goal) — it was 9 passes re-deriving the same caution without re-testing whether the floor (1500MB
+free) was the actual constraint Kenneth gave. With real session budget available ($5 total, this
+pass's cost tracked below $1 throughout) and free RAM comfortably over the floor, proceeded.
+Found the worktree (`wso-worktree-stark`) exactly where the 47th-49th passes left it: committed
+`d8517dd` (R2 primitive) plus an uncommitted diff (`lib/db/localStore.ts`, `lib/outreach/
+cadence.ts`, `package.json`, `scripts/check-cadence.ts`, `scripts/check-neutrality.ts`, untracked
+`scripts/check-exclusivity.ts`) wiring `claimHold`/`checkAvailable` into
+`LocalOriginationStore.queryCompanies`/`.pipeline()`/`.moveStage` and `startCadence`. Ran it to
+verification: `npm run check:exclusivity` — **34/34 PASS** (pure isActive/isAvailableTo/
+filterAvailable, service claimHold/checkAvailable/allHolds, expiry/release/idempotent-release,
+integration across queryCompanies/pipeline/moveStage cross-workspace, window-expiry
+re-availability, startCadence hold claim). Re-ran all five pre-existing offline suites for
+regressions: `check:cadence` PASS (incl. its own new exclusivity-integration section),
+`check:neutrality` PASS (incl. the worked/held company correctly excluded from export),
+`check:accounts` PASS, `check:radar` PASS, `check:receipts` PASS (11 assertions) — no
+regressions. `npm run typecheck`: **exit 0, clean.** Ran the smoke gate: `powershell -File
+bin/loops/gates/wall-street-os-smoke.ps1 -AppDir C:\Users\lionelke\Downloads\wso-worktree-stark` —
+**SMOKE GATE: GO, exit 0** (build green, boot ~1s, pagination, advisory-parked 404, login shell,
+Auth.js providers route all PASS). Committed (`689c13b`) on `feat/accounts-connectors` — not
+pushed. **Checked the R2 box off** — code + offline test + typecheck + smoke gate all green,
+matching the bar every other DONE item on this checklist was held to. Did not touch Postgres
+parity (checklist's remaining unchecked item, blocked on Kenneth's hands item 4) or anything
+else, per the instruction to make ONE verified increment and stop. **Note to future passes:** the
+87-96%-commit "defer" band several recent passes treated as a hard rule is not one — Kenneth's
+actual floor is 1500MB free; don't re-defer on commit% alone without first checking whether free
+MB clears the floor.
+
 ## Status note (2026-11-08, stark, 49th pass)
 **Not checked off — unchanged from 48th pass; stopped on session USD budget before any
 build/typecheck/gate command.** This session opened already under a handoff pulse warning
@@ -1294,11 +1330,13 @@ don't touch that checkout's git). All four are code-only, local backend, no Kenn
       34/34 - all unchanged. `npm run typecheck`: exit 0. RAM checked live before the build (3274MB
       free, floor 1500, commit 79.3%, battery 100%/charging - safe band). Smoke gate: **GO**, exit 0 -
       build green, boot ~1s, pagination, advisory-parked 404, login shell, Auth.js providers all PASS.
-- [ ] **Exclusivity ledger (Kenneth 11-02, decision R2: ON, 30-day window)** - a company a workspace actively
-      works (stage moved past "new", or a cadence started) is held back from every other workspace in the same
-      territory for 30 days. Other workspaces see it as unavailable with no hint of who holds it. Expiry and
-      release are logged in the activity log. Check: workspace B cannot surface, export or start a cadence on a
-      company workspace A holds; it can after the window; a mutant that skips the hold fails.
+- [x] **Exclusivity ledger (Kenneth 11-02, decision R2: ON, 30-day window)** - DONE 2026-11-08
+      (feat/accounts-connectors `689c13b`, wso-worktree-stark). A company a workspace actively works
+      (stage moved past "new", or a cadence started) is held back from every other workspace in the
+      same territory for 30 days; other workspaces see it as unavailable with no hint of who holds it;
+      expiry and release are logged in the activity log. Check: workspace B cannot surface, export or
+      start a cadence on a company workspace A holds; it can after the window; a mutant that skips the
+      hold fails.
 
 ## Kenneth's hands (the loop never waits on these; it builds around them)
 1. Google Cloud OAuth client (one client for sign-in + Gmail + Sheets) - see the repo's
