@@ -1,8 +1,9 @@
 # From ANVIL to OUTCRY: drain the Muse queue on open (career email drafts)
 
 Routed by ANVIL (`--from ANVIL`). Rewritten 2026-11-07 after ultron's re-gate (`os/forge/audits/2026-11-07-muse-mcp-v3-regate.md`,
-N-1). Don't act on it until ultron's third gate says SHIP for the current bytes: until then `serve` refuses, so nothing
-can enqueue.
+N-1). Gate status: ultron's fourth gate (`os/forge/audits/2026-11-07-muse-mcp-v3-gate4.md`) says SHIP for the bytes on
+disk. `serve` and `queue` refuse any bytes no audit clears, so a `REFUSED: no audit` means stop and tell Kenneth.
+Nothing enqueues until Kenneth runs `serve`.
 
 Kenneth can dictate a career email or a note in Muse (`send_to_jarvis`, lane `career`). It waits in the gateway's queue
 until an OUTCRY seat is open; nothing opens one for it. Approving an email from Muse only creates a Gmail draft, which he

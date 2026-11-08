@@ -21,6 +21,10 @@ one ledger line and one Vision topic, in that file's last section. Copy them the
 **Added later still:** ultron's third gate (`os/forge/audits/2026-11-07-muse-mcp-v3-gate3.md`, SHIP) has one ledger line,
 under "Ledger lines". It supersedes the re-gate's N-1 open risk. Copy it the same way.
 
+**Last, gate 4** (`os/forge/audits/2026-11-07-muse-mcp-v3-gate4.md`, SHIP): its section "For the parent to route
+(ledger / Vision)" has two lines for `areas/learning/security-ledger.md` § Ruled-out false positives, and nothing for
+Confirmed or Open risks or Vision. Copy them the same way, verbatim from that file.
+
 ## Known
 - These are facts about open findings in ANVIL's code (`os/forge/muse-mcp/server.py`), not decisions. They close when
   ultron's re-gate says SHIP.

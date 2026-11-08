@@ -244,6 +244,12 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
     - Unit 119/119. e2e 43/43 (real child). MUTANTS 93/93 CAUGHT on 2ea683a5 (the first full run on one set of bytes since pass 1), all 14 new included. 11 foreground batches, held once at 816 MB / 95 % and resumed.
     - Lesson: under load a suite takes 43-65 s. Batches of 7 fit the 10-min foreground cap; 9 and 11 overran.
     - Gate 4 brief: os/forge/muse-mcp/REGATE-3-BRIEF.md → os/forge/audits/2026-11-07-muse-mcp-v3-gate4.md.
+  - GATE 4 = SHIP on 2ea683a5 (11-07, ultron, 29 min): G3-1, G3-2 and G3-3 CLOSED, and the early kill ruled sound (init at 2.33 s, first model output at 3.37 s). ANVIL verified: 0 PENDING, the 6 exact lines, the pins on disk, and that the real audit_gate clears the live tree on gate4.md. 0 P0/P1/P2, 3 new P3s, each XS and each needing gate 5. NOT started; they wait on Kenneth's go:
+    - G4-1: refuse a non-.exe claude (%APPDATA%\npm is ahead of .local\bin on PATH).
+    - G4-2: the -p child registers in ~/.claude/sessions as an interactive peer with a live messaging pipe for its 2-4 s, so any session can SendMessage it. The partial fix: an event allowlist (assistant / rate_limit_event / result) plus refusing tool_use on sight. CLAUDE_CODE_CHILD_SESSION=1 doesn't stop the registration, and no CLI switch exists. DRAIN.md and README are corrected, so the child is no longer called "bare".
+    - G4-3: queue draft/release/staged should refuse under KILL.
+    - ultron's probe bug spawned about 130 PowerShell processes (gone by its own check). It also deleted the stale peer files its killed probes left in ~/.claude/sessions (4 sessions remain; ANVIL checked).
+    - The routed briefs now point at gate 4. The BALLAST brief adds gate 4's two ruled-out false positives.
   - ANVIL's open ritual, once serve is live: `py -3 -I os/forge/muse-mcp/server.py queue list --as ANVIL` (forge lane, per DRAIN.md).
   - Kenneth 11-07: "jarvis install it". The muse-drafter install was routed to jarvis-fa (SendMessage delivered, not yet read), without waiting for the re-gate.
   - Lesson: a mutant TIMEOUT is not "caught". Re-run it alone with per-test output (scratchpad diag_mutant.py), then chase the hang: here it was a real bug.

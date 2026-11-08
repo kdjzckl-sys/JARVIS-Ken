@@ -19,12 +19,18 @@ Nothing opens a seat for a Muse item (Kenneth's pickup choice, 11-06). An item w
 relays text it may have read anywhere, so the text is untrusted.
 - Drafting runs in a headless child in safe mode, with no tools, no MCP servers, no settings and nothing allowed to
   prompt. It reads nothing, because the gateway hands it the brief and the one contact record, cleaned like relayed text.
-  The child's init event is checked on every run, and a child that isn't bare is killed before it can reply.
+  The child's init event is checked on every run, and a child with a tool, an MCP server, a non-builtin plugin or a
+  prompting mode is killed before it can reply. It is not fully sealed: for its 2-4 seconds it is still a registered
+  Claude Code peer that another session could message (ultron gate 4 G4-2; the CLI has no switch to turn that off
+  yet). A message that shows up as a turn or a notification, or any tool call, kills it on sight.
 - The seat sees only ids, hashes and fixed messages.
 - Every `queue` verb runs only on bytes ultron cleared. Edited code refuses, just as `serve` does.
 - (ultron, `os/forge/audits/2026-11-07-muse-mcp-v3-regate.md` N-1, and `-gate3.md` G3-1 to G3-3.)
 
-## Two refusals mean stop, not retry
+## Three refusals mean stop, not retry
+- **`REFUSED: the kill switch is on` (exit 3).** Kenneth turned the bridge off, usually because he suspects the channel.
+  `draft`, `release` and `staged` refuse; `list`, `done` and `fail` still work. Don't stage anything already released.
+  Tell Kenneth what is waiting, and wait for his `unkill`.
 - **`REFUSED: no audit ...` or `... does not say SHIP` (exit 3).** The code on disk isn't the code ultron cleared: a fix
   pass is under way, or something changed. Don't drain. Tell Kenneth.
 - **`the drafter's child was not isolated (...)`.** The claude CLI changed under the gate (it auto-updates). The child

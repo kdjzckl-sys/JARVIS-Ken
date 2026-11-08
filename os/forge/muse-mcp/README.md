@@ -54,7 +54,8 @@ serve without names).
 4. `py -3 -I os/forge/muse-mcp/server.py serve` (port 3391; `MUSE_MCP_PORT` to change).
 5. Public HTTPS: Muse runs on Meta's cloud, so it needs a tunnel, e.g. Tailscale Funnel to `http://127.0.0.1:3391`. Exposing a public endpoint is Kenneth's command.
 6. In Muse: add the URL plus the `Authorization: Bearer <token>` header. Third-party write-ups say Muse Code takes MCP servers in a settings file and the consumer app builds its own connectors. Unverified against Meta's docs.
-7. Off: `server.py kill`, then take the tunnel down.
+7. Off: `server.py kill`, then take the tunnel down. `kill` stops Muse (503) and the seat side too: `queue draft`,
+   `release` and `staged` refuse until `unkill` (gate 4 G4-3).
 
 Widening `scope.json` is a change ultron re-gates, and the pin gate refuses to serve it until ultron has. The hard deny list can only be widened by editing code, which ultron also re-gates.
 
@@ -67,6 +68,11 @@ OS's").
   - Its stream-json init event must come first and show no tools, no MCP servers, only `@builtin` plugins and
     `dontAsk`. It is checked on every run, so a CLI auto-update can't undo it silently. A child that fails is killed
     before it replies (gate 3 G3-1).
+  - Not fully sealed: for its 2-4 s the child is still a registered Claude Code peer, with a messaging pipe another
+    session could write to (gate 4 G4-2). The CLI has no switch to turn that off yet. What the gateway can do, it
+    does: after the init only `assistant`, `rate_limit_event` and `result` events are accepted. An injected turn, a
+    notification, any new event type or a tool call kills the child on sight. A message folded silently into the
+    turn can't be seen. The command must be the native `claude.exe` (G4-1).
   - The brief and the one contact record (`areas/network/contacts/<client_ref>.md`) go to it on stdin. The record is
     cleaned like relayed text first (NFKC, the invisible strip, fence forgery; G3-2). The child reads nothing.
   - Its reply must be `TO / SUBJECT / BODY` or `FAIL`, and every recipient must appear in that record.

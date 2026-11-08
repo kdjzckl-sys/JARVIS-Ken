@@ -845,6 +845,13 @@ def drafter_system_prompt() -> str:
         raise ChannelError("the drafter's prompt file is missing") from None
 
 
+# What the real child emits after its init (11-07, CLI 2.1.319, ANVIL's probe and ultron's gate-4 timeline). Anything
+# else refuses until a re-gate names it (ultron gate 4 G4-2): for its 2-4 s the child is still a registered Claude Code
+# peer with a live messaging pipe, and the CLI has no switch to turn that off. A message that surfaces in the stream as
+# a turn or a notification is refused on sight. One folded silently into the turn can't be seen here (open, CLI-side).
+_CHILD_EVENTS = ("assistant", "rate_limit_event", "result")
+
+
 def _init_problem(ev: dict) -> str | None:
     """Why the child's init event fails the isolation attestation, or None (ultron gate 3 G3-1). The flags ask for
     isolation; this checks the child actually got it, on EVERY run, so a CLI update that brings back a tool, an MCP
@@ -905,6 +912,12 @@ def _drain_child(proc, prompt: str) -> str:
                 init = ev
             elif is_init:
                 raise ChannelError("the drafter's child started a second session; refused")
+            elif ev.get("type") not in _CHILD_EVENTS:  # an injected user turn, a notification, anything new (G4-2)
+                raise ChannelError("the drafter's child emitted an unexpected event; refused")
+            elif ev.get("type") == "assistant" and any(
+                    isinstance(b, dict) and b.get("type") == "tool_use"
+                    for b in ((ev.get("message") or {}).get("content") or [])):
+                raise ChannelError("the drafter's child tried to use a tool; refused")
             elif ev.get("type") == "result":
                 j = ev
         proc.wait()
@@ -934,6 +947,10 @@ def run_drafter(system: str, prompt: str) -> str:
     exe = shutil.which("claude")
     if not exe:
         raise ChannelError("the drafter is unavailable (the claude CLI is not on PATH)")
+    # Only the native binary (ultron gate 4 G4-1). A global npm install puts claude.cmd ahead of .local\bin on this
+    # PATH: kill() would then stop cmd.exe while the real CLI ran on, and cmd.exe would re-parse the argv.
+    if Path(exe).suffix.lower() != ".exe":
+        raise ChannelError("the drafter is unavailable (the claude on PATH is not the native executable); refused")
     with tempfile.TemporaryDirectory(prefix="muse-drafter-") as d:
         mcp = Path(d) / "mcp.json"
         mcp.write_text('{"mcpServers": {}}', encoding="utf-8")
@@ -2183,6 +2200,11 @@ def cmd_queue(argv: list[str]) -> int:
         cleared, why = None, f"could not hash the files to pin ({type(e).__name__})"
     if cleared is None:
         print(f"REFUSED: {why}. The queue runs only audited bytes; stop draining and tell Kenneth.", file=sys.stderr)
+        return 3
+    # The kill switch stops the seat side too (ultron gate 4 G4-3): Kenneth hits it when he suspects the channel, so
+    # nothing drafts from queued relayed text and nothing is staged. list / done / fail still work, to clear the queue.
+    if killed() and a.sub in ("draft", "release", "staged"):
+        print("REFUSED: the kill switch is on. Nothing drafts or stages until Kenneth runs unkill.", file=sys.stderr)
         return 3
     try:
         ch = Channel(proposal_store=load_proposal_store(path=store_p) if store_p is not None else None)

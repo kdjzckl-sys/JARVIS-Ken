@@ -358,6 +358,11 @@ def main() -> int:
               f"codes={set(codes)} lines={n401}")
         subprocess.run([sys.executable, "-I", str(SERVER), "kill"], env=seat_env, capture_output=True, timeout=30)
         c_, _ = m.rpc("ping")
+        kq = seat("draft", "t20261106151230a1b2c3", "--as", "TORQUE")
+        kl = seat("list", "--as", "TORQUE")
+        check("A8 kill switch stops the seat side too (gate 4 G4-3): draft refused, list still works",
+              kq.returncode == 3 and "kill switch is on" in kq.stderr and kl.returncode == 0,
+              f"{kq.returncode} {kq.stderr[:160]} / list {kl.returncode}")
         subprocess.run([sys.executable, "-I", str(SERVER), "unkill"], env=seat_env, capture_output=True, timeout=30)
         c2, _ = m.rpc("ping")
         check("A8 kill switch: 503 at once, back on unkill", c_ == 503 and c2 == 200, f"{c_}/{c2}")

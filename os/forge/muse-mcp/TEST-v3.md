@@ -105,10 +105,18 @@ The real `audit_gate` cleared server.py `c3fb02f1`. The fixes are recorded in `F
 `DRAIN.md`.
 
 **Then the P3 pass (Kenneth: "finish the mutants & land the p3").** G3-1, G3-2 and G3-3 are landed (FIXPASS §Pass 3), so
-server.py is now `2ea683a5`. Its evidence: unit 119/119, e2e 43/43 on the real child, mutants 93/93. Gate 3's SHIP
-doesn't cover these bytes, so `serve` and `queue` refuse until gate 4 (`REGATE-3-BRIEF.md`, writing
-`os/forge/audits/2026-11-07-muse-mcp-v3-gate4.md`) says SHIP. Kenneth's steps (2 below) don't wait on it; only `serve`
-does.
+server.py is now `2ea683a5`. Its evidence: unit 119/119, e2e 43/43 on the real child, mutants 93/93.
+**Gate 4 = SHIP** on `2ea683a5` (`os/forge/audits/2026-11-07-muse-mcp-v3-gate4.md`): G3-1, G3-2 and G3-3 CLOSED, and the
+early kill ruled sound. ANVIL verified the six exact lines, the pins against disk, and that the real `audit_gate` clears
+the live tree on that file.
+
+Three new P3s are open, each XS, and each would need gate 5:
+- G4-1: refuse a `claude` that isn't the native `.exe`. A global npm install would put `claude.cmd` first on PATH.
+- G4-2: the child is a registered peer with a messaging pipe for its 2-4 s. The partial fix is an event allowlist plus
+  refusing a tool call on sight; the full fix waits on a CLI switch. The docs are already corrected.
+- G4-3: `queue draft`, `release` and `staged` should refuse under `KILL`.
+
+Next are Kenneth's steps (2 below).
 1. ultron audits the whole surface into `os/forge/audits/`, with `server.py` and `scope.json` pinned by sha256 (decision
    condition 5). stark never self-certifies, and neither does ANVIL.
 2. Kenneth, before the token: the Muse training opt-out OFF with a screenshot; the echo-endpoint test; disable node key expiry

@@ -169,6 +169,14 @@ MUTANTS = [
      "        text = clean_text(text, None)\n        if len(text) > RECORD_MAX:", "        if len(text) > RECORD_MAX:"),
     ("p2b", "the record cap isn't re-checked after cleaning", "        if len(text) > RECORD_MAX:\n", "        if False:\n"),
     ("p3", "the seat-side queue skips the audit gate", "    if cleared is None:\n", "    if False:\n"),
+    # gate 4 P3s (os/forge/audits/2026-11-07-muse-mcp-v3-gate4.md): G4-1 native exe, G4-2 event allowlist, G4-3 kill
+    ("q1", "a claude shim (.cmd) is launched", 'if Path(exe).suffix.lower() != ".exe":', "if False:"),
+    ("q2a", "unexpected stream events are ignored", 'elif ev.get("type") not in _CHILD_EVENTS:', "elif False:"),
+    ("q2b", "a tool call in the stream is ignored", 'elif ev.get("type") == "assistant" and any(', "elif False and any("),
+    ("q3a", "the kill switch doesn't stop the seat side", 'if killed() and a.sub in ("draft", "release", "staged"):',
+     "if False:"),
+    ("q3b", "the kill switch stops drafting only", 'if killed() and a.sub in ("draft", "release", "staged"):',
+     'if killed() and a.sub in ("draft",):'),
 ]
 NEW_1107 = ["c01", "c41", "g1a", "g1b", "g1c", "g1d", "g1e", "a1", "a2", "a3", "b1", "cx1", "cx2", "d1", "d2", "d3", "e1",
             "f1", "sd1", "sd2", "f3", "lk1", "lk2"]
