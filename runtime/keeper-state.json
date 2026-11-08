@@ -1,21 +1,18 @@
 {
  "kept": {
   "OUTCRY": {
-   "pid": 22380,
-   "start": "2026-11-05T18:43:36",
-   "shellPid": 22096,
-   "shellStart": "2026-11-05T18:43:34",
+   "pid": 5596,
+   "start": "2026-11-08T00:41:50",
+   "shellPid": null,
+   "shellStart": null,
    "type": "seat",
    "agent": "outcry",
    "os": "career",
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\career\\walls.settings.json",
-   "remote": false,
-   "sessionId": "a82d7b4f-aa90-4c55-b7a3-d98099619c3e",
-   "state": "held",
-   "lastSeen": "2026-11-05T19:05:33",
-   "diedAround": "2026-11-05T19:05:33",
-   "cause": "exited",
-   "revivedAt": "2026-11-05T19:07:26"
+   "remote": true,
+   "sessionId": "0573707e-3665-447d-820d-f01bd15982d1",
+   "state": "alive",
+   "lastSeen": "2026-11-08T00:55:33"
   },
   "ANVIL": {
    "pid": 45076,
@@ -29,7 +26,7 @@
    "remote": true,
    "sessionId": "b9680e20-44aa-45e6-ba17-fe17bb16972e",
    "state": "alive",
-   "lastSeen": "2026-11-08T00:41:31"
+   "lastSeen": "2026-11-08T00:55:33"
   },
   "TORQUE": {
    "pid": 19696,
@@ -75,7 +72,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-fa",
    "state": "alive",
-   "lastSeen": "2026-11-08T00:41:31"
+   "lastSeen": "2026-11-08T00:55:33"
   },
   "ANVIL-KEEL": {
    "pid": 45876,
@@ -89,7 +86,7 @@
    "remote": true,
    "sessionId": "df4e0a6e-2835-4a6c-87cd-3f157fed46ce",
    "state": "alive",
-   "lastSeen": "2026-11-08T00:41:31"
+   "lastSeen": "2026-11-08T00:55:33"
   }
  },
  "history": {
@@ -130,5 +127,5 @@
   "ed79332a-b244-4756-9afe-d1a304e1245a",
   "0620055d-ec87-4724-b0ff-b524801c4e1f"
  ],
- "lastTick": "2026-11-08T00:41:31"
+ "lastTick": "2026-11-08T00:55:33"
 }

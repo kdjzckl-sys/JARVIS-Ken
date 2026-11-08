@@ -1,0 +1,15 @@
+# Exact pins with sha256 wheel hashes (vision research 2026-11-08, read from the PyPI JSON API; OSV: 0 vulns each).
+# Wheel hashes only, so pip never builds an sdist.
+#
+# NOT INSTALLABLE YET, deliberately. The transitive closure is not locked, and ultron's supply-chain review adds it
+# here at == with --hash before anything is installed. Pending: httpx2 (candidate 2.16.0, first on PyPI 2026-05-11),
+# httpcore2, truststore, starlette, uvicorn, sse-starlette, pydantic, pyjwt[crypto], anyio, python-multipart,
+# jsonschema, opentelemetry-api, pywin32.
+#
+# After that review, install only into the venv outside the repo, never into global Python:
+#   %LOCALAPPDATA%/jarvis/general-mcp-connector/venv/Scripts/python.exe -m pip install --require-hashes --no-deps -r requirements.txt
+# Python 3.11 or later (httpx2 requires it).
+mcp==2.3.0 --hash=sha256:dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377
+mcp-types==2.3.0 --hash=sha256:968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d
+anthropic==2.6.0 --hash=sha256:4325cdf9346fa29183674b6ee6289ebad5b2b0a935758f7350fa504032da1d9b
+python-dotenv==1.2.4 --hash=sha256:42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc

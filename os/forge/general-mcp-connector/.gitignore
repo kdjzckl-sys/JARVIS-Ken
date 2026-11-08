@@ -1,0 +1,16 @@
+# Nested ignore for the forge build (P1-2). The root .gitignore covers only .env and .env.local, and the
+# auto-commit hook stages everything else in this folder every turn.
+.env*
+!.env.example
+*.env
+secrets*
+*.pem
+*.key
+.venv/
+venv/
+__pycache__/
+*.pyc
+workspace/
+workspace/*
+*.jsonl
+*.log

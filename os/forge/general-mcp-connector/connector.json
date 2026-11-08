@@ -1,0 +1,100 @@
+{
+  "note": "Loaded once at start and validated: GET only, loopback http only, token_env empty or CONNECTOR_<APP>_TOKEN. Wired per stark's app map 2026-11-08; every wired slot is LOCAL DEV, read-only. Wiring this server into any client is Kenneth's call after ultron's gate.",
+  "apps": {
+    "dealflow_os": {
+      "note": "Wall Street OS (repo wall-street-os), local dev only: npm run dev -- -p 3002, open local mode (no OAuth env). Class A: companies and pipeline carry the live deal book.",
+      "base_url": "http://127.0.0.1:3002",
+      "token_env": "",
+      "actions": {
+        "health": {"method": "GET", "path": "/api/health", "note": "Liveness only, no data."},
+        "companies": {
+          "method": "GET",
+          "path": "/api/companies",
+          "note": "Paginated company book. Class A.",
+          "params": {
+            "search": {"max": 120},
+            "sector": {"max": 60},
+            "stage": {"max": 40},
+            "page": {"int": [1, 1000]},
+            "pageSize": {"int": [5, 50]}
+          }
+        },
+        "pipeline": {"method": "GET", "path": "/api/pipeline", "note": "CRM pipeline columns. Class A."},
+        "rollup_heat": {"method": "GET", "path": "/api/rollup/heat", "note": "Roll-up heat detector."},
+        "learn_report": {"method": "GET", "path": "/api/learn/report", "note": "Calibration and staged-weight readout."},
+        "market_prior": {
+          "method": "GET",
+          "path": "/api/learn/market",
+          "note": "SBA FOIA market prior. Returns 503 until the prior is built.",
+          "params": {
+            "sector": {"max": 60},
+            "states": {"max": 180},
+            "by": {"enum": ["density", "growth", "dealSize"]}
+          }
+        }
+      }
+    },
+    "intent_os": {
+      "note": "Placeholder. App map: no HTTP API exists (intent scores are a file). Reaching it means a dedicated read-only file adapter through ultron, not an entry here.",
+      "base_url": "https://intent.example.invalid",
+      "token_env": "",
+      "actions": {
+        "health": {"method": "GET", "path": "/health"}
+      }
+    },
+    "propsignal_ai": {
+      "note": "PropSignal FastAPI (repo Prop-Signal-AI), local dev only. Reference data only, no tenant rows. Every POST spends LLM or RentCast budget and is not wired.",
+      "base_url": "http://127.0.0.1:8000",
+      "token_env": "",
+      "actions": {
+        "health": {"method": "GET", "path": "/healthz", "note": "ok, llm_backend, auth_configured."},
+        "partners": {"method": "GET", "path": "/partners", "note": "Partner catalog flags."},
+        "research_sources": {"method": "GET", "path": "/research/sources", "note": "Static pre-MLS source catalog."}
+      }
+    },
+    "distressbuild": {
+      "note": "Placeholder. App map: no product exists; distress-signal reads belong to propsignal_ai.",
+      "base_url": "https://distressbuild.example.invalid",
+      "token_env": "",
+      "actions": {
+        "health": {"method": "GET", "path": "/health"}
+      }
+    },
+    "alt_ego": {
+      "note": "Alt. Ego Express backend (repo Alt.-Ego-), local dev only, catalog only. Never a per-user or admin route.",
+      "base_url": "http://127.0.0.1:3000",
+      "token_env": "",
+      "actions": {
+        "health": {"method": "GET", "path": "/api/health", "note": "Provider, model name and booleans; no key values."},
+        "courses_health": {"method": "GET", "path": "/api/courses/health", "note": "Cache and scraper status; no outbound fetch."},
+        "native_courses": {"method": "GET", "path": "/api/native-courses/all", "note": "Published native course catalog."},
+        "native_courses_match": {
+          "method": "GET",
+          "path": "/api/native-courses/match",
+          "note": "Catalog filtered by chart inputs; missing filters match all.",
+          "params": {
+            "archetype": {"max": 40},
+            "shadow": {"max": 40},
+            "life_phase": {"max": 40},
+            "category": {"max": 40}
+          }
+        }
+      }
+    },
+    "auctus_ops": {
+      "note": "JARVIS cockpit (jarvis-ui/apps/web), local only. The cockpit has no auth, so this allowlist is the whole boundary: one Class C read, nothing else. Ultron gates this slot specifically.",
+      "base_url": "http://127.0.0.1:3001",
+      "token_env": "",
+      "actions": {
+        "torque_status": {
+          "method": "GET",
+          "path": "/api/os",
+          "note": "OS manifest plus 30-day fleet health. Class C.",
+          "params": {
+            "id": {"enum": ["auctus", "torque"]}
+          }
+        }
+      }
+    }
+  }
+}
