@@ -2707,7 +2707,7 @@ Note: the Alumni Leaders entry "Brian Fitzpatrick, M.B.A. '03, President and CEO
 | Name | What we have | Missing / why held | Source |
 |---|---|---|---|
 | **Michael R. Godeanu** | President/owner, **Luxe Capital Management Inc.** (Elizabeth, NJ), founded 2024. **"Seton Hall University, B.S. Business Management, Minor Legal Studies - 2015": PRINTED.** IAPD CRD 6670884, active 6/30/2025 | **Seat unproven:** $0 AUM reported as of 4/28/2025. The only filed email is a personal gmail, which no draft ever uses | ADV `BRCHR_VRSN_ID=978245` (2B 5/16/2025), `982240` (6/18/2025) |
-| **James Pacilio** | CEO, **Kingsbridge Advisors** (Fair Lawn, NJ). **"Seton Hall University, Bachelor of Science, Economics, 1974": PRINTED** in his 2B (YOB 1951) | Current IAPD registration not re-read this run. Re-read it and he promotes | `BRCHR_VRSN_ID=1016509` |
+| ~~**James Pacilio**~~ **PROMOTED to pipeline.md 2026-11-08 (IAPD CRD 354926 re-read, Active)** | CEO, **Kingsbridge Advisors** (Fair Lawn, NJ). **"Seton Hall University, Bachelor of Science, Economics, 1974": PRINTED** in his 2B (YOB 1951) | Current IAPD registration not re-read this run. Re-read it and he promotes | `BRCHR_VRSN_ID=1016509` |
 | **P. Jeffrey Christakos** / **Anna Christakos** | President / Financial Advisor, **Westfield Wealth Management** (Cranford). Both printed as BS Accounting 1978, Seton Hall. Jeffrey is also a Monmouth University accounting professor | **Stale:** the supplements are stamped "Updated: April 19, 2023", so the seat isn't current-dated | `BRCHR_VRSN_ID=845248` (and the 3/2026 filing set) |
 | **George Loucas** | Managing Member, **NYM Advisors** (River Vale). BS Accounting 1986, Seton Hall (2B dated 7/2/2026) | **Seat:** his primary role is partner at a CPA firm | IAPD filing set, firm CRD in `Temp/pirate-adv3/firms.json` |
 | **Gregory Shaw** | **H&S Tax and Wealth Advisors** (Red Bank). BS Business 1989, Seton Hall | **Title not captured** | IAPD filing set |
@@ -2729,3 +2729,11 @@ Note: the Alumni Leaders entry "Brian Fitzpatrick, M.B.A. '03, President and CEO
 - **Ken Nguyen and Sean Pezza:** promoted to `pipeline.md` on 2026-11-07.
 
 **Next doors:** (1) the same ADV sweep pointed at Manhattan small RIAs (`lat`/`lon`/`r` on IAPD /search/firm); (2) BrokerCheck `search/individual?firm=<CRD>&nrows=50` lists a whole firm's registered roster in one call; (3) the Morgan Stanley 184-MD release (Jan 8 2026) is an untouched name pool, but each name needs its own SHU source.
+
+
+## 2026-11-08: pirate daily pass (NY + CT/outer-NJ ADV sweep)
+
+- **Promoted out:** **James E. Pacilio Jr.** (Kingsbridge Advisors). IAPD CRD 354926 re-read live: Active, current at Kingsbridge Advisors (Fair Lawn). He's now in `pipeline.md`, and his 11-07 row here is superseded.
+- **New near-misses:** none. Every Seton Hall hit in 3,062 brochures either cleared the gate or was a non-alumnus.
+- **Exclusions, logged so nobody re-derives them:** Dr. Park (CityMD founder, in the Ascend Partners 2B) is on the board of the Hackensack Meridian School of Medicine at Seton Hall. That's a board seat, not a degree. Scott Fullman (Revere Wealth) is a Seton Hall adjunct, not an alum (already excluded 11-01).
+- **Veins closed this run:** small NY RIAs (≤8 branches) in Manhattan, Brooklyn, Westchester, Nassau/Suffolk and Staten Island, 2,624 firms. Small CT RIAs in Greenwich, Stamford and Westport/Darien, plus small NJ RIAs outside the 11-07 radius, 817 firms. **Don't re-sweep either set before spring 2027 filings (ADV annual amendments land by 3/31).** Next untested door: mid-size firms (9-50 branches) in NJ/NY. Their 2B bundles are rarer, so expect a lower yield.

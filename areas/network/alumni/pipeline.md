@@ -7527,3 +7527,89 @@ None. Neither draft names one of Kenneth's companies.
 > Stillman School of Business, Seton Hall University
 
 Weekdays checked with Python datetime: Wed 11-11, Mon 11-16, Tue 11-17, Mon 11-30, Tue 12-01, Thu 2027-02-04, Thu 2027-02-11. Wed 12-02, Wed 12-09, Tue 12-15 and Wed 12-16 are +7n days from those.
+
+
+## 2026-11-08: SIX VERIFIED (FIVE NET-NEW FROM NY + CT/OUTER-NJ ADV FILINGS, ONE PROMOTION). DRAFTS DL (SWEENEY) AND DM (FLIEGEL)
+
+**The door, run where it hadn't been run.** It's the same IAPD method as 11-07: the firm search by lat/lon/radius, then brochure IDs, then the filed PDF parsed in memory with PyMuPDF. This time it ran on the ground 11-07 didn't cover.
+- **Sweep 1** covered NY: Midtown, FiDi, UES/UWS, Flatiron, Brooklyn, White Plains, Garden City, Melville and Staten Island, at 8 or fewer branches. That was **2,624 firms and 2,269 brochures dated 2025-26.**
+- **Sweep 2** covered CT (Greenwich, Stamford, Westport/Darien) plus NJ outside the 11-07 radius (Jersey City, Princeton, Freehold, Cherry Hill, Toms River, Mahwah, Sparta, Flemington, New Brunswick). Every CRD scanned on 11-07 or in sweep 1 was excluded. That was **817 firms and 793 brochures.**
+- **Total: 3,441 firms, 3,062 brochures, 0 fetch errors, 7 firms with a "Seton Hall" hit, and 5 of those hits are alumni.** Manhattan's hit rate (about 0.2% of firms) is roughly a quarter of small-town NJ's (13 of 474 on 11-07). Manhattan RIAs skew Ivy and NYU.
+- Scripts are outside the repo at `C:/Users/lionelke/AppData/Local/Temp/pirate-1108-scripts/` (`adv4.py`, `adv5.py`, `peek.py`). No PDFs were written to disk.
+
+**Seat honesty, up front:** two of the six are real markets seats, **Sweeney** (ex-Cantor institutional equity sales trader, now founder/PM of a concentrated equity fund, tier 1-2) and **Fliegel** (MD at a NYC asset manager since 2004, tier 2-3). Two are compliance seats (Amoroso, Osofsky; tier 5) and two are small-RIA principals (Scott, Pacilio; tier 3-4). They're logged because they clear the gate, but they don't move the speaker bench, and nobody should count them as if they did.
+
+### NET-NEW VERIFIED: FIVE · PROMOTED FROM `unverified.md`: ONE
+
+| Name | Firm | Seat | SHU tie | Status | Last touch | Next touch | Source |
+|---|---|---|---|---|---|---|---|
+| **Matthew Sweeney, CFA**: net-new verified 2026-11-08 | **LW Capital Management, LLC (Laughing Water Capital)**, 14 Stonewell Road, Rockville Centre, NY (Long Island, so Zoom only). Firm CRD 313151, 2B dated Dec 31, 2025 | **Founder and Manager** (also CCO). Runs *"a concentrated equity strategy ... focusing on companies that are dealing with some sort of structural or operational difficulties"*. Career: **Cantor Fitzgerald from 2001 as an institutional equity sales trader**, then led the firm's equity syndicate desk as *"deal captain on more than $4 billion of equity capital markets transactions"*, and left as a **partner in 2013**. Former Vice Chair of the NYSSA Value Investing Committee. **Seat honesty: tier 1-2 (buy-side PM with a sell-side S&T career). The best-matched name added since Cipriano** | **"a Master's degree in 2006 in International Relations focused on the Middle East and Terrorism from Seton Hall University": PRINTED.** That's a School of Diplomacy tie, not Stillman (undergrad is Holy Cross BA History 2001). **No draft implies Stillman** | `status: drafted` (DL) | none | **DL Wed 2026-11-18** → follow-up Thu 12-03 → quiet by Thu 12-17 = next touch fall 2027 | 2B: https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1039646 · firm IAPD: https://adviserinfo.sec.gov/firm/summary/313151. Email **msweeney@laughingwatercapital.com is printed on the 2B cover** |
+| **Todd R. Fliegel, CFA**: net-new verified 2026-11-08 | **Carret Asset Management, LLC**, 360 Madison Ave, 20th Fl, New York. IAPD **CRD 4344474**, current IA employment at Carret (read live 2026-11-08) | **Managing Director, since May 2004** (printed), CFA since 2001. The 2B doesn't print his function, so **no draft calls him a PM. Seat honesty: tier 2-3 (MD at a NYC buy-side manager), 30 min from campus** | **"Mr. Fliegel graduated from Seton Hall University in 1992, with a Bachelor of Science degree in Finance": PRINTED** in the Carret 2B dated March 30, 2026 (YOB 1966 also printed) | `status: drafted` (DM) | none | **DM Thu 2026-11-19** (LinkedIn) → follow-up Mon 12-07 → quiet by Thu 12-17 = next touch fall 2027 | 2B: https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1038799 · IAPD: https://api.adviserinfo.sec.gov/search/individual/4344474. No email printed, so the channel is LinkedIn and **no address is guessed** |
+| **Raymond Amoroso III, Esq.**: net-new verified 2026-11-08 | **O'Shaughnessy Asset Management, LLC**, Stamford, CT | **Chief Compliance Officer / Principal, 2008 to present** (printed). Before that: Senior Associate Attorney, Stark & Stark (2004-08). **Seat honesty: tier 5 (compliance at a quant equity manager). No draft. Possible later use: a market-structure/regulation panel seat** | **"J.D. Seton Hall Univ. School of Law 1999": PRINTED** (B.S. Accounting, Rutgers 1996). Law tie, under the Cannone/Schram precedent | `status: sourced` | none | hold | 2B (12/16/2025): https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=998626 |
+| **Lisa Faye Osofsky**: net-new verified 2026-11-08 | **Mazars Wealth Advisors (USA Wealth Advisors LLC)**, New York, also **Partner, Forvis Mazars LLP** | **Chief Compliance Officer since July 2024**; Partner at Mazars USA, Feb 1987 to May 2024. **Seat honesty: tier 5 (tax/compliance, not a markets seat). No draft** | **"from Seton Hall University in 1991 with a Master of Science degree in Taxation": PRINTED** (B.S. Accounting, Hartford 1984) | `status: sourced` | none | hold | 2B (8/19/2026): https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1055437 · 2A: https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1055436 |
+| **Martin A. Scott**: net-new verified 2026-11-08 | **Lasting Wealth Principles, LLC**, Freehold, NJ. IAPD CRD 4937442 (printed in the 2B) | **Owner and CCO, 01/2020 to present.** Previously an IAR and Associate Financial Planner at **The GenWealth Group** (2017-19). That's Leanza's firm (DK). **It is not used as a door, and no draft mentions it. Seat honesty: tier 3-4, micro-RIA. No draft** | **"2004 – M.B.A., Seton Hall University": PRINTED** (B.S. Cornell 2000) | `status: sourced` | none | hold | 2B (3/31/2026): https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1035572 |
+| **James E. Pacilio Jr.**: **PROMOTED from `unverified.md`** 2026-11-08 | **Kingsbridge Advisors, LLC**, Fair Lawn, NJ. IAPD **CRD 354926**, **Active**, with current IA employment at Kingsbridge Advisors (Fair Lawn) and Equitable Advisors (Fair Lawn/Mahwah). Read live 2026-11-08: this was the one field 11-07 left open | **CEO, Kingsbridge Advisors** (per his 2B). **Seat honesty: tier 3-4 (wealth RIA principal). No draft** | **"Seton Hall University, Bachelor of Science, Economics, 1974": PRINTED** in his 2B (YOB 1951) | `status: sourced` | none | hold | 2B: https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1016509 · IAPD: https://api.adviserinfo.sec.gov/search/individual/354926 |
+
+**Excluded:** Dr. Park (CityMD founder, Ascend Partners 2B) sits on the board of the Hackensack Meridian School of Medicine *at Seton Hall*. That's a board seat, not a degree, so not an alum. Scott Fullman (Revere Wealth) is a Seton Hall adjunct, not an alum, and was already excluded on 11-01.
+
+### DRAFTS WRITTEN: DL (Sweeney, email) and DM (Fliegel, LinkedIn). Both are spring Zoom asks on a new Spring Zoom 4 evening (Thu 2027-02-18)
+
+**Why these two and not a warm touch:** the warm queue is already fully drafted and dated: CV Mon 11-09, DE Tue 11-10, DF Thu 11-12. Writing more text for those threads would be churn. Sweeney and Fliegel are the only two of today's six in a markets seat. No fall event is short on asks, so the spring evenings set the dates. **DL and DM go out after DI, DJ and DK, never ahead of the warm three.**
+
+### DRAFT DL: Matthew Sweeney, CFA · LW Capital Management (Laughing Water Capital), Founder & Manager · COLD FIRST TOUCH · email to msweeney@laughingwatercapital.com · send **Wed 2026-11-18**
+
+- **Ask:** Spring Zoom 4, **Thu 2027-02-18, 6:00pm ET, 30 min, two Hall Street Fund analysts.** **Fallback:** 15 min by phone with one analyst, the week of Mon 2027-01-25. **Out:** one-line no, one follow-up at most.
+- **Why him:** he's the only person in this CRM who has sat on both sides of a stock order. He spent 12 years selling and syndicating equity at Cantor, then started a concentrated fund, which is exactly what the fund's analysts do with a single-name pitch.
+- **Guardrails:** don't say "Stillman" (his tie is a 2006 Diplomacy master's), don't quote AUM or performance, don't name any of his holdings. No Auctus, no Alt. Ego.
+- **Follow-up trigger:** no reply by **Thu 12-03**, then the two-line follow-up below, in thread. Quiet by **Thu 12-17** marks him `quiet`; next touch fall 2027.
+
+> **Subject:** Hall Street Fund: 30 minutes on concentrated equity, Thu Feb 18
+>
+> Mr. Sweeney,
+>
+> I'm an analyst and PM at Hall Street Fund, the student-managed investment fund at Seton Hall's Stillman School of Business. We write single-name pitches and run a live book, and most of our analysts are aiming for sales and trading seats.
+>
+> You did your master's at Seton Hall, started at Cantor Fitzgerald as an institutional equity sales trader, ran its equity syndicate deals, left as a partner, and now run a concentrated strategy at Laughing Water Capital. Would you give two of our analysts 30 minutes on Zoom on Thursday, February 18 at 6pm ET, as part of our spring alumni series? We'd ask what sales trading taught you about how funds actually buy a stock, and how you decide a struggling company is fixable.
+>
+> If that's too much, 15 minutes by phone with one analyst the week of January 25 works just as well. If it's a no, one line back is enough, and I'll follow up only once.
+>
+> Kenneth Lionel
+> Equity Research Analyst & Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+**DL2** (in-thread follow-up, Thu 2026-12-03, only if no reply):
+
+> Mr. Sweeney, one follow-up on the note below: 30 minutes on Zoom with two Hall Street Fund analysts on Thu Feb 18 at 6pm ET, or 15 minutes by phone in late January. If it's a no, a one-line reply closes it. Kenneth Lionel
+
+### DRAFT DM: Todd R. Fliegel, CFA · Carret Asset Management, Managing Director · COLD FIRST TOUCH · LinkedIn connection note · send **Thu 2026-11-19**
+
+- **Ask:** Spring Zoom 4, **Thu 2027-02-18, 6:45pm ET, 30 min, two analysts.** **Fallback:** a 15-min call, late January. **Out:** a one-line no, written into the note.
+- **Why him:** Seton Hall finance '92 to 22 years as an MD at one NYC buy-side shop. That's the long-tenure asset-management career the fund's analysts never hear from; most speakers have moved around.
+- **Guardrails:** no "PM" (not printed), no class year in the note even though 1992 is printed (it's style, not a gap), no Carret strategy claims, no guessed email. No Auctus, no Alt. Ego.
+- **Channel:** LinkedIn. Kenneth finds the profile by hand and confirms it's the Carret MD before sending. If no profile matches, **hold**; don't fall back to a guessed email.
+- **Follow-up trigger:** if he accepts and doesn't reply by **Mon 12-07**, send DM2 as a message. If he never accepts, there's no follow-up. Quiet by **Thu 12-17**; next touch fall 2027.
+
+**DM** (connection note, **295/300**):
+
+> Mr. Fliegel, I'm an analyst and PM at Hall Street Fund, Seton Hall's student-run fund. You went from a Seton Hall finance degree to 20+ years as an MD at Carret. Could two of our analysts get 30 min on Zoom, Thu Feb 18 at 6:45pm ET? A 15-min call works too; a one-line no is fine. Kenneth Lionel
+
+**DM2** (message after acceptance, Mon 2026-12-07, **206/300**):
+
+> Mr. Fliegel, one follow-up on Hall Street Fund's spring alumni Zoom: 30 min, Thu Feb 18, 6:45pm ET, two analysts. 15 min by phone in late January works instead. If it's a no, no reply needed. Kenneth Lionel
+
+### Send queue after this pass (warm first, unchanged above DL)
+
+| Send | Draft | Who | Channel |
+|---|---|---|---|
+| Mon 11-09 | CV | Dorothy Lee, Advancement (warm) | email |
+| Tue 11-10 | DE | Glory (warm) | LinkedIn |
+| Wed 11-11 | DI | Cipriano | email |
+| Thu 11-12 | DF | Gaudenzi (warm) | email |
+| Mon 11-16 | DJ | Vecchio | email |
+| Tue 11-17 | DK | Leanza | email |
+| **Wed 11-18** | **DL** | **Sweeney** | **email** |
+| **Thu 11-19** | **DM** | **Fliegel** | **LinkedIn** |
+
+Weekdays checked by script: 11-18 Wed, 11-19 Thu, 12-03 Thu, 12-07 Mon, 12-17 Thu, 2027-01-25 Mon, 2027-02-18 Thu.
+
+**Long-horizon observation:** none new. **Handoffs to extro:** none.

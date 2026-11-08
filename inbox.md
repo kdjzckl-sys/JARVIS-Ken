@@ -420,3 +420,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-08 09:21] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-08-extro-daily.md (turns=28, cost=$2.5009)
 [2026-11-08 09:21] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-08-extro-daily.md at 11/20, retry skipped (cap=2 median=2.74) - weakest: actionability (The brief has no draft text, only a file path, so nothing in it can be judged sendable as-is; the only hook it describes with any detail is the Schild Compass one, and the three new contacts get just a note that a 'seat-hook' exists.)
 [2026-11-08 10:10] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-11-08-weekly-review.md (turns=18, cost=$1.0214)
+[2026-11-08 10:44] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-08-pirate-alumni.md (turns=28, cost=$2.4877)

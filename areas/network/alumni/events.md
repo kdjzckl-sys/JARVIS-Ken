@@ -3033,3 +3033,22 @@ at risk: (1) the send verb; (2) the spring calendar is unconfirmed with the fund
 
 ### Zoom evenings A / B / C, B overflow 12-08, Spring Zoom (O'Brien) 1-28   [UNCHANGED from 11-06]
 ```
+
+
+## 2026-11-08: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb (0 sent in the whole file), plus the spring calendar.** DI through DM now name three unconfirmed Thursdays: **Feb 4, Feb 11 and Feb 18.** Confirm all three with the fund before Wed 11-11, or every spring draft is pinned to a date the fund hasn't agreed to. No fall event is short on asks.
+
+```
+### Spring Zoom 4 — 2027-02-18 (Thu), 6pm ET   [NEW 2026-11-08]
+format: 30-min Zoom · two Hall Street Fund analysts per alum · sequential seats
+6:00pm ET: Sweeney, Laughing Water Capital founder, ex-Cantor equity sales trader (DL, email, send Wed 11-18)
+6:45pm ET: Fliegel, MD Carret Asset Management (DM, LinkedIn, send Thu 11-19)
+7:30pm ET: open
+fallback for both: 15-min phone, one analyst, week of Mon 2027-01-25
+at risk: (1) the send verb; (2) the spring calendar is unconfirmed with the fund
+
+### Spring Zoom 2 (2-04), Spring Zoom 3 (2-11), Zoom evenings A / B / C, B overflow 12-08, Spring Zoom (O'Brien) 1-28   [UNCHANGED from 11-07]
+```
+
+Weekday: 2027-02-18 is a Thursday (checked by script).
