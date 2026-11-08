@@ -38,7 +38,7 @@ revisit: "2026-11-18"
 program: "not-insight"
 track_class: "st"
 st_track: "Research Analyst (market-making firm; options-theory training)"
-last_verified: 2026-11-04
+last_verified: 2026-11-08
 ---
 
 # IMC Trading - Research Analyst Intern - Summer 2027
@@ -141,3 +141,4 @@ The form has no free-text box, so there is nowhere to paste it. If a recruiter a
 - 2026-11-04 23:40 hunter-daily (late re-fire): sweep net-new (11-04 23:25). First-party Greenhouse API read 11-04, including the 21-field question set. Class-year miss (Sept 2027-July 2028 window) -> open with packet under the class-year rule, eligibility 0, score 49. Housing provided, pay stated, seat away. Packet drafted above the cap; not queued (the five live items all outscore it).
 - 2026-11-04 23:45 claims check vs S&T PDF (regenerated 2026-11-04): missing ['3.9'] -> drafted-stale until rebuilt.
 - 2026-11-04 23:50 rebuilt: GPA line moved to the resume's 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04, bin/resume/content.py line 20). All packet numbers now present in the S&T PDF text -> drafted.
+- 2026-11-08 - Re-verified first-party (Greenhouse API job 4823946101, first_published 2026-11-04, updated_at 2026-11-05): live, application_deadline null. Class text verbatim: 'Current student at a university in the United States or Canada graduating between September 2027 and July 2028 that is pursuing an Economics, Business, Finance or related degree'; eligible: no, kept open under the class-year rule. Housing: 'accommodations included'. Pay: posting states 'Base Salary: $165,000' (annualized figure; a candidate note called pay 'not stated', which is wrong). Gate pass. Open item for the packet pass: ats and reviewed are still blank, so it is not queue-eligible until the ATS gate and reviewer pass run.

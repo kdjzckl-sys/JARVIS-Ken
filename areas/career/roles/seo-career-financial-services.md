@@ -2,13 +2,13 @@
 employer: "Sponsors for Educational Opportunity (SEO)"
 role: "SEO Career"
 lane: "s-and-t"
-status: "open"
+status: "watch"
 term: "Training + placement into partner-firm summer internships; Summer 2027 candidates reviewed October through April"
 class_years: "stated: 'First Year, Sophomore, or Junior'; '3.2 GPA required' (3.0 'may be considered'); 'All Majors'; 'Accredited 4-Year University'; 'Work Authorized in the U.S.'"
 eligible: "yes"
 location: "US, 'over 40 cities'; select New York"
-seat: nyc
-seat_note: "'over 40 cities' (no list on the page): select New York"
+seat: unverified
+seat_note: "'over 40 cities' (no list on the page); New York is not named on any retrieved SEO page, placement city is SEO's pick"
 pay: "paid (stated: '$10,000' = 'Average salary for SEO Career Interns')"
 opens: rolling
 closes: "rolling"
@@ -111,3 +111,4 @@ and a 20-30 minute welcome call later. The form's first page has no essay prompt
 - 2026-10-28 (hunter via JARVIS): LIVE. forms.seo-usa.org/4937761 serves the live application form (12 tfa_ fields: First Name, Last Name, Date of Birth...). career.seo-usa.org/apply-faq/ still says 'Applications are reviewed on a rolling basis year-round' and partners review 'October through April'; 'Our Success Class typically closes in mid-April' is a habit, not a date, so closes stays rolling.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
+- 2026-11-08 (hunter re-verify, first-party): apply-faq re-read. Eligibility unchanged and verbatim: 'First Year, Sophomore, or Junior', '3.2 GPA required' (3.0 may be considered), 'All majors welcome', 'accredited, four-year, US college or university', 'work authorized in the U.S.'. Rolling 'on a rolling basis year-round', summer candidates reviewed 'October through April', response 6-8 weeks, 'Success Class typically closes in mid-April' (habit, not a date). internship-tracks: Markets track lists 'Sales and Trading, Wealth Management, Investment Management, Investment Research'. CORRECTION: the earlier seat_note 'select New York' is not supported. Neither apply-faq, internship-tracks nor the homepage names New York or any city list ('in over 40 cities'; only SEO NYC social handles appear). The homepage shows '$10,000 - Average salary for SEO Career Interns'; no page states an hourly rate or a per-placement pay, so the >= $20/hr internship floor is unconfirmed. Seat set nyc -> unverified and status open -> watch per the seat gate (unverified cannot sit at open). Gate: ask. Packet and S&T resume stay as filed; if Kenneth accepts SEO's placement-city risk and the average-pay figure, flip back to open. Not applied. Form forms.seo-usa.org/4937761 not re-fetched this pass (live 2026-10-28).

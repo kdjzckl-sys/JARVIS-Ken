@@ -21,6 +21,7 @@ lead_urls:
   - https://raymondjames.com/careers/students-and-recent-grads/sophomore-opportunities
   - https://www.extern.com/post/raymond-james-internship-guide
   - https://prospectrockpartners.com/early-insight-programs-for-2027/
+  - https://www.raymondjames.com/careers/internships-and-student-programs/sophomore-opportunities
 crm_link: ""
 packet: none
 cv_variant: "S&T"
@@ -50,3 +51,4 @@ None — not open within 21 days of 2026-10-07; packet: none per OUTCRY sweep ru
 - 2026-10-07 — Sourced in OUTCRY S&T insight sweep. First-party Yello req retrieved: 'Sophomore Opportunities', 'Registration is closed for this job'. raymondjames.com sophomore page timed out (one attempt, skipped). Watch 44, revisit 2026-11-15.
 - 2026-10-11 - OUTCRY: S&T-only insight rule (Kenneth 2026-10-11). track_class=unconfirmed (program list not published). Held at watch: cannot reach the queue until a first-party page names a Markets/S&T track.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=unverified (not stated on the retrieved page).
+- 2026-11-08 (hunter re-verify): NOT first-party confirmed. raymondjames.com sophomore page timed out twice (old and new URL, 60s each). Yello req re-fetched: still 'Registration is closed for this job', no dates, no eligibility, no location. A web-search snippet of raymondjames.com (lead-grade, not retrieved) lists three sophomore programs: Investment Banking Bootcamp (IB-only, would be a kill on its own), Sophomore Showcase (wealth management, capital markets, IT, corporate services; no Markets/S&T track named) and Career Fast Track; the same snippet cites an old flier with a Sophomore Showcase on December 17 in St. Petersburg, FL for a December 2027-June 2028 graduation window (prior cycle, ~772 days old, unverified). Nothing names a Markets track and the known showcase is St. Pete (outside NYC, housing not stated). Gate: ask. Stays watch, track_class unconfirmed, not surfaced. Retry the page next pass; revisit 2026-11-15 stands.
