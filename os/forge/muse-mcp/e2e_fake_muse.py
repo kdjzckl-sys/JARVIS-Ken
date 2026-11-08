@@ -189,6 +189,10 @@ def main() -> int:
                            timeout=60)
         check("serve refuses with no audit pinning its bytes", g.returncode == 3 and "no audit" in g.stderr,
               g.stderr[:300])
+        g = subprocess.run([sys.executable, "-I", str(SERVER), "queue", "list", "--as", "TORQUE"], env=seat_env,
+                           capture_output=True, text=True, timeout=60)
+        check("the seat's queue refuses with no audit too (gate 3 G3-3)", g.returncode == 3 and "no audit" in g.stderr,
+              g.stderr[:300])
         (audits / "e2e-muse-mcp.md").write_text(
             f"# e2e fixture\n\nmuse-mcp-pin: server.py {sha(SERVER)}\nmuse-mcp-pin: scope.json {sha(scope)}\n"
             f"muse-mcp-pin: stepup.py {sha(su_copy)}\nmuse-mcp-pin: denylist.mjs {sha(DENYLIST_MJS)}\n"

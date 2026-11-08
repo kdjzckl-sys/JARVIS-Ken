@@ -31,6 +31,7 @@ Commands (py -3 -I os/forge/muse-mcp/server.py <cmd>):
                scope file by sha256 and says `muse-mcp-verdict: SHIP` (decision condition 5; ultron 2026-11-07 G-1).
   kill|unkill  create or remove the kill switch
   queue ...    the seat side of the v3 channel (list / draft / release / staged / done / fail, each with --as <SEAT>).
+               Refuses every verb unless an audit clears these exact bytes, like serve (gate 3 G3-3).
                Run by an OPEN seat only. `draft` runs the no-tools drafter child, and the seat sees only a hash
                (ultron re-gate N-1); no verb prints relayed text to a seat.
 
@@ -514,7 +515,7 @@ def _sha_file(p: Path) -> str:
 
 def audit_gate(scope_file: Path, store: Path | None = None) -> tuple[str | None, str]:
     """(the audit file that clears these exact bytes, "") or (None, why). Decision condition 5 in code (ultron
-    2026-11-07 G-1): serve starts only if an audit under CODE_ROOT/os/forge/audits/ (never MUSE_MCP_ROOT, so a
+    2026-11-07 G-1): serve, and every `queue` verb (gate 3 G3-3), runs only if an audit under CODE_ROOT/os/forge/audits/ (never MUSE_MCP_ROOT, so a
     test root can't bring its own) carries these exact full lines:
         muse-mcp-pin: server.py <sha256 of this file>
         muse-mcp-pin: scope.json <sha256 of the scope file serve loads>
@@ -844,10 +845,91 @@ def drafter_system_prompt() -> str:
         raise ChannelError("the drafter's prompt file is missing") from None
 
 
+def _init_problem(ev: dict) -> str | None:
+    """Why the child's init event fails the isolation attestation, or None (ultron gate 3 G3-1). The flags ask for
+    isolation; this checks the child actually got it, on EVERY run, so a CLI update that brings back a tool, an MCP
+    server, a non-builtin plugin or a prompting permission mode refuses instead of silently drafting."""
+    if ev.get("tools") != []:
+        return "it had tools"
+    if ev.get("mcp_servers") != []:
+        return "it had MCP servers"
+    plugins = ev.get("plugins")
+    if not isinstance(plugins, list) or not all(
+            isinstance(p, dict) and p.get("path") == "builtin" and str(p.get("source", "")).endswith("@builtin")
+            for p in plugins):
+        return "it loaded a plugin that is not built in"
+    if ev.get("permissionMode") != "dontAsk":
+        return "its permission mode was not dontAsk"
+    return None
+
+
+def _drain_child(proc, prompt: str) -> str:
+    """Feed the brief on stdin, then read the child's event stream as it arrives. The FIRST event must be its init and
+    must pass _init_problem; otherwise this raises at once, and run_drafter kills the child before its turn can finish
+    (the init lands about a second before any model reply). Returns the reply text, or raises a fixed ChannelError."""
+    import threading
+    timed_out = threading.Event()
+
+    def stop():
+        timed_out.set()
+        proc.kill()
+
+    def feed():
+        try:
+            proc.stdin.write(prompt)
+            proc.stdin.close()
+        except (OSError, ValueError):
+            pass  # the child exited or was killed first; the stream and the exit code say why
+
+    timer = threading.Timer(DRAFTER_TIMEOUT_S, stop)
+    timer.daemon = True
+    timer.start()
+    writer = threading.Thread(target=feed, daemon=True)
+    writer.start()
+    init = j = None
+    try:
+        for line in proc.stdout:
+            if not line.strip():
+                continue
+            try:
+                ev = json.loads(line)
+            except ValueError:
+                ev = None
+            if not isinstance(ev, dict):
+                raise ChannelError("the drafter is unavailable (its output was not an event stream); try again")
+            is_init = ev.get("type") == "system" and ev.get("subtype") == "init"
+            if init is None:
+                why = _init_problem(ev) if is_init else "its first event was not its init"
+                if why:
+                    raise ChannelError(f"the drafter's child was not isolated ({why}); refused")
+                init = ev
+            elif is_init:
+                raise ChannelError("the drafter's child started a second session; refused")
+            elif ev.get("type") == "result":
+                j = ev
+        proc.wait()
+        writer.join(5)
+    finally:
+        timer.cancel()
+    if timed_out.is_set():
+        raise ChannelError("the drafter is unavailable (launch failed or timed out); try again")
+    if proc.returncode != 0:
+        raise ChannelError("the drafter is unavailable (it exited with an error); try again")
+    if j is None:
+        raise ChannelError("the drafter is unavailable (no result); try again")
+    if j.get("is_error"):
+        raise ChannelError("the drafter is unavailable (it reported an error); try again")
+    if j.get("num_turns") != 1:
+        raise ChannelError("the drafter took more than one turn; refused (it must have no tools)")
+    return str(j.get("result") or "")
+
+
 def run_drafter(system: str, prompt: str) -> str:
     """One headless Claude turn with no tools and no MCP servers (ultron re-gate N-1). Returns its reply text.
-    Raises ChannelError with a fixed reason. A reply that took more than one turn is refused: with no tools there is
-    nothing a second turn could be, so it means the isolation failed."""
+    Raises ChannelError with a fixed reason. --safe-mode turns off CLAUDE.md, skills, plugins, hooks and MCP servers,
+    and dontAsk refuses anything that would prompt (gate 3 G3-1, proven on the real child, CLI 2.1.319, 11-07). The
+    init event re-attests all of that on every run (_drain_child). A reply that took more than one turn is refused:
+    with no tools there is nothing a second turn could be, so it means the isolation failed."""
     import subprocess
     exe = shutil.which("claude")
     if not exe:
@@ -855,24 +937,22 @@ def run_drafter(system: str, prompt: str) -> str:
     with tempfile.TemporaryDirectory(prefix="muse-drafter-") as d:
         mcp = Path(d) / "mcp.json"
         mcp.write_text('{"mcpServers": {}}', encoding="utf-8")
-        args = [exe, "-p", "--model", DRAFTER_MODEL, "--tools", "", "--strict-mcp-config", "--mcp-config", str(mcp),
-                "--setting-sources", "", "--no-session-persistence", "--output-format", "json", "--system-prompt", system]
+        args = [exe, "-p", "--safe-mode", "--permission-mode", "dontAsk", "--model", DRAFTER_MODEL, "--tools", "",
+                "--strict-mcp-config", "--mcp-config", str(mcp), "--setting-sources", "", "--no-session-persistence",
+                "--output-format", "stream-json", "--verbose", "--system-prompt", system]
         try:
-            r = subprocess.run(args, input=prompt, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                               env=child_env(), cwd=d, timeout=DRAFTER_TIMEOUT_S)
-        except (OSError, subprocess.TimeoutExpired):
+            proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                    text=True, encoding="utf-8", errors="replace", env=child_env(), cwd=d)
+        except OSError:
             raise ChannelError("the drafter is unavailable (launch failed or timed out); try again") from None
-    if r.returncode != 0:
-        raise ChannelError("the drafter is unavailable (it exited with an error); try again")
-    try:
-        j = json.loads(r.stdout)
-    except ValueError:
-        raise ChannelError("the drafter is unavailable (no result); try again") from None
-    if not isinstance(j, dict) or j.get("is_error"):
-        raise ChannelError("the drafter is unavailable (it reported an error); try again")
-    if j.get("num_turns") != 1:
-        raise ChannelError("the drafter took more than one turn; refused (it must have no tools)")
-    return str(j.get("result") or "")
+        try:
+            return _drain_child(proc, prompt)
+        finally:
+            if proc.poll() is None:
+                proc.kill()  # a refused init, a bad stream or a timeout: the child never finishes its turn
+            proc.wait()  # the temp dir is the child's cwd, so it can only go once the child has
+            if proc.stdout:
+                proc.stdout.close()
 
 
 # TO first, SUBJECT second, then the body. The live child (11-07 e2e) sometimes leaves a blank line before BODY: or drops
@@ -1314,6 +1394,11 @@ class Channel:
             text = real.read_text(encoding="utf-8", errors="replace")
         except (OSError, ValueError):
             raise ChannelError("no contact record for that client_ref") from None
+        # Records hold web-sourced fields (role, firm, notes): third-party text, cleaned like relayed text before it is
+        # inlined (ultron gate 3 G3-2). The cap applies again to the CLEANED length, since NFKC can expand.
+        text = clean_text(text, None)
+        if len(text) > RECORD_MAX:
+            raise ChannelError("the contact record is missing or too large")
         addrs = {m.group(0).lower() for m in _EMAIL_FIND.finditer(text)}
         if not addrs:
             raise ChannelError("the contact record has no email address")
@@ -1941,7 +2026,8 @@ def cmd_check() -> int:
           f"{'; approvals from Muse are locked until tomorrow' if used >= GATEWAY_STEPUP_BUDGET else ''}")
     try:
         drafter_system_prompt()
-        print(f"drafter   : {DRAFTER_MODEL}, no tools, no MCP (claude CLI {'found' if shutil.which('claude') else 'NOT on PATH'})")
+        print(f"drafter   : {DRAFTER_MODEL}, safe mode, no tools, no MCP, init attested per run "
+              f"(claude CLI {'found' if shutil.which('claude') else 'NOT on PATH'})")
     except ChannelError as e:
         print(f"drafter   : REFUSED ({e})")
     ready = bool(scope and terms and rat and fresh and aud and not killed())
@@ -2086,8 +2172,20 @@ def cmd_queue(argv: list[str]) -> int:
     p = add("fail", "task_id")
     p.add_argument("--why", required=True)
     a = ap.parse_args(argv)
+    # The seat side runs only bytes ultron cleared, like serve (gate 3 G3-3). `queue draft` is where relayed text is
+    # processed and the child's flags are set, so an edited working copy must not drain real tasks. Every verb.
     try:
-        ch = Channel(proposal_store=load_proposal_store())
+        store_p = proposal_store_path()
+        cleared, why = audit_gate(scope_path(), store_p)
+    except ChannelError as e:
+        cleared, why = None, f"proposal store ({e})"
+    except OSError as e:
+        cleared, why = None, f"could not hash the files to pin ({type(e).__name__})"
+    if cleared is None:
+        print(f"REFUSED: {why}. The queue runs only audited bytes; stop draining and tell Kenneth.", file=sys.stderr)
+        return 3
+    try:
+        ch = Channel(proposal_store=load_proposal_store(path=store_p) if store_p is not None else None)
         if a.sub == "list":
             print(ch.listing(a.by))
         elif a.sub == "draft":
