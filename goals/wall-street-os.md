@@ -6,6 +6,30 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-08, stark, 48th pass)
+**Not checked off — re-verified, no change from the 47th pass earlier today; session USD budget
+too tight this pass to safely attempt the build anyway.** Lessons ledgers named in this run's
+brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/stark-content.md`) still do not
+exist at those paths. Live RAM check: `Get-CimInstance Win32_OperatingSystem` + `Get-Counter
+'\Memory\% Committed Bytes In Use'` showed **2558MB free (15,817MB total), commit 91%,
+battery 100%/charging** — above the 1500 floor but commit% is in the same 87-96% "deferred"
+band every recent pass (29th-47th) has held `npm`/`tsc`/`next build`/the smoke gate out of,
+not the ~79-82% band the passes that actually ran green landed in. Combined with this session's
+own USD budget (started at $1.12, already down to ~$0.63 after RAM + worktree checks alone,
+including reading this 1270-line goal file), running `npm install`/`typecheck`/the smoke gate
+risked ending mid-build with nothing to show and no budget left to fix forward. Checked the
+worktree (`wso-worktree-stark`): **unchanged from the 47th pass** — still sitting on committed
+`d8517dd` with the same uncommitted R2 wiring diff (`lib/db/localStore.ts`, `lib/outreach/
+cadence.ts`, `package.json`, `scripts/check-cadence.ts`, `scripts/check-neutrality.ts`, untracked
+`scripts/check-exclusivity.ts`) — no concurrent writer touched it since. Did not re-run
+`mcp__neon__list_projects`; no reason to expect Postgres parity (checklist's literal first
+unchecked item, blocked on Kenneth's hands item 4) changed since the 47th pass confirmed it.
+Left the uncommitted diff exactly as found — real work, tracked by git, not at risk. **Next pass
+with both real RAM headroom (commit% in the 79-82% band) and real budget headroom:** run
+`npx tsx scripts/check-exclusivity.ts`, re-run `check:cadence`/`check:neutrality`/`check:accounts`/
+`check:radar`/`check:receipts` for regressions, `npm run typecheck`, and the smoke gate — commit
+and check the R2 box off only if every one of those comes back green.
+
 ## Status note (2026-11-08, stark, 47th pass)
 **Not checked off — found unverified R2 code already sitting in the worktree from an
 uncommitted prior attempt; did not run it to green this pass (RAM).** Lessons ledgers named
