@@ -6,12 +6,12 @@ role_status: open
 eligible: yes
 score: 85
 closes: 2026-11-15
-days_left: 8
+days_left: 7
 apply_url: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/candidate/so/pm/1/pl/2/opp/3262-2028-Equities-Equity-Research-Summer-Intern-Program-New-York/en-GB
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/evercore-isi-equity-research-2028.md
-generated: 2026-11-07
+generated: 2026-11-08
 review: pending
 reviewed_on: ""
 submitted: ""
@@ -87,3 +87,4 @@ _(write here - this section is yours and survives every regeneration)_
 - 2026-11-05 08:40 hunter daily: packet field was empty on an open 85 role whose ## Packet section is complete in-file; set packet: drafted (GPA already rebuilt to 3.8).
 - 2026-11-06 - Re-verified first-party (Oleeo page rendered): 'Applications open September 9, 2026, and close November 15, 2026'. 9 days.
 - 2026-11-06 - GPA wording aligned to the PDF ('Expected GPA: 3.8 / 4.0'): every packet '3.8' now reads 'expected'. No other text changed.
+- 2026-11-08 hunter scan: re-verified first-party, tal.net opp 3262 rendered (no bot wall). Verbatim: 'Applications open September 9, 2026, and close November 15, 2026'; 'Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029'; 'Minimum overall GPA of 3.5'; 'Expected Base Salary Range: $115,000 - $115,000'; 'Students may submit a maximum of two applications'. Deadline unchanged, eligible yes, gate pass. 7 days. Packet text untouched. Reminder: this is the second Evercore key; S&T (opp 3260) is the first.

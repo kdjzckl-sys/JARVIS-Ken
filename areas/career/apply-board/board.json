@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-07",
+ "generated": "2026-11-08",
  "dated": [
   {
    "slug": "dow-jones-b2b-sales-intern-s2027",
@@ -7,7 +7,7 @@
    "role": "Summer 2027 Internship Program – B2B Sales Intern",
    "closes": "2026-11-13",
    "safe": "2026-11-12",
-   "days": 6,
+   "days": 5,
    "work_mode": "hybrid",
    "pay": "paid",
    "insight": false,
@@ -38,12 +38,12 @@
      ]
     },
     {
-     "title": "Cover letter — paste, or save as PDF and upload (~205 words)",
+     "title": "Cover letter — paste, or save as PDF and upload (~215 words; revised 2026-11-07 after the reviewer pass)",
      "kind": "copy",
      "items": [
       {
        "label": "",
-       "text": "I'm a Mathematical Finance sophomore at Seton Hall applying for the Summer 2027 B2B Sales internship on the Risk Sales team.\n\nMost of what I've done this year is outbound. At WOW Brand, as a business development intern, I rebuilt guest acquisition from manual prospecting into a sourcing process and grew the verified pool of New York small-business owners from 61 to 1,100+, each with a named owner, a direct line and a researched hook. Since August I've been a financial services representative at Primerica, generating my own appointment flow at 100+ outbound contacts a week and running 10–15 appointments.\n\nI also founded Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end, with 970+ verified NJ/NY targets and 210+ in active outreach. I own the sale from positioning and pricing through discovery calls and proposals.\n\nBefore that I screened 300+ lower middle-market companies as a deal-sourcing intern at Acquisition Network, so reading a company's financials before the first call is familiar work. I don't know your product from the inside yet. The motion is one I already run, and I want to learn it with a brand and a team behind it.\n\nI'm available full time and in office June 7 to August 13, 2027.\n\nKenneth Lionel"
+       "text": "Outbound is most of my week. I'm a Mathematical Finance sophomore at Seton Hall applying for the Summer 2027 B2B Sales internship on the Risk Sales team.\n\nThis summer, as a business development intern at WOW Brand, I rebuilt guest acquisition from manual prospecting into a systematic sourcing process and grew the verified pool of New York small-business owners from 61 to 1,100+, each with a named owner, a direct phone line and a sourced hook. Since August I've been a financial services representative at Primerica, generating my own appointment flow at 100+ outbound contacts a week and running 10–15 appointments.\n\nI also founded Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end, with 970+ verified NJ/NY targets and 210+ in active outreach, and I own the sale from positioning and pricing through discovery calls and proposals. I run it alongside Primerica and my role as Co-Vice President of the Hall Street Fund, so prioritizing several projects without someone setting my week is normal for me.\n\nAs a deal-sourcing intern at Acquisition Network, from October 2025 to March 2026, I screened 300+ lower middle-market companies through CIMs, P&Ls and financial statements, so reading a business before the first call is familiar work. Selling Dow Jones's products would be new to me. Finding the right person, earning the first conversation and following up until something moves is not.\n\nI'm available full time and in office June 7 to August 13, 2027.\n\nKenneth Lionel"
       }
      ]
     },
@@ -53,15 +53,15 @@
      "items": [
       {
        "label": "Why Dow Jones / why this internship?",
-       "text": "The posting lists the job as working with Sales on special projects, helping with focused sales campaigns, selling to customers and finding future opportunities. I already do that work, at a small scale and without a brand behind me: 100+ outbound contacts a week at Primerica, and a 970+ target pipeline I built for my own consultancy. What I don't have is a seat on a team that sells a product customers already know by name. I want to learn how that sale differs, and how Risk Sales decides which account comes next."
+       "text": "Finding future opportunities is the part of this job I've practised most. I built a 970+ target pipeline from scratch for my own consultancy, and I generate my own appointment flow at Primerica. But Primerica sells to households, and my consultancy is a one-person sales team. I want to learn the B2B version of the sale inside an established sales organization, where campaigns are planned and the pipeline is reviewed by people who have run it for years."
       },
       {
        "label": "Tell us about a time you handled rejection / sold something hard.",
-       "text": "At Primerica I make 100+ outbound contacts a week to run 10–15 appointments, so most of my week is people saying no. What I've learned is that the fix sits upstream of the call. At WOW Brand the team was running generic templates by hand, so I built the process behind 1,100+ individually researched outreach packets, each an invite email plus a call script grounded in a specific detail about that owner's business. The no's don't go away. What changes is how much each conversation is worth."
+       "text": "At Primerica I make 100+ outbound contacts a week to run 10–15 appointments, so most of my week is people saying no or not picking up. When the ratio slips, I check the list before I touch the script. That habit comes from WOW Brand this summer, before Primerica: the team had been prospecting by hand with generic templates, and I built the process behind 1,100+ individually researched outreach packets, each an invite email plus a call script built on a sourced detail about that owner's business. Every call opens on something specific to that person, and I keep calling."
       },
       {
        "label": "The posting asks for \"a high level of initiative and ability to work in a team.\" Give an example of each.",
-       "text": "Initiative: nobody asked me to rebuild WOW Brand's prospecting. I grew the verified pool from 61 to 1,100+ owners because the manual version couldn't scale. Team: I'm Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund. I oversee the pitch process and interview incoming analysts alongside the Presidents. My research there goes in front of an investment committee that challenges it, so I'm used to work that has to survive other people."
+       "text": "Initiative: I founded Auctus Systems & Ops and built its outbound engine myself, from sourcing 970+ verified NJ/NY targets to running discovery calls and writing proposals. I run it alongside a Primerica role and an officer seat at the student-managed fund, without a manager setting my week. Team: as Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, I interview incoming analysts alongside the Presidents, and I run the fund's pitch process, general meetings, speaker events, office visits and networking nights."
       },
       {
        "label": "Previous relevant internship or part-time work",
@@ -87,6 +87,10 @@
      "title": "What's missing — you must supply",
      "kind": "missing",
      "items": [
+      {
+       "label": "",
+       "text": "Two gaps the reviewer found that only you can close. (a) The posting asks for \"Competency with the Microsoft Suite (Excel, Word, and PowerPoint)\", and the SALES PDF prints Excel only. If the form asks, answer from what you actually use. (b) It asks for \"motivated by results\" and \"sell to customers\", and the page has no closed sale. Auctus stops at \"through to proposal\". If you have a real booked meeting or close you can name, it's the strongest line you could add to the rejection answer. If you don't, leave it out."
+      },
       {
        "label": "",
        "text": "The Workday account (email and password). Creating it is your click, by rule."
@@ -117,7 +121,7 @@
    "role": "2028 Equities: Sales & Trading Summer Intern Program - New York",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 8,
+   "days": 7,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
@@ -153,7 +157,7 @@
      "items": [
       {
        "label": "",
-       "text": "Class of 2029, BS Mathematical Finance, 3.8 expected GPA. I write the research and I run the room it gets\npresented in - Co-VP of Seton Hall's student-managed fund, covering healthcare, and a weekly\nmacro and policy column. What I have never done is say a view to someone who can trade against it."
+       "text": "Class of 2029, BS Mathematical Finance, 3.8 expected GPA. I write the research and I run the room it gets\npresented in - Co-VP of Seton Hall's student-managed fund, covering healthcare.\nWhat I have never done is say a view to someone who can trade against it."
       }
      ]
     },
@@ -163,7 +167,7 @@
      "items": [
       {
        "label": "",
-       "text": "- Co-Vice President, Hall Street Fund (Seton Hall's student-managed investment fund) - oversee\n  the fund's pitch process and set the agenda for general meetings; interview incoming analysts\n  alongside the Presidents; run its external programming - speaker events, office visits and\n  networking nights. Produce healthcare-sector equity research and pitch investment ideas to the\n  investment committee; authored the thesis behind a 200-share allocation to Merck & Co.;\n  develop sector views from company filings, sell-side estimates and macro data and defend them\n  against committee challenge. *(The leadership half leads deliberately. The posting's stated\n  qualification is \"strong interpersonal skills and ability to articulate ideas\" - this is the only\n  evidence on the page for it, and the first draft of this packet cut it.)*\n- Staff Writer, Stillman Exchange - publish equity and macro research on market-moving events -\n  rate decisions, earnings and policy - translating them into concise, thesis-driven analysis\n  on a weekly deadline. *(Evercore ISI's own page says coverage spans macro and policy as well\n  as sector. This is the closest line on the page to what ISI actually sells.)*\n- Point72 Equity Research Case Study (Oct 2025) - Li Auto Inc. (NASDAQ: LI) - built a\n  three-statement model, DCF and comparable company analysis; owned the valuation build and the\n  sensitivity case, stress-testing the price target against delivery volume and gross-margin\n  assumptions before the team committed to the rating.\n- Investment Banking Intern - Deal Sourcing, Acquisition Network (Oct 2025-Mar 2026) - screened\n  300+ lower middle-market targets through CIMs, P&Ls and full financial statements, assessing\n  business quality, earnings durability, customer concentration and acquisition fit; advanced 100+\n  to the pre-LOI stage. (The posting prefers \"relevant internship experience.\" This is it.)\n- Python and Excel, on the technical skills line - used to build and run production systems on\n  Postgres backends. *(Named deliberately and narrowly. The trading rotation covers Cash,\n  Electronic, Options and Program - two of those four are systematic, and this is the only line on\n  the page that reads on them. He has never traded. Do not let this bullet imply he has.)*\n- BS Mathematical Finance, Seton Hall University (Stillman School of Business), Expected GPA 3.8/4.0,\n  expected May 2029.\n\nCUT from the first draft and staying cut: the High Finance Club Exxon/Pioneer bullet. It is the\nstrongest line he owns and it belongs on the M&A application, not this one - an M&A\nretrospective on a closed 2023 deal, pointed at a desk that trades cash, electronic, options and\nprogram, spends a slot it does not earn. It is still on the attached PDF, so nothing is hidden."
+       "text": "- Co-Vice President, Hall Street Fund (Seton Hall's student-managed investment fund) - oversee\n  the fund's pitch process and set the agenda for general meetings; interview incoming analysts\n  alongside the Presidents; run its external programming - speaker events, office visits and\n  networking nights. Produce healthcare-sector equity research and pitch investment ideas to the\n  investment committee; authored the thesis behind a 200-share allocation to Merck & Co.;\n  develop sector views from company filings, sell-side estimates and macro data and defend them\n  against committee challenge. *(The leadership half leads deliberately. The posting's stated\n  qualification is \"strong interpersonal skills and ability to articulate ideas\" - this is the only\n  evidence on the page for it, and the first draft of this packet cut it.)*\n- Point72 Equity Research Case Study (Oct 2025) - Li Auto Inc. (NASDAQ: LI) - built a\n  three-statement model, DCF and comparable company analysis; owned the valuation build and the\n  sensitivity case, stress-testing the price target against delivery volume and gross-margin\n  assumptions before the team committed to the rating.\n- Investment Banking Intern - Deal Sourcing, Acquisition Network (Oct 2025-Mar 2026) - screened\n  300+ lower middle-market targets through CIMs, P&Ls and full financial statements, assessing\n  business quality, earnings durability, customer concentration and acquisition fit; advanced 100+\n  to the pre-LOI stage. (The posting prefers \"relevant internship experience.\" This is it.)\n- Python and Excel, on the technical skills line - used to build and run production systems on\n  Postgres backends. *(Named deliberately and narrowly. The trading rotation covers Cash,\n  Electronic, Options and Program - two of those four are systematic, and this is the only line on\n  the page that reads on them. He has never traded. Do not let this bullet imply he has.)*\n- BS Mathematical Finance, Seton Hall University (Stillman School of Business), Expected GPA 3.8/4.0,\n  expected May 2029.\n\nCUT from the first draft and staying cut: the High Finance Club Exxon/Pioneer bullet. It is the\nstrongest line he owns and it belongs on the M&A application, not this one - an M&A\nretrospective on a closed 2023 deal, pointed at a desk that trades cash, electronic, options and\nprogram, spends a slot it does not earn. It is still on the attached PDF, so nothing is hidden."
       }
      ]
     },
@@ -173,7 +177,7 @@
      "items": [
       {
        "label": "",
-       "text": "I have written the pitch and defended it to a committee that could vote it down. What I have never\ndone is say a view out loud to someone who can trade against it in the next minute. That gap is why\nI want a Sales and Trading seat, and why I want it at a research firm rather than a bank.\n\nI am a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029. As Co-Vice President\nof the Hall Street Fund I cover healthcare, authored the thesis behind our 200-share Merck\nposition, and build sector views out of filings, sell-side estimates and macro data that I then\nhave to hold under challenge. I also run the fund's pitch process and its external programming -\nspeaker events, office visits, networking nights - so the half of this desk that is talking to\npeople is the half I already do every week. On a Point72 case I owned the valuation build and the\nsensitivity work on Li Auto. And I write on rate decisions, earnings and policy weekly for the\nStillman Exchange, which is ISI's macro and policy beat at a student's scale.\n\nStraight about the gap: two real pitches, not dozens, and no trading experience at all. What I am\noffering is the research half done properly and a year of having to say it in a room. Evercore ISI's\nproduct is the view itself - Institutional Investor ranked it #1 in US equity research last year -\nand I would rather learn that standard where the research is the business than where it is an input\nto something else being sold.\n\n*(~245 words. Every figure traces to the attached FINANCE PDF; the II ranking is quoted from\nEvercore's own posting.)*"
+       "text": "I have written the pitch and defended it to a committee that could vote it down. What I have never\ndone is say a view out loud to someone who can trade against it in the next minute. That gap is why\nI want a Sales and Trading seat, and why I want it at a research firm rather than a bank.\n\nI am a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029. As Co-Vice President\nof the Hall Street Fund I cover healthcare, authored the thesis behind our 200-share Merck\nposition, and build sector views out of filings, sell-side estimates and macro data that I then\nhave to hold under challenge. I also run the fund's pitch process and its external programming -\nspeaker events, office visits, networking nights - so the half of this desk that is talking to\npeople is the half I already do every week. On a Point72 case I owned the valuation build and the\nsensitivity work on Li Auto.\n\nStraight about the gap: two real pitches, not dozens, and no trading experience at all. What I am\noffering is the research half done properly and a year of having to say it in a room. Evercore ISI's\nproduct is the view itself - Institutional Investor ranked it #1 in US equity research last year -\nand I would rather learn that standard where the research is the business than where it is an input\nto something else being sold.\n\n*(~245 words. Every figure traces to the attached FINANCE PDF; the II ranking is quoted from\nEvercore's own posting.)*"
       }
      ]
     },
@@ -191,7 +195,7 @@
       },
       {
        "label": "Sales or trading - which one, and commit.",
-       "text": "Sales. The thing I can already evidence is holding a view and defending it to someone who is\nallowed to disagree - that is a fund committee twice a semester and a column every week, and it is\nthe sales job in miniature, and at WOW Brand this past summer I closed $3M+ in payment processing. Trading I would be starting from zero, and I would rather say that than\nclaim a preference I cannot support. If the rotation shows me I am wrong about myself, that is a\ngood outcome and cheap to find out."
+       "text": "Sales. The thing I can already evidence is holding a view and defending it to someone who is\nallowed to disagree - that is a fund committee twice a semester, and it is\nthe sales job in miniature, and at WOW Brand this past summer I closed $3M+ in payment processing. Trading I would be starting from zero, and I would rather say that than\nclaim a preference I cannot support. If the rotation shows me I am wrong about myself, that is a\ngood outcome and cheap to find out."
       },
       {
        "label": "",
@@ -203,11 +207,11 @@
       },
       {
        "label": "",
-       "text": "What is a market view you hold right now? YOURS - and it has a shelf life.\nAnything written here would be stale by the interview. Build it off the beat you already write on\nfor the Stillman Exchange, because it is defensible that you actually follow it. Refresh it the\nweek of any conversation."
+       "text": "What is a market view you hold right now? YOURS - and it has a shelf life.\nAnything written here would be stale by the interview. Build it off the healthcare coverage you\nalready pitch to the Hall Street Fund committee, because it is defensible that you actually follow it.\nRefresh it the week of any conversation."
       },
       {
        "label": "Why should we take a sophomore?",
-       "text": "Because the objection to a sophomore is markets knowledge, and I would rather answer that than talk\nabout work ethic. I do not have markets knowledge yet - I have a weekly macro and policy column, a\nhealthcare sector I cover properly, the BofA Global Markets S&T and Citi Markets Quantitative\nAnalysis Forage programmes, which are exercises and not experience, and no tape time. What I do\nhave is two full years of runway to fix that before a full-time seat, which is more than a junior\napplying to the same desk has."
+       "text": "Because the objection to a sophomore is markets knowledge, and I would rather answer that than talk\nabout work ethic. I do not have markets knowledge yet - I have a\nhealthcare sector I cover properly, the BofA Global Markets S&T and Citi Markets Quantitative\nAnalysis Forage programmes, which are exercises and not experience, and no tape time. What I do\nhave is two full years of runway to fix that before a full-time seat, which is more than a junior\napplying to the same desk has."
       },
       {
        "label": "",
@@ -259,7 +263,7 @@
    "role": "2028 Equities: Equity Research Summer Intern Program - New York",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 8,
+   "days": 7,
    "work_mode": "",
    "pay": "paid",
    "insight": false,
@@ -350,6 +354,10 @@
       {
        "label": "",
        "text": "2026-11-06 - GPA wording aligned to the PDF ('Expected GPA: 3.8 / 4.0'): every packet '3.8' now reads 'expected'. No other text changed."
+      },
+      {
+       "label": "",
+       "text": "2026-11-08 hunter scan: re-verified first-party, tal.net opp 3262 rendered (no bot wall). Verbatim: 'Applications open September 9, 2026, and close November 15, 2026'; 'Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029'; 'Minimum overall GPA of 3.5'; 'Expected Base Salary Range: $115,000 - $115,000'; 'Students may submit a maximum of two applications'. Deadline unchanged, eligible yes, gate pass. 7 days. Packet text untouched. Reminder: this is the second Evercore key; S&T (opp 3260) is the first."
       }
      ]
     }
@@ -361,7 +369,7 @@
    "role": "Spring Insight Programme 2027 - US",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 8,
+   "days": 7,
    "work_mode": "in-person",
    "pay": "unpaid",
    "insight": true,
@@ -513,8 +521,8 @@
    "role": "Discovery Program: Capital Markets (On-site)",
    "closes": "2026-11-16",
    "safe": "2026-11-15",
-   "days": 9,
-   "work_mode": "",
+   "days": 8,
+   "work_mode": "in-person",
    "pay": "unverified",
    "insight": true,
    "score": 83,
@@ -653,7 +661,7 @@
    "role": "Thrive Capital Summer Fellowship",
    "closes": "2026-12-11",
    "safe": "2026-12-10",
-   "days": 34,
+   "days": 33,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -783,7 +791,7 @@
    "role": "Summer 2027 FOX Corporation Internship Program - Ad Sales",
    "closes": "2027-01-10",
    "safe": "2027-01-09",
-   "days": 64,
+   "days": 63,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -1888,72 +1896,6 @@
    ]
   },
   {
-   "slug": "seo-career-financial-services",
-   "employer": "Sponsors for Educational Opportunity (SEO)",
-   "role": "SEO Career",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "",
-   "pay": "paid",
-   "insight": true,
-   "score": 78,
-   "apply_url": "https://forms.seo-usa.org/4937761",
-   "time_to_submit": "~8 minutes for the form",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
-   "file": "areas/career/roles/seo-career-financial-services.md",
-   "blocks": [
-    {
-     "title": "Notes",
-     "kind": "info",
-     "items": [
-      {
-       "label": "",
-       "text": "Where to apply: https://forms.seo-usa.org/4937761 (the \"Apply Now\" form on career.seo-usa.org/apply-faq/).\nCloses: rolling. Summer candidates are reviewed \"October through April\", and the reply takes \"6-8 weeks\", so applying\nthis week lands a reply around mid-December, before most Summer 2027 S&T seats are filled.\n\nTime to submit: ~8 minutes for the form. Then ~5 minutes to upload the resume on Blackboard once SEO sends access,\nand a 20-30 minute welcome call later. The form's first page has no essay prompts.\n\nResume: `Lionel, Kenneth Resume - S&T.pdf` (`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\`).\n\nTrack to pick: Markets (training in \"bond yields and valuation, equities, portfolio construction, and fixed income\")."
-      }
-     ]
-    },
-    {
-     "title": "Form fields (paste)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "- First / Last name: Kenneth / Lionel\n- Date of birth: yours to enter (not on file)\n- Personal email: yours to choose. The resume uses `lionelke@shu.edu`. A personal address survives graduation, and\n  SEO is a multi-year program.\n- Mobile: 917-703-1115\n- Current school: Seton Hall University (pick it from the dropdown; if it's missing, type it in \"List your school\")\n- If asked: class year Sophomore, expected graduation May 2029, major Mathematical Finance, GPA 3.8, work authorized in\n  the U.S. (`profile.yml`: \"US citizen or permanent resident - authorized without sponsorship\". Confirm before you submit.)"
-      }
-     ]
-    },
-    {
-     "title": "Welcome-call prep (two answers, ~45 seconds each)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "\"Walk me through your background / why Markets?\"\nI'm a Mathematical Finance sophomore at Seton Hall, Co-Vice President of the Hall Street Fund, our student-managed\nfund, where I run the pitch process and wrote the Merck thesis behind a 200-share position. The work that pulled me to\nmarkets was a model I built of the Fed's reaction function: 84.6% directional accuracy across 233 meetings, walk-forward.\nThen I benchmarked it against fed funds futures and found the market priced moves better than my model did. Working out\nwhy the market beat me is the job I want, and that's a trading desk.\n\n\"Why SEO?\"\nI've built most of what I know about markets on my own: the Fed model, a limit order book simulator calibrated to\nNasdaq data. What I don't have is a structured path onto a desk. SEO's Markets track trains in what I haven't been\ntaught formally yet (fixed income, bond valuation, portfolio construction), then places you with firms that hire\ninto sales and trading. I'd rather show up to a Summer 2027 desk prepared than lucky."
-      }
-     ]
-    },
-    {
-     "title": "What's missing (Kenneth must supply)",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "Date of birth (form field)."
-      },
-      {
-       "label": "",
-       "text": "Which email to give SEO."
-      },
-      {
-       "label": "",
-       "text": "Confirm work authorization."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "simular-gtm-intern-growth-ops",
    "employer": "Simular",
    "role": "GTM Intern, Growth Operations",
@@ -2390,12 +2332,12 @@
      ]
     },
     {
-     "title": "Cover letter (save as PDF) (~215 words)",
+     "title": "Cover letter (save as PDF) (~230 words; rebuilt 2026-11-07 against the S&T PDF text)",
      "kind": "copy",
      "items": [
       {
        "label": "",
-       "text": "Dear Loop Capital Recruiting Team,\n\nMost of my experience so far is on the sales side of a desk like yours, and I'd like to learn the trading side. As a business development intern at WOW Brand this summer I built 1,100+ individually researched outreach packets, each an invite email and a call script grounded in a specific detail about that owner's business. The work taught me that a buyer listens when you bring them something specific to them. Municipal sales looks like the institutional version: the bond funds, insurance companies, hedge funds and ETFs your posting names each need the issue that fits their book.\n\nOn the trading side, my closest work is a model of the Federal Reserve's reaction function: an ordered logit fitted on 36 years of FOMC decisions, scored walk-forward across 233 meetings, with 84.6% directional accuracy against a 68.7% always-hold baseline. Against the fed funds futures strip it lost. At the same false-alarm rate, the market caught 18.5 percentage points more of the Fed's actual moves. I published that result. Munis add what that model never touches: the issuer's credit and the tax treatment that decides who buys.\n\nI'm used to daily market reading. As a Stillman Exchange staff writer I publish macro and equity analysis that carries an explicit view, and I pitch investment ideas to the Hall Street Fund's investment committee.\n\nI'm a Mathematical Finance sophomore at Seton Hall with a 3.8, a rising junior next summer.\n\nSincerely,\nKenneth Lionel"
+       "text": "Dear Loop Capital Recruiting Team,\n\nI'm applying to the municipal desk because it puts rates, credit and the buyer in one seat, and the work I've done so far touches each of them separately.\n\nOn rates, I built an ordered-logit model of the Federal Reserve's reaction function, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. I benchmarked it against the fed funds futures strip, and the market priced moves 18.5 points better at equal false-alarm cost. I published that result.\n\nOn credit, as a deal-sourcing intern at Acquisition Network I worked through CIMs, P&Ls and full financial statements for 300+ lower middle-market companies, assessing earnings durability and customer concentration. Munis add what that work never touched: an issuer that is a government or a project, and the tax treatment that decides who buys.\n\nOn the buyer, I pitch investment ideas to the Hall Street Fund's investment committee as Co-Vice President and defend them against committee challenge. Your sales team brings Loop's origination product to bond funds, insurance companies, hedge funds and ETFs, and I'd like to learn how that's done on a muni desk.\n\nI'm a Mathematical Finance sophomore at Seton Hall with an expected 3.8 GPA, and a rising junior next summer. The summer is full time and in person; during the academic semester I can work hybrid or remote only.\n\nSincerely,\nKenneth Lionel"
       }
      ]
     },
@@ -2405,7 +2347,7 @@
      "items": [
       {
        "label": "Why municipal, and why apply to both desks?",
-       "text": "On the muni desk, a bond's price depends on rates, the issuer's credit and the tax treatment all at once. Loop also underwrites munis, so the desk can see an issue from origination all the way to the buyer. My outbound work at WOW was about matching a specific pitch to a specific buyer, and that's what a muni salesperson does with a new issue. I applied to both desks because I want the fixed-income division, and on this desk the sales half is the half I've actually practiced."
+       "text": "A muni's price moves on rates, the issuer's credit and the tax treatment at once, and Loop also underwrites munis, so the desk sees an issue from origination to the buyer. I've worked those inputs one at a time: a Fed model on rates, financial statements on 300+ private companies, and investment ideas pitched to a committee that pushes back. I applied to both fixed-income desks because I want the division, and each letter names its own desk."
       },
       {
        "label": "",
@@ -2589,7 +2531,7 @@
      "items": [
       {
        "label": "",
-       "text": "Rilla sells to companies that sell offline, to buyers who are not tech companies. That is the work I already do, plus the software behind it.\n\nI'm a sophomore at Seton Hall studying Mathematical Finance (3.9). Since January I've run Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end - sourcing, decision-maker verification and multi-channel outreach - and it has produced 970+ verified NJ/NY targets and moved 210+ into active outreach. I own the sale after that too: pricing, call scripts, discovery calls and proposals.\n\nThe rest is selling with no software in front of it. At Primerica I run 10–15 in-person appointments a week with households I sourced myself, off 100+ outbound contacts. At WOW Brand I rebuilt guest acquisition and took the verified pool of NY small-business owners from 61 to 1,100+, each with a named owner, a direct line and a researched hook. At Acquisition Network I screened 300+ lower middle-market companies through CIMs and full financials, so the finance side of a generalist seat is not new either.\n\nYou ask for evidence of hard things figured out alone. Auctus is that: nobody handed me a playbook for an outbound engine, so I built one. I want next summer to be the same work at a company whose customers live and work in the real world.\n\nKenneth Lionel"
+       "text": "Rilla sells to companies that sell offline, to buyers who are not tech companies. That is the work I already do, plus the software behind it.\n\nI'm a sophomore at Seton Hall studying Mathematical Finance (3.8 expected GPA). Since January I've run Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end - sourcing, decision-maker verification and multi-channel outreach - and it has produced 970+ verified NJ/NY targets and moved 210+ into active outreach. I own the sale after that too: pricing, call scripts, discovery calls and proposals.\n\nThe rest is selling with no software in front of it. At Primerica I run 10–15 in-person appointments a week with households I sourced myself, off 100+ outbound contacts. At WOW Brand I rebuilt guest acquisition and took the verified pool of NY small-business owners from 61 to 1,100+, each with a named owner, a direct line and a researched hook. At Acquisition Network I screened 300+ lower middle-market companies through CIMs and full financials, so the finance side of a generalist seat is not new either.\n\nYou ask for evidence of hard things figured out alone. Auctus is that: nobody handed me a playbook for an outbound engine, so I built one. I want next summer to be the same work at a company whose customers live and work in the real world.\n\nKenneth Lionel"
       }
      ]
     },
@@ -2615,7 +2557,7 @@
       },
       {
        "label": "Why are you a fit for a generalist role?",
-       "text": "I already split my week across sales (Primerica, WOW, Auctus), finance (300+ lower middle-market companies screened from CIMs and financials at Acquisition Network, a 3.9 in Mathematical Finance) and building (the outbound system behind Auctus, on Next.js, Node and Postgres). None of that is a specialty yet; all of it is real output."
+       "text": "I already split my week across sales (Primerica, WOW, Auctus), finance (300+ lower middle-market companies screened from CIMs and financials at Acquisition Network, a 3.8 expected GPA in Mathematical Finance) and building (the outbound system behind Auctus, on Next.js, Node and Postgres). None of that is a specialty yet; all of it is real output."
       },
       {
        "label": "School / degree / graduation date.",
@@ -2770,72 +2712,6 @@
    ]
   },
   {
-   "slug": "brownstone-investment-group-internship-2027",
-   "employer": "Brownstone Investment Group, LLC",
-   "role": "Internships (rolling; resume and cover letter to interns@brownstone.com)",
-   "closes": "",
-   "safe": "",
-   "days": null,
-   "work_mode": "unverified",
-   "pay": "unverified",
-   "insight": false,
-   "score": 70,
-   "apply_url": "mailto:interns@brownstone.com",
-   "time_to_submit": "",
-   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
-   "file": "areas/career/roles/brownstone-investment-group-internship-2027.md",
-   "blocks": [
-    {
-     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "The summer is full time and in person; during the academic semester I can work hybrid or remote only."
-      }
-     ]
-    },
-    {
-     "title": "Email body (paste)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Hello,\n\nI'd like to be considered for a Summer 2027 internship on your fixed income or equities desk. I'm a Mathematical Finance sophomore at Seton Hall's Stillman School of Business (GPA 3.8, graduating May 2029), based in Hoboken. My resume and a cover letter are attached.\n\nThank you,\nKenneth Lionel\n917-703-1115 · linkedin.com/in/kenneth-lionel73"
-      }
-     ]
-    },
-    {
-     "title": "Cover letter (save as PDF, attach) (~200 words)",
-     "kind": "copy",
-     "items": [
-      {
-       "label": "",
-       "text": "Dear Brownstone team,\n\nBrownstone says it is built on relationships and powered by technology. I've worked on both halves, and I'd like to learn how a broker-dealer puts them together for institutional clients.\n\nThe coverage half: as a business development intern at WOW Brand this summer, I built 1,100+ individually researched outreach packets, each an invite email and a call script grounded in a specific detail about the owner's business. At Acquisition Network I screened 300+ lower middle-market companies through CIMs and full financial statements, the kind of credit reading your high-yield heritage starts from, though I haven't yet worked on a bond.\n\nThe technology half: I built a two-sided limit order book simulator in TypeScript, with a market-making seat and an execution seat trading one book, and calibrated it against 1.2 million messages of real NASDAQ order-book data. The tape falsified five of my parameters; the corrected model passes 59 of 60 stylized-fact checks. I also built a Fed reaction-function model scored walk-forward across 233 FOMC meetings (84.6% directional accuracy against a 68.7% always-hold baseline), benchmarked it against the fed funds futures strip, and published that the market beat it.\n\nI'm based in Hoboken and can work in person at 505 Fifth Avenue next summer.\n\nSincerely,\nKenneth Lionel"
-      }
-     ]
-    },
-    {
-     "title": "What's missing (you must supply)",
-     "kind": "missing",
-     "items": [
-      {
-       "label": "",
-       "text": "Send it yourself from your SHU inbox, with both PDFs attached."
-      },
-      {
-       "label": "",
-       "text": "The cover letter as a PDF."
-      },
-      {
-       "label": "",
-       "text": "Pay and dates are unknown. If they reply, ask both before you commit to anything."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "slug": "anthelion-capital-quant-dev-research-intern-2026-2027",
    "employer": "Anthelion Capital",
    "role": "Quant Developer / Quant Research Intern - 2026/2027",
@@ -2911,7 +2787,7 @@
  "split": {
   "remote": 2,
   "hybrid": 3,
-  "in-person": 10,
-  "unverified-pay": 14
+  "in-person": 9,
+  "unverified-pay": 13
  }
 }

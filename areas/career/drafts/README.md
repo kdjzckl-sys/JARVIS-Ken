@@ -1,19 +1,19 @@
 # Application drafts - review index
 
-Generated 2026-11-07 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-11-08 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-13 | 6 | Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern | yes | 82 | SALES | pending | no | [dow-jones-b2b-sales-intern-s2027](dow-jones-b2b-sales-intern-s2027.md) |
-| 2026-11-15 | 8 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
-| 2026-11-15 | 8 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New Y | yes | 85 | BUYSIDE-SELLSIDE | pending | no | [evercore-isi-equity-research-2028](evercore-isi-equity-research-2028.md) |
-| 2026-11-15 | 8 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
-| 2026-11-16 | 9 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | S&T | pending | no | [sig-discovery-program](sig-discovery-program.md) |
-| 2026-11-27 | 20 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
-| 2026-12-11 | 34 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
-| 2027-01-10 | 64 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
+| 2026-11-13 | 5 | Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern | yes | 82 | SALES | pending | no | [dow-jones-b2b-sales-intern-s2027](dow-jones-b2b-sales-intern-s2027.md) |
+| 2026-11-15 | 7 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
+| 2026-11-15 | 7 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New Y | yes | 85 | BUYSIDE-SELLSIDE | pending | no | [evercore-isi-equity-research-2028](evercore-isi-equity-research-2028.md) |
+| 2026-11-15 | 7 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
+| 2026-11-16 | 8 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | S&T | pending | no | [sig-discovery-program](sig-discovery-program.md) |
+| 2026-11-27 | 19 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
+| 2026-12-11 | 33 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
+| 2027-01-10 | 63 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC | yes | 89 | S&T | pending | no | [graham-capital-summer-internship-2027](graham-capital-summer-internship-2027.md) |
 | none | none stated | Loop Capital Markets LLC - Taxable Sales & Trading 2027 Summer Intern | yes | 87 | S&T | pending | no | [loop-capital-taxable-sales-trading-intern-2027](loop-capital-taxable-sales-trading-intern-2027.md) |
@@ -35,12 +35,15 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | none | none stated | Anthelion Capital - Quant Developer / Quant Research Intern - 2026/2027 | no | 48 | S&T | pending | no | [anthelion-capital-quant-dev-research-intern-2026-2027](anthelion-capital-quant-dev-research-intern-2026-2027.md) |
 | rolling | rolling | Lazard Asset Management LLC - 2027 Portfolio Manager Summer Internship | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [lazard-am-portfolio-manager-summer-internship-2027](lazard-am-portfolio-manager-summer-internship-2027.md) |
 | rolling | rolling | HOF Capital - Venture Capital Investment Intern Fall 2026 | yes | 80 | AI FOUNDER | pending | no | [hof-capital-vc-investment-intern](hof-capital-vc-investment-intern.md) |
-| rolling | rolling | Sponsors for Educational Opportunity (SEO) - SEO Career | yes | 78 | S&T | pending | no | [seo-career-financial-services](seo-career-financial-services.md) |
 | rolling | rolling | Flow Traders - Quantitative Trading Intern Summer 2027 | yes | 75 | S&T | pending | no | [flow-traders-quantitative-trading-intern-s2027](flow-traders-quantitative-trading-intern-s2027.md) |
 | rolling | rolling | Capula Investment Management - 2027 Trading and Research Summer Internship | no | 43 | BUYSIDE-SELLSIDE | pending | no | [capula-2027-trading-and-research-summer-internship](capula-2027-trading-and-research-summer-internship.md) |
 
 ## Live roles scoring >=70 with NO packet (hunter owes these)
 
+- BNP Paribas - Open Sophomore Opportunity Summit (score 83, eligible yes, closes none) - `areas/career/roles/bnp-paribas-open-sophomore-opportunity-summit.md`
+- Tudor Investment Corporation (Tudor Group) - Summer Internship 2027 (Revenue and Infrastructure) (score 82, eligible yes, closes none) - `areas/career/roles/tudor-summer-internship-2027-revenue-infrastructure.md`
+- Bridgewater Associates, LP - 2028 Investment Associate Intern (score 78, eligible yes, closes none) - `areas/career/roles/bridgewater-investment-associate-intern-2028.md`
+- Traders at Berkeley (student org, UC Berkeley) - Berkeley Trading Competition 2027 (BTC 2027) (score 76, eligible yes, closes 2026-12-06) - `areas/career/roles/traders-at-berkeley-berkeley-trading-competition-2027.md`
 - Brownstone Investment Group, LLC - Internships (rolling; resume and cover letter to interns@bro (score 70, eligible yes, closes rolling) - `areas/career/roles/brownstone-investment-group-internship-2027.md`
 
 ## Live roles with no packet BY DESIGN (score <70 -- ROLE-SPEC gates packets at 70)
@@ -48,15 +51,22 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 These are not a debt. They are tracked, deadline-monitored, and deliberately un-packeted.
 
 - Bridgewater Associates, LP - Investment Associate Intern - 2027 (score 64, eligible unclear, closes none) - `areas/career/roles/bridgewater-investment-associate-intern-2027.md`
+- BlackRock - 2027 Summer Internship Program - AMERS (score 52, eligible no, closes none) - `areas/career/roles/blackrock-2027-summer-internship-program-amers.md`
+- Five Rings LLC - Summer Intern 2027 - Quantitative Trader (score 50, eligible no, closes none) - `areas/career/roles/five-rings-quant-trader-intern-s2027.md`
 - PIMCO - 2027 Summer Intern - Global Wealth Management, Growth Market (score 50, eligible no, closes none) - `areas/career/roles/pimco-gwm-growth-markets-analyst-summer-2027.md`
 - Schonfeld - 2027 Systematic COO Intern (score 48, eligible no, closes none) - `areas/career/roles/schonfeld-systematic-coo-intern-2027.md`
-- Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - (score 46, eligible no, closes none) - `areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md`
+- Akuna Capital - Expression of Interest: 2027 Trading Sneak Peek Weeks (score 47, eligible no, closes none) - `areas/career/roles/akuna-capital-trading-sneak-peek-weeks-2027.md`
+- Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - (score 46, eligible no, closes 2026-11-13) - `areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md`
+- The Depository Trust & Clearing Corporation (DTCC) - Model Risk Management Intern [2027 Internship Program] (score 46, eligible no, closes 2026-12-04) - `areas/career/roles/dtcc-model-risk-management-intern-2027.md`
 - Virtu Financial - 2027 Internship - Quantitative Trading (score 45, eligible no, closes none) - `areas/career/roles/virtu-quantitative-trading-intern-2027.md`
+- DTCC (The Depository Trust & Clearing Corporation) - Financial Risk & Governance Intern [2027 Internship Program] (score 44, eligible no, closes 2026-12-04) - `areas/career/roles/dtcc-financial-risk-governance-intern-2027.md`
+- JPMorgan Chase & Co. (Commercial & Investment Bank, Markets) - 2027 Markets Summer Analyst Program - Research (score 44, eligible no, closes 2026-11-09) - `areas/career/roles/jpmorganchase-markets-summer-analyst-research-2027.md`
+- PIMCO - 2027 Summer Intern - Private Strategies Analyst, US (Special (score 44, eligible no, closes none) - `areas/career/roles/pimco-private-strategies-analyst-special-situations-summer-2027.md`
 - Coinbase - Sales Intern (score 43, eligible no, closes none) - `areas/career/roles/coinbase-sales-intern-summer-2027.md`
-- BNP Paribas - Open Sophomore Opportunity Summit (score 0, eligible unclear, closes none) - `areas/career/roles/bnp-paribas-open-sophomore-opportunity-summit.md`
 - CastleOak Securities, L.P. - Summer Intern [title from Handshake preview; not read first- (score 0, eligible unclear, closes none) - `areas/career/roles/castleoak-securities-summer-intern.md`
 - Citadel Securities - Discover Citadel Securities - US [title from first-party sea (score 0, eligible yes, closes 2027-03-05) - `areas/career/roles/citadel-securities-discover-us-2027.md`
 - Citadel Securities - The Trading Invitational (score 0, eligible unclear, closes none) - `areas/career/roles/citadel-securities-trading-invitational.md`
+- The D. E. Shaw Group - Fundamental Research Analyst Intern (New York) - Summer 2027 (score 0, eligible unclear, closes none) - `areas/career/roles/de-shaw-fundamental-research-analyst-intern-2027.md`
 - MUFG - Discover MUFG Global Markets: Summer Intern Program (score 0, eligible unclear, closes none) - `areas/career/roles/mufg-discover-global-markets-sophomore.md`
 - New York Life - 2027 Business Strategy & Operations Summer Internship (score 0, eligible unclear, closes none) - `areas/career/roles/new-york-life-business-strategy-operations-2027.md`
 - Nomura Holdings, Inc. (Nomura Americas) - Explore Nomura Freshman & Sophomore Program (score 0, eligible unclear, closes none) - `areas/career/roles/nomura-explore-freshman-sophomore.md`
@@ -114,6 +124,7 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [pwc-deals-financial-due-diligence-intern-summer-2028](pwc-deals-financial-due-diligence-intern-summer-2028.md)
 - [rbc-2027-global-markets-summer-analyst-origination-delaware](rbc-2027-global-markets-summer-analyst-origination-delaware.md)
 - [richmond-fed-summer-2027-internships](richmond-fed-summer-2027-internships.md)
+- [seo-career-financial-services](seo-career-financial-services.md)
 - [sig-predictions-cup-2026](sig-predictions-cup-2026.md)
 - [state-street-markets-rising-junior-summer-2027](state-street-markets-rising-junior-summer-2027.md)
 - [t-rowe-price-equity-research-intern](t-rowe-price-equity-research-intern.md)

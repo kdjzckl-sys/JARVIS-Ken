@@ -11,7 +11,7 @@ apply_url: https://job-boards.eu.greenhouse.io/imc/jobs/4823946101
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/imc-research-analyst-intern-s2027.md
-generated: 2026-11-07
+generated: 2026-11-08
 review: pending
 reviewed_on: ""
 submitted: ""

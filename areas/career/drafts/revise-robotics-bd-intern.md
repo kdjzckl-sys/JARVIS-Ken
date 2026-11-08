@@ -11,7 +11,7 @@ apply_url: https://jobs.ashbyhq.com/reviserobotics/406e99a2-51df-4229-adb9-45175
 cv_variant: "SALES"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - SALES.pdf"
 source_role_file: areas/career/roles/revise-robotics-bd-intern.md
-generated: 2026-11-07
+generated: 2026-11-08
 review: pending
 reviewed_on: ""
 submitted: ""
