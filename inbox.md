@@ -440,3 +440,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-08T04:18:58] [P1] chairman escalation — career: Dow Jones closes 11-13 (5 days) -- packet ready, submit this weekend before it expires like the 32 others  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md
 [2026-11-08T04:18:58] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT Day 100 -- gate keyed on wrong directory; Stark re-key is the only unlock  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md
 [2026-11-08 04:19] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md (turns=27, cost=$1.7347)
+[2026-11-08 04:42] Vision->Ultron (Wire 2): passkeys-totp-account-recovery applies to jarvis, alt-ego, auctus - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-11-08-passkeys-totp-account-recovery.md
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-08)
+[2026-11-08 04:43] vision ran — JARVIS/wiki/raw/agents/vision/2026-11-08-passkeys-totp-account-recovery.md (turns=34, cost=$2.4958)
