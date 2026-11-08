@@ -13,6 +13,16 @@ sweep_status: "2026-11-08 06:40: 55 boards, 6337 postings, 0 net-new. Drift 14 (
 
 # Career - opportunity board
 
+## Pass 2026-11-08 ~09:05 (hunter re-fire, packet mode)
+
+**What this pass did:** it cleared two of the five under-delivered packets the 07:18 pass named. **BNP Paribas Open Sophomore Opportunity Summit** (83, Global Markets, virtual Jan 13-14 2027, no deadline printed) and **Tudor Summer Internship 2027** (82, Revenue, NYC, $35-55/hr, no deadline printed). Both postings were re-read first-party (usa.bnpparibas HTTP 200; Greenhouse board API HTTP 200, updated 2026-10-27). Tudor's form questions came from the public `?questions=true` API: no essays, an optional cover letter, a GPA bucket and a hard 3.5 floor. ATS on both: exit 0, hard checks PASS (S&T 30.0%, BUYSIDE-SELLSIDE 43.3%). Tudor deliberately diverges from the profile.yml S&T default (`cv_variant_note`). cv_route check: missing 0, review 8. claims: 0. prose: 0. drafts.py: 35 live packets, 2 written. Reviewer NOT run on either (box under its RAM floor, no subagents).
+
+**Queue:** unchanged at five (DJ 5d / Evercore ISI S&T 7d / Evercore ISI ER 7d / SC 7d / SIG 8d est). BNP and Tudor are undated, so they sit above the cap behind Graham. JPM Markets SA Research still closes tonight (outside the cap, packeted). Closes not re-read again this pass (last first-party reads 05:00-07:15 today).
+
+**Sourced 0.** Sweep 06:40 showed 0 net-new. No web sourcing was done this pass.
+
+**Still owed (UNDER-DELIVERED):** Bridgewater IA Intern 2028 (78, heavy form: test score and transcript), Traders at Berkeley Trading Competition (76, closes 2026-12-06, 28 days) and Brownstone (70, drafted-stale) have no current packet. The blocker is the 20-turn budget, plus the RAM floor ruling out parallel packet subagents. The 14 sweep URL-drift lines (6 MOVED/200, 5 FAIL 401/403/404, Melius 404) were not worked this pass either. Melius SWE 404 is the one most likely to be a real close.
+
 ## Pass 2026-11-08 ~07:15 (hunter daily)
 
 **(0) Sweep.** 0 net-new across 55 boards and 6,337 postings. Drift is 14 lines, up from 12. The two new ones are 401s on the Traders at Berkeley and Traders at MIT competition apply links, both on rows filed this morning. Berkeley's is a Google Form behind a login wall, not a dead page. The other 12 are the known redirects plus Melius (already `closed`), the Citadel Securities 403 (stays `unverified`) and Valiant.

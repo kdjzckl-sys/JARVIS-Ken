@@ -19,7 +19,9 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC | yes | 89 | S&T | pending | no | [graham-capital-summer-internship-2027](graham-capital-summer-internship-2027.md) |
 | none | none stated | Loop Capital Markets LLC - Taxable Sales & Trading 2027 Summer Intern | yes | 87 | S&T | pending | no | [loop-capital-taxable-sales-trading-intern-2027](loop-capital-taxable-sales-trading-intern-2027.md) |
+| none | none stated | BNP Paribas - Open Sophomore Opportunity Summit | yes | 83 | S&T | pending | no | [bnp-paribas-open-sophomore-opportunity-summit](bnp-paribas-open-sophomore-opportunity-summit.md) |
 | none | none stated | Five Rings LLC - LINK 2027: Software Development Intensive Program | yes | 83 | S&T | pending | no | [five-rings-link](five-rings-link.md) |
+| none | none stated | Tudor Investment Corporation (Tudor Group) - Summer Internship 2027 (Revenue and Infrastructure) | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [tudor-summer-internship-2027-revenue-infrastructure](tudor-summer-internship-2027-revenue-infrastructure.md) |
 | none | none stated | Mercatus Center at George Mason University - Emergent Ventures | yes | 81 | AI FOUNDER | pending | no | [emergent-ventures](emergent-ventures.md) |
 | none | none stated | Gemini - Prediction Markets Operations Intern (Winter 2027) | yes | 81 | AI FOUNDER | pending | no | [gemini-prediction-markets-operations-intern-winter-2027](gemini-prediction-markets-operations-intern-winter-2027.md) |
 | none | none stated | SpaceXAI (xAI) - Summer 2027 Business Operations Internship/Co-op | yes | 81 | AI FOUNDER | pending | no | [xai-business-operations-intern-s2027](xai-business-operations-intern-s2027.md) |
@@ -42,8 +44,6 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 ## Live roles scoring >=70 with NO packet (hunter owes these)
 
-- BNP Paribas - Open Sophomore Opportunity Summit (score 83, eligible yes, closes none) - `areas/career/roles/bnp-paribas-open-sophomore-opportunity-summit.md`
-- Tudor Investment Corporation (Tudor Group) - Summer Internship 2027 (Revenue and Infrastructure) (score 82, eligible yes, closes none) - `areas/career/roles/tudor-summer-internship-2027-revenue-infrastructure.md`
 - Bridgewater Associates, LP - 2028 Investment Associate Intern (score 78, eligible yes, closes none) - `areas/career/roles/bridgewater-investment-associate-intern-2028.md`
 - Traders at Berkeley (student org, UC Berkeley) - Berkeley Trading Competition 2027 (BTC 2027) (score 76, eligible yes, closes 2026-12-06) - `areas/career/roles/traders-at-berkeley-berkeley-trading-competition-2027.md`
 - Brownstone Investment Group, LLC - Internships (rolling; resume and cover letter to interns@bro (score 70, eligible yes, closes rolling) - `areas/career/roles/brownstone-investment-group-internship-2027.md`

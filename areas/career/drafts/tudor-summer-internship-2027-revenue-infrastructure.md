@@ -1,0 +1,135 @@
+---
+employer: "Tudor Investment Corporation (Tudor Group)"
+role: "Summer Internship 2027 (Revenue and Infrastructure)"
+lane: s-and-t
+role_status: open
+eligible: yes
+score: 82
+closes: ""
+days_left: none stated
+apply_url: https://job-boards.greenhouse.io/tudorgroup/jobs/8103095
+cv_variant: "BUYSIDE-SELLSIDE"
+cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
+source_role_file: areas/career/roles/tudor-summer-internship-2027-revenue-infrastructure.md
+generated: 2026-11-08
+review: pending
+reviewed_on: ""
+submitted: ""
+submitted_on: ""
+---
+
+# Tudor Investment Corporation (Tudor Group) - Summer Internship 2027 (Revenue and Infrastructure)
+
+**Review status: `pending`.** Set `review:` to `approved` / `changes` and `submitted:` to `yes` with the date once you have clicked submit yourself. Text edits belong in the role file (`areas/career/roles/tudor-summer-internship-2027-revenue-infrastructure.md`) - this draft is regenerated from it.
+
+## Kenneth's review notes
+
+_(write here - this section is yours and survives every regeneration)_
+
+## Attach this resume
+
+- **BUYSIDE-SELLSIDE** - `C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`
+- Routed by `bin/career/cv_route.py` from `areas/career/profile.yml`; exists on disk.
+
+## Form answers (from profile.yml)
+
+| Field | Answer |
+|---|---|
+| Name | Kenneth Lionel |
+| Email | lionelke@shu.edu |
+| Phone | 917-703-1115 |
+| Location | Hoboken, NJ |
+| LinkedIn | https://linkedin.com/in/kenneth-lionel73 |
+| Website | ASK_KENNETH |
+| School / degree | Seton Hall University - Bachelor of Science, Mathematical Finance (GPA 3.9/4.0, expected May 2029) |
+| Authorized to work in the US | Yes |
+| Requires sponsorship (now / future) | No / No |
+| Hours available per week | 10-15 |
+| Transcript | ASK_KENNETH |
+
+`ASK_KENNETH` / `kenneth_only` = only you answer it. Never guessed onto a form.
+
+## Packet (verbatim from the role file)
+
+## Packet
+
+### Header
+**Tudor Investment Corporation (Tudor Group) · "Summer Internship 2027" (Greenhouse 8103095), Revenue and Infrastructure · New York · no application deadline stated (posted/updated 2026-10-27) · paid, "typically ranged from $35 to $55 per hour" · "minimum commitment of 10 weeks during summer."**
+**Time to submit: ~10 min.** It's a single Greenhouse page with no account and no essays. The form, read from Greenhouse's public board API on 2026-11-08, has name, email, phone, resume, an optional cover letter, LinkedIn, how you heard, location, graduation year, a GPA bucket and sponsorship. That's all of it.
+**No close date means a hedge-fund pipeline can fill without notice. Treat it as this week's submit, not an undated one.**
+
+### Where to apply
+https://job-boards.greenhouse.io/tudorgroup/jobs/8103095
+
+### Form answers (every required field, read from the live form)
+| Field | Answer |
+|---|---|
+| First / Last name | Kenneth / Lionel |
+| Email / Phone | lionelke@shu.edu / 917-703-1115 |
+| Resume/CV | `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` |
+| Cover Letter (optional, **use it**) | paste the letter below |
+| LinkedIn Profile | https://linkedin.com/in/kenneth-lionel73 |
+| How did you hear about this job? | your answer; Hunter can't know it |
+| What location are you applying for? (multi-select) | **New York, NY only.** Leave Stamford, London and Singapore unchecked (NY-only seat gate, Kenneth 10-16) |
+| What is your graduation year? | **2029** |
+| What is your GPA? (3.4 or below / 3.5-4.0 / 4.0 or above) | Pick from your **transcript's cumulative** GPA. The PDF prints "Expected GPA: 3.8 / 4.0", which would be "3.5-4.0". **The posting's floor is "A minimum cumulative GPA of 3.5". If the transcript is below 3.5, don't apply.** |
+| Will you now or in the future require sponsorship? | **No** (`profile.yml`) |
+
+### Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)
+The posting says *"There is a minimum commitment of 10 weeks during summer"* and prints no dates. Last line of the cover letter: *"I'm available full time and in person in New York for the 10-week minimum in Summer 2027."*
+
+### CV variant + ATS result
+`C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` (`cv_variant: BUYSIDE-SELLSIDE`). This deliberately overrides the profile.yml s-and-t default; the reason is in `cv_variant_note`. **ATS 2026-11-08: exit 0, hard checks PASS.** Text layer, name, email, phone and LinkedIn all read, contact block first, sections intact. Keyword coverage is 43.3% of the top 30 terms. The misses are "tudor", "revenue roles", "alternative" and other program words. Nothing to add.
+
+### Tailored resume bullets (all printed on the BUYSIDE-SELLSIDE PDF, in the order a macro fund reads)
+- Built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings. It reached 84.6% directional accuracy against a 68.7% always-hold baseline, on point-in-time ALFRED vintages filtered by publication date.
+- Benchmarked that model against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.
+- Built a two-sided limit order book in TypeScript, with a market-making seat and an execution seat on one price-time-priority book and execution scored against Almgren-Chriss implementation-shortfall benchmarks. Calibrated it against 1.2 million messages of NASDAQ order-book data. The tape falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.
+- Hall Street Fund, Co-Vice President: produce healthcare-sector equity research and authored the thesis behind the fund's 200-share Merck & Co. allocation.
+- Point72 Equity Research Case Study: built a three-statement model, DCF and comparable company analysis on Li Auto in a four-person team, and delivered a Buy-rated pitch with sensitivity and an explicit risk/reward case.
+
+### Cover letter: paste into the optional Cover Letter box (~210 words)
+> I'm a Mathematical Finance sophomore at Seton Hall, applying for a Revenue role in Tudor's Summer 2027 internship in New York.
+>
+> Both of my independent projects this fall test a model against real market data. I built an ordered-logit model of Federal Reserve policy decisions in dependency-free Python, fitted on 36 years of decisions with point-in-time ALFRED vintages, and scored it walk-forward across 233 meetings. It gets 84.6% of directional calls right, against 68.7% for always predicting a hold. Then I benchmarked it against the fed funds futures strip, and published that the market prices moves 18.5 points better at equal false-alarm cost.
+>
+> The second is a two-sided limit order book in TypeScript, calibrated against 1.2 million messages of NASDAQ order-book data. The tape falsified five of my parameters and one missing mechanism. The corrected model passes 59 of 60 stylized-fact checks across six names.
+>
+> On the fundamental side, I authored the healthcare thesis behind the Hall Street Fund's 200-share Merck & Co. allocation.
+>
+> Tudor runs discretionary and quantitative global macro next to equity strategies. I want to learn how a macro firm decides what the market knows that a model doesn't.
+>
+> I'm available full time and in person in New York for the 10-week minimum in Summer 2027.
+>
+> Kenneth Lionel
+
+### Short-answer bank: the form has no essays, so this is for the first phone screen
+**Why Tudor?**
+> Tudor trades fixed income, currencies, commodities and equities through both discretionary and quantitative global macro. My two projects sit on either side of that line. One is a quantitative model of Fed decisions. The other shows where a quantitative model loses to the market, because the futures strip beats my Fed model by 18.5 points. A firm that runs both approaches side by side is where I'd learn what the discretionary side sees that the model doesn't.
+
+**Revenue or Infrastructure?**
+> Revenue. The posting requires a technical or quantitative major for Revenue roles, and mine is Mathematical Finance. The work I've done is investment questions: a Fed reaction function, an order book, a single-name thesis.
+
+**Walk me through the Fed model.**
+> It's an ordered-logit model of FOMC decisions, written in Python with no dependencies and fitted on 36 years of decisions. It's scored walk-forward across 233 scheduled meetings using point-in-time ALFRED data filtered by publication date, so it only sees what was published before each meeting. It gets 84.6% of directional calls right against a 68.7% always-hold baseline. Against the fed funds futures strip it loses by 18.5 points at equal false-alarm cost, and I published that.
+
+**Why does it lose to the strip?**
+> I don't know yet, and I'd rather say that than guess. The strip prices everything the market knows between meetings, and my model sees only published data. Finding out what's in that gap is the first thing I'd want to learn from someone who trades it.
+
+**Tell me about a time you were wrong.**
+> I calibrated my order book simulator against 1.2 million messages of real NASDAQ data instead of my own assumptions. The tape falsified five of my parameters and showed a mechanism I'd left out. I fixed each one against the data, and the corrected model passes 59 of 60 stylized-fact checks across six names.
+
+**Programming?**
+> Python: the Fed model is dependency-free Python. TypeScript: the order book. Of the languages the posting lists (C++, Python, R, Java, MATLAB), Python is the one I use. *(Don't claim the others.)*
+
+**Pitch me a stock.** *(see "What's missing")*
+
+### Referral path
+None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/` for "tudor" on 2026-11-08 returned 0 matches. Nothing for extro.
+
+### What's missing: Kenneth must supply
+- **Transcript cumulative GPA.** It sets the GPA bucket, and it's a hard floor at 3.5.
+- **"How did you hear about this job?"** Your answer.
+- **A live stock pitch.** The Merck thesis you wrote for the Hall Street Fund is the obvious one. Hunter doesn't have its contents and won't invent them. If you want a drill, belfort runs trade-pitch reps.
+- **Summer conflicts.** Confirm nothing else holds the 10-week block before you submit.
+- Then click submit. Hunter never does.
