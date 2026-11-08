@@ -2,6 +2,11 @@
 
 **STATUS: STAGED, not ratified.** Nothing in this file posts, sends, dials, quotes or dispatches. Every action below is Kenneth's, by hand. Kenneth decides.
 
+> **TORQUE check, 2026-11-08 (read this before the moves).** I checked the board's first-party claims against the files. Confirmed: the log.csv count (528 rows 10-07..11-08: 355 drafted, 102 routed, 24 LinkedIn invites, 7 sent, 3 failed, 0 `call`); the Stanton post-trial fee is blank (`stanton-trial-scope-2026-11-05.md` line 45, "$3,000-$10,000/month" discussed verbally); free-call slots for Fri 11-13 (10/10) and Sat 11-14 (13/13) are all open, so 0 bookings are on the calendar (Calendly public API). Three corrections:
+> 1. **Unresolved #8 and BR-1's two prerequisites are already settled.** `physical_address` has been set in `bin/outbound/gate.config.json` since 2026-10-19 (Kenneth's residential address, by his choice; a PO box is recommended). The 10-20 sends weren't autonomous: Kenneth started `auctus_autosend.py run --live` himself, and `auto-send cdp` is just the transport tag. The JARVIS memory line "never run" is stale (TORQUE memory 2026-10-20, 2026-10-27).
+> 2. **BR-1's real blocker is one the board never saw: `bin/outbound/KILLSWITCH`, written 2026-10-27.** 5 of the 7 delivered-looking sends from 10-20 hard-bounced (71%; the kill condition is 3%). The cause is that a gate "verified" email meant MX plus a dyno pass, with no mailbox evidence. The drafted queue sits on the same address set. **Hand-sending ~150 drafted emails from it would likely burn the domain.** Run BR-1 on LinkedIn (by hand) and the phone. Email waits until the queued addresses are re-verified at the mailbox level (a verifier API is Class A egress, so Ultron vets the vendor first). Removing the killswitch is Kenneth's call (`os/auctus/2026-10-27-bounce-kill.md`).
+> 3. **"0 calls" means 0 *logged* calls.** Dial logging has been the measurement gap since 10-17 (1 call event in 1,429 rows then). Separately, the first-three price is said on calls as "$1,250 instead of $2,499" (TORQUE memory 2026-10-18), not $1,249.50.
+
 Inputs: three IG research streams (landscape 28 findings, content 29, model 21; logged-out WebFetch reads on 2026-11-08), four seats (skeptic, business_model, brand_marketing, product), three directed streams (two on buyer lead spend, one on IG buyer behavior). The chair re-read one first-party source: `areas/auctus/lambo/log.csv`, 2026-10-07 to 2026-11-08. Other first-party figures (lambo board.md, deals.json) are as the seats and directed streams cited them.
 
 Survival rule: a move survives only if the skeptic's challenges against its evidence were answered by the directed research. **Upheld** = the directed research answered the challenge in the challenger's favor, so the move as proposed dies. **Unanswered** = no directed stream addressed it, so the move is unproven and the challenge is quoted under Protected dissent.
@@ -291,7 +296,7 @@ These are the fatal and major challenges the directed research left unanswered, 
 ## What Kenneth decides (nothing posts or sends)
 
 1. The per-seat or fixed pilot number for Stanton, and whether anything gets signed before the entity decision (BM-1).
-2. Whether the 10-20 sends were really auto-sent, and which postal address goes in the footer. BR-1 is blocked until both are settled.
+2. *(Corrected by TORQUE, see the check at the top.)* The address and auto-send questions are already settled. The real decision: run BR-1 on LinkedIn and phone only, or first re-verify the queued email addresses at the mailbox level (verifier vendor vetted by Ultron) and then lift `bin/outbound/KILLSWITCH`. Lifting it is Kenneth's call.
 3. Whether the "one ISA month" and "less than one referral fee" anchor lines get used on calls (BM-2).
 4. Whether the IG bio names him (BR-3), and whether a face-open arm runs (BR-P1).
 5. Authorizing the PR-2 batch through bmw and bosch.
