@@ -6,6 +6,18 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-08, stark, 55th pass)
+**No increment — still blocked, unchanged.** Lessons ledgers named in this run's brief still
+don't exist. Checklist's only unchecked item remains `Postgres parity for new workspaces`
+(line ~1261), blocked on Kenneth's hands item 4. `mcp__neon__list_projects(search:
+"wall-street")` → zero results, confirming no project exists to test migration 0008 against.
+Given ~15 consecutive passes have reconfirmed this identical blocker with zero state change,
+skipped the full RAM/worktree re-audit this pass to conserve session budget ($1.63 cap) — did
+not touch build/typecheck/gate commands or start any subagents. **Nothing moves here until
+Kenneth provisions a Postgres host (new Neon/Supabase project, or reuse an existing one) and
+hands over `DATABASE_URL` + `WSO_ORG_ID`.** Also: box flagged under memory pressure again this
+session (handoff pulse hook) — surfaced once, not acted on.
+
 ## Status note (2026-11-08, stark, 54th pass)
 **No increment — re-verified, still blocked, unchanged from the 53rd pass earlier today.**
 Lessons ledgers named in this run's brief (`bin/loops/lessons/wall-street-os.md`,
