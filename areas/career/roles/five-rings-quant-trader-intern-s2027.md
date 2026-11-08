@@ -2,13 +2,18 @@
 employer: Five Rings LLC
 role: "Summer Intern 2027 - Quantitative Trader"
 lane: s-and-t
-status: watch
+status: open
 term: Summer 2027 (9 weeks, early June to early August, New York)
 class_years: "\"Graduating in winter of 2027 or spring/summer of 2028\""
 eligible: no
 location: New York (Five Rings HQ, Brookfield Place)
 seat: nyc
 seat_note: "Brookfield Place, New York"
+housing: provided
+housing_note: "interns receive a sign on bonus and corporate housing"
+work_mode: in-person
+pay: paid
+pay_note: "Annual Base Salary: $300,000 (9-week program), plus sign-on bonus (Greenhouse 5139668008, read 2026-11-08)"
 opens: 2026-07-14
 closes: ""
 date_confidence: stated

@@ -966,6 +966,21 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       original 8 names) or a licensed data vendor is what actually unblocks this. Separately, unrelated to this
       goal: this session's own handoff pulse flagged the box under memory pressure (1765 MB free, floor 1500,
       commit 92%) -- worth a look when convenient, well above this goal's own floor so not a blocker here.
+      **HELD 2026-11-08 (stark, next pass):** lessons ledgers re-checked -- both files still absent (`Read` ->
+      file-not-found on `bin/loops/lessons/propsignal-bridge-radar.md` and `stark-content.md`), nothing to
+      apply. Pre-flight: RAM 1516 MB free -- technically above the 1500 MB floor but razor-thin (16 MB margin);
+      `Get-Volume -DriveLetter C` ~5.39 GB free, well clear. Re-read `DECISIONS.md` (still 58 lines, #1-9 +
+      R1-R3, unchanged since R3) -- Kenneth has still not answered the three-way lender-list question. Confirmed
+      via `git log`/`git status` the bridge worktree is clean, unchanged since the prior pass's `ff48042`
+      (diagnose-prefilter-clauses commit) -- no new work landed between that pass and this one, so nothing to
+      re-verify. Per the prior pass's own note ("stopping here rather than adding further near-duplicate HELD
+      notes until one of the three conditions above actually changes"), did not re-page or re-run the live
+      script again this pass -- none of the three unblocking conditions (Kenneth's answer, new reasoning, or a
+      materially later day already tried) have changed since yesterday's "wait for a later day" test. Did not
+      touch any file under the worktree, did not touch the network, did not start the Coverage report script --
+      the first unchecked objective still gates the pass. **Item stays unchecked, genuinely blocked on
+      Kenneth** -- same open three-way question as every prior HELD pass. Holding; will not log another
+      near-duplicate note until Kenneth answers, or a new live window is worth testing on its own merits.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
