@@ -1,5 +1,17 @@
 # Rolls -- Auctus directives log
 
+## W45 directive -- 2026-11-08
+
+**This week's Auctus focus: measure, don't build.** All four live proposals are lead-data sales (the lender, titled 'Conroy', at 50k records/mo, plus Stanton, Sawyer Smith (Corcoran) and Realtor 3 on 10-free-leads trials). $0 is signed and $0 paid. The lender deal's kill check is 2026-11-17 (no named client + written spec -> 'quoted, unspecified'). Nothing gets built toward 50k/mo until the counts are measured and the four facts are in writing (entity, geography, lead definition, exclusivity).
+
+**Mercedes:** Mon 11-09 = the `[rolls 2026-11-08]` MEASURE pass at the top of the steer block: one week of Form D for NY/NJ/CT, the real NY + NJ UCC-1 counts and bulk access, and the NMLS CT provider list. Free sources only, no $175 sample buy. Your use restriction holds. Comment the line consumed the moment the brief lands.
+
+**BMW:** no Rolls dispatch. `bmw-maxturns-30` kill check is 11-11 and has tripped (5 `api_max_turns` since the change, 3 this week, $8.72 for no output). Don't source funder DMs: aston's gate holds every funder-facing touch until the client and exclusivity are known. Tuesday's Mercedes-paired run should pair with the 11-09 MEASURE brief only if it names a sourcing step. Otherwise run nothing new on HVAC (killed 10-31), IB/PE or HF/S&T (killed on tape 10-17) until Kenneth re-scopes the rotation.
+
+**Aston:** ship the 11-04 LinkedIn post Tue 11-10 8:15 ET (CLEAR) and register it. Cold A/B stays HELD. Reels stay on HOLD (287 vs cap 35). No new vertical copy until a deal has a written spec.
+
+**Lambo:** merge the duplicate lender row (`unnamed-commercial-lending-client-nov2026` duplicates `unnamed-commercial-capital-lender`). Open the missing Realtor 3 row once Kenneth names it. Reconcile EFK (meeting vs disqualified, 11-06) and give BHS's proposal an ACV + next_touch. Log every dial as a `call` event (0 rows since 10-19).
+
 ## W44 directive -- 2026-11-01
 
 **This week's Auctus focus: follow the four conversations Kenneth actually has.** On 11-01 the pipeline became one quoted commercial-lending deal ($35-50k/mo for 50k business-capital leads/mo, unsigned, unnamed, not deliverable on current hardware), plus Stanton reopened on a 10-free-lead trial, plus two unnamed realtors. None of it is signed or paid, and none of it is HVAC. The HVAC 10-24 kill check closes killed-by-default (0 dials on tape). Logged calls are still 99 rows, newest 09-16: 11 weeks at zero. Brief: JARVIS/wiki/raw/agents/rolls/2026-11-01-auctus-rollup.md.
