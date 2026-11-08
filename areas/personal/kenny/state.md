@@ -455,3 +455,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-07 15:36 | preclose read (v3 retry): scored retry — gold real-yield mechanism corrected (rises not compresses), Dec hike repricing mechanism explicit, +8-12bps analog starting-level justified, beta flagged estimated | slug: markets-preclose-2
 - 2026-11-08 07:47 | premarket read: AI regulation regime change wipes basket wk (Moratorium Act), NFP 165K cements Dec hike, GEV $778 moratorium ceiling, CPI Tue Nov 10 is week binary | slug: markets-premarket
 - 2026-11-08 08:55 | premarket read: blue-wave/moratorium act overhang + NFP 165K loads Dec9 hike 76.1% (live engine); S&P 7,376/VIX 25.64/10Y 4.86%/Brent $98; 10Y 14bps from 5% threshold | slug: markets-premarket
+- 2026-11-08 11:46 | open read: NFP 165K bounce holds — Nasdaq +1.09%/AMD +11%/ANET +7.3% snap-back from Moratorium panic, VIX 25.64, 10Y 4.863%/2s10s +35bps, Dec hike 76%, Oct CPI Tue is binary | slug: markets-open
