@@ -1028,6 +1028,11 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       worktree/main checkout untouched; RAM ok (1882 MB free). Still blocked on the same Kenneth-only
       question, same calendar day as the full-parity sweep above -- holding per that pass's own stopping
       rule, no new note beyond this line.
+      **RE-CHECKED 2026-11-08 (stark, next pass):** lessons ledgers still absent; `DECISIONS.md` unchanged
+      since R3 (Kenneth hasn't picked widen-lender-list / wait-for-more-days / licensed-vendor); worktree
+      clean at `ff48042` on `feat/bridge-radar`, main checkout still on `goal/2026-10-28-masterpiece`; RAM
+      ok (1904 MB free), C: ~5.4 GB free. Same calendar day as the full-parity two-day sweep -- holding per
+      that pass's own stopping rule, no re-page, no new note beyond this line.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
