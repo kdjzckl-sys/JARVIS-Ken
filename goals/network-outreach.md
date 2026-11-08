@@ -780,3 +780,39 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   automated on any channel; no LinkedIn action of any kind. Kernel attention/knowledge files
   untouched. Files written: `goals/network-outreach.md` (this addendum),
   `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-08 (goal-run, 5th invocation today).** No checklist box open
+  (12/12). Gate re-run independently: `people=835/20 PASS (contacts=696 alumni=139),
+  draftsToday=0/2 FAIL`, unchanged from the 4th invocation. `connect/queue.json` unchanged (still
+  `generated: 2026-11-07T15:30:42`) — no re-sweep (les-00071). Ran the full-CRM les-00076
+  lookalike/collision sweep every prior 2026-11-06/11-07 entry explicitly deferred as
+  "disproportionate" — not deferred this time, since it is a lightweight grep/parse, not a
+  subagent spawn or render, and this session's active RAM-floor advisory (2418 MB free / 1500
+  floor) only warns against those two. Built it in two passes: a naive same-firm heuristic over
+  all 439 `s-and-t`-plus-other-lane files carrying a scheduled `next_touch` produced 139
+  "collisions," almost entirely false positives from large multi-desk employers (Morgan Stanley,
+  JPMorganChase) where unrelated departments share nothing but a company name — confirming why
+  "same firm" alone was never a usable proxy. Tightened to firm+tier+role-keyword overlap: 12
+  candidates. Read every one of the 12 in full rather than trusting the keyword match, and found:
+  (a) most were the same boilerplate-word false-positive class (shared words like "bank," "global,"
+  "markets," or title-sourcing phrases, not a shared desk); (b) `clara-may-bradbury.md` /
+  `pablo-rama-curiel.md` (BBVA credit strategy, London) is a real same-desk pair, but it was
+  already deliberately reviewed by an earlier pass — distinct wording, Clara's side already SENT
+  2026-10-14, Pablo's still-undrafted date now 17 days overdue, so the spacing question is moot;
+  (c) `florence-chan.md` / `scott-motta.md` (PGIM Securitized Products, same date, 0-day gap) is
+  **not actually a collision** — both are un-drafted placeholder entries from the same 5-person
+  `pgim-credit-2026-10-29` sourcing campaign with no `## Draft` section and no scheduled message,
+  so there is no send event to space; (d) `owen-engbretson.md` / `will-aarons.md` (NY Fed
+  Research and Statistics Group, identical role title) is the one real finding: a deliberate,
+  reasoned two-door exception to one-door-per-house (written 2026-09-08, substantively
+  topic-team-distinctness, not calendar distance) whose supporting fact — "18 days apart" — had
+  gone stale through later independent reschedules down to an actual 8-day gap, both now overdue.
+  **Fixed:** corrected the stale claim in `owen-engbretson.md` in place, left both send dates
+  untouched since the exception's actual argument doesn't depend on the gap, and logged the
+  correction in its own Touchpoints. **A real verified increment — closing out a long-deferred
+  sweep with a documented methodology (why "same firm" fails, what a workable proxy looks like),
+  and one genuine stale-fact correction on a load-bearing rationale — not a new checklist box
+  (none open) and not a new draft (`draftsToday` still 0/2, unchanged — a correction, not a new
+  send-ready message).** No contact was forced into a draft or rescheduled to move a count.
+  Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `owen-engbretson.md`,
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.

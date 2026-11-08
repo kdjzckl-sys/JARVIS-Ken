@@ -93,7 +93,17 @@ credit team) and at a boutique. **It is materially weaker at the NY Fed's Resear
 Statistics Group**, which is a large multi-hundred-person research organisation running
 distinct topic teams; Engbretson (money markets, with Copeland) and Aarons (small-business
 credit, with Sarkar) are not colleagues in any working sense, their notes share no sentence,
-and the sends are **18 days apart** (09-11 and 09-29).
+and the sends were **18 days apart** (09-11 and 09-29) when this exception was written.
+
+**2026-11-08 correction:** that 18-day figure is stale. Independent later rewrites moved each
+date without re-checking the pair: Engbretson's send slid 09-11 -> 10-13 -> 10-16 -> 10-15
+(SEND-TODAY pull, see Touchpoints), Aarons's slid 09-29 -> 10-23 (call-push rewrite, see
+`will-aarons.md`). The two planned dates now sit **8 calendar days apart** (10-15 / 10-23), not
+18, and both are unsent and overdue as of today. This does not reopen the one-door exception —
+the argument for it was topic-team distinctness, not calendar distance, and that argument is
+unchanged — but the next pass should not cite "18 days apart" as current fact, and if either
+send date is ever reset going forward, re-check the gap against this file rather than assuming
+the original spacing still holds.
 
 **The limit is two.** `sneha-parthasarathy.md` entered blocked behind this file rather than
 dated, and the seven further gate-passing R&S analysts found on 2026-09-08 are recorded in
@@ -168,6 +178,13 @@ If no reply 10 business days after it actually goes out (the old "by about 2026-
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/20 or Wed 10/21). Old draft retired, not deleted. Send 2026-10-13 -> 2026-10-16. Gate: SEND (analyst). Nothing sent.
 - 2026-09-08 — Sourced by extro. The Liberty Street Economics post was **fetched and read directly by extro**, not taken from a relay or a search snippet: the author bio line, the publication date, the 226bp/2.1–3.5bp estimate and the 7.5bp dealer spread were each read verbatim off the retrieved page. All five gate fields pass. Channel resolved to LinkedIn; no email published for him, none constructed. Entered as a deliberate second live thread inside the R&S Group with the reasoning recorded above. Draft staged 2026-09-11. No contact made.
 - 2026-10-15 — Pulled forward from 2026-10-16 into SEND TODAY (`os/career/calls/2026-10-15-call-push.md`); the call days in the 2026-10-15 draft still sit 4+ days out. Nothing sent.
+- 2026-11-08 (goal-run) — CRM-wide les-00076 lookalike/collision sweep (firm+tier+role-keyword
+  heuristic over all 439 `s-and-t` files carrying a scheduled `next_touch`) flagged this file
+  against `will-aarons.md` on identical role text. Read both files in full: the pairing is the
+  deliberate, reasoned two-door exception already written above, not an undetected defect — but
+  its supporting "18 days apart" claim had gone stale (actual gap now 8 days, both overdue).
+  Corrected the claim in place (see note above); did not touch either send date, since the
+  exception's actual argument (distinct topic teams) doesn't depend on the gap. Nothing sent.
 
 ## Notes
 

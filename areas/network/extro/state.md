@@ -1417,3 +1417,27 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
   channel; no LinkedIn action of any kind. Kernel attention/knowledge files untouched. Files
   written: `goals/network-outreach.md` (this addendum), this file.
 <!-- draft-count: 0 -->
+- **2026-11-08 (goal-run, 5th invocation today).** No checklist box open (12/12). Gate re-run
+  independently: `people=835/20 PASS (contacts=696 alumni=139), draftsToday=0/2 FAIL`, unchanged.
+  `connect/queue.json` unchanged (still `generated: 2026-11-07T15:30:42`) — no re-sweep
+  (les-00071). Ran the full-CRM les-00076 lookalike/collision sweep every 11-06/11-07 entry
+  deferred as disproportionate — not a subagent spawn or render, so the active RAM-floor advisory
+  didn't block it. Naive same-firm heuristic (439 `s-and-t`-plus-other files with a scheduled
+  `next_touch`) gave 139 hits, nearly all false positives from megabank cross-department noise.
+  Tightened to firm+tier+role-keyword overlap: 12 candidates, read in full. 9 were the same
+  boilerplate-word false-positive class. `clara-may-bradbury.md`/`pablo-rama-curiel.md` (BBVA
+  credit strategy) was already deliberately reviewed by a prior pass — Clara's side already SENT
+  10-14, Pablo's still-undrafted date now 17 days overdue, spacing question moot.
+  `florence-chan.md`/`scott-motta.md` (PGIM, same date) turned out not to be a collision at all —
+  both are un-drafted placeholder entries from one 5-person sourcing campaign, no `## Draft`
+  section, no scheduled message. The one real finding: `owen-engbretson.md`/`will-aarons.md` (NY
+  Fed Research and Statistics Group) is a deliberate, reasoned two-door exception whose cited "18
+  days apart" support had gone stale (actual gap now 8 days, both overdue) through independent
+  later reschedules. **Fixed:** corrected the stale claim in `owen-engbretson.md`, left both send
+  dates untouched (the exception's real argument is topic-team distinctness, not calendar gap).
+  A real verified increment — closes out a long-deferred sweep with a documented methodology and
+  one genuine stale-fact fix — not a new checklist box and not a new draft (`draftsToday` still
+  0/2). No contact forced into a draft or rescheduled to move a count. Nothing sent, queued,
+  scheduled, or automated on any channel; no LinkedIn action of any kind. Files written:
+  `owen-engbretson.md`, `goals/network-outreach.md` (addendum), this file.
+<!-- draft-count: 0 -->
