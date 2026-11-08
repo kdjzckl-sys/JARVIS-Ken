@@ -25,6 +25,11 @@ under "Ledger lines". It supersedes the re-gate's N-1 open risk. Copy it the sam
 (ledger / Vision)" has two lines for `areas/learning/security-ledger.md` § Ruled-out false positives, and nothing for
 Confirmed or Open risks or Vision. Copy them the same way, verbatim from that file.
 
+**Also, 2026-11-08: the general MCP connector gate** (`os/forge/audits/2026-11-08-general-mcp-connector.md`,
+SHIP-WITH-FIXES). Its "Not checked" section holds three lines for `areas/learning/security-ledger.md` § Open risks
+(P1-1, P2-1, P2-2). Its "For Vision (knowledge-gap topics)" section holds two topics for
+`areas/learning/vision/queue.md`. Copy them the same way, verbatim from that file.
+
 ## Known
 - These are facts about open findings in ANVIL's code (`os/forge/muse-mcp/server.py`), not decisions. They close when
   ultron's re-gate says SHIP.
