@@ -2,35 +2,47 @@
 
 _As of 15:36 ET. NYSE/Nasdaq CLOSED (Saturday). Last session: Friday, November 6._
 
-## Tape
-
-The week's story is a two-day sequence: Democrats swept the November 4 midterms, and AI/data-center regulation fears drove Nasdaq −5.52% Thursday — the single worst day since the April 2025 tariff crash — erasing roughly $2–3T in market cap. Friday partially recovered (Nasdaq +1.09%, S&P +0.31% at 7,376.86 — source: Yahoo Finance / finance.yahoo.com/quote/^GSPC, accessed 15:28 ET earlier today); the week still closes −2.68% on the S&P (worst week since April 2025) and −3.4% on Nasdaq. The recovery catalyst was not exogenous — it was October payrolls: NFP +165K vs ~60K consensus (a 2.7× beat), unemployment 4.1%, AHE +0.4% MoM / +3.1% YoY. The Dow underperformed (−0.46% Fri) because hot labor killed rate-cut expectations, lifting yields (10Y ~4.88% per Schwab market update / schwab.com, accessed ~15:28 ET; exact close unsourced, but direction confirmed: yields higher post-NFP). Goldman Sachs called the report having "removed the traffic light at the December intersection" for the Fed. Everything into Monday pivots on Tuesday's October CPI and whether incoming Democratic majority leadership makes weekend statements on AI regulation.
-
-## Moves that matter
-
-- **Nasdaq** 24,579 (Fri close, +1.09% day / −3.4% wk): midterm AI regulation panic Thu (−5.52%) partially reversed. Source: JournalArta / eurasiabusinessnews.com, accessed Nov 7.
-- **S&P 500** 7,376.86 (+0.31% Fri / −2.68% wk): worst week since April 2025 tariff crash. Source: Yahoo Finance / 24/7 Wall St, accessed Nov 7.
-- **Dow** 51,285.73 (−0.46% Fri): hot NFP raised yields, hurt rate-sensitive names even as AI bounced.
-- **Oct NFP +165K** vs ~60K consensus (Dow Jones survey): AHE +0.4% MoM, UE 4.1%, Aug revised +186K, Sep revised +60K. Source: CNBC / cnbc.com/2026/11/06/jobs-report-october-2026.html, accessed Nov 7.
-- **10Y Treasury** ~4.88% (Schwab update, accessed ~15:28 ET): directionally higher post-NFP; exact Nov 6 close not independently confirmed. Prior reads tracked range near 5.08–5.29%.
-- **Gold**: fell on rate fears Nov 6 (direction confirmed per index.vn/en, accessed Nov 7; exact level unsourced).
-
-## AI-infra basket
-
-Thursday's Democrat sweep detonated AI regulation fears — the market priced in potential restrictions on data center energy use and AI oversight. The AI chip index dropped ~12.3% on Thursday (source: multiple outlets via fork agent, accessed Nov 7), with NVDA last confirmed ~$218 (Oct 28, Heygotrade). Friday saw partial recovery across the basket as risk-on resumed, but the week is a material drawdown for every AI-infrastructure name — silicon, power/grid, REITs, hyperscalers. GEV likely traded lower Thu on data center energy regulation read-through; exact Nov 6 close unsourced (52-wk range: $530–$1,196). Fundamental demand story — hyperscaler capex, long-dated power contracts — unchanged. The regulation risk is headline-driven, not structural, until actual legislation lands.
-
-## Deals & IPOs
-
-Nothing material sourced for this week.
-
-## The sensitivity
-
-**CPI Tuesday November 10, 08:30 ET.** Core MoM ≥0.4% on top of a 2.7× payrolls beat converts "December hike risk" into "December hike consensus" — 10Y through 4.95–5.00%, tech and AI-infra basket −6–10%. A 0.2% print caps the repricing and allows Friday's chip recovery to extend into early week. CPI is the binary for the Monday open and the week. Secondary tail: weekend statements from Democratic leadership on AI/data centers — any hardline regulatory language reopens Thursday's selloff.
+**FOMC odds** (ZQ futures via engine, quote_date 2026-11-06, run 2026-11-08, stale: false; current range: 375–400):
+- **Dec 9, 2026:** hike 76.1% / hold 23.9% / cut 0% this meeting vs 375–400; cumulative higher 76.1%. SOFR options cross-check (Atlanta Fed, report_date 2026-11-05): 82.3% higher — gap 6pp (options > futures, below 10pp flag; instruments agree on direction).
+- **Jan 27, 2027:** hike 19.9% / hold 80.1% / cut 0%; cumulative higher 80.9% vs 375–400. SOFR options: 79.2% higher — gap 2pp (instruments agree).
+- **Mar 17, 2027:** hike 39.9% / hold 60.1% / cut 0%; cumulative higher 88.5% vs 375–400. No SOFR options row for this meeting.
+- **Apr 28, 2027:** hike 14.1% / hold 85.9% / cut 0%; cumulative higher 90.1% vs 375–400. No SOFR options row.
 
 ---
 
-**FOMC engine:** ENGINE DOWN (CLI timed out, 2026-11-07). Fallback: fomc-dashboard-sigma.vercel.app/fed, snapshot as of 2026-10-27 01:39 ET — stale by 11 days; treat as directional. Current target range: 375–400 (hike at Sep 16 FOMC).
-- Dec 9, 2026 FOMC: hike 78.9% / hold 21.1% / cut 0% this meeting vs 375–400; cumulative higher 81.4% (ZQ futures, snapshot 10-27). Model: hike 95.2% / hold 4.8%. Likely conservative: hot Oct NFP today almost certainly pushes ZQ above 78.9%.
-- Jan 27, 2027: hike 37.1% / hold 62.9% / cut 0% (ZQ futures, snapshot 10-27).
-- Mar 17, 2027: hike 66.4% / hold 33.6% / cut 0% (ZQ futures, snapshot 10-27).
-- Unverified secondhand: one aggregator post-NFP cited ~73% Dec hike odds (undated page, label: unverified secondhand — below engine snapshot of 78.9%, consistent in direction, cannot arbitrate).
+## Tape
+
+The week's sequence: Election Day was Tuesday November 3. Democrats swept, results confirmed Wednesday. The market's AI-regulation read-through came Thursday November 5 — the Sanders/AOC AI Data Center Moratorium Act proposal dropped alongside AMD's Q3 earnings report, and the combination collapsed the AI-infra basket. Nasdaq fell -5.52% Thursday — the worst single session since the April 2025 tariff crash — erasing roughly $2–3T in market cap (source: NPR/npr.org/2026/11/05/nx-s1-6031987/stock-markets-ai-midterm-elections, accessed Nov 7). Friday's partial reversal was macro-driven, not political: October payrolls printed +165K vs ~60K consensus (Dow Jones survey; source: CNBC/cnbc.com/2026/11/06/jobs-report-october-2026.html, accessed Nov 7) — a 2.7× beat. AHE +0.4% MoM / +3.1% YoY, unemployment 4.1%, August and September revised upward. That is not a soft-landing print. It removes the macro case for a December hold, bids 10Y into the high 4.80s, and loads Tuesday's CPI as the next rate-decision input. Nasdaq recovered +1.09% Friday, S&P +0.31% to 7,376.86 (source: Yahoo Finance, accessed Nov 7). The Dow underperformed at -0.46% — hot labor raised yields and penalized rate-sensitive components even as AI names bounced. Week close: S&P -2.68%, Nasdaq -3.4% (source: 24/7 Wall St, accessed Nov 7) — both worst weekly prints since April 2025. The asymmetry into Monday: October CPI Tuesday, and whether Democratic leadership sharpens or walks back the Moratorium Act language over the weekend.
+
+## Moves that matter
+
+- **Nasdaq** 24,579 (Fri close, +1.09% day / −3.4% wk): Thursday's regulatory repricing was the event; Friday's NFP-driven partial recovery confirms the basket is a two-variable trade (rates and regulation) going into next week. Source: JournalArta/eurasiabusinessnews.com, accessed Nov 7.
+- **S&P 500** 7,376.86 (+0.31% Fri / −2.68% wk): worst week since April 2025 tariff crash; breadth thin Friday — 10Y rising on hot labor means cyclicals and rate-sensitives did not participate in the AI recovery. Source: Yahoo Finance / 24/7 Wall St, accessed Nov 7.
+- **Dow** 51,285.73 (−0.46% Fri): directional divergence from Nasdaq confirms the rate channel is live — high-yield-spread names lag when NFP surprises to the upside. Source: JournalArta, accessed Nov 7.
+- **Oct NFP +165K** vs ~60K consensus (Dow Jones survey): AHE +0.4% MoM / +3.1% YoY, UE 4.1%, Aug revised +186K, Sep revised +60K. The revision pattern matters — cumulative labor demand was stronger in-quarter than the monthly headlines suggested. Source: CNBC/cnbc.com/2026/11/06/jobs-report-october-2026.html, accessed Nov 7.
+- **10Y Treasury ~4.88%** (Schwab market update, accessed ~15:28 ET Nov 7): directionally higher post-NFP, consistent with the 76.1% Dec hike priced by ZQ futures. Exact Nov 6 close not independently confirmed.
+- **Gold**: fell Nov 6 on real-yield compression post-NFP (source: index.vn/en, accessed Nov 7). Exact level unsourced.
+
+## AI-infra basket
+
+Thursday's catalyst was AMD posting +97% YoY data center revenue — a beat — and trading -12.25% on the concurrent Sanders/AOC Moratorium Act proposal. The Act's core threat is to AI power buildout (data center energy caps), which hits the full picks-and-shovels stack: GEV/VST/CEG/ETN/PWR on power, NVDA/AVGO/AMD on silicon, ANET/VRT/CRDO on networking, DLR/EQIX on REITs. The AI chip index (proxied by SMH) fell ~12.3% Thursday (source: multiple outlets). Friday saw partial recovery across the basket as risk-on resumed on the NFP print. NVDA last confirmed ~$218 (Oct 28, Heygotrade; intraday November levels unverified). The structure into next week is two-variable: the CPI-rate channel and the regulatory-language channel. Neither is resolved. The contracted power names (GEV, VST, CEG) have more insulation from both — their revenue is booked years forward — but they are not immune to a broad sector risk-off.
+
+## Deals & IPOs
+
+Nothing material sourced for the week ending November 7.
+
+## The sensitivity
+
+**Oct CPI, Tuesday November 10, 08:30 ET. Base case consensus: core MoM ~0.3% (survey unverified this run).**
+
+Three scenarios from a base of 10Y ~4.88% and Dec 9 hike at 76.1% (ZQ futures, Nov 6 quotes):
+
+- **≥0.4% core (hot):** The historical analog is September CPI (reported October 14): headline +0.6% / core +0.3% above consensus drove 10Y +10bps to 5.30% and Nasdaq −1.8% / S&P −1.33% on the day (source: state.md Oct 14 entry). October's headline will be softer on energy, but a 0.4%+ core MoM on top of a 2.7× payroll beat means the Fed has no macro cover to hold in December — it's the second consecutive data point in the same direction. Applied from the 4.88% base: +8–12bps puts 10Y at 4.96–5.00%, breaching the five-handle. Dec hike reprices from 76% toward ~85–90%. On the basket: long-duration AI-infra names (NVDA, ANET, EQIX) run a beta of roughly 1.8–2.0× Nasdaq in a pure rate-repricing; expect −3–5% on those names on the rate leg alone. Contracted power names (GEV, VST, CEG) absorb −1–2% — their duration is lower because their revenue is locked in.
+- **~0.3% (base, in-line):** +3–5bps on 10Y to 4.91–4.93%, Dec hike stays in the 73–78% band. Basket absorbs −1–2% headwind, but Friday's partial recovery holds. This confirms the December thesis without accelerating it.
+- **≤0.2% (benign):** 10Y eases toward 4.80–4.85%, Dec hike compresses toward 65%, ZQ futures reprice the hold probability higher. Silicon extends Friday's recovery. The Moratorium Act regulatory tail becomes the dominant overhang again — the market shifts from repricing the curve to parsing Democratic AI policy signals.
+
+**Secondary sensitivity:** Democratic leadership weekend statements on AI data centers. Any hardline regulatory language (Schumer/AOC) reopens Thursday's repricing channel independent of what CPI prints Tuesday.
+
+---
+
+Read posted to /markets (commentary.md) + wiki/raw/agents/kenny/2026-11-07-markets-preclose-2.md — pre-close read, NYSE CLOSED (Saturday).
