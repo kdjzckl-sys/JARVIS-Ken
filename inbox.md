@@ -4,6 +4,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 ---
 
+[CLIP-DEFER] Claude Code's "Don't Ask Again" exposes passwords in 1,122 public GitHub files — waiting on full article body (clipper only captured title + "Comments"; re-clip from https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again) — C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-07-claude-codes-dont-ask-again-exposes-passwords-in-1-122-publi.md
+
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
 
 
@@ -421,3 +423,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-07 17:15] kenny FAILED — API budget_exhausted: budget_exhausted
 - [2026-11-07 18:31] The brother and parton's father just passed away a few months before we went to the alcohol.
 [2026-11-07 18:35] kenny SKIPPED — daily budget $7 hit (today: $7.254133505)
+- [2026-11-07 19:03] feed-puller dropped 2 new clipping(s) into the triage queue
+- [2026-11-07 19:04] [CLIP-REVIEW] **Claude Code's \"Don't Ask Again\" exposes passwords in 1,122 public GitHub files** -- auto-ingest returned no verdict (`DEFERRED`), run `/ingest 2026-11-07-claude-codes-dont-ask-again-exposes-passwords-in-1-122-publi` manually
