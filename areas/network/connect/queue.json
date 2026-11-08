@@ -1,6 +1,6 @@
 {
  "date": "2026-11-08",
- "generated": "2026-11-08T08:44:41",
+ "generated": "2026-11-08T09:55:47",
  "moves": [
   {
    "id": "mark-schild",
@@ -73,26 +73,26 @@
    "open_draft": false
   },
   {
-   "id": "li:jarod-moser",
-   "name": "Jarod Moser, MBA",
+   "id": "jarod-moser",
+   "name": "Jarod Moser",
    "firm": "Morgan Stanley",
    "role": "Manager | Investment Banking Division & Global Capital Markets Management",
-   "tier": "",
+   "tier": "unmapped",
    "lane": "s-and-t",
    "rung": "connected",
    "move": "linkedin_note",
    "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 23 Feb 2026; NEVER-MESSAGED",
+   "evidence": "status: connected-no-message",
    "hooks": [
     "knows someone at Morgan Stanley (michelle-tong) - a question to them, not an intro"
    ],
    "gives": [],
-   "in_crm": false,
-   "open_draft": false
+   "in_crm": true,
+   "open_draft": true
   },
   {
-   "id": "li:jacqui-russo",
+   "id": "jacqui-russo",
    "name": "Jacqui Russo",
    "firm": "Morgan Stanley",
    "role": "Vice President | Wealth Management Platforms",
@@ -102,16 +102,16 @@
    "move": "linkedin_note",
    "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 08 Apr 2026; NEVER-MESSAGED",
+   "evidence": "status: connected-no-message",
    "hooks": [
     "knows someone at Morgan Stanley (michelle-tong) - a question to them, not an intro"
    ],
    "gives": [],
-   "in_crm": false,
-   "open_draft": false
+   "in_crm": true,
+   "open_draft": true
   },
   {
-   "id": "li:jason-da-silva",
+   "id": "jason-da-silva",
    "name": "Jason Da Silva",
    "firm": "Citi",
    "role": "Vice President Capital Forecasting & Analytics",
@@ -121,13 +121,13 @@
    "move": "linkedin_note",
    "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 21 Feb 2026; NEVER-MESSAGED",
+   "evidence": "status: connected-no-message",
    "hooks": [
     "knows someone at Citi (gideon-zvulon) - a question to them, not an intro"
    ],
    "gives": [],
-   "in_crm": false,
-   "open_draft": false
+   "in_crm": true,
+   "open_draft": true
   },
   {
    "id": "christopher-salvato",
