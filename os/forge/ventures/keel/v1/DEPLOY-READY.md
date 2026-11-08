@@ -45,7 +45,14 @@ Vercel Hobby is for non-commercial use. **Move to Vercel Pro before the first pa
    low-memory reaper before any verdict (0/215).
    **(ultron, 2026-11-07 re-gate)** SHIP, 0 P0/P1/P2. Morning-pass mutant subset 33/33 caught, publish-repo pr7-pr17 11/11 RED,
    real-git pushurl/pushInsteadOf cases 6/6 refused. Step 3 is cleared. **Still owed:**
-   - the full 215-mutant run, green before step 8 (the first deploy). About 2 hours; run it plugged in.
+   - ~~the full 215-mutant run, green before step 8 (the first deploy).~~ **DONE (ANVIL, 2026-11-08 ~01:10): 215/215 caught,
+     0 survived, 0 timeouts, 0 not applied.** The code was the same on every run, but it took three runs to finish, because memory
+     ran out once and the drive filled once: `--baseline` 25/25 test files GREEN on the unmutated copy, then chunks 1-12 = 133
+     (run 1), 17 (run 2), 65 (run 3). Between runs only `.md` files changed in v1, so the run 1 baseline still holds. Counted by
+     ANVIL across the three logs, not taken from the driver's total: 215 unique ids, all RED, matching 215 declared in the harness
+     files. Logs are in the ANVIL session scratchpad (`run.log`, `run2.log`, `run3.log`). Step 8 is no longer blocked by mutants.
+     Also deleted: `v1/.next` (230 MB, gitignored build output, to free disk). Re-run `next build` before any local bundle scan;
+     Vercel builds from source.
    - new P3-1: publish-repo's last belts are denylists (a renamed `keel-prod.env.txt` passes; a pre-existing target with
      foreign history passes). Fix before a second publish or any `--target=`. Fix code is in the re-gate file.
    Even with the ignore lines in, never run wrangler or drop an env file inside the JARVIS keel folder.
