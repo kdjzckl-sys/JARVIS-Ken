@@ -760,3 +760,23 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   extro writes the files same pass. Flagged repeatedly in `areas/network/state.md`
   (READ FIRST blocks 4 through 11) with no movement — moving it here so it's visible
   without reading a 2,600-line run log.
+
+  **Re-confirmed fresh 2026-11-08 (goal-run, 4th invocation today).** No checklist box open
+  (12/12). Gate re-run independently: `people=835/20 PASS (contacts=696 alumni=139),
+  draftsToday=0/2 FAIL`, unchanged from the 3rd invocation. `connect/queue.json` unchanged (still
+  `generated: 2026-11-07T15:30:42`) — no re-sweep (les-00071). Lane sizes re-checked: auctus 50,
+  s-and-t 427, alt-ego 32, college 71, faculty 56, personal 39 — alt-ego stays thinnest. Tried
+  bounded new sourcing there: a WebSearch surfaced **Deep Personality** (AI personality-assessment
+  app, Vancouver, self-funded by Tiny), with Andrew Wilkinson reported as co-founder/chairman on a
+  third-party aggregator and Bryce Edwards as a second co-founder. Ran it down with two further
+  targeted searches rather than accepting the first hit: no official team page exists at the
+  product's own site in any result returned, no source names a confirmed CEO, and one secondary
+  source even surfaces a conflicting, unconfirmed "CEO Lisa Burch" mention with zero team-page
+  backing. **Rejected as a sourcing candidate — fails the CRM's first-party title-verification
+  bar.** Logged in `areas/network/extro/state.md` as a blocked surface so a future alt-ego sourcing
+  pass doesn't re-spend a search cycle on it without a first-party source turning up. **No contact
+  written — a verification-and-rejection increment, not new inventory.** Did not force a weak
+  contact in to move a count. No checklist box touched. Nothing sent, queued, scheduled, or
+  automated on any channel; no LinkedIn action of any kind. Kernel attention/knowledge files
+  untouched. Files written: `goals/network-outreach.md` (this addendum),
+  `areas/network/extro/state.md`.
