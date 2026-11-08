@@ -693,6 +693,30 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   correctly gated. Nothing sent, queued, scheduled, or automated on any channel; no LinkedIn
   action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written:
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-08 (goal-run, 2nd invocation today).** No checklist box open
+  (12/12). The prior entry today was a verification pass only (les-00084/00076 applied to the
+  2026-11-07 15:47 batch, zero new draft). `connect/queue.json` unchanged since that check
+  (still `generated: 2026-11-07T15:30:42`) — no re-sweep (les-00071). Did genuinely new sourcing
+  instead — the lane's standing mandate. Picked the thinnest lane again (`alt-ego`, 30 files vs
+  50/71/56/39/427 elsewhere) and sourced **Sonya Passi, CEO & Co-Founder of CHANI** (astrology/
+  self-discovery app and media hub, 3.5M+ readers) — a direct identity-intelligence peer whose
+  product is Astra's own category. Verified first-party by direct fetch of
+  `chani.com/about/about-chani` (exact title plus her own quoted "zero-AI policy" bio line, not
+  taken from an aggregator). Checked the CRM for a CHANI/Chani Nicholas Inc. house collision
+  (none — Chani Nicholas herself was considered as a second door and deliberately not sourced,
+  one-door-per-house, Passi being the operating/business-lead side). Searched for a LinkedIn/
+  email channel by public WebSearch: none found — `channel_verified: none`, same Kenneth's-own-
+  logged-in-search resolution path as `nir-eyal.md`/`banu-guler.md`/`lisa-donovan.md`/
+  `molly-owens.md`. Wrote `sonya-passi.md`: all five gate fields pass, **deliberately not
+  drafted** — `blocked_by: alt-ego-lane-throughput`, same precedent (CRM-wide `sends_ever: 0` on
+  this lane; a 10th drafted-but-unsent alt-ego message would be exactly the padding this file's
+  "Kenneth's hands" section warns against). Gate re-run independently after the write:
+  `people=834/20 PASS (contacts=695 alumni=139), draftsToday=0/2 FAIL` — count moved 833→834,
+  confirming a genuine new increment, not a re-count. No checklist box touched (none open —
+  lane-growth sourcing, the goal's standing mandate). Nothing sent, queued, scheduled, or
+  automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/
+  `decisions/` untouched. Files written: `sonya-passi.md`, `goals/network-outreach.md` (this
+  addendum), `areas/network/extro/state.md`.
 - **Naming `entry: known` contacts.** Five+ weeks running, `0/120` contacts are `entry:
   known` — every file is a cold `entry: sourced` stranger. By design (`areas/network/contacts/README.md`)
   extro cannot fill this tier itself: no web enrichment, no inference, "the source is
