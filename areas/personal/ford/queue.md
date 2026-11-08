@@ -24,7 +24,7 @@
 # [done 2026-10-18] Gigerenzer vs. Kahneman — the "heuristics are rational" counterargument to the biases program
 # [done 2026-10-26] Philip Tetlock's superforecasting — what separates accurate forecasters from credentialed experts
 # [done 2026-11-01] Charlie Munger's latticework — the 25 standard causes of human misjudgment, audited against the evidence
-Hyman Minsky's financial instability hypothesis — why stability manufactures instability
+# [done 2026-11-08] Hyman Minsky's financial instability hypothesis — why stability manufactures instability
 Benjamin Graham's margin of safety — the epistemology underneath the valuation mechanics
 Cialdini's influence principles — what survived the replication crisis and what didn't
 Nietzsche on will to power and self-overcoming — its use and misuse in founder psychology

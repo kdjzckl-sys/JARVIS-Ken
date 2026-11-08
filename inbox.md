@@ -416,3 +416,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-08 07:56] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-08T07-55-30.log) (turns=13, cost=$0.6772)
 [2026-11-08 08:54] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-08-hunter-daily-refire.md (turns=26, cost=$2.2843)
 [2026-11-08 09:00] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.08, turns=14, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-11-08T08-47-03.log)
+[2026-11-08 09:10] ford ran — JARVIS/wiki/raw/agents/ford/2026-11-08-minsky-financial-instability-hypothesis.md (turns=32, cost=$2.1336)

@@ -12,3 +12,4 @@
 - 2026-10-18 19:15 | Gigerenzer vs. Kahneman — the "heuristics are rational" counterargument to the biases program | slug: gigerenzer-vs-kahneman-heuristics-rational
 - 2026-10-26 18:01 | Philip Tetlock's superforecasting — what separates accurate forecasters from credentialed experts | slug: tetlock-superforecasting
 - 2026-11-01 21:08 | Charlie Munger's latticework — 25 tendencies of human misjudgment, audited against the evidence | slug: munger-misjudgment-audit
+- 2026-11-08 14:10 | Hyman Minsky's financial instability hypothesis — why stability manufactures instability | slug: minsky-financial-instability-hypothesis
