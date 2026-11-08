@@ -6,6 +6,24 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-08, stark, 49th pass)
+**Not checked off — unchanged from 48th pass; stopped on session USD budget before any
+build/typecheck/gate command.** This session opened already under a handoff pulse warning
+(2546MB free, floor 1500) and this turn's own budget was $0.55 total — reading this 1295-line
+goal file plus the checklist grep alone consumed most of it, leaving under $0.09 by the time the
+worktree was checked. Did not run `npm`/`tsc`/the smoke gate and did not start any subagents,
+same as every deferred pass since the 29th. Worktree (`wso-worktree-stark`) confirmed **still
+sitting exactly where the 47th/48th passes left it**: committed `d8517dd` (R2 ledger primitive)
+plus the same uncommitted diff (`lib/db/localStore.ts`, `lib/outreach/cadence.ts`, `package.json`,
+`scripts/check-cadence.ts`, `scripts/check-neutrality.ts`, untracked `scripts/
+check-exclusivity.ts`) — no concurrent writer has touched it. Did not re-check RAM live or
+`mcp__neon__list_projects` this pass (budget didn't allow it; no reason to expect either changed
+in the last few hours). Left the uncommitted diff exactly as found. **Next pass with real budget
+and RAM headroom (commit% in the 79-82% band):** run `npx tsx scripts/check-exclusivity.ts`,
+re-run `check:cadence`/`check:neutrality`/`check:accounts`/`check:radar`/`check:receipts`, `npm
+run typecheck`, and the smoke gate — commit and check the R2 box off only if every one of those
+comes back green.
+
 ## Status note (2026-11-08, stark, 48th pass)
 **Not checked off — re-verified, no change from the 47th pass earlier today; session USD budget
 too tight this pass to safely attempt the build anyway.** Lessons ledgers named in this run's
