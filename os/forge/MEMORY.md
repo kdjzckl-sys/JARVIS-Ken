@@ -241,9 +241,9 @@ What ANVIL (the forge OS AI) has learned. Written by ANVIL only; one dated fact 
     - G3-2: _record runs clean_text and re-caps on the cleaned length.
     - G3-3: cmd_queue calls audit_gate first, and every verb exits 3 unless it clears.
     - Real child probe: 5.3 s, $0.0018, init attested OK; claude is the native .exe (kill works).
-    - Unit 119/119. e2e 43/43 (real child). 93 mutants apply. 43/43 caught so far, all 14 new (p1a-p1k, p2a, p2b, p3) included.
-    - The run was HELD at 816 MB free / 95 % commit. The 50 left are listed in FIXPASS; run them in batches of 9 in the foreground (11 overran the 10-min cap).
-    - Gate 4 brief not yet written or dispatched: no subagent under the floor.
+    - Unit 119/119. e2e 43/43 (real child). MUTANTS 93/93 CAUGHT on 2ea683a5 (the first full run on one set of bytes since pass 1), all 14 new included. 11 foreground batches, held once at 816 MB / 95 % and resumed.
+    - Lesson: under load a suite takes 43-65 s. Batches of 7 fit the 10-min foreground cap; 9 and 11 overran.
+    - Gate 4 brief: os/forge/muse-mcp/REGATE-3-BRIEF.md → os/forge/audits/2026-11-07-muse-mcp-v3-gate4.md.
   - ANVIL's open ritual, once serve is live: `py -3 -I os/forge/muse-mcp/server.py queue list --as ANVIL` (forge lane, per DRAIN.md).
   - Kenneth 11-07: "jarvis install it". The muse-drafter install was routed to jarvis-fa (SendMessage delivered, not yet read), without waiting for the re-gate.
   - Lesson: a mutant TIMEOUT is not "caught". Re-run it alone with per-test output (scratchpad diag_mutant.py), then chase the hang: here it was a real bug.

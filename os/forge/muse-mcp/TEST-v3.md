@@ -101,8 +101,14 @@ Adversarial, each must fail closed: all PASS.
 - `-regate.md`: SHIP-WITH-FIXES, N-1.
 - `-gate3.md`: **SHIP**, with 3 open P3s.
 
-The real `audit_gate` clears server.py `c3fb02f1`. The fixes are recorded in `FIXPASS-2026-11-07.md`, and the drain in
-`DRAIN.md`. Next are Kenneth's steps (2 below).
+The real `audit_gate` cleared server.py `c3fb02f1`. The fixes are recorded in `FIXPASS-2026-11-07.md`, and the drain in
+`DRAIN.md`.
+
+**Then the P3 pass (Kenneth: "finish the mutants & land the p3").** G3-1, G3-2 and G3-3 are landed (FIXPASS §Pass 3), so
+server.py is now `2ea683a5`. Its evidence: unit 119/119, e2e 43/43 on the real child, mutants 93/93. Gate 3's SHIP
+doesn't cover these bytes, so `serve` and `queue` refuse until gate 4 (`REGATE-3-BRIEF.md`, writing
+`os/forge/audits/2026-11-07-muse-mcp-v3-gate4.md`) says SHIP. Kenneth's steps (2 below) don't wait on it; only `serve`
+does.
 1. ultron audits the whole surface into `os/forge/audits/`, with `server.py` and `scope.json` pinned by sha256 (decision
    condition 5). stark never self-certifies, and neither does ANVIL.
 2. Kenneth, before the token: the Muse training opt-out OFF with a screenshot; the echo-endpoint test; disable node key expiry
