@@ -425,3 +425,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-07 18:35] kenny SKIPPED — daily budget $7 hit (today: $7.254133505)
 - [2026-11-07 19:03] feed-puller dropped 2 new clipping(s) into the triage queue
 - [2026-11-07 19:04] [CLIP-REVIEW] **Claude Code's \"Don't Ask Again\" exposes passwords in 1,122 public GitHub files** -- auto-ingest returned no verdict (`DEFERRED`), run `/ingest 2026-11-07-claude-codes-dont-ask-again-exposes-passwords-in-1-122-publi` manually
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-07)

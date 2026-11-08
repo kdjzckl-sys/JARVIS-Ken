@@ -29,6 +29,13 @@ ANVIL deletes it after the 2026-11-28 kill check unless you say keep it. The loc
    Gemini, a VA, nothing). This fills PITCH.md's "what they do today" UNKNOWN (bezos).
 2. **Hand it over and say nothing while they use it** (jobs). Note whether they reach the approve/hold/kill ledger without help.
 3. **Then one open question:** "What would this replace for you, if anything?" Don't pitch, and don't explain features they missed.
+   **Added 2026-11-07 from the use-case research** (`research/use-cases/USE-CASE-RESEARCH.md` §5). After step 3, if there's time, ask two or three of these. Each one can kill a top-3 assistant:
+   - "Walk me through the last lead or investor thread that went quiet. How did you notice, and what did it cost?" (Pipeline)
+   - "How many follow-ups do you send a week? Would you tap each one?" (This tests the draft rule against approval fatigue.)
+   - "When did you last send an investor update, how long did it take, and with what?" (Investors)
+   - "Before your last outside meeting, what did you look up, and where?" (Meeting Brief)
+   - "Would you connect read-only Gmail and Stripe for this? What is that worth a month?" (the $20+ bar)
+   Optional last two minutes: the voice prototype (https://claude.ai/artifact/KbUZvifSRJ1GVQRNgPHJph, private until you share it). Show its lead queue first, then the setup, because the queue needs no voice (graham, round 2). This doesn't change what counts in step 4.
 4. **Log the outcome the same day.** Only an ask THEY make counts. "Cool" doesn't.
 
 ## Log (one row per person; this file stays in the repo and isn't shared anywhere)
