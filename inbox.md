@@ -4,13 +4,17 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 ---
 
-[CLIP-DEFER] Claude Code's "Don't Ask Again" exposes passwords in 1,122 public GitHub files — waiting on full article body (clipper only captured title + "Comments"; re-clip from https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again) — C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-07-claude-codes-dont-ask-again-exposes-passwords-in-1-122-publi.md
 
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
 
 
 ## For your task tool
 
+- **Manual ingest needed: Claude Code passwords article** — `[CLIP-DEFER]` waiting on full article body; re-clip from https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again, then run `/ingest 2026-11-07-claude-codes-dont-ask-again-exposes-passwords-in-1-122-publi`. File: `JARVIS/wiki/raw/web/2026-11-07-claude-codes-dont-ask-again-exposes-passwords-in-1-122-publi.md`
+- **Manual ingest needed: The end of Microsoft Research's AI Frontiers group** — Auto-ingest SKIPPED (empty body); run `/ingest 2026-11-07-the-end-of-microsoft-researchs-ai-frontiers-group` manually. File: `queue/clippings/2026-11-07-the-end-of-microsoft-researchs-ai-frontiers-group.md`
+- [P1] **auto-commit blocked: `areas/career/roles/imc-research-analyst-intern-s2027.md`** — git cannot index this file (reserved Windows name). Rename or delete it. Details: `runtime/auto-commit.log`. (2026-11-08) (memory `project_autocommit_stop_hook`)
+- [P1] **Career: Dow Jones closes 11-13 (5 days)** — packet ready, submit this weekend before it expires. Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md`
+- [P2] **Vision→Ultron Wire 2: passkeys-totp-account-recovery (2026-11-08)** — applies to jarvis, alt-ego, auctus; focused mini-audit needed. Brief: `JARVIS/wiki/raw/agents/vision/2026-11-08-passkeys-totp-account-recovery.md`
 - [P0] **Stanton Company REALTORS** â€” 48 days at proposal, ACV null, no next touch. Chairman final escalation (2026-08-18, 12th and last flag). Price it (give a number + a close date) or mark close-lost today. Phone: 917-536-8257 / office: 973-746-1313. Brief: `JARVIS/wiki/raw/agents/chairman/2026-08-07-executive-brief.md`
 - [P0] **Reel factory security (CRON GATED)** â€” `reel-nightly.ps1` runs `claude -p --dangerously-skip-permissions` with full tools + inherited secrets, fed untrusted state files â€” prompt-injection to RCE as Kenneth. Cron must stay GATED until tools allowlisted + secrets scrubbed. Checked 2026-07-29: no `*Reel*` scheduled task exists, so the gate is holding. Do not register it. Brief: `JARVIS/wiki/raw/agents/ultron/2026-06-27-reel-factory-and-mcp-connectors.md`
 - [P2 â€” was P0, downgraded 2026-07-29] **HTTP text channel bearer token UNSET** â€” still unset (`JARVIS_HTTP_TOKEN` empty in `jarvis-ui/apps/web/.env.local`), but verified **latent, not live**: port 8765 is not listening, so the channel is off and there is nothing to authenticate against. Remains a hard NO-GO gate â€” set the token *before* enabling the channel, not after. Brief: `JARVIS/wiki/raw/agents/ultron/2026-06-22-jarvis-http-text-channel.md`
@@ -403,44 +407,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] 2026-10-20 15:17 -- "Wait, what do you mean? It's fine. It's not the desktop is not turning down. What's your meaning? It's why it always works. I don't know. I'm trying to." (ambient voice; no work content)
 [?] [2026-10-22 14:41] "I don't know what to say." (ambient voice; no context)
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
-[2026-11-07 06:35] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-07T06-33-19.log) (turns=14, cost=$0.8451)
-[2026-11-07 06:37] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-07T06-35-31.log) (turns=7, cost=$0.7671)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-07): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-07 07:09] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-07-hunter-daily.md (turns=30, cost=$3.1946)
-[2026-11-07 07:11] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-11-07-birth-chart-cohort-money-positioning.md (turns=40, cost=$2.9439)
-- [2026-11-07 07:12] feed-puller dropped 1 new clipping(s) into the triage queue
-[2026-11-07 07:51] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-07-markets-premarket.md (turns=13, cost=$1.5827)
-[2026-11-07 07:52] lambo FAILED — API budget_exhausted: budget_exhausted
-- [2026-11-07 15:25] feed-puller dropped 1 new clipping(s) into the triage queue
-[2026-11-07 15:26] berkshire ran — JARVIS/wiki/raw/agents/berkshire/2026-11-07-build-out-names-break-into-their-tiers-and-the-local-services-screen.md (turns=31, cost=$12.1089)
-- [2026-11-07 15:26] [CLIP-REVIEW] **The end of Microsoft Research's AI Frontiers group** -- auto-ingest returned no verdict (`SKIPPED — empty capture (body = "Comments" only); article needs re-clipping from hunch.net directly.`), run `/ingest 2026-11-07-the-end-of-microsoft-researchs-ai-frontiers-group` manually
-[2026-11-07 15:35] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-07-markets-preclose.md (turns=25, cost=$1.1554)
-[2026-11-07 15:45] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-07-markets-preclose-2.md (turns=15, cost=$1.9196)
-[2026-11-07 15:46] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-07-hunter-daily-refire.md (turns=23, cost=$2.2313)
-[2026-11-07 15:48] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-07-extro-daily.md (turns=28, cost=$2.5779)
-[2026-11-07 15:48] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-07-extro-daily.md at 11/20, retry skipped (cap=2 median=2.77) - weakest: novelty (The brief has no list of who has gone quiet; apart from Marcelo's 211-day-old coffee offer and Andrew's 11-04 re-engage, it offers no context on why anyone went quiet, and its main insight ('the constraint is sends, not drafts') describes the pipeline, not the relationships.)
-[2026-11-07 16:09] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-07-pirate-alumni.md (turns=21, cost=$10.9037)
-[2026-11-07 17:15] kenny FAILED — API budget_exhausted: budget_exhausted
-- [2026-11-07 18:31] The brother and parton's father just passed away a few months before we went to the alcohol.
-[2026-11-07 18:35] kenny SKIPPED — daily budget $7 hit (today: $7.254133505)
-- [2026-11-07 19:03] feed-puller dropped 2 new clipping(s) into the triage queue
-- [2026-11-07 19:04] [CLIP-REVIEW] **Claude Code's \"Don't Ask Again\" exposes passwords in 1,122 public GitHub files** -- auto-ingest returned no verdict (`DEFERRED`), run `/ingest 2026-11-07-claude-codes-dont-ask-again-exposes-passwords-in-1-122-publi` manually
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-07)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-07)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-08): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-- [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-11-08): git cannot index `areas/career/roles/imc-research-analyst-intern-s2027.md` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-08 02:35] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-07-markets-preclose-2.md (turns=10, cost=$1.1445)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-08)
-[2026-11-08 02:59] bmw FAILED — API max_turns: max_turns
-[2026-11-08T04:18:58] [P1] chairman escalation — self: Gym 17d unconfirmed -- 3+ consecutive weeks against 4x/wk non-negotiable; this outranks every business gap in the brief  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md
-[2026-11-08T04:18:58] [P1] chairman escalation — auctus: Fire email batch today -- DMARC PASS + physical_address SET, 185 staged; Kenneth runs: python bin/outbound/auctus_autosend.py  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md
-[2026-11-08T04:18:58] [P1] chairman escalation — auctus: Name + spec + deposit on 35-50k/mo commercial lending deal before signing -- still unnamed, unscoped, no deposit  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md
-[2026-11-08T04:18:58] [P1] chairman escalation — career: Dow Jones closes 11-13 (5 days) -- packet ready, submit this weekend before it expires like the 32 others  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md
-[2026-11-08T04:18:58] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT Day 100 -- gate keyed on wrong directory; Stark re-key is the only unlock  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md
-[2026-11-08 04:19] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-08-executive-brief.md (turns=27, cost=$1.7347)
-[2026-11-08 04:42] Vision->Ultron (Wire 2): passkeys-totp-account-recovery applies to jarvis, alt-ego, auctus - consider a focused mini-audit for this class. Brief: JARVIS/wiki/raw/agents/vision/2026-11-08-passkeys-totp-account-recovery.md
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-08)
-[2026-11-08 04:43] vision ran — JARVIS/wiki/raw/agents/vision/2026-11-08-passkeys-totp-account-recovery.md (turns=34, cost=$2.4958)
+[?] [2026-11-07 18:31] — "The brother and parton's father just passed away a few months before we went to the alcohol." (ambient voice fragment; no work context)
+[2026-11-08 05:22] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-08T05-18-16.log) (turns=10, cost=$1.061)
