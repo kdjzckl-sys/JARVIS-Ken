@@ -45,6 +45,7 @@ Advantage Real Estate
 Agency Realty LLC
 Agency on the Ave
 Agresti Realty Ltd
+Air & Heat Specialists of NJ
 Alarca Realty
 Albert Palancia Insurance Agency, Inc.
 Alexander Capital, L.P.
@@ -74,6 +75,7 @@ American Title Abstract Corp. of New Jersey
 Americana Mortgage Group
 Amodio Real Estate and Properties LLC
 Angel Title & Abstract Inc.
+Anton Plumbing Heating & Cooling (Anton HVAC & Mechanical LLC)
 Apnaghar Realty LLC
 Applied Housing Management Co
 Approved Funding Corp.
@@ -138,6 +140,7 @@ Better Homes Realty
 Better Homes Realty NJ corp
 Bijou Properties
 Bijou Properties second DM
+Bill Leary Air Conditioning & Heating
 Blaylock Van, LLC
 Block Financial Resources LLC
 Blossom Realty
@@ -181,6 +184,7 @@ Buffamante Whipple Buttafaro, P.C.
 Building Equity Management
 Business Council of Westchester (BCW)
 Bussel Realty Corp
+C & D Cooling & Heating Co, Inc.
 CB Title Group LLC
 CBRE Saddle Brook - Newport leasing team
 CCMP Growth Advisors
@@ -277,6 +281,7 @@ Consonance Capital Partners
 Continental Plumbers, LLC
 Contour Mortgage Corporation
 Conversant Capital LLC
+Cool Heatings HVAC LLC
 Cooney Bovasso Realty Advisors, Inc.
 Corcoran Hoboken
 Corcoran Legends Realty
@@ -339,6 +344,7 @@ DeFelice Realty Group LLC
 DeFino Realtors
 DeJoy & Co. Advisors & CPAs
 DeSantis, Kiefer, Shall & Sarcone, LLP
+Delos Capital
 Deluxe Detailing NYC
 Denali Property Management Inc
 Dermody, Burke & Brown, CPAs, LLC
@@ -374,6 +380,7 @@ Eclipse Specialty & Emergency Pet Care (EVMS Holdco, LLC)
 Ed Ryan Real Estate Group
 Edgemont Partners
 Edible Garden AG Inc.
+Edna Mashaal Realty LLC
 Edward R. DeFeo Agency Inc
 Eidman Agency Inc
 ElevenX
@@ -436,6 +443,7 @@ Fortune Title Agency
 Fortune Title Agency Inc.
 Forward Mortgage LLC
 Founders Title Agency LLC
+Four Points Capital Partners
 Foursquare Property Management
 Fox & Foxx Realty
 Fox and Foxx Realty, LLC
@@ -489,6 +497,7 @@ Guardian Title Services LLC
 Gumley Haft
 Guttenberg Brokerage 1
 Guttenberg Multifamily Owner 1
+H B Service Plumbing and Heating, LLC
 H Property Brokers
 H. Hofmeister & Co. Inc. Plumbing Heating AC Sewer
 H. Sosa Solutions LLC
@@ -559,6 +568,7 @@ HomeQuest Realty Group, LLC
 HomeRiver Group (DFW office)
 HomeRiver Group (Dallas/Fort Worth office)
 HomeVest Realty
+Homes By Mara Realty
 Homestead Title Agency Inc.
 Hometown Title Agency LLC
 Horizon Management
@@ -673,6 +683,7 @@ Joe Wiessner Realty LLC
 Joelle Chilazi Group (Compass)
 John C. Conklin Agency (Conklin & Kraft)
 John J. Lease Realtors Inc
+John Savoretti Realty
 Johnny's Auto Body
 Jolie Powell Realty
 JonCar Realty Inc
@@ -791,6 +802,7 @@ Marcus & Millichap New Jersey
 Maridian Real Estate Inc
 Marshall+Sterling Insurance
 Master Group HVAC (Master Group Heating, Cooling & Plumbing)
+Mastropiero Plumbing & Heating Corp.
 Matthew Adam Properties
 Mauser & Tobin Co Inc
 Maxfield Property Management CRMC
@@ -829,6 +841,7 @@ Monarch Title Agency Inc
 Monmouth Family Health Center
 Montclair Hospitality Group (Ani Ramen House, Pasta Ramen, MM by Morimoto, Mochinut, Fatto Con Amore)
 Morey's Piers, Beachfront Water Parks & Resorts
+Morin Plumbing & Heating, Inc.
 Morris Home Title Agency
 Mortgage World Bankers
 Mortgage World Bankers Inc (NJ branch)
@@ -872,6 +885,7 @@ NexPhase Capital LP
 NextHome Driven
 NextHome Prime
 NextHome Prime (North Bergen office)
+NextStopNY (NEXT STOP NY)
 Nicholas Real Estate Agency
 NineDot Energy
 Nisivoccia LLP
@@ -880,6 +894,7 @@ North Bergen Brokerage 1
 North Bergen Brokerage 2
 North Bergen Multifamily Owner 1
 North Star Title Agency LLC
+Northern Edge Advisors
 Northshore Properties Realty
 O'Brien Title Agency
 O'Neill Logistics
@@ -997,6 +1012,7 @@ R. F. Lafferty & Co., Inc.
 R. Fiore Real Estate LLC
 R. Seelaus & Co., LLC
 R.A. Cohen & Associates, Inc.
+R.A. Nichols Home Services (R.A. Nichols Plumbing, Heating, Cooling & Drain Cleaning LLC)
 R.E.M. Residential
 R.W. Schrader Title Agency LLC
 R2M Realty (Ready to Move)
@@ -1045,6 +1061,7 @@ Reliant Land Services LLC
 Reliant Title Agency
 Renaissance Real Estate of Hoboken Inc
 Republic Capital Group
+Residential Air Systems Inc.
 Resources Real Estate LLC
 Revelar Capital (fka Wellspring Capital Management)
 Rhinebeck Bancorp, Inc. (Rhinebeck Bank)
@@ -1075,6 +1092,7 @@ Ruiz Realty LLC
 RupCoe Plumbing, Heating & Air Conditioning
 Russo Real Estate
 Rylee Home Services
+S.I. Premiere Properties
 SAX Advisory Group
 SGI Property Management
 SJP Properties
@@ -1085,6 +1103,7 @@ SKNJ Realty LLC
 SPP Capital Partners, LLC
 SPiRALNY
 Sackman Realty
+Safanad
 Sagewind Capital
 Saint James Health, Inc.
 Salem Oak Title Agency Inc.
@@ -1125,6 +1144,7 @@ Silvera Realty Co.
 Silverman
 Silverman Building
 Silverman Building - Paul S
+Silversons Realty LLC
 Simon Harrison Real Estate
 Simon Quick Advisors, LLC
 Simplicity Title LLC
@@ -1154,6 +1174,7 @@ Staple Street Capital
 Star Mountain Capital
 Starman New Photonics, LLC
 Statewide Abstract Corp.
+Station Cities
 Stella Point Capital
 Stellex Capital Management
 Sterling Property Solutions
@@ -1180,6 +1201,7 @@ Swensen Heights Realty Inc
 Sydor Optics, Inc.
 T&H Realty Services Inc
 T3 Trading Group, LLC
+TAG Financial Institutions Group
 TCS Management
 TKR Property Services, Inc.
 TLC Loans
@@ -1206,6 +1228,7 @@ The Arendel Group
 The Bank of Greene County (Greene County Bancorp)
 The Beekman Group
 The Blau & Berg Company
+The Bouklis Group Inc
 The Boundary - 50 Harrison St (JDA)
 The Boutique Real Estate Group
 The Chen Agency / Port Imperial Real Estate Studio
@@ -1283,6 +1306,7 @@ Urban Property Managers
 Urban Property Managers LLC
 Urby Hoboken
 Urby Jersey City
+V & A Air, LLC
 VRI Homes
 VRI Homes - Bayonne office
 VSS Capital Partners
@@ -1330,9 +1354,11 @@ Westside Realty Group LLC
 Westwood Capital LLC
 Whitley Realty
 Whittemore, Dowen & Ricciardelli LLP
+Wickersheim & Sons, Inc.
 WilkinGuttenplan (Wilkin & Guttenplan, P.C.)
 William Travisano Plumbing and Heating LLC
 WindRose Health Investors, LLC
+Windheim Plumbing & Heating Co. (Econo-Rooter)
 Windsor Warner LLC
 Wiss & Company LLP
 Wojeski & Company CPAs, P.C.
