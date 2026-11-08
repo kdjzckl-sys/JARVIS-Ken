@@ -24,11 +24,11 @@ source_urls:
 lead_urls:
   - https://www.linkedin.com/jobs/ (Kenneth's saved jobs, "Markets S&T Summer Analyst 2027", read 2026-09-01)
 crm_link: areas/network/contacts/dirk-willer.md
-packet: drafted-stale
-resume_as_of: 2026-09-22
+packet: drafted
+resume_as_of: 2026-11-08
 cv_variant: "S&T"
-ats: "pass (2026-09-03) — hard checks pass; 30.0% keyword coverage, misses are 'trading / institutional / york' — the posting's nouns, not his claims"
-reviewed: "2026-09-03"
+ats: "pass (2026-11-08) — hard checks pass (5,704 chars); 40.0% keyword coverage against the reposted 11-06 text"
+reviewed: ""
 sourced: 2026-09-03
 applied: ""
 revisit: 2027-01-15
@@ -72,9 +72,10 @@ close early once the volume lands, so treat Nov 13 as the latest, not the plan. 
 re-read verbatim 2026-11-08, unchanged: *"You are currently pursuing a Bachelor's degree (graduating
 in Fall 2027 or Spring 2028)"*, *"You currently maintain a GPA of 3.3 or above"*.
 
-**Packet is still `drafted-stale`** (cites Stillman Exchange, which the attached S&T page does not
-carry). It must be rebuilt, ATS-checked and reviewed before it is paste-ready; with 5 days left that
-is the first action on this role.
+**Packet rebuilt 2026-11-08 against the S&T PDF (pdftotext).** The Stillman Exchange bullet, letter
+sentence and short-answer line are cut. "Node, Python and Postgres" is now "Node and Postgres", as
+printed, and "970+ verified targets" is now "970+ target outbound pipeline", as printed. ATS PASS.
+The fresh-context reviewer has **not** read the rebuild. Read it once before you paste.
 
 ## Referral path
 
@@ -113,8 +114,13 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 
 ### Resume bullets — the S&T PDF already carries these; this is the read order for a Markets screener
 
-- **Staff Writer, Stillman Exchange** — publish equity and macro research on market-moving events
-  — rate decisions, earnings, policy — as concise, thesis-driven analysis on a weekly deadline.
+- **Trading Floor, two-sided limit order book simulator** — a market-making seat and an execution
+  seat on one price-time-priority book, calibrated against **1.2 million** messages of real NASDAQ
+  order-book data; the tape falsified 5 parameters, and the corrected model passes **59 of 60**
+  stylized-fact checks across six names.
+- **FOMC Reaction-Function Engine** — ordered-logit model of Fed decisions, walk-forward across
+  **233** meetings at **84.6%** directional accuracy against a **68.7%** always-hold baseline; benchmarked
+  against the fed funds futures strip and published the loss (market **18.5 points** better).
 - **Co-Vice President, Hall Street Fund** (student-managed investment fund) — oversee the pitch
   process, produce healthcare-sector equity research, and authored the thesis behind a
   **200-share allocation to Merck & Co.**; defend sector views against committee challenge.
@@ -123,7 +129,7 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 - **Point72 Equity Research Case Study** — three-statement model, DCF and comps on Li Auto in a
   four-person team; Buy-rated pitch with an explicit risk/reward case.
 - **Founder, Auctus Systems & Ops** — AI implementation consultancy; shipped **8 working systems**
-  on Node, Python and Postgres; built the outbound engine to **970+ verified targets**.
+  on Node and Postgres backends; built a **970+ target outbound pipeline** in-house.
 - **Certifications:** Markets & Securities Services (Citi); Citi Markets Quantitative Analysis and
   Bank of America Global Markets S&T virtual programmes.
 
@@ -131,24 +137,24 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 
 > I'm applying a year early, and I'd rather say so in the first line than have you find it on the transcript.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, graduating May 2029. Your posting asks for Fall 2027 or Spring 2028 graduates. I'm applying anyway because the work described — rotating across products, pitching trade ideas, the research and marketing of securities to institutional clients — is the work I already choose to do, and I'd rather be told no by Citi than wait a year to find out.
+> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, graduating May 2029. Your posting asks for Fall 2027 or Spring 2028 graduates. I'm applying anyway because the work described — rotating across products, pitching trade ideas, the research and marketing of securities to institutional clients — is the work I already choose to do, and I'd rather be told no by Citi than wait a year to find out.
 >
-> At the Stillman Exchange I publish equity and macro research on rate decisions, earnings and policy on a weekly deadline. On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share Merck position, then defended it to a committee whose job was to find the hole. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to pre-LOI. I've also completed Citi's Markets & Securities Services programme and the Citi Markets Quantitative Analysis virtual programme, so I know what the floor is asking for before I get there.
+> On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share Merck position, then defended it to a committee whose job was to find the hole. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to pre-LOI. On my own time I built a two-sided limit order book simulator and calibrated it against 1.2 million messages of real NASDAQ order-book data; the tape falsified five of my parameters, which was the point. I've also done Citi's Markets & Securities Services programme and the Citi Markets Quantitative Analysis virtual programme, so this isn't my first look at how your Markets business works.
 >
-> I run an AI implementation consultancy on the side — eight shipped systems on Node, Python and Postgres — which is where the Python on my resume comes from.
+> I also run an AI implementation consultancy, Auctus Systems & Ops, with eight working systems shipped on Node and Postgres backends.
 >
 > I'm in Hoboken, one PATH stop from the floor, and I wanted the application on file.
 
 ### Short answers — for the recruiter screen or HireVue
 
 **Why Markets, and why sales and trading rather than banking?**
-> Because the feedback loop is short and public. My theses at the Hall Street Fund get graded in years; my deal-sourcing work at Acquisition Network ended at the recommendation. On a desk the view is priced by lunch. I write about rate decisions every week for the Stillman Exchange — I'd rather be on the side that has to trade them.
+> Because the feedback loop is short and public. My theses at the Hall Street Fund get graded in years; my deal-sourcing work at Acquisition Network ended at the recommendation. On a desk the view is priced by lunch. I built a model of Fed decisions, benchmarked it against fed funds futures, and the market beat it by 18.5 points. I'd rather be on the side that has to trade against that market.
 
 **Why Citi?**
 > Because I've already done the two Citi programmes that exist for someone at my stage — Markets & Securities Services and Markets Quantitative Analysis — so I'm not guessing at what the floor values; I've seen the shape of it. And because your posting says Summer Analysts rotate across products and functions and pitch trade ideas in groups, which is the exact loop I run on our fund — pitch, get challenged, allocate — with real capital and people who do it professionally on the other side.
 
 **You're a sophomore. Why should we read this?**
-> Because the posting describes work I do now, not work I hope to do. I run the pitch process on a student fund, I've screened 300 companies on a professional mandate, and I ship software people depend on — and a year ago none of the three existed. Judge the trajectory.
+> Because the posting describes work I do now, not work I hope to do. I run the pitch process on a student fund, I've screened 300+ companies on a professional mandate, and I've shipped eight working systems, including a client portal with Stripe billing. All three started in my freshman year. Judge the trajectory.
 
 ### What's missing — you must supply
 
@@ -173,4 +179,5 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 - 2026-10-08 - packet: drafted-stale (cv_route claims: cites Stillman Exchange, not on the S&T page). Score 46, not queue-eligible; not rebuilt.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (New York office).
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines). Stays drafted-stale: still cites Stillman Exchange (not on the attached page).
+- 2026-11-08 ~07:15 hunter daily: re-read first-party (Workday CXS, canApply true, "Anticipated Posting Close Date: Nov 13, 2026", 5 days). Packet rebuilt against S&T PDF pdftotext. Cut 3 Stillman Exchange claims. Fixed 2 claims the PDF doesn't print ("Node, Python and Postgres"; "970+ verified targets"). Fixed 1 false timeline ("a year ago none of the three existed": HSF started Aug 2025, AN Oct 2025). Two order-book / FOMC lines added from the PDF. ATS PASS. drafted-stale -> drafted, resume_as_of 2026-11-08. reviewer: NOT run (RAM). Score 46: outside the queue, surfaced in the countdown because it closes before 4 of the 5 queue items.
 - 2026-11-08 - hunter re-verify (Workday CXS JSON, first-party): REPOSTED, startDate 2026-11-06, postedOn "Posted Yesterday", canApply true. Posting now prints "Anticipated Posting Close Date: Nov 13, 2026" (was Dec 31, 2025). closes: "" -> 2026-11-13, date_confidence estimated (5 days out). opens 2025-12-24 -> 2026-11-06. Eligibility verbatim unchanged (Fall 2027 or Spring 2028, GPA 3.3), eligible: no, Kenneth override stands. Pay re-read: Salary $110,000, range $80,000-$115,000, so paid; added pay/work_mode fields. Packet remains drafted-stale (Stillman), not rebuilt this step. Sister req 25928747 (Markets Quantitative Analysis SA NYC) stale: its close was Dec 29, 2025, not tracked.

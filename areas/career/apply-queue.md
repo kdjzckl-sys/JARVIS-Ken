@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-11-07 15:46 ET (hunter re-fire. Same five, same closes as the 07:09 pass. Evercore ISI S&T packet lost five more Stillman Exchange / weekly-column claims the attached PDF does not print.)
+generated: 2026-11-08 ~07:15 ET (hunter daily. Same five; every close re-read first-party today. Two packets outside the cap close first: JPM Markets SA Research TONIGHT, Citi Markets S&T SA 11-13. Both class-year misses, both now packeted.)
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) by build_queue.py on 2026-11-06. Order = close date. SIG 11259 carries an ESTIMATED close (its sibling 11148's stated 2026-11-16), labelled in the role file.
 cap: 5
 ---
@@ -19,27 +19,31 @@ sig-discovery-program
 ```
 
 ---
-# THE COUNTDOWN - 2026-11-07 (Saturday)
+# THE COUNTDOWN - 2026-11-08 (Sunday)
 
-Days are counted from **Saturday 11-07**. Where a packet's own wording differs, this table wins. Every close below was re-read on the employer's own page today.
+Days are counted from **Sunday 11-08**. Where a packet's own wording differs, this table wins. Every close below was re-read on the employer's own page today: Dow Jones, Standard Chartered, Citi and JPM at ~07:15 by this pass, and Evercore ISI x2 and SIG by the ~05:00 session.
+
+> **TONIGHT ONLY, outside the cap: JPMorgan Chase, 2027 Markets Summer Analyst Program, Research (score 44).** The requisition's own end date is `2026-11-09T05:00Z`, which is **midnight ET tonight**. It's a class-year miss: the req wants Dec 2027 to June 2028 grads, and you're May 2029. So it's a long shot at the compass firm. It costs **~20 min to apply, plus a required HireVue video and math test** afterward. The full packet (form answers, statement, five short answers, math prep) is in `areas/career/drafts/` and in the role file `jpmorganchase-markets-summer-analyst-research-2027.md`. Apply: https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210690282. Skipping it is a legitimate call. Nothing else on this page moves if you do.
+>
+> **Also outside the cap, closes before 4 of the 5 below: Citi Markets S&T Summer Analyst 2027 (score 46, class-year miss).** *"Anticipated Posting Close Date: Nov 13, 2026"* (**5 days**, an estimate because Citi says "anticipated"). The packet was rebuilt today: three Stillman Exchange claims are cut, and two claims the S&T PDF doesn't print are fixed. ~15 min. The role file still holds the open question: does a rejection here shadow the Citi Early ID application? Hunter can't verify Citi's policy.
 
 | # | Role | Close | Last safe evening | Days | Mode | Pay | Attach | Time |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern | 2026-11-13 (rolling review; stated deadline) | Thu 11-12 | **6** | hybrid | paid | SALES | ~20 min |
-| 2 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York | 2026-11-15 (stated) | Sat 11-14 | **8** | in-person | paid | S&T | see packet |
-| 3 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York | 2026-11-15 (stated) | Sat 11-14 | **8** | - | Expected Base Salary Range: $115,000 – $ | BUYSIDE-SELLSIDE | see packet |
-| 4 | Standard Chartered Bank - Spring Insight Programme 2027 - US | 2026-11-15 (stated (Posting End Date 15/11/2026)) | Sat 11-14 | **8** | in-person | unpaid (stated: 'The Insight Program is  | S&T | ~15 min |
-| 5 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | 2026-11-16 (ESTIMATED: 11259 states none; sibling 11148 stated) | Mon 11-09 (revisit) | **9** | - | - | S&T | ~15 min |
+| 1 | Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern | 2026-11-13 (rolling review; stated deadline) | Thu 11-12 | **5** | hybrid | paid | SALES | ~20 min |
+| 2 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New York | 2026-11-15 (stated) | Sat 11-14 | **7** | in-person | paid | S&T | see packet |
+| 3 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New York | 2026-11-15 (stated) | Sat 11-14 | **7** | - | Expected Base Salary Range: $115,000 – $ | BUYSIDE-SELLSIDE | see packet |
+| 4 | Standard Chartered Bank - Spring Insight Programme 2027 - US | 2026-11-15 (stated (Posting End Date 15/11/2026)) | Sat 11-14 | **7** | in-person | unpaid (stated: 'The Insight Program is  | S&T | ~15 min |
+| 5 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | 2026-11-16 (ESTIMATED: 11259 states none; sibling 11148 stated) | Sun 11-15 | **8** | - | - | S&T | ~15 min |
 
 **Total: ~50 minutes of stated submit time across the five** (items without a stated estimate excluded). That is one evening. Nothing on this list has been submitted yet, and 0 of 33 drafted packets on the board have been submitted.
 
 **Re-fire 15:46: fix this before you paste Evercore ISI S&T.** A pdftotext scan of every live packet against the PDF it attaches found five more lines in item 2 citing the Stillman Exchange or a weekly column: a bullet, the old one-liner, and three short answers. Neither the tailored `S&T (Evercore ISI).pdf` nor the generic S&T page prints that. All five are cut and nothing replaces them. If you copied item 2 text before this note, re-copy it. Items 1, 3, 4 and 5 came back clean.
 
-**What changed since 11-05.** Nothing in the lineup; only the clock. Evercore's Oleeo pages rendered on the first try today and both state "close November 15, 2026". Standard Chartered states "Posting End Date: 15/11/2026". Dow Jones still states "Application Deadline: November 13, 2026". SIG req 11259 still states no date; it now sorts on its sibling's stated 11-16 close, labelled as an estimate. The earlier date is the safe one.
+**What changed since 11-07.** The lineup didn't change, only the clock. Dow Jones still states "Application Deadline: November 13, 2026" (canApply true). Standard Chartered still states "Posting End Date: 15/11/2026". Evercore ISI 3260 and 3262 rendered first-party at ~05:00 with "close November 15, 2026". SIG 11259 still states no date. Two class-year-miss seats above the cap now close earlier than the queue (box above). **Earlier history (11-05 to 11-07):** nothing in the lineup changed then either, only the clock. Evercore's Oleeo pages rendered on the first try today and both state "close November 15, 2026". Standard Chartered states "Posting End Date: 15/11/2026". Dow Jones still states "Application Deadline: November 13, 2026". SIG req 11259 still states no date; it now sorts on its sibling's stated 11-16 close, labelled as an estimate. The earlier date is the safe one.
 
 **Packets with no fresh-context reviewer date:** Dow Jones & Company (dow-jones-b2b-sales-intern-s2027), Evercore Group L.L.C. (Evercore ISI) (evercore-isi-equity-research-2028). The reviewer could not run this pass either: the box is under its RAM floor. Read those once before you paste.
 
-**Deferred above the cap, not killed.** Thrive Capital Summer Fellowship (84, closes 2026-12-11, 35 days, re-verified today). Fox Ad Sales (73, closes 2027-01-10, 65 days). Graham Capital (89, rolling, re-verified live today; a rolling seat can fill without notice, so it is the first submit after these five). 19 more undated open roles scoring 70 or higher carry finished packets in `areas/career/drafts/`. They re-enter as slots free on 11-13, 11-15 and 11-16.
+**Deferred above the cap, not killed.** Thrive Capital Summer Fellowship (84, closes 2026-12-11, 33 days; last read first-party 11-07). Fox Ad Sales (73, closes 2027-01-10, 63 days). Traders at Berkeley Trading Competition (76, applications close 2026-12-06, 28 days; filed this morning, **packet owed**). Graham Capital (89, rolling, re-verified live today; a rolling seat can fill without notice, so it is the first submit after these five). 19 more undated open roles scoring 70 or higher carry finished packets in `areas/career/drafts/`. They re-enter as slots free on 11-13, 11-15 and 11-16.
 
 ---
 

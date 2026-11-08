@@ -6,7 +6,9 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
+| 2026-11-09 | 1 | JPMorgan Chase & Co. (Commercial & Investment Bank, Markets) - 2027 Markets Summer Analyst Program - Research | no | 44 | S&T | pending | no | [jpmorganchase-markets-summer-analyst-research-2027](jpmorganchase-markets-summer-analyst-research-2027.md) |
 | 2026-11-13 | 5 | Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern | yes | 82 | SALES | pending | no | [dow-jones-b2b-sales-intern-s2027](dow-jones-b2b-sales-intern-s2027.md) |
+| 2026-11-13 | 5 | Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - | no | 46 | S&T | pending | no | [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md) |
 | 2026-11-15 | 7 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
 | 2026-11-15 | 7 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New Y | yes | 85 | BUYSIDE-SELLSIDE | pending | no | [evercore-isi-equity-research-2028](evercore-isi-equity-research-2028.md) |
 | 2026-11-15 | 7 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
@@ -56,11 +58,9 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - PIMCO - 2027 Summer Intern - Global Wealth Management, Growth Market (score 50, eligible no, closes none) - `areas/career/roles/pimco-gwm-growth-markets-analyst-summer-2027.md`
 - Schonfeld - 2027 Systematic COO Intern (score 48, eligible no, closes none) - `areas/career/roles/schonfeld-systematic-coo-intern-2027.md`
 - Akuna Capital - Expression of Interest: 2027 Trading Sneak Peek Weeks (score 47, eligible no, closes none) - `areas/career/roles/akuna-capital-trading-sneak-peek-weeks-2027.md`
-- Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - (score 46, eligible no, closes 2026-11-13) - `areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md`
 - The Depository Trust & Clearing Corporation (DTCC) - Model Risk Management Intern [2027 Internship Program] (score 46, eligible no, closes 2026-12-04) - `areas/career/roles/dtcc-model-risk-management-intern-2027.md`
 - Virtu Financial - 2027 Internship - Quantitative Trading (score 45, eligible no, closes none) - `areas/career/roles/virtu-quantitative-trading-intern-2027.md`
 - DTCC (The Depository Trust & Clearing Corporation) - Financial Risk & Governance Intern [2027 Internship Program] (score 44, eligible no, closes 2026-12-04) - `areas/career/roles/dtcc-financial-risk-governance-intern-2027.md`
-- JPMorgan Chase & Co. (Commercial & Investment Bank, Markets) - 2027 Markets Summer Analyst Program - Research (score 44, eligible no, closes 2026-11-09) - `areas/career/roles/jpmorganchase-markets-summer-analyst-research-2027.md`
 - PIMCO - 2027 Summer Intern - Private Strategies Analyst, US (Special (score 44, eligible no, closes none) - `areas/career/roles/pimco-private-strategies-analyst-special-situations-summer-2027.md`
 - Coinbase - Sales Intern (score 43, eligible no, closes none) - `areas/career/roles/coinbase-sales-intern-summer-2027.md`
 - CastleOak Securities, L.P. - Summer Intern [title from Handshake preview; not read first- (score 0, eligible unclear, closes none) - `areas/career/roles/castleoak-securities-summer-intern.md`
@@ -84,7 +84,6 @@ These are not a debt. They are tracked, deadline-monitored, and deliberately un-
 - [brownstone-investment-group-internship-2027](brownstone-investment-group-internship-2027.md)
 - [churchill-portfolio-analytics-intern-2027](churchill-portfolio-analytics-intern-2027.md)
 - [citi-early-identification](citi-early-identification.md)
-- [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md)
 - [contrary-venture-partner](contrary-venture-partner.md)
 - [cursor-ambassadors](cursor-ambassadors.md)
 - [deutsche-bank-develop-sophomore-2026](deutsche-bank-develop-sophomore-2026.md)

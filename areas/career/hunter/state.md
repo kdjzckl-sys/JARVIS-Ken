@@ -293,3 +293,7 @@ line directly under a run line that starts with `- YYYY-MM-DD`.
 - 2026-11-07 15:46 | sourced 0 / packets 2 / submitted 0 | slug: hunter-daily
 <!-- packet-count: 2 -->
   [re-fire] Claims audit by pdftotext against each attached PDF. Evercore ISI S&T (queue #2, 8d) lost 5 more Stillman Exchange / weekly-column lines in the role file and the queue copy. Loop Capital Municipal rebuilt (Stillman + WOW Brand defects, posting re-read live, CRM path corrected), reviewer NOT run. Brownstone -> drafted-stale (WOW opener on S&T attach). Queue unchanged: DJ 6d / EVR S&T + ER 8d / SC 8d / SIG 9d est. Brief: JARVIS/wiki/raw/agents/hunter/2026-11-07-hunter-daily-refire.md
+
+- 2026-11-08 07:18 | sourced 0 / packets 2 / submitted 0 | slug: hunter-daily
+<!-- packet-count: 2 -->
+  [daily] An unlogged ~03:00-05:35 session filed 8+ roles (JPM Research, Bridgewater 2028, Tudor, Berkeley, DTCC x4) and verified BNP Summit, but wrote no packet, queue or marker. This pass: DJ, SC, Citi and JPM re-read first-party. JPM Markets SA Research closes TONIGHT (end 2026-11-09T05:00Z): packet built (44, class-year rule, outside cap). Citi Markets S&T SA 11-13 est: rebuilt drafted-stale -> drafted (3 Stillman + 2 unprinted claims + 1 timeline fixed). Queue unchanged: DJ 5d / EVR S&T + ER 7d / SC 7d / SIG 8d est. UNDER-DELIVERED: BNP Summit 83, Tudor 82, Bridgewater 2028 78, Berkeley 76, Brownstone 70 have no current packet. Reviewer not run (RAM). Brief: JARVIS/wiki/raw/agents/hunter/2026-11-08-hunter-daily.md

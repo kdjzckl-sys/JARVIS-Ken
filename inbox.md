@@ -409,3 +409,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
 [?] [2026-11-07 18:31] — "The brother and parton's father just passed away a few months before we went to the alcohol." (ambient voice fragment; no work context)
 [2026-11-08 06:38] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-08T06-35-30.log) (turns=5, cost=$0.7708)
+- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-08): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+- [2026-11-08 07:05] feed-puller dropped 3 new clipping(s) into the triage queue
+[2026-11-08 07:19] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-08-hunter-daily.md (turns=46, cost=$2.7835)

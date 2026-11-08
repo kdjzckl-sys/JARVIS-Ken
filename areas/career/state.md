@@ -1,17 +1,33 @@
 ---
 area: career
 owner: hunter
-last_pass: 2026-11-07
-last_verified: 2026-11-07
-next_pass: 2026-11-08
+last_pass: 2026-11-08
+last_verified: 2026-11-08
+next_pass: 2026-11-09
 board_status: live
-roles_total: 286
+roles_total: 310
 queue_live: 5
-queue_method: "2026-11-07 daily: same five, every close re-read first-party. DJ 11-13 (6d), Evercore ISI S&T + ER 11-15 (8d), SC 11-15 (8d), SIG 11259 11-16 ESTIMATED from siblings 11148 + 11491 (9d). Thrive (12-11, 34d) and Fox (01-10, 64d) deferred above the cap, not killed."
-sweep_status: "2026-11-07 06:40: 55 boards, 6346 postings, 0 net-new. Drift 12, all previously known. Old Mission unreachable."
+queue_method: "2026-11-08 daily: same five, every close re-read first-party today. DJ 11-13 (5d), Evercore ISI S&T + ER 11-15 (7d), SC 11-15 (7d), SIG 11259 11-16 ESTIMATED (8d). Outside the cap but closing first: JPM Markets SA Research TONIGHT (score 44), Citi Markets S&T SA 11-13 est (46). Thrive (12-11, 33d), Berkeley competition (12-06, 28d) and Fox (01-10, 63d) deferred above the cap."
+sweep_status: "2026-11-08 06:40: 55 boards, 6337 postings, 0 net-new. Drift 14 (12 previously known + the two trading-competition form 401s on rows filed this morning). Old Mission unreachable."
 ---
 
 # Career - opportunity board
+
+## Pass 2026-11-08 ~07:15 (hunter daily)
+
+**(0) Sweep.** 0 net-new across 55 boards and 6,337 postings. Drift is 14 lines, up from 12. The two new ones are 401s on the Traders at Berkeley and Traders at MIT competition apply links, both on rows filed this morning. Berkeley's is a Google Form behind a login wall, not a dead page. The other 12 are the known redirects plus Melius (already `closed`), the Citadel Securities 403 (stays `unverified`) and Valiant.
+
+**An unlogged session ran before this pass.** About 56 role files carry 2026-11-08 edits from roughly 03:00 to 05:35. That session re-read Evercore ISI x2, SIG and Graham first-party, verified BNP Paribas Open Sophomore Summit (unverified -> open, 83), reposted Citi's close, and filed at least 8 net-new roles: JPM Markets SA Research, Bridgewater 2028 IA Intern (78), Tudor Summer 2027 (82), Traders at Berkeley competition (76), and DTCC x4. **It wrote no packet, no queue, no state and no run marker.** This pass picks up from there.
+
+**(A) Deadlines, re-read first-party.** Dow Jones: "Application Deadline: November 13, 2026", canApply true (**5 days**). Standard Chartered: "Posting End Date: 15/11/2026" (**7 days**). Evercore ISI 3260 and 3262: "close November 15, 2026", read ~05:00 today (**7 days**). SIG 11259: no stated date, so 11-16 stays an ESTIMATE (**8 days**). **JPM 2027 Markets SA Research:** ExternalPostedEndDate `2026-11-09T05:00:00+00:00`, which is **midnight ET tonight (0 days)**. **Citi Markets S&T SA 2027:** "Anticipated Posting Close Date: Nov 13, 2026" (**5 days**, estimated). Nothing on the board moved against its recorded date.
+
+**(B) Sourcing.** None from this pass, on purpose. The earlier session already filed 8+ roles today, 33 live packets sit at 0 submitted, and 5 open 70+ roles are still unpacketed. More inventory is exactly the extro failure.
+
+**(C) Packets: 2.** (1) **JPM Markets SA Research** (44, class-year rule): built from scratch. Form answers, a statement, five short answers and math-test prep, all from lines the S&T PDF prints. The Merck thesis content is left to Kenneth on purpose. ATS PASS. (2) **Citi Markets S&T SA** (46): drafted-stale -> drafted. Cut 3 Stillman Exchange claims. Fixed "Node, Python and Postgres" -> "Node and Postgres" and "970+ verified targets" -> "970+ target outbound pipeline", as printed. Fixed a false timeline ("a year ago none of the three existed"; HSF started Aug 2025). ATS PASS. **The reviewer did not run on either** (box at 2.5 GB free, commit 90%). Both sit outside the 5-item cap (scores 44 and 46) and are surfaced in the countdown because they close first. `cv_route.py check`: missing 0, review 15. `prose`: 0 disagree. `claims`: the loader is still broken, so both packets were checked by hand against S&T PDF pdftotext. `drafts.py`: 33 live with packet, 2 written, 0 approved, 0 submitted.
+
+**UNDER-DELIVERED: 5 open roles scoring 70+ have no current packet.** BNP Paribas Open Sophomore Opportunity Summit (83, a markets-scoped sophomore insight programme, undated, January 13-14 event; les-00002 says same-day packet, so it's **first next pass**). Tudor Summer Internship 2027 (82, rolling). Bridgewater 2028 Investment Associate Intern (78, rolling). Traders at Berkeley competition (76, closes 12-06). Brownstone (70, drafted-stale on the WOW Brand opener). Also owed under the class-year rule: DTCC Model Risk (46), Financial Risk Governance (44) and the open DTCC rows (close 12-04). Blocker: the turn budget went to the two closes that land first (JPM tonight, Citi in 5 days), and the box can't run subagents.
+
+**Queue split (paid, counted):** 0 remote / 1 hybrid (Dow Jones $28.00) / 2 in-person (Evercore ISI x2, $115,000 base). SC (unpaid, insight exemption) and SIG (insight) sit outside the split. Remote is still empty. CRM: no contact at Dow Jones, Evercore, SC, SIG or JPM Research. Citi's `dirk-willer.md` stays parked for Early ID.
 
 ## Pass 2026-11-07 15:46 (hunter re-fire)
 
