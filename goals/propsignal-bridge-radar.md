@@ -1033,6 +1033,15 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       clean at `ff48042` on `feat/bridge-radar`, main checkout still on `goal/2026-10-28-masterpiece`; RAM
       ok (1904 MB free), C: ~5.4 GB free. Same calendar day as the full-parity two-day sweep -- holding per
       that pass's own stopping rule, no re-page, no new note beyond this line.
+      **RE-CHECKED 2026-11-08 (stark, next pass):** lessons ledgers still absent (confirmed via directory
+      listing of `bin/loops/lessons/` -- 22 files, neither `propsignal-bridge-radar.md` nor `stark-content.md`
+      present); nothing to apply. `DECISIONS.md` unchanged since R3 (57 lines, #1-9 + R1-R3) -- Kenneth still
+      hasn't picked widen-lender-list / wait-for-more-days / licensed-vendor. Worktree clean at `ff48042` on
+      `feat/bridge-radar`; main checkout confirmed still on `goal/2026-10-28-masterpiece`. Box RAM this pass
+      ok (handoff pulse: 1849 MB free, floor 1500). Same calendar day as the full-parity two-day sweep -- per
+      that pass's own stopping rule, holding without re-paging or re-running the live script again; nothing
+      has changed that would make another live window worth testing on its own merits. **Item stays unchecked,
+      genuinely blocked on Kenneth** -- no action this pass beyond re-confirming the block still holds.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
