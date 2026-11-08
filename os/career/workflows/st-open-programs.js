@@ -149,7 +149,8 @@ Candidates: ${JSON.stringify(b)}`,
 const rows = verified.filter(Boolean).flatMap(v => v.rows)
 if (verified.some(v => !v)) log(`${verified.filter(v => !v).length} verify batch(es) failed; their candidates are not on the board`)
 
-const dkey = r => /^\d{4}-\d{2}-\d{2}$/.test(r.deadline) ? r.deadline : (r.deadline === 'rolling' ? HORIZON : '9999')
+// verifiers word open-ended deadlines freely ("none stated", "rolling (no close)"); 11-08 run built 0 packets because only the exact string 'rolling' counted
+const dkey = r => { const d = String(r.deadline || ''); const m = d.match(/\d{4}-\d{2}-\d{2}/); return m ? m[0] : (/rolling|none|no close|not stated|unknown|tbd|open until/i.test(d) ? HORIZON : '9999') }
 const targets = rows
   .filter(r => r.status === 'open' && r.gate === 'pass' && r.eligible === 'yes' && !r.has_packet && dkey(r) <= HORIZON)
   .sort((a, b) => dkey(a) < dkey(b) ? -1 : 1)

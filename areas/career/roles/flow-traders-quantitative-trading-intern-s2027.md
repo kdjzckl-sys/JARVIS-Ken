@@ -29,7 +29,7 @@ reviewed: "2026-10-20"
 sourced: 2026-09-03
 applied: ""
 revisit: ""
-last_verified: 2026-11-04
+last_verified: 2026-11-08
 ---
 
 # Flow Traders — Quantitative Trading Intern Summer 2027
@@ -167,3 +167,5 @@ misses include arbitrage, strategies, mental math and programming: reported, not
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines). Stays drafted-stale: still cites Stillman Exchange (not on the attached page).
 - 2026-11-05 08:50 hunter re-fire: Greenhouse 8047166 re-read first-party (live, New York, updated 2026-10-13; "Class of 2028, preferred"; prorated base $150,000; rolling "once all positions are filled"). Packet REBUILT against the 11-04 S&T PDF: Stillman Exchange bullet and both Stillman references removed (not on any PDF); Auctus line corrected to the PDF wording ("8 working systems on Node and Postgres backends", "970+ target outbound pipeline" - "Python" and "verified" were not on the page); Trading Floor and FOMC Engine bullets added and lead the read order; essay spine rewritten around the order-book simulator (233 words); "why market making" and "trade" answers rewritten. ATS exit 0. drafted-stale -> drafted, resume_as_of 2026-11-05.
 - 2026-11-05 09:00 reviewer (fresh context): no unsupported numbers. Blocking items fixed: "3.8" now "3.8 expected GPA" (PDF wording); misquotes of the posting fixed ("desk to improve" -> traders "work together to optimize and improve their desk"; "instead of a training class" cut, because the posting lists structured educational courses); "I never saw the closes" cut (unverifiable); the ATS note no longer calls the misses firm nouns. Also addressed: the opener no longer frames trading as taking a view; the essay now uses the posting’s "arbitrage" and "entrepreneurial" (founder line); essay prompt added to What’s missing. Left alone: the Auctus bullet counts inputs because the PDF states no client or revenue figure. Essay 239 words. One revision round, shipped.
+
+- 2026-11-08 - hunter verify pass: Greenhouse boards API 8047166 HTTP 200, live, updated_at 2026-10-13, first_published 2026-07-08, location New York. Class text unchanged: "Class of 2028, preferred" and "Candidate for a Bachelor's degree studying in the United States with a major in Finance, Science, Technology, Engineering, Mathematics, Statistics, Computer Science, Economics or related". Pay confirmed first-party (the candidate brief had it unknown): "the total compensation for this role includes a prorated base salary of $150,000." Housing: "Flow Traders will assist with housing and accommodations." Still rolling: "once all positions are filled, the recruitment process will close"; "the entire recruitment process can take between 5-10 weeks". Gate: PASS. Packet and score unchanged.
