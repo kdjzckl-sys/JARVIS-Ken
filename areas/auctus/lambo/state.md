@@ -2413,3 +2413,5 @@ Blue Wolf Capital Partners, Stone-Goff Partners, Atlantic Westchester, The Agenc
 1. **EFK Group** — fragment (log 2026-11-06): "stage-change,lost,meeting...via /pipeline board · disqualified." Formally closed. Deals.json not yet updated.
 2. **Brown Harris Stevens NJ - Hoboken** — fragment (log 2026-11-06): "stage-change,lost,meeting" then "stage-change,meeting,proposal." Two conflicting entries, net stage ambiguous. 79d since last real contact.
 3. **Stanton Company REALTORS** — fragment (log 2026-11-05): "next_touch overdue 11-03 advanced to 11-07; Stanton trial scope drafted." 1d past second moved date; trial not yet launched.
+- 2026-11-09 15:48 | [Context from JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-11
