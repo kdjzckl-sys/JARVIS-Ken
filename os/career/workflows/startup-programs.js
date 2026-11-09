@@ -19,6 +19,16 @@ const TODAY = A.today
 if (!TODAY) throw new Error('pass args.today as YYYY-MM-DD')
 const BOARD = `os/career/${TODAY}-startup-programs-board.md`
 const H = { agentType: 'hunter' }
+// 11-09: the box runs near its memory floor, so at most args.max_parallel (default 3) agents run at once.
+// A failed thunk resolves to null, same contract as parallel().
+const MAXP = A.max_parallel || 3
+async function par(thunks) {
+  const out = new Array(thunks.length).fill(null)
+  let next = 0
+  const worker = async () => { while (next < thunks.length) { const k = next++; try { out[k] = await thunks[k]() } catch (e) { out[k] = null } } }
+  await Promise.all(Array.from({ length: Math.min(MAXP, thunks.length) }, worker))
+  return out
+}
 
 const FACTS = `Founder facts: Kenneth is a full-time undergrad at Seton Hall (South Orange NJ), class of 2029. Classes run to mid-May; summers are free. Auctus has NO legal entity yet. Target career path in parallel: Summer 2028 S&T SA. Programs already found on 11-01 and 11-03 are in os/career/2026-11-01-startup-programs.md and os/career/2026-11-03-startup-programs-round2.md: report a known program only if its deadline or status changed.`
 
@@ -134,7 +144,7 @@ ${FACTS}
 Method: the program's own site first (application page, FAQ, terms). Aggregators are leads only: first_party false. Quote eligibility verbatim. Record terms (equity, $) and format. Tag fit_ventures by id with a reason in eligibility_text if not obvious. Return programs only, write nothing, skip closed ones, terse fields.`
 
 phase('Sweep')
-const swept = await parallel(LANES.map(([lane, t]) => () =>
+const swept = await par(LANES.map(([lane, t]) => () =>
   agent(finder(lane, t), { ...H, model: 'opus', effort: 'medium', label: `sweep:${lane}`, phase: 'Sweep', schema: PROGS })))
 let results = swept.filter(Boolean)
 if (results.length < LANES.length) log(`${LANES.length - results.length} sweep lane(s) returned nothing`)
@@ -147,7 +157,7 @@ Name up to 3 gap groups (program types, regions, sector programs, or named progr
 const gaps = ((crit && crit.gaps) || []).slice(0, 3)
 if (gaps.length) {
   phase('Gap sweep')
-  const g = await parallel(gaps.map(x => () =>
+  const g = await par(gaps.map(x => () =>
     agent(finder(`Gap: ${x.lane} (${x.reason})`, x.targets), { ...H, model: 'opus', effort: 'medium', label: `gap:${x.lane}`, phase: 'Gap sweep', schema: PROGS })))
   results = results.concat(g.filter(Boolean))
 }
@@ -168,7 +178,7 @@ const batches = []
 for (let i = 0; i < progs.length; i += 6) batches.push(progs.slice(i, i + 6))
 
 phase('Verify')
-const verified = await parallel(batches.map((b, i) => () =>
+const verified = await par(batches.map((b, i) => () =>
   agent(`Verify these ${b.length} startup programs first-party: open/rolling/opens_later/closed, exact deadline, verbatim eligibility (are undergrads eligible; is a legal entity required), terms (equity %, $, prize, fees), format and dates. Set semester_conflict true when it needs in-person time away from South Orange NJ between late Jan and mid-May or late Aug and mid-Dec. Unconfirmable = unverified, never guessed.
 ${FACTS}
 Programs: ${JSON.stringify(b)}
@@ -179,7 +189,7 @@ if (verified.some(v => !v)) log(`${verified.filter(v => !v).length} verify batch
 const live = rows.filter(r => r.status !== 'closed')
 
 phase('Fit')
-const fits = await parallel(ventures.map(v => () => {
+const fits = await par(ventures.map(v => () => {
   const mine = live.filter(r => (r.fit_ventures || []).includes(v.id))
   if (!mine.length) return Promise.resolve(null)
   return agent(`Fit judge for venture ${JSON.stringify(v)}.

@@ -19,6 +19,16 @@ if (!TODAY) throw new Error('pass args.today as YYYY-MM-DD')
 const OUTBOX = `areas/network/outbox/${TODAY}-coffee/`
 const BOARD = `os/career/${TODAY}-coffee-list.md`
 const X = { agentType: 'extro' }
+// 11-09: the box runs near its memory floor, so at most args.max_parallel (default 3) agents run at once.
+// A failed thunk resolves to null, same contract as parallel().
+const MAXP = A.max_parallel || 3
+async function par(thunks) {
+  const out = new Array(thunks.length).fill(null)
+  let next = 0
+  const worker = async () => { while (next < thunks.length) { const k = next++; try { out[k] = await thunks[k]() } catch (e) { out[k] = null } } }
+  await Promise.all(Array.from({ length: Math.min(MAXP, thunks.length) }, worker))
+  return out
+}
 
 const WHO = `Kenneth: sophomore at Seton Hall (South Orange NJ), BS Mathematical Finance, class of 2029; co-VP of the Hall Street Fund (SHU student fund); founder of Auctus Systems & Ops (AI ops consulting) and Alt. Ego (identity app); M&A sourcing intern at Acquisition Network. Interests, his words: basketball (UHouston/Timberwolves fan), Indian filmography/music, philosophy/psychology, sprint/strength training, competitive chess. Career target: S&T at a bank or asset manager. Claims about him come only from bin/resume/content.py; nothing else gets stated.`
 const GENUINE = `Genuine = a specific shared thing you can source (same school or program, same path from math/finance into markets, same sport or chess at a real level, writes publicly on philosophy/psychology and markets, builds in AI ops or self-development), plus a reason the person would enjoy the coffee too. Within reach: works or lives in NYC, Jersey City/Hoboken or northern NJ. Junior to mid-level people say yes to coffee most; bank MDs get flagged (the MD call-ask gate holds them).`
@@ -96,7 +106,7 @@ ${GENUINE}`,
   { ...X, model: 'opus', effort: 'medium', label: 'mine-crm', phase: 'Mine', schema: PEOPLE })
 
 phase('Search')
-const found = await parallel(LANES.map(([lane, brief]) => () =>
+const found = await par(LANES.map(([lane, brief]) => () =>
   agent(`Find up to 8 people Kenneth could genuinely connect with over coffee. Quality over count: 3 real ones beat 8 thin ones.
 Lane: ${lane}. ${brief}.
 ${WHO}
@@ -118,7 +128,7 @@ const batches = []
 for (let i = 0; i < pool.length; i += 5) batches.push(pool.slice(i, i + 5))
 
 phase('Verify')
-const verdicts = await parallel(batches.map((b, i) => () =>
+const verdicts = await par(batches.map((b, i) => () =>
   agent(`Try to refute each person below. Default to keep:false when unsure. Check: the person exists; the current role is proven by a source dated within ~12 months; they are in NYC/NJ reach; the stated overlap is true and specific (not a stretch like "both like finance"); they are not a duplicate or cut/dead in the CRM. Set held for a bank MD (MD call-ask gate) or any other gate. CRM people (warm) still need the role check.
 ${NO}
 People: ${JSON.stringify(b)}
@@ -132,7 +142,7 @@ const dbatches = []
 for (let i = 0; i < kept.length; i += 5) dbatches.push(kept.slice(i, i + 5))
 
 phase('Draft')
-const drafted = await parallel(dbatches.map((b, i) => () =>
+const drafted = await par(dbatches.map((b, i) => () =>
   agent(`For each verified person: create or update the contact file per areas/network/CRM-SPEC.md (append to an existing file, never duplicate; frontmatter values bare, no inline # comments), then write one coffee ask into ${OUTBOX}<slug>.md. Nothing sends; Kenneth sends by hand.
 Ask rules: about them first (their path or work, one sourced specific), then the shared thing, then Kenneth in one line ("I'm a sophomore at Seton Hall studying Mathematical Finance" plus at most one fact from bin/resume/content.py), then the ask: coffee near them or a short call, naming Monday, Wednesday or Friday, and "I can work around your schedule." Email <= 90 words; LinkedIn note <= 300 characters. S&T/markets people: email only from kenneth.lionel@student.shu.edu and only to a verified address, else a LinkedIn note. Lead with the school/academic path for markets people; a hobby can be the second line, never the hook. Avoid "quick call", "quick chat", "15-minute", "if you have time", "shift", lists of three. Held people get a contact file and channel held, no ask.
 Score each draft once with the deterministic /slop scorer (see .claude/skills/slop) and fix any flag.
