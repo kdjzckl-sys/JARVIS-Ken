@@ -49,6 +49,14 @@ partial fix is what you specified). Then look for anything new, especially:
 | `os/forge/muse-mcp/e2e_fake_muse.py` (evidence) | `0522b29a37c8e9b4d24a7e19a3012501b2cf7f00a53d43645a45f64a9df6c849` |
 | `os/forge/muse-mcp/mutants.py` (evidence) | `a2375be019981186941e781638ce2a5582e40e517ee119615f0485a991cc6b4d` |
 
+## Added 2026-11-09: one more thing to rule on (found in the sibling relay, not yet measured here)
+ANVIL's new relay (`os/forge/crosstalk/server.py`) imports this bridge's filter and capped server. Its tests showed this:
+when the handler answers a POST early (401/403/503/429/413) without reading the body, Windows sometimes aborts the
+socket (WinError 10053), and the client loses the answer. That happened to 2 of 1,500 early refusals on 127.0.0.1; with a
+body drain first it was 0 of 4,500. This bridge's `make_handler` has the same order: `_gate()` answers before `do_POST`
+reads `Content-Length`. Behind Tailscale Funnel the effect is unmeasured. Rule on whether it is a finding at all
+(availability only; no bypass), and at what severity. Don't treat it as a reason to edit these bytes inside this gate.
+
 ## Output (end of the file, exact full lines, nothing else on them)
 ```
 muse-mcp-pin: server.py <sha256 you computed>

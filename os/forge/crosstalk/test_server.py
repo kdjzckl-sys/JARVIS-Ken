@@ -638,6 +638,34 @@ class TestHTTP(Env):
         st, _, _ = self.req("GET", "/oauth/authorize?" + urlencode(self.auth_query()) + "&state=again")
         self.assertEqual(st, 400)  # a repeated parameter
 
+    def test_an_early_refusal_still_reaches_the_client(self):
+        # Answering before reading the body let Windows abort the socket now and then (WinError 10053: 2 of 1,500
+        # early refusals on 11-09, 0 of 4,500 after the drain), so a client could lose the 401 and its
+        # WWW-Authenticate header, which is how ChatGPT finds the OAuth metadata. The server drains first. The abort
+        # is rare, so this checks the mechanism: with the body held back, no answer may arrive until it is sent.
+        import socket
+        for path, want in (("/mcp/chatgpt", b"HTTP/1.0 401"), ("/mcp/muse", b"HTTP/1.0 401"), ("/nowhere", b"HTTP/1.0 404")):
+            with self.subTest(path=path):
+                s = socket.create_connection(("127.0.0.1", self.port), timeout=10)
+                try:
+                    s.sendall(f"POST {path} HTTP/1.1\r\nHost: x\r\nContent-Length: 5\r\n\r\n".encode())
+                    s.settimeout(0.4)
+                    with self.assertRaises(TimeoutError):
+                        s.recv(100)  # still reading the body: it hasn't answered early
+                    s.settimeout(10)
+                    s.sendall(b"hello")
+                    data = b""
+                    while True:
+                        chunk = s.recv(65536)
+                        if not chunk:
+                            break
+                        data += chunk
+                finally:
+                    s.close()
+                self.assertTrue(data.startswith(want), data[:40])
+                if path == "/mcp/chatgpt":
+                    self.assertIn(b"resource_metadata=", data)
+
     def test_an_expired_muse_token_is_refused(self):
         self.gw.muse_token_issued = time.time() - S.MUSE_TOKEN_MAX_AGE_S - 60
         st, _, body = self.rpc("muse", self.muse_token, "tools/list")

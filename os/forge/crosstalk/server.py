@@ -876,7 +876,25 @@ def make_handler(gw: Gateway):
             self.server.headers_done(self.request)  # stops this connection's header deadline
             return ok
 
+        _body_read = False
+
+        def _drain(self):
+            """Read an unread request body before an early answer (401/403/404/429/503). Closing with unread bytes
+            let Windows abort the socket and the client lose the answer: 2 in 1,500 early refusals on 11-09
+            (WinError 10053). ChatGPT has to SEE the 401's WWW-Authenticate header to find the OAuth metadata."""
+            self._body_read = True
+            length = self.headers.get("Content-Length") if self.headers is not None else None
+            if length and length.isdigit() and int(length) <= MAX_BODY:
+                try:
+                    self.rfile.read(int(length))
+                except OSError:
+                    self.close_connection = True
+            elif length:
+                self.close_connection = True  # too big to drain: close and accept the abort
+
         def _send(self, code: int, body=None, extra: dict | None = None, ctype: str = "application/json"):
+            if self.command not in ("GET", "HEAD") and not self._body_read:
+                self._drain()
             if body is None:
                 data = b""
             elif isinstance(body, str):
@@ -931,6 +949,7 @@ def make_handler(gw: Gateway):
                 gw.preauth_audit({"status": 413, "why": "body", "len": int(length)})
                 self._send(413, {"error": "body too large"})
                 return None
+            self._body_read = True
             return self.rfile.read(int(length))
 
         def _auth(self, route: str) -> str | None:

@@ -86,6 +86,8 @@ MUTANTS = [
     ("x52", "wrong client id accepted", 'if not isinstance(cid, str) or not hmac.compare_digest(cid.encode(), self.client_id.encode()):',
      "if False:"),
     ("x53", "begin resource unchecked", 'if q.get("resource") is not None and q.get("resource") != self.resource:', "if False:"),
+    ("x54", "early answer without draining", 'if self.command not in ("GET", "HEAD") and not self._body_read:\n                self._drain()',
+     "pass"),
 ]
 
 
