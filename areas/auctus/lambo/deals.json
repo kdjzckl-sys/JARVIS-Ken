@@ -1,6 +1,6 @@
 {
   "pipeline": "auctus",
-  "updated": "2026-11-07",
+  "updated": "2026-11-09",
   "deals": [
     {
       "id": "bond-new-york",
@@ -45392,7 +45392,6 @@
         "disqualified": false,
         "reason": ""
       },
-      "channels": {},
       "notes": "UNNAMED — Kenneth must provide company name + contact before deal can advance (Authority box blank = not advanceable). Quoted: $35-50k/mo for 50,000 business-needs-capital leads/month, sourced from SEC filings + web signals. Client HAS heard the price (Kenneth, 11-01). HIGH-INTENT / PARTIAL-FIT: Authority unknown — time sink risk if not resolved fast. HARD BLOCKER: cannot deliver at this volume on current hardware (Kenneth 11-01). Required before signing: written delivery spec + deposit / month-1 scope to fund compute. No contract without a name. Source: os/auctus/2026-11-01-hot-pipeline.md",
       "created": "2026-11-07",
       "updated": "2026-11-07"

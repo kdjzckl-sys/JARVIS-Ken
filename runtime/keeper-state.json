@@ -12,7 +12,7 @@
    "remote": true,
    "sessionId": "5a089aa5-05a4-44bf-b9a8-0b67bda5c055",
    "state": "alive",
-   "lastSeen": "2026-11-09T14:42:41"
+   "lastSeen": "2026-11-09T14:57:52"
   },
   "ANVIL": {
    "pid": 21444,
@@ -26,7 +26,7 @@
    "remote": true,
    "sessionId": "1fe9974d-fb0b-4e85-8356-0f5989caa6d8",
    "state": "alive",
-   "lastSeen": "2026-11-09T14:42:41"
+   "lastSeen": "2026-11-09T14:57:52"
   },
   "15781c99-7315-4310-8105-5138c0372064": {
    "pid": 25036,
@@ -38,39 +38,33 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-0e",
    "state": "alive",
-   "lastSeen": "2026-11-09T14:42:41"
+   "lastSeen": "2026-11-09T14:57:52"
   },
   "ANVIL-KEEL": {
-   "pid": 45876,
-   "start": "2026-11-06T22:50:32",
-   "shellPid": null,
-   "shellStart": null,
+   "pid": 29176,
+   "start": "2026-11-09T14:55:40",
+   "shellPid": 23464,
+   "shellStart": "2026-11-09T14:55:36",
    "type": "seat",
    "agent": "anvil",
    "os": "forge",
    "settings": "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\walls.settings.json",
    "remote": true,
-   "sessionId": "df4e0a6e-2835-4a6c-87cd-3f157fed46ce",
+   "sessionId": "3824f472-84ee-4a48-82b1-52d426aa7e71",
    "state": "alive",
-   "lastSeen": "2026-11-09T14:15:30",
-   "diedAround": "2026-11-09T14:15:30",
-   "cause": "reboot",
-   "ramWait": 5
+   "lastSeen": "2026-11-09T14:57:52"
   },
   "1c77601b-1c48-44d6-96cf-dd75cb3653a7": {
-   "pid": 46204,
-   "start": "2026-11-08T18:57:55",
-   "shellPid": 11048,
-   "shellStart": "2026-11-08T18:57:50",
+   "pid": 31492,
+   "start": "2026-11-09T14:56:07",
+   "shellPid": 19364,
+   "shellStart": "2026-11-09T14:56:03",
    "type": "tab",
    "sessionId": "1c77601b-1c48-44d6-96cf-dd75cb3653a7",
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-18",
+   "name": "jarvis-5a",
    "state": "alive",
-   "lastSeen": "2026-11-09T14:15:30",
-   "diedAround": "2026-11-09T14:15:30",
-   "cause": "reboot",
-   "ramWait": 5
+   "lastSeen": "2026-11-09T14:57:52"
   }
  },
  "history": {
@@ -94,6 +88,12 @@
   ],
   "15781c99-7315-4310-8105-5138c0372064": [
    "2026-11-09T14:24:24"
+  ],
+  "ANVIL-KEEL": [
+   "2026-11-09T14:55:30"
+  ],
+  "1c77601b-1c48-44d6-96cf-dd75cb3653a7": [
+   "2026-11-09T14:55:30"
   ]
  },
  "released": [
@@ -104,5 +104,5 @@
   "PRISM",
   "TORQUE"
  ],
- "lastTick": "2026-11-09T14:42:41"
+ "lastTick": "2026-11-09T14:57:52"
 }
