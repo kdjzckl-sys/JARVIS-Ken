@@ -28,18 +28,14 @@ Built 2026-11-05 at Kenneth's request. This is the source of truth for the live 
 - No Nasdaq logo, wordmark or colour (Unity rule).
 - The resume upload forces the form to "Only people in my organization can respond." That's fine, because every partner club is SHU. Files land in Kenneth's SHU OneDrive under `Apps/Microsoft Forms/<form title>/`.
 
-## Pending change (Kenneth 11-09): NOT YET ON THE LIVE FORM
-The r10 flyers say "Apply by Fri 11.13", and Kenneth set decisions for Mon 11-16. OUTCRY tried to apply this at ~14:45 on 11-09, but the SHU sign-in was lost in the reboot and the Chrome renderer froze at 313 MB free RAM. Until all three changes are on the form, the form shuts on Tue 11-10 while the flyer says Fri.
-- End date: **Fri Nov 13 2026, 11:59 p.m.** (API end time `2026-11-14T04:59Z`).
-- Description, last paragraph: "Applications close **Friday, November 13** at 11:59 p.m. We'll email everyone by **Monday, November 16**." Update both the plain and rich-text description fields.
-- Thank-you message: "Thanks for applying. We'll email everyone by **Monday, November 16**."
-After applying, read the values back from the API, then fold them into Settings and Description below and delete this block.
+## Deadline change (Kenneth 11-09): LIVE, API-verified 2026-11-09 ~17:25 ET
+To match the r10 flyers ("Apply by Fri 11.13") and the Mon 11-16 decision date, one PATCH to `formapi/api/<tenant>/users/<user>/forms('<id>')` changed three fields: `settings.EndTime` (`2026-11-11T04:59Z` -> `2026-11-14T04:59Z`), `description` + `formsProRTDescription` (last paragraph) and `thankYouMessage`. It returned 204. The read-back matched on all three, every other setting stayed identical, and status is Active. The designer tab was closed after the write so its stale copy couldn't autosave over it.
 
 ## Settings
 - Who can fill it out: only people in my organization (Seton Hall)
 - Record name: on. One response per person: on.
-- End date: Tue Nov 10 2026, 11:59 p.m.
-- Thank-you message: "Thanks for applying. We'll email everyone by Friday, November 13."
+- End date: Fri Nov 13 2026, 11:59 p.m. ET (API `2026-11-14T04:59Z`)
+- Thank-you message: "Thanks for applying. We'll email everyone by Monday, November 16."
 
 ## Title
 Nasdaq Visit: Student Application
@@ -51,7 +47,7 @@ Please note: there is a select number of seats for this visit. Applying does not
 
 There are no interviews, so your resume and answers are how we'll get to know you. Plan on about 15 minutes.
 
-Applications close Tuesday, November 10 at 11:59 p.m. We'll email everyone by Friday, November 13.
+Applications close Friday, November 13 at 11:59 p.m. We'll email everyone by Monday, November 16.
 
 ## Questions (R = required)
 

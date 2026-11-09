@@ -11,7 +11,7 @@ apply_url: https://apply.workable.com/capula-investment-management-ltd/j/A15A62A
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/capula-2027-trading-and-research-summer-internship.md
-generated: 2026-11-08
+generated: 2026-11-09
 review: pending
 reviewed_on: ""
 submitted: ""

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-08",
+ "generated": "2026-11-09",
  "dated": [
   {
    "slug": "dow-jones-b2b-sales-intern-s2027",
@@ -7,7 +7,7 @@
    "role": "Summer 2027 Internship Program – B2B Sales Intern",
    "closes": "2026-11-13",
    "safe": "2026-11-12",
-   "days": 5,
+   "days": 4,
    "work_mode": "hybrid",
    "pay": "paid",
    "insight": false,
@@ -121,7 +121,7 @@
    "role": "2028 Equities: Sales & Trading Summer Intern Program - New York",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 7,
+   "days": 6,
    "work_mode": "in-person",
    "pay": "paid",
    "insight": false,
@@ -263,7 +263,7 @@
    "role": "2028 Equities: Equity Research Summer Intern Program - New York",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 7,
+   "days": 6,
    "work_mode": "",
    "pay": "paid",
    "insight": false,
@@ -369,7 +369,7 @@
    "role": "Spring Insight Programme 2027 - US",
    "closes": "2026-11-15",
    "safe": "2026-11-14",
-   "days": 7,
+   "days": 6,
    "work_mode": "in-person",
    "pay": "unpaid",
    "insight": true,
@@ -521,7 +521,7 @@
    "role": "Discovery Program: Capital Markets (On-site)",
    "closes": "2026-11-16",
    "safe": "2026-11-15",
-   "days": 8,
+   "days": 7,
    "work_mode": "in-person",
    "pay": "unverified",
    "insight": true,
@@ -661,7 +661,7 @@
    "role": "Thrive Capital Summer Fellowship",
    "closes": "2026-12-11",
    "safe": "2026-12-10",
-   "days": 33,
+   "days": 32,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -791,7 +791,7 @@
    "role": "Summer 2027 FOX Corporation Internship Program - Ad Sales",
    "closes": "2027-01-10",
    "safe": "2027-01-09",
-   "days": 63,
+   "days": 62,
    "work_mode": "",
    "pay": "unverified",
    "insight": false,
@@ -1156,6 +1156,158 @@
    ]
   },
   {
+   "slug": "bnp-paribas-open-sophomore-opportunity-summit",
+   "employer": "BNP Paribas",
+   "role": "Open Sophomore Opportunity Summit",
+   "closes": "",
+   "safe": "",
+   "days": null,
+   "work_mode": "remote",
+   "pay": "unverified",
+   "insight": true,
+   "score": 83,
+   "apply_url": "https://bwelcome.hr.bnpparibas/en_US/externalcareers/JobDetails?jobId=105634&source=BNP+Paribas+website",
+   "time_to_submit": "~15 min",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf",
+   "file": "areas/career/roles/bnp-paribas-open-sophomore-opportunity-summit.md",
+   "blocks": [
+    {
+     "title": "Header",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "BNP Paribas · Open Sophomore Opportunity Summit · virtual, January 13 & 14 (year not printed; posted 2026-09-15, so January 2027, a Wednesday and Thursday) · no application deadline stated anywhere on the page.\nInsight program, virtual, nothing on pay (exempt from the paid rule, Kenneth 10-16). The page says \"Following the virtual programing, participants may be invited to interview for the 2028 Summer Analyst internship.\" That is his real cycle.\nTime to submit: ~15 min. Create the BNP candidate account (your click), upload the S&T PDF, paste from below.\n\nTrack: Global Markets only. The Summit covers \"our Banking and Markets businesses units.\" The page calls Global Markets \"BNP's traditional sales and trading arm, delivering market-leading solutions – from hedging and financing opportunities across every asset class, to research and market intelligence.\" Under the 2026-10-11 S&T-only rule every answer below is written for Global Markets. If the form asks for a business area or preference, choose Global Markets."
+      }
+     ]
+    },
+    {
+     "title": "Where to apply",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "https://bwelcome.hr.bnpparibas/en_US/externalcareers/JobDetails?jobId=105634&source=BNP+Paribas+website (the \"Apply for this job\" link on https://usa.bnpparibas/en/jobs/open-sophomore-opportunity-summit/). Location is US-New York-VIRTUAL, so there is no office to pick. No deadline is printed, so don't wait for one. A volume program with no stated close can shut when it fills."
+      }
+     ]
+    },
+    {
+     "title": "Availability line",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "I can attend both days, January 13 and 14."
+      }
+     ]
+    },
+    {
+     "title": "CV variant + ATS result",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - S&T.pdf` (`cv_variant: S&T`). ATS 2026-11-08: exit 0, hard checks PASS. Text layer, name, email, phone and LinkedIn all read, the contact block reads first, and the sections are intact. Keyword coverage is 30.0% of the top 30 terms. The misses are the firm name, \"summit\", and ERG names. Nothing to add.\n\nHunter has not read the application form. Hunter does not open application portals. The answers below cover what insight-program forms usually ask. Paste the ones this form actually asks and skip the rest."
+      }
+     ]
+    },
+    {
+     "title": "Tailored resume bullets: for any free-text \"experience\" box (all four are printed on the S&T PDF)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "- Built an ordered-logit model of Federal Reserve policy decisions in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Benchmarked it against the fed funds futures strip and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.\n- Built a two-sided limit order book simulator in TypeScript, calibrated against 1.2 million messages of real NASDAQ order-book data. The tape falsified 5 parameters and 1 missing mechanism; the corrected model passes 59 of 60 stylized-fact checks across six names.\n- Investment Banking Intern (Deal Sourcing), Acquisition Network: screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements, and advanced 100+ to the pre-LOI stage.\n- Co-Vice President, Hall Street Fund (student-managed investment fund): oversee the pitch process and interview incoming analysts alongside the Presidents. Authored the healthcare thesis behind the fund's 200-share Merck & Co. allocation."
+      }
+     ]
+    },
+    {
+     "title": "Statement: \"Why are you interested in the Summit?\" / \"Why BNP Paribas?\" (~150 words)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "I want to spend the two days on Global Markets. Both of my independent projects this fall are markets questions I could only ask from outside a desk. I fitted a model of Federal Reserve decisions to 36 years of FOMC history and scored it walk-forward across 233 meetings. It calls direction 84.6% of the time, but the fed funds futures strip still beats it by 18.5 points at equal false-alarm cost, and I published that loss. I also built a limit order book simulator and tested it against 1.2 million messages of real NASDAQ data, which falsified five of my parameters.\n\nWhat a model can't show me is the client side: who needs the hedge, and why. BNP Paribas describes Global Markets as hedging and financing across every asset class, inside one of the few non-US banks running the full chain from trading to clearing and custody in the US. I want to see how that client flow shapes a desk before the 2028 summer cycle."
+      }
+     ]
+    },
+    {
+     "title": "Short-answer bank",
+     "kind": "answers",
+     "items": [
+      {
+       "label": "Which business are you most interested in?",
+       "text": "Global Markets. Both of my projects are markets questions: how the Fed sets rates, and how an order book behaves. (If the form makes you rank both, put Global Markets first. Under the S&T-only rule nothing else is applied for.)"
+      },
+      {
+       "label": "Why BNP Paribas? (≤100 words)",
+       "text": "BNP Paribas is one of a few non-US banks that offers US clients the full chain, from trading to financing to clearing and custody. Everything I've built so far is US-only: a Fed model and a NASDAQ order book. A bank present in 65 countries has to price how one Fed decision reaches clients hedging across every asset class, and that's the question my Fed model can't answer. Global Markets is where I'd see it answered."
+      },
+      {
+       "label": "Tell us about a time you were wrong, or had to adapt (≤150 words).",
+       "text": "I built a two-sided limit order book simulator in TypeScript, then tested it against 1.2 million messages of real NASDAQ order-book data instead of against my own assumptions. The tape falsified five of my parameters and exposed a mechanism the model was missing. I fixed each one against the data, and the corrected model passes 59 of 60 stylized-fact checks across six names. The habit I kept is to test against the hardest comparison available. My Fed model is benchmarked against the futures strip for the same reason, and I published that it lost."
+      },
+      {
+       "label": "Tell us about teamwork or leadership (≤150 words).",
+       "text": "In October 2025 I was on a four-person team for a Point72 equity research case study on Li Auto. We built a three-statement model, a DCF and a comparable company analysis, and delivered a Buy-rated pitch with a sensitivity and an explicit risk/reward case. At the Hall Street Fund, Seton Hall's student-managed investment fund, I'm now on the other side of that table. As Co-Vice President I oversee the pitch process, interview incoming analysts alongside the Presidents, and run the fund's speaker events, office visits and networking nights."
+      },
+      {
+       "label": "Describe a market topic you're following (≤100 words).",
+       "text": "What a rules-based model of the Fed can and can't see. I fitted one to 36 years of FOMC decisions. Scored walk-forward across 233 meetings, it gets 84.6% of directional calls right, against 68.7% for always predicting a hold. The fed funds futures strip still beats it by 18.5 points at equal false-alarm cost. I don't yet know what the market is pricing that the model misses. That's the first thing I'd ask a rates trader."
+      },
+      {
+       "label": "What interests you about BNP Paribas' sustainability focus? (only if asked)",
+       "text": "I haven't worked on sustainability finance, so I'd come to that session to learn. The part I'd want to understand is the markets side: how a desk hedges and finances the transition for clients, and whether that risk prices differently from the rest of the book."
+      },
+      {
+       "label": "Year / graduation / major / GPA:",
+       "text": "Sophomore. Expected graduation May 2029 (inside the stated \"Winter 2028 – Spring 2029\" window). BS Mathematical Finance, Stillman School of Business, Seton Hall University. GPA: the PDF prints \"Expected GPA: 3.8 / 4.0\". If the field asks for cumulative, type what your transcript says. The page prefers 3.3+."
+      },
+      {
+       "label": "How did you hear about the Summit?",
+       "text": "Your answer. Hunter can't know it."
+      }
+     ]
+    },
+    {
+     "title": "Referral path",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Two BNP contacts are in the CRM: `areas/network/contacts/alexa-brennan.md` (Analyst, BNP Paribas Securities Corp., S&T; cold; extro already has a first touch planned for 2026-11-16) and `areas/network/contacts/maria-scaminaci.md` (incoming BNP Paribas Global Markets). Extro's queue is saturated, so no new ask is generated. Apply now and don't wait on either one. The Alexa touch already on extro's calendar is the single referral move. If she replies, the Summit application is a natural thing to mention."
+      }
+     ]
+    },
+    {
+     "title": "What's missing: Kenneth must supply",
+     "kind": "missing",
+     "items": [
+      {
+       "label": "",
+       "text": "Human-only: the candidate account, \"how did you hear\", EEO fields and work authorization (`profile.yml`: authorized Yes, sponsorship No). Then click submit."
+      },
+      {
+       "label": "",
+       "text": "Any ERG-affiliation question. The Summit is run with BNP's ERGs. Whether you name one is your call. Hunter won't answer identity questions for you."
+      },
+      {
+       "label": "",
+       "text": "Calendar check: January 13-14, 2027 (Wed-Thu). Virtual, but confirm it doesn't clash with a spring class or exam."
+      },
+      {
+       "label": "",
+       "text": "Possibly requested: an unofficial transcript."
+      },
+      {
+       "label": "",
+       "text": "Unknown: the form's own questions (unread, by rule) and the event year (inferred from the posting date)."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "slug": "five-rings-link",
    "employer": "Five Rings LLC",
    "role": "LINK 2027: Software Development Intensive Program",
@@ -1346,6 +1498,164 @@
       {
        "label": "",
        "text": "Savastano's yes before naming him anywhere on the form."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "tudor-summer-internship-2027-revenue-infrastructure",
+   "employer": "Tudor Investment Corporation (Tudor Group)",
+   "role": "Summer Internship 2027 (Revenue and Infrastructure)",
+   "closes": "",
+   "safe": "",
+   "days": null,
+   "work_mode": "in-person",
+   "pay": "paid",
+   "insight": false,
+   "score": 82,
+   "apply_url": "https://job-boards.greenhouse.io/tudorgroup/jobs/8103095",
+   "time_to_submit": "~10 min",
+   "cv_path": "C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf",
+   "file": "areas/career/roles/tudor-summer-internship-2027-revenue-infrastructure.md",
+   "blocks": [
+    {
+     "title": "Header",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "Tudor Investment Corporation (Tudor Group) · \"Summer Internship 2027\" (Greenhouse 8103095), Revenue and Infrastructure · New York · no application deadline stated (posted/updated 2026-10-27) · paid, \"typically ranged from $35 to $55 per hour\" · \"minimum commitment of 10 weeks during summer.\"\nTime to submit: ~10 min. It's a single Greenhouse page with no account and no essays. The form, read from Greenhouse's public board API on 2026-11-08, has name, email, phone, resume, an optional cover letter, LinkedIn, how you heard, location, graduation year, a GPA bucket and sponsorship. That's all of it.\nNo close date means a hedge-fund pipeline can fill without notice. Treat it as this week's submit, not an undated one."
+      }
+     ]
+    },
+    {
+     "title": "Where to apply",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "https://job-boards.greenhouse.io/tudorgroup/jobs/8103095"
+      }
+     ]
+    },
+    {
+     "title": "Form answers (every required field, read from the live form)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "| Field | Answer |\n|---|---|\n| First / Last name | Kenneth / Lionel |\n| Email / Phone | lionelke@shu.edu / 917-703-1115 |\n| Resume/CV | `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` |\n| Cover Letter (optional, use it) | paste the letter below |\n| LinkedIn Profile | https://linkedin.com/in/kenneth-lionel73 |\n| How did you hear about this job? | your answer; Hunter can't know it |\n| What location are you applying for? (multi-select) | New York, NY only. Leave Stamford, London and Singapore unchecked (NY-only seat gate, Kenneth 10-16) |\n| What is your graduation year? | 2029 |\n| What is your GPA? (3.4 or below / 3.5-4.0 / 4.0 or above) | Pick from your transcript's cumulative GPA. The PDF prints \"Expected GPA: 3.8 / 4.0\", which would be \"3.5-4.0\". The posting's floor is \"A minimum cumulative GPA of 3.5\". If the transcript is below 3.5, don't apply. |\n| Will you now or in the future require sponsorship? | No (`profile.yml`) |"
+      }
+     ]
+    },
+    {
+     "title": "Availability line (Kenneth 2026-10-20 rule: every in-person packet states it)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "There is a minimum commitment of 10 weeks during summer"
+      }
+     ]
+    },
+    {
+     "title": "CV variant + ATS result",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "`C:\\Users\\lionelke\\Downloads\\resume-2026-08\\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf` (`cv_variant: BUYSIDE-SELLSIDE`). This deliberately overrides the profile.yml s-and-t default; the reason is in `cv_variant_note`. ATS 2026-11-08: exit 0, hard checks PASS. Text layer, name, email, phone and LinkedIn all read, contact block first, sections intact. Keyword coverage is 43.3% of the top 30 terms. The misses are \"tudor\", \"revenue roles\", \"alternative\" and other program words. Nothing to add."
+      }
+     ]
+    },
+    {
+     "title": "Tailored resume bullets (all printed on the BUYSIDE-SELLSIDE PDF, in the order a macro fund reads)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "- Built an ordered-logit model of the Federal Reserve's reaction function in dependency-free Python, fitted on 36 years of decisions and scored walk-forward across 233 scheduled meetings. It reached 84.6% directional accuracy against a 68.7% always-hold baseline, on point-in-time ALFRED vintages filtered by publication date.\n- Benchmarked that model against the fed funds futures strip rather than a baseline it could beat, and published the loss: the market prices moves 18.5 points better at equal false-alarm cost.\n- Built a two-sided limit order book in TypeScript, with a market-making seat and an execution seat on one price-time-priority book and execution scored against Almgren-Chriss implementation-shortfall benchmarks. Calibrated it against 1.2 million messages of NASDAQ order-book data. The tape falsified 5 parameters and 1 missing mechanism, and the corrected model passes 59 of 60 stylized-fact checks across six names.\n- Hall Street Fund, Co-Vice President: produce healthcare-sector equity research and authored the thesis behind the fund's 200-share Merck & Co. allocation.\n- Point72 Equity Research Case Study: built a three-statement model, DCF and comparable company analysis on Li Auto in a four-person team, and delivered a Buy-rated pitch with sensitivity and an explicit risk/reward case."
+      }
+     ]
+    },
+    {
+     "title": "Cover letter: paste into the optional Cover Letter box (~210 words)",
+     "kind": "copy",
+     "items": [
+      {
+       "label": "",
+       "text": "I'm a Mathematical Finance sophomore at Seton Hall, applying for a Revenue role in Tudor's Summer 2027 internship in New York.\n\nBoth of my independent projects this fall test a model against real market data. I built an ordered-logit model of Federal Reserve policy decisions in dependency-free Python, fitted on 36 years of decisions with point-in-time ALFRED vintages, and scored it walk-forward across 233 meetings. It gets 84.6% of directional calls right, against 68.7% for always predicting a hold. Then I benchmarked it against the fed funds futures strip, and published that the market prices moves 18.5 points better at equal false-alarm cost.\n\nThe second is a two-sided limit order book in TypeScript, calibrated against 1.2 million messages of NASDAQ order-book data. The tape falsified five of my parameters and one missing mechanism. The corrected model passes 59 of 60 stylized-fact checks across six names.\n\nOn the fundamental side, I authored the healthcare thesis behind the Hall Street Fund's 200-share Merck & Co. allocation.\n\nTudor runs discretionary and quantitative global macro next to equity strategies. I want to learn how a macro firm decides what the market knows that a model doesn't.\n\nI'm available full time and in person in New York for the 10-week minimum in Summer 2027.\n\nKenneth Lionel"
+      }
+     ]
+    },
+    {
+     "title": "Short-answer bank: the form has no essays, so this is for the first phone screen",
+     "kind": "answers",
+     "items": [
+      {
+       "label": "Why Tudor?",
+       "text": "Tudor trades fixed income, currencies, commodities and equities through both discretionary and quantitative global macro. My two projects sit on either side of that line. One is a quantitative model of Fed decisions. The other shows where a quantitative model loses to the market, because the futures strip beats my Fed model by 18.5 points. A firm that runs both approaches side by side is where I'd learn what the discretionary side sees that the model doesn't."
+      },
+      {
+       "label": "Revenue or Infrastructure?",
+       "text": "Revenue. The posting requires a technical or quantitative major for Revenue roles, and mine is Mathematical Finance. The work I've done is investment questions: a Fed reaction function, an order book, a single-name thesis."
+      },
+      {
+       "label": "Walk me through the Fed model.",
+       "text": "It's an ordered-logit model of FOMC decisions, written in Python with no dependencies and fitted on 36 years of decisions. It's scored walk-forward across 233 scheduled meetings using point-in-time ALFRED data filtered by publication date, so it only sees what was published before each meeting. It gets 84.6% of directional calls right against a 68.7% always-hold baseline. Against the fed funds futures strip it loses by 18.5 points at equal false-alarm cost, and I published that."
+      },
+      {
+       "label": "Why does it lose to the strip?",
+       "text": "I don't know yet, and I'd rather say that than guess. The strip prices everything the market knows between meetings, and my model sees only published data. Finding out what's in that gap is the first thing I'd want to learn from someone who trades it."
+      },
+      {
+       "label": "Tell me about a time you were wrong.",
+       "text": "I calibrated my order book simulator against 1.2 million messages of real NASDAQ data instead of my own assumptions. The tape falsified five of my parameters and showed a mechanism I'd left out. I fixed each one against the data, and the corrected model passes 59 of 60 stylized-fact checks across six names."
+      },
+      {
+       "label": "Programming?",
+       "text": "Python: the Fed model is dependency-free Python. TypeScript: the order book. Of the languages the posting lists (C++, Python, R, Java, MATLAB), Python is the one I use. (Don't claim the others.)"
+      },
+      {
+       "label": "Pitch me a stock.",
+       "text": "(see \"What's missing\")"
+      }
+     ]
+    },
+    {
+     "title": "Referral path",
+     "kind": "info",
+     "items": [
+      {
+       "label": "",
+       "text": "None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/` for \"tudor\" on 2026-11-08 returned 0 matches. Nothing for extro."
+      }
+     ]
+    },
+    {
+     "title": "What's missing: Kenneth must supply",
+     "kind": "missing",
+     "items": [
+      {
+       "label": "",
+       "text": "Transcript cumulative GPA. It sets the GPA bucket, and it's a hard floor at 3.5."
+      },
+      {
+       "label": "",
+       "text": "\"How did you hear about this job?\" Your answer."
+      },
+      {
+       "label": "",
+       "text": "A live stock pitch. The Merck thesis you wrote for the Hall Street Fund is the obvious one. Hunter doesn't have its contents and won't invent them. If you want a drill, belfort runs trade-pitch reps."
+      },
+      {
+       "label": "",
+       "text": "Summer conflicts. Confirm nothing else holds the 10-week block before you submit."
+      },
+      {
+       "label": "",
+       "text": "Then click submit. Hunter never does."
       }
      ]
     }
@@ -2785,9 +3095,9 @@
   }
  ],
  "split": {
-  "remote": 2,
+  "remote": 3,
   "hybrid": 3,
-  "in-person": 9,
+  "in-person": 10,
   "unverified-pay": 13
  }
 }

@@ -1,0 +1,22 @@
+{
+ "batch": "batch-08",
+ "kind": "new-verified",
+ "people": [
+  {
+   "id": "vineer-bhansali",
+   "name": "Vineer Bhansali",
+   "firm": "LongTail Alpha LLC",
+   "role": "\"Founder of LongTail Alpha\" (firm's own About page, verbatim — the page prints NO other title for him)",
+   "tier": "md",
+   "email": "vb@longtailalpha.com",
+   "address": "verified",
+   "status": "cold",
+   "first_touch": "",
+   "headline": "Tail risk frameworks, from PIMCO to LongTail Alpha",
+   "existing_subject": null,
+   "bucket": "new",
+   "contact_file": "areas/network/contacts/vineer-bhansali.md",
+   "same_firm_in_scope": 1
+  }
+ ]
+}

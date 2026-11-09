@@ -1,21 +1,21 @@
 ---
-generated: 2026-11-08 06:40
+generated: 2026-11-09 17:50
 tool: bin/career/sweep.py
 class: C
 ---
 
-# Career sweep - 2026-11-08
+# Career sweep - 2026-11-09
 
 Deterministic, $0. **Hunter: read this before searching anything.** The web search is for what this sweep cannot see (own-portal employers: Citi, Two Sigma, Bridgewater, SIG, Optiver, Verition-style Greenhouse boards not yet in boards.json).
 
 | boards | postings | student-relevant | not on board | **net-new today** | URL drift | CV missing | drafts pending | submitted |
 |---|---|---|---|---|---|---|---|---|
-| 55 | 6337 | 181 | 128 | **0** | 14 | 0 | 31 | 0 |
+| 55 | 6311 | 179 | 127 | **0** | 14 | 0 | 34 | 0 |
 
 
-## 1. Net-new postings since the previous sweep (2026-11-07-boards.json)
+## 1. Net-new postings since the previous sweep (2026-11-08-boards.json)
 
-None. 6337 postings seen across 55 boards; 181 student-relevant; 128 not yet on the board (all already seen yesterday).
+None. 6311 postings seen across 55 boards; 179 student-relevant; 127 not yet on the board (all already seen yesterday).
 
 **Boards unreachable this run** (reported, not dropped):
 
@@ -44,7 +44,7 @@ None. 6337 postings seen across 55 boards; 181 student-relevant; 128 not yet on 
 
 A 403 is usually a bot wall. Open it in a real browser before demoting - the drop-dead date for 'does this exist' is short, the one for a deadline is not (les-00003).
 
-## 3. Resume routing (ok 55 / missing 0 / review 8 / PDFs missing: none)
+## 3. Resume routing (ok 54 / missing 0 / review 8 / PDFs missing: none)
 
 ```
 [REVIEW ] blackrock-2027-summer-internship-program-amers.md    lane=s-and-t      has=BUYSIDE-SELLSIDE expect=S&T         (profile.yml resume.variants[s-and-t])
@@ -59,6 +59,6 @@ A 403 is usually a bot wall. Open it in a real browser before demoting - the dro
 
 ## 4. Review drafts (`areas/career/drafts/README.md`)
 
-- 31 live roles have a packet -> 31 draft files (0 changed this run)
-- review: 31 pending / 0 approved; submitted: 0
-- 25 live roles have NO packet yet - listed at the bottom of the index; hunter owes them
+- 34 live roles have a packet -> 34 draft files (34 changed this run)
+- review: 34 pending / 0 approved; submitted: 0
+- 21 live roles have NO packet yet - listed at the bottom of the index; hunter owes them
