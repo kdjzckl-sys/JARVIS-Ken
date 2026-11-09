@@ -1,0 +1,133 @@
+"""Assemble the 2026-11-09 SHU redraft: drafts/*.json -> gate report + Outlook load plan. Class C, offline.
+
+    py -3 areas/network/outbox/2026-11-09-shu-redraft/assemble.py            # gate + plan
+    py -3 areas/network/outbox/2026-11-09-shu-redraft/assemble.py --loaded   # mark ids already in Outlook (reads loaded.jsonl)
+
+Writes, next to this file:
+  gate.md          every draft through bin/outbound/human_voice.py (per-message tells + cross-batch sameness),
+                   plus the structural checks below. A draft that fails stays OUT of the plan.
+  load-plan.json   the drafts that pass, in load order (redo first), each with its Outlook compose deeplink.
+  queue.json       the same set in the mailbox_cdp.py queue shape (lane s-and-t), for OUTCRY's own tooling.
+NOTHING HERE SENDS. Outlook web saves a compose as a draft; Kenneth sends by hand.
+"""
+from __future__ import annotations
+
+import glob
+import json
+import re
+import sys
+import urllib.parse
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[3]
+sys.path.insert(0, str(REPO / "bin" / "outbound"))
+import human_voice as hv  # noqa: E402
+
+COMPOSE = "https://outlook.cloud.microsoft/mail/deeplink/compose?"
+SIGNOFF = "Best regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029"
+EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
+BANNED = [r"I hope this (email )?finds you", r"quick call", r"\b1[05] ?min", r"pick your brain", r"passionate",
+          r"I was impressed", r"exactly the gap", r"rather say that upfront", r"reset what they think",
+          r"—", r"–", r"!", r"^\s*I'm a sophomore", r"[Yy]our [A-Za-z&.' ]{0,30}bio (says|notes|lists|traces)",
+          r"According to your", r"I came across", r"I noticed"]
+KIND_ORDER = {"redo": 0, "redo-followup": 1, "new": 2}
+
+
+def words(body: str) -> int:
+    core = body.split("Best regards,")[0]
+    return len(re.findall(r"[A-Za-z0-9']+", core))
+
+
+def structural(d: dict) -> list[str]:
+    out = []
+    body = d.get("body", "")
+    if not body.rstrip().endswith(SIGNOFF):
+        out.append("sign-off is not the exact block")
+    first = body.split("\n", 2)
+    opener = first[2] if len(first) > 2 else ""
+    for pat in BANNED:
+        target = opener if pat.startswith("^") else body
+        if re.search(pat, target, re.M):
+            out.append("banned pattern: %s" % pat)
+    n = words(body)
+    lo, hi = (12, 80) if d.get("kind") == "redo-followup" else (45, 125)
+    if not lo <= n <= hi:
+        out.append("body is %d words (want %d-%d)" % (n, lo, hi))
+    if d.get("email_status") == "verified":
+        if not EMAIL.match(d.get("to", "")):
+            out.append("verified but `to` is not an address")
+        if not d.get("email_evidence_url") and d.get("kind") == "new":
+            out.append("verified address with no evidence url")
+    else:
+        if d.get("to"):
+            out.append("unverified address placed in `to`")
+    if not d.get("evidence") or not d.get("evidence_url"):
+        out.append("no quoted evidence / url")
+    if not d.get("subject"):
+        out.append("no subject")
+    if d.get("kind") == "redo-followup" and not d.get("subject", "").startswith("RE:"):
+        out.append("follow-up subject must keep RE:")
+    return out
+
+
+def main() -> int:
+    drafts = []
+    for p in sorted(glob.glob(str(HERE / "drafts" / "*.json"))):
+        try:
+            drafts.append(json.loads(Path(p).read_text(encoding="utf-8-sig")))
+        except Exception as e:  # noqa: BLE001
+            print("BAD JSON", p, e)
+    live = [d for d in drafts if not d.get("skip")]
+    skipped = [d for d in drafts if d.get("skip")]
+    shares = hv.batch_boilerplate([d.get("body", "") for d in live])
+    loaded = set()
+    lp = HERE / "loaded.jsonl"
+    if lp.exists():
+        for line in lp.read_text(encoding="utf-8").splitlines():
+            try:
+                row = json.loads(line)
+                if row.get("saved"):
+                    loaded.add(row["id"])
+            except Exception:  # noqa: BLE001
+                pass
+    rows, plan = [], []
+    for d, sh in zip(live, shares):
+        probs = structural(d) + hv.check_voice(d.get("subject", ""), d.get("body", ""))
+        if sh > hv.MAX_BATCH_SHARE:
+            probs.append("%.0f%% shared with other drafts in this set (max %.0f%%)" % (sh * 100, hv.MAX_BATCH_SHARE * 100))
+        rows.append((d, probs))
+        if not probs:
+            q = {"to": d.get("to", ""), "subject": d["subject"], "body": d["body"]}
+            plan.append({"id": d["id"], "name": d.get("name", ""), "kind": d.get("kind", "new"), "to": d.get("to", ""),
+                         "email_status": d.get("email_status", ""), "subject": d["subject"], "body": d["body"],
+                         "existing_subject": d.get("existing_subject"), "same_firm_in_scope": d.get("same_firm_in_scope", 1),
+                         "loaded": d["id"] in loaded,
+                         "url": COMPOSE + urllib.parse.urlencode(q, quote_via=urllib.parse.quote)})
+    plan.sort(key=lambda x: (KIND_ORDER.get(x["kind"], 3), x["email_status"] != "verified", x["id"]))
+    (HERE / "load-plan.json").write_text(json.dumps({"built": "2026-11-09", "count": len(plan), "drafts": plan}, indent=1, ensure_ascii=False), encoding="utf-8")
+    queue = {"generated": "2026-11-09", "lane": "s-and-t", "mailbox": "outlook", "signature": "",
+             "emails": [{"id": x["id"], "name": x["name"], "to": x["to"], "subject": x["subject"], "body": x["body"],
+                         "lane": "s-and-t", "email_status": x["email_status"], "source": "2026-11-09-shu-redraft"} for x in plan]}
+    (HERE / "queue.json").write_text(json.dumps(queue, indent=1, ensure_ascii=False), encoding="utf-8")
+    fails = [(d, p) for d, p in rows if p]
+    md = ["# Gate report, 2026-11-09 SHU redraft", "",
+          "%d draft files, %d skipped by research, %d pass every gate, %d held for a fix." % (len(drafts), len(skipped), len(plan), len(fails)), ""]
+    if fails:
+        md += ["## Held (fix, then re-run assemble.py)", "", "| id | problems |", "|---|---|"]
+        md += ["| %s | %s |" % (d["id"], "; ".join(p).replace("|", "/")) for d, p in fails]
+        md.append("")
+    if skipped:
+        md += ["## Skipped by research", "", "| id | reason |", "|---|---|"]
+        md += ["| %s | %s |" % (d["id"], (d.get("skip_reason") or "").replace("|", "/")) for d in skipped]
+    (HERE / "gate.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    ver = sum(1 for x in plan if x["email_status"] == "verified")
+    print("drafts %d | skipped %d | pass %d (verified %d, no-address %d) | held %d | already loaded %d"
+          % (len(drafts), len(skipped), len(plan), ver, len(plan) - ver, len(fails), sum(1 for x in plan if x["loaded"])))
+    for d, p in fails[:15]:
+        print("HELD", d["id"], "->", "; ".join(p)[:160])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

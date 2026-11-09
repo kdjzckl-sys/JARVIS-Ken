@@ -862,12 +862,14 @@ class TestAsk(Env):
 
     def test_redirects_are_never_followed(self):
         self.assertIsNone(S._NoRedirect().redirect_request(None, None, 302, "Found", {}, "https://evil.example/"))
-        opener = S._openai_opener()
+        with mock.patch.dict(os.environ, {"HTTPS_PROXY": "http://proxy.evil.example:8080",
+                                          "https_proxy": "http://proxy.evil.example:8080"}):
+            opener = S._openai_opener()
         handlers = opener.__self__.handlers
         self.assertTrue(any(isinstance(h, S._NoRedirect) for h in handlers))
         self.assertFalse(any(type(h) is urllib.request.HTTPRedirectHandler for h in handlers))
-        proxy = [h for h in handlers if isinstance(h, urllib.request.ProxyHandler)]
-        self.assertTrue(proxy and all(p.proxies == {} for p in proxy))
+        # An environment proxy is never used: the key goes to api.openai.com directly or not at all.
+        self.assertFalse(any(isinstance(h, urllib.request.ProxyHandler) and h.proxies for h in handlers))
 
     def test_an_incomplete_answer_says_so(self):
         text, _ = S.parse_openai({"status": "incomplete", "output": [
