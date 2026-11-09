@@ -1476,3 +1476,29 @@ Nothing sent, queued, scheduled or automated on any channel. decisions.json, com
 
 - 2026-11-08 09:20 | sourced 3 / drafted 5 | slug: extro-daily
 <!-- draft-count: 5 -->
+
+- 2026-11-09 (goal-run). No checklist box open (12/12). Gate re-run independently:
+  `people=845/20 PASS (contacts=700 alumni=145), draftsToday=0/2 FAIL` — correctly 0, it is a new
+  day and nothing has been drafted yet today (the 11-08 extro-daily run's 5 new drafts count
+  toward 11-08, not today). Found six files modified after the last-audited entry
+  (`jenna-zoe.md`, ts 1794127690) that no goal-run entry had yet checked against the lessons
+  ledger: `jarod-moser.md`, `jacqui-russo.md`, `jason-da-silva.md`, `mark-schild.md`,
+  `rob-weitz.md` (all from the 2026-11-08 08:44 `extro-daily` run, drafts logged in
+  `connect/drafts/2026-11-08.md`) plus `christopher-salvato.md` (reviewed/re-dated same run).
+  Per les-00070/032/056 (recompute every stated character/word count with `len()` against the
+  literal final string), re-ran the check on all three new LinkedIn notes and the three email
+  drafts: `jarod-moser` 259 chars (claimed 259), `jacqui-russo` 255 chars (claimed 255),
+  `jason-da-silva` 272 chars (claimed 272) — all three under the 300-char LinkedIn cap, exact
+  match. `mark-schild` 78 body-only words (claimed 78), `rob-weitz` 63 body-only words (claimed
+  63), `christopher-salvato` (10-10 live-send text) 69 body-only words (claimed 69) — all three
+  match once greeting/sign-off are excluded, the same convention the file itself uses ("N words
+  in the body"). Also swept for les-00076 lookalikes: `jarod-moser` (MS, Manager, IBD/Global
+  Capital Markets) and `jacqui-russo` (MS, VP, Wealth Management Platforms) share a firm but not
+  a desk or tier, and the draft file itself already notes they were deliberately staggered two
+  days apart (11-10 vs 11-12) for that reason — not a lookalike pair, no fix needed. **Zero
+  defects found — a genuine verification pass with a documented negative result.** No contact was
+  forced into a draft to move a count; no checklist box touched (none open — lane-growth sourcing
+  is the goal's standing mandate, not a one-time item). Nothing sent, queued, scheduled, or
+  automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/`
+  untouched. Files written: `goals/network-outreach.md` (this addendum), this file.
+<!-- draft-count: 0 -->

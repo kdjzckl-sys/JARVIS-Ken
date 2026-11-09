@@ -842,3 +842,22 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   the goal's standing mandate). Nothing sent, queued, scheduled, or automated on any channel; no
   LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written:
   `jenna-zoe.md`, `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-09 (goal-run).** No checklist box open (12/12). Gate re-run
+  independently: `people=845/20 PASS (contacts=700 alumni=145), draftsToday=0/2 FAIL` — correctly
+  0, it's a new day and nothing has been drafted yet today (the 11-08 `extro-daily` run's 5 drafts
+  count toward 11-08). Found six files touched by that 11-08 08:44 run that no goal-run entry had
+  yet audited: `jarod-moser.md`, `jacqui-russo.md`, `jason-da-silva.md` (new LinkedIn contacts,
+  drafts in `connect/drafts/2026-11-08.md`), `mark-schild.md`, `rob-weitz.md` (report-back
+  drafts), and `christopher-salvato.md` (reviewed/re-dated). Per les-00070/032/056, recomputed
+  every stated character/word count with `len()` against the literal final string: the three
+  LinkedIn notes are 259/255/272 characters (all claimed exactly, all under the 300-char cap);
+  the three email drafts are 78/63/69 body-only words (all claimed exactly, once greeting and
+  sign-off are excluded — the convention the file itself uses). Also checked `jarod-moser`
+  (Morgan Stanley, Manager, IBD/Global Capital Markets) against `jacqui-russo` (Morgan Stanley,
+  VP, Wealth Management Platforms) for a les-00076 lookalike collision: same firm, different
+  desk and tier, and the draft file already staggers their sends two days apart for exactly that
+  reason — not a lookalike pair, no fix needed. **Zero defects found — a genuine verification
+  pass with a documented negative result**, not a new checklist box (none open) and not a new
+  draft (`draftsToday` still 0/2, unchanged). Nothing sent, queued, scheduled, or automated on any
+  channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files
+  written: `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
