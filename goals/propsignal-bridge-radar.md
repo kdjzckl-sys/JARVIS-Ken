@@ -1050,6 +1050,18 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       two-day sweep -- per that pass's own stopping rule, held without re-paging or re-running the live
       script; nothing has changed. **Item stays unchecked, genuinely blocked on Kenneth** -- same three-way
       question as every prior re-check. No file touched, no network call, no commit this pass.
+      **RE-CHECKED 2026-11-09 (stark):** lessons ledgers still absent, nothing to apply. RAM ok (1894 MB free,
+      floor 1500; session's own handoff pulse separately flagged 1929 MB free, battery 43% -- noted to Kenneth,
+      not a blocker for this pass). `DECISIONS.md` tail re-read in full -- still ends at R3 (2026-11-02), no
+      new entry answering the three-way lender-list question. Worktree confirmed clean at `ff48042` on
+      `feat/bridge-radar`; main checkout confirmed via `git branch --show-current` still on
+      `goal/2026-10-28-masterpiece`, untouched. Only one calendar day has passed since the 2026-11-08
+      full-parity sweep (not "several," the bar that pass's own stopping rule set) -- per that rule, did not
+      re-page or re-run the live script today; another live window on a single day's gap would not be a new
+      test on its own merits. **Item stays unchecked, genuinely blocked on Kenneth** -- unchanged three-way
+      choice (widen curated `PRIVATE_BRIDGE` with named lenders / wait for several more days before re-testing /
+      licensed data vendor). No file touched, no network call, no commit this pass. Stopping here per
+      instruction: this is the first unchecked objective and it is blocked on something only Kenneth can do.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
