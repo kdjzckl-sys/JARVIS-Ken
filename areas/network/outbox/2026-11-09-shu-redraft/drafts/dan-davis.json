@@ -28,6 +28,7 @@
  "skip": false,
  "skip_reason": "",
  "jarvis_edits": [
-  "subject shortened for the human_voice gate: 'Money market trader to head of fixed income' -> 'Money markets to head of fixed income'"
+  "subject shortened for the human_voice gate: 'Money market trader to head of fixed income' -> 'Money markets to head of fixed income'",
+  "subject shortened for the human_voice gate: 'Money markets to head of fixed income' -> 'Money markets to head of fixed income'"
  ]
 }

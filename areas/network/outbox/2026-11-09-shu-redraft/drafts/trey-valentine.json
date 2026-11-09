@@ -28,6 +28,7 @@
  "skip": false,
  "skip_reason": "",
  "jarvis_edits": [
-  "subject shortened for the human_voice gate: 'From Buena Vista basketball to fixed income sales' -> 'Buena Vista basketball to fixed income sales'"
+  "subject shortened for the human_voice gate: 'From Buena Vista basketball to fixed income sales' -> 'Buena Vista basketball to fixed income sales'",
+  "subject shortened for the human_voice gate: 'Buena Vista basketball to fixed income sales' -> 'Buena Vista basketball to fixed income sales'"
  ]
 }

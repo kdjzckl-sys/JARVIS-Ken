@@ -1,13 +1,6 @@
 # Gate report, 2026-11-09 SHU redraft
 
-64 draft files, 1 skipped by research, 61 pass every gate, 2 held for a fix.
-
-## Held (fix, then re-run assemble.py)
-
-| id | problems |
-|---|---|
-| matthew-shea | subject is 8 words (max 7) |
-| owen-engbretson | subject is 9 words (max 7); colon in subject (headline construction) |
+64 draft files, 1 skipped by research, 63 pass every gate, 0 held for a fix.
 
 ## Skipped by research
 
