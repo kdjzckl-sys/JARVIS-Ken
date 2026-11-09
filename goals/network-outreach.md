@@ -893,3 +893,23 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   scheduled, or automated on any channel; no LinkedIn action of any kind.
   `compass.md`/`memory.md`/`decisions/` untouched. Files written: `loop-capital-recruiting.md`,
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-09 (goal-run, 3rd invocation today).** No checklist box open
+  (12/12). `connect/queue.json` unchanged (still `generated: 2026-11-08T09:55:47`, fully audited
+  by the two prior entries today) — no re-sweep (les-00071). Lane sizes re-checked: auctus 50,
+  s-and-t 428, alt-ego 33, college 71, faculty 56, personal 39 — alt-ego stays thinnest
+  sourceable lane. Tried bounded new sourcing there — the lane's standing mandate — and surfaced
+  **Ryan Stanley**, self-described Founder/CEO of **Nerd**, a gamified social-matching app
+  (two-choice "Decks," XP/badges/streaks, an "Overall Answer Match" score). Checked it against
+  both the CRM's verification bar and the lane's relevance bar before writing anything: no
+  first-party company site exists, only his own self-published Product Hunt launch posts — not
+  independently corroborated by press or a funding record; the self-reported traction figures
+  (180 users, 3,200 Decks) can't be verified; and substantively, Nerd is a people-matching app,
+  not a self-knowledge/identity-intelligence product — a weaker fit than the lane's existing
+  founders (Truity, CHANI, Co-Star, Human Design, Enneagram-adjacent), all of which are explicit
+  self-assessment tools. **Rejected as a sourcing candidate on both verification and relevance
+  grounds** — same disposition as the 2026-11-08 4th-invocation "Deep Personality" rejection, so
+  a future alt-ego pass doesn't re-spend a search cycle on it. **No contact written — a
+  verification-and-rejection increment, not new inventory.** No contact forced in to move a
+  count. No checklist box touched. Nothing sent, queued, scheduled, or automated on any channel;
+  no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written:
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
