@@ -10,7 +10,19 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-11",
    "state": "alive",
-   "lastSeen": "2026-11-09T16:15:33"
+   "lastSeen": "2026-11-09T16:49:29"
+  },
+  "b9680e20-44aa-45e6-ba17-fe17bb16972e": {
+   "pid": 27284,
+   "start": "2026-11-09T16:48:21",
+   "shellPid": 7044,
+   "shellStart": "2026-11-09T16:48:20",
+   "type": "tab",
+   "sessionId": "b9680e20-44aa-45e6-ba17-fe17bb16972e",
+   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
+   "name": "ANVIL",
+   "state": "alive",
+   "lastSeen": "2026-11-09T16:49:29"
   }
  },
  "history": {
@@ -40,5 +52,5 @@
   "15781c99-7315-4310-8105-5138c0372064",
   "1c77601b-1c48-44d6-96cf-dd75cb3653a7"
  ],
- "lastTick": "2026-11-09T16:15:33"
+ "lastTick": "2026-11-09T16:49:29"
 }
