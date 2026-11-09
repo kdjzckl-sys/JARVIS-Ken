@@ -1,0 +1,2902 @@
+[
+{
+"name": "MILLENNIUM HOMES",
+"county": "Nassau",
+"n_now": 30,
+"base": "1012:25",
+"delta": 5,
+"city": "Bay Shore",
+"zip": "11706",
+"addr": "1535 Brentwood Rd",
+"offices": 1,
+"bor": [
+"Cuzzone Branko I",
+"Mendicino Michael"
+]
+},
+{
+"name": "SHORELINE REAL ESTATE ADVISORS LLC",
+"county": "Nassau",
+"n_now": 22,
+"base": "1012:18",
+"delta": 4,
+"city": "Coram",
+"zip": "11727",
+"addr": "520 Middle Country Rd",
+"offices": 1,
+"bor": [
+"Reinstein Oakar"
+]
+},
+{
+"name": "NATIONAL REALTY REFERRAL GROUP LLC",
+"county": "Suffolk",
+"n_now": 29,
+"base": "1012:26",
+"delta": 3,
+"city": "Riverhead",
+"zip": "11901",
+"addr": "40 Peconic Ave",
+"offices": 1,
+"bor": [
+"Mccartney William J"
+]
+},
+{
+"name": "CTC REFERRALS LLC",
+"county": "Suffolk",
+"n_now": 28,
+"base": "1012:26",
+"delta": 2,
+"city": "Hauppauge",
+"zip": "11788",
+"addr": "35 Arkay Dr",
+"offices": 1,
+"bor": [
+"Mcclarnon Beverly M"
+]
+},
+{
+"name": "FOUR SEASONS REALTY TEAM",
+"county": "Nassau",
+"n_now": 27,
+"base": "1012:25",
+"delta": 2,
+"city": "Garden City",
+"zip": "11530",
+"addr": "166 7Th St",
+"offices": 1,
+"bor": [
+"Maimone Koszalka Lynne"
+]
+},
+{
+"name": "HEDGESTONE COMMERCIAL REALTY LLC",
+"county": "Nassau",
+"n_now": 24,
+"base": "1012:22",
+"delta": 2,
+"city": "Huntington",
+"zip": "11743",
+"addr": "7 High Street, Suite 400",
+"offices": 1,
+"bor": [
+"Steinberg Michael"
+]
+},
+{
+"name": "LINK NY REALTY LLC",
+"county": "Westchester",
+"n_now": 19,
+"base": "1012:17",
+"delta": 2,
+"city": "Bronxville",
+"zip": "10708",
+"addr": "141 Parkway Road, Suite 28",
+"offices": 1,
+"bor": [
+"Nikci Valon"
+]
+},
+{
+"name": "BLUE SHARK REALTY GROUP INC",
+"county": "Suffolk",
+"n_now": 17,
+"base": "1012:15",
+"delta": 2,
+"city": "Eastport",
+"zip": "11941",
+"addr": "591  Montauk Highway",
+"offices": 1,
+"bor": [
+"Petrou Efthimios"
+]
+},
+{
+"name": "AURUM STANDARD REALTY CORP",
+"county": "Westchester",
+"n_now": 13,
+"base": "1012:11",
+"delta": 2,
+"city": "Yonkers",
+"zip": "10710",
+"addr": "1955 Central Park Ave",
+"offices": 1,
+"bor": [
+"Bucolo Ross M"
+]
+},
+{
+"name": "X-CAP REALTY LLC",
+"county": "Westchester",
+"n_now": 11,
+"base": "1012:9",
+"delta": 2,
+"city": "Thornwood",
+"zip": "10594",
+"addr": "30 Claremont Avenue",
+"offices": 2,
+"bor": [
+"Gaspar Cristina E"
+]
+},
+{
+"name": "PINE BARRENS REALTY LLC",
+"county": "Suffolk",
+"n_now": 11,
+"base": "1012:9",
+"delta": 2,
+"city": "Patchogue",
+"zip": "11772",
+"addr": "82 East Main Street, Suite 3",
+"offices": 1,
+"bor": [
+"Rubinstein Jason"
+]
+},
+{
+"name": "LIPREALTY.COM",
+"county": "Suffolk",
+"n_now": 11,
+"base": "1012:9",
+"delta": 2,
+"city": "Smithtown",
+"zip": "11787",
+"addr": "34 E. Main St, #240",
+"offices": 1,
+"bor": [
+"Gavilla Hector P"
+]
+},
+{
+"name": "NY SPACE FINDERS INC",
+"county": "Nassau",
+"n_now": 29,
+"base": "1012:28",
+"delta": 1,
+"city": "Glen Cove",
+"zip": "11542",
+"addr": "37 B Cedar Swamp Rd",
+"offices": 2,
+"bor": [
+"Diciero Luca"
+]
+},
+{
+"name": "ICONIC REAL ESTATE GROUP LLC",
+"county": "Nassau",
+"n_now": 27,
+"base": "1012:26",
+"delta": 1,
+"city": "Garden City",
+"zip": "11530",
+"addr": "1042 Franklin Avenue",
+"offices": 1,
+"bor": [
+"Reimers Christopher"
+]
+},
+{
+"name": "SKYLUX INTERNATIONAL REAL ESTATE INC",
+"county": "Nassau",
+"n_now": 24,
+"base": "1012:23",
+"delta": 1,
+"city": "Great Neck",
+"zip": "11021",
+"addr": "55 Northern Blvd Suite 302",
+"offices": 1,
+"bor": [
+"Guo Fei",
+"Tan Kenny Theam Hock"
+]
+},
+{
+"name": "MODERN REALTY AND MANAGEMENT",
+"county": "Suffolk",
+"n_now": 24,
+"base": "1012:23",
+"delta": 1,
+"city": "Stony Brook",
+"zip": "11790",
+"addr": "2460 Nesconset Hwy.",
+"offices": 2,
+"bor": [
+"Wong Yan"
+]
+},
+{
+"name": "MICHAEL J WATTS & ASSOCIATES INC",
+"county": "Nassau",
+"n_now": 24,
+"base": "1012:23",
+"delta": 1,
+"city": "Islip",
+"zip": "11751",
+"addr": "524 Main Street",
+"offices": 1,
+"bor": [
+"Watts Michael J"
+]
+},
+{
+"name": "COLLIERS INTERNATIONAL LI INC",
+"county": "Nassau",
+"n_now": 23,
+"base": "1012:22",
+"delta": 1,
+"city": "Jericho",
+"zip": "11753",
+"addr": "50 Jericho Quadrangle",
+"offices": 1,
+"bor": [
+"Shapiro Stephen A"
+]
+},
+{
+"name": "HS MERCHANT LLC",
+"county": "Nassau",
+"n_now": 22,
+"base": "1012:21",
+"delta": 1,
+"city": "Garden City",
+"zip": "11530",
+"addr": "666  Old Country Road",
+"offices": 1,
+"bor": [
+"Sargoy David B",
+"Swig Kent M"
+]
+},
+{
+"name": "AMREW INC",
+"county": "Suffolk",
+"n_now": 22,
+"base": "1012:21",
+"delta": 1,
+"city": "Stony Brook",
+"zip": "11790",
+"addr": "2460 Nesconset Hwy",
+"offices": 1,
+"bor": [
+"Wong Albert S"
+]
+},
+{
+"name": "SILBER INVESTMENT PROPERTIES LTD",
+"county": "Suffolk",
+"n_now": 20,
+"base": "1012:19",
+"delta": 1,
+"city": "Plainview",
+"zip": "11803",
+"addr": "125 Newtown Rd",
+"offices": 1,
+"bor": [
+"Silber Adam K"
+]
+},
+{
+"name": "OASIS REALTY GROUP LLC",
+"county": "Nassau",
+"n_now": 20,
+"base": "1012:19",
+"delta": 1,
+"city": "Bellport",
+"zip": "11713",
+"addr": "146 S Country Rd",
+"offices": 1,
+"bor": [
+"Negron Tanya"
+]
+},
+{
+"name": "STONEGATE REAL ESTATE",
+"county": "Nassau",
+"n_now": 17,
+"base": "1012:16",
+"delta": 1,
+"city": "Oceanside",
+"zip": "11572",
+"addr": "2A Poole St",
+"offices": 1,
+"bor": [
+"Heicklen Robert",
+"Ponte Anthony M"
+]
+},
+{
+"name": "MARYLOU SWAN REALTY CORP",
+"county": "Suffolk",
+"n_now": 17,
+"base": "1012:16",
+"delta": 1,
+"city": "East Patchogue",
+"zip": "11772",
+"addr": "322 S Country Rd",
+"offices": 1,
+"bor": [
+"Negron Tanya"
+]
+},
+{
+"name": "HEDGESTONE HOMES LLC",
+"county": "Nassau",
+"n_now": 16,
+"base": "1012:15",
+"delta": 1,
+"city": "Huntington",
+"zip": "11743",
+"addr": "7  High Street, Suite 400",
+"offices": 1,
+"bor": [
+"Steinberg Michael"
+]
+},
+{
+"name": "HANDSOME REAL ESTATE INC",
+"county": "Nassau",
+"n_now": 16,
+"base": "1012:15",
+"delta": 1,
+"city": "Melville",
+"zip": "11747",
+"addr": "201 Old Country Rd",
+"offices": 1,
+"bor": [
+"Weinraub Jay"
+]
+},
+{
+"name": "PREMIER ONE REALTY LLC",
+"county": "Nassau",
+"n_now": 15,
+"base": "1012:14",
+"delta": 1,
+"city": "Cedarhurst",
+"zip": "11516",
+"addr": "534  Willow Ave #213",
+"offices": 1,
+"bor": [
+"Koschitzki Joshua"
+]
+},
+{
+"name": "MILKY FORST PROPERTIES INC",
+"county": "Nassau",
+"n_now": 15,
+"base": "1012:14",
+"delta": 1,
+"city": "Cedarhurst",
+"zip": "11516",
+"addr": "420 Central Ave",
+"offices": 1,
+"bor": [
+"Forst Milka"
+]
+},
+{
+"name": "DEEPAK HEMRAJANI INC",
+"county": "Suffolk",
+"n_now": 14,
+"base": "1012:13",
+"delta": 1,
+"city": "Woodbury",
+"zip": "11797",
+"addr": "100 Crossways Park Dr W",
+"offices": 1,
+"bor": [
+"Hemrajani Deepak"
+]
+},
+{
+"name": "R H PREMIER REAL ESTATE LLC",
+"county": "Nassau",
+"n_now": 14,
+"base": "1012:13",
+"delta": 1,
+"city": "Melville",
+"zip": "11747",
+"addr": "135  Pinelawn Road",
+"offices": 1,
+"bor": [
+"Hernandez Richard"
+]
+},
+{
+"name": "SEAL THE DEAL REAL ESTATE",
+"county": "Nassau",
+"n_now": 13,
+"base": "1012:12",
+"delta": 1,
+"city": "East Islip",
+"zip": "11730",
+"addr": "216 Carleton  Ave",
+"offices": 1,
+"bor": [
+"Kenney Denise M"
+]
+},
+{
+"name": "THE ROCHLIN ORGANIZATION LLC",
+"county": "Nassau",
+"n_now": 13,
+"base": "1012:12",
+"delta": 1,
+"city": "Melville",
+"zip": "11747",
+"addr": "401 Broad Hollow Road",
+"offices": 1,
+"bor": [
+"Rochlin Adam E"
+]
+},
+{
+"name": "MANCINI REALTY INC",
+"county": "Westchester",
+"n_now": 12,
+"base": "1012:11",
+"delta": 1,
+"city": "Somers",
+"zip": "10589",
+"addr": "358 Rte 202",
+"offices": 1,
+"bor": [
+"Mancini Richard"
+]
+},
+{
+"name": "PINPOINT  REALTY LI",
+"county": "Suffolk",
+"n_now": 12,
+"base": "1012:11",
+"delta": 1,
+"city": "Mt Sinai",
+"zip": "11766",
+"addr": "5507 Nesconset Hwy",
+"offices": 1,
+"bor": [
+"Kaplan Marc"
+]
+},
+{
+"name": "YOUR HOME SOLD GUARANTEED REALTY SERVICES",
+"county": "Nassau",
+"n_now": 12,
+"base": "1012:11",
+"delta": 1,
+"city": "Farmingdale",
+"zip": "11735",
+"addr": "102 Conklin Street",
+"offices": 1,
+"bor": [
+"Mccoy Susan R"
+]
+},
+{
+"name": "KANE & ASSOCIATES WESTCHESTER RIVERVIEW REAL",
+"county": "Westchester",
+"n_now": 11,
+"base": "1012:10",
+"delta": 1,
+"city": "Briarcliff Manor",
+"zip": "10510",
+"addr": "522 North State Road",
+"offices": 1,
+"bor": [
+"Kane Gregory G"
+]
+},
+{
+"name": "ISLAND EDGE HOMES",
+"county": "Suffolk",
+"n_now": 11,
+"base": "1012:10",
+"delta": 1,
+"city": "Hicksville",
+"zip": "11801",
+"addr": "210 Division Ave",
+"offices": 1,
+"bor": [
+"Garg Rohit"
+]
+},
+{
+"name": "SHOLOM & ZUCKERBROT REALTY LLC",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:10",
+"delta": 1,
+"city": "New Hyde Park",
+"zip": "11042",
+"addr": "3333 New Hyde Park Road",
+"offices": 1,
+"bor": [
+"Zuckerbrot Franklin S"
+]
+},
+{
+"name": "DREAM SELECT REALTY CORP",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:10",
+"delta": 1,
+"city": "Bohemia",
+"zip": "11716",
+"addr": "608 Johnson Avenue",
+"offices": 1,
+"bor": [
+"Carter Levar D"
+]
+},
+{
+"name": "PLUSH PROPERTIES INC",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:10",
+"delta": 1,
+"city": "Holbrook",
+"zip": "11741",
+"addr": "1069 Main St",
+"offices": 1,
+"bor": [
+"Smith Jae X"
+]
+},
+{
+"name": "NOVA NORTH COMMERCIAL",
+"county": "Rockland/Orange",
+"n_now": 10,
+"base": "1012:9",
+"delta": 1,
+"city": "New City",
+"zip": "10956",
+"addr": "22 S Main St Suite 101",
+"offices": 1,
+"bor": [
+"Ogorman Adam J"
+]
+},
+{
+"name": "FOUR SEASONS REFERRALS",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:9",
+"delta": 1,
+"city": "Garden City",
+"zip": "11530",
+"addr": "166 7Th St",
+"offices": 1,
+"bor": [
+"Maimone Koszalka Lynne"
+]
+},
+{
+"name": "PRINCE & ASSOCIATES REALTY GROUP",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:9",
+"delta": 1,
+"city": "Bay Shore",
+"zip": "11706",
+"addr": "1363 5Th Ave",
+"offices": 1,
+"bor": [
+"Prince Angela"
+]
+},
+{
+"name": "PANACHE REALTY CO",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:9",
+"delta": 1,
+"city": "Westbury",
+"zip": "11590",
+"addr": "293 Castle Ave Suite 2H",
+"offices": 1,
+"bor": [
+"Neblett Dionicio A"
+]
+},
+{
+"name": "ROBB REPORT RESERVE",
+"county": "Suffolk",
+"n_now": 10,
+"base": "1026:9",
+"delta": 1,
+"city": "East Hampton",
+"zip": "11937",
+"addr": "26 Park Place",
+"offices": 1,
+"bor": [
+"Bruehl Edward A"
+]
+},
+{
+"name": "CORNERSTONE PROPERTIES OF LI",
+"county": "Suffolk",
+"n_now": 33,
+"base": "1012:33",
+"delta": 0,
+"city": "Oakdale",
+"zip": "11769",
+"addr": "1587 Montauk Hwy",
+"offices": 1,
+"bor": [
+"Murphy Schlomann Kerri Ann",
+"Schlomann Jason P"
+]
+},
+{
+"name": "ARVY REALTY",
+"county": "Nassau",
+"n_now": 31,
+"base": "1012:31",
+"delta": 0,
+"city": "Brentwood",
+"zip": "11717",
+"addr": "1771 Brentwood Rd",
+"offices": 1,
+"bor": [
+"Bronfeld Alan",
+"Salazar Sorto Oscar M"
+]
+},
+{
+"name": "H & G REALTY NEW YORK",
+"county": "Suffolk",
+"n_now": 30,
+"base": "1012:30",
+"delta": 0,
+"city": "Middle Island",
+"zip": "11953",
+"addr": "606 Middle Country Rd",
+"offices": 1,
+"bor": [
+"Hammer Martin G",
+"Hough Shawn C",
+"Hough Willard Parker"
+]
+},
+{
+"name": "REALTY ADVISORS INC",
+"county": "Suffolk",
+"n_now": 29,
+"base": "1012:29",
+"delta": 0,
+"city": "Wantagh",
+"zip": "11793",
+"addr": "3341  Park Ave",
+"offices": 1,
+"bor": [
+"Kaufman Christopher G"
+]
+},
+{
+"name": "JONES HOLLOW REALTY GROUP INC",
+"county": "Nassau",
+"n_now": 24,
+"base": "1012:24",
+"delta": 0,
+"city": "East Islip",
+"zip": "11730",
+"addr": "136 Carleton Ave",
+"offices": 1,
+"bor": [
+"Wilson Brad"
+]
+},
+{
+"name": "FRESH START PROPERTIES LLC",
+"county": "Nassau",
+"n_now": 21,
+"base": "1012:21",
+"delta": 0,
+"city": "Oceanside",
+"zip": "11572",
+"addr": "494 Henry St.",
+"offices": 1,
+"bor": [
+"Byrne Daniel P",
+"Byrne Denise M"
+]
+},
+{
+"name": "FIVE TOWNS MILLER REALTY INC",
+"county": "Nassau",
+"n_now": 21,
+"base": "1012:21",
+"delta": 0,
+"city": "Lawrence",
+"zip": "11559",
+"addr": "27 Frost Ln",
+"offices": 1,
+"bor": [
+"Miller Don J",
+"Miller Tamar L"
+]
+},
+{
+"name": "DGNY COMMERCIAL LLC",
+"county": "Nassau",
+"n_now": 20,
+"base": "1012:20",
+"delta": 0,
+"city": "Melville",
+"zip": "11747",
+"addr": "175  Broadhollow Road",
+"offices": 3,
+"bor": [
+"Oconnell Deirdre"
+]
+},
+{
+"name": "NORTH COUNTRY SOTHEBYS INTERNATIONAL REALTY",
+"county": "Westchester",
+"n_now": 19,
+"base": "1012:19",
+"delta": 0,
+"city": "Croton On Hudson",
+"zip": "10520",
+"addr": "2 Croton Point Ave",
+"offices": 1,
+"bor": [
+"Norton Michael J"
+]
+},
+{
+"name": "COSMO GROUP REALTY",
+"county": "Suffolk",
+"n_now": 19,
+"base": "1012:19",
+"delta": 0,
+"city": "Woodbury",
+"zip": "11797",
+"addr": "20  Crossways Park Drive N",
+"offices": 1,
+"bor": [
+"Valverde Tatiana"
+]
+},
+{
+"name": "HBM NETWORK CORP",
+"county": "Suffolk",
+"n_now": 19,
+"base": "1012:19",
+"delta": 0,
+"city": "Syosset",
+"zip": "11791",
+"addr": "30 Berry Hill Rd",
+"offices": 1,
+"bor": [
+"Navaretta Mara D"
+]
+},
+{
+"name": "TUXEDO HUDSON REALTY CORP",
+"county": "Rockland/Orange",
+"n_now": 18,
+"base": "1012:18",
+"delta": 0,
+"city": "Sloatsburg",
+"zip": "10974",
+"addr": "66 Orange Tpke",
+"offices": 2,
+"bor": [
+"Broderick Elizabeth"
+]
+},
+{
+"name": "IMAGINE PROPERTIES NY",
+"county": "Rockland/Orange",
+"n_now": 18,
+"base": "1012:18",
+"delta": 0,
+"city": "Orangeburg",
+"zip": "10962",
+"addr": "100 Dutch Hill Rd",
+"offices": 1,
+"bor": [
+"Camus Susan"
+]
+},
+{
+"name": "HOLLINGSWORTH REAL ESTATE GROUP",
+"county": "Westchester",
+"n_now": 18,
+"base": "1012:18",
+"delta": 0,
+"city": "White Plains",
+"zip": "10601",
+"addr": "75 S Broadway",
+"offices": 1,
+"bor": [
+"Hollingsworth Falu Rey A"
+]
+},
+{
+"name": "LEATHERMAN HOMES",
+"county": "Nassau",
+"n_now": 17,
+"base": "1012:17",
+"delta": 0,
+"city": "Rockville Centre",
+"zip": "11570",
+"addr": "25 S Village Avenue",
+"offices": 1,
+"bor": [
+"Leatherman Kevin M"
+]
+},
+{
+"name": "EDUCATORS REALTY INC",
+"county": "Suffolk",
+"n_now": 17,
+"base": "1012:17",
+"delta": 0,
+"city": "Syosset",
+"zip": "11791",
+"addr": "332  Jackson Ave",
+"offices": 1,
+"bor": [
+"Robson Christopher C"
+]
+},
+{
+"name": "PAUL GOLD REAL ESTATE INC",
+"county": "Nassau",
+"n_now": 17,
+"base": "1012:17",
+"delta": 0,
+"city": "Long Beach",
+"zip": "11561",
+"addr": "1047 W Beech St",
+"offices": 1,
+"bor": [
+"Gold Miriam",
+"Gold Paul"
+]
+},
+{
+"name": "OLD PURCHASE PROPERTIES",
+"county": "Nassau",
+"n_now": 17,
+"base": "1012:17",
+"delta": 0,
+"city": "Bellport",
+"zip": "11713",
+"addr": "126 S Country Rd",
+"offices": 1,
+"bor": [
+"Petheram Mark W"
+]
+},
+{
+"name": "TRUE NORTH REALTY LUXURY HOMES",
+"county": "Suffolk",
+"n_now": 17,
+"base": "1012:17",
+"delta": 0,
+"city": "Manorville",
+"zip": "11949",
+"addr": "8 Easterly Ct",
+"offices": 1,
+"bor": [
+"Mcqueeney Ryan T"
+]
+},
+{
+"name": "ARC REALTY 1 IN SALES",
+"county": "Rockland/Orange",
+"n_now": 16,
+"base": "1012:16",
+"delta": 0,
+"city": "Monroe",
+"zip": "10950",
+"addr": "70 Gilbert St Suite 201",
+"offices": 1,
+"bor": [
+"Dnistrian Rhonda G",
+"Genovese Donna A"
+]
+},
+{
+"name": "WESTCHESTER REALTY CONSULTANTS LTD",
+"county": "Westchester",
+"n_now": 16,
+"base": "1012:16",
+"delta": 0,
+"city": "Harrison",
+"zip": "10528",
+"addr": "500 Mamaroneck Ave",
+"offices": 1,
+"bor": [
+"Cosentino Joseph"
+]
+},
+{
+"name": "NESTEDGE REALTY",
+"county": "Westchester",
+"n_now": 16,
+"base": "1012:16",
+"delta": 0,
+"city": "Chappaqua",
+"zip": "10514",
+"addr": "15 Moegan Dr",
+"offices": 1,
+"bor": [
+"Gluck Matthew E"
+]
+},
+{
+"name": "RYE PORT REAL ESTATE INC",
+"county": "Westchester",
+"n_now": 16,
+"base": "1012:16",
+"delta": 0,
+"city": "Rye",
+"zip": "10580",
+"addr": "81 Maple Ave",
+"offices": 1,
+"bor": [
+"Zaccagnino Kathleen M"
+]
+},
+{
+"name": "AMERICAS GROUP REALTY LLC",
+"county": "Westchester",
+"n_now": 16,
+"base": "1012:16",
+"delta": 0,
+"city": "Mount Vernon",
+"zip": "10550",
+"addr": "131 W  Sandford Blvd",
+"offices": 1,
+"bor": [
+"Flores Juan L"
+]
+},
+{
+"name": "PROFESSIONAL RE OF NEW YORK INC",
+"county": "Nassau",
+"n_now": 16,
+"base": "1012:16",
+"delta": 0,
+"city": "Garden City",
+"zip": "11530",
+"addr": "825 East Gate Blvd",
+"offices": 1,
+"bor": [
+"Terezakis George"
+]
+},
+{
+"name": "VINTAGE AMERICAN REALTY LLC",
+"county": "Suffolk",
+"n_now": 16,
+"base": "1012:16",
+"delta": 0,
+"city": "Oakdale",
+"zip": "11769",
+"addr": "1217A Montauk Highway",
+"offices": 1,
+"bor": [
+"Kiernan Edana M"
+]
+},
+{
+"name": "INDUSTRY ONE REALTY CORP",
+"county": "Nassau",
+"n_now": 16,
+"base": "1012:16",
+"delta": 0,
+"city": "Melville",
+"zip": "11747",
+"addr": "150 Brd Hollow Rd Ste 315",
+"offices": 1,
+"bor": [
+"Asaro Mario"
+]
+},
+{
+"name": "EXECUTIVE GROUP REALTY",
+"county": "Suffolk",
+"n_now": 16,
+"base": "1012:16",
+"delta": 0,
+"city": "Lake Ronkonkoma",
+"zip": "11779",
+"addr": "260 Hawkins Ave",
+"offices": 1,
+"bor": [
+"Saia Samantha",
+"Saia Sergio"
+]
+},
+{
+"name": "SCHACKER REAL ESTATE CORP",
+"county": "Nassau",
+"n_now": 16,
+"base": "1012:16",
+"delta": 0,
+"city": "Melville",
+"zip": "11747",
+"addr": "48 S Service Rd Ste 103",
+"offices": 1,
+"bor": [
+"Friedman Gary E",
+"Horn Jeffrey",
+"Shwom Philip G"
+]
+},
+{
+"name": "RICE REALTY GROUP INC",
+"county": "Nassau",
+"n_now": 16,
+"base": "1012:16",
+"delta": 0,
+"city": "Bellport",
+"zip": "11713",
+"addr": "117 G South Country Rd",
+"offices": 1,
+"bor": [
+"Rice David J"
+]
+},
+{
+"name": "BESMATCH CROSSWEST GROUP CORP",
+"county": "Westchester",
+"n_now": 15,
+"base": "1012:15",
+"delta": 0,
+"city": "White Plains",
+"zip": "10603",
+"addr": "399 Knollwood Rd Suite 312",
+"offices": 1,
+"bor": [
+"Baksh Bebe S"
+]
+},
+{
+"name": "FOUR SEASONS REAL ESTATE CENTER",
+"county": "Westchester",
+"n_now": 15,
+"base": "1012:15",
+"delta": 0,
+"city": "Mount Vernon",
+"zip": "10552",
+"addr": "557 Gramatan Ave",
+"offices": 1,
+"bor": [
+"Selsey Darryl R"
+]
+},
+{
+"name": "ANTHONY NAPOLITANO HOMES",
+"county": "Suffolk",
+"n_now": 15,
+"base": "1012:15",
+"delta": 0,
+"city": "Massapequa Park",
+"zip": "11762",
+"addr": "1047 Park Blvd",
+"offices": 1,
+"bor": [
+"Napolitano Anthony"
+]
+},
+{
+"name": "PILGRIM REALTY INC",
+"county": "Nassau",
+"n_now": 15,
+"base": "1012:15",
+"delta": 0,
+"city": "New Hyde Park",
+"zip": "11040",
+"addr": "1614 Hillside Ave",
+"offices": 1,
+"bor": [
+"Thomas Abraham C"
+]
+},
+{
+"name": "FURTADO-NETTER KRISTINA",
+"county": "Suffolk",
+"n_now": 15,
+"base": "1012:15",
+"delta": 0,
+"city": "West Islip",
+"zip": "11795",
+"addr": "404 Montauk Hwy",
+"offices": 1,
+"bor": [
+"Furtado-Netter Kristina S"
+]
+},
+{
+"name": "SOHN REAL ESTATE CORP",
+"county": "Rockland/Orange",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "New City",
+"zip": "10956",
+"addr": "185 S. Main Street",
+"offices": 1,
+"bor": [
+"Chablis Sheri S"
+]
+},
+{
+"name": "IBNA REAL ESTATE GROUP CORP",
+"county": "Rockland/Orange",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "New City",
+"zip": "10956",
+"addr": "345 North Main St",
+"offices": 1,
+"bor": [
+"Galgano Michael C"
+]
+},
+{
+"name": "PLI REALTY",
+"county": "Westchester",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Scarsdale",
+"zip": "10583",
+"addr": "111 Brook Street",
+"offices": 1,
+"bor": [
+"Amster Lloyd J"
+]
+},
+{
+"name": "ROYAL PROPERTIES INC",
+"county": "Westchester",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Bronxville",
+"zip": "10708",
+"addr": "850 Bronx River Rd",
+"offices": 1,
+"bor": [
+"Landes David L"
+]
+},
+{
+"name": "RELIANCE AMERICA INTERNATIONAL REALTY LLC",
+"county": "Westchester",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Scarsdale",
+"zip": "10583",
+"addr": "495 Central Park Ave",
+"offices": 1,
+"bor": [
+"Singh Hari R"
+]
+},
+{
+"name": "AT HOME WITH YARA REALTY CORP",
+"county": "Westchester",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "White Plains",
+"zip": "10601",
+"addr": "25 Franklin Ave",
+"offices": 1,
+"bor": [
+"Annechiarico Yara"
+]
+},
+{
+"name": "SCHUCKMAN REALTY INC",
+"county": "Nassau",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Rockville Centre",
+"zip": "11570",
+"addr": "120 North Village Avenue",
+"offices": 1,
+"bor": [
+"Schuckman Kenneth R"
+]
+},
+{
+"name": "OUR COMMUNITY REALTY LTD",
+"county": "Nassau",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Floral Park",
+"zip": "11001",
+"addr": "16 Verbena Ave",
+"offices": 1,
+"bor": [
+"Charles-Pierre Vladimir"
+]
+},
+{
+"name": "UNLIMITED HOMES REALTY INC",
+"county": "Nassau",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Elmont",
+"zip": "11003",
+"addr": "1596 Dutch Broadway",
+"offices": 1,
+"bor": [
+"Mcleod Monica"
+]
+},
+{
+"name": "ALL ISLAND ESTATES REALTY CORP",
+"county": "Suffolk",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Wantagh",
+"zip": "11793",
+"addr": "3242 Railroad Avenue",
+"offices": 1,
+"bor": [
+"Lucca Shane Judith M"
+]
+},
+{
+"name": "SMITH & DEGROAT REAL ESTATE",
+"county": "Nassau",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Mineola",
+"zip": "11501",
+"addr": "27 E Jericho Tpke",
+"offices": 1,
+"bor": [
+"Smith Matthew L"
+]
+},
+{
+"name": "NAI LONG ISLAND",
+"county": "Nassau",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Islandia",
+"zip": "11749",
+"addr": "1601 Verterans Memorial Hwy Ste 420",
+"offices": 1,
+"bor": [
+"Rosner Lee A"
+]
+},
+{
+"name": "AMERICAN WAY REAL ESTATE INC",
+"county": "Suffolk",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Port Jefferson",
+"zip": "11777",
+"addr": "709 Main St",
+"offices": 1,
+"bor": [
+"Guzzetta David",
+"Guzzetta Lorraine R"
+]
+},
+{
+"name": "REALTY MASTERS NORTH SHORE",
+"county": "Nassau",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Huntington",
+"zip": "11743",
+"addr": "181 Main Street",
+"offices": 1,
+"bor": [
+"Lugo Linda"
+]
+},
+{
+"name": "BROOKHAMPTON REALTY",
+"county": "Suffolk",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Center Moriches",
+"zip": "11934",
+"addr": "400 Main St",
+"offices": 1,
+"bor": [
+"Loiacono Kevin N"
+]
+},
+{
+"name": "PARALLEL REAL ESTATE HAMPTONS",
+"county": "Suffolk",
+"n_now": 14,
+"base": "1012:14",
+"delta": 0,
+"city": "Water Mill",
+"zip": "11976",
+"addr": "903 Montauk Hwy",
+"offices": 1,
+"bor": [
+"Desane Joseph R"
+]
+},
+{
+"name": "DJONBALAJ HENRY",
+"county": "Westchester",
+"n_now": 13,
+"base": "1012:13",
+"delta": 0,
+"city": "Yonkers",
+"zip": "10705",
+"addr": "655 Mclean Ave",
+"offices": 1,
+"bor": [
+"Djonbalaj Henry"
+]
+},
+{
+"name": "RAKOW COMMERCIAL REALTY GROUP INC",
+"county": "Westchester",
+"n_now": 13,
+"base": "1012:13",
+"delta": 0,
+"city": "White Plains",
+"zip": "10604",
+"addr": "10 New King St",
+"offices": 1,
+"bor": [
+"Rakow Richard",
+"Richman David M"
+]
+},
+{
+"name": "GULINO GROUP NY LLC",
+"county": "Suffolk",
+"n_now": 13,
+"base": "1012:13",
+"delta": 0,
+"city": "Hampton Bays",
+"zip": "11946",
+"addr": "188  Lynn Ave",
+"offices": 1,
+"bor": [
+"Gulino  John"
+]
+},
+{
+"name": "SAILING HOME REALTY OF LONG ISLAND LLC",
+"county": "Nassau",
+"n_now": 13,
+"base": "1012:13",
+"delta": 0,
+"city": "Baldwin",
+"zip": "11510",
+"addr": "1025 Atlantic Ave",
+"offices": 1,
+"bor": [
+"Bender Davorka",
+"Boci Sandor",
+"Pignataro Frank"
+]
+},
+{
+"name": "BECKER REALTY SERVICES INC",
+"county": "Nassau",
+"n_now": 13,
+"base": "1012:13",
+"delta": 0,
+"city": "Lynbrook",
+"zip": "11563",
+"addr": "50 Hempstead Ave.",
+"offices": 1,
+"bor": [
+"Becker Hilary H"
+]
+},
+{
+"name": "NATANEL HOMES LLC",
+"county": "Nassau",
+"n_now": 13,
+"base": "1012:13",
+"delta": 0,
+"city": "Lawrence",
+"zip": "11559",
+"addr": "287 Burnside Ave",
+"offices": 1,
+"bor": [
+"Kauderer Nadav"
+]
+},
+{
+"name": "NYONLINEREALTY.COM",
+"county": "Suffolk",
+"n_now": 13,
+"base": "1012:13",
+"delta": 0,
+"city": "Massapequa Park",
+"zip": "11762",
+"addr": "5020 Sunrise Hwy",
+"offices": 1,
+"bor": [
+"Arenella Mark R A"
+]
+},
+{
+"name": "PRIMESTONE REALTY CORPORATION",
+"county": "Nassau",
+"n_now": 13,
+"base": "1012:13",
+"delta": 0,
+"city": "Jericho",
+"zip": "11753",
+"addr": "46 Mellow Ln",
+"offices": 1,
+"bor": [
+"Xiao Min"
+]
+},
+{
+"name": "GATEWAY TO THE HAMPTONS REAL ESTATE",
+"county": "Suffolk",
+"n_now": 13,
+"base": "1012:13",
+"delta": 0,
+"city": "Speonk",
+"zip": "11972",
+"addr": "295 Montauk Hwy",
+"offices": 1,
+"bor": [
+"Deblasi Vivian M",
+"Reda Janet"
+]
+},
+{
+"name": "DREAM COTTAGE REALTY INC",
+"county": "Nassau",
+"n_now": 13,
+"base": "1012:13",
+"delta": 0,
+"city": "Deer Park",
+"zip": "11729",
+"addr": "825D(2Nd Fl) Long Island Ave",
+"offices": 1,
+"bor": [
+"Alam Mohammad S"
+]
+},
+{
+"name": "MK REALTY INC",
+"county": "Rockland/Orange",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "Monroe",
+"zip": "10950",
+"addr": "48 Bakertown Rd",
+"offices": 1,
+"bor": [
+"Kaufman Moshe"
+]
+},
+{
+"name": "FUERST & FUERST INC",
+"county": "Rockland/Orange",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "New Hempstead",
+"zip": "10977",
+"addr": "8 Pleasant Ridge Road",
+"offices": 1,
+"bor": [
+"Fuerst Solomon A"
+]
+},
+{
+"name": "FULL SERVICE REALTY REFFERALS LLC",
+"county": "Rockland/Orange",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "New City",
+"zip": "10956",
+"addr": "53 S Main St",
+"offices": 1,
+"bor": [
+"Ioannou Lia",
+"Kriesel Maria M"
+]
+},
+{
+"name": "REO FIRST CHOICE REALTY LLC",
+"county": "Nassau",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "Hempstead",
+"zip": "11550",
+"addr": "101 Front St",
+"offices": 1,
+"bor": [
+"Delisser Michelle D"
+]
+},
+{
+"name": "GCP CAPITAL GROUP LLC",
+"county": "Nassau",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "Great Neck",
+"zip": "11021",
+"addr": "40 Cutter Mill Rd, Ste 220",
+"offices": 1,
+"bor": [
+"Albano Matthew",
+"Classi Matthew",
+"Greenbaum Paul H"
+]
+},
+{
+"name": "HARDING REAL ESTATE INC",
+"county": "Nassau",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "Port Washington",
+"zip": "11050",
+"addr": "404 Main St",
+"offices": 1,
+"bor": [
+"Harding Brent"
+]
+},
+{
+"name": "EXCESSSPACE",
+"county": "Nassau",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "Melville",
+"zip": "11747",
+"addr": "290 Broadhollow Road",
+"offices": 1,
+"bor": [
+"Wiener Michael S"
+]
+},
+{
+"name": "SIGNATURE REALTY CONSULTANTS",
+"county": "Nassau",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "W Hempstead",
+"zip": "11552",
+"addr": "623 Hawthorne St",
+"offices": 1,
+"bor": [
+"Cruse Charles A Jr"
+]
+},
+{
+"name": "FLORAL HOMES INC",
+"county": "Nassau",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "Floral Park",
+"zip": "11004",
+"addr": "266 19 Hillside Ave",
+"offices": 1,
+"bor": [
+"Walsh Una"
+]
+},
+{
+"name": "ODYSSEY RETAIL LLC",
+"county": "Nassau",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "Huntington",
+"zip": "11743",
+"addr": "4 Hope Ct",
+"offices": 1,
+"bor": [
+"Johnson Richard J"
+]
+},
+{
+"name": "SOUTH FORK REALTY",
+"county": "Suffolk",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "Hampton Bays",
+"zip": "11946",
+"addr": "143 W Montauk Hwy",
+"offices": 1,
+"bor": [
+"Butz Franklin D"
+]
+},
+{
+"name": "COW HARBOR REALTY LLC",
+"county": "Suffolk",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "Northport",
+"zip": "11768",
+"addr": "28 Ocean  Avenue",
+"offices": 1,
+"bor": [
+"Izzo James M"
+]
+},
+{
+"name": "EMPIRE HOME REALTY OF LONG ISLAND INC",
+"county": "Suffolk",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "Hauppaugue",
+"zip": "11788",
+"addr": "888  Veterans Momorial Highway",
+"offices": 1,
+"bor": [
+"Gallardo Oneyda E"
+]
+},
+{
+"name": "RUBIX PREMIER REALTY LLC",
+"county": "Nassau",
+"n_now": 12,
+"base": "1012:12",
+"delta": 0,
+"city": "Westbury",
+"zip": "11758",
+"addr": "1400 Country Rd Suite 414",
+"offices": 1,
+"bor": [
+"Baez Olivia D"
+]
+},
+{
+"name": "SILVERSIDE REALTY LLC",
+"county": "Westchester",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "Yonkers",
+"zip": "10704",
+"addr": "670 Central Park Avenue",
+"offices": 1,
+"bor": [
+"Khan Andy"
+]
+},
+{
+"name": "STETSON REAL ESTATE LLC",
+"county": "Westchester",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "Mamaroneck",
+"zip": "10543",
+"addr": "565 Alda Rd",
+"offices": 1,
+"bor": [
+"Stetson Mary M"
+]
+},
+{
+"name": "FOXES REAL ESTATE LUXURY HOMES AND GARDENS",
+"county": "Westchester",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "White Plains",
+"zip": "10605",
+"addr": "273 Mamaroneck Ave",
+"offices": 1,
+"bor": [
+"Fox Roger"
+]
+},
+{
+"name": "FIVE CORNERS PROPERTIES INC",
+"county": "Westchester",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "Scarsdale",
+"zip": "10583",
+"addr": "300 Heathcote Rd",
+"offices": 1,
+"bor": [
+"Lerner Jonathan B"
+]
+},
+{
+"name": "ISLAND GROUP REALTY INC",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "Rockville Centre",
+"zip": "11570",
+"addr": "119 N Park Avenue,",
+"offices": 1,
+"bor": [
+"Galeano Jose F"
+]
+},
+{
+"name": "GLENWOOD MANAGEMENT CORP",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "New Hyde Park",
+"zip": "11040",
+"addr": "1200 Union Tnpke",
+"offices": 1,
+"bor": [
+"Jacob Gary S"
+]
+},
+{
+"name": "ELITE REALTY INTERNATIONAL INC",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "Uniondale",
+"zip": "11553",
+"addr": "70  Charles Limdbergh Blv",
+"offices": 1,
+"bor": [
+"Barreiro Agustin F"
+]
+},
+{
+"name": "REDOX GROUP CORP",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "Great Neck",
+"zip": "11023",
+"addr": "43 Cambridge Rd",
+"offices": 1,
+"bor": [
+"Kaheni Mike"
+]
+},
+{
+"name": "SABRE REAL ESTATE GROUP LLC",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "Garden City",
+"zip": "11530",
+"addr": "500 Old Country Rd",
+"offices": 1,
+"bor": [
+"Breslin Kenneth"
+]
+},
+{
+"name": "RXR PROPERTY MANAGEMENT LLC",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "Uniondale",
+"zip": "11556",
+"addr": "625 Rxr Plaza",
+"offices": 1,
+"bor": [
+"Elder William"
+]
+},
+{
+"name": "GLOBAL REALTY SERVICES USA",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "Huntington Station",
+"zip": "11746",
+"addr": "315 Walt Whitman Road",
+"offices": 1,
+"bor": [
+"Whadwa Ranjan Raj"
+]
+},
+{
+"name": "MARTHA GREENE REAL ESTATE LLC",
+"county": "Suffolk",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "Montauk",
+"zip": "11954",
+"addr": "63 The Plaza",
+"offices": 1,
+"bor": [
+"Dagostino John A"
+]
+},
+{
+"name": "MORLEY REAL ESTATE INC",
+"county": "Suffolk",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "Southampton",
+"zip": "11968",
+"addr": "38 Hampton Rd",
+"offices": 1,
+"bor": [
+"Quatroche Morley A Jr"
+]
+},
+{
+"name": "BAGSHAW REAL ESTATE L L C",
+"county": "Suffolk",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "Riverhead",
+"zip": "11901",
+"addr": "747 E Main St",
+"offices": 1,
+"bor": [
+"Bagshaw John L Jr"
+]
+},
+{
+"name": "CARUSO & BOUGHTON REALTY INC",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:11",
+"delta": 0,
+"city": "East Meadow",
+"zip": "11554",
+"addr": "87 Norman Drive",
+"offices": 1,
+"bor": [
+"Boughton Ronald W",
+"Caruso Peter"
+]
+},
+{
+"name": "WORLD HOMES REALTY",
+"county": "Westchester",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Carmel",
+"zip": "10512",
+"addr": "1671 Route 6",
+"offices": 1,
+"bor": [
+"Kaplan Joseph N",
+"Kaplan Peggy Ann"
+]
+},
+{
+"name": "MARK ONE REAL ESTATE INC",
+"county": "Rockland/Orange",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Monsey",
+"zip": "10952",
+"addr": "386 Route 59 Ste 400",
+"offices": 1,
+"bor": [
+"Frankel Asher",
+"Frankel Rivka"
+]
+},
+{
+"name": "CAPITAL VENTURES GROUP INC",
+"county": "Rockland/Orange",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Monsey",
+"zip": "10952",
+"addr": "1 Spruill Ct",
+"offices": 1,
+"bor": [
+"Gestetner Yehuda"
+]
+},
+{
+"name": "THOMAS M DAVID",
+"county": "Rockland/Orange",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "New City",
+"zip": "10956",
+"addr": "2 Brighton Lane",
+"offices": 1,
+"bor": [
+"Thomas M David"
+]
+},
+{
+"name": "ASTOR LANE REALTY",
+"county": "Westchester",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Scarsdale",
+"zip": "10583",
+"addr": "531 Central Park Ave Ste 305-B",
+"offices": 1,
+"bor": [
+"Zondorak Stephen"
+]
+},
+{
+"name": "XCEL REALTY SERVICE LLC",
+"county": "Westchester",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Scarsdale",
+"zip": "10583",
+"addr": "14 Harwood Ct",
+"offices": 1,
+"bor": [
+"Sun Yeren"
+]
+},
+{
+"name": "VILLAGE PLAZA REALTY INC",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Malverne",
+"zip": "11565",
+"addr": "141 Broadway",
+"offices": 1,
+"bor": [
+"Greenblatt Phillip L"
+]
+},
+{
+"name": "PROAGENT REALTY GOLD COAST LLC",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Manhasset",
+"zip": "11030",
+"addr": "1129 Northern Blvd",
+"offices": 1,
+"bor": [
+"Guo Hong"
+]
+},
+{
+"name": "SHANES ANCHOR REALTY CORP",
+"county": "Suffolk",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Seaford",
+"zip": "11783",
+"addr": "3950 Merrick Rd",
+"offices": 1,
+"bor": [
+"Shane Richard M"
+]
+},
+{
+"name": "KIN REALTY OF NEW YORK LLC",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "West Hempstead",
+"zip": "11552",
+"addr": "549 Hempstead Turnpike",
+"offices": 1,
+"bor": [
+"Prato John C"
+]
+},
+{
+"name": "SPHERE PARTNERS INC",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Great Neck",
+"zip": "11023",
+"addr": "7 Devonshire Lane",
+"offices": 1,
+"bor": [
+"Lalo Eric A"
+]
+},
+{
+"name": "GREINER MALTZ COMPANY OF LONG ISLAND LLC",
+"county": "Suffolk",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Plainview",
+"zip": "11803",
+"addr": "185 Express Street",
+"offices": 1,
+"bor": [
+"Attivissimo Thomas Andrew"
+]
+},
+{
+"name": "PB RE GROUP CORP",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Valley Stream",
+"zip": "11580",
+"addr": "111 S Franklin Ave #366",
+"offices": 1,
+"bor": [
+"Pal Ankush"
+]
+},
+{
+"name": "WELHOME REALTY INC",
+"county": "Suffolk",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Syosset",
+"zip": "11791",
+"addr": "125 Michael Drive",
+"offices": 1,
+"bor": [
+"Xiao Min"
+]
+},
+{
+"name": "GOLDILOCKS REAL ESTATE",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Mineola",
+"zip": "11501",
+"addr": "22 Jericho Turnpike",
+"offices": 1,
+"bor": [
+"Polinsky Sandi M"
+]
+},
+{
+"name": "MOXIE BROKERAGE GROUP",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Melville",
+"zip": "11747",
+"addr": "68  S. Service Road",
+"offices": 1,
+"bor": [
+"Ragone Darlene A"
+]
+},
+{
+"name": "SHEA & SANDERS REAL ESTATE INC",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "East Setauket",
+"zip": "11733",
+"addr": "222 Main St",
+"offices": 1,
+"bor": [
+"Sanders John S"
+]
+},
+{
+"name": "REALTY MAINTAINED LLC",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Copaigue",
+"zip": "11726",
+"addr": "1295  Great Neck Rd",
+"offices": 1,
+"bor": [
+"Careccia Anthony J"
+]
+},
+{
+"name": "21ST CENTURY AFFILIATES INC",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Lindenhurst",
+"zip": "11757",
+"addr": "1596 Straight Path",
+"offices": 1,
+"bor": [
+"Dellaccio Frank  Jr",
+"Dellaccio Vincent"
+]
+},
+{
+"name": "HULSE REALTY GROUP INC",
+"county": "Suffolk",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Southampton",
+"zip": "11968",
+"addr": "91 Jobs Lane",
+"offices": 1,
+"bor": [
+"Hulse Thomas A"
+]
+},
+{
+"name": "HAMPTON PROPERTIES",
+"county": "Suffolk",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Westhampton Beach",
+"zip": "11978",
+"addr": "90 Main St",
+"offices": 1,
+"bor": [
+"Stachnik Michael M"
+]
+},
+{
+"name": "KEEN SUMMIT CAPITAL PARTNERS LLC",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Melville",
+"zip": "11747",
+"addr": "1 Huntington Quadrangle Ste 2C04",
+"offices": 1,
+"bor": [
+"Bordwin Harold J",
+"Bordwin Matthew"
+]
+},
+{
+"name": "VINTAGE AMERICAN REFERRALS LLC",
+"county": "Suffolk",
+"n_now": 10,
+"base": "1012:10",
+"delta": 0,
+"city": "Oakdale",
+"zip": "11769",
+"addr": "1217A Montauk Hwy",
+"offices": 1,
+"bor": [
+"Kiernan Edana M"
+]
+},
+{
+"name": "MINT HOMES LI LLC",
+"county": "Nassau",
+"n_now": 30,
+"base": "1012:31",
+"delta": -1,
+"city": "Valley Stream",
+"zip": "11581",
+"addr": "900 Rockaway Ave",
+"offices": 1,
+"bor": [
+"Prudencio Karina"
+]
+},
+{
+"name": "RPB REALTY",
+"county": "Nassau",
+"n_now": 28,
+"base": "1012:29",
+"delta": -1,
+"city": "Hewlett",
+"zip": "11557",
+"addr": "224 Franklin Ave Suite B9",
+"offices": 1,
+"bor": [
+"Pinter Michael"
+]
+},
+{
+"name": "MAGIC OF GREAT NECK REALTY INC",
+"county": "Nassau",
+"n_now": 27,
+"base": "1012:28",
+"delta": -1,
+"city": "Great Neck",
+"zip": "11021",
+"addr": "215 Middle Neck Rd",
+"offices": 1,
+"bor": [
+"Zubli Yvette"
+]
+},
+{
+"name": "BRANCH REAL ESTATE GROUP",
+"county": "Nassau",
+"n_now": 25,
+"base": "1012:26",
+"delta": -1,
+"city": "Sea Cliff",
+"zip": "11579",
+"addr": "203 Glen Cove Avenue",
+"offices": 3,
+"bor": [
+"Deegan-Breen Maureen M"
+]
+},
+{
+"name": "HEDGEROW EXCLUSIVE PROPERTIES",
+"county": "Suffolk",
+"n_now": 21,
+"base": "1012:22",
+"delta": -1,
+"city": "Bridgehampton",
+"zip": "11932",
+"addr": "2495 Montauk Highway",
+"offices": 1,
+"bor": [
+"Cooper Gary M"
+]
+},
+{
+"name": "S SHARF REALTY INC",
+"county": "Nassau",
+"n_now": 20,
+"base": "1012:21",
+"delta": -1,
+"city": "Great Neck",
+"zip": "11023",
+"addr": "770 Middle Neck Rd",
+"offices": 1,
+"bor": [
+"Sharf Soheila"
+]
+},
+{
+"name": "NEWMAN REALTY INC",
+"county": "Nassau",
+"n_now": 20,
+"base": "1012:21",
+"delta": -1,
+"city": "Malverne",
+"zip": "11565",
+"addr": "341 Hempstead Ave",
+"offices": 1,
+"bor": [
+"Sanchez Leon"
+]
+},
+{
+"name": "AMERICANA REALTY GROUP LLC",
+"county": "Suffolk",
+"n_now": 20,
+"base": "1012:21",
+"delta": -1,
+"city": "Syosset",
+"zip": "11791",
+"addr": "375 Jericho Turnpike",
+"offices": 1,
+"bor": [
+"Schetty Shalini M"
+]
+},
+{
+"name": "BESPOKE REAL ESTATE LLC",
+"county": "Suffolk",
+"n_now": 19,
+"base": "1012:20",
+"delta": -1,
+"city": "Water Mill",
+"zip": "11976",
+"addr": "903 Montauk Hway",
+"offices": 1,
+"bor": [
+"Desane Joseph R",
+"Vichinsky Zachary"
+]
+},
+{
+"name": "INTEGRITY CORE REALTY",
+"county": "Nassau",
+"n_now": 18,
+"base": "1012:19",
+"delta": -1,
+"city": "Jericho",
+"zip": "11753",
+"addr": "100  Jericho Quadrangle",
+"offices": 1,
+"bor": [
+"Choi Esther"
+]
+},
+{
+"name": "ELITE SYNERGY REALTY INC",
+"county": "Nassau",
+"n_now": 17,
+"base": "1012:18",
+"delta": -1,
+"city": "New Hyde Park",
+"zip": "11040",
+"addr": "390  Hillside Ave",
+"offices": 1,
+"bor": [
+"Ahmed Sabbir"
+]
+},
+{
+"name": "CALL IT CLOSED INTERNATIONAL REALTY",
+"county": "Westchester",
+"n_now": 16,
+"base": "1012:17",
+"delta": -1,
+"city": "Yonkers",
+"zip": "10703",
+"addr": "73 Market St, Ste 376",
+"offices": 1,
+"bor": [
+"Ferdinand Devon M"
+]
+},
+{
+"name": "AVENTUS REAL ESTATE CORPORATION",
+"county": "Nassau",
+"n_now": 16,
+"base": "1012:17",
+"delta": -1,
+"city": "Merrick",
+"zip": "11566",
+"addr": "52A Merrick Ave",
+"offices": 1,
+"bor": [
+"Gomez Francheska"
+]
+},
+{
+"name": "EVERNEST REALTY INC",
+"county": "Suffolk",
+"n_now": 15,
+"base": "1012:16",
+"delta": -1,
+"city": "Hauppauge",
+"zip": "11778",
+"addr": "300 Wheeler Road",
+"offices": 1,
+"bor": [
+"Boulos Allen M"
+]
+},
+{
+"name": "HIGHLINE REAL ESTATE SERVICES",
+"county": "Nassau",
+"n_now": 15,
+"base": "1012:16",
+"delta": -1,
+"city": "Manhasset",
+"zip": "11030",
+"addr": "92 Bay Driveway",
+"offices": 1,
+"bor": [
+"Wadhwani Brooke A"
+]
+},
+{
+"name": "IAQUINTA PREMIER PROPERTIES",
+"county": "Suffolk",
+"n_now": 14,
+"base": "1012:15",
+"delta": -1,
+"city": "Wantagh",
+"zip": "11793",
+"addr": "2097 Wantagh Avenue",
+"offices": 1,
+"bor": [
+"Iaquinta  Alexander"
+]
+},
+{
+"name": "ROSEWOOD REALTY GROUP INC",
+"county": "Nassau",
+"n_now": 14,
+"base": "1012:15",
+"delta": -1,
+"city": "Lawrence",
+"zip": "11559",
+"addr": "515 Ocean Ave",
+"offices": 1,
+"bor": [
+"Jungreis Aaron S"
+]
+},
+{
+"name": "UNIVERSAL HOMES REALTY LTD",
+"county": "Nassau",
+"n_now": 14,
+"base": "1012:15",
+"delta": -1,
+"city": "Brentwood",
+"zip": "11717",
+"addr": "783 Suffolk Ave",
+"offices": 1,
+"bor": [
+"Geymayr Pablo A"
+]
+},
+{
+"name": "REALTY MASTERS INTERNATIONAL INC",
+"county": "Nassau",
+"n_now": 13,
+"base": "1012:14",
+"delta": -1,
+"city": "Valley Stream",
+"zip": "11580",
+"addr": "201 W Merrick Road",
+"offices": 1,
+"bor": [
+"Lugo Otto E"
+]
+},
+{
+"name": "HERRICK REAL ESTATE LLC",
+"county": "Nassau",
+"n_now": 13,
+"base": "1012:14",
+"delta": -1,
+"city": "Bay Shore",
+"zip": "11706",
+"addr": "119 E Main St",
+"offices": 1,
+"bor": [
+"Herrick Robert J Jr"
+]
+},
+{
+"name": "365 REALTY GROUP INC",
+"county": "Nassau",
+"n_now": 13,
+"base": "1012:14",
+"delta": -1,
+"city": "Centereach",
+"zip": "11720",
+"addr": "2433 Middle Country Rd",
+"offices": 1,
+"bor": [
+"Kurt Nicole N"
+]
+},
+{
+"name": "TRUE HOMES INC",
+"county": "Nassau",
+"n_now": 12,
+"base": "1012:13",
+"delta": -1,
+"city": "West Babylon",
+"zip": "11704",
+"addr": "512  Sunrise Hwy",
+"offices": 1,
+"bor": [
+"Russo Antonio"
+]
+},
+{
+"name": "FIRST HOME EQUITY REALTY",
+"county": "Nassau",
+"n_now": 12,
+"base": "1012:13",
+"delta": -1,
+"city": "Garden City",
+"zip": "11530",
+"addr": "600 Old Country Road Suite #232",
+"offices": 1,
+"bor": [
+"Then Luisa"
+]
+},
+{
+"name": "G E GRACE & COMPANY INC",
+"county": "Westchester",
+"n_now": 11,
+"base": "1012:12",
+"delta": -1,
+"city": "Yorktown Heights",
+"zip": "10598",
+"addr": "360 Underhill Ave",
+"offices": 1,
+"bor": [
+"Grace George E"
+]
+},
+{
+"name": "PRINCETON REALTY GROUP LLC",
+"county": "Westchester",
+"n_now": 11,
+"base": "1012:12",
+"delta": -1,
+"city": "Mt. Kisco",
+"zip": "10549",
+"addr": "333 N. Bedford Rd",
+"offices": 1,
+"bor": [
+"Fiorella Francesco"
+]
+},
+{
+"name": "STOEBE & CO",
+"county": "Suffolk",
+"n_now": 11,
+"base": "1012:12",
+"delta": -1,
+"city": "Westhampton Beach",
+"zip": "11978",
+"addr": "51 Old Riverhead Road",
+"offices": 1,
+"bor": [
+"Stoebe Thomas W"
+]
+},
+{
+"name": "POWER MOVE REALTY",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:12",
+"delta": -1,
+"city": "Valley Stream",
+"zip": "11581",
+"addr": "70 E Sunrise Highway",
+"offices": 1,
+"bor": [
+"Delmas Levar"
+]
+},
+{
+"name": "MICHAEL ALEXANDER PROPERTIES",
+"county": "Suffolk",
+"n_now": 11,
+"base": "1012:12",
+"delta": -1,
+"city": "Port Jefferson",
+"zip": "11777",
+"addr": "124 E Main Street",
+"offices": 1,
+"bor": [
+"Omedes Michael A"
+]
+},
+{
+"name": "TRIFORCE COMMERCIAL REAL ESTATE LLC",
+"county": "Westchester",
+"n_now": 10,
+"base": "1012:11",
+"delta": -1,
+"city": "Tarrytown",
+"zip": "10591",
+"addr": "17 North Washington St",
+"offices": 1,
+"bor": [
+"Horowitz Jason P"
+]
+},
+{
+"name": "AMERICAN DREAM HOMES 110 INC",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:11",
+"delta": -1,
+"city": "Valley Stream",
+"zip": "11580",
+"addr": "32  Central Ct.",
+"offices": 1,
+"bor": [
+"Ali Rafaqat"
+]
+},
+{
+"name": "CAVESTONE REALTY INC",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:11",
+"delta": -1,
+"city": "Franklin Square",
+"zip": "11010",
+"addr": "30 Barrymore Boulevard",
+"offices": 1,
+"bor": [
+"Bhutta Mohammed"
+]
+},
+{
+"name": "SOTHEBYS INTERNATIONAL REALTY HAMPTONS LLC",
+"county": "Suffolk",
+"n_now": 10,
+"base": "1012:11",
+"delta": -1,
+"city": "Southampton",
+"zip": "11968",
+"addr": "50 Nugent St",
+"offices": 1,
+"bor": [
+"Hansen Nanette"
+]
+},
+{
+"name": "NEWMARK LI",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:11",
+"delta": -1,
+"city": "Melville",
+"zip": "11747",
+"addr": "290 Broadhollow Rd",
+"offices": 1,
+"bor": [
+"Gosin Barry M",
+"Tabone Charles V"
+]
+},
+{
+"name": "PARK ASSETS REAL ESTATE CORP",
+"county": "Nassau",
+"n_now": 25,
+"base": "1012:27",
+"delta": -2,
+"city": "Baldwin",
+"zip": "11510",
+"addr": "2430 Grand Avenue",
+"offices": 1,
+"bor": [
+"Sookdeo Victor"
+]
+},
+{
+"name": "BEST AMERICAN HOMES INC",
+"county": "Nassau",
+"n_now": 23,
+"base": "1012:25",
+"delta": -2,
+"city": "Valley Stream",
+"zip": "11580",
+"addr": "1561 N Central Ave",
+"offices": 1,
+"bor": [
+"Hussain Mohsan"
+]
+},
+{
+"name": "DEVELOPING DREAMS REALTY USA CORP",
+"county": "Suffolk",
+"n_now": 17,
+"base": "1012:19",
+"delta": -2,
+"city": "Ronkonkoma",
+"zip": "11779",
+"addr": "3505 Veterans Memorial Hwy",
+"offices": 1,
+"bor": [
+"Vallely Erick R"
+]
+},
+{
+"name": "NEW VISION GROUP REALTY INC",
+"county": "Suffolk",
+"n_now": 13,
+"base": "1012:15",
+"delta": -2,
+"city": "Hampton Bays",
+"zip": "11946",
+"addr": "148  E Montauk Highway Suite 2",
+"offices": 1,
+"bor": [
+"Torralba Jean"
+]
+},
+{
+"name": "PATRIOT REAL PROPERTTIES GROUP LLC",
+"county": "Suffolk",
+"n_now": 13,
+"base": "1012:15",
+"delta": -2,
+"city": "Smithtown",
+"zip": "11787",
+"addr": "34 East Main St",
+"offices": 1,
+"bor": [
+"Dalli Janine A"
+]
+},
+{
+"name": "RARE HOLDINGS, LLC",
+"county": "Nassau",
+"n_now": 11,
+"base": "1012:13",
+"delta": -2,
+"city": "Babylon",
+"zip": "11720",
+"addr": "116 W Main Street",
+"offices": 1,
+"bor": [
+"Ghai Niraj"
+]
+},
+{
+"name": "DAC PROPERTIES CORP",
+"county": "Nassau",
+"n_now": 10,
+"base": "1012:12",
+"delta": -2,
+"city": "Garden City",
+"zip": "11530",
+"addr": "1225  Franklin Ave, Suite 500",
+"offices": 1,
+"bor": [
+"Coleman Damien A"
+]
+},
+{
+"name": "ALEXANDER MADISON REALTY INC",
+"county": "Nassau",
+"n_now": 27,
+"base": "1012:30",
+"delta": -3,
+"city": "Merrick",
+"zip": "11566",
+"addr": "48 Merrick Ave",
+"offices": 1,
+"bor": [
+"Matute Jonathan"
+]
+},
+{
+"name": "PROGRESSIVE REALTY GROUP USA INC",
+"county": "Nassau",
+"n_now": 21,
+"base": "1012:24",
+"delta": -3,
+"city": "Massapequa",
+"zip": "11758",
+"addr": "4110  Merrick Rd",
+"offices": 1,
+"bor": [
+"Martin Douglas"
+]
+},
+{
+"name": "SHINE REALTY GROUP",
+"county": "Suffolk",
+"n_now": 15,
+"base": "1012:18",
+"delta": -3,
+"city": "Patchogue",
+"zip": "11772",
+"addr": "24  Sunset Ln",
+"offices": 1,
+"bor": [
+"Shine Edward J Iii"
+]
+},
+{
+"name": "HARTFORD HOMES AND ESTATES OF LONG ISLAND",
+"county": "Suffolk",
+"n_now": 12,
+"base": "1012:15",
+"delta": -3,
+"city": "Rocky Point",
+"zip": "11778",
+"addr": "475 Route 25A",
+"offices": 1,
+"bor": [
+"Accardi Nicholas"
+]
+},
+{
+"name": "HERE 2 SERVE REALTY INC",
+"county": "Nassau",
+"n_now": 12,
+"base": "1012:15",
+"delta": -3,
+"city": "Amityville",
+"zip": "11701",
+"addr": "188 Park Ave",
+"offices": 1,
+"bor": [
+"Mccoy Moniqua"
+]
+},
+{
+"name": "MOTIVATED ACCESS REALTY CORP",
+"county": "Westchester",
+"n_now": 18,
+"base": "1012:22",
+"delta": -4,
+"city": "Yonkers",
+"zip": "10704",
+"addr": "1046 Mclean Avenue",
+"offices": 1,
+"bor": [
+"Rosario Hipolito"
+]
+},
+{
+"name": "DESIMONE REAL ESTATE",
+"county": "Nassau",
+"n_now": 21,
+"base": "1012:28",
+"delta": -7,
+"city": "Lynbrook",
+"zip": "11570",
+"addr": "93 Atlantic Ave",
+"offices": 2,
+"bor": [
+"Desimone Serafino D"
+]
+}
+]

@@ -913,3 +913,32 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   count. No checklist box touched. Nothing sent, queued, scheduled, or automated on any channel;
   no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files written:
   `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-09 (goal-run, 4th invocation today).** No checklist box open
+  (12/12). Gate re-run independently: `people=845/20 PASS (contacts=700 alumni=145),
+  draftsToday=0/2 FAIL`, unchanged. Applied les-00094 (new today, never before exercised): grepped
+  `areas/network/contacts/*.md` for relative-time hook language ("this week"/"recently"/"last
+  month"/etc.), then cross-checked every hit's `first_touch`/`next_touch` frontmatter to find
+  pass-staged (unsent) first touches whose planned send date is far from the sourcing date -- the
+  exact gap les-00094 names. Found one real defect: **`edward-graber.md`** was sourced 2026-09-22
+  with a note reading "signed... **this week**" and "doing M&A sourcing **this summer**," but its
+  `next_touch` had since been rescheduled to **2027-01-07** (3.5 months out) by a later queue-dating
+  pass that never re-opened the draft text. The file's own Hook-expiry note only warned to recheck
+  "if still unsent past 2027-03-01" -- checked against the sourcing date's assumed near-term send,
+  not against the actual (later-set) 01-07 send date, so the staleness was never caught. **Fixed:**
+  rewrote the note to the dated fact already used elsewhere in the file ("dated September 21")
+  instead of "this week," and dropped "this summer" outright rather than re-dating it (same
+  standing rule as the `will-gildea.md` fix -- cut a decaying clause, don't hedge it); recomputed at
+  **297 characters** (limit 300, was 281) with Python `len()` against the literal final string;
+  logged the fix in the file's own Touchpoints and updated its Hook-expiry note to NONE with no
+  outstanding recheck. Checked `alexis-bancroft.md` (the other file this search flagged) and found
+  no defect -- its "recently" hit was inside a verbatim quoted biography, not a decaying hook, and
+  its own Hook-expiry note was already correctly reasoned. Did not sweep the other ~40 files the
+  broad grep matched beyond these two highest-gap candidates (longest `sourced`->`next_touch` spans
+  in the hit list) -- a full sweep is a larger bounded task for a future invocation, named here so
+  it isn't lost. **A real verified increment -- a defect fix on an already-staged draft, caught by
+  applying a previously-unexercised lesson -- not a new checklist box (none open) and not a new
+  draft (`draftsToday` still 0/2, unchanged -- a repair, not a new send-ready message).** Nothing
+  sent, queued, scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `edward-graber.md`,
+  `bin/loops/lessons/network-outreach.md` (les-00094 helpful counter), `goals/network-outreach.md`
+  (this addendum).

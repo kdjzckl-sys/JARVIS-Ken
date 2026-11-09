@@ -92,14 +92,21 @@ has been running across PNC / HSBC / Truist / Regions / Santander.
 
 ## Draft — first touch (LinkedIn connection note, planned send 2027-01-07)
 
-**281 characters** (limit 300) — derived with `len()` against the literal string below on
-2026-09-22, before this number was written.
+**297 characters** (limit 300) — derived with `len()` against the literal string below on
+2026-11-09, after the rewrite below.
 
-**Hook expiry: NONE.** Derived from the string: "Columbus McKinnon's First Amendment to Credit
-Agreement" is a dated, signed, filed fact and stays true indefinitely — it recedes in relevance over
-time (a "this week" framing will read oddly if unsent past ~2027-Q2) but never becomes false.
-Re-check the "this week" phrasing specifically if still unsent past 2027-03-01 — soften it to "this
-fall" rather than resending the literal string.
+**Fixed 2026-11-09 (les-00094):** the original note read "this week" and "this summer," both
+timed off the 2026-09-22 *sourcing* date, while `next_touch` was later rescheduled to **2027-01-07**
+— 3.5 months out. The file's own prior Hook-expiry note checked staleness against the wrong clock
+("re-check if unsent past 2027-03-01"), which never caught that the planned send date itself
+(01-07) already breaks "this week." Per les-00094, the date-bearing hook was swapped for the
+dated fact already used elsewhere in this file ("dated September 21") instead of a relative-time
+phrase, and "this summer" was dropped rather than re-dated, matching the standing rule on
+`will-gildea.md` (cut a decaying clause, don't hedge it).
+
+**Hook expiry: NONE.** The rewritten string carries no relative-time phrase, no month name, no
+season and no counting number — "dated September 21" is the same filed date stated as what it is,
+true on any future send date. Nothing left to re-check.
 
 **Prerequisites to send: NONE.** Channel is live (LinkedIn), corroborated by a second independent
 source (ZoomInfo) — Kenneth can send this one without an intermediate identification step, subject
@@ -111,14 +118,16 @@ Vehec's low-collision name).
 
 **Note text:**
 
-> Hi Edward — Stillman sophomore (Math Finance), doing M&A sourcing this summer. Saw you signed for
-> M&T on Columbus McKinnon's First Amendment to Credit Agreement this week — curious how a
-> relationship bank's credit desk works a deal like that. Open to five minutes if you have them.
+> Hi Edward — Stillman sophomore (Math Finance), doing M&A deal sourcing as an intern. Saw you
+> signed for M&T on Columbus McKinnon's First Amendment to Credit Agreement, dated September 21 —
+> curious how a relationship bank's credit desk works a deal like that. Open to five minutes if
+> you have them.
 
 ## Touchpoints
 
 _(none — never contacted)_
 - 2026-10-30 - first-party address search: none found (checked: EDGAR full-text 'Edward J. Graber' = 3 hits - Columbus McKinnon 8-K EX-10.1 filed 2026-09-22 (signature block 'Senior Vice President', M&T Bank as a Lender, no notice address, no email), Magnetek SC TO-T/A EX-99.B3 2015-09-02 (signature block 'Vice President', no email), Computer Task Group 8-K EX-10.1 2005-04-22 (M&T as Administrative Agent; notice block 'Attention: Mr. Edward J. Graber, Vice President', One Fountain Plaza, Buffalo, telephone and telecopier only, no email; 21 years old, so that phone is NOT recorded as current); web search egraber@mtb.com = no first-party hit). Seat current per the 2026-09-22 signature block. email left blank. Nothing sent.
+- 2026-11-09 - les-00094 defect fix: the first-touch note's "this week"/"this summer" phrasing was timed off the 2026-09-22 sourcing date while `next_touch` had since moved to 2027-01-07 (3.5 months out). Rewrote to the dated fact "dated September 21" and dropped "this summer" rather than re-dating it, recomputed at 297 characters. Nothing sent.
 
 ## Send date — why 2027-01-07
 
