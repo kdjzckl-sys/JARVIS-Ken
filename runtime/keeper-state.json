@@ -12,7 +12,7 @@
    "remote": true,
    "sessionId": "5a089aa5-05a4-44bf-b9a8-0b67bda5c055",
    "state": "alive",
-   "lastSeen": "2026-11-09T14:29:54"
+   "lastSeen": "2026-11-09T14:42:41"
   },
   "ANVIL": {
    "pid": 21444,
@@ -26,7 +26,7 @@
    "remote": true,
    "sessionId": "1fe9974d-fb0b-4e85-8356-0f5989caa6d8",
    "state": "alive",
-   "lastSeen": "2026-11-09T14:29:54"
+   "lastSeen": "2026-11-09T14:42:41"
   },
   "15781c99-7315-4310-8105-5138c0372064": {
    "pid": 25036,
@@ -38,7 +38,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-0e",
    "state": "alive",
-   "lastSeen": "2026-11-09T14:29:54"
+   "lastSeen": "2026-11-09T14:42:41"
   },
   "ANVIL-KEEL": {
    "pid": 45876,
@@ -55,7 +55,7 @@
    "lastSeen": "2026-11-09T14:15:30",
    "diedAround": "2026-11-09T14:15:30",
    "cause": "reboot",
-   "ramWait": 3
+   "ramWait": 5
   },
   "1c77601b-1c48-44d6-96cf-dd75cb3653a7": {
    "pid": 46204,
@@ -70,7 +70,7 @@
    "lastSeen": "2026-11-09T14:15:30",
    "diedAround": "2026-11-09T14:15:30",
    "cause": "reboot",
-   "ramWait": 3
+   "ramWait": 5
   }
  },
  "history": {
@@ -104,5 +104,5 @@
   "PRISM",
   "TORQUE"
  ],
- "lastTick": "2026-11-09T14:29:54"
+ "lastTick": "2026-11-09T14:42:41"
 }

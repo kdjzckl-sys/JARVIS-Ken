@@ -93,7 +93,7 @@ phase('Mine')
 const mined = await agent(`Mine the CRM for people Kenneth should have coffee with first. Scan areas/network/contacts/ and areas/network/alumni/ (grep, don't read every file): people who replied, took a call, or share real ground, located in NYC/NJ, not cut, dead or blocked, and with no unsent first-touch draft already queued (those belong to their pack). Return the best ${Math.min(10, MAX)} with the overlap and why_coffee filled from the file; set in_crm_slug. Write nothing.
 ${WHO}
 ${GENUINE}`,
-  { ...X, model: 'sonnet', effort: 'medium', label: 'mine-crm', phase: 'Mine', schema: PEOPLE })
+  { ...X, model: 'opus', effort: 'medium', label: 'mine-crm', phase: 'Mine', schema: PEOPLE })
 
 phase('Search')
 const found = await parallel(LANES.map(([lane, brief]) => () =>
@@ -103,7 +103,7 @@ ${WHO}
 ${GENUINE}
 ${NO}
 Return people only, write nothing.`,
-    { ...X, model: 'sonnet', effort: 'medium', label: `search:${lane}`, phase: 'Search', schema: PEOPLE })))
+    { ...X, model: 'opus', effort: 'medium', label: `search:${lane}`, phase: 'Search', schema: PEOPLE })))
 
 // one owner per person across lanes (barrier is deliberate: verify is the expensive step)
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z ]+/g, '').trim()
@@ -137,14 +137,14 @@ const drafted = await parallel(dbatches.map((b, i) => () =>
 Ask rules: about them first (their path or work, one sourced specific), then the shared thing, then Kenneth in one line ("I'm a sophomore at Seton Hall studying Mathematical Finance" plus at most one fact from bin/resume/content.py), then the ask: coffee near them or a short call, naming Monday, Wednesday or Friday, and "I can work around your schedule." Email <= 90 words; LinkedIn note <= 300 characters. S&T/markets people: email only from kenneth.lionel@student.shu.edu and only to a verified address, else a LinkedIn note. Lead with the school/academic path for markets people; a hobby can be the second line, never the hook. Avoid "quick call", "quick chat", "15-minute", "if you have time", "shift", lists of three. Held people get a contact file and channel held, no ask.
 Score each draft once with the deterministic /slop scorer (see .claude/skills/slop) and fix any flag.
 People: ${JSON.stringify(b)}`,
-    { ...X, model: 'sonnet', effort: 'medium', label: `draft:${i + 1}/${dbatches.length}`, phase: 'Draft', schema: DRAFTS })))
+    { ...X, model: 'opus', effort: 'medium', label: `draft:${i + 1}/${dbatches.length}`, phase: 'Draft', schema: DRAFTS })))
 const drafts = drafted.filter(Boolean).flatMap(d => d.drafts)
 
 phase('Board')
 await agent(`Write the coffee list to ${BOARD} (new file). Order: warm CRM people first, then new people by strength of overlap. Per row: name, role/org, city, the shared thing (one line, sourced), why coffee, channel, draft path, held reason if any. Then the event list (lane 4) with dates. Open with three lines: how many are ready to send, the best three to start with and why, and that nothing has been sent.
 People: ${JSON.stringify(kept)}
 Drafts: ${JSON.stringify(drafts)}`,
-  { ...X, model: 'sonnet', effort: 'low', label: 'board', phase: 'Board' })
+  { ...X, model: 'opus', effort: 'low', label: 'board', phase: 'Board' })
 
 return {
   board: BOARD,

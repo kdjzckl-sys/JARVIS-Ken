@@ -2,7 +2,7 @@
 employer: JPMorgan Chase & Co. (Commercial & Investment Bank, Markets)
 role: "2027 Markets Summer Analyst Program - Research"
 lane: s-and-t
-status: open
+status: closed
 term: Summer 2027
 class_years: "Expected graduation between December 2027 and June 2028 (Bachelor's or Master's); min cumulative GPA 3.2; authorized to work in the U.S."
 eligible: no
@@ -122,3 +122,4 @@ None in CRM for JPM Research. `areas/network/contacts/sarah-hart.md` is tied to 
 ## Log
 - 2026-11-08 hunter: sourced from the firm's own Oracle CE requisition API (first-party). Open, closes tonight ET. Class-year miss recorded verbatim, filed `open` per class-year rule. Pay $100,000-$110,000 base stated, so the "pay not stated" question is closed. No sophomore or Asset Management program found in the API; AM Client/Product SA listings reportedly expired around 2026-10-01 (aggregator lead only, not filed).
 - 2026-11-08 ~07:15 hunter daily: end date re-read first-party (ExternalPostedEndDate 2026-11-09T05:00:00+00:00 = midnight ET tonight). Packet built under the class-year rule (score 44, eligibility 0): form answers, statement, 5 short answers, math-test prep, all from lines the S&T PDF prints. ATS PASS. packet none -> drafted, resume_as_of 2026-11-08. Merck thesis content deliberately left to Kenneth. reviewer: NOT run (box at 2.5 GB free, commit 90%, so no subagents). Above the 5-item cap (score 44), so it's surfaced as the countdown's tonight-only line, not queued.
+- 2026-11-09 OUTCRY: CLOSED, NOT APPLIED. Kenneth confirmed he did not submit before the 11-09 00:00 ET close. Status open -> closed. Nothing further to do on this req.

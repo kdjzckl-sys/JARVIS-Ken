@@ -11,7 +11,7 @@ Drafted 2026-11-05 by OUTCRY. Kenneth sends it himself from SHU Outlook. **Do no
 
 ---
 
-**Subject:** Nasdaq visit: student application (closes Nov 10)
+**Subject:** Nasdaq visit: student application (closes Fri, Nov 13)
 
 Hi all,
 
@@ -21,7 +21,7 @@ Seats are limited, so we're filling them through a short application instead of 
 
 https://forms.office.com/Pages/ResponsePage.aspx?id=InzwUbdT30S5fKEyYdcQdR2ePvdN5_pAivxt8WG-2ZFUMVZNNVc5RkQ5OU5TNlhYQjREREwxUjRIWC4u
 
-It takes about 15 minutes and needs a resume, which we'll use only to pick the group. There are no interviews. Applications close Tuesday, November 10 at 11:59 p.m., and everyone hears back by Friday, November 13.
+It takes about 15 minutes and needs a resume, which we'll use only to pick the group. There are no interviews. Applications close Friday, November 13 at 11:59 p.m., and everyone hears back by Monday, November 16.
 
 Thanks,
 Kenneth
@@ -31,4 +31,5 @@ Kenneth
 Notes for Kenneth:
 - The 11-03 email told Jabarin, Stanway and Boateng that applicants could opt in to share résumés with the co-sponsors. You dropped that today, so the "use only to pick the group" line corrects it without making a point of it.
 - It names no Nasdaq executive (Erica's email carries an internal-use footer) and uses no Nasdaq branding.
-- Timing: the form closes Nov 10. Every day the link waits on Schild cuts the application window, which is five days if it goes out Fri 11-06. If he hasn't confirmed by Friday midday, either nudge him or move the close date and the Nov 13 decision date (in the description, the thank-you message and Settings).
+- DATES MOVED 11-09 (Kenneth): apply by Fri 11-13 (matches the r10 flyers), decisions by Mon 11-16. The live form must match before this goes out: Settings end date Fri 11-13 11:59 p.m., plus the description and thank-you text (see application-form.md, "Pending change").
+- (Superseded 11-09) Timing: the form closes Nov 10. Every day the link waits on Schild cuts the application window, which is five days if it goes out Fri 11-06. If he hasn't confirmed by Friday midday, either nudge him or move the close date and the Nov 13 decision date (in the description, the thank-you message and Settings).
