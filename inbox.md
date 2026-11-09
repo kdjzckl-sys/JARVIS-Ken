@@ -434,3 +434,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-09 02:50] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-08-markets-open.md (turns=14, cost=$1.4321)
 [2026-11-09 13:34] kenny ran — areas\personal\kenny\podcast-brief.md (turns=6, cost=$0.3435)
 [2026-11-09 14:59] kenny FAILED — API budget_exhausted: budget_exhausted
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-09)
