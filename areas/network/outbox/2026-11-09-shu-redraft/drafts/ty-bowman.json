@@ -1,0 +1,30 @@
+{
+ "id": "ty-bowman",
+ "name": "Ty Bowman, CFA",
+ "firm": "PGIM Private Capital (Power group)",
+ "seat": "Credit Executive Director, Power (Dallas)",
+ "kind": "redo",
+ "existing_subject": "Private placements for power co-ops",
+ "to": "ty.bowman@pgim.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.pgim.com/us/en/institutional/about/biographies/private-capital/ty-bowman.html",
+ "guessed_address": "",
+ "subject": "Private placements for power co-ops",
+ "body": "Hi Ty,\n\nYou have been at PGIM since 2006 and now lead a team financing electric utilities and power cooperatives across the Western US, Latin America and Australia.\n\nHow does underwriting a private placement for a power cooperative differ from how you would look at a public utility bond?\n\nI'm a Mathematical Finance student at Seton Hall interested in credit, and I'd like to start on a bond or credit desk. Could we find a Monday, Wednesday or Friday for a call? I can work around you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Leads a team financing electric utilities and power cooperatives in the Western US, Latin America and Australia",
+ "evidence": "He leads a team responsible for marketing, originating, and managing investments in structured and corporate finance for electric utilities, power cooperatives, and power projects based in Western US, Latin America, and Australia. He joined PGIM in 2006. (fetched bio)",
+ "evidence_url": "https://www.pgim.com/us/en/institutional/about/biographies/private-capital/ty-bowman.html",
+ "seat_verified_url": "https://www.pgim.com/us/en/institutional/about/biographies/private-capital/ty-bowman.html",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0.0,
+  "signal": 59.0,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (stdin artifact)"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

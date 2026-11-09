@@ -1,0 +1,30 @@
+{
+ "id": "laurie-mcmullen",
+ "name": "Laurie McMullen",
+ "firm": "C.L. King & Associates, Inc.",
+ "seat": "Vice President, Fixed Income Sales & Trading (also Head of Fixed Income Syndicate)",
+ "kind": "redo-followup",
+ "existing_subject": "RE: Siena, First Albany, C.L. King - the whole career in one region",
+ "to": "Laurie.McMullen@clking.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.clking.com/fixed-income/syndicate/",
+ "guessed_address": "",
+ "subject": "RE: Siena, First Albany, C.L. King - the whole career in one region",
+ "body": "Hi Laurie,\n\nFollowing up on my note from October 22. I'm still curious how you built trust on a bond desk starting from Siena and First Albany. Would a call on a Monday, Wednesday or Friday work for you? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Siena to First Albany to C.L. King, 25 years of bonds",
+ "evidence": "Former salesperson and trader at Raymond James and First Albany Capital. (fetched: Siena College finance degree, over 25 years in fixed income sales and trading, joined 2015)",
+ "evidence_url": "https://www.clking.com/about/team/",
+ "seat_verified_url": "https://www.clking.com/about/team/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5,
+  "signal": 59,
+  "fatal": false,
+  "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=44"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

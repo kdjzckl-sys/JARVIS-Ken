@@ -1,0 +1,30 @@
+{
+ "id": "kory-kirshenbaum",
+ "name": "Kory Kirshenbaum",
+ "firm": "Mesirow (Mesirow Currency Management)",
+ "seat": "Managing Director, Head of Research and Trading, Currency",
+ "kind": "redo",
+ "existing_subject": "Russell's FX desk to Berkeley data science",
+ "to": "kory.kirshenbaum@mesirow.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.mesirow.com/bio/kory-kirshenbaum",
+ "guessed_address": "",
+ "subject": "Berkeley data science to a currency desk",
+ "body": "Hi Kory,\n\nYour Berkeley capstone team won the Varian award for deep learning models that estimate nitrogen dioxide pollution, and now you run research and trading at a currency manager. How much of that data science shows up in how the desk trades?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a trading desk. Could we find a call on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Berkeley capstone award for pollution deep learning, now FX head",
+ "evidence": "received the Hal R. Varian MIDS Capstone Award for developing deep learning models to generate up-to-date, high-resolution ground-level estimates of nitrogen dioxide pollution (CRM verbatim; fetch confirmed award and deep learning models)",
+ "evidence_url": "https://www.mesirow.com/bio/kory-kirshenbaum",
+ "seat_verified_url": "https://www.mesirow.com/bio/kory-kirshenbaum",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=75"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

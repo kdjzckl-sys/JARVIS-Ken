@@ -1,0 +1,30 @@
+{
+ "id": "justin-dillon",
+ "name": "Justin Dillon",
+ "firm": "J W Korth & Company",
+ "seat": "Trading Desk, Corporates and Municipals (no title printed)",
+ "kind": "redo",
+ "existing_subject": "Corporates and munis on the Korth desk",
+ "to": "jdillon@jwkorth.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://jwkorth.com/index.php/managed-accounts/managed-accounts-and-trade-desk-contacts",
+ "guessed_address": "",
+ "subject": "Corporates and munis at J W Korth",
+ "body": "Hi Justin,\n\nYou trade both corporates and municipals at J W Korth, a firm built on finding bonds worth more than the offer. How do you decide that a bond is worth more than the price in front of you?\n\nI'm a Seton Hall sophomore in Mathematical Finance and want to start on a bond desk. Would a call on a Monday, Wednesday or Friday work? I can fit your trading day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Listed on both the corporates and municipals desk",
+ "evidence": "CRM 10-22 read via Playwright: 'Trading Desk / Corporates / Justin Dillon' and 'Municipals / Justin Dillon'; firm: 'we have sought out bonds we believe have a higher intrinsic than offered value'. NOT re-fetched today: site is behind a Sucuri JS challenge (WebFetch 307).",
+ "evidence_url": "https://jwkorth.com/index.php/managed-accounts/managed-accounts-and-trade-desk-contacts",
+ "seat_verified_url": "https://jwkorth.com/index.php/managed-accounts/managed-accounts-and-trade-desk-contacts",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "Seat/desk listing NOT re-verified today (Sucuri block). Third-party sites call him an investment adviser rep in Lansing; desk claim rests on 10-22 first-party read. Kenneth should glance at the page in a browser before sending. scorer: ANCHOR line ignored (stdin artifact).  words=72"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

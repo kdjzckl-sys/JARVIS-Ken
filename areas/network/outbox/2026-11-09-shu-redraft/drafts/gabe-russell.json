@@ -1,0 +1,30 @@
+{
+ "id": "gabe-russell",
+ "name": "Gabe Russell",
+ "firm": "Roberts & Ryan, Inc.",
+ "seat": "Vice President (Research)",
+ "kind": "redo",
+ "existing_subject": "From the Roberts & Ryan internship to analyst",
+ "to": "grussell@roberts-ryan.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://roberts-ryan.com/gabe-russell/",
+ "guessed_address": "",
+ "subject": "From Roberts & Ryan intern to Vice President",
+ "body": "Hi Gabe,\n\nYou began in Roberts & Ryan's internship program and are now a Vice President on the research side. What did you do in that internship that turned it into a full time seat?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading or sales desk. Could we talk on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Intern to Vice President at the same firm",
+ "evidence": "Gabe Russell is a Vice President at Roberts & Ryan, Inc. He began his career in the internship program at Roberts & Ryan.",
+ "evidence_url": "https://roberts-ryan.com/gabe-russell/",
+ "seat_verified_url": "https://roberts-ryan.com/gabe-russell/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliches flagged. SIGNAL is capped by the known --stdin ANCHOR artifact. SEAT CHANGED: CRM and old draft say Analyst; his page today says Vice President (Expertise: Research). Old subject was stale, replaced. Tier moved analyst to vp for scoring. Two more Roberts & Ryan people are in other batches."
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

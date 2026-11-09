@@ -1,0 +1,30 @@
+{
+ "id": "chris-pilecki",
+ "name": "Chris Pilecki, CFA",
+ "firm": "Gator Capital Management",
+ "seat": "Portfolio Manager, Trader and Quantitative Analyst",
+ "kind": "redo",
+ "existing_subject": "Chesapeake's futures desk to Gator",
+ "to": "cp@gatorcapital.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.gatorcapital.com/about",
+ "guessed_address": "",
+ "subject": "Civil engineering to futures trading",
+ "body": "Hi Chris,\n\nYou earned a civil engineering degree at Virginia and went on to trade equity index, fixed income, FX and commodity futures at Chesapeake Capital. Bridges and futures do not look related. What from engineering ended up mattering at a trading desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a systematic trading desk. Would you be open to a call on a Wednesday or Friday? I'll fit whatever your calendar allows.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Civil engineering degree to multi-asset futures trader",
+ "evidence": "\"BS in Civil Engineering from the University of Virginia\"; Chesapeake Capital 2008 to 2014 trading equity index, fixed income, currency and commodity futures",
+ "evidence_url": "https://www.gatorcapital.com/about",
+ "seat_verified_url": "https://www.gatorcapital.com/about",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "Only flag was the known --stdin ANCHOR artifact (no facts on file for stdin); SIGNAL below 60 is that artifact. No FATAL, no CLICHE named."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

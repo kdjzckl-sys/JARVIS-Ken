@@ -1,0 +1,30 @@
+{
+ "id": "phillip-price",
+ "name": "Phillip Price",
+ "firm": "SAMCO Capital Markets, Inc.",
+ "seat": "Trader, Government (bio body: Managing Director), Austin",
+ "kind": "redo",
+ "existing_subject": "Back office to the MBS desk",
+ "to": "pprice@samcocapital.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.samcocapital.com/team-members/phillip-price",
+ "guessed_address": "",
+ "subject": "Back office to the MBS desk",
+ "body": "Hi Phillip,\n\nYou started in back-office operations at Republic Bank Texas, spent five years at Southwest Securities moving from municipal sales and trading into Treasuries, agencies and MBS, and have traded mortgages at SAMCO since 1991.\n\nDoes knowing how a trade settles still shape how you price MBS, or did that edge fade after the first few years?\n\nI'm a Mathematical Finance student at Seton Hall, aiming for a trading seat. Would a Monday, Wednesday or Friday call work for you? I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Began in bank back office, then municipal sales to MBS trading at SAMCO since 1991",
+ "evidence": "Began career in back-office operations at Republic Bank Texas in Dallas; joined SAMCO in 1991, mainly trading mortgage-backed securities (fetched bio, summarized by fetch tool); Mr. Price is a Managing Director at SAMCO Capital Markets and has been working in the securities business since 1985.",
+ "evidence_url": "https://www.samcocapital.com/team-members/phillip-price",
+ "seat_verified_url": "https://www.samcocapital.com/team-members/phillip-price",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0.0,
+  "signal": 59.0,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (stdin artifact)"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,31 @@
+{
+ "id": "ivan-baruch-img-bnp",
+ "name": "Ivan Sirotkin",
+ "firm": "Wells Fargo Securities, LLC",
+ "seat": "Investment Banking Representative (FINRA CRD 8122424), NOT BNP Paribas S&T",
+ "kind": "redo",
+ "existing_subject": "Baruch IMG to BNP: did the fund work matter?",
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "",
+ "subject": "Running Baruch's fund, then Wells Fargo",
+ "body": "Hi Ivan,\n\nYou were vice president and COO of Baruch's Investment Management Group, pitching names like Arthur J. Gallagher for the endowment, and then went to Wells Fargo.\n\nDid running real endowment money help you more in recruiting, or once you were on the job?\n\nI'm a Mathematical Finance student at Seton Hall, working toward a trading seat. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Vice president and COO of Baruch IMG ($1.4M endowment AUM), pitched Arthur J. Gallagher, went to Wells Fargo investment banking",
+ "evidence": "Ivan Sirotkin (BBA, '26) as IMG's current vice president and COO; IMG now handles $1,400,000 in assets under management of Baruch's endowment. (Zicklin article); FINRA BrokerCheck: Wells Fargo Securities, Investment Banking Representative, registered 8/13/2026, no previous employers",
+ "evidence_url": "https://zicklin.baruch.cuny.edu/zicklin_news/meet-the-zicklin-school-prodigies-investing-over-1-million-of-baruchs-endowment/",
+ "seat_verified_url": "https://api.brokercheck.finra.org/search/individual/8122424?hl=true&includePrevious=true&wt=json",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 0.0,
+  "signal": 49.0,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (stdin artifact)"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": "",
+ "note": "Old draft said BNP Paribas S&T; wrong. FINRA shows Wells Fargo Securities IB rep since 2026-08-13, no prior employer; Zicklin says he planned IB at Wells Fargo. CRM file areas/network/contacts/ivan-sirotkin.md (college lane, no email, LinkedIn only). No address verified, so to is empty."
+}

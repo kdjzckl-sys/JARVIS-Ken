@@ -1,0 +1,30 @@
+{
+ "id": "kiernan-mccloskey",
+ "name": "Kiernan McCloskey",
+ "firm": "Chartwell Investment Partners",
+ "seat": "Research Analyst & Trader (Fixed Income)",
+ "kind": "redo",
+ "existing_subject": "Duff & Phelps to Chartwell's bond desk",
+ "to": "Kiernan.M.McCloskey@chartwellip.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.chartwellip.com/about-us/investment-professionals/bio?_=Kiernan.M.McCloskey",
+ "guessed_address": "",
+ "subject": "Real estate advisory to Chartwell's bond desk",
+ "body": "Hi Kiernan,\n\nYou did real estate advisory at Duff & Phelps before joining Chartwell in 2021, and now you research and trade fixed income. What from valuing real estate carries into pricing a bond?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'd like to start on a bond desk. Would a call on a Monday, Wednesday or Friday work? I'll fit around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Duff & Phelps real estate advisory to fixed income trader",
+ "evidence": "Kiernan is a Research Analyst and Trader for Chartwell's Fixed Income strategies. She joined the firm in 2021. Previously, Kiernan was an analyst in the real estate advisory group at Duff & Phelps.",
+ "evidence_url": "https://www.chartwellip.com/about-us/investment-professionals/bio?_=Kiernan.M.McCloskey",
+ "seat_verified_url": "https://www.chartwellip.com/about-us/investment-professionals/bio?_=Kiernan.M.McCloskey",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 59,
+  "fatal": false,
+  "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=67"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "gideon-pell",
+ "name": "Gideon Pell",
+ "firm": "Baruch College, Zicklin School of Business (CUNY)",
+ "seat": "Interim Director, Subotnick Financial Services Center; Lecturer",
+ "kind": "redo",
+ "existing_subject": "Baruch's options data and the Challenge",
+ "to": "Gideon.Pell@baruch.cuny.edu",
+ "email_status": "verified",
+ "email_evidence_url": "https://zicklin.baruch.cuny.edu/faculty-profile/gideon-pell/",
+ "guessed_address": "",
+ "subject": "Imperial maths to enterprise risk",
+ "body": "Hi Professor Pell,\n\nYou studied mathematics at Imperial College London, work in enterprise risk management, and wrote in Forbes about the Wirecard fraud as a risk management lesson for fintech. Where do risk controls most often fail first?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, interested in trading and risk. Could we speak by phone on a Monday, Wednesday or Friday? I'll work around your teaching schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "faculty",
+ "hook": "Imperial maths degree, ERM, Forbes piece on Wirecard",
+ "evidence": "BSc, Mathematics, Imperial College London UK ... Pell, G. A. (2020). Forbes:Wirecard Fraud is Risk Management Lesson for Fintech.",
+ "evidence_url": "https://www.baruch.cuny.edu/profiles/faculty/Gideon-Anthony-Pell",
+ "seat_verified_url": "https://www.baruch.cuny.edu/profiles/faculty/Gideon-Anthony-Pell",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliches flagged. SIGNAL is capped by the known --stdin ANCHOR artifact. Old hook (New York Life CRO / built ERM from scratch) is NOT on either Baruch page and the only link is an unconfirmed MarketScreener listing, so it was dropped. Draft uses only the Baruch profile (degree, ERM expertise, Forbes title). Did not open the Forbes article; the body cites only its listed title. Interim Director confirmed on the SFSC page and the baruch.cuny.edu profile."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

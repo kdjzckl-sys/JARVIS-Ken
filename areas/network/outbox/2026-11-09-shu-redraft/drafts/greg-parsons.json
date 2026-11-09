@@ -1,0 +1,30 @@
+{
+ "id": "greg-parsons",
+ "name": "Greg Parsons",
+ "firm": "CAVU Securities, LLC",
+ "seat": "CEO",
+ "kind": "redo",
+ "existing_subject": "From the Marine Corps to running CAVU",
+ "to": "gparsons@cavusecurities.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.cavusecurities.com/team",
+ "guessed_address": "",
+ "subject": "From the Marine Corps to running CAVU",
+ "body": "Hi Greg,\n\nYou went from Captain in the Marine Corps to McKinsey, and now you're CEO of CAVU Securities. What from the Marine Corps do you still use running a broker-dealer?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Marine captain to McKinsey to CEO",
+ "evidence": "More than 20 years professional experience - CAVU Securities LLC, Semper Capital Management, CP Capital Partners, LP., McKinsey & Company / Captain, United States Marine Corps",
+ "evidence_url": "https://www.cavusecurities.com/team",
+ "seat_verified_url": "https://www.cavusecurities.com/team",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliches flagged. SIGNAL is capped by the known --stdin ANCHOR artifact. Seat and address re-fetched today. Site freshness caveat from CRM stands (footer 2022); did not re-check BrokerCheck. Chronology (Marine Corps before McKinsey) is inferred from page order; body only says 'went from'."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

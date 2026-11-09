@@ -1,0 +1,30 @@
+{
+ "id": "jonathan-d-smith",
+ "name": "Jonathan D. Smith",
+ "firm": "Buckhead Capital Management, LLC",
+ "seat": "the firm's equity trader (page also shows Head Equity Trader & CCO / Portfolio Manager, Research Analyst)",
+ "kind": "redo",
+ "existing_subject": "Deutsche Bank reorgs to Buckhead's desk",
+ "to": "jsmith@buckheadcapital.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.buckheadcapital.com/team/jonathan-smith",
+ "guessed_address": "",
+ "subject": "Invesco managed accounts to Buckhead's desk",
+ "body": "Hi Jonathan,\n\nYou were a senior trader in Invesco's managed accounts group, and now you are Buckhead's equity trader. What does trading for a firm of Buckhead's size ask of you that a big managed accounts desk never did?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Invesco managed accounts senior trader to Buckhead's equity trader",
+ "evidence": "Jonathan serves as the firm's equity trader. Prior to joining Buckhead Capital, he was a senior trader in the Managed Accounts group for Invesco Capital Management.",
+ "evidence_url": "https://www.buckheadcapital.com/team/jonathan-smith",
+ "seat_verified_url": "https://www.buckheadcapital.com/team/jonathan-smith",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 59,
+  "fatal": false,
+  "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=73"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

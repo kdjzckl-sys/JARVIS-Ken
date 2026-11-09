@@ -1,0 +1,30 @@
+{
+ "id": "amy-raymond",
+ "name": "Amy Raymond",
+ "firm": "Cumberland Advisors",
+ "seat": "VP and Senior Fixed Income Trader",
+ "kind": "redo",
+ "existing_subject": "Structuring new-issue maturities",
+ "to": "Amy.Raymond@Cumber.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.cumber.com/team/amy-raymond (CRM-recorded; 11-09 page shows address obfuscated as [email protected], so not re-confirmed today)",
+ "guessed_address": "",
+ "subject": "Structuring new-issue maturities",
+ "body": "Hi Amy,\n\nYou work with broker-dealers to structure customized new-issue maturities, so you get a say in how a bond looks before it exists. How do you decide which maturity a portfolio needs when the dealer is pitching a different one?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond trading desk. Is there a Friday when a call would fit your trading day? I can move around whatever you have.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Custom new-issue maturities with broker-dealers",
+ "evidence": "\"Amy also works with broker-dealers to structure customized new-issue maturities.\"",
+ "evidence_url": "https://www.cumber.com/team/amy-raymond",
+ "seat_verified_url": "https://www.cumber.com/team/amy-raymond",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "Only flag was the known --stdin ANCHOR artifact (no facts on file for stdin); SIGNAL below 60 is that artifact. No FATAL, no CLICHE named."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

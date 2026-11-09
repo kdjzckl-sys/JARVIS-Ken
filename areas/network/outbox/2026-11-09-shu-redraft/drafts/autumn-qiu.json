@@ -1,0 +1,30 @@
+{
+ "id": "autumn-qiu",
+ "name": "Autumn Qiu",
+ "firm": "NW Financial Group LLC",
+ "seat": "Analyst, Public Finance",
+ "kind": "redo",
+ "existing_subject": "Public Finance at NW Financial",
+ "to": "aqiu@nwfinancial.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.nwfinancial.com/about-the-firm/autumn-qiu/",
+ "guessed_address": "",
+ "subject": "Economics to public finance at NW Financial",
+ "body": "Hi Autumn,\n\nYou studied economics at the University of International Business and Economics, then public administration at NYU, and now help municipalities with bond and note financings. What did the public administration side teach you that a pure finance degree would not have?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to end up on a municipal or fixed income desk. Could we talk by phone on a Monday or Wednesday? I'm happy to fit your deal schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Economics degree then NYU public administration into muni financings",
+ "evidence": "Education per her bio page (fetched 2026-11-09): NYU Wagner Master of Public Administration; University of International Business and Economics, School of Banking and Finance, Bachelor of Economics. \"She assists municipalities and public entities with various bond and note financing.\"",
+ "evidence_url": "https://www.nwfinancial.com/about-the-firm/autumn-qiu/",
+ "seat_verified_url": "https://www.nwfinancial.com/about-the-firm/autumn-qiu/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "Only flag was the known --stdin ANCHOR artifact (no facts on file for stdin); SIGNAL below 60 is that artifact. No FATAL, no CLICHE named."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

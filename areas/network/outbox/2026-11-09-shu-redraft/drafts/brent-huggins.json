@@ -1,0 +1,30 @@
+{
+ "id": "brent-huggins",
+ "name": "Brent Huggins",
+ "firm": "PGIM (Direct Lending)",
+ "seat": "Senior Director and Portfolio Manager, Direct Lending",
+ "kind": "redo",
+ "existing_subject": "Energy mezzanine to the Windhill CLO",
+ "to": "brent.huggins@pgim.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.pgim.com/us/en/intermediary/about-us/biographies/investments/brent-huggins.html",
+ "guessed_address": "",
+ "subject": "Energy mezzanine to the Windhill CLO",
+ "body": "Hi Brent,\n\nYou originated and underwrote energy mezzanine deals at PGIM, and now you help oversee the Windhill CLO platform and the private credit BDC. Underwriting one loan and structuring a vehicle that holds a whole book of them seem like different skills. What did you have to learn first?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a credit or bond desk. Would a call on a Monday or Friday work? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Energy mezzanine originator to CLO and BDC oversight",
+ "evidence": "\"Mr. Huggins helps oversee PGIM's Windhill CLO platform, private credit BDC, and fund structuring.\" \"Prior to this role, he worked in PGIM's Energy Mezzanine business\"",
+ "evidence_url": "https://www.pgim.com/us/en/intermediary/about-us/biographies/investments/brent-huggins.html",
+ "seat_verified_url": "https://www.pgim.com/us/en/intermediary/about-us/biographies/investments/brent-huggins.html",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "Only flag was the known --stdin ANCHOR artifact (no facts on file for stdin); SIGNAL below 60 is that artifact. No FATAL, no CLICHE named."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

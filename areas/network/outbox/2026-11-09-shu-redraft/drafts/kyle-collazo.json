@@ -1,0 +1,30 @@
+{
+ "id": "kyle-collazo",
+ "name": "Kyle Collazo",
+ "firm": "Tocqueville Asset Management L.P.",
+ "seat": "Junior Trader",
+ "kind": "redo",
+ "existing_subject": "Rollins to Tocqueville's desk",
+ "to": "kyle.collazo@tocqueville.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://tocqueville.com/people/",
+ "guessed_address": "",
+ "subject": "Rollins to Tocqueville's trading desk",
+ "body": "Hi Kyle,\n\nYou finished at Rollins this year and went straight onto Tocqueville's trading desk. What did you do at Rollins that got a desk to take a chance on you?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and that is the seat I want. Would you be up for a call on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Joined Tocqueville's desk straight out of Rollins in 2026",
+ "evidence": "Kyle Collazo is a Junior Trader at Tocqueville Asset Management. He joined the firm in 2026 following his graduation from Rollins College where he majored in Business Management with a concentration in Finance.",
+ "evidence_url": "https://tocqueville.com/people/",
+ "seat_verified_url": "https://tocqueville.com/people/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 59,
+  "fatal": false,
+  "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=65"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "joe-gomes",
+ "name": "Joe Gomes",
+ "firm": "Noble Capital Markets",
+ "seat": "Senior Generalist Equity Analyst",
+ "kind": "redo",
+ "existing_subject": "A generalist seat on Noble's research page",
+ "to": "jgomes@noblecapitalmarkets.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://noblecapitalmarkets.com/research/",
+ "guessed_address": "",
+ "subject": "Covering the whole market from Noble",
+ "body": "Hi Joe,\n\nYou studied agricultural economics at Cornell and have spent 25 years as a generalist covering small and mid caps, so no sector tells you where to look. How do you decide which names in the whole market earn a model?\n\nI'm a Seton Hall sophomore in Mathematical Finance hoping to start on an equity desk. Would you have time for a call on a Monday, Wednesday or Friday? I'm glad to work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Cornell ag econ to 25 years as small-mid cap generalist",
+ "evidence": "Joe brings over 25 years experience as a Generalist Analyst covering the small-to-mid cap space. ... a BS in Agricultural Economics from Cornell University.",
+ "evidence_url": "https://noblecapitalmarkets.com/research/",
+ "seat_verified_url": "https://noblecapitalmarkets.com/research/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=77"
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

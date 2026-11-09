@@ -1,0 +1,30 @@
+{
+ "id": "hitesh-mittal",
+ "name": "Hitesh Mittal",
+ "firm": "BestEx Research",
+ "seat": "Founder & CEO",
+ "kind": "redo",
+ "existing_subject": "From AQR's trading desk to BestEx",
+ "to": "hitesh@bestexresearch.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://cdn.prod.website-files.com/63c8555b3d6b34a2c0620e39/63f0e37df2b8ff65d623bd7f_BestEx-Research-SEC-NMS-II-Comment-Letter-20200521.pdf",
+ "guessed_address": "",
+ "subject": "Computer science to ITG to BestEx",
+ "body": "Hi Hitesh,\n\nYou studied computer science in India, did an MBA in Finance at NYU, then ran ITG's algorithmic trading business and AQR's global trading strategies before founding BestEx. How did the computer science side shape the execution algorithms you built?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity or electronic trading desk. Could we talk on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Computer science degree to ITG and AQR algos",
+ "evidence": "Hitesh has an MBA in Finance from NYU and a Bachelor of Engineering in Computer Science from JNV University, India.",
+ "evidence_url": "https://www.bestexresearch.com/about",
+ "seat_verified_url": "https://www.bestexresearch.com/about",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliches flagged. SIGNAL is capped by the known --stdin ANCHOR artifact. Seat and bio re-fetched today. Address is the one in the CRM, sourced to BestEx's SEC comment letter PDF (2020); the PDF downloaded but I could not text-search it here, so the address is CRM-recorded, not re-read today. Old subject dropped (AQR-first hook replaced by the degree path)."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

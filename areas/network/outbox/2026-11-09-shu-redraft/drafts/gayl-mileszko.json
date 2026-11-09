@@ -1,0 +1,30 @@
+{
+ "id": "gayl-mileszko",
+ "name": "Gayl A. Mileszko",
+ "firm": "Herbert J. Sims & Co. (HJ Sims), Boca Raton",
+ "seat": "Senior Vice President, Director of Credit Analysis",
+ "kind": "redo",
+ "existing_subject": "Credit analysis at HJ Sims",
+ "to": "gmileszko@hjsims.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://hjsims.com/team/gayl-mileszko/",
+ "guessed_address": "",
+ "subject": "Appropriations to credit analysis at HJ Sims",
+ "body": "Hi Gayl,\n\nYou went from the House Appropriations Committee and Governor Romney's cabinet into Tucker Anthony, and now direct credit analysis for HJ Sims. What from government work shows up in how you read a credit today?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond desk. Could we talk on a Monday, Wednesday or Friday? I'm on Eastern time, so I'll fit your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "House Appropriations and Romney cabinet to credit analysis",
+ "evidence": "She served in the cabinet of Massachusetts Governor Mitt Romney, in his executive office as chief of staff for legislative affairs and as director of public affairs... Gayl began her career in Washington on the staff of the U.S. House Appropriations Committee",
+ "evidence_url": "https://hjsims.com/team/gayl-mileszko/",
+ "seat_verified_url": "https://hjsims.com/team/gayl-mileszko/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliches flagged. SIGNAL is capped by the known --stdin ANCHOR artifact. Seat and Cloudflare-protected mailto re-fetched today (decoded gmileszko@hjsims.com)."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

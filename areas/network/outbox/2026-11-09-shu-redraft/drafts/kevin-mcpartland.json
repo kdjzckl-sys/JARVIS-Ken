@@ -1,0 +1,30 @@
+{
+ "id": "kevin-mcpartland",
+ "name": "Kevin McPartland",
+ "firm": "Coalition Greenwich",
+ "seat": "Head of Research for Market Structure & Technology",
+ "kind": "redo",
+ "existing_subject": "Market structure research at Coalition Greenwich",
+ "to": "kevin@kevinonthestreet.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://kevinonthestreet.com/",
+ "guessed_address": "",
+ "subject": "Computer science to market structure research",
+ "body": "Hi Kevin,\n\nYou studied computer science at RPI and ended up testifying on Dodd-Frank before the Senate Banking Committee. How has a computer science background changed the way you read a market structure rule?\n\nI'm a Mathematical Finance sophomore at Seton Hall hoping to start on a trading desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "RPI computer science degree to Senate testimony on Dodd-Frank",
+ "evidence": "(fetched, bio paraphrased by fetch tool) Bachelor of Science in Computer Science from Rensselaer Polytechnic Institute; testified on the Dodd-Frank Act before the U.S. Senate Banking Committee in 2011",
+ "evidence_url": "https://www.greenwich.com/member/kevin-mcpartland",
+ "seat_verified_url": "https://www.greenwich.com/member/kevin-mcpartland",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 59,
+  "fatal": false,
+  "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=67"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

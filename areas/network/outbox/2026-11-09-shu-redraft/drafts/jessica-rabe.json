@@ -1,0 +1,30 @@
+{
+ "id": "jessica-rabe",
+ "name": "Jessica Rabe",
+ "firm": "DataTrek Research",
+ "seat": "Co-Founder",
+ "kind": "redo",
+ "existing_subject": "A research desk at 19",
+ "to": "jessica@datatrekresearch.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://datatrekresearch.com/about/",
+ "guessed_address": "",
+ "subject": "A research desk at 19",
+ "body": "Hi Jessica,\n\nYou started as a research associate at a New York brokerage at 19, went on to Convergex, and now write DataTrek's Morning Briefing with Nick Colas. What did that first desk expect of you that school had not prepared you for?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to work on a research, sales or trading desk. Would you be open to a call on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Started as brokerage research associate at 19",
+ "evidence": "Jessica started her career on Wall Street working as a research associate for a NYC brokerage firm when she was 19.",
+ "evidence_url": "https://datatrekresearch.com/about/",
+ "seat_verified_url": "https://datatrekresearch.com/about/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "No cliches flagged. SIGNAL is capped by the known --stdin ANCHOR artifact. Seat and address both printed on the about page today. CRM said no individual email on the page; it is there. Old '13,000 feet' headline is not on the page and was not used."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

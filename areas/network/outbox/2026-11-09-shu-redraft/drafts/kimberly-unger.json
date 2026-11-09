@@ -1,0 +1,30 @@
+{
+ "id": "kimberly-unger",
+ "name": "Kimberly Unger",
+ "firm": "Security Traders Association of New York (STANY)",
+ "seat": "Chief Executive Officer (CEO since 2011; Executive Director from 1996)",
+ "kind": "redo",
+ "existing_subject": "STANY and students learning the trading desk",
+ "to": "kimu@stany.org",
+ "email_status": "verified",
+ "email_evidence_url": "https://stany.org/contact.php",
+ "guessed_address": "",
+ "subject": "From NASD to leading STANY",
+ "body": "Hi Kimberly,\n\nYou went from senior regional attorney at NASD to running STANY, first as executive director from 1996 and as CEO since 2011. What did working on the regulatory side teach you about the people who trade for a living?\n\nI'm a Mathematical Finance sophomore at Seton Hall who wants to start on a trading desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "NASD regional attorney to running STANY since 1996",
+ "evidence": "(fetched, bio paraphrased by fetch tool) Kim has led STANY as Chief Executive Officer since 2011, after serving as Executive Director from 1996 ... most recently as Senior Regional Attorney in NASD's District 10 office. Exact: 'Kimberly Unger has served as Chief Executive Officer of the Security Traders Association of New York (STANY) since 2011.'",
+ "evidence_url": "https://stany.org/board",
+ "seat_verified_url": "https://stany.org/board",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "Old Human UPtions hook DROPPED: the Human UPtions about page fetched today does not mention Unger or a school list. Address decoded from Cloudflare cfemail on stany.org/contact.php. scorer: ANCHOR line ignored (stdin artifact).  words=75"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

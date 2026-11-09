@@ -1,0 +1,30 @@
+{
+ "id": "gracie-c-matsuda",
+ "name": "Gracie C. Matsuda",
+ "firm": "Clifford Swan Investment Counsel, Pasadena",
+ "seat": "Fixed Income Trader",
+ "kind": "redo",
+ "existing_subject": "Twenty years on Clifford Swan's bond desk",
+ "to": "gmatsuda@cliffordswan.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://cliffordswan.com/people/gracie-c-matsuda/",
+ "guessed_address": "",
+ "subject": "Twenty years on Clifford Swan's bond desk",
+ "body": "Hi Gracie,\n\nYou've traded fixed income at Clifford Swan since 2006, after Bank of America Capital Management, Security Pacific, City National Bank and Bateman Eichler. Which of those desks taught you the most about trading bonds?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and fixed income is the market I most want to trade. Could we talk on a Monday, Wednesday or Friday? I'm on Eastern time, so I'll work around yours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Four prior desks before Clifford Swan since 2006",
+ "evidence": "Gracie joined Clifford Swan in 2006 and serves as a Fixed Income Trader. Prior to this role, she gained extensive experience in the financial industry at Bank of America Capital Management, Security Pacific Investments, City National Bank, and Bateman Eichler, Hill Richards, Inc.",
+ "evidence_url": "https://cliffordswan.com/people/gracie-c-matsuda/",
+ "seat_verified_url": "https://cliffordswan.com/people/gracie-c-matsuda/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5,
+  "signal": 59,
+  "fatal": false,
+  "notes": "No cliches flagged. SIGNAL is capped by the known --stdin ANCHOR artifact. Seat and address re-fetched today (raw HTML shows gmatsuda@; the stray E in the summarizer was a label)."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

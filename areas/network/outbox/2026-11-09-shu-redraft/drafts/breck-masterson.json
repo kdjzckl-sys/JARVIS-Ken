@@ -1,0 +1,30 @@
+{
+ "id": "breck-masterson",
+ "name": "John B. Masterson",
+ "firm": "Bradley, Foster & Sargent, Inc.",
+ "seat": "Securities Trader",
+ "kind": "redo",
+ "existing_subject": "Risk fund accounting to the trading desk",
+ "to": "jmasterson@bfsinvest.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.bfsinvest.com/team/john-b-masterson",
+ "guessed_address": "",
+ "subject": "Fund accounting, research, then trading",
+ "body": "Hi Breck,\n\nYou began as a risk fund accounting manager at JP Morgan, then ran research at Professional Planning Group, and now you trade equities, fixed income and funds in Hartford. Most traders come up through one door. What from the accounting and research years still shows up in how you trade?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading desk. Could we talk by phone on a Monday or Wednesday? I'm flexible around your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Fund accounting then research director then trader",
+ "evidence": "\"joined the firm from Professional Planning Group, where he was Director of Research.\" Earlier JP Morgan Risk Fund Accounting Manager (11-09 fetch; CRM verbatim)",
+ "evidence_url": "https://www.bfsinvest.com/team/john-b-masterson",
+ "seat_verified_url": "https://www.bfsinvest.com/team/john-b-masterson",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "Only flag was the known --stdin ANCHOR artifact (no facts on file for stdin); SIGNAL below 60 is that artifact. No FATAL, no CLICHE named."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

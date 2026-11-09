@@ -1,0 +1,30 @@
+{
+ "id": "keener-billups",
+ "name": "Keener Billups",
+ "firm": "Wiley Bros.-Aintree Capital (a division of &Partners, LLC)",
+ "seat": "Managing Director, Municipal Bond Department",
+ "kind": "redo",
+ "existing_subject": "Tennessee muni desk question",
+ "to": "kbillups@wileybros.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.wileybros.com/municipal-bonds/contact-municipal-bond-team/",
+ "guessed_address": "",
+ "subject": "Tennessee utility bonds at Wiley Bros.",
+ "body": "Hi Keener,\n\nWiley Bros. has been in the Tennessee market for more than eighty years and is one of the state's larger utility bond underwriters. When a utility district comes to your desk, what decides whether you price it or pass?\n\nI'm a Mathematical Finance sophomore at Seton Hall and I want to start on a municipal bond desk. Could we set up a call on a Monday, Wednesday or Friday? I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Firm underwrites Tennessee utility bonds 80+ years",
+ "evidence": "'over 80 years of presence in the Tennessee securities' market' ... 'one of the largest utility municipal bond underwriters in the state of Tennessee' (no personal bio exists on the page)",
+ "evidence_url": "https://www.wileybros.com/about-us/",
+ "seat_verified_url": "https://www.wileybros.com/municipal-bonds/contact-municipal-bond-team/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "No personal bio on any first-party page; hook is the desk/firm, not his path. scorer: ANCHOR line ignored (stdin artifact).  words=75"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

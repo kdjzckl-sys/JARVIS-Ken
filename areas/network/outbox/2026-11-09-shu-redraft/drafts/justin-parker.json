@@ -1,0 +1,30 @@
+{
+ "id": "justin-parker",
+ "name": "Justin Parker",
+ "firm": "Davenport & Company LLC",
+ "seat": "Associate Vice President",
+ "kind": "redo",
+ "existing_subject": "MicroVentures to municipal bonds",
+ "to": "jparker@investdavenport.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.investdavenport.com/capital-markets/fixed-income/professionals/",
+ "guessed_address": "",
+ "subject": "From a startup to Davenport's muni desk",
+ "body": "Hi Justin,\n\nYou started at MicroVentures, a venture startup in Austin, and since 2019 you've traded and underwritten municipal bonds at Davenport. What from the startup side still shows up in how you handle a muni deal?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'd like to start on a fixed income desk. Is there a Monday, Wednesday or Friday when a call would suit you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Began at an Austin venture startup, now trades munis",
+ "evidence": "joined Davenport in 2019. He focuses on trading and underwriting municipal bonds. ... he began his career at MicroVentures, a venture capital and private equity startup in Austin, TX.",
+ "evidence_url": "https://www.investdavenport.com/capital-markets/fixed-income/professionals/",
+ "seat_verified_url": "https://www.investdavenport.com/capital-markets/fixed-income/professionals/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 59,
+  "fatal": false,
+  "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=74"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "tyler-jaglowski",
+ "name": "Tyler Jaglowski",
+ "firm": "Becker Capital Management, Inc.",
+ "seat": "Director (fixed income trader and analyst)",
+ "kind": "redo",
+ "existing_subject": "Credit trading to Becker's fixed income desk",
+ "to": "tjaglowski@beckercap.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.beckercap.com/about/people/tyler-jaglowski/",
+ "guessed_address": "",
+ "subject": "Credit trading to Becker",
+ "body": "Hi Tyler,\n\nYou were a credit trader at a specialty fixed income firm, then joined Becker in 2025 as both a trader and an analyst working with the investment team.\n\nWhat changed when you started trading alongside the people who make the investment decisions?\n\nI'm a Mathematical Finance student at Seton Hall aiming for a fixed income trading seat. Could we set up a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Credit trader at a specialty fixed income firm, joined Becker in 2025 as both trader and analyst",
+ "evidence": "Tyler is a fixed income trader and analyst, working closely with the investment team. Prior to his role at Becker Capital, he was a credit trader at a specialty fixed income investment firm. Tyler joined Becker Capital in 2025",
+ "evidence_url": "https://www.beckercap.com/about/people/tyler-jaglowski/",
+ "seat_verified_url": "https://www.beckercap.com/about/people/tyler-jaglowski/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0.0,
+  "signal": 59.0,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (stdin artifact)"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

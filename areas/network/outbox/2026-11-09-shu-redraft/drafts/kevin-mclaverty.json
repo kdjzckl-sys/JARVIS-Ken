@@ -1,0 +1,30 @@
+{
+ "id": "kevin-mclaverty",
+ "name": "Kevin McLaverty",
+ "firm": "Penserra Securities",
+ "seat": "Managing Director, Global Equity Trading",
+ "kind": "redo",
+ "existing_subject": "Susquehanna to Penserra's agency desk",
+ "to": "kevin.mclaverty@penserra.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://penserra.com/services/equity-trading/",
+ "guessed_address": "",
+ "subject": "Susquehanna to Penserra's agency desk",
+ "body": "Hi Kevin,\n\nYou traded special situations and structured products at Susquehanna, and now you run global equity trading at an agency-only broker. What does running an agency desk ask of you that those roles did not?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming for an equity trading desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "SIG special situations to head of agency equity trading",
+ "evidence": "(fetched, bio paraphrased by fetch tool) worked at Selia Securities and Susquehanna International Group, specializing in special situations and structured products; took leadership of global equity and sales trading in mid-2023 (CRM quote: 'Kevin was named Head of Global Equity and Sales trading in July 2023.')",
+ "evidence_url": "https://penserra.com/values/leadership/",
+ "seat_verified_url": "https://penserra.com/values/leadership/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 59,
+  "fatal": false,
+  "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=68"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

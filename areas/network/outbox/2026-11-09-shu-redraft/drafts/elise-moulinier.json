@@ -1,0 +1,30 @@
+{
+ "id": "elise-moulinier",
+ "name": "Elise Moulinier",
+ "firm": "PGIM (Direct Lending, private credit platform), Paris",
+ "seat": "Executive Director, Direct Lending",
+ "kind": "redo",
+ "existing_subject": "From HSBC to direct lending at PGIM",
+ "to": "elise.moulinier@pgim.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.pgim.com/us/en/institutional/about/biographies/private-capital/elise-moulinier.html",
+ "guessed_address": "",
+ "subject": "From HSBC to direct lending at PGIM",
+ "body": "Hi Elise,\n\nYou spent over a decade at HSBC in France, from corporate and investment banking into middle-market leveraged finance, then moved to the lender's side at Allianz Global Investors and PGIM. What changed most about how you look at a deal once you were the one holding the loan?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, weighing sell side against buy side credit. Could we speak on a Monday, Wednesday or Friday morning, New York time? I'll work around Paris hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "HSBC leveraged finance to lender at PGIM",
+ "evidence": "Prior to that, Elise spent over a decade at HSBC in France in various roles, ranging from corporate and investment banking to middle-market leveraged finance.",
+ "evidence_url": "https://www.pgim.com/us/en/institutional/about/biographies/private-capital/elise-moulinier.html",
+ "seat_verified_url": "https://www.pgim.com/us/en/institutional/about/biographies/private-capital/elise-moulinier.html",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliches flagged. SIGNAL is capped by the known --stdin ANCHOR artifact. Seat and mailto re-read from raw HTML today (page modified 2026-06-11). Florence Chan is a second PGIM door in this same batch."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

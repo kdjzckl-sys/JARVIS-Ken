@@ -1,0 +1,30 @@
+{
+ "id": "connor-gobble",
+ "name": "Connor Gobble",
+ "firm": "AAM (Asset Allocation & Management Company, LLC), Chicago",
+ "seat": "Corporate Bond Trader",
+ "kind": "redo",
+ "existing_subject": "Corporate bond trading at AAM",
+ "to": "connor.gobble@aamcompany.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://aamcompany.com/team/connor-gobble-cfa/",
+ "guessed_address": "",
+ "subject": "Nationwide's credit desk to AAM",
+ "body": "Hi Connor,\n\nYou supported the cash credit trading desk at Nationwide and now trade corporate bonds at AAM. What is different about trading at AAM compared with supporting that desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond trading desk. Could we talk by phone on a Monday, Wednesday or Friday? I'll work around your trading day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Nationwide cash credit desk to AAM trader",
+ "evidence": "Prior to joining AAM, Connor supported the cash credit trading desk at Nationwide",
+ "evidence_url": "https://aamcompany.com/team/connor-gobble-cfa/",
+ "seat_verified_url": "https://aamcompany.com/team/connor-gobble-cfa/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliches flagged. SIGNAL is capped by the known --stdin ANCHOR artifact. Seat and address re-fetched today. AAM is majority-owned via Securian (CRM parent flag, Kenneth's call). Omitted Nationwide's $140B figure (not his)."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

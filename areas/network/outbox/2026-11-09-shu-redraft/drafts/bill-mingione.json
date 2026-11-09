@@ -1,0 +1,30 @@
+{
+ "id": "bill-mingione",
+ "name": "Bill Mingione",
+ "firm": "Bancroft Capital LLC",
+ "seat": "Managing Director, Capital Markets",
+ "kind": "redo",
+ "existing_subject": "Fidelity's trading desk to Bancroft",
+ "to": "BMingione@Bancroft4Vets.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.bancroft4vets.com/team-member/bill-mingione/",
+ "guessed_address": "",
+ "subject": "Fidelity's equity desk to Bancroft",
+ "body": "Hi Bill,\n\nYou spent about ten years at Fidelity and rose to Vice President of equity trading, then moved to the sell side and ended up overseeing the equity group at Drexel Hamilton. What did you see from the buy side desk that only made sense once you were the one selling?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading or sales desk. Could we speak by phone on a Wednesday or Friday? I'll adjust to your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Fidelity equity trading VP to sell side sales",
+ "evidence": "\"quickly ascended to Vice President of the Equity Trading division\"; Drexel Hamilton (2012) Institutional Research Salesman who later rose to oversee the equity group",
+ "evidence_url": "https://www.bancroft4vets.com/team-member/bill-mingione/",
+ "seat_verified_url": "https://www.bancroft4vets.com/team-member/bill-mingione/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "Only flag was the known --stdin ANCHOR artifact (no facts on file for stdin); SIGNAL below 60 is that artifact. No FATAL, no CLICHE named."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

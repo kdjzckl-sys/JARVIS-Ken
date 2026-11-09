@@ -1,0 +1,30 @@
+{
+ "id": "sander-gerber",
+ "name": "Sander Gerber",
+ "firm": "Hudson Bay Capital Management LP",
+ "seat": "Managing Partner, Chief Executive Officer & Chief Investment Officer",
+ "kind": "redo",
+ "existing_subject": "Options market making to the Gerber Statistic",
+ "to": "sgerber@hudsonbaycapital.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://cdn.prod.website-files.com/69d7ea95a65997dec59d0f36/69e6adbd09ed2c34add8d78f_file.pdf",
+ "guessed_address": "",
+ "subject": "Options market making to the Gerber Statistic",
+ "body": "Hi Sander,\n\nYou started as an equity options market maker on the American Stock Exchange in 1991, and in 2008 you developed the Gerber Statistic, which Harry Markowitz accepted as complementary to his own work.\n\nDid the market making floor give you the idea for measuring co-movement differently, or did it come later from the portfolio side?\n\nI'm a Mathematical Finance student at Seton Hall and I'd like to start on an options or volatility desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Began as AMEX options market maker, later developed the Gerber Statistic accepted by Markowitz",
+ "evidence": "In 2008, Mr. Gerber developed the Gerber Statistic, which was accepted as an innovation complementary to his own work. / working as an equity options market maker.",
+ "evidence_url": "https://www.hudsonbaycapital.com/team/sander-r-gerber",
+ "seat_verified_url": "https://www.hudsonbaycapital.com/team/sander-r-gerber",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0.0,
+  "signal": 59.0,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (stdin artifact)"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

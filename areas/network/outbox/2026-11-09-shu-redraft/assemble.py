@@ -34,6 +34,12 @@ BANNED = [r"I hope this (email )?finds you", r"quick call", r"\b1[05] ?min", r"p
 KIND_ORDER = {"redo": 0, "redo-followup": 1, "new": 2}
 
 
+def strip_signoff(body: str) -> str:
+    """The sign-off is identical by design, like the compliance footer human_voice strips; it is not boilerplate."""
+    b = body.rstrip()
+    return b[: -len(SIGNOFF)].rstrip() if b.endswith(SIGNOFF) else b
+
+
 def words(body: str) -> int:
     core = body.split("Best regards,")[0]
     return len(re.findall(r"[A-Za-z0-9']+", core))
@@ -44,11 +50,15 @@ def structural(d: dict) -> list[str]:
     body = d.get("body", "")
     if not body.rstrip().endswith(SIGNOFF):
         out.append("sign-off is not the exact block")
-    first = body.split("\n", 2)
-    opener = first[2] if len(first) > 2 else ""
+    # the opener = the first paragraph after the greeting; "^" patterns apply to it alone
+    paras = [x for x in re.split(r"\n\s*\n", body) if x.strip()]
+    opener = paras[1] if len(paras) > 1 else ""
     for pat in BANNED:
-        target = opener if pat.startswith("^") else body
-        if re.search(pat, target, re.M):
+        if pat.startswith("^"):
+            hit = re.search(pat, opener)
+        else:
+            hit = re.search(pat, strip_signoff(body), re.M)
+        if hit:
             out.append("banned pattern: %s" % pat)
     n = words(body)
     lo, hi = (12, 80) if d.get("kind") == "redo-followup" else (45, 125)
@@ -80,7 +90,7 @@ def main() -> int:
             print("BAD JSON", p, e)
     live = [d for d in drafts if not d.get("skip")]
     skipped = [d for d in drafts if d.get("skip")]
-    shares = hv.batch_boilerplate([d.get("body", "") for d in live])
+    shares = hv.batch_boilerplate([strip_signoff(d.get("body", "")) for d in live])
     loaded = set()
     lp = HERE / "loaded.jsonl"
     if lp.exists():

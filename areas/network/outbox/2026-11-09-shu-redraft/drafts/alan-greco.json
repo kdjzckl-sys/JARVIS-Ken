@@ -1,0 +1,30 @@
+{
+ "id": "alan-greco",
+ "name": "Alan Greco",
+ "firm": "Samuel A. Ramirez & Co., Inc.",
+ "seat": "Head of Municipal Institutional Sales and Trading",
+ "kind": "redo",
+ "existing_subject": "Taxable munis at Ramirez",
+ "to": "alan.greco@ramirezco.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.ramirezco.com/FixedIncome",
+ "guessed_address": "",
+ "subject": "Taxable munis at Ramirez",
+ "body": "Hi Alan,\n\nYou told The Bond Buyer in 2022 that Ramirez had \"a big following with accounts in taxable munis.\" A following like that takes years to earn. What makes a taxable muni account stay with one desk instead of shopping every trade?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a fixed income trading or sales desk. Could we talk by phone on a Monday, Wednesday or Friday? I'll work around the trading day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Taxable muni client following (2022 Bond Buyer quote)",
+ "evidence": "\"we have established a big following with accounts in taxable munis\"",
+ "evidence_url": "https://bondbuyer.com/news/ramirez-co-gains-veteran-trader",
+ "seat_verified_url": "https://www.ramirezco.com/FixedIncome (read first-party 2026-10-22 per CRM; returned HTTP 403 on 2026-11-09 fetch and curl, so not re-read today)",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "Only flag was the known --stdin ANCHOR artifact (no facts on file for stdin); SIGNAL below 60 is that artifact. No FATAL, no CLICHE named."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

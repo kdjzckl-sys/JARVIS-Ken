@@ -1,0 +1,30 @@
+{
+ "id": "dan-davis",
+ "name": "Dan Davis",
+ "firm": "CastleOak Securities, L.P.",
+ "seat": "Managing Director, Head of Fixed Income",
+ "kind": "redo",
+ "existing_subject": "Agencies and money markets at CastleOak",
+ "to": "ddavis@castleoaklp.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.castleoaklp.com/team/dan-davis",
+ "guessed_address": "",
+ "subject": "Money market trader to head of fixed income",
+ "body": "Hi Dan,\n\nYou started as a money market trader at First Interstate, ran fixed income trading at US Bank, and now head fixed income at CastleOak while still trading agencies and supras yourself. Why keep trading instead of only managing the desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to work on a fixed income desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "First Interstate money market trader to head of fixed income, still trading",
+ "evidence": "Prior to Seattle-Northwest, Mr. Davis was the Northwest Region Sales Manager for BA Securities, the Fixed Income Trading Manager for US Bank, and a Money Market Trader for First Interstate Bank.",
+ "evidence_url": "https://www.castleoaklp.com/team/dan-davis",
+ "seat_verified_url": "https://www.castleoaklp.com/team/dan-davis",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliches flagged. SIGNAL is capped by the known --stdin ANCHOR artifact. Address is in the page's JSON-LD Person block (found in raw HTML today); not in visible text, where only info@ shows. Second CastleOak person is in another batch."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "joseph-saluzzi",
+ "name": "Joseph Saluzzi",
+ "firm": "Themis Trading LLC",
+ "seat": "Partner & Co-Founder; head of Equity Market Structure Research; co-head of Equity Trading",
+ "kind": "redo",
+ "existing_subject": "Instinet to Themis",
+ "to": "jsaluzzi@ThemisTrading.com",
+ "email_status": "verified",
+ "email_evidence_url": "http://www.themistrading.com/management",
+ "guessed_address": "",
+ "subject": "From Instinet's desk to Broken Markets",
+ "body": "Hi Joseph,\n\nYou spent more than nine years running equity sales and trading for institutional accounts at Instinet, then co-wrote Broken Markets. What did you see from the desk that you could not leave alone?\n\nI'm a Mathematical Finance sophomore at Seton Hall and I want to start on an equity trading desk, so how markets are built is the part I most want to understand. Would a call on a Monday, Wednesday or Friday work? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Instinet equity sales and trading head who co-wrote Broken Markets",
+ "evidence": "(fetched page, bio paraphrased by fetch tool) headed equity sales and trading for major institutional accounts at Instinet for more than 9 years; co-authored Broken Markets",
+ "evidence_url": "http://www.themistrading.com/management",
+ "seat_verified_url": "http://www.themistrading.com/management",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 59,
+  "fatal": false,
+  "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=81"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

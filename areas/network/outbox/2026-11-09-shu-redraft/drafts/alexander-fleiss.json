@@ -1,0 +1,30 @@
+{
+ "id": "alexander-fleiss",
+ "name": "Alexander Fleiss",
+ "firm": "Rebellion Research",
+ "seat": "CEO, Chairman & Co-Founder (page also says Chairman and CIO of Rebellion Research Partners)",
+ "kind": "redo",
+ "existing_subject": "Machine learning at Rebellion Research",
+ "to": "alex@rebellionresearch.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.rebellionresearch.com/",
+ "guessed_address": "",
+ "subject": "Rebellion's think tank and the fund",
+ "body": "Hi Alex,\n\nRebellion Research calls itself a machine learning think tank, an AI financial advisor and a hedge fund all at once. When an idea comes out of the think tank side, what has to be true before it gets real money on the fund side?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading desk that leans quantitative. Would you be open to a call on a Monday or Wednesday? I'll fit whatever your calendar allows.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Think tank, advisor and hedge fund under one roof",
+ "evidence": "\"Rebellion Research is a global machine learning think tank, artificial intelligence financial advisor & hedge fund.\"",
+ "evidence_url": "https://www.rebellionresearch.com/",
+ "seat_verified_url": "https://www.rebellionresearch.com/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "Only flag was the known --stdin ANCHOR artifact (no facts on file for stdin); SIGNAL below 60 is that artifact. No FATAL, no CLICHE named."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

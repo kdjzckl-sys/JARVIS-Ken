@@ -1,0 +1,30 @@
+{
+ "id": "christopher-gerne",
+ "name": "Christopher Gerne",
+ "firm": "Hudson Edge Investment Partners",
+ "seat": "Senior Portfolio Manager, Fixed Income",
+ "kind": "redo",
+ "existing_subject": "Short duration credit at Hudson Edge",
+ "to": "cgerne@hudsonedgeip.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://hudsonedgeip.com/christopher-gerne",
+ "guessed_address": "",
+ "subject": "Short Duration at Hudson Edge: one credit question",
+ "body": "Hi Chris,\n\nOn the Short Duration strategy at Hudson Edge, you pick the credits, do the research and handle the trading yourself. When a bond looks cheap on credit but the market for it is thin, which call wins?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a fixed income desk. You're across the river in Jersey City. Could we talk by phone on a Monday or Wednesday? I'll work around your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "One seat covering credit research and trade execution",
+ "evidence": "\"a senior Portfolio Manager on Hudson Edge Investment Partners' Short Duration Fixed Income strategy\"; responsible for security selection, credit research, trading execution, and portfolio implementation",
+ "evidence_url": "https://hudsonedgeip.com/christopher-gerne",
+ "seat_verified_url": "https://hudsonedgeip.com/christopher-gerne",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5,
+  "signal": 49,
+  "fatal": false,
+  "notes": "Only flag was the known --stdin ANCHOR artifact (no facts on file for stdin); SIGNAL below 60 is that artifact. No FATAL, no CLICHE named."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "florence-chan",
+ "name": "Florence Chan",
+ "firm": "PGIM Fixed Income",
+ "seat": "Executive Director, Securitized Products",
+ "kind": "redo",
+ "existing_subject": "Actuarial program to securitized research",
+ "to": "florence.s.chan@pgim.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/florence-chan.html",
+ "guessed_address": "",
+ "subject": "Actuarial program to securitized research",
+ "body": "Hi Florence,\n\nYou joined PGIM Fixed Income's Securitized Products team in 2006 after two years in Prudential's Actuarial Leadership Development Program, and now lead global credit research on non-US securitized assets. How much of the actuarial training still shows up when you underwrite an ABS or CMBS deal?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start in credit. Would you be open to a call on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Actuarial program to global securitized research lead",
+ "evidence": "She joined the Securitized Products team in 2006 after two years in Prudential's Actuarial Leadership Development Program.",
+ "evidence_url": "https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/florence-chan.html",
+ "seat_verified_url": "https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/florence-chan.html",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "No cliches flagged. SIGNAL is capped by the known --stdin ANCHOR artifact. Seat and mailto (middle initial) re-read from raw HTML today. Elise Moulinier is a second PGIM door in this batch."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

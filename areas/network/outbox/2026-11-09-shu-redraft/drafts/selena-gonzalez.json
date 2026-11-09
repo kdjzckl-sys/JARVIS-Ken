@@ -1,0 +1,30 @@
+{
+ "id": "selena-gonzalez",
+ "name": "Selena Gonzalez",
+ "firm": "Eagle Global Advisors",
+ "seat": "Head Trader (trading and trade settlement teams)",
+ "kind": "redo",
+ "existing_subject": "Equity trader to head trader",
+ "to": "sgonzalez@eagleglobal.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.eagleglobal.com/about-us/",
+ "guessed_address": "",
+ "subject": "Running trading and settlement at Eagle",
+ "body": "Hi Selena,\n\nYou moved from trading equities at Piedra Capital to head trader at Eagle, where you now run both the trading and trade settlement teams.\n\nHow did owning settlement change the way you think about a trade?\n\nI'm a Mathematical Finance student at Seton Hall and I want to start on an equity trading desk. Could we talk by phone on a Monday, Wednesday or Friday afternoon? I'll adapt to your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Equity trader at Piedra Capital, now head trader overseeing trading and trade settlement",
+ "evidence": "Head Trader at Eagle Global Advisors, overseeing the trading and trade settlement teams; previously an equity trader at Piedra Capital and Enron Corp. Over 20 years of financial services experience. (fetch summary of page)",
+ "evidence_url": "https://www.eagleglobal.com/about-us/",
+ "seat_verified_url": "https://www.eagleglobal.com/about-us/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2.0,
+  "signal": 49.0,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (stdin artifact)"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

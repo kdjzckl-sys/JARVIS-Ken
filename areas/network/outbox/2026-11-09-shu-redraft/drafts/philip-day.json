@@ -1,0 +1,30 @@
+{
+ "id": "philip-day",
+ "name": "Philip Day",
+ "firm": "Sound Point Capital Management",
+ "seat": "Head Trader, Performing Credit and CLO platform",
+ "kind": "redo",
+ "existing_subject": "Head trader on Sound Point's CLO platform",
+ "to": "pday@soundpointcap.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.soundpointcap.com/biography/philip-day",
+ "guessed_address": "",
+ "subject": "Criminology and law to head trader",
+ "body": "Hi Philip,\n\nYou studied criminology and law at Marquette, traded high yield at Gleacher NatWest and RBC, ran the distressed book at Hudson Bay, and now head trading on Sound Point's performing credit and CLO platform.\n\nDid the criminology and law background change how you read counterparties and risk, or was trading its own track from the start?\n\nI'm a Seton Hall student in Mathematical Finance and I want to start on a credit or bond trading desk. Could we set up a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Marquette criminology and law degree, then high yield and distressed trading",
+ "evidence": "Mr. Day earned a B.A. in Criminology & Law from Marquette University. / Mr. Day was a high-yield trader from 1998-2005 at Gleacher NatWest and RBC Capital Markets.",
+ "evidence_url": "https://www.soundpointcap.com/biography/philip-day",
+ "seat_verified_url": "https://www.soundpointcap.com/biography/philip-day",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0.0,
+  "signal": 49.0,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (stdin artifact)"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

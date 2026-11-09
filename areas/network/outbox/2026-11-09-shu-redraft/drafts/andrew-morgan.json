@@ -1,0 +1,30 @@
+{
+ "id": "andrew-morgan",
+ "name": "Andrew Morgan",
+ "firm": "Chevy Chase Trust Company",
+ "seat": "Assistant Vice President, Fixed Income Associate (Fixed Income Trader)",
+ "kind": "redo",
+ "existing_subject": "Fannie Mae to Chevy Chase Trust",
+ "to": "amorgan@chevychasetrust.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://chevychasetrust.com/people/andrew-morgan/",
+ "guessed_address": "",
+ "subject": "Fannie Mae mortgage trading to Chevy Chase",
+ "body": "Hi Andrew,\n\nYou traded residential mortgage-backed securities at Fannie Mae and now trade fixed income at Chevy Chase Trust. Those are very different jobs. What did you have to learn again about risk when you moved to the trust side?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond desk. Would you have time for a call on a Monday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Fannie Mae RMBS trader to trust fixed income",
+ "evidence": "\"Prior to joining Chevy Chase Trust, he worked for Fannie Mae as a residential mortgage-backed securities trader.\"",
+ "evidence_url": "https://chevychasetrust.com/people/andrew-morgan/",
+ "seat_verified_url": "https://chevychasetrust.com/people/andrew-morgan/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "Only flag was the known --stdin ANCHOR artifact (no facts on file for stdin); SIGNAL below 60 is that artifact. No FATAL, no CLICHE named."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

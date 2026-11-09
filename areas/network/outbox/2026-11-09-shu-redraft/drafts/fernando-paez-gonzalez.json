@@ -1,0 +1,30 @@
+{
+ "id": "fernando-paez-gonzalez",
+ "name": "Fernando Paez Gonzalez",
+ "firm": "BBVA (Global Markets Strategy)",
+ "seat": "FX Senior Analyst, G10 FX Strategy",
+ "kind": "redo",
+ "existing_subject": "Deloitte hedging to BBVA FX strategy",
+ "to": "fernando.paez@bbva.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.bbvamarketstrategy.com/who-we-are/",
+ "guessed_address": "",
+ "subject": "Deloitte hedging to BBVA FX strategy",
+ "body": "Hi Fernando,\n\nYou spent years in hedging advisory and derivatives valuation on Deloitte's Corporate Treasury Advisory team before moving to G10 FX strategy at BBVA. Did seeing the hedge from the client's side change how you write the Global FX Daily?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to work on an FX or rates desk. Could we talk on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Deloitte hedging advisory to G10 FX strategy",
+ "evidence": "Prior to the current role, he has spent his career in hedging advisory and derivatives' valuation and compliance in the Corporate Treasury Advisory team in Deloitte.",
+ "evidence_url": "https://www.bbvamarketstrategy.com/author/fernando-paez-gonzalez/",
+ "seat_verified_url": "https://www.bbvamarketstrategy.com/author/fernando-paez-gonzalez/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliches flagged. SIGNAL is capped by the known --stdin ANCHOR artifact. NOT re-fetched today: bbvamarketstrategy.com returns 403 to WebFetch and curl, and web searches found nothing on him. Seat, address and quote rest on the CRM record (browser read 2026-10-22, Global FX Daily byline 2026-10-19). Treat as 17 days old."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

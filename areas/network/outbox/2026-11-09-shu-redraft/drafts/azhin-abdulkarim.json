@@ -1,0 +1,30 @@
+{
+ "id": "azhin-abdulkarim",
+ "name": "Azhin Abdulkarim",
+ "firm": "Wells Fargo Securities, LLC (Economics Group)",
+ "seat": "Economic Analyst, international economies and FX, New York",
+ "kind": "redo",
+ "existing_subject": "From the IMF to Wells Fargo Economics",
+ "to": "Azhin.Abdulkarim@wellsfargo.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://wellsfargo.bluematrix.com/docs/html/159b0f7f-b9b1-4c12-98cb-7ca9631de13d.html",
+ "guessed_address": "",
+ "subject": "From the IMF to Wells Fargo FX",
+ "body": "Hi Azhin,\n\nYou were a research analyst at the IMF in Washington before joining Wells Fargo Economics in New York in 2025. Writing for policymakers and writing for clients are different jobs. What changed in how you read a currency?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a rates or FX desk. Could we talk by phone on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "IMF research analyst to Wells Fargo FX economics",
+ "evidence": "\"Prior to joining Wells Fargo in 2025, Azhin worked as a research analyst at the International Monetary Fund\" in Washington, D.C.",
+ "evidence_url": "https://wellsfargo.bluematrix.com/docs/html/159b0f7f-b9b1-4c12-98cb-7ca9631de13d.html",
+ "seat_verified_url": "https://wellsfargo.bluematrix.com/docs/html/159b0f7f-b9b1-4c12-98cb-7ca9631de13d.html (2026-10-23 report; fetched 2026-11-09)",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "Only flag was the known --stdin ANCHOR artifact (no facts on file for stdin); SIGNAL below 60 is that artifact. No FATAL, no CLICHE named."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}
