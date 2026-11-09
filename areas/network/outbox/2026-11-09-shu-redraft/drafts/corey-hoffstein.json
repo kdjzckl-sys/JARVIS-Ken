@@ -1,0 +1,30 @@
+{
+ "id": "corey-hoffstein",
+ "name": "Corey Hoffstein",
+ "firm": "Newfound Research",
+ "seat": "CEO & Chief Investment Officer, Newfound Research",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "corey@thinknewfound.com",
+ "subject": "Rebalance timing luck in put-spread collars",
+ "body": "Hi Corey,\n\nYou titled one post \"The Hidden Cost in Costless Put-Spread Collars: Rebalance Timing Luck.\" When you wrote it, did you expect product issuers to change how they rebalance, or was the goal mainly to make the cost visible?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a systematic or derivatives desk. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "His post on rebalance timing luck in costless put-spread collars",
+ "evidence": "The Hidden Cost in Costless Put-Spread Collars: Rebalance Timing Luck (January 24, 2023)",
+ "evidence_url": "https://blog.thinknewfound.com/author/choffstein/",
+ "seat_verified_url": "https://www.returnstacked.com/our-team/ (\"CEO & Chief Investment Officer, Newfound Research\"; Return Stacked page, not Newfound's own site)",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (--stdin artifact). Word count 77."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

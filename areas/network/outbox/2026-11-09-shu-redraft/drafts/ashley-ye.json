@@ -19,10 +19,10 @@
  "retrieved": "2026-11-09",
  "stale_seat": false,
  "score": {
-  "mass": 0,
-  "signal": 0,
+  "mass": 5,
+  "signal": 59,
   "fatal": false,
-  "notes": "CRM blocked_by one-door-per-house (Goldman has aidan-kelly and ingrid-tierens ahead). Seat is a university alumni list only; no Goldman page names her."
+  "notes": "No FATAL, no CLICHE named; only the known --stdin ANCHOR line remained. CRM blocked_by one-door-per-house (Goldman has aidan-kelly and ingrid-tierens ahead). Seat is a university alumni list only; no Goldman page names her."
  },
  "same_firm_in_scope": 2,
  "skip": false,

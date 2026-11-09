@@ -1,0 +1,30 @@
+{
+ "id": "lubna-lundy",
+ "name": "Lubna Lundy",
+ "firm": "Fidelity Investments",
+ "seat": "Director of Investment Product",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "lubna.lundy@fmr.com",
+ "subject": "Turning investment product into a story",
+ "body": "Hi Lubna,\n\nSt. John's named you to its 40 Under 40 in June, and the citation describes you using creative storytelling and social media to bring emerging and underrepresented communities into investing. How do you decide which investment idea becomes a story and which one stays as math?\n\nI am studying Mathematical Finance at Seton Hall and want to start on a sales or trading desk, so how a product gets explained to a client matters to me. Could we find a Monday, Wednesday or Friday for a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "St. John's 40 Under 40, storytelling about investing",
+ "evidence": "Lubna Lundy, '10TCB; Director of Investment Product at Fidelity Investments; \"She is especially passionate about financial literacy, using creative storytelling and social media\"",
+ "evidence_url": "https://www.stjohns.edu/news-media/news/2026-06-23/40-under-40-honorees",
+ "seat_verified_url": "https://www.stjohns.edu/news-media/news/2026-06-23/40-under-40-honorees",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Seat is from June 23, 2026 announcement; no address in it."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

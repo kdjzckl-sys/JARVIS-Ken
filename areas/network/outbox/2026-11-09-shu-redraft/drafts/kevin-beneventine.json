@@ -1,0 +1,30 @@
+{
+ "id": "kevin-beneventine",
+ "name": "Kevin Beneventine",
+ "firm": "Belle Haven Investments, L.P.",
+ "seat": "Assistant Portfolio Manager",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "beneventinek@bellehaven.com",
+ "subject": "Trading operations to Assistant Portfolio Manager",
+ "body": "Hi Kevin,\n\nYou joined Belle Haven in 2021 in trading operations, moved to the investment team as a Portfolio Analyst, and became Assistant Portfolio Manager this year. You also went through Seton Hall Economics. What does a portfolio manager hand an APM in the first year that an analyst never touches?\n\nI'm a Seton Hall sophomore in Mathematical Finance hoping to start on a fixed income or equity desk. Would you have time for a call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Trading ops 2021 to APM 2026, Seton Hall alum",
+ "evidence": "\"Kevin originally joined the firm in 2021 in a trading operations role before transitioning to the Investment Team as a Portfolio Analyst.\" / \"Kevin graduated from Seton Hall University with a Bachelor's degree in Economics.\"",
+ "evidence_url": "https://bellehaven.com/team",
+ "seat_verified_url": "https://bellehaven.com/team",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "MASS 0, no cliche, no FATAL; verdict REWRITE is the known --stdin ANCHOR artifact (signal below 60 for same reason). CRM says he is now the Belle Haven door (swap 2026-10-22 from Falcon Gimenez); same_firm_in_scope 2, confirm only one of the two sends."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

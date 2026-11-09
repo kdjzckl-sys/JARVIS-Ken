@@ -1,0 +1,33 @@
+{
+ "id": "lauren-steiner",
+ "name": "Lauren Marissa Steiner",
+ "firm": "HSBC Securities (USA) Inc.",
+ "seat": "Director",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "lauren.steiner@us.hsbc.com",
+ "subject": "Signing a $59 billion bridge commitment",
+ "body": "Hi Lauren,\n\nYou signed the Netflix bridge commitment letter for HSBC Securities, $59.0 billion in aggregate principal amount. When a bridge that size gets committed, what decides how much HSBC wants to hold and how much it plans to syndicate from day one?\n\nI am a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a credit or rates desk, so the lending side of a deal like that is what I know least. Could we speak on a Monday, Wednesday or Friday, whichever fits your week?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Signed Netflix $59.0bn bridge commitment letter",
+ "evidence": "in an aggregate principal amount of $59.0 billion (HSBC SECURITIES (USA) INC. signature block: Lauren Steiner, Director)",
+ "evidence_url": "https://www.sec.gov/Archives/edgar/data/1065280/000119312525308651/d65144dex101.htm",
+ "seat_verified_url": "https://www.sec.gov/Archives/edgar/data/1065280/000119312525308651/d65144dex101.htm",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Seat is from an SEC filing dated 2025-12-04; no HSBC address in the filing. CRM door block: ordering hold, matthew-mcneilly goes first (also james-cochran at HSBC); no channel retrieved. Left out the later $34bn step-down, not fetched by me."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": "",
+ "jarvis_edits": [
+  "body 'so the leveraged side of a deal like that is what I know least.' -> 'so the lending side of a deal like that is what I know least.'"
+ ]
+}

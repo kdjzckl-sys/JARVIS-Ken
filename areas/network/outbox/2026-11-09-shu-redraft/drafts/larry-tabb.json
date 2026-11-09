@@ -1,0 +1,30 @@
+{
+ "id": "larry-tabb",
+ "name": "Larry Tabb",
+ "firm": "Bloomberg Intelligence",
+ "seat": "Head of market structure research",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "ltabb@bloomberg.net",
+ "subject": "Liquidity gets liquidity overnight",
+ "body": "Hi Larry,\n\nIn April you told John Lothian News that liquidity gets liquidity, with folks in Europe wanting to trade the U.S. complex. If overnight grows from about 1% of U.S. equity volume toward a real share, does that pull more liquidity into the night session, or does it thin out the day?\n\nI am a Mathematical Finance student at Seton Hall hoping to start on an equity trading desk, so market structure is the part of the job I want to understand. Could we find a call on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Liquidity gets liquidity, overnight trading share",
+ "evidence": "\"Liquidity gets liquidity,\" he said. \"You've got not just folks in London but folks in Europe wanting to trade the U.S. complex.\"",
+ "evidence_url": "https://www.johnlothiannews.com/bloomberg-intelligences-tabb-sees-ai-reshaping-research-record-volumes-rewriting-market-rules/",
+ "seat_verified_url": "https://www.johnlothiannews.com/bloomberg-intelligences-tabb-sees-ai-reshaping-research-record-volumes-rewriting-market-rules/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Seat is from an April 10, 2026 article ('the head of market structure research at Bloomberg Intelligence'), not a page of today. CRM warns: never state the title in the message (body does not). Article carries no email."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

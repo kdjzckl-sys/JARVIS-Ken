@@ -20,9 +20,9 @@
  "stale_seat": false,
  "score": {
   "mass": 0,
-  "signal": 0,
+  "signal": 49,
   "fatal": false,
-  "notes": "Seat is a Sept 2025 filing, not today. CRM: city unconfirmed, desk fit weak (agency, not a trading desk), review 2026-11-30, planned first touch 2026-12-08. Possible drop candidate. No notice-block email in the fetched exhibit."
+  "notes": "No FATAL, no CLICHE named; only the known --stdin ANCHOR line remained. Seat is a Sept 2025 filing, not today. CRM: city unconfirmed, desk fit weak (agency, not a trading desk), review 2026-11-30, planned first touch 2026-12-08. Possible drop candidate. No notice-block email in the fetched exhibit."
  },
  "same_firm_in_scope": 3,
  "skip": false,

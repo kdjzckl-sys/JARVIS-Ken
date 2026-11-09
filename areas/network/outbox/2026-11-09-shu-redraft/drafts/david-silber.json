@@ -1,0 +1,30 @@
+{
+ "id": "david-silber",
+ "name": "David Silber",
+ "firm": "Citadel Securities, LLC",
+ "seat": "Head of Institutional Equity Derivatives",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "david.silber@citadelsecurities.com",
+ "subject": "Equity derivatives at a market maker",
+ "body": "Hi Dave,\n\nYou co-managed the Americas equity derivatives business at Deutsche Bank, then moved to Citadel Securities in 2019 to head Institutional Equity Derivatives. What does running client derivatives at a market maker teach you that running it inside a bank did not?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity derivatives desk. Would a call on a Monday or Wednesday work? I'll fit around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Deutsche Bank co-head of Americas equity derivatives to Citadel Securities",
+ "evidence": "Prior to joining Citadel Securities he co-managed the Americas Equity Derivatives business at Deutsche Bank.",
+ "evidence_url": "https://www.sifma.org/people/dave-silber",
+ "seat_verified_url": "https://www.sifma.org/people/dave-silber (\"Head of Institutional Equity Derivatives, Citadel Securities, LLC\")",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (--stdin artifact). Word count 76."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "adukoff@thirdave.com",
  "subject": "Deutsche Bank real estate to Third Avenue",
- "body": "Hi Adam,\n\nYou spent six years in Deutsche Bank's real estate, gaming, lodging and leisure group, then moved to the real estate team at Third Avenue. What did you stop doing once you owned the research instead of advising on the deal?\n\nI'm a sophomore at Seton Hall in Mathematical Finance and I source M&A deals at an internship now. I want to end up on a buy side or equity desk. Would a Wednesday or Friday call suit you? I can move around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Adam,\n\nYou spent six years in Deutsche Bank's real estate, gaming, lodging and leisure group, then moved to the real estate team at Third Avenue. What did you stop doing once you owned the research instead of advising on the deal?\n\nI'm a sophomore at Seton Hall in Mathematical Finance and I sourced M&A deals in an internship this year. I want to end up on a buy side or equity desk. Would a Wednesday or Friday call suit you? I can move around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "level": "analyst",
  "hook": "Six years DB real estate banking then deep value buy side",
  "evidence": "\"six years as an analyst and associate for Deutsche Bank's Real Estate, Gaming, Lodging and Leisure\"",
@@ -26,5 +26,8 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "jarvis_edits": [
+  "body 'and I source M&A deals at an internship now.' -> 'and I sourced M&A deals in an internship this year.'"
+ ]
 }

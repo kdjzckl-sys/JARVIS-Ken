@@ -1,0 +1,30 @@
+{
+ "id": "julian-gonzalez-murphy",
+ "name": "Julian Gonzalez-Murphy",
+ "firm": "Federal Reserve Bank of New York",
+ "seat": "Country risk associate, Markets Group",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "julian.gonzalez-murphy@ny.frb.org",
+ "subject": "Core versus Periphery emerging markets",
+ "body": "Hi Julian,\n\nYour Liberty Street post says Core emerging markets \"have more than doubled their share of the world economy over the past twenty-five years\" while the Periphery stayed flat. How do you decide, from a country risk seat, when a Periphery economy is ready to move into the Core group?\n\nI'm a Mathematical Finance student at Seton Hall interested in sovereign and macro trading. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Core vs Periphery EM split in his Liberty Street post",
+ "evidence": "\"Julian Gonzalez-Murphy is a country risk associate in the Federal Reserve Bank of New York's Markets Group.\" / \"Core EMs have more than doubled their share of the world economy over the past twenty-five years\"",
+ "evidence_url": "https://libertystreeteconomics.newyorkfed.org/2026/04/a-closer-look-at-emerging-market-resilience-during-recent-shocks/",
+ "seat_verified_url": "https://libertystreeteconomics.newyorkfed.org/2026/04/a-closer-look-at-emerging-market-resilience-during-recent-shocks/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "MASS 0, no cliche, no FATAL; verdict REWRITE is the known --stdin ANCHOR artifact (signal below 60 for same reason). CRM door block: blocked_by jeff-garofano.md (same Markets Group; Garofano first, this is the designated second attempt no earlier than 2027-01-25). Seat is from the April 2026 author line."
+ },
+ "same_firm_in_scope": 7,
+ "skip": false,
+ "skip_reason": ""
+}

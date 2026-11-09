@@ -1,0 +1,30 @@
+{
+ "id": "emir-erkenkalkan",
+ "name": "Emir Erkenkalkan",
+ "firm": "Royce Investment Partners",
+ "seat": "Analyst, Small-Cap Quality Value Team",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "eerkenkalkan@royceinvest.com",
+ "subject": "From RBC banking to Royce small-caps",
+ "body": "Hi Emir,\n\nYou went from an investment banking summer at RBC in 2023 to equity research at Manning & Napier, and now the Small-Cap Quality Value Team at Royce. What did banking leave you wanting that research gave you?\n\nI'm a sophomore in Mathematical Finance at Seton Hall who wants to start on an equity or trading desk, so I'm trying to work out which early seats lead there. Would you be open to a call on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "RBC IB summer 2023 to Manning & Napier research to Royce",
+ "evidence": "Prior to joining Royce, he worked as an Equity Research Associate at Manning & Napier (2024-2026), and as an Investment Banking Summer Analyst at RBC Capital Markets (2023).",
+ "evidence_url": "https://www.royceinvest.com/people/emir-erkenkalkan",
+ "seat_verified_url": "https://www.royceinvest.com/people/emir-erkenkalkan",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 54,
+  "fatal": false,
+  "notes": "SPELLING CONTESTED on Royce page: header/title 'Erkrenkalkan', bio prose 'Erkenkalkan'. Used the prose form; Kenneth must check before sending. Another Royce person in scope."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

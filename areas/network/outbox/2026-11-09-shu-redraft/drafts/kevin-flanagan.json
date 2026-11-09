@@ -1,0 +1,30 @@
+{
+ "id": "kevin-flanagan",
+ "name": "Kevin Flanagan",
+ "firm": "WisdomTree Asset Management",
+ "seat": "Head of Fixed Income Strategy",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "kflanagan@wisdomtree.com",
+ "subject": "Rates as historical normalcy",
+ "body": "Hi Kevin,\n\nOn the Power Your Advice podcast in July you described today's rates as a return to \"historical normalcy\" rather than \"higher for longer.\" Does that call look different from a trading desk, where you have to act on it, than from a strategy seat, where you only have to explain it?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and want to start on a rates or fixed income desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Podcast framing of rates as historical normalcy",
+ "evidence": "Episode description (fetch tool paraphrase, only the quoted phrases are verbatim): less \"higher for longer\" than a return to \"historical normalcy.\"",
+ "evidence_url": "https://poweryouradvicepodcast.blubrry.net/2026/07/31/fixed-income-for-a-new-fed-era-with-kevin-flanagan/",
+ "seat_verified_url": "https://poweryouradvicepodcast.blubrry.net/2026/07/31/fixed-income-for-a-new-fed-era-with-kevin-flanagan/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "MASS 0, no cliche, no FATAL; verdict REWRITE is the known --stdin ANCHOR artifact (signal below 60 for same reason). Seat string 'head of fixed income strategy at WisdomTree' on the July 2026 podcast page. CRM flagged possible title drift to Head of Investment and Fixed Income Strategy; draft names no title. WisdomTree second file behnood-noei: confirm only one sends."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

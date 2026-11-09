@@ -1,0 +1,30 @@
+{
+ "id": "paul-duffy",
+ "name": "Paul Duffy",
+ "firm": "JonesTrading",
+ "seat": "Trader and Senior Vice President, outsourced trading desk",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "pduffy@jonestrading.com",
+ "subject": "Back on JonesTrading's outsourced desk",
+ "body": "Hi Paul,\n\nYou worked on JonesTrading's outsourced trading desk, left for Clear Street, and have now come back to the same desk. What did Clear Street show you about the job that you could not have learned by staying? I'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading desk. Could we speak on a Monday, Wednesday or Friday, outside market hours?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Left for Clear Street, returned to JonesTrading",
+ "evidence": "Paul Duffy has joined JonesTrading's outsourced trading desk in New York as a trader and senior vice president. The appointment marks a return to the firm for Duffy",
+ "evidence_url": "https://www.thetradenews.com/jonestrading-bolsters-outsourced-trading-team-with-clear-street-appointment/",
+ "seat_verified_url": "https://www.thetradenews.com/jonestrading-bolsters-outsourced-trading-team-with-clear-street-appointment/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Trade press (21 May 2026), not a JonesTrading page. Article gives Clear Street tenure as both four-year and almost five years, so no duration used. Seat confirmed by press only."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

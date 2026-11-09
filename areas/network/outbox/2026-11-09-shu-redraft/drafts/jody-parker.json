@@ -1,0 +1,30 @@
+{
+ "id": "jody-parker",
+ "name": "Jody Parker",
+ "firm": "J.P. Morgan",
+ "seat": "Executive Director, Sales of Securitized Product (Kenneth's sheet only)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "jody.parker@jpmorgan.com",
+ "subject": "",
+ "body": "",
+ "level": "vp",
+ "hook": "",
+ "evidence": "",
+ "evidence_url": "",
+ "seat_verified_url": "",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Nothing first-party confirms the person or seat: today's search found no Executive Director Jody Parker at JPM, only an unverified registered-rep listing (Jody B. Parker) that may be a different person. Honorific also unknown. Kenneth's sheet note is unsourced. No draft."
+ },
+ "same_firm_in_scope": 1,
+ "skip": true,
+ "skip_reason": "Seat unconfirmed (stale_seat): Nothing first-party confirms the person or seat: today's search found no Executive Director Jody Parker at JPM, only an unverified registered-rep listing (Jody B. Parker) that may be a different person. Honorific also unknown. Kenneth's sheet note is unsourced. No draft."
+}

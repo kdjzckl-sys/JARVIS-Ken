@@ -1,0 +1,30 @@
+{
+ "id": "katie-kolchin",
+ "name": "Katie Kolchin, CFA",
+ "firm": "SIFMA",
+ "seat": "Managing Director, Head of Equity & Options Market Structure",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "kkolchin@sifma.org",
+ "subject": "UBS to the Fed to SIFMA",
+ "body": "Hi Katie,\n\nYou were an equity research analyst at UBS, a research analyst at the New York Fed, then covered Moody's and Rosenblatt before moving to SIFMA to run market structure. What from the research seats do you still use when you read a rule proposal like Rule 611?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on an equity trading desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Equity research and Fed analyst path to SIFMA market structure",
+ "evidence": "\"Prior to this role, Ms. Kolchin was Head of Research at SIFMA.\" / \"...a senior research analyst at the Federal Reserve Bank of New York...\" / \"...a global equity research analyst at UBS Securities.\"",
+ "evidence_url": "https://www.sifma.org/people/katie-kolchin",
+ "seat_verified_url": "https://www.sifma.org/people/katie-kolchin",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "MASS 0, no cliche, no FATAL; verdict REWRITE is the known --stdin ANCHOR artifact (signal below 60 for same reason). Fetched summary gave some bio lines abbreviated with ellipses. SIFMA press release 2026-08-17 (fetched) names Rule 611 comment letter; I did not attribute a quote to her."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

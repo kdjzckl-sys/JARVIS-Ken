@@ -1,0 +1,30 @@
+{
+ "id": "dirk-willer",
+ "name": "Dirk Willer",
+ "firm": "Citi",
+ "seat": "Managing Director, Global Head of Macro Strategy and Asset Allocation; directs the Quant Macro Team",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "dirk.willer@citi.com",
+ "subject": "Quant Macro versus thematic macro calls",
+ "body": "Hi Dirk,\n\nAt Citi you develop macro themes and trade ideas, and you also direct the Quant Macro Team. When the quant model and the thematic view disagree, which one do you lean on?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a rates, macro or sales desk. Would you be open to a call on a Monday or Wednesday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Runs both thematic macro and the Quant Macro Team",
+ "evidence": "develops broad macro themes, related asset allocation views as well as trade ideas ... Dirk also directs the Quant Macro Team.",
+ "evidence_url": "https://www.citigroup.com/global/insights/markets-edition-how-to-navigate-2026",
+ "seat_verified_url": "https://www.citigroup.com/global/insights/markets-edition-how-to-navigate-2026 (page dated 2025-12-09 per CRM; no newer first-party page found)",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (--stdin artifact). Word count 72."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "ishan-deshpande",
+ "name": "Ishan Deshpande",
+ "firm": "Barclays",
+ "seat": "S&T Analyst",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "ishan.deshpande@barclays.com",
+ "subject": "NYU Courant math to Barclays S&T",
+ "body": "Hi Ishan,\n\nYou went from the math undergraduate program at NYU Courant to an S&T analyst seat at Barclays. Which of the math you studied turned out to matter on the desk, and which didn't?\n\nI'm a Seton Hall sophomore in Mathematical Finance choosing electives now, and I want to start on a trading or sales desk. Would you have time for a call on a Monday, Wednesday or Friday, whenever the desk allows?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Courant math grad (2024) now Barclays S&T analyst",
+ "evidence": "Ishan Deshpande / S&T Analyst, Barclays (listed under 2024 Graduates)",
+ "evidence_url": "https://math.nyu.edu/dynamic/undergrad/ba-cas/alumni/profiles/",
+ "seat_verified_url": "https://math.nyu.edu/dynamic/undergrad/ba-cas/alumni/profiles/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 59,
+  "fatal": false,
+  "notes": "Only source is NYU Courant alumni page (undated, 2024 class list); no Barclays page found, so seat could be 2 years stale. Body does not name his desk. BrokerCheck CRD 7785668 was not retrieved."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,33 @@
+{
+ "id": "david-knutson",
+ "name": "David Knutson",
+ "firm": "S&P Global",
+ "seat": "Global Head of Industry Outreach",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "david.knutson@spglobal.com",
+ "subject": "From credit research to S&P outreach",
+ "body": "Hi David,\n\nYou started at Bank of America as a credit analyst, later ran credit research at Schroders, and your title at S&P Global is now Global Head of Industry Outreach. What does a credit analyst learn in the first two years that never makes it into published research?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, aiming at credit. Would you be open to a call on a Wednesday or Friday? I'll work around you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Bank of America credit analyst to S&P Global outreach head",
+ "evidence": "earlier started his career at Bank of America as a credit analyst and later as the research manager for Latin America.",
+ "evidence_url": "https://fiasi.org/2025-2026-board-of-directors-biographies/",
+ "seat_verified_url": "https://fiasi.org/2025-2026-board-of-directors-biographies/ (\"Global Head of Industry Outreach, S&P Global.\"; S&P's own people page 403'd)",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (--stdin artifact). Word count 77."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": "",
+ "jarvis_edits": [
+  "subject 'Credit analyst to Industry Outreach at S&P' -> 'From credit research to S&P outreach'"
+ ]
+}

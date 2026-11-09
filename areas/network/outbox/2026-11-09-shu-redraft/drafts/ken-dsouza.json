@@ -1,0 +1,30 @@
+{
+ "id": "ken-dsouza",
+ "name": "Ken D'Souza, CFA",
+ "firm": "PGIM Quantitative Solutions",
+ "seat": "Managing Director and Portfolio Manager, Quantitative Equity",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "ken.dsouza@pgim.com",
+ "subject": "Chemical engineering to quant equity",
+ "body": "Hi Ken,\n\nYou studied chemical engineering at Georgia Tech, worked at Shaw Industries, then did a Stanford MS and a Chicago MBA before running portfolios at Batterymarch and PGIM. When you moved from engineering to investing, which skill transferred first and which did you have to rebuild?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and PGIM's Newark office is close to campus. I'd like to start on a quant or equity desk. Could we do a call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Chemical engineering and Shaw Industries to quant equity PM",
+ "evidence": "\"a BS in chemical engineering from the Georgia Institute of Technology\" / \"an MBA from the University of Chicago\"",
+ "evidence_url": "https://www.pgim.com/us/en/individual/about-us/biographies/investments/ken-dsouza-cfa",
+ "seat_verified_url": "https://www.pgim.com/us/en/individual/about-us/biographies/investments/ken-dsouza-cfa",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "MASS 0, no cliche, no FATAL; verdict REWRITE is the known --stdin ANCHOR artifact (signal below 60 for same reason). CRM: PGIM one-door hold behind Gormally; Kenneth to confirm sequencing. No AUM figure used."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

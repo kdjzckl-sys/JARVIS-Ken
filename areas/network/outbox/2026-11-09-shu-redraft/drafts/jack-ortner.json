@@ -1,0 +1,30 @@
+{
+ "id": "jack-ortner",
+ "name": "Jack Ortner",
+ "firm": "Lazard Asset Management",
+ "seat": "Portfolio Analyst, global hedged convertibles-based strategies",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "jack.ortner@lazard.com",
+ "subject": "BMO equity derivatives to Lazard convertibles",
+ "body": "Hi Jack,\n\nYou moved from equity derivatives and cross asset solutions at BMO to Lazard's hedged convertibles strategies. What from derivatives work do you use every day on convertibles, and what did you have to learn from scratch?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and I want to start on a derivatives or trading desk. Would a call on a Monday, Wednesday or Friday work for you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "BMO equity derivatives to Lazard hedged convertibles",
+ "evidence": "Prior to joining Lazard in 2024, Jack was a Global Markets Analyst at BMO Capital Markets, where he worked in equity derivatives and cross asset solutions.",
+ "evidence_url": "https://www.lazardassetmanagement.com/us/en_us/about/our-people/jack-ortner",
+ "seat_verified_url": "https://www.lazardassetmanagement.com/us/en_us/about/our-people/jack-ortner",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 59,
+  "fatal": false,
+  "notes": "No email on bio. CRM: do not mention Savastano or Rizzo (other contacts). Three Lazard-adjacent people in scope."
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

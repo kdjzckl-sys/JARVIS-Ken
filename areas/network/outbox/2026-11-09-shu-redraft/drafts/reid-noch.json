@@ -1,0 +1,30 @@
+{
+ "id": "reid-noch",
+ "name": "Reid Noch",
+ "firm": "TD Securities",
+ "seat": "Vice President, Sales & Trading (episode intro; bio section on same page says Electronic Trading, so title kept out of the body)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "reid.noch@tdsecurities.com",
+ "subject": "Rule 611 and Best X accountability",
+ "body": "Hi Reid,\n\nOn TD's Bid Out episode you said brokers could cite many factors to justify Best X and \"aren't really accountable to any standard.\" If Rule 611 goes, what would hold a sales-trader accountable to a client on execution quality?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to start on an equity trading or sales desk. Could we talk by phone on a Wednesday or Friday in the next few weeks? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "His Bid Out comment that Best X leaves brokers unaccountable to a standard",
+ "evidence": "they aren't really accountable to any standard",
+ "evidence_url": "https://www.tdsecurities.com/ca/en/bid-out-episode-84",
+ "seat_verified_url": "https://www.tdsecurities.com/ca/en/bid-out-episode-84",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0.0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (known --stdin artifact). Page lists him as 'Vice President, Sales & Trading' in the intro and 'Vice President, Electronic Trading' in the bio; body names neither. FINRA CRD 6675503 active TD Securities (USA) per CRM 2026-10-30. Quote taken from fetched page summary."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

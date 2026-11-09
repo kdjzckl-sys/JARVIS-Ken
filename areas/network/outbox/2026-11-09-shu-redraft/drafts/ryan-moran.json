@@ -1,0 +1,30 @@
+{
+ "id": "ryan-moran",
+ "name": "Ryan P Moran",
+ "firm": "Mischler Financial Group, Inc.",
+ "seat": "Director Equity Capital Markets | Equities Trading",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "ryan@mischlerfinancial.com",
+ "subject": "ECM and equities trading at Mischler",
+ "body": "Hi Ryan,\n\nYou work both sides of an equity deal at Mischler, equity capital markets and the equities trading desk. When a deal is pricing, how does what you see on the trading side change the advice you give on the ECM side?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a start on an equity desk. Would you have time for a call on a Friday? I can move to any day that fits.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Sits across both ECM and equities trading at Mischler",
+ "evidence": "Director Equity Capital Markets | Equities Trading",
+ "evidence_url": "https://mischlerfinancial.com/veteran-owned-broker-dealer-minority-bd-mischler/executive-team-disabled-veteran-minority-broker-dealer/",
+ "seat_verified_url": "https://mischlerfinancial.com/veteran-owned-broker-dealer-minority-bd-mischler/executive-team-disabled-veteran-minority-broker-dealer/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0.0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (known --stdin artifact). Page prints emails for Chamberlain, Holmes, Karr, Rauls only; none for Moran. Page has no bio. LinkedIn headline adds 'Head of Equity Syndicate' (not used). CRM: confirm correct Ryan Moran on LinkedIn."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

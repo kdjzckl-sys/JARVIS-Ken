@@ -1,0 +1,30 @@
+{
+ "id": "jennifer-jordan",
+ "name": "Jennifer Jordan",
+ "firm": "HSBC Bank USA, N.A.",
+ "seat": "Vice President (last seen, SEC signature 2025-02-28)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "jennifer.jordan@us.hsbc.com",
+ "subject": "",
+ "body": "",
+ "level": "vp",
+ "hook": "",
+ "evidence": "",
+ "evidence_url": "",
+ "seat_verified_url": "",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Only evidence is a 2025-02-28 SEC signature block; today's search found no page naming her at HSBC in 2026. Current seat cannot be confirmed, and no HSBC address pattern was ever observed. No draft."
+ },
+ "same_firm_in_scope": 3,
+ "skip": true,
+ "skip_reason": "Seat unconfirmed (stale_seat): Only evidence is a 2025-02-28 SEC signature block; today's search found no page naming her at HSBC in 2026. Current seat cannot be confirmed, and no HSBC address pattern was ever observed. No draft."
+}

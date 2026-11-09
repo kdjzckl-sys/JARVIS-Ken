@@ -1,0 +1,30 @@
+{
+ "id": "destiny-hance",
+ "name": "Destiny Hance",
+ "firm": "Ladenburg Thalmann & Co. Inc.",
+ "seat": "Associate Director of Equity Research (per CRM raw-HTML read 2026-09-25; today's fetch ends the ladder at Vice President)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "dhance@ladenburg.com",
+ "subject": "Intern in 2017 to equity research leadership",
+ "body": "Hi Destiny,\n\nYou joined Ladenburg as an intern in 2017 and moved up through Associate, Senior Associate and Vice President, covering healthcare. What changed in what you were asked to do at each step up?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on the equity side of a desk. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Intern in 2017, promoted up the ladder at one research house",
+ "evidence": "Since joining the firm as an intern in 2017, Ms. Hance has been promoted multiple times",
+ "evidence_url": "https://www.ladenburg.com/destiny-hance",
+ "seat_verified_url": "https://www.ladenburg.com/destiny-hance",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (--stdin artifact). Word count 73."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

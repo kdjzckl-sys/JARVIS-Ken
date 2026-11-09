@@ -1,0 +1,30 @@
+{
+ "id": "dean-curnutt",
+ "name": "Dean Curnutt",
+ "firm": "Macro Risk Advisors LLC",
+ "seat": "Founder and CEO, Macro Risk Advisors; host of Alpha Exchange",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "dean@macroriskadvisors.com",
+ "subject": "Alpha Exchange and equity salestrading",
+ "body": "Hi Dean,\n\nYou ran equity salestrading at Banc of America until 2008, then founded Macro Risk Advisors, and you host the Alpha Exchange. What did running a sales and trading desk prepare you for in those interviews that nothing else would have?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity derivatives or sales and trading desk. Could we speak on a Monday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Ran Banc of America equity salestrading, now hosts Alpha Exchange",
+ "evidence": "Until January 2008, Dean was Managing Director and Head of Equity Salestrading at Banc of America Securities",
+ "evidence_url": "https://www.risk.net/static/dean-curnutt",
+ "seat_verified_url": "https://www.risk.net/static/dean-curnutt (\"Founder and CEO of Macro Risk Advisors LLC (MRA)\", undated page; macroriskadvisors.com does not name him; Apple Podcasts lists him as Alpha Exchange host, newest episode this week)",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (--stdin artifact). Word count 78."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

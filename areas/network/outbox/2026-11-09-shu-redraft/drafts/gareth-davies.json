@@ -1,0 +1,30 @@
+{
+ "id": "gareth-davies",
+ "name": "Gareth John Davies",
+ "firm": "Santander US Capital Markets LLC",
+ "seat": "Executive Director, Structured Finance & Advisory (title unconfirmed, not used in body)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "gareth.davies@santander.us",
+ "subject": "HSBC Securities to Santander in 2024",
+ "body": "Hi Gareth,\n\nYour record runs from HSBC Securities in New York to Santander US Capital Markets, where you registered in April 2024. What did you have to relearn when you changed houses, and what carried over unchanged?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a markets desk, and I'm trying to understand how people judge a move like that. Could we talk on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "FINRA: HSBC Securities (2016 to 2021) then Santander US Capital Markets 2024",
+ "evidence": "Current employer: Santander US Capital Markets LLC, 437 Madison Avenue; registration start April 2, 2024; previous HSBC Securities (USA) Inc. registered August 22, 2016 to June 9, 2021",
+ "evidence_url": "https://api.brokercheck.finra.org/search/individual/6657747?wt=json",
+ "seat_verified_url": "https://api.brokercheck.finra.org/search/individual/6657747?wt=json",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 59,
+  "fatal": false,
+  "notes": "Firm/city/dates verified on FINRA today; TITLE not confirmed so body avoids it. FINRA shows HSBC ended 2021-06-09 so body does not claim continuous HSBC years. Common name: confirm Santander+NY+HSBC on his profile. Five Santander people in scope."
+ },
+ "same_firm_in_scope": 5,
+ "skip": false,
+ "skip_reason": ""
+}

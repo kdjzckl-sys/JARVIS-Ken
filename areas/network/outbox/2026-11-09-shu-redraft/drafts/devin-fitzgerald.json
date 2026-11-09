@@ -1,0 +1,30 @@
+{
+ "id": "devin-fitzgerald",
+ "name": "Devin Fitzgerald",
+ "firm": "JPM Priv. Bank",
+ "seat": "MD, Wealth Management (from Kenneth's sheet; not confirmed on any page)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "devin.fitzgerald@jpmorgan.com",
+ "subject": "Lehman fixed income sales to private wealth",
+ "body": "Hi Devin,\n\nYou sold institutional fixed income at Lehman Brothers and now work in wealth management at J.P. Morgan's Private Bank. What carried over from selling to institutions to advising private clients, and what had to be relearned?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a fixed income or rates desk. Would you be open to a call on a Monday or Wednesday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Lehman institutional fixed income sales, now JPM Private Bank",
+ "evidence": "Did institutional fixed income sales at Lehman brothers (Kenneth's own note on the recruiting sheet; two searches found no first-party page confirming the seat or the Lehman role)",
+ "evidence_url": "",
+ "seat_verified_url": "",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 5,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (--stdin artifact). Word count 76."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

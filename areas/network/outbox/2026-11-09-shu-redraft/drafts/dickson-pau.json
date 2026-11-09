@@ -1,0 +1,30 @@
+{
+ "id": "dickson-pau",
+ "name": "Dickson Pau",
+ "firm": "First Manhattan",
+ "seat": "Research Associate, Large-Cap Technology",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "dpau@firstmanhattan.com",
+ "subject": "Columbia value investing to large-cap tech",
+ "body": "Hi Dickson,\n\nYou did the Value Investing Program at Columbia Business School and now cover large-cap technology at First Manhattan. How does a value framework change the way you look at a large-cap tech name?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity desk. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Columbia Value Investing grad covering large-cap tech",
+ "evidence": "Prior to joining First Manhattan in 2022, he earned an MBA from the Value Investing Program at Columbia Business School",
+ "evidence_url": "https://firstmanhattan.com/team/pau-dickson",
+ "seat_verified_url": "https://firstmanhattan.com/team/pau-dickson (\"Dickson Pau is a Research Associate covering the Large-Cap Technology sector.\")",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (--stdin artifact). Word count 70."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

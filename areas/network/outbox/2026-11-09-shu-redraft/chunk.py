@@ -31,7 +31,13 @@ if sys.argv[1] == "--mark":
 
 start, n = int(sys.argv[1]), int(sys.argv[2])
 kind = sys.argv[3] if len(sys.argv) > 3 else None
-todo = [d for d in plan if d["id"] not in loaded and (kind is None or d["kind"] == kind)]
+queued_path = HERE / "queued.txt"  # ids already handed to the browser queue (one per line)
+queued = set(queued_path.read_text(encoding="utf-8").split()) if queued_path.exists() else set()
+todo = [d for d in plan if d["id"] not in loaded and d["id"] not in queued and (kind is None or d["kind"] == kind)]
+if "--record" in sys.argv:
+    with queued_path.open("a", encoding="utf-8") as f:
+        for d in todo[start:start + n]:
+            f.write(d["id"] + "\n")
 part = todo[start:start + n]
 out = [{"id": d["id"], "to": d["to"], "subject": d["subject"], "body": d["body"]} for d in part]
 print(json.dumps(out, ensure_ascii=True, separators=(",", ":")))

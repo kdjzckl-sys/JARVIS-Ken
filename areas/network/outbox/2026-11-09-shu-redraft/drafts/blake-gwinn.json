@@ -20,9 +20,9 @@
  "stale_seat": false,
  "score": {
   "mass": 0,
-  "signal": 0,
+  "signal": 59,
   "fatal": false,
-  "notes": "CRM blocked_by retrieved-channel (no channel); review date 2026-12-03. The strategy-economics page fetched today did not name him; seat rests on the outlook page."
+  "notes": "No FATAL, no CLICHE named; only the known --stdin ANCHOR line remained. CRM blocked_by retrieved-channel (no channel); review date 2026-12-03. The strategy-economics page fetched today did not name him; seat rests on the outlook page."
  },
  "same_firm_in_scope": 1,
  "skip": false,

@@ -1,0 +1,30 @@
+{
+ "id": "shoaib-khan",
+ "name": "Shoaib Khan",
+ "firm": "State of New Jersey, Department of the Treasury, Division of Investment",
+ "seat": "Director (nj.gov/treasury/doinvest, fetched 2026-11-09: 'Shoaib Khan, Director')",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "shoaib.khan@treas.nj.gov",
+ "subject": "",
+ "body": "",
+ "level": "vp",
+ "hook": "",
+ "evidence": "",
+ "evidence_url": "",
+ "seat_verified_url": "https://www.nj.gov/treasury/doinvest/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "not drafted"
+ },
+ "same_firm_in_scope": 1,
+ "skip": true,
+ "skip_reason": "CRM file blocked_by bad-trade-cold: director of an $85.9B public pension, a cold note pays him nothing; CRM says the correct move is reading the monthly Director's reports and attending a State Investment Council meeting, then writing only if warm. Page lists only institutional emails (cmf@treas.nj.gov etc.), no personal address."
+}

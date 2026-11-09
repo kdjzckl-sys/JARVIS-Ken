@@ -1,0 +1,30 @@
+{
+ "id": "cesar-orosco",
+ "name": "Cesar Orosco",
+ "firm": "Vanguard",
+ "seat": "Head of Alpha Equity Investments, Quantitative Equity Group",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "cesar_orosco@vanguard.com",
+ "subject": "Machine learning in simulated portfolios",
+ "body": "Hi Cesar,\n\nVanguard's piece on machine learning and alpha reports it \"consistently added value in simulated portfolios,\" while noting it is no guarantee of stronger results. What separates a simulated gain that survives live trading from one that does not?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming to start on a quant equity or trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Vanguard ML alpha simulated-portfolio finding",
+ "evidence": "\"consistently added value in simulated portfolios\"; byline \"Cesar Orosco, CFA Head of Alpha Equity Investments, Vanguard Quantitative Equity Group\"",
+ "evidence_url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/machine-learning-role-in-hunt-alpha.html",
+ "seat_verified_url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/machine-learning-role-in-hunt-alpha.html",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No FATAL, no CLICHE named; only the known --stdin ANCHOR line remained. CRM blocked_by retrieved-channel (no channel). Quote is a fragment returned by the fetch tool; article is undated in fetch and he may be contributor, not sole author."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

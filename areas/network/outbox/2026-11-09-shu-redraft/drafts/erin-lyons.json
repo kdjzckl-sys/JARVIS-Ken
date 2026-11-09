@@ -1,0 +1,33 @@
+{
+ "id": "erin-lyons",
+ "name": "Erin Lyons",
+ "firm": "CreditSights",
+ "seat": "Co-Head, CreditSights",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "elyons@creditsights.com",
+ "subject": "Analyst, strategist, then portfolio manager",
+ "body": "Hi Erin,\n\nYou have worked as an analyst, a strategist and a portfolio manager, on both the buy side and the sell side. Which of those seats taught you the most in its first two years?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and leaning toward a credit or fixed income desk, and I'd like to choose my first seat on purpose. Would you have time for a call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Held analyst, strategist and PM seats on both buy and sell side",
+ "evidence": "Erin Lyons is a seasoned professional with 25 years of experience in the credit markets, serves as Co-Head of CreditSights",
+ "evidence_url": "https://fiasi.org/2025-2026-board-of-directors-biographies/",
+ "seat_verified_url": "https://fiasi.org/2025-2026-board-of-directors-biographies/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 59,
+  "fatal": false,
+  "notes": "FIASI 2025-26 board page. Buy/sell-side analyst-strategist-PM line is from the fetched summary and CRM's earlier verbatim read, not quoted today. Search surfaced elyons@creditsights.com as a contact in a CreditSights release (2022-era, undated snippet) but the page redirects to Fitch Solutions and could not be fetched, so NOT verified. Common name: confirm CreditSights on the profile."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": "",
+ "jarvis_edits": [
+  "subject 'Analyst, strategist or PM: which seat first' -> 'Analyst, strategist, then portfolio manager'"
+ ]
+}

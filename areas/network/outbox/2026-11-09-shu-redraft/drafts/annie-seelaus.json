@@ -19,10 +19,10 @@
  "retrieved": "2026-11-09",
  "stale_seat": true,
  "score": {
-  "mass": 0,
-  "signal": 0,
+  "mass": 10,
+  "signal": 49,
   "fatal": false,
-  "notes": "CRM blocked_by matthew-sosland.md (one door); seat and hook rest on the 07-31 CRM retrieval, not today."
+  "notes": "No FATAL, no CLICHE named; only the known --stdin ANCHOR line remained. CRM blocked_by matthew-sosland.md (one door); seat and hook rest on the 07-31 CRM retrieval, not today."
  },
  "same_firm_in_scope": 1,
  "skip": false,

@@ -20,9 +20,9 @@
  "stale_seat": false,
  "score": {
   "mass": 0,
-  "signal": 0,
+  "signal": 59,
   "fatal": false,
-  "notes": "CRM blocked_by kimberly-unger.md (STANY sequencing). Page lists only his LinkedIn, no email. Wiza shows a masked b*****@cboe***.com, consistent with bcody@ but not a verification."
+  "notes": "No FATAL, no CLICHE named; only the known --stdin ANCHOR line remained. CRM blocked_by kimberly-unger.md (STANY sequencing). Page lists only his LinkedIn, no email. Wiza shows a masked b*****@cboe***.com, consistent with bcody@ but not a verification."
  },
  "same_firm_in_scope": 1,
  "skip": false,

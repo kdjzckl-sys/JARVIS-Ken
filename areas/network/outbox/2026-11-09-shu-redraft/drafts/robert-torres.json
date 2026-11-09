@@ -1,0 +1,30 @@
+{
+ "id": "robert-torres",
+ "name": "Robert Frank Torres",
+ "firm": "Santander US Capital Markets LLC",
+ "seat": "Executive Director",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "robert.torres@santander.us",
+ "subject": "Strategy Inc ATM between issuance notices",
+ "body": "Hi Robert,\n\nYou signed Santander's side of Strategy Inc's omnibus sales agreement, an at-the-market program covering four preferred series, alongside Craig Wiele. What does the desk do between issuance notices?\n\nAs a Seton Hall sophomore in Mathematical Finance, I'm aiming for a capital markets or trading desk. A short call on a Friday would be ideal, though a reply by email is just as welcome.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Signed Santander's side of the Strategy Inc ATM sales agreement",
+ "evidence": "By: /s/ Robert Torres Name: Robert Torres Title: Executive Director",
+ "evidence_url": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000031/salesagreementex101-finalt.htm",
+ "seat_verified_url": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000031/salesagreementex101-finalt.htm",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5.0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (known --stdin artifact). Signature read today (Amendment 1, 2 and addenda dated 2026-03-23). CRM hold: send only if molly-kramer was sent 10-05 with no reply by 10-26; if she replied, do not send. SEC notice emails redacted, no address. CRM says one note, no follow-up."
+ },
+ "same_firm_in_scope": 5,
+ "skip": false,
+ "skip_reason": ""
+}

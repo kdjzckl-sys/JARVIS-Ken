@@ -1,0 +1,30 @@
+{
+ "id": "joseph-sellitto",
+ "name": "Joseph Sellitto",
+ "firm": "Global Execution Brokers (affiliate of Susquehanna International Group, LLP)",
+ "seat": "President and CEO, Global Execution Brokers",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "jsellitto@sig.com",
+ "subject": "E*TRADE derivatives to running Global Execution",
+ "body": "Hi Joseph,\n\nYou spent three years as director of derivative products at E*TRADE Securities, then joined SIG in 2006 and now run Global Execution Brokers. What did building options products for retail clients teach you that you still use when you run an execution broker?\n\nI study Mathematical Finance at Seton Hall and want to start on an options or equity trading desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "E*TRADE derivative products director, then SIG 2006, now runs GEB",
+ "evidence": "\"Prior to joining SIG in March of 2006, Joe spent three years as director of derivative products at E*TRADE Securities\"",
+ "evidence_url": "https://stany.org/board",
+ "seat_verified_url": "https://stany.org/board",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "MASS 0, no cliche, no FATAL; verdict REWRITE is the known --stdin ANCHOR artifact (signal below 60 for same reason). CRM door block: blocked_by kimberly-unger.md (STANY roster sequencing, Unger first). Do not describe him as working at Susquehanna; page says affiliate. No SIG program named."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

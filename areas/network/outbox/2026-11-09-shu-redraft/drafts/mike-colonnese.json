@@ -1,0 +1,30 @@
+{
+ "id": "mike-colonnese",
+ "name": "Mike Colonnese",
+ "firm": "H.C. Wainwright & Co.",
+ "seat": "Head of Crypto & Digital Infrastructure, Senior Technology Analyst",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "mcolonnese@hcwco.com",
+ "subject": "Private wealth to Head of Crypto research",
+ "body": "Hi Mike,\n\nYou began in private wealth management at Fidelity, then covered stocks at Sidoti, Wells Fargo and Bank of America before leading crypto research at Cantor. What did covering fintech names teach you that you could not have learned by starting on crypto?\n\nI am studying Mathematical Finance at Seton Hall and want to start on an equity desk, and I am trying to understand how analysts end up owning a niche like yours. Would a call on a Monday, Wednesday or Friday work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Fidelity wealth to Head of Crypto research",
+ "evidence": "Mr. Colonnese began his career in private wealth management at Fidelity Investments.",
+ "evidence_url": "https://www.hcwco.com/services/research/meet-our-analysts/",
+ "seat_verified_url": "https://www.hcwco.com/services/research/meet-our-analysts/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Directory has only info@hcwco.com; web search found no personal address. CRM said career history was unretrieved; it is now first-party retrieved."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

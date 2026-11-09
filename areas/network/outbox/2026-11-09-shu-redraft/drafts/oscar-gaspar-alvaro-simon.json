@@ -1,0 +1,30 @@
+{
+ "id": "oscar-gaspar-alvaro-simon",
+ "name": "Oscar Gaspar Alvaro Simon",
+ "firm": "BBVA (Global Markets QIS)",
+ "seat": "UNCONFIRMED (CRM: VP, QIS Trading)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "oscargaspar.alvaro@bbva.com",
+ "subject": "BBVA's quantitative strategies business",
+ "body": "Hi Oscar,\n\nBBVA runs a dedicated Quantitative Investment Strategies and index business inside Global Markets, which is an unusual thing for a bank to build as its own line. What part of running those strategies surprised you most once the products were live? I'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a trading or structuring desk. Could we speak on a Monday, Wednesday or Friday that works for you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "BBVA Global Markets QIS team (unconfirmed)",
+ "evidence": "BBVA Global Markets Quantitative Investment Strategies & Index Solutions (search result title for the qis-team page; page itself returned 403)",
+ "evidence_url": "https://www.bbvacib.com/qis-team/",
+ "seat_verified_url": "",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "bbvacib.com returned HTTP 403 on qis-team, qis-contact and the 2024 news page; web search did not surface this person. Seat and hook NOT confirmed today; draft names only the QIS business. Hold until Kenneth confirms the seat."
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

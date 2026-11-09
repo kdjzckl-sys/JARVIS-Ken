@@ -1,0 +1,30 @@
+{
+ "id": "james-cochran",
+ "name": "James Cochran",
+ "firm": "HSBC Bank USA, N.A.",
+ "seat": "Associate (loan capital markets / agency, per SEC signature blocks)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "james.cochran@us.hsbc.com",
+ "subject": "Yum China's bridge from the agent side",
+ "body": "Hi James,\n\nYou signed for HSBC Bank USA as administrative agent on Yum China's bridge credit agreement this July. A bridge is built to be refinanced, so what does the agent's job look like between signing and the takeout?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a markets desk, and I'd like to understand the loan side that feeds it. Could we talk on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Signed as admin agent on Yum China bridge (July 2026)",
+ "evidence": "HSBC BANK USA, NATIONAL ASSOCIATION, as Administrative Agent / By: /s/James Cochran / Name: James Cochran / Title: Associate (CRM read, fetched 2026-09-18)",
+ "evidence_url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526336485/yumc-ex10_1.htm",
+ "seat_verified_url": "https://www.sec.gov/Archives/edgar/data/1673358/000119312526336485/yumc-ex10_1.htm",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5,
+  "signal": 59,
+  "fatal": false,
+  "notes": "TODAY I could only reach the first ~100k and 300-330k chars of the 328k-char exhibit; the signature page was not in the windows read. Signature text above is the CRM's 2026-09-18 verbatim re-fetch, not re-read today. Exhibit confirms HSBC Bank USA, N.A. as Administrative Agent. Seat is loan agency, not DCM or S&T; body does not claim otherwise. Three HSBC people in scope."
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

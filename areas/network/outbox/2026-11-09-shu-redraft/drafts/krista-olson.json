@@ -1,0 +1,30 @@
+{
+ "id": "krista-olson",
+ "name": "Krista Olson",
+ "firm": "Office of the New York City Comptroller",
+ "seat": "Deputy Comptroller for Budget",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "kolson@comptroller.nyc.gov",
+ "subject": "Thin reserves in the FY 2027 budget",
+ "body": "Hi Krista,\n\nNew York by the Numbers No. 115 put the adopted FY 2027 budget at $125.84 billion with reserves at $450 million, well under the roughly $1.45 billion the city typically starts a year with. When the budget bureau builds a year on reserves that thin, which assumption gets stress tested hardest?\n\nI study Mathematical Finance at Seton Hall and want to start on a bond or rates desk, so city credit is where my coursework meets real policy. Could we find a Monday, Wednesday or Friday for a call, working around your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "FY2027 budget reserves $450M vs $1.45B typical",
+ "evidence": "Krista Olson, Deputy Comptroller for Budget (masthead credit, No. 115, July 15, 2026); newsletter text reports reserves of $450 million vs about $1.45 billion typical",
+ "evidence_url": "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/",
+ "seat_verified_url": "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Fetched page shows only a shared newsletter inbox (NYbytheNumbers@comptroller.nyc.gov), not a personal address. CRM door block: blocked_by jason-bram.md (same office, goes first)."
+ },
+ "same_firm_in_scope": 5,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "jason-philosophos",
+ "name": "Jason Philosophos",
+ "firm": "Sidoti & Company, LLC",
+ "seat": "Director of Sales and Marketing",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "jphilosophos@sidoti.com",
+ "subject": "From 2005 desk to running sales",
+ "body": "Hi Jason,\n\nYou started at Sidoti in 2005 covering institutional accounts in the Midwest and New York, went to Macquarie, and came back in 2020 to head the sales and marketing teams. What made Sidoti the place to return to?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a sales or trading desk, and a path with a return trip in it is one I rarely see.\n\nWould a Wednesday or Friday call suit you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Joined Sidoti 2005 as institutional salesman, Macquarie in between, back 2020 to lead sales",
+ "evidence": "\"DIRECTOR OF SALES AND MARKETING\"; \"Jason Philosophos has over 2 decades of experience on Wall Street\"; CRM capture 2026-09-05 of same page: \"He started his career at Sidoti in 2005 as an institutional salesman covering the Midwest and New York.\" Macquarie 2015 and March 2020 return read from fetched page via summarizer, not a verbatim quote.",
+ "evidence_url": "https://sidoti.com/management",
+ "seat_verified_url": "https://sidoti.com/management",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored per brief (--stdin artifact). Page shows no email, only phone and mailing address (Cloudflare-decoded in prior pass: none). Macquarie/2020 detail not verbatim-quoted; confirm on page before sending. Body says the Midwest and New York, matching the page."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

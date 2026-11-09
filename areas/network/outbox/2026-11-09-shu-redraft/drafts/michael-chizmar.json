@@ -1,0 +1,30 @@
+{
+ "id": "michael-chizmar",
+ "name": "Michael Chizmar",
+ "firm": "Palisade Capital Management",
+ "seat": "Vice President, Convertible Strategies",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "mchizmar@palcap.com",
+ "subject": "From CooperNeff convert arb to Palisade",
+ "body": "Hi Michael,\n\nYou started as a junior trader in the convertible arbitrage group at BNP Paribas/CooperNeff, and since joining Palisade in 2006 you have taken on all of its convertible securities trading. What did you have to learn on that desk that the math never covered?\n\nI am studying Mathematical Finance at Seton Hall, and converts are the one product where options, volatility and credit all show up together, which is why I want to start there. Could we find a Monday, Wednesday or Friday for a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "CooperNeff convert arb to Palisade trading",
+ "evidence": "Prior to joining Palisade in 2006, Michael was a Junior Trader for the convertible arbitrage group; Additionally, Michael is responsible for all convertible securities trading at Palisade.",
+ "evidence_url": "https://palisadecapital.com/people/michael-chizmar",
+ "seat_verified_url": "https://palisadecapital.com/people/michael-chizmar",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Bio shows only info@palcap.com (firm general). Palisade is one door (Mashia is next, not parallel)."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

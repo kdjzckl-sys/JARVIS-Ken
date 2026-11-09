@@ -1,0 +1,30 @@
+{
+ "id": "monte-tarbox",
+ "name": "Monte Tarbox",
+ "firm": "Office of the New York City Comptroller, Bureau of Asset Management",
+ "seat": "Chief Investment Officer",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "mtarbox@comptroller.nyc.gov",
+ "subject": "Machinists fund to New York City",
+ "body": "Hi Monte,\n\nYou ran investments at the Machinists pension fund, then the National Electrical Benefit Fund, then the AFL-CIO Investment Trust, and now you are CIO of the NYC Comptroller's Bureau of Asset Management. How does the job of deciding what to buy change when the people you answer to are a workforce rather than a client list? I'm a sophomore at Seton Hall studying Mathematical Finance and want to work on an asset management or trading desk. Would a call on a Monday, Wednesday or Friday work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Union pension funds to NYC CIO",
+ "evidence": "He was president of the AFL-CIO Investment Trust Corporation until January 2024; Executive Director, Investments, at the National Electrical Benefit Fund for ten years; chief investment officer of the Machinists National Pension Fund (fetch-tool excerpt of release)",
+ "evidence_url": "https://comptroller.nyc.gov/newsroom/monte-tarbox-selected-as-chief-investment-officer-for-the-office-of-the-new-york-city-comptrollers-bureau-of-asset-management/",
+ "seat_verified_url": "https://comptroller.nyc.gov/newsroom/monte-tarbox-selected-as-chief-investment-officer-for-the-office-of-the-new-york-city-comptrollers-bureau-of-asset-management/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Press release is first-party; no personal email in it. CRM channel is public inbox nyccbam@comptroller.nyc.gov. Public official."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "joseph-vehec",
+ "name": "Joseph Vehec",
+ "firm": "PNC Bank, National Association",
+ "seat": "Senior Vice President, Corporate Banking",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "joseph.vehec@pnc.com",
+ "subject": "PNC's co-syndication role on Plexus",
+ "body": "Hi Joseph,\n\nYou signed for PNC as Co-Syndication Agent on Plexus's June 2026 credit agreement, a bigger job than writing one lender's check. What does an agent bank actually do between signing and the first drawdown that a plain participant never sees?\n\nI'm studying Mathematical Finance at Seton Hall and learning how loans and bonds get priced and placed, with a trading or sales desk as the goal. Could we talk by phone on a Monday, Wednesday or Friday? Any slot that works for your week is fine.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Signed as Co-Syndication Agent on Plexus credit agreement",
+ "evidence": "\"PNC BANK, NATIONAL ASSOCIATION, individually as a Lender, as an LC Issuer and as a Co-Syndication Agent By: /s/ Joseph Vehec Name: Joseph Vehec Title: Senior Vice President\"",
+ "evidence_url": "https://www.sec.gov/Archives/edgar/data/785786/000078578626000038/exhibit101-2026secondarcre.htm",
+ "seat_verified_url": "https://www.sec.gov/Archives/edgar/data/785786/000078578626000038/exhibit101-2026secondarcre.htm",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "MASS 0, no cliche, no FATAL; verdict REWRITE is the known --stdin ANCHOR artifact (signal below 60 for same reason). Seat read from June 2026 SEC-filed signature page, not a today-dated bio. Corporate banking syndication, not S&T; draft does not call it S&T."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

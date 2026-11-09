@@ -1,0 +1,30 @@
+{
+ "id": "kimberly-russell",
+ "name": "Kimberly Russell",
+ "firm": "State Street Investment Management",
+ "seat": "VP, ETF Capital Markets & Head of Market Structure Strategy",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "krussell@statestreet.com",
+ "subject": "Barclays equities execution to ETF capital markets",
+ "body": "Hi Kimberly,\n\nYou were a Director in Equities Execution at Barclays and now lead market structure strategy for ETF capital markets at State Street. What did sitting on the execution side teach you that you could not have learned from the ETF issuer side?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and want to start on a trading desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Barclays equities execution director to ETF market structure head",
+ "evidence": "\"Previously, Ms. Russell was Director in the Equities Execution business at Barclays Capital Inc.\"",
+ "evidence_url": "https://fixtrading.org/americas2026speakers/",
+ "seat_verified_url": "https://fixtrading.org/americas2026speakers/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "MASS 0, no cliche, no FATAL; verdict REWRITE is the known --stdin ANCHOR artifact (signal below 60 for same reason). Seat from FIX Americas 2026 speaker page (fetched today). Event on Oct 29 already passed; draft does not reference it."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

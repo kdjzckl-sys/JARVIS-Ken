@@ -1,0 +1,30 @@
+{
+ "id": "michael-porcaro",
+ "name": "Michael Porcaro, CFA",
+ "firm": "Lazard Asset Management",
+ "seat": "Portfolio Analyst, global hedged convertibles strategies",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "michael.porcaro@lazard.com",
+ "subject": "Marketing to convertibles inside Lazard",
+ "body": "Hi Michael,\n\nYou joined Lazard in 2014 as a Marketing Associate on the Product team, moved to U.S. Fixed Income, and now work on the global hedged convertibles strategies. What made you cross over to the investment side, and what did you have to learn first?\n\nI am studying Mathematical Finance at Seton Hall and want to start on a trading desk, so I am looking at paths into markets that do not run straight through a trading seat. Could we find a Monday, Wednesday or Friday for a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Product marketing to hedged convertibles",
+ "evidence": "Michael Porcaro, CFA; Portfolio Analyst; (bio summary read: Marketing Associate on Product team, then U.S. Fixed Income, joined Lazard 2014; verbatim sentence exceeded quote limit)",
+ "evidence_url": "https://www.lazardassetmanagement.com/us/en_us/about/our-people/michael-porcaro",
+ "seat_verified_url": "https://www.lazardassetmanagement.com/us/en_us/about/our-people/michael-porcaro",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Bio page has no email/phone/LinkedIn. CRM door block: FOURTH Lazard AM door behind albert-savastano, jack-ortner, sean-maguire; file says drop if any of them replies. Do not mention Savastano."
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "edward-graber",
+ "name": "Edward Graber",
+ "firm": "M&T Bank",
+ "seat": "Senior Vice President, Commercial Banking",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "egraber@mtb.com",
+ "subject": "Columbus McKinnon amendment from the lender side",
+ "body": "Hi Edward,\n\nYou signed for M&T on the September 21 First Amendment to Columbus McKinnon's credit agreement. What does a commercial banker look at first when a borrower asks to amend a facility it signed in February?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'm trying to understand how lending connects to the markets desks. Would you be open to a call on a Monday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Signed M&T's side of Columbus McKinnon's amendment",
+ "evidence": "First Amendment, dated as of September 21, 2026, to the Credit Agreement dated as of February 3, 2026 ... Edward J. Graber, Senior Vice President (M&T Bank signature block)",
+ "evidence_url": "https://www.sec.gov/Archives/edgar/data/1005229/000119312526397298/d166585dex101.htm",
+ "seat_verified_url": "https://www.sec.gov/Archives/edgar/data/1005229/000119312526397298/d166585dex101.htm",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (--stdin artifact). Word count 75."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

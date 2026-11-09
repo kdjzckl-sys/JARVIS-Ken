@@ -1,0 +1,30 @@
+{
+ "id": "kristina-ruggeri",
+ "name": "Kristina Ruggeri",
+ "firm": "Argus Research",
+ "seat": "Analyst, Industrial sector coverage; Portfolio Manager, Argus High-Yield and Mid-Cap theme portfolios",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "kruggeri@argusresearch.com",
+ "subject": "From Clean Energy coverage to Industrials",
+ "body": "Hi Kristina,\n\nYou joined Argus in 2019 following Clean Energy and Mid-Cap companies, and now cover Industrials while running the High-Yield and Mid-Cap theme portfolios. What changed in how you think when a stock stops being a coverage name and becomes a position in a portfolio you manage?\n\nI am studying Mathematical Finance at Seton Hall and want to start on an equity desk, so that step is the one I would like to understand early. Would you have time for a call on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Clean Energy coverage to Industrials plus PM",
+ "evidence": "Kristina joined Argus in 2019, initially following Clean Energy and Mid-Cap companies.",
+ "evidence_url": "https://www.argusresearch.com/AboutUs/OurPeople.aspx",
+ "seat_verified_url": "https://www.argusresearch.com/AboutUs/OurPeople.aspx",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Page lists only a general Contact Us; ContactOut says Argus format is first-initial+last (unverified third party)."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

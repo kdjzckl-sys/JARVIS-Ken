@@ -1,0 +1,30 @@
+{
+ "id": "colton-zoellner",
+ "name": "Colton Zoellner",
+ "firm": "Alpine Associates Management",
+ "seat": "Portfolio Manager (team page now drops Deputy)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "czoellner@alpineassociates.com",
+ "subject": "Alpine research desk to arbitrage trading",
+ "body": "Hi Colton,\n\nYou started at Alpine as a research analyst in 2018, moved to the trading desk in 2020, and specialized in domestic merger arbitrage and derivatives. What made the desk a better fit than research?\n\nI'm a Seton Hall sophomore in Mathematical Finance, hoping to start on a trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Research analyst to arb trading desk",
+ "evidence": "\"Colton began his career at Alpine as a research analyst and moved to the trading desk in 2020,\" \"where he specialized in domestic merger arbitrage and derivatives.\"",
+ "evidence_url": "https://www.alpineassociatesmanagement.com/team",
+ "seat_verified_url": "https://www.alpineassociatesmanagement.com/team",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5,
+  "signal": 59,
+  "fatal": false,
+  "notes": "No FATAL, no CLICHE named; only the known --stdin ANCHOR line remained. SEAT CHANGED: CRM says Deputy Portfolio Manager; page today says \"is a Portfolio Manager\". CRM channel is the firm contact form; team page has no email. Guessed domain alpineassociates.com differs from site domain alpineassociatesmanagement.com, so the guess is likely wrong."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

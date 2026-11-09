@@ -1,0 +1,30 @@
+{
+ "id": "jordan-rosenhouse",
+ "name": "Jordan Rosenhouse",
+ "firm": "PGIM Fixed Income",
+ "seat": "Associate, Securitized Products; Junior Portfolio Manager, CLO Tranche Investing",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "jordan.rosenhouse@pgim.com",
+ "subject": "Four seats at PGIM since 2018",
+ "body": "Hi Jordan,\n\nYou joined PGIM in 2018 supporting portfolio managers on Emerging Markets, moved to Securitized Products through the Portfolio Analysis Group, and now you're a Junior Portfolio Manager on CLO Tranche Investing. What from years of monitoring risk and attribution shapes how you pick a tranche today?\n\nI'm a Seton Hall sophomore in Mathematical Finance, also in New Jersey, aiming for a desk role in fixed income.\n\nCould we talk on a Friday or Wednesday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Four seats at PGIM since 2018, EM support to CLO tranche PM",
+ "evidence": "\"supported Portfolio Managers on the Emerging Markets team before transitioning to the Securitized Products team in PGIM’s Portfolio Analysis Group\"; \"recently joined the CLO Tranche Investing team as a Junior Portfolio Manager\"; \"joined the Firm in 2018\" (raw HTML fetched today)",
+ "evidence_url": "https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/jordan-rosenhouse.html",
+ "seat_verified_url": "https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/jordan-rosenhouse.html",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored per brief (--stdin artifact). Door block: CRM blocked_by michael-gormally.md (second PGIM contact). Bio page has no mailto. Rutgers/NJ line exists on page; body says 'also in New Jersey' which is Kenneth's side only."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

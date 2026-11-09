@@ -1,0 +1,30 @@
+{
+ "id": "elena-khoziaeva",
+ "name": "Elena Khoziaeva, CFA",
+ "firm": "Bridgeway Capital Management",
+ "seat": "Co-Chief Investment Officer, Portfolio Manager",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "ekhoziaeva@bridgeway.com",
+ "subject": "Best execution and the backtest, at Bridgeway",
+ "body": "Hi Elena,\n\nYou chair Bridgeway's Best Execution Committee and also oversee the research program, portfolio management and trading. When a strategy looks good in the backtest but the live fills come in worse, which side tends to own the gap, research or execution?\n\nI'm studying Mathematical Finance at Seton Hall and want to start on a trading or systematic desk, so how that gap gets owned is what I'd like to understand. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your schedule in Houston.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Chairs Best Execution Committee while overseeing research, PM and trading",
+ "evidence": "She serves as the Chair of the Best Execution Committee; Her responsibilities include oversight of the Bridgeway research program",
+ "evidence_url": "https://bridgeway.com/perspectives/people/elena-khoziaeva/",
+ "seat_verified_url": "https://bridgeway.com/perspectives/people/elena-khoziaeva/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 54,
+  "fatal": false,
+  "notes": "Bio page title 'Co-Chief Investment Officer, Portfolio Manager'. No email on bio page; Bridgeway search found nothing. CRM: Houston, no second Bridgeway door."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

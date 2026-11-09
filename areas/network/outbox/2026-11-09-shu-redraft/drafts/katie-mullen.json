@@ -1,0 +1,30 @@
+{
+ "id": "katie-mullen",
+ "name": "Katie Mullen",
+ "firm": "J.P. Morgan Asset Management",
+ "seat": "Portfolio Manager, Asset Management Derivatives Group",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "katie.mullen@jpmorgan.com",
+ "subject": "Industrial engineering to equity volatility",
+ "body": "Hi Katie,\n\nYou studied Industrial and Operations Engineering at Michigan, then traded equity volatility at Titan Capital Group before running dispersion and portable alpha strategies at PIMCO. What from the operations engineering training still shows up in how you size a volatility trade?\n\nI'm a Mathematical Finance sophomore at Seton Hall and want to start on a derivatives or equity trading desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Industrial engineering to Titan vol trading to PIMCO dispersion",
+ "evidence": "\"She was also a volatility trader at Titan Capital Group, an equity volatility-focused hedge fund.\" / \"She holds a B.S.E. in Industrial and Operations Engineering from the University of Michigan\"",
+ "evidence_url": "https://eqderivatives.com/speaker/katie-mullen",
+ "seat_verified_url": "https://eqderivatives.com/speaker/katie-mullen",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "MASS 0, no cliche, no FATAL; verdict REWRITE is the known --stdin ANCHOR artifact (signal below 60 for same reason). Seat from EQDerivatives speaker page (Global EQD 2026 listing) because the JPMAM bio page rendered empty to the fetcher; STA interview (Nov 2024) also says Portfolio Manager at JPMAM Asset Management Derivatives. The $3.5 billion figure appears on EQDerivatives but CRM bars it; not used. Door: JPMAM one door."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

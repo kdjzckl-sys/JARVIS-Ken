@@ -1,0 +1,30 @@
+{
+ "id": "jason-wong",
+ "name": "Jason Wong",
+ "firm": "AmeriVet Securities (acquired by Mischler Financial Group)",
+ "seat": "Vice President Municipal Sales (last seen)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "jwong@amerivetsecurities.com",
+ "subject": "",
+ "body": "",
+ "level": "vp",
+ "hook": "",
+ "evidence": "",
+ "evidence_url": "",
+ "seat_verified_url": "",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Seat unconfirmed: AmeriVet bio page 301s to the homepage after the Mischler asset purchase (CRM re-verify 2026-10-22); today's search found no Jason Wong at Mischler. CRM also blocked_by one-door-per-house behind anselmo-reyes.md until 2027-04-07. No draft."
+ },
+ "same_firm_in_scope": 2,
+ "skip": true,
+ "skip_reason": "Seat unconfirmed (stale_seat): Seat unconfirmed: AmeriVet bio page 301s to the homepage after the Mischler asset purchase (CRM re-verify 2026-10-22); today's search found no Jason Wong at Mischler. CRM also blocked_by one-door-per-house behind anselmo-reyes.md until 2027-04-07. No draft."
+}

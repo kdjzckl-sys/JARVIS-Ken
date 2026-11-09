@@ -1,0 +1,30 @@
+{
+ "id": "jaykumar-shiyani",
+ "name": "Jaykumar Shiyani",
+ "firm": "BBVA CIB",
+ "seat": "Associate, Securitization Origination",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "jaykumar.shiyani@bbva.com",
+ "subject": "From KBRA to BBVA securitization",
+ "body": "Hi Jaykumar,\n\nYou moved from securitization analytics at KBRA to BBVA's Securitization Origination team in New York. What does the rating agency's view of a deal change about how you originate one?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to work on a structured products or markets desk.\n\nCould we speak on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Rating agency analytics (KBRA) to BBVA securitization origination",
+ "evidence": "\"Jaykumar Shiyani, Associate in the Securitization Origination team, comes from KBRA, contributing specialized knowledge in securitization analytics and product execution.\" (CRM capture 2026-10-06; today's fetch returned 403, a search result listed him in a Sept 2025 BBVA release but that was a summary only)",
+ "evidence_url": "https://www.bbvacib.com/insights/news/bbva-cib-bolsters-new-york-securitization-hub-with-new-hires-expanding-product-depth-and-client-coverage/",
+ "seat_verified_url": "https://www.bbvacib.com/insights/news/bbva-cib-bolsters-new-york-securitization-hub-with-new-hires-expanding-product-depth-and-client-coverage/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 49,
+  "fatal": false,
+  "notes": "ANCHOR line ignored per brief (--stdin artifact). NOT re-fetched today (403). Seat is from an April 2025 release, 18 months old; confirm before sending. Three BBVA contacts in scope."
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

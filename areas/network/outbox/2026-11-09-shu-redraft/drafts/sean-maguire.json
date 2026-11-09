@@ -1,0 +1,30 @@
+{
+ "id": "sean-maguire",
+ "name": "Sean Maguire",
+ "firm": "Lazard Asset Management LLC",
+ "seat": "Vice President and Portfolio Analyst, global hedged convertibles strategies",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "sean.maguire@lazard.com",
+ "subject": "RFP specialist to hedged convertibles",
+ "body": "Hi Sean,\n\nYou went from RFP Specialist covering Lazard's International Equity, Multi-Asset and Alternative Investments platforms to Portfolio Analyst on the hedged convertibles strategies. What did the investment team need to see from you before they moved you over?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to land on a trading or portfolio desk. Could we talk by phone on a Monday or Wednesday that fits your schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Internal move from RFP specialist to hedged convertibles",
+ "evidence": "Previously, Sean was an RFP Specialist covering Lazard's International Equity, Multi-Asset and Alternative Investments platforms.",
+ "evidence_url": "https://www.lazardassetmanagement.com/us/en_us/about/our-people/sean-maguire",
+ "seat_verified_url": "https://www.lazardassetmanagement.com/us/en_us/about/our-people/sean-maguire",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2.0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (known --stdin artifact). CRM door blocks: second Lazard AM convertibles door behind jack-ortner (2026-10-21) and third Lazard door behind albert-savastano (2026-09-24). Page has no email."
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

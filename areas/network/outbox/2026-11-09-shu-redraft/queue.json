@@ -869,7 +869,7 @@
    "name": "Adam Dukoff",
    "to": "",
    "subject": "Deutsche Bank real estate to Third Avenue",
-   "body": "Hi Adam,\n\nYou spent six years in Deutsche Bank's real estate, gaming, lodging and leisure group, then moved to the real estate team at Third Avenue. What did you stop doing once you owned the research instead of advising on the deal?\n\nI'm a sophomore at Seton Hall in Mathematical Finance and I source M&A deals at an internship now. I want to end up on a buy side or equity desk. Would a Wednesday or Friday call suit you? I can move around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "body": "Hi Adam,\n\nYou spent six years in Deutsche Bank's real estate, gaming, lodging and leisure group, then moved to the real estate team at Third Avenue. What did you stop doing once you owned the research instead of advising on the deal?\n\nI'm a sophomore at Seton Hall in Mathematical Finance and I sourced M&A deals in an internship this year. I want to end up on a buy side or equity desk. Would a Wednesday or Friday call suit you? I can move around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
    "lane": "s-and-t",
    "email_status": "unverified",
    "source": "2026-11-09-shu-redraft"
@@ -970,6 +970,816 @@
    "to": "",
    "subject": "Moody's CMBS to LoanCore structuring",
    "body": "Hi Ankit,\n\nYou went from the CMBS desk at Moody's Analytics to Structuring and Trading at LoanCore. What did you have to learn on the trading side that rating work never asked of you?\n\nI'm a sophomore at Seton Hall in Mathematical Finance, and structuring is the kind of work I want to land on. Could we find a Wednesday or Friday for a call? I'll work around whatever your calendar looks like.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "ashley-ye",
+   "name": "Ashley Ye",
+   "to": "",
+   "subject": "NYU math to a commodities desk",
+   "body": "Hi Ashley,\n\nYou went from NYU's math program, class of 2026, to a commodities trading analyst seat at Goldman. What did the math turn out to matter for on the desk, and what did it not cover?\n\nI'm a Seton Hall sophomore in Mathematical Finance, hoping to start on a trading desk, commodities included. Could we find a Monday, Wednesday or Friday for a call? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "beck-pierce",
+   "name": "Beck Pierce",
+   "to": "",
+   "subject": "Question on the K-shaped pump paper",
+   "body": "Hi Beck,\n\nThe K-shaped pump paper found high-income households raised nominal gasoline spending the most while real consumption stayed essentially unchanged, and low-income households cut real consumption. What was the hardest part of separating nominal from real spending by income group?\n\nI'm a Seton Hall sophomore in Mathematical Finance, curious how work like this gets used on a markets desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "ben-steiner",
+   "name": "Ben Steiner",
+   "to": "",
+   "subject": "Model validation for illiquid assets",
+   "body": "Hi Ben,\n\nYou have built models for illiquid markets like private debt and real estate, and for liquid ones like managed futures and global macro. What changes about model validation when the asset does not trade every day?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming to start on a quant-leaning desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "bertha-gallardo",
+   "name": "Bertha Gallardo",
+   "to": "",
+   "subject": "Agent work after a facility closes",
+   "body": "Hi Bertha,\n\nYou signed for HSBC as Agent on Veeco's Fifth Amendment to its loan agreement last September. What does the agent's work look like in the months after a facility closes, and what part of it surprises people who only see the deal side?\n\nI'm a Seton Hall sophomore in Mathematical Finance, curious how credit gets administered and traded after closing. Could we find a Monday, Wednesday or Friday for a call? I'll work around yours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "bill-cody",
+   "name": "Bill Cody",
+   "to": "",
+   "subject": "Instinet desk to Cboe sales",
+   "body": "Hi Bill,\n\nYou spent 13 years at Instinet starting in 1999, built the institutional outreach program at Direct Edge before its 2014 deal with Bats, and now run sales at Cboe. What did running a desk teach you that still shapes how you cover clients?\n\nI'm a Seton Hall sophomore in Mathematical Finance, deciding which side of sales and trading fits me. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "blake-gwinn",
+   "name": "Blake Gwinn",
+   "to": "",
+   "subject": "Range-bound Treasuries call for 2026",
+   "body": "Hi Blake,\n\nRBC's 2026 outlook has you calling Treasuries fairly range-bound, with tactical trading mattering more than large directional positions on duration or curve. When you write a call like that, how much comes from a model and how much from talking to the desk?\n\nI'm a Seton Hall sophomore in Mathematical Finance, hoping to start on a rates desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "cesar-orosco",
+   "name": "Cesar Orosco",
+   "to": "",
+   "subject": "Machine learning in simulated portfolios",
+   "body": "Hi Cesar,\n\nVanguard's piece on machine learning and alpha reports it \"consistently added value in simulated portfolios,\" while noting it is no guarantee of stronger results. What separates a simulated gain that survives live trading from one that does not?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming to start on a quant equity or trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "cheryl-glory",
+   "name": "Cheryl Lynn Glory",
+   "to": "",
+   "subject": "Your February workshop at Seton Hall",
+   "body": "Hi Cheryl,\n\nYou came back to Seton Hall on February 11 to run two workshops called \"How to Improve Your Job Search.\" What is the most common mistake you see in student job searches?\n\nI'm a sophomore in the Stillman School studying Mathematical Finance, hoping to start on a desk at a bank like Morgan Stanley. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "christine-cappabianca",
+   "name": "Christine Cappabianca",
+   "to": "",
+   "subject": "From Impax to Voya systematic equities",
+   "body": "Hi Christine,\n\nYou moved from heading Systematic Investments at Impax to a $24 billion suite of active and passive systematic equity strategies at Voya this June. What did you change first?\n\nI'm a Seton Hall sophomore in Mathematical Finance, hoping to start on an equity desk with a quant bent. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "colton-zoellner",
+   "name": "Colton Zoellner",
+   "to": "",
+   "subject": "Alpine research desk to arbitrage trading",
+   "body": "Hi Colton,\n\nYou started at Alpine as a research analyst in 2018, moved to the trading desk in 2020, and specialized in domestic merger arbitrage and derivatives. What made the desk a better fit than research?\n\nI'm a Seton Hall sophomore in Mathematical Finance, hoping to start on a trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "corey-hoffstein",
+   "name": "Corey Hoffstein",
+   "to": "",
+   "subject": "Rebalance timing luck in put-spread collars",
+   "body": "Hi Corey,\n\nYou titled one post \"The Hidden Cost in Costless Put-Spread Collars: Rebalance Timing Luck.\" When you wrote it, did you expect product issuers to change how they rebalance, or was the goal mainly to make the cost visible?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a systematic or derivatives desk. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "dan-davidowitz",
+   "name": "Dan Davidowitz",
+   "to": "",
+   "subject": "The Scarlet Fund gift and teaching it",
+   "body": "Hi Dan,\n\nYou gave $1 million in 2025 to create the Scarlet Student Managed Fund and then stayed on as Executive-in-Residence to teach in it. What did you want students to learn about running real money that a classroom portfolio can't teach?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, co-VP of the Hall Street Fund, and I want to start on a trading desk. Could we speak on a Wednesday or Friday? I'll work around your teaching schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "david-colas-romanos",
+   "name": "David Celestino Colas Romanos",
+   "to": "",
+   "subject": "Buy side to equity volatility structuring",
+   "body": "Hi David,\n\nYou went from quant research at Santander Asset Management and systematic index funds at CaixaBank Asset Management to leading Equity Volatility Strategies in BBVA's QIS Structuring team. What does a structurer need to know that a fund quant never had to?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a derivatives or systematic desk. Would you have time for a call on a Monday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "david-knutson",
+   "name": "David Knutson",
+   "to": "",
+   "subject": "From credit research to S&P outreach",
+   "body": "Hi David,\n\nYou started at Bank of America as a credit analyst, later ran credit research at Schroders, and your title at S&P Global is now Global Head of Industry Outreach. What does a credit analyst learn in the first two years that never makes it into published research?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, aiming at credit. Would you be open to a call on a Wednesday or Friday? I'll work around you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "david-silber",
+   "name": "David Silber",
+   "to": "",
+   "subject": "Equity derivatives at a market maker",
+   "body": "Hi Dave,\n\nYou co-managed the Americas equity derivatives business at Deutsche Bank, then moved to Citadel Securities in 2019 to head Institutional Equity Derivatives. What does running client derivatives at a market maker teach you that running it inside a bank did not?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity derivatives desk. Would a call on a Monday or Wednesday work? I'll fit around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "dean-curnutt",
+   "name": "Dean Curnutt",
+   "to": "",
+   "subject": "Alpha Exchange and equity salestrading",
+   "body": "Hi Dean,\n\nYou ran equity salestrading at Banc of America until 2008, then founded Macro Risk Advisors, and you host the Alpha Exchange. What did running a sales and trading desk prepare you for in those interviews that nothing else would have?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity derivatives or sales and trading desk. Could we speak on a Monday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "destiny-hance",
+   "name": "Destiny Hance",
+   "to": "",
+   "subject": "Intern in 2017 to equity research leadership",
+   "body": "Hi Destiny,\n\nYou joined Ladenburg as an intern in 2017 and moved up through Associate, Senior Associate and Vice President, covering healthcare. What changed in what you were asked to do at each step up?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on the equity side of a desk. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "dickson-pau",
+   "name": "Dickson Pau",
+   "to": "",
+   "subject": "Columbia value investing to large-cap tech",
+   "body": "Hi Dickson,\n\nYou did the Value Investing Program at Columbia Business School and now cover large-cap technology at First Manhattan. How does a value framework change the way you look at a large-cap tech name?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity desk. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "dirk-willer",
+   "name": "Dirk Willer",
+   "to": "",
+   "subject": "Quant Macro versus thematic macro calls",
+   "body": "Hi Dirk,\n\nAt Citi you develop macro themes and trade ideas, and you also direct the Quant Macro Team. When the quant model and the thematic view disagree, which one do you lean on?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a rates, macro or sales desk. Would you be open to a call on a Monday or Wednesday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "edward-aw",
+   "name": "Edward N.W. Aw",
+   "to": "",
+   "subject": "Deutsche Bank quant to Bessemer Trust",
+   "body": "Hi Ed,\n\nYou were a quantitative analyst at Deutsche Bank, joined Bessemer in 2004, and now lead quantitative strategies there while teaching as an adjunct at Fordham and Hofstra. What do students most underestimate about moving from a classroom model to a live portfolio?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to work on the quantitative side of markets. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "edward-graber",
+   "name": "Edward Graber",
+   "to": "",
+   "subject": "Columbus McKinnon amendment from the lender side",
+   "body": "Hi Edward,\n\nYou signed for M&T on the September 21 First Amendment to Columbus McKinnon's credit agreement. What does a commercial banker look at first when a borrower asks to amend a facility it signed in February?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'm trying to understand how lending connects to the markets desks. Would you be open to a call on a Monday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "elena-khoziaeva",
+   "name": "Elena Khoziaeva, CFA",
+   "to": "",
+   "subject": "Best execution and the backtest, at Bridgeway",
+   "body": "Hi Elena,\n\nYou chair Bridgeway's Best Execution Committee and also oversee the research program, portfolio management and trading. When a strategy looks good in the backtest but the live fills come in worse, which side tends to own the gap, research or execution?\n\nI'm studying Mathematical Finance at Seton Hall and want to start on a trading or systematic desk, so how that gap gets owned is what I'd like to understand. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your schedule in Houston.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "elisabeth-kirby",
+   "name": "Elisabeth Kirby",
+   "to": "",
+   "subject": "First on-chain Treasury trade on Tradeweb",
+   "body": "Hi Elisabeth,\n\nTradeweb just executed what you described as the first real-time on-chain U.S. Treasury transaction on Tradeweb, with the security and the cash moving together. When settlement is synchronized like that, what changes for how clearing and risk are handled?\n\nI'm a Mathematical Finance student at Seton Hall aiming for a rates or Treasury trading desk, and I'd like to hear how you think about it. Could we talk by phone on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "emir-erkenkalkan",
+   "name": "Emir Erkenkalkan",
+   "to": "",
+   "subject": "From RBC banking to Royce small-caps",
+   "body": "Hi Emir,\n\nYou went from an investment banking summer at RBC in 2023 to equity research at Manning & Napier, and now the Small-Cap Quality Value Team at Royce. What did banking leave you wanting that research gave you?\n\nI'm a sophomore in Mathematical Finance at Seton Hall who wants to start on an equity or trading desk, so I'm trying to work out which early seats lead there. Would you be open to a call on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "erin-lyons",
+   "name": "Erin Lyons",
+   "to": "",
+   "subject": "Analyst, strategist, then portfolio manager",
+   "body": "Hi Erin,\n\nYou have worked as an analyst, a strategist and a portfolio manager, on both the buy side and the sell side. Which of those seats taught you the most in its first two years?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and leaning toward a credit or fixed income desk, and I'd like to choose my first seat on purpose. Would you have time for a call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "gareth-davies",
+   "name": "Gareth John Davies",
+   "to": "",
+   "subject": "HSBC Securities to Santander in 2024",
+   "body": "Hi Gareth,\n\nYour record runs from HSBC Securities in New York to Santander US Capital Markets, where you registered in April 2024. What did you have to relearn when you changed houses, and what carried over unchanged?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a markets desk, and I'm trying to understand how people judge a move like that. Could we talk on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "himayani-puri",
+   "name": "Himayani Puri",
+   "to": "",
+   "subject": "Systems engineering to First Manhattan research",
+   "body": "Hi Himayani,\n\nYou studied systems engineering alongside Wharton economics in Penn's Management & Technology program, and now you run research and manage portfolios at First Manhattan. How did the engineering training change the way you build a research process?\n\nI'm studying Mathematical Finance at Seton Hall and want to start on an equity or trading desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "ibrahima-diagne",
+   "name": "Ibrahima Diagne",
+   "to": "",
+   "subject": "The March DSGE forecast and tariffs",
+   "body": "Hi Ibrahima,\n\nIn the March New York Fed DSGE forecast you co-wrote, higher inflation is attributed to cost-push shocks that may be capturing tariffs. How much can the model actually separate tariff effects from other things pushing prices?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming for a rates or macro trading desk, and I want to learn how people read a model like this. Would you have time for a call on a Monday, Wednesday or Friday? I will work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "ishan-deshpande",
+   "name": "Ishan Deshpande",
+   "to": "",
+   "subject": "NYU Courant math to Barclays S&T",
+   "body": "Hi Ishan,\n\nYou went from the math undergraduate program at NYU Courant to an S&T analyst seat at Barclays. Which of the math you studied turned out to matter on the desk, and which didn't?\n\nI'm a Seton Hall sophomore in Mathematical Finance choosing electives now, and I want to start on a trading or sales desk. Would you have time for a call on a Monday, Wednesday or Friday, whenever the desk allows?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "jack-ortner",
+   "name": "Jack Ortner",
+   "to": "",
+   "subject": "BMO equity derivatives to Lazard convertibles",
+   "body": "Hi Jack,\n\nYou moved from equity derivatives and cross asset solutions at BMO to Lazard's hedged convertibles strategies. What from derivatives work do you use every day on convertibles, and what did you have to learn from scratch?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and I want to start on a derivatives or trading desk. Would a call on a Monday, Wednesday or Friday work for you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "james-cochran",
+   "name": "James Cochran",
+   "to": "",
+   "subject": "Yum China's bridge from the agent side",
+   "body": "Hi James,\n\nYou signed for HSBC Bank USA as administrative agent on Yum China's bridge credit agreement this July. A bridge is built to be refinanced, so what does the agent's job look like between signing and the takeout?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a markets desk, and I'd like to understand the loan side that feeds it. Could we talk on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "james-pruskowski",
+   "name": "James Pruskowski",
+   "to": "",
+   "subject": "From BlackRock munis to Hennion & Walsh",
+   "body": "Hi James,\n\nYou joined BlackRock when it had roughly 50 employees and rose to head municipal bonds for its institutional and wealth clients, then started 16Rock before landing at Hennion & Walsh. What is the biggest thing you decide differently now than you did at BlackRock's scale?\n\nI'm studying Mathematical Finance at Seton Hall, an easy drive from Parsippany, and I want to start on a bond desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "jason-bram",
+   "name": "Jason Bram",
+   "to": "",
+   "subject": "Manhattan rents in the July outlook",
+   "body": "Hi Jason,\n\nThe July issue of New York by the Numbers has rents up 5 to 6 percent from 2025, roughly 35 percent above pre-pandemic levels, with the steepest increases in Manhattan. When a reading like that comes in, how do you decide it is a trend and not one month of noise?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, heading toward a trading or sales desk, and I want to learn how economists turn data into a call.\n\nCould we talk on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "jason-doneger",
+   "name": "Jason Doneger",
+   "to": "",
+   "subject": "Barclays sales desk to JPMorgan syndicate",
+   "body": "Hi Jason,\n\nYou spent about 14 years at Barclays and Lehman leading Delta-1 sales and US cash sales trading, then ran syndicate at TD Cowen before JPMorgan. How did running a sales desk change the way you read a book from the syndicate chair?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a sales or trading desk.\n\nWould a Monday or Friday call work? I'll go with your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "jason-philosophos",
+   "name": "Jason Philosophos",
+   "to": "",
+   "subject": "From 2005 desk to running sales",
+   "body": "Hi Jason,\n\nYou started at Sidoti in 2005 covering institutional accounts in the Midwest and New York, went to Macquarie, and came back in 2020 to head the sales and marketing teams. What made Sidoti the place to return to?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a sales or trading desk, and a path with a return trip in it is one I rarely see.\n\nWould a Wednesday or Friday call suit you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "jaykumar-shiyani",
+   "name": "Jaykumar Shiyani",
+   "to": "",
+   "subject": "From KBRA to BBVA securitization",
+   "body": "Hi Jaykumar,\n\nYou moved from securitization analytics at KBRA to BBVA's Securitization Origination team in New York. What does the rating agency's view of a deal change about how you originate one?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to work on a structured products or markets desk.\n\nCould we speak on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "jeff-garofano",
+   "name": "Jeff Garofano",
+   "to": "",
+   "subject": "Positive funding and the June stablecoin piece",
+   "body": "Hi Jeff,\n\nThe Liberty Street piece you co-wrote in June says the synthetic stablecoin design works when funding rates remain positive and stable. From the trading side, how do you tell funding is about to stop being positive, rather than reading it afterward?\n\nI'm a Seton Hall sophomore in Mathematical Finance and want to start on a trading or sales desk, so that desk-level read is what I'm after.\n\nCould we speak on a Monday, Wednesday or Friday? I'll go with whatever fits your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "john-ramsay",
+   "name": "John Ramsay",
+   "to": "",
+   "subject": "From running SEC trading to IEX",
+   "body": "Hi John,\n\nYou led the SEC's Division of Trading and Markets and then joined IEX in 2014. What did you see about market structure from inside an exchange that you could not see from the regulator's chair?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a trading or sales desk, and I want to understand how the rules look to the people who live under them.\n\nWould a Monday or Wednesday call work? I'll adapt to your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "jonathan-siegel",
+   "name": "Jonathan Siegel",
+   "to": "",
+   "subject": "Committing to a monthly NYC view",
+   "body": "Hi Jonathan,\n\nYou sign a monthly outlook on the New York City economy, and No. 115 came out in July. When the data is still coming in, how do you decide which call the Comptroller's office will commit to in print?\n\nI'm a sophomore at Seton Hall in Mathematical Finance, aiming for a trading or sales desk, and how people hold a view under uncertainty is the part I most want to learn.\n\nIf a Monday or Friday works for a call, I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "jordan-rosenhouse",
+   "name": "Jordan Rosenhouse",
+   "to": "",
+   "subject": "Four seats at PGIM since 2018",
+   "body": "Hi Jordan,\n\nYou joined PGIM in 2018 supporting portfolio managers on Emerging Markets, moved to Securitized Products through the Portfolio Analysis Group, and now you're a Junior Portfolio Manager on CLO Tranche Investing. What from years of monitoring risk and attribution shapes how you pick a tranche today?\n\nI'm a Seton Hall sophomore in Mathematical Finance, also in New Jersey, aiming for a desk role in fixed income.\n\nCould we talk on a Friday or Wednesday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "joseph-belfatto",
+   "name": "Joseph Belfatto",
+   "to": "",
+   "subject": "Seton Hall to HSBC Americas sales",
+   "body": "Hi Joseph,\n\nYou graduated from Seton Hall in 1976 and joined HSBC in 2002 as Head of Sales for the Americas. What did running that sales organization teach you about who becomes good on a markets desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a sales or trading desk.\n\nIf you have a Monday, Wednesday or Friday open for a call, I'll fit around it.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "joseph-sellitto",
+   "name": "Joseph Sellitto",
+   "to": "",
+   "subject": "E*TRADE derivatives to running Global Execution",
+   "body": "Hi Joseph,\n\nYou spent three years as director of derivative products at E*TRADE Securities, then joined SIG in 2006 and now run Global Execution Brokers. What did building options products for retail clients teach you that you still use when you run an execution broker?\n\nI study Mathematical Finance at Seton Hall and want to start on an options or equity trading desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "joseph-vehec",
+   "name": "Joseph Vehec",
+   "to": "",
+   "subject": "PNC's co-syndication role on Plexus",
+   "body": "Hi Joseph,\n\nYou signed for PNC as Co-Syndication Agent on Plexus's June 2026 credit agreement, a bigger job than writing one lender's check. What does an agent bank actually do between signing and the first drawdown that a plain participant never sees?\n\nI'm studying Mathematical Finance at Seton Hall and learning how loans and bonds get priced and placed, with a trading or sales desk as the goal. Could we talk by phone on a Monday, Wednesday or Friday? Any slot that works for your week is fine.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "juan-sebastian-agudelo",
+   "name": "Juan Sebastian Agudelo",
+   "to": "",
+   "subject": "Seton Hall to Columbia to Core Spaces",
+   "body": "Hi Juan,\n\nYou went from Seton Hall Finance and Economics to a Columbia MBA, then to PGIM Private Alternatives and now institutional capital raising at Core Spaces. What changed in how you pitch institutions between the PGIM side and the raising side?\n\nI'm at Seton Hall studying Mathematical Finance and aiming for an asset management or trading desk. Would you have time for a call on a Monday, Wednesday or Friday? I can fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "julian-gonzalez-murphy",
+   "name": "Julian Gonzalez-Murphy",
+   "to": "",
+   "subject": "Core versus Periphery emerging markets",
+   "body": "Hi Julian,\n\nYour Liberty Street post says Core emerging markets \"have more than doubled their share of the world economy over the past twenty-five years\" while the Periphery stayed flat. How do you decide, from a country risk seat, when a Periphery economy is ready to move into the Core group?\n\nI'm a Mathematical Finance student at Seton Hall interested in sovereign and macro trading. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "katie-kolchin",
+   "name": "Katie Kolchin, CFA",
+   "to": "",
+   "subject": "UBS to the Fed to SIFMA",
+   "body": "Hi Katie,\n\nYou were an equity research analyst at UBS, a research analyst at the New York Fed, then covered Moody's and Rosenblatt before moving to SIFMA to run market structure. What from the research seats do you still use when you read a rule proposal like Rule 611?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on an equity trading desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "katie-mullen",
+   "name": "Katie Mullen",
+   "to": "",
+   "subject": "Industrial engineering to equity volatility",
+   "body": "Hi Katie,\n\nYou studied Industrial and Operations Engineering at Michigan, then traded equity volatility at Titan Capital Group before running dispersion and portable alpha strategies at PIMCO. What from the operations engineering training still shows up in how you size a volatility trade?\n\nI'm a Mathematical Finance sophomore at Seton Hall and want to start on a derivatives or equity trading desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "ken-dsouza",
+   "name": "Ken D'Souza, CFA",
+   "to": "",
+   "subject": "Chemical engineering to quant equity",
+   "body": "Hi Ken,\n\nYou studied chemical engineering at Georgia Tech, worked at Shaw Industries, then did a Stanford MS and a Chicago MBA before running portfolios at Batterymarch and PGIM. When you moved from engineering to investing, which skill transferred first and which did you have to rebuild?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and PGIM's Newark office is close to campus. I'd like to start on a quant or equity desk. Could we do a call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "kevin-beneventine",
+   "name": "Kevin Beneventine",
+   "to": "",
+   "subject": "Trading operations to Assistant Portfolio Manager",
+   "body": "Hi Kevin,\n\nYou joined Belle Haven in 2021 in trading operations, moved to the investment team as a Portfolio Analyst, and became Assistant Portfolio Manager this year. You also went through Seton Hall Economics. What does a portfolio manager hand an APM in the first year that an analyst never touches?\n\nI'm a Seton Hall sophomore in Mathematical Finance hoping to start on a fixed income or equity desk. Would you have time for a call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "kevin-flanagan",
+   "name": "Kevin Flanagan",
+   "to": "",
+   "subject": "Rates as historical normalcy",
+   "body": "Hi Kevin,\n\nOn the Power Your Advice podcast in July you described today's rates as a return to \"historical normalcy\" rather than \"higher for longer.\" Does that call look different from a trading desk, where you have to act on it, than from a strategy seat, where you only have to explain it?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and want to start on a rates or fixed income desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "kimberly-russell",
+   "name": "Kimberly Russell",
+   "to": "",
+   "subject": "Barclays equities execution to ETF capital markets",
+   "body": "Hi Kimberly,\n\nYou were a Director in Equities Execution at Barclays and now lead market structure strategy for ETF capital markets at State Street. What did sitting on the execution side teach you that you could not have learned from the ETF issuer side?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and want to start on a trading desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "krista-olson",
+   "name": "Krista Olson",
+   "to": "",
+   "subject": "Thin reserves in the FY 2027 budget",
+   "body": "Hi Krista,\n\nNew York by the Numbers No. 115 put the adopted FY 2027 budget at $125.84 billion with reserves at $450 million, well under the roughly $1.45 billion the city typically starts a year with. When the budget bureau builds a year on reserves that thin, which assumption gets stress tested hardest?\n\nI study Mathematical Finance at Seton Hall and want to start on a bond or rates desk, so city credit is where my coursework meets real policy. Could we find a Monday, Wednesday or Friday for a call, working around your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "kristina-ruggeri",
+   "name": "Kristina Ruggeri",
+   "to": "",
+   "subject": "From Clean Energy coverage to Industrials",
+   "body": "Hi Kristina,\n\nYou joined Argus in 2019 following Clean Energy and Mid-Cap companies, and now cover Industrials while running the High-Yield and Mid-Cap theme portfolios. What changed in how you think when a stock stops being a coverage name and becomes a position in a portfolio you manage?\n\nI am studying Mathematical Finance at Seton Hall and want to start on an equity desk, so that step is the one I would like to understand early. Would you have time for a call on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "larry-tabb",
+   "name": "Larry Tabb",
+   "to": "",
+   "subject": "Liquidity gets liquidity overnight",
+   "body": "Hi Larry,\n\nIn April you told John Lothian News that liquidity gets liquidity, with folks in Europe wanting to trade the U.S. complex. If overnight grows from about 1% of U.S. equity volume toward a real share, does that pull more liquidity into the night session, or does it thin out the day?\n\nI am a Mathematical Finance student at Seton Hall hoping to start on an equity trading desk, so market structure is the part of the job I want to understand. Could we find a call on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "lauren-steiner",
+   "name": "Lauren Marissa Steiner",
+   "to": "",
+   "subject": "Signing a $59 billion bridge commitment",
+   "body": "Hi Lauren,\n\nYou signed the Netflix bridge commitment letter for HSBC Securities, $59.0 billion in aggregate principal amount. When a bridge that size gets committed, what decides how much HSBC wants to hold and how much it plans to syndicate from day one?\n\nI am a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a credit or rates desk, so the lending side of a deal like that is what I know least. Could we speak on a Monday, Wednesday or Friday, whichever fits your week?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "lubna-lundy",
+   "name": "Lubna Lundy",
+   "to": "",
+   "subject": "Turning investment product into a story",
+   "body": "Hi Lubna,\n\nSt. John's named you to its 40 Under 40 in June, and the citation describes you using creative storytelling and social media to bring emerging and underrepresented communities into investing. How do you decide which investment idea becomes a story and which one stays as math?\n\nI am studying Mathematical Finance at Seton Hall and want to start on a sales or trading desk, so how a product gets explained to a client matters to me. Could we find a Monday, Wednesday or Friday for a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "maxwell-hausle",
+   "name": "Maxwell Hausle",
+   "to": "",
+   "subject": "Covering U.S. utilities credit at PGIM",
+   "body": "Hi Maxwell,\n\nYou joined PGIM Fixed Income in 2019 with an Elon degree in Accounting and Finance, and you now help cover U.S. Utilities for the investment grade credit research team. When a utility announces a big capex plan, what is the first thing you check before you form a view on the bonds?\n\nI am studying Mathematical Finance at Seton Hall and want to start on a bond desk, so I am curious how the first years of covering one sector go. Would a call on a Monday, Wednesday or Friday work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "mayank-saxena",
+   "name": "Mayank Saxena",
+   "to": "",
+   "subject": "After the Beyond Barra panel",
+   "body": "Hi Mayank,\n\nYour Beyond Barra panel at Cornell's Financial Engineering Manhattan conference was about hedging macro risks by building models from real world data sets. When a data set explains a hedge better than a standard factor model, how do you decide it is worth trusting?\n\nI am studying Mathematical Finance at Seton Hall and want to start on a derivatives or systematic desk, so that decision is the one I would like to understand. Could we find a Monday, Wednesday or Friday for a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "michael-chizmar",
+   "name": "Michael Chizmar",
+   "to": "",
+   "subject": "From CooperNeff convert arb to Palisade",
+   "body": "Hi Michael,\n\nYou started as a junior trader in the convertible arbitrage group at BNP Paribas/CooperNeff, and since joining Palisade in 2006 you have taken on all of its convertible securities trading. What did you have to learn on that desk that the math never covered?\n\nI am studying Mathematical Finance at Seton Hall, and converts are the one product where options, volatility and credit all show up together, which is why I want to start there. Could we find a Monday, Wednesday or Friday for a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "michael-porcaro",
+   "name": "Michael Porcaro, CFA",
+   "to": "",
+   "subject": "Marketing to convertibles inside Lazard",
+   "body": "Hi Michael,\n\nYou joined Lazard in 2014 as a Marketing Associate on the Product team, moved to U.S. Fixed Income, and now work on the global hedged convertibles strategies. What made you cross over to the investment side, and what did you have to learn first?\n\nI am studying Mathematical Finance at Seton Hall and want to start on a trading desk, so I am looking at paths into markets that do not run straight through a trading seat. Could we find a Monday, Wednesday or Friday for a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "mike-colonnese",
+   "name": "Mike Colonnese",
+   "to": "",
+   "subject": "Private wealth to Head of Crypto research",
+   "body": "Hi Mike,\n\nYou began in private wealth management at Fidelity, then covered stocks at Sidoti, Wells Fargo and Bank of America before leading crypto research at Cantor. What did covering fintech names teach you that you could not have learned by starting on crypto?\n\nI am studying Mathematical Finance at Seton Hall and want to start on an equity desk, and I am trying to understand how analysts end up owning a niche like yours. Would a call on a Monday, Wednesday or Friday work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "molly-kramer",
+   "name": "Molly Deale Kramer",
+   "to": "",
+   "subject": "Credit Suisse to Santander in 2023",
+   "body": "Hi Molly,\n\nYou spent five years at Credit Suisse and then moved to Santander US Capital Markets in 2023. What made that the right moment to leave the place where you started your career? I'm a Seton Hall sophomore studying Mathematical Finance, and I want to start on a capital markets or trading desk. If you have room for a call on a Monday, Wednesday or Friday, I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "monte-tarbox",
+   "name": "Monte Tarbox",
+   "to": "",
+   "subject": "Machinists fund to New York City",
+   "body": "Hi Monte,\n\nYou ran investments at the Machinists pension fund, then the National Electrical Benefit Fund, then the AFL-CIO Investment Trust, and now you are CIO of the NYC Comptroller's Bureau of Asset Management. How does the job of deciding what to buy change when the people you answer to are a workforce rather than a client list? I'm a sophomore at Seton Hall studying Mathematical Finance and want to work on an asset management or trading desk. Would a call on a Monday, Wednesday or Friday work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "oceane-payne",
+   "name": "Océane Payne",
+   "to": "",
+   "subject": "Municipal underwriting at a firm your size",
+   "body": "Hi Océane,\n\nBlaylock Van came out of a merger of Blaylock & Co. and Robert Van Securities, and today it adds municipal underwriting, sales and trading to a small New York shop that sits next to much bigger banks in a syndicate. What does an issuer get from a team your size that a bulge bracket desk can't give? I'm a Seton Hall sophomore in Mathematical Finance hoping to start on a bond or trading desk. Could we speak on a Monday, Wednesday or Friday that fits your schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "paul-duffy",
+   "name": "Paul Duffy",
+   "to": "",
+   "subject": "Back on JonesTrading's outsourced desk",
+   "body": "Hi Paul,\n\nYou worked on JonesTrading's outsourced trading desk, left for Clear Street, and have now come back to the same desk. What did Clear Street show you about the job that you could not have learned by staying? I'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading desk. Could we speak on a Monday, Wednesday or Friday, outside market hours?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "paul-johnson",
+   "name": "Paul Johnson",
+   "to": "",
+   "subject": "Pitch the Perfect Investment",
+   "body": "Hi Professor Johnson,\n\nYou co-wrote Pitch the Perfect Investment with Paul Sonkin, and you teach value investing at both Fordham and Columbia. What do students most often get wrong in the first pitch they bring to you? I'm a sophomore at Seton Hall studying Mathematical Finance, and I'm trying to learn how to build a pitch that holds up. Could we speak on a Monday, Wednesday or Friday that fits your teaching schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "pavel-vaynshtok",
+   "name": "Pavel Vaynshtok",
+   "to": "",
+   "subject": "Disentangling stock returns, from Florham Park",
+   "body": "Hi Pavel,\n\nJacobs Levy built its name on disentangling the many factors that drive stock returns, and as a portfolio specialist you explain that to clients. How do you describe disentangling to someone who has never heard the word? I'm a Seton Hall sophomore studying Mathematical Finance, and your Florham Park office is close to campus. I'd like to start on an equity desk. Could we speak on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "peter-tchir",
+   "name": "Peter Tchir",
+   "to": "",
+   "subject": "From aircraft leases to the T-Report",
+   "body": "Hi Peter,\n\nYou traded synthetic CDOs, high yield and even aircraft leases before you started writing the T-Report. When one of your calls turns out provocative but wrong, how do you tell whether the idea was wrong or only the timing? I'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a fixed income or macro trading desk. Would a call on a Monday, Wednesday or Friday work for you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "rachel-andreassian",
+   "name": "Rachel Andreassian",
+   "to": "",
+   "subject": "Barclays and Liquidnet to Provable Markets",
+   "body": "Hi Rachel,\n\nYou worked at Barclays and Liquidnet before joining Provable Markets in 2022 to launch its securities finance trade and post-trade products. What did the stock loan market still need that the tools you had used before could not give it? I'm a Seton Hall sophomore studying Mathematical Finance, and I'm aiming for a trading or financing desk. Could we speak on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "raisa-ojeda",
+   "name": "Raisa Ojeda",
+   "to": "",
+   "subject": "Trading U.S. equities overnight at Peak6",
+   "body": "Hi Raisa,\n\nYou trade U.S. equities overnight from Chicago, after working in international equities and program trading at Penserra. What does an overnight book teach you that a daytime one wouldn't? I'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading desk. If you have room for a call on a Monday, Wednesday or Friday, I'll fit your hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "reha-tutuncu",
+   "name": "Reha Tutuncu",
+   "to": "",
+   "subject": "Which part of the optimization book broke",
+   "body": "Hi Reha,\n\nYou taught portfolio optimization at Carnegie Mellon and co-wrote Optimization Methods in Finance, then worked at Goldman Sachs Asset Management, AQR and SECOR before Point72. Which idea from the book stopped holding first once real money was on it? I'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a quantitative trading or portfolio desk. Could we speak on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "reid-noch",
+   "name": "Reid Noch",
+   "to": "",
+   "subject": "Rule 611 and Best X accountability",
+   "body": "Hi Reid,\n\nOn TD's Bid Out episode you said brokers could cite many factors to justify Best X and \"aren't really accountable to any standard.\" If Rule 611 goes, what would hold a sales-trader accountable to a client on execution quality?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to start on an equity trading or sales desk. Could we talk by phone on a Wednesday or Friday in the next few weeks? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "richard-zobkiw",
+   "name": "Richard Nicholas Zobkiw, Jr.",
+   "to": "",
+   "subject": "Santander since 2012, through the merger",
+   "body": "Hi Richard,\n\nYou have been at Santander since 2012, first at Santander Investment Securities and now at Santander US Capital Markets after the 2023 merger. What looks most different about the business today compared with 2012?\n\nI'm a sophomore at Seton Hall in Mathematical Finance, aiming for a start on a bond or syndicate desk. Would you be open to a call on a Monday or Friday? I'm happy to fit whatever works for you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "robert-torres",
+   "name": "Robert Frank Torres",
+   "to": "",
+   "subject": "Strategy Inc ATM between issuance notices",
+   "body": "Hi Robert,\n\nYou signed Santander's side of Strategy Inc's omnibus sales agreement, an at-the-market program covering four preferred series, alongside Craig Wiele. What does the desk do between issuance notices?\n\nAs a Seton Hall sophomore in Mathematical Finance, I'm aiming for a capital markets or trading desk. A short call on a Friday would be ideal, though a reply by email is just as welcome.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "roger-foltynowicz",
+   "name": "Roger Foltynowicz",
+   "to": "",
+   "subject": "Reds organization to merger arbitrage",
+   "body": "Hi Roger,\n\nYou played professional baseball in the Cincinnati Reds organization and worked as a project accountant at Jacobs Engineering before leading merger arbitrage at Water Island. What from playing ball ended up mattering when you size a position?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I play lacrosse and basketball, so the path caught my eye. I'd like to start on an event-driven desk. Could we talk by phone on a Monday or Wednesday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "rory-cummings",
+   "name": "Rory Cummings",
+   "to": "",
+   "subject": "Seton Hall finance to PGIM multi-asset",
+   "body": "Hi Rory,\n\nYou earned your finance degree at Seton Hall, worked as a Client Relations Specialist covering institutional clients, and now manage portfolios on PGIM's Multi-Asset team. What pushed you from the client side over to the investment side?\n\nI'm at Seton Hall now as a sophomore in Mathematical Finance, hoping to start on a trading or sales desk. Could we talk by phone on a Monday, Wednesday or Friday that works for your schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "ryan-moran",
+   "name": "Ryan P Moran",
+   "to": "",
+   "subject": "ECM and equities trading at Mischler",
+   "body": "Hi Ryan,\n\nYou work both sides of an equity deal at Mischler, equity capital markets and the equities trading desk. When a deal is pricing, how does what you see on the trading side change the advice you give on the ECM side?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a start on an equity desk. Would you have time for a call on a Friday? I can move to any day that fits.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "sameer-samana",
+   "name": "Sameer Samana, CFA",
+   "to": "",
+   "subject": "From fixed income trader to equity strategist",
+   "body": "Hi Sameer,\n\nYou have worked as a fixed income trader and as a senior global market strategist, and now lead equities and real assets at Wells Fargo Investment Institute. What did trading bonds change about how you think about equity risk?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to start on a trading desk. Could we talk by phone on a Monday or Wednesday that fits your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "samir-patel",
+   "name": "Samir Popatlal Patel",
+   "to": "",
+   "subject": "Lehman, Banc of America, then Nomura",
+   "body": "Hi Samir,\n\nYou have been at Nomura since 2009, after earlier years at Banc of America Securities and Lehman Brothers. Across those three firms, what did a markets sales desk reward in the first few years that surprised you?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming for a sales or trading seat on a desk. Could we talk by phone on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "sean-maguire",
+   "name": "Sean Maguire",
+   "to": "",
+   "subject": "RFP specialist to hedged convertibles",
+   "body": "Hi Sean,\n\nYou went from RFP Specialist covering Lazard's International Equity, Multi-Asset and Alternative Investments platforms to Portfolio Analyst on the hedged convertibles strategies. What did the investment team need to see from you before they moved you over?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to land on a trading or portfolio desk. Could we talk by phone on a Monday or Wednesday that fits your schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+   "lane": "s-and-t",
+   "email_status": "unverified",
+   "source": "2026-11-09-shu-redraft"
+  },
+  {
+   "id": "shelly-brown",
+   "name": "Shelly Brown",
+   "to": "",
+   "subject": "MIAX strategy to MIAX Futures CEO",
+   "body": "Hi Shelly,\n\nYou ran strategic planning and business development at MIAX from 2011 until November 2025, when you became Chief Strategy Officer and took on the CEO role at MIAX Futures. What did running a business change about how you decide what to build?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I'm drawn to market structure and options trading. Could we talk by phone on a Monday or Wednesday that works for you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
    "lane": "s-and-t",
    "email_status": "unverified",
    "source": "2026-11-09-shu-redraft"

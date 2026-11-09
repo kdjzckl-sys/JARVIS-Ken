@@ -1,0 +1,30 @@
+{
+ "id": "rachel-andreassian",
+ "name": "Rachel Andreassian",
+ "firm": "Provable Markets",
+ "seat": "Head of Product and Market Structure",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "rachel@provablemarkets.com",
+ "subject": "Barclays and Liquidnet to Provable Markets",
+ "body": "Hi Rachel,\n\nYou worked at Barclays and Liquidnet before joining Provable Markets in 2022 to launch its securities finance trade and post-trade products. What did the stock loan market still need that the tools you had used before could not give it? I'm a Seton Hall sophomore studying Mathematical Finance, and I'm aiming for a trading or financing desk. Could we speak on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Barclays and Liquidnet to securities finance product",
+ "evidence": "Since joining in 2022, she has led the launch of the firm's Securities Finance Trade and Post-Trade solutions. (fetch-tool excerpt; bio also names Liquidnet and Barclays)",
+ "evidence_url": "https://fixtrading.org/americas2026speakers/",
+ "seat_verified_url": "https://fixtrading.org/americas2026speakers/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "CRM door block: one-door-fix-americas-russell-2026-08-26 (kimberly-russell.md holds the FIX Americas door). Draft never mentions FIX. Seat from FIX speaker page (third party), not Provable's site."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "shelly-brown",
+ "name": "Shelly Brown",
+ "firm": "Miami International Holdings, Inc. (MIAX)",
+ "seat": "Executive Vice President, Chief Strategy Officer; CEO of MIAX Futures",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "sbrown@miaxglobal.com",
+ "subject": "MIAX strategy to MIAX Futures CEO",
+ "body": "Hi Shelly,\n\nYou ran strategic planning and business development at MIAX from 2011 until November 2025, when you became Chief Strategy Officer and took on the CEO role at MIAX Futures. What did running a business change about how you decide what to build?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I'm drawn to market structure and options trading. Could we talk by phone on a Monday or Wednesday that works for you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Moved from strategic planning to CSO and MIAX Futures CEO in 2025",
+ "evidence": "Shelly Brown has served as the Company's Executive Vice President, Chief Strategy Officer since November 2025",
+ "evidence_url": "https://www.miaxglobal.com/company/about/leadership/shelly-brown",
+ "seat_verified_url": "https://www.miaxglobal.com/company/about/leadership/shelly-brown",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0.0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (known --stdin artifact). 2011-2025 planning/BD tenure and CEO of MIAX Futures from fetch summary of the same page. Summarizer disagreed on the Susquehanna history across two pages, so it is not used. CRM door block: blocked_by kimberly-unger. Page has no email."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

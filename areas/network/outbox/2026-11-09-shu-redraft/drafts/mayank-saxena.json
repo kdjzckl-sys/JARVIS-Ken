@@ -1,0 +1,30 @@
+{
+ "id": "mayank-saxena",
+ "name": "Mayank Saxena",
+ "firm": "Societe Generale",
+ "seat": "Vice President - Hybrid Derivatives Trader (QIS)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "mayank.saxena@sgcib.com",
+ "subject": "After the Beyond Barra panel",
+ "body": "Hi Mayank,\n\nYour Beyond Barra panel at Cornell's Financial Engineering Manhattan conference was about hedging macro risks by building models from real world data sets. When a data set explains a hedge better than a standard factor model, how do you decide it is worth trusting?\n\nI am studying Mathematical Finance at Seton Hall and want to start on a derivatives or systematic desk, so that decision is the one I would like to understand. Could we find a Monday, Wednesday or Friday for a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Beyond Barra panel at Cornell FE Manhattan",
+ "evidence": "Beyond Barra- Hedging macro risks in 2026 : Building Models From Real World Data Sets; Mayank Saxena, Societe Generale, Vice President - Hybrid Derivatives Trader (QIS)",
+ "evidence_url": "https://www.rebellionresearch.com/cornell-financial-engineering-manhattan-2026-future-of-finance-ai-conference-september-11-2026",
+ "seat_verified_url": "https://www.rebellionresearch.com/cornell-financial-engineering-manhattan-2026-future-of-finance-ai-conference-september-11-2026",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Seat is from a conference page only (no SG page); body does not state his title or claim attendance. CRM door block: blocked_by retrieved-channel."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

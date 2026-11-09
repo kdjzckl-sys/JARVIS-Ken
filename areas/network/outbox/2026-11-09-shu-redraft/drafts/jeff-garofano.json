@@ -1,0 +1,30 @@
+{
+ "id": "jeff-garofano",
+ "name": "Jeff Garofano",
+ "firm": "Federal Reserve Bank of New York",
+ "seat": "Capital markets trading associate, Markets Group",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "jeff.garofano@ny.frb.org",
+ "subject": "Positive funding and the June stablecoin piece",
+ "body": "Hi Jeff,\n\nThe Liberty Street piece you co-wrote in June says the synthetic stablecoin design works when funding rates remain positive and stable. From the trading side, how do you tell funding is about to stop being positive, rather than reading it afterward?\n\nI'm a Seton Hall sophomore in Mathematical Finance and want to start on a trading or sales desk, so that desk-level read is what I'm after.\n\nCould we speak on a Monday, Wednesday or Friday? I'll go with whatever fits your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Co-wrote June 2026 Liberty Street piece on synthetic stablecoins and positive funding",
+ "evidence": "\"Jeff Garofano is a capital markets trading associate in the Federal Reserve Bank of New York's Markets Group.\" and \"When funding rates remain positive and stable, this design delivers attractive returns with minimal price exposure\"",
+ "evidence_url": "https://libertystreeteconomics.newyorkfed.org/2026/06/synthetic-stablecoins-and-financial-stability/",
+ "seat_verified_url": "https://libertystreeteconomics.newyorkfed.org/2026/06/synthetic-stablecoins-and-financial-stability/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "ANCHOR line ignored per brief (--stdin artifact). Only address on page is research.publications@ny.frb.org (feedback inbox, not his). Seven NY Fed contacts in scope: one door per house."
+ },
+ "same_firm_in_scope": 7,
+ "skip": false,
+ "skip_reason": ""
+}

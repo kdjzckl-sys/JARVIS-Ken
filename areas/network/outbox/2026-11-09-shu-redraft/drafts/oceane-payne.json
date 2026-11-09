@@ -1,0 +1,30 @@
+{
+ "id": "oceane-payne",
+ "name": "Océane Payne",
+ "firm": "Blaylock Van, LLC",
+ "seat": "Assistant Vice President (about-us card; photo alt text says Analyst)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "opayne@blaylockvan.com",
+ "subject": "Municipal underwriting at a firm your size",
+ "body": "Hi Océane,\n\nBlaylock Van came out of a merger of Blaylock & Co. and Robert Van Securities, and today it adds municipal underwriting, sales and trading to a small New York shop that sits next to much bigger banks in a syndicate. What does an issuer get from a team your size that a bulge bracket desk can't give? I'm a Seton Hall sophomore in Mathematical Finance hoping to start on a bond or trading desk. Could we speak on a Monday, Wednesday or Friday that fits your schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Small-firm muni underwriting next to big banks",
+ "evidence": "adding new municipal banking, underwriting, sales & trading capabilities",
+ "evidence_url": "https://blaylockvan.com/about-us/",
+ "seat_verified_url": "https://blaylockvan.com/about-us/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Page card shows Assistant Vice President; image alt text and LinkedIn say Analyst, so title not used in body. Group (Municipal Finance) inferred from card position. Merger year differs on same page, not used."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

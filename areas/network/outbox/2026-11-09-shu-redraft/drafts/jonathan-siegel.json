@@ -1,0 +1,30 @@
+{
+ "id": "jonathan-siegel",
+ "name": "Jonathan Siegel",
+ "firm": "Office of the New York City Comptroller",
+ "seat": "Chief Economist",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "jsiegel@comptroller.nyc.gov",
+ "subject": "Committing to a monthly NYC view",
+ "body": "Hi Jonathan,\n\nYou sign a monthly outlook on the New York City economy, and No. 115 came out in July. When the data is still coming in, how do you decide which call the Comptroller's office will commit to in print?\n\nI'm a sophomore at Seton Hall in Mathematical Finance, aiming for a trading or sales desk, and how people hold a view under uncertainty is the part I most want to learn.\n\nIf a Monday or Friday works for a call, I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Signs the monthly NYC economic and fiscal outlook (No. 115, July 2026)",
+ "evidence": "masthead line: \"Jonathan Siegel, Chief Economist\" on New York by the Numbers No. 115 (fetched page)",
+ "evidence_url": "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/",
+ "seat_verified_url": "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored per brief (--stdin artifact). Door block: CRM blocked_by jason-bram.md; second choice at this office. Not Jeremy Siegel of Wharton. Send at most one of Bram/Siegel."
+ },
+ "same_firm_in_scope": 5,
+ "skip": false,
+ "skip_reason": ""
+}

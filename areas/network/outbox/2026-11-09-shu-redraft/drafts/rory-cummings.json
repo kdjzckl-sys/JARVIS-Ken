@@ -1,0 +1,30 @@
+{
+ "id": "rory-cummings",
+ "name": "Rory Cummings",
+ "firm": "PGIM Quantitative Solutions",
+ "seat": "Managing Director and Portfolio Manager, Multi-Asset team",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "rory.cummings@pgim.com",
+ "subject": "Seton Hall finance to PGIM multi-asset",
+ "body": "Hi Rory,\n\nYou earned your finance degree at Seton Hall, worked as a Client Relations Specialist covering institutional clients, and now manage portfolios on PGIM's Multi-Asset team. What pushed you from the client side over to the investment side?\n\nI'm at Seton Hall now as a sophomore in Mathematical Finance, hoping to start on a trading or sales desk. Could we talk by phone on a Monday, Wednesday or Friday that works for your schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Seton Hall finance grad who went from client relations to portfolio manager",
+ "evidence": "Prior to his current role, Rory served as a Client Relations Specialist covering a variety of institutional clients. He earned a BA in finance from Seton Hall University",
+ "evidence_url": "https://www.pgim.com/no/en/intermediary/about-us/biographies/investments/rory-cummings-cfa",
+ "seat_verified_url": "https://www.pgim.com/no/en/intermediary/about-us/biographies/investments/rory-cummings-cfa",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2.0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (known --stdin artifact). CRM door block: one-door-per-house, michael-gormally (PGIM) staged and unsent. pirate_overlap true (Hall Street Fund ask). Seton Hall alum, warm-ish tie."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

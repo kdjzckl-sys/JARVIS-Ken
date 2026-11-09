@@ -1,0 +1,30 @@
+{
+ "id": "ibrahima-diagne",
+ "name": "Ibrahima Diagne",
+ "firm": "Federal Reserve Bank of New York",
+ "seat": "Research Analyst, Research and Statistics Group",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "ibrahima.diagne@ny.frb.org",
+ "subject": "The March DSGE forecast and tariffs",
+ "body": "Hi Ibrahima,\n\nIn the March New York Fed DSGE forecast you co-wrote, higher inflation is attributed to cost-push shocks that may be capturing tariffs. How much can the model actually separate tariff effects from other things pushing prices?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming for a rates or macro trading desk, and I want to learn how people read a model like this. Would you have time for a call on a Monday, Wednesday or Friday? I will work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Author of March 2026 NY Fed DSGE forecast post (cost-push, tariffs)",
+ "evidence": "Stronger investment is the main driver for higher growth, while cost-push shocks, possibly capturing the effects of tariffs, are the key factors behind higher inflation.",
+ "evidence_url": "https://libertystreeteconomics.newyorkfed.org/2026/03/the-new-york-fed-dsge-model-forecast-march-2026/",
+ "seat_verified_url": "https://libertystreeteconomics.newyorkfed.org/2026/03/the-new-york-fed-dsge-model-forecast-march-2026/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5,
+  "signal": 54,
+  "fatal": false,
+  "notes": "Seat source is March 2026 post author bio: 'a research analyst in the Federal Reserve Bank of New York's Research and Statistics Group'. Not independently re-checked after March. Seven NY Fed people in scope; CRM says never two NY Fed R&S the same day and do not also contact Elbarmi or Pham (same paper)."
+ },
+ "same_firm_in_scope": 7,
+ "skip": false,
+ "skip_reason": ""
+}

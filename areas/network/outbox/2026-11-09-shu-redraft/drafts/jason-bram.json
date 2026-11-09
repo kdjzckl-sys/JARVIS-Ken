@@ -1,0 +1,30 @@
+{
+ "id": "jason-bram",
+ "name": "Jason Bram",
+ "firm": "Office of the New York City Comptroller",
+ "seat": "Director of Economic Research",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "jbram@comptroller.nyc.gov",
+ "subject": "Manhattan rents in the July outlook",
+ "body": "Hi Jason,\n\nThe July issue of New York by the Numbers has rents up 5 to 6 percent from 2025, roughly 35 percent above pre-pandemic levels, with the steepest increases in Manhattan. When a reading like that comes in, how do you decide it is a trend and not one month of noise?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, heading toward a trading or sales desk, and I want to learn how economists turn data into a call.\n\nCould we talk on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Manhattan rent finding in No. 115 of New York by the Numbers",
+ "evidence": "market rents are \"estimated to be roughly 35% above pre-pandemic levels, as of June,\" up 5-6% from 2025, \"with the steepest increases in Manhattan\" (fetched page; masthead: \"Jason Bram, Director of Economic Research\")",
+ "evidence_url": "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/",
+ "seat_verified_url": "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-115-july-2026/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored per brief (--stdin artifact). Door block: CRM blocked_by aliyah-sahqani.md (one door per Comptroller office); Siegel also drafted in this batch, send only one. Only published address is the generic NYbytheNumbers@comptroller.nyc.gov inbox, not his."
+ },
+ "same_firm_in_scope": 5,
+ "skip": false,
+ "skip_reason": ""
+}

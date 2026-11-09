@@ -1,0 +1,30 @@
+{
+ "id": "christine-cappabianca",
+ "name": "Christine Cappabianca",
+ "firm": "Voya Investment Management",
+ "seat": "Head of Systematic Equities",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "christine.cappabianca@voya.com",
+ "subject": "From Impax to Voya systematic equities",
+ "body": "Hi Christine,\n\nYou moved from heading Systematic Investments at Impax to a $24 billion suite of active and passive systematic equity strategies at Voya this June. What did you change first?\n\nI'm a Seton Hall sophomore in Mathematical Finance, hoping to start on an equity desk with a quant bent. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Impax systematic head to Voya",
+ "evidence": "\"Cappabianca will oversee Voya IM's $24 billion suite of active and passive systematic equity strategies\"; \"Cappabianca was head of Systematic Investments at Impax Asset Management.\"",
+ "evidence_url": "https://www.voya.com/news/2026/06/christine-cappabianca-joins-voya-investment-management-head-systematic-equities",
+ "seat_verified_url": "https://www.voya.com/news/2026/06/christine-cappabianca-joins-voya-investment-management-head-systematic-equities",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 59,
+  "fatal": false,
+  "notes": "No FATAL, no CLICHE named; only the known --stdin ANCHOR line remained. CRM planned_first_touch 2027-01-06 (timing, not blocked). Release's only email is media contact kristopher.kagel@voya.com: confirms voya.com first.last format, not her address."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

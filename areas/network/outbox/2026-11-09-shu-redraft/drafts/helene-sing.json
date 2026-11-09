@@ -1,0 +1,30 @@
+{
+ "id": "helene-sing",
+ "name": "Helene Sing",
+ "firm": "BNY Mellon (per Drexel bio; CRM sheet said JPMC)",
+ "seat": "Managing Director, Head of Enterprise Change Governance & Integration (BNY Mellon per Drexel LeBow bio, undated)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "helene.sing@jpmorgan.com",
+ "subject": "Where large transformation programs stall",
+ "body": "Hi Helene,\n\nYou advise high-potential college students, and your day job is enterprise change and program management. When a large transformation program stalls, is it usually the technology, the governance or the people?\n\nI'm a Mathematical Finance student at Seton Hall and I build AI tools on the side, so that question is practical for me. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Advises college students; runs enterprise change governance",
+ "evidence": "She actively serves as an advisor to high-potential college students; Helene's core expertise lies in enterprise change management, program portfolio management and program management",
+ "evidence_url": "https://www.lebow.drexel.edu/affiliate-bios/helene-sing",
+ "seat_verified_url": "https://www.lebow.drexel.edu/affiliate-bios/helene-sing",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 3,
+  "signal": 59,
+  "fatal": false,
+  "notes": "SEAT/FIRM CONFLICT: Kenneth's sheet says JPMC, MD, Transformation; the only first-party page found (Drexel LeBow bio) puts a Helene Sing at BNY Mellon as MD, Head of Enterprise Change Governance & Integration, same transformation theme. A web search found no JPMC page for her. Body does not name her firm. Guessed jpmorgan.com address likely wrong. Kenneth to confirm which firm before any send."
+ },
+ "same_firm_in_scope": 4,
+ "skip": false,
+ "skip_reason": ""
+}

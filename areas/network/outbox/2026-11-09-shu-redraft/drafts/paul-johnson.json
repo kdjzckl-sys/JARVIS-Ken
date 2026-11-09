@@ -1,0 +1,30 @@
+{
+ "id": "paul-johnson",
+ "name": "Paul Johnson",
+ "firm": "Fordham University, Gabelli Center for Global Security Analysis",
+ "seat": "Executive Director; Adjunct Professor, Gabelli School of Business",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "pjohnson@fordham.edu",
+ "subject": "Pitch the Perfect Investment",
+ "body": "Hi Professor Johnson,\n\nYou co-wrote Pitch the Perfect Investment with Paul Sonkin, and you teach value investing at both Fordham and Columbia. What do students most often get wrong in the first pitch they bring to you? I'm a sophomore at Seton Hall studying Mathematical Finance, and I'm trying to learn how to build a pitch that holds up. Could we speak on a Monday, Wednesday or Friday that fits your teaching schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "faculty",
+ "hook": "Co-author of Pitch the Perfect Investment",
+ "evidence": "co-authored books on investing, including Pitch the Perfect Investment with Paul Sonkin (fetch-tool excerpt of the leadership page, titled Paul Johnson, Executive Director)",
+ "evidence_url": "https://www.fordhamgabellicenter.org/about-the-center/center-leadership",
+ "seat_verified_url": "https://www.fordhamgabellicenter.org/about-the-center/center-leadership",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "CRM blocked_by gideon-pell.md (category saturation hold, staged no draft). Center page lists only the general inbox gabellicenter@fordham.edu (CRM channel = inbox)."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

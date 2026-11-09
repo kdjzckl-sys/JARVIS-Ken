@@ -1,0 +1,30 @@
+{
+ "id": "david-colas-romanos",
+ "name": "David Celestino Colas Romanos",
+ "firm": "BBVA (Global Markets QIS)",
+ "seat": "QIS Equity Volatility Structuring, Sr. Associate",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "davidcelestino.colas@bbva.com",
+ "subject": "Buy side to equity volatility structuring",
+ "body": "Hi David,\n\nYou went from quant research at Santander Asset Management and systematic index funds at CaixaBank Asset Management to leading Equity Volatility Strategies in BBVA's QIS Structuring team. What does a structurer need to know that a fund quant never had to?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a derivatives or systematic desk. Would you have time for a call on a Monday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Buy-side quant who now leads equity vol strategies in QIS",
+ "evidence": "David leads the development of Equity Volatility Strategies within BBVA's QIS Structuring team, leveraging his expertise in quantitative finance and data science. (BBVA QIS team page, read 2026-10-06 and recorded in the CRM file; today's fetch returned 403, a search confirmed the same page still lists him as QIS Equity Volatility Structuring, Sr. Associate. The Santander AM and CaixaBank AM path is from the 10-06 read, not re-fetched today.)",
+ "evidence_url": "https://www.bbvacib.com/qis-team/",
+ "seat_verified_url": "https://www.bbvacib.com/qis-team/ (403 today; seat confirmed via search listing of same page)",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (--stdin artifact). Word count 80."
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "himayani-puri",
+ "name": "Himayani Puri",
+ "firm": "First Manhattan",
+ "seat": "Partner, Portfolio Manager, Head of Research",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "hpuri@firstmanhattan.com",
+ "subject": "Systems engineering to First Manhattan research",
+ "body": "Hi Himayani,\n\nYou studied systems engineering alongside Wharton economics in Penn's Management & Technology program, and now you run research and manage portfolios at First Manhattan. How did the engineering training change the way you build a research process?\n\nI'm studying Mathematical Finance at Seton Hall and want to start on an equity or trading desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Penn Management & Technology dual degree: Wharton econ + systems engineering",
+ "evidence": "graduate of the Management & Technology dual-degree Program at The University of Pennsylvania; BS in Economics from The Wharton School; BAS in Systems Engineering",
+ "evidence_url": "https://firstmanhattan.com/team/himayani-puri",
+ "seat_verified_url": "https://firstmanhattan.com/team/research-team",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 59,
+  "fatal": false,
+  "notes": "Team page: 'Puri, Himayani, Partner, Portfolio Manager, Head of Research'. Bio gives no email; only phone and form. Another First Manhattan person in scope."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

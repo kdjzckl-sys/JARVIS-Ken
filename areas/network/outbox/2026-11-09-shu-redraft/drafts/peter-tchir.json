@@ -1,0 +1,30 @@
+{
+ "id": "peter-tchir",
+ "name": "Peter Tchir",
+ "firm": "Academy Securities",
+ "seat": "Head of Macro Strategy",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "ptchir@academysecurities.com",
+ "subject": "From aircraft leases to the T-Report",
+ "body": "Hi Peter,\n\nYou traded synthetic CDOs, high yield and even aircraft leases before you started writing the T-Report. When one of your calls turns out provocative but wrong, how do you tell whether the idea was wrong or only the timing? I'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a fixed income or macro trading desk. Would a call on a Monday, Wednesday or Friday work for you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Structured credit trader turned macro writer",
+ "evidence": "He has traded and structured a wide variety of fixed income products including synthetic CDO's, high yield bonds, aircraft leases, indices, and fixed income ETFs.",
+ "evidence_url": "https://academysecurities.com/about/leadership/",
+ "seat_verified_url": "https://academysecurities.com/about/leadership/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Leadership page names no prior firms and lists no email (contact form only)."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

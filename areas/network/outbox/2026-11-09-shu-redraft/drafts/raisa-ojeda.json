@@ -1,0 +1,30 @@
+{
+ "id": "raisa-ojeda",
+ "name": "Raisa Ojeda",
+ "firm": "Peak6",
+ "seat": "Chicago-based Trader",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "rojeda@peak6.com",
+ "subject": "Trading U.S. equities overnight at Peak6",
+ "body": "Hi Raisa,\n\nYou trade U.S. equities overnight from Chicago, after working in international equities and program trading at Penserra. What does an overnight book teach you that a daytime one wouldn't? I'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading desk. If you have room for a call on a Monday, Wednesday or Friday, I'll fit your hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Overnight U.S. equities trader, ex-Penserra",
+ "evidence": "Raisa Ojeda is a Chicago-based Trader at Peak6, where she specializes in overnight U.S. equities trading.",
+ "evidence_url": "https://fixtrading.org/americas2026speakers/",
+ "seat_verified_url": "https://fixtrading.org/americas2026speakers/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "CRM door block: one-door-fix-americas-russell-2026-08-26 (kimberly-russell.md; CRM says reassess if Russell has not replied by 2026-11-05). Draft does not mention FIX. Seat from FIX speaker page, not Peak6."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "dan-davidowitz",
+ "name": "Dan Davidowitz",
+ "firm": "Rutgers Business School, Whitcomb Center",
+ "seat": "Executive-in-Residence",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "ddavidowitz@polencapital.com",
+ "subject": "The Scarlet Fund gift and teaching it",
+ "body": "Hi Dan,\n\nYou gave $1 million in 2025 to create the Scarlet Student Managed Fund and then stayed on as Executive-in-Residence to teach in it. What did you want students to learn about running real money that a classroom portfolio can't teach?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, co-VP of the Hall Street Fund, and I want to start on a trading desk. Could we speak on a Wednesday or Friday? I'll work around your teaching schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Gave $1M to start Rutgers' student fund, then teaches in it",
+ "evidence": "The Scarlet Student Fund is funded through a $1 million gift from Dan Davidowitz in 2025",
+ "evidence_url": "https://www.business.rutgers.edu/whitcomb-center/student-managed-fund",
+ "seat_verified_url": "https://www.business.rutgers.edu/whitcomb-center/student-managed-fund (\"Executive-in-Residence Dan Davidowitz\")",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (--stdin artifact). Word count 80."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

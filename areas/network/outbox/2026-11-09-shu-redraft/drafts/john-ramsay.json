@@ -1,0 +1,30 @@
+{
+ "id": "john-ramsay",
+ "name": "John Ramsay",
+ "firm": "IEX Group, Inc.",
+ "seat": "Chief Market Policy Officer, IEX Exchange",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "john.ramsay@iextrading.com",
+ "subject": "From running SEC trading to IEX",
+ "body": "Hi John,\n\nYou led the SEC's Division of Trading and Markets and then joined IEX in 2014. What did you see about market structure from inside an exchange that you could not see from the regulator's chair?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a trading or sales desk, and I want to understand how the rules look to the people who live under them.\n\nWould a Monday or Wednesday call work? I'll adapt to your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Went from leading the SEC Division of Trading and Markets to IEX in 2014",
+ "evidence": "\"John joined IEX in 2014 from the SEC, where he led the Division of Trading and Markets...\" (title: \"Chief Market Policy Officer, IEX Exchange\")",
+ "evidence_url": "https://www.iex.io/about/leadership/john-ramsay",
+ "seat_verified_url": "https://www.iex.io/about/leadership/john-ramsay",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored per brief (--stdin artifact). No email on leadership page. Earlier CRM hook (2019 Square Edge markup piece) not re-fetched today, so not used."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

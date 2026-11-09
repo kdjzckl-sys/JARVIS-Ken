@@ -19,10 +19,10 @@
  "retrieved": "2026-11-09",
  "stale_seat": false,
  "score": {
-  "mass": 0,
-  "signal": 0,
+  "mass": 5,
+  "signal": 49,
   "fatal": false,
-  "notes": "Seat single-source (SQA roster). Columbia bio (older, names no current employer) matches via the 2013 SQA board appointment; body names no firm so a move cannot embarrass. CRM block: single-source title, SQA sequencing, high-collision name."
+  "notes": "No FATAL, no CLICHE named; only the known --stdin ANCHOR line remained. Seat single-source (SQA roster). Columbia bio (older, names no current employer) matches via the 2013 SQA board appointment; body names no firm so a move cannot embarrass. CRM block: single-source title, SQA sequencing, high-collision name."
  },
  "same_firm_in_scope": 2,
  "skip": false,

@@ -1,0 +1,30 @@
+{
+ "id": "reha-tutuncu",
+ "name": "Reha Tutuncu",
+ "firm": "Point72",
+ "seat": "Head of Portfolio Research",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "reha.tutuncu@point72.com",
+ "subject": "Which part of the optimization book broke",
+ "body": "Hi Reha,\n\nYou taught portfolio optimization at Carnegie Mellon and co-wrote Optimization Methods in Finance, then worked at Goldman Sachs Asset Management, AQR and SECOR before Point72. Which idea from the book stopped holding first once real money was on it? I'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a quantitative trading or portfolio desk. Could we speak on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Wrote the optimization text, then ran it at funds",
+ "evidence": "co-author of Optimization Methods in Finance; before Point72, Chief Risk Officer at SECOR Asset Management, senior positions at AQR Capital Management and Goldman Sachs Asset Management, Associate Professor at Carnegie Mellon (fetch-tool excerpt of speaker page)",
+ "evidence_url": "https://cmu.edu/mscf/academics/speaker-series.html",
+ "seat_verified_url": "https://cmu.edu/mscf/academics/speaker-series.html",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Seat from CMU MSCF speaker series (Oct 1 2026 session says Head of IAC Portfolio Research at Point72; 2024 listing says Head of Portfolio Research) and SQA roster; Point72 has no bio. CRM blocked_by single-source title + SQA sequencing + co-author correlation with petter-kolm.md (hold 8 weeks after Kolm send). Draft does not mention Kolm."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

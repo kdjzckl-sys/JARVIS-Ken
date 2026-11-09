@@ -1,0 +1,30 @@
+{
+ "id": "edward-aw",
+ "name": "Edward N.W. Aw",
+ "firm": "Bessemer Trust",
+ "seat": "Managing Director and Head of Quantitative Strategies",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "aw@bessemer.com",
+ "subject": "Deutsche Bank quant to Bessemer Trust",
+ "body": "Hi Ed,\n\nYou were a quantitative analyst at Deutsche Bank, joined Bessemer in 2004, and now lead quantitative strategies there while teaching as an adjunct at Fordham and Hofstra. What do students most underestimate about moving from a classroom model to a live portfolio?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to work on the quantitative side of markets. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Deutsche quant now teaching at Fordham and Hofstra",
+ "evidence": "Prior to joining Bessemer in 2004, Ed was a quantitative analyst at Deutsche Bank.",
+ "evidence_url": "https://www.bessemertrust.com/people/edward-nw-aw",
+ "seat_verified_url": "https://www.bessemertrust.com/people/edward-nw-aw (\"Managing Director and Head of Quantitative Strategies at Bessemer Trust\")",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (--stdin artifact). Word count 81."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

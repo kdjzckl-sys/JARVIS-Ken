@@ -1,0 +1,30 @@
+{
+ "id": "matthew-mcneilly",
+ "name": "Matthew McNeilly",
+ "firm": "HSBC Securities",
+ "seat": "Managing Director, Debt Capital Markets (LinkedIn-stated, unconfirmed)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "matthew.mcneilly@us.hsbc.com",
+ "subject": "Issuer side at Xerox, now HSBC DCM",
+ "body": "Hi Matthew,\n\nYou were senior manager for capital markets and corporate finance at Xerox, and now you sit on the underwriting side of that table in debt capital markets at HSBC. What did the issuer seat teach you that you use when a client hesitates on timing?\n\nWe have been connected on LinkedIn since December. I am studying Mathematical Finance at Seton Hall and want to start on a credit or rates desk. Could we find a Monday, Wednesday or Friday for a call that fits your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Xerox capital markets to HSBC DCM",
+ "evidence": "CRM quotes Seton Hall Magazine Winter 2006: 'senior manager for capital markets and corporate finance at Xerox Corp.' (archive.org fetch blocked, not re-read by me)",
+ "evidence_url": "https://web.archive.org/web/20240511134625id_/https://blogs.shu.edu/magazine/files/2011/01/2006-winter-magazine.pdf",
+ "seat_verified_url": "",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "HSBC seat is LinkedIn-stated only; a web search found no page naming him at HSBC. Xerox detail is 2006 and is quoted from the CRM, not fetched. CRM door block: Kenneth must confirm the Ryan McNeilly question first; body mentions neither Ryan nor a class year beyond the signature."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

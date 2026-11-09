@@ -1,0 +1,30 @@
+{
+ "id": "juan-sebastian-agudelo",
+ "name": "Juan Sebastian Agudelo",
+ "firm": "Core Spaces",
+ "seat": "Managing Director, Institutional Capital Raising",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "jagudelo@corespaces.com",
+ "subject": "Seton Hall to Columbia to Core Spaces",
+ "body": "Hi Juan,\n\nYou went from Seton Hall Finance and Economics to a Columbia MBA, then to PGIM Private Alternatives and now institutional capital raising at Core Spaces. What changed in how you pitch institutions between the PGIM side and the raising side?\n\nI'm at Seton Hall studying Mathematical Finance and aiming for an asset management or trading desk. Would you have time for a call on a Monday, Wednesday or Friday? I can fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Seton Hall Finance to Columbia MBA to PGIM to Core Spaces",
+ "evidence": "\"Juan earned a B.S. in Finance and Economics from Seton Hall University and an MBA from Columbia Business School.\"",
+ "evidence_url": "https://advancement.shu.edu/about/alumni-board.html",
+ "seat_verified_url": "https://advancement.shu.edu/about/alumni-board.html",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "MASS 0, no cliche, no FATAL; verdict REWRITE is the known --stdin ANCHOR artifact (signal below 60 for same reason). Page header now reads Juan Sebastian Agudelo '07, President (CRM had Vice President of SHU Alumni Board). Pirate overlap true; Kenneth to confirm extro leads. Draft does not mention the board."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

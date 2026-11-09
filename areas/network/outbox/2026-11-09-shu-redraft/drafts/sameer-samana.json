@@ -1,0 +1,30 @@
+{
+ "id": "sameer-samana",
+ "name": "Sameer Samana, CFA",
+ "firm": "Wells Fargo Investment Institute",
+ "seat": "Head of Global Equities and Real Assets (page fetch today rendered 'Head of Equities and Real Assets'; body avoids the full title)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "sameer.samana@wellsfargo.com",
+ "subject": "From fixed income trader to equity strategist",
+ "body": "Hi Sameer,\n\nYou have worked as a fixed income trader and as a senior global market strategist, and now lead equities and real assets at Wells Fargo Investment Institute. What did trading bonds change about how you think about equity risk?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to start on a trading desk. Could we talk by phone on a Monday or Wednesday that fits your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Moved from fixed income trader to equity strategist",
+ "evidence": "in a variety of roles including senior global market strategist (fixed income trader listed among prior roles)",
+ "evidence_url": "https://www.wellsfargoadvisors.com/research-analysis/strategists/sameer-samana.htm",
+ "seat_verified_url": "https://www.wellsfargoadvisors.com/research-analysis/strategists/sameer-samana.htm",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0.0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (known --stdin artifact). Page has no email, only a phone number. Charlotte NC based. Bio text from fetch summary, not a full verbatim string."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

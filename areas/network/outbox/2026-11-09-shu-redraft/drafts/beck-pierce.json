@@ -20,9 +20,9 @@
  "stale_seat": false,
  "score": {
   "mass": 0,
-  "signal": 0,
+  "signal": 49,
   "fatal": false,
-  "notes": "CRM blocked_by will-aarons.md (one door per NY Fed R&S house, 7 names in scope). Post has no author email, only research.publications@ny.frb.org (confirms domain, not his address). Photo caption says Beckett."
+  "notes": "No FATAL, no CLICHE named; only the known --stdin ANCHOR line remained. CRM blocked_by will-aarons.md (one door per NY Fed R&S house, 7 names in scope). Post has no author email, only research.publications@ny.frb.org (confirms domain, not his address). Photo caption says Beckett."
  },
  "same_firm_in_scope": 7,
  "skip": false,

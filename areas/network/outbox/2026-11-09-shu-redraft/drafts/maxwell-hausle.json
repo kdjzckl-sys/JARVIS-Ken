@@ -1,0 +1,30 @@
+{
+ "id": "maxwell-hausle",
+ "name": "Maxwell Hausle",
+ "firm": "PGIM Fixed Income",
+ "seat": "Credit Analyst, U.S. Investment Grade Credit Research (U.S. Utilities)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "maxwell.hausle@pgim.com",
+ "subject": "Covering U.S. utilities credit at PGIM",
+ "body": "Hi Maxwell,\n\nYou joined PGIM Fixed Income in 2019 with an Elon degree in Accounting and Finance, and you now help cover U.S. Utilities for the investment grade credit research team. When a utility announces a big capex plan, what is the first thing you check before you form a view on the bonds?\n\nI am studying Mathematical Finance at Seton Hall and want to start on a bond desk, so I am curious how the first years of covering one sector go. Would a call on a Monday, Wednesday or Friday work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Elon accounting to PGIM utilities credit",
+ "evidence": "He joined the Firm in 2019. Mr. Hausle assists in covering the U.S. Utilities sector. Mr. Hausle received a BS in Accounting and Finance from Elon University.",
+ "evidence_url": "https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/maxwell-hausle-cfa.html",
+ "seat_verified_url": "https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/maxwell-hausle-cfa.html",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Bio page shows no email, only the Newark mailing address."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

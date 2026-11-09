@@ -1,0 +1,30 @@
+{
+ "id": "pavel-vaynshtok",
+ "name": "Pavel Vaynshtok",
+ "firm": "Jacobs Levy Equity Management",
+ "seat": "Portfolio Specialist (SQA roster only)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "pavel.vaynshtok@jlem.com",
+ "subject": "Disentangling stock returns, from Florham Park",
+ "body": "Hi Pavel,\n\nJacobs Levy built its name on disentangling the many factors that drive stock returns, and as a portfolio specialist you explain that to clients. How do you describe disentangling to someone who has never heard the word? I'm a Seton Hall sophomore studying Mathematical Finance, and your Florham Park office is close to campus. I'd like to start on an equity desk. Could we speak on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Disentangling factors; portfolio specialist role",
+ "evidence": "Bruce Jacobs and Ken Levy pioneered the disentangling of numerous factors that influence stock returns",
+ "evidence_url": "https://jlem.com/",
+ "seat_verified_url": "https://www.sqa-us.org/leadership",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Seat is single-source: SQA leadership page (fetched today) reads Pavel Vaynshtok, Portfolio Specialist, Jacobs Levy Equity Management; jlem.com has no team page and does not name him. CRM block single-source-title."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

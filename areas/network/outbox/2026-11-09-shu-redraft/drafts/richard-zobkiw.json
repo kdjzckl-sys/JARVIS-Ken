@@ -1,0 +1,30 @@
+{
+ "id": "richard-zobkiw",
+ "name": "Richard Nicholas Zobkiw, Jr.",
+ "firm": "Santander US Capital Markets LLC",
+ "seat": "FINRA-registered at Santander US Capital Markets LLC (CRD 150696); title and group not confirmed",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "richard.zobkiw@santander.us",
+ "subject": "Santander since 2012, through the merger",
+ "body": "Hi Richard,\n\nYou have been at Santander since 2012, first at Santander Investment Securities and now at Santander US Capital Markets after the 2023 merger. What looks most different about the business today compared with 2012?\n\nI'm a sophomore at Seton Hall in Mathematical Finance, aiming for a start on a bond or syndicate desk. Would you be open to a call on a Monday or Friday? I'm happy to fit whatever works for you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "At Santander continuously since 2012 through the 2023 merger",
+ "evidence": "Santander Investment Securities Inc. (firm ID 37216), registration period 2/23/2012 to 2/6/2023; current Santander US Capital Markets LLC (firm ID 150696), begin 2/6/2023",
+ "evidence_url": "https://api.brokercheck.finra.org/search/individual/5769983?wt=json",
+ "seat_verified_url": "https://api.brokercheck.finra.org/search/individual/5769983?wt=json",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5.0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line ignored (known --stdin artifact). Employment re-verified via FINRA today; title (ED, DCM) still unconfirmed and kept out of body. Santander filings redact notice emails. 437 Madison building order: Kramer, Davies, then Zobkiw."
+ },
+ "same_firm_in_scope": 5,
+ "skip": false,
+ "skip_reason": ""
+}
