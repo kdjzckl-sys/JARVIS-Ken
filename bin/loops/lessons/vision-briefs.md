@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-11-07-threat-modeling-dfd-stride-attack-trees.md|25033|20261107105723 -->
+<!-- reflect-artifact: 2026-11-08-passkeys-totp-account-recovery.md|18630|20261108094212 -->
 ## Lessons (newest first)
 - [les-00033] helpful=0 harmful=0 seen=2026-11-08 [2026-11-08] When a brief reports a coverage or recall rate from labeling a corpus, the headline must say how many labels were arguable and give the rate as a range from re-running with the borderline labels flipped, or the brief must name one other labeler to run. This brief headlines "21-26 of 45 (47-58%)" and "27% structurally missed" from a single labeler's judgment (VERIFY admits the split moves if a second labeler disagrees on about 5 rows). The range comes only from two modeling conventions, so it is not an error bar on the labeling. Re-running with the arguable rows flipped, a seconds-long check since `score.py` already exists, would have turned the caveat into a bound.
 - [les-00032] helpful=0 harmful=0 seen=2026-11-07 [2026-11-07] A concept brief that cites a docs-stated capability as a headline fact should be backed by one executed probe of the named primitive on the box. Otherwise the headline should carry the "unverified" label. Here, "on native Windows Claude Code runs every command unsandboxed" and "srt hosts a full claude run" appear in `top_finding`, while the VERIFY line admits that neither was executed (no `/sandbox` run on 2.1.319, no srt launch, and no `processmodel.dll` export check, though a `dumpbin`/`Get-Command` call would have taken seconds).
