@@ -6,6 +6,25 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-09, stark, 61st pass)
+**No increment — re-verified, still blocked, unchanged from the 60th pass.** Lessons ledgers
+named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/
+stark-content.md`) still do not exist — direct Read on both returned "File does not exist."
+Checklist grep (`^- \[[ x]\]`) confirms the same single unchecked item — `Postgres parity for
+new workspaces` (line 1352), 14/15 checked. `mcp__neon__list_projects(search: "wall-street")` →
+zero results, still no Neon project to run migration 0008 against. Worktree
+(`wso-worktree-stark`) confirmed clean on `feat/accounts-connectors` @ `689c13b` (unchanged since
+the 50th pass's R2 commit) — no concurrent writer. Session opened under a handoff pulse warning
+(1992MB free, floor 1500, commit 94%, battery 31% discharging); live-checked — **1961MB free
+(15,817MB total), commit 94.9%, battery 30% discharging** — above the 1500 floor but inside the
+same unsafe commit-% band (87-96%) every recent pass has held build/typecheck/gate commands out
+of, and discharging besides. Per the pulse hook's explicit instruction this pass, did not run
+any build/typecheck/gate commands and did not start any subagents — moot anyway, since the sole
+remaining checklist item has no database to migrate against regardless of RAM headroom.
+**Nothing moves here until Kenneth provisions a Postgres host (new Neon/Supabase project, or
+reuse an existing one) and hands over `DATABASE_URL` + `WSO_ORG_ID`.** Flagged the RAM/battery
+condition to Kenneth directly per this session's pulse hook.
+
 ## Status note (2026-11-09, stark, 60th pass)
 **No increment — re-verified, still blocked, unchanged from the 59th pass.** Lessons ledgers
 named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/
