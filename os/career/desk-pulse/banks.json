@@ -1,0 +1,27 @@
+{
+  "_what": "The 22 sell-side banks the S&T desk pulse covers. Same set and names as the S&T workbook (os/career/st-workbook/banks_content.py, sell-side rows); buy-side and prop firms are left out on purpose. `workbook` must match the workbook's firm string exactly so desk_pulse.py can pull the durable 'known for' line. `fiscal` tells Kenny how to label the period in the firm's own terms.",
+  "banks": [
+    {"slug": "jpm", "name": "J.P. Morgan", "group": "US bulge bracket", "workbook": "J.P. Morgan", "ir": "jpmorganchase.com/ir", "fiscal": "calendar quarters (1Q-4Q)"},
+    {"slug": "gs", "name": "Goldman Sachs", "group": "US bulge bracket", "workbook": "Goldman Sachs", "ir": "goldmansachs.com/investor-relations", "fiscal": "calendar quarters"},
+    {"slug": "ms", "name": "Morgan Stanley", "group": "US bulge bracket", "workbook": "Morgan Stanley", "ir": "morganstanley.com/about-us-ir", "fiscal": "calendar quarters"},
+    {"slug": "bofa", "name": "Bank of America", "group": "US bulge bracket", "workbook": "Bank of America", "ir": "investor.bankofamerica.com", "fiscal": "calendar quarters"},
+    {"slug": "citi", "name": "Citi", "group": "US bulge bracket", "workbook": "Citi", "ir": "citigroup.com/global/investors", "fiscal": "calendar quarters"},
+    {"slug": "wfc", "name": "Wells Fargo", "group": "US bulge bracket", "workbook": "Wells Fargo", "ir": "wellsfargo.com/about/investor-relations", "fiscal": "calendar quarters"},
+    {"slug": "barclays", "name": "Barclays", "group": "Europe", "workbook": "Barclays", "ir": "home.barclays/investor-relations", "fiscal": "calendar quarters (Q3 is an interim statement)"},
+    {"slug": "db", "name": "Deutsche Bank", "group": "Europe", "workbook": "Deutsche Bank", "ir": "investor-relations.db.com", "fiscal": "calendar quarters; FIC Sales & Trading vs Origination & Advisory"},
+    {"slug": "ubs", "name": "UBS", "group": "Europe", "workbook": "UBS", "ir": "ubs.com/investors", "fiscal": "calendar quarters; Global Markets sits in the Investment Bank"},
+    {"slug": "bnp", "name": "BNP Paribas", "group": "Europe", "workbook": "BNP Paribas", "ir": "invest.bnpparibas", "fiscal": "calendar quarters; Global Markets inside CIB (FICC + Equity & Prime Services)"},
+    {"slug": "hsbc", "name": "HSBC", "group": "Europe", "workbook": "HSBC", "ir": "hsbc.com/investors", "fiscal": "calendar quarters; markets in Corporate & Institutional Banking"},
+    {"slug": "socgen", "name": "Societe Generale", "group": "Europe", "workbook": "Societe Generale", "ir": "investors.societegenerale.com", "fiscal": "calendar quarters; Global Markets & Investor Services"},
+    {"slug": "santander", "name": "Santander CIB", "group": "Europe", "workbook": "Santander (US Capital Markets / CIB)", "ir": "santander.com/en/shareholders-and-investors", "fiscal": "calendar quarters; Global Markets inside CIB"},
+    {"slug": "rbc", "name": "RBC Capital Markets", "group": "Canada", "workbook": "RBC Capital Markets", "ir": "rbc.com/investor-relations", "fiscal": "fiscal year ends Oct 31 (Q4 FY reported early Dec); label as Q3 FY26 etc."},
+    {"slug": "bmo", "name": "BMO Capital Markets", "group": "Canada", "workbook": "BMO Capital Markets", "ir": "bmo.com/main/about-bmo/investor-relations", "fiscal": "fiscal year ends Oct 31; label as Q3 FY26 etc."},
+    {"slug": "td", "name": "TD Securities", "group": "Canada", "workbook": "TD Securities", "ir": "td.com/investor-relations", "fiscal": "fiscal year ends Oct 31; Wholesale Banking segment"},
+    {"slug": "nomura", "name": "Nomura", "group": "Japan", "workbook": "Nomura", "ir": "nomuraholdings.com/investor", "fiscal": "fiscal year ends Mar 31 (FY2026 = Apr 2026-Mar 2027); Global Markets division"},
+    {"slug": "mizuho", "name": "Mizuho", "group": "Japan", "workbook": "Mizuho", "ir": "mizuhogroup.com/investors", "fiscal": "fiscal year ends Mar 31; Global Markets + Americas (Greenhill folded in)"},
+    {"slug": "mufg", "name": "MUFG / SMBC", "group": "Japan", "workbook": "MUFG / SMBC", "ir": "mufg.jp/english/ir ; smfg.co.jp/english/investor", "fiscal": "fiscal year ends Mar 31; two separate groups, card both briefly"},
+    {"slug": "jefferies", "name": "Jefferies", "group": "US independents and dealers", "workbook": "Jefferies", "ir": "ir.jefferies.com", "fiscal": "fiscal year ends Nov 30 (Q3 = Jun-Aug); Capital Markets = equities + fixed income"},
+    {"slug": "stifel", "name": "Stifel / KBW", "group": "US independents and dealers", "workbook": "Stifel / KBW", "ir": "ir.stifel.com", "fiscal": "calendar quarters; Institutional Group (equity + fixed income brokerage)"},
+    {"slug": "cantor", "name": "Cantor Fitzgerald", "group": "US independents and dealers", "workbook": "Cantor Fitzgerald", "ir": "private: no earnings release; use press only", "fiscal": "private, primary dealer: write 'private, no reported markets revenue' rather than estimating"}
+  ]
+}

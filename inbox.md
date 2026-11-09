@@ -4,8 +4,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 ---
 
-- [learned] journal/learned/ledger.md — weekly knowledge review logged (2026-11-02→2026-11-08)
-
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
 
 
@@ -241,7 +239,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **JARVIS: Remote floor (620c7d35) is a name-denylist — do not apply pinned build (2026-10-21)** — floored dispatch still gets PowerShell, SendMessage to live seats, RemoteTrigger, Skill; app_query + inbox relay unfloored. Fixes verified live. Brief: `os/forge/audits/2026-10-21-remote-floor-and-shu.md`
 - [P1] **JARVIS: command-channel phase A — Approvals bind bytes not approver (2026-10-21)** — decide()/claim() forgeable by any same-user process; cap is check-then-act; brief hides sends at cap. Blocks Phase B, not staging. Brief: `os/forge/audits/2026-10-21-command-channel-phase-a.md`
 - [P1] **Alt. Ego: guest run XS fix — web SHIP TODAY, native BLOCKED (2026-10-22)** — appUrlOpen raw token + guest claim lets attacker link capture guest answers; web deploy cleared by Ultron, native blocked until XS fix. Set 5 .env vars + push + Render Manual Deploy (60-75 min). Raise window closes Nov 1 (9 days). Brief: `os/forge/audits/2026-10-22-altego-guest-run.md`
-- **Bugatti: update Wishew 4.0 watchlist D+14 to 2026-11-02; maybach 11-08 promo date is stale** — Wishew shipped early 2026-10-19 (not ~11-05); real D+14 = 2026-11-02, ratings velocity readable from ~10-26. Brief: `JARVIS/wiki/raw/agents/bugatti/2026-10-21-wishew-40-verify-pass.md`
 - **Manual ingest needed: Code2Video-Compass** — Auto-ingest SKIPPED (low signal, not Kenneth's video stack); run `/ingest 2026-10-21-code2video-compass-a-comprehensive-benchmark-for-general-pur` manually. File: `queue/clippings/2026-10-21-code2video-compass-a-comprehensive-benchmark-for-general-pur.md`
 - [P0] **DRF (Dorm Room Fund) closes TODAY 10-23; Z Fellows 10-22 — check if still submittable; speedrun 10-30, YC 10-31 — Alt. Ego has 14 users started / 5 finished, lead with peer-attestation mechanic; a16z SR008 LOA 12d unanswered, answer before Nov 1** — Brief: `JARVIS/wiki/raw/agents/maybach/2026-10-18-altego-rollup.md`
 - [P1] **Extro send calendar open (10-22): 8 S&T networking moves queued in `areas/network/connect/today.md`; first-ever S&T sends after 12+ weeks at zero; warmest first: Topczewski, Zvulon, Dillmann (intro ask), Jia (office hours); TD closes 10-28 (6 days), review + approve manually (extro 7/39 errors in 7d)** — Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-23-executive-brief.md`
@@ -267,7 +264,7 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - **Manual ingest needed: The Agent SDK** — Auto-ingest returned no verdict (CLIP-REVIEW, empty clip); run `/ingest 2026-10-28-the-agent-sdk` manually. File: `queue/clippings/2026-10-28-the-agent-sdk.md`
 - [P0] **Guidepoint closes TODAY (Nov 1)** — ~6 min to submit, packet ready. Submit alongside NCRAM. (Chairman 2026-10-30) Brief: `JARVIS/wiki/raw/agents/chairman/2026-10-30-executive-brief.md`
 - [P1] **Auctus: physical_address RESOLVED since Oct 19 — fire cruise now, 397 staged drafts + HVAC chain unblocked** (Chairman 2026-11-01) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md`
-- [P1] **Self: Gym 13 consecutive days unconfirmed — non-negotiable structurally missed, burnout risk** (Chairman updated 2026-11-05) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-01-executive-brief.md`
+- [P1] **Self: Gym 18d missed — 3+ consecutive weeks against 4x/week non-negotiable; outranks every business gap** (Chairman escalation 2026-11-09) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md`
 - **Manual ingest needed: Building an AI-native engineering org** — Auto-ingest no verdict (CLIP-REVIEW); run `/ingest 2026-10-29-building-an-ai-native-engineering-org` manually. File: `queue/clippings/2026-10-29-building-an-ai-native-engineering-org.md`
 - [P0] **MODEL PIN DEAD (2026-11-03)** — 8 seats: nissan, aston, extro, pagani, mercedes, lambo, kenny, bolt. Run `/models probe` then `/models bench`. Detail: `runtime/modellab/pin-check.log`
 - [P0] **SIG Predictions Cup closes TODAY 11-04 + State Street Markets Rising Junior closes 11-05 (2026-11-02)** — 0 submitted all-time from 37 packets. Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-02-executive-brief.md`
@@ -294,6 +291,13 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - **Manual ingest needed: Integrating Triaxial IMU Sensors and Ensemble Learning for Effective Parkinson Disease Severity Classification** — Auto-ingest SKIPPED (low signal, no live thread); run `/ingest 2026-11-06-integrating-triaxial-imu-sensors-and-ensemble-learning-for-e` manually. File: `queue/clippings/2026-11-06-integrating-triaxial-imu-sensors-and-ensemble-learning-for-e.md`
 - **Manual ingest needed: Show HN: Backwords — Let AI teach you how to speak in reverse** — Auto-ingest SKIPPED (low signal, no live thread); run `/ingest 2026-11-06-show-hn-backwords-let-ai-teach-you-how-to-speak-in-reverse` manually. File: `queue/clippings/2026-11-06-show-hn-backwords-let-ai-teach-you-how-to-speak-in-reverse.md`
 - **Vision queue lifetime cap (2026-11-07)** — 50/50 lifetime cap reached; 2 topics left (runs dry after 2026-11-09). Add topics or raise the cap in `bin/agents/prompts/vision-daily.md`.
+- [P1] **auto-commit blocked: `JARVIS/wiki/log.md` control-byte** — repair per memory `project_shell_patch_escape_collapse`, then re-run `powershell -File .claude/hooks/auto-commit.ps1 -Worker`. (2026-11-09) Details: `runtime/auto-commit.log`
+- **Manual ingest needed: Goldman Sachs is pulling Claude Code from its bankers and traders** — [CLIP-REVIEW] empty clip; run `/ingest 2026-11-08-goldman-sachs-is-pulling-claude-code-from-its-bankers-and-tr` manually. File: `queue/clippings/2026-11-08-goldman-sachs-is-pulling-claude-code-from-its-bankers-and-tr.md`
+- [P1] **Career: JPM Markets SA Research closes TONIGHT midnight ET** — packet built, submit now. (Chairman 2026-11-09) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md`
+- [P1] **Auctus: Fire email batch — DMARC PASS confirmed, physical_address SET, 185 staged; Kenneth runs the send command (10/day cap)** (Chairman 2026-11-09) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md`
+- [P1] **JARVIS fleet: forge/auctus/career OSes simultaneously live-erring; stark 12/7d + kenny 10/7d above P2 threshold** (Chairman 2026-11-09) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md`
+- [P2] **JARVIS: 3 UNMAPPED agents burning budget with no manifest owner** — reel-studio-judge (4 runs), anvil-probe (2 runs), app-bridge (1 run). (Chairman 2026-11-09) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md`
+- [P2] **Alt. Ego: pagani SILENT 31d** — last ran 2026-10-09; has scheduled task, nothing dispatched since. (Chairman 2026-11-09) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md`
 
 ---
 
@@ -409,43 +413,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-10-22 14:41] "I don't know what to say." (ambient voice; no context)
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
 [?] [2026-11-07 18:31] — "The brother and parton's father just passed away a few months before we went to the alcohol." (ambient voice fragment; no work context)
-[2026-11-08 06:38] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-08T06-35-30.log) (turns=5, cost=$0.7708)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-08): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-- [2026-11-08 07:05] feed-puller dropped 3 new clipping(s) into the triage queue
-[2026-11-08 07:19] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-08-hunter-daily.md (turns=46, cost=$2.7835)
-[2026-11-08 07:53] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-08-markets-premarket.md (turns=17, cost=$1.5329)
-[2026-11-08 07:56] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-08T07-55-30.log) (turns=13, cost=$0.6772)
-[2026-11-08 08:54] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-08-hunter-daily-refire.md (turns=26, cost=$2.2843)
-[2026-11-08 09:00] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.08, turns=14, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-11-08T08-47-03.log)
-[2026-11-08 09:10] ford ran — JARVIS/wiki/raw/agents/ford/2026-11-08-minsky-financial-instability-hypothesis.md (turns=32, cost=$2.1336)
-[2026-11-08 09:21] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-08-extro-daily.md (turns=28, cost=$2.5009)
-[2026-11-08 09:21] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-08-extro-daily.md at 11/20, retry skipped (cap=2 median=2.74) - weakest: actionability (The brief has no draft text, only a file path, so nothing in it can be judged sendable as-is; the only hook it describes with any detail is the Schild Compass one, and the three new contacts get just a note that a 'seat-hook' exists.)
-[2026-11-08 10:10] structuro ran — JARVIS/wiki/raw/agents/structuro/2026-11-08-weekly-review.md (turns=18, cost=$1.0214)
-[2026-11-08 10:44] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-08-pirate-alumni.md (turns=28, cost=$2.4877)
-[2026-11-08 11:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-08-markets-open.md (turns=15, cost=$1.9792)
-[2026-11-08 18:27] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-11-08-auctus-rollup.md (turns=20, cost=$2.3273)
-[2026-11-08 18:59] maybach ran — JARVIS/wiki/raw/agents/maybach/2026-11-08-altego-rollup.md (turns=23, cost=$2.6786)
-- [2026-11-08 19:11] feed-puller dropped 2 new clipping(s) into the triage queue
-- [2026-11-08 19:12] [CLIP-REVIEW] **Goldman Sachs is pulling Claude Code from its bankers and traders** -- auto-ingest returned no verdict (`SKIPPED — empty clipping; the web clipper only captured the title and "Comments" with no article body. No claims, no data, nothing to ingest.`), run `/ingest 2026-11-08-goldman-sachs-is-pulling-claude-code-from-its-bankers-and-tr` manually
-[2026-11-08 19:31] learned ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\learned\2026-11-08T19-13-01.log) (turns=15, cost=$1.0819)
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-08)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-09): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-09 02:50] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-08-markets-open.md (turns=14, cost=$1.4321)
-[2026-11-09 13:34] kenny ran — areas\personal\kenny\podcast-brief.md (turns=6, cost=$0.3435)
-[2026-11-09 14:59] kenny FAILED — API budget_exhausted: budget_exhausted
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-09)
-[2026-11-09 15:33] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-09-markets-preclose.md (turns=18, cost=$1.1251)
-[2026-11-09T15:44:36] [P1] chairman escalation — self: Gym 18d missed — 3+ consecutive weeks against 4x/week non-negotiable; outranks every business gap  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
-[2026-11-09T15:44:37] [P1] chairman escalation — jarvis: 3 OSes simultaneously live-erring (forge/auctus/career); stark 12/7d + kenny 10/7d above P2 threshold  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
-[2026-11-09T15:44:37] [P1] chairman escalation — career: JPM Markets SA Research closes TONIGHT midnight ET — packet built, submit now  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
-[2026-11-09T15:44:37] [P1] chairman escalation — auctus: Fire email batch — DMARC PASS, physical_address SET, 185 staged; Kenneth runs the send command (10/day cap)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
-[2026-11-09T15:44:37] [P1] chairman escalation — auctus: Name + spec + deposit on 35-50k/mo commercial lending deal before it goes cold  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
-[2026-11-09T15:44:37] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT Day 101 — Stark re-key of autoresearch gate wiki dir is the only unlock  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
-[2026-11-09T15:44:37] [P1] chairman escalation — alt-ego: Maybach positioning question (Co-Star vs self-dev) day 7 unanswered — blocks content register  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
-[2026-11-09T15:44:37] [P1] chairman escalation — career: Dow Jones 11-13 (5d), Evercore x2 + SC 11-15 (7d), SIG ~11-16 (8d) — 5 submissions due this week  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
-[2026-11-09T15:44:37] [P2] chairman escalation — jarvis: 3 UNMAPPED agents burning budget with no manifest owner (reel-studio-judge 4 runs, anvil-probe 2 runs, app-bridge 1 run)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
-[2026-11-09T15:44:37] [P2] chairman escalation — alt-ego: pagani SILENT 31d (last ran 10-09) — has scheduled task, nothing dispatched since  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
-[2026-11-09 15:45] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md (turns=19, cost=$1.3409)
-[2026-11-09 16:52] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-09-markets-close.md (turns=16, cost=$1.297)
+[2026-11-09 17:04] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-09T16-55-35.log) (turns=15, cost=$1.526)
