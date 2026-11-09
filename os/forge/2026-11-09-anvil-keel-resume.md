@@ -18,3 +18,4 @@ Session chain: df4e0a6e (died 14:17, battery) -> 3824f472 (revived 14:55:30 from
 - preflight HOLD: free 658 MB, commit 85.8%, **C: 571 MB** (under 1 GB, so the pagefile can't grow).
 - The pagefile is 17.4 GB allocated / 1.9 GB used. OUTCRY's Opus startup-programs workflow started 14:58 (~25 min on 11-08).
 - The 11-08 disk-clean.py (df4e0a6e scratchpad) now finds only about 370 MB (`claude/` 362 MB). The auto-mode classifier blocks even its dry run. It is Kenneth's to run.
+- Gate watcher (`scratchpad/gate-wait.sh`, 2-min poll, 3 h cap) was armed 15:2x. Claude Code's memory-pressure reaper killed it (902 MB free, commit 89%). Do NOT re-arm it unless Kenneth asks. No seat has run.
