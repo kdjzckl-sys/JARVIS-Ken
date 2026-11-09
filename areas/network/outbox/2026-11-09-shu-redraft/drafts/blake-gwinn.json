@@ -1,0 +1,30 @@
+{
+ "id": "blake-gwinn",
+ "name": "Blake Gwinn",
+ "firm": "RBC Capital Markets",
+ "seat": "Head of U.S. Rates Strategy",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "blake.gwinn@rbccm.com",
+ "subject": "Range-bound Treasuries call for 2026",
+ "body": "Hi Blake,\n\nRBC's 2026 outlook has you calling Treasuries fairly range-bound, with tactical trading mattering more than large directional positions on duration or curve. When you write a call like that, how much comes from a model and how much from talking to the desk?\n\nI'm a Seton Hall sophomore in Mathematical Finance, hoping to start on a rates desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "2026 Treasury range-bound call",
+ "evidence": "\"2026 is likely to be a fairly range-bound environment for Treasuries.\" and \"It's going to be more about tactical trading than putting on large directional positions on either duration or curve.\" (attributed to Blake Gwinn, Head of U.S. Rates Strategy)",
+ "evidence_url": "https://www.rbccm.com/en/insights/outlook-2026",
+ "seat_verified_url": "https://www.rbccm.com/en/insights/outlook-2026",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "CRM blocked_by retrieved-channel (no channel); review date 2026-12-03. The strategy-economics page fetched today did not name him; seat rests on the outlook page."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

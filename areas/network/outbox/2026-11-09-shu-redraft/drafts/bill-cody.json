@@ -1,0 +1,30 @@
+{
+ "id": "bill-cody",
+ "name": "Bill Cody",
+ "firm": "Cboe Global Markets",
+ "seat": "Director of Sales & Institutional Relationship Management; President, STANY",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "bcody@cboe.com",
+ "subject": "Instinet desk to Cboe sales",
+ "body": "Hi Bill,\n\nYou spent 13 years at Instinet starting in 1999, built the institutional outreach program at Direct Edge before its 2014 deal with Bats, and now run sales at Cboe. What did running a desk teach you that still shapes how you cover clients?\n\nI'm a Seton Hall sophomore in Mathematical Finance, deciding which side of sales and trading fits me. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Instinet to Direct Edge to Cboe",
+ "evidence": "\"Bill Cody is a Director of Sales & Institutional Relationship Management at Cboe Global Markets.\" Career details (13 years at Instinet from 1999; Direct Edge outreach program before 2014 Bats deal) read from the same bio via the fetch tool as a summary, not verbatim.",
+ "evidence_url": "https://stany.org/board",
+ "seat_verified_url": "https://stany.org/board",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "CRM blocked_by kimberly-unger.md (STANY sequencing). Page lists only his LinkedIn, no email. Wiza shows a masked b*****@cboe***.com, consistent with bcody@ but not a verification."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+  "id": "anagha-sridharan",
+  "name": "Anagha Sridharan",
+  "firm": "Wells Fargo Securities, LLC (Economics Group)",
+  "seat": "Economic Analyst, Wells Fargo Economics",
+  "kind": "new",
+  "existing_subject": null,
+  "to": "Anagha.Sridharan@wellsfargo.com",
+  "email_status": "verified",
+  "email_evidence_url": "https://wellsfargo.bluematrix.com/docs/html/159b0f7f-b9b1-4c12-98cb-7ca9631de13d.html",
+  "guessed_address": "",
+  "subject": "A Bolder Blend and productivity growth",
+  "body": "Hi Anagha,\n\nYou co-wrote A Bolder Blend with Sarah House and Nicole Cervi, the Wells Fargo piece on what is behind stronger productivity growth. When you build a story like that, what decides which forces make the final argument and which get cut?\n\nI'm a Seton Hall sophomore in Mathematical Finance aiming for a markets desk, so how analysts turn data into a view matters to me. Is there a Monday, Wednesday or Friday call that fits your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+  "level": "analyst",
+  "hook": "Co-author of Wells Fargo productivity special report",
+  "evidence": "Economist(s): Sarah House, Nicole Cervi, Anagha Sridharan; \"Anagha covers the U.S. macro economy and assists with quantitative analysis.\"",
+  "evidence_url": "https://wellsfargo.bluematrix.com/links2/html/b3e7616d-2fef-4b74-b04d-4a1b1088b85d",
+  "seat_verified_url": "https://wellsfargo.bluematrix.com/docs/html/159b0f7f-b9b1-4c12-98cb-7ca9631de13d.html",
+  "retrieved": "2026-11-09",
+  "stale_seat": false,
+  "score": {
+    "mass": 0,
+    "signal": 59,
+    "fatal": false,
+    "notes": "ANCHOR line is the --stdin artifact, ignored"
+  },
+  "same_firm_in_scope": 2,
+  "skip": false,
+  "skip_reason": ""
+}

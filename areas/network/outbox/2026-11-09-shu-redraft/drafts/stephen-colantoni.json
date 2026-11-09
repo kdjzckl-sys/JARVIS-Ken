@@ -1,0 +1,30 @@
+{
+ "id": "stephen-colantoni",
+ "name": "Stephen Colantoni",
+ "firm": "PGIM",
+ "seat": "unknown (likely PGIM Real Estate; no title found)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "stephen.colantoni@pgim.com",
+ "email_status": "verified",
+ "email_evidence_url": "",
+ "guessed_address": "",
+ "subject": "",
+ "body": "",
+ "level": "unknown",
+ "hook": "",
+ "evidence": "",
+ "evidence_url": "",
+ "seat_verified_url": "",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": ""
+ },
+ "same_firm_in_scope": 1,
+ "skip": true,
+ "skip_reason": "Speaker at SHU Real Estate Club tonight (11-09, in person). CRM rule: no cold email before meeting; the 11-10 thank-you is his first touch and needs what he says tonight, which this pass does not have. Draft after the event from the prep card os/career/calls/2026-11-09-colantoni-prep.md."
+}

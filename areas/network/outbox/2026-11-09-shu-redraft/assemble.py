@@ -78,6 +78,8 @@ def structural(d: dict) -> list[str]:
         out.append("no subject")
     if d.get("kind") == "redo-followup" and not d.get("subject", "").startswith("RE:"):
         out.append("follow-up subject must keep RE:")
+    if d.get("stale_seat"):
+        out.append("stale seat: current seat not confirmed first-party; held out of Outlook until it is")
     return out
 
 

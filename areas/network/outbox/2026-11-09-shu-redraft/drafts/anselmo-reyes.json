@@ -1,0 +1,30 @@
+{
+ "id": "anselmo-reyes",
+ "name": "Anselmo Reyes",
+ "firm": "AmeriVet Securities (assets being purchased by Mischler Financial Group)",
+ "seat": "Trading Analyst, U.S. Treasuries and Algorithmic Trading (last printed 2026-09-15; unconfirmed)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "areyes@amerivetsecurities.com",
+ "subject": "",
+ "body": "",
+ "level": "analyst",
+ "hook": "",
+ "evidence": "AmeriVet homepage 2026-11-09: Mischler agreed to buy specified assets of AmeriVet Securities, 'is not acquiring AmeriVet Securities, Inc.'; his bio page (team-members/anselmo-reyes) no longer serves; search found no Reyes at Mischler",
+ "evidence_url": "https://amerivetsecurities.com/",
+ "seat_verified_url": "",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "not drafted: seat unconfirmed"
+ },
+ "same_firm_in_scope": 2,
+ "skip": true,
+ "skip_reason": "AmeriVet's homepage says Mischler is buying specified assets and 'is not acquiring AmeriVet Securities, Inc.'; his bio page no longer serves and no Reyes is listed at Mischler. No current seat to write to."
+}

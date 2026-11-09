@@ -1,0 +1,30 @@
+{
+  "id": "chris-droussiotis",
+  "name": "Christakis \"Chris\" Droussiotis",
+  "firm": "Seton Hall University / Kinisis Ventures Ltd.",
+  "seat": "Instructor of Finance, Seton Hall University",
+  "kind": "new",
+  "existing_subject": null,
+  "to": "christakis.droussiotis@shu.edu",
+  "email_status": "verified",
+  "email_evidence_url": "https://www.shu.edu/profiles/droussch.html",
+  "guessed_address": "",
+  "subject": "Your credit book and Hall Street Fund",
+  "body": "Hi Professor Droussiotis,\n\nYou managed a loan portfolio of over $10 billion and co-wrote The Credit Analyst's Survival Guide. When you decided which credits to hold in a book that size, what did you look at first?\n\nI'm a sophomore in Mathematical Finance who wants to start on a bond or credit desk. Could I find time with you on a Monday, Wednesday or Friday, in office hours or after class?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+  "level": "faculty",
+  "hook": "Managed a $10B+ loan portfolio, co-wrote Credit Analyst's Survival Guide",
+  "evidence": "\"managing a leveraged loan portfolio of over $10 billion of large cap and middle market leveraged loans\"; \"The Credit Analyst's Survival Guide\" (co-authored with Stuart Shelly, December 2023)",
+  "evidence_url": "https://sps.columbia.edu/person/chris-droussiotis",
+  "seat_verified_url": "https://www.shu.edu/profiles/droussch.html",
+  "retrieved": "2026-11-09",
+  "stale_seat": false,
+  "score": {
+    "mass": 2,
+    "signal": 59,
+    "fatal": false,
+    "notes": "ANCHOR line is the --stdin artifact, ignored"
+  },
+  "same_firm_in_scope": 1,
+  "skip": false,
+  "skip_reason": ""
+}

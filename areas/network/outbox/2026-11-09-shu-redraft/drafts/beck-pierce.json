@@ -1,0 +1,30 @@
+{
+ "id": "beck-pierce",
+ "name": "Beck Pierce",
+ "firm": "Federal Reserve Bank of New York",
+ "seat": "Research Analyst, Research and Statistics Group",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "beck.pierce@ny.frb.org",
+ "subject": "Question on the K-shaped pump paper",
+ "body": "Hi Beck,\n\nThe K-shaped pump paper found high-income households raised nominal gasoline spending the most while real consumption stayed essentially unchanged, and low-income households cut real consumption. What was the hardest part of separating nominal from real spending by income group?\n\nI'm a Seton Hall sophomore in Mathematical Finance, curious how work like this gets used on a markets desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "K-shaped gasoline spending paper",
+ "evidence": "\"increased nominal spending the most and kept real consumption essentially unchanged\"; bio: \"Beck Pierce is a research analyst in the Federal Reserve Bank of New York's Research and Statistics Group.\"",
+ "evidence_url": "https://libertystreeteconomics.newyorkfed.org/2026/05/same-shock-different-roads-a-k-shaped-pattern-at-the-pump/",
+ "seat_verified_url": "https://libertystreeteconomics.newyorkfed.org/2026/05/same-shock-different-roads-a-k-shaped-pattern-at-the-pump/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "CRM blocked_by will-aarons.md (one door per NY Fed R&S house, 7 names in scope). Post has no author email, only research.publications@ny.frb.org (confirms domain, not his address). Photo caption says Beckett."
+ },
+ "same_firm_in_scope": 7,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "patrick-gordon",
+ "name": "Patrick Gordon",
+ "firm": "Piper Sandler",
+ "seat": "Managing Director, Co-Head of Private Markets Trading",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "patrick.gordon@psc.com",
+ "email_status": "verified",
+ "email_evidence_url": "",
+ "guessed_address": "",
+ "subject": "",
+ "body": "",
+ "level": "md",
+ "hook": "",
+ "evidence": "",
+ "evidence_url": "",
+ "seat_verified_url": "",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": ""
+ },
+ "same_firm_in_scope": 1,
+ "skip": true,
+ "skip_reason": "Kenneth skipped him 2026-10-16 (CRM status: skipped; private-markets desk outside the JPM path). Not drafted."
+}

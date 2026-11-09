@@ -1,0 +1,30 @@
+{
+ "id": "vineer-bhansali",
+ "name": "Vineer Bhansali",
+ "firm": "LongTail Alpha LLC",
+ "seat": "Founder of LongTail Alpha",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "vb@longtailalpha.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.pm-research.com/content/iijpormgmt/50/4/75",
+ "guessed_address": "",
+ "subject": "From PIMCO to LongTail Alpha",
+ "body": "Hi Dr. Bhansali,\n\nYou spent over 15 years managing portfolios at PIMCO before founding LongTail Alpha in 2015 around tail risk. What do clients most misunderstand about paying for a tail hedge through a quiet year?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a derivatives or rates desk. Could we talk on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "15 years at PIMCO then tail-risk firm",
+ "evidence": "LongTail Alpha was founded in 2015 by Vineer Bhansali, Ph.D. / managing portfolios and funds for clients at PIMCO for over 15 years.",
+ "evidence_url": "https://www.longtailalpha.com/about/",
+ "seat_verified_url": "https://www.longtailalpha.com/about/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5,
+  "signal": 59,
+  "fatal": false,
+  "notes": "Address vb@ per CRM from 2024 PIM paper author line (pm-research paywall redirected today; not re-fetched). Seat 'Founder' only, no CIO."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

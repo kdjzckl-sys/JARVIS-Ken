@@ -30,7 +30,8 @@ if sys.argv[1] == "--mark":
     sys.exit(0)
 
 start, n = int(sys.argv[1]), int(sys.argv[2])
-todo = [d for d in plan if d["id"] not in loaded]
+kind = sys.argv[3] if len(sys.argv) > 3 else None
+todo = [d for d in plan if d["id"] not in loaded and (kind is None or d["kind"] == kind)]
 part = todo[start:start + n]
 out = [{"id": d["id"], "to": d["to"], "subject": d["subject"], "body": d["body"]} for d in part]
 print(json.dumps(out, ensure_ascii=True, separators=(",", ":")))

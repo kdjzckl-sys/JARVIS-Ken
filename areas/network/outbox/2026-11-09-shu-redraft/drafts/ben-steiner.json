@@ -1,0 +1,30 @@
+{
+ "id": "ben-steiner",
+ "name": "Ben Steiner",
+ "firm": "Blackstone",
+ "seat": "Principal",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "ben.steiner@blackstone.com",
+ "subject": "Model validation for illiquid assets",
+ "body": "Hi Ben,\n\nYou have built models for illiquid markets like private debt and real estate, and for liquid ones like managed futures and global macro. What changes about model validation when the asset does not trade every day?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming to start on a quant-leaning desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Illiquid vs liquid model development",
+ "evidence": "\"model development in illiquid markets (Private Debt and Real Estate)\" \"to trading strategies in liquid public markets (Equity Long/Short, Absolute Return Fixed Income,\" \"Managed Futures and Global Macro)\"",
+ "evidence_url": "https://sps.columbia.edu/node/7346",
+ "seat_verified_url": "https://www.sqa-us.org/leadership (\"Ben Steiner, Principal, Blackstone\", single source)",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Seat single-source (SQA roster). Columbia bio (older, names no current employer) matches via the 2013 SQA board appointment; body names no firm so a move cannot embarrass. CRM block: single-source title, SQA sequencing, high-collision name."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

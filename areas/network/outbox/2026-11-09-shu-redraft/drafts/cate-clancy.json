@@ -1,0 +1,30 @@
+{
+ "id": "cate-clancy",
+ "name": "Cate Clancy",
+ "firm": "JPMC",
+ "seat": "MD (unverified)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "cate.clancy@jpmorgan.com",
+ "subject": "",
+ "body": "",
+ "level": "md",
+ "hook": "",
+ "evidence": "",
+ "evidence_url": "",
+ "seat_verified_url": "",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Could not confirm she exists at JPMorgan in any first-party page; two searches returned only generic JPM postings. Kenneth's sheet note is his own, unverified. Not drafting a person I cannot confirm."
+ },
+ "same_firm_in_scope": 4,
+ "skip": true,
+ "skip_reason": "Cannot confirm person or seat on any retrieved page (2 searches, none name her). CRM entry is Kenneth's sheet only; talking point unverified."
+}

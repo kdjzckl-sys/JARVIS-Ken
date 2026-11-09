@@ -9,7 +9,7 @@
  "email_status": "verified",
  "email_evidence_url": "https://www.silvercrestgroup.com/team-members/robert-r-teeter",
  "guessed_address": "",
- "subject": "Tech beat by 9.1%, stocks moved 2.8%",
+ "subject": "A question on your Economic Review",
  "body": "Hi Robert,\n\nTech beat earnings by 9.1% last quarter and the stocks rose only 2.8%, the gap you wrote about in the August Economic Review. When you see a gap like that, how do you tell whether the market is being efficient or just tired?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity or asset management trading desk. Could we talk on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "level": "md",
  "hook": "Earnings beat vs muted stock reaction",
@@ -26,5 +26,8 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "jarvis_edits": [
+  "subject 'Tech beat by 9.1%, stocks moved 2.8%' -> 'A question on your Economic Review' (was a 9-word stat line)"
+ ]
 }

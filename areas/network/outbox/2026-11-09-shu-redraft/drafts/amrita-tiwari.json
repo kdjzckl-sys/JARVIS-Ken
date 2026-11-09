@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "amrita_tiwari@newyorklife.com",
  "subject": "Copilot at New York Life Investments",
- "body": "Hi Amrita,\n\nYou used Microsoft Copilot at New York Life Investments to turn an inefficient process into a streamlined one. Which part of that process still needs a person to check it before anyone trusts the output?\n\nI'm a sophomore at Seton Hall in Mathematical Finance, drawn to the analytics side of buy side investing and to execution. Would a Monday, Wednesday or Friday call work for you? I can adapt to your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Amrita,\n\nYou used Microsoft Copilot at New York Life Investments to rebuild a slow, inefficient process. Which part of that process still needs a person to check it before anyone trusts the output?\n\nI'm a sophomore at Seton Hall in Mathematical Finance, drawn to the analytics side of buy side investing and to execution. Would a Monday, Wednesday or Friday call work for you? I can adapt to your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "level": "associate",
  "hook": "Used Copilot to streamline an internal process at NYLI",
  "evidence": "she used Microsoft Copilot to \"transform an inefficient process into a streamlined highly efficient one\"",
@@ -26,5 +26,8 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "jarvis_edits": [
+  "'to turn an inefficient process into a streamlined one.' -> 'to rebuild a slow, inefficient process.' (gate flags 'streamlined')"
+ ]
 }

@@ -1,0 +1,30 @@
+{
+  "id": "christopher-hannon",
+  "name": "Christopher Hannon",
+  "firm": "Roberts & Ryan, Inc.",
+  "seat": "Managing Director, Fixed Income Sales and Trading",
+  "kind": "new",
+  "existing_subject": null,
+  "to": "channon@roberts-ryan.com",
+  "email_status": "verified",
+  "email_evidence_url": "https://roberts-ryan.com/christopher-hannon/",
+  "guessed_address": "",
+  "subject": "History degree to distressed sales",
+  "body": "Hi Christopher,\n\nYou studied history at Fordham and spent your career selling high yield and distressed debt, from Spear, Leeds & Kellogg through R.W. Pressprich. Did the history degree change how you explain a distressed name to a client?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and I want to start on a fixed income desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your trading day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+  "level": "md_small_firm",
+  "hook": "Fordham history degree, then high yield and distressed sales",
+  "evidence": "graduated from Fordham University with a bachelor's degree in history; \"Managing Director of U.S. High Yield & Distressed Sales at R.W. Pressprich & Co.\"",
+  "evidence_url": "https://roberts-ryan.com/christopher-hannon/",
+  "seat_verified_url": "https://roberts-ryan.com/christopher-hannon/",
+  "retrieved": "2026-11-09",
+  "stale_seat": false,
+  "score": {
+    "mass": 2,
+    "signal": 59,
+    "fatal": false,
+    "notes": "ANCHOR line is the --stdin artifact, ignored"
+  },
+  "same_firm_in_scope": 3,
+  "skip": false,
+  "skip_reason": ""
+}

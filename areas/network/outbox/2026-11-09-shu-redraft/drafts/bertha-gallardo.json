@@ -1,0 +1,30 @@
+{
+ "id": "bertha-gallardo",
+ "name": "Bertha Gallardo",
+ "firm": "HSBC Bank USA, N.A.",
+ "seat": "Vice President (loan agency)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "bertha.gallardo@us.hsbc.com",
+ "subject": "Agent work after a facility closes",
+ "body": "Hi Bertha,\n\nYou signed for HSBC as Agent on Veeco's Fifth Amendment to its loan agreement last September. What does the agent's work look like in the months after a facility closes, and what part of it surprises people who only see the deal side?\n\nI'm a Seton Hall sophomore in Mathematical Finance, curious how credit gets administered and traded after closing. Could we find a Monday, Wednesday or Friday for a call? I'll work around yours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "HSBC Agent signature on Veeco amendment",
+ "evidence": "\"HSBC BANK USA, NATIONAL ASSOCIATION, as Agent\" / \"By: /s/ Bertha Gallardo\" / \"Name: Bertha Gallardo\" / \"Title: Vice President\"",
+ "evidence_url": "https://www.sec.gov/Archives/edgar/data/103145/000110465925095312/tm2527554d1_ex10-1.htm",
+ "seat_verified_url": "https://www.sec.gov/Archives/edgar/data/103145/000110465925095312/tm2527554d1_ex10-1.htm",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "Seat is a Sept 2025 filing, not today. CRM: city unconfirmed, desk fit weak (agency, not a trading desk), review 2026-11-30, planned first touch 2026-12-08. Possible drop candidate. No notice-block email in the fetched exhibit."
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

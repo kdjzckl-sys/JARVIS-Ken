@@ -1,0 +1,30 @@
+{
+ "id": "ashley-ye",
+ "name": "Ashley Ye",
+ "firm": "Goldman Sachs",
+ "seat": "Commodities trading analyst",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "ashley.ye@gs.com",
+ "subject": "NYU math to a commodities desk",
+ "body": "Hi Ashley,\n\nYou went from NYU's math program, class of 2026, to a commodities trading analyst seat at Goldman. What did the math turn out to matter for on the desk, and what did it not cover?\n\nI'm a Seton Hall sophomore in Mathematical Finance, hoping to start on a trading desk, commodities included. Could we find a Monday, Wednesday or Friday for a call? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "NYU math 2026 grad to GS commodities",
+ "evidence": "\"Commodities trading analyst, Goldman Sachs\" listed under 2026 Graduates",
+ "evidence_url": "https://math.nyu.edu/dynamic/undergrad/ba-cas/alumni/profiles/",
+ "seat_verified_url": "https://math.nyu.edu/dynamic/undergrad/ba-cas/alumni/profiles/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "CRM blocked_by one-door-per-house (Goldman has aidan-kelly and ingrid-tierens ahead). Seat is a university alumni list only; no Goldman page names her."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

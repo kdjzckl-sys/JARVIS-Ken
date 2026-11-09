@@ -1,0 +1,30 @@
+{
+ "id": "annie-seelaus",
+ "name": "Annie Seelaus",
+ "firm": "R. Seelaus & Co., Inc.",
+ "seat": "Chief Executive Officer",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "aseelaus@rseelaus.com",
+ "subject": "Analyst development at Seelaus",
+ "body": "Hi Annie,\n\nR. Seelaus runs municipal bonds, MBS and ABS sales, credit trading and rates on one floor, and the firm lists analyst development programs. How does an analyst there decide which of those desks to grow into?\n\nI'm a Seton Hall sophomore in Mathematical Finance, looking to start on a bond sales or trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Seelaus desks plus analyst development programs",
+ "evidence": "CRM-recorded (retrieved 2026-07-31, rseelaus.com/about): lists municipal bonds, institutional MBS/ABS sales and trading, credit trading, interest rates, plus analyst development programs. NOT re-fetched: rseelaus.com/team and /about returned only the title 'R. Seelaus Website' today (JS-rendered).",
+ "evidence_url": "https://www.rseelaus.com/about/",
+ "seat_verified_url": "https://www.rseelaus.com/team/ (not confirmable today; fetch returned empty)",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 0,
+  "signal": 0,
+  "fatal": false,
+  "notes": "CRM blocked_by matthew-sosland.md (one door); seat and hook rest on the 07-31 CRM retrieval, not today."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -9,11 +9,11 @@
  "email_status": "verified",
  "email_evidence_url": "https://nof1.ai/",
  "guessed_address": "",
- "subject": "Terrible at math, leading Nof1 research",
- "body": "Hi Professor Togelius,\n\nYou wrote that you have always been terrible at math and skip the equations when you read a paper, and you now lead research at a lab building AI models for financial markets. What does the work at Nof1 need from math, and what does it get from somewhere else?\n\nI'm a sophomore at Seton Hall and I want to start on a trading desk, so how a model gets used in markets is the part I care about. Could we talk on a Monday, Wednesday or Friday? I'll work around your teaching schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "subject": "Your Math and me post and Nof1",
+ "body": "Hi Professor Togelius,\n\nIn your post \"Math and me\" you wrote that you have always been terrible at math and skip the equations when you read a paper, yet you now lead research at a lab building AI models for financial markets. What does the work at Nof1 need from math, and what does it get from somewhere else?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and want to start on a trading desk. Could we talk on a Monday, Wednesday or Friday? I'll work around your teaching schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "level": "md_small_firm",
  "hook": "Self-described bad at math, leads AI trading research",
- "evidence": "\"I’ve always been terrible at math.\" / \"I usually skip right past the equations when I read a paper because I don’t understand them.\" (blog) ; \"Research is led by Julian Togelius, the founder of NYU's Open-ended Learning Lab, with 20+ years in frontier AI research.\" (nof1.ai)",
+ "evidence": "\"I've always been terrible at math.\" / \"I usually skip right past the equations when I read a paper because I don't understand them.\" (blog) ; \"Research is led by Julian Togelius, the founder of NYU's Open-ended Learning Lab, with 20+ years in frontier AI research.\" (nof1.ai)",
  "evidence_url": "https://togelius.blogspot.com/2026/02/math-and-me.html",
  "seat_verified_url": "https://nof1.ai/",
  "retrieved": "2026-11-09",
@@ -26,5 +26,11 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "jarvis_edits": [
+  "re-encoded cp1252 -> utf-8, curly quotes straightened",
+  "subject 'Terrible at math, leading Nof1 research' -> 'Your Math and me post and Nof1' (attribute his own self-description; a cold subject quoting 'terrible at math' reads as a jab)",
+  "body 'You wrote that you have always been terrible at math and skip the equations when you read a paper, and you now lead' -> 'In your post \"Math and me\" you wrote that you have always been terrible at math and skip the equations when you read a paper, yet you now lead' (attribute his own self-description; a cold subject quoting 'terrible at math' reads as a jab)",
+  "trimmed the Kenneth line to get under 120 words"
+ ]
 }

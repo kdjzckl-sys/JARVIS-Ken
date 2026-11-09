@@ -1,0 +1,30 @@
+{
+  "id": "cathleen-c-mack",
+  "name": "Cathleen C. Mack",
+  "firm": "Solomon Partners",
+  "seat": "Chief Compliance Officer",
+  "kind": "new",
+  "existing_subject": null,
+  "to": "cathleen.mack@solomonpartners.com",
+  "email_status": "verified",
+  "email_evidence_url": "https://solomonpartners.com/people/cathleen-c-mack/",
+  "guessed_address": "",
+  "subject": "Seton Hall physics to compliance",
+  "body": "Hi Cathleen,\n\nYou studied physics at Seton Hall and then spent 15 years at UBS on conflict clearance and client onboarding risk before becoming Chief Compliance Officer at Solomon Partners. What from physics carried over into how you look at risk on a deal?\n\nI'm a Seton Hall sophomore in Mathematical Finance hoping to start on a trading or sales desk, and I'd like to understand how the control side sees a business. Would a Monday, Wednesday or Friday call work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+  "level": "md_small_firm",
+  "hook": "SHU physics BS, then 15 years of conflict clearance at UBS",
+  "evidence": "\"Cathleen holds a BS in physics from Seton Hall University.\" / \"Cathleen joined from UBS Securities LLC, where she served as Executive Director in business risk management for 15 years.\"",
+  "evidence_url": "https://solomonpartners.com/people/cathleen-c-mack/",
+  "seat_verified_url": "https://solomonpartners.com/people/cathleen-c-mack/",
+  "retrieved": "2026-11-09",
+  "stale_seat": false,
+  "score": {
+    "mass": 0,
+    "signal": 59,
+    "fatal": false,
+    "notes": "ANCHOR line is the --stdin artifact, ignored"
+  },
+  "same_firm_in_scope": 1,
+  "skip": false,
+  "skip_reason": ""
+}
