@@ -437,3 +437,13 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-09)
 [2026-11-09 15:33] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-09-markets-preclose.md (turns=18, cost=$1.1251)
+[2026-11-09T15:44:36] [P1] chairman escalation — self: Gym 18d missed — 3+ consecutive weeks against 4x/week non-negotiable; outranks every business gap  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
+[2026-11-09T15:44:37] [P1] chairman escalation — jarvis: 3 OSes simultaneously live-erring (forge/auctus/career); stark 12/7d + kenny 10/7d above P2 threshold  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
+[2026-11-09T15:44:37] [P1] chairman escalation — career: JPM Markets SA Research closes TONIGHT midnight ET — packet built, submit now  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
+[2026-11-09T15:44:37] [P1] chairman escalation — auctus: Fire email batch — DMARC PASS, physical_address SET, 185 staged; Kenneth runs the send command (10/day cap)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
+[2026-11-09T15:44:37] [P1] chairman escalation — auctus: Name + spec + deposit on 35-50k/mo commercial lending deal before it goes cold  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
+[2026-11-09T15:44:37] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT Day 101 — Stark re-key of autoresearch gate wiki dir is the only unlock  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
+[2026-11-09T15:44:37] [P1] chairman escalation — alt-ego: Maybach positioning question (Co-Star vs self-dev) day 7 unanswered — blocks content register  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
+[2026-11-09T15:44:37] [P1] chairman escalation — career: Dow Jones 11-13 (5d), Evercore x2 + SC 11-15 (7d), SIG ~11-16 (8d) — 5 submissions due this week  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
+[2026-11-09T15:44:37] [P2] chairman escalation — jarvis: 3 UNMAPPED agents burning budget with no manifest owner (reel-studio-judge 4 runs, anvil-probe 2 runs, app-bridge 1 run)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
+[2026-11-09T15:44:37] [P2] chairman escalation — alt-ego: pagani SILENT 31d (last ran 10-09) — has scheduled task, nothing dispatched since  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
