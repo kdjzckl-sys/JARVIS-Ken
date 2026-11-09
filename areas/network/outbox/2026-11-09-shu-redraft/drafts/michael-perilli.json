@@ -1,0 +1,30 @@
+{
+ "id": "michael-perilli",
+ "name": "Michael Perilli",
+ "firm": "MacKay Shields LLC",
+ "seat": "Managing Director, portfolio manager and trader (municipal bonds)",
+ "kind": "redo-followup",
+ "existing_subject": "RE: TCNJ accounting to a MacKay Shields muni book",
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "michael.perilli@mackayshields.com",
+ "subject": "RE: TCNJ accounting to a MacKay Shields muni book",
+ "body": "Hi Michael,\n\nCircling back on my October 22 note. You went from an accounting degree at TCNJ to trading municipal bonds at BlackRock and now MacKay Shields, and I would still like to know what a muni desk selects for that accounting does not teach.\n\nCould we talk on a Monday, Wednesday or Friday, or would a line by email be easier?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "TCNJ accounting degree to BlackRock then MacKay Shields muni PM and trader",
+ "evidence": "Michael earned a Bachelor's degree in Accounting from The College of New Jersey in 2007. ... Before joining the firm he was a portfolio manager and trader on the municipal mutual fund desk at BlackRock",
+ "evidence_url": "https://www.nylim.com/who-we-are/our-leaders/portfolio-managers/michael-perilli",
+ "seat_verified_url": "https://www.nylim.com/who-we-are/our-leaders/portfolio-managers/michael-perilli",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40.0,
+  "signal": 60.0,
+  "fatal": false,
+  "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   md             7      0%      59     2m  REWRITE\n\n  1 of 1"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

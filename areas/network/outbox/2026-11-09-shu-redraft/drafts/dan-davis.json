@@ -9,7 +9,7 @@
  "email_status": "verified",
  "email_evidence_url": "https://www.castleoaklp.com/team/dan-davis",
  "guessed_address": "",
- "subject": "Money market trader to head of fixed income",
+ "subject": "Money markets to head of fixed income",
  "body": "Hi Dan,\n\nYou started as a money market trader at First Interstate, ran fixed income trading at US Bank, and now head fixed income at CastleOak while still trading agencies and supras yourself. Why keep trading instead of only managing the desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to work on a fixed income desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "level": "md_small_firm",
  "hook": "First Interstate money market trader to head of fixed income, still trading",
@@ -26,5 +26,8 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "jarvis_edits": [
+  "subject shortened for the human_voice gate: 'Money market trader to head of fixed income' -> 'Money markets to head of fixed income'"
+ ]
 }

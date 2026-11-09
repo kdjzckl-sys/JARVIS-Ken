@@ -1,0 +1,30 @@
+{
+ "id": "matthew-burns",
+ "name": "Matthew Burns, CFA",
+ "firm": "Hamlin Capital Management, LLC",
+ "seat": "Fixed Income Analyst (High Yield Municipal Bonds), CFA",
+ "kind": "redo",
+ "existing_subject": "Municipal credit research at Hamlin",
+ "to": "mburns@hamlincm.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://hamlincm.com/about/team/",
+ "guessed_address": "",
+ "subject": "Private bank to high yield muni credit",
+ "body": "Hi Matthew,\n\nYou spent five years at Deutsche Bank Private Bank as an Investment Manager and then moved into high yield municipal credit at Hamlin, a long way from ultra high net worth clients.\n\nWhat did the private bank years change about how you read a municipal issuer?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and want to work on a fixed income desk. Would you be open to a call on a Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Five years at Deutsche Bank Private Bank to high yield muni credit at Hamlin",
+ "evidence": "Prior to joining Hamlin, he spent 5 years at Deutsche Bank Private Bank, most recently as an Investment Manager, where he served as the initial point of contact to the investment solutions platform for ultra high net worth families and institutions.",
+ "evidence_url": "https://hamlincm.com/about/team/",
+ "seat_verified_url": "https://hamlincm.com/about/team/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40.0,
+  "signal": 60.0,
+  "fatal": false,
+  "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   analyst        0      0%      59     2m  REWRITE\n\n  1 of 1"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

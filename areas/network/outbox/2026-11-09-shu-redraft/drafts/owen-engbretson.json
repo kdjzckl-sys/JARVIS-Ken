@@ -1,0 +1,30 @@
+{
+ "id": "owen-engbretson",
+ "name": "Owen Engbretson",
+ "firm": "Federal Reserve Bank of New York",
+ "seat": "Research Analyst, Research and Statistics Group",
+ "kind": "redo",
+ "existing_subject": "Repo and the liquidity risk premium",
+ "to": "owen.engbretson@ny.frb.org",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1189.pdf",
+ "guessed_address": "",
+ "subject": "0.9 bp and $429 billion: a repo question",
+ "body": "Hi Owen,\n\nYour March staff report with Adam Copeland finds that 100 basis points on the interest rate on reserve balances moves the repo liquidity risk premium by about 0.9 bp, the same as a $429 billion drop in reserves.\n\nWhich of those two levers matters more for how dealers price repo?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and want to work on a rates desk. Could we talk by phone on a Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Staff report SR1189: 0.9 bp from 100 bp IORB vs $429bn reserves",
+ "evidence": "a 100-basis-point increase in the interest rate on reserve balances results in a 0.9 basis point increase in the liquidity risk premium. The same effect on this risk premium can be achieved by a $429 billion decrease in the aggregate reserves.",
+ "evidence_url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1189.pdf",
+ "seat_verified_url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1189.pdf",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40.0,
+  "signal": 60.0,
+  "fatal": false,
+  "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   analyst        0      0%      59     2m  REWRITE\n\n  1 of 1"
+ },
+ "same_firm_in_scope": 7,
+ "skip": false,
+ "skip_reason": ""
+}

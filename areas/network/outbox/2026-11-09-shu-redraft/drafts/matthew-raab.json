@@ -1,0 +1,30 @@
+{
+ "id": "matthew-raab",
+ "name": "Matthew Raab",
+ "firm": "Craig-Hallum Capital Group LLC",
+ "seat": "Associate analyst, Equity Research (Consumer; Industrial)",
+ "kind": "redo",
+ "existing_subject": "Associate on the CEO's coverage",
+ "to": "matthew.raab@craig-hallum.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://craig-hallum.com/research/",
+ "guessed_address": "",
+ "subject": "Associate analyst under Craig-Hallum's CEO",
+ "body": "Hi Matthew,\n\nYou are the associate analyst on Steve Dyer's consumer and industrial coverage, and Steve runs Craig-Hallum as CEO while staying active in equity research.\n\nWhat is it like to learn coverage from someone who is both the CEO and an analyst?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, weighing research against trading. Would a call on a Monday or Wednesday be possible? I can work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Associate on the coverage of CEO Steve Dyer, who still does research",
+ "evidence": "Steve became CEO of Craig-Hallum in 2020 after more than 15 years as a senior research analyst with the firm. He brings a hands-on, research-driven perspective to leadership and remains actively involved in equity research.",
+ "evidence_url": "https://craig-hallum.com/research/",
+ "seat_verified_url": "https://craig-hallum.com/research/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40.0,
+  "signal": 60.0,
+  "fatal": false,
+  "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   analyst        0      0%      59     2m  REWRITE\n\n  1 of 1"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

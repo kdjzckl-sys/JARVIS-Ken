@@ -1,0 +1,30 @@
+{
+ "id": "matthew-casamassima",
+ "name": "Matthew Casamassima",
+ "firm": "Roth Capital Partners, LLC",
+ "seat": "Managing Director, Head of Equity Trading",
+ "kind": "redo",
+ "existing_subject": "Spencer Trask market maker to Roth",
+ "to": "mcasamassima@roth.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.roth.com/departments/trading",
+ "guessed_address": "",
+ "subject": "Spencer Trask market maker to Roth",
+ "body": "Hi Matthew,\n\nYou started as a market maker at Spencer Trask, spent twenty years at MKM Partners ending as head of trading, and now run equity trading at Roth.\n\nWhat from those market-making years still shapes how you run a desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, a lacrosse player like you, and I want to start on an equity trading desk. Could we talk by phone on a Wednesday or Friday? I can work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Started as Spencer Trask market maker, 20 years at MKM, now heads equity trading at Roth",
+ "evidence": "He began his career as a market maker at Spencer Trask. Mr. Casamassima received his B.A. from Boston College, where he was a four-year starting letterman and captain of the school's Division I Lacrosse Program.",
+ "evidence_url": "https://www.roth.com/team/detail/12426/matthew-casamassima",
+ "seat_verified_url": "https://www.roth.com/team/detail/12426/matthew-casamassima",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40.0,
+  "signal": 60.0,
+  "fatal": false,
+  "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   md_small_firm     0      0%      59     2m  REWRITE\n\n  1 o"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

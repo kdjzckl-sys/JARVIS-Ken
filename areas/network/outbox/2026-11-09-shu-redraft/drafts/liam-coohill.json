@@ -1,0 +1,30 @@
+{
+ "id": "liam-coohill",
+ "name": "Liam Coohill",
+ "firm": "Hovde Group, LLC",
+ "seat": "Equity Research Analyst",
+ "kind": "redo",
+ "existing_subject": "Raymond James to Hovde's bank research",
+ "to": "lcoohill@hovdegroup.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.hovdegroup.com/firm/our-team/",
+ "guessed_address": "",
+ "subject": "Covering US banks at Hovde",
+ "body": "Hi Liam,\n\nYou covered small and mid-cap banks in the Western US at Raymond James, with banking-as-a-service on top, and now cover the whole US bank sector at Hovde.\n\nWhat changes when the coverage goes from a regional slice to the entire sector?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and want to start on a research or trading desk. Could we talk by phone on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Covered Western US small/mid-cap banks and BaaS at Raymond James, now whole US bank sector at Hovde",
+ "evidence": "Prior to joining Hovde Group in July 2026, Mr. Coohill spent the previous five years at Raymond James, where he covered small and mid-cap banks, with a focus on the Western US as well as Banking-as-a-Service and tech-enabled banks.",
+ "evidence_url": "https://www.hovdegroup.com/team/4307/",
+ "seat_verified_url": "https://www.hovdegroup.com/team/4307/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40.0,
+  "signal": 60.0,
+  "fatal": false,
+  "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   analyst        0      0%      59     2m  REWRITE\n\n  1 of 1"
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

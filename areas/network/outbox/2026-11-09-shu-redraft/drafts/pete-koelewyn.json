@@ -1,0 +1,30 @@
+{
+ "id": "pete-koelewyn",
+ "name": "Pete Koelewyn",
+ "firm": "Navellier & Associates, Inc.",
+ "seat": "Trading Supervisor",
+ "kind": "redo",
+ "existing_subject": "Thirty years at Navellier",
+ "to": "petek@navellier.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://navellier.com/meet-the-team/",
+ "guessed_address": "",
+ "subject": "Trading Large Cap Growth since 1996",
+ "body": "Hi Pete,\n\nYou joined Navellier in 1996 and execute all the trades for the Large Cap Growth strategy.\n\nWhat has changed most about getting those trades done since you started, and what has not changed at all?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and execution is the part of trading I most want to learn. Could we set up a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "At Navellier since 1996, executes all Large Cap Growth trades",
+ "evidence": "Pete Koelewyn joined Navellier in 1996 and has over 20 years of experience in the securities industry. Mr. Koelewyn is Navellier's trading supervisor. He is also responsible for executing all trades for the Large Cap Growth strategy.",
+ "evidence_url": "https://navellier.com/meet-the-team/",
+ "seat_verified_url": "https://navellier.com/meet-the-team/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40.0,
+  "signal": 60.0,
+  "fatal": false,
+  "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   vp             3      0%      59     2m  REWRITE\n\n  1 of 1"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

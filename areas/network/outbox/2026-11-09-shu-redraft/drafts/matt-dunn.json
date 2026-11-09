@@ -1,0 +1,30 @@
+{
+ "id": "matt-dunn",
+ "name": "Matt Dunn",
+ "firm": "Ziegler (B.C. Ziegler and Company), Capital Markets",
+ "seat": "Assistant Vice President, Sales & Trading",
+ "kind": "redo",
+ "existing_subject": "RBC's muni desk to Ziegler",
+ "to": "mdunn@ziegler.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.ziegler.com/what-we-do/capital-markets/our-team/",
+ "guessed_address": "",
+ "subject": "Journalism degree to a muni trading desk",
+ "body": "Hi Matt,\n\nYou studied political science and journalism at Richmond and ended up on RBC's proprietary municipal trading desk, which is not the usual route onto a bond desk.\n\nWhat from the journalism side turned out to matter once you were trading?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and municipal bonds are where I'd like to start. Could we talk by phone some Wednesday or Friday that suits you? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Political science and journalism degree to RBC proprietary muni desk",
+ "evidence": "Prior to joining Ziegler, Matt worked at Raymond James contributing to the development of both retail and 401(k) assets, as well as RBC where he worked on their proprietary municipal trading desk. Matt received his Bachelor of Arts degree in political science and journalism from the University of Richmond.",
+ "evidence_url": "https://www.ziegler.com/what-we-do/capital-markets/our-team/",
+ "seat_verified_url": "https://www.ziegler.com/what-we-do/capital-markets/our-team/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40.0,
+  "signal": 60.0,
+  "fatal": false,
+  "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   associate      0      0%      59     2m  REWRITE\n\n  1 of 1"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

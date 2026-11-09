@@ -25,7 +25,7 @@
   "notes": "ANCHOR line ignored (stdin artifact)"
  },
  "same_firm_in_scope": 1,
- "skip": false,
- "skip_reason": "",
+ "skip": true,
+ "skip_reason": "Ivan Sirotkin: FINRA shows an investment-banking seat at Wells Fargo Securities, not S&T at BNP as the old draft said, and no email is on file (LinkedIn only). Old SHU draft 'Baruch IMG to BNP' is wrong on the facts.",
  "note": "Old draft said BNP Paribas S&T; wrong. FINRA shows Wells Fargo Securities IB rep since 2026-08-13, no prior employer; Zicklin says he planned IB at Wells Fargo. CRM file areas/network/contacts/ivan-sirotkin.md (college lane, no email, LinkedIn only). No address verified, so to is empty."
 }

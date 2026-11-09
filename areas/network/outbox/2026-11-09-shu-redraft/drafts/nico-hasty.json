@@ -1,0 +1,30 @@
+{
+ "id": "nico-hasty",
+ "name": "Nico Hasty",
+ "firm": "Crossmark Global Investments",
+ "seat": "Equity Trader",
+ "kind": "redo",
+ "existing_subject": "Citi securities lending to Crossmark",
+ "to": "nhasty@crossmarkglobal.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.crossmarkglobal.com/about/",
+ "guessed_address": "",
+ "subject": "Citi securities lending to Crossmark",
+ "body": "Hi Nico,\n\nYou went from Execution to Custody product analyst at Citi to securities lending trader, and then to Crossmark's equity trading desk in Houston.\n\nWhat from the securities lending years carries into how you trade equities now?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and want to start on a trading desk. Could we do a call on a Monday or Friday? I'll fit around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Citi E2C product analyst to securities lending trader to Crossmark equity trader",
+ "evidence": "Before joining Crossmark, Nico worked at Citibank in New York City, serving as an E2C (Execution to Custody) Product Analyst and most recently as a Securities Lending Trader.",
+ "evidence_url": "https://www.crossmarkglobal.com/about/",
+ "seat_verified_url": "https://www.crossmarkglobal.com/about/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40.0,
+  "signal": 60.0,
+  "fatal": false,
+  "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   analyst        3      0%      59     2m  REWRITE\n\n  1 of 1"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

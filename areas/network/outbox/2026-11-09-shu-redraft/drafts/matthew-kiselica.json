@@ -1,0 +1,30 @@
+{
+ "id": "matthew-kiselica",
+ "name": "Matthew Kiselica",
+ "firm": "Thompson, Siegel & Walmsley LLC (TSW)",
+ "seat": "International Equity Trader",
+ "kind": "redo",
+ "existing_subject": "Running the international desk",
+ "to": "mkiselica@tswinvest.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.tswinvest.com/ourteam/all",
+ "guessed_address": "",
+ "subject": "Broker desk to buy-side international trading",
+ "body": "Hi Matthew,\n\nYou managed the international desk at Capital Institutional Services and now trade international equities at TSW, so you have seen the same order from both sides.\n\nWhat do you see in execution from the buy side that you did not see running a broker's desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and aiming for a trading seat. Could we talk by phone some Monday or Wednesday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Ran the international desk at a broker, now buy-side international trader",
+ "evidence": "He previously was employed at Capital Institutional Services and managed the international desk.",
+ "evidence_url": "https://www.tswinvest.com/ourteam/all",
+ "seat_verified_url": "https://www.tswinvest.com/ourteam/all",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40.0,
+  "signal": 60.0,
+  "fatal": false,
+  "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   associate      0      0%      59     2m  REWRITE\n\n  1 of 1"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

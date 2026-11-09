@@ -90,7 +90,30 @@ def main() -> int:
             print("BAD JSON", p, e)
     live = [d for d in drafts if not d.get("skip")]
     skipped = [d for d in drafts if d.get("skip")]
-    shares = hv.batch_boilerplate([strip_signoff(d.get("body", "")) for d in live])
+    # Sameness, scoped (JARVIS 2026-11-09): Kenneth's own identity line and his ratified Mon/Wed/Fri call ask
+    # repeat by design, the way any student reuses his own intro. What reads as a template is a reused hook or
+    # question, or two people at ONE firm getting the same note. So: (1) the hook + question (everything except
+    # the identity and ask sentences) must be unique across the whole set; (2) drafts to the same firm must be
+    # unique in full. Per-message tells (check_voice) apply unchanged.
+    def core(body: str) -> str:
+        keep = []
+        for s in re.split(r"(?<=[.?])\s+", strip_signoff(body)):
+            if re.search(r"Seton Hall|Mathematical Finance|Monday|Wednesday|Friday|calendar|schedule", s):
+                continue
+            keep.append(s)
+        return " ".join(keep)
+
+    shares = hv.batch_boilerplate([core(d.get("body", "")) for d in live])
+    firm_of = lambda d: re.sub(r"[^a-z]", "", (d.get("firm") or "").lower().split(",")[0])[:14]
+    firm_share = {}
+    by_firm: dict[str, list[int]] = {}
+    for i, d in enumerate(live):
+        by_firm.setdefault(firm_of(d), []).append(i)
+    for idxs in by_firm.values():
+        if len(idxs) > 1:
+            fs = hv.batch_boilerplate([strip_signoff(live[i].get("body", "")) for i in idxs])
+            for i, s in zip(idxs, fs):
+                firm_share[i] = s
     loaded = set()
     lp = HERE / "loaded.jsonl"
     if lp.exists():
@@ -102,10 +125,16 @@ def main() -> int:
             except Exception:  # noqa: BLE001
                 pass
     rows, plan = [], []
-    for d, sh in zip(live, shares):
-        probs = structural(d) + hv.check_voice(d.get("subject", ""), d.get("body", ""))
+    for i, (d, sh) in enumerate(zip(live, shares)):
+        voice = hv.check_voice(d.get("subject", ""), d.get("body", ""))
+        if d.get("kind") == "redo-followup":
+            # a follow-up keeps the sent thread's exact "RE:" subject so it threads; the subject rules don't apply
+            voice = [v for v in voice if not v.lower().startswith(("subject", "colon in subject"))]
+        probs = structural(d) + voice
         if sh > hv.MAX_BATCH_SHARE:
-            probs.append("%.0f%% shared with other drafts in this set (max %.0f%%)" % (sh * 100, hv.MAX_BATCH_SHARE * 100))
+            probs.append("hook/question %.0f%% shared with other drafts (max %.0f%%)" % (sh * 100, hv.MAX_BATCH_SHARE * 100))
+        if firm_share.get(i, 0) > hv.MAX_BATCH_SHARE:
+            probs.append("%.0f%% shared with another draft to the same firm" % (firm_share[i] * 100))
         rows.append((d, probs))
         if not probs:
             q = {"to": d.get("to", ""), "subject": d["subject"], "body": d["body"]}

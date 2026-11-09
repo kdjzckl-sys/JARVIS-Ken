@@ -1,0 +1,30 @@
+{
+ "id": "michael-gormally",
+ "name": "Michael Gormally",
+ "firm": "PGIM",
+ "seat": "Credit Executive Director, Portfolio Manager and Trader, U.S. High Yield Bond Team",
+ "kind": "redo-followup",
+ "existing_subject": "RE: From PGIM's portfolio-analyst team to the HY book",
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "michael.gormally@pgim.com",
+ "subject": "RE: From PGIM's portfolio-analyst team to the HY book",
+ "body": "Hi Michael,\n\nFollowing up on my October 22 email. You built the High Yield team's trading tools and attribution models as an analyst and now run a book as portfolio manager and trader, and that handoff is what I would like to hear about.\n\nWould a call on a Monday, Wednesday or Friday work? A reply by email would help just as much.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Portfolio Analysis Group analyst building trading tools, now PM and trader on HY team",
+ "evidence": "Previously, he was an Analyst in the Portfolio Analysis Group, where he managed a team of portfolio analysts dedicated to High Yield. ... the implementation of portfolio management trading tools and performance attribution models.",
+ "evidence_url": "https://www.pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally",
+ "seat_verified_url": "https://www.pgim.com/us/en/individual/about-us/biographies/investments/michael-gormally",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40.0,
+  "signal": 60.0,
+  "fatal": false,
+  "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   vp             7      0%      59     2m  REWRITE\n\n  1 of 1"
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

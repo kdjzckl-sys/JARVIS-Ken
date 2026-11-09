@@ -9,7 +9,7 @@
  "email_status": "verified",
  "email_evidence_url": "https://www.northlandsecurities.com/fixed-income/meet-the-team/valentine-trey",
  "guessed_address": "",
- "subject": "From Buena Vista basketball to fixed income sales",
+ "subject": "Buena Vista basketball to fixed income sales",
  "body": "Hi Trey,\n\nYou played four years of basketball at Buena Vista, graduated in 2022, and now sell fixed income portfolios to banks, money managers and corporate clients as a VP at Northland.\n\nHow did being a college athlete help you build client relationships on a sales desk?\n\nI play basketball and lacrosse while studying Mathematical Finance at Seton Hall, and I want to start on a fixed income sales desk. Could we set up a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "level": "vp",
  "hook": "Four years of Buena Vista men's basketball, 2022 grad, now VP of institutional sales (Kenneth plays basketball)",
@@ -26,5 +26,8 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "jarvis_edits": [
+  "subject shortened for the human_voice gate: 'From Buena Vista basketball to fixed income sales' -> 'Buena Vista basketball to fixed income sales'"
+ ]
 }

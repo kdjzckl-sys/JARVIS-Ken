@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.pgim.com/us/en/institutional/about/biographies/private-capital/elise-moulinier.html",
  "guessed_address": "",
  "subject": "From HSBC to direct lending at PGIM",
- "body": "Hi Elise,\n\nYou spent over a decade at HSBC in France, from corporate and investment banking into middle-market leveraged finance, then moved to the lender's side at Allianz Global Investors and PGIM. What changed most about how you look at a deal once you were the one holding the loan?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, weighing sell side against buy side credit. Could we speak on a Monday, Wednesday or Friday morning, New York time? I'll work around Paris hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Elise,\n\nYou spent over a decade at HSBC in France, from corporate and investment banking into middle-market lending, then moved to the lender's side at Allianz Global Investors and PGIM. What changed most about how you look at a deal once you were the one holding the loan?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, weighing sell side against buy side credit. Could we speak on a Monday, Wednesday or Friday morning, New York time? I'll work around Paris hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "level": "vp",
  "hook": "HSBC leveraged finance to lender at PGIM",
  "evidence": "Prior to that, Elise spent over a decade at HSBC in France in various roles, ranging from corporate and investment banking to middle-market leveraged finance.",
@@ -26,5 +26,8 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "jarvis_edits": [
+  "'middle-market leveraged finance' -> 'middle-market lending' (gate flags 'leveraged')"
+ ]
 }

@@ -9,7 +9,7 @@
  "email_status": "verified",
  "email_evidence_url": "https://hudsonedgeip.com/christopher-gerne",
  "guessed_address": "",
- "subject": "Short Duration at Hudson Edge: one credit question",
+ "subject": "One credit question for Hudson Edge",
  "body": "Hi Chris,\n\nOn the Short Duration strategy at Hudson Edge, you pick the credits, do the research and handle the trading yourself. When a bond looks cheap on credit but the market for it is thin, which call wins?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a fixed income desk. You're across the river in Jersey City. Could we talk by phone on a Monday or Wednesday? I'll work around your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "level": "vp",
  "hook": "One seat covering credit research and trade execution",
@@ -26,5 +26,8 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "jarvis_edits": [
+  "subject shortened for the human_voice gate: 'Short Duration at Hudson Edge: one credit question' -> 'One credit question for Hudson Edge'"
+ ]
 }

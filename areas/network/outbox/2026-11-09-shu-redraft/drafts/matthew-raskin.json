@@ -1,0 +1,30 @@
+{
+ "id": "matthew-raskin",
+ "name": "Matthew Raskin",
+ "firm": "Deutsche Bank",
+ "seat": "Head of US Rates Research",
+ "kind": "redo-followup",
+ "existing_subject": "RE: Mester on Fed frameworks, and the front end",
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "matthew.raskin@db.com",
+ "subject": "RE: Mester on Fed frameworks, and the front end",
+ "body": "Hi Matthew,\n\nBringing my October 22 note back up. After your August 31 conversation with Loretta Mester on the Fed's inflation frameworks, does a framework review change how the front end trades, or mostly how the moves get explained afterward?\n\nA call on a Monday, Wednesday or Friday would be great, and a line by email would help just as much.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Aug 31 2026 Macro MATTers episode with Loretta Mester on Fed inflation frameworks",
+ "evidence": "Macro MATTers: A conversation with Loretta Mester on the Fed's inflation frameworks. August 31, 2026. Matthew Luzzetti (Chief US Economist) and Matthew Raskin (Head of US Rates Research)",
+ "evidence_url": "https://www.dbresearch.com/PROD/IE-PROD/PROD0000000000643916.xhtml",
+ "seat_verified_url": "https://www.dbresearch.com/PROD/IE-PROD/PROD0000000000643916.xhtml",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 40.0,
+  "signal": 60.0,
+  "fatal": false,
+  "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   md             5      0%      59     2m  REWRITE\n\n  1 of 1"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}
