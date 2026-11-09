@@ -4,6 +4,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 ---
 
+[2026-11-09 06:30] spotter auto-refilled peer queue (+5, 20/20) — added: Make.com, Synthflow.ai, Voiceflow, Bland AI, Reply.io — lifetime cap reached; next run: no auto-refill
+
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
 
 
@@ -416,3 +418,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-09 17:04] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-09T16-55-35.log) (turns=15, cost=$1.526)
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-09): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 [2026-11-09 17:45] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.21, turns=28, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-11-09T17-39-08.log)
+[2026-11-09 17:57] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-11-09-sureflow-run14-relevance-ai-decode.md (turns=17, cost=$2.2094)

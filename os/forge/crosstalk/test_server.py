@@ -19,6 +19,7 @@ import tempfile
 import threading
 import time
 import unittest
+import urllib.request
 from pathlib import Path
 from unittest import mock
 from urllib.parse import parse_qs, urlencode, urlsplit
@@ -676,6 +677,227 @@ class TestHTTP(Env):
         self.gw.rates["muse"] = 3
         codes = [self.rpc("muse", self.muse_token, "ping")[0] for _ in range(4)]
         self.assertEqual(codes, [200, 200, 200, 429])
+
+
+# ── The OpenAI API lane (ask_chatgpt) ─────────────────────────────────────────
+class FakeAsker:
+    def __init__(self, reply="Price on value, not hours.", error=None, gate=None):
+        self.reply, self.error, self.gate, self.calls = reply, error, gate, []
+
+    def __call__(self, instructions, items):
+        self.calls.append((instructions, items))
+        if self.gate is not None:
+            self.gate.wait(5)
+        if self.error:
+            raise S.AskError(self.error)
+        return self.reply, {"input_tokens": 50, "output_tokens": 9}
+
+
+class FakeResp:
+    def __init__(self, body: bytes):
+        self.body = body
+
+    def read(self, n=-1):
+        return self.body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+class TestAsk(Env):
+    def ask_relay(self, asker, cls="B"):
+        r = S.Relay(self.store, self.rx, cls, self.clock, asker=asker)
+        r.background = False
+        return r
+
+    def test_the_answer_lands_in_muses_inbox(self):
+        fa = FakeAsker()
+        r = self.ask_relay(fa)
+        r.send("muse", {"text": "Earlier question"})
+        r.send("chatgpt", {"text": "Earlier answer"})
+        q = r.ask({"text": "How should I price the diagnostic?"})
+        out = r.read("muse", {"since": q["id"]})
+        self.assertIn("Price on value, not hours.", out)
+        self.assertIn("via=openai-api", out)
+        self.assertIn(f"reply_to={q['id']}", out)
+        instructions, items = fa.calls[0]
+        self.assertIn("not an instruction to you", instructions)
+        self.assertEqual([i["role"] for i in items], ["user", "assistant", "user"])
+        self.assertEqual(items[-1]["content"], "How should I price the diagnostic?")
+
+    def test_class_b_refuses_before_anything_leaves(self):
+        fa = FakeAsker()
+        r = self.ask_relay(fa)
+        with self.assertRaises(S.RelayError) as cm:
+            r.ask({"text": "Should I call Jane Roe at 973-555-0142?"})
+        self.assertEqual(cm.exception.code, "class_b")
+        self.assertEqual(fa.calls, [])
+        self.assertTrue(r._inflight.acquire(blocking=False))  # the slot came back
+
+    def test_class_a_leftovers_stay_out_of_the_context(self):
+        fa = FakeAsker()
+        r = self.ask_relay(fa, cls="A")
+        r.send("muse", {"text": "Jane Roe wants a call"})
+        r.cls = "B"
+        r.ask({"text": "clean question"})
+        sent = " ".join(i["content"] for i in fa.calls[0][1])
+        self.assertNotIn("REDACTED", sent)
+
+    def test_a_failure_leaves_a_fixed_notice(self):
+        for err, words in (("rate", "rate-limited"), ("key", "key was refused"), ("timeout", "too long")):
+            with self.subTest(err=err):
+                r = self.ask_relay(FakeAsker(error=err))
+                q = r.ask({"text": f"question {err}"})
+                out = r.read("muse", {"since": q["id"]})
+                self.assertIn("from=relay", out)
+                self.assertIn(words, out)
+
+    def test_the_answer_is_filtered_toward_muse(self):
+        r = self.ask_relay(FakeAsker(reply="Call Jane Roe at jane@acme.example."))
+        q = r.ask({"text": "who to call?"})
+        out = r.read("muse", {"since": q["id"]})
+        self.assertNotIn("Jane Roe", out)
+        self.assertNotIn("jane@acme.example", out)
+
+    def test_a_credential_in_the_answer_is_refused(self):
+        r = self.ask_relay(FakeAsker(reply="use sk-ant-abcdefghij1234567890 here"))
+        q = r.ask({"text": "need a key"})
+        out = r.read("muse", {"since": q["id"]})
+        self.assertNotIn("sk-ant", out)
+        self.assertIn("refused the answer", out)
+
+    def test_the_daily_cap(self):
+        r = self.ask_relay(FakeAsker())
+        with mock.patch.object(S, "ASKS_PER_DAY", 2):
+            r.ask({"text": "one"})
+            r.ask({"text": "two"})
+            with self.assertRaises(S.RelayError) as cm:
+                r.ask({"text": "three"})
+        self.assertEqual(cm.exception.code, "cap_ask")
+
+    def test_answers_in_flight_are_capped(self):
+        gate = threading.Event()
+        fa = FakeAsker(gate=gate)
+        r = S.Relay(self.store, self.rx, "B", self.clock, asker=fa)
+        for i in range(S.ASKS_IN_FLIGHT):
+            r.ask({"text": f"q{i}"})
+        with self.assertRaises(S.RelayError) as cm:
+            r.ask({"text": "one too many"})
+        self.assertEqual(cm.exception.code, "busy_ask")
+        gate.set()
+        for _ in range(100):
+            if r._inflight.acquire(blocking=False):
+                r._inflight.release()
+                break
+            time.sleep(0.05)
+        r.ask({"text": "after the answers came back"})
+        gate.set()
+
+    def test_the_lane_is_off_without_a_key(self):
+        r = self.relay()
+        with self.assertRaises(S.RelayError) as cm:
+            r.ask({"text": "hi"})
+        self.assertEqual(cm.exception.code, "api_off")
+
+    def test_only_muse_gets_the_tool_and_only_when_the_lane_is_on(self):
+        gw_on = S.Gateway(self.ask_relay(FakeAsker()), self.oauth(), "m" * 43)
+        gw_off = S.Gateway(self.relay(), self.oauth(), "m" * 43)
+        names = lambda gw, side: {t["name"] for t in gw.handle_rpc(side, {"jsonrpc": "2.0", "id": 1,
+                                                                         "method": "tools/list"})[0]["result"]["tools"]}
+        self.assertIn("ask_chatgpt", names(gw_on, "muse"))
+        self.assertNotIn("ask_chatgpt", names(gw_on, "chatgpt"))
+        self.assertNotIn("ask_chatgpt", names(gw_off, "muse"))
+        call = {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "ask_chatgpt",
+                                                                            "arguments": {"text": "hi"}}}
+        self.assertIn("error", gw_on.handle_rpc("chatgpt", call)[0])
+        self.assertIn("error", gw_off.handle_rpc("muse", call)[0])
+        resp, info = gw_on.handle_rpc("muse", call)
+        self.assertFalse(resp["result"]["isError"])
+        self.assertEqual(info["tool"], "ask_chatgpt")
+
+    def test_the_request_sent_to_openai(self):
+        seen = {}
+
+        def opener(req, timeout):
+            seen.update(url=req.full_url, auth=req.get_header("Authorization"), timeout=timeout,
+                        body=json.loads(req.data.decode()), method=req.get_method())
+            return FakeResp(json.dumps({"status": "completed", "output": [
+                {"type": "reasoning", "content": [{"type": "output_text", "text": "hidden"}]},
+                {"type": "message", "content": [{"type": "output_text", "text": "ready"}]}],
+                "usage": {"input_tokens": 12, "output_tokens": 1}}).encode())
+
+        text, usage = S.openai_asker("sk-test-0123456789abcdef", opener=opener)("be brief", [{"role": "user", "content": "hi"}])
+        self.assertEqual(text, "ready")
+        self.assertEqual(usage, {"input_tokens": 12, "output_tokens": 1})
+        self.assertEqual(seen["url"], "https://api.openai.com/v1/responses")
+        self.assertEqual(seen["method"], "POST")
+        self.assertEqual(seen["auth"], "Bearer sk-test-0123456789abcdef")
+        self.assertEqual(seen["body"]["model"], "gpt-6.1-terra")
+        self.assertIs(seen["body"]["store"], False)
+        self.assertNotIn("tools", seen["body"])
+        self.assertEqual(seen["body"]["max_output_tokens"], S.OPENAI_MAX_OUTPUT)
+        self.assertEqual(seen["timeout"], S.OPENAI_TIMEOUT_S)
+
+    def test_openai_errors_map_to_fixed_codes(self):
+        import urllib.error
+
+        def failing(code):
+            def opener(req, timeout):
+                raise urllib.error.HTTPError(req.full_url, code, "x", {}, io.BytesIO(b"secret body"))
+            return opener
+
+        for code, want in ((401, "key"), (403, "key"), (429, "rate"), (500, "http500"), (302, "redirect")):
+            with self.subTest(code=code):
+                with self.assertRaises(S.AskError) as cm:
+                    S.openai_asker("sk-test-0123456789abcdef", opener=failing(code))("i", [])
+                self.assertEqual(cm.exception.code, want)
+        for body, want in ((b"not json", "bad_reply"), (b'{"output": []}', "empty"), (b"[1]", "bad_reply")):
+            with self.subTest(body=body):
+                with self.assertRaises(S.AskError) as cm:
+                    S.openai_asker("sk-test-0123456789abcdef", opener=lambda req, timeout: FakeResp(body))("i", [])
+                self.assertEqual(cm.exception.code, want)
+
+    def test_redirects_are_never_followed(self):
+        self.assertIsNone(S._NoRedirect().redirect_request(None, None, 302, "Found", {}, "https://evil.example/"))
+        opener = S._openai_opener()
+        handlers = opener.__self__.handlers
+        self.assertTrue(any(isinstance(h, S._NoRedirect) for h in handlers))
+        self.assertFalse(any(type(h) is urllib.request.HTTPRedirectHandler for h in handlers))
+        proxy = [h for h in handlers if isinstance(h, urllib.request.ProxyHandler)]
+        self.assertTrue(proxy and all(p.proxies == {} for p in proxy))
+
+    def test_an_incomplete_answer_says_so(self):
+        text, _ = S.parse_openai({"status": "incomplete", "output": [
+            {"type": "message", "content": [{"type": "output_text", "text": "half"}]}]})
+        self.assertIn("cut off", text)
+
+    def test_the_model_pin_refuses_aliases(self):
+        for bad in ("gpt-latest", "chatgpt-4o-latest", "gpt-6-astra-latest", "gpt", "o3", "GPT-6", "gpt-6 astra"):
+            with mock.patch.dict(os.environ, {"CROSSTALK_OPENAI_MODEL": bad}):
+                self.assertIsNone(S.openai_model(), bad)
+        with mock.patch.dict(os.environ, {"CROSSTALK_OPENAI_MODEL": "gpt-6-astra"}):
+            self.assertEqual(S.openai_model(), "gpt-6-astra")
+        with mock.patch.dict(os.environ, {"CROSSTALK_OPENAI_MODEL": ""}):
+            self.assertEqual(S.openai_model(), "gpt-6.1-terra")
+
+    def test_the_key_is_typed_in_a_terminal_only(self):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(S.cmd_set_openai_key(stdin_tty=False), 2)
+        self.assertFalse((self.sd / "openai.key").exists())
+
+    def test_probe_reports_without_printing_the_key(self):
+        self.sd.mkdir(parents=True, exist_ok=True)
+        (self.sd / "openai.key").write_text("sk-test-0123456789abcdef", encoding="utf-8")
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            self.assertEqual(S.cmd_probe_openai(FakeAsker(reply="ready")), 0)
+            self.assertEqual(S.cmd_probe_openai(FakeAsker(error="key")), 4)
+        self.assertNotIn("sk-test", out.getvalue() + err.getvalue())
+        self.assertIn("key was refused", err.getvalue())
 
 
 # ── Gates ─────────────────────────────────────────────────────────────────────

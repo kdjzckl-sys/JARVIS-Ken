@@ -31,5 +31,12 @@ Sean Purvis / Sureflow Automation — @seanpurvis.ai · sureflowautomation.com �
 # GoHighLevel (gohighlevel.com) — white-label CRM + AI automation platform powering thousands of DFY agency deliveries; $1.4B valuation; the dominant infrastructure layer every peer in this queue either builds on or competes against — COVERED 2026-09-28
 # Instantly.ai (instantly.ai) — AI-powered cold email + outbound platform with a DFY services arm; 15K+ agency clients; competes directly on AI outbound automation layer; closest infrastructure comp to Auctus's cruise channel — COVERED 2026-10-12
 # Clay (clay.com) — AI data enrichment + GTM orchestration platform; agencies build DFY outbound packages on it; ~$500M valuation; widely used by the done-for-you outbound automation market — COVERED 2026-11-03
-Relevance AI (relevanceai.com) — no-code AI agent builder with explicit agency/white-label tier; $24M Series A 2024; operators sell AI agent workflow installs built on their platform
+# Relevance AI (relevanceai.com) — no-code AI agent builder with explicit agency/white-label tier; $24M Series A 2024; operators sell AI agent workflow installs built on their platform — COVERED 2026-11-09
 Phantombuster (phantombuster.com) — no-code lead-gen automation; agencies build DFY LinkedIn/email outbound sequences on it; widely used in the social outbound DFY delivery layer
+
+## Auto-refilled 2026-11-09
+Make.com (make.com) — no-code automation platform with explicit Teams & Agencies plan and white-label delivery; backbone of many DFY automation builds in the same market as Auctus; direct n8n competitor
+Synthflow.ai (synthflow.ai) — no-code AI voice agent builder with white-label agency tier; published pricing; widely cited in the DFY voice automation market; SMB-relevant
+Voiceflow (voiceflow.com) — no-code AI agent/chatbot builder with an Agency plan and client workspaces; white-label available; widely deployed by DFY chatbot agencies; direct Relevance AI comp at a lower price point
+Bland AI (bland.ai) — AI phone calling API used by DFY outbound sales automation agencies to build voice outreach agents; pricing published; frequently cited in the AI agency community
+Reply.io (reply.io) — AI-powered sales automation SaaS with Agency plan and white-label; direct competitor in the AI outbound/email automation lane; popular among DFY outbound operators
