@@ -424,3 +424,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-08 11:54] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-08-markets-open.md (turns=15, cost=$1.9792)
 [2026-11-08 18:27] rolls ran — JARVIS/wiki/raw/agents/rolls/2026-11-08-auctus-rollup.md (turns=20, cost=$2.3273)
 [2026-11-08 18:59] maybach ran — JARVIS/wiki/raw/agents/maybach/2026-11-08-altego-rollup.md (turns=23, cost=$2.6786)
+- [2026-11-08 19:11] feed-puller dropped 2 new clipping(s) into the triage queue
+- [2026-11-08 19:12] [CLIP-REVIEW] **Goldman Sachs is pulling Claude Code from its bankers and traders** -- auto-ingest returned no verdict (`SKIPPED — empty clipping; the web clipper only captured the title and "Comments" with no article body. No claims, no data, nothing to ingest.`), run `/ingest 2026-11-08-goldman-sachs-is-pulling-claude-code-from-its-bankers-and-tr` manually
