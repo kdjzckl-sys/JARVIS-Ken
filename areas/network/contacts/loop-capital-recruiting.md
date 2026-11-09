@@ -13,7 +13,7 @@ sourced: 2026-10-16
 first_touch: 2026-10-27
 planned_first_touch: 2026-10-20
 last_touch: 2026-10-27
-next_touch: 2026-10-20
+next_touch: 2026-11-03
 priority: high
 pirate_overlap: false
 email: ""
@@ -97,6 +97,7 @@ Kenneth Lionel
 - Re-open the Paycor posting the day you send; if it is gone or shows a close date, cut the 'no close date' sentence.
 
 ## Touchpoints
+- 2026-11-09 — **Fixed stale `next_touch:`.** Frontmatter still carried `2026-10-20` (the old pre-send `planned_first_touch` value), unchanged since before the first touch actually went out 2026-10-27 — it predated its own `first_touch`/`last_touch` dates, which can't happen for a correct scheduling field. `connect/queue.json` (generated 2026-11-08T09:55:47) independently computes this contact's follow-up as due 2026-11-03 (its own already-drafted "5 business days after the first note" follow-up text, counted from the 10-27 send) and lists it in `followups` as overdue — but the same queue run's `moves` array separately proposed a fresh `exchange_feature` ask ("ask to feature their path in the Stillman Exchange") for this HR inbox, which doesn't fit a generic recruiting mailbox and ignores that this contact is mid-cycle on an already-sent first touch. Root cause: the stale `next_touch` (predating the send) likely made the move-generator treat this contact as never-touched, assigning it a fresh-ask template instead of routing it through the followups path. Corrected `next_touch` to `2026-11-03` to match the queue's own independently-computed due date and the file's own drafted follow-up. Not acted on — no follow-up was sent; this is a data fix only, flagged for Kenneth: the already-drafted 5-business-day follow-up text above is what's actually due (6 days overdue as of today), not a new "exchange_feature" pitch.
 - 2026-10-27 - **First touch SENT** by Kenneth (email). Logged via `bin/network/mark_sent.py`.
 - 2026-10-20 — 10-16 SHU draft rewritten in the short, about-them style (original kept as .bak). Still unsent (SHU Sent Items checked 2026-10-20). Nothing sent.
 - 2026-10-22 — Verify pass (OUTCRY): loopcapital.com/careers/internships re-fetched: mailto hr@loopcapital.com still prints under 'Get in touch'. Paycor posting not re-checked this pass (pre-send check in file still applies) Nothing sent.

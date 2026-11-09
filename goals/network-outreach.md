@@ -861,3 +861,35 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   draft (`draftsToday` still 0/2, unchanged). Nothing sent, queued, scheduled, or automated on any
   channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/` untouched. Files
   written: `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
+  **Re-confirmed fresh 2026-11-09 (goal-run, 2nd invocation today).** No checklist box open
+  (12/12). Gate re-run independently: `people=845/20 PASS (contacts=700 alumni=145),
+  draftsToday=0/2 FAIL`, unchanged. `connect/queue.json` had NOT regenerated since the prior
+  check this morning (still `generated: 2026-11-08T09:55:47`), but that run's `moves` array
+  carries 8 entries and the entry above only audited 6 (`mark-schild`, `rob-weitz`, `jarod-moser`,
+  `jacqui-russo`, `jason-da-silva`, `christopher-salvato`) — genuinely new, un-checked evidence in
+  the same file (les-00071 bans re-sweeping *unchanged* state, not finishing an incomplete sweep
+  of state already on disk). The 7th, `alexander-duerr`, was already char-count-checked in the
+  first 2026-11-08 entry (307/56). The 8th, `loop-capital-recruiting`, had never been checked.
+  Opened `loop-capital-recruiting.md` directly rather than trusting the `open_draft: false` flag:
+  found a real defect. Its `next_touch:` frontmatter was stuck at `2026-10-20` — the old pre-send
+  `planned_first_touch` value, never advanced once the first touch actually went out 2026-10-27
+  (`first_touch`/`last_touch` both 2026-10-27) — mechanically impossible for a correct schedule
+  field, since a next-touch date can't predate the touch that set it. Traced the likely downstream
+  effect: the same queue run's `moves` array proposes a fresh `exchange_feature` ask for this
+  contact ("ask to feature their path in the Stillman Exchange") — nonsensical for a generic HR
+  inbox with no name or "path" to feature, and it ignores that this contact is already mid-cycle
+  on a sent first touch — while the queue's own separately-computed `followups` array correctly
+  lists the same contact as due 2026-11-03 (now 6 days overdue) for the already-drafted "5
+  business days after send" follow-up sitting in the file. The stale `next_touch` (predating the
+  send) is the likeliest reason the move-generator read this contact as never-touched and assigned
+  it a fresh-ask template instead of the followups path. **Fixed:** corrected `next_touch` to
+  `2026-11-03` to match the queue's own independently-computed due date and the file's own drafted
+  follow-up; logged the correction and a flag for Kenneth in the file's own Touchpoints (the
+  already-drafted follow-up is what's actually due, not a new pitch — his action, not a file fix,
+  per the standing pattern on this file). **A real verified increment — a stale-scheduling-field
+  defect fix with a traced likely downstream effect on queue generation — not a new checklist box
+  (none open) and not a new draft (`draftsToday` still 0/2, unchanged — a scheduling correction,
+  not a new send-ready message).** No follow-up was sent or queued. Nothing sent, queued,
+  scheduled, or automated on any channel; no LinkedIn action of any kind.
+  `compass.md`/`memory.md`/`decisions/` untouched. Files written: `loop-capital-recruiting.md`,
+  `goals/network-outreach.md` (this addendum), `areas/network/extro/state.md`.
