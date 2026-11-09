@@ -2415,3 +2415,41 @@ Blue Wolf Capital Partners, Stone-Goff Partners, Atlantic Westchester, The Agenc
 3. **Stanton Company REALTORS** — fragment (log 2026-11-05): "next_touch overdue 11-03 advanced to 11-07; Stanton trial scope drafted." 1d past second moved date; trial not yet launched.
 - 2026-11-09 15:48 | [Context from JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md]
 --- | slug: context-from-jarviswikirawagentschairman2026-11
+
+---
+## 2026-11-09 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — thresholds: Proposal/Meeting >1d past next_touch; Contacted >1d past next_touch. 31 total with next_touch set. Ranked by stage value x days overdue. Top 10:
+
+Proposal tier (next_touch was 2026-11-07, all 2d overdue):
+
+1. **Stanton Company REALTORS** (proposal, 2d) — Trial UNSIGNED. Scope drafted 11-05; fee range stated ($3-10k/mo, unsettled). Call 917-536-8257. Run the trial; get fee in writing. Only advanceable proposal in pipeline.
+2. **Unnamed Commercial Lending Client** (proposal, 2d) — BLOCKED: no company name, authority blank. Cannot advance without identity from Kenneth.
+3. **Conroy** (proposal, 2d) — BLOCKED: no company name, no DM, hardware gap unresolved.
+4. **Sawyer Smith (Corcoran)** (proposal, 2d) — BLOCKED: no company name.
+
+Contacted tier (ranked by days overdue x fit):
+
+5. **Ed Ryan Real Estate Group** (contacted, 48d, fit 44/intent 45, score 89) — 631-647-4100. Hottest active lead by composite score.
+6. **Carollo Management** (contacted, 24d) — HPD lapse opener; Anthony Carollo 718-366-6636.
+7. **TKR Property Services, Inc.** (contacted, 17d) — MDL s.325 compliance angle; Howard Mandel (718) 788-7900. Email sent 10-19 (howard@tkrmgmt.com); no reply logged.
+8. **Librett Real Estate Group** (contacted, 62d, fit 50) — Keel Phase-0 angle; Steve Librett 914-636-6100.
+9. **KeyVest LLC** (contacted, 62d, fit 50) — Keel Phase-0 angle; Thomas Santoro 732-597-1840.
+10. **MidCap Advisors, LLC** (contacted, 70d, fit 48) — 212-722-6547.
+
+**Stale callback tier** (68-73d overdue, 5+ consecutive sweeps unchanged — decide, do not carry as call items):
+Blue Wolf Capital Partners LLC (73d), Stone-Goff Partners (73d), Atlantic Westchester Inc. (73d), The Agency Rutherford (71d), O'Neill Logistics (70d), MidCap Advisors LLC (70d), CSG Partners LLC (69d), Levitt-Fuirst Associates (69d), Thalle Industries (69d), Clarion Capital Partners (68d), Tompkins Excavating Corp. (68d), Murphy Brothers Contracting (68d), Thompson & Bender (67d), Garnett Station Partners (67d), A Neumann & Associates (67d) — 15 deals, all intent=0 on record. These have appeared unchanged since the 2026-08-28/09-01/09-03 contact wave. Recommendation: log terminal outcome (no meaningful contact after 70d) or identify a LinkedIn DM path and switch channel.
+
+**Stale deals** — thresholds applied: Sourced >7d; Contacted >7d; Proposal >3d; Meeting >3d.
+
+- **Proposal (4 of 5 blocked):** Unnamed Commercial Lending Client, Conroy, Sawyer Smith — UNNAMED/UNSIGNED, cannot advance. Brown Harris Stevens NJ - Hoboken (stage inconsistency now 4th consecutive sweep; last real contact 2026-08-20, 80d stale). Stanton alone is advanceable.
+- **Contacted (250 of 250):** Entire pool stale >7d. Top by composite score x recency: Ed Ryan RE (48d, intent 45), Carollo Management (24d), TKR Property Services (17d).
+- **Sourced backlog (1201):** Not individually tracked — awaiting first touch by design.
+
+**Signal changes (since 2026-11-08 sweep):**
+
+1. **Unnamed Commercial Lending Client** (proposal, updated 2026-11-07) — fragment: "HARD BLOCKER: cannot deliver at this volume on current hardware (Kenneth 11-01). Required before signing: written delivery spec + deposit/month-1 scope." Hardware constraint added to record since last sweep. Deal cannot advance without Kenneth resolving the compute gap first.
+
+Carried forward from 11-08 (not new activity, still unresolved):
+- **EFK Group** — log 2026-11-06 fragment: "stage-change,lost,meeting...via /pipeline board · disqualified." Deals.json stage still shows 'meeting'; board inflated by 1 until corrected.
+- **Brown Harris Stevens NJ - Hoboken** — log 2026-11-06 two conflicting entries: "stage-change,lost,meeting" then "stage-change,meeting,proposal." Net stage ambiguous (4th sweep). Last real contact 2026-08-20.
