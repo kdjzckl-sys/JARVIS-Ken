@@ -1,7 +1,7 @@
 {
   "_comment": "What each fleet seat actually needs a model FOR, and what it is pinned to today. This is the demand side of the layer; catalog.json is the supply side. `pinned` MIRRORS %LOCALAPPDATA%/hermes/profiles/<agent>/config.yaml and is refreshed by probe.mjs --sync-pins - never hand-edit it to mean something the profile does not say. jarvis-voice/config.yaml's `agents:` block is an ALLOWLIST whose provider/model fields are documentary only (see its own comment); the profile is the truth.",
   "version": 1,
-  "updated": "2026-11-06",
+  "updated": "2026-11-09",
   "families": {
     "write": "Prose a human ships without rewriting it - founder voice, no AI tells, no preamble, no hedging. The single most-used capability in the fleet.",
     "instruct": "Hard format compliance under constraint: exact counts, exact schema, output-only-what-was-asked. Every agent that writes a file with a shape depends on this, and it is the capability that most often silently fails.",

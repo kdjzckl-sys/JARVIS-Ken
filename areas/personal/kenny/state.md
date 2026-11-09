@@ -461,3 +461,6 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-08 11:46 | open read: NFP +165K hot print + AI basket 43% snap-back from Moratorium Act, 10Y 4.863% bear-steepener 14bps from 5%, GEV bled -5.7% intraday vs AMD +11% partial recovery | slug: markets-open
 - 2026-11-09 15:23 | preclose read: DATA STALE (RAM floor blocked live fetch) — CPI-eve hold, last confirmed Fri Nov 6: S&P 7,376/10Y 4.863%/VIX 25.64/GEV $774 Moratorium ceiling; Oct CPI Tue 8:30 ET is the binary | fed-odds-correction | slug: markets-preclose
 - 2026-11-09 16:46 | close read: moratorium-fear unwound, S&P +2.35% (7,549.94)/VIX crushed -22% to 19.92, AMD +13.5%/CEG +10%/SOX +6.85% lead, NVDA -4.3% CEO drag, WTI -4.5% $86.70, Oct CPI Tue 8:30 ET is the binary | fed-odds-correction | slug: markets-close
+/usr/bin/bash: line 1: slug:: command not found
+
+- 2026-11-09 19:00 | desk pulse: GS equities $6.4bn +72% on record prime financing; VIX crush 25->20 same book re-levering | slug: markets-desks
