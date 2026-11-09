@@ -9,6 +9,7 @@ import { TvGrid } from "./TvGrid";
 import { DealsPanel } from "./DealsPanel";
 import { CommentaryPanel } from "./CommentaryPanel";
 import { PodcastPanel } from "./PodcastPanel";
+import { DeskPulsePanel } from "./DeskPulsePanel";
 import { AskKenny } from "./AskKenny";
 import { MacroRibbon } from "./MacroRibbon";
 import { CurveBreadth } from "./CurveBreadth";
@@ -42,6 +43,25 @@ export function MarketsTerminal({
   const [ipos, setIpos] = useState<IpoItem[]>([]);
   const [pricedIpos, setPricedIpos] = useState<IpoItem[]>([]);
   const [detail, setDetail] = useState<string | null>(null);
+  // Center column: news tape or the S&T desk pulse. The choice is a per-viewer
+  // convenience, so localStorage is fine; every access is guarded because it
+  // can throw (private window, blocked site data) and the page must still render.
+  const [center, setCenter] = useState<"news" | "desks">("news");
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("markets.center") === "desks") setCenter("desks");
+    } catch {
+      /* default tab */
+    }
+  }, []);
+  const pickCenter = (id: "news" | "desks") => {
+    setCenter(id);
+    try {
+      window.localStorage.setItem("markets.center", id);
+    } catch {
+      /* not persisted, still switches */
+    }
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -149,9 +169,36 @@ export function MarketsTerminal({
           <QuotesColumn quotes={quotes} onSelect={setDetail} />
         </div>
 
-        <div className="overflow-y-auto px-4 py-3">
-          <h3 className="mb-1 text-[10px] uppercase tracking-wide2 text-[var(--text-faint)]">news tape</h3>
-          <NewsColumn items={news} />
+        <div className="flex min-h-0 flex-col overflow-hidden px-4 py-3">
+          {/* Center column tabs: the news tape, or the S&T desk pulse
+              (every desk, every bank, for coffee chats). */}
+          <div className="mb-1 flex shrink-0 items-baseline gap-4" role="tablist" aria-label="center column">
+            {(
+              [
+                ["news", "news tape"],
+                ["desks", "s&t desks"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={center === id}
+                onClick={() => pickCenter(id)}
+                className={`text-[10px] uppercase tracking-wide2 transition-colors ${
+                  center === id ? "text-accent" : "text-[var(--text-faint)] hover:text-[var(--text-dim)]"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+            {center === "desks" ? (
+              <span className="text-[9px] normal-case text-[var(--text-faint)]">Kenny&apos;s read · for coffee chats</span>
+            ) : null}
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto pr-2">
+            {center === "news" ? <NewsColumn items={news} /> : <DeskPulsePanel />}
+          </div>
         </div>
 
         <div className="flex flex-col gap-4 overflow-y-auto border-l px-4 py-3" style={{ borderColor: "var(--accent-edge)" }}>

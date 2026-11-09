@@ -1109,7 +1109,7 @@ def serve_problems() -> tuple[list[str], dict]:
     try:
         cleared, why = audit_gate()
     except OSError as e:
-        cleared, why = None, f"could not hash the pinned files ({type(e).__name__})"
+        cleared, why = None, f"no audit can clear: the pinned files could not be hashed ({type(e).__name__})"
     if not cleared:
         probs.append(why)
     tok, issued = read_muse_token()
@@ -1133,7 +1133,7 @@ def cmd_check() -> int:
     try:
         cleared, why = audit_gate()
     except OSError as e:
-        cleared, why = None, f"could not hash the pinned files ({type(e).__name__})"
+        cleared, why = None, f"no audit can clear: the pinned files could not be hashed ({type(e).__name__})"
     print(f"audit       : {cleared or 'NO: ' + why}")
     tok, issued = ctx["tok"], ctx["issued"]
     age = f"{(time.time() - issued) / 86400:.1f} days old" if tok and issued else "missing"

@@ -251,7 +251,10 @@ $global:JarvisAgentRegistry = @(
         # it against kenny's own today spend. On Sonnet a read runs ~$0.89 (measured
         # 2026-06-18), so 6 reads ≈ $5.34/day; $7 leaves headroom for retries +
         # the autoresearch loop. Raise/lower here.
-        DailyBudgetUsd = 7.00
+        # 7.00 -> 9.50 on 2026-11-09 for the Sun-Thu desk pulse (kenny-desks.md,
+        # ~$1.5-2.5 a run on Sonnet), which would otherwise trip this cap on
+        # weekdays and skip as "budget hit".
+        DailyBudgetUsd = 9.50
         Description    = "Markets Intelligence — the PRE-MARKET read for the /markets terminal."
     },
     @{
@@ -319,6 +322,23 @@ $global:JarvisAgentRegistry = @(
         MaxInputTokens = 200000
         MaxTurns       = 15
         Description    = "Markets Intelligence — The Breakdown (Blockworks) podcast read for the /markets terminal."
+    },
+    # ── Desk pulse. Kenneth 2026-11-09: "updates on all S&T desks across all
+    #    banks so i can talk about them in coffee chats". Sun-Thu evening, so
+    #    every weekday morning has a fresh read. Five of the 22 bank cards
+    #    refresh per run, oldest first (os/career/desk-pulse/desk_pulse.py
+    #    next 5), so the whole board turns over weekly. NOTE: _runner.ps1 takes
+    #    turn/token caps from the FIRST kenny entry (20 turns / 300K), not from
+    #    this one; the prompt is written to finish inside 20 turns. Owner: career.
+    @{
+        Agent          = "kenny"
+        TaskName       = "JARVIS-Agent-Kenny-Desks"
+        PromptTemplate = "kenny-desks.md"
+        DaysOfWeek     = @("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday")
+        At             = "19:00"
+        MaxInputTokens = 300000
+        MaxTurns       = 20
+        Description    = "Markets Intelligence — S&T desk pulse (10 desks, 22 banks) for coffee chats on the /markets terminal."
     },
     # ── extro. Kenneth's directive 2026-07-28: the networking layer runs
     #    CONTINUOUSLY, not once a week. Daily daytime pass (10:00) sources new

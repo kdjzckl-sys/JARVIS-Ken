@@ -153,6 +153,7 @@
     "JARVIS-Agent-Kenny-Close",
     "JARVIS-Agent-Kenny-Postclose",
     "JARVIS-Agent-Kenny-Podcast",
+    "JARVIS-Agent-Kenny-Desks",
     "JARVIS-Connect-Queue",
     "JARVIS-Connect-Sheet"
   ],
@@ -162,6 +163,17 @@
     "Nothing sends. Every outreach draft is sent by hand."
   ],
   "systems": [
+    {
+      "id": "desk-pulse",
+      "path": "os/career/desk-pulse",
+      "what": "The S&T desk pulse on the /markets terminal: a Sun-Thu evening Kenny pass (bin/agents/prompts/kenny-desks.md, task JARVIS-Agent-Kenny-Desks) that reads all ten desks off the day's tape, sweeps the street for desk moves, and refreshes five of 22 bank cards a night; desk_pulse.py picks the rotation, lints the cards and assembles areas/personal/kenny/desk-brief.md, which /api/markets/desks serves to the 's&t desks' tab.",
+      "class": "A",
+      "class_reason": "The Kenny pass is an LLM run inside the Anthropic lane like every kenny read; it reads workbook lines that reference Kenneth's own conversations. desk_pulse.py itself is Class C (deterministic, offline).",
+      "front_door": "/markets",
+      "why_career": "The north star is live recruiting conversations; this is the prep layer for them, a sourced line per desk and per bank he can say in a coffee chat.",
+      "honest_limit": "Runs inside kenny's first-entry 20-turn cap, so the first week fills the board five banks a night; a card older than 8 days prints VERIFY.",
+      "landed": "2026-11-09"
+    },
     {
       "id": "outreach",
       "path": "os/career/outreach",

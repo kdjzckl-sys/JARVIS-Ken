@@ -1,0 +1,147 @@
+"""Mutation check for the relay: every guard, broken on purpose, must turn the suite red.
+
+    py -3 -I os/forge/crosstalk/mutants.py [ids...]
+
+Each mutant edits ONE exact string in a temp copy (<tmp>/code/os/forge/{crosstalk,muse-mcp}/, so CODE_ROOT and the
+imported Muse bridge resolve inside the copy) and runs test_server.py there. The control (no edit) must pass; every
+mutant must fail. A find string that doesn't match exactly once is a harness error, not a pass.
+"""
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+MUSE = HERE.parent / "muse-mcp" / "server.py"
+
+MUTANTS = [
+    ("x01", "bind every interface", 'HOST = "127.0.0.1"', 'HOST = "0.0.0.0"'),
+    ("x02", "Muse auth bypass", "if tok and hmac.compare_digest(tok.encode(), gw.muse_token.encode()):", "if True:"),
+    ("x03", "ChatGPT auth bypass", "if tok and oa.check_access(tok):", "if tok:"),
+    ("x04", "credential block off", "        if out is None:\n            # One answer", "        if False:\n            # One answer"),
+    ("x05", "class B off", 'if to == "chatgpt" and self.cls != "A" and counts:', "if False:"),
+    ("x06", "name filter off on send", "out, blocked, counts = G.egress_filter(text, self.ident_rx)",
+     "out, blocked, counts = G.egress_filter(text, None)"),
+    ("x07", "cap checked before cleaning", "if len(text) > MSG_MAX:", "if len(raw) > MSG_MAX:"),
+    ("x08", "fence forgery kept", 'return _FENCE_FORGERY.sub("[fence-marker-removed]", G.clean_text(raw, None)).strip()',
+     "return G.clean_text(raw, None).strip()"),
+    ("x09", "fixed nonce", "nonce = secrets.token_hex(6)", 'nonce = "0" * 12'),
+    ("x10", "hourly cap off", "if sum(1 for t in mine if now - t < 3600) >= SENDS_PER_HOUR:", "if False:"),
+    ("x11", "daily cap off", "if sum(1 for t in mine if now - t < 86400) >= SENDS_PER_DAY:", "if False:"),
+    ("x12", "store cap off", 'if len(box["messages"]) >= STORE_MAX:', "if False:"),
+    ("x13", "no expiry", "cutoff = self.clock() - MSG_TTL_S", "cutoff = 0"),
+    ("x14", "class-A leftovers not withheld", 'if party == "chatgpt" and self.cls != "A":', "if False:"),
+    ("x15", "redirect prefix only", r'REDIRECT_RX = re.compile(r"^https://chatgpt\.com/connector/oauth/[A-Za-z0-9_-]{1,128}$")',
+     r'REDIRECT_RX = re.compile(r"^https://chatgpt\.com/")'),
+    ("x16", "redirect unanchored", r'connector/oauth/[A-Za-z0-9_-]{1,128}$")', r'connector/oauth/[A-Za-z0-9_-]{1,128}")'),
+    ("x17", "PKCE plain allowed", 'if q.get("code_challenge_method") != "S256"',
+     'if q.get("code_challenge_method") not in ("S256", "plain")'),
+    ("x18", "PKCE not verified", 'str(rec.get("challenge", "")))):',
+     '_b64url(hashlib.sha256(verifier.encode("ascii")).digest()))):'),
+    ("x19", "no pairing needed", 'self.check_pairing(form.get("code") or "")', "pass"),
+    ("x20", "unlimited pairing tries", 'if p["attempts"] >= PAIR_ATTEMPTS:', "if False:"),
+    ("x21", "pairing code reusable", 'self.store.drop("pairing.json")  # single use', "pass  # single use"),
+    ("x22", "consent reusable", "if self._consents.pop(consent, None) is None:", "if self._consents.get(consent) is None:"),
+    ("x23", "code reusable", 'rec = st["codes"].pop(k, None)', 'rec = st["codes"].get(k)'),
+    ("x24", "refresh reuse allowed", 'if rec.get("used"):  # rotation reuse', "if False:  # rotation reuse"),
+    ("x25", "old connection kept", 'f["revoked"] = True  # one ChatGPT connection', "pass  # one ChatGPT connection"),
+    ("x26", "access never expires", 'st["access"] = {k: v for k, v in st["access"].items() if float(v.get("exp", 0)) >= now}',
+     'st["access"] = dict(st["access"])'),
+    ("x27", "tokens stored plain", 'st["access"][_h(at)] = ', 'st["access"][at] = '),
+    ("x28", "client secret unchecked", "\n                and hmac.compare_digest(secret.encode(), self.client_secret.encode()))", ")"),
+    ("x29", "token resource unchecked", 'if form.get("resource") is not None and form.get("resource") != self.resource:',
+     "if False:"),
+    ("x30", "kill switch off", 'return (state_dir() / "KILL").exists() or G.killed()', "return False"),
+    ("x31", "Muse kill ignored", 'return (state_dir() / "KILL").exists() or G.killed()', 'return (state_dir() / "KILL").exists()'),
+    ("x32", "origin check off", "if not o or o in gw.allowed_origins or (allow_self and o == oa.base):", "if True:"),
+    ("x33", "body cap off", "if int(length) > cap:", "if False:"),
+    ("x34", "Muse token never expires",
+     "return self.muse_token_issued is not None and time.time() - self.muse_token_issued > MUSE_TOKEN_MAX_AGE_S",
+     "return False"),
+    ("x35", "state dir in repo allowed", "if sd == root or root in sd.parents:", "if False:"),
+    ("x36", "any decisions file ratifies", 'if re.search(r"^## Ratification\\b", text, re.M):', "if True:"),
+    ("x37", "loose class A line", 'bool(re.search(r"^crosstalk-class: A$", text, re.M))', '("crosstalk-class: A" in text)'),
+    ("x38", "any verdict clears", 'if verdicts == ["SHIP"]:', "if verdicts:"),
+    ("x39", "Muse bridge not pinned", '"muse-mcp/server.py": _sha_file(MUSE_SERVER),', ""),
+    ("x40", "pair without a terminal", "if not (stdin_tty and stdout_tty):", "if False:"),
+    ("x41", "read output unfiltered", "out, blocked, counts = G.egress_filter(raw, self.relay.ident_rx)",
+     "out, blocked, counts = raw, [], {}"),
+    ("x42", "repeated parameters allowed", "        if len(v) != 1:\n            return None", "        if False:\n            return None"),
+    ("x43", "consent page frameable", "frame-ancestors 'none'; ", ""),
+    ("x44", "any scope", "if scope is not None and not set(scope.split()) <= set(SCOPES):", "if False:"),
+    ("x45", "no state check", 'if not STATE_RX.match(q.get("state") or ""):', "if False:"),
+    ("x46", "consents uncapped", "if len(self._consents) >= MAX_CONSENTS:", "if False:"),
+    ("x47", "codes never expire", 'st["codes"] = {k: v for k, v in st["codes"].items() if float(v.get("exp", 0)) >= now}',
+     'st["codes"] = dict(st["codes"])'),
+    ("x48", "rate limit off", "if len(q) >= self.rates[key]:", "if False:"),
+    ("x49", "since off by one", 'msgs = [m for m in msgs if int(m.get("seq", 0)) > pos][:limit]',
+     'msgs = [m for m in msgs if int(m.get("seq", 0)) >= pos][:limit]'),
+    ("x50", "audit logs the text", 'info.update(msg_id=m["id"], chars=len(m["text"]),',
+     'info.update(text=m["text"], msg_id=m["id"], chars=len(m["text"]),'),
+    ("x51", "code not bound to redirect", 'rec.get("redirect_uri") != form.get("redirect_uri") or ', ""),
+    ("x52", "wrong client id accepted", 'if not isinstance(cid, str) or not hmac.compare_digest(cid.encode(), self.client_id.encode()):',
+     "if False:"),
+    ("x53", "begin resource unchecked", 'if q.get("resource") is not None and q.get("resource") != self.resource:', "if False:"),
+]
+
+
+def stage(tmp: Path) -> Path:
+    code = tmp / "code" / "os" / "forge"
+    (code / "crosstalk").mkdir(parents=True)
+    (code / "muse-mcp").mkdir(parents=True)
+    for name in ("server.py", "test_server.py"):
+        shutil.copy2(HERE / name, code / "crosstalk" / name)
+    shutil.copy2(MUSE, code / "muse-mcp" / "server.py")
+    return code / "crosstalk"
+
+
+def run_suite(d: Path) -> tuple[int, str]:
+    try:
+        r = subprocess.run([sys.executable, "-I", "-B", str(d / "test_server.py")], capture_output=True, text=True,
+                           timeout=300, cwd=str(d))
+    except subprocess.TimeoutExpired:
+        return 124, "TIMEOUT"
+    fails = [ln for ln in r.stderr.splitlines() if ln.startswith(("FAIL:", "ERROR:"))]
+    return r.returncode, "; ".join(fails[:4]) or r.stderr.strip().splitlines()[-1:][0] if r.stderr.strip() else ""
+
+
+def main(argv: list[str]) -> int:
+    want = set(argv[1:])
+    chosen = [m for m in MUTANTS if not want or m[0] in want]
+    tmp = Path(tempfile.mkdtemp(prefix="crosstalk-mut-"))
+    try:
+        d = stage(tmp)
+        src = (HERE / "server.py").read_text(encoding="utf-8")
+        rc, why = run_suite(d)
+        print(f"control: {'PASS' if rc == 0 else 'FAIL ' + why}", flush=True)
+        if rc != 0:
+            return 2
+        caught, survived, broken = 0, [], []
+        for mid, label, find, repl in chosen:
+            n = src.count(find)
+            if n != 1:
+                broken.append(f"{mid} (find matches {n}x)")
+                print(f"{mid} HARNESS ERROR: find string matches {n} times", flush=True)
+                continue
+            (d / "server.py").write_text(src.replace(find, repl), encoding="utf-8")
+            t0 = time.monotonic()
+            rc, why = run_suite(d)
+            ok = rc != 0
+            caught += ok
+            if not ok:
+                survived.append(mid)
+            print(f"{mid} {'CAUGHT' if ok else 'SURVIVED'} {label} ({time.monotonic() - t0:.0f}s){': ' + why if ok else ''}",
+                  flush=True)
+        (d / "server.py").write_text(src, encoding="utf-8")
+        print(f"\n{caught}/{len(chosen)} caught; survived: {survived or 'none'}; harness errors: {broken or 'none'}")
+        return 0 if not survived and not broken else 1
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
