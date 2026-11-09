@@ -42,7 +42,19 @@ Read, in order:
 5. **Availability on a public URL.** The bridge's connection caps, the per-side rate, the pre-auth audit cap, the
    body drain before early answers (added 11-09 after measured WinError 10053 aborts), the store cap and the 7-day TTL.
    Can an unauthenticated caller fill the disk or the consent table?
-6. **Gates.**
+7. **The OpenAI API lane (added 11-09, because ChatGPT Plus may not run write tools).** This is the relay's first
+   OUTBOUND call.
+   - The setup: `openai_asker` posts to a fixed `https://api.openai.com/v1/responses`. The opener has no redirect
+     handler and no environment proxy. The request carries a pinned `gpt-6.1-terra`, `store: false` and no tools. The
+     key sits in `<state>/openai.key` and is typed only in a TTY.
+   - Can the key leave for any other host?
+   - Can a hostile answer, which comes back into Muse's inbox through `send("chatgpt", via="openai-api")`, get past the
+     filter or the fence?
+   - Is class B enforced before anything leaves (the `ask` -> `send` order)?
+   - Does a failed call only ever write fixed wording?
+   - Can the 40/day and 2-in-flight caps be raced?
+   - Is "a 30 s connection deadline, so answer in the background" sound?
+8. **Gates.**
    - ratification(): the `crosstalk-class: A` line only counts when every ratified file carries it.
    - audit_gate(): exact full pin lines; a veto on any non-SHIP verdict.
    - The state dir is refused inside the repo.
@@ -51,11 +63,11 @@ Read, in order:
 ## Pins (sha256 at the time of this brief)
 | File | sha256 |
 |---|---|
-| `os/forge/crosstalk/server.py` | `723d68fd07b4f161aa2aedce513be7cd1578cdc87d587ac6a7fb8993fee0af4c` |
+| `os/forge/crosstalk/server.py` | `75efaab6eb6117e152a7fb667f6500174f98f37737569a8fc72c05ef59e4793c` |
 | `os/forge/muse-mcp/server.py` (imported) | `8a11a104ac9ca2335095e5a3c778b162678467dc39e4c7e1991da8548cc0be05` |
 | `bin/revolver/lib/denylist.mjs` | `c17a1ecf81020d938c86c923d872a4f824e5e3016c02a69009fbad205b500c32` |
-| `os/forge/crosstalk/test_server.py` (evidence) | `3f096c64cbe7ef8aae692a4184d981c8300fcfa387764607f7be5d14f0fdc87e` |
-| `os/forge/crosstalk/mutants.py` (evidence) | `baee78dc3f4aa9160ea787e572b90feb1d4999d11512ecd0939dd2c4b92a737d` |
+| `os/forge/crosstalk/test_server.py` (evidence, 79/79) | `a139f47d111ce67078d5930fc27e5b6ef3df08b848fe7ad236e22c073377e0dc` |
+| `os/forge/crosstalk/mutants.py` (evidence, 65/65) | `108e971dfaeb0d12d0d43b4b8683d67fbc48b3c8b1272eb3f478cf271ced7d92` |
 
 Recompute them. If the Muse bridge changes at its gate 5, this relay's pin changes with it, and this gate has to pin the
 new bytes.

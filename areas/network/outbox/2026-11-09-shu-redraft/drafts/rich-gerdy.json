@@ -1,0 +1,30 @@
+{
+ "id": "rich-gerdy",
+ "name": "Rich Gerdy",
+ "firm": "Hovde Group, LLC",
+ "seat": "Vice President, Equity Trading, Institutional Sales & Trading",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "rgerdy@hovdegroup.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.hovdegroup.com/team/rich-gerdy/",
+ "guessed_address": "",
+ "subject": "Thirteen years on the Chicago floor",
+ "body": "Hi Rich,\n\nYou spent 13 years as a specialist in NYSE listed equities on the Chicago Stock Exchange floor and 4 making markets in NASDAQ names at E*Trade before joining Hovde's trading desk. What did the floor teach you about reading flow that a screen still does not?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading desk. Could we talk on a Monday, Wednesday or Friday? I'll work around the trading day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Chicago floor specialist to Hovde trader",
+ "evidence": "13 years as a specialist in NYSE listed equities on the floor of the Chicago Stock Exchange / 4 years as a market maker in NASDAQ NMS securities with E*Trade Capital Markets (CRM verbatim 2026-10-02; re-fetched 2026-11-09: title 'Vice President', rgerdy@ prints, 13yr/4yr confirmed)",
+ "evidence_url": "https://www.hovdegroup.com/team/rich-gerdy/",
+ "seat_verified_url": "https://www.hovdegroup.com/team/rich-gerdy/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "CRM blocked_by liam-coohill (Hovde house). 3 in scope."
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "julian-togelius",
+ "name": "Julian Togelius",
+ "firm": "Nof1; NYU Tandon",
+ "seat": "Research lead, Nof1; Professor, Computer Science and Engineering, NYU",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "julian.togelius@nyu.edu",
+ "email_status": "verified",
+ "email_evidence_url": "https://nof1.ai/",
+ "guessed_address": "",
+ "subject": "Terrible at math, leading Nof1 research",
+ "body": "Hi Professor Togelius,\n\nYou wrote that you have always been terrible at math and skip the equations when you read a paper, and you now lead research at a lab building AI models for financial markets. What does the work at Nof1 need from math, and what does it get from somewhere else?\n\nI'm a sophomore at Seton Hall and I want to start on a trading desk, so how a model gets used in markets is the part I care about. Could we talk on a Monday, Wednesday or Friday? I'll work around your teaching schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Self-described bad at math, leads AI trading research",
+ "evidence": "\"I’ve always been terrible at math.\" / \"I usually skip right past the equations when I read a paper because I don’t understand them.\" (blog) ; \"Research is led by Julian Togelius, the founder of NYU's Open-ended Learning Lab, with 20+ years in frontier AI research.\" (nof1.ai)",
+ "evidence_url": "https://togelius.blogspot.com/2026/02/math-and-me.html",
+ "seat_verified_url": "https://nof1.ai/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "CRM blocked_by jay-azhang (Nof1 house, one door). NYU page header 'Professor'; email printed 'julian.togelius [at] nyu.edu'. Draft goes to NYU address. Kenneth should confirm door order."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "amrita-tiwari",
+ "name": "Amrita G. Tiwari, CFA",
+ "firm": "New York Life Investments",
+ "seat": "Investment Analytics (function; employer page prints no title)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "amrita_tiwari@newyorklife.com",
+ "subject": "Copilot at New York Life Investments",
+ "body": "Hi Amrita,\n\nYou used Microsoft Copilot at New York Life Investments to turn an inefficient process into a streamlined one. Which part of that process still needs a person to check it before anyone trusts the output?\n\nI'm a sophomore at Seton Hall in Mathematical Finance, drawn to the analytics side of buy side investing and to execution. Would a Monday, Wednesday or Friday call work for you? I can adapt to your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Used Copilot to streamline an internal process at NYLI",
+ "evidence": "she used Microsoft Copilot to \"transform an inefficient process into a streamlined highly efficient one\"",
+ "evidence_url": "https://www.newyorklife.com/newsroom/everyday-ai-amrita-tiwari-new-york-life-investments",
+ "seat_verified_url": "https://www.newyorklife.com/newsroom/everyday-ai-amrita-tiwari-new-york-life-investments",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliche or FATAL. Only the known --stdin ANCHOR line remained. No rank printed anywhere; seat kept as function. Her UBS/BlackRock path is in CRM from other pages but I did not re-fetch those today, so not used. Page email is media contact Kevin Maher only. Draft takes an AI angle and avoids Auctus per brief."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

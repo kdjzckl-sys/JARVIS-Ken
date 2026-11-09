@@ -1,0 +1,30 @@
+{
+ "id": "andres-falcon-gimenez",
+ "name": "Andres Falcon Gimenez",
+ "firm": "Belle Haven Investments, L.P.",
+ "seat": "Associate Analyst, Credit Research",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "gimeneza@bellehaven.com",
+ "subject": "Belle Haven intern to credit research",
+ "body": "Hi Andres,\n\nYou started as an intern at Belle Haven, moved through Trading Operations, and now cover credit on the research team. What did the operations seat teach you about a bond that analysts who skipped it tend to miss?\n\nI'm a sophomore at Seton Hall in Mathematical Finance and I want to start on a bond or credit desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Intern to trading operations to credit research",
+ "evidence": "\"served on the Trading Operations team and previously interned at Belle Haven.\"",
+ "evidence_url": "https://bellehaven.com/team",
+ "seat_verified_url": "https://bellehaven.com/team",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliche or FATAL. Only the known --stdin ANCHOR line remained. CRM blocked_by kevin-beneventine.md (same firm); send after him. Team page lists only service@bellehaven.com."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

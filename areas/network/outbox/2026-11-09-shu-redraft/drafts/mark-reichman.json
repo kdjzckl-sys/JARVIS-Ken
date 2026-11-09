@@ -1,0 +1,30 @@
+{
+ "id": "mark-reichman",
+ "name": "Mark Reichman",
+ "firm": "Noble Capital Markets",
+ "seat": "Senior Research Analyst, Natural Resources and Industrials",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "mreichman@noblecapitalmarkets.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://noblecapitalmarkets.com/research/",
+ "guessed_address": "",
+ "subject": "International affairs under mining coverage",
+ "body": "Hi Mark,\n\nYou studied international affairs at Washington University and have covered mining, energy and industrials stocks since A.G. Edwards in 1998. How much of that international affairs training still shows up when you size up a commodity name?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading desk where commodities and equities meet. Could we speak on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "International affairs MA under mining coverage",
+ "evidence": "an MA in International Affairs from Washington University in St. Louis / Mr. Reichman began his equity research career at A.G. Edwards & Sons, Inc. in 1998 where he covered equities in the energy, mining and electric utility sectors.",
+ "evidence_url": "https://noblecapitalmarkets.com/research/",
+ "seat_verified_url": "https://noblecapitalmarkets.com/research/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "CRM blocked_by joe-gomes (Noble house, staged). 2 in scope."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

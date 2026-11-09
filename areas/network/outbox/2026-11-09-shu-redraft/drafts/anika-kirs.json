@@ -1,0 +1,30 @@
+{
+ "id": "anika-kirs",
+ "name": "Anika Kirs",
+ "firm": "Truist Bank, N.A.",
+ "seat": "Director (loan agency; per SEC-filed signature block)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "anika.kirs@truist.com",
+ "subject": "Agent on HEICO's revolver at Truist",
+ "body": "Hi Anika,\n\nYou signed for Truist as Administrative Agent on an amendment to HEICO's revolving credit agreement this year. What does the agent see in a facility like that that a lender holding the paper never does?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to start on a credit or loan trading desk. Would a Monday, Wednesday or Friday call suit you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Signed as Administrative Agent on HEICO revolver amendment",
+ "evidence": "\"TRUIST BANK, as Administrative Agent and as a Lender ... Name: Anika Kirs Title: Director\"",
+ "evidence_url": "https://www.sec.gov/Archives/edgar/data/46619/000121390026069674/ea029469601ex10-1.htm",
+ "seat_verified_url": "https://www.sec.gov/Archives/edgar/data/46619/000121390026069674/ea029469601ex10-1.htm",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 5,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliche or FATAL. Only the known --stdin ANCHOR line remained. Fetch read first 100k of 464k chars; signature block found. Exhibit date (June 11, 2026) not re-confirmed in my fetch, so draft says this year. Notice schedule unread."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

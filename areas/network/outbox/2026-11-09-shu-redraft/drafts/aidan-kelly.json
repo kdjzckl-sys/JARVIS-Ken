@@ -1,0 +1,30 @@
+{
+ "id": "aidan-kelly",
+ "name": "Aidan Kelly",
+ "firm": "Goldman Sachs Asset Management",
+ "seat": "Analyst, Goldman Sachs Asset Management XIG",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "aidan.kelly@gs.com",
+ "subject": "Seton Hall to Goldman Sachs Asset Management",
+ "body": "Hi Aidan,\n\nYou came back to Seton Hall for the Buccino alumni panel as an Analyst at Goldman Sachs Asset Management. What is one thing you did before junior year that made the biggest difference in getting your first seat?\n\nI'm a sophomore in Stillman studying Mathematical Finance and I want to start on a trading or sales desk. Do you have time for a call on a Monday, Wednesday or Friday? I'll fit whatever works for you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "2024 Stillman grad now at GSAM, came back for alumni panel",
+ "evidence": "\"The five panelists included Aidan Kelly - a 2024 business graduate, who is an Analyst with Goldman Sachs Asset Management XIG\"",
+ "evidence_url": "https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html",
+ "seat_verified_url": "https://www.shu.edu/continuing-education/news/buccino-panel-discussion-hosts-leadership-alumni.html",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliche or FATAL. Only the known --stdin ANCHOR line remained. SEND PREREQUISITE (CRM): profile must show BOTH Seton Hall and GSAM, common name. XIG not expanded. Seat is as of the Spring 2025 panel article; not re-confirmed on a current firm page."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

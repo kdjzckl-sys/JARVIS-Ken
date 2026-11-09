@@ -1,0 +1,30 @@
+{
+ "id": "aliyah-sahqani",
+ "name": "Aliyah Sahqani",
+ "firm": "Office of the New York City Comptroller",
+ "seat": "Economic Research Analyst",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "asahqan@comptroller.nyc.gov",
+ "subject": "Reading New York by the Numbers",
+ "body": "Hi Aliyah,\n\nThe June issue of New York by the Numbers notes that consumer confidence edged down in May, both nationally and in New York State. When a monthly reading like that moves, how do you decide whether it belongs in the outlook or is noise?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and I want to start on a markets desk, so I read macro closely. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "June outlook consumer confidence call, analyst contributor",
+ "evidence": "\"Consumer confidence edged down in May, both nationally and in NY State\"; masthead \"Aliyah Sahqani, Economic Research Analyst\"",
+ "evidence_url": "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/",
+ "seat_verified_url": "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliche or FATAL. Only the known --stdin ANCHOR line remained. CRM's quoted '20 points above national average' line was not what the fetch returned, so I used the line the fetch showed. Page's only email is the shared NYbytheNumbers@comptroller.nyc.gov (not hers, not used as to). Five Comptroller people in scope; space sends."
+ },
+ "same_firm_in_scope": 5,
+ "skip": false,
+ "skip_reason": ""
+}

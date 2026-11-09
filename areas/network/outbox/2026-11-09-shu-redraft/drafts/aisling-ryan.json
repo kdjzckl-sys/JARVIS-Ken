@@ -1,0 +1,30 @@
+{
+ "id": "aisling-ryan",
+ "name": "Aisling Ryan",
+ "firm": "StoneX Group Inc",
+ "seat": "Director, Broker Dealer Sales",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "aisling.ryan@stonex.com",
+ "subject": "Broker dealer sales and the STANY board",
+ "body": "Hi Aisling,\n\nYou sell broker dealer coverage at StoneX and sit on the STANY board, so you see order flow from the firm side and the industry side. When a dealer decides where to send a flow, what ends up deciding it that a screen would not show?\n\nI'm a Seton Hall sophomore in Mathematical Finance and I want to start in sales or execution. Could we set a call on a Monday or Wednesday? I'll work around you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Broker dealer sales director who also sits on STANY board",
+ "evidence": "\"Aisling Ryan, is a Director, Broker Dealer Sales at StoneX Group Inc in New York.\"",
+ "evidence_url": "https://stany.org/board",
+ "seat_verified_url": "https://stany.org/board",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliche or FATAL. Only the known --stdin ANCHOR line remained. STANY roster prints firm as 'StoneX Financial' in the header and StoneX Group Inc in the bio; no email on page. Same STANY anchor as amy-reichard; Amy's draft deliberately avoids STANY."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

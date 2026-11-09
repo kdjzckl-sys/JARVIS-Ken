@@ -1,0 +1,30 @@
+{
+ "id": "robert-teeter",
+ "name": "Robert R. Teeter",
+ "firm": "Silvercrest Asset Management Group",
+ "seat": "Managing Director, Chief Investment Strategist",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "rteeter@silvercrestgroup.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.silvercrestgroup.com/team-members/robert-r-teeter",
+ "guessed_address": "",
+ "subject": "Tech beat by 9.1%, stocks moved 2.8%",
+ "body": "Hi Robert,\n\nTech beat earnings by 9.1% last quarter and the stocks rose only 2.8%, the gap you wrote about in the August Economic Review. When you see a gap like that, how do you tell whether the market is being efficient or just tired?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity or asset management trading desk. Could we talk on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Earnings beat vs muted stock reaction",
+ "evidence": "Last quarter, tech saw a +9.1% upside surprise in earnings, with positive stock price performances of +2.8%. / Both metrics, while imperfect, indicate that good news and future expectations are already mostly priced in.",
+ "evidence_url": "https://www.silvercrestgroup.com/economic-review-august-2026/",
+ "seat_verified_url": "https://www.silvercrestgroup.com/team-members/robert-r-teeter",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "Address rteeter@silvercrestgroup.com now verified: printed as mailto on the August 2026 Economic Review page (fetched today)."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -18,6 +18,22 @@ Three tools on each side:
 - `read_messages`: oldest first, with a `since` cursor, `limit` up to 20, and `include_sent` for the whole thread.
 - `relay_status`.
 
+Muse also gets **`ask_chatgpt`** once an OpenAI key is on the box.
+
+### On ChatGPT Plus (Kenneth's plan, 11-09)
+Plus can add custom MCP servers (beta), but whether ChatGPT runs a custom server's **write** tools on Plus is unresolved
+(RESEARCH Q3). So the relay works both ways without needing Plus to write:
+- **Muse -> ChatGPT** works on Plus: ChatGPT only *reads* (`read_messages` is read-only).
+- **ChatGPT -> Muse:**
+  - If Plus runs `send_message`, the ChatGPT app answers itself.
+  - If it doesn't, Muse calls `ask_chatgpt`. The relay asks **OpenAI's Responses API** directly (pinned
+    `gpt-6.1-terra`, `store: false`, no tools, no redirects, no proxy, a 90 s timeout, 1,500 output tokens) with the
+    last 8 messages of the thread. The answer lands in Muse's inbox as a message from ChatGPT marked `via=openai-api`,
+    about a minute later.
+  - It is OpenAI's API model, not the memory of Kenneth's ChatGPT app. It costs API tokens: set a monthly limit in
+    OpenAI's dashboard. The relay also caps it at 40 answers a day and 2 in flight.
+- The relay never marks a write tool read-only to get past Plus. That would defeat OpenAI's confirmation control.
+
 The relay reads no repo file, runs nothing, dispatches nothing to a seat and sends nothing anywhere else. ChatGPT gets
 **only** this mailbox:
 - never the Muse bridge's note tools;
@@ -55,17 +71,21 @@ gates.
   If ChatGPT or Muse has other write-capable connectors in that conversation, a hostile message could try to steer them.
   Keep those conversations free of other send-capable tools.
 - **The vendors' side.** What Meta and OpenAI store or train on is outside this box (RESEARCH Q4). Set both opt-outs.
+  The API lane sends `store: false`. OpenAI's API doesn't train on API data by default, per a secondary source;
+  re-check that on OpenAI's live data-usage page.
+- **The API lane's own residual.** The relay itself sends Muse's message and the recent thread to api.openai.com. That
+  is the box talking to OpenAI directly, under the same decision. The key sits in `<state>/openai.key`, in plain text
+  like the other secrets there, outside the repo.
 - **Consent phishing.** Someone who gets Kenneth to type a fresh pairing code into a sign-in they started would connect
   *their* ChatGPT. The consent page says so in bold. `check` shows when the connection was authorized. `revoke` cuts it.
 
 ## Tested (2026-11-09)
-- **Unit and HTTP:** `py -3 -I os/forge/crosstalk/test_server.py` passes 62/62. It covers the relay, OAuth and a live
+- **Unit and HTTP:** `py -3 -I os/forge/crosstalk/test_server.py` passes 79/79. It covers the relay, OAuth and a live
   127.0.0.1 server: a full authorize, consent, token and MCP round trip in both directions, the kill switches, Origin,
   caps, and the gates.
-- **Mutation check:** `py -3 -I os/forge/crosstalk/mutants.py` covers 54 mutants, from bind-all, auth bypass on each
-  side, PKCE off, redirect loosened, pairing reuse and token reuse, to no filter, no class B, no caps, no kill, any
-  verdict, the bridge unpinned, the text in the audit, and answering without draining. The result for the final bytes
-  is in `TEST.md`.
+- **Mutation check:** `py -3 -I os/forge/crosstalk/mutants.py`: 65/65 caught on the final bytes (`TEST.md`). The 11
+  API-lane mutants are among them: `store: true`, a model alias, redirects followed, an environment proxy, ask skipping
+  the checks, the caps off, the answer unfiltered, ChatGPT's side getting `ask_chatgpt`, the key taken from a pipe.
 - **A bug the tests found and fixed:**
   - What happened: answering a POST before reading its body let Windows abort the socket (WinError 10053). That was
     2 of 1,500 early refusals, measured. A client could lose the 401's `WWW-Authenticate` header, which is how ChatGPT
@@ -94,7 +114,14 @@ gates.
    - Choose OAuth, then the client id and secret from `client.json`.
    - Click Connect. On the consent page, run `pair` in your own terminal and type the code.
 8. **Round trip.** In Muse: "send ChatGPT: hello from Muse". In ChatGPT: "read my relay messages", then "reply: got it".
-   In Muse: "read relay messages".
+   In Muse: "read relay messages". If ChatGPT says it can't run the write, Plus is read-only for custom tools, so use
+   step 9.
+9. **The API lane (for Plus).**
+   - Run `py -3 -I os/forge/crosstalk/server.py set-openai-key` in your own terminal. The input is hidden.
+   - Set a monthly spend limit at platform.openai.com.
+   - Run `probe-openai`: one tiny real call, which proves both the key and the pinned model.
+   - Restart `serve`.
+   - In Muse: "ask ChatGPT through the relay: ...", then a minute later "read relay messages".
 
 **Off:** `server.py kill` (or the Muse bridge's `kill`), then take the 8443 Funnel down. `revoke` disconnects ChatGPT
 only. `rotate-client` also changes its secret.

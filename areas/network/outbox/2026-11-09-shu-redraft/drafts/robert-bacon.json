@@ -1,0 +1,30 @@
+{
+ "id": "robert-bacon",
+ "name": "Robert Bacon",
+ "firm": "CastleOak Securities, L.P.",
+ "seat": "Executive Vice President, Head of Capital Markets & Syndicate",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "rbacon@castleoaklp.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.castleoaklp.com/team/robert-bacon",
+ "guessed_address": "",
+ "subject": "From UBS funding desks to CastleOak",
+ "body": "Hi Robert,\n\nYou spent years in UBS's global capital markets group helping bank treasury teams with funding, derivative risk management and debt repurchases, and now you run capital markets and syndicate at CastleOak. What does a funding desk see about a bank that a trader on the other side of the trade does not?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a fixed income desk. Could we find a call on a Monday, Wednesday or Friday? I will work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "Bank funding at UBS to CastleOak syndicate head",
+ "evidence": "assisted Treasury/Funding teams with strategic funding initiatives, derivative risk management, structured products and debt repurchases (CRM verbatim 2026-09-22; page re-fetched 2026-11-09 confirms title and UBS global capital markets role)",
+ "evidence_url": "https://www.castleoaklp.com/team/robert-bacon",
+ "seat_verified_url": "https://www.castleoaklp.com/team/robert-bacon",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "Address rbacon@ is from the JSON-LD Person block per CRM; today's fetch summary showed info@castleoaklp.com (likely footer). Confirm if wanted. CRM blocked_by dan-davis (CastleOak house). 2 in scope."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

@@ -1,0 +1,30 @@
+{
+ "id": "ankit-srivastava",
+ "name": "Ankit Srivastava",
+ "firm": "LoanCore Capital",
+ "seat": "Associate, Structuring and Trading",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "asrivastava@loancore.com",
+ "subject": "Moody's CMBS to LoanCore structuring",
+ "body": "Hi Ankit,\n\nYou went from the CMBS desk at Moody's Analytics to Structuring and Trading at LoanCore. What did you have to learn on the trading side that rating work never asked of you?\n\nI'm a sophomore at Seton Hall in Mathematical Finance, and structuring is the kind of work I want to land on. Could we find a Wednesday or Friday for a call? I'll work around whatever your calendar looks like.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "Moody's CMBS desk to LoanCore structuring and trading",
+ "evidence": "\"Associate on the Structuring and Trading desk at LoanCore Capital.\"; \"Assistant Director at Moody's Analytics on the CMBS desk.\"",
+ "evidence_url": "https://www.business.rutgers.edu/quantitative-finance/alumni-board",
+ "seat_verified_url": "https://www.business.rutgers.edu/quantitative-finance/alumni-board",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliche or FATAL. Only the known --stdin ANCHOR line remained. Rutgers roster undated (CRM block undated-source, review 2026-12-08). A web search could not independently tie him to LoanCore; treat seat as single-source."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

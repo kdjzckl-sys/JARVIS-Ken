@@ -1,0 +1,30 @@
+{
+ "id": "alison-kruse",
+ "name": "Alison Kruse",
+ "firm": "Bank of America",
+ "seat": "Director, Sustainable Banking Solutions Group",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "alison.kruse@bofa.com",
+ "subject": "HSBC Sustainable Bonds to Bank of America",
+ "body": "Hi Alison,\n\nYou led HSBC's Sustainable Bonds effort for the Americas and moved to Bank of America in 2021. What did running a product from capital markets teach you that you could not have learned in a single desk seat?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a markets desk. Could we find a Monday, Wednesday or Friday for a call? I will work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "HSBC capital markets to leading its Sustainable Bonds Americas effort",
+ "evidence": "\"leading HSBC's Sustainable Bonds effort for the Americas\"; \"before joining Bank of America in 2021\"",
+ "evidence_url": "https://advancement.shu.edu/about/alumni-board.html",
+ "seat_verified_url": "https://advancement.shu.edu/about/alumni-board.html",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "No cliche or FATAL. Only the known --stdin ANCHOR line remained. Seat from SHU alumni board page (undated); BofA web search found nothing on her. Fetched page: Seton Hall '15, summa cum laude, women's golf."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

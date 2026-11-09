@@ -1,0 +1,30 @@
+{
+ "id": "pablo-rama-curiel",
+ "name": "Pablo Rama Curiel",
+ "firm": "BBVA Global Markets (London)",
+ "seat": "DM Credit Strategy, Covered Bonds and SSAs analyst",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "pablo.ramacuriel@bbva.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.bbvamarketstrategy.com/author/pablo-rama-curiel/",
+ "guessed_address": "",
+ "subject": "Covering SSAs from BBVA London",
+ "body": "Hi Pablo,\n\nYou joined BBVA's credit strategy team in 2021 covering French and Italian SSAs and regions, after starting fixed income research there in 2020, and you now cover covered bonds and SSAs. What does covering supranationals teach you about credit that a bank analyst would not see?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your London hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "SSA coverage to DM credit strategy",
+ "evidence": "Pablo joined BBVA's Credit Strategy team based in London in 2021, as a Public Sector Analyst covering French and Italian SSAs and regions. He began his fixed income research career with BBVA in 2020 (CRM verbatim retrieved 2026-10-06; 403 today)",
+ "evidence_url": "https://www.bbvamarketstrategy.com/author/pablo-rama-curiel/",
+ "seat_verified_url": "https://www.bbvamarketstrategy.com/author/pablo-rama-curiel/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "BBVA site 403 today: seat and address NOT re-fetched today; CRM verified 2026-10-06."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

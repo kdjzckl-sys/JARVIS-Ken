@@ -1,0 +1,30 @@
+{
+ "id": "troy-prince",
+ "name": "Troy Prince",
+ "firm": "Wall Street Bound, Inc.",
+ "seat": "Founder & CEO",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "info@wallstreetbound.org",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.wallstreetbound.org/team",
+ "guessed_address": "",
+ "subject": "Trading veteran building Wall Street Bound",
+ "body": "Hi Troy,\n\nYou spent over 20 years trading on the buy side and the sell side, then built Wall Street Bound to train 10,000 young people by 2030. What did you see in trading careers that made you take that on?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading desk, so what you are building is the path I'm trying to walk. Could we talk on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Trading veteran turned youth-pipeline founder",
+ "evidence": "Troy is a 20 year+ wall street veteran with extensive buy & Sell side trading experience / Wall Street Bound is on a mission to inspire and train 10,000 diverse youth by 2030 to achieve more",
+ "evidence_url": "https://www.wallstreetbound.org/team",
+ "seat_verified_url": "https://www.wallstreetbound.org/team",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "Address is the org's general inbox info@wallstreetbound.org (no personal address published); CRM accepted this as a deliberate carve-out."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

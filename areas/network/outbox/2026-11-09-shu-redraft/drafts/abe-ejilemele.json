@@ -1,0 +1,30 @@
+{
+ "id": "abe-ejilemele",
+ "name": "Abe Ejilemele",
+ "firm": "Two Sigma",
+ "seat": "Quantitative Researcher",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "abe.ejilemele@twosigma.com",
+ "subject": "From New Seekers Summit to Two Sigma",
+ "body": "Hi Abe,\n\nYou went to Two Sigma's New Seekers Summit as an MIT undergrad, interned on Equities Forecast Management in 2024, then joined full time. What was the first problem on the job that looked nothing like anything from school?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming to start on a quant or trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "MIT undergrad to Summit to full-time quant researcher",
+ "evidence": "he joined full-time \"after interning on the Equities Forecast Management team in 2024\"; also quoted: \"The transition felt quite smooth.\"",
+ "evidence_url": "https://www.twosigma.com/articles/how-new-seekers-summit-kick-started-one-quantitative-researchers-career-at-two-sigma/",
+ "seat_verified_url": "https://www.twosigma.com/articles/how-new-seekers-summit-kick-started-one-quantitative-researchers-career-at-two-sigma/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "No cliche or FATAL. Only the known --stdin ANCHOR line remained. Page fetched 11-09: no email, only a recipient-less share mailto. Article undated in fetch; CRM says 2026-04-16."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

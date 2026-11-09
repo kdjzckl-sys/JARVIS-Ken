@@ -1,0 +1,30 @@
+{
+ "id": "alina-golant",
+ "name": "Alina Golant",
+ "firm": "SMBC",
+ "seat": "Senior Credit Analyst / Desk Strategist, high yield",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "alina_golant@smbcgroup.com",
+ "subject": "Building SMBC's U.S. high yield effort",
+ "body": "Hi Alina,\n\nYou give trade ideas to SMBC's high yield desk and you are helping build its U.S. high yield effort. What does a trader ask you for that a research note never answers?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a credit or bond desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Desk strategist helping build SMBC US high yield",
+ "evidence": "\"provides trade ideas and recommendations to the high yield trading desk\"; \"is helping build SMBC's high yield effort in the U.S.\"",
+ "evidence_url": "https://fiasi.org/?p=14662",
+ "seat_verified_url": "https://fiasi.org/board_of_director/alina-golant-cfa",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliche or FATAL. Only the known --stdin ANCHOR line remained. Two FIASI pages fetched, both say SMBC. A search summarizer claimed a UBS CIO current role; not on either fetched page, ignored. Email on FIASI is obfuscated."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

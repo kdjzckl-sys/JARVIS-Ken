@@ -1,6 +1,12 @@
 # Gate report, 2026-11-09 SHU redraft
 
-64 draft files, 1 skipped by research, 63 pass every gate, 0 held for a fix.
+76 draft files, 1 skipped by research, 74 pass every gate, 1 held for a fix.
+
+## Held (fix, then re-run assemble.py)
+
+| id | problems |
+|---|---|
+| amrita-tiwari | stock AI vocabulary: 'streamlined'; slop lexicon: vocabulary: 'streamlined' |
 
 ## Skipped by research
 

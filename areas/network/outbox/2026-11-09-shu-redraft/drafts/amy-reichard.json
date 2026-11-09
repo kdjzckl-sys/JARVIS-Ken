@@ -1,0 +1,30 @@
+{
+ "id": "amy-reichard",
+ "name": "Amy Elizabeth Reichard",
+ "firm": "Broadridge Financial Solutions",
+ "seat": "Vice President, N.A. Buyside Account Management",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "amy.reichard@broadridge.com",
+ "subject": "Buy side post trade at Broadridge",
+ "body": "Hi Amy,\n\nYou moved into North American buy side account management at Broadridge in 2020, so you hear from asset managers about what happens after the trade. Which part of that lifecycle do they still handle with people rather than systems?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and I want to start on a trading or sales desk. Do you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Buy side account management VP at Broadridge since 2020",
+ "evidence": "\"Amy Reichard joined Broadridge Financial Solution is a Vice President, N.A. Buyside Account Management in August 2020.\"",
+ "evidence_url": "https://stany.org/board",
+ "seat_verified_url": "https://stany.org/board",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "No cliche or FATAL. Only the known --stdin ANCHOR line remained. CRM blocked_by aisling-ryan (campaign-signature, review 2027-03-10): hold until Aisling has replied or her follow-up window passed. Draft avoids STANY wording so the two do not share an anchor."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

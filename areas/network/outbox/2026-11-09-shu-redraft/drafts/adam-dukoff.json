@@ -1,0 +1,30 @@
+{
+ "id": "adam-dukoff",
+ "name": "Adam Dukoff",
+ "firm": "Third Avenue Management",
+ "seat": "Research Analyst, Third Avenue Real Estate team",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "adukoff@thirdave.com",
+ "subject": "Deutsche Bank real estate to Third Avenue",
+ "body": "Hi Adam,\n\nYou spent six years in Deutsche Bank's real estate, gaming, lodging and leisure group, then moved to the real estate team at Third Avenue. What did you stop doing once you owned the research instead of advising on the deal?\n\nI'm a sophomore at Seton Hall in Mathematical Finance and I source M&A deals at an internship now. I want to end up on a buy side or equity desk. Would a Wednesday or Friday call suit you? I can move around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Six years DB real estate banking then deep value buy side",
+ "evidence": "\"six years as an analyst and associate for Deutsche Bank's Real Estate, Gaming, Lodging and Leisure\"",
+ "evidence_url": "https://www.thirdave.com/our-team/adam-dukoff",
+ "seat_verified_url": "https://www.thirdave.com/our-team/adam-dukoff",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "No cliche or FATAL. Only the known --stdin ANCHOR line remained. Bio page shows only clientservice@thirdave.com (generic); personal address not published."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

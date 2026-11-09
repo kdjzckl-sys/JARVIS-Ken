@@ -1,0 +1,30 @@
+{
+ "id": "john-panin",
+ "name": "John Panin",
+ "firm": "Roberts & Ryan, Inc.",
+ "seat": "Director, NYSE Sales & Trading",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "jp@roberts-ryan.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://roberts-ryan.com/john-panin/",
+ "guessed_address": "",
+ "subject": "From floor clerk to NYSE director",
+ "body": "Hi John,\n\nYou started as a retail options trader at Cowen, then worked the NYSE floor as a clerk at Harvey, Young & Yurman, a senior clerk at Goldman and a broker at JNK before running NYSE sales and trading at Roberts & Ryan. What did the clerk years teach you about execution that someone starting at a desk would miss?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and I want to start on an equity trading desk. Would you have time for a call on a Monday, Wednesday or Friday? I can work around the market day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "vp",
+ "hook": "Options trader to floor clerk to NYSE director",
+ "evidence": "Mr. Panin held numerous roles on the floor of the New York Stock Exchange, including Floor Broker at JNK Securities, Senior Floor Clerk at Goldman Sachs, and Floor Clerk at Harvey, Young & Yurman. Mr. Panin began his career as a Retail Options Trader at Cowen & Company. (CRM verbatim 2026-09-29; page re-fetched 2026-11-09: title 'Director, NYSE Sales & Trading', jp@ prints, roles confirmed)",
+ "evidence_url": "https://roberts-ryan.com/john-panin/",
+ "seat_verified_url": "https://roberts-ryan.com/john-panin/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "House-blocked in CRM by gabe-russell (Roberts & Ryan). 3 in scope."
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

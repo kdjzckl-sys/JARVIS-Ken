@@ -58,6 +58,14 @@ message that reached ChatGPT and is later found to carry an unredacted third-par
 than 10 `send_message` calls across both sides; in that case it isn't earning its public endpoint.
 **Kill check:** 2026-12-18 (the same date as the Muse bridge's).
 
+## Kenneth's answer (11-09, typed in the ANVIL session)
+> its on the plus plan or whatever make this work
+
+He is on **ChatGPT Plus**, and Plus may not run a custom server's write tools. So ANVIL added the OpenAI API lane: Muse's
+`ask_chatgpt`, where the relay asks OpenAI's Responses API itself with `store: false`. The ChatGPT -> Muse direction no
+longer depends on his plan. The decision draft for JARVIS is `os/forge/routed/2026-11-09-jarvis-crosstalk-decision.md`,
+in strict mode (class B) because he didn't ask for redaction.
+
 ## What ANVIL does not decide
 Whether Class A goes to OpenAI at all is Kenneth's call. The only confirmation JARVIS's routing note asked for is the one
 this proposal is.

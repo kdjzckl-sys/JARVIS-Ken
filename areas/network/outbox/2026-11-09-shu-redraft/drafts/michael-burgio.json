@@ -1,0 +1,30 @@
+{
+ "id": "michael-burgio",
+ "name": "Michael Burgio",
+ "firm": "Gabelli Funds / GAMCO Investors",
+ "seat": "Research Analyst (last confirmed Aug 2024)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "mburgio@gabelli.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://gabelli.com/podcast/power-by-the-hour-a-revolutionary-aviation-agreement/",
+ "guessed_address": "",
+ "subject": "Your Power by the Hour whitepaper",
+ "body": "Hi Michael,\n\nYou wrote a whitepaper inspired by the Power by the Hour model in aviation. What made that agreement worth a full paper rather than a note on one company?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity desk, so the analyst side is where I would learn the most. Could we talk on a Monday, Wednesday or Friday? I'll work around your market hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Wrote Power by the Hour whitepaper",
+ "evidence": "Michael Burgio (Research Analyst) discusses the \"Power by the Hour\" model that inspired his recent whitepaper. (gabelli.com page dated August 27, 2024)",
+ "evidence_url": "https://gabelli.com/gabellitv/what-is-power-by-the-hour/",
+ "seat_verified_url": "https://gabelli.com/podcast/power-by-the-hour-a-revolutionary-aviation-agreement/",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 5,
+  "signal": 49,
+  "fatal": false,
+  "notes": "STALE/UNCONFIRMED: only first-party seat source dated 2024-08-27; address printed only in an Aug-2024 PDF; gabelli.com/contact lists no Burgio; whitepaper page 404. CRM blocked_by ryuta-makino (Gabelli house). Hold until seat confirmed."
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

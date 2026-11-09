@@ -1,0 +1,30 @@
+{
+ "id": "jodie-gunzberg",
+ "name": "Jodie Gunzberg",
+ "firm": "InFi Strategies",
+ "seat": "Managing Partner",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "jodie@infistrategies.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://infistrategies.com/",
+ "guessed_address": "",
+ "subject": "From an Emory math degree to indices",
+ "body": "Hi Jodie,\n\nYou went from a math degree at Emory to running U.S. equities at S&P Dow Jones Indices, and now you chair the CFA New Jersey group. What from the math side ended up mattering most when you were building indices that people actually trade against?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading or sales desk. Could we find a call on a Monday, Wednesday or Friday that fits your calendar? I'll work around you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Math BS to head of U.S. equities at S&P DJI",
+ "evidence": "She earned a B.S. in Mathematics from Emory University; 'Managing Director and Head of U.S. Equities at S&P Dow Jones Indices' (cfany.org/new-jersey-group, retrieved by extro 2026-09-08; 403 to WebFetch 2026-11-09, NOT re-fetched today)",
+ "evidence_url": "https://infistrategies.com/",
+ "seat_verified_url": "https://infistrategies.com/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 49,
+  "fatal": false,
+  "notes": "Seat 'Managing Partner' + jodie@ re-verified today on infistrategies.com. Hook text from CRM-recorded cfany.org page (403 today)."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}
