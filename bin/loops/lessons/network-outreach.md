@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md.best.bak|21133|20260906010100 -->
+<!-- reflect-artifact: 2026-09-02-daily-networking-pass.md|15380|20260906010100 -->
 ## Lessons (newest first)
 - [les-00092] helpful=0 harmful=0 seen=2026-11-08 [2026-11-08] Every brief that reports a roll-up count (`contacts_total`, "sourced N") must re-derive it from the live directory at write time, using a per-record field query (here, `grep sourced: <date>`) listed against the logged figure, and must name every unlogged record that explains any gap. Evidence: `state.md` said 156 and `ls` returned 163 files. Listing the seven `sourced: 2026-09-04` files showed the log credited only Yonac. Six files from a later unlogged 09-04 run were never counted, so the true pre-pass count was 162. The rollup was corrected to 168, and the brief says to re-count at write time because a concurrent writer can add records after the start-of-run count.
 - [les-00091] helpful=0 harmful=0 seen=2026-11-08 [2026-11-08] A draft whose recipient page shows a published address must also record each other candidate channel as tried-and-rejected with the reason (here, Fard's `hello@dimensional.me` is a company inbox, so LinkedIn was chosen, and Perilli's absent email was marked "none may be built"), so the channel choice is falsifiable and no one re-runs the rejected route.
