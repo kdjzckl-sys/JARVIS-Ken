@@ -447,3 +447,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-09T15:44:37] [P1] chairman escalation — career: Dow Jones 11-13 (5d), Evercore x2 + SC 11-15 (7d), SIG ~11-16 (8d) — 5 submissions due this week  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
 [2026-11-09T15:44:37] [P2] chairman escalation — jarvis: 3 UNMAPPED agents burning budget with no manifest owner (reel-studio-judge 4 runs, anvil-probe 2 runs, app-bridge 1 run)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
 [2026-11-09T15:44:37] [P2] chairman escalation — alt-ego: pagani SILENT 31d (last ran 10-09) — has scheduled task, nothing dispatched since  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md
+[2026-11-09 15:45] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md (turns=19, cost=$1.3409)
