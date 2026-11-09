@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-11-01-munger-misjudgment-audit.md|29843|20261102020814 -->
+<!-- reflect-artifact: 2026-11-08-minsky-financial-instability-hypothesis.md|27767|20261108141002 -->
 ## Lessons (newest first)
 - [les-00011] helpful=0 harmful=0 seen=2026-11-02 [2026-11-02] Litreview briefs that audit a list of N claims should tag every row with a verification tier ([V] read this run vs [P] prior literature, not re-pulled), and where a headline claim's origin was not re-pulled (the NYT 37/38 witness count), label that link "(Not re-pulled this run)" inline even when the debunking sources were read. The Munger brief shows this: 7 of 25 rows carry [V], the table leads with a tier key, and the Genovese origin carries the inline caveat while the debunk [6][7] is marked verified.
 - [les-00010] helpful=0 harmful=0 seen=2026-10-26 [2026-10-26] Litreview briefs should name the single most-quoted headline claim in the topic that fails on provenance and mark it "don't repeat as fact," giving the origin, the comparison actually made, and its sample or maturity. The Tetlock brief does this with "superforecasters beat CIA analysts by 30%". It traces the claim to a 2014 Ignatius column and shows three problems. The comparison was an IC prediction market against all GJP poll forecasters, not superforecasters. It used one of about 20 aggregation methods, picked after the results were in. Fewer than 20% of the 139 questions had resolved when it was reported.
