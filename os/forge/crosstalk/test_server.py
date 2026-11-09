@@ -887,9 +887,16 @@ class TestAsk(Env):
 
     def test_the_key_is_typed_in_a_terminal_only(self):
         err = io.StringIO()
-        with contextlib.redirect_stderr(err):
+        import getpass
+        # If the terminal check ever goes, the prompt would answer at once and the key file would appear.
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()), \
+                mock.patch.object(getpass, "getpass", return_value="sk-test-0123456789abcdef"):
             self.assertEqual(S.cmd_set_openai_key(stdin_tty=False), 2)
         self.assertFalse((self.sd / "openai.key").exists())
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()), \
+                mock.patch.object(getpass, "getpass", return_value="sk-test-0123456789abcdef"):
+            self.assertEqual(S.cmd_set_openai_key(stdin_tty=True), 0)
+        self.assertEqual(S.read_openai_key(), "sk-test-0123456789abcdef")
 
     def test_probe_reports_without_printing_the_key(self):
         self.sd.mkdir(parents=True, exist_ok=True)

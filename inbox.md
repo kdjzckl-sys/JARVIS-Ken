@@ -421,3 +421,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-09 17:57] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-11-09-sureflow-run14-relevance-ai-decode.md (turns=17, cost=$2.2094)
 [2026-11-09 18:17] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-11-09-business-capital-lead-data.md (turns=44, cost=$3.7226)
 [2026-11-09 18:24] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-09T18-20-40.log) (turns=18, cost=$0.9071)
+[2026-11-09 18:34] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-11-09-costar-chart-share-decode.md (turns=30, cost=$2.1735)
