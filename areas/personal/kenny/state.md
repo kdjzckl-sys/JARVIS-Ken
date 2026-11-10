@@ -464,3 +464,5 @@ One line per autonomous run. Newest at bottom.
 /usr/bin/bash: line 1: slug:: command not found
 
 - 2026-11-09 19:00 | desk pulse: GS equities $6.4bn +72% on record prime financing; VIX crush 25->20 same book re-levering | slug: markets-desks
+
+- 2026-11-10 08:46 | premarket read: Oct CPI binary — 10Y +8bp to 4.942%/NQ -0.89%, GEV -8% pre-mkt, Dec hike 81.7% locked, moratorium relief partially reversing | slug: markets-premarket

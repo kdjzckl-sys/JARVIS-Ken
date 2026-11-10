@@ -440,3 +440,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-10 08:47] aston ran — JARVIS/wiki/raw/agents/aston/2026-11-10-ucc-lien-type-filter.md (turns=23, cost=$2.5247)
 [2026-11-10 08:47] chairman FAILED — API budget_exhausted: budget_exhausted
 [2026-11-10 08:49] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-10-pirate-alumni.md (turns=29, cost=$3.186)
+[2026-11-10 08:51] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-10-markets-premarket.md (turns=13, cost=$1.0044)
