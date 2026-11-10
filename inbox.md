@@ -439,3 +439,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-10T08:46:41] aston -> mercedes/rolls: CT UCC feed labels lien type in field tx_lien_descript, so Mercedes 11-09 VERIFY (1) is closed by count, not sample: 19,001 of 52,107 originals (36.5%) are MUNICIPAL/IRS/DRS/LABOR/STATE vs 34.4% name-pattern. April spike = municipal liens (3,455 vs 2,744 OFS); OFS held 2,089-3,134/mo (1.5x), so a lien-stripped SLA swings ~1.5x, not 2.3x. Row-1 spec input. Detail: JARVIS/wiki/raw/agents/aston/2026-11-10-ucc-lien-type-filter.md
 [2026-11-10 08:47] aston ran — JARVIS/wiki/raw/agents/aston/2026-11-10-ucc-lien-type-filter.md (turns=23, cost=$2.5247)
 [2026-11-10 08:47] chairman FAILED — API budget_exhausted: budget_exhausted
+[2026-11-10 08:49] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-10-pirate-alumni.md (turns=29, cost=$3.186)
