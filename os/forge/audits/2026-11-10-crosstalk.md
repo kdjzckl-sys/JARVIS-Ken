@@ -88,6 +88,11 @@ All five match the brief:
 ### P3
 
 ## Test run
+- C: had 6.2 GB free. One run of `py -3 -I os/forge/crosstalk/test_server.py` on test_server.py 62b515ca...:
+  **Ran 80 tests in 14.876s, OK.** (PowerShell 5.1 wraps unittest's stderr dots as NativeCommandError; exit was OK.)
+- I did not run mutants.py: ANVIL runs all 66 on the same bytes. I read it only.
+- One extra loopback-only probe (N9). It started the relay's own server in-process on 127.0.0.1, with state in a temp
+  dir, and made no outbound call.
 
 ## Not checked
 

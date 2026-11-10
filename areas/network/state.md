@@ -5545,3 +5545,9 @@ Queue regenerated 23:40 with the same 8 moves and 23 follow-ups the 04:14 pass a
 - Sourced (A): 3 new files (jarod-moser s-and-t/unmapped, jacqui-russo finance/vp, jason-da-silva finance/vp). s-and-t junior quota NOT met (0 junior). Rejected: Dave Soltau (Northland, third-party source only) and Frank DeVito (pirate's alumni CRM).
 - Part B: 0 beyond the queue, under-delivered.
 - Drafts: areas/network/connect/drafts/2026-11-08.md. Nothing sent, nothing automated.
+
+## 2026-11-10 extro-daily
+
+Queue: 8 moves, 23 followups. Drafted: li:palak-bhagat (new), and samuel-kihuguru re-dated in place (its call days had hit today). Held, with reasons in connect/drafts/2026-11-10.md: aleksi-aaltonen and angela-lee (nothing to report back), ashok-kumar-muthusamy (blocked behind the Savastano call-ask), debra-lee-surface (no published office hours), li:ike-george and li:nick-naples (no hook in the export). Followups: no new text, all 23 already staged, 0 sent.
+Sourced (A): adam-moszczynski (s-and-t, tier unmapped, went from Stevens HFTC to energy trader at Mitsui) and palak-bhagat (finance, vp, from the export). s-and-t quota NOT met (0 junior/vp, 1 unmapped). Rejected: Normyle (Nasdaq is one door, Torskiy), Erdal (current seat unprovable), Zhe Zhao (stale, ambiguous name).
+Part B: adam-moszczynski cold note (new); albert-savastano call-ask re-dated to Tue 11/17 / Wed 11/18 (he gates three intro asks).
