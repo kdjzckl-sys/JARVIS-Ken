@@ -9,7 +9,7 @@
  "email_status": "unverified",
  "email_evidence_url": "",
  "guessed_address": "mchizmar@palcap.com",
- "subject": "From CooperNeff convert arb to Palisade",
+ "subject": "Convertible arbitrage at Palisade",
  "body": "Hi Michael,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Convertible arbitrage as a junior trader, and now all of Palisade's convertible securities trading, adds up to a long run in one corner of the market.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "CooperNeff convert arb to Palisade trading",
@@ -38,6 +38,7 @@
   {
    "at": "2026-11-10",
    "what": "restyled to Oct 20 brief shape (desk closer)"
-  }
+  },
+  "subject 'From CooperNeff convert arb to Palisade' -> 'Convertible arbitrage at Palisade'"
  ]
 }
