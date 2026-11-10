@@ -9,7 +9,7 @@
  "email_status": "unverified",
  "email_evidence_url": "",
  "guessed_address": "jordan.rosenhouse@pgim.com",
- "subject": "Four seats at PGIM since 2018",
+ "subject": "From EM support to CLO tranches",
  "body": "Hi Jordan,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Supporting Emerging Markets portfolio managers, then Securitized Products, then a Junior Portfolio Manager seat on CLO Tranche Investing, all at PGIM, is a climb I'd like to learn from.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Four seats at PGIM since 2018, EM support to CLO tranche PM",
@@ -38,6 +38,7 @@
   {
    "at": "2026-11-10",
    "what": "restyled to Oct 20 brief shape (desk closer)"
-  }
+  },
+  "subject 'Four seats at PGIM since 2018' -> 'From EM support to CLO tranches'"
  ]
 }
