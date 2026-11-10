@@ -273,8 +273,8 @@ class Base(unittest.TestCase):
         self._env = os.environ.copy()
         self.tmp = Path(tempfile.mkdtemp(prefix="gmc-adv-")).resolve()
         self.state = self.tmp / "state"
-        self.ws = self.tmp / "ws"
-        self.ws.mkdir()
+        self.ws = self.state / "workspace"  # P3-1: the only app-data workspace the server accepts
+        self.ws.mkdir(parents=True)
         self._closers = []
         FakeAnthropic.reset()
 

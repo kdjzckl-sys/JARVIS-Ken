@@ -62,7 +62,7 @@ MAX_WALK = 5000  # directory entries walked per listing (P3-1)
 SECRETISH = re.compile(r"(?i)(secret|credential|token|password|\.env|id_rsa|\.pem|\.key|apikey|api[-_]key)")
 
 # Apps (apps profile).
-LOOPBACK = frozenset({"127.0.0.1", "::1", "localhost"})
+LOOPBACK = frozenset({"127.0.0.1", "::1"})  # no "localhost": a resolver dependency the shipped config never needs (P3-4)
 MAX_HTTP_BYTES = 100_000
 MAX_PAYLOAD_CHARS = 4096
 APP_DEADLINE_S = 20.0  # total wall clock per app call (P3-3)
@@ -146,7 +146,10 @@ def _scrub_env() -> None:
     federation variables and ANTHROPIC_LOG. *_PROXY covers HTTP(S)_PROXY and ALL_PROXY in any case."""
     for k in list(os.environ):
         u = k.upper()
-        if (u.startswith("ANTHROPIC_") and u != "ANTHROPIC_API_KEY") or u.endswith("_PROXY"):
+        if ((u.startswith("ANTHROPIC_") and u != "ANTHROPIC_API_KEY") or u.endswith("_PROXY")
+                or u in {"SSLKEYLOGFILE", "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE"}):
+            # P3-3: a key-log file records the TLS keys of the connection carrying the API key, and a swapped CA
+            # bundle lets that connection be read. Neither may come in from the client env block or secrets.env.
             os.environ.pop(k, None)
         elif PROFILE == "apps" and u == "ANTHROPIC_API_KEY":
             os.environ.pop(k, None)
@@ -170,6 +173,12 @@ BLOCK_RULES = [  # credential shapes, mirrored from bin/revolver/lib/guard.mjs v
     ("secret.conn", re.compile(r"\b(?:postgres|postgresql|mysql|mongodb(?:\+srv)?|redis|amqp)://[^\s:@/]+:[^\s@/]+@", re.I)),
     ("secret.envassign", re.compile(r"\b[A-Z0-9_]{3,}(?:_API_KEY|_TOKEN|_SECRET|_PASSWORD|SERVICE_ROLE[A-Z_]*)\s*=\s*\S{8,}")),
     ("secret.bearer", re.compile(r"\bauthorization\s*:\s*bearer\s+\S{16,}", re.I)),
+    # P3-2: this box's own provider key shapes, which the revolver mirror didn't carry.
+    ("secret.nvidia", re.compile(r"\bnvapi-[A-Za-z0-9_-]{20,}")),
+    ("secret.groq", re.compile(r"\bgsk_[A-Za-z0-9]{20,}")),
+    ("secret.stripe", re.compile(r"\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}")),
+    ("secret.stripe_webhook", re.compile(r"\bwhsec_[A-Za-z0-9]{16,}")),
+    ("secret.huggingface", re.compile(r"\bhf_[A-Za-z0-9]{20,}")),
 ]
 REDACT_RULES = [  # host paths name the Windows user; they add nothing a model needs
     ("host.winpath", re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+[A-Za-z0-9._-]+", re.I)),
@@ -273,9 +282,18 @@ def _is_link(p: Path) -> bool:
     return bool(isjunction and isjunction(p))
 
 
+def _under_appdata(p: Path) -> bool:
+    """P3-1: app-data trees hold PowerShell history, agent key stores and the like. A workspace there is refused
+    unless it is this server's own <state>/workspace."""
+    roots = [Path(os.environ[v]).resolve() for v in ("APPDATA", "LOCALAPPDATA", "PROGRAMDATA") if os.environ.get(v)]
+    return any(p.is_relative_to(r) for r in roots)
+
+
 def check_workspace(ws: Path) -> Path:
     home, lad = Path.home().resolve(), _lad().resolve()
-    bad = (not ws.is_dir() or ws == Path(ws.anchor)
+    bad = (str(ws).startswith(("\\\\", "//"))  # UNC, checked before anything touches it: SMB would send NTLM
+           or not ws.is_dir() or ws == Path(ws.anchor)
+           or (_under_appdata(ws) and not ws.is_relative_to(STATE / "workspace"))
            or home.is_relative_to(ws) or lad.is_relative_to(ws)  # home, LOCALAPPDATA, or anything above them
            or ws.is_relative_to(ROOT) or ROOT.is_relative_to(ws)
            or STATE.is_relative_to(ws)  # the state dir holds secrets.env and the audit log
@@ -303,6 +321,11 @@ def _ws_resolve(relative_path: Any) -> tuple[Path, str]:
     resolved = cur.resolve()
     if not resolved.is_relative_to(WORKSPACE):
         raise Refused("not_permitted")
+    for anc in resolved.parents:  # P3-1: a git repo nested inside the workspace is not part of it
+        if anc == WORKSPACE:
+            break
+        if (anc / ".git").exists():
+            raise Refused("not_permitted")
     rel = resolved.relative_to(WORKSPACE)
     if (any(p.startswith(".") for p in rel.parts) or SECRETISH.search(rel.as_posix())
             or resolved.suffix.lower() not in ALLOWED_SUFFIXES or not resolved.is_file()):
@@ -326,7 +349,8 @@ def _walk_workspace() -> list[str]:
         d = Path(dirpath)
         walked += len(dirnames) + len(filenames)
         dirnames[:] = sorted(n for n in dirnames
-                             if not n.startswith(".") and not SECRETISH.search(n) and not _is_link(d / n))
+                             if not n.startswith(".") and not SECRETISH.search(n) and not _is_link(d / n)
+                             and not (d / n / ".git").exists())  # P3-1: never walk into a nested repo
         for fn in sorted(filenames):
             p = d / fn
             if fn.startswith(".") or Path(fn).suffix.lower() not in ALLOWED_SUFFIXES or _is_link(p):
@@ -485,7 +509,7 @@ def validate_config(cfg: Any) -> dict:
         if placeholder:
             if u.scheme not in ("http", "https"):
                 _die(f"app {name}: base_url malformed")
-        elif u.scheme != "http" or host not in LOOPBACK or port is None:
+        elif u.scheme != "http" or host not in LOOPBACK or port is None or not 1 <= port <= 65535:
             _die(f"app {name}: base_url must be http://<loopback>:<port> or a .invalid placeholder")
         te = app.get("token_env", "")
         if not isinstance(te, str) or (te and not TOKEN_ENV_RE.fullmatch(te)):
@@ -697,6 +721,10 @@ if PROFILE == "docs":
     if _key and not API_KEY_RE.fullmatch(_key):
         _die("ANTHROPIC_API_KEY is malformed")
     _raw_ws = os.environ.get("WORKSPACE_DIR", "").strip()
+    if _raw_ws.startswith(("\\\\", "//")):
+        # P3-1: a UNC or device path is refused on the raw string, before resolve() or is_dir() could open SMB to
+        # that host (and send NTLM there). Extended-length local spellings (\\?\C:\...) are refused too: just use C:\...
+        _die("workspace not permitted")
     if _raw_ws:
         WORKSPACE = _plain_path(_raw_ws)
     else:
@@ -722,7 +750,9 @@ for _tool in TOOLS:
 def main() -> None:
     if os.environ.get("MCP_TRANSPORT", "stdio") != "stdio":
         _die("stdio only; an HTTP transport needs its own ultron gate (reserved port 8767)")
-    mcp.run()
+    # P3-5: explicit, not the SDK default (mcp 2.3.0 was never executed here). Confirm the keyword against the installed
+    # 2.3.0 source during the P2-1 lock pass; a wrong keyword raises at start, which fails closed.
+    mcp.run(transport="stdio")
 
 
 if __name__ == "__main__":

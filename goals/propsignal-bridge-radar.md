@@ -1076,6 +1076,12 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       blocked on Kenneth** — same unresolved three-way choice. No file touched, no network call, no commit
       this pass. Stopping here per instruction: the first unchecked objective is blocked on something only
       Kenneth can do.
+      **RE-CHECKED 2026-11-10 (stark, same day, next pass):** lessons ledgers still absent; `DECISIONS.md`
+      unchanged since R3; worktree clean at `ff48042`, main checkout untouched on `goal/2026-10-28-masterpiece`;
+      RAM ok (3118 MB free). No change since the RE-CHECKED note directly above (same calendar day) — holding
+      without re-paging or re-logging further detail, per that note's own stopping rule. **Still blocked on
+      Kenneth** (widen curated `PRIVATE_BRIDGE` / wait several more days / licensed vendor). No file touched
+      beyond this line, no network call, no commit.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before

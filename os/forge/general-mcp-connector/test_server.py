@@ -301,8 +301,10 @@ class Base(unittest.TestCase):
         self._env = os.environ.copy()
         self.tmp = Path(tempfile.mkdtemp(prefix="gmc-test-")).resolve()
         self.state = self.tmp / "state"
-        self.ws = self.tmp / "ws"
-        self.ws.mkdir()
+        # The temp dir sits under %LOCALAPPDATA%\Temp, and P3-1 refuses app-data workspaces except the server's own
+        # <state>/workspace, so the harness uses exactly that.
+        self.ws = self.state / "workspace"
+        self.ws.mkdir(parents=True)
         self._closers, self._junctions = [], []
         FakeAnthropic.reset()
 
