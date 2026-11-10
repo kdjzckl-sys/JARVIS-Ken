@@ -39,7 +39,9 @@ MUTANTS = [
     ("x14", "class-A leftovers not withheld", 'if party == "chatgpt" and self.cls != "A":', "if False:"),
     ("x15", "redirect prefix only", r'REDIRECT_RX = re.compile(r"^https://chatgpt\.com/connector/oauth/[A-Za-z0-9_-]{1,128}$")',
      r'REDIRECT_RX = re.compile(r"^https://chatgpt\.com/")'),
-    ("x16", "redirect unanchored", r'connector/oauth/[A-Za-z0-9_-]{1,128}$")', r'connector/oauth/[A-Za-z0-9_-]{1,128}")'),
+    # x16 was "drop the regex's $". Since C-7 every allowlist uses fullmatch, so that edit became an equivalent mutant
+    # (it survived 11-10, correctly). Retargeted to a real loosening of the same allowlist:
+    ("x16", "fixed redirect matched by prefix", "uri == REDIRECT_FIXED or", "uri.startswith(REDIRECT_FIXED) or"),
     ("x17", "PKCE plain allowed", 'if q.get("code_challenge_method") != "S256"',
      'if q.get("code_challenge_method") not in ("S256", "plain")'),
     ("x18", "PKCE not verified", 'str(rec.get("challenge", "")))):',

@@ -222,4 +222,28 @@
  },
  {
   "id": "steven-tan",
-  "line": "Starting in M&A at Dresdner Kleinwort Wasserstein and then moving into event-driven and distressed investing at Avenue Capital shows how dea
+  "line": "Starting in M&A at Dresdner Kleinwort Wasserstein and then moving into event-driven and distressed investing at Avenue Capital shows how deal work can turn into a credit career.",
+  "note": ""
+ },
+ {
+  "id": "troy-prince",
+  "line": "Twenty-plus years of buy and sell side trading, then founding Wall Street Bound to train 10,000 young people by 2030, is a second act built around the next generation.",
+  "note": ""
+ },
+ {
+  "id": "vina-reddy",
+  "line": "Your Women in Wealth workshop at our Capital Markets Colloquium, as a 2017 alum now on BlackRock's COO team in US Wealth Advisory, stood out to me.",
+  "note": "Shared school is carried by the word our because Seton Hall is banned in the line. The colloquium year is not in evidence, so none is given.",
+  "jarvis_edits": [
+   {
+    "from": "Your place on the Women in Wealth workshop at our Capital Markets Colloquium, as a 2017 alum now on BlackRock's COO team in US Wealth Advisory, caught my attention.",
+    "why": "smoother"
+   }
+  ]
+ },
+ {
+  "id": "yesim-tokat-acikel",
+  "line": "Being Treasurer of the Society of Quantitative Analysts while managing portfolios at Principal Asset Management puts you in the quant community and on the investing side at once.",
+  "note": ""
+ }
+]

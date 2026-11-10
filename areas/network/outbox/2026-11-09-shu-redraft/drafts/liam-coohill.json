@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.hovdegroup.com/firm/our-team/",
  "guessed_address": "",
  "subject": "Covering US banks at Hovde",
- "body": "Hi Liam,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Covering banking-as-a-service and tech-enabled banks alongside Western US small and mid-cap banks at Raymond James puts fintech and traditional lending on one coverage list.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
+ "body": "Hi Liam,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Five years covering Western small and mid-cap banks and banking-as-a-service names at Raymond James before joining Hovde in July puts fintech and traditional lending on one resume.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Covered Western US small/mid-cap banks and BaaS at Raymond James, now whole US bank sector at Hovde",
  "evidence": "Prior to joining Hovde Group in July 2026, Mr. Coohill spent the previous five years at Raymond James, where he covered small and mid-cap banks, with a focus on the Western US as well as Banking-as-a-Service and tech-enabled banks.",
@@ -31,6 +31,10 @@
  "line_note": "",
  "style": "oct20-brief/desk",
  "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
   {
    "at": "2026-11-10",
    "what": "restyled to Oct 20 brief shape (desk closer)"

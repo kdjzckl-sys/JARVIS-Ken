@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "beneventinek@bellehaven.com",
  "subject": "Trading operations to Assistant Portfolio Manager",
- "body": "Hi Kevin,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Going from economics at the same school to trading operations at Belle Haven in 2021 and up to Assistant Portfolio Manager is a path I can see myself following.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
+ "body": "Hi Kevin,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Going from economics here to trading operations at Belle Haven in 2021 and up to Assistant Portfolio Manager is a path I can see myself following.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Trading ops 2021 to APM 2026, Seton Hall alum",
  "evidence": "\"Kevin originally joined the firm in 2021 in a trading operations role before transitioning to the Investment Team as a Portfolio Analyst.\" / \"Kevin graduated from Seton Hall University with a Bachelor's degree in Economics.\"",
@@ -31,6 +31,10 @@
  "line_note": "Shared school is written as the same school because Seton Hall is banned in the line. The APM title comes from the hook and seat, not the evidence quote.",
  "style": "oct20-brief/desk",
  "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
   {
    "at": "2026-11-10",
    "what": "restyled to Oct 20 brief shape (desk closer)"

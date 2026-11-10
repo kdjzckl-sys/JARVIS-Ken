@@ -1,6 +1,6 @@
 // SHU Outlook in-place draft editor (JARVIS, 2026-11-10). Paste into a signed-in https://outlook.cloud.microsoft/mail/ tab.
 // NEVER sends, never deletes, never clicks a toolbar button. For each queued draft it scrolls the Drafts list inside the
-// same-origin #jv-loader iframe, finds the row by subject + the start of the body now in Outlook (so Kenneth's older
+// top-level Drafts page (no iframe, to save memory), finds the row by subject + the start of the body now in Outlook (so Kenneth's older
 // draft with the same subject is never touched), clicks the row (Outlook opens the draft inline for editing), checks
 // the subject and the old body, replaces the body through the editor (insertText), reads it back, and waits for
 // Outlook's own "Draft saved". Any failure STOPS the loop in place.
@@ -16,13 +16,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const N = s => (s || '').replace(/\s+/g, ' ').trim();
 const afterGreeting = s => N((s || '').split('\n').slice(1).join(' '));
 const log = o => { const l = JSON.parse(sessionStorage.getItem('jlog') || '[]'); l.push(Object.assign({t: new Date().toTimeString().slice(0, 8)}, o)); sessionStorage.setItem('jlog', JSON.stringify(l.slice(-500))); };
+// 2026-11-10: a FIXED-SIZE iframe. Outlook picks its layout from the viewport; in a small or minimized window it
+// goes single-pane and an open draft hides the Drafts list. The iframe's own 1400x900 viewport keeps list + reading pane.
 let f = document.getElementById('jv-loader');
-if (!f) { f = document.createElement('iframe'); f.id = 'jv-loader'; f.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483647;background:#fff;border:0'; document.body.appendChild(f); f.src = 'https://outlook.cloud.microsoft/mail/drafts'; }
-f.style.display = 'block';
+if (!f) { f = document.createElement('iframe'); f.id = 'jv-loader'; document.body.appendChild(f); }
+f.style.cssText = 'position:fixed;left:0;top:0;width:1400px;height:900px;z-index:2147483647;background:#fff;border:0';
+try { if (!/^\/mail\/drafts/.test(f.contentWindow.location.pathname)) f.src = 'https://outlook.cloud.microsoft/mail/drafts'; } catch (e) { f.src = 'https://outlook.cloud.microsoft/mail/drafts'; }
 sessionStorage.setItem('jerun', 'running');
 (async () => {
   const stop = (id, why) => { log({id, ev: 'FAIL', why}); sessionStorage.setItem('jerun', 'stopped: ' + why + ' ' + id); };
-  for (let i = 0; i < 60; i++) { try { if (f.contentDocument.querySelector('div[data-convid][role="option"]')) break; } catch (e) {} await sleep(500); }
+  for (let i = 0; i < 120; i++) { try { if (f.contentDocument.querySelector('div[data-convid][role="option"]')) break; } catch (e) {} await sleep(500); }
+  await sleep(2000);
   while (!window.__jvStop) {
     const q = JSON.parse(sessionStorage.getItem('jeq') || '[]'); const done = JSON.parse(sessionStorage.getItem('jedone') || '[]');
     const n = q.find(x => !done.includes(x.id));
@@ -34,7 +38,7 @@ sessionStorage.setItem('jerun', 'running');
     const isOld = r => { const a = N(r.getAttribute('aria-label')); return a.includes(subj) && a.includes(oldPv); };
     const isNew = r => { const a = N(r.getAttribute('aria-label')); return a.includes(subj) && a.includes(newPv); };
     let sc = rows()[0]; while (sc && !(sc.scrollHeight > sc.clientHeight + 20 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
-    if (!sc) { stop(n.id, 'no drafts list'); break; }
+    if (!sc || sc.clientHeight < 50) { stop(n.id, 'drafts list not visible'); break; }
     sc.scrollTop = 0; await sleep(800);
     let row = null, already = false, last = -1;
     for (let i = 0; i < 250; i++) {

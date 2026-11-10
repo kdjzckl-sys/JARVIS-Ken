@@ -158,8 +158,14 @@
  },
  {
   "id": "liam-coohill",
-  "line": "Covering banking-as-a-service and tech-enabled banks alongside Western US small and mid-cap banks at Raymond James puts fintech and traditional lending on one coverage list.",
-  "note": ""
+  "line": "Five years covering Western small and mid-cap banks and banking-as-a-service names at Raymond James before joining Hovde in July puts fintech and traditional lending on one resume.",
+  "note": "",
+  "jarvis_edits": [
+   {
+    "from": "Covering banking-as-a-service and tech-enabled banks alongside Western US small and mid-cap banks at Raymond James puts fintech and traditional lending on one coverage list.",
+    "why": "line omitted Hovde, read as contradicting the subject"
+   }
+  ]
  },
  {
   "id": "matthew-burns",
@@ -224,4 +230,32 @@
  },
  {
   "id": "sander-gerber",
-  "line": "Making markets in 
+  "line": "Making markets in options on the AMEX and later developing the Gerber Statistic, which Markowitz accepted as complementary to his own work, runs from the floor to portfolio theory.",
+  "note": ""
+ },
+ {
+  "id": "shelly-brown",
+  "line": "You took on the Chief Strategy Officer role at MIAX and the CEO seat at MIAX Futures in 2025, which means living with the strategy you write.",
+  "note": ""
+ },
+ {
+  "id": "stephen-liberatore",
+  "line": "Assessing material ESG considerations on nuclear financing, the subject of your FIASI panel, is one of the most concrete ESG problems in fixed income I've seen.",
+  "note": "His title is printed differently by two sources, so it is left out. The conference date in the old opener is not in the evidence and was dropped."
+ },
+ {
+  "id": "trey-valentine",
+  "line": "Four years of Buena Vista basketball, a 2022 degree and already a VP in institutional sales at Northland caught my eye, since I play too.",
+  "note": ""
+ },
+ {
+  "id": "tyler-jaglowski",
+  "line": "Trading and analyzing fixed income in one seat at Becker, after credit trading at a specialty fixed income firm, keeps the trade and the research in the same head.",
+  "note": ""
+ },
+ {
+  "id": "william-collopy",
+  "line": "An internal investment consultant seat at Allianz Global Investors followed by research at Lisanti Capital Growth and now Royce is a route into small-cap research I hadn't considered.",
+  "note": ""
+ }
+]

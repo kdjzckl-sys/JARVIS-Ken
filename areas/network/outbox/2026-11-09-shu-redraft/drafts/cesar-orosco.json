@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "cesar_orosco@vanguard.com",
  "subject": "Machine learning in simulated portfolios",
- "body": "Hi Cesar,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. I read your Vanguard piece on machine learning and alpha, and the finding that the models consistently added value in simulated portfolios is the part I keep thinking about.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
+ "body": "Hi Cesar,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. I read your Vanguard piece on machine learning and alpha, and the finding that the models consistently added value in simulated portfolios stood out to me.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Vanguard ML alpha simulated-portfolio finding",
  "evidence": "\"consistently added value in simulated portfolios\"; byline \"Cesar Orosco, CFA Head of Alpha Equity Investments, Vanguard Quantitative Equity Group\"",
@@ -31,6 +31,10 @@
  "line_note": "",
  "style": "oct20-brief/desk",
  "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
   {
    "at": "2026-11-10",
    "what": "restyled to Oct 20 brief shape (desk closer)"

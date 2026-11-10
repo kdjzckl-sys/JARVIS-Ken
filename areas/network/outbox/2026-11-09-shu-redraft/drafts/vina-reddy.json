@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "vina.reddy@blackrock.com",
  "subject": "Seton Hall '17 to BlackRock",
- "body": "Hi Vina,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Your place on the Women in Wealth workshop at our Capital Markets Colloquium, as a 2017 alum now on BlackRock's COO team in US Wealth Advisory, caught my attention.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
+ "body": "Hi Vina,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Your Women in Wealth workshop at our Capital Markets Colloquium, as a 2017 alum now on BlackRock's COO team in US Wealth Advisory, stood out to me.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "SHU '17 on colloquium panel, now at BlackRock",
  "evidence": "Vina Reddy is an Associate at BlackRock on the COO team in US Wealth Advisory. / Vina Reddy '17 ... Workshop III ... Women in Wealth: Your Career, Your Story, Your Path?",
@@ -31,6 +31,10 @@
  "line_note": "Shared school is carried by the word our because Seton Hall is banned in the line. The colloquium year is not in evidence, so none is given.",
  "style": "oct20-brief/desk",
  "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
   {
    "at": "2026-11-10",
    "what": "restyled to Oct 20 brief shape (desk closer)"

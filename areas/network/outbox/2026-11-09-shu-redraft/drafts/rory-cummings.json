@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "rory.cummings@pgim.com",
  "subject": "Seton Hall finance to PGIM multi-asset",
- "body": "Hi Rory,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. A finance degree from my school, then client relations for institutional clients, then portfolio manager at PGIM is a path I haven't seen often.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
+ "body": "Hi Rory,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. A finance degree from here, then client relations for institutional clients, then portfolio manager at PGIM is a path I haven't seen often.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Seton Hall finance grad who went from client relations to portfolio manager",
  "evidence": "Prior to his current role, Rory served as a Client Relations Specialist covering a variety of institutional clients. He earned a BA in finance from Seton Hall University",
@@ -31,6 +31,10 @@
  "line_note": "",
  "style": "oct20-brief/desk",
  "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
   {
    "at": "2026-11-10",
    "what": "restyled to Oct 20 brief shape (desk closer)"

@@ -10,7 +10,7 @@
  "email_evidence_url": "https://craig-hallum.com/research/",
  "guessed_address": "",
  "subject": "Associate analyst under Craig-Hallum's CEO",
- "body": "Hi Matthew,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Covering consumer and industrial names as the associate to Steve Dyer, who runs Craig-Hallum and still works in equity research, means learning the job from the top.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
+ "body": "Hi Matthew,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Working as an associate analyst on consumer and industrial names at Craig-Hallum, where the CEO still does equity research himself, sounds like a rare place to learn the job.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Associate on the coverage of CEO Steve Dyer, who still does research",
  "evidence": "Steve became CEO of Craig-Hallum in 2020 after more than 15 years as a senior research analyst with the firm. He brings a hands-on, research-driven perspective to leadership and remains actively involved in equity research.",
@@ -31,6 +31,10 @@
  "line_note": "The evidence describes Steve Dyer, not Raab. His place on Dyer's coverage comes from the hook and seat only.",
  "style": "oct20-brief/desk",
  "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
   {
    "at": "2026-11-10",
    "what": "restyled to Oct 20 brief shape (desk closer)"

@@ -1,13 +1,12 @@
 # Gate report, 2026-11-09 SHU redraft
 
-209 draft files, 21 skipped by research, 178 pass every gate, 10 held for a fix.
+209 draft files, 21 skipped by research, 179 pass every gate, 9 held for a fix.
 
 ## Held (fix, then re-run assemble.py)
 
 | id | problems |
 |---|---|
 | annie-seelaus | stale seat: current seat not confirmed first-party; held out of Outlook until it is |
-| cesar-orosco | slop lexicon: lingering_attention: 'the part I keep thinking about' |
 | devin-fitzgerald | no quoted evidence / url; stale seat: current seat not confirmed first-party; held out of Outlook until it is |
 | helene-sing | stale seat: current seat not confirmed first-party; held out of Outlook until it is |
 | matthew-mcneilly | stale seat: current seat not confirmed first-party; held out of Outlook until it is |

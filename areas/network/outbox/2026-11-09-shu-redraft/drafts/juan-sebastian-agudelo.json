@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "jagudelo@corespaces.com",
  "subject": "Seton Hall to Columbia to Core Spaces",
- "body": "Hi Juan,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Finance and economics at my school, a Columbia MBA, PGIM and then institutional capital raising at Core Spaces is an alumni path I want to trace step by step.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
+ "body": "Hi Juan,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Finance and economics here, then a Columbia MBA, PGIM and now institutional capital raising at Core Spaces is an alumni path I want to understand step by step.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Seton Hall Finance to Columbia MBA to PGIM to Core Spaces",
  "evidence": "\"Juan earned a B.S. in Finance and Economics from Seton Hall University and an MBA from Columbia Business School.\"",
@@ -31,6 +31,10 @@
  "line_note": "",
  "style": "oct20-brief/desk",
  "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
   {
    "at": "2026-11-10",
    "what": "restyled to Oct 20 brief shape (desk closer)"
