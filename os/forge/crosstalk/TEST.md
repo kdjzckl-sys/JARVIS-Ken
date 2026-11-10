@@ -10,10 +10,22 @@
 | Gate | Bytes | Verdict |
 |---|---|---|
 | Gate 1 (`os/forge/audits/2026-11-10-crosstalk.md`) | `ff64443b` | SHIP, 7 P3s (C-1..C-7) |
-| Gate 2 (`REGATE-1-BRIEF.md` -> `os/forge/audits/2026-11-10-crosstalk-gate2.md`) | `aa32a3c5` | dispatched 11-10 |
+| Gate 2 (`os/forge/audits/2026-11-10-crosstalk-gate2.md`) | `aa32a3c5` | **SHIP**: 0 P0/P1/P2, 2 P3s (C2-1, C2-2). ANVIL verified the pins and that the live audit_gate clears |
 
-Until gate 2 says SHIP, `serve` refuses the current bytes, because gate 1's pins no longer match. That is the safe
-direction.
+`serve` now clears both gates on `aa32a3c5`: the ratified decision (class B) and gate 2's SHIP.
+
+After gate 2, landed with no `server.py` change:
+- **C2-2:** `test_c2_junk_posts_never_use_the_real_buckets`, plus x78 and x79, both CAUGHT with a passing control.
+- The harness now prints the sha256 of the bytes it mutates.
+- **C2-1 part 1:** the README documents the revocation line.
+- `test_serve_refuses_without_every_gate` now uses an empty audits dir as well as an empty root, so it no longer reads
+  live repo state.
+
+Tests: 91/91 (test file `496dd12a`, mutants `8196a715`).
+
+Held for the next `server.py` batch, which will need a gate 3:
+- C2-1 part 2, a forgiving revocation matcher;
+- an audit line when the CR/LF guard fires.
 
 ## Results on aa32a3c5
 | Check | Result |

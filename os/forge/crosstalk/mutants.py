@@ -125,6 +125,9 @@ MUTANTS = [
     ("x75", "C-6 revocation ignored", 'if re.search(r"^crosstalk-ratification: revoked$", text, re.M):', "if False:"),
     ("x76", "C-7 redirect prefix match", "REDIRECT_RX.fullmatch(uri)", "REDIRECT_RX.match(uri)"),
     ("x77", "C-7 CR/LF headers let through", r'if any("\r" in str(v) or "\n" in str(v) for v in (extra or {}).values()):', "if False:"),
+    # ultron gate 2 C2-2
+    ("x78", "C-2 consent bucket shared", '"oauth" if oa.has_consent(form.get("consent")) else "oauth_bad"', '"oauth"'),
+    ("x79", "C-2 malformed token form charged to the real bucket", 'if self._limited("token_bad"):', 'if self._limited("token"):'),
 ]
 
 
@@ -155,6 +158,10 @@ def main(argv: list[str]) -> int:
     try:
         d = stage(tmp)
         src = (HERE / "server.py").read_text(encoding="utf-8")
+        # ultron gate 2: say which bytes were mutated, so a log proves what it ran on
+        import hashlib
+        print(f"bytes: server.py {hashlib.sha256((HERE / 'server.py').read_bytes()).hexdigest()} "
+              f"test_server.py {hashlib.sha256((HERE / 'test_server.py').read_bytes()).hexdigest()}", flush=True)
         rc, why = run_suite(d)
         print(f"control: {'PASS' if rc == 0 else 'FAIL ' + why}", flush=True)
         if rc != 0:

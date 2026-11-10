@@ -1,6 +1,20 @@
-# SHU Outlook redraft, 2026-11-09 (status: loading into Drafts; nothing sends)
+# SHU Outlook redraft, 2026-11-09 (status 2026-11-10: restyled to the Oct 20 shape, syncing into Drafts; nothing sends)
 
 Kenneth, 2026-11-09: "draft all the s&t recruiting workbook people on my outlook and redo the drafts already there, do research on the people before drafting the email."
+
+Kenneth, 2026-11-10: "sync drafts, the ones I already sent please dont draft them on my outlook email and i want them to be like the emails i sent out for the oct 20 event but keep it brief"
+
+## 2026-11-10 restyle (read this first; the sections below describe the 11-09 build)
+
+- **Already emailed, never drafted.** Mailbox truth, not the CRM (the CRM still shows these as `cold` with no `last_touch`): every SHU Sent Items message 09-15 to 11-09 (191) checked against `to` / `guessed_address`; Gmail sent is empty for 120 days. Skipped with `skip_reason` "already emailed": Jodie Gunzberg (11-04), Chris Droussiotis (11-04, Unity advisor email), Larry Tabb and Lauren Steiner (10-22), and the four follow-ups whose first email went 10-22 (Laurie McMullen, Matthew Raskin, Michael Gormally, Michael Perilli). None was in Outlook. The CRM `last_touch` for these is still blank: OUTCRY's to fix.
+- **Shape** (from his Sent Items "Betting odds and beer sales" + "811 tickets", 10-20): `Hi <First>,` / identity line + ONE plain statement about them / call ask + closer / `Best,` `Kenneth`. About 65 words. No question in the body, no Mon/Wed/Fri, no signature block.
+- **How it is built:** `restyle.py`. Four agents wrote one line per person from that person's own `hook` / `evidence` only (`restyle/BRIEF.md`, `restyle/lines-*.json`, each agent note copied to the draft's `line_note`). The identity line, ask and closer rotate through his own wordings, and colleagues at one firm always get different ones. The pre-restyle body is kept in each draft's `body_v1`. Hand fixes: `setline.py` (line) and `fix.py subject` (subject), both logged.
+- **Closer:** the founder line ("I'm also a founder myself, working toward sustainable income now and building companies down the road...") is swapped for a desk line ("I'm working toward a seat on a markets desk, so your perspective would mean a lot."). To use his exact founder line: `py -3 restyle.py build --closer founder`, `py -3 assemble.py`, then re-sync.
+- **Gate:** `assemble.py` now expects `Best,\nKenneth`, 35-90 words, and judges sameness on the line about the person (identity / ask / closer repeat by design). v1 gate kept as `assemble.v1.py`. 179 pass, 9 held (unconfirmed seats, unchanged), 21 skipped.
+- **Outlook sync:** the 58 drafts already in Outlook are rewritten IN PLACE (`editor.js`: Drafts-list row click, body replaced, Outlook's own "Draft saved", record in `edited.jsonl`); the other 121 load as new drafts (`loader.js`, record in `loaded.jsonl`). The editor runs in a fixed 1400x900 iframe because a small or minimized window puts Outlook in single-pane mode, where an open draft hides the list. Outlook's CSP blocks fetching the queue from localhost, so queues are pasted with a count + character check.
+- **Subjects changed** because the new body no longer asks a question, or the subject named something the evidence didn't back: Owen Engbretson, Christopher Gerne (both already in Outlook: subject still to change there), Edward Zychowicz, Robert Teeter, Beck Pierce, Stephen Liberatore, Jordan Rosenhouse (evidence shows three PGIM seats, not four), Reha Tutuncu, Michael Chizmar (CooperNeff not in evidence), Pavel Vaynshtok (Florham Park not in evidence), Mayank Saxena ("After the panel" implied he attended).
+- **Lines that rest on thin evidence** (agent notes, in each `line_note`): read before sending, notably Matthew Raab (evidence is about his CEO; line now claims only that), Gareth Davies / Molly Kramer / Richard Zobkiw (FINRA dates only), Robert Torres (signature block only), Amy Reichard, Helene Sing (held), Kevin McPartland and Joseph Saluzzi (fetch-tool summaries).
+- **Scorer gap, not a draft problem:** `os/career/outreach/cli.py` does not recognize "I'd love to get on the phone ... to hear more" as an ask and scores it "no ask detected". The phrasing is Kenneth's own.
 
 **Nothing sends.** Drafts land in kenneth.lionel@student.shu.edu Drafts through Outlook web's own compose + autosave. Kenneth sends each by hand.
 
@@ -44,6 +58,8 @@ Each redone person now has TWO drafts in Outlook: the old one (dated 10-14 to 10
 - **36 confirmed in Drafts** (mailbox count matches `loaded.jsonl`), newest Kimberly Unger, 2026-11-09 18:51.
 - **The laptop slept on battery overnight (Modern Standby until 08:35) and Outlook web signed out**, which stopped the loader. 151 passing drafts remain to load; the loader resumes from `loaded.jsonl` once Outlook is signed back in.
 
+- **2026-11-10:** all 58 loaded drafts confirmed in Drafts before the restyle; in-place rewrite started 10:25 (`edited.jsonl`), then the 121 new ones load automatically.
+
 ## Files
 
-`roster.json` (who and why), `batches/` (research input + per-batch reports), `drafts/<id>.json` (draft + evidence + score), `gate.md` (gate result), `load-plan.json` / `queue.json` (what loads), `loaded.jsonl` (what is confirmed saved in Outlook), `assemble.py`, `chunk.py`.
+`roster.json` (who and why), `batches/` (research input + per-batch reports), `drafts/<id>.json` (draft + evidence + score + `body_v1` + `line_note`), `gate.md` (gate result), `load-plan.json` / `queue.json` (what loads), `loaded.jsonl` (what is confirmed saved in Outlook), `edited.jsonl` (loaded drafts rewritten in place), `assemble.py` (+ `assemble.v1.py`), `chunk.py`, `restyle.py`, `restyle/` (line-writer brief, inputs, lines), `setline.py`, `fix.py`, `show.py`, `loader.js`, `editor.js`.

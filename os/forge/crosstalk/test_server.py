@@ -992,9 +992,12 @@ class TestGates(Env):
         err = io.StringIO()
         empty = self.tmp / "empty-root"
         (empty / "decisions").mkdir(parents=True)
-        # An empty root, never the live repo: the live repo's decisions/ may hold a ratified crosstalk decision.
+        # An empty root and an empty audits dir, never the live repo: since 11-10 it holds both a ratified crosstalk
+        # decision and a SHIP audit for these bytes.
+        no_audits = self.tmp / "no-audits"
+        no_audits.mkdir()
         with mock.patch.dict(os.environ, {"CROSSTALK_PUBLIC_BASE": ""}), mock.patch.object(S, "REPO_ROOT", empty), \
-                contextlib.redirect_stderr(err):
+                mock.patch.object(S, "AUDIT_DIR", no_audits), contextlib.redirect_stderr(err):
             self.assertEqual(S.cmd_serve(), 3)
         text = err.getvalue()
         self.assertIn("not ratified", text)
@@ -1097,6 +1100,23 @@ class TestGate1Fixes(Env):
         for _ in range(25):  # an unknown client id: charged to oauth_bad
             self.req("GET", "/oauth/authorize?" + urlencode(self.auth_query(client_id="junk")))
         self.assertEqual(self.req("GET", "/oauth/authorize?" + urlencode(self.auth_query()))[0], 200)
+
+    def test_c2_junk_posts_never_use_the_real_buckets(self):
+        # ultron gate 2 C2-2: the other two bucket choices, POST authorize's has_consent and a malformed token form.
+        hdr = {"Content-Type": "application/x-www-form-urlencoded"}
+        for _ in range(25):  # no parked consent: charged to oauth_bad
+            self.req("POST", "/oauth/authorize", urlencode({"consent": "nope", "action": "approve", "code": "x"}), hdr)
+        consent = self.oa.begin(self.auth_query())
+        st, _, _ = self.req("POST", "/oauth/authorize",
+                            urlencode({"consent": consent, "action": "approve", "code": self.oa.mint_pairing()}), hdr)
+        self.assertEqual(st, 302)
+        loc = self.oa.finish({"consent": self.oa.begin(self.auth_query()), "action": "approve",
+                              "code": self.oa.mint_pairing()})
+        _, t = self.exchange(self.oa, parse_qs(urlsplit(loc).query)["code"][0])
+        for _ in range(25):  # a duplicated parameter: charged to token_bad
+            self.req("POST", "/oauth/token", "grant_type=a&grant_type=b", hdr)
+        st, _, body = self.req("POST", "/oauth/token", self.c2_token_form(refresh_token=t["refresh_token"]), hdr)
+        self.assertEqual(st, 200, body)
 
     def test_c7_header_values_never_carry_cr_or_lf(self):
         import socket

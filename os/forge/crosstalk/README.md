@@ -123,5 +123,15 @@ gates.
    - Restart `serve`.
    - In Muse: "ask ChatGPT through the relay: ...", then a minute later "read relay messages".
 
+**Revoking the decision (ultron gate 2 C2-1).** `decisions/` is append-only, so to un-ratify the relay the kernel writes a
+new `decisions/*crosstalk*.md` holding this exact line, on its own line, with nothing else on it (no bullet, bold,
+backticks or trailing space):
+```
+crosstalk-ratification: revoked
+```
+It takes effect at the next `serve` start. After writing it, run `server.py check` and confirm it prints `ratified    : NO`.
+For an immediate stop, use `kill`, which is checked on every request. The matcher is exact today. A forgiving one waits
+for the next code batch and gate.
+
 **Off:** `server.py kill` (or the Muse bridge's `kill`), then take the 8443 Funnel down. `revoke` disconnects ChatGPT
 only. `rotate-client` also changes its secret.
