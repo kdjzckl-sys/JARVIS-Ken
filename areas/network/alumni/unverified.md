@@ -2737,3 +2737,9 @@ Note: the Alumni Leaders entry "Brian Fitzpatrick, M.B.A. '03, President and CEO
 - **New near-misses:** none. Every Seton Hall hit in 3,062 brochures either cleared the gate or was a non-alumnus.
 - **Exclusions, logged so nobody re-derives them:** Dr. Park (CityMD founder, in the Ascend Partners 2B) is on the board of the Hackensack Meridian School of Medicine at Seton Hall. That's a board seat, not a degree. Scott Fullman (Revere Wealth) is a Seton Hall adjunct, not an alum (already excluded 11-01).
 - **Veins closed this run:** small NY RIAs (≤8 branches) in Manhattan, Brooklyn, Westchester, Nassau/Suffolk and Staten Island, 2,624 firms. Small CT RIAs in Greenwich, Stamford and Westport/Darien, plus small NJ RIAs outside the 11-07 radius, 817 firms. **Don't re-sweep either set before spring 2027 filings (ADV annual amendments land by 3/31).** Next untested door: mid-size firms (9-50 branches) in NJ/NY. Their 2B bundles are rarer, so expect a lower yield.
+
+## 2026-11-10 (11-09 slot): pirate daily pass (mid-size NJ/NY/CT + PA/Hudson Valley/outer-CT/FL small-RIA ADV sweep)
+
+- **New near-misses: none.** 983 firms, 1,105 brochures, one "Seton Hall" string.
+- **Exclusion, logged so nobody re-derives it:** Stephen Gagliardi (Greenline Wealth Management, Boca Raton, FL; firm CRD 298397; brochure https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1040193) attended **Seton Hall Prep** 2007-2011, the high school. His college is Saint Joseph's. **Not an alumnus.** Don't promote him.
+- **Veins closed this run:** IAPD mid-size (9-60 branches) NJ/NY/CT, 82 firms. Small IAPD (8 or fewer branches) in Philadelphia/Main Line/Bucks/Lehigh, Rockland/Orange/Dutchess NY, New Canaan/Fairfield/New Haven CT, and Boca/Palm Beach/Jupiter/Naples FL, 901 firms. **Don't re-sweep any IAPD set before the spring 2027 ADV amendments.**

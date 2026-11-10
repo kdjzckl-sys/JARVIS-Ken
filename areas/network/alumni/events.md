@@ -3052,3 +3052,27 @@ at risk: (1) the send verb; (2) the spring calendar is unconfirmed with the fund
 ```
 
 Weekday: 2027-02-18 is a Thursday (checked by script).
+
+## 2026-11-10 (11-09 slot): THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb (0 sent), and the spring calendar is now a one-day problem:** DI goes Wed 11-11 and names Thu 2-04, and the fund hasn't confirmed Feb 4, 11 or 18. This pass filled the last two open spring seats (DN, DO). No fall event is short on asks.
+
+```
+### Spring Zoom 3 — 2027-02-11 (Thu), 6pm ET   [UPDATED 2026-11-10]
+6:00pm ET: Vecchio (DJ, email, send Mon 11-16)   [UNCHANGED]
+6:45pm ET: Leanza (DK, email, send Tue 11-17)   [UNCHANGED]
+7:30pm ET: Nguyen, ex-Dreyfus fixed income PM, FSP manager oversight (DN, LinkedIn 288/300, send Fri 11-20)   [NEW: first claim used]
+status: all three seats asked. at risk: (1) the send verb; (2) the date is unconfirmed with the fund
+
+### Spring Zoom 4 — 2027-02-18 (Thu), 6pm ET   [UPDATED 2026-11-10]
+6:00pm ET: Sweeney (DL, email, send Wed 11-18)   [UNCHANGED]
+6:45pm ET: Fliegel (DM, LinkedIn, send Thu 11-19)   [UNCHANGED]
+7:30pm ET: Keller '13, Keller Wealth Management founder, Morristown (DO, email, send Mon 11-23)   [NEW]
+status: all three seats asked. at risk: (1) the send verb; (2) the date is unconfirmed with the fund
+
+### Spring Zoom 2 (2-04), Zoom evenings A / B / C, B overflow 12-08, Spring Zoom (O'Brien) 1-28   [UNCHANGED from 11-08]
+```
+
+**Spring capacity is now fully asked:** Feb 4 (Mortensen HELD, Cipriano, overflow), Feb 11 (3 of 3), Feb 18 (3 of 3). A yes beyond capacity goes to a Spring Zoom 5 only after the fund confirms Feb 4-18. Don't open a fifth unconfirmed Thursday.
+
+Weekdays: Thu 2027-02-11 and Thu 2027-02-18 (checked by script).
