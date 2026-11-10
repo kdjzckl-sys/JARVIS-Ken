@@ -9,7 +9,7 @@
  "email_status": "verified",
  "email_evidence_url": "https://hudsonedgeip.com/christopher-gerne",
  "guessed_address": "",
- "subject": "One credit question for Hudson Edge",
+ "subject": "Short Duration at Hudson Edge",
  "body": "Hi Chris,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Owning security selection, credit research and trade execution in one seat on Hudson Edge's Short Duration strategy is a wider job than most PM roles I've read about.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "One seat covering credit research and trade execution",
@@ -34,7 +34,8 @@
   {
    "at": "2026-11-10",
    "what": "restyled to Oct 20 brief shape (desk closer)"
-  }
+  },
+  "subject 'One credit question for Hudson Edge' -> 'Short Duration at Hudson Edge'"
  ],
  "body_v1": "Hi Chris,\n\nOn the Short Duration strategy at Hudson Edge, you pick the credits, do the research and handle the trading yourself. When a bond looks cheap on credit but the market for it is thin, which call wins?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a fixed income desk. Could we talk by phone on a Monday or Wednesday? I'll work around your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "line_note": "",

@@ -36,8 +36,14 @@
  },
  {
   "id": "cathleen-c-mack",
-  "line": "A physics degree from the same school, then 15 years in business risk management at UBS before Solomon Partners, is a path into compliance I haven't seen before.",
-  "note": "Shared school is written as the same school because Seton Hall is banned in the line. The conflict clearance and onboarding detail in the old opener is not in evidence and was dropped."
+  "line": "A physics degree from here, then 15 years in business risk management at UBS before Solomon Partners, is a path into compliance I haven't seen before.",
+  "note": "Shared school is written as the same school because Seton Hall is banned in the line. The conflict clearance and onboarding detail in the old opener is not in evidence and was dropped.",
+  "jarvis_edits": [
+   {
+    "from": "A physics degree from the same school, then 15 years in business risk management at UBS before Solomon Partners, is a path into compliance I haven't seen before.",
+    "why": "the same school read stiff"
+   }
+  ]
  },
  {
   "id": "christine-cappabianca",

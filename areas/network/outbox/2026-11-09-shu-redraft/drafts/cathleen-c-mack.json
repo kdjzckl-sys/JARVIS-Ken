@@ -10,7 +10,7 @@
  "email_evidence_url": "https://solomonpartners.com/people/cathleen-c-mack/",
  "guessed_address": "",
  "subject": "Seton Hall physics to compliance",
- "body": "Hi Cathleen,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. A physics degree from the same school, then 15 years in business risk management at UBS before Solomon Partners, is a path into compliance I haven't seen before.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
+ "body": "Hi Cathleen,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. A physics degree from here, then 15 years in business risk management at UBS before Solomon Partners, is a path into compliance I haven't seen before.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "SHU physics BS, then 15 years of conflict clearance at UBS",
  "evidence": "\"Cathleen holds a BS in physics from Seton Hall University.\" / \"Cathleen joined from UBS Securities LLC, where she served as Executive Director in business risk management for 15 years.\"",
@@ -31,6 +31,10 @@
  "line_note": "Shared school is written as the same school because Seton Hall is banned in the line. The conflict clearance and onboarding detail in the old opener is not in evidence and was dropped.",
  "style": "oct20-brief/desk",
  "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
   {
    "at": "2026-11-10",
    "what": "restyled to Oct 20 brief shape (desk closer)"

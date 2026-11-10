@@ -9,7 +9,7 @@
  "email_status": "unverified",
  "email_evidence_url": "",
  "guessed_address": "stephen.liberatore@nuveen.com",
- "subject": "FIASI nuclear financing panel question",
+ "subject": "FIASI nuclear financing panel",
  "body": "Hi Stephen,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Assessing material ESG considerations on nuclear financing, the subject of your FIASI panel, is one of the most concrete ESG problems in fixed income I've seen.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "panelist on nuclear financing ESG assessment",
@@ -34,6 +34,7 @@
   {
    "at": "2026-11-10",
    "what": "restyled to Oct 20 brief shape (desk closer)"
-  }
+  },
+  "subject 'FIASI nuclear financing panel question' -> 'FIASI nuclear financing panel'"
  ]
 }

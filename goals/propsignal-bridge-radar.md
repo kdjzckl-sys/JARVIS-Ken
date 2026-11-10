@@ -1062,6 +1062,20 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       choice (widen curated `PRIVATE_BRIDGE` with named lenders / wait for several more days before re-testing /
       licensed data vendor). No file touched, no network call, no commit this pass. Stopping here per
       instruction: this is the first unchecked objective and it is blocked on something only Kenneth can do.
+      **RE-CHECKED 2026-11-10 (stark):** lessons ledgers re-confirmed absent (`bin/loops/lessons/`
+      directory listing — neither `propsignal-bridge-radar.md` nor `stark-content.md` present), nothing to
+      apply. Pre-flight clear: RAM 3616 MB free (floor 1500, ok), C: ~9.57 GB free, well clear. `DECISIONS.md`
+      tail re-read in full — still ends at R3 (2026-11-02), no new entry answering the three-way lender-list
+      question. Worktree confirmed clean at `ff48042` on `feat/bridge-radar`; main checkout confirmed via
+      `git branch --show-current` still on `goal/2026-10-28-masterpiece`, untouched. Two calendar days have
+      passed since the 2026-11-08 full-parity sweep — still short of the "several more days" bar that pass's
+      own stopping rule set before another live window is worth testing on its own merits, and the 2026-11-07
+      diagnostic already isolated lender-clause scarcity (not timing or sample size) as the binding constraint,
+      so re-paging today would not be a meaningful new test. Did not touch any file under the worktree, did
+      not touch the network, did not start the Coverage report script. **Item stays unchecked, genuinely
+      blocked on Kenneth** — same unresolved three-way choice. No file touched, no network call, no commit
+      this pass. Stopping here per instruction: the first unchecked objective is blocked on something only
+      Kenneth can do.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
