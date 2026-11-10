@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "gimeneza@bellehaven.com",
  "subject": "Belle Haven intern to credit research",
- "body": "Hi Andres,\n\nYou started as an intern at Belle Haven, moved through Trading Operations, and now cover credit on the research team. What did the operations seat teach you about a bond that analysts who skipped it tend to miss?\n\nI'm a sophomore at Seton Hall in Mathematical Finance and I want to start on a bond or credit desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Andres,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. The Trading Operations stop between your Belle Haven internship and credit research is the part of your path I most want to ask about.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Intern to trading operations to credit research",
  "evidence": "\"served on the Trading Operations team and previously interned at Belle Haven.\"",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Andres,\n\nYou started as an intern at Belle Haven, moved through Trading Operations, and now cover credit on the research team. What did the operations seat teach you about a bond that analysts who skipped it tend to miss?\n\nI'm a sophomore at Seton Hall in Mathematical Finance and I want to start on a bond or credit desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

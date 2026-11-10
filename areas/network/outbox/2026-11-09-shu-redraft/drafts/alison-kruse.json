@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "alison.kruse@bofa.com",
  "subject": "HSBC Sustainable Bonds to Bank of America",
- "body": "Hi Alison,\n\nYou led HSBC's Sustainable Bonds effort for the Americas and moved to Bank of America in 2021. What did running a product from capital markets teach you that you could not have learned in a single desk seat?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a markets desk. Could we find a Monday, Wednesday or Friday for a call? I will work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Alison,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Sustainable bonds are a market I've only read about, so leading HSBC's Sustainable Bonds effort for the Americas is the part of your background that stood out.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "HSBC capital markets to leading its Sustainable Bonds Americas effort",
  "evidence": "\"leading HSBC's Sustainable Bonds effort for the Americas\"; \"before joining Bank of America in 2021\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Alison,\n\nYou led HSBC's Sustainable Bonds effort for the Americas and moved to Bank of America in 2021. What did running a product from capital markets teach you that you could not have learned in a single desk seat?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a markets desk. Could we find a Monday, Wednesday or Friday for a call? I will work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

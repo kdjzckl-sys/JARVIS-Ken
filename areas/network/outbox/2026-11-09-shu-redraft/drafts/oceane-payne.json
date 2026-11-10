@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "opayne@blaylockvan.com",
  "subject": "Municipal underwriting at a firm your size",
- "body": "Hi Océane,\n\nBlaylock Van came out of a merger of Blaylock & Co. and Robert Van Securities, and today it adds municipal underwriting, sales and trading to a small New York shop that sits next to much bigger banks in a syndicate. What does an issuer get from a team your size that a bulge bracket desk can't give? I'm a Seton Hall sophomore in Mathematical Finance hoping to start on a bond or trading desk. Could we speak on a Monday, Wednesday or Friday that fits your schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Océane,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Blaylock Van adding municipal banking, underwriting, and sales and trading as a small firm working alongside the big banks is the part of munis I most want to ask about.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Small-firm muni underwriting next to big banks",
  "evidence": "adding new municipal banking, underwriting, sales & trading capabilities",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Océane,\n\nBlaylock Van came out of a merger of Blaylock & Co. and Robert Van Securities, and today it adds municipal underwriting, sales and trading to a small New York shop that sits next to much bigger banks in a syndicate. What does an issuer get from a team your size that a bulge bracket desk can't give? I'm a Seton Hall sophomore in Mathematical Finance hoping to start on a bond or trading desk. Could we speak on a Monday, Wednesday or Friday that fits your schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Evidence is firm-level only, with nothing on her own role, and her title conflicts (AVP card vs Analyst alt text). The merger and New York details in the old opener were unsupported and dropped.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

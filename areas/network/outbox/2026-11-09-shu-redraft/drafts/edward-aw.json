@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "aw@bessemer.com",
  "subject": "Deutsche Bank quant to Bessemer Trust",
- "body": "Hi Ed,\n\nYou were a quantitative analyst at Deutsche Bank, joined Bessemer in 2004, and now lead quantitative strategies there while teaching as an adjunct at Fordham and Hofstra. What do students most underestimate about moving from a classroom model to a live portfolio?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to work on the quantitative side of markets. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Ed,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Rising from quantitative analyst at Deutsche Bank to head of quantitative strategies at Bessemer, where you have been since 2004, is the climb I most want to ask about.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Deutsche quant now teaching at Fordham and Hofstra",
  "evidence": "Prior to joining Bessemer in 2004, Ed was a quantitative analyst at Deutsche Bank.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Ed,\n\nYou were a quantitative analyst at Deutsche Bank, joined Bessemer in 2004, and now lead quantitative strategies there while teaching as an adjunct at Fordham and Hofstra. What do students most underestimate about moving from a classroom model to a live portfolio?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to work on the quantitative side of markets. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Fordham and Hofstra teaching appears only in the hook and old opener, not the evidence, so it was left out.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

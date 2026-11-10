@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "adukoff@thirdave.com",
  "subject": "Deutsche Bank real estate to Third Avenue",
- "body": "Hi Adam,\n\nYou spent six years in Deutsche Bank's real estate, gaming, lodging and leisure group, then moved to the real estate team at Third Avenue. What did you stop doing once you owned the research instead of advising on the deal?\n\nI'm a sophomore at Seton Hall in Mathematical Finance and I sourced M&A deals in an internship this year. I want to end up on a buy side or equity desk. Would a Wednesday or Friday call suit you? I can move around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Adam,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Six years in Deutsche Bank's real estate, gaming, lodging and leisure group, then deep value research at Third Avenue, is a move I haven't seen many bankers make.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Six years DB real estate banking then deep value buy side",
  "evidence": "\"six years as an analyst and associate for Deutsche Bank's Real Estate, Gaming, Lodging and Leisure\"",
@@ -28,6 +28,13 @@
  "skip": false,
  "skip_reason": "",
  "jarvis_edits": [
-  "body 'and I source M&A deals at an internship now.' -> 'and I sourced M&A deals in an internship this year.'"
- ]
+  "body 'and I source M&A deals at an internship now.' -> 'and I sourced M&A deals in an internship this year.'",
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ],
+ "body_v1": "Hi Adam,\n\nYou spent six years in Deutsche Bank's real estate, gaming, lodging and leisure group, then moved to the real estate team at Third Avenue. What did you stop doing once you owned the research instead of advising on the deal?\n\nI'm a sophomore at Seton Hall in Mathematical Finance and I sourced M&A deals in an internship this year. I want to end up on a buy side or equity desk. Would a Wednesday or Friday call suit you? I can move around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk"
 }

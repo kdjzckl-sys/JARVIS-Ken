@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "sbrown@miaxglobal.com",
  "subject": "MIAX strategy to MIAX Futures CEO",
- "body": "Hi Shelly,\n\nYou ran strategic planning and business development at MIAX from 2011 until November 2025, when you became Chief Strategy Officer and took on the CEO role at MIAX Futures. What did running a business change about how you decide what to build?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I'm drawn to market structure and options trading. Could we talk by phone on a Monday or Wednesday that works for you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Shelly,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. You took on the Chief Strategy Officer role at MIAX and the CEO seat at MIAX Futures in 2025, which means living with the strategy you write.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Moved from strategic planning to CSO and MIAX Futures CEO in 2025",
  "evidence": "Shelly Brown has served as the Company's Executive Vice President, Chief Strategy Officer since November 2025",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Shelly,\n\nYou ran strategic planning and business development at MIAX from 2011 until November 2025, when you became Chief Strategy Officer and took on the CEO role at MIAX Futures. What did running a business change about how you decide what to build?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I'm drawn to market structure and options trading. Could we talk by phone on a Monday or Wednesday that works for you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

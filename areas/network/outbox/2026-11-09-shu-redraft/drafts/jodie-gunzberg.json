@@ -25,6 +25,6 @@
   "notes": "Seat 'Managing Partner' + jodie@ re-verified today on infistrategies.com. Hook text from CRM-recorded cfany.org page (403 today)."
  },
  "same_firm_in_scope": 1,
- "skip": false,
- "skip_reason": ""
+ "skip": true,
+ "skip_reason": "already emailed: SHU Sent 2026-11-04 'Emory math to S&P Dow Jones' to jodie@infistrategies.com"
 }

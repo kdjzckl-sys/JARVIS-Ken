@@ -10,7 +10,7 @@
  "email_evidence_url": "https://cartyco.com/about-us/meet-our-team/",
  "guessed_address": "",
  "subject": "UALR basketball to fixed income sales",
- "body": "Hi Buddy,\n\nYou played basketball on scholarship at UALR, studied health sciences, and then became a consistent top five producer at Crews. That is a long way from the court to a bond desk. What from playing at that level did you end up using in fixed income?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, I play basketball myself, and I want to start on a fixed income desk. Could we talk by phone on a Monday, Wednesday or Friday? I'll work around your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Buddy,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Basketball on scholarship at Arkansas Little Rock, a health sciences degree, and then consistent top five production at Crews is a path into bonds I haven't seen before.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "UALR basketball scholarship to top producer in bonds",
  "evidence": "\"After playing basketball on scholarship at the University of Arkansas Little Rock, Buddy received his BS degree in health sciences and began his successful tenure at Crews and Associates where he was a consistent top 5 producer.\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Buddy,\n\nYou played basketball on scholarship at UALR, studied health sciences, and then became a consistent top five producer at Crews. That is a long way from the court to a bond desk. What from playing at that level did you end up using in fixed income?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, I play basketball myself, and I want to start on a fixed income desk. Could we talk by phone on a Monday, Wednesday or Friday? I'll work around your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

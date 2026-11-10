@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "corey@thinknewfound.com",
  "subject": "Rebalance timing luck in put-spread collars",
- "body": "Hi Corey,\n\nYou titled one post \"The Hidden Cost in Costless Put-Spread Collars: Rebalance Timing Luck.\" When you wrote it, did you expect product issuers to change how they rebalance, or was the goal mainly to make the cost visible?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a systematic or derivatives desk. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Corey,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Your January 2023 post on the hidden cost of rebalance timing luck in costless put-spread collars is one of the few pieces I've seen that questions the costless label.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "His post on rebalance timing luck in costless put-spread collars",
  "evidence": "The Hidden Cost in Costless Put-Spread Collars: Rebalance Timing Luck (January 24, 2023)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Corey,\n\nYou titled one post \"The Hidden Cost in Costless Put-Spread Collars: Rebalance Timing Luck.\" When you wrote it, did you expect product issuers to change how they rebalance, or was the goal mainly to make the cost visible?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a systematic or derivatives desk. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "evidence_url is the blog's author index, not the post itself, so the line names the post's subject without claiming Kenneth read it.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

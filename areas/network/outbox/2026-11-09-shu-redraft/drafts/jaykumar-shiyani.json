@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "jaykumar.shiyani@bbva.com",
  "subject": "From KBRA to BBVA securitization",
- "body": "Hi Jaykumar,\n\nYou moved from securitization analytics at KBRA to BBVA's Securitization Origination team in New York. What does the rating agency's view of a deal change about how you originate one?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to work on a structured products or markets desk.\n\nCould we speak on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Jaykumar,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Moving from securitization analytics at KBRA to BBVA's Securitization Origination team means you have read deals from the rating agency side before originating them.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Rating agency analytics (KBRA) to BBVA securitization origination",
  "evidence": "\"Jaykumar Shiyani, Associate in the Securitization Origination team, comes from KBRA, contributing specialized knowledge in securitization analytics and product execution.\" (CRM capture 2026-10-06; today's fetch returned 403, a search result listed him in a Sept 2025 BBVA release but that was a summary only)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Jaykumar,\n\nYou moved from securitization analytics at KBRA to BBVA's Securitization Origination team in New York. What does the rating agency's view of a deal change about how you originate one?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to work on a structured products or markets desk.\n\nCould we speak on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Evidence is a 10-06 CRM capture. The page returned 403 on the latest fetch.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

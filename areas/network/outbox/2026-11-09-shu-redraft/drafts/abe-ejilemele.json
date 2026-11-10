@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "abe.ejilemele@twosigma.com",
  "subject": "From New Seekers Summit to Two Sigma",
- "body": "Hi Abe,\n\nYou went to Two Sigma's New Seekers Summit as an MIT undergrad, interned on Equities Forecast Management in 2024, then joined full time. What was the first problem on the job that looked nothing like anything from school?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming to start on a quant or trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Abe,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Two Sigma's piece on your path from the New Seekers Summit to an Equities Forecast Management internship to full-time research stuck with me because you described it as smooth.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "MIT undergrad to Summit to full-time quant researcher",
  "evidence": "he joined full-time \"after interning on the Equities Forecast Management team in 2024\"; also quoted: \"The transition felt quite smooth.\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Abe,\n\nYou went to Two Sigma's New Seekers Summit as an MIT undergrad, interned on Equities Forecast Management in 2024, then joined full time. What was the first problem on the job that looked nothing like anything from school?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming to start on a quant or trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

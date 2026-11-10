@@ -10,7 +10,7 @@
  "email_evidence_url": "https://gabelli.com/podcast/power-by-the-hour-a-revolutionary-aviation-agreement/",
  "guessed_address": "",
  "subject": "Your Power by the Hour whitepaper",
- "body": "Hi Michael,\n\nYou wrote a whitepaper inspired by the Power by the Hour model in aviation. What made that agreement worth a full paper rather than a note on one company?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity desk, so the analyst side is where I would learn the most. Could we talk on a Monday, Wednesday or Friday? I'll work around your market hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Michael,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Your whitepaper drawing on the Power by the Hour model is the kind of business model research I want to learn to do myself.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Wrote Power by the Hour whitepaper",
  "evidence": "Michael Burgio (Research Analyst) discusses the \"Power by the Hour\" model that inspired his recent whitepaper. (gabelli.com page dated August 27, 2024)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Michael,\n\nYou wrote a whitepaper inspired by the Power by the Hour model in aviation. What made that agreement worth a full paper rather than a note on one company?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity desk, so the analyst side is where I would learn the most. Could we talk on a Monday, Wednesday or Friday? I'll work around your market hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Role last confirmed August 2024 and the whitepaper dates from then. Worth checking he is still at Gabelli before this goes out.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

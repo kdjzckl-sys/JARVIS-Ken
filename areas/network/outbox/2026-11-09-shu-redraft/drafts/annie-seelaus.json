@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "aseelaus@rseelaus.com",
  "subject": "Analyst development at Seelaus",
- "body": "Hi Annie,\n\nR. Seelaus runs municipal bonds, MBS and ABS sales, credit trading and rates on one floor, and the firm lists analyst development programs. How does an analyst there decide which of those desks to grow into?\n\nI'm a Seton Hall sophomore in Mathematical Finance, looking to start on a bond sales or trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Annie,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. R. Seelaus running municipal bonds, MBS and ABS, credit trading and rates alongside analyst development programs is what got my attention.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Seelaus desks plus analyst development programs",
  "evidence": "CRM-recorded (retrieved 2026-07-31, rseelaus.com/about): lists municipal bonds, institutional MBS/ABS sales and trading, credit trading, interest rates, plus analyst development programs. NOT re-fetched: rseelaus.com/team and /about returned only the title 'R. Seelaus Website' today (JS-rendered).",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Annie,\n\nR. Seelaus runs municipal bonds, MBS and ABS sales, credit trading and rates on one floor, and the firm lists analyst development programs. How does an analyst there decide which of those desks to grow into?\n\nI'm a Seton Hall sophomore in Mathematical Finance, looking to start on a bond sales or trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Evidence is a July 31 CRM record of rseelaus.com/about, not re-fetched today (JS-rendered page). Desk list and analyst programs are unverified as current, and the line is about the firm, not her.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

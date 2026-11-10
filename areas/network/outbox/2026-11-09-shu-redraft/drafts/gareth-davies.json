@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "gareth.davies@santander.us",
  "subject": "HSBC Securities to Santander in 2024",
- "body": "Hi Gareth,\n\nYour record runs from HSBC Securities in New York to Santander US Capital Markets, where you registered in April 2024. What did you have to relearn when you changed houses, and what carried over unchanged?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a markets desk, and I'm trying to understand how people judge a move like that. Could we talk on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Gareth,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Spending 2016 to 2021 at HSBC Securities and then joining Santander US Capital Markets in 2024 is the change of houses I'm most curious about.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "FINRA: HSBC Securities (2016 to 2021) then Santander US Capital Markets 2024",
  "evidence": "Current employer: Santander US Capital Markets LLC, 437 Madison Avenue; registration start April 2, 2024; previous HSBC Securities (USA) Inc. registered August 22, 2016 to June 9, 2021",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 5,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Gareth,\n\nYour record runs from HSBC Securities in New York to Santander US Capital Markets, where you registered in April 2024. What did you have to relearn when you changed houses, and what carried over unchanged?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a markets desk, and I'm trying to understand how people judge a move like that. Could we talk on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Thin row: FINRA registration dates only, title and desk unconfirmed, so the line stays on the firm change.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "jphilosophos@sidoti.com",
  "subject": "From 2005 desk to running sales",
- "body": "Hi Jason,\n\nYou started at Sidoti in 2005 covering institutional accounts in the Midwest and New York, went to Macquarie, and came back in 2020 to head the sales and marketing teams. What made Sidoti the place to return to?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a sales or trading desk, and a path with a return trip in it is one I rarely see.\n\nWould a Wednesday or Friday call suit you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Jason,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Coming back to lead sales at the firm where you started in 2005 as an institutional salesman covering the Midwest and New York says a lot about Sidoti.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Joined Sidoti 2005 as institutional salesman, Macquarie in between, back 2020 to lead sales",
  "evidence": "\"DIRECTOR OF SALES AND MARKETING\"; \"Jason Philosophos has over 2 decades of experience on Wall Street\"; CRM capture 2026-09-05 of same page: \"He started his career at Sidoti in 2005 as an institutional salesman covering the Midwest and New York.\" Macquarie 2015 and March 2020 return read from fetched page via summarizer, not a verbatim quote.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Jason,\n\nYou started at Sidoti in 2005 covering institutional accounts in the Midwest and New York, went to Macquarie, and came back in 2020 to head the sales and marketing teams. What made Sidoti the place to return to?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a sales or trading desk, and a path with a return trip in it is one I rarely see.\n\nWould a Wednesday or Friday call suit you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "The return to Sidoti comes from the hook and a summarizer read, not a verbatim quote. The line uses the return only, with no return year and no Macquarie.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.pgim.com/us/en/intermediary/about-us/biographies/investments/brent-huggins.html",
  "guessed_address": "",
  "subject": "Energy mezzanine to the Windhill CLO",
- "body": "Hi Brent,\n\nYou originated and underwrote energy mezzanine deals at PGIM, and now you help oversee the Windhill CLO platform and the private credit BDC. Underwriting one loan and structuring a vehicle that holds a whole book of them seem like different skills. What did you have to learn first?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a credit or bond desk. Would a call on a Monday or Friday work? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Brent,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Energy mezzanine first, then helping oversee PGIM's Windhill CLO platform, private credit BDC and fund structuring, is a move from single deals to whole vehicles that stood out.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Energy mezzanine originator to CLO and BDC oversight",
  "evidence": "\"Mr. Huggins helps oversee PGIM's Windhill CLO platform, private credit BDC, and fund structuring.\" \"Prior to this role, he worked in PGIM's Energy Mezzanine business\"",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Brent,\n\nYou originated and underwrote energy mezzanine deals at PGIM, and now you help oversee the Windhill CLO platform and the private credit BDC. Underwriting one loan and structuring a vehicle that holds a whole book of them seem like different skills. What did you have to learn first?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a credit or bond desk. Would a call on a Monday or Friday work? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

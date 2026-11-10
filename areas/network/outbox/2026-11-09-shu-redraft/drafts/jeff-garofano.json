@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "jeff.garofano@ny.frb.org",
  "subject": "Positive funding and the June stablecoin piece",
- "body": "Hi Jeff,\n\nThe Liberty Street piece you co-wrote in June says the synthetic stablecoin design works when funding rates remain positive and stable. From the trading side, how do you tell funding is about to stop being positive, rather than reading it afterward?\n\nI'm a Seton Hall sophomore in Mathematical Finance and want to start on a trading or sales desk, so that desk-level read is what I'm after.\n\nCould we speak on a Monday, Wednesday or Friday? I'll go with whatever fits your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Jeff,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Your Liberty Street piece explaining that synthetic stablecoins earn attractive returns with minimal price exposure while funding rates stay positive and stable made the design click for me.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Co-wrote June 2026 Liberty Street piece on synthetic stablecoins and positive funding",
  "evidence": "\"Jeff Garofano is a capital markets trading associate in the Federal Reserve Bank of New York's Markets Group.\" and \"When funding rates remain positive and stable, this design delivers attractive returns with minimal price exposure\"",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 7,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Jeff,\n\nThe Liberty Street piece you co-wrote in June says the synthetic stablecoin design works when funding rates remain positive and stable. From the trading side, how do you tell funding is about to stop being positive, rather than reading it afterward?\n\nI'm a Seton Hall sophomore in Mathematical Finance and want to start on a trading or sales desk, so that desk-level read is what I'm after.\n\nCould we speak on a Monday, Wednesday or Friday? I'll go with whatever fits your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "ken.dsouza@pgim.com",
  "subject": "Chemical engineering to quant equity",
- "body": "Hi Ken,\n\nYou studied chemical engineering at Georgia Tech, worked at Shaw Industries, then did a Stanford MS and a Chicago MBA before running portfolios at Batterymarch and PGIM. When you moved from engineering to investing, which skill transferred first and which did you have to rebuild?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and PGIM's Newark office is close to campus. I'd like to start on a quant or equity desk. Could we do a call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Ken,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Chemical engineering at Georgia Tech and Shaw Industries are not where I expected a quantitative equity portfolio manager at PGIM to start.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Chemical engineering and Shaw Industries to quant equity PM",
  "evidence": "\"a BS in chemical engineering from the Georgia Institute of Technology\" / \"an MBA from the University of Chicago\"",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Ken,\n\nYou studied chemical engineering at Georgia Tech, worked at Shaw Industries, then did a Stanford MS and a Chicago MBA before running portfolios at Batterymarch and PGIM. When you moved from engineering to investing, which skill transferred first and which did you have to rebuild?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and PGIM's Newark office is close to campus. I'd like to start on a quant or equity desk. Could we do a call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "mtarbox@comptroller.nyc.gov",
  "subject": "Machinists fund to New York City",
- "body": "Hi Monte,\n\nYou ran investments at the Machinists pension fund, then the National Electrical Benefit Fund, then the AFL-CIO Investment Trust, and now you are CIO of the NYC Comptroller's Bureau of Asset Management. How does the job of deciding what to buy change when the people you answer to are a workforce rather than a client list? I'm a sophomore at Seton Hall studying Mathematical Finance and want to work on an asset management or trading desk. Would a call on a Monday, Wednesday or Friday work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Monte,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Investing union pension money at the Machinists National Pension Fund, the National Electrical Benefit Fund and the AFL-CIO Investment Trust is a background built around workers rather than clients.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Union pension funds to NYC CIO",
  "evidence": "He was president of the AFL-CIO Investment Trust Corporation until January 2024; Executive Director, Investments, at the National Electrical Benefit Fund for ten years; chief investment officer of the Machinists National Pension Fund (fetch-tool excerpt of release)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Monte,\n\nYou ran investments at the Machinists pension fund, then the National Electrical Benefit Fund, then the AFL-CIO Investment Trust, and now you are CIO of the NYC Comptroller's Bureau of Asset Management. How does the job of deciding what to buy change when the people you answer to are a workforce rather than a client list? I'm a sophomore at Seton Hall studying Mathematical Finance and want to work on an asset management or trading desk. Would a call on a Monday, Wednesday or Friday work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

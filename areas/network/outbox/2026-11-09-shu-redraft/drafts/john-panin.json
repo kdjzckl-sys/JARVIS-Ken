@@ -10,7 +10,7 @@
  "email_evidence_url": "https://roberts-ryan.com/john-panin/",
  "guessed_address": "",
  "subject": "From floor clerk to NYSE director",
- "body": "Hi John,\n\nYou started as a retail options trader at Cowen, then worked the NYSE floor as a clerk at Harvey, Young & Yurman, a senior clerk at Goldman and a broker at JNK before running NYSE sales and trading at Roberts & Ryan. What did the clerk years teach you about execution that someone starting at a desk would miss?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and I want to start on an equity trading desk. Would you have time for a call on a Monday, Wednesday or Friday? I can work around the market day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi John,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Retail options at Cowen, then clerk and broker roles for Harvey, Young & Yurman, Goldman and JNK on the NYSE floor, is a floor education I can only read about.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Options trader to floor clerk to NYSE director",
  "evidence": "Mr. Panin held numerous roles on the floor of the New York Stock Exchange, including Floor Broker at JNK Securities, Senior Floor Clerk at Goldman Sachs, and Floor Clerk at Harvey, Young & Yurman. Mr. Panin began his career as a Retail Options Trader at Cowen & Company. (CRM verbatim 2026-09-29; page re-fetched 2026-11-09: title 'Director, NYSE Sales & Trading', jp@ prints, roles confirmed)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi John,\n\nYou started as a retail options trader at Cowen, then worked the NYSE floor as a clerk at Harvey, Young & Yurman, a senior clerk at Goldman and a broker at JNK before running NYSE sales and trading at Roberts & Ryan. What did the clerk years teach you about execution that someone starting at a desk would miss?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and I want to start on an equity trading desk. Would you have time for a call on a Monday, Wednesday or Friday? I can work around the market day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

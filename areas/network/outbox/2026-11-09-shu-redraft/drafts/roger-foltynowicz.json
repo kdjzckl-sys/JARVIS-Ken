@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "r-foltynowicz@waterislandcapital.com",
  "subject": "Reds organization to merger arbitrage",
- "body": "Hi Roger,\n\nYou played professional baseball in the Cincinnati Reds organization and worked as a project accountant at Jacobs Engineering before leading merger arbitrage at Water Island. What from playing ball ended up mattering when you size a position?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I play lacrosse and basketball, so the path caught my eye. I'd like to start on an event-driven desk. Could we talk by phone on a Monday or Wednesday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Roger,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Pro baseball in the Cincinnati Reds organization and project accounting at Jacobs Engineering before merger arbitrage at Water Island is as far from the standard route as it gets.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Pro baseball in the Reds organization before merger arbitrage",
  "evidence": "a stint with the Cincinnati Reds organization as a professional baseball player; Project Accountant at Jacobs Engineering; title 'Lead Portfolio Manager'",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Roger,\n\nYou played professional baseball in the Cincinnati Reds organization and worked as a project accountant at Jacobs Engineering before leading merger arbitrage at Water Island. What from playing ball ended up mattering when you size a position?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I play lacrosse and basketball, so the path caught my eye. I'd like to start on an event-driven desk. Could we talk by phone on a Monday or Wednesday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

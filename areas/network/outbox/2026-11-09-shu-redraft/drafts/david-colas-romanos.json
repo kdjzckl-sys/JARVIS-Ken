@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "davidcelestino.colas@bbva.com",
  "subject": "Buy side to equity volatility structuring",
- "body": "Hi David,\n\nYou went from quant research at Santander Asset Management and systematic index funds at CaixaBank Asset Management to leading Equity Volatility Strategies in BBVA's QIS Structuring team. What does a structurer need to know that a fund quant never had to?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a derivatives or systematic desk. Would you have time for a call on a Monday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi David,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. You took buy-side quant work at Santander and CaixaBank Asset Management over to a bank, and now lead equity volatility strategies on BBVA's QIS structuring team.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Buy-side quant who now leads equity vol strategies in QIS",
  "evidence": "David leads the development of Equity Volatility Strategies within BBVA's QIS Structuring team, leveraging his expertise in quantitative finance and data science. (BBVA QIS team page, read 2026-10-06 and recorded in the CRM file; today's fetch returned 403, a search confirmed the same page still lists him as QIS Equity Volatility Structuring, Sr. Associate. The Santander AM and CaixaBank AM path is from the 10-06 read, not re-fetched today.)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi David,\n\nYou went from quant research at Santander Asset Management and systematic index funds at CaixaBank Asset Management to leading Equity Volatility Strategies in BBVA's QIS Structuring team. What does a structurer need to know that a fund quant never had to?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a derivatives or systematic desk. Would you have time for a call on a Monday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Santander AM and CaixaBank AM path is from the 10-06 read, not re-fetched. The BBVA page returned 403 today and only a search confirmed the current title.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

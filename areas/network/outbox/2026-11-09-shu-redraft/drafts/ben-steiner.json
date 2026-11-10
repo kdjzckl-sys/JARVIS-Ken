@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "ben.steiner@blackstone.com",
  "subject": "Model validation for illiquid assets",
- "body": "Hi Ben,\n\nYou have built models for illiquid markets like private debt and real estate, and for liquid ones like managed futures and global macro. What changes about model validation when the asset does not trade every day?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming to start on a quant-leaning desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Ben,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Your range, from model development in private debt and real estate to trading strategies in managed futures and global macro, covers nearly the whole liquidity spectrum.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Illiquid vs liquid model development",
  "evidence": "\"model development in illiquid markets (Private Debt and Real Estate)\" \"to trading strategies in liquid public markets (Equity Long/Short, Absolute Return Fixed Income,\" \"Managed Futures and Global Macro)\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Ben,\n\nYou have built models for illiquid markets like private debt and real estate, and for liquid ones like managed futures and global macro. What changes about model validation when the asset does not trade every day?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming to start on a quant-leaning desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "reid.noch@tdsecurities.com",
  "subject": "Rule 611 and Best X accountability",
- "body": "Hi Reid,\n\nOn TD's Bid Out episode you said brokers could cite many factors to justify Best X and \"aren't really accountable to any standard.\" If Rule 611 goes, what would hold a sales-trader accountable to a client on execution quality?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to start on an equity trading or sales desk. Could we talk by phone on a Wednesday or Friday in the next few weeks? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Reid,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Your point on TD's Bid Out episode that brokers justifying Best X are not really accountable to any standard is the clearest take on execution quality I've come across.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "His Bid Out comment that Best X leaves brokers unaccountable to a standard",
  "evidence": "they aren't really accountable to any standard",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Reid,\n\nOn TD's Bid Out episode you said brokers could cite many factors to justify Best X and \"aren't really accountable to any standard.\" If Rule 611 goes, what would hold a sales-trader accountable to a client on execution quality?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to start on an equity trading or sales desk. Could we talk by phone on a Wednesday or Friday in the next few weeks? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

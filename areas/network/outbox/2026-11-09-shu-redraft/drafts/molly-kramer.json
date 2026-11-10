@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "molly.kramer@santander.us",
  "subject": "Credit Suisse to Santander in 2023",
- "body": "Hi Molly,\n\nYou spent five years at Credit Suisse and then moved to Santander US Capital Markets in 2023. What made that the right moment to leave the place where you started your career? I'm a Seton Hall sophomore studying Mathematical Finance, and I want to start on a capital markets or trading desk. If you have room for a call on a Monday, Wednesday or Friday, I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Molly,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Your 2023 move from Credit Suisse Securities to Santander US Capital Markets is the career decision I'd most like to understand.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Credit Suisse (2018) to Santander (2023), FINRA dates",
  "evidence": "Current employment: SANTANDER US CAPITAL MARKETS LLC, registration begin 9/9/2023; previous: CREDIT SUISSE SECURITIES (USA) LLC, begin 8/6/2018",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 5,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Molly,\n\nYou spent five years at Credit Suisse and then moved to Santander US Capital Markets in 2023. What made that the right moment to leave the place where you started your career? I'm a Seton Hall sophomore studying Mathematical Finance, and I want to start on a capital markets or trading desk. If you have room for a call on a Monday, Wednesday or Friday, I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Thin row: FINRA registration dates only, no title or desk confirmed.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

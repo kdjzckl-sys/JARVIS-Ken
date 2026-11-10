@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "jpruskowski@hennionandwalsh.com",
  "subject": "From BlackRock munis to Hennion & Walsh",
- "body": "Hi James,\n\nYou joined BlackRock when it had roughly 50 employees and rose to head municipal bonds for its institutional and wealth clients, then started 16Rock before landing at Hennion & Walsh. What is the biggest thing you decide differently now than you did at BlackRock's scale?\n\nI'm studying Mathematical Finance at Seton Hall, an easy drive from Parsippany, and I want to start on a bond desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi James,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Joining BlackRock when it had roughly 50 employees and rising over about three decades to head municipal bonds is a front-row seat to a firm being built.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "BlackRock at ~50 employees to head of munis, then 16Rock, then H&W",
  "evidence": "he spent about three decades at BlackRock... joined when the firm had \"roughly 50 employees\" and rose to Managing Director and Head of Municipal Bonds for Institutional and Wealth Management",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi James,\n\nYou joined BlackRock when it had roughly 50 employees and rose to head municipal bonds for its institutional and wealth clients, then started 16Rock before landing at Hennion & Walsh. What is the biggest thing you decide differently now than you did at BlackRock's scale?\n\nI'm studying Mathematical Finance at Seton Hall, an easy drive from Parsippany, and I want to start on a bond desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

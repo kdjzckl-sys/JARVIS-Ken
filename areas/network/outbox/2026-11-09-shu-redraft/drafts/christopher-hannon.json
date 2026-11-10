@@ -1,30 +1,43 @@
 {
-  "id": "christopher-hannon",
-  "name": "Christopher Hannon",
-  "firm": "Roberts & Ryan, Inc.",
-  "seat": "Managing Director, Fixed Income Sales and Trading",
-  "kind": "new",
-  "existing_subject": null,
-  "to": "channon@roberts-ryan.com",
-  "email_status": "verified",
-  "email_evidence_url": "https://roberts-ryan.com/christopher-hannon/",
-  "guessed_address": "",
-  "subject": "History degree to distressed sales",
-  "body": "Hi Christopher,\n\nYou studied history at Fordham and spent your career selling high yield and distressed debt, from Spear, Leeds & Kellogg through R.W. Pressprich. Did the history degree change how you explain a distressed name to a client?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and I want to start on a fixed income desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your trading day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
-  "level": "md_small_firm",
-  "hook": "Fordham history degree, then high yield and distressed sales",
-  "evidence": "graduated from Fordham University with a bachelor's degree in history; \"Managing Director of U.S. High Yield & Distressed Sales at R.W. Pressprich & Co.\"",
-  "evidence_url": "https://roberts-ryan.com/christopher-hannon/",
-  "seat_verified_url": "https://roberts-ryan.com/christopher-hannon/",
-  "retrieved": "2026-11-09",
-  "stale_seat": false,
-  "score": {
-    "mass": 2,
-    "signal": 59,
-    "fatal": false,
-    "notes": "ANCHOR line is the --stdin artifact, ignored"
+ "id": "christopher-hannon",
+ "name": "Christopher Hannon",
+ "firm": "Roberts & Ryan, Inc.",
+ "seat": "Managing Director, Fixed Income Sales and Trading",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "channon@roberts-ryan.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://roberts-ryan.com/christopher-hannon/",
+ "guessed_address": "",
+ "subject": "History degree to distressed sales",
+ "body": "Hi Christopher,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. A Fordham history degree and then managing director of U.S. high yield and distressed sales at R.W. Pressprich is a combination I don't see often in credit.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
+ "level": "md_small_firm",
+ "hook": "Fordham history degree, then high yield and distressed sales",
+ "evidence": "graduated from Fordham University with a bachelor's degree in history; \"Managing Director of U.S. High Yield & Distressed Sales at R.W. Pressprich & Co.\"",
+ "evidence_url": "https://roberts-ryan.com/christopher-hannon/",
+ "seat_verified_url": "https://roberts-ryan.com/christopher-hannon/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 2,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line is the --stdin artifact, ignored"
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": "",
+ "body_v1": "Hi Christopher,\n\nYou studied history at Fordham and spent your career selling high yield and distressed debt, from Spear, Leeds & Kellogg through R.W. Pressprich. Did the history degree change how you explain a distressed name to a client?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and I want to start on a fixed income desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your trading day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
   },
-  "same_firm_in_scope": 3,
-  "skip": false,
-  "skip_reason": ""
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

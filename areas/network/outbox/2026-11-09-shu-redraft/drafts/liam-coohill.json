@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.hovdegroup.com/firm/our-team/",
  "guessed_address": "",
  "subject": "Covering US banks at Hovde",
- "body": "Hi Liam,\n\nYou covered small and mid-cap banks in the Western US at Raymond James, with banking-as-a-service on top, and now cover the whole US bank sector at Hovde.\n\nWhat changes when the coverage goes from a regional slice to the entire sector?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and want to start on a research or trading desk. Could we talk by phone on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Liam,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Covering banking-as-a-service and tech-enabled banks alongside Western US small and mid-cap banks at Raymond James puts fintech and traditional lending on one coverage list.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Covered Western US small/mid-cap banks and BaaS at Raymond James, now whole US bank sector at Hovde",
  "evidence": "Prior to joining Hovde Group in July 2026, Mr. Coohill spent the previous five years at Raymond James, where he covered small and mid-cap banks, with a focus on the Western US as well as Banking-as-a-Service and tech-enabled banks.",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Liam,\n\nYou covered small and mid-cap banks in the Western US at Raymond James, with banking-as-a-service on top, and now cover the whole US bank sector at Hovde.\n\nWhat changes when the coverage goes from a regional slice to the entire sector?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and want to start on a research or trading desk. Could we talk by phone on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

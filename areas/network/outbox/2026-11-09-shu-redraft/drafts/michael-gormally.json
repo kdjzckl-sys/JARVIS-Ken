@@ -25,6 +25,6 @@
   "notes": "OUTREACH SCORE - 1 message(s)   gate: MASS <= 40, SIGNAL >= 60\n\n  id                      level       MASS  boiler  SIGNAL    ask  verdict\n  --------------------------------------------------------------------------\n  stdin                   vp             7      0%      59     2m  REWRITE\n\n  1 of 1"
  },
  "same_firm_in_scope": 2,
- "skip": false,
- "skip_reason": ""
+ "skip": true,
+ "skip_reason": "already emailed: SHU Sent 2026-10-22 first email to michael.gormally@pgim.com; follow-up not drafted"
 }

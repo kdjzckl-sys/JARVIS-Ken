@@ -10,7 +10,7 @@
  "email_evidence_url": "https://cliffordswan.com/people/gracie-c-matsuda/",
  "guessed_address": "",
  "subject": "Twenty years on Clifford Swan's bond desk",
- "body": "Hi Gracie,\n\nYou've traded fixed income at Clifford Swan since 2006, after Bank of America Capital Management, Security Pacific, City National Bank and Bateman Eichler. Which of those desks taught you the most about trading bonds?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and fixed income is the market I most want to trade. Could we talk on a Monday, Wednesday or Friday? I'm on Eastern time, so I'll work around yours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Gracie,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Trading fixed income at Clifford Swan since 2006, with Bank of America Capital Management, Security Pacific, City National and Bateman Eichler before that, is a long run across five firms.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Four prior desks before Clifford Swan since 2006",
  "evidence": "Gracie joined Clifford Swan in 2006 and serves as a Fixed Income Trader. Prior to this role, she gained extensive experience in the financial industry at Bank of America Capital Management, Security Pacific Investments, City National Bank, and Bateman Eichler, Hill Richards, Inc.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Gracie,\n\nYou've traded fixed income at Clifford Swan since 2006, after Bank of America Capital Management, Security Pacific, City National Bank and Bateman Eichler. Which of those desks taught you the most about trading bonds?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and fixed income is the market I most want to trade. Could we talk on a Monday, Wednesday or Friday? I'm on Eastern time, so I'll work around yours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

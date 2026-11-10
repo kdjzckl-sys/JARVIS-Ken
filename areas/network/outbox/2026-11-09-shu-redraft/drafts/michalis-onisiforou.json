@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.bbvamarketstrategy.com/author/michalis-onisiforou/",
  "guessed_address": "",
  "subject": "Equity research to flow derivatives",
- "body": "Hi Michalis,\n\nYou started in equity research at Credit Suisse and then led coverage of market infrastructure stocks at Barclays before moving to flow derivatives at BBVA. What changed about how you think now that the output is a trade idea instead of a rating?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a derivatives or equity trading desk. Could we set up a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Michalis,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. You went from equity research on diversified financials at Credit Suisse and market infrastructure at Barclays to flow derivatives at BBVA, a shift from ratings to trade ideas.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Equity research to flow derivatives trade ideas",
  "evidence": "Prior to joining BBVA, Michalis began his equity research career in London with Credit Suisse, providing secondary coverage of UK & European Diversified Financials followed by lead coverage of Market Infrastructure stocks at Barclays. (CRM verbatim; bbvamarketstrategy.com returned 403 to WebFetch 2026-11-09, last browser re-read 2026-10-22)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Michalis,\n\nYou started in equity research at Credit Suisse and then led coverage of market infrastructure stocks at Barclays before moving to flow derivatives at BBVA. What changed about how you think now that the output is a trade idea instead of a rating?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a derivatives or equity trading desk. Could we set up a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "CRM verbatim. The author page returned 403 on 11-09.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

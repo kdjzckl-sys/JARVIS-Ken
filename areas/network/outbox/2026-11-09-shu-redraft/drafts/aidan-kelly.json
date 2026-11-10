@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "aidan.kelly@gs.com",
  "subject": "Seton Hall to Goldman Sachs Asset Management",
- "body": "Hi Aidan,\n\nYou came back to Seton Hall for the Buccino alumni panel as an Analyst at Goldman Sachs Asset Management. What is one thing you did before junior year that made the biggest difference in getting your first seat?\n\nI'm a sophomore in Stillman studying Mathematical Finance and I want to start on a trading or sales desk. Do you have time for a call on a Monday, Wednesday or Friday? I'll fit whatever works for you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Aidan,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. You came back for the Buccino alumni panel as a 2024 graduate already working as an analyst in Goldman Sachs Asset Management XIG, which is a fast start.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "2024 Stillman grad now at GSAM, came back for alumni panel",
  "evidence": "\"The five panelists included Aidan Kelly - a 2024 business graduate, who is an Analyst with Goldman Sachs Asset Management XIG\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Aidan,\n\nYou came back to Seton Hall for the Buccino alumni panel as an Analyst at Goldman Sachs Asset Management. What is one thing you did before junior year that made the biggest difference in getting your first seat?\n\nI'm a sophomore in Stillman studying Mathematical Finance and I want to start on a trading or sales desk. Do you have time for a call on a Monday, Wednesday or Friday? I'll fit whatever works for you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

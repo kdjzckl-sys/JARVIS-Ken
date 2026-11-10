@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "james.cochran@us.hsbc.com",
  "subject": "Yum China's bridge from the agent side",
- "body": "Hi James,\n\nYou signed for HSBC Bank USA as administrative agent on Yum China's bridge credit agreement this July. A bridge is built to be refinanced, so what does the agent's job look like between signing and the takeout?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a markets desk, and I'd like to understand the loan side that feeds it. Could we talk on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi James,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Your name as Associate on HSBC's administrative agent signature block for Yum China's July bridge credit agreement told me agency work starts earlier in a career than I assumed.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Signed as admin agent on Yum China bridge (July 2026)",
  "evidence": "HSBC BANK USA, NATIONAL ASSOCIATION, as Administrative Agent / By: /s/James Cochran / Name: James Cochran / Title: Associate (CRM read, fetched 2026-09-18)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi James,\n\nYou signed for HSBC Bank USA as administrative agent on Yum China's bridge credit agreement this July. A bridge is built to be refinanced, so what does the agent's job look like between signing and the takeout?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a markets desk, and I'd like to understand the loan side that feeds it. Could we talk on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "robert.torres@santander.us",
  "subject": "Strategy Inc ATM between issuance notices",
- "body": "Hi Robert,\n\nYou signed Santander's side of Strategy Inc's omnibus sales agreement, an at-the-market program covering four preferred series, alongside Craig Wiele. What does the desk do between issuance notices?\n\nAs a Seton Hall sophomore in Mathematical Finance, I'm aiming for a capital markets or trading desk. A short call on a Friday would be ideal, though a reply by email is just as welcome.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Robert,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. The Strategy Inc at-the-market sales agreement, with your signature on Santander's side, is the kind of capital markets work I most want to understand.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Signed Santander's side of the Strategy Inc ATM sales agreement",
  "evidence": "By: /s/ Robert Torres Name: Robert Torres Title: Executive Director",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 5,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Robert,\n\nYou signed Santander's side of Strategy Inc's omnibus sales agreement, an at-the-market program covering four preferred series, alongside Craig Wiele. What does the desk do between issuance notices?\n\nAs a Seton Hall sophomore in Mathematical Finance, I'm aiming for a capital markets or trading desk. A short call on a Friday would be ideal, though a reply by email is just as welcome.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Evidence is only a signature block, so the line says nothing about his desk or the program terms.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

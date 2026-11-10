@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "ibrahima.diagne@ny.frb.org",
  "subject": "The March DSGE forecast and tariffs",
- "body": "Hi Ibrahima,\n\nIn the March New York Fed DSGE forecast you co-wrote, higher inflation is attributed to cost-push shocks that may be capturing tariffs. How much can the model actually separate tariff effects from other things pushing prices?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming for a rates or macro trading desk, and I want to learn how people read a model like this. Would you have time for a call on a Monday, Wednesday or Friday? I will work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Ibrahima,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Your March DSGE forecast post tying higher inflation to cost-push shocks that may be capturing tariffs, while stronger investment drives growth, is a cleaner split than most tariff commentary gets.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Author of March 2026 NY Fed DSGE forecast post (cost-push, tariffs)",
  "evidence": "Stronger investment is the main driver for higher growth, while cost-push shocks, possibly capturing the effects of tariffs, are the key factors behind higher inflation.",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 7,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Ibrahima,\n\nIn the March New York Fed DSGE forecast you co-wrote, higher inflation is attributed to cost-push shocks that may be capturing tariffs. How much can the model actually separate tariff effects from other things pushing prices?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming for a rates or macro trading desk, and I want to learn how people read a model like this. Would you have time for a call on a Monday, Wednesday or Friday? I will work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

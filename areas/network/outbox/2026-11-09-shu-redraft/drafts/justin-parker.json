@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.investdavenport.com/capital-markets/fixed-income/professionals/",
  "guessed_address": "",
  "subject": "From a startup to Davenport's muni desk",
- "body": "Hi Justin,\n\nYou started at MicroVentures, a venture startup in Austin, and since 2019 you've traded and underwritten municipal bonds at Davenport. What from the startup side still shows up in how you handle a muni deal?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'd like to start on a fixed income desk. Is there a Monday, Wednesday or Friday when a call would suit you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Justin,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Starting your career at MicroVentures, a venture and private equity startup in Austin, and then trading and underwriting municipal bonds at Davenport is a turn I didn't expect.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Began at an Austin venture startup, now trades munis",
  "evidence": "joined Davenport in 2019. He focuses on trading and underwriting municipal bonds. ... he began his career at MicroVentures, a venture capital and private equity startup in Austin, TX.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Justin,\n\nYou started at MicroVentures, a venture startup in Austin, and since 2019 you've traded and underwritten municipal bonds at Davenport. What from the startup side still shows up in how you handle a muni deal?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'd like to start on a fixed income desk. Is there a Monday, Wednesday or Friday when a call would suit you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

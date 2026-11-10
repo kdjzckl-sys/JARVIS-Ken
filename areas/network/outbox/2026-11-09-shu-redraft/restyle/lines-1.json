@@ -1,0 +1,223 @@
+[
+ {
+  "id": "abe-ejilemele",
+  "line": "Two Sigma's piece on your path from the New Seekers Summit to an Equities Forecast Management internship to full-time research stuck with me because you described it as smooth.",
+  "note": ""
+ },
+ {
+  "id": "alan-greco",
+  "line": "Building a big following with taxable muni accounts, as you described it to The Bond Buyer in 2022, is the part I most want to ask about.",
+  "note": ""
+ },
+ {
+  "id": "alison-kruse",
+  "line": "Sustainable bonds are a market I've only read about, so leading HSBC's Sustainable Bonds effort for the Americas is the part of your background that stood out.",
+  "note": ""
+ },
+ {
+  "id": "amy-reichard",
+  "line": "Managing North American buy side accounts at Broadridge since August 2020 is a part of the markets business most students never get a look at.",
+  "note": "Thin: evidence is only her title and August 2020 start date, so the line rests on the seat itself."
+ },
+ {
+  "id": "anika-kirs",
+  "line": "Signing for Truist as both Administrative Agent and a Lender on HEICO's revolver amendment means wearing two hats on one facility, a part of credit I know little about.",
+  "note": ""
+ },
+ {
+  "id": "autumn-qiu",
+  "line": "Public administration at NYU Wagner on top of an economics degree fits the municipal side of bond and note financings better than a pure finance background would.",
+  "note": ""
+ },
+ {
+  "id": "bertha-gallardo",
+  "line": "Agency work like HSBC's role on the Veeco amendment, which you signed as Vice President, is the part of a loan I understand least from the outside.",
+  "note": ""
+ },
+ {
+  "id": "breck-masterson",
+  "line": "Moving from risk fund accounting at JP Morgan to Director of Research at Professional Planning Group and then onto a trading desk is not the usual route.",
+  "note": ""
+ },
+ {
+  "id": "cesar-orosco",
+  "line": "I read your Vanguard piece on machine learning and alpha, and the finding that the models consistently added value in simulated portfolios stood out to me.",
+  "note": "",
+  "jarvis_edits": [
+   {
+    "from": "I read your Vanguard piece on machine learning and alpha, and the finding that the models consistently added value in simulated portfolios is the part I keep thinking about.",
+    "why": "slop flag: lingering_attention"
+   }
+  ]
+ },
+ {
+  "id": "christopher-gerne",
+  "line": "Owning security selection, credit research and trade execution in one seat on Hudson Edge's Short Duration strategy is a wider job than most PM roles I've read about.",
+  "note": ""
+ },
+ {
+  "id": "corey-hoffstein",
+  "line": "Your January 2023 post on the hidden cost of rebalance timing luck in costless put-spread collars is one of the few pieces I've seen that questions the costless label.",
+  "note": "evidence_url is the blog's author index, not the post itself, so the line names the post's subject without claiming Kenneth read it."
+ },
+ {
+  "id": "dana-peterson",
+  "line": "You went from the Federal Reserve Board to two economist seats at Citi to Chief Economist at The Conference Board, three different places to build a forecast from.",
+  "note": ""
+ },
+ {
+  "id": "david-silber",
+  "line": "Co-managing the Americas Equity Derivatives business at Deutsche Bank before heading Institutional Equity Derivatives at Citadel Securities is the move I most want to understand.",
+  "note": ""
+ },
+ {
+  "id": "devin-fitzgerald",
+  "line": "Institutional fixed income sales at Lehman Brothers and then wealth management at J.P. Morgan's Private Bank covers two very different kinds of client, and that contrast stood out.",
+  "note": "Both facts (Lehman fixed income sales, JPM Private Bank wealth management) come only from Kenneth's own sheet. No page confirms either. Confirm before sending."
+ },
+ {
+  "id": "edward-graber",
+  "line": "A First Amendment in September to Columbus McKinnon's February credit agreement, with your name on M&T's signature block, shows how quickly a facility can change.",
+  "note": ""
+ },
+ {
+  "id": "elise-moulinier",
+  "line": "Over a decade at HSBC in France, from corporate and investment banking to middle-market finance, then direct lending at PGIM, puts you on both sides of the same loan.",
+  "note": ""
+ },
+ {
+  "id": "fernando-paez-gonzalez",
+  "line": "Doing hedging advisory and derivatives valuation for corporate treasuries at Deloitte before moving to G10 FX strategy at BBVA puts you on the client side of the hedge first.",
+  "note": ""
+ },
+ {
+  "id": "gayl-mileszko",
+  "line": "Going from the House Appropriations Committee staff and Governor Romney's cabinet to directing credit analysis at HJ Sims is a path I haven't seen before.",
+  "note": ""
+ },
+ {
+  "id": "helene-sing",
+  "line": "Your work advising high-potential college students, alongside a career built on enterprise change and program management, is the reason I wanted to write to you in particular.",
+  "note": "Firm conflict (BNY Mellon per Drexel bio, JPMC per CRM sheet), so the line names no firm. Evidence has no markets-desk link, so the markets-desk closer may read oddly."
+ },
+ {
+  "id": "ingrid-tierens",
+  "line": "Heading Data Strategy in Goldman's Global Investment Research after strats roles in equities execution and sales puts you on both the markets side and the research side.",
+  "note": ""
+ },
+ {
+  "id": "james-cochran",
+  "line": "Your name as Associate on HSBC's administrative agent signature block for Yum China's July bridge credit agreement told me agency work starts earlier in a career than I assumed.",
+  "note": ""
+ },
+ {
+  "id": "jason-philosophos",
+  "line": "Coming back to lead sales at the firm where you started in 2005 as an institutional salesman covering the Midwest and New York says a lot about Sidoti.",
+  "note": "The return to Sidoti comes from the hook and a summarizer read, not a verbatim quote. The line uses the return only, with no return year and no Macquarie."
+ },
+ {
+  "id": "joe-gomes",
+  "line": "Covering small and mid caps as a generalist for over 25 years, after a Cornell degree in agricultural economics, means no single sector tells you where to look.",
+  "note": ""
+ },
+ {
+  "id": "jonathan-siegel",
+  "line": "New York by the Numbers reaching No. 115 in July, with you on the masthead as Chief Economist, means forecasting the city's economy in public every single month.",
+  "note": ""
+ },
+ {
+  "id": "joseph-sellitto",
+  "line": "You went from directing derivative products at E*TRADE Securities to SIG to running Global Execution Brokers, a career that covers both the product side and the execution side.",
+  "note": ""
+ },
+ {
+  "id": "julian-togelius",
+  "line": "I read your post on being terrible at math and skipping the equations in papers, which is not what I expected from someone leading AI trading research at Nof1.",
+  "note": ""
+ },
+ {
+  "id": "katie-mullen",
+  "line": "Industrial and Operations Engineering at Michigan leading into equity volatility trading at Titan Capital Group is the engineer's route onto a vol desk I most want to ask about.",
+  "note": ""
+ },
+ {
+  "id": "kevin-flanagan",
+  "line": "Your July point on Power Your Advice, that rates are returning to historical normalcy rather than staying higher for longer, is the simplest framing I've come across.",
+  "note": "The framing comes from the episode description as paraphrased by the fetch tool. Only the phrases historical normalcy and higher for longer are verbatim."
+ },
+ {
+  "id": "kimberly-russell",
+  "line": "Equities execution at Barclays is a natural path into market structure, but taking it to ETF capital markets at State Street is the less obvious move.",
+  "note": ""
+ },
+ {
+  "id": "kristina-ruggeri",
+  "line": "Covering Industrials at Argus while also managing the High-Yield and Mid-Cap theme portfolios means owning both the research and the position, a combination I rarely see.",
+  "note": ""
+ },
+ {
+  "id": "mark-reichman",
+  "line": "An International Affairs MA from Washington University behind mining and energy coverage that started at A.G. Edwards in 1998 is a pairing that makes sense for commodity names.",
+  "note": ""
+ },
+ {
+  "id": "matthew-kiselica",
+  "line": "Managing the international desk at Capital Institutional Services and now trading international equities at TSW means you have seen an order from the broker side and the buy side.",
+  "note": ""
+ },
+ {
+  "id": "maxwell-hausle",
+  "line": "U.S. utility credit is a corner of the bond market I haven't studied yet, which is why your seat helping cover it at PGIM Fixed Income caught my eye.",
+  "note": ""
+ },
+ {
+  "id": "michael-porcaro",
+  "line": "You went from Marketing Associate on Lazard's Product team to U.S. Fixed Income to hedged convertibles, a crossover from marketing into investing I want to understand.",
+  "note": "Career steps come from a summarizer read of the bio, not a verbatim quote."
+ },
+ {
+  "id": "monte-tarbox",
+  "line": "Investing union pension money at the Machinists National Pension Fund, the National Electrical Benefit Fund and the AFL-CIO Investment Trust is a background built around workers rather than clients.",
+  "note": ""
+ },
+ {
+  "id": "owen-engbretson",
+  "line": "Your staff report's finding that 100 basis points on reserve balances equals a $429 billion drop in reserves for the liquidity risk premium is the cleanest comparison I've seen.",
+  "note": ""
+ },
+ {
+  "id": "paul-johnson",
+  "line": "Pitch the Perfect Investment, which you co-wrote with Paul Sonkin, covers the exact skill I'm working on right now, building a pitch that holds up.",
+  "note": ""
+ },
+ {
+  "id": "philip-day",
+  "line": "Criminology and law at Marquette, then high yield trading at Gleacher NatWest and RBC, is not the start I expected for someone now heading trading on a CLO platform.",
+  "note": ""
+ },
+ {
+  "id": "reha-tutuncu",
+  "line": "Co-writing Optimization Methods in Finance and then working at Goldman Sachs Asset Management, AQR, SECOR and Point72 puts the textbook and the live portfolio in one career.",
+  "note": ""
+ },
+ {
+  "id": "rob-fine",
+  "line": "Building Descap from a specified pool trading house to a 2004 sale, and now owning Brean Capital, is a founder's path through the bond market I don't see often.",
+  "note": ""
+ },
+ {
+  "id": "roger-foltynowicz",
+  "line": "Pro baseball in the Cincinnati Reds organization and project accounting at Jacobs Engineering before merger arbitrage at Water Island is as far from the standard route as it gets.",
+  "note": ""
+ },
+ {
+  "id": "sameer-samana",
+  "line": "A fixed income trading seat behind your equities and real assets work at Wells Fargo Investment Institute is the bond-to-stock crossover I most want to ask about.",
+  "note": "Thin: the fixed income trader role only appears in a list of prior roles, and his exact title is uncertain, so the line avoids the full title."
+ },
+ {
+  "id": "sean-maguire",
+  "line": "RFP work across Lazard's International Equity, Multi-Asset and Alternative Investments platforms is an unusual lead-in to hedged convertibles, and that internal switch stood out.",
+  "note": ""
+ },
+ {

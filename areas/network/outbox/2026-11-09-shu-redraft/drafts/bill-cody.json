@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "bcody@cboe.com",
  "subject": "Instinet desk to Cboe sales",
- "body": "Hi Bill,\n\nYou spent 13 years at Instinet starting in 1999, built the institutional outreach program at Direct Edge before its 2014 deal with Bats, and now run sales at Cboe. What did running a desk teach you that still shapes how you cover clients?\n\nI'm a Seton Hall sophomore in Mathematical Finance, deciding which side of sales and trading fits me. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Bill,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Instinet, then Direct Edge, then Cboe, where you now direct sales and institutional relationship management, is the market structure path I most want to understand.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Instinet to Direct Edge to Cboe",
  "evidence": "\"Bill Cody is a Director of Sales & Institutional Relationship Management at Cboe Global Markets.\" Career details (13 years at Instinet from 1999; Direct Edge outreach program before 2014 Bats deal) read from the same bio via the fetch tool as a summary, not verbatim.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Bill,\n\nYou spent 13 years at Instinet starting in 1999, built the institutional outreach program at Direct Edge before its 2014 deal with Bats, and now run sales at Cboe. What did running a desk teach you that still shapes how you cover clients?\n\nI'm a Seton Hall sophomore in Mathematical Finance, deciding which side of sales and trading fits me. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Line uses only the firm sequence from the hook. The 13 years at Instinet and the Direct Edge outreach program came from a fetch-tool summary, not verbatim, so they are left out.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

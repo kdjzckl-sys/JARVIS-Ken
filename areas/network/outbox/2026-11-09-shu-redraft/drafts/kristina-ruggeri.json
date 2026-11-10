@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "kruggeri@argusresearch.com",
  "subject": "From Clean Energy coverage to Industrials",
- "body": "Hi Kristina,\n\nYou joined Argus in 2019 following Clean Energy and Mid-Cap companies, and now cover Industrials while running the High-Yield and Mid-Cap theme portfolios. What changed in how you think when a stock stops being a coverage name and becomes a position in a portfolio you manage?\n\nI am studying Mathematical Finance at Seton Hall and want to start on an equity desk, so that step is the one I would like to understand early. Would you have time for a call on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Kristina,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Covering Industrials at Argus while also managing the High-Yield and Mid-Cap theme portfolios means owning both the research and the position, a combination I rarely see.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Clean Energy coverage to Industrials plus PM",
  "evidence": "Kristina joined Argus in 2019, initially following Clean Energy and Mid-Cap companies.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Kristina,\n\nYou joined Argus in 2019 following Clean Energy and Mid-Cap companies, and now cover Industrials while running the High-Yield and Mid-Cap theme portfolios. What changed in how you think when a stock stops being a coverage name and becomes a position in a portfolio you manage?\n\nI am studying Mathematical Finance at Seton Hall and want to start on an equity desk, so that step is the one I would like to understand early. Would you have time for a call on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

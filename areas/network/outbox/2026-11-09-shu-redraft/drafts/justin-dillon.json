@@ -10,7 +10,7 @@
  "email_evidence_url": "https://jwkorth.com/index.php/managed-accounts/managed-accounts-and-trade-desk-contacts",
  "guessed_address": "",
  "subject": "Corporates and munis at J W Korth",
- "body": "Hi Justin,\n\nYou trade both corporates and municipals at J W Korth, a firm built on finding bonds worth more than the offer. How do you decide that a bond is worth more than the price in front of you?\n\nI'm a Seton Hall sophomore in Mathematical Finance and want to start on a bond desk. Would a call on a Monday, Wednesday or Friday work? I can fit your trading day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Justin,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. J W Korth hunting for bonds worth more than their offered price, with you trading both corporates and municipals, is the kind of bond picking I want to learn.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Listed on both the corporates and municipals desk",
  "evidence": "CRM 10-22 read via Playwright: 'Trading Desk / Corporates / Justin Dillon' and 'Municipals / Justin Dillon'; firm: 'we have sought out bonds we believe have a higher intrinsic than offered value'. NOT re-fetched today: site is behind a Sucuri JS challenge (WebFetch 307).",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Justin,\n\nYou trade both corporates and municipals at J W Korth, a firm built on finding bonds worth more than the offer. How do you decide that a bond is worth more than the price in front of you?\n\nI'm a Seton Hall sophomore in Mathematical Finance and want to start on a bond desk. Would a call on a Monday, Wednesday or Friday work? I can fit your trading day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "No title printed. The listing comes from a 10-22 CRM read and was not re-fetched (the site sits behind a Sucuri challenge).",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

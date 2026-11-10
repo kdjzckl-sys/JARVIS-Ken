@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "patricia.lopez.barrera@bbva.com",
  "subject": "BBVA's quantitative strategies business",
- "body": "Hi Patricia,\n\nBBVA runs a dedicated Quantitative Investment Strategies and index business inside Global Markets, which is an unusual thing for a bank to build as its own line. What part of developing those products surprised you most once they were live? I'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a trading or structuring desk. Could we speak on a Monday, Wednesday or Friday that works for you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Patricia,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Quantitative investment strategies and index solutions sitting inside BBVA Global Markets is the part of the bank's markets business I most want to understand.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "BBVA Global Markets QIS team (unconfirmed)",
  "evidence": "BBVA Global Markets Quantitative Investment Strategies & Index Solutions (search result title for the qis-team page; page itself returned 403)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Patricia,\n\nBBVA runs a dedicated Quantitative Investment Strategies and index business inside Global Markets, which is an unusual thing for a bank to build as its own line. What part of developing those products surprised you most once they were live? I'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a trading or structuring desk. Could we speak on a Monday, Wednesday or Friday that works for you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Seat is UNCONFIRMED and the only evidence is a search result title (page returned 403). The line addresses the team, not her. Consider holding until her seat is confirmed.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

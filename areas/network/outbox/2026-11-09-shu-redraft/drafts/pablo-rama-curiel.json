@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.bbvamarketstrategy.com/author/pablo-rama-curiel/",
  "guessed_address": "",
  "subject": "Covering SSAs from BBVA London",
- "body": "Hi Pablo,\n\nYou joined BBVA's credit strategy team in 2021 covering French and Italian SSAs and regions, after starting fixed income research there in 2020, and you now cover covered bonds and SSAs. What does covering supranationals teach you about credit that a bank analyst would not see?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your London hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Pablo,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Covering French and Italian SSAs and regions on BBVA's credit strategy team in London is a corner of the bond market I want to learn properly.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "SSA coverage to DM credit strategy",
  "evidence": "Pablo joined BBVA's Credit Strategy team based in London in 2021, as a Public Sector Analyst covering French and Italian SSAs and regions. He began his fixed income research career with BBVA in 2020 (CRM verbatim retrieved 2026-10-06; 403 today)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Pablo,\n\nYou joined BBVA's credit strategy team in 2021 covering French and Italian SSAs and regions, after starting fixed income research there in 2020, and you now cover covered bonds and SSAs. What does covering supranationals teach you about credit that a bank analyst would not see?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your London hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "CRM verbatim from 10-06. The page returned 403 on the latest fetch.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "jason.doneger@jpmorgan.com",
  "subject": "Barclays sales desk to JPMorgan syndicate",
- "body": "Hi Jason,\n\nYou spent about 14 years at Barclays and Lehman leading Delta-1 sales and US cash sales trading, then ran syndicate at TD Cowen before JPMorgan. How did running a sales desk change the way you read a book from the syndicate chair?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a sales or trading desk.\n\nWould a Monday or Friday call work? I'll go with your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Jason,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Leading Delta-1 sales and US cash sales trading at Barclays and Lehman, then running syndicate at TD Cowen and now JPMorgan, covers both ends of an equity deal.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Barclays/Lehman Delta-1 and cash sales to TD Cowen syndicate to JPMorgan syndicate",
  "evidence": "\"Doneger was most recently a managing director and head of syndicate in TD Cowen's capital-markets division.\" Fetched page also says about 14 years at Barclays Capital and Lehman, leading Delta-1 sales in the Americas and US cash sales trading (summarized by fetch tool).",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 4,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Jason,\n\nYou spent about 14 years at Barclays and Lehman leading Delta-1 sales and US cash sales trading, then ran syndicate at TD Cowen before JPMorgan. How did running a sales desk change the way you read a book from the syndicate chair?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a sales or trading desk.\n\nWould a Monday or Friday call work? I'll go with your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Barclays and Lehman detail comes from the fetch tool's summary, not verbatim page text. Verify before sending.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

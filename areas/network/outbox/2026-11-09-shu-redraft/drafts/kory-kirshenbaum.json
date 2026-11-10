@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.mesirow.com/bio/kory-kirshenbaum",
  "guessed_address": "",
  "subject": "Berkeley data science to a currency desk",
- "body": "Hi Kory,\n\nYour Berkeley capstone team won the Varian award for deep learning models that estimate nitrogen dioxide pollution, and now you run research and trading at a currency manager. How much of that data science shows up in how the desk trades?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a trading desk. Could we find a call on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Kory,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. The Varian capstone award at Berkeley for deep learning models of nitrogen dioxide pollution is an unusual credential for someone running currency research and trading.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Berkeley capstone award for pollution deep learning, now FX head",
  "evidence": "received the Hal R. Varian MIDS Capstone Award for developing deep learning models to generate up-to-date, high-resolution ground-level estimates of nitrogen dioxide pollution (CRM verbatim; fetch confirmed award and deep learning models)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Kory,\n\nYour Berkeley capstone team won the Varian award for deep learning models that estimate nitrogen dioxide pollution, and now you run research and trading at a currency manager. How much of that data science shows up in how the desk trades?\n\nI'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a trading desk. Could we find a call on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

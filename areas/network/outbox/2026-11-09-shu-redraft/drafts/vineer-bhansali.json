@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.pm-research.com/content/iijpormgmt/50/4/75",
  "guessed_address": "",
  "subject": "From PIMCO to LongTail Alpha",
- "body": "Hi Dr. Bhansali,\n\nYou spent over 15 years managing portfolios at PIMCO before founding LongTail Alpha in 2015 around tail risk. What do clients most misunderstand about paying for a tail hedge through a quiet year?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a derivatives or rates desk. Could we talk on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Dr. Bhansali,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Founding LongTail Alpha around tail risk in 2015, after more than 15 years managing portfolios at PIMCO, is the move in your career that stood out most.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "15 years at PIMCO then tail-risk firm",
  "evidence": "LongTail Alpha was founded in 2015 by Vineer Bhansali, Ph.D. / managing portfolios and funds for clients at PIMCO for over 15 years.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Dr. Bhansali,\n\nYou spent over 15 years managing portfolios at PIMCO before founding LongTail Alpha in 2015 around tail risk. What do clients most misunderstand about paying for a tail hedge through a quiet year?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a derivatives or rates desk. Could we talk on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

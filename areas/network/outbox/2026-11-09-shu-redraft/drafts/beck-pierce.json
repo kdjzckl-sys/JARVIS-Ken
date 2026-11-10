@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "beck.pierce@ny.frb.org",
  "subject": "Question on the K-shaped pump paper",
- "body": "Hi Beck,\n\nThe K-shaped pump paper found high-income households raised nominal gasoline spending the most while real consumption stayed essentially unchanged, and low-income households cut real consumption. What was the hardest part of separating nominal from real spending by income group?\n\nI'm a Seton Hall sophomore in Mathematical Finance, curious how work like this gets used on a markets desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Beck,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Your K-shaped pump piece on Liberty Street, splitting gasoline spending into nominal and real, is the clearest read on a price shock I've come across.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "K-shaped gasoline spending paper",
  "evidence": "\"increased nominal spending the most and kept real consumption essentially unchanged\"; bio: \"Beck Pierce is a research analyst in the Federal Reserve Bank of New York's Research and Statistics Group.\"",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 7,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Beck,\n\nThe K-shaped pump paper found high-income households raised nominal gasoline spending the most while real consumption stayed essentially unchanged, and low-income households cut real consumption. What was the hardest part of separating nominal from real spending by income group?\n\nI'm a Seton Hall sophomore in Mathematical Finance, curious how work like this gets used on a markets desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

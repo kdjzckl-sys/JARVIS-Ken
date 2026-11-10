@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "michael.porcaro@lazard.com",
  "subject": "Marketing to convertibles inside Lazard",
- "body": "Hi Michael,\n\nYou joined Lazard in 2014 as a Marketing Associate on the Product team, moved to U.S. Fixed Income, and now work on the global hedged convertibles strategies. What made you cross over to the investment side, and what did you have to learn first?\n\nI am studying Mathematical Finance at Seton Hall and want to start on a trading desk, so I am looking at paths into markets that do not run straight through a trading seat. Could we find a Monday, Wednesday or Friday for a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Michael,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. You went from Marketing Associate on Lazard's Product team to U.S. Fixed Income to hedged convertibles, a crossover from marketing into investing I want to understand.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Product marketing to hedged convertibles",
  "evidence": "Michael Porcaro, CFA; Portfolio Analyst; (bio summary read: Marketing Associate on Product team, then U.S. Fixed Income, joined Lazard 2014; verbatim sentence exceeded quote limit)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Michael,\n\nYou joined Lazard in 2014 as a Marketing Associate on the Product team, moved to U.S. Fixed Income, and now work on the global hedged convertibles strategies. What made you cross over to the investment side, and what did you have to learn first?\n\nI am studying Mathematical Finance at Seton Hall and want to start on a trading desk, so I am looking at paths into markets that do not run straight through a trading seat. Could we find a Monday, Wednesday or Friday for a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Career steps come from a summarizer read of the bio, not a verbatim quote.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

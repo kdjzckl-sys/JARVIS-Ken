@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.roth.com/departments/trading",
  "guessed_address": "",
  "subject": "Spencer Trask market maker to Roth",
- "body": "Hi Matthew,\n\nYou started as a market maker at Spencer Trask, spent twenty years at MKM Partners ending as head of trading, and now run equity trading at Roth.\n\nWhat from those market-making years still shapes how you run a desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, a lacrosse player like you, and I want to start on an equity trading desk. Could we talk by phone on a Wednesday or Friday? I can work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Matthew,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Captaining Boston College's Division I lacrosse team and then starting out as a market maker at Spencer Trask is a combination that stood out.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Started as Spencer Trask market maker, 20 years at MKM, now heads equity trading at Roth",
  "evidence": "He began his career as a market maker at Spencer Trask. Mr. Casamassima received his B.A. from Boston College, where he was a four-year starting letterman and captain of the school's Division I Lacrosse Program.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Matthew,\n\nYou started as a market maker at Spencer Trask, spent twenty years at MKM Partners ending as head of trading, and now run equity trading at Roth.\n\nWhat from those market-making years still shapes how you run a desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, a lacrosse player like you, and I want to start on an equity trading desk. Could we talk by phone on a Wednesday or Friday? I can work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

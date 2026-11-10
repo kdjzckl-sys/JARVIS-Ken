@@ -25,6 +25,6 @@
   "notes": "Seat is from an April 10, 2026 article ('the head of market structure research at Bloomberg Intelligence'), not a page of today. CRM warns: never state the title in the message (body does not). Article carries no email."
  },
  "same_firm_in_scope": 1,
- "skip": false,
- "skip_reason": ""
+ "skip": true,
+ "skip_reason": "already emailed: SHU Sent 2026-10-22 'Liquidity gets liquidity, and the overnight session' to ltabb@bloomberg.net"
 }

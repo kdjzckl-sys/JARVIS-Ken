@@ -1,30 +1,43 @@
 {
-  "id": "daniel-hibshman",
-  "name": "Daniel Hibshman",
-  "firm": "Craig-Hallum Capital Group LLC",
-  "seat": "Associate analyst, Technology research",
-  "kind": "new",
-  "existing_subject": null,
-  "to": "daniel.hibshman@craig-hallum.com",
-  "email_status": "verified",
-  "email_evidence_url": "https://craig-hallum.com/research/",
-  "guessed_address": "",
-  "subject": "Your Frequency Electronics initiation",
-  "body": "Hi Daniel,\n\nYou initiated Frequency Electronics at a Buy with a $43 target in September 2025. For a small cap like that, how do you decide which numbers to trust when there is little coverage to compare against?\n\nI'm a Seton Hall sophomore in Mathematical Finance and want to start on an equity desk, so how an associate builds a first model matters to me. Is there a Monday, Wednesday or Friday you could take a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
-  "level": "analyst",
-  "hook": "Initiated Frequency Electronics at Buy, $43 target",
-  "evidence": "\"Craig-Hallum analyst Daniel Hibshman initiated coverage of Frequency Electronics (FEIM) with a Buy rating\" and \"$43 price target.\" (structured date 2025-09-18)",
-  "evidence_url": "https://www.tipranks.com/news/the-fly/frequency-electronics-initiated-with-a-buy-at-craig-hallum-thefly",
-  "seat_verified_url": "https://craig-hallum.com/research/",
-  "retrieved": "2026-11-09",
-  "stale_seat": false,
-  "score": {
-    "mass": 3,
-    "signal": 59,
-    "fatal": false,
-    "notes": "ANCHOR line is the --stdin artifact, ignored"
+ "id": "daniel-hibshman",
+ "name": "Daniel Hibshman",
+ "firm": "Craig-Hallum Capital Group LLC",
+ "seat": "Associate analyst, Technology research",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "daniel.hibshman@craig-hallum.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://craig-hallum.com/research/",
+ "guessed_address": "",
+ "subject": "Your Frequency Electronics initiation",
+ "body": "Hi Daniel,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Initiating coverage of Frequency Electronics with a Buy and a $43 target in September 2025 is the piece of your work I most want to ask about.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
+ "level": "analyst",
+ "hook": "Initiated Frequency Electronics at Buy, $43 target",
+ "evidence": "\"Craig-Hallum analyst Daniel Hibshman initiated coverage of Frequency Electronics (FEIM) with a Buy rating\" and \"$43 price target.\" (structured date 2025-09-18)",
+ "evidence_url": "https://www.tipranks.com/news/the-fly/frequency-electronics-initiated-with-a-buy-at-craig-hallum-thefly",
+ "seat_verified_url": "https://craig-hallum.com/research/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line is the --stdin artifact, ignored"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": "",
+ "body_v1": "Hi Daniel,\n\nYou initiated Frequency Electronics at a Buy with a $43 target in September 2025. For a small cap like that, how do you decide which numbers to trust when there is little coverage to compare against?\n\nI'm a Seton Hall sophomore in Mathematical Finance and want to start on an equity desk, so how an associate builds a first model matters to me. Is there a Monday, Wednesday or Friday you could take a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
   },
-  "same_firm_in_scope": 1,
-  "skip": false,
-  "skip_reason": ""
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

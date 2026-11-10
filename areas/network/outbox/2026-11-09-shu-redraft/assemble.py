@@ -25,7 +25,11 @@ sys.path.insert(0, str(REPO / "bin" / "outbound"))
 import human_voice as hv  # noqa: E402
 
 COMPOSE = "https://outlook.cloud.microsoft/mail/deeplink/compose?"
-SIGNOFF = "Best regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029"
+# 2026-11-10: Kenneth's Oct 20 shape, brief (restyle.py). The v1 block sign-off lives in assemble.v1.py.
+SIGNOFF = "Best,\nKenneth"
+# His identity line, call ask and closer repeat by design (restyle.py rotates his own wordings); sameness
+# is judged on the one line about the person.
+REPEATS = r"Seton Hall|Mathematical Finance|Kenneth Lionel|get on (a|the) (call|phone)|perspective would mean|how you got there|working toward|founder"
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
 BANNED = [r"I hope this (email )?finds you", r"quick call", r"\b1[05] ?min", r"pick your brain", r"passionate",
           r"I was impressed", r"exactly the gap", r"rather say that upfront", r"reset what they think",
@@ -41,7 +45,7 @@ def strip_signoff(body: str) -> str:
 
 
 def words(body: str) -> int:
-    core = body.split("Best regards,")[0]
+    core = strip_signoff(body)
     return len(re.findall(r"[A-Za-z0-9']+", core))
 
 
@@ -61,7 +65,7 @@ def structural(d: dict) -> list[str]:
         if hit:
             out.append("banned pattern: %s" % pat)
     n = words(body)
-    lo, hi = (12, 80) if d.get("kind") == "redo-followup" else (45, 125)
+    lo, hi = (12, 80) if d.get("kind") == "redo-followup" else (35, 90)
     if not lo <= n <= hi:
         out.append("body is %d words (want %d-%d)" % (n, lo, hi))
     if d.get("email_status") == "verified":
@@ -100,7 +104,7 @@ def main() -> int:
     def core(body: str) -> str:
         keep = []
         for s in re.split(r"(?<=[.?])\s+", strip_signoff(body)):
-            if re.search(r"Seton Hall|Mathematical Finance|Monday|Wednesday|Friday|calendar|schedule", s):
+            if re.search(REPEATS, s):
                 continue
             keep.append(s)
         return " ".join(keep)
@@ -113,7 +117,9 @@ def main() -> int:
         by_firm.setdefault(firm_of(d), []).append(i)
     for idxs in by_firm.values():
         if len(idxs) > 1:
-            fs = hv.batch_boilerplate([strip_signoff(live[i].get("body", "")) for i in idxs])
+            # 2026-11-10: core only. restyle.py already gives each person at one firm a different identity /
+            # ask / closer wording, so what must differ between colleagues is the line about them.
+            fs = hv.batch_boilerplate([core(live[i].get("body", "")) for i in idxs])
             for i, s in zip(idxs, fs):
                 firm_share[i] = s
     loaded = set()

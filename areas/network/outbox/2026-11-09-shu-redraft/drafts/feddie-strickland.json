@@ -1,30 +1,43 @@
 {
-  "id": "feddie-strickland",
-  "name": "Feddie Strickland",
-  "firm": "Hovde Group, LLC",
-  "seat": "Director, Research Department (US Bank Sector)",
-  "kind": "new",
-  "existing_subject": null,
-  "to": "fstrickland@hovdegroup.com",
-  "email_status": "verified",
-  "email_evidence_url": "https://www.hovdegroup.com/team/feddie-strickland/",
-  "guessed_address": "",
-  "subject": "Credit risk analyst to bank research",
-  "body": "Hi Feddie,\n\nYou started as a credit risk analyst at the Federal Home Loan Bank of Atlanta and now cover US banks in equity research at Hovde. What from the credit side do you use when you read a bank's balance sheet?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a trading or sales desk, and credit is where I'm trying to build a base. Could we do a call on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
-  "level": "vp",
-  "hook": "FHLB Atlanta credit risk to bank equity research",
-  "evidence": "\"Prior to that he worked at the Federal Home Loan Bank of Atlanta as a credit risk analyst and securities collateral analyst\"",
-  "evidence_url": "https://www.hovdegroup.com/team/feddie-strickland/",
-  "seat_verified_url": "https://www.hovdegroup.com/team/feddie-strickland/",
-  "retrieved": "2026-11-09",
-  "stale_seat": false,
-  "score": {
-    "mass": 0,
-    "signal": 59,
-    "fatal": false,
-    "notes": "ANCHOR line is the --stdin artifact, ignored"
+ "id": "feddie-strickland",
+ "name": "Feddie Strickland",
+ "firm": "Hovde Group, LLC",
+ "seat": "Director, Research Department (US Bank Sector)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "fstrickland@hovdegroup.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.hovdegroup.com/team/feddie-strickland/",
+ "guessed_address": "",
+ "subject": "Credit risk analyst to bank research",
+ "body": "Hi Feddie,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Credit risk and securities collateral work at the Federal Home Loan Bank of Atlanta is an unusual background for covering US banks in equity research.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
+ "level": "vp",
+ "hook": "FHLB Atlanta credit risk to bank equity research",
+ "evidence": "\"Prior to that he worked at the Federal Home Loan Bank of Atlanta as a credit risk analyst and securities collateral analyst\"",
+ "evidence_url": "https://www.hovdegroup.com/team/feddie-strickland/",
+ "seat_verified_url": "https://www.hovdegroup.com/team/feddie-strickland/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line is the --stdin artifact, ignored"
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": "",
+ "body_v1": "Hi Feddie,\n\nYou started as a credit risk analyst at the Federal Home Loan Bank of Atlanta and now cover US banks in equity research at Hovde. What from the credit side do you use when you read a bank's balance sheet?\n\nI'm a Seton Hall sophomore in Mathematical Finance who wants to start on a trading or sales desk, and credit is where I'm trying to build a base. Could we do a call on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
   },
-  "same_firm_in_scope": 3,
-  "skip": false,
-  "skip_reason": ""
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

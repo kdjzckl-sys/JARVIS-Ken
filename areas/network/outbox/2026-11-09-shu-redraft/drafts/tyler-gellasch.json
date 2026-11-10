@@ -10,7 +10,7 @@
  "email_evidence_url": "https://healthymarkets.org/wp-content/uploads/2025/08/Ltr-to-SEC-re-FINRA-TRACE-8-8-2025.pdf",
  "guessed_address": "",
  "subject": "From Senate counsel to Healthy Markets",
- "body": "Hi Tyler,\n\nYou helped draft Dodd-Frank provisions as Senate counsel, then advised SEC Commissioner Kara Stein, and in 2015 started Healthy Markets with a law degree and an economics master's from Duke.\n\nWhat did writing those rules teach you about how a trading desk actually responds once a new rule lands?\n\nI'm a Mathematical Finance student at Seton Hall and I want to start on a trading desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Tyler,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Helping draft Dodd-Frank provisions as Senate counsel and advising SEC Commissioner Kara Stein before founding Healthy Markets is a view of market structure from where the rules get written.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Helped draft Dodd-Frank provisions as Senate counsel, then counsel to SEC Commissioner Stein, then founded Healthy Markets (JD and economics master's from Duke)",
  "evidence": "He served as Counsel in the US Senate (helped draft key provisions of Dodd-Frank); Counsel to SEC Commissioner Kara M. Stein; Both his juris doctor and master's degree in economics were awarded by Duke University. (fetch summary of page)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Tyler,\n\nYou helped draft Dodd-Frank provisions as Senate counsel, then advised SEC Commissioner Kara Stein, and in 2015 started Healthy Markets with a law degree and an economics master's from Duke.\n\nWhat did writing those rules teach you about how a trading desk actually responds once a new rule lands?\n\nI'm a Mathematical Finance student at Seton Hall and I want to start on a trading desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Bio facts come from a fetch summary of the page, not verbatim text.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

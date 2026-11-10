@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "vina.reddy@blackrock.com",
  "subject": "Seton Hall '17 to BlackRock",
- "body": "Hi Vina,\n\nYou were on the Women in Wealth panel at this year's O'Brien Capital Markets Colloquium, which asked about career, story and path, and you went from Seton Hall in 2017 to BlackRock's US Wealth Advisory COO team.\n\nWhich part of Stillman did you rely on most once you started?\n\nI am a Mathematical Finance student there now and want to start on a markets desk, so I am curious how the path looks from your side. Could we talk on a Monday, Wednesday or Friday? I will fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Vina,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Your place on the Women in Wealth workshop at our Capital Markets Colloquium, as a 2017 alum now on BlackRock's COO team in US Wealth Advisory, caught my attention.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "SHU '17 on colloquium panel, now at BlackRock",
  "evidence": "Vina Reddy is an Associate at BlackRock on the COO team in US Wealth Advisory. / Vina Reddy '17 ... Workshop III ... Women in Wealth: Your Career, Your Story, Your Path?",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Vina,\n\nYou were on the Women in Wealth panel at this year's O'Brien Capital Markets Colloquium, which asked about career, story and path, and you went from Seton Hall in 2017 to BlackRock's US Wealth Advisory COO team.\n\nWhich part of Stillman did you rely on most once you started?\n\nI am a Mathematical Finance student there now and want to start on a markets desk, so I am curious how the path looks from your side. Could we talk on a Monday, Wednesday or Friday? I will fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Shared school is carried by the word our because Seton Hall is banned in the line. The colloquium year is not in evidence, so none is given.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

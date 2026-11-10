@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "stephen.liberatore@nuveen.com",
  "subject": "FIASI nuclear financing panel question",
- "body": "Hi Stephen,\n\nYou were on Panel II at FIASI's September 25 nuclear financing conference, titled Assessment of Material ESG Considerations. When a bond finances new nuclear capacity, does that assessment change how long you will lend, or does it change who you will lend to?\n\nI study Mathematical Finance at Seton Hall and co-run the Hall Street Fund as co-VP. I want to start on a bond or credit desk. Could we talk on a Wednesday or Friday? I will fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Stephen,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Assessing material ESG considerations on nuclear financing, the subject of your FIASI panel, is one of the most concrete ESG problems in fixed income I've seen.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "panelist on nuclear financing ESG assessment",
  "evidence": "Stephen Liberatore, CFA, Senior Managing Director/Head of ESG/Impact, Global Fixed Income, Nuveen. Panel II: Assessment of Material ESG Considerations",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Stephen,\n\nYou were on Panel II at FIASI's September 25 nuclear financing conference, titled Assessment of Material ESG Considerations. When a bond finances new nuclear capacity, does that assessment change how long you will lend, or does it change who you will lend to?\n\nI study Mathematical Finance at Seton Hall and co-run the Hall Street Fund as co-VP. I want to start on a bond or credit desk. Could we talk on a Wednesday or Friday? I will fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "His title is printed differently by two sources, so it is left out. The conference date in the old opener is not in the evidence and was dropped.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.castleoaklp.com/team/dan-davis",
  "guessed_address": "",
  "subject": "Money markets to head of fixed income",
- "body": "Hi Dan,\n\nYou started as a money market trader at First Interstate, ran fixed income trading at US Bank, and now head fixed income at CastleOak while still trading agencies and supras yourself. Why keep trading instead of only managing the desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to work on a fixed income desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Dan,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. You still trade while heading fixed income at CastleOak, years after starting as a money market trader at First Interstate, which is how I'd want to run a desk.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "First Interstate money market trader to head of fixed income, still trading",
  "evidence": "Prior to Seattle-Northwest, Mr. Davis was the Northwest Region Sales Manager for BA Securities, the Fixed Income Trading Manager for US Bank, and a Money Market Trader for First Interstate Bank.",
@@ -29,6 +29,17 @@
  "skip_reason": "",
  "jarvis_edits": [
   "subject shortened for the human_voice gate: 'Money market trader to head of fixed income' -> 'Money markets to head of fixed income'",
-  "subject shortened for the human_voice gate: 'Money markets to head of fixed income' -> 'Money markets to head of fixed income'"
- ]
+  "subject shortened for the human_voice gate: 'Money markets to head of fixed income' -> 'Money markets to head of fixed income'",
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ],
+ "body_v1": "Hi Dan,\n\nYou started as a money market trader at First Interstate, ran fixed income trading at US Bank, and now head fixed income at CastleOak while still trading agencies and supras yourself. Why keep trading instead of only managing the desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to work on a fixed income desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Still trading comes from the hook only. The evidence covers his earlier roles, and the agencies and supras detail in the old opener was dropped as unsupported.",
+ "style": "oct20-brief/desk"
 }

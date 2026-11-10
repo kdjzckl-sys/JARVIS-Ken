@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "helene.sing@jpmorgan.com",
  "subject": "Where large transformation programs stall",
- "body": "Hi Helene,\n\nYou advise high-potential college students, and your day job is enterprise change and program management. When a large transformation program stalls, is it usually the technology, the governance or the people?\n\nI'm a Mathematical Finance student at Seton Hall and I build AI tools on the side, so that question is practical for me. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Helene,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Your work advising high-potential college students, alongside a career built on enterprise change and program management, is the reason I wanted to write to you in particular.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Advises college students; runs enterprise change governance",
  "evidence": "She actively serves as an advisor to high-potential college students; Helene's core expertise lies in enterprise change management, program portfolio management and program management",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 4,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Helene,\n\nYou advise high-potential college students, and your day job is enterprise change and program management. When a large transformation program stalls, is it usually the technology, the governance or the people?\n\nI'm a Mathematical Finance student at Seton Hall and I build AI tools on the side, so that question is practical for me. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Firm conflict (BNY Mellon per Drexel bio, JPMC per CRM sheet), so the line names no firm. Evidence has no markets-desk link, so the markets-desk closer may read oddly.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

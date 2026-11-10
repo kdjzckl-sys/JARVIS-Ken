@@ -1,30 +1,39 @@
 {
-  "id": "ionut-florescu",
-  "name": "Ionut Florescu",
-  "firm": "Stevens Institute of Technology, School of Business",
-  "seat": "Research Professor; Director, Financial Technology and Analytics program",
-  "kind": "new",
-  "existing_subject": null,
-  "to": "ifloresc@stevens.edu",
-  "email_status": "verified",
-  "email_evidence_url": "http://personal.stevens.edu/~ifloresc/",
-  "guessed_address": "",
-  "subject": "From ocean studies to order books",
-  "body": "Hi Professor Florescu,\n\nYou have applied stochastic models to ocean studies and weather forecasting as well as to the high frequency finance work you edit. What carried over from those fields into modeling an order book, and what did not?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming for a trading desk. Could I get a Monday, Wednesday or Friday on your calendar for a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
-  "level": "faculty",
-  "hook": "Ocean studies and weather forecasting to high frequency finance",
-  "evidence": "\"Ocean studies\" listed among fields he has worked in; research interests \"Probability and Statistics, Mathematics of Finance, Stochastic Processes, Stochastic Volatility Models\"",
-  "evidence_url": "https://www.stevens.edu/profile/ifloresc",
-  "seat_verified_url": "https://www.stevens.edu/profile/ifloresc",
-  "retrieved": "2026-11-09",
-  "stale_seat": false,
-  "score": {
-    "mass": 0,
-    "signal": 59,
-    "fatal": false,
-    "notes": "ANCHOR line is the --stdin artifact, ignored"
-  },
-  "same_firm_in_scope": 1,
-  "skip": false,
-  "skip_reason": ""
+ "id": "ionut-florescu",
+ "name": "Ionut Florescu",
+ "firm": "Stevens Institute of Technology, School of Business",
+ "seat": "Research Professor; Director, Financial Technology and Analytics program",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "ifloresc@stevens.edu",
+ "email_status": "verified",
+ "email_evidence_url": "http://personal.stevens.edu/~ifloresc/",
+ "guessed_address": "",
+ "subject": "From ocean studies to order books",
+ "body": "Hi Professor Florescu,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Work that spans ocean studies, stochastic volatility models and high frequency finance is a range across fields I haven't seen in finance research before.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
+ "level": "faculty",
+ "hook": "Ocean studies and weather forecasting to high frequency finance",
+ "evidence": "\"Ocean studies\" listed among fields he has worked in; research interests \"Probability and Statistics, Mathematics of Finance, Stochastic Processes, Stochastic Volatility Models\"",
+ "evidence_url": "https://www.stevens.edu/profile/ifloresc",
+ "seat_verified_url": "https://www.stevens.edu/profile/ifloresc",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line is the --stdin artifact, ignored"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": "",
+ "body_v1": "Hi Professor Florescu,\n\nYou have applied stochastic models to ocean studies and weather forecasting as well as to the high frequency finance work you edit. What carried over from those fields into modeling an order book, and what did not?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming for a trading desk. Could I get a Monday, Wednesday or Friday on your calendar for a call?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Ocean studies is only listed as a field, and high frequency finance comes from the hook, not the evidence text. Weather forecasting and the editing role in the old opener are unsupported and left out.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "https://hjsims.com/team/gayl-mileszko/",
  "guessed_address": "",
  "subject": "Appropriations to credit analysis at HJ Sims",
- "body": "Hi Gayl,\n\nYou went from the House Appropriations Committee and Governor Romney's cabinet into Tucker Anthony, and now direct credit analysis for HJ Sims. What from government work shows up in how you read a credit today?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond desk. Could we talk on a Monday, Wednesday or Friday? I'm on Eastern time, so I'll fit your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Gayl,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Going from the House Appropriations Committee staff and Governor Romney's cabinet to directing credit analysis at HJ Sims is a path I haven't seen before.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "House Appropriations and Romney cabinet to credit analysis",
  "evidence": "She served in the cabinet of Massachusetts Governor Mitt Romney, in his executive office as chief of staff for legislative affairs and as director of public affairs... Gayl began her career in Washington on the staff of the U.S. House Appropriations Committee",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Gayl,\n\nYou went from the House Appropriations Committee and Governor Romney's cabinet into Tucker Anthony, and now direct credit analysis for HJ Sims. What from government work shows up in how you read a credit today?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond desk. Could we talk on a Monday, Wednesday or Friday? I'm on Eastern time, so I'll fit your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

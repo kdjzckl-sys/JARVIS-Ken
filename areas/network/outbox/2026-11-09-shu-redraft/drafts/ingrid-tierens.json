@@ -1,30 +1,43 @@
 {
-  "id": "ingrid-tierens",
-  "name": "Ingrid Tierens, PhD, CFA",
-  "firm": "Goldman Sachs",
-  "seat": "Managing Director; Head of Data Strategy, Global Investment Research",
-  "kind": "new",
-  "existing_subject": null,
-  "to": "ingrid.tierens@gs.com",
-  "email_status": "verified",
-  "email_evidence_url": "https://rpc.cfainstitute.org/about/advisory-council/tierens-bio",
-  "guessed_address": "",
-  "subject": "Strats seats to Data Strategy",
-  "body": "Hi Dr. Tierens,\n\nYou ran strats for equities execution and then for sales, and now you head the Data Strategy team in Global Investment Research. What is different about building quantitative tools for researchers instead of for traders and clients?\n\nI'm a Seton Hall sophomore in Mathematical Finance and I want to start on an equities desk, ideally somewhere quantitative. Would a call on a Monday, Wednesday or Friday be possible, in a week that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
-  "level": "md",
-  "hook": "Execution and sales strats, now head of GIR Data Strategy",
-  "evidence": "\"head of the Equities Execution Services Strats Group in Global Markets\"; \"the Sales Strats Group across Equity Derivatives and Prime Services\"; \"head of the Data Strategy team in the Global Investment Research (GIR) division at Goldman Sachs\"",
-  "evidence_url": "https://rpc.cfainstitute.org/about/advisory-council/tierens-bio",
-  "seat_verified_url": "https://rpc.cfainstitute.org/about/advisory-council/tierens-bio",
-  "retrieved": "2026-11-09",
-  "stale_seat": false,
-  "score": {
-    "mass": 0,
-    "signal": 59,
-    "fatal": false,
-    "notes": "ANCHOR line is the --stdin artifact, ignored"
+ "id": "ingrid-tierens",
+ "name": "Ingrid Tierens, PhD, CFA",
+ "firm": "Goldman Sachs",
+ "seat": "Managing Director; Head of Data Strategy, Global Investment Research",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "ingrid.tierens@gs.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://rpc.cfainstitute.org/about/advisory-council/tierens-bio",
+ "guessed_address": "",
+ "subject": "Strats seats to Data Strategy",
+ "body": "Hi Dr. Tierens,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Heading Data Strategy in Goldman's Global Investment Research after strats roles in equities execution and sales puts you on both the markets side and the research side.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
+ "level": "md",
+ "hook": "Execution and sales strats, now head of GIR Data Strategy",
+ "evidence": "\"head of the Equities Execution Services Strats Group in Global Markets\"; \"the Sales Strats Group across Equity Derivatives and Prime Services\"; \"head of the Data Strategy team in the Global Investment Research (GIR) division at Goldman Sachs\"",
+ "evidence_url": "https://rpc.cfainstitute.org/about/advisory-council/tierens-bio",
+ "seat_verified_url": "https://rpc.cfainstitute.org/about/advisory-council/tierens-bio",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line is the --stdin artifact, ignored"
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": "",
+ "body_v1": "Hi Dr. Tierens,\n\nYou ran strats for equities execution and then for sales, and now you head the Data Strategy team in Global Investment Research. What is different about building quantitative tools for researchers instead of for traders and clients?\n\nI'm a Seton Hall sophomore in Mathematical Finance and I want to start on an equities desk, ideally somewhere quantitative. Would a call on a Monday, Wednesday or Friday be possible, in a week that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
   },
-  "same_firm_in_scope": 2,
-  "skip": false,
-  "skip_reason": ""
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

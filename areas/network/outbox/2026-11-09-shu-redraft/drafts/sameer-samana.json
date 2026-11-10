@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "sameer.samana@wellsfargo.com",
  "subject": "From fixed income trader to equity strategist",
- "body": "Hi Sameer,\n\nYou have worked as a fixed income trader and as a senior global market strategist, and now lead equities and real assets at Wells Fargo Investment Institute. What did trading bonds change about how you think about equity risk?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to start on a trading desk. Could we talk by phone on a Monday or Wednesday that fits your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Sameer,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. A fixed income trading seat behind your equities and real assets work at Wells Fargo Investment Institute is the bond-to-stock crossover I most want to ask about.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Moved from fixed income trader to equity strategist",
  "evidence": "in a variety of roles including senior global market strategist (fixed income trader listed among prior roles)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Sameer,\n\nYou have worked as a fixed income trader and as a senior global market strategist, and now lead equities and real assets at Wells Fargo Investment Institute. What did trading bonds change about how you think about equity risk?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to start on a trading desk. Could we talk by phone on a Monday or Wednesday that fits your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Thin: the fixed income trader role only appears in a list of prior roles, and his exact title is uncertain, so the line avoids the full title.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

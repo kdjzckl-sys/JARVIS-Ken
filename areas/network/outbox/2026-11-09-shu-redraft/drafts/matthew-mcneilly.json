@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "matthew.mcneilly@us.hsbc.com",
  "subject": "Issuer side at Xerox, now HSBC DCM",
- "body": "Hi Matthew,\n\nYou were senior manager for capital markets and corporate finance at Xerox, and now you sit on the underwriting side of that table in debt capital markets at HSBC. What did the issuer seat teach you that you use when a client hesitates on timing?\n\nWe have been connected on LinkedIn since December. I am studying Mathematical Finance at Seton Hall and want to start on a credit or rates desk. Could we find a Monday, Wednesday or Friday for a call that fits your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Matthew,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Your time as senior manager for capital markets and corporate finance at Xerox, before moving to the bank side at HSBC, put you in the issuer's seat first.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Xerox capital markets to HSBC DCM",
  "evidence": "CRM quotes Seton Hall Magazine Winter 2006: 'senior manager for capital markets and corporate finance at Xerox Corp.' (archive.org fetch blocked, not re-read by me)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Matthew,\n\nYou were senior manager for capital markets and corporate finance at Xerox, and now you sit on the underwriting side of that table in debt capital markets at HSBC. What did the issuer seat teach you that you use when a client hesitates on timing?\n\nWe have been connected on LinkedIn since December. I am studying Mathematical Finance at Seton Hall and want to start on a credit or rates desk. Could we find a Monday, Wednesday or Friday for a call that fits your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "The Xerox title comes from a 2006 magazine quoted in the CRM and was not re-read. The HSBC DCM seat is LinkedIn-stated and unconfirmed.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.tswinvest.com/ourteam/all",
  "guessed_address": "",
  "subject": "Broker desk to buy-side international trading",
- "body": "Hi Matthew,\n\nYou managed the international desk at Capital Institutional Services and now trade international equities at TSW, so you have seen the same order from both sides.\n\nWhat do you see in execution from the buy side that you did not see running a broker's desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and aiming for a trading seat. Could we talk by phone some Monday or Wednesday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Matthew,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Managing the international desk at Capital Institutional Services and now trading international equities at TSW means you have seen an order from the broker side and the buy side.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Ran the international desk at a broker, now buy-side international trader",
  "evidence": "He previously was employed at Capital Institutional Services and managed the international desk.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Matthew,\n\nYou managed the international desk at Capital Institutional Services and now trade international equities at TSW, so you have seen the same order from both sides.\n\nWhat do you see in execution from the buy side that you did not see running a broker's desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and aiming for a trading seat. Could we talk by phone some Monday or Wednesday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

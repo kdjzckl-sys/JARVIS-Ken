@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "dean@macroriskadvisors.com",
  "subject": "Alpha Exchange and equity salestrading",
- "body": "Hi Dean,\n\nYou ran equity salestrading at Banc of America until 2008, then founded Macro Risk Advisors, and you host the Alpha Exchange. What did running a sales and trading desk prepare you for in those interviews that nothing else would have?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity derivatives or sales and trading desk. Could we speak on a Monday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Dean,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. You headed equity salestrading at Banc of America Securities until 2008 and now host Alpha Exchange, a second act off the desk that I want to understand.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Ran Banc of America equity salestrading, now hosts Alpha Exchange",
  "evidence": "Until January 2008, Dean was Managing Director and Head of Equity Salestrading at Banc of America Securities",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Dean,\n\nYou ran equity salestrading at Banc of America until 2008, then founded Macro Risk Advisors, and you host the Alpha Exchange. What did running a sales and trading desk prepare you for in those interviews that nothing else would have?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity derivatives or sales and trading desk. Could we speak on a Monday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

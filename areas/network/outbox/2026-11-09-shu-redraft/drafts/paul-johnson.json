@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "pjohnson@fordham.edu",
  "subject": "Pitch the Perfect Investment",
- "body": "Hi Professor Johnson,\n\nYou co-wrote Pitch the Perfect Investment with Paul Sonkin, and you teach value investing at both Fordham and Columbia. What do students most often get wrong in the first pitch they bring to you? I'm a sophomore at Seton Hall studying Mathematical Finance, and I'm trying to learn how to build a pitch that holds up. Could we speak on a Monday, Wednesday or Friday that fits your teaching schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Professor Johnson,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Pitch the Perfect Investment, which you co-wrote with Paul Sonkin, covers the exact skill I'm working on right now, building a pitch that holds up.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "faculty",
  "hook": "Co-author of Pitch the Perfect Investment",
  "evidence": "co-authored books on investing, including Pitch the Perfect Investment with Paul Sonkin (fetch-tool excerpt of the leadership page, titled Paul Johnson, Executive Director)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Professor Johnson,\n\nYou co-wrote Pitch the Perfect Investment with Paul Sonkin, and you teach value investing at both Fordham and Columbia. What do students most often get wrong in the first pitch they bring to you? I'm a sophomore at Seton Hall studying Mathematical Finance, and I'm trying to learn how to build a pitch that holds up. Could we speak on a Monday, Wednesday or Friday that fits your teaching schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

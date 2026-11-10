@@ -10,7 +10,7 @@
  "email_evidence_url": "https://roberts-ryan.com/gabe-russell/",
  "guessed_address": "",
  "subject": "From Roberts & Ryan intern to Vice President",
- "body": "Hi Gabe,\n\nYou began in Roberts & Ryan's internship program and are now a Vice President on the research side. What did you do in that internship that turned it into a full time seat?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading or sales desk. Could we talk on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Gabe,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Turning a spot in the Roberts & Ryan internship program into a Vice President seat at the same firm is the kind of path I'd like to follow.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Intern to Vice President at the same firm",
  "evidence": "Gabe Russell is a Vice President at Roberts & Ryan, Inc. He began his career in the internship program at Roberts & Ryan.",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Gabe,\n\nYou began in Roberts & Ryan's internship program and are now a Vice President on the research side. What did you do in that internship that turned it into a full time seat?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading or sales desk. Could we talk on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

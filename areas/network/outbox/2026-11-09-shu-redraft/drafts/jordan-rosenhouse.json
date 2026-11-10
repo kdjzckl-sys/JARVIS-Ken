@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "jordan.rosenhouse@pgim.com",
  "subject": "Four seats at PGIM since 2018",
- "body": "Hi Jordan,\n\nYou joined PGIM in 2018 supporting portfolio managers on Emerging Markets, moved to Securitized Products through the Portfolio Analysis Group, and now you're a Junior Portfolio Manager on CLO Tranche Investing. What from years of monitoring risk and attribution shapes how you pick a tranche today?\n\nI'm a Seton Hall sophomore in Mathematical Finance, also in New Jersey, aiming for a desk role in fixed income.\n\nCould we talk on a Friday or Wednesday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Jordan,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Supporting Emerging Markets portfolio managers, then Securitized Products, then a Junior Portfolio Manager seat on CLO Tranche Investing, all at PGIM, is a climb I'd like to learn from.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Four seats at PGIM since 2018, EM support to CLO tranche PM",
  "evidence": "\"supported Portfolio Managers on the Emerging Markets team before transitioning to the Securitized Products team in PGIM’s Portfolio Analysis Group\"; \"recently joined the CLO Tranche Investing team as a Junior Portfolio Manager\"; \"joined the Firm in 2018\" (raw HTML fetched today)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Jordan,\n\nYou joined PGIM in 2018 supporting portfolio managers on Emerging Markets, moved to Securitized Products through the Portfolio Analysis Group, and now you're a Junior Portfolio Manager on CLO Tranche Investing. What from years of monitoring risk and attribution shapes how you pick a tranche today?\n\nI'm a Seton Hall sophomore in Mathematical Finance, also in New Jersey, aiming for a desk role in fixed income.\n\nCould we talk on a Friday or Wednesday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Hook says four seats but the evidence shows three, so the line gives no count.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

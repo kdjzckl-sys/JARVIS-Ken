@@ -1,30 +1,43 @@
 {
-  "id": "dan-veru",
-  "name": "Dennison T. Veru",
-  "firm": "Palisade Capital Management, LP",
-  "seat": "Senior Partner, Chief Investment Officer",
-  "kind": "new",
-  "existing_subject": null,
-  "to": "dveru@palcap.com",
-  "email_status": "verified",
-  "email_evidence_url": "https://palisadecapital.com/people/dennison-t-veru",
-  "guessed_address": "",
-  "subject": "From research director to CIO",
-  "body": "Hi Dan,\n\nYou ran research at Awad Asset Management through the 1990s, came back to Palisade in 2000, and now you are its CIO. What changed about how you judge a stock once the call was yours to make across the whole firm?\n\nI'm a Seton Hall sophomore in Mathematical Finance and I want to start on an equity desk. Could we set up a call on a Monday, Wednesday or Friday? I can also come to Fort Lee.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
-  "level": "md_small_firm",
-  "hook": "Research director at Awad, returned to Palisade, now CIO",
-  "evidence": "\"Dan is a Senior Partner and serves as Palisade Capital Management’s Chief Investment Officer.\"; President and Director of Research at Awad Asset Management 1992-1999; rejoined Palisade in 2000",
-  "evidence_url": "https://palisadecapital.com/people/dennison-t-veru",
-  "seat_verified_url": "https://palisadecapital.com/people/dennison-t-veru",
-  "retrieved": "2026-11-09",
-  "stale_seat": false,
-  "score": {
-    "mass": 0,
-    "signal": 59,
-    "fatal": false,
-    "notes": "ANCHOR line is the --stdin artifact, ignored"
+ "id": "dan-veru",
+ "name": "Dennison T. Veru",
+ "firm": "Palisade Capital Management, LP",
+ "seat": "Senior Partner, Chief Investment Officer",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "dveru@palcap.com",
+ "email_status": "verified",
+ "email_evidence_url": "https://palisadecapital.com/people/dennison-t-veru",
+ "guessed_address": "",
+ "subject": "From research director to CIO",
+ "body": "Hi Dan,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Running research at Awad Asset Management through the 1990s, then coming back to Palisade in 2000 and rising to Chief Investment Officer, is a return I don't see often.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
+ "level": "md_small_firm",
+ "hook": "Research director at Awad, returned to Palisade, now CIO",
+ "evidence": "\"Dan is a Senior Partner and serves as Palisade Capital Management’s Chief Investment Officer.\"; President and Director of Research at Awad Asset Management 1992-1999; rejoined Palisade in 2000",
+ "evidence_url": "https://palisadecapital.com/people/dennison-t-veru",
+ "seat_verified_url": "https://palisadecapital.com/people/dennison-t-veru",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line is the --stdin artifact, ignored"
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": "",
+ "body_v1": "Hi Dan,\n\nYou ran research at Awad Asset Management through the 1990s, came back to Palisade in 2000, and now you are its CIO. What changed about how you judge a stock once the call was yours to make across the whole firm?\n\nI'm a Seton Hall sophomore in Mathematical Finance and I want to start on an equity desk. Could we set up a call on a Monday, Wednesday or Friday? I can also come to Fort Lee.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
   },
-  "same_firm_in_scope": 2,
-  "skip": false,
-  "skip_reason": ""
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

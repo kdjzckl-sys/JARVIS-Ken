@@ -10,7 +10,7 @@
  "email_evidence_url": "https://chevychasetrust.com/people/andrew-morgan/",
  "guessed_address": "",
  "subject": "Fannie Mae mortgage trading to Chevy Chase",
- "body": "Hi Andrew,\n\nYou traded residential mortgage-backed securities at Fannie Mae and now trade fixed income at Chevy Chase Trust. Those are very different jobs. What did you have to learn again about risk when you moved to the trust side?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond desk. Would you have time for a call on a Monday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Andrew,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Trading residential mortgage-backed securities at Fannie Mae and then fixed income at Chevy Chase Trust puts you on two very different kinds of bond desks.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Fannie Mae RMBS trader to trust fixed income",
  "evidence": "\"Prior to joining Chevy Chase Trust, he worked for Fannie Mae as a residential mortgage-backed securities trader.\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Andrew,\n\nYou traded residential mortgage-backed securities at Fannie Mae and now trade fixed income at Chevy Chase Trust. Those are very different jobs. What did you have to learn again about risk when you moved to the trust side?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond desk. Would you have time for a call on a Monday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.samcocapital.com/team-members/phillip-price",
  "guessed_address": "",
  "subject": "Back office to the MBS desk",
- "body": "Hi Phillip,\n\nYou started in back-office operations at Republic Bank Texas, spent five years at Southwest Securities moving from municipal sales and trading into Treasuries, agencies and MBS, and have traded mortgages at SAMCO since 1991.\n\nDoes knowing how a trade settles still shape how you price MBS, or did that edge fade after the first few years?\n\nI'm a Mathematical Finance student at Seton Hall, aiming for a trading seat. Would a Monday, Wednesday or Friday call work for you? I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Phillip,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Beginning in back-office operations at Republic Bank Texas and trading mortgage-backed securities at SAMCO since 1991 is proof an operations start can lead to a trading seat.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Began in bank back office, then municipal sales to MBS trading at SAMCO since 1991",
  "evidence": "Began career in back-office operations at Republic Bank Texas in Dallas; joined SAMCO in 1991, mainly trading mortgage-backed securities (fetched bio, summarized by fetch tool); Mr. Price is a Managing Director at SAMCO Capital Markets and has been working in the securities business since 1985.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Phillip,\n\nYou started in back-office operations at Republic Bank Texas, spent five years at Southwest Securities moving from municipal sales and trading into Treasuries, agencies and MBS, and have traded mortgages at SAMCO since 1991.\n\nDoes knowing how a trade settles still shape how you price MBS, or did that edge fade after the first few years?\n\nI'm a Mathematical Finance student at Seton Hall, aiming for a trading seat. Would a Monday, Wednesday or Friday call work for you? I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "The Republic Bank and SAMCO 1991 details are a fetch-tool summary. Southwest Securities in the old opener is unsupported and left out.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

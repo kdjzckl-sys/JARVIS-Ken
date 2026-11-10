@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "ekhoziaeva@bridgeway.com",
  "subject": "Best execution and the backtest, at Bridgeway",
- "body": "Hi Elena,\n\nYou chair Bridgeway's Best Execution Committee and also oversee the research program, portfolio management and trading. When a strategy looks good in the backtest but the live fills come in worse, which side tends to own the gap, research or execution?\n\nI'm studying Mathematical Finance at Seton Hall and want to start on a trading or systematic desk, so how that gap gets owned is what I'd like to understand. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your schedule in Houston.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Elena,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. You chair Bridgeway's Best Execution Committee and oversee its research program, so a strategy's first idea and its last fill both run through you.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Chairs Best Execution Committee while overseeing research, PM and trading",
  "evidence": "She serves as the Chair of the Best Execution Committee; Her responsibilities include oversight of the Bridgeway research program",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Elena,\n\nYou chair Bridgeway's Best Execution Committee and also oversee the research program, portfolio management and trading. When a strategy looks good in the backtest but the live fills come in worse, which side tends to own the gap, research or execution?\n\nI'm studying Mathematical Finance at Seton Hall and want to start on a trading or systematic desk, so how that gap gets owned is what I'd like to understand. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your schedule in Houston.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

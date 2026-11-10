@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "czoellner@alpineassociates.com",
  "subject": "Alpine research desk to arbitrage trading",
- "body": "Hi Colton,\n\nYou started at Alpine as a research analyst in 2018, moved to the trading desk in 2020, and specialized in domestic merger arbitrage and derivatives. What made the desk a better fit than research?\n\nI'm a Seton Hall sophomore in Mathematical Finance, hoping to start on a trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Colton,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Moving to Alpine's trading desk in 2020 to work domestic merger arbitrage and derivatives, after starting there as a research analyst, is the switch I keep coming back to.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Research analyst to arb trading desk",
  "evidence": "\"Colton began his career at Alpine as a research analyst and moved to the trading desk in 2020,\" \"where he specialized in domestic merger arbitrage and derivatives.\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Colton,\n\nYou started at Alpine as a research analyst in 2018, moved to the trading desk in 2020, and specialized in domestic merger arbitrage and derivatives. What made the desk a better fit than research?\n\nI'm a Seton Hall sophomore in Mathematical Finance, hoping to start on a trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

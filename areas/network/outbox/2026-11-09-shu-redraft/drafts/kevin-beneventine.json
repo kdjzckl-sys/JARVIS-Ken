@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "beneventinek@bellehaven.com",
  "subject": "Trading operations to Assistant Portfolio Manager",
- "body": "Hi Kevin,\n\nYou joined Belle Haven in 2021 in trading operations, moved to the investment team as a Portfolio Analyst, and became Assistant Portfolio Manager this year. You also went through Seton Hall Economics. What does a portfolio manager hand an APM in the first year that an analyst never touches?\n\nI'm a Seton Hall sophomore in Mathematical Finance hoping to start on a fixed income or equity desk. Would you have time for a call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Kevin,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Going from economics at the same school to trading operations at Belle Haven in 2021 and up to Assistant Portfolio Manager is a path I can see myself following.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Trading ops 2021 to APM 2026, Seton Hall alum",
  "evidence": "\"Kevin originally joined the firm in 2021 in a trading operations role before transitioning to the Investment Team as a Portfolio Analyst.\" / \"Kevin graduated from Seton Hall University with a Bachelor's degree in Economics.\"",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Kevin,\n\nYou joined Belle Haven in 2021 in trading operations, moved to the investment team as a Portfolio Analyst, and became Assistant Portfolio Manager this year. You also went through Seton Hall Economics. What does a portfolio manager hand an APM in the first year that an analyst never touches?\n\nI'm a Seton Hall sophomore in Mathematical Finance hoping to start on a fixed income or equity desk. Would you have time for a call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Shared school is written as the same school because Seton Hall is banned in the line. The APM title comes from the hook and seat, not the evidence quote.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

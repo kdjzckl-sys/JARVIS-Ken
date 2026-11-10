@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "samir.patel@nomura.com",
  "subject": "Lehman, Banc of America, then Nomura",
- "body": "Hi Samir,\n\nYou have been at Nomura since 2009, after earlier years at Banc of America Securities and Lehman Brothers. Across those three firms, what did a markets sales desk reward in the first few years that surprised you?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming for a sales or trading seat on a desk. Could we talk by phone on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Samir,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Your run from Lehman Brothers and Banc of America Securities to Nomura, where you have been since 2009, is the stretch I'd most like to learn from.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Nomura since 2009 after Banc of America and Lehman",
  "evidence": "Nomura Securities International, Inc., registered since March 16, 2009; prior Banc of America Securities LLC 5/27/2003 to 3/17/2009; Lehman Brothers Inc.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Samir,\n\nYou have been at Nomura since 2009, after earlier years at Banc of America Securities and Lehman Brothers. Across those three firms, what did a markets sales desk reward in the first few years that surprised you?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming for a sales or trading seat on a desk. Could we talk by phone on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Thin: BrokerCheck registration history only, with no title or desk confirmed, so the line stays on firm history.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

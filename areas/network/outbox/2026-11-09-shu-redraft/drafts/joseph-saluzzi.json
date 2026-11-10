@@ -10,7 +10,7 @@
  "email_evidence_url": "http://www.themistrading.com/management",
  "guessed_address": "",
  "subject": "From Instinet's desk to Broken Markets",
- "body": "Hi Joseph,\n\nYou spent more than nine years running equity sales and trading for institutional accounts at Instinet, then co-wrote Broken Markets. What did you see from the desk that you could not leave alone?\n\nI'm a Mathematical Finance sophomore at Seton Hall and I want to start on an equity trading desk, so how markets are built is the part I most want to understand. Would a call on a Monday, Wednesday or Friday work? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Joseph,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Co-writing Broken Markets after more than nine years heading equity sales and trading for institutional accounts at Instinet means the book came straight from the desk.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Instinet equity sales and trading head who co-wrote Broken Markets",
  "evidence": "(fetched page, bio paraphrased by fetch tool) headed equity sales and trading for major institutional accounts at Instinet for more than 9 years; co-authored Broken Markets",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Joseph,\n\nYou spent more than nine years running equity sales and trading for institutional accounts at Instinet, then co-wrote Broken Markets. What did you see from the desk that you could not leave alone?\n\nI'm a Mathematical Finance sophomore at Seton Hall and I want to start on an equity trading desk, so how markets are built is the part I most want to understand. Would a call on a Monday, Wednesday or Friday work? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Instinet tenure and Broken Markets come from a fetch-tool paraphrase of the bio, not verbatim text.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

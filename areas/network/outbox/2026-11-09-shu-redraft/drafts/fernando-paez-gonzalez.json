@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.bbvamarketstrategy.com/who-we-are/",
  "guessed_address": "",
  "subject": "Deloitte hedging to BBVA FX strategy",
- "body": "Hi Fernando,\n\nYou spent years in hedging advisory and derivatives valuation on Deloitte's Corporate Treasury Advisory team before moving to G10 FX strategy at BBVA. Did seeing the hedge from the client's side change how you write the Global FX Daily?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to work on an FX or rates desk. Could we talk on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Fernando,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Doing hedging advisory and derivatives valuation for corporate treasuries at Deloitte before moving to G10 FX strategy at BBVA puts you on the client side of the hedge first.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Deloitte hedging advisory to G10 FX strategy",
  "evidence": "Prior to the current role, he has spent his career in hedging advisory and derivatives' valuation and compliance in the Corporate Treasury Advisory team in Deloitte.",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Fernando,\n\nYou spent years in hedging advisory and derivatives valuation on Deloitte's Corporate Treasury Advisory team before moving to G10 FX strategy at BBVA. Did seeing the hedge from the client's side change how you write the Global FX Daily?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to work on an FX or rates desk. Could we talk on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

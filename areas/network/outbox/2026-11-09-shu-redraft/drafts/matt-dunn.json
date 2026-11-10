@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.ziegler.com/what-we-do/capital-markets/our-team/",
  "guessed_address": "",
  "subject": "Journalism degree to a muni trading desk",
- "body": "Hi Matt,\n\nYou studied political science and journalism at Richmond and ended up on RBC's proprietary municipal trading desk, which is not the usual route onto a bond desk.\n\nWhat from the journalism side turned out to matter once you were trading?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and municipal bonds are where I'd like to start. Could we talk by phone some Wednesday or Friday that suits you? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Matt,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. You studied political science and journalism at Richmond and then worked on RBC's proprietary municipal trading desk before Ziegler, which is not the usual way onto a bond desk.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Political science and journalism degree to RBC proprietary muni desk",
  "evidence": "Prior to joining Ziegler, Matt worked at Raymond James contributing to the development of both retail and 401(k) assets, as well as RBC where he worked on their proprietary municipal trading desk. Matt received his Bachelor of Arts degree in political science and journalism from the University of Richmond.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Matt,\n\nYou studied political science and journalism at Richmond and ended up on RBC's proprietary municipal trading desk, which is not the usual route onto a bond desk.\n\nWhat from the journalism side turned out to matter once you were trading?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and municipal bonds are where I'd like to start. Could we talk by phone some Wednesday or Friday that suits you? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

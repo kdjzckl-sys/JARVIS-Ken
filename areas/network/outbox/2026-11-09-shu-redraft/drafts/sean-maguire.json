@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "sean.maguire@lazard.com",
  "subject": "RFP specialist to hedged convertibles",
- "body": "Hi Sean,\n\nYou went from RFP Specialist covering Lazard's International Equity, Multi-Asset and Alternative Investments platforms to Portfolio Analyst on the hedged convertibles strategies. What did the investment team need to see from you before they moved you over?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to land on a trading or portfolio desk. Could we talk by phone on a Monday or Wednesday that fits your schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Sean,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. RFP work across Lazard's International Equity, Multi-Asset and Alternative Investments platforms is an unusual lead-in to hedged convertibles, and that internal switch stood out.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Internal move from RFP specialist to hedged convertibles",
  "evidence": "Previously, Sean was an RFP Specialist covering Lazard's International Equity, Multi-Asset and Alternative Investments platforms.",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Sean,\n\nYou went from RFP Specialist covering Lazard's International Equity, Multi-Asset and Alternative Investments platforms to Portfolio Analyst on the hedged convertibles strategies. What did the investment team need to see from you before they moved you over?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, and I want to land on a trading or portfolio desk. Could we talk by phone on a Monday or Wednesday that fits your schedule?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

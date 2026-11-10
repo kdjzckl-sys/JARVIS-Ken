@@ -1029,5 +1029,177 @@ class TestGates(Env):
                 self.assertIsNone(S.public_base(), bad)
 
 
+# ── ultron crosstalk gate 1, C-1..C-7 ─────────────────────────────────────────
+class TestGate1Fixes(Env):
+    def setUp(self):
+        super().setUp()
+        self.muse_token = "m" * 43
+        self.relay_ = self.relay()
+        self.oa = self.oauth()
+        self.gw = S.Gateway(self.relay_, self.oa, self.muse_token, time.time())
+        self.srv = S.build_server(self.gw, 0)
+        self.port = self.srv.server_address[1]
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+
+    def tearDown(self):
+        self.srv.shutdown()
+        self.srv.server_close()
+        super().tearDown()
+
+    def trickle(self, path: str, length: int = 400, every: float = 0.2, for_s: float = 3.0) -> tuple[bytes, float]:
+        """Send headers, then one byte every `every` seconds; return (first answer bytes, seconds until they came)."""
+        import socket
+        s = socket.create_connection(("127.0.0.1", self.port), timeout=10)
+        got, t0 = b"", time.monotonic()
+        try:
+            s.sendall(f"POST {path} HTTP/1.1\r\nHost: x\r\nContent-Length: {length}\r\n\r\n".encode())
+            s.setblocking(False)
+            while time.monotonic() - t0 < for_s and not got:
+                try:
+                    s.send(b"x")
+                except OSError:
+                    pass
+                time.sleep(every)
+                try:
+                    got = s.recv(200)
+                except BlockingIOError:
+                    pass
+                except OSError:
+                    break
+            took = time.monotonic() - t0
+        finally:
+            s.close()
+        return got, took
+
+    def test_c1_a_trickling_client_is_answered_within_the_total_bound(self):
+        got, took = self.trickle("/mcp/chatgpt")
+        self.assertTrue(got.startswith(b"HTTP/1.0 401"), got[:40])
+        self.assertLess(took, S.DRAIN_S + 1.0)
+        got, took = self.trickle("/oauth/token", for_s=5.0)
+        self.assertTrue(got.startswith(b"HTTP/1.0 408"), got[:40])
+        self.assertLess(took, S.OAUTH_BODY_S + 1.0)
+
+    def c2_token_form(self, **over):
+        form = {"grant_type": "refresh_token", "refresh_token": "nope", "client_id": CID, "client_secret": SEC}
+        form.update(over)
+        return urlencode(form)
+
+    def test_c2_junk_never_uses_the_real_buckets(self):
+        consent_flow = self.oa.begin(self.auth_query())
+        loc = self.oa.finish({"consent": consent_flow, "action": "approve", "code": self.oa.mint_pairing()})
+        st, t = self.exchange(self.oa, parse_qs(urlsplit(loc).query)["code"][0])
+        self.assertEqual(st, 200)
+        hdr = {"Content-Type": "application/x-www-form-urlencoded"}
+        for _ in range(25):  # wrong client secret: charged to token_bad
+            self.req("POST", "/oauth/token", self.c2_token_form(client_secret="wrong"), hdr)
+        st, _, body = self.req("POST", "/oauth/token", self.c2_token_form(refresh_token=t["refresh_token"]), hdr)
+        self.assertEqual(st, 200, body)
+        for _ in range(25):  # an unknown client id: charged to oauth_bad
+            self.req("GET", "/oauth/authorize?" + urlencode(self.auth_query(client_id="junk")))
+        self.assertEqual(self.req("GET", "/oauth/authorize?" + urlencode(self.auth_query()))[0], 200)
+
+    def test_c7_header_values_never_carry_cr_or_lf(self):
+        import socket
+        self.oa.redirect_ok = lambda uri: True  # simulate an allowlist that let a newline through
+        consent = self.oa.begin(self.auth_query(redirect_uri="https://chatgpt.com/connector/oauth/x\nX-Evil: 1"))
+        form = urlencode({"consent": consent, "action": "approve", "code": self.oa.mint_pairing()})
+        st, hdrs, _ = self.req("POST", "/oauth/authorize", form, {"Content-Type": "application/x-www-form-urlencoded"})
+        self.assertEqual(st, 500)
+        self.assertNotIn("X-Evil", hdrs)
+        self.assertNotIn("Location", hdrs)
+
+
+TestGate1Fixes.req = TestHTTP.req
+
+
+class TestGate1Units(Env):
+    def test_c3_the_api_context_is_refiltered_at_egress(self):
+        fa = FakeAsker()
+        r = S.Relay(self.store, None, "B", self.clock, asker=fa)  # no names filed yet
+        r.background = False
+        r.send("muse", {"text": "meeting Jane Roe Thursday"})
+        r.ident_rx = self.rx  # now she is filed
+        r.ask({"text": "what should I prepare?"})
+        sent = " ".join(i["content"] for i in fa.calls[0][1])
+        self.assertNotIn("Jane Roe", sent)
+        self.assertNotIn("REDACTED", sent)  # under class B the message stays home rather than going redacted
+        fa2 = FakeAsker()
+        r2 = S.Relay(S.Store(self.tmp / "s2"), None, "A", self.clock, asker=fa2)
+        r2.background = False
+        r2.send("muse", {"text": "meeting Jane Roe Thursday"})
+        r2.ident_rx = self.rx
+        r2.ask({"text": "what should I prepare?"})
+        sent2 = " ".join(i["content"] for i in fa2.calls[0][1])
+        self.assertNotIn("Jane Roe", sent2)
+        self.assertIn("[REDACTED:identity.term]", sent2)  # class A: redacted, not dropped
+
+    def test_c4_long_answers_are_cut_not_dropped(self):
+        r = S.Relay(self.store, self.rx, "B", self.clock, asker=FakeAsker(reply="word " * 1200))
+        r.background = False
+        q = r.ask({"text": "a long answer please"})
+        out = r.read("muse", {"since": q["id"]})
+        self.assertIn("via=openai-api", out)
+        self.assertIn("[cut at the relay's 4,000-character cap]", out)
+
+    def test_c4_the_cap_counts_questions_not_answers(self):
+        r = S.Relay(self.store, self.rx, "B", self.clock, asker=FakeAsker(error="rate"))  # nothing is ever delivered
+        r.background = False
+        with mock.patch.object(S, "ASKS_PER_DAY", 2):
+            r.ask({"text": "one"})
+            r.ask({"text": "two"})
+            with self.assertRaises(S.RelayError) as cm:
+                r.ask({"text": "three"})
+        self.assertEqual(cm.exception.code, "cap_ask")
+
+    def test_c5_revoke_and_clear_take_the_store_lock(self):
+        entered = []
+        real = S.Store.locked
+
+        @contextlib.contextmanager
+        def spy(store):
+            with real(store):
+                entered.append(True)
+                yield
+
+        with mock.patch.object(S.Store, "locked", spy), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(S.main(["server.py", "revoke"]), 0)
+            self.assertEqual(S.main(["server.py", "clear", "--yes"]), 0)
+        self.assertEqual(len(entered), 2)
+
+    def test_c6_a_root_override_refuses_serve_and_shows_in_check(self):
+        with mock.patch.object(S, "REPO_ROOT", self.tmp):
+            probs, _ = S.serve_problems()
+            self.assertTrue(any("CROSSTALK_ROOT" in p for p in probs))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                S.cmd_check()
+            self.assertIn("OVERRIDDEN", out.getvalue())
+
+    def test_c6_a_revoking_decision_unratifies(self):
+        root = self.tmp / "root"
+        (root / "decisions").mkdir(parents=True)
+        (root / "decisions" / "2026-11-10-crosstalk.md").write_text("## Ratification\nyes\n", encoding="utf-8")
+        self.assertIsNotNone(S.ratification(root)[0])
+        (root / "decisions" / "2026-12-01-crosstalk-off.md").write_text(
+            "# off\n## Ratification\ncrosstalk-ratification: revoked\n", encoding="utf-8")
+        self.assertEqual(S.ratification(root), (None, "B"))
+
+    def test_c7_allowlists_refuse_a_trailing_newline(self):
+        oa = self.oauth()
+        for u in (S.REDIRECT_FIXED + "\n", "https://chatgpt.com/connector/oauth/x\n"):
+            self.assertFalse(oa.redirect_ok(u), repr(u))
+        r = self.relay()
+        with self.assertRaises(S.RelayError):
+            r.read("chatgpt", {"since": "m20261109000000abcdef\n"})
+        with self.assertRaises(S.OAuthError):
+            oa.begin(self.auth_query(state="st-123\n"))
+        with self.assertRaises(S.OAuthError):
+            oa.begin(self.auth_query(code_challenge=challenge(VERIFIER) + "\n"))
+        with mock.patch.dict(os.environ, {"CROSSTALK_PUBLIC_BASE": "https://box.example.ts.net\n"}):
+            self.assertEqual(S.public_base(), "https://box.example.ts.net")  # stripped: no newline survives
+        with mock.patch.dict(os.environ, {"CROSSTALK_PUBLIC_BASE": "https://box.example.ts.net\nx"}):
+            self.assertIsNone(S.public_base())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -1,30 +1,39 @@
 {
-  "id": "edward-zychowicz",
-  "name": "Edward J. Zychowicz",
-  "firm": "Hofstra University, Frank G. Zarb School of Business",
-  "seat": "Professor of Finance; Chief Faculty SMIF Advisor",
-  "kind": "new",
-  "existing_subject": null,
-  "to": "Edward.J.Zychowicz@hofstra.edu",
-  "email_status": "verified",
-  "email_evidence_url": "https://www.hofstra.edu/business/student-managed-investment-fund/",
-  "guessed_address": "",
-  "subject": "Running a student fund, one question",
-  "body": "Hi Professor Zychowicz,\n\nYou advise Hofstra's student managed investment fund and hold both the CFA and the CMT. In your students' pitches, which holds up better once the fund has to size a position?\n\nI'm a Seton Hall sophomore in Mathematical Finance helping with our Hall Street Fund. Could we talk on a Monday, Wednesday or Friday about how Hofstra's fund decides what to own?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
-  "level": "faculty",
-  "hook": "Chief faculty advisor of Hofstra SMIF, CFA and CMT",
-  "evidence": "Edward J. Zychowicz, PhD, CFA, CMT, listed as \"Chief Faculty SMIF Advisor\" and Professor of Finance",
-  "evidence_url": "https://www.hofstra.edu/business/student-managed-investment-fund/",
-  "seat_verified_url": "https://www.hofstra.edu/business/student-managed-investment-fund/",
-  "retrieved": "2026-11-09",
-  "stale_seat": false,
-  "score": {
-    "mass": 3,
-    "signal": 59,
-    "fatal": false,
-    "notes": "ANCHOR line is the --stdin artifact, ignored"
-  },
-  "same_firm_in_scope": 1,
-  "skip": false,
-  "skip_reason": ""
+ "id": "edward-zychowicz",
+ "name": "Edward J. Zychowicz",
+ "firm": "Hofstra University, Frank G. Zarb School of Business",
+ "seat": "Professor of Finance; Chief Faculty SMIF Advisor",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "Edward.J.Zychowicz@hofstra.edu",
+ "email_status": "verified",
+ "email_evidence_url": "https://www.hofstra.edu/business/student-managed-investment-fund/",
+ "guessed_address": "",
+ "subject": "Running a student fund, one question",
+ "body": "Hi Professor Zychowicz,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Holding both the CFA and the CMT as chief faculty advisor to Hofstra's student managed investment fund puts two very different toolkits behind one student portfolio.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
+ "level": "faculty",
+ "hook": "Chief faculty advisor of Hofstra SMIF, CFA and CMT",
+ "evidence": "Edward J. Zychowicz, PhD, CFA, CMT, listed as \"Chief Faculty SMIF Advisor\" and Professor of Finance",
+ "evidence_url": "https://www.hofstra.edu/business/student-managed-investment-fund/",
+ "seat_verified_url": "https://www.hofstra.edu/business/student-managed-investment-fund/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 3,
+  "signal": 59,
+  "fatal": false,
+  "notes": "ANCHOR line is the --stdin artifact, ignored"
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": "",
+ "body_v1": "Hi Professor Zychowicz,\n\nYou advise Hofstra's student managed investment fund and hold both the CFA and the CMT. In your students' pitches, which holds up better once the fund has to size a position?\n\nI'm a Seton Hall sophomore in Mathematical Finance helping with our Hall Street Fund. Could we talk on a Monday, Wednesday or Friday about how Hofstra's fund decides what to own?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Thin: the row has his title and credentials only, no published work to point at.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

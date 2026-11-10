@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "jbram@comptroller.nyc.gov",
  "subject": "Manhattan rents in the July outlook",
- "body": "Hi Jason,\n\nThe July issue of New York by the Numbers has rents up 5 to 6 percent from 2025, roughly 35 percent above pre-pandemic levels, with the steepest increases in Manhattan. When a reading like that comes in, how do you decide it is a trend and not one month of noise?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, heading toward a trading or sales desk, and I want to learn how economists turn data into a call.\n\nCould we talk on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Jason,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Market rents roughly 35 percent above pre-pandemic levels, with the steepest increases in Manhattan, is the line from the July New York by the Numbers that stuck with me.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Manhattan rent finding in No. 115 of New York by the Numbers",
  "evidence": "market rents are \"estimated to be roughly 35% above pre-pandemic levels, as of June,\" up 5-6% from 2025, \"with the steepest increases in Manhattan\" (fetched page; masthead: \"Jason Bram, Director of Economic Research\")",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 5,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Jason,\n\nThe July issue of New York by the Numbers has rents up 5 to 6 percent from 2025, roughly 35 percent above pre-pandemic levels, with the steepest increases in Manhattan. When a reading like that comes in, how do you decide it is a trend and not one month of noise?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, heading toward a trading or sales desk, and I want to learn how economists turn data into a call.\n\nCould we talk on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

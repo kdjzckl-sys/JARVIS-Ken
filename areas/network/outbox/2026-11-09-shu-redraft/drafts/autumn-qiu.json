@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.nwfinancial.com/about-the-firm/autumn-qiu/",
  "guessed_address": "",
  "subject": "Economics to public finance at NW Financial",
- "body": "Hi Autumn,\n\nYou studied economics at the University of International Business and Economics, then public administration at NYU, and now help municipalities with bond and note financings. What did the public administration side teach you that a pure finance degree would not have?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to end up on a municipal or fixed income desk. Could we talk by phone on a Monday or Wednesday? I'm happy to fit your deal schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Autumn,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Public administration at NYU Wagner on top of an economics degree fits the municipal side of bond and note financings better than a pure finance background would.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Economics degree then NYU public administration into muni financings",
  "evidence": "Education per her bio page (fetched 2026-11-09): NYU Wagner Master of Public Administration; University of International Business and Economics, School of Banking and Finance, Bachelor of Economics. \"She assists municipalities and public entities with various bond and note financing.\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Autumn,\n\nYou studied economics at the University of International Business and Economics, then public administration at NYU, and now help municipalities with bond and note financings. What did the public administration side teach you that a pure finance degree would not have?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to end up on a municipal or fixed income desk. Could we talk by phone on a Monday or Wednesday? I'm happy to fit your deal schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

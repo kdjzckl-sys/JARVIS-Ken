@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "asahqan@comptroller.nyc.gov",
  "subject": "Reading New York by the Numbers",
- "body": "Hi Aliyah,\n\nThe June issue of New York by the Numbers notes that consumer confidence edged down in May, both nationally and in New York State. When a monthly reading like that moves, how do you decide whether it belongs in the outlook or is noise?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and I want to start on a markets desk, so I read macro closely. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Aliyah,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Consumer confidence edging down in May, nationally and in New York State, is what stuck with me from the June New York by the Numbers you worked on.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "June outlook consumer confidence call, analyst contributor",
  "evidence": "\"Consumer confidence edged down in May, both nationally and in NY State\"; masthead \"Aliyah Sahqani, Economic Research Analyst\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 5,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Aliyah,\n\nThe June issue of New York by the Numbers notes that consumer confidence edged down in May, both nationally and in New York State. When a monthly reading like that moves, how do you decide whether it belongs in the outlook or is noise?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and I want to start on a markets desk, so I read macro closely. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

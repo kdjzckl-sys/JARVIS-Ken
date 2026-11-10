@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "dirk.willer@citi.com",
  "subject": "Quant Macro versus thematic macro calls",
- "body": "Hi Dirk,\n\nAt Citi you develop macro themes and trade ideas, and you also direct the Quant Macro Team. When the quant model and the thematic view disagree, which one do you lean on?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a rates, macro or sales desk. Would you be open to a call on a Monday or Wednesday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Dirk,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Setting broad macro themes and trade ideas at Citi while also directing the Quant Macro Team puts the thematic and the systematic views under one person.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Runs both thematic macro and the Quant Macro Team",
  "evidence": "develops broad macro themes, related asset allocation views as well as trade ideas ... Dirk also directs the Quant Macro Team.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Dirk,\n\nAt Citi you develop macro themes and trade ideas, and you also direct the Quant Macro Team. When the quant model and the thematic view disagree, which one do you lean on?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a rates, macro or sales desk. Would you be open to a call on a Monday or Wednesday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "reha.tutuncu@point72.com",
  "subject": "Which part of the optimization book broke",
- "body": "Hi Reha,\n\nYou taught portfolio optimization at Carnegie Mellon and co-wrote Optimization Methods in Finance, then worked at Goldman Sachs Asset Management, AQR and SECOR before Point72. Which idea from the book stopped holding first once real money was on it? I'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a quantitative trading or portfolio desk. Could we speak on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Reha,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Co-writing Optimization Methods in Finance and then working at Goldman Sachs Asset Management, AQR, SECOR and Point72 puts the textbook and the live portfolio in one career.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Wrote the optimization text, then ran it at funds",
  "evidence": "co-author of Optimization Methods in Finance; before Point72, Chief Risk Officer at SECOR Asset Management, senior positions at AQR Capital Management and Goldman Sachs Asset Management, Associate Professor at Carnegie Mellon (fetch-tool excerpt of speaker page)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Reha,\n\nYou taught portfolio optimization at Carnegie Mellon and co-wrote Optimization Methods in Finance, then worked at Goldman Sachs Asset Management, AQR and SECOR before Point72. Which idea from the book stopped holding first once real money was on it? I'm a Seton Hall sophomore in Mathematical Finance, and I want to start on a quantitative trading or portfolio desk. Could we speak on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

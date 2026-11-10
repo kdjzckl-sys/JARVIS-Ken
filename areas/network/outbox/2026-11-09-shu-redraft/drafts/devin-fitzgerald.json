@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "devin.fitzgerald@jpmorgan.com",
  "subject": "Lehman fixed income sales to private wealth",
- "body": "Hi Devin,\n\nYou sold institutional fixed income at Lehman Brothers and now work in wealth management at J.P. Morgan's Private Bank. What carried over from selling to institutions to advising private clients, and what had to be relearned?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a fixed income or rates desk. Would you be open to a call on a Monday or Wednesday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Devin,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Institutional fixed income sales at Lehman Brothers and then wealth management at J.P. Morgan's Private Bank covers two very different kinds of client, and that contrast stood out.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Lehman institutional fixed income sales, now JPM Private Bank",
  "evidence": "Did institutional fixed income sales at Lehman brothers (Kenneth's own note on the recruiting sheet; two searches found no first-party page confirming the seat or the Lehman role)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Devin,\n\nYou sold institutional fixed income at Lehman Brothers and now work in wealth management at J.P. Morgan's Private Bank. What carried over from selling to institutions to advising private clients, and what had to be relearned?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a fixed income or rates desk. Would you be open to a call on a Monday or Wednesday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Both facts (Lehman fixed income sales, JPM Private Bank wealth management) come only from Kenneth's own sheet. No page confirms either. Confirm before sending.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

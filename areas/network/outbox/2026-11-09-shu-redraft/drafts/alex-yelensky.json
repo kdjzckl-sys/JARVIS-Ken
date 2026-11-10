@@ -10,7 +10,7 @@
  "email_evidence_url": "https://allianceg.com/our-firm/team/alex-yelensky",
  "guessed_address": "",
  "subject": "From Gruntal advisor to trading director",
- "body": "Hi Alex,\n\nYou started in 1992 as a financial advisor at Gruntal and later moved over to institutional sales and trading. Going from serving individual clients to dealing with institutions changes who you answer to. What did you have to unlearn along the way?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'm aiming for an equity trading or sales desk. Could we speak by phone on a Wednesday or Friday? Any slot that fits around your trading day works for me.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Alex,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Starting at Gruntal as a financial advisor in 1992 and moving into institutional sales and trading in the 2000s is the part I most want to ask about.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Gruntal financial advisor to institutional sales and trading",
  "evidence": "\"starting as a financial advisor with Gruntal & Co. in the early 90s to transitioning into institutional Sales & Trading in the 2000s\" (CRM verbatim 10-20; 11-09 fetch returned same career arc, 1992 start, Director of Global Trading, ayelensky@allianceg.com)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Alex,\n\nYou started in 1992 as a financial advisor at Gruntal and later moved over to institutional sales and trading. Going from serving individual clients to dealing with institutions changes who you answer to. What did you have to unlearn along the way?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'm aiming for an equity trading or sales desk. Could we speak by phone on a Wednesday or Friday? Any slot that fits around your trading day works for me.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

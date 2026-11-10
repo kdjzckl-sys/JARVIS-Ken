@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "cesar_orosco@vanguard.com",
  "subject": "Machine learning in simulated portfolios",
- "body": "Hi Cesar,\n\nVanguard's piece on machine learning and alpha reports it \"consistently added value in simulated portfolios,\" while noting it is no guarantee of stronger results. What separates a simulated gain that survives live trading from one that does not?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming to start on a quant equity or trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Cesar,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. I read your Vanguard piece on machine learning and alpha, and the finding that the models consistently added value in simulated portfolios is the part I keep thinking about.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Vanguard ML alpha simulated-portfolio finding",
  "evidence": "\"consistently added value in simulated portfolios\"; byline \"Cesar Orosco, CFA Head of Alpha Equity Investments, Vanguard Quantitative Equity Group\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Cesar,\n\nVanguard's piece on machine learning and alpha reports it \"consistently added value in simulated portfolios,\" while noting it is no guarantee of stronger results. What separates a simulated gain that survives live trading from one that does not?\n\nI'm a Seton Hall sophomore in Mathematical Finance, aiming to start on a quant equity or trading desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

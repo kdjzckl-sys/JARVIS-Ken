@@ -10,7 +10,7 @@
  "email_evidence_url": "https://newsroom.breancapital.com/brean-capital-engages-municipal-bond-team/",
  "guessed_address": "",
  "subject": "Descap to running Brean",
- "body": "Hi Rob,\n\nYou founded Descap, which began as a specified pool trading house, sold it in 2004, ran mortgage, ABS and rates at Gleacher, and now own and run Brean with Robert Tirschwell leading trading.\n\nWhat did building a specified pool desk teach you that you still use running a whole broker-dealer?\n\nI'm a Mathematical Finance student at Seton Hall and I want to start on a mortgage or bond trading desk. Could we find a Monday, Wednesday or Friday for a call? Whatever time suits you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Rob,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Building Descap from a specified pool trading house to a 2004 sale, and now owning Brean Capital, is a founder's path through the bond market I don't see often.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Founded Descap, a specified pool trading house, sold it in 2004, now CEO of Brean with Descap partner Tirschwell running trading",
  "evidence": "Robert Fine is the Chief Executive Officer and a principal owner of Brean Capital. (fetched); founded Descap Securities, Inc., sold in 2004; Tirschwell bio: Descap, which began as a specified pool trading house. Buyer named differently in the two bios, so not used.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Rob,\n\nYou founded Descap, which began as a specified pool trading house, sold it in 2004, ran mortgage, ABS and rates at Gleacher, and now own and run Brean with Robert Tirschwell leading trading.\n\nWhat did building a specified pool desk teach you that you still use running a whole broker-dealer?\n\nI'm a Mathematical Finance student at Seton Hall and I want to start on a mortgage or bond trading desk. Could we find a Monday, Wednesday or Friday for a call? Whatever time suits you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

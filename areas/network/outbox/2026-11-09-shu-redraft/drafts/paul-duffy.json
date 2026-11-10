@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "pduffy@jonestrading.com",
  "subject": "Back on JonesTrading's outsourced desk",
- "body": "Hi Paul,\n\nYou worked on JonesTrading's outsourced trading desk, left for Clear Street, and have now come back to the same desk. What did Clear Street show you about the job that you could not have learned by staying? I'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading desk. Could we speak on a Monday, Wednesday or Friday, outside market hours?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Paul,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Rejoining JonesTrading, on its outsourced trading desk in New York, after time at Clear Street, is the kind of boomerang move I rarely read about.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Left for Clear Street, returned to JonesTrading",
  "evidence": "Paul Duffy has joined JonesTrading's outsourced trading desk in New York as a trader and senior vice president. The appointment marks a return to the firm for Duffy",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Paul,\n\nYou worked on JonesTrading's outsourced trading desk, left for Clear Street, and have now come back to the same desk. What did Clear Street show you about the job that you could not have learned by staying? I'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading desk. Could we speak on a Monday, Wednesday or Friday, outside market hours?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Clear Street comes from the hook and the article URL, not the evidence text.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

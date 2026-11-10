@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.hovdegroup.com/team/rich-gerdy/",
  "guessed_address": "",
  "subject": "Thirteen years on the Chicago floor",
- "body": "Hi Rich,\n\nYou spent 13 years as a specialist in NYSE listed equities on the Chicago Stock Exchange floor and 4 making markets in NASDAQ names at E*Trade before joining Hovde's trading desk. What did the floor teach you about reading flow that a screen still does not?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading desk. Could we talk on a Monday, Wednesday or Friday? I'll work around the trading day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Rich,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Thirteen years as a Chicago Stock Exchange floor specialist and four making markets in NASDAQ names at E*Trade is a lot of time in the middle of the flow.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Chicago floor specialist to Hovde trader",
  "evidence": "13 years as a specialist in NYSE listed equities on the floor of the Chicago Stock Exchange / 4 years as a market maker in NASDAQ NMS securities with E*Trade Capital Markets (CRM verbatim 2026-10-02; re-fetched 2026-11-09: title 'Vice President', rgerdy@ prints, 13yr/4yr confirmed)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Rich,\n\nYou spent 13 years as a specialist in NYSE listed equities on the Chicago Stock Exchange floor and 4 making markets in NASDAQ names at E*Trade before joining Hovde's trading desk. What did the floor teach you about reading flow that a screen still does not?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading desk. Could we talk on a Monday, Wednesday or Friday? I'll work around the trading day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

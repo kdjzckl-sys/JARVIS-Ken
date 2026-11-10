@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "asrivastava@loancore.com",
  "subject": "Moody's CMBS to LoanCore structuring",
- "body": "Hi Ankit,\n\nYou went from the CMBS desk at Moody's Analytics to Structuring and Trading at LoanCore. What did you have to learn on the trading side that rating work never asked of you?\n\nI'm a sophomore at Seton Hall in Mathematical Finance, and structuring is the kind of work I want to land on. Could we find a Wednesday or Friday for a call? I'll work around whatever your calendar looks like.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Ankit,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Going from Assistant Director on the CMBS desk at Moody's Analytics to the Structuring and Trading desk at LoanCore is a path I haven't seen before.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Moody's CMBS desk to LoanCore structuring and trading",
  "evidence": "\"Associate on the Structuring and Trading desk at LoanCore Capital.\"; \"Assistant Director at Moody's Analytics on the CMBS desk.\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Ankit,\n\nYou went from the CMBS desk at Moody's Analytics to Structuring and Trading at LoanCore. What did you have to learn on the trading side that rating work never asked of you?\n\nI'm a sophomore at Seton Hall in Mathematical Finance, and structuring is the kind of work I want to land on. Could we find a Wednesday or Friday for a call? I'll work around whatever your calendar looks like.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

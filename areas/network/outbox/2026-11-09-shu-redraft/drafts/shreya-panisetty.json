@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "shreya.panisetty@citi.com",
  "subject": "Rutgers 2024 to Citi's credit desk",
- "body": "Hi Shreya,\n\nYou graduated from Rutgers in 2024 with a finance and business analytics degree and now work on Citi's North America Fixed Income Credit team.\n\nWhat part of recruiting for a credit desk mattered most, that your classmates underweighted?\n\nI study Mathematical Finance at Seton Hall and want to start on a sales and trading desk. Could we talk on a Monday, Wednesday or Friday? I will work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Shreya,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Rutgers class of 2024 and now an ICG analyst on Citi's North America Fixed Income Credit team is a very recent version of the path I want.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Rutgers 2024 grad now on Citi NAM Fixed Income Credit",
  "evidence": "Shreya Panisetty, an ICG analyst NAM Fixed Income Credit, Citi Bank, graduated in 2024 with degrees in finance and business analytics and information technology.",
@@ -28,6 +28,13 @@
  "skip": false,
  "skip_reason": "",
  "jarvis_edits": [
-  "body ' That is a short list of schools to desk seats, and I am trying to understand how it happens.' -> ''"
- ]
+  "body ' That is a short list of schools to desk seats, and I am trying to understand how it happens.' -> ''",
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ],
+ "body_v1": "Hi Shreya,\n\nYou graduated from Rutgers in 2024 with a finance and business analytics degree and now work on Citi's North America Fixed Income Credit team.\n\nWhat part of recruiting for a credit desk mattered most, that your classmates underweighted?\n\nI study Mathematical Finance at Seton Hall and want to start on a sales and trading desk. Could we talk on a Monday, Wednesday or Friday? I will work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk"
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.pgim.com/us/en/institutional/about/biographies/private-capital/ty-bowman.html",
  "guessed_address": "",
  "subject": "Private placements for power co-ops",
- "body": "Hi Ty,\n\nYou have been at PGIM since 2006 and now lead a team financing electric utilities and power cooperatives across the Western US, Latin America and Australia.\n\nHow does underwriting a private placement for a power cooperative differ from how you would look at a public utility bond?\n\nI'm a Mathematical Finance student at Seton Hall interested in credit, and I'd like to start on a bond or credit desk. Could we find a Monday, Wednesday or Friday for a call? I can work around you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Ty,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Leading one PGIM team that finances electric utilities, power cooperatives and power projects across the Western US, Latin America and Australia covers more ground than I expected.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Leads a team financing electric utilities and power cooperatives in the Western US, Latin America and Australia",
  "evidence": "He leads a team responsible for marketing, originating, and managing investments in structured and corporate finance for electric utilities, power cooperatives, and power projects based in Western US, Latin America, and Australia. He joined PGIM in 2006. (fetched bio)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Ty,\n\nYou have been at PGIM since 2006 and now lead a team financing electric utilities and power cooperatives across the Western US, Latin America and Australia.\n\nHow does underwriting a private placement for a power cooperative differ from how you would look at a public utility bond?\n\nI'm a Mathematical Finance student at Seton Hall interested in credit, and I'd like to start on a bond or credit desk. Could we find a Monday, Wednesday or Friday for a call? I can work around you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

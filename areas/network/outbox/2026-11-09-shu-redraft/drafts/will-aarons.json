@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "william.aarons@ny.frb.org",
  "subject": "Tariff pass-through in the Second District",
- "body": "Hi Will,\n\nAbout 80 percent of goods and retail firms reported passing on at least some tariff costs to customers, according to the July Liberty Street post you wrote with Asani Sarkar, and your study defined the Second District as New York, New Jersey and Connecticut.\n\nDid pass-through look different in the Second District than nationally once you split by firm type?\n\nI study Mathematical Finance at Seton Hall in New Jersey and want to work in markets. Could we talk on a Friday or Monday, around your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Will,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. The July Liberty Street Economics post on tariffs, with about 80 percent of goods and retail firms passing on some costs, is the clearest tariff read I've come across.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "80 percent tariff pass-through, Second District",
  "evidence": "About 80 percent of goods and retail firms, nationally and regionally, reported passing on at least some of the costs [to customers]. / Second District (defined, for the purpose of this study, as New York, New Jersey, and Connecticut)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 7,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Will,\n\nAbout 80 percent of goods and retail firms reported passing on at least some tariff costs to customers, according to the July Liberty Street post you wrote with Asani Sarkar, and your study defined the Second District as New York, New Jersey and Connecticut.\n\nDid pass-through look different in the Second District than nationally once you split by firm type?\n\nI study Mathematical Finance at Seton Hall in New Jersey and want to work in markets. Could we talk on a Friday or Monday, around your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "The evidence text does not name him as an author (the co-author Asani Sarkar in the old opener is unsupported), so the line does not say he wrote the post.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

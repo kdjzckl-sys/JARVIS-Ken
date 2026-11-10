@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "rachel@provablemarkets.com",
  "subject": "Barclays and Liquidnet to Provable Markets",
- "body": "Hi Rachel,\n\nYou worked at Barclays and Liquidnet before joining Provable Markets in 2022 to launch its securities finance trade and post-trade products. What did the stock loan market still need that the tools you had used before could not give it? I'm a Seton Hall sophomore studying Mathematical Finance, and I'm aiming for a trading or financing desk. Could we speak on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Rachel,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Leading the launch of securities finance trade and post-trade products at Provable Markets, after Barclays and Liquidnet, is the product side of market structure I want to learn.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Barclays and Liquidnet to securities finance product",
  "evidence": "Since joining in 2022, she has led the launch of the firm's Securities Finance Trade and Post-Trade solutions. (fetch-tool excerpt; bio also names Liquidnet and Barclays)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Rachel,\n\nYou worked at Barclays and Liquidnet before joining Provable Markets in 2022 to launch its securities finance trade and post-trade products. What did the stock loan market still need that the tools you had used before could not give it? I'm a Seton Hall sophomore studying Mathematical Finance, and I'm aiming for a trading or financing desk. Could we speak on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

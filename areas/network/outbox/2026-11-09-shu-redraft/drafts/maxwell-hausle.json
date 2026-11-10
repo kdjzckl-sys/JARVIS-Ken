@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "maxwell.hausle@pgim.com",
  "subject": "Covering U.S. utilities credit at PGIM",
- "body": "Hi Maxwell,\n\nYou joined PGIM Fixed Income in 2019 with an Elon degree in Accounting and Finance, and you now help cover U.S. Utilities for the investment grade credit research team. When a utility announces a big capex plan, what is the first thing you check before you form a view on the bonds?\n\nI am studying Mathematical Finance at Seton Hall and want to start on a bond desk, so I am curious how the first years of covering one sector go. Would a call on a Monday, Wednesday or Friday work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Maxwell,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. U.S. utility credit is a corner of the bond market I haven't studied yet, which is why your seat helping cover it at PGIM Fixed Income caught my eye.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Elon accounting to PGIM utilities credit",
  "evidence": "He joined the Firm in 2019. Mr. Hausle assists in covering the U.S. Utilities sector. Mr. Hausle received a BS in Accounting and Finance from Elon University.",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Maxwell,\n\nYou joined PGIM Fixed Income in 2019 with an Elon degree in Accounting and Finance, and you now help cover U.S. Utilities for the investment grade credit research team. When a utility announces a big capex plan, what is the first thing you check before you form a view on the bonds?\n\nI am studying Mathematical Finance at Seton Hall and want to start on a bond desk, so I am curious how the first years of covering one sector go. Would a call on a Monday, Wednesday or Friday work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.eagleglobal.com/about-us/",
  "guessed_address": "",
  "subject": "Running trading and settlement at Eagle",
- "body": "Hi Selena,\n\nYou moved from trading equities at Piedra Capital to head trader at Eagle, where you now run both the trading and trade settlement teams.\n\nHow did owning settlement change the way you think about a trade?\n\nI'm a Mathematical Finance student at Seton Hall and I want to start on an equity trading desk. Could we talk by phone on a Monday, Wednesday or Friday afternoon? I'll adapt to your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Selena,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Running both trading and trade settlement at Eagle, after trading equities at Piedra Capital, puts the whole life of a trade under one head trader.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Equity trader at Piedra Capital, now head trader overseeing trading and trade settlement",
  "evidence": "Head Trader at Eagle Global Advisors, overseeing the trading and trade settlement teams; previously an equity trader at Piedra Capital and Enron Corp. Over 20 years of financial services experience. (fetch summary of page)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Selena,\n\nYou moved from trading equities at Piedra Capital to head trader at Eagle, where you now run both the trading and trade settlement teams.\n\nHow did owning settlement change the way you think about a trade?\n\nI'm a Mathematical Finance student at Seton Hall and I want to start on an equity trading desk. Could we talk by phone on a Monday, Wednesday or Friday afternoon? I'll adapt to your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Fetch summary, not verbatim. Enron is left out on purpose.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

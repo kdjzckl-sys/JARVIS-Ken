@@ -10,7 +10,7 @@
  "email_evidence_url": "https://zicklin.baruch.cuny.edu/faculty-profile/gideon-pell/",
  "guessed_address": "",
  "subject": "Imperial maths to enterprise risk",
- "body": "Hi Professor Pell,\n\nYou studied mathematics at Imperial College London, work in enterprise risk management, and wrote in Forbes about the Wirecard fraud as a risk management lesson for fintech. Where do risk controls most often fail first?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, interested in trading and risk. Could we speak by phone on a Monday, Wednesday or Friday? I'll work around your teaching schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Professor Pell,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Framing the Wirecard fraud as a risk management lesson for fintech, as your 2020 Forbes piece did, is the angle on enterprise risk I most want to ask about.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "faculty",
  "hook": "Imperial maths degree, ERM, Forbes piece on Wirecard",
  "evidence": "BSc, Mathematics, Imperial College London UK ... Pell, G. A. (2020). Forbes:Wirecard Fraud is Risk Management Lesson for Fintech.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Professor Pell,\n\nYou studied mathematics at Imperial College London, work in enterprise risk management, and wrote in Forbes about the Wirecard fraud as a risk management lesson for fintech. Where do risk controls most often fail first?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, interested in trading and risk. Could we speak by phone on a Monday, Wednesday or Friday? I'll work around your teaching schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "evidence_url is his faculty profile, not the Forbes piece, so the line takes the framing from the listed title and does not say Kenneth read it.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

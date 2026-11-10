@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "alina_golant@smbcgroup.com",
  "subject": "Building SMBC's U.S. high yield effort",
- "body": "Hi Alina,\n\nYou give trade ideas to SMBC's high yield desk and you are helping build its U.S. high yield effort. What does a trader ask you for that a research note never answers?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a credit or bond desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Alina,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Giving trade ideas to SMBC's high yield desk while helping build its U.S. high yield effort is a mix of strategist and builder I rarely see in one role.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Desk strategist helping build SMBC US high yield",
  "evidence": "\"provides trade ideas and recommendations to the high yield trading desk\"; \"is helping build SMBC's high yield effort in the U.S.\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Alina,\n\nYou give trade ideas to SMBC's high yield desk and you are helping build its U.S. high yield effort. What does a trader ask you for that a research note never answers?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a credit or bond desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

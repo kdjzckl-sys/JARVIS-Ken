@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "dpau@firstmanhattan.com",
  "subject": "Columbia value investing to large-cap tech",
- "body": "Hi Dickson,\n\nYou did the Value Investing Program at Columbia Business School and now cover large-cap technology at First Manhattan. How does a value framework change the way you look at a large-cap tech name?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity desk. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Dickson,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. A value investing MBA from Columbia Business School pointed at large-cap technology at First Manhattan is a pairing I wouldn't have guessed.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Columbia Value Investing grad covering large-cap tech",
  "evidence": "Prior to joining First Manhattan in 2022, he earned an MBA from the Value Investing Program at Columbia Business School",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Dickson,\n\nYou did the Value Investing Program at Columbia Business School and now cover large-cap technology at First Manhattan. How does a value framework change the way you look at a large-cap tech name?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity desk. Would you have time for a call on a Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

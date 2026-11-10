@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.pgim.com/us/en/institutional/about/biographies/fixed-income/florence-chan.html",
  "guessed_address": "",
  "subject": "Actuarial program to securitized research",
- "body": "Hi Florence,\n\nYou joined PGIM Fixed Income's Securitized Products team in 2006 after two years in Prudential's Actuarial Leadership Development Program, and now lead global credit research on non-US securitized assets. How much of the actuarial training still shows up when you underwrite an ABS or CMBS deal?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start in credit. Would you be open to a call on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Florence,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Two years in Prudential's Actuarial Leadership Development Program before joining the Securitized Products team in 2006 is one of the few actuarial starts I've seen in fixed income.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Actuarial program to global securitized research lead",
  "evidence": "She joined the Securitized Products team in 2006 after two years in Prudential's Actuarial Leadership Development Program.",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Florence,\n\nYou joined PGIM Fixed Income's Securitized Products team in 2006 after two years in Prudential's Actuarial Leadership Development Program, and now lead global credit research on non-US securitized assets. How much of the actuarial training still shows up when you underwrite an ABS or CMBS deal?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start in credit. Would you be open to a call on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

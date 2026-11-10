@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "aisling.ryan@stonex.com",
  "subject": "Broker dealer sales and the STANY board",
- "body": "Hi Aisling,\n\nYou sell broker dealer coverage at StoneX and sit on the STANY board, so you see order flow from the firm side and the industry side. When a dealer decides where to send a flow, what ends up deciding it that a screen would not show?\n\nI'm a Seton Hall sophomore in Mathematical Finance and I want to start in sales or execution. Could we set a call on a Monday or Wednesday? I'll work around you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Aisling,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Broker dealer sales at StoneX alongside a seat on the STANY board gives you a view of the business from inside one firm and across the industry.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Broker dealer sales director who also sits on STANY board",
  "evidence": "\"Aisling Ryan, is a Director, Broker Dealer Sales at StoneX Group Inc in New York.\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Aisling,\n\nYou sell broker dealer coverage at StoneX and sit on the STANY board, so you see order flow from the firm side and the industry side. When a dealer decides where to send a flow, what ends up deciding it that a screen would not show?\n\nI'm a Seton Hall sophomore in Mathematical Finance and I want to start in sales or execution. Could we set a call on a Monday or Wednesday? I'll work around you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

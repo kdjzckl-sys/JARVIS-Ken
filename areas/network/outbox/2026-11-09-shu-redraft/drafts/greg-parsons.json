@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.cavusecurities.com/team",
  "guessed_address": "",
  "subject": "From the Marine Corps to running CAVU",
- "body": "Hi Greg,\n\nYou went from Captain in the Marine Corps to McKinsey, and now you're CEO of CAVU Securities. What from the Marine Corps do you still use running a broker-dealer?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Greg,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Going from Marine Corps captain to McKinsey and on to CEO of CAVU Securities is a sequence I haven't seen before on the Street.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Marine captain to McKinsey to CEO",
  "evidence": "More than 20 years professional experience - CAVU Securities LLC, Semper Capital Management, CP Capital Partners, LP., McKinsey & Company / Captain, United States Marine Corps",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Greg,\n\nYou went from Captain in the Marine Corps to McKinsey, and now you're CEO of CAVU Securities. What from the Marine Corps do you still use running a broker-dealer?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a bond desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

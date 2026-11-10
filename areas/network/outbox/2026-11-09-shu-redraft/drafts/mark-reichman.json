@@ -10,7 +10,7 @@
  "email_evidence_url": "https://noblecapitalmarkets.com/research/",
  "guessed_address": "",
  "subject": "International affairs under mining coverage",
- "body": "Hi Mark,\n\nYou studied international affairs at Washington University and have covered mining, energy and industrials stocks since A.G. Edwards in 1998. How much of that international affairs training still shows up when you size up a commodity name?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading desk where commodities and equities meet. Could we speak on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Mark,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. An International Affairs MA from Washington University behind mining and energy coverage that started at A.G. Edwards in 1998 is a pairing that makes sense for commodity names.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "International affairs MA under mining coverage",
  "evidence": "an MA in International Affairs from Washington University in St. Louis / Mr. Reichman began his equity research career at A.G. Edwards & Sons, Inc. in 1998 where he covered equities in the energy, mining and electric utility sectors.",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Mark,\n\nYou studied international affairs at Washington University and have covered mining, energy and industrials stocks since A.G. Edwards in 1998. How much of that international affairs training still shows up when you size up a commodity name?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading desk where commodities and equities meet. Could we speak on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

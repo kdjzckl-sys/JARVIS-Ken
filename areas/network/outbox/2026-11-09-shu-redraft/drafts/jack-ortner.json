@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "jack.ortner@lazard.com",
  "subject": "BMO equity derivatives to Lazard convertibles",
- "body": "Hi Jack,\n\nYou moved from equity derivatives and cross asset solutions at BMO to Lazard's hedged convertibles strategies. What from derivatives work do you use every day on convertibles, and what did you have to learn from scratch?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and I want to start on a derivatives or trading desk. Would a call on a Monday, Wednesday or Friday work for you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Jack,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Equity derivatives and cross asset solutions work at BMO looks like a natural lead-in to hedged convertibles at Lazard, and that overlap is what drew me to your background.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "BMO equity derivatives to Lazard hedged convertibles",
  "evidence": "Prior to joining Lazard in 2024, Jack was a Global Markets Analyst at BMO Capital Markets, where he worked in equity derivatives and cross asset solutions.",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Jack,\n\nYou moved from equity derivatives and cross asset solutions at BMO to Lazard's hedged convertibles strategies. What from derivatives work do you use every day on convertibles, and what did you have to learn from scratch?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and I want to start on a derivatives or trading desk. Would a call on a Monday, Wednesday or Friday work for you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

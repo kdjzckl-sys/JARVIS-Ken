@@ -10,7 +10,7 @@
  "email_evidence_url": "https://stany.org/contact.php",
  "guessed_address": "",
  "subject": "From NASD to leading STANY",
- "body": "Hi Kimberly,\n\nYou went from senior regional attorney at NASD to running STANY, first as executive director from 1996 and as CEO since 2011. What did working on the regulatory side teach you about the people who trade for a living?\n\nI'm a Mathematical Finance sophomore at Seton Hall who wants to start on a trading desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Kimberly,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Leading STANY since 1996, after working as a senior regional attorney at NASD, means you have seen traders from the regulator's side and from their own.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "NASD regional attorney to running STANY since 1996",
  "evidence": "(fetched, bio paraphrased by fetch tool) Kim has led STANY as Chief Executive Officer since 2011, after serving as Executive Director from 1996 ... most recently as Senior Regional Attorney in NASD's District 10 office. Exact: 'Kimberly Unger has served as Chief Executive Officer of the Security Traders Association of New York (STANY) since 2011.'",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Kimberly,\n\nYou went from senior regional attorney at NASD to running STANY, first as executive director from 1996 and as CEO since 2011. What did working on the regulatory side teach you about the people who trade for a living?\n\nI'm a Mathematical Finance sophomore at Seton Hall who wants to start on a trading desk. Would you have time for a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

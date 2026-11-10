@@ -10,7 +10,7 @@
  "email_evidence_url": "https://kevinonthestreet.com/",
  "guessed_address": "",
  "subject": "Computer science to market structure research",
- "body": "Hi Kevin,\n\nYou studied computer science at RPI and ended up testifying on Dodd-Frank before the Senate Banking Committee. How has a computer science background changed the way you read a market structure rule?\n\nI'm a Mathematical Finance sophomore at Seton Hall hoping to start on a trading desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Kevin,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Going from a computer science degree at RPI to testifying on Dodd-Frank before the Senate Banking Committee in 2011 is not the usual road into market structure research.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "RPI computer science degree to Senate testimony on Dodd-Frank",
  "evidence": "(fetched, bio paraphrased by fetch tool) Bachelor of Science in Computer Science from Rensselaer Polytechnic Institute; testified on the Dodd-Frank Act before the U.S. Senate Banking Committee in 2011",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Kevin,\n\nYou studied computer science at RPI and ended up testifying on Dodd-Frank before the Senate Banking Committee. How has a computer science background changed the way you read a market structure rule?\n\nI'm a Mathematical Finance sophomore at Seton Hall hoping to start on a trading desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Evidence is the fetch tool's paraphrase of his bio, not verbatim text.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

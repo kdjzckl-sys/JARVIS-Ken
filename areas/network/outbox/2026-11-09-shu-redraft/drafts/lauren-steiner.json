@@ -25,8 +25,8 @@
   "notes": "Seat is from an SEC filing dated 2025-12-04; no HSBC address in the filing. CRM door block: ordering hold, matthew-mcneilly goes first (also james-cochran at HSBC); no channel retrieved. Left out the later $34bn step-down, not fetched by me."
  },
  "same_firm_in_scope": 1,
- "skip": false,
- "skip_reason": "",
+ "skip": true,
+ "skip_reason": "already emailed: SHU Sent 2026-10-22 'Netflix's bridge' to lauren.steiner@us.hsbc.com",
  "jarvis_edits": [
   "body 'so the leveraged side of a deal like that is what I know least.' -> 'so the lending side of a deal like that is what I know least.'"
  ]

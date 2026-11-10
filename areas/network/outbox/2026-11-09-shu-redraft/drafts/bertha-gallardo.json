@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "bertha.gallardo@us.hsbc.com",
  "subject": "Agent work after a facility closes",
- "body": "Hi Bertha,\n\nYou signed for HSBC as Agent on Veeco's Fifth Amendment to its loan agreement last September. What does the agent's work look like in the months after a facility closes, and what part of it surprises people who only see the deal side?\n\nI'm a Seton Hall sophomore in Mathematical Finance, curious how credit gets administered and traded after closing. Could we find a Monday, Wednesday or Friday for a call? I'll work around yours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Bertha,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Agency work like HSBC's role on the Veeco amendment, which you signed as Vice President, is the part of a loan I understand least from the outside.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "HSBC Agent signature on Veeco amendment",
  "evidence": "\"HSBC BANK USA, NATIONAL ASSOCIATION, as Agent\" / \"By: /s/ Bertha Gallardo\" / \"Name: Bertha Gallardo\" / \"Title: Vice President\"",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Bertha,\n\nYou signed for HSBC as Agent on Veeco's Fifth Amendment to its loan agreement last September. What does the agent's work look like in the months after a facility closes, and what part of it surprises people who only see the deal side?\n\nI'm a Seton Hall sophomore in Mathematical Finance, curious how credit gets administered and traded after closing. Could we find a Monday, Wednesday or Friday for a call? I'll work around yours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

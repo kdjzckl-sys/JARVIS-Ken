@@ -10,7 +10,7 @@
  "email_evidence_url": "https://noblecapitalmarkets.com/research/",
  "guessed_address": "",
  "subject": "Covering the whole market from Noble",
- "body": "Hi Joe,\n\nYou studied agricultural economics at Cornell and have spent 25 years as a generalist covering small and mid caps, so no sector tells you where to look. How do you decide which names in the whole market earn a model?\n\nI'm a Seton Hall sophomore in Mathematical Finance hoping to start on an equity desk. Would you have time for a call on a Monday, Wednesday or Friday? I'm glad to work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Joe,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Covering small and mid caps as a generalist for over 25 years, after a Cornell degree in agricultural economics, means no single sector tells you where to look.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Cornell ag econ to 25 years as small-mid cap generalist",
  "evidence": "Joe brings over 25 years experience as a Generalist Analyst covering the small-to-mid cap space. ... a BS in Agricultural Economics from Cornell University.",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Joe,\n\nYou studied agricultural economics at Cornell and have spent 25 years as a generalist covering small and mid caps, so no sector tells you where to look. How do you decide which names in the whole market earn a model?\n\nI'm a Seton Hall sophomore in Mathematical Finance hoping to start on an equity desk. Would you have time for a call on a Monday, Wednesday or Friday? I'm glad to work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

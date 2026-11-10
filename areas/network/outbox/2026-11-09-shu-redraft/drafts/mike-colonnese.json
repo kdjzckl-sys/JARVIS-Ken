@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "mcolonnese@hcwco.com",
  "subject": "Private wealth to Head of Crypto research",
- "body": "Hi Mike,\n\nYou began in private wealth management at Fidelity, then covered stocks at Sidoti, Wells Fargo and Bank of America before leading crypto research at Cantor. What did covering fintech names teach you that you could not have learned by starting on crypto?\n\nI am studying Mathematical Finance at Seton Hall and want to start on an equity desk, and I am trying to understand how analysts end up owning a niche like yours. Would a call on a Monday, Wednesday or Friday work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Mike,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. You began in private wealth management at Fidelity and now head crypto and digital infrastructure research at H.C. Wainwright, two very different ends of finance.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Fidelity wealth to Head of Crypto research",
  "evidence": "Mr. Colonnese began his career in private wealth management at Fidelity Investments.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Mike,\n\nYou began in private wealth management at Fidelity, then covered stocks at Sidoti, Wells Fargo and Bank of America before leading crypto research at Cantor. What did covering fintech names teach you that you could not have learned by starting on crypto?\n\nI am studying Mathematical Finance at Seton Hall and want to start on an equity desk, and I am trying to understand how analysts end up owning a niche like yours. Would a call on a Monday, Wednesday or Friday work?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

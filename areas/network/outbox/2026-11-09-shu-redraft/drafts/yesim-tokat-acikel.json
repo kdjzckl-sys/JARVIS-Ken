@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "tokat-acikel.yesim@principal.com",
  "subject": "Quant skills before a first seat",
- "body": "Hi Dr. Tokat-Acikel,\n\nYou serve as Treasurer of the Society of Quantitative Analysts while running portfolio management at Principal Asset Management, so you see both what the quant community teaches and what a portfolio needs.\n\nWhich skill do you wish a Mathematical Finance student had built before their first seat?\n\nI study that at Seton Hall and co-run the Hall Street Fund as co-VP. Could we talk on a Monday, Wednesday or Friday? I will fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Dr. Tokat-Acikel,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Being Treasurer of the Society of Quantitative Analysts while managing portfolios at Principal Asset Management puts you in the quant community and on the investing side at once.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "SQA treasurer and Principal PM managing director",
  "evidence": "Treasurer: Yesim Tokat-Acikel, Ph.D., Managing Director, Portfolio Management, Principal Asset Management",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Dr. Tokat-Acikel,\n\nYou serve as Treasurer of the Society of Quantitative Analysts while running portfolio management at Principal Asset Management, so you see both what the quant community teaches and what a portfolio needs.\n\nWhich skill do you wish a Mathematical Finance student had built before their first seat?\n\nI study that at Seton Hall and co-run the Hall Street Fund as co-VP. Could we talk on a Monday, Wednesday or Friday? I will fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

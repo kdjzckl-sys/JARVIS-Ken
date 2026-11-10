@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "blake.gwinn@rbccm.com",
  "subject": "Range-bound Treasuries call for 2026",
- "body": "Hi Blake,\n\nRBC's 2026 outlook has you calling Treasuries fairly range-bound, with tactical trading mattering more than large directional positions on duration or curve. When you write a call like that, how much comes from a model and how much from talking to the desk?\n\nI'm a Seton Hall sophomore in Mathematical Finance, hoping to start on a rates desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Blake,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Your read in RBC's 2026 outlook that Treasuries are likely to be fairly range-bound, with tactical trading mattering more than directional bets on duration or curve, stuck with me.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "2026 Treasury range-bound call",
  "evidence": "\"2026 is likely to be a fairly range-bound environment for Treasuries.\" and \"It's going to be more about tactical trading than putting on large directional positions on either duration or curve.\" (attributed to Blake Gwinn, Head of U.S. Rates Strategy)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Blake,\n\nRBC's 2026 outlook has you calling Treasuries fairly range-bound, with tactical trading mattering more than large directional positions on duration or curve. When you write a call like that, how much comes from a model and how much from talking to the desk?\n\nI'm a Seton Hall sophomore in Mathematical Finance, hoping to start on a rates desk. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

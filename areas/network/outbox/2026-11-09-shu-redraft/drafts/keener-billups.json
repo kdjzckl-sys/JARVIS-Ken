@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.wileybros.com/municipal-bonds/contact-municipal-bond-team/",
  "guessed_address": "",
  "subject": "Tennessee utility bonds at Wiley Bros.",
- "body": "Hi Keener,\n\nWiley Bros. has been in the Tennessee market for more than eighty years and is one of the state's larger utility bond underwriters. When a utility district comes to your desk, what decides whether you price it or pass?\n\nI'm a Mathematical Finance sophomore at Seton Hall and I want to start on a municipal bond desk. Could we set up a call on a Monday, Wednesday or Friday? I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Keener,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Wiley Bros. spending more than 80 years in the Tennessee market and ranking among the state's largest utility municipal bond underwriters is a one-state focus that caught my attention.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Firm underwrites Tennessee utility bonds 80+ years",
  "evidence": "'over 80 years of presence in the Tennessee securities' market' ... 'one of the largest utility municipal bond underwriters in the state of Tennessee' (no personal bio exists on the page)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Keener,\n\nWiley Bros. has been in the Tennessee market for more than eighty years and is one of the state's larger utility bond underwriters. When a utility district comes to your desk, what decides whether you price it or pass?\n\nI'm a Mathematical Finance sophomore at Seton Hall and I want to start on a municipal bond desk. Could we set up a call on a Monday, Wednesday or Friday? I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Firm-level facts only. No personal bio exists for him.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

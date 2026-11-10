@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "cheryl.glory@morganstanley.com",
  "subject": "Your February workshop at Seton Hall",
- "body": "Hi Cheryl,\n\nYou came back to Seton Hall on February 11 to run two workshops called \"How to Improve Your Job Search.\" What is the most common mistake you see in student job searches?\n\nI'm a sophomore in the Stillman School studying Mathematical Finance, hoping to start on a desk at a bank like Morgan Stanley. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Cheryl,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Coming back as a 1991 grad to run two workshops here on improving a job search, one right after the other on February 11, stood out to me.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Seton Hall '91 job-search workshops",
  "evidence": "\"Cheryl Glory '91 - Morgan Stanley: How to Improve Your Job Search\" (Workshop III 2-3:15 p.m. and Workshop IV 3:30-4:45 p.m., Wednesday, February 11, 2026)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Cheryl,\n\nYou came back to Seton Hall on February 11 to run two workshops called \"How to Improve Your Job Search.\" What is the most common mistake you see in student job searches?\n\nI'm a sophomore in the Stillman School studying Mathematical Finance, hoping to start on a desk at a bank like Morgan Stanley. Could we find a Monday, Wednesday or Friday for a call? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Thin: no title published, so the line rests only on the Feb 11 colloquium listing. It says here in place of the school name, which the line rules ban.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

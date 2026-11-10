@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "sneha.parthasarathy@ny.frb.org",
  "subject": "Dollar reserve share and the country count",
- "body": "Hi Sneha,\n\nThe dollar's share of global official reserves fell from 64 percent in 2015 to 56 percent in 2025, yet roughly equal numbers of countries increased and decreased their dollar holdings. That gap between the headline and the country count is the part of your September Liberty Street post I keep thinking about.\n\nHow did you decide which holders to single out as the drivers?\n\nI study Mathematical Finance at Seton Hall and want to work in markets. Could we talk on a Wednesday or Friday, whenever suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Sneha,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Your Liberty Street post pairing a dollar reserve share falling from 64 to 56 percent with a roughly even split of countries adding and cutting dollars stuck with me.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "reserve share fell but country counts split evenly",
  "evidence": "The dollar's share of global official foreign exchange reserves fell from 64 percent in 2015 to 56 percent in 2025. / roughly equal numbers of countries increased and decreased their dollar holdings",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 7,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Sneha,\n\nThe dollar's share of global official reserves fell from 64 percent in 2015 to 56 percent in 2025, yet roughly equal numbers of countries increased and decreased their dollar holdings. That gap between the headline and the country count is the part of your September Liberty Street post I keep thinking about.\n\nHow did you decide which holders to single out as the drivers?\n\nI study Mathematical Finance at Seton Hall and want to work in markets. Could we talk on a Wednesday or Friday, whenever suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

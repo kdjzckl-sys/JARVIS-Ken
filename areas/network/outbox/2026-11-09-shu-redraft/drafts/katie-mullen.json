@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "katie.mullen@jpmorgan.com",
  "subject": "Industrial engineering to equity volatility",
- "body": "Hi Katie,\n\nYou studied Industrial and Operations Engineering at Michigan, then traded equity volatility at Titan Capital Group before running dispersion and portable alpha strategies at PIMCO. What from the operations engineering training still shows up in how you size a volatility trade?\n\nI'm a Mathematical Finance sophomore at Seton Hall and want to start on a derivatives or equity trading desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Katie,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Industrial and Operations Engineering at Michigan leading into equity volatility trading at Titan Capital Group is the engineer's route onto a vol desk I most want to ask about.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Industrial engineering to Titan vol trading to PIMCO dispersion",
  "evidence": "\"She was also a volatility trader at Titan Capital Group, an equity volatility-focused hedge fund.\" / \"She holds a B.S.E. in Industrial and Operations Engineering from the University of Michigan\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Katie,\n\nYou studied Industrial and Operations Engineering at Michigan, then traded equity volatility at Titan Capital Group before running dispersion and portable alpha strategies at PIMCO. What from the operations engineering training still shows up in how you size a volatility trade?\n\nI'm a Mathematical Finance sophomore at Seton Hall and want to start on a derivatives or equity trading desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

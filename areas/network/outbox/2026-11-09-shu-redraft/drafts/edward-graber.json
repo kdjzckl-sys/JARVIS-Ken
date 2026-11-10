@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "egraber@mtb.com",
  "subject": "Columbus McKinnon amendment from the lender side",
- "body": "Hi Edward,\n\nYou signed for M&T on the September 21 First Amendment to Columbus McKinnon's credit agreement. What does a commercial banker look at first when a borrower asks to amend a facility it signed in February?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'm trying to understand how lending connects to the markets desks. Would you be open to a call on a Monday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Edward,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. A First Amendment in September to Columbus McKinnon's February credit agreement, with your name on M&T's signature block, shows how quickly a facility can change.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Signed M&T's side of Columbus McKinnon's amendment",
  "evidence": "First Amendment, dated as of September 21, 2026, to the Credit Agreement dated as of February 3, 2026 ... Edward J. Graber, Senior Vice President (M&T Bank signature block)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Edward,\n\nYou signed for M&T on the September 21 First Amendment to Columbus McKinnon's credit agreement. What does a commercial banker look at first when a borrower asks to amend a facility it signed in February?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'm trying to understand how lending connects to the markets desks. Would you be open to a call on a Monday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

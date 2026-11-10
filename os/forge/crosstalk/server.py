@@ -98,7 +98,8 @@ OTHER = {"muse": "chatgpt", "chatgpt": "muse"}
 LABEL = {"muse": "Muse (Meta)", "chatgpt": "ChatGPT (OpenAI)"}
 MSG_MAX = 4000  # characters, measured on the CLEANED text: NFKC can expand a string past a cap checked before it
 MAX_BODY = 32 * 1024
-DRAIN_S = 0.5  # the most an early refusal waits for an unread body (ultron gate 5 G5-3)
+DRAIN_S = 0.5  # the most an early refusal waits for an unread body, in total (ultron gate 5 G5-3, crosstalk C-1)
+OAUTH_BODY_S = 2.0  # the OAuth routes read their body before they can authenticate: bounded in total too (C-1)
 MAX_TEXT = 48 * 1024
 READ_LIMIT = 20
 STORE_MAX = 200
@@ -729,6 +730,17 @@ class OAuth:
         if f is not None:
             f["revoked"] = True
 
+    def client_matches(self, cid) -> bool:
+        return isinstance(cid, str) and hmac.compare_digest(cid.encode(), self.client_id.encode())
+
+    def has_consent(self, consent) -> bool:
+        with self._lock:
+            c = self._consents.get(consent) if isinstance(consent, str) else None
+        return c is not None and c["exp"] >= self.clock()
+
+    def client_ok(self, form: dict, basic: str | None) -> bool:
+        return self._client_ok(form, basic)
+
     def redirect_ok(self, uri) -> bool:
         return isinstance(uri, str) and (uri == REDIRECT_FIXED or bool(REDIRECT_RX.fullmatch(uri)))
 
@@ -965,7 +977,10 @@ class Gateway:
         self.relay, self.oauth = relay, oauth
         self.muse_token, self.muse_token_issued = muse_token, muse_token_issued
         self.allowed_origins = allowed_origins
-        self.rates = {"muse": rate, "chatgpt": rate, "oauth": OAUTH_RATE_PER_MIN, "token": OAUTH_RATE_PER_MIN}
+        # The *_bad buckets take every caller that can't show the client id, a parked consent or the client secret,
+        # so junk can never use up the buckets Kenneth's sign-in and ChatGPT's refresh need (ultron C-2).
+        self.rates = {"muse": rate, "chatgpt": rate, "oauth": OAUTH_RATE_PER_MIN, "token": OAUTH_RATE_PER_MIN,
+                      "oauth_bad": OAUTH_RATE_PER_MIN, "token_bad": OAUTH_RATE_PER_MIN}
         self._calls = {k: deque() for k in self.rates}
         self._lock = threading.Lock()
         self.preauth_audit_rate = G.PREAUTH_AUDIT_PER_MIN
@@ -1102,27 +1117,44 @@ def make_handler(gw: Gateway):
             """Read an unread request body before an early answer (401/403/404/429/503). Closing with unread bytes
             let Windows abort the socket and the client lose the answer: 2 in 1,500 early refusals on 11-09
             (WinError 10053). ChatGPT has to SEE the 401's WWW-Authenticate header to find the OAuth metadata.
-            Bounded (ultron gate 5 G5-3): at most MAX_BODY bytes and DRAIN_S seconds, so an anonymous client that
-            sends headers and then trickles can't hold a connection slot past the drain."""
+            Bounded (ultron gate 5 G5-3, crosstalk gate 1 C-1): at most MAX_BODY bytes and DRAIN_S seconds IN TOTAL,
+            so an anonymous client that sends headers and then trickles can't hold a connection slot past the drain."""
             self._body_read = True
-            length = self.headers.get("Content-Length") if self.headers is not None else None
-            if length and length.isdigit() and int(length) <= MAX_BODY:
+            self.close_connection = True
+            n = self.headers.get("Content-Length") if self.headers is not None else None
+            if n and n.isascii() and n.isdigit() and int(n) <= MAX_BODY:
+                self._read_total(int(n), DRAIN_S)  # whatever comes in time; the answer goes out either way
+
+        def _read_total(self, n: int, total_s: float) -> bytes | None:
+            """Exactly n body bytes within total_s seconds overall, or None. A plain rfile.read(n) gives every recv a
+            fresh timeout, so a client trickling a byte at a time held it for the whole 30 s (ultron C-1, measured)."""
+            parts, left, deadline = [], n, time.monotonic() + total_s
+            try:
+                while left > 0:
+                    rem = deadline - time.monotonic()
+                    if rem <= 0:
+                        return None
+                    self.connection.settimeout(rem)
+                    chunk = self.rfile.read1(min(left, 16384))
+                    if not chunk:
+                        return None
+                    parts.append(chunk)
+                    left -= len(chunk)
+            except OSError:
+                return None
+            finally:
                 try:
-                    self.connection.settimeout(DRAIN_S)
-                    self.rfile.read(int(length))
-                except OSError:  # includes the timeout: answer anyway and close
-                    self.close_connection = True
-                finally:
-                    try:
-                        self.connection.settimeout(G.SOCKET_TIMEOUT_S)
-                    except OSError:
-                        pass
-            elif length:
-                self.close_connection = True  # too big to drain: close and accept the abort
+                    self.connection.settimeout(G.SOCKET_TIMEOUT_S)
+                except OSError:
+                    pass
+            return b"".join(parts)
 
         def _send(self, code: int, body=None, extra: dict | None = None, ctype: str = "application/json"):
             if self.command not in ("GET", "HEAD") and not self._body_read:
                 self._drain()
+            if any("\r" in str(v) or "\n" in str(v) for v in (extra or {}).values()):
+                # http.server's send_header has no CR/LF check (ultron C-7): never let one into a header
+                code, body, extra, ctype = 500, {"error": "refused"}, {}, "application/json"
             if body is None:
                 data = b""
             elif isinstance(body, str):
@@ -1168,9 +1200,11 @@ def make_handler(gw: Gateway):
             self._send(429, {"error": "rate limit"}, {"Retry-After": "60"})
             return True
 
-        def _body(self, cap: int) -> bytes | None:
+        def _body(self, cap: int, total_s: float | None = None) -> bytes | None:
+            """The request body. total_s bounds the whole read: the OAuth routes read it before they can authenticate,
+            so an anonymous trickler gets OAUTH_BODY_S, not the 30 s connection deadline (ultron C-1)."""
             length = self.headers.get("Content-Length")
-            if length is None or not length.isdigit():
+            if length is None or not (length.isascii() and length.isdigit()):
                 self._send(411, {"error": "Content-Length required"})
                 return None
             if int(length) > cap:
@@ -1178,7 +1212,14 @@ def make_handler(gw: Gateway):
                 self._send(413, {"error": "body too large"})
                 return None
             self._body_read = True
-            return self.rfile.read(int(length))
+            if total_s is None:
+                return self.rfile.read(int(length))
+            data = self._read_total(int(length), total_s)
+            if data is None:
+                self.close_connection = True
+                gw.preauth_audit({"status": 408, "why": "slow body"})
+                self._send(408, {"error": "request body too slow"})
+            return data
 
         def _auth(self, route: str) -> str | None:
             auth = self.headers.get("Authorization", "")
@@ -1209,9 +1250,11 @@ def make_handler(gw: Gateway):
             if route == "/.well-known/oauth-authorization-server":
                 return self._send(200, oa.as_metadata())
             if route == "/oauth/authorize":
-                if self._limited("oauth"):
-                    return
                 q = _one_each(parse_qs(urlsplit(self.path).query, keep_blank_values=True))
+                # A caller without the real client id is charged to its own bucket, so it can never lock Kenneth's
+                # sign-in out (ultron C-2).
+                if self._limited("oauth" if q and oa.client_matches(q.get("client_id")) else "oauth_bad"):
+                    return
                 try:
                     if q is None:
                         raise OAuthError("A parameter appears twice.", "invalid_request")
@@ -1239,12 +1282,14 @@ def make_handler(gw: Gateway):
                 return
             route = self._route()
             if route == "/oauth/authorize":
-                if not self._origin_ok(allow_self=True) or self._limited("oauth"):
+                if not self._origin_ok(allow_self=True):
                     return
-                raw = self._body(4096)
+                raw = self._body(4096, OAUTH_BODY_S)
                 if raw is None:
                     return
                 form = _one_each(parse_qs(raw.decode("utf-8", errors="replace"), keep_blank_values=True)) or {}
+                if self._limited("oauth" if oa.has_consent(form.get("consent")) else "oauth_bad"):
+                    return
                 try:
                     loc = oa.finish(form)
                 except (OAuthError, RelayError) as e:
@@ -1254,14 +1299,19 @@ def make_handler(gw: Gateway):
                        "step": "denied" if "error=access_denied" in loc else "code issued"})
                 return self._send(302, None, {"Location": loc})
             if route == "/oauth/token":
-                if not self._origin_ok() or self._limited("token"):
+                if not self._origin_ok():
                     return
-                raw = self._body(8192)
+                raw = self._body(8192, OAUTH_BODY_S)
                 if raw is None:
                     return
                 form = _one_each(parse_qs(raw.decode("utf-8", errors="replace"), keep_blank_values=True))
                 if form is None:
+                    if self._limited("token_bad"):
+                        return
                     return self._send(400, {"error": "invalid_request"}, {"Pragma": "no-cache"})
+                # Only an authenticated client is charged to the bucket ChatGPT's refresh uses (ultron C-2).
+                if self._limited("token" if oa.client_ok(form, self.headers.get("Authorization")) else "token_bad"):
+                    return
                 try:
                     code, body = oa.token(form, self.headers.get("Authorization"))
                 except RelayError:
@@ -1353,6 +1403,14 @@ def _write_secret(name: str, data: str) -> Path:
     return p
 
 
+def _locked_drop(name: str) -> None:
+    """Delete a state file under the store lock. Without it, a token write already in flight in serve could land
+    after the delete and bring the revoked tokens back (ultron C-5)."""
+    st = Store()
+    with st.locked():
+        st.drop(name)
+
+
 def _new_client() -> Path:
     return _write_secret("client.json", json.dumps({"client_id": "crosstalk-chatgpt-" + secrets.token_hex(4),
                                                      "client_secret": secrets.token_urlsafe(32)}, indent=2))
@@ -1363,6 +1421,10 @@ def serve_problems() -> tuple[list[str], dict]:
     sp = state_dir_problem()
     if sp:
         probs.append(sp)
+    if REPO_ROOT != CODE_ROOT.resolve():
+        # CROSSTALK_ROOT re-roots ratification, the class and the name list; a leftover test fixture would serve with
+        # its own decision (ultron C-6 a). It is for tests only.
+        probs.append(f"the repo root is overridden ({REPO_ROOT}); unset CROSSTALK_ROOT before serving")
     rat, cls = ratification()
     if not rat:
         probs.append("no ratified decisions/*crosstalk*.md: Class A to OpenAI is not ratified (the kernel writes "
@@ -1393,6 +1455,7 @@ def serve_problems() -> tuple[list[str], dict]:
 
 def cmd_check() -> int:
     probs, ctx = serve_problems()
+    print(f"repo root   : {REPO_ROOT}{'  (OVERRIDDEN by CROSSTALK_ROOT)' if REPO_ROOT != CODE_ROOT.resolve() else ''}")
     print(f"state dir   : {state_dir()}{'  (REFUSED: ' + state_dir_problem() + ')' if state_dir_problem() else ''}")
     print(f"ratified    : {ctx['rat'] or 'NO'}  (class {ctx['cls']} toward ChatGPT)")
     try:
@@ -1562,7 +1625,7 @@ def _main(argv: list[str]) -> int:
         if c and public_base():
             OAuth(Store(), c[0], c[1], public_base()).revoke_all()
         else:
-            Store().drop("oauth.json")
+            _locked_drop("oauth.json")
         print(f"New OAuth client {c[0]}; secret in {state_dir() / 'client.json'}. ChatGPT is disconnected: update "
               "its connection with the new id and secret, then restart serve.")
         return 0
@@ -1573,7 +1636,7 @@ def _main(argv: list[str]) -> int:
     if cmd == "probe-openai":
         return cmd_probe_openai()
     if cmd == "revoke":
-        Store().drop("oauth.json")
+        _locked_drop("oauth.json")
         print("ChatGPT disconnected: every OAuth token is gone. It reconnects only through a new pairing.")
         return 0
     if cmd == "status":
@@ -1582,7 +1645,7 @@ def _main(argv: list[str]) -> int:
         if "--yes" not in argv:
             print("REFUSED: `clear --yes` deletes every stored message.", file=sys.stderr)
             return 2
-        Store().drop("messages.json")
+        _locked_drop("messages.json")
         print("Every stored message is deleted.")
         return 0
     if cmd in ("kill", "unkill"):
@@ -1593,4 +1656,14 @@ def _main(argv: list[str]) -> int:
             print(f"Kill switch ON ({k}): every request gets 503. Take the tunnel down too.")
         else:
             k.unlink(missing_ok=True)
-            print("Kill s
+            print("Kill switch off." + (" The Muse bridge's kill switch is still ON, so the relay still refuses."
+                                        if G.killed() else ""))
+        return 0
+    if cmd == "serve":
+        return cmd_serve()
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

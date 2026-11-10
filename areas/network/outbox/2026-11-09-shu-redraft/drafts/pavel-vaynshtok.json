@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "pavel.vaynshtok@jlem.com",
  "subject": "Disentangling stock returns, from Florham Park",
- "body": "Hi Pavel,\n\nJacobs Levy built its name on disentangling the many factors that drive stock returns, and as a portfolio specialist you explain that to clients. How do you describe disentangling to someone who has never heard the word? I'm a Seton Hall sophomore studying Mathematical Finance, and your Florham Park office is close to campus. I'd like to start on an equity desk. Could we speak on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Pavel,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Disentangling the many factors that influence stock returns, the approach Bruce Jacobs and Ken Levy pioneered, is the idea at Jacobs Levy I most want to understand.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "associate",
  "hook": "Disentangling factors; portfolio specialist role",
  "evidence": "Bruce Jacobs and Ken Levy pioneered the disentangling of numerous factors that influence stock returns",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Pavel,\n\nJacobs Levy built its name on disentangling the many factors that drive stock returns, and as a portfolio specialist you explain that to clients. How do you describe disentangling to someone who has never heard the word? I'm a Seton Hall sophomore studying Mathematical Finance, and your Florham Park office is close to campus. I'd like to start on an equity desk. Could we speak on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Thin: firm-level fact only, nothing personal about him, and the title comes only from the SQA roster.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

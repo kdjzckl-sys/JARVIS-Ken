@@ -25,6 +25,6 @@
   "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=44"
  },
  "same_firm_in_scope": 1,
- "skip": false,
- "skip_reason": ""
+ "skip": true,
+ "skip_reason": "already emailed: SHU Sent 2026-10-22 first email to laurie.mcmullen@clking.com; follow-up not drafted"
 }

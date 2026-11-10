@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.bfsinvest.com/team/john-b-masterson",
  "guessed_address": "",
  "subject": "Fund accounting, research, then trading",
- "body": "Hi Breck,\n\nYou began as a risk fund accounting manager at JP Morgan, then ran research at Professional Planning Group, and now you trade equities, fixed income and funds in Hartford. Most traders come up through one door. What from the accounting and research years still shows up in how you trade?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading desk. Could we talk by phone on a Monday or Wednesday? I'm flexible around your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Breck,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Moving from risk fund accounting at JP Morgan to Director of Research at Professional Planning Group and then onto a trading desk is not the usual route.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Fund accounting then research director then trader",
  "evidence": "\"joined the firm from Professional Planning Group, where he was Director of Research.\" Earlier JP Morgan Risk Fund Accounting Manager (11-09 fetch; CRM verbatim)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Breck,\n\nYou began as a risk fund accounting manager at JP Morgan, then ran research at Professional Planning Group, and now you trade equities, fixed income and funds in Hartford. Most traders come up through one door. What from the accounting and research years still shows up in how you trade?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading desk. Could we talk by phone on a Monday or Wednesday? I'm flexible around your day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "eerkenkalkan@royceinvest.com",
  "subject": "From RBC banking to Royce small-caps",
- "body": "Hi Emir,\n\nYou went from an investment banking summer at RBC in 2023 to equity research at Manning & Napier, and now the Small-Cap Quality Value Team at Royce. What did banking leave you wanting that research gave you?\n\nI'm a sophomore in Mathematical Finance at Seton Hall who wants to start on an equity or trading desk, so I'm trying to work out which early seats lead there. Would you be open to a call on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Emir,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. An RBC banking summer in 2023, equity research at Manning & Napier, and now Royce's Small-Cap Quality Value Team is a lot of ground covered in three years.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "RBC IB summer 2023 to Manning & Napier research to Royce",
  "evidence": "Prior to joining Royce, he worked as an Equity Research Associate at Manning & Napier (2024-2026), and as an Investment Banking Summer Analyst at RBC Capital Markets (2023).",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Emir,\n\nYou went from an investment banking summer at RBC in 2023 to equity research at Manning & Napier, and now the Small-Cap Quality Value Team at Royce. What did banking leave you wanting that research gave you?\n\nI'm a sophomore in Mathematical Finance at Seton Hall who wants to start on an equity or trading desk, so I'm trying to work out which early seats lead there. Would you be open to a call on a Monday, Wednesday or Friday that suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

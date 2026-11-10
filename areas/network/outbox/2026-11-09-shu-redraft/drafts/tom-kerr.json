@@ -10,7 +10,7 @@
  "email_evidence_url": "https://s27.q4cdn.com/906368049/files/News/2026/Zacks_SCR_Research_06242026_DFNS_Kerr.pdf",
  "guessed_address": "",
  "subject": "The DFNS initiation and its DCF",
- "body": "Hi Tom,\n\nYour June initiation on T3 Defense puts the value at $1.50 from a discounted cash flow, while the summary box shows no five-year historical growth to anchor it.\n\nWhen a company has no history, how do you decide which assumptions in the DCF count as conservative?\n\nI'm a Mathematical Finance student at Seton Hall learning to build models like that, and I'm aiming for an equity research or trading seat. Could we do a call on a Monday, Wednesday or Friday? Any time that works for you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Tom,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Valuing T3 Defense at $1.50 off a discounted cash flow, with no five-year growth history to anchor it, looks like a hard number to build.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "June 2026 T3 Defense initiation: $1.50 DCF valuation with no historical growth rates",
  "evidence": "Based on our discounted cash flow calculation using conservative estimates, we believe DFNS stock... ; Valuation $1.50; 5-Yr. Historical Growth Rates N/A (report PDF text extracted 2026-11-09)",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Tom,\n\nYour June initiation on T3 Defense puts the value at $1.50 from a discounted cash flow, while the summary box shows no five-year historical growth to anchor it.\n\nWhen a company has no history, how do you decide which assumptions in the DCF count as conservative?\n\nI'm a Mathematical Finance student at Seton Hall learning to build models like that, and I'm aiming for an equity research or trading seat. Could we do a call on a Monday, Wednesday or Friday? Any time that works for you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

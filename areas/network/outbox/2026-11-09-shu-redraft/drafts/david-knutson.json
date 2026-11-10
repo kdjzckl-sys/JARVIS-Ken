@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "david.knutson@spglobal.com",
  "subject": "From credit research to S&P outreach",
- "body": "Hi David,\n\nYou started at Bank of America as a credit analyst, later ran credit research at Schroders, and your title at S&P Global is now Global Head of Industry Outreach. What does a credit analyst learn in the first two years that never makes it into published research?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, aiming at credit. Would you be open to a call on a Wednesday or Friday? I'll work around you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi David,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Starting as a credit analyst at Bank of America and later running its Latin America research is the stretch of your career I most want to ask about.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a career in sales and trading, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Bank of America credit analyst to S&P Global outreach head",
  "evidence": "earlier started his career at Bank of America as a credit analyst and later as the research manager for Latin America.",
@@ -28,6 +28,13 @@
  "skip": false,
  "skip_reason": "",
  "jarvis_edits": [
-  "subject 'Credit analyst to Industry Outreach at S&P' -> 'From credit research to S&P outreach'"
- ]
+  "subject 'Credit analyst to Industry Outreach at S&P' -> 'From credit research to S&P outreach'",
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ],
+ "body_v1": "Hi David,\n\nYou started at Bank of America as a credit analyst, later ran credit research at Schroders, and your title at S&P Global is now Global Head of Industry Outreach. What does a credit analyst learn in the first two years that never makes it into published research?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, aiming at credit. Would you be open to a call on a Wednesday or Friday? I'll work around you.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Schroders appears only in the old opener, not the evidence, so it was left out.",
+ "style": "oct20-brief/desk"
 }

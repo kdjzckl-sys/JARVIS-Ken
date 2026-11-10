@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "wcollopy@royceinvest.com",
  "subject": "Allianz to Lisanti to Royce research",
- "body": "Hi William,\n\nYou spent three years at Allianz Global Investors, first as an associate and then as an internal investment consultant, before five years as a research analyst at Lisanti Capital Growth and now Royce.\n\nWhat did the Allianz years teach you that you still use when you write up a small-cap?\n\nI study Mathematical Finance at Seton Hall and want to start on an equity desk. Could we talk on a Wednesday or Friday? I will work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi William,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. An internal investment consultant seat at Allianz Global Investors followed by research at Lisanti Capital Growth and now Royce is a route into small-cap research I hadn't considered.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Allianz consultant years into small-cap research",
  "evidence": "Prior to joining Royce, he worked as an Investment Research Analyst at Lisanti Capital Growth (2020-2025), an Internal Investment Consultant at Allianz Global Investors (2018-2020), and an Associate at Allianz Global Investors (2017-2018).",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi William,\n\nYou spent three years at Allianz Global Investors, first as an associate and then as an internal investment consultant, before five years as a research analyst at Lisanti Capital Growth and now Royce.\n\nWhat did the Allianz years teach you that you still use when you write up a small-cap?\n\nI study Mathematical Finance at Seton Hall and want to start on an equity desk. Could we talk on a Wednesday or Friday? I will work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

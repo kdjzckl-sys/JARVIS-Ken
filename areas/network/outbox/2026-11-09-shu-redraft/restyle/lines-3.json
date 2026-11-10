@@ -1,0 +1,227 @@
+[
+ {
+  "id": "aidan-kelly",
+  "line": "You came back for the Buccino alumni panel as a 2024 graduate already working as an analyst in Goldman Sachs Asset Management XIG, which is a fast start.",
+  "note": ""
+ },
+ {
+  "id": "alexander-fleiss",
+  "line": "Running a machine learning think tank, an AI financial advisor and a hedge fund under one roof is a setup I haven't seen at another firm.",
+  "note": ""
+ },
+ {
+  "id": "amrita-tiwari",
+  "line": "The New York Life piece on how you used Microsoft Copilot to turn an inefficient process into a highly efficient one is the most practical AI story I've read.",
+  "note": ""
+ },
+ {
+  "id": "andres-falcon-gimenez",
+  "line": "The Trading Operations stop between your Belle Haven internship and credit research is the part of your path I most want to ask about.",
+  "note": ""
+ },
+ {
+  "id": "annie-seelaus",
+  "line": "R. Seelaus running municipal bonds, MBS and ABS, credit trading and rates alongside analyst development programs is what got my attention.",
+  "note": "Evidence is a July 31 CRM record of rseelaus.com/about, not re-fetched today (JS-rendered page). Desk list and analyst programs are unverified as current, and the line is about the firm, not her."
+ },
+ {
+  "id": "beck-pierce",
+  "line": "Your K-shaped pump piece on Liberty Street, splitting gasoline spending into nominal and real, is the clearest read on a price shock I've come across.",
+  "note": ""
+ },
+ {
+  "id": "bill-mingione",
+  "line": "Crossing from Vice President of equity trading at Fidelity to research sales at Drexel Hamilton means you have seen the same order from both ends.",
+  "note": ""
+ },
+ {
+  "id": "buddy-harding",
+  "line": "Basketball on scholarship at Arkansas Little Rock, a health sciences degree, and then consistent top five production at Crews is a path into bonds I haven't seen before.",
+  "note": ""
+ },
+ {
+  "id": "chris-pilecki",
+  "line": "Civil engineering at Virginia and then trading equity index, fixed income, currency and commodity futures at Chesapeake Capital is a pairing I don't see often.",
+  "note": ""
+ },
+ {
+  "id": "colton-zoellner",
+  "line": "Moving to Alpine's trading desk in 2020 to work domestic merger arbitrage and derivatives, after starting there as a research analyst, is the switch I keep coming back to.",
+  "note": ""
+ },
+ {
+  "id": "dan-davis",
+  "line": "You still trade while heading fixed income at CastleOak, years after starting as a money market trader at First Interstate, which is how I'd want to run a desk.",
+  "note": "Still trading comes from the hook only. The evidence covers his earlier roles, and the agencies and supras detail in the old opener was dropped as unsupported."
+ },
+ {
+  "id": "david-colas-romanos",
+  "line": "You took buy-side quant work at Santander and CaixaBank Asset Management over to a bank, and now lead equity volatility strategies on BBVA's QIS structuring team.",
+  "note": "Santander AM and CaixaBank AM path is from the 10-06 read, not re-fetched. The BBVA page returned 403 today and only a search confirmed the current title."
+ },
+ {
+  "id": "dennis-santangelo",
+  "line": "More than 11 years in institutional equity trading at Cantor Fitzgerald and now the Director of Trading seat at Titan Partners is a career built on the desk.",
+  "note": ""
+ },
+ {
+  "id": "dirk-willer",
+  "line": "Setting broad macro themes and trade ideas at Citi while also directing the Quant Macro Team puts the thematic and the systematic views under one person.",
+  "note": ""
+ },
+ {
+  "id": "elena-khoziaeva",
+  "line": "You chair Bridgeway's Best Execution Committee and oversee its research program, so a strategy's first idea and its last fill both run through you.",
+  "note": ""
+ },
+ {
+  "id": "erin-lyons",
+  "line": "Twenty-five years in credit as an analyst, a strategist and a portfolio manager, on both the buy side and the sell side, covers almost every chair in the market.",
+  "note": "The analyst, strategist and PM seats on both sides come from the hook only. The evidence page confirms just the 25 years in credit and the Co-Head title."
+ },
+ {
+  "id": "gabe-russell",
+  "line": "Turning a spot in the Roberts & Ryan internship program into a Vice President seat at the same firm is the kind of path I'd like to follow.",
+  "note": ""
+ },
+ {
+  "id": "gracie-c-matsuda",
+  "line": "Trading fixed income at Clifford Swan since 2006, with Bank of America Capital Management, Security Pacific, City National and Bateman Eichler before that, is a long run across five firms.",
+  "note": ""
+ },
+ {
+  "id": "hitesh-mittal",
+  "line": "Computer science at JNV University, a finance MBA at NYU, algo work at ITG and AQR, and then founding BestEx Research is an engineer's route into execution.",
+  "note": "ITG and AQR come from the hook only. The evidence quote covers just the two degrees."
+ },
+ {
+  "id": "ishan-deshpande",
+  "line": "Taking a 2024 NYU Courant math degree into an S&T analyst seat at Barclays is the closest match I've found to the route I'm on.",
+  "note": ""
+ },
+ {
+  "id": "jason-bram",
+  "line": "Market rents roughly 35 percent above pre-pandemic levels, with the steepest increases in Manhattan, is the line from the July New York by the Numbers that stuck with me.",
+  "note": ""
+ },
+ {
+  "id": "jeff-garofano",
+  "line": "Your Liberty Street piece explaining that synthetic stablecoins earn attractive returns with minimal price exposure while funding rates stay positive and stable made the design click for me.",
+  "note": ""
+ },
+ {
+  "id": "john-ramsay",
+  "line": "Leaving the SEC's Division of Trading and Markets, which you led, for IEX in 2014 puts you on both sides of the market structure debate.",
+  "note": ""
+ },
+ {
+  "id": "joseph-belfatto",
+  "line": "Seeing an economics grad from here go on to run sales for the Americas at HSBC is the kind of path I most want to learn from.",
+  "note": "",
+  "jarvis_edits": [
+   {
+    "from": "Graduating summa cum laude in economics from my school and later running sales for the Americas at HSBC is the alumni path I most want to learn from.",
+    "why": "my school read stiff"
+   }
+  ]
+ },
+ {
+  "id": "juan-sebastian-agudelo",
+  "line": "Finance and economics here, then a Columbia MBA, PGIM and now institutional capital raising at Core Spaces is an alumni path I want to understand step by step.",
+  "note": "",
+  "jarvis_edits": [
+   {
+    "from": "Finance and economics at my school, a Columbia MBA, PGIM and then institutional capital raising at Core Spaces is an alumni path I want to trace step by step.",
+    "why": "my school read stiff"
+   }
+  ]
+ },
+ {
+  "id": "justin-parker",
+  "line": "Starting your career at MicroVentures, a venture and private equity startup in Austin, and then trading and underwriting municipal bonds at Davenport is a turn I didn't expect.",
+  "note": ""
+ },
+ {
+  "id": "ken-dsouza",
+  "line": "Chemical engineering at Georgia Tech and Shaw Industries are not where I expected a quantitative equity portfolio manager at PGIM to start.",
+  "note": ""
+ },
+ {
+  "id": "kevin-mcpartland",
+  "line": "Going from a computer science degree at RPI to testifying on Dodd-Frank before the Senate Banking Committee in 2011 is not the usual road into market structure research.",
+  "note": "Evidence is the fetch tool's paraphrase of his bio, not verbatim text."
+ },
+ {
+  "id": "kory-kirshenbaum",
+  "line": "The Varian capstone award at Berkeley for deep learning models of nitrogen dioxide pollution is an unusual credential for someone running currency research and trading.",
+  "note": ""
+ },
+ {
+  "id": "liam-coohill",
+  "line": "Covering banking-as-a-service and tech-enabled banks alongside Western US small and mid-cap banks at Raymond James puts fintech and traditional lending on one coverage list.",
+  "note": ""
+ },
+ {
+  "id": "matthew-burns",
+  "line": "Moving from client-facing work for ultra high net worth families at Deutsche Bank Private Bank into high yield municipal credit is the switch I'd most like to understand.",
+  "note": ""
+ },
+ {
+  "id": "matthew-raab",
+  "line": "Working as an associate analyst on consumer and industrial names at Craig-Hallum, where the CEO still does equity research himself, sounds like a rare place to learn the job.",
+  "note": "The evidence describes Steve Dyer, not Raab. His place on Dyer's coverage comes from the hook and seat only.",
+  "jarvis_edits": [
+   {
+    "from": "Covering consumer and industrial names as the associate to Steve Dyer, who runs Craig-Hallum and still works in equity research, means learning the job from the top.",
+    "why": "evidence supports CEO still in research, not that Raab is Dyer's associate"
+   }
+  ]
+ },
+ {
+  "id": "michael-burgio",
+  "line": "Your whitepaper drawing on the Power by the Hour model is the kind of business model research I want to learn to do myself.",
+  "note": "Role last confirmed August 2024 and the whitepaper dates from then. Worth checking he is still at Gabelli before this goes out."
+ },
+ {
+  "id": "mike-colonnese",
+  "line": "You began in private wealth management at Fidelity and now head crypto and digital infrastructure research at H.C. Wainwright, two very different ends of finance.",
+  "note": ""
+ },
+ {
+  "id": "oceane-payne",
+  "line": "Blaylock Van adding municipal banking, underwriting, and sales and trading as a small firm working alongside the big banks is the part of munis I most want to ask about.",
+  "note": "Evidence is firm-level only, with nothing on her own role, and her title conflicts (AVP card vs Analyst alt text). The merger and New York details in the old opener were unsupported and dropped."
+ },
+ {
+  "id": "patricia-lopez-barrera",
+  "line": "Quantitative investment strategies and index solutions sitting inside BBVA Global Markets is the part of the bank's markets business I most want to understand.",
+  "note": "Seat is UNCONFIRMED and the only evidence is a search result title (page returned 403). The line addresses the team, not her. Consider holding until her seat is confirmed."
+ },
+ {
+  "id": "pete-koelewyn",
+  "line": "You execute every trade for Navellier's Large Cap Growth strategy and have been at the firm since 1996, which is a lot of trust placed in one trader.",
+  "note": ""
+ },
+ {
+  "id": "rachel-andreassian",
+  "line": "Leading the launch of securities finance trade and post-trade products at Provable Markets, after Barclays and Liquidnet, is the product side of market structure I want to learn.",
+  "note": ""
+ },
+ {
+  "id": "rich-gerdy",
+  "line": "Thirteen years as a Chicago Stock Exchange floor specialist and four making markets in NASDAQ names at E*Trade is a lot of time in the middle of the flow.",
+  "note": ""
+ },
+ {
+  "id": "robert-teeter",
+  "line": "Tech posting a 9.1 percent earnings surprise while the stocks gained 2.8 percent, the gap in Silvercrest's August Economic Review, is the cleanest priced-in example I've read this year.",
+  "note": "The evidence does not name him as the review's author, so the line credits Silvercrest's review rather than saying he wrote it."
+ },
+ {
+  "id": "ryan-moran",
+  "line": "Holding a seat that spans both equity capital markets and equities trading at Mischler is a combination I haven't seen on one title before.",
+  "note": "Evidence is his title only. The line rests entirely on it."
+ },
+ {
+  "id": "sander-gerber",
+  "line": "Making markets in 

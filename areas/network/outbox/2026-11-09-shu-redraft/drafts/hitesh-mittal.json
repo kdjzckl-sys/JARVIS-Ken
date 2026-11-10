@@ -10,7 +10,7 @@
  "email_evidence_url": "https://cdn.prod.website-files.com/63c8555b3d6b34a2c0620e39/63f0e37df2b8ff65d623bd7f_BestEx-Research-SEC-NMS-II-Comment-Letter-20200521.pdf",
  "guessed_address": "",
  "subject": "Computer science to ITG to BestEx",
- "body": "Hi Hitesh,\n\nYou studied computer science in India, did an MBA in Finance at NYU, then ran ITG's algorithmic trading business and AQR's global trading strategies before founding BestEx. How did the computer science side shape the execution algorithms you built?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity or electronic trading desk. Could we talk on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Hitesh,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Computer science at JNV University, a finance MBA at NYU, algo work at ITG and AQR, and then founding BestEx Research is an engineer's route into execution.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Computer science degree to ITG and AQR algos",
  "evidence": "Hitesh has an MBA in Finance from NYU and a Bachelor of Engineering in Computer Science from JNV University, India.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Hitesh,\n\nYou studied computer science in India, did an MBA in Finance at NYU, then ran ITG's algorithmic trading business and AQR's global trading strategies before founding BestEx. How did the computer science side shape the execution algorithms you built?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity or electronic trading desk. Could we talk on a Monday, Wednesday or Friday?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "ITG and AQR come from the hook only. The evidence quote covers just the two degrees.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

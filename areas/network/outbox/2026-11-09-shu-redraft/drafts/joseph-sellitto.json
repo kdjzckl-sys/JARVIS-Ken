@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "jsellitto@sig.com",
  "subject": "E*TRADE derivatives to running Global Execution",
- "body": "Hi Joseph,\n\nYou spent three years as director of derivative products at E*TRADE Securities, then joined SIG in 2006 and now run Global Execution Brokers. What did building options products for retail clients teach you that you still use when you run an execution broker?\n\nI study Mathematical Finance at Seton Hall and want to start on an options or equity trading desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Joseph,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. You went from directing derivative products at E*TRADE Securities to SIG to running Global Execution Brokers, a career that covers both the product side and the execution side.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "E*TRADE derivative products director, then SIG 2006, now runs GEB",
  "evidence": "\"Prior to joining SIG in March of 2006, Joe spent three years as director of derivative products at E*TRADE Securities\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Joseph,\n\nYou spent three years as director of derivative products at E*TRADE Securities, then joined SIG in 2006 and now run Global Execution Brokers. What did building options products for retail clients teach you that you still use when you run an execution broker?\n\nI study Mathematical Finance at Seton Hall and want to start on an options or equity trading desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "hpuri@firstmanhattan.com",
  "subject": "Systems engineering to First Manhattan research",
- "body": "Hi Himayani,\n\nYou studied systems engineering alongside Wharton economics in Penn's Management & Technology program, and now you run research and manage portfolios at First Manhattan. How did the engineering training change the way you build a research process?\n\nI'm studying Mathematical Finance at Seton Hall and want to start on an equity or trading desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Himayani,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Systems engineering next to Wharton economics in Penn's Management and Technology program is an unusual base for heading research at First Manhattan.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Penn Management & Technology dual degree: Wharton econ + systems engineering",
  "evidence": "graduate of the Management & Technology dual-degree Program at The University of Pennsylvania; BS in Economics from The Wharton School; BAS in Systems Engineering",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Himayani,\n\nYou studied systems engineering alongside Wharton economics in Penn's Management & Technology program, and now you run research and manage portfolios at First Manhattan. How did the engineering training change the way you build a research process?\n\nI'm studying Mathematical Finance at Seton Hall and want to start on an equity or trading desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "kflanagan@wisdomtree.com",
  "subject": "Rates as historical normalcy",
- "body": "Hi Kevin,\n\nOn the Power Your Advice podcast in July you described today's rates as a return to \"historical normalcy\" rather than \"higher for longer.\" Does that call look different from a trading desk, where you have to act on it, than from a strategy seat, where you only have to explain it?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and want to start on a rates or fixed income desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Kevin,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Your July point on Power Your Advice, that rates are returning to historical normalcy rather than staying higher for longer, is the simplest framing I've come across.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Podcast framing of rates as historical normalcy",
  "evidence": "Episode description (fetch tool paraphrase, only the quoted phrases are verbatim): less \"higher for longer\" than a return to \"historical normalcy.\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Kevin,\n\nOn the Power Your Advice podcast in July you described today's rates as a return to \"historical normalcy\" rather than \"higher for longer.\" Does that call look different from a trading desk, where you have to act on it, than from a strategy seat, where you only have to explain it?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and want to start on a rates or fixed income desk. Could we do a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "The framing comes from the episode description as paraphrased by the fetch tool. Only the phrases historical normalcy and higher for longer are verbatim.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

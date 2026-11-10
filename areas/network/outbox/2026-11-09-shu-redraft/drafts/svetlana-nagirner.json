@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "svetlana.nagirner@bbva.com",
  "subject": "Building a New York institutional sales team",
- "body": "Hi Svetlana,\n\nBBVA's release on your hire says you lead a newly established New York team focused specifically on serving institutional clients in the United States. Building a sales franchise from zero seems very different from inheriting one.\n\nWhat did you have to decide first that a seasoned team would have already settled?\n\nI study Mathematical Finance at Seton Hall and want to start on a sales and trading desk. Could we talk on a Monday, Wednesday or Friday? I will work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Svetlana,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Joining BBVA to lead a newly established New York team for U.S. institutional clients is a very different job from taking over a desk that already exists.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "leads newly built NY institutional team",
  "evidence": "In her new role at BBVA, she will lead a newly established team based in the New York office, focused specifically on serving institutional clients in the United States.",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Svetlana,\n\nBBVA's release on your hire says you lead a newly established New York team focused specifically on serving institutional clients in the United States. Building a sales franchise from zero seems very different from inheriting one.\n\nWhat did you have to decide first that a seasoned team would have already settled?\n\nI study Mathematical Finance at Seton Hall and want to start on a sales and trading desk. Could we talk on a Monday, Wednesday or Friday? I will work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

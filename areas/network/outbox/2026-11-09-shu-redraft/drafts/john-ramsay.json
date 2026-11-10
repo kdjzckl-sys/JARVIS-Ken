@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "john.ramsay@iextrading.com",
  "subject": "From running SEC trading to IEX",
- "body": "Hi John,\n\nYou led the SEC's Division of Trading and Markets and then joined IEX in 2014. What did you see about market structure from inside an exchange that you could not see from the regulator's chair?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a trading or sales desk, and I want to understand how the rules look to the people who live under them.\n\nWould a Monday or Wednesday call work? I'll adapt to your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi John,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Leaving the SEC's Division of Trading and Markets, which you led, for IEX in 2014 puts you on both sides of the market structure debate.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Went from leading the SEC Division of Trading and Markets to IEX in 2014",
  "evidence": "\"John joined IEX in 2014 from the SEC, where he led the Division of Trading and Markets...\" (title: \"Chief Market Policy Officer, IEX Exchange\")",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi John,\n\nYou led the SEC's Division of Trading and Markets and then joined IEX in 2014. What did you see about market structure from inside an exchange that you could not see from the regulator's chair?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a trading or sales desk, and I want to understand how the rules look to the people who live under them.\n\nWould a Monday or Wednesday call work? I'll adapt to your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.needhamco.com/team/matthew-shea/",
  "guessed_address": "",
  "subject": "Piper Sandler to Needham's value-based care",
- "body": "Hi Matthew,\n\nYou covered digital health and managed care as a research associate at Piper Sandler, then moved to Needham in 2022 to cover digital health with a focus on value based care.\n\nWhat did narrowing from managed care to value based care change about how you build a model?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a markets seat. Would you have time for a call on a Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Matthew,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Value based care as a coverage focus at Needham, built on digital health and managed care work at Piper Sandler, is about as specific a lane as research gets.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Piper Sandler research associate (digital health, managed care) to Needham value based care coverage",
  "evidence": "Matthew Shea joined Needham & Company in 2022, where he covers the digital health space, with a focus on value based care. Prior to Needham, he was a research associate at Piper Sandler, covering digital health and managed care.",
@@ -28,6 +28,13 @@
  "skip": false,
  "skip_reason": "",
  "jarvis_edits": [
-  "subject shortened for the human_voice gate: 'Piper Sandler to value based care at Needham' -> \"Piper Sandler to Needham's value-based care\""
- ]
+  "subject shortened for the human_voice gate: 'Piper Sandler to value based care at Needham' -> \"Piper Sandler to Needham's value-based care\"",
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ],
+ "body_v1": "Hi Matthew,\n\nYou covered digital health and managed care as a research associate at Piper Sandler, then moved to Needham in 2022 to cover digital health with a focus on value based care.\n\nWhat did narrowing from managed care to value based care change about how you build a model?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a markets seat. Would you have time for a call on a Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk"
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "https://gabelli.com/team/ryuta-makino/",
  "guessed_address": "",
  "subject": "Gabelli semis coverage after ARGA",
- "body": "Hi Ryuta,\n\nYou went from an economics degree at NYU and an internship at ARGA to covering semiconductors and software at Gabelli in 2022.\n\nWhat did you do in your first year that helped you get comfortable on a sector as technical as semis?\n\nI'm a Mathematical Finance student at Seton Hall, a couple of years behind where you started, and I'm aiming at equity research or trading. Do you have time for a call on a Monday, Wednesday or Friday? I can work around the market schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Ryuta,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. NYU economics, an internship at ARGA, and then semiconductor and software coverage at Gabelli is a short, clean path into research.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "NYU economics, ARGA internship, then Gabelli semis and software coverage since 2022",
  "evidence": "Prior to joining the firm, he was an intern at ARGA investment management. / Ryuta Makino graduated cum laude with a BA in economics from New York University.",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 2,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Ryuta,\n\nYou went from an economics degree at NYU and an internship at ARGA to covering semiconductors and software at Gabelli in 2022.\n\nWhat did you do in your first year that helped you get comfortable on a sector as technical as semis?\n\nI'm a Mathematical Finance student at Seton Hall, a couple of years behind where you started, and I'm aiming at equity research or trading. Do you have time for a call on a Monday, Wednesday or Friday? I can work around the market schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

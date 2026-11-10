@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "elyons@creditsights.com",
  "subject": "Analyst, strategist, then portfolio manager",
- "body": "Hi Erin,\n\nYou have worked as an analyst, a strategist and a portfolio manager, on both the buy side and the sell side. Which of those seats taught you the most in its first two years?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and leaning toward a credit or fixed income desk, and I'd like to choose my first seat on purpose. Would you have time for a call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Erin,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Twenty-five years in credit as an analyst, a strategist and a portfolio manager, on both the buy side and the sell side, covers almost every chair in the market.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Held analyst, strategist and PM seats on both buy and sell side",
  "evidence": "Erin Lyons is a seasoned professional with 25 years of experience in the credit markets, serves as Co-Head of CreditSights",
@@ -28,6 +28,13 @@
  "skip": false,
  "skip_reason": "",
  "jarvis_edits": [
-  "subject 'Analyst, strategist or PM: which seat first' -> 'Analyst, strategist, then portfolio manager'"
- ]
+  "subject 'Analyst, strategist or PM: which seat first' -> 'Analyst, strategist, then portfolio manager'",
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ],
+ "body_v1": "Hi Erin,\n\nYou have worked as an analyst, a strategist and a portfolio manager, on both the buy side and the sell side. Which of those seats taught you the most in its first two years?\n\nI'm a Seton Hall sophomore studying Mathematical Finance and leaning toward a credit or fixed income desk, and I'd like to choose my first seat on purpose. Would you have time for a call on a Monday, Wednesday or Friday? I can work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "The analyst, strategist and PM seats on both sides come from the hook only. The evidence page confirms just the 25 years in credit and the Co-Head title.",
+ "style": "oct20-brief/desk"
 }

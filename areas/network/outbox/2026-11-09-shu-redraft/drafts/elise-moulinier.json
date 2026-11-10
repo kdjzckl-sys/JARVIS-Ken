@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.pgim.com/us/en/institutional/about/biographies/private-capital/elise-moulinier.html",
  "guessed_address": "",
  "subject": "From HSBC to direct lending at PGIM",
- "body": "Hi Elise,\n\nYou spent over a decade at HSBC in France, from corporate and investment banking into middle-market lending, then moved to the lender's side at Allianz Global Investors and PGIM. What changed most about how you look at a deal once you were the one holding the loan?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, weighing sell side against buy side credit. Could we speak on a Monday, Wednesday or Friday morning, New York time? I'll work around Paris hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Elise,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Over a decade at HSBC in France, from corporate and investment banking to middle-market finance, then direct lending at PGIM, puts you on both sides of the same loan.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "HSBC leveraged finance to lender at PGIM",
  "evidence": "Prior to that, Elise spent over a decade at HSBC in France in various roles, ranging from corporate and investment banking to middle-market leveraged finance.",
@@ -28,6 +28,17 @@
  "skip": false,
  "skip_reason": "",
  "jarvis_edits": [
-  "'middle-market leveraged finance' -> 'middle-market lending' (gate flags 'leveraged')"
- ]
+  "'middle-market leveraged finance' -> 'middle-market lending' (gate flags 'leveraged')",
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ],
+ "body_v1": "Hi Elise,\n\nYou spent over a decade at HSBC in France, from corporate and investment banking into middle-market lending, then moved to the lender's side at Allianz Global Investors and PGIM. What changed most about how you look at a deal once you were the one holding the loan?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, weighing sell side against buy side credit. Could we speak on a Monday, Wednesday or Friday morning, New York time? I'll work around Paris hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk"
 }

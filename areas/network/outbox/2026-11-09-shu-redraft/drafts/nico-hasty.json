@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.crossmarkglobal.com/about/",
  "guessed_address": "",
  "subject": "Citi securities lending to Crossmark",
- "body": "Hi Nico,\n\nYou went from Execution to Custody product analyst at Citi to securities lending trader, and then to Crossmark's equity trading desk in Houston.\n\nWhat from the securities lending years carries into how you trade equities now?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and want to start on a trading desk. Could we do a call on a Monday or Friday? I'll fit around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Nico,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Execution to custody product work at Citi, then securities lending, then equity trading at Crossmark is a route through the plumbing of a trade that I haven't seen before.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Citi E2C product analyst to securities lending trader to Crossmark equity trader",
  "evidence": "Before joining Crossmark, Nico worked at Citibank in New York City, serving as an E2C (Execution to Custody) Product Analyst and most recently as a Securities Lending Trader.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Nico,\n\nYou went from Execution to Custody product analyst at Citi to securities lending trader, and then to Crossmark's equity trading desk in Houston.\n\nWhat from the securities lending years carries into how you trade equities now?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance and want to start on a trading desk. Could we do a call on a Monday or Friday? I'll fit around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -51,7 +51,7 @@ gates.
 | Network | binds 127.0.0.1 in code; a tunnel fronts it |
 | Muse auth | its own bearer token (not the bridge's), 30-day life, constant-time compare |
 | ChatGPT auth | its own OAuth 2.1 server:<br>- one predefined client; no DCR, no outbound fetch<br>- PKCE S256 only; exact redirect allowlist (chatgpt.com only)<br>- resource-bound tokens: 1 h access, 30-day rotating refresh; reuse revokes the family<br>- a code replay revokes what the code opened<br>- one connection at a time |
-| Presence | the consent page needs a one-time pairing code from `server.py pair`:<br>- TTY only, so a seat or script can't mint one<br>- 10 minutes, single use, 5 tries |
+| Presence | the consent page needs a one-time pairing code from `server.py pair`:<br>- TTY only: a pipe or a scheduled dispatch can't mint one. A process already running code as Kenneth can (a pseudo-console), and it could read the state dir anyway<br>- 10 minutes, single use, 5 tries |
 | Credentials | any credential-shaped string refuses the message (the Muse bridge's BLOCK rules) |
 | Other people | toward Muse, other people's emails, phones, addresses, host paths, long ids and the filed contact/prospect/firm names are redacted |
 | Toward ChatGPT | **class B (default):** any such hit **refuses** the message.<br>**Class A** (only if the decision carries the exact line `crosstalk-class: A`): redacts instead. Messages sent under A are withheld if the relay drops back to B |

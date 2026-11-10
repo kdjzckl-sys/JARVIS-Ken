@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "rojeda@peak6.com",
  "subject": "Trading U.S. equities overnight at Peak6",
- "body": "Hi Raisa,\n\nYou trade U.S. equities overnight from Chicago, after working in international equities and program trading at Penserra. What does an overnight book teach you that a daytime one wouldn't? I'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading desk. If you have room for a call on a Monday, Wednesday or Friday, I'll fit your hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Raisa,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Overnight U.S. equities trading is a side of the market most students never think about, which is why your seat at Peak6 stood out.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Overnight U.S. equities trader, ex-Penserra",
  "evidence": "Raisa Ojeda is a Chicago-based Trader at Peak6, where she specializes in overnight U.S. equities trading.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Raisa,\n\nYou trade U.S. equities overnight from Chicago, after working in international equities and program trading at Penserra. What does an overnight book teach you that a daytime one wouldn't? I'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity trading desk. If you have room for a call on a Monday, Wednesday or Friday, I'll fit your hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Penserra appears only in the hook and old opener, not the evidence, so it was left out.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

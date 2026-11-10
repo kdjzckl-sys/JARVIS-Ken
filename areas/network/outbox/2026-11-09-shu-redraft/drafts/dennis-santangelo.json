@@ -10,7 +10,7 @@
  "email_evidence_url": "https://titanpartnersgrp.com/team",
  "guessed_address": "",
  "subject": "Cantor's equity desk to Titan",
- "body": "Hi Dennis,\n\nYou started at Morgan Stanley, spent over 11 years on Cantor Fitzgerald's institutional equity trading desk, and now you're Director of Trading at Titan. What is different about running execution at a smaller firm?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming for an equity trading desk. Are you free for a call on a Wednesday or Friday? I can work around the market's hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Dennis,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. More than 11 years in institutional equity trading at Cantor Fitzgerald and now the Director of Trading seat at Titan Partners is a career built on the desk.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Morgan Stanley, 11 years Cantor, now Titan trading head",
  "evidence": "He serves as Director of Trading at Titan Partners, previously spending over 11 years at Cantor Fitzgerald, where he held roles including Director and Vice President of Institutional Equity Trading. He began his career at Morgan Stanley",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Dennis,\n\nYou started at Morgan Stanley, spent over 11 years on Cantor Fitzgerald's institutional equity trading desk, and now you're Director of Trading at Titan. What is different about running execution at a smaller firm?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming for an equity trading desk. Are you free for a call on a Wednesday or Friday? I can work around the market's hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

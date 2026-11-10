@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "elisabeth.kirby@tradeweb.com",
  "subject": "First on-chain Treasury trade on Tradeweb",
- "body": "Hi Elisabeth,\n\nTradeweb just executed what you described as the first real-time on-chain U.S. Treasury transaction on Tradeweb, with the security and the cash moving together. When settlement is synchronized like that, what changes for how clearing and risk are handled?\n\nI'm a Mathematical Finance student at Seton Hall aiming for a rates or Treasury trading desk, and I'd like to hear how you think about it. Could we talk by phone on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Elisabeth,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. The first real-time on-chain U.S. Treasury trade on Tradeweb, with the security and the cash moving together, is the clearest case for on-chain settlement I've come across.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Her quote on the first real-time on-chain Treasury trade (Canton)",
  "evidence": "By executing the first real-time on-chain U.S. Treasury transaction on Tradeweb, participants were able to move both the security and cash in real time",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Elisabeth,\n\nTradeweb just executed what you described as the first real-time on-chain U.S. Treasury transaction on Tradeweb, with the security and the cash moving together. When settlement is synchronized like that, what changes for how clearing and risk are handled?\n\nI'm a Mathematical Finance student at Seton Hall aiming for a rates or Treasury trading desk, and I'd like to hear how you think about it. Could we talk by phone on a Monday, Wednesday or Friday? I'll fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

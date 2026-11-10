@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.silvercrestgroup.com/team-members/robert-r-teeter",
  "guessed_address": "",
  "subject": "A question on your Economic Review",
- "body": "Hi Robert,\n\nTech beat earnings by 9.1% last quarter and the stocks rose only 2.8%, the gap you wrote about in the August Economic Review. When you see a gap like that, how do you tell whether the market is being efficient or just tired?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity or asset management trading desk. Could we talk on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Robert,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Tech posting a 9.1 percent earnings surprise while the stocks gained 2.8 percent, the gap in Silvercrest's August Economic Review, is the cleanest priced-in example I've read this year.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Earnings beat vs muted stock reaction",
  "evidence": "Last quarter, tech saw a +9.1% upside surprise in earnings, with positive stock price performances of +2.8%. / Both metrics, while imperfect, indicate that good news and future expectations are already mostly priced in.",
@@ -28,6 +28,13 @@
  "skip": false,
  "skip_reason": "",
  "jarvis_edits": [
-  "subject 'Tech beat by 9.1%, stocks moved 2.8%' -> 'A question on your Economic Review' (was a 9-word stat line)"
- ]
+  "subject 'Tech beat by 9.1%, stocks moved 2.8%' -> 'A question on your Economic Review' (was a 9-word stat line)",
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ],
+ "body_v1": "Hi Robert,\n\nTech beat earnings by 9.1% last quarter and the stocks rose only 2.8%, the gap you wrote about in the August Economic Review. When you see a gap like that, how do you tell whether the market is being efficient or just tired?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity or asset management trading desk. Could we talk on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "The evidence does not name him as the review's author, so the line credits Silvercrest's review rather than saying he wrote it.",
+ "style": "oct20-brief/desk"
 }

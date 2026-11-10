@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "david.silber@citadelsecurities.com",
  "subject": "Equity derivatives at a market maker",
- "body": "Hi Dave,\n\nYou co-managed the Americas equity derivatives business at Deutsche Bank, then moved to Citadel Securities in 2019 to head Institutional Equity Derivatives. What does running client derivatives at a market maker teach you that running it inside a bank did not?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity derivatives desk. Would a call on a Monday or Wednesday work? I'll fit around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Dave,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Co-managing the Americas Equity Derivatives business at Deutsche Bank before heading Institutional Equity Derivatives at Citadel Securities is the move I most want to understand.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md",
  "hook": "Deutsche Bank co-head of Americas equity derivatives to Citadel Securities",
  "evidence": "Prior to joining Citadel Securities he co-managed the Americas Equity Derivatives business at Deutsche Bank.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Dave,\n\nYou co-managed the Americas equity derivatives business at Deutsche Bank, then moved to Citadel Securities in 2019 to head Institutional Equity Derivatives. What does running client derivatives at a market maker teach you that running it inside a bank did not?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on an equity derivatives desk. Would a call on a Monday or Wednesday work? I'll fit around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

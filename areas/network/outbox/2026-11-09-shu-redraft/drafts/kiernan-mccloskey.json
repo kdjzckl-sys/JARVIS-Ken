@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.chartwellip.com/about-us/investment-professionals/bio?_=Kiernan.M.McCloskey",
  "guessed_address": "",
  "subject": "Real estate advisory to Chartwell's bond desk",
- "body": "Hi Kiernan,\n\nYou did real estate advisory at Duff & Phelps before joining Chartwell in 2021, and now you research and trade fixed income. What from valuing real estate carries into pricing a bond?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'd like to start on a bond desk. Would a call on a Monday, Wednesday or Friday work? I'll fit around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Kiernan,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Real estate advisory at Duff & Phelps is not the usual way into fixed income research and trading, which is why your move to Chartwell in 2021 stood out.\n\nI'd love to get on the phone with you to hear more about your experiences. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Duff & Phelps real estate advisory to fixed income trader",
  "evidence": "Kiernan is a Research Analyst and Trader for Chartwell's Fixed Income strategies. She joined the firm in 2021. Previously, Kiernan was an analyst in the real estate advisory group at Duff & Phelps.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Kiernan,\n\nYou did real estate advisory at Duff & Phelps before joining Chartwell in 2021, and now you research and trade fixed income. What from valuing real estate carries into pricing a bond?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'd like to start on a bond desk. Would a call on a Monday, Wednesday or Friday work? I'll fit around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

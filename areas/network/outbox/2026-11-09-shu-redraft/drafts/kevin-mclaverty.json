@@ -10,7 +10,7 @@
  "email_evidence_url": "https://penserra.com/services/equity-trading/",
  "guessed_address": "",
  "subject": "Susquehanna to Penserra's agency desk",
- "body": "Hi Kevin,\n\nYou traded special situations and structured products at Susquehanna, and now you run global equity trading at an agency-only broker. What does running an agency desk ask of you that those roles did not?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming for an equity trading desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Kevin,\n\nKenneth Lionel here, a Mathematical Finance sophomore at Seton Hall. Your move from special situations and structured products at Susquehanna to heading global equity and sales trading at Penserra, an agency broker, in 2023 stood out.\n\nI'd love to get on a call to hear more about your experience. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "SIG special situations to head of agency equity trading",
  "evidence": "(fetched, bio paraphrased by fetch tool) worked at Selia Securities and Susquehanna International Group, specializing in special situations and structured products; took leadership of global equity and sales trading in mid-2023 (CRM quote: 'Kevin was named Head of Global Equity and Sales trading in July 2023.')",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Kevin,\n\nYou traded special situations and structured products at Susquehanna, and now you run global equity trading at an agency-only broker. What does running an agency desk ask of you that those roles did not?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming for an equity trading desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "The Susquehanna specialty is a fetch-tool paraphrase, not verbatim. The 2023 head role is a CRM quote.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

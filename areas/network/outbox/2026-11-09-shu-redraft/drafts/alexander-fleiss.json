@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.rebellionresearch.com/",
  "guessed_address": "",
  "subject": "Rebellion's think tank and the fund",
- "body": "Hi Alex,\n\nRebellion Research calls itself a machine learning think tank, an AI financial advisor and a hedge fund all at once. When an idea comes out of the think tank side, what has to be true before it gets real money on the fund side?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading desk that leans quantitative. Would you be open to a call on a Monday or Wednesday? I'll fit whatever your calendar allows.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Alex,\n\nI'm Kenneth Lionel, a Mathematical Finance student at Seton Hall. Running a machine learning think tank, an AI financial advisor and a hedge fund under one roof is a setup I haven't seen at another firm.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "md_small_firm",
  "hook": "Think tank, advisor and hedge fund under one roof",
  "evidence": "\"Rebellion Research is a global machine learning think tank, artificial intelligence financial advisor & hedge fund.\"",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Alex,\n\nRebellion Research calls itself a machine learning think tank, an AI financial advisor and a hedge fund all at once. When an idea comes out of the think tank side, what has to be true before it gets real money on the fund side?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a trading desk that leans quantitative. Would you be open to a call on a Monday or Wednesday? I'll fit whatever your calendar allows.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "oscargaspar.alvaro@bbva.com",
  "subject": "BBVA's quantitative strategies business",
- "body": "Hi Oscar,\n\nBBVA runs a dedicated Quantitative Investment Strategies and index business inside Global Markets, which is an unusual thing for a bank to build as its own line. What part of running those strategies surprised you most once the products were live? I'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a trading or structuring desk. Could we speak on a Monday, Wednesday or Friday that works for you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Oscar,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. BBVA running Quantitative Investment Strategies and Index Solutions as its own team inside Global Markets is the corner of the bank I'm most curious about.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a markets seat myself, so hearing how you got there would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "BBVA Global Markets QIS team (unconfirmed)",
  "evidence": "BBVA Global Markets Quantitative Investment Strategies & Index Solutions (search result title for the qis-team page; page itself returned 403)",
@@ -26,5 +26,18 @@
  },
  "same_firm_in_scope": 3,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Oscar,\n\nBBVA runs a dedicated Quantitative Investment Strategies and index business inside Global Markets, which is an unusual thing for a bank to build as its own line. What part of running those strategies surprised you most once the products were live? I'm a sophomore at Seton Hall studying Mathematical Finance, aiming for a trading or structuring desk. Could we speak on a Monday, Wednesday or Friday that works for you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "Seat unconfirmed and the team page returned 403, so the line is about the BBVA QIS business and does not claim his role. Confirm he is on that team before sending.",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  },
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

@@ -10,7 +10,7 @@
  "email_evidence_url": "https://tocqueville.com/people/",
  "guessed_address": "",
  "subject": "Rollins to Tocqueville's trading desk",
- "body": "Hi Kyle,\n\nYou finished at Rollins this year and went straight onto Tocqueville's trading desk. What did you do at Rollins that got a desk to take a chance on you?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and that is the seat I want. Would you be up for a call on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Kyle,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Landing a junior trader seat at Tocqueville straight out of Rollins, as a business management major with a finance concentration, is the path closest to the one I want.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "analyst",
  "hook": "Joined Tocqueville's desk straight out of Rollins in 2026",
  "evidence": "Kyle Collazo is a Junior Trader at Tocqueville Asset Management. He joined the firm in 2026 following his graduation from Rollins College where he majored in Business Management with a concentration in Finance.",
@@ -26,5 +26,14 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "body_v1": "Hi Kyle,\n\nYou finished at Rollins this year and went straight onto Tocqueville's trading desk. What did you do at Rollins that got a desk to take a chance on you?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and that is the seat I want. Would you be up for a call on a Monday, Wednesday or Friday? I'll work around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk",
+ "jarvis_edits": [
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ]
 }

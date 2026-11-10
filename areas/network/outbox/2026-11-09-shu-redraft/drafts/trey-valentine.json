@@ -10,7 +10,7 @@
  "email_evidence_url": "https://www.northlandsecurities.com/fixed-income/meet-the-team/valentine-trey",
  "guessed_address": "",
  "subject": "Buena Vista basketball to fixed income sales",
- "body": "Hi Trey,\n\nYou played four years of basketball at Buena Vista, graduated in 2022, and now sell fixed income portfolios to banks, money managers and corporate clients as a VP at Northland.\n\nHow did being a college athlete help you build client relationships on a sales desk?\n\nI play basketball and lacrosse while studying Mathematical Finance at Seton Hall, and I want to start on a fixed income sales desk. Could we set up a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Trey,\n\nI'm Kenneth Lionel, a sophomore at Seton Hall studying Mathematical Finance. Four years of Buena Vista basketball, a 2022 degree and already a VP in institutional sales at Northland caught my eye, since I play too.\n\nI'd really like to get on a call and hear more about what you've learned along the way. I'm working toward a seat on a markets desk, so your perspective would mean a lot.\n\nBest,\nKenneth",
  "level": "vp",
  "hook": "Four years of Buena Vista men's basketball, 2022 grad, now VP of institutional sales (Kenneth plays basketball)",
  "evidence": "Trey graduated from Buena Vista University in 2022 (fetched); played four years on the Buena Vista University men's basketball team (fetch summary); VP of Institutional Sales with Northland Fixed Income",
@@ -29,6 +29,13 @@
  "skip_reason": "",
  "jarvis_edits": [
   "subject shortened for the human_voice gate: 'From Buena Vista basketball to fixed income sales' -> 'Buena Vista basketball to fixed income sales'",
-  "subject shortened for the human_voice gate: 'Buena Vista basketball to fixed income sales' -> 'Buena Vista basketball to fixed income sales'"
- ]
+  "subject shortened for the human_voice gate: 'Buena Vista basketball to fixed income sales' -> 'Buena Vista basketball to fixed income sales'",
+  {
+   "at": "2026-11-10",
+   "what": "restyled to Oct 20 brief shape (desk closer)"
+  }
+ ],
+ "body_v1": "Hi Trey,\n\nYou played four years of basketball at Buena Vista, graduated in 2022, and now sell fixed income portfolios to banks, money managers and corporate clients as a VP at Northland.\n\nHow did being a college athlete help you build client relationships on a sales desk?\n\nI play basketball and lacrosse while studying Mathematical Finance at Seton Hall, and I want to start on a fixed income sales desk. Could we set up a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "line_note": "",
+ "style": "oct20-brief/desk"
 }
