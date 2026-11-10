@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "general-os-connector": {
+    "general-os-connector-apps": {
       "command": "C:\\Users\\lionelke\\AppData\\Local\\jarvis\\general-mcp-connector\\venv\\Scripts\\python.exe",
-      "args": ["-I", "-B", "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\general-mcp-connector\\server.py"],
+      "args": ["-I", "-B", "C:\\Users\\lionelke\\AppData\\Local\\jarvis\\general-mcp-connector-app\\server.py"],
       "env": {"CONNECTOR_PROFILE": "apps"}
     }
   }

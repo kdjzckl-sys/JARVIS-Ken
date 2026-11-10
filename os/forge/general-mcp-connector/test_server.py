@@ -1173,13 +1173,21 @@ class TestIsolation(Base):
         self.assertIsNone(re.search(r"ChatGPT|mcp install|streamable", md, re.I))
 
     def test_example_config_uses_isolated_mode(self):
-        cfg = json.loads((HERE / "claude_desktop_config.example.json").read_text(encoding="utf-8"))
-        entry = cfg["mcpServers"]["general-os-connector"]
-        self.assertIn("-I", entry["args"])
-        self.assertIn("-B", entry["args"])
-        self.assertIn(entry["env"]["CONNECTOR_PROFILE"], ("docs", "apps"))
-        self.assertTrue(entry["command"].lower().endswith("python.exe"))
-        self.assertNotIn("JARVIS", entry["command"])  # the venv lives outside the repo
+        # ultron 11-08 P1-1: one profile per config file, exactly one entry each (a second entry in one client config
+        # is one session holding both profiles). P2-2: both point at the installed, pin-verified copy, never the repo.
+        self.assertFalse((HERE / "claude_desktop_config.example.json").exists())
+        for profile in ("apps", "docs"):
+            with self.subTest(profile=profile):
+                cfg = json.loads((HERE / f"{profile}.mcp.example.json").read_text(encoding="utf-8"))
+                self.assertEqual(list(cfg), ["mcpServers"])
+                self.assertEqual(len(cfg["mcpServers"]), 1)
+                (entry,) = cfg["mcpServers"].values()
+                self.assertEqual(entry["env"], {"CONNECTOR_PROFILE": profile})
+                self.assertEqual(entry["args"][:2], ["-I", "-B"])
+                self.assertTrue(entry["command"].lower().endswith("python.exe"))
+                self.assertNotIn("JARVIS", entry["command"])  # the venv lives outside the repo
+                self.assertNotIn("JARVIS", entry["args"][-1])  # so does the server it launches
+                self.assertTrue(entry["args"][-1].lower().endswith("general-mcp-connector-app\\server.py"))
 
     def test_isolated_mode_skips_planted_module(self):
         d = self.tmp / "planted"

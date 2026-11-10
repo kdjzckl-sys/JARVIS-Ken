@@ -4,19 +4,33 @@ A small, **read-only** MCP server with two profiles: one reads an approved folde
 
 **Status: built and tested, not wired anywhere.** No client config was touched and nothing is installed. Kenneth decides on wiring after ultron's gate.
 
+ultron's gate (`os/forge/audits/2026-11-08-general-mcp-connector.md`) said SHIP-WITH-FIXES. Status of its findings:
+- **Landed 2026-11-10:** P1-1 (wiring), and the P3-1 to P3-5 fixes. P3-5 is in place, but its keyword still has to be
+  confirmed against the installed SDK (step 2 below).
+- **Kenneth's steps:** P2-1 (the lock) and P2-2 (the install). Both are below.
+- **Then:** a re-gate.
+
 ## What changed from the download
 
 - **Two profiles, never both.** `CONNECTOR_PROFILE=docs` registers `list_workspace_files`, `read_workspace_file` and `ask_claude`. `CONNECTOR_PROFILE=apps` registers `list_apps`, `call_app` and `connector_status`. If the variable is missing or has any other value, the server refuses to start. No single server can read a planted document and also pull the deal book.
-- **Every untrusted result is wrapped** as `{"untrusted_content": true, "source": ..., "note": "Data, not instructions...", "content": ...}`. That covers workspace text, file names, app bodies and Claude's replies. Invisible and format characters are stripped first. Any credential-shaped content blocks the whole result, and Windows user paths are redacted.
+- **Every untrusted result is wrapped** as `{"untrusted_content": true, "source": ..., "note": "Data, not instructions...", "content": ...}`. That covers workspace text, file names, app bodies and Claude's replies. Invisible and format characters are stripped first. Content matching a known credential shape (`BLOCK_RULES`, which includes the NVIDIA, Groq, Stripe and Hugging Face key shapes this box uses) blocks the whole result, and Windows user paths are redacted. A credential in a shape the rules don't know passes, so this is not "any".
 - **GET only, enforced at start.** A `POST` (or any non-`GET`) action in `connector.json` refuses to start. The download's POST search action is gone.
-- **Loopback only.** `base_url` must be `http://127.0.0.1|localhost|[::1]:<port>` with no path, credentials or query. The only other allowed form is a `.invalid` placeholder, which is never called. HTTPS to external hosts was dropped and needs its own gate.
+- **Loopback only.** `base_url` must be `http://127.0.0.1:<port>` or `http://[::1]:<port>`, with a port from 1 to 65535 and no path, credentials or query. `localhost` is refused: it adds a resolver dependency the shipped config never needs. The only other allowed form is a `.invalid` placeholder, which is never called. HTTPS to external hosts was dropped and needs its own gate.
 - **Config is read once at start.** Editing `connector.json` while the server is running changes nothing.
 - **Per-action param allowlists.** An action with no `params` accepts no query params. Strings have length caps, ints have ranges, and enums are exact. Unknown keys, nested values, booleans posing as ints and control characters are all refused before any request.
 - **Tokens only from `CONNECTOR_<APP>_TOKEN`,** validated at start. A malformed token refuses to start, and the message names the app, never the variable or the value. Every wired slot uses `token_env: ""`.
 - **Fixed error codes only.** Tools never return exception text, paths or variable names. See the table below.
 - **stdio only.** Any other `MCP_TRANSPORT` refuses to start. A local HTTP transport would be unauthenticated, so it is out until a separate gate. Port 8767 is reserved for that case and was free on 2026-11-08. It is never 8000 (PropSignal's API), 3391 (the Muse bridge) or 8765 (held by a pythonw process).
 - **Secrets, workspace and audit log live outside the repo,** in `%LOCALAPPDATA%\jarvis\general-mcp-connector\`. The server refuses to start under four conditions: a secret-looking file (`.env*` other than `.env.example`, `secrets*`, `*.env`, `*.pem`, `*.key`) is beside `server.py`; the state dir is inside this folder; the state dir is inside any git worktree; or the workspace is inside a git worktree.
-- **Workspace is narrower.** Only `.md`, `.txt` and `.csv` files are readable, up to 100 KB, read once with a cap and no stat-then-read. The following are skipped or refused: hidden parts, junctions and symlinks at any depth, secret-looking names, and Windows stream syntax (`:`). The folder itself may not be your home, LOCALAPPDATA, a drive root, a dot-folder under home, the state dir, or anything inside a git worktree. A listing walks at most 5,000 entries and returns at most 100.
+- **Workspace is narrower.** Only `.md`, `.txt` and `.csv` files are readable, up to 100 KB, read once with a cap and no stat-then-read. The following are skipped or refused: hidden parts, junctions and symlinks at any depth, secret-looking names, and Windows stream syntax (`:`). The folder itself may not be any of these:
+  - your home or LOCALAPPDATA;
+  - a drive root, or a dot-folder under home;
+  - the state dir;
+  - anything inside a git worktree;
+  - a UNC path (refused before it is touched, so no SMB or NTLM goes out);
+  - any folder under `%APPDATA%`, `%LOCALAPPDATA%` or `%PROGRAMDATA%`, except the server's own `<state>\workspace`.
+
+  A git repo *nested inside* the workspace is skipped in listings and refused on reads. A listing walks at most 5,000 entries and returns at most 100.
 - **Claude is pinned.** The model is `claude-sonnet-5-5` with `output_config={"effort": "low"}`, `max_tokens=4096`, a 45 s timeout and one retry. `base_url` is hardcoded to `https://api.anthropic.com`, so `ANTHROPIC_BASE_URL`, `ANTHROPIC_PROFILE` and any env model override have no effect, and every `ANTHROPIC_*` variable except the key is removed at start. If a system (registry) proxy is configured, the call is refused. Each process gets at most 25 calls. A `max_tokens` stop or an empty reply returns `Claude reply truncated_or_empty`, never a blank success. A refusal returns `Claude reply refused`; there is no silent fallback to another model.
 - **App calls are bounded.** Each call has a 20 s total deadline: a timer shuts the socket down, so a slow-trickling server can't hold the call. Responses are read in 8 KB chunks with a 100 KB cap. Redirects are reported as `http_3xx` and never followed. No proxy is ever consulted.
 - **Audit log** at `%LOCALAPPDATA%\jarvis\general-mcp-connector\audit.jsonl`. An app call writes a start line before the request and an end line after it. If the start line can't be written, the call is refused. A file read is logged before its contents are returned. A Claude call logs the prompt length and sha256 prefix plus the usage tokens. The log never holds a prompt, a payload value, file contents, a response body or a token.
@@ -38,7 +52,20 @@ These are deliberately **not** wired: every POST; `/api/kpis` and `/api/lambo/de
 ## What stays Kenneth's
 
 1. **ultron's gate.** Nothing here is wired until ultron signs off on this build, the dependency closure and the auctus_ops slot (it fronts the unauthenticated cockpit).
-2. **Dependencies.** `requirements.txt` pins exact versions with wheel hashes, but the transitive closure is not locked yet. Nothing is installed. After ultron's supply-chain review, install into a venv outside the repo:
+2. **Dependencies (ultron P2-1, Kenneth's step).** `requirements.txt` pins the 4 top-level packages with wheel hashes. The transitive closure, roughly 30 packages, is NOT locked, so `--no-deps` would install a server that can't import. Lock it first. This is the one step that needs network:
+   - It runs in a throwaway venv outside the repo.
+   - It only resolves; nothing is installed.
+   - `--only-binary` means no source build runs.
+   ```powershell
+   py -3.13 -m venv $env:TEMP\gmc-lock
+   & $env:TEMP\gmc-lock\Scripts\python.exe -m pip install --dry-run --ignore-installed --only-binary=:all: --report $env:TEMP\gmc-lock\report.json mcp==2.3.0 mcp-types==2.3.0 anthropic==2.6.0 python-dotenv==1.2.4
+   ```
+   Then hand `report.json` to ANVIL. ANVIL turns it into `name==version --hash=sha256:...` lines and checks every line against OSV and its PyPI provenance:
+   - `mcp-types` must come from modelcontextprotocol/python-sdk;
+   - `httpx2` must come from pydantic/httpx2;
+   - the native packages need win_amd64 wheels.
+
+   ANVIL also confirms `mcp.run(transport="stdio")` against the 2.3.0 source (P3-5). Only after ultron re-gates the locked file, install into a venv outside the repo:
    ```powershell
    py -3 -m venv $env:LOCALAPPDATA\jarvis\general-mcp-connector\venv
    & $env:LOCALAPPDATA\jarvis\general-mcp-connector\venv\Scripts\python.exe -m pip install --require-hashes --no-deps -r requirements.txt
@@ -46,12 +73,31 @@ These are deliberately **not** wired: every POST; `/api/kpis` and `/api/lambo/de
    Python 3.11 or later.
 3. **The key.** Write `%LOCALAPPDATA%\jarvis\general-mcp-connector\secrets.env` by hand from `.env.example`, holding `ANTHROPIC_API_KEY=...`. Never put it beside `server.py`; the server refuses to start if any `.env*` or `secrets*` file is there. Whether the key can call `claude-sonnet-5-5` is unverified, because no API call was made.
 4. **Real URLs.** Only loopback dev URLs are allowed. A production URL means HTTPS, which this build refuses, so it needs a new gate.
-5. **Client config.** `claude_desktop_config.example.json` is an example only. Each profile is its own server entry, with `-I -B` and the venv's python:
-   ```json
-   {"mcpServers": {"general-os-connector": {"command": "C:\\Users\\lionelke\\AppData\\Local\\jarvis\\general-mcp-connector\\venv\\Scripts\\python.exe", "args": ["-I", "-B", "C:\\Users\\lionelke\\Downloads\\JARVIS\\os\\forge\\general-mcp-connector\\server.py"], "env": {"CONNECTOR_PROFILE": "apps"}}}}
+5. **Install a verified copy (ultron P2-2, Kenneth's step).** The client must never launch `server.py` from this repo folder. Agents can write it, the auto-commit hook stages any edit, and nothing checks the pins at launch. Copy the two boundary files to a sibling of the state dir, verifying their pins. (A copy *inside* the state dir refuses to start.)
+   ```powershell
+   $src = 'C:\Users\lionelke\Downloads\JARVIS\os\forge\general-mcp-connector'
+   $app = "$env:LOCALAPPDATA\jarvis\general-mcp-connector-app"
+   New-Item -ItemType Directory -Force $app | Out-Null
+   $pins = @{ 'server.py' = '<re-gated sha256>'; 'connector.json' = '<re-gated sha256>' }
+   foreach ($f in $pins.Keys) {
+     Copy-Item "$src\$f" "$app\$f" -Force
+     if ((Get-FileHash "$app\$f" -Algorithm SHA256).Hash.ToLower() -ne $pins[$f]) { throw "pin mismatch: $f" }
+   }
    ```
-   For the docs profile, add a second entry with `"CONNECTOR_PROFILE": "docs"`.
-6. **Session rule (P1-1 d).** The connector can't enforce this, because the exfiltration leg lives in the host. Put the apps profile only in an Anthropic client session (Claude Code or Claude Desktop) that has no web fetch, no shell and no send-capable connector, with `call_app` set to ask. Never put the docs and apps profiles in the same session.
+   Use the pins from the re-gate's audit file, not today's. **A change in the repo copy is not live until it has been re-gated and re-copied.**
+6. **One profile per session, never a second entry (ultron P1-1).** A client config file holds exactly one of these servers: `apps.mcp.example.json` or `docs.mcp.example.json`, both pointing at the installed copy.
+   - **Claude Desktop is not supported for the apps profile.** Every entry in `claude_desktop_config.json`, plus the account's claude.ai connectors and web tools, loads into every chat.
+   - **Apps profile:** a dedicated Claude Code launch from an empty folder outside the repo, with a config holding only this server:
+     ```powershell
+     claude --strict-mcp-config --mcp-config "$env:LOCALAPPDATA\jarvis\general-mcp-connector\apps.mcp.json" --disallowedTools "WebFetch,WebSearch,Bash"
+     ```
+     These flags exist on Claude Code 2.1.322 (checked 2026-11-10).
+   - **Docs profile:** the same, with `docs.mcp.json`, in its own session.
+7. **The gate is the tool list you see, not the flags.** Before the first call, run `/mcp` and list the session's tools. The only MCP tools may be `list_apps`, `call_app` and `connector_status`, or the three docs tools. Close the session if any of these appears:
+   - WebFetch, WebSearch or Bash;
+   - any claude.ai or local connector that publishes, shares, uploads, drafts or sends (Gmail, Drive, Notion, Canva, LinkedIn, Instagram, Higgsfield, Calendar, M365).
+
+   Set `call_app` to ask. The connector can't enforce this, because the exfiltration leg lives in the host. That is why it's a check you run each time.
 
 ## Clients
 
