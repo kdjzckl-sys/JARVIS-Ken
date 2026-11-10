@@ -1,0 +1,30 @@
+{
+ "id": "stephen-liberatore",
+ "name": "Stephen M. Liberatore, CFA",
+ "firm": "Nuveen",
+ "seat": "Head of ESG/Impact, Global Fixed Income (title printed differently by two sources, not stated in draft)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "stephen.liberatore@nuveen.com",
+ "subject": "FIASI nuclear financing panel question",
+ "body": "Hi Stephen,\n\nYou were on Panel II at FIASI's September 25 nuclear financing conference, titled Assessment of Material ESG Considerations. When a bond finances new nuclear capacity, does that assessment change how long you will lend, or does it change who you will lend to?\n\nI study Mathematical Finance at Seton Hall and co-run the Hall Street Fund as co-VP. I want to start on a bond or credit desk. Could we talk on a Wednesday or Friday? I will fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "panelist on nuclear financing ESG assessment",
+ "evidence": "Stephen Liberatore, CFA, Senior Managing Director/Head of ESG/Impact, Global Fixed Income, Nuveen. Panel II: Assessment of Material ESG Considerations",
+ "evidence_url": "https://fiasi.org/the-nuclear-renaissance-financing-the-global-expansion/",
+ "seat_verified_url": "https://fiasi.org/the-nuclear-renaissance-financing-the-global-expansion/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 54,
+  "fatal": false,
+  "notes": "Title contested (FIASI: Senior Managing Director; reported Nuveen page: Portfolio Manager); draft states no title. Nuveen page not fetched. Scorer: * LENGTH (hard fail): 101 words, cap 100. Reply rate falls monotonically with length in the one measured dataset there is (n=6337) -- cut 1 words."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

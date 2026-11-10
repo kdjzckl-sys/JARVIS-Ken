@@ -1,0 +1,30 @@
+{
+ "id": "yesim-tokat-acikel",
+ "name": "Yesim Tokat-Acikel, Ph.D.",
+ "firm": "Principal Asset Management",
+ "seat": "Managing Director, Portfolio Management",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "tokat-acikel.yesim@principal.com",
+ "subject": "Quant skills before a first seat",
+ "body": "Hi Dr. Tokat-Acikel,\n\nYou serve as Treasurer of the Society of Quantitative Analysts while running portfolio management at Principal Asset Management, so you see both what the quant community teaches and what a portfolio needs.\n\nWhich skill do you wish a Mathematical Finance student had built before their first seat?\n\nI study that at Seton Hall and co-run the Hall Street Fund as co-VP. Could we talk on a Monday, Wednesday or Friday? I will fit your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "SQA treasurer and Principal PM managing director",
+ "evidence": "Treasurer: Yesim Tokat-Acikel, Ph.D., Managing Director, Portfolio Management, Principal Asset Management",
+ "evidence_url": "https://www.sqa-us.org/leadership",
+ "seat_verified_url": "https://www.sqa-us.org/leadership",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "CRM hold: do not draft while ken-dsouza.md has a live thread (staged 2026-10-12, unsent), hold 8 weeks after; SQA sequencing behind Kolm, D'Souza. Title single-source (SQA roster); no Principal page confirmed. Scorer: "
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

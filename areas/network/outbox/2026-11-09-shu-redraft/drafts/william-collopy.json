@@ -1,0 +1,30 @@
+{
+ "id": "william-collopy",
+ "name": "William M. Collopy",
+ "firm": "Royce Investment Partners",
+ "seat": "Analyst",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "wcollopy@royceinvest.com",
+ "subject": "Allianz to Lisanti to Royce research",
+ "body": "Hi William,\n\nYou spent three years at Allianz Global Investors, first as an associate and then as an internal investment consultant, before five years as a research analyst at Lisanti Capital Growth and now Royce.\n\nWhat did the Allianz years teach you that you still use when you write up a small-cap?\n\nI study Mathematical Finance at Seton Hall and want to start on an equity desk. Could we talk on a Wednesday or Friday? I will work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "Allianz consultant years into small-cap research",
+ "evidence": "Prior to joining Royce, he worked as an Investment Research Analyst at Lisanti Capital Growth (2020-2025), an Internal Investment Consultant at Allianz Global Investors (2018-2020), and an Associate at Allianz Global Investors (2017-2018).",
+ "evidence_url": "https://www.royceinvest.com/people/william-collopy",
+ "seat_verified_url": "https://www.royceinvest.com/people/william-collopy",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 59,
+  "fatal": false,
+  "notes": "CRM door block: one-door-per-house behind emir-erkenkalkan (Royce, send 2027-03-17), review 2027-04-21. Do not send before then. Scorer: "
+ },
+ "same_firm_in_scope": 2,
+ "skip": false,
+ "skip_reason": ""
+}

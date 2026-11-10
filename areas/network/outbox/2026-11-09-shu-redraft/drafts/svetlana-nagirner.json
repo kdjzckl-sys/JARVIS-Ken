@@ -1,0 +1,30 @@
+{
+ "id": "svetlana-nagirner",
+ "name": "Svetlana Nagirner",
+ "firm": "BBVA CIB (New York)",
+ "seat": "Managing Director, Balance Sheet Solutions Sales US (per 2024-11-08 release)",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "svetlana.nagirner@bbva.com",
+ "subject": "Building a New York institutional sales team",
+ "body": "Hi Svetlana,\n\nBBVA's release on your hire says you lead a newly established New York team focused specifically on serving institutional clients in the United States. Building a sales franchise from zero seems very different from inheriting one.\n\nWhat did you have to decide first that a seasoned team would have already settled?\n\nI study Mathematical Finance at Seton Hall and want to start on a sales and trading desk. Could we talk on a Monday, Wednesday or Friday? I will work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md",
+ "hook": "leads newly built NY institutional team",
+ "evidence": "In her new role at BBVA, she will lead a newly established team based in the New York office, focused specifically on serving institutional clients in the United States.",
+ "evidence_url": "https://www.bbvacib.com/insights/news/bbva-cib-expands-structured-solutions-business-with-key-hire-in-new-york/",
+ "seat_verified_url": "",
+ "retrieved": "2026-11-09",
+ "stale_seat": true,
+ "score": {
+  "mass": 0,
+  "signal": 54,
+  "fatal": false,
+  "notes": "bbvacib.com returned 403 to WebFetch (both URL forms), so the seat could not be confirmed today. Quote is from the CRM's earlier retrieval (2024-11-08 release); a search summary agreed on the title but is not used as evidence. Seat is two years old. Scorer: * LENGTH (hard fail): 103 words, cap 100. Reply rate falls monotonically with length in the one measured dataset there is (n=6337) -- cut 3 words."
+ },
+ "same_firm_in_scope": 3,
+ "skip": false,
+ "skip_reason": ""
+}

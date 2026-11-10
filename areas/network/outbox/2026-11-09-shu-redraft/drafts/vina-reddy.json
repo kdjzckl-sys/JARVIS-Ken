@@ -1,0 +1,30 @@
+{
+ "id": "vina-reddy",
+ "name": "Vina (Tailor) Reddy",
+ "firm": "BlackRock",
+ "seat": "Associate, COO team, US Wealth Advisory",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "vina.reddy@blackrock.com",
+ "subject": "Seton Hall '17 to BlackRock",
+ "body": "Hi Vina,\n\nYou were on the Women in Wealth panel at this year's O'Brien Capital Markets Colloquium, which asked about career, story and path, and you went from Seton Hall in 2017 to BlackRock's US Wealth Advisory COO team.\n\nWhich part of Stillman did you rely on most once you started?\n\nI am a Mathematical Finance student there now and want to start on a markets desk, so I am curious how the path looks from your side. Could we talk on a Monday, Wednesday or Friday? I will fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "associate",
+ "hook": "SHU '17 on colloquium panel, now at BlackRock",
+ "evidence": "Vina Reddy is an Associate at BlackRock on the COO team in US Wealth Advisory. / Vina Reddy '17 ... Workshop III ... Women in Wealth: Your Career, Your Story, Your Path?",
+ "evidence_url": "https://www.shu.edu/business/capital-markets-colloquium.html",
+ "seat_verified_url": "https://advancement.shu.edu/about/alumni-board.html",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 54,
+  "fatal": false,
+  "notes": "Unsourced LinkedIn VP rumor in CRM ignored; title per SHU alumni board page. 'Tailor' not on colloquium page; name used as Vina Reddy. Scorer: * LENGTH (hard fail): 110 words, cap 100. Reply rate falls monotonically with length in the one measured dataset there is (n=6337) -- cut 10 words."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

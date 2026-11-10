@@ -422,3 +422,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-09 18:17] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-11-09-business-capital-lead-data.md (turns=44, cost=$3.7226)
 [2026-11-09 18:24] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-09T18-20-40.log) (turns=18, cost=$0.9071)
 [2026-11-09 18:34] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-11-09-costar-chart-share-decode.md (turns=30, cost=$2.1735)
+- [2026-11-10 08:36] feed-puller dropped 4 new clipping(s) into the triage queue
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-10)

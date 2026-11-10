@@ -1,0 +1,30 @@
+{
+ "id": "steven-tan",
+ "name": "Steven V. Tan",
+ "firm": "Westchester Capital Management, LLC (Virtus affiliate)",
+ "seat": "Managing Director, Portfolio Manager, Head of Credit Research and Senior Equity Analyst",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "stan@mergerfund.com",
+ "subject": "M&A analyst to merger arbitrage",
+ "body": "Hi Steven,\n\nYou started as an M&A analyst at Dresdner Kleinwort Wasserstein, moved to event-driven and distressed credit at Avenue Capital, and have been at Westchester since 2012.\n\nWhat did working inside deals teach you about pricing a spread that someone who only came up through arbitrage would miss?\n\nI study Mathematical Finance at Seton Hall and have worked on M&A deal sourcing as an intern. I want to start on a buy-side or trading desk. Could we talk on a Monday or Friday? I will work around your market hours.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "md_small_firm",
+ "hook": "Dresdner M&A analyst to event-driven credit",
+ "evidence": "He joined Westchester in 2012 from Avenue Capital, where he was a vice president and senior analyst in event-driven and later high-yield and distressed investing. Before that, he worked as an M&A analyst at Dresdner Kleinwort Wasserstein.",
+ "evidence_url": "https://www.virtus.com/investment-partners/westchester-capital-management-llc",
+ "seat_verified_url": "https://www.virtus.com/investment-partners/westchester-capital-management-llc",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 54,
+  "fatal": false,
+  "notes": "Evidence is a fetch-tool paraphrase with short exact excerpts (tool quote cap), not full verbatim. Bio prints no email. Scorer: * LENGTH (hard fail): 111 words, cap 100. Reply rate falls monotonically with length in the one measured dataset there is (n=6337) -- cut 11 words."
+ },
+ "same_firm_in_scope": 1,
+ "skip": false,
+ "skip_reason": ""
+}

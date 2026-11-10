@@ -1,0 +1,30 @@
+{
+ "id": "stephen-corson",
+ "name": "Stephen Corson",
+ "firm": "Office of the New York City Comptroller (Bureau of Budget)",
+ "seat": "Senior Research Analyst",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "scorson@comptroller.nyc.gov",
+ "subject": "One-time measures in the city budget",
+ "body": "Hi Stephen,\n\nThe June issue of New York by the Numbers says the May Financial Plan relies on numerous one-time measures and short-term savings initiatives, roughly $6.1 billion across fiscal 2026 and 2027, and credits you among its contributors.\n\nWhen you review a plan like that, how do you separate a one-time measure that is a real offset from one that only defers the gap?\n\nI study Mathematical Finance at Seton Hall and want to work in municipal and fixed income markets. Could we talk on a Monday or Wednesday, around your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "June issue: $6.1B of one-time budget measures",
+ "evidence": "Stephen Corson, Senior Research Analyst (contributors line); relies on numerous one-time measures and short-term savings initiatives",
+ "evidence_url": "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/",
+ "seat_verified_url": "https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-114-june-2026/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 54,
+  "fatal": false,
+  "notes": "CRM door block: blocked_by aliyah-sahqani (one door per house). No finding attributed to him; only credited as contributor. Scorer: * LENGTH (hard fail): 112 words, cap 100. Reply rate falls monotonically with length in the one measured dataset there is (n=6337) -- cut 12 words."
+ },
+ "same_firm_in_scope": 5,
+ "skip": false,
+ "skip_reason": ""
+}

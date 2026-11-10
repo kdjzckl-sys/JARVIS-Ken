@@ -1,0 +1,30 @@
+{
+ "id": "will-aarons",
+ "name": "Will Aarons",
+ "firm": "Federal Reserve Bank of New York",
+ "seat": "Research Analyst, Research and Statistics Group",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "william.aarons@ny.frb.org",
+ "subject": "Tariff pass-through in the Second District",
+ "body": "Hi Will,\n\nAbout 80 percent of goods and retail firms reported passing on at least some tariff costs to customers, according to the July Liberty Street post you wrote with Asani Sarkar, and your study defined the Second District as New York, New Jersey and Connecticut.\n\nDid pass-through look different in the Second District than nationally once you split by firm type?\n\nI study Mathematical Finance at Seton Hall in New Jersey and want to work in markets. Could we talk on a Friday or Monday, around your calendar?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "80 percent tariff pass-through, Second District",
+ "evidence": "About 80 percent of goods and retail firms, nationally and regionally, reported passing on at least some of the costs [to customers]. / Second District (defined, for the purpose of this study, as New York, New Jersey, and Connecticut)",
+ "evidence_url": "https://libertystreeteconomics.newyorkfed.org/2026/07/effect-of-tariffs-on-u-s-small-businesses/",
+ "seat_verified_url": "https://libertystreeteconomics.newyorkfed.org/2026/07/effect-of-tariffs-on-u-s-small-businesses/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 54,
+  "fatal": false,
+  "notes": "NY Fed R&S one-door rule: 7 in scope; sibling Sneha is blocked behind Engbretson. Years in seat not asserted. Scorer: * LENGTH (hard fail): 107 words, cap 100. Reply rate falls monotonically with length in the one measured dataset there is (n=6337) -- cut 7 words."
+ },
+ "same_firm_in_scope": 7,
+ "skip": false,
+ "skip_reason": ""
+}

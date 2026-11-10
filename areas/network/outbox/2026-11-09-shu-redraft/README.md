@@ -29,7 +29,20 @@ Each redone person now has TWO drafts in Outlook: the old one (dated 10-14 to 10
 - **Skipped:** Ivan Sirotkin ("Baruch IMG to BNP"): FINRA shows an investment-banking seat at Wells Fargo, not S&T at BNP, and no email on file. The old draft is wrong on the facts.
 - **Non-S&T seats in scope:** Autumn Qiu (public finance), several equity research associates (Hovde, Craig-Hallum, Needham, Zacks). Drafted as markets-adjacent; Kenneth decides whether to send.
 
-Waves 2-3 (145 new contacts) append below as they land.
+## Waves 2-3 (145 new contacts), finished 2026-11-09 evening
+
+- **Research done for all 18 batches** (batch 18's agent stalled when the laptop slept, after writing all 10 drafts; no batch-18 report).
+- **Guessed addresses:** of ~118 pattern-only people, **0 could be verified first-party** (pages show no address, an obfuscated one, or only a generic/media inbox). Their drafts have a **blank To**; the guess is in each JSON's `guessed_address`. Find the address yourself (LinkedIn, a reply, a mutual) before sending; never send to a guess.
+- **Held out of Outlook (seat not confirmed today):** Michael Burgio (Gabelli), Annie Seelaus (R. Seelaus), Devin Fitzgerald (no first-party match, common name), Helene Sing (only page places her at BNY Mellon, not JPMC), Matthew McNeilly (HSBC DCM, LinkedIn-only), Sang Han, Oscar Gaspar Alvaro Simon and Patricia Lopez Barrera (BBVA QIS; bbvacib.com blocks fetches), Julia Grugan (Santander registration ended 9/23).
+- **Skipped on purpose:** Ivan Sirotkin (IB at Wells, not S&T), Anselmo Reyes and Jason Wong (AmeriVet sold to Mischler; not listed there), Edward Cerny (SHU Regent: Advancement or intro only), Patrick Gordon (you skipped him 10-16), Stephen Colantoni (speaks at SHU Real Estate Club; thank-you after, not a cold note), Cate Clancy and Joseph Bracco (nothing ties them to JPMC), Mark Janiak (Stillman mentor: go through the program), Shoaib Khan (public pension director: CRM says no cold note), Jennifer Jordan and Jody Parker (no current seat found).
+- **Fixed by JARVIS:** Adam Dukoff's draft said you source M&A deals "at an internship now"; you confirmed 10-01 that Acquisition Network is past, so it now says "sourced ... this year". Julian Togelius: his own "terrible at math" line is now attributed to his post "Math and me", not put in the subject. A few subjects shortened and two flagged words replaced; every edit is logged in the draft's `jarvis_edits`.
+- **CRM door blocks the agents recorded (drafted anyway; send in order):** NY Fed (7 people: one at a time), Santander (5), BBVA (several), PGIM (Gormally first), Lazard AM (Savastano/Ortner first), Roberts & Ryan (Gabe Russell first), Hovde (Coohill first), Noble (Gomes first), Gabelli (Makino), Craig-Hallum (Raab first), Palisade, First Manhattan, Royce, Belle Haven (Beneventine or Falcon Gimenez, not both), WisdomTree, STANY-sequenced names (behind Kimberly Unger), Comptroller's office (5). Several are also Hall Street Fund (pirate) asks: Cheryl Glory, Jamal Cummings, Juan Sebastian Agudelo; don't hit them twice.
+- **Warm or special:** Chris Droussiotis (SHU professor, warm: office hours may beat email), Troy Prince (org inbox), Aidan Kelly (confirm the GSAM profile shows Seton Hall before sending; common name).
+
+## Load status
+
+- **36 confirmed in Drafts** (mailbox count matches `loaded.jsonl`), newest Kimberly Unger, 2026-11-09 18:51.
+- **The laptop slept on battery overnight (Modern Standby until 08:35) and Outlook web signed out**, which stopped the loader. 151 passing drafts remain to load; the loader resumes from `loaded.jsonl` once Outlook is signed back in.
 
 ## Files
 

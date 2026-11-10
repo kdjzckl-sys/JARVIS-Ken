@@ -1,0 +1,30 @@
+{
+ "id": "sneha-parthasarathy",
+ "name": "Sneha Parthasarathy",
+ "firm": "Federal Reserve Bank of New York",
+ "seat": "Research Analyst, Research and Statistics Group",
+ "kind": "new",
+ "existing_subject": null,
+ "to": "",
+ "email_status": "unverified",
+ "email_evidence_url": "",
+ "guessed_address": "sneha.parthasarathy@ny.frb.org",
+ "subject": "Dollar reserve share and the country count",
+ "body": "Hi Sneha,\n\nThe dollar's share of global official reserves fell from 64 percent in 2015 to 56 percent in 2025, yet roughly equal numbers of countries increased and decreased their dollar holdings. That gap between the headline and the country count is the part of your September Liberty Street post I keep thinking about.\n\nHow did you decide which holders to single out as the drivers?\n\nI study Mathematical Finance at Seton Hall and want to work in markets. Could we talk on a Wednesday or Friday, whenever suits you?\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "level": "analyst",
+ "hook": "reserve share fell but country counts split evenly",
+ "evidence": "The dollar's share of global official foreign exchange reserves fell from 64 percent in 2015 to 56 percent in 2025. / roughly equal numbers of countries increased and decreased their dollar holdings",
+ "evidence_url": "https://libertystreeteconomics.newyorkfed.org/2026/09/are-central-banks-moving-out-of-dollar-assets/",
+ "seat_verified_url": "https://libertystreeteconomics.newyorkfed.org/2026/09/are-central-banks-moving-out-of-dollar-assets/",
+ "retrieved": "2026-11-09",
+ "stale_seat": false,
+ "score": {
+  "mass": 0,
+  "signal": 54,
+  "fatal": false,
+  "notes": "CRM door block: blocked_by owen-engbretson (NY Fed R&S one-door rule). 7 NY Fed people in scope. Author line on page: research analyst, R&S Group. Scorer: * LENGTH (hard fail): 108 words, cap 100. Reply rate falls monotonically with length in the one measured dataset there is (n=6337) -- cut 8 words."
+ },
+ "same_firm_in_scope": 7,
+ "skip": false,
+ "skip_reason": ""
+}
