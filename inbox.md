@@ -4,6 +4,8 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 ---
 
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-10.md — overnight fleet rollup
+
 [2026-11-09 06:30] spotter auto-refilled peer queue (+5, 20/20) — added: Make.com, Synthflow.ai, Voiceflow, Bland AI, Reply.io — lifetime cap reached; next run: no auto-refill
 
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
@@ -426,3 +428,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-10)
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-10): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+[2026-11-10 08:41] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-10.md (turns=17, cost=$0.7606)
