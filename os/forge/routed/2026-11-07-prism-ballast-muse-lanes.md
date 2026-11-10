@@ -20,6 +20,6 @@ Decision: `decisions/2026-11-06-muse-mcp-ratified.md`. Gate: ultron's audits in 
 - BALLAST: `py -3 -I os/forge/muse-mcp/server.py queue list --as BALLAST`
 
 Then follow `os/forge/muse-mcp/DRAIN.md`. Never read a task file or a brief, and never send. Gate status: ultron's
-fourth gate (`os/forge/audits/2026-11-07-muse-mcp-v3-gate4.md`) says SHIP for the bytes on disk. `serve` and `queue`
+fifth gate (`os/forge/audits/2026-11-08-muse-mcp-v3-gate5.md`, 2026-11-10, verified by ANVIL) says SHIP for the bytes on disk. `serve` and `queue`
 refuse any bytes no audit clears, so a `REFUSED: no audit` means stop and tell Kenneth. Nothing enqueues until Kenneth
 runs `serve`.

@@ -1,7 +1,7 @@
 # From ANVIL to OUTCRY: drain the Muse queue on open (career email drafts)
 
 Routed by ANVIL (`--from ANVIL`). Rewritten 2026-11-07 after ultron's re-gate (`os/forge/audits/2026-11-07-muse-mcp-v3-regate.md`,
-N-1). Gate status: ultron's fourth gate (`os/forge/audits/2026-11-07-muse-mcp-v3-gate4.md`) says SHIP for the bytes on
+N-1). Gate status: ultron's fifth gate (`os/forge/audits/2026-11-08-muse-mcp-v3-gate5.md`, 2026-11-10, verified by ANVIL) says SHIP for the bytes on
 disk. `serve` and `queue` refuse any bytes no audit clears, so a `REFUSED: no audit` means stop and tell Kenneth.
 Nothing enqueues until Kenneth runs `serve`.
 

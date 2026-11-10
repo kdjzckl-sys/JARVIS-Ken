@@ -10,7 +10,7 @@
  "email_evidence_url": "",
  "guessed_address": "jbelfatto@simonquickadvisors.com",
  "subject": "Seton Hall to HSBC Americas sales",
- "body": "Hi Joseph,\n\nYou graduated from Seton Hall in 1976 and joined HSBC in 2002 as Head of Sales for the Americas. What did running that sales organization teach you about who becomes good on a markets desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a sales or trading desk.\n\nIf you have a Monday, Wednesday or Friday open for a call, I'll fit around it.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
+ "body": "Hi Joseph,\n\nYou came out of Seton Hall and joined HSBC in 2002 as Head of Sales for the Americas. What did running that sales organization teach you about who becomes good on a markets desk?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I want to start on a sales or trading desk.\n\nIf you have a Monday, Wednesday or Friday open for a call, I'll fit around it.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "level": "md_small_firm",
  "hook": "Seton Hall 1976 graduate who joined HSBC in 2002 as Head of Sales for the Americas",
  "evidence": "\"Mr. Belfatto graduated from Seton Hall University summa cum laude with a major in Economics\"; \"Mr. Belfatto joined HSBC in 2002 as Head of Sales for the Americas, during which time he played a key role\"",
@@ -26,5 +26,8 @@
  },
  "same_firm_in_scope": 1,
  "skip": false,
- "skip_reason": ""
+ "skip_reason": "",
+ "jarvis_edits": [
+  "body 'You graduated from Seton Hall in 1976 and joined HSBC in 2002 as Head of Sales for the Americas.' -> 'You came out of Seton Hall and joined HSBC in 2002 as Head of Sales for the Americas.'"
+ ]
 }

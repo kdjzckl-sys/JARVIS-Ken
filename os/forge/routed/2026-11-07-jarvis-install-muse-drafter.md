@@ -13,7 +13,7 @@ subagent: it still passes relayed text through.
 Drafting is now a fixed command, `queue draft`, that runs a headless Claude with no tools, no MCP servers and no
 settings. The gateway inlines the one contact record. A seat sees only a hash.
 
-## The kernel drain (lanes `kernel` and `personal`), once `serve` runs (ultron's fourth gate, `-gate4.md`, says SHIP)
+## The kernel drain (lanes `kernel` and `personal`), once `serve` runs (ultron's fifth gate, `-gate5.md`, says SHIP, 2026-11-10)
 Follow `os/forge/muse-mcp/DRAIN.md` as seat `JARVIS`:
 1. `py -3 -I os/forge/muse-mcp/server.py queue list --as JARVIS`.
 2. A task or note: tell Kenneth it's waiting, with its id. He reads it in Muse (`task_status`).

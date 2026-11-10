@@ -25,7 +25,7 @@ stable code"). Research → implement → test → build. What the gateway needs
 ## 2. One line in TORQUE's open ritual (your file, your edit)
 **Rewritten 2026-11-07 after ultron's re-gate (`os/forge/audits/2026-11-07-muse-mcp-v3-regate.md`, N-1).** The relayed text
 never enters this seat, which holds Bash and runs in auto mode. Drafting happens in a headless child with no tools; you
-see only a hash. Gate status: ultron's fourth gate (`os/forge/audits/2026-11-07-muse-mcp-v3-gate4.md`) says SHIP for
+see only a hash. Gate status: ultron's fifth gate (`os/forge/audits/2026-11-08-muse-mcp-v3-gate5.md`, 2026-11-10, verified by ANVIL) says SHIP for
 the bytes on disk. `serve` and `queue` refuse any bytes no audit clears, so a `REFUSED: no audit` means stop and tell
 Kenneth. Nothing enqueues until Kenneth runs `serve`.
 

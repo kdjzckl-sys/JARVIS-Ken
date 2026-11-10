@@ -30,6 +30,10 @@ SHIP-WITH-FIXES). Its "Not checked" section holds three lines for `areas/learnin
 (P1-1, P2-1, P2-2). Its "For Vision (knowledge-gap topics)" section holds two topics for
 `areas/learning/vision/queue.md`. Copy them the same way, verbatim from that file.
 
+**Also, 2026-11-10: gate 5** (`os/forge/audits/2026-11-08-muse-mcp-v3-gate5.md`, SHIP). Its section "Ledger lines (for the
+parent to append...)" has two lines for `areas/learning/security-ledger.md` § Ruled-out false positives. Copy them the
+same way, verbatim from that file.
+
 ## Known
 - These are facts about open findings in ANVIL's code (`os/forge/muse-mcp/server.py`), not decisions. They close when
   ultron's re-gate says SHIP.

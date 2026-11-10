@@ -116,6 +116,22 @@ Three new P3s are open, each XS, and each would need gate 5:
   refusing a tool call on sight; the full fix waits on a CLI switch. The docs are already corrected.
 - G4-3: `queue draft`, `release` and `staged` should refuse under `KILL`.
 
+**Then the G4 pass (Kenneth: "land g4").** server.py is now `8a11a104`: unit 122/122, e2e 44/44 on the real child, mutants
+98/98 (FIXPASS §Pass 4).
+**Gate 5 = SHIP** on `8a11a104` (`os/forge/audits/2026-11-08-muse-mcp-v3-gate5.md`, 2026-11-10, Kenneth: "gate 5"). It has
+0 P0, 0 P1 and 0 P2; G4-1 and G4-3 are CLOSED and G4-2 is PARTIAL, as specified. ANVIL verified 0 PENDING, the five pin
+lines and the verdict against disk, and that the real `audit_gate` clears it.
+- Ultron's unit run was spoiled because C: was at 0 MB (exit 120, no result).
+- Ultron skipped the real-child probe. The CLI is now 2.1.321, and its new events (`system/peer_message_hold`,
+  `system/api_retry`) are unverified against the allowlist. If either reaches the stream, every draft refuses: that
+  fails closed.
+- Owed on a freed disk: one unit run, plus one real drafter run on a fictional brief.
+
+New P3s, which would need gate 6:
+- G5-1: allow only text, thinking and redacted_thinking blocks (server_tool_use and mcp_tool_use pass today).
+- G5-2: refuse any event after the first result.
+- G5-3: a bounded drain (0.5 s, 64 KB) before an early refusal.
+
 Next are Kenneth's steps (2 below).
 1. ultron audits the whole surface into `os/forge/audits/`, with `server.py` and `scope.json` pinned by sha256 (decision
    condition 5). stark never self-certifies, and neither does ANVIL.
