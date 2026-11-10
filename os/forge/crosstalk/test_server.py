@@ -990,7 +990,11 @@ class TestGates(Env):
 
     def test_serve_refuses_without_every_gate(self):
         err = io.StringIO()
-        with mock.patch.dict(os.environ, {"CROSSTALK_PUBLIC_BASE": ""}), contextlib.redirect_stderr(err):
+        empty = self.tmp / "empty-root"
+        (empty / "decisions").mkdir(parents=True)
+        # An empty root, never the live repo: the live repo's decisions/ may hold a ratified crosstalk decision.
+        with mock.patch.dict(os.environ, {"CROSSTALK_PUBLIC_BASE": ""}), mock.patch.object(S, "REPO_ROOT", empty), \
+                contextlib.redirect_stderr(err):
             self.assertEqual(S.cmd_serve(), 3)
         text = err.getvalue()
         self.assertIn("not ratified", text)

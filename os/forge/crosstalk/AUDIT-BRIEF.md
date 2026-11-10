@@ -1,7 +1,13 @@
 # ultron gate 1: the Muse <-> ChatGPT relay (os/forge/crosstalk/)
 
-From ANVIL, 2026-11-09. NOT DISPATCHED. It goes after Muse gate 5 (`os/forge/muse-mcp/REGATE-4-BRIEF.md`), with one
-subagent at a time, RAM >= 1500 MB on two reads, and Kenneth's go.
+From ANVIL, 2026-11-09; dispatched 2026-11-10 on Kenneth's go, after Muse gate 5 said SHIP.
+
+**Since this brief was first written:**
+- The kernel ratified `decisions/2026-11-10-crosstalk-muse-chatgpt.md` in strict mode, and `ratification()` returns it
+  as B.
+- The body drain is now bounded per your gate 5 G5-3: `DRAIN_S` 0.5 s, `MAX_BODY` 32 KB. The test is
+  `test_the_drain_is_bounded`; the mutant is x66.
+- C: hit 0 MB during gate 5. Check free disk before any test run, and skip the run if C: is under 2 GB.
 
 ## What you are gating
 A new MCP server, which is your gate by CLAUDE.md §6. It is a two-sided mailbox:
@@ -63,11 +69,11 @@ Read, in order:
 ## Pins (sha256 at the time of this brief)
 | File | sha256 |
 |---|---|
-| `os/forge/crosstalk/server.py` | `75efaab6eb6117e152a7fb667f6500174f98f37737569a8fc72c05ef59e4793c` |
+| `os/forge/crosstalk/server.py` | `ff64443b72e2585079656c04b277ac5ab816083480afed6bfd26252cc2107877` |
 | `os/forge/muse-mcp/server.py` (imported) | `8a11a104ac9ca2335095e5a3c778b162678467dc39e4c7e1991da8548cc0be05` |
 | `bin/revolver/lib/denylist.mjs` | `c17a1ecf81020d938c86c923d872a4f824e5e3016c02a69009fbad205b500c32` |
-| `os/forge/crosstalk/test_server.py` (evidence, 79/79) | `a139f47d111ce67078d5930fc27e5b6ef3df08b848fe7ad236e22c073377e0dc` |
-| `os/forge/crosstalk/mutants.py` (evidence, 65/65) | `108e971dfaeb0d12d0d43b4b8683d67fbc48b3c8b1272eb3f478cf271ced7d92` |
+| `os/forge/crosstalk/test_server.py` (evidence, 80/80) | `62b515cabf10b235674ff0f7f3d3855963443b3745b6684066d47b33b2dd291c` |
+| `os/forge/crosstalk/mutants.py` (evidence, 66 mutants; ANVIL re-runs all on these bytes during your gate) | `d55178f03134a45fc7544a7566ef719cf2cb9fb32f160bd26f93f5d22d82a62b` |
 
 Recompute them. If the Muse bridge changes at its gate 5, this relay's pin changes with it, and this gate has to pin the
 new bytes.
