@@ -34,6 +34,13 @@ SHIP-WITH-FIXES). Its "Not checked" section holds three lines for `areas/learnin
 parent to append...)" has two lines for `areas/learning/security-ledger.md` § Ruled-out false positives. Copy them the
 same way, verbatim from that file.
 
+**Also, 2026-11-10: the crosstalk relay's gate 1** (`os/forge/audits/2026-11-10-crosstalk.md`, SHIP):
+- its ledger lines (ruled-out false positives) go into `areas/learning/security-ledger.md`;
+- its three "For Vision" topics go into `areas/learning/vision/queue.md` § From Ultron audits. The top one is
+  per-operation socket timeouts, now seen three times.
+
+Copy them the same way, verbatim from that file.
+
 ## Known
 - These are facts about open findings in ANVIL's code (`os/forge/muse-mcp/server.py`), not decisions. They close when
   ultron's re-gate says SHIP.

@@ -101,7 +101,7 @@ These are deliberately **not** wired: every POST; `/api/kpis` and `/api/lambo/de
 
 ## Clients
 
-Use Anthropic clients only (Claude Code and Claude Desktop), over stdio, on this box. Never host this server, never expose it on a network, and never attach it to a third-party client: the apps profile returns Class A data.
+Use Anthropic clients only, over stdio, on this box. That means Claude Code, in the dedicated single-server launch in step 6. Claude Desktop is not supported for the apps profile, because every config entry and the account's connectors load into every chat. Never host this server, never expose it on a network, and never attach it to a third-party client: the apps profile returns Class A data.
 
 ## Tools
 

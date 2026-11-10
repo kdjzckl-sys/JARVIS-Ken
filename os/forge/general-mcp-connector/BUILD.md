@@ -12,7 +12,7 @@ stark, 2026-11-08. This is the hardened copy of the downloaded connector at `Dow
 - **Model `claude-sonnet-5-5` is hardcoded** with `output_config={"effort":"low"}`, `max_tokens=4096`, timeout 45 s and `max_retries=1`. `output_config` was confirmed present in the installed anthropic 0.100.0 (`resources/messages/messages.py`). Pinned 2.6.0 is newer but was not executed.
 - **Server-side refusal fallback deliberately NOT enabled.** The claude-api skill defaults Sonnet 5.5 code to `fallbacks: "default"`. That form routes a declined request to an unnamed model, which breaks Kenneth's pin-full-model-ids rule (it is a silent re-route). A `refusal` stop returns `Claude reply refused`. Kenneth can opt in later.
 - **Env scrub at start.** Every `ANTHROPIC_*` except the key goes, which covers `BASE_URL`, `AUTH_TOKEN`, `PROFILE`, the federation variables and `LOG`. Every `*_PROXY` goes too. Least privilege: the apps process drops `ANTHROPIC_API_KEY`, and the docs process drops `CONNECTOR_*_TOKEN`. A registry (WinINet) proxy, which an env scrub can't remove, refuses `ask_claude`.
-- **The egress-filter idea from muse-mcp applied to everything returned to the model.** Invisible and format characters are stripped first, then any credential-shaped content (muse's BLOCK rules) refuses the whole result, then Windows/unix home paths are redacted. There is no PII redaction: Class A going to Anthropic is permitted, and redaction would gut the tool.
+- **The egress-filter idea from muse-mcp applied to everything returned to the model.** Invisible and format characters are stripped first, then content matching a known credential shape (`BLOCK_RULES`: muse's set plus, since 11-10, NVIDIA, Groq, Stripe and Hugging Face) refuses the whole result, then Windows/unix home paths are redacted. There is no PII redaction: Class A going to Anthropic is permitted, and redaction would gut the tool.
 - **Self `sys.path` scrub** at the top of `server.py` and `test_server.py`. A module planted beside them can't shadow the stdlib even when `-I` is forgotten (proven by a subprocess test). `-I -B` stays the documented launch.
 - **No HTTP transport, so there is no default port in code.** Port 8767 is reserved in the docs and the refusal message for a future, separately gated HTTP transport. It was checked free on 2026-11-08 (`Get-NetTCPConnection -LocalPort 8767`: 0 rows). It is never 8000, 3391 or 8765.
 - **Wired slots follow the app map exactly.** dealflow_os (:3002, 6 GETs), propsignal_ai (FastAPI dev port, 3 GETs), alt_ego (:3000, 4 GETs) and auctus_ops (:3001, `torque_status` only) are wired. intent_os and distressbuild stay `.invalid` placeholders. Every slot uses `token_env: ""`.
@@ -85,3 +85,30 @@ f3b790a8ddbf94bc5dab2f9ca379ee630087e3e99235329c84644daa74f0c567  requirements.t
 438218debc71c5207ae639a54a434537bb75e18eeb376f2c032173396541a702  server.py
 7a78d19b792e2c06a08d3a174fdec51aa3354d9f5b10738fcd385469f4f031d8  test_server.py
 ```
+
+## Fix pass, 2026-11-10 (ultron's gate: `os/forge/audits/2026-11-08-general-mcp-connector.md`, SHIP-WITH-FIXES)
+
+ANVIL landed these inline, on Kenneth's go to work on the connectors ("work on them", "ok continue").
+| Finding | Fix | Test |
+|---|---|---|
+| P1-1 wiring | `claude_desktop_config.example.json` removed; `apps.mcp.example.json` and `docs.mcp.example.json` hold one entry each and point at the installed copy. CONNECTOR.md steps 5-7 give the single-server Claude Code launch (flags checked on 2.1.322) and the observed-tool-list gate; Claude Desktop is not supported for apps | `test_example_config_uses_isolated_mode` (both files, exactly one entry, no repo path) |
+| P2-1 lock | Kenneth's step: resolver-only dry run, then ANVIL writes the hashed closure (CONNECTOR.md step 2) | open |
+| P2-2 install | Kenneth's step: pin-verified copy to `%LOCALAPPDATA%\jarvis\general-mcp-connector-app` (CONNECTOR.md step 5) | open |
+| P3-1 workspace | `_under_appdata` (APPDATA, LOCALAPPDATA and PROGRAMDATA refused unless `<state>\workspace`); UNC refused on the raw string before resolve; nested repos skipped in listings and refused on reads. The harnesses now use `<state>/workspace` | `test_app_data_workspaces_are_refused`, `test_unc_workspace_is_refused`, `test_a_repo_nested_in_the_workspace_is_skipped` |
+| P3-2 key shapes | nvidia, groq, stripe (sk/rk live/test), stripe webhook and huggingface rules; the docs now say "a known credential shape" | `test_this_boxs_provider_key_shapes_are_blocked` (samples built at runtime) |
+| P3-3 TLS env | SSLKEYLOGFILE, SSL_CERT_FILE, SSL_CERT_DIR, REQUESTS_CA_BUNDLE and CURL_CA_BUNDLE scrubbed | `test_routing_env_scrubbed_at_start` (extended) |
+| P3-4 loopback | `LOOPBACK` = 127.0.0.1 and ::1 only; port must be 1-65535 | `test_port_zero_is_refused`, `test_localhost_is_refused`, `test_literal_loopback_still_reaches_the_app` |
+| P3-5 stdio | `mcp.run(transport="stdio")`; the keyword is still to be confirmed against the 2.3.0 source during the P2-1 pass (a wrong keyword raises at start) | `test_stdio_default_runs` asserts the explicit argument |
+
+Tests: unit 100/100, adversarial 41/41.
+
+Pins after the pass (sha256):
+```
+6c32957fb8ae780683ac01da187df7aa30ec6107a3362179f1edd8f320c56293  server.py
+df873050d3e5c18e58663925901237e2ce8ca02ddd0b5ae7b04dcdd7b131cd1c  connector.json (unchanged)
+2f31ef067e2ae5a514d629e8a67354114a6866ca395d3560707c6ef2d440d823  apps.mcp.example.json
+0e2ff84325acd63e5d3a3111bfb4d57a4d25a355a4374c1229ae4c274414ce37  docs.mcp.example.json
+f3b790a8ddbf94bc5dab2f9ca379ee630087e3e99235329c84644daa74f0c567  requirements.txt (the closure is still unlocked)
+```
+
+**Not live:** the re-gate comes after P2-1, so it can pin the locked `requirements.txt` with these files.
