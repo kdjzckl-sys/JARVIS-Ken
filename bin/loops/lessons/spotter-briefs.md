@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-11-03-sureflow-run13-demarly-clay-decode.md|16328|20261103181620 -->
+<!-- reflect-artifact: 2026-11-09-sureflow-run14-relevance-ai-decode.md|18226|20261109225438 -->
 ## Lessons (newest first)
 - [les-00005] helpful=0 harmful=0 seen=2026-11-03 [2026-11-03] When an input is internally inconsistent (e.g. two prices on the same page), tag the inconsistency in the VERIFY block, and don't resolve it with a "floor" figure that appears in neither place. Instead, state both numbers and the page location of each. The artifact does this once and then breaks it: it reports Launch as "$167/mo" in the cards vs "starts at $185/mo" in the FAQ, then tells the reader to use "$60/mo (Launch) / $185/mo (Growth)" as the operative floors. Neither floor appears in the quoted discrepancy, and the Sources list shows Launch as $60-$290 and Growth as $185-$495. The mismatch survives in the artifact's own text.
 - [les-00004] helpful=0 harmful=0 seen=2026-10-13 [2026-10-13] When a tool, bundle or competitor claim has a hard-to-verify figure, mark it "(unverified)" at first use. Also pair every "Auctus move" with a concrete downstream owner and trigger, as this artifact does with "Queue to aston, first draft after the first closed deal". The artifact conditions each recommendation on a dated event instead of leaving it as a generic idea.
