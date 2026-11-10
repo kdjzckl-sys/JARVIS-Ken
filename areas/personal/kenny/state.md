@@ -466,3 +466,5 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-09 19:00 | desk pulse: GS equities $6.4bn +72% on record prime financing; VIX crush 25->20 same book re-levering | slug: markets-desks
 
 - 2026-11-10 08:46 | premarket read: Oct CPI binary — 10Y +8bp to 4.942%/NQ -0.89%, GEV -8% pre-mkt, Dec hike 81.7% locked, moratorium relief partially reversing | slug: markets-premarket
+
+- 2026-11-10 18:15 | podcast read: claim-vs-instrument question persists — Venice -50%/Binance MiCA/EF treasury opacity, same 5 episodes, 50th stale Spotify pull | slug: markets-podcast
