@@ -107,6 +107,7 @@ MUTANTS = [
     ("x64", "ChatGPT side gets ask_chatgpt", 'api_call = name == "ask_chatgpt" and party == "muse" and self.relay.asker is not None',
      'api_call = name == "ask_chatgpt" and self.relay.asker is not None'),
     ("x65", "key accepted from a pipe", 'if not (sys.stdin.isatty() if stdin_tty is None else stdin_tty):', "if False:"),
+    ("x66", "drain unbounded", "self.connection.settimeout(DRAIN_S)", "self.connection.settimeout(G.CONN_DEADLINE_S)"),
 ]
 
 

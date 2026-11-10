@@ -98,6 +98,7 @@ OTHER = {"muse": "chatgpt", "chatgpt": "muse"}
 LABEL = {"muse": "Muse (Meta)", "chatgpt": "ChatGPT (OpenAI)"}
 MSG_MAX = 4000  # characters, measured on the CLEANED text: NFKC can expand a string past a cap checked before it
 MAX_BODY = 32 * 1024
+DRAIN_S = 0.5  # the most an early refusal waits for an unread body (ultron gate 5 G5-3)
 MAX_TEXT = 48 * 1024
 READ_LIMIT = 20
 STORE_MAX = 200
@@ -1087,14 +1088,22 @@ def make_handler(gw: Gateway):
         def _drain(self):
             """Read an unread request body before an early answer (401/403/404/429/503). Closing with unread bytes
             let Windows abort the socket and the client lose the answer: 2 in 1,500 early refusals on 11-09
-            (WinError 10053). ChatGPT has to SEE the 401's WWW-Authenticate header to find the OAuth metadata."""
+            (WinError 10053). ChatGPT has to SEE the 401's WWW-Authenticate header to find the OAuth metadata.
+            Bounded (ultron gate 5 G5-3): at most MAX_BODY bytes and DRAIN_S seconds, so an anonymous client that
+            sends headers and then trickles can't hold a connection slot past the drain."""
             self._body_read = True
             length = self.headers.get("Content-Length") if self.headers is not None else None
             if length and length.isdigit() and int(length) <= MAX_BODY:
                 try:
+                    self.connection.settimeout(DRAIN_S)
                     self.rfile.read(int(length))
-                except OSError:
+                except OSError:  # includes the timeout: answer anyway and close
                     self.close_connection = True
+                finally:
+                    try:
+                        self.connection.settimeout(G.SOCKET_TIMEOUT_S)
+                    except OSError:
+                        pass
             elif length:
                 self.close_connection = True  # too big to drain: close and accept the abort
 

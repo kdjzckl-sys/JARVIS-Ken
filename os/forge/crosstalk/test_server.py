@@ -650,7 +650,7 @@ class TestHTTP(Env):
                 s = socket.create_connection(("127.0.0.1", self.port), timeout=10)
                 try:
                     s.sendall(f"POST {path} HTTP/1.1\r\nHost: x\r\nContent-Length: 5\r\n\r\n".encode())
-                    s.settimeout(0.4)
+                    s.settimeout(0.15)  # well inside the 0.5 s drain window
                     with self.assertRaises(TimeoutError):
                         s.recv(100)  # still reading the body: it hasn't answered early
                     s.settimeout(10)
@@ -666,6 +666,26 @@ class TestHTTP(Env):
                 self.assertTrue(data.startswith(want), data[:40])
                 if path == "/mcp/chatgpt":
                     self.assertIn(b"resource_metadata=", data)
+
+    def test_the_drain_is_bounded(self):
+        # ultron gate 5 G5-3: a client that sends headers and then nothing gets its answer after the drain window,
+        # not after the 30 s connection deadline, so it can't hold a slot.
+        import socket
+        s = socket.create_connection(("127.0.0.1", self.port), timeout=10)
+        try:
+            s.sendall(b"POST /mcp/chatgpt HTTP/1.1\r\nHost: x\r\nContent-Length: 5000\r\n\r\n")
+            t0 = time.monotonic()
+            data = b""
+            while True:
+                chunk = s.recv(65536)
+                if not chunk:
+                    break
+                data += chunk
+            took = time.monotonic() - t0
+        finally:
+            s.close()
+        self.assertTrue(data.startswith(b"HTTP/1.0 401"), data[:40])
+        self.assertLess(took, S.DRAIN_S + 2.0)
 
     def test_an_expired_muse_token_is_refused(self):
         self.gw.muse_token_issued = time.time() - S.MUSE_TOKEN_MAX_AGE_S - 60
