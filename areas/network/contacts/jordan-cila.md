@@ -42,6 +42,7 @@ first_touch_mailbox: outlook
 - 2026-11-03 08:07 ET: Jordan replied: "sure we can work on getting a 15 min call scheduled. This week will be tough, as I am traveling."
 - 2026-11-03 12:57 ET: Maggie Ajello (Citadel Securities, Maggie.Ajello@citadelsecurities.com, B: +1 212-220-1134) offered "this Friday at 3pm", otherwise next Friday.
 - 2026-11-03 13:05 ET: Kenneth accepted from his phone ("This Friday at 3pm works for me."). **CALL BOOKED: Fri 2026-11-06, 15:00 ET, 15 min.** Ledger: mark_reply --date 2026-11-03 --booked (logged 11-04).
+- 2026-11-10 — Coffee pass: HELD, no ask written. FINRA BrokerCheck CRD 5304333 re-checked live: Active, Citadel Securities LLC, NY branch (settles the city). The outcome of the Fri 11-06 15:00 ET call and the same-day thank-you are not on file here or in the call card, so a coffee ask would contradict a missing touchpoint. Kenneth logs the call first; coffee only fits after the thank-you that cites one thing he said. The "Head of FI Sales" title stays unverified (theorg.com and Kenneth's opener only). aidan-reilly.md is blocked_by this file. Nothing sent.
 
 ## Next
 

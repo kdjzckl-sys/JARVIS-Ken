@@ -338,6 +338,9 @@ def ratification(root: Path | None = None) -> tuple[str | None, str]:
             text = f.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
+        if re.search(r"^crosstalk-ratification: revoked$", text, re.M):
+            # decisions/ is append-only, so revoking is a later decision carrying this exact line (ultron C-6 b)
+            return None, "B"
         if re.search(r"^## Ratification\b", text, re.M):
             found.append((f.relative_to(root).as_posix(), bool(re.search(r"^crosstalk-class: A$", text, re.M))))
     if not found:
@@ -421,7 +424,7 @@ class Relay:
         box["seq"] = int(box.get("seq", 0))
         return box
 
-    def send(self, party: str, args, via: str | None = None) -> dict:
+    def send(self, party: str, args, via: str | None = None, ask: bool = False) -> dict:
         if party not in PARTIES:
             raise RelayError("unknown side", "side")
         if not isinstance(args, dict):
@@ -435,7 +438,7 @@ class Relay:
         if len(text) > MSG_MAX:
             raise RelayError(f"the message is over {MSG_MAX} characters after cleaning; shorten it", "too_long")
         reply_to = args.get("reply_to")
-        if reply_to is not None and (not isinstance(reply_to, str) or not MSG_ID_RX.match(reply_to)):
+        if reply_to is not None and (not isinstance(reply_to, str) or not MSG_ID_RX.fullmatch(reply_to)):
             raise RelayError("reply_to must be a message id from read_messages", "args")
         to = OTHER[party]
         out, blocked, counts = G.egress_filter(text, self.ident_rx)
@@ -457,11 +460,16 @@ class Relay:
             if len(box["messages"]) >= STORE_MAX:
                 raise RelayError(f"refused: the relay holds {STORE_MAX} messages, its cap. They expire after 7 days, "
                                  "or Kenneth clears them in his terminal.", "full")
+            if ask and sum(1 for m in box["messages"]
+                           if m.get("ask") and now - float(m.get("ts", 0)) < 86400) >= ASKS_PER_DAY:
+                raise RelayError(f"refused: {ASKS_PER_DAY} API questions a day is the cap", "cap_ask")
             box["seq"] += 1
             m = {"id": _new_id(now), "seq": box["seq"], "from": party, "to": to, "ts": now, "text": out,
                  "reply_to": reply_to, "redacted": counts}
             if via:
                 m["via"] = via
+            if ask:
+                m["ask"] = True
             box["messages"].append(m)
             self.store.save("messages.json", box)
         return m
@@ -470,15 +478,12 @@ class Relay:
     def ask(self, args) -> dict:
         if self.asker is None:
             raise RelayError("the OpenAI API lane is off: there is no OpenAI key on the box", "api_off")
-        now = self.clock()
-        answers = sum(1 for m in self._box()["messages"]
-                      if m.get("via") == "openai-api" and now - float(m.get("ts", 0)) < 86400)
-        if answers >= ASKS_PER_DAY:
-            raise RelayError(f"refused: {ASKS_PER_DAY} API answers a day is the cap", "cap_ask")
         if not self._inflight.acquire(blocking=False):
             raise RelayError(f"refused: {ASKS_IN_FLIGHT} answers are still on their way; read_messages first", "busy_ask")
         try:
-            q = self.send("muse", args)  # the class-B check and every cap run here, before anything leaves
+            # The class-B check, every cap and the ask cap (counted on QUESTIONS, i.e. billed calls, inside the
+            # store lock: ultron C-4) all run in send, before anything leaves.
+            q = self.send("muse", args, ask=True)
             context = self._context(q)
             if self.background:
                 threading.Thread(target=self._answer, args=(q, context), daemon=True).start()
@@ -500,10 +505,15 @@ class Relay:
             msgs.append(q)
         items, total = [], 0
         for m in reversed(msgs):
-            total += len(m["text"])
+            # Re-filter at egress against the CURRENT name list, like the app's read path (ultron C-3): a name filed
+            # after the message was stored is redacted, and under class B the message stays home.
+            out, _blocked, counts = G.egress_filter(m["text"], self.ident_rx)
+            if out is None or (counts and self.cls != "A"):
+                continue
+            total += len(out)
             if items and total > CONTEXT_CHARS:
                 break
-            items.append({"role": "user" if m["from"] == "muse" else "assistant", "content": m["text"]})
+            items.append({"role": "user" if m["from"] == "muse" else "assistant", "content": out})
         return list(reversed(items))
 
     def _answer(self, q: dict, context: list[dict]) -> None:
@@ -517,6 +527,9 @@ class Relay:
             except Exception as e:  # a bug in the lane must never leave a question hanging silently
                 text, code = None, f"error:{type(e).__name__}"
             if text:
+                text = clean(text)  # idempotent: send cleans again
+                if len(text) > MSG_MAX:  # billed already: cut it, don't throw it away (ultron C-4)
+                    text = text[:MSG_MAX - 45].rstrip() + " [cut at the relay's 4,000-character cap]"
                 try:
                     stored = self.send("chatgpt", {"text": text, "reply_to": q["id"]}, via="openai-api")
                 except RelayError as e:
@@ -551,7 +564,7 @@ class Relay:
         if not isinstance(args, dict):
             raise RelayError("arguments must be an object", "args")
         since = args.get("since")
-        if since is not None and (not isinstance(since, str) or not MSG_ID_RX.match(since)):
+        if since is not None and (not isinstance(since, str) or not MSG_ID_RX.fullmatch(since)):
             raise RelayError("since must be a message id from an earlier read_messages", "args")
         limit = args.get("limit", 10)
         if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= READ_LIMIT:
@@ -717,7 +730,7 @@ class OAuth:
             f["revoked"] = True
 
     def redirect_ok(self, uri) -> bool:
-        return isinstance(uri, str) and (uri == REDIRECT_FIXED or bool(REDIRECT_RX.match(uri)))
+        return isinstance(uri, str) and (uri == REDIRECT_FIXED or bool(REDIRECT_RX.fullmatch(uri)))
 
     # Authorization endpoint
     def begin(self, q: dict) -> str:
@@ -729,9 +742,9 @@ class OAuth:
             raise OAuthError("This sign-in would return to an address that isn't ChatGPT's.", "invalid_redirect")
         if q.get("response_type") != "code":
             raise OAuthError("Only the authorization-code flow is supported.", "unsupported_response_type")
-        if q.get("code_challenge_method") != "S256" or not PKCE_RX.match(q.get("code_challenge") or ""):
+        if q.get("code_challenge_method") != "S256" or not PKCE_RX.fullmatch(q.get("code_challenge") or ""):
             raise OAuthError("This sign-in has no valid PKCE challenge (S256 is required).", "invalid_request")
-        if not STATE_RX.match(q.get("state") or ""):
+        if not STATE_RX.fullmatch(q.get("state") or ""):
             raise OAuthError("This sign-in has no valid state value.", "invalid_request")
         if q.get("resource") is not None and q.get("resource") != self.resource:
             raise OAuthError("This sign-in is for a different resource.", "invalid_target")
@@ -845,7 +858,7 @@ class OAuth:
                     self.store.save("oauth.json", st)
                     return bad
                 verifier = form.get("code_verifier") or ""
-                if (rec.get("redirect_uri") != form.get("redirect_uri") or not PKCE_RX.match(verifier)
+                if (rec.get("redirect_uri") != form.get("redirect_uri") or not PKCE_RX.fullmatch(verifier)
                         or not hmac.compare_digest(_b64url(hashlib.sha256(verifier.encode("ascii")).digest()),
                                                    str(rec.get("challenge", "")))):
                     self.store.save("oauth.json", st)  # the code is spent either way
@@ -1292,7 +1305,7 @@ def build_server(gw: Gateway, port: int, max_conns: int = G.MAX_CONNS, deadline_
 # ── CLI ───────────────────────────────────────────────────────────────────────
 def public_base() -> str | None:
     b = os.environ.get("CROSSTALK_PUBLIC_BASE", "").strip()
-    return b if PUBLIC_BASE_RX.match(b) else None
+    return b if PUBLIC_BASE_RX.fullmatch(b) else None
 
 
 def _origins() -> tuple[str, ...]:
@@ -1331,7 +1344,7 @@ def read_openai_key() -> str | None:
 def openai_model() -> str | None:
     """The pinned model, or a CROSSTALK_OPENAI_MODEL override that is a full id. Aliases (anything 'latest') refuse."""
     m = os.environ.get("CROSSTALK_OPENAI_MODEL", "").strip() or OPENAI_MODEL
-    return m if OPENAI_MODEL_RX.match(m) and "latest" not in m else None
+    return m if OPENAI_MODEL_RX.fullmatch(m) and "latest" not in m else None
 
 
 def _write_secret(name: str, data: str) -> Path:
@@ -1580,14 +1593,4 @@ def _main(argv: list[str]) -> int:
             print(f"Kill switch ON ({k}): every request gets 503. Take the tunnel down too.")
         else:
             k.unlink(missing_ok=True)
-            print("Kill switch off." + (" The Muse bridge's kill switch is still ON, so the relay still refuses."
-                                        if G.killed() else ""))
-        return 0
-    if cmd == "serve":
-        return cmd_serve()
-    print(__doc__)
-    return 2
-
-
-if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+            print("Kill s

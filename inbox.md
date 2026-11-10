@@ -443,3 +443,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-10 08:51] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-10-markets-premarket.md (turns=13, cost=$1.0044)
 [2026-11-10 09:02] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.6228)
 [2026-11-10 09:49] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-10-extro-daily.md (turns=30, cost=$2.524)
+[2026-11-10 09:49] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-10-extro-daily.md at 7/20, retry skipped (cap=2 median=2.71) - weakest: specificity (The brief names no contacts and gives no last-touched CRM dates, only role descriptions like 'Citi control SVP' and 'commodities trader, Stevens/Hoboken pocket', with names deliberately left in the CRM.)
