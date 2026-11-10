@@ -476,25 +476,24 @@ class TestSSRF(Base):
             self.load("apps", config=self._one("http://127.0.0.1\t.evil.com:3000"),
                       root=self.make_root(self._one("http://127.0.0.1\t.evil.com:3000"), name="ws2"))
 
-    def test_port_zero_is_accepted_but_only_ever_targets_loopback(self):
-        # FINDING (P3, documented): http://127.0.0.1:0 passes config validation because the port
-        # check is `port is None`, and 0 is not None. It is NOT a break under this threat model:
-        # config is operator-controlled, the host is still loopback, and a connect to port 0 fails
-        # immediately as app_unreachable. A stricter validator would require 1 <= port <= 65535.
-        S = self.load("apps", config=self._one_full("http://127.0.0.1:0"))
-        self.assertEqual(S.APPS["x"]["host"], "127.0.0.1")
-        self.assertEqual(S.APPS["x"]["port"], 0)
-        self.assertEqual(S.call_app("x", "plain"), "Action rejected: app_unreachable")
+    def test_port_zero_is_refused(self):
+        # Was a documented P3 (port 0 passed `port is None`). ultron 11-08 P3-4: require 1 <= port <= 65535.
+        with self.assertRaises(SystemExit):
+            self.load("apps", config=self._one_full("http://127.0.0.1:0"))
 
-    def test_localhost_allowlisted_and_reaches_only_loopback(self):
-        # localhost is in the allowlist by design; confirm a call resolves to loopback and reaches
-        # the fake 127.0.0.1 server (i.e. the allowlist accepts it and nothing escapes the box).
+    def test_localhost_is_refused(self):
+        # ultron 11-08 P3-4: "localhost" adds a resolver dependency the shipped config (127.0.0.1 throughout) never
+        # needs, so the allowlist is the two literal loopback addresses only.
+        with self.assertRaises(SystemExit):
+            self.load("apps", config=self._one_full("http://localhost:8080"),
+                      root=self.make_root(self._one_full("http://localhost:8080"), name="lh"))
+
+    def test_literal_loopback_still_reaches_the_app(self):
         srv = self.http()
-        base = f"http://localhost:{srv.port}"
-        S = self.load("apps", config=self._one_full(base), root=self.make_root(self._one_full(base), name="lh"))
+        base = f"http://127.0.0.1:{srv.port}"
+        S = self.load("apps", config=self._one_full(base), root=self.make_root(self._one_full(base), name="lb"))
         self.unwrap(S.call_app("x", "plain"))
         self.assertEqual(len(srv.hits), 1)
-        self.assertEqual(srv.hits[0]["path"], "/api/plain")
 
     def _one_full(self, base_url):
         return {"apps": {"x": {"base_url": base_url, "token_env": "",

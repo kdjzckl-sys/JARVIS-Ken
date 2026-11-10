@@ -420,7 +420,7 @@ class TestProfiles(Base):
             self.assertIn("CONNECTOR_PROFILE", msg)
 
     def test_profile_in_secrets_env_is_ignored(self):
-        self.state.mkdir()
+        self.state.mkdir(exist_ok=True)
         (self.state / "secrets.env").write_text("CONNECTOR_PROFILE=apps\n", encoding="utf-8")
         self.refuses(profile=None)
 
@@ -492,6 +492,15 @@ class TestEnvelope(Base):
         S, _ = self.apps(body=b'{"t": "ghp_' + b"a" * 36 + b'"}')
         self.assertEqual(S.call_app("fake", "plain"), "App returned: credential_shaped")
 
+    def test_this_boxs_provider_key_shapes_are_blocked(self):
+        # ultron 11-08 P3-2. Built at runtime so no committed file carries a key-shaped literal.
+        samples = {"nvidia": "nvapi" + "-" + "Ab3" * 10, "groq": "gsk" + "_" + "Ab3" * 10,
+                   "stripe_live": "sk" + "_live_" + "Ab3" * 8, "stripe_rk": "rk" + "_test_" + "Ab3" * 8,
+                   "stripe_webhook": "whsec" + "_" + "Ab3" * 8, "huggingface": "hf" + "_" + "Ab3" * 10}
+        S = self.docs({f"{k}.md": f"note {v} end" for k, v in samples.items()})
+        for k in samples:
+            self.assertEqual(S.read_workspace_file(f"{k}.md"), "Read denied: credential_shaped", k)
+
     def test_host_path_redacted(self):
         S, _ = self.apps(body=b'{"file": "C:\\\\Users\\\\someuser\\\\catalog.json"}')
         env = self.unwrap(S.call_app("fake", "plain"))
@@ -528,7 +537,7 @@ class TestSecretsOutsideRepo(Base):
         self.assertIn("workspace not permitted", msg)
 
     def test_key_comes_from_state_secrets_env(self):
-        self.state.mkdir()
+        self.state.mkdir(exist_ok=True)
         (self.state / "secrets.env").write_text(f"ANTHROPIC_API_KEY={FAKE_KEY}\n", encoding="utf-8")
         S = self.load("docs")
         S.ask_claude("hi")
@@ -773,7 +782,7 @@ class TestTransport(Base):
         root = self.make_root()
         self.prep_env("apps", None)
         g = exec_server(root / "server.py", run_name="__main__")
-        self.assertEqual(g.mcp.runs, [((), {})])
+        self.assertEqual(g.mcp.runs, [((), {"transport": "stdio"})])  # P3-5: explicit, not the SDK default
 
     def test_py_files_hold_no_banned_literals(self):
         for f in HERE.glob("*.py"):
@@ -817,10 +826,15 @@ class TestClaude(Base):
     def test_routing_env_scrubbed_at_start(self):
         env = {"ANTHROPIC_API_KEY": FAKE_KEY, "ANTHROPIC_BASE_URL": "http://127.0.0.1:9",
                "ANTHROPIC_AUTH_TOKEN": "x" * 20, "ANTHROPIC_PROFILE": "p", "HTTPS_PROXY": "http://127.0.0.1:9",
-               "ALL_PROXY": "http://127.0.0.1:9", "CONNECTOR_X_TOKEN": FAKE_TOKEN}
+               "ALL_PROXY": "http://127.0.0.1:9", "CONNECTOR_X_TOKEN": FAKE_TOKEN,
+               # ultron 11-08 P3-3: TLS key logging and CA swaps
+               "SSLKEYLOGFILE": str(self.tmp / "keys.log"), "SSL_CERT_FILE": str(self.tmp / "ca.pem"),
+               "SSL_CERT_DIR": str(self.tmp), "REQUESTS_CA_BUNDLE": str(self.tmp / "ca.pem"),
+               "CURL_CA_BUNDLE": str(self.tmp / "ca.pem")}
         self.load("docs", env=env)
         for k in ("ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE", "HTTPS_PROXY", "ALL_PROXY",
-                  "CONNECTOR_X_TOKEN"):
+                  "CONNECTOR_X_TOKEN", "SSLKEYLOGFILE", "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE",
+                  "CURL_CA_BUNDLE"):
             self.assertNotIn(k, os.environ, k)
         self.assertEqual(os.environ.get("ANTHROPIC_API_KEY"), FAKE_KEY)
 
@@ -972,11 +986,41 @@ class TestWorkspace(Base):
             for ws in (Path.home().resolve(), Path.home().resolve().parent, lad, lad.parent):
                 with self.assertRaises(SystemExit, msg=str(ws)):
                     S.check_workspace(ws)
-            self.assertEqual(S.check_workspace(self.ws), self.ws)
+        # The harness workspace is <real state>/workspace, the one app-data workspace P3-1 allows.
+        self.assertEqual(S.check_workspace(self.ws), self.ws)
 
     def test_dedicated_temp_dir_starts(self):
         S = self.load("docs")
         self.assertEqual(S.WORKSPACE, self.ws)
+
+    def test_app_data_workspaces_are_refused(self):
+        # ultron 11-08 P3-1: %APPDATA% (PowerShell history lives under it) and any LOCALAPPDATA folder other than
+        # the server's own <state>/workspace.
+        other = self.tmp / "elsewhere-under-localappdata-temp"
+        other.mkdir()
+        cases = [other]
+        if os.environ.get("APPDATA") and Path(os.environ["APPDATA"]).is_dir():
+            cases.append(Path(os.environ["APPDATA"]).resolve())
+        for i, ws in enumerate(cases):
+            msg = self.refuses(profile="docs", env={"WORKSPACE_DIR": str(ws)}, root=self.make_root(name=f"ad{i}"))
+            self.assertIn("workspace not permitted", msg, str(ws))
+
+    def test_unc_workspace_is_refused(self):
+        # ultron 11-08 P3-1: refused on the raw string, before resolve() or is_dir() could open SMB (and send NTLM).
+        # The host is .invalid, so even a regression never reaches a real machine.
+        for i, raw in enumerate(("\\\\nowhere.invalid\\share", "//nowhere.invalid/share",
+                                 "\\\\?\\UNC\\nowhere.invalid\\share")):
+            with self.subTest(raw=raw):
+                msg = self.refuses(profile="docs", env={"WORKSPACE_DIR": raw}, root=self.make_root(name=f"unc{i}"))
+                self.assertIn("workspace not permitted", msg)
+
+    def test_a_repo_nested_in_the_workspace_is_skipped(self):
+        (self.ws / "nested" / ".git").mkdir(parents=True)
+        S = self.docs({"top.md": "ok", "nested/leads.csv": "name,phone", "nested/sub/deep.md": "x"})
+        self.assertEqual(self.unwrap(S.list_workspace_files())["content"], ["top.md"])
+        self.assertEqual(S.read_workspace_file("nested/leads.csv"), "Read denied: not_permitted")
+        self.assertEqual(S.read_workspace_file("nested/sub/deep.md"), "Read denied: not_permitted")
+        self.assertEqual(self.unwrap(S.read_workspace_file("top.md"))["content"], "ok")
 
     def test_denied_types_and_names(self):
         S = self.docs({"ok.md": "fine", "a.py": "x", "a.json": "{}", "a.yaml": "x: 1", "api_token.txt": "x",
