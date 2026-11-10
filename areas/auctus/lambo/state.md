@@ -2453,3 +2453,5 @@ Blue Wolf Capital Partners LLC (73d), Stone-Goff Partners (73d), Atlantic Westch
 Carried forward from 11-08 (not new activity, still unresolved):
 - **EFK Group** — log 2026-11-06 fragment: "stage-change,lost,meeting...via /pipeline board · disqualified." Deals.json stage still shows 'meeting'; board inflated by 1 until corrected.
 - **Brown Harris Stevens NJ - Hoboken** — log 2026-11-06 two conflicting entries: "stage-change,lost,meeting" then "stage-change,meeting,proposal." Net stage ambiguous (4th sweep). Last real contact 2026-08-20.
+- 2026-11-10 08:52 | [Context from JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md]
+--- | slug: context-from-jarviswikirawagentschairman2026-11
