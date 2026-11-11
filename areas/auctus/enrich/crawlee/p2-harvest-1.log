@@ -72,3 +72,226 @@
 <meta name="viewport" content="width=device-width,
 [90m {"id":"QOSmfnugvTlcROx","url":"https://hudsononerealty.com/contact-us","retryCount":1}[39m
 [33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"HsJ1hz5BRWew8iC","url":"https://hudsononerealty.com/contact","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/meet-the-team
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND swensenheightsrealty.com
+[90m {"id":"wOzqiklEkqZ7ZNO","url":"https://swensenheightsrealty.com/meet-the-team","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/contact
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND swensenheightsrealty.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"JR7fp8YJG1cyXK1","url":"https://swensenheightsrealty.com/contact","method":"GET","uniqueKey":"swensen-heights-realty-inc|https://swensenheightsrealty.com/contact"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Client network socket disconnected before secure TLS connection was established
+[90m {"id":"QZp2OF0SXvtmjtZ","url":"https://skyemanage.com","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/contact-us
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND swensenheightsrealty.com
+[90m {"id":"I1HAi7g2V8qW0de","url":"https://swensenheightsrealty.com/contact-us","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: Client network socket disconnected before secure TLS connection was established
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1702:19)
+    at TLSSocket.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[90m {"id":"QZp2OF0SXvtmjtZ","url":"https://skyemanage.com","method":"GET","uniqueKey":"skye-management|https://skyemanage.com"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/contact-us
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND swensenheightsrealty.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"I1HAi7g2V8qW0de","url":"https://swensenheightsrealty.com/contact-us","method":"GET","uniqueKey":"swensen-heights-realty-inc|https://swensenheightsrealty.com/contact-us"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/about
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND swensenheightsrealty.com
+[90m {"id":"ViWkbp41OyGtzPQ","url":"https://swensenheightsrealty.com/about","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/contact
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Client network socket disconnected before secure TLS connection was established
+[90m {"id":"ISnDDq8Fxhs2ZUN","url":"https://skyemanage.com/contact","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/about
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND swensenheightsrealty.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"ViWkbp41OyGtzPQ","url":"https://swensenheightsrealty.com/about","method":"GET","uniqueKey":"swensen-heights-realty-inc|https://swensenheightsrealty.com/about"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/meet-the-team
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND swensenheightsrealty.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"wOzqiklEkqZ7ZNO","url":"https://swensenheightsrealty.com/meet-the-team","method":"GET","uniqueKey":"swensen-heights-realty-inc|https://swensenheightsrealty.com/meet-the-team"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/contact
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: Client network socket disconnected before secure TLS connection was established
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1702:19)
+    at TLSSocket.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[90m {"id":"ISnDDq8Fxhs2ZUN","url":"https://skyemanage.com/contact","method":"GET","uniqueKey":"skye-management|https://skyemanage.com/contact"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/about-us
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND swensenheightsrealty.com
+[90m {"id":"c5AmdBztgAiroQZ","url":"https://swensenheightsrealty.com/about-us","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/contact-us
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Client network socket disconnected before secure TLS connection was established
+[90m {"id":"uHZtbnFI10YfdEg","url":"https://skyemanage.com/contact-us","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/about-us
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND swensenheightsrealty.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"c5AmdBztgAiroQZ","url":"https://swensenheightsrealty.com/about-us","method":"GET","uniqueKey":"swensen-heights-realty-inc|https://swensenheightsrealty.com/about-us"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/contact-us
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: Client network socket disconnected before secure TLS connection was established
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1702:19)
+    at TLSSocket.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[90m {"id":"uHZtbnFI10YfdEg","url":"https://skyemanage.com/contact-us","method":"GET","uniqueKey":"skye-management|https://skyemanage.com/contact-us"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/about
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Client network socket disconnected before secure TLS connection was established
+[90m {"id":"v1uN8cmiKUZhN8f","url":"https://skyemanage.com/about","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/staff
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Client network socket disconnected before secure TLS connection was established
+[90m {"id":"baOIzrNMVI4cYKU","url":"https://skyemanage.com/staff","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/team
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND swensenheightsrealty.com
+[90m {"id":"RtjaWtfGszlMai7","url":"https://swensenheightsrealty.com/team","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. 503 - Internal Server Error: <!DOCTYPE html>
+<html style="height:100%">
+<head>
+<meta name="viewport" content="width=device-width,
+[90m {"id":"lC3AkpNF5kZyyU2","url":"https://hudsononerealty.com/our-agents","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/about
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: Client network socket disconnected before secure TLS connection was established
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1702:19)
+    at TLSSocket.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[90m {"id":"v1uN8cmiKUZhN8f","url":"https://skyemanage.com/about","method":"GET","uniqueKey":"skye-management|https://skyemanage.com/about"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/team
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND swensenheightsrealty.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"RtjaWtfGszlMai7","url":"https://swensenheightsrealty.com/team","method":"GET","uniqueKey":"swensen-heights-realty-inc|https://swensenheightsrealty.com/team"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/staff
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: 503 - Internal Server Error: <!DOCTYPE html>
+<html style="height:100%">
+<head>
+<meta name="viewport" content="width=device-width,
+    at CheerioCrawler._parseResponse (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:496:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:305:28)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"lC3AkpNF5kZyyU2","url":"https://hudsononerealty.com/our-agents","method":"GET","uniqueKey":"galaxy-realty-hudson-one-realty|https://hudsononerealty.com/our-agents"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: Client network socket disconnected before secure TLS connection was established
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1702:19)
+    at TLSSocket.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[90m {"id":"baOIzrNMVI4cYKU","url":"https://skyemanage.com/staff","method":"GET","uniqueKey":"skye-management|https://skyemanage.com/staff"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/our-team
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND swensenheightsrealty.com
+[90m {"id":"evT7H9iYZom3MVE","url":"https://swensenheightsrealty.com/our-team","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/about-us
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Client network socket disconnected before secure TLS connection was established
+[90m {"id":"tlILZ7xKPqKb4im","url":"https://skyemanage.com/about-us","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. 503 - Internal Server Error: <!DOCTYPE html>
+<html style="height:100%">
+<head>
+<meta name="viewport" content="width=device-width,
+[90m {"id":"iAd2QfEqA5kwIJE","url":"https://hudsononerealty.com/staff","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/our-team
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND swensenheightsrealty.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"evT7H9iYZom3MVE","url":"https://swensenheightsrealty.com/our-team","method":"GET","uniqueKey":"swensen-heights-realty-inc|https://swensenheightsrealty.com/our-team"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/about-us
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: Client network socket disconnected before secure TLS connection was established
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1702:19)
+    at TLSSocket.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[90m {"id":"tlILZ7xKPqKb4im","url":"https://skyemanage.com/about-us","method":"GET","uniqueKey":"skye-management|https://skyemanage.com/about-us"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: 503 - Internal Server Error: <!DOCTYPE html>
+<html style="height:100%">
+<head>
+<meta name="viewport" content="width=device-width,
+    at CheerioCrawler._parseResponse (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:496:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:305:28)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"iAd2QfEqA5kwIJE","url":"https://hudsononerealty.com/staff","method":"GET","uniqueKey":"galaxy-realty-hudson-one-realty|https://hudsononerealty.com/staff"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/agents
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND swensenheightsrealty.com
+[90m {"id":"OClMTqpAeOPHO5N","url":"https://swensenheightsrealty.com/agents","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/agents
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND swensenheightsrealty.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"OClMTqpAeOPHO5N","url":"https://swensenheightsrealty.com/agents","method":"GET","uniqueKey":"swensen-heights-realty-inc|https://swensenheightsrealty.com/agents"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/team
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Client network socket disconnected before secure TLS connection was established
+[90m {"id":"NJ9poXEVb6FNhHy","url":"https://skyemanage.com/team","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/our-agents
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND swensenheightsrealty.com
+[90m {"id":"usBpHP2OI7yUTRp","url":"https://swensenheightsrealty.com/our-agents","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/staff
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND swensenheightsrealty.com
+[90m {"id":"3f9iky6qdCFW95h","url":"https://swensenheightsrealty.com/staff","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/team
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: Client network socket disconnected before secure TLS connection was established
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1702:19)
+    at TLSSocket.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[90m {"id":"NJ9poXEVb6FNhHy","url":"https://skyemanage.com/team","method":"GET","uniqueKey":"skye-management|https://skyemanage.com/team"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/our-agents
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND swensenheightsrealty.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"usBpHP2OI7yUTRp","url":"https://swensenheightsrealty.com/our-agents","method":"GET","uniqueKey":"swensen-heights-realty-inc|https://swensenheightsrealty.com/our-agents"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/our-team
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Client network socket disconnected before secure TLS connection was established
+[90m {"id":"7fmoEAanPNRWgh6","url":"https://skyemanage.com/our-team","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://swensenheightsrealty.com/staff
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND swensenheightsrealty.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"3f9iky6qdCFW95h","url":"https://swensenheightsrealty.com/staff","method":"GET","uniqueKey":"swensen-heights-realty-inc|https://swensenheightsrealty.com/staff"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/our-team
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: Client network socket disconnected before secure TLS connection was established
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1702:19)
+    at TLSSocket.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[90m {"id":"7fmoEAanPNRWgh6","url":"https://skyemanage.com/our-team","method":"GET","uniqueKey":"skye-management|https://skyemanage.com/our-team"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/agents
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Client network socket disconnected before secure TLS connection was established
+[90m {"id":"AryaNZTnvlpT3xP","url":"https://skyemanage.com/agents","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://skyemanage.com/agents
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: Client network socket disconnected before secure TLS connection was established
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1702:19)
+    at TLSSocket.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)[90m {"id":"AryaNZTnvlpT3xP","url":"https://skyemanage.com/agents","method":"GET","uniqueKey":"skye-management|https://skyemanage.com/agents"}[39m
