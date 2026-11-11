@@ -28,14 +28,18 @@ Built 2026-11-05 at Kenneth's request. This is the source of truth for the live 
 - No Nasdaq logo, wordmark or colour (Unity rule).
 - The resume upload forces the form to "Only people in my organization can respond." That's fine, because every partner club is SHU. Files land in Kenneth's SHU OneDrive under `Apps/Microsoft Forms/<form title>/`.
 
-## Deadline change (Kenneth 11-09): LIVE, API-verified 2026-11-09 ~17:25 ET
+## Deadline change #2 (Kenneth 11-11, in JARVIS): LIVE, API-verified 2026-11-11 ~16:10 ET
+Kenneth: "move it to Next Tuesday". The deadline is now **Tue Nov 17, 11:59 p.m. ET** (`settings.EndTime` `2026-11-14T04:59Z` -> `2026-11-18T04:59Z`). Decisions are by **Fri Nov 20** (Kenneth picked it, since the old Mon 11-16 fell before the close). Same three fields as 11-09. The write was guarded: each old string had to appear exactly once, and the old EndTime had to match. It returned 204. A fresh read-back showed EndTime as the only changed setting, no other top-level field changed, the questions were untouched, and status is Active. The designer tab was closed right after. It matches the r11 flyers ("APPLY BY TUE 11.17").
+**API lesson (11-11):** the designer now loads the form from `.../users/<user>/light/forms('<id>')`, and `prefetchFormUrl` carries that `/light/` path. **PATCH to `/light/` returns 405 and changes nothing.** PATCH the plain `.../users/<user>/forms('<id>')` path, which GETs the same form.
+
+## Deadline change (Kenneth 11-09): SUPERSEDED 11-11, was LIVE, API-verified 2026-11-09 ~17:25 ET
 To match the r10 flyers ("Apply by Fri 11.13") and the Mon 11-16 decision date, one PATCH to `formapi/api/<tenant>/users/<user>/forms('<id>')` changed three fields: `settings.EndTime` (`2026-11-11T04:59Z` -> `2026-11-14T04:59Z`), `description` + `formsProRTDescription` (last paragraph) and `thankYouMessage`. It returned 204. The read-back matched on all three, every other setting stayed identical, and status is Active. The designer tab was closed after the write so its stale copy couldn't autosave over it.
 
 ## Settings
 - Who can fill it out: only people in my organization (Seton Hall)
 - Record name: on. One response per person: on.
-- End date: Fri Nov 13 2026, 11:59 p.m. ET (API `2026-11-14T04:59Z`)
-- Thank-you message: "Thanks for applying. We'll email everyone by Monday, November 16."
+- End date: Tue Nov 17 2026, 11:59 p.m. ET (API `2026-11-18T04:59Z`)
+- Thank-you message: "Thanks for applying. We'll email everyone by Friday, November 20."
 
 ## Title
 Nasdaq Visit: Student Application
@@ -47,7 +51,7 @@ Please note: there is a select number of seats for this visit. Applying does not
 
 There are no interviews, so your resume and answers are how we'll get to know you. Plan on about 15 minutes.
 
-Applications close Friday, November 13 at 11:59 p.m. We'll email everyone by Monday, November 16.
+Applications close Tuesday, November 17 at 11:59 p.m. We'll email everyone by Friday, November 20.
 
 ## Questions (R = required)
 
