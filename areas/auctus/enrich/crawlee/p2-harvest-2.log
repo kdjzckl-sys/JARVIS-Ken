@@ -255,3 +255,47 @@
     at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"EMeRORVhWEtlJcA","url":"https://hallmarkrealtors.com/contact-us","method":"GET","uniqueKey":"hallmark-realtors|https://hallmarkrealtors.com/contact-us"}[39m
 [33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
 [90m {"id":"HhHeeocR8dW6brB","url":"https://hallmarkrealtors.com/about","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"PUuHiEXV7Op2eDO","url":"https://www.hallmarkrealtors.com/contact-us","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://haussdwell.com
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Session closed without receiving a SETTINGS frame
+[90m {"id":"9e7SijsNdRuRkzW","url":"https://haussdwell.com","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Request blocked - received 403 status code.
+    at CheerioCrawler._throwOnBlockedRequest (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:954:19)
+    at CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:324:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"HhHeeocR8dW6brB","url":"https://hallmarkrealtors.com/about","method":"GET","uniqueKey":"hallmark-realtors|https://hallmarkrealtors.com/about"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"4hjrhrUngabfvBG","url":"https://hallmarkrealtors.com/about-us","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Request blocked - received 403 status code.
+    at CheerioCrawler._throwOnBlockedRequest (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:954:19)
+    at CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:324:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"4hjrhrUngabfvBG","url":"https://hallmarkrealtors.com/about-us","method":"GET","uniqueKey":"hallmark-realtors|https://hallmarkrealtors.com/about-us"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"76tsxpWkcIuX0Wk","url":"https://hallmarkrealtors.com/team","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://haussdwell.com
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: Session closed without receiving a SETTINGS frame
+    at ClientRequest.<anonymous> (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:868:107)
+    at Object.onceWrapper (node:events:623:26)
+    at ClientRequest.emit (node:events:520:35)
+    at request.emit (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got-scraping/dist/index.js:711:14)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    at ClientHttp2Session.<anonymous> (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\http2-wrapper\source\agent.js:525:22)
+    at Object.onceWrapper (node:events:622:28)
+    at ClientHttp2Session.emit (node:events:508:28)
+    at emitClose (node:internal/http2/core:1155:8)
+    at TLSSocket.<anonymous> (node:internal/http2/core:1186:7)
+    at TLSSocket.emit (node:events:520:35)
+    at node:net:346:12
+    at TCP.done (node:internal/tls/wrap:666:7)[90m {"id":"9e7SijsNdRuRkzW","url":"https://haussdwell.com","method":"GET","uniqueKey":"hauss-dwell-real-estate|https://haussdwell.com"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Request blocked - received 403 status code.
+    at CheerioCrawler._throwOnBlockedRequest (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:954:19)
+    at CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:324:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"76tsxpWkcIuX0Wk","url":"https://hallmarkrealtors.com/team","method":"GET","uniqueKey":"hallmark-realtors|https://hallmarkrealtors.com/team"}[39m

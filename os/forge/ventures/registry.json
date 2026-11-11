@@ -638,17 +638,24 @@
       "name": "AI-Age Education (working name)",
       "one_liner": "Affordable education without the government-funded college model: learners choose what to learn, skills that matter in the age of AI, not boring",
       "owner": "forge",
-      "stage": "idea",
+      "stage": "parked",
       "home": [
         "os/forge/ventures/ai-skills-college/"
       ],
       "status": {
         "date": "2026-11-11",
-        "fact": "Logged from Kenneth's /greenlight ask. A school with no federal aid (government funding still open as an option); 18-year-olds are the main market; students or parents pay; the promise is guaranteed jobs in the student's creative interest with no debt. Nothing built, no research run, nothing contacted, $0. Pitch final; council held on the RAM guard. Adjacent: holdfast (college retention, sold to universities).",
-        "source": "Kenneth, /greenlight; os/forge/ventures/ai-skills-college/council/2026-11-11/PITCH.md"
+        "fact": "Logged from Kenneth's /greenlight ask. A school with no federal aid (government funding still open as an option); 18-year-olds are the main market; students or parents pay; the promise is guaranteed jobs in the student's creative interest with no debt. Pitch Council KILL 0-7 (all HIGH), parked. A chair-built prototype (path picker) and a fact pack exist; nothing contacted, $0. Reopens only on a new customer fact (3 of 10 named 17-19-year-olds or parents put down a refundable deposit at a stated price, or a written employer hiring commitment for one track). Adjacent: holdfast (college retention, sold to universities).",
+        "source": "Kenneth, /greenlight; os/forge/ventures/ai-skills-college/council/2026-11-11/VERDICT.md"
       },
       "kill_check": null,
-      "council": null
+      "council": {
+        "date": "2026-11-11",
+        "verdict": "KILL",
+        "tally": "0-7",
+        "rounds": 1,
+        "run": "os/forge/ventures/ai-skills-college/council/2026-11-11"
+      },
+      "parked_reason": "Pitch Council KILL 0-7 on 2026-11-11"
     }
   ]
 }
