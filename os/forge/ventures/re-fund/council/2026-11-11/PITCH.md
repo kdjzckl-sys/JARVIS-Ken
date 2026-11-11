@@ -1,26 +1,27 @@
-# PITCH: re-fund (DRAFT, intake 2026-11-11)
-
-Status: DRAFT. Kenneth's three intake answers are pending, and no seat runs until this file is final.
+# PITCH: re-fund (2026-11-11)
 
 **Kenneth's words (verbatim, /greenlight 2026-11-11):** "basically where we invest in real estate properties through an fund that we fundraise for"
 
 ## Problem
-UNKNOWN. The sentence names the product, not the pain.
+UNKNOWN. The pitch names the product and the investor, not a pain the investor has today.
 
 ## Who has it
-UNKNOWN. Which investors put money in (friends and family, accredited individuals, institutions), and how much the raise is.
+Accredited angels or institutions, per Kenneth: "we are thinking accredited angels or institutions."
 
 ## The product
-A fund that Kenneth's team raises capital for and invests in real estate properties. Property type: UNKNOWN. Geography: UNKNOWN. Strategy (buy-and-hold, value-add, flips, development): UNKNOWN.
+A real estate fund that Kenneth and a friend raise capital for and invest in properties. Where: "wherever there is any emerging market in re that isnt tapped or an established market where we can grow fast" (Kenneth). Property type (multifamily, single-family, commercial, land) is UNKNOWN. Strategy (buy-and-hold, value-add, flips, development) is UNKNOWN. The specific untapped market is UNKNOWN.
+
+## Size
+"we don't have an amount but we are thinking of 5-10MM to start" (Kenneth).
+
+## Who "we" is, and the edge
+Kenneth and one friend, both college students. Kenneth's stated edge: "because we are college students." Neither founder's closed real estate deals or prior capital raises are stated, so that track record is UNKNOWN.
 
 ## Why now
 UNKNOWN.
 
 ## How it makes money
 UNKNOWN. Kenneth hasn't stated the fee or profit-share structure.
-
-## Who "we" is
-UNKNOWN. Kenneth alone, or partners with a real estate track record.
 
 ## The ask
 A council verdict on whether this earns a 14-day test of Kenneth's time.
