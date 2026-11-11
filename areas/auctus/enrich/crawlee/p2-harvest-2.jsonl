@@ -203,3 +203,176 @@
 {"type":"email","lead_id":"town-title-agency","email":"deedprep@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":"DeedPrep@towntitle.us"}
 {"type":"email","lead_id":"town-title-agency","email":"nationaltitle@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":"NationalTitle@towntitle.us"}
 {"type":"email","lead_id":"town-title-agency","email":"mailbox@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":"Ph: 201.996.1099 Fax: 201.996.1095 Email: mailbox@towntitle.us"}
+{"type":"page","lead_id":"value-companies","url":"https://www.valuecompanies.com/about-us","depth":1}
+{"type":"page","lead_id":"sjp-properties","url":"https://sjpproperties.com/meet-the-team","depth":1}
+{"type":"email","lead_id":"sjp-properties","email":"info@sjpproperties.com","url":"https://sjpproperties.com/meet-the-team","via":"mailto","ctx":" info@sjpproperties.com "}
+{"type":"page","lead_id":"greenway-mortgage","url":"https://greenwaymortgage.com/meet-the-team","depth":1}
+{"type":"fail","lead_id":"sloane-square-nyc","url":"https://sloanesquarenyc.com/contact-us","error":"Resource https://sloanesquarenyc.com/contact-us served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/x"}
+{"type":"page","lead_id":"lumsden-mccormick-lumsden-mccormick-llp","url":"https://lumsdencpa.com/agents","depth":1}
+{"type":"page","lead_id":"new-heights-realty","url":"https://newheightsrealty.com/contact","depth":1}
+{"type":"page","lead_id":"olshan-realty","url":"https://olshan.com/contact","depth":1}
+{"type":"page","lead_id":"mortgage-world-bankers","url":"https://steinwaystreet.org/agents","depth":1}
+{"type":"email","lead_id":"mortgage-world-bankers","email":"info@steinwaystreet.org","url":"https://steinwaystreet.org/agents","via":"text","ctx":"mail Address * Cancel 404 Home Error 404 44 Ooops, Ghost HERE The page you are looking for might have been removed or is temporarily unavailable.... 25-69 38th Street Astoria, NY 11103 (718) 721-8252 info@steinwaystreet.org Quick LinksShopping Our Neighborhood Business Resources Real Estate Events & NewsPrivacy Policy & Accessibility {\"prefetch\":[{\"source\":\"document\",\"where\":{\"and\":[{\"href_matches\":\"/*\"},{\"not\":{\"href_m"}
+{"type":"page","lead_id":"living-new-york","url":"https://www.livingny.com/contact","depth":1}
+{"type":"page","lead_id":"advance-realty","url":"https://advancere.com/meet-the-team","depth":1}
+{"type":"fail","lead_id":"the-trompeter-group-at-serhant","url":"https://www.thetrompetergroup.com/about-us","error":"getaddrinfo ENOTFOUND www.thetrompetergroup.com"}
+{"type":"page","lead_id":"top-vine-mortgage-services-llc","url":"https://topvinemtg.com/","depth":0}
+{"type":"page","lead_id":"value-companies-inc","url":"https://valuecompanies.com/team","depth":1}
+{"type":"page","lead_id":"lumsden-mccormick-lumsden-mccormick-llp","url":"https://lumsdencpa.com/about-us","depth":1}
+{"type":"page","lead_id":"shamco-management-shamah-properties","url":"https://shamcomanagement.com/our-team","depth":1}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"info@shamcomanagement.com","url":"https://shamcomanagement.com/our-team","via":"cloudflare","ctx":" Info "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"rentals@shamcomanagement.com","url":"https://shamcomanagement.com/our-team","via":"cloudflare","ctx":" Rentals "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"manage@shamcomanagement.com","url":"https://shamcomanagement.com/our-team","via":"cloudflare","ctx":" Management "}
+{"type":"page","lead_id":"olshan-realty","url":"https://olshan.com/contact-us","depth":1}
+{"type":"page","lead_id":"resources-real-estate-llc","url":"https://resourcesrealestate.com/","depth":0}
+{"type":"email","lead_id":"resources-real-estate-llc","email":"bugreport@moatable.com","url":"https://resourcesrealestate.com/","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"mortgage-world-bankers","url":"https://steinwaystreet.org/our-agents","depth":1}
+{"type":"email","lead_id":"mortgage-world-bankers","email":"info@steinwaystreet.org","url":"https://steinwaystreet.org/our-agents","via":"text","ctx":"mail Address * Cancel 404 Home Error 404 44 Ooops, Ghost HERE The page you are looking for might have been removed or is temporarily unavailable.... 25-69 38th Street Astoria, NY 11103 (718) 721-8252 info@steinwaystreet.org Quick LinksShopping Our Neighborhood Business Resources Real Estate Events & NewsPrivacy Policy & Accessibility {\"prefetch\":[{\"source\":\"document\",\"where\":{\"and\":[{\"href_matches\":\"/*\"},{\"not\":{\"href_m"}
+{"type":"fail","lead_id":"sloane-square-nyc","url":"https://sloanesquarenyc.com/about","error":"Resource https://sloanesquarenyc.com/about served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, a"}
+{"type":"page","lead_id":"town-title-agency","url":"https://towntitle.us/agents","depth":1}
+{"type":"email","lead_id":"town-title-agency","email":"mailbox@towntitle.us","url":"https://towntitle.us/agents","via":"mailto","ctx":"Ph: 201.996.1099 Fax: 201.996.1095 Email: mailbox@towntitle.us"}
+{"type":"page","lead_id":"town-title-agency","url":"https://towntitle.us/staff","depth":1}
+{"type":"email","lead_id":"town-title-agency","email":"mailbox@towntitle.us","url":"https://towntitle.us/staff","via":"mailto","ctx":"Ph: 201.996.1099 Fax: 201.996.1095 Email: mailbox@towntitle.us"}
+{"type":"page","lead_id":"shamco-management-shamah-properties","url":"https://shamcomanagement.com/our-agents","depth":1}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"info@shamcomanagement.com","url":"https://shamcomanagement.com/our-agents","via":"cloudflare","ctx":" Info "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"rentals@shamcomanagement.com","url":"https://shamcomanagement.com/our-agents","via":"cloudflare","ctx":" Rentals "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"manage@shamcomanagement.com","url":"https://shamcomanagement.com/our-agents","via":"cloudflare","ctx":" Management "}
+{"type":"page","lead_id":"olshan-realty","url":"https://olshan.com/our-team","depth":1}
+{"type":"page","lead_id":"olshan-realty","url":"https://olshan.com/agents","depth":1}
+{"type":"page","lead_id":"new-heights-realty","url":"https://newheightsrealty.com/contact-us","depth":1}
+{"type":"page","lead_id":"value-companies","url":"https://www.valuecompanies.com/team","depth":1}
+{"type":"page","lead_id":"mortgage-world-bankers","url":"https://steinwaystreet.org/staff","depth":1}
+{"type":"email","lead_id":"mortgage-world-bankers","email":"info@steinwaystreet.org","url":"https://steinwaystreet.org/staff","via":"text","ctx":"mail Address * Cancel 404 Home Error 404 44 Ooops, Ghost HERE The page you are looking for might have been removed or is temporarily unavailable.... 25-69 38th Street Astoria, NY 11103 (718) 721-8252 info@steinwaystreet.org Quick LinksShopping Our Neighborhood Business Resources Real Estate Events & NewsPrivacy Policy & Accessibility {\"prefetch\":[{\"source\":\"document\",\"where\":{\"and\":[{\"href_matches\":\"/*\"},{\"not\":{\"href_m"}
+{"type":"page","lead_id":"living-new-york","url":"https://www.livingny.com/contact-us","depth":1}
+{"type":"email","lead_id":"living-new-york","email":"info@livingny.com","url":"https://www.livingny.com/contact-us","via":"mailto","ctx":"Call UsCall UsEmail Us"}
+{"type":"email","lead_id":"living-new-york","email":"mgmt@livingny.com","url":"https://www.livingny.com/contact-us","via":"mailto","ctx":"Management+1 646.214.0333mgmt@livingny.com"}
+{"type":"email","lead_id":"living-new-york","email":"212.760.2690info@livingny.commanagement","url":"https://www.livingny.com/contact-us","via":"text","ctx":"Sales•ManagementProperty SearchExclusive ProjectsMarketingResourcesPressTeamList With UsLiving New YorkContact UsWe’d love to hear from you.Call UsCall UsEmail UsReach UsGet in TouchLeasing & Sales+1 212.760.2690info@livingny.comManagement+1 646.214.0333mgmt@livingny.comYour Name *Your Phone *Your Email *Message and/or comments *WebsiteI agree to be contacted by Living Real Estate Group LLC via call, email, and text for real estate ser"}
+{"type":"email","lead_id":"living-new-york","email":"646.214.0333mgmt@livingny.comyour","url":"https://www.livingny.com/contact-us","via":"text","ctx":"rojectsMarketingResourcesPressTeamList With UsLiving New YorkContact UsWe’d love to hear from you.Call UsCall UsEmail UsReach UsGet in TouchLeasing & Sales+1 212.760.2690info@livingny.comManagement+1 646.214.0333mgmt@livingny.comYour Name *Your Phone *Your Email *Message and/or comments *WebsiteI agree to be contacted by Living Real Estate Group LLC via call, email, and text for real estate services. To opt out, you can reply 'ST"}
+{"type":"page","lead_id":"lumsden-mccormick-lumsden-mccormick-llp","url":"https://lumsdencpa.com/team","depth":1}
+{"type":"page","lead_id":"town-title-agency","url":"https://towntitle.us/meet-the-team","depth":1}
+{"type":"email","lead_id":"town-title-agency","email":"mailbox@towntitle.us","url":"https://towntitle.us/meet-the-team","via":"mailto","ctx":"Ph: 201.996.1099 Fax: 201.996.1095 Email: mailbox@towntitle.us"}
+{"type":"fail","lead_id":"sloane-square-nyc","url":"https://sloanesquarenyc.com/about-us","error":"Resource https://sloanesquarenyc.com/about-us served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml"}
+{"type":"fail","lead_id":"the-trompeter-group-at-serhant","url":"https://www.thetrompetergroup.com/team","error":"getaddrinfo ENOTFOUND www.thetrompetergroup.com"}
+{"type":"page","lead_id":"shamco-management-shamah-properties","url":"https://shamcomanagement.com/staff","depth":1}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"info@shamcomanagement.com","url":"https://shamcomanagement.com/staff","via":"cloudflare","ctx":" Info "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"rentals@shamcomanagement.com","url":"https://shamcomanagement.com/staff","via":"cloudflare","ctx":" Rentals "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"manage@shamcomanagement.com","url":"https://shamcomanagement.com/staff","via":"cloudflare","ctx":" Management "}
+{"type":"page","lead_id":"value-companies-inc","url":"https://valuecompanies.com/","depth":0}
+{"type":"page","lead_id":"mortgage-world-bankers","url":"https://steinwaystreet.org/meet-the-team","depth":1}
+{"type":"email","lead_id":"mortgage-world-bankers","email":"info@steinwaystreet.org","url":"https://steinwaystreet.org/meet-the-team","via":"text","ctx":"mail Address * Cancel 404 Home Error 404 44 Ooops, Ghost HERE The page you are looking for might have been removed or is temporarily unavailable.... 25-69 38th Street Astoria, NY 11103 (718) 721-8252 info@steinwaystreet.org Quick LinksShopping Our Neighborhood Business Resources Real Estate Events & NewsPrivacy Policy & Accessibility {\"prefetch\":[{\"source\":\"document\",\"where\":{\"and\":[{\"href_matches\":\"/*\"},{\"not\":{\"href_m"}
+{"type":"page","lead_id":"shamco-management-shamah-properties","url":"https://shamcomanagement.com/meet-the-team","depth":1}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"info@shamcomanagement.com","url":"https://shamcomanagement.com/meet-the-team","via":"cloudflare","ctx":" Info "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"rentals@shamcomanagement.com","url":"https://shamcomanagement.com/meet-the-team","via":"cloudflare","ctx":" Rentals "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"manage@shamcomanagement.com","url":"https://shamcomanagement.com/meet-the-team","via":"cloudflare","ctx":" Management "}
+{"type":"page","lead_id":"value-companies","url":"https://www.valuecompanies.com/our-agents","depth":1}
+{"type":"fail","lead_id":"the-trompeter-group-at-serhant","url":"https://www.thetrompetergroup.com/our-team","error":"getaddrinfo ENOTFOUND www.thetrompetergroup.com"}
+{"type":"page","lead_id":"new-heights-realty","url":"https://newheightsrealty.com/about","depth":1}
+{"type":"page","lead_id":"olshan-realty","url":"https://olshan.com/about","depth":1}
+{"type":"page","lead_id":"living-new-york","url":"https://www.livingny.com/about","depth":1}
+{"type":"page","lead_id":"top-vine-mortgage-services-llc","url":"https://topvinemtg.com/contact","depth":1}
+{"type":"page","lead_id":"lumsden-mccormick-lumsden-mccormick-llp","url":"https://lumsdencpa.com/our-team","depth":1}
+{"type":"fail","lead_id":"sloane-square-nyc","url":"https://sloanesquarenyc.com/team","error":"Resource https://sloanesquarenyc.com/team served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, ap"}
+{"type":"page","lead_id":"action-title-research-llc","url":"https://actiontitleresearch.com/","depth":0}
+{"type":"page","lead_id":"resources-real-estate-llc","url":"https://resourcesrealestate.com/contact","depth":1}
+{"type":"email","lead_id":"resources-real-estate-llc","email":"bugreport@moatable.com","url":"https://resourcesrealestate.com/contact","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"fox-foxx-realty","url":"https://foxandfoxxrealty.com/","depth":0}
+{"type":"email","lead_id":"fox-foxx-realty","email":"bugreport@moatable.com","url":"https://foxandfoxxrealty.com/","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"oxford-title-services-inc","url":"https://oxfordtitle.com/","depth":0}
+{"type":"page","lead_id":"coastal-title-agency-inc","url":"https://coastaltitleagency.com/","depth":0}
+{"type":"page","lead_id":"hallmark-realtors","url":"https://www.hallmarkrealtors.com/","depth":0}
+{"type":"email","lead_id":"hallmark-realtors","email":"clientcare@hallmarkrealtors.com","url":"https://www.hallmarkrealtors.com/","via":"html","ctx":""}
+{"type":"page","lead_id":"commonwealth-title-monmouth-agency-inc","url":"https://commonwealthtitleagency.com/","depth":0}
+{"type":"page","lead_id":"oxford-title-services-inc","url":"https://oxfordtitle.com/about-us","depth":1}
+{"type":"page","lead_id":"value-companies","url":"https://www.valuecompanies.com/our-team","depth":1}
+{"type":"page","lead_id":"olshan-realty","url":"https://olshan.com/about-us","depth":1}
+{"type":"page","lead_id":"new-heights-realty","url":"https://newheightsrealty.com/about-us","depth":1}
+{"type":"fail","lead_id":"sloane-square-nyc","url":"https://sloanesquarenyc.com/our-team","error":"Resource https://sloanesquarenyc.com/our-team served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml"}
+{"type":"page","lead_id":"lumsden-mccormick-lumsden-mccormick-llp","url":"https://lumsdencpa.com/our-agents","depth":1}
+{"type":"page","lead_id":"value-companies-inc","url":"https://valuecompanies.com/contact","depth":1}
+{"type":"fail","lead_id":"the-trompeter-group-at-serhant","url":"https://www.thetrompetergroup.com/agents","error":"getaddrinfo ENOTFOUND www.thetrompetergroup.com"}
+{"type":"page","lead_id":"living-new-york","url":"https://www.livingny.com/about-us","depth":1}
+{"type":"page","lead_id":"value-companies","url":"https://www.valuecompanies.com/agents","depth":1}
+{"type":"fail","lead_id":"sloane-square-nyc","url":"https://sloanesquarenyc.com/agents","error":"Resource https://sloanesquarenyc.com/agents served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, "}
+{"type":"page","lead_id":"top-vine-mortgage-services-llc","url":"https://topvinemtg.com/contact-us","depth":1}
+{"type":"page","lead_id":"lumsden-mccormick-lumsden-mccormick-llp","url":"https://lumsdencpa.com/staff","depth":1}
+{"type":"page","lead_id":"value-companies-inc","url":"https://valuecompanies.com/contact-us","depth":1}
+{"type":"page","lead_id":"new-heights-realty","url":"https://newheightsrealty.com/team","depth":1}
+{"type":"fail","lead_id":"sloane-square-nyc","url":"https://sloanesquarenyc.com/our-agents","error":"Resource https://sloanesquarenyc.com/our-agents served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/x"}
+{"type":"page","lead_id":"olshan-realty","url":"https://olshan.com/team","depth":1}
+{"type":"page","lead_id":"living-new-york","url":"https://www.livingny.com/team","depth":1}
+{"type":"page","lead_id":"top-vine-mortgage-services-llc","url":"https://topvinemtg.com/about","depth":1}
+{"type":"page","lead_id":"resources-real-estate-llc","url":"https://resourcesrealestate.com/contact-us","depth":1}
+{"type":"email","lead_id":"resources-real-estate-llc","email":"bugreport@moatable.com","url":"https://resourcesrealestate.com/contact-us","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"lumsden-mccormick-lumsden-mccormick-llp","url":"https://lumsdencpa.com/meet-the-team","depth":1}
+{"type":"fail","lead_id":"the-trompeter-group-at-serhant","url":"https://www.thetrompetergroup.com/our-agents","error":"getaddrinfo ENOTFOUND www.thetrompetergroup.com"}
+{"type":"page","lead_id":"olshan-realty","url":"https://olshan.com/our-agents","depth":1}
+{"type":"page","lead_id":"value-companies","url":"https://www.valuecompanies.com/staff","depth":1}
+{"type":"fail","lead_id":"sloane-square-nyc","url":"https://sloanesquarenyc.com/staff","error":"Resource https://sloanesquarenyc.com/staff served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, a"}
+{"type":"page","lead_id":"top-vine-mortgage-services-llc","url":"https://topvinemtg.com/about-us","depth":1}
+{"type":"page","lead_id":"new-heights-realty","url":"https://newheightsrealty.com/our-team","depth":1}
+{"type":"page","lead_id":"living-new-york","url":"https://www.livingny.com/our-team","depth":1}
+{"type":"page","lead_id":"resources-real-estate-llc","url":"https://resourcesrealestate.com/about","depth":1}
+{"type":"email","lead_id":"resources-real-estate-llc","email":"bugreport@moatable.com","url":"https://resourcesrealestate.com/about","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"hallmark-realtors","url":"https://www.hallmarkrealtors.com/contact/","depth":1}
+{"type":"page","lead_id":"fox-foxx-realty","url":"https://foxandfoxxrealty.com/contact","depth":1}
+{"type":"email","lead_id":"fox-foxx-realty","email":"bugreport@moatable.com","url":"https://foxandfoxxrealty.com/contact","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"fox-foxx-realty","url":"https://foxandfoxxrealty.com/meet-the-team","depth":1}
+{"type":"email","lead_id":"fox-foxx-realty","email":"bugreport@moatable.com","url":"https://foxandfoxxrealty.com/meet-the-team","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"value-companies","url":"https://www.valuecompanies.com/meet-the-team","depth":1}
+{"type":"page","lead_id":"olshan-realty","url":"https://olshan.com/staff","depth":1}
+{"type":"page","lead_id":"new-heights-realty","url":"https://newheightsrealty.com/agents","depth":1}
+{"type":"fail","lead_id":"sloane-square-nyc","url":"https://sloanesquarenyc.com/meet-the-team","error":"Resource https://sloanesquarenyc.com/meet-the-team served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, applicatio"}
+{"type":"page","lead_id":"living-new-york","url":"https://www.livingny.com/leasing-sales/meet-our-team","depth":1}
+{"type":"page","lead_id":"action-title-research-llc","url":"https://actiontitleresearch.com/contact-us/","depth":1}
+{"type":"fail","lead_id":"the-trompeter-group-at-serhant","url":"https://www.thetrompetergroup.com/staff","error":"getaddrinfo ENOTFOUND www.thetrompetergroup.com"}
+{"type":"page","lead_id":"value-companies-inc","url":"https://valuecompanies.com/staff","depth":1}
+{"type":"page","lead_id":"olshan-realty","url":"https://olshan.com/meet-the-team","depth":1}
+{"type":"page","lead_id":"new-heights-realty","url":"https://newheightsrealty.com/our-agents","depth":1}
+{"type":"page","lead_id":"top-vine-mortgage-services-llc","url":"https://topvinemtg.com/team","depth":1}
+{"type":"fail","lead_id":"the-trompeter-group-at-serhant","url":"https://www.thetrompetergroup.com/meet-the-team","error":"getaddrinfo ENOTFOUND www.thetrompetergroup.com"}
+{"type":"page","lead_id":"value-companies-inc","url":"https://valuecompanies.com/about","depth":1}
+{"type":"page","lead_id":"new-heights-realty","url":"https://newheightsrealty.com/staff","depth":1}
+{"type":"page","lead_id":"living-new-york","url":"https://www.livingny.com/our-agents","depth":1}
+{"type":"page","lead_id":"resources-real-estate-llc","url":"https://resourcesrealestate.com/about-us","depth":1}
+{"type":"email","lead_id":"resources-real-estate-llc","email":"bugreport@moatable.com","url":"https://resourcesrealestate.com/about-us","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"value-companies-inc","url":"https://www.valuecompanies.com/about","depth":1}
+{"type":"page","lead_id":"new-heights-realty","url":"https://newheightsrealty.com/meet-the-team","depth":1}
+{"type":"page","lead_id":"living-new-york","url":"https://www.livingny.com/staff","depth":1}
+{"type":"page","lead_id":"top-vine-mortgage-services-llc","url":"https://topvinemtg.com/our-team","depth":1}
+{"type":"page","lead_id":"resources-real-estate-llc","url":"https://resourcesrealestate.com/team","depth":1}
+{"type":"email","lead_id":"resources-real-estate-llc","email":"bugreport@moatable.com","url":"https://resourcesrealestate.com/team","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"fox-foxx-realty","url":"https://foxandfoxxrealty.com/contact-us","depth":1}
+{"type":"email","lead_id":"fox-foxx-realty","email":"bugreport@moatable.com","url":"https://foxandfoxxrealty.com/contact-us","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"action-title-research-llc","url":"https://actiontitleresearch.com/contact-us/","depth":1}
+{"type":"page","lead_id":"value-companies-inc","url":"https://valuecompanies.com/about-us","depth":1}
+{"type":"page","lead_id":"top-vine-mortgage-services-llc","url":"https://topvinemtg.com/agents","depth":1}
+{"type":"page","lead_id":"resources-real-estate-llc","url":"https://resourcesrealestate.com/our-team","depth":1}
+{"type":"email","lead_id":"resources-real-estate-llc","email":"bugreport@moatable.com","url":"https://resourcesrealestate.com/our-team","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"living-new-york","url":"https://www.livingny.com/meet-the-team","depth":1}
+{"type":"fail","lead_id":"hallmark-realtors","url":"https://hallmarkrealtors.com/contact-us","error":"Request blocked - received 403 status code."}
+{"type":"page","lead_id":"fox-foxx-realty","url":"https://foxandfoxxrealty.com/about","depth":1}
+{"type":"email","lead_id":"fox-foxx-realty","email":"bugreport@moatable.com","url":"https://foxandfoxxrealty.com/about","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"coastal-title-agency-inc","url":"https://coastaltitleagency.com/contact","depth":1}
+{"type":"email","lead_id":"coastal-title-agency-inc","email":"rfa@coastaltitleagency.com","url":"https://coastaltitleagency.com/contact","via":"mailto","ctx":" President/Senior Title Officer Cell: 908-216-7885 rfa@coastaltitleagency.com "}
+{"type":"email","lead_id":"coastal-title-agency-inc","email":"slc@coastaltitleagency.com","url":"https://coastaltitleagency.com/contact","via":"mailto","ctx":" Title Officer/Office Manager/New Orders slc@coastaltitleagency.com "}
+{"type":"email","lead_id":"coastal-title-agency-inc","email":"klm@coastaltitleagency.com","url":"https://coastaltitleagency.com/contact","via":"mailto","ctx":" Coordinator, Settlement Services klm@coastaltitleagency.com "}
+{"type":"email","lead_id":"coastal-title-agency-inc","email":"kmg@coastaltitleagency.com","url":"https://coastaltitleagency.com/contact","via":"mailto","ctx":" Account Executive Cell: 908-601-3538 kmg@coastaltitleagency.com "}
+{"type":"email","lead_id":"coastal-title-agency-inc","email":"hla@coastaltitleagency.com","url":"https://coastaltitleagency.com/contact","via":"mailto","ctx":" Title Officer hla@coastaltitleagency.com "}
+{"type":"email","lead_id":"coastal-title-agency-inc","email":"kdo@coastaltitleagency.com","url":"https://coastaltitleagency.com/contact","via":"mailto","ctx":" Coordinator, Settlement Services Cell: 732-513-1027 kdo@coastaltitleagency.com "}
+{"type":"email","lead_id":"coastal-title-agency-inc","email":"emm@coastaltitleagency.com","url":"https://coastaltitleagency.com/contact","via":"mailto","ctx":" Coordinator, Settlement Services emm@coastaltitleagency.com "}
+{"type":"page","lead_id":"action-title-research-llc","url":"https://actiontitleresearch.com/our-team","depth":1}
+{"type":"page","lead_id":"commonwealth-title-monmouth-agency-inc","url":"https://commonwealthtitleagency.com/contact","depth":1}
+{"type":"page","lead_id":"oxford-title-services-inc","url":"https://oxfordtitle.com/contact","depth":1}
+{"type":"page","lead_id":"commonwealth-title-monmouth-agency-inc","url":"https://commonwealthtitleagency.com/team","depth":1}
+{"type":"page","lead_id":"commonwealth-title-monmouth-agency-inc","url":"https://commonwealthtitleagency.com/our-team","depth":1}
+{"type":"page","lead_id":"kika-abstract-llc","url":"https://kikaabstract.com/","depth":0}
+{"type":"page","lead_id":"value-companies-inc","url":"https://valuecompanies.com/our-team","depth":1}
+{"type":"page","lead_id":"faze-one-funding-llc","url":"https://fazeonefunding.com/cgi-sys/suspendedpage.cgi","depth":0}
+{"type":"email","lead_id":"faze-one-funding-llc","email":"webmaster@fazeonefunding.com","url":"https://fazeonefunding.com/cgi-sys/suspendedpage.cgi","via":"mailto","ctx":" Contact your hosting provider for more information. "}
+{"type":"page","lead_id":"top-vine-mortgage-services-llc","url":"https://topvinemtg.com/our-agents","depth":1}
+{"type":"page","lead_id":"value-companies-inc","url":"https://www.valuecompanies.com/our-team","depth":1}
+{"type":"page","lead_id":"resources-real-estate-llc","url":"https://resourcesrealestate.com/agents","depth":1}
+{"type":"email","lead_id":"resources-real-estate-llc","email":"bugreport@moatable.com","url":"https://resourcesrealestate.com/agents","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}
+{"type":"page","lead_id":"value-companies-inc","url":"https://valuecompanies.com/agents","depth":1}
+{"type":"page","lead_id":"resources-real-estate-llc","url":"https://www.resourcesrealestate.com/about-us","depth":1}
+{"type":"email","lead_id":"resources-real-estate-llc","email":"bugreport@moatable.com","url":"https://www.resourcesrealestate.com/about-us","via":"mailto","ctx":" Notice: Lofty does not support embedding its pages inside iframes or framesets. Embedding third-party pages via iframe poses security risks, including clickjacking attacks and cookie theft. If you are seeing this page inside an iframe, please open it directly in your browser. If this page keeps reloading, please enable cookies, or open this URL directly in your browser. If you have any questions "}

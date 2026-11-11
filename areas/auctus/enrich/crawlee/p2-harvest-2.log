@@ -103,3 +103,155 @@
     at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"xLKjXZnG30HOcf9","url":"https://www.thetrompetergroup.com/about","method":"GET","uniqueKey":"the-trompeter-group-at-serhant|https://www.thetrompetergroup.com/about"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/about-us
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND www.thetrompetergroup.com
+[90m {"id":"ZZwQRiSqvOkiLLa","url":"https://www.thetrompetergroup.com/about-us","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://sloanesquarenyc.com/contact-us served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"WydIbtdLARL9eEG","url":"https://sloanesquarenyc.com/contact-us","method":"GET","uniqueKey":"sloane-square-nyc|https://sloanesquarenyc.com/contact-us"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/about-us
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND www.thetrompetergroup.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"ZZwQRiSqvOkiLLa","url":"https://www.thetrompetergroup.com/about-us","method":"GET","uniqueKey":"the-trompeter-group-at-serhant|https://www.thetrompetergroup.com/about-us"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://sloanesquarenyc.com/about served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"kGnA4Wuml3EhrjS","url":"https://sloanesquarenyc.com/about","method":"GET","uniqueKey":"sloane-square-nyc|https://sloanesquarenyc.com/about"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/team
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND www.thetrompetergroup.com
+[90m {"id":"O1x3g2ryCCUEnq8","url":"https://www.thetrompetergroup.com/team","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://sloanesquarenyc.com/about-us served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"tDcBwEhJJGI37Pa","url":"https://sloanesquarenyc.com/about-us","method":"GET","uniqueKey":"sloane-square-nyc|https://sloanesquarenyc.com/about-us"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/team
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND www.thetrompetergroup.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"O1x3g2ryCCUEnq8","url":"https://www.thetrompetergroup.com/team","method":"GET","uniqueKey":"the-trompeter-group-at-serhant|https://www.thetrompetergroup.com/team"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/our-team
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND www.thetrompetergroup.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"83YBn7svGgUcsTy","url":"https://www.thetrompetergroup.com/our-team","method":"GET","uniqueKey":"the-trompeter-group-at-serhant|https://www.thetrompetergroup.com/our-team"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://sloanesquarenyc.com/team served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"STcfzdbXYqiOS2k","url":"https://sloanesquarenyc.com/team","method":"GET","uniqueKey":"sloane-square-nyc|https://sloanesquarenyc.com/team"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Some requests were skipped because they were disallowed based on the robots.txt file[90m {"skipped":["https://www.hallmarkrealtors.com/getagent/Pages.php?Page=3607789&","https://www.hallmarkrealtors.com/contact/","https://www.hallmarkrealtors.com/getagent/","https://www.hallmarkrealtors.com/getagent/Pages.php?Page=Privacy"]}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/agents
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND www.thetrompetergroup.com
+[90m {"id":"xPyoHUB2a8S7xbm","url":"https://www.thetrompetergroup.com/agents","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/meet-the-team
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND www.thetrompetergroup.com
+[90m {"id":"JTKIxqIre56wiqj","url":"https://www.thetrompetergroup.com/meet-the-team","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://sloanesquarenyc.com/our-team served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"GYvuc6C2j2EgpEB","url":"https://sloanesquarenyc.com/our-team","method":"GET","uniqueKey":"sloane-square-nyc|https://sloanesquarenyc.com/our-team"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/agents
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND www.thetrompetergroup.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"xPyoHUB2a8S7xbm","url":"https://www.thetrompetergroup.com/agents","method":"GET","uniqueKey":"the-trompeter-group-at-serhant|https://www.thetrompetergroup.com/agents"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://sloanesquarenyc.com/agents served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"F6c0DxXJsAYCNUC","url":"https://sloanesquarenyc.com/agents","method":"GET","uniqueKey":"sloane-square-nyc|https://sloanesquarenyc.com/agents"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/our-agents
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND www.thetrompetergroup.com
+[90m {"id":"IgnxHPmLhocEyBE","url":"https://www.thetrompetergroup.com/our-agents","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://sloanesquarenyc.com/our-agents served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"iRUpjEVRhEW1YvR","url":"https://sloanesquarenyc.com/our-agents","method":"GET","uniqueKey":"sloane-square-nyc|https://sloanesquarenyc.com/our-agents"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/our-agents
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND www.thetrompetergroup.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"IgnxHPmLhocEyBE","url":"https://www.thetrompetergroup.com/our-agents","method":"GET","uniqueKey":"the-trompeter-group-at-serhant|https://www.thetrompetergroup.com/our-agents"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://sloanesquarenyc.com/staff served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"HkmM4QKqmKksY5r","url":"https://sloanesquarenyc.com/staff","method":"GET","uniqueKey":"sloane-square-nyc|https://sloanesquarenyc.com/staff"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/staff
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND www.thetrompetergroup.com
+[90m {"id":"72ClilPXlBZHU6o","url":"https://www.thetrompetergroup.com/staff","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://sloanesquarenyc.com/meet-the-team served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"KdcDaejkUVq4fBv","url":"https://sloanesquarenyc.com/meet-the-team","method":"GET","uniqueKey":"sloane-square-nyc|https://sloanesquarenyc.com/meet-the-team"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/staff
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND www.thetrompetergroup.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"72ClilPXlBZHU6o","url":"https://www.thetrompetergroup.com/staff","method":"GET","uniqueKey":"the-trompeter-group-at-serhant|https://www.thetrompetergroup.com/staff"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/meet-the-team
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND www.thetrompetergroup.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"JTKIxqIre56wiqj","url":"https://www.thetrompetergroup.com/meet-the-team","method":"GET","uniqueKey":"the-trompeter-group-at-serhant|https://www.thetrompetergroup.com/meet-the-team"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"EMeRORVhWEtlJcA","url":"https://hallmarkrealtors.com/contact-us","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Request blocked - received 403 status code.
+    at CheerioCrawler._throwOnBlockedRequest (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:954:19)
+    at CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:324:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"EMeRORVhWEtlJcA","url":"https://hallmarkrealtors.com/contact-us","method":"GET","uniqueKey":"hallmark-realtors|https://hallmarkrealtors.com/contact-us"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"HhHeeocR8dW6brB","url":"https://hallmarkrealtors.com/about","retryCount":1}[39m
