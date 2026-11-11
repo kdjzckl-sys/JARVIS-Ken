@@ -31,5 +31,6 @@ Kenneth
 Notes for Kenneth:
 - The 11-03 email told Jabarin, Stanway and Boateng that applicants could opt in to share résumés with the co-sponsors. You dropped that today, so the "use only to pick the group" line corrects it without making a point of it.
 - It names no Nasdaq executive (Erica's email carries an internal-use footer) and uses no Nasdaq branding.
-- DATES MOVED 11-09 (Kenneth): apply by Fri 11-13 (matches the r10 flyers), decisions by Mon 11-16. The live form must match before this goes out: Settings end date Fri 11-13 11:59 p.m., plus the description and thank-you text (see application-form.md, "Pending change").
+- DATES MOVED AGAIN 11-11 (Kenneth, in JARVIS): apply by **Tue 11-17**, decisions by **Fri 11-20**. Flyer template is changed to APPLY BY TUE 11.17, and the render is waiting (r11). The live form must match before this goes out: end time `2026-11-18T04:59Z`, the description's last paragraph and the thank-you text.
+- (Superseded 11-11) DATES MOVED 11-09 (Kenneth): apply by Fri 11-13 (matches the r10 flyers), decisions by Mon 11-16. The live form must match before this goes out: Settings end date Fri 11-13 11:59 p.m., plus the description and thank-you text (see application-form.md, "Pending change").
 - (Superseded 11-09) Timing: the form closes Nov 10. Every day the link waits on Schild cuts the application window, which is five days if it goes out Fri 11-06. If he hasn't confirmed by Friday midday, either nudge him or move the close date and the Nov 13 decision date (in the description, the thank-you message and Settings).

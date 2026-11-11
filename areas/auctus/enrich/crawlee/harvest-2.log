@@ -217,3 +217,14 @@ read ECONNRESET
     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
     at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
     at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"j5JOa6IGHqMRojQ","url":"https://www.theagencyre.com/careers-agent","method":"GET","uniqueKey":"the-agency-hoboken|https://www.theagencyre.com/careers-agent"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://silvermanbuilding.com
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Detected a session error, rotating session... 
+read ECONNRESET
+
+    at CheerioCrawler._requestFunction (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:461:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"RuF4zG5AGI7uqCA","url":"https://silvermanbuilding.com","method":"GET","uniqueKey":"silverman-building|https://silvermanbuilding.com"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 429 status code.
+[90m {"id":"58yaNYqlwJsamaX","url":"https://www.theagencyre.com/careers/staff","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Session closed without receiving a SETTINGS frame
+[90m {"id":"zJvNio1eD2bN9Fr","url":"https://www.loandepot.com/loan-officers","retryCount":1}[39m
