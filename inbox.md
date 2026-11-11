@@ -1,12 +1,9 @@
-# Inbox
+﻿# Inbox
 
 _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing note._
 
 ---
 
-- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-10.md — overnight fleet rollup
-
-[2026-11-09 06:30] spotter auto-refilled peer queue (+5, 20/20) — added: Make.com, Synthflow.ai, Voiceflow, Bland AI, Reply.io — lifetime cap reached; next run: no auto-refill
 
 [?] **Full-autonomy framework incoming (noted 2026-10-21)** — Kenneth wants JARVIS running email, appointments, etc. end-to-end ("so I have less to worry about"); he will come back with the full framework. When it lands: any send-authority change (hermes-mail drafts-only, auto-send gates) is a hard-rule change → `/board`, not a config edit. Related: Teams front door routed to ANVIL 2026-10-21 (`inbox/routed/2026-10-21-teams-front-door.md`). [No state.md destination found — held for Kenneth.]
 
@@ -302,6 +299,11 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] **JARVIS fleet: forge/auctus/career OSes simultaneously live-erring; stark 12/7d + kenny 10/7d above P2 threshold** (Chairman 2026-11-09) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md`
 - [P2] **JARVIS: 3 UNMAPPED agents burning budget with no manifest owner** — reel-studio-judge (4 runs), anvil-probe (2 runs), app-bridge (1 run). (Chairman 2026-11-09) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md`
 - [P2] **Alt. Ego: pagani SILENT 31d** — last ran 2026-10-09; has scheduled task, nothing dispatched since. (Chairman 2026-11-09) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-09-executive-brief.md`
+- [P0] **OAuth session expired — fleet down (2026-11-10/11)** — vision, bmw, inbox-processor, kenny, dyno, lambo all failing "OAuth session expired and could not be refreshed." Re-authenticate at claude.ai to restore the fleet. (2026-11-10/11)
+- [P1] **Auctus: Conroy lender deal — 4 facts in writing before kill check 2026-11-17** — entity name, geography, lead definition, exclusivity + deposit or month-1 terms. (Chairman 2026-11-10) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md`
+- [P1] **Career: 5 submissions close this week** — Dow Jones 11-13 (3d), Evercore ISI S&T 11-15 (5d, score 90 — highest priority), Evercore ER + Standard Chartered 11-15, SIG est 11-16. (Chairman 2026-11-10) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md`
+- [P1] **Alt. Ego: Midas PERM LOCKOUT Day 102 — Stark re-key of autoresearch gate wiki dir is the only unlock for the entire content chain** (Chairman 2026-11-10) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md`
+- [P1] **Alt. Ego: Maybach positioning question day 8 unanswered (Co-Star vs self-dev framing as front door)** — blocks content register for next batch. Answer at `runtime/agent-replies/20261101-234127-maybach-0.md`. (Chairman 2026-11-10) Brief: `JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md`
 
 ---
 
@@ -417,50 +419,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [?] [2026-10-22 14:41] "I don't know what to say." (ambient voice; no context)
 [?] [2026-10-22 16:03] "for infra as well. So, we're just about to be present for the reason for our meeting. I'll follow up with you tomorrow. I'll have more. Thank you." (ambient voice from apparent meeting wrap-up; no routable context)
 [?] [2026-11-07 18:31] — "The brother and parton's father just passed away a few months before we went to the alcohol." (ambient voice fragment; no work context)
-[2026-11-09 17:04] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-09T16-55-35.log) (turns=15, cost=$1.526)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-09): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-09 17:45] kenny FAILED — no deliverable at JARVIS/wiki/raw/agents/kenny (cost $1.21, turns=28, see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\kenny\2026-11-09T17-39-08.log)
-[2026-11-09 17:57] spotter ran — JARVIS/wiki/raw/agents/spotter/2026-11-09-sureflow-run14-relevance-ai-decode.md (turns=17, cost=$2.2094)
-[2026-11-09 18:17] mercedes ran — JARVIS/wiki/raw/agents/mercedes/2026-11-09-business-capital-lead-data.md (turns=44, cost=$3.7226)
-[2026-11-09 18:24] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-09T18-20-40.log) (turns=18, cost=$0.9071)
-[2026-11-09 18:34] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-11-09-costar-chart-share-decode.md (turns=30, cost=$2.1735)
-- [2026-11-10 08:36] feed-puller dropped 4 new clipping(s) into the triage queue
-
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-10)
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-10): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-[2026-11-10 08:41] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-10.md (turns=17, cost=$0.7606)
-[2026-11-10T08:44:45] [P1] chairman escalation — self: Gym 19d unverified -- 3+ consecutive weeks against 4x/week non-negotiable; this is the compass burnout signal and outranks every business gap  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md
-[2026-11-10T08:44:46] [P1] chairman escalation — jarvis: 5 OSes simultaneously live-erring (forge/auctus/altego/career/kernel); stark 12/31 7d (P2 single-agent); root cause disk-full 0x800710E0  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md
-[2026-11-10T08:45:01] [P1] chairman escalation — auctus: Fire email batch -- DMARC PASS + physical_address SET, 185 staged, run: python bin/outbound/auctus_autosend.py (10/day cap)  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md
-[2026-11-10T08:45:01] [P1] chairman escalation — auctus: Conroy lender deal: 4 facts in writing before kill check 2026-11-17 (7 days) -- entity name, geography, lead definition, exclusivity + deposit or month-1 terms  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md
-[2026-11-10T08:45:01] [P1] chairman escalation — career: 5 submissions close this week: Dow Jones 11-13 (3d), Evercore ISI S&T 11-15 (5d, score 90 -- highest priority), Evercore ER + SC 11-15, SIG est 11-16  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md
-[2026-11-10T08:45:11] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT Day 102 -- Stark re-key of autoresearch gate wiki dir is the only unlock for the entire content chain  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md
-[2026-11-10T08:45:11] [P1] chairman escalation — alt-ego: Maybach positioning question day 8 unanswered (Co-Star vs self-dev framing as front door) -- blocks content register for next batch  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md
-[2026-11-10T08:46:41] aston -> mercedes/rolls: CT UCC feed labels lien type in field tx_lien_descript, so Mercedes 11-09 VERIFY (1) is closed by count, not sample: 19,001 of 52,107 originals (36.5%) are MUNICIPAL/IRS/DRS/LABOR/STATE vs 34.4% name-pattern. April spike = municipal liens (3,455 vs 2,744 OFS); OFS held 2,089-3,134/mo (1.5x), so a lien-stripped SLA swings ~1.5x, not 2.3x. Row-1 spec input. Detail: JARVIS/wiki/raw/agents/aston/2026-11-10-ucc-lien-type-filter.md
-[2026-11-10 08:47] aston ran — JARVIS/wiki/raw/agents/aston/2026-11-10-ucc-lien-type-filter.md (turns=23, cost=$2.5247)
-[2026-11-10 08:47] chairman FAILED — API budget_exhausted: budget_exhausted
-[2026-11-10 08:49] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-10-pirate-alumni.md (turns=29, cost=$3.186)
-[2026-11-10 08:51] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-10-markets-premarket.md (turns=13, cost=$1.0044)
-[2026-11-10 09:02] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.6228)
-[2026-11-10 09:49] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-10-extro-daily.md (turns=30, cost=$2.524)
-[2026-11-10 09:49] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-10-extro-daily.md at 7/20, retry skipped (cap=2 median=2.71) - weakest: specificity (The brief names no contacts and gives no last-touched CRM dates, only role descriptions like 'Citi control SVP' and 'commodities trader, Stevens/Hoboken pocket', with names deliberately left in the CRM.)
-[2026-11-10 11:12] vision FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-[2026-11-10 11:21] bmw FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-[2026-11-10 11:26] inbox-processor FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-[2026-11-10 11:31] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-[2026-11-10 14:56] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-[2026-11-10 15:11] dyno FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-[2026-11-10 15:16] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-[2026-11-10 15:23] lambo FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-- [2026-11-11 11:19] feed-puller dropped 5 new clipping(s) into the triage queue
-[2026-11-11 11:31] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-[2026-11-11 13:41] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-[2026-11-11 14:02] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
-- [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-11): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
-- [2026-11-11 14:12] clipping ingested (auto): **EngineAgent: Agentizing On-Device LLM Inference Engines with Inference Stack Hierarchy Awareness and Hardware Abilities**
-- [2026-11-11 14:21] clipping ingested (auto): **Causal Concept Explanations for Deep Neural Models**
-- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-11)
-[2026-11-11 17:25] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7528)
-
-- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-11.md — overnight fleet rollup
-[2026-11-11 17:46] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-11.md (turns=22, cost=$0.7578)
+[2026-11-11 17:58] inbox-processor ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\inbox-processor\2026-11-11T17-51-27.log) (turns=12, cost=$1.2447)
