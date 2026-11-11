@@ -1,0 +1,407 @@
+[
+ {
+  "lead_id": "the-modlin-group",
+  "title": "The Modlin Group",
+  "dm": "Adam Modlin",
+  "email": "adam@modlingroup.com",
+  "page": "https://www.modlingroup.com/",
+  "via": "mailto",
+  "rule": "first+ctx"
+ },
+ {
+  "lead_id": "kleier-residential",
+  "title": "Kleier Residential",
+  "dm": "Michele Kleier",
+  "email": "kleier@kleiers.com",
+  "page": "https://www.kleiers.com/",
+  "via": "text",
+  "rule": "name"
+ },
+ {
+  "lead_id": "mirador-real-estate",
+  "title": "Mirador Real Estate",
+  "dm": "Karla Saladino",
+  "email": "k.saladino@miradorny.com",
+  "page": "https://miradorrealestate.com/agents/karla-saladino",
+  "via": "cloudflare",
+  "rule": "name"
+ },
+ {
+  "lead_id": "glen-kelly-real-estate-llc",
+  "title": "Glen Kelly Real Estate LLC",
+  "dm": "Glen Kelly",
+  "email": "glenkellyrealestate@aol.com",
+  "page": "https://www.glenkelly.com/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "defelice-realty-group-llc",
+  "title": "DeFelice Realty Group LLC",
+  "dm": "Carol DeFelice",
+  "email": "carol@defelicerealtygroup.com",
+  "page": "https://defelicerealtygroup.com/ocean-county/four-season-lakewood/",
+  "via": "cloudflare",
+  "rule": "first+ctx"
+ },
+ {
+  "lead_id": "atlantic-coast-abstract-company-inc",
+  "title": "Atlantic Coast Abstract Company Inc",
+  "dm": "Paul Hourihan",
+  "email": "paulhourihan@atlanticcoastabstract.com",
+  "page": "https://www.atlanticcoastabstract.com/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "russo-real-estate",
+  "title": "Russo Real Estate",
+  "dm": "Robert A. Russo",
+  "email": "rrusso@russorealestate.com",
+  "page": "https://www.russorealestate.com/agents/robert-a-russo/",
+  "via": "html",
+  "rule": "name"
+ },
+ {
+  "lead_id": "costanza-realtors-inc",
+  "title": "Costanza Realtors Inc",
+  "dm": "Ben Costanza",
+  "email": "costanzarealestate@gmail.com",
+  "page": "https://www.costanzarealtors.com/",
+  "via": "html",
+  "rule": "name"
+ },
+ {
+  "lead_id": "triumph-group-real-estate",
+  "title": "Triumph Group Real Estate",
+  "dm": "Mohamed Eisa",
+  "email": "eisa@triumphbrokerage.com",
+  "page": "https://www.triumphbrokerage.com/agents/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "donovan-realty-development-inc",
+  "title": "Donovan Realty & Development Inc",
+  "dm": "Thomas Donovan",
+  "email": "tdonovan@donovanrealtygroup.com",
+  "page": "https://donovanrealtygroup.com/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "twill-realty-llc",
+  "title": "Twill Realty LLC",
+  "dm": "George Twill",
+  "email": "gtwill@twillrealty.com",
+  "page": "https://twillrealty.com/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "all-ways-lending",
+  "title": "All Ways Lending",
+  "dm": "Ryan Murray",
+  "email": "ryanmurray30@gmail.com",
+  "page": "https://www.allwayslending.com/",
+  "via": "html",
+  "rule": "name"
+ },
+ {
+  "lead_id": "century-21-viewpoint-realty",
+  "title": "Century 21 Viewpoint Realty",
+  "dm": "Carla Von Byrden",
+  "email": "carla@portliberte.com",
+  "page": "https://www.portliberte.com/",
+  "via": "mailto",
+  "rule": "first+ctx"
+ },
+ {
+  "lead_id": "the-jill-biggs-group-coldwell-banker",
+  "title": "The Jill Biggs Group (Coldwell Banker)",
+  "dm": "Jill Biggs",
+  "email": "jillkbiggs@gmail.com",
+  "page": "https://www.thejillbiggsgroup.com/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "northshore-properties-realty",
+  "title": "Northshore Properties Realty",
+  "dm": "Gina Lollo",
+  "email": "gina@northshorepropertiesrealty.com",
+  "page": "https://northshorepropertiesrealty.com/",
+  "via": "text",
+  "rule": "first+ctx"
+ },
+ {
+  "lead_id": "agency-on-the-ave",
+  "title": "Agency on the Ave",
+  "dm": "Renee Gialanella",
+  "email": "renee@agencyontheave.com",
+  "page": "https://www.agencyontheave.com/",
+  "via": "text",
+  "rule": "first+ctx"
+ },
+ {
+  "lead_id": "patrick-parker-realty",
+  "title": "Patrick Parker Realty",
+  "dm": "Patrick Parker",
+  "email": "pparker@patrickparkerrealty.com",
+  "page": "https://www.patrickparkerrealty.com/contact/",
+  "via": "cloudflare",
+  "rule": "name"
+ },
+ {
+  "lead_id": "option-1-realty-group-llc",
+  "title": "Option 1 Realty Group LLC",
+  "dm": "Albert Zaccone",
+  "email": "azaccone@option1realtygroup.com",
+  "page": "https://www.option1realtygroup.com/",
+  "via": "text",
+  "rule": "name"
+ },
+ {
+  "lead_id": "spire-abstract",
+  "title": "Spire Abstract",
+  "dm": "Tricia Magrann",
+  "email": "tricia@spireabstract.com",
+  "page": "https://spireabstract.com/",
+  "via": "text",
+  "rule": "first+ctx"
+ },
+ {
+  "lead_id": "concourse-land-transfer-llc",
+  "title": "Concourse Land Transfer LLC",
+  "dm": "Scott Rutkay",
+  "email": "srutkay@concourselt.com",
+  "page": "https://concourselt.com/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "tamarix-capital-partners",
+  "title": "Tamarix Capital Partners",
+  "dm": "Alina Stupakevich",
+  "email": "astupakevich@tamarixcapital.com",
+  "page": "https://tamarixcapital.com/equity/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "hertz-herson-cpa-llp",
+  "title": "Hertz Herson CPA LLP",
+  "dm": "James S. Pellen",
+  "email": "james.pellen@hertzherson.com",
+  "page": "https://hertzherson.com/partners/james-s-pellen/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "benchmark-title-agency-llc",
+  "title": "Benchmark Title Agency, LLC",
+  "dm": "Patricia LaPorta",
+  "email": "plaporta@benchmarkta.com",
+  "page": "https://www.benchmarkta.com/staff/",
+  "via": "html",
+  "rule": "name"
+ },
+ {
+  "lead_id": "jeffrey-burke-plumbing-heating-llc",
+  "title": "Jeffrey Burke Plumbing & Heating, LLC",
+  "dm": "Jeffrey Burke",
+  "email": "jburkeplumbing@optimum.net",
+  "page": "https://jeffburkeplumbing.com/",
+  "via": "text",
+  "rule": "name"
+ },
+ {
+  "lead_id": "nextstopny-next-stop-ny",
+  "title": "NextStopNY (NEXT STOP NY)",
+  "dm": "Craig Roth",
+  "email": "croth@nextstopny.com",
+  "page": "https://www.nextstopny.com/our-listings/featured/?listid=23917512",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "astor-brokerage-ltd",
+  "title": "Astor Brokerage Ltd",
+  "dm": "Chanita Teitz",
+  "email": "chanitateitz@yahoo.com",
+  "page": "https://www.astorbrokerage.com/",
+  "via": "text",
+  "rule": "name"
+ },
+ {
+  "lead_id": "ruane-realty-inc",
+  "title": "Ruane Realty Inc.",
+  "dm": "Aidan Ruane",
+  "email": "ruaneaidan@yahoo.com",
+  "page": "https://www.ruanerealty.com/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "signature-premier-properties",
+  "title": "Signature Premier Properties",
+  "dm": "Peter Morris",
+  "email": "pmorris@signaturepremier.com",
+  "page": "https://www.signaturepremier.com/meet-the-management/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "two-rivers-title-cohen-direct",
+  "title": "Two Rivers Title (Cohen direct)",
+  "dm": "Matthew A Cohen Esq",
+  "email": "mcohen@tworiverstitle.com",
+  "page": "https://tworiverstitle.com/office-locations/",
+  "via": "cloudflare",
+  "rule": "name"
+ },
+ {
+  "lead_id": "brewster-realtors",
+  "title": "Brewster Realtors",
+  "dm": "Juan C Guzman",
+  "email": "jguzman@brewsterrealtors.com",
+  "page": "https://www.brewsterrealtors.com/our-team/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "fahey-realtors",
+  "title": "Fahey Realtors",
+  "dm": "Carolyn Fahey",
+  "email": "cfahey@fahey-realtors.com",
+  "page": "https://fahey-realtors.com/",
+  "via": "cloudflare",
+  "rule": "name"
+ },
+ {
+  "lead_id": "lacerda-realtors",
+  "title": "Lacerda REALTORS",
+  "dm": "I. Cristina Lacerda",
+  "email": "cristinalacerda01@gmail.com",
+  "page": "https://www.lacerdarealtors.com/our-agents",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "evident-title-agency-inc",
+  "title": "Evident Title Agency Inc",
+  "dm": "Michael T. Carella",
+  "email": "mtcarella@evidenttitle.com",
+  "page": "https://www.evidenttitle.com/team/mc/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "kinderhook-industries-llc",
+  "title": "Kinderhook Industries, LLC",
+  "dm": "Louis Aurelio",
+  "email": "laurelio@kinderhook.com",
+  "page": "https://www.kinderhook.com/team/",
+  "via": "cloudflare",
+  "rule": "name"
+ },
+ {
+  "lead_id": "leeds-equity-partners",
+  "title": "Leeds Equity Partners",
+  "dm": "Annie Shick, CPA",
+  "email": "annie.shick@leedsequity.com",
+  "page": "https://www.leedsequity.com/team/members",
+  "via": "html",
+  "rule": "name"
+ },
+ {
+  "lead_id": "oberon-securities-llc",
+  "title": "Oberon Securities, LLC",
+  "dm": "Adam Breslawsky",
+  "email": "adam@oberonsecurities.com",
+  "page": "https://oberonsecurities.com/team/",
+  "via": "mailto",
+  "rule": "first+ctx"
+ },
+ {
+  "lead_id": "protegrity-advisors",
+  "title": "Protegrity Advisors",
+  "dm": "Gregg Schor",
+  "email": "gschor@protegrityadvisors.com",
+  "page": "https://protegrityadvisors.com/professionals",
+  "via": "text",
+  "rule": "name"
+ },
+ {
+  "lead_id": "brighton-securities-corp",
+  "title": "Brighton Securities Corp.",
+  "dm": "Melissa A. Hawryschuk",
+  "email": "mhawryschuk@brightonsecurities.com",
+  "page": "https://www.brightonsecurities.com/team/independent-affiliates",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "park-madison-partners-llc",
+  "title": "Park Madison Partners LLC",
+  "dm": "John H. Sweeney",
+  "email": "jsweeney@parkmadisonpartners.com",
+  "page": "https://parkmadisonpartners.com/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "first-flag-realty-inc",
+  "title": "First Flag Realty Inc",
+  "dm": "John Varghese",
+  "email": "johnvarghese@firstflagrealty.com",
+  "page": "https://www.firstflagrealty.com/fine/real/estate/brokerage",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "mcniff-real-estate-ltd",
+  "title": "McNiff Real Estate Ltd",
+  "dm": "Edwin McNiff Jr.",
+  "email": "edmcniffjr@mcniffrealestate.com",
+  "page": "https://www.mcniffrealestate.com/agents/ed-mcniff-jr",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "rbsm-llp",
+  "title": "RBSM LLP",
+  "dm": "Peter Stefanou",
+  "email": "pstefanou@rbsmllp.com",
+  "page": "https://rbsmllp.com/our-team/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "eidman-agency-inc",
+  "title": "Eidman Agency Inc",
+  "dm": "Scott Eidman",
+  "email": "scott@eidmanagency.com",
+  "page": "https://eidmanagency.com/",
+  "via": "mailto",
+  "rule": "first+ctx"
+ },
+ {
+  "lead_id": "newbrook-insurance-agency",
+  "title": "Newbrook Insurance Agency",
+  "dm": "David Levine",
+  "email": "david@newbrookins.com",
+  "page": "https://www.newbrookins.com/",
+  "via": "text",
+  "rule": "first+ctx"
+ },
+ {
+  "lead_id": "americana-mortgage-group",
+  "title": "Americana Mortgage Group",
+  "dm": "Robert Flower",
+  "email": "rflower@americanamortgage.com",
+  "page": "https://www.americanamortgage.com/roster/",
+  "via": "mailto",
+  "rule": "name"
+ }
+]
