@@ -89,7 +89,7 @@ preferences:
   # The Dorm Room Fund gate that has blocked the apply queue since 08-24.
   hours_per_week_available: "10-15"      # confirmed 2026-08-28; clears the DRF stated bar
   earliest_start_date: ASK_KENNETH
-  willing_to_relocate: ASK_KENNETH
+  willing_to_relocate: "yes, for the internship"   # Kenneth 2026-11-11
 
 resume:
   directory: C:\Users\lionelke\Downloads\resume-2026-08
