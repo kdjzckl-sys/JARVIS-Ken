@@ -1,20 +1,20 @@
 # Application drafts - review index
 
-Generated 2026-11-10 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
+Generated 2026-11-11 by `bin/career/drafts.py` (Class C, runs in the daily career sweep). One file per live role with a packet. **You submit; nothing here submits.**
 
 Set `review:` and `submitted:` in the draft's frontmatter; those fields and your notes section survive regeneration. Text changes go in the role file, then rerun.
 
 | Closes | Days | Employer - role | Elig. | Score | Resume | Review | Submitted | Draft |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-13 | 3 | Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern | yes | 82 | SALES | pending | no | [dow-jones-b2b-sales-intern-s2027](dow-jones-b2b-sales-intern-s2027.md) |
-| 2026-11-13 | 3 | Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - | no | 46 | S&T | pending | no | [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md) |
-| 2026-11-15 | 5 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
-| 2026-11-15 | 5 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New Y | yes | 85 | BUYSIDE-SELLSIDE | pending | no | [evercore-isi-equity-research-2028](evercore-isi-equity-research-2028.md) |
-| 2026-11-15 | 5 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
-| 2026-11-16 | 6 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | S&T | pending | no | [sig-discovery-program](sig-discovery-program.md) |
-| 2026-11-27 | 17 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
-| 2026-12-11 | 31 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
-| 2027-01-10 | 61 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
+| 2026-11-13 | 2 | Dow Jones & Company - Summer 2027 Internship Program – B2B Sales Intern | yes | 82 | SALES | pending | no | [dow-jones-b2b-sales-intern-s2027](dow-jones-b2b-sales-intern-s2027.md) |
+| 2026-11-13 | 2 | Citi (Citigroup Global Markets Inc.) - Markets - Sales and Trading, Summer Analyst, New York City - | no | 46 | S&T | pending | no | [citi-markets-sales-trading-summer-analyst-2027](citi-markets-sales-trading-summer-analyst-2027.md) |
+| 2026-11-15 | 4 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Sales & Trading Summer Intern Program - New Y | yes | 90 | S&T | pending | no | [evercore-isi-equities-sales-trading-2028](evercore-isi-equities-sales-trading-2028.md) |
+| 2026-11-15 | 4 | Evercore Group L.L.C. (Evercore ISI) - 2028 Equities: Equity Research Summer Intern Program - New Y | yes | 85 | BUYSIDE-SELLSIDE | pending | no | [evercore-isi-equity-research-2028](evercore-isi-equity-research-2028.md) |
+| 2026-11-15 | 4 | Standard Chartered Bank - Spring Insight Programme 2027 - US | yes | 82 | S&T | pending | no | [standard-chartered-insight-program](standard-chartered-insight-program.md) |
+| 2026-11-16 | 5 | Susquehanna International Group (SIG) - Discovery Program: Capital Markets (On-site) | yes | 83 | S&T | pending | no | [sig-discovery-program](sig-discovery-program.md) |
+| 2026-11-27 | 16 | Broadridge Financial Solutions - Broadridge Summer 2027 Business Internship Program | no | 52 | FINANCE | pending | no | [broadridge-business-internship-summer-2027](broadridge-business-internship-summer-2027.md) |
+| 2026-12-11 | 30 | Thrive Capital - Thrive Capital Summer Fellowship | yes | 84 | AI FOUNDER | pending | no | [thrive-capital-summer-fellowship](thrive-capital-summer-fellowship.md) |
+| 2027-01-10 | 60 | Fox Corporation - Summer 2027 FOX Corporation Internship Program - Ad Sales | yes | 73 | SALES | pending | no | [fox-ad-sales-intern-s2027](fox-ad-sales-intern-s2027.md) |
 | none | none stated | Quadrillion Labs - Software Engineering Intern (Summer 2027) | yes | 91 | AI FOUNDER | pending | no | [quadrillion-labs-swe-intern-s2027](quadrillion-labs-swe-intern-s2027.md) |
 | none | none stated | Graham Capital Management, L.P. - 2027 Graham Capital Summer Internship – CT / NYC | yes | 89 | S&T | pending | no | [graham-capital-summer-internship-2027](graham-capital-summer-internship-2027.md) |
 | none | none stated | Loop Capital Markets LLC - Taxable Sales & Trading 2027 Summer Intern | yes | 87 | S&T | pending | no | [loop-capital-taxable-sales-trading-intern-2027](loop-capital-taxable-sales-trading-intern-2027.md) |
@@ -43,14 +43,17 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 
 ## Live roles scoring >=70 with NO packet (hunter owes these)
 
+- BBVA - 2027 GTB Advisory Data and AI Summer Internship (score 82, eligible yes, closes none) - `areas/career/roles/bbva-2027-gtb-advisory-data-ai-summer-internship-ny.md`
 - Bridgewater Associates, LP - 2028 Investment Associate Intern (score 78, eligible yes, closes none) - `areas/career/roles/bridgewater-investment-associate-intern-2028.md`
 - Traders at Berkeley (student org, UC Berkeley) - Berkeley Trading Competition 2027 (BTC 2027) (score 76, eligible yes, closes 2026-12-06) - `areas/career/roles/traders-at-berkeley-berkeley-trading-competition-2027.md`
+- BBVA - 2027 Structured Trade Finance Solutions Summer Internship (score 70, eligible yes, closes none) - `areas/career/roles/bbva-2027-structured-trade-finance-summer-internship-ny.md`
 - Brownstone Investment Group, LLC - Internships (rolling; resume and cover letter to interns@bro (score 70, eligible yes, closes rolling) - `areas/career/roles/brownstone-investment-group-internship-2027.md`
 
 ## Live roles with no packet BY DESIGN (score <70 -- ROLE-SPEC gates packets at 70)
 
 These are not a debt. They are tracked, deadline-monitored, and deliberately un-packeted.
 
+- BBVA - 2027 Corporate Credit Risk Summer Internship (score 64, eligible yes, closes none) - `areas/career/roles/bbva-2027-corporate-credit-risk-summer-internship-ny.md`
 - Bridgewater Associates, LP - Investment Associate Intern - 2027 (score 64, eligible unclear, closes none) - `areas/career/roles/bridgewater-investment-associate-intern-2027.md`
 - BlackRock - 2027 Summer Internship Program - AMERS (score 52, eligible no, closes none) - `areas/career/roles/blackrock-2027-summer-internship-program-amers.md`
 - Five Rings LLC - Summer Intern 2027 - Quantitative Trader (score 50, eligible no, closes none) - `areas/career/roles/five-rings-quant-trader-intern-s2027.md`

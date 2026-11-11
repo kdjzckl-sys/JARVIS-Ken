@@ -6,12 +6,12 @@ role_status: open
 eligible: no
 score: 46
 closes: 2026-11-13
-days_left: 3
+days_left: 2
 apply_url: https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Markets---Sales-and-Trading--Summer-Analyst--New-York-City---US--2027_25928736
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/citi-markets-sales-trading-summer-analyst-2027.md
-generated: 2026-11-10
+generated: 2026-11-11
 review: pending
 reviewed_on: ""
 submitted: ""

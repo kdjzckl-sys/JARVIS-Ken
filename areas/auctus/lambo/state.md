@@ -2455,3 +2455,35 @@ Carried forward from 11-08 (not new activity, still unresolved):
 - **Brown Harris Stevens NJ - Hoboken** — log 2026-11-06 two conflicting entries: "stage-change,lost,meeting" then "stage-change,meeting,proposal." Net stage ambiguous (4th sweep). Last real contact 2026-08-20.
 - 2026-11-10 08:52 | [Context from JARVIS/wiki/raw/agents/chairman/2026-11-10-executive-brief.md]
 --- | slug: context-from-jarviswikirawagentschairman2026-11
+
+---
+## 2026-11-11 | Daily sweep (lambo autonomous)
+
+**Overdue follow-ups** — 8 deals with explicit `next_touch` passed, ranked by stage value x days overdue (cap 10):
+
+Proposal tier (4d overdue each; highest stage value):
+1. **Stanton Company REALTORS** — proposal, next_touch 2026-11-07. Trial UNSIGNED; 10-free-leads pilot offered verbally (Kenneth 11-01), fee range $3k-10k/mo not settled, nothing in writing. Kenneth must call and lock the trial terms. Cell 917-536-8257 / office 973-746-1313.
+2. **Unnamed Commercial Lending Client** — proposal, next_touch 2026-11-07. UNNAMED; Kenneth must provide company name + contact before deal can advance. $35-50k/mo for 50k biz-capital leads heard verbally 11-01. Hardware block before contract.
+3. **Conroy** — proposal, next_touch 2026-11-07. UNNAMED; Kenneth must provide company name + DM. 50k leads/mo scope; deposit/month-1 required before signing (hardware gap).
+4. **Sawyer Smith (Corcoran)** — proposal, next_touch 2026-11-07. UNNAMED; Kenneth must provide company name. Same 10-free-leads pilot offered verbally 11-01.
+
+Contacted tier (overdue, ranked by days x fit):
+5. **Ed Ryan Real Estate Group** — contacted, hot (fit 44 / intent 45), 50d overdue (next_touch 2026-09-22). COLD CALL 631-647-4100; navigate to signing DM (Paige Ryan is entry point only).
+6. **Carollo Management** — contacted, 26d overdue (next_touch 2026-10-16). CALL: Anthony Carollo 718-366-6636. HPD lapse opener; compliance risk angle.
+7. **TKR Property Services, Inc.** — contacted, 19d overdue (next_touch 2026-10-23). CALL: Howard Mandel (718) 788-7900. MDL s.325 angle; email sent 10-19 unreplied.
+8. **Librett Real Estate Group** — contacted, 64d overdue (next_touch 2026-09-08). Dial Steve Librett 914-636-6100. DM now triple-corroborated (see signals). Keel Phase-0 angle.
+
+**Stale callback tier** — 15 contacted deals 69-75d overdue (Aug 28-Sep 3 wave), unchanged across 5+ consecutive sweeps. Recommend decide: log terminal outcome or switch to email channel. Names: Blue Wolf Capital Partners, Stone-Goff Partners, Atlantic Westchester Inc., The Agency Rutherford, O'Neill Logistics, MidCap Advisors LLC, CSG Partners LLC, Levitt-Fuirst Associates, Thalle Industries, Clarion Capital Partners, Tompkins Excavating, Murphy Brothers Contracting, Thompson and Bender, Garnett Station Partners, A Neumann and Associates.
+
+**Stale deals** — thresholds applied: Proposal >3d, Meeting >1d, Contacted >7d.
+- Proposal (4): all 4 deals 4d stale (next_touch 2026-11-07, no activity since 11-05/11-07).
+- Meeting (1): EFK Group — stage ambiguous (5th sweep; log says lost, deals.json still shows meeting). Stale until corrected.
+- Contacted: 220+ stale per board projection (no next_touch set).
+
+**Signal changes** — 2 real changes since 2026-11-08 run:
+1. **Librett Real Estate Group** (contacted) — fragment: "DM corroborated 3 ways: firm site (Founder/President), LinkedIn /in/ profile, and nystatemls license" (updated 2026-11-10). Steve Librett confirmed as DM; dial is unblocked.
+2. **KeyVest LLC** (contacted) — fragment: "732-597-1840 is published as Santoro's own agent line on keyvestre.com/agents = direct" (updated 2026-11-10). Direct phone confirmed; prior number was main line only.
+
+Ongoing ambiguities carried forward (not new):
+- **EFK Group**: log 2026-11-06 "stage-change,lost,meeting" vs deals.json stage=meeting. Board inflated by 1 until deals.json corrected.
+- **Brown Harris Stevens NJ - Hoboken**: conflicting log entries 2026-11-06 (lost then meeting to proposal). Net stage unknown; last real contact 2026-08-20.
