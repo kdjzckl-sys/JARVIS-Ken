@@ -425,3 +425,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-11 17:59] vision ran — JARVIS/wiki/raw/agents/vision/2026-11-11-agent-runtime-data-at-rest-ephemeral-runs.md (turns=30, cost=$2.4066)
 [2026-11-11T18:03:05] [P1] ultron escalation — jarvis: Unbounded run-log accumulation: 1298+ Class-A agent transcripts at rest in runtime/agents/ with no retention policy  Brief: JARVIS/wiki/raw/agents/vision/2026-11-11-agent-runtime-data-at-rest-ephemeral-runs.md
 [2026-11-11 18:18] bugatti ran — JARVIS/wiki/raw/agents/bugatti/2026-11-11-career-coach-cohort-build-half.md (turns=28, cost=$2.5739)
+[2026-11-11 18:18] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-11T18-15-33.log) (turns=14, cost=$0.6956)
