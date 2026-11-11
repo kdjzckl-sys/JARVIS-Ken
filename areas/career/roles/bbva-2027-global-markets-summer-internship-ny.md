@@ -4,7 +4,7 @@ role: 2027 Global Markets Summer Internship
 lane: s-and-t
 status: open
 term: Summer 2027
-class_years: "expected to graduate between December 2027 and June 2028 (aggregator text, matching across ZipRecruiter and Jobright)"
+class_years: "Currently pursuing a Bachelor's degree and expected to graduate between December 2027 and June 2028." (verbatim, BBVA's LinkedIn posting 4485766680)
 eligible: no
 location: New York, NY
 seat: nyc
@@ -13,15 +13,15 @@ housing: unverified
 housing_note: ""
 work_mode: in-person
 pay: paid
-pay_note: "about $35/hour for the New York office (Vaia listing; confirm on the application page)"
-opens: ""
-closes: 2026-11-13
-date_confidence: estimated
+pay_note: "$35/hour for New York (stated on BBVA's LinkedIn posting 4485766680)"
+opens: 2026-11-02
+closes: ""
+date_confidence: estimated   # no close date stated. ZipRecruiter's validThrough 11-13 is a listing expiry, not BBVA's. 200+ applicants by 11-11: apply now
 score: 72
 score_note: "S&T seat at a NY Markets floor that fits the FOMC/rates and market-structure projects; capped by the class-year window (eligible: no) and an aggregator-only deadline"
 apply_url: "PENDING: Kenneth confirmed the application is live on 11-11 via the ZipRecruiter Apply link; paste the landing URL here"
 source_urls: []
-lead_urls: ["https://www.ziprecruiter.com/c/bbva/Job/2027-Global-Markets-Summer-Internship/-in-New-York,NY?jid=9c8db7c0d90e72f7", "https://jobright.ai/jobs/info/6abd658d064da25272dfd62c", "https://talents.vaia.com/companies/bbva/internship-219087757/"]
+lead_urls: ["https://www.linkedin.com/jobs/view/4485766680/", "https://www.ziprecruiter.com/c/bbva/Job/2027-Global-Markets-Summer-Internship/-in-New-York,NY?jid=9c8db7c0d90e72f7", "https://jobright.ai/jobs/info/6abd658d064da25272dfd62c", "https://talents.vaia.com/companies/bbva/internship-219087757/"]
 crm_link: "areas/network/contacts/denzel-boateng.md"
 packet: drafted
 cv_variant: "S&T"
@@ -62,3 +62,4 @@ Rates / macro first, then FX. That's where my Fed project points. I'm open to ro
 
 ## Log
 - 2026-11-11: sourced by OUTCRY on Kenneth's ask (find advocates for this application). The aggregator deadline is 11-13 (ZipRecruiter validThrough). Not on BBVA's main Workday. Kenneth confirmed it's live via the Apply link. Packet drafted inline (no agents: RAM floor). Claims traced to the S&T PDF text.
+- 2026-11-11: JARVIS (jarvis-b4) read BBVA's public LinkedIn posting 4485766680 logged out. Posted 11-02, still accepting, "Over 200 applicants", 10-week Summer Analyst program, $35/hr NY, eligibility text verbatim above. No close date stated, so `closes` is cleared. The 10-30 date was an older listing. Kenneth checks where Apply lands while logged in.
