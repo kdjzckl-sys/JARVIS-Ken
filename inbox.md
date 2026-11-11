@@ -461,3 +461,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [2026-11-11 14:21] clipping ingested (auto): **Causal Concept Explanations for Deep Neural Models**
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-11)
 [2026-11-11 17:25] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7528)
+
+- [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-11.md — overnight fleet rollup

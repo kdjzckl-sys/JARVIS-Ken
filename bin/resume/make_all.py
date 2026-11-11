@@ -994,12 +994,287 @@ def rbc_gm_2028(pt=FIT_DEFAULT, drop=("alt", "hfc", "stillman")):
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T (RBC GM 2028).docx"))
 
 
+def trillium(pt=FIT_DEFAULT, drop=()):
+    """S&T page tailored to Trillium Trading's Equity Trader Intern, Summer 2027 (New York;
+    six weeks, $1,000/week). Built 2026-11-11 from os/career/postings/2026-11-11/
+    trillium-equity-trader-intern-2027.md. Kenneth 11-11: create me resumes for each of these
+    job postings. Trillium is a proprietary trading firm in US, Canadian and OTC equities and
+    US options. The intern researches market-microstructure patterns for inefficiencies, helps
+    enhance existing trade strategies, joins daily trade review, and places simulated split-second
+    orders on an in-house keyboard platform, working with a dedicated mentor.
+
+    Keeps MARKETS' employer-first shape (Kenneth 09-21: don't reverse it without asking).
+    SAME APPROVED TEXT, NEW READ ORDER. Every list is an existing content.py list. The one
+    addition is SKILLS_TRILLIUM, a pure reorder of SKILLS_FUNDING with no token added or removed.
+    Changes against MARKETS:
+      1. The Trading Floor sim leads the projects at "full" (MARKETS ran FOMC first). The
+         posting's first responsibility is "researching market microstructure patterns for
+         inefficiencies". A price-time-priority book with market-making and execution seats,
+         calibrated against 1.2M real NASDAQ messages, is that work at a student's scale. Its
+         third bullet (the superadditive impact rule found and fixed, execution rescored against
+         Almgren-Chriss) is the closest thing on any page to "research and enhance our existing
+         trade strategies" and to post-trade review.
+      2. The FOMC engine follows at "two" (MARKETS: "full"). It answers "economics, risk
+         assessment, and decision-making" and the quantitative ask, and the published loss to
+         the futures strip is the benchmarking habit a trade review runs on. The leak-closing
+         methodology bullet goes, and ALFRED vintages stay inside two[0].
+      3. Acquisition Network runs "full" (MARKETS: "deep"). "Weighing downside and upside
+         drivers" against mandate criteria is the risk-assessment line a prop reader wants. The
+         sector-fragmentation bullet is a deal-sourcing view with no weight on an equities desk.
+      4. High Finance Club stays at "short", and here the mentee bullet is the point, not the
+         weak line MARKETS called it: "working closely with a dedicated mentor" is a stated
+         part of the role.
+      5. SKILLS_TRILLIUM puts Python, TypeScript and Excel first. Trillium builds its trading
+         technology in-house, and TypeScript is evidenced on the same page by the Trading Floor.
+    Hall Street Fund runs "markets". Setting the general-meeting agenda and defending sector
+    views from filings, estimates and macro data against committee challenge sits closest to
+    "group meetings hosted by senior traders" and "following industry and overall market news".
+    Point72 stays. A team-of-four model and Buy-rated pitch is the "group projects" evidence
+    the About You section asks for, and Auctus carries "entrepreneurial spirit".
+    OFF by default: Alt. Ego (the consumer app adds no desk weight once Auctus carries the founder
+    signal). Also off: Primerica, Accounts Payable, Crowe. Stillman Exchange is NOT wired: it is
+    the direct match for "market news" (weekly research on rate decisions, earnings, policy), but
+    it came off S&T on Kenneth's 09-21 instruction. Putting it back is his call, not a fit trade.
+    If the fitter reports white, add back `alt` first (a second founder seat answers the
+    entrepreneurial ask). If it lands at the 8.75pt floor, drop `hfc` before `p72`. The mentor
+    line describes the job, while the team project answers a stated qualification."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Professional Experience")
+    role(r, C.ACQ, C.ACQ_B["full"])
+    role(r, C.AUCTUS, C.AUCTUS_B["short"])
+    if "alt" not in drop:
+        role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    r.section("Extracurricular Activities & Projects")
+    role(r, C.TFLOOR, C.TFLOOR_B["full"])
+    role(r, C.FOMC, C.FOMC_B["two"])
+    role(r, C.HSF, C.HSF_B["markets"])
+    if "hfc" not in drop:
+        role(r, C.HFC, C.HFC_B["short"])
+    if "p72" not in drop:
+        role(r, C.P72, C.P72_B["short"])
+    skills(r, C.SKILLS_TRILLIUM)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T (Trillium).docx"))
+
+
+def boc_mkd(pt=FIT_DEFAULT, drop=("alt", "tfloor")):
+    """S&T page tailored to Bank of China's MKD Product Team Intern (location not stated in the
+    paste; USD $19.00/hr). Built 2026-11-11, Kenneth 11-11: "create me resumes for each of these
+    job postings". Posting (os/career/postings/2026-11-11/bank-of-china-mkd-intern.md), in one
+    line: a markets product seat that writes the daily market update, runs client due diligence,
+    KYC and onboarding, and produces marketing material and reports, all aimed at the team's goal
+    of a larger client base and higher transaction volumes. Writing and macro are both musts.
+
+    Keeps MARKETS' employer-first shape (Kenneth 09-21: don't reverse it without asking).
+    Changes against MARKETS, all using existing approved text:
+      1. Stillman Exchange comes back and leads the second section ("markets": rate decisions,
+         earnings and policy on a weekly deadline). The posting's first duty is a market update,
+         and its first must is writing plus macro. This is the only published macro writing he
+         has. It came off the standing S&T page on Kenneth's 09-21 instruction, so this one-off
+         reverses that for one reader. That's his call.
+      2. The FOMC engine follows at "two". It covers US policy and macro indicators on
+         point-in-time ALFRED data, the US half of "China/US macro indicators ... and policies".
+      3. WOW goes on as "closed" (Kenneth's $3M+, 11-02), directly under Acquisition Network.
+         Payment-processing volume closed and a client pool grown from 61 to 1,100+ are the
+         team's stated goal (client base, transaction volumes) at a student's scale. If Kenneth
+         would rather show "marketing material" than the close, WOW_B["full"] swaps in the
+         outreach-packet bullet.
+      4. Acquisition Network leads on "deep" (diligence, earnings durability, customer
+         concentration), the nearest thing on any page to "client due diligence". Auctus runs
+         full[:2], the founding line plus the outbound engine (decision-maker verification,
+         970+ / 210+): client acquisition. The 8-systems bullet goes.
+      5. Accounts Payable comes back ("short": 70-100 invoices/day, document control). KYC and
+         onboarding are document-control work at volume, and "help manage increased workloads
+         during busy periods" is the invoice cycle.
+      6. Hall Street Fund keeps "markets". Its third bullet (sector views from macro data,
+         defended against committee challenge) is the macro and communication evidence. Point72
+         stays: a four-person team, and Li Auto against BYD / NIO / XPeng is the only
+         China-linked work on any page.
+      7. SKILLS_MKD replaces SKILLS_TECHNICAL. It reselects existing tokens so that macro
+         analysis and thesis writing read first.
+    OFF by default: Alt. Ego, Trading Floor and High Finance Club (no weight for an MKD product
+    reader), plus Primerica. If the fitter reports more than 0.75" of white, add back "hfc"
+    first (`--add hfc`): the ExxonMobil / Pioneer analysis is the "other reports" evidence, and
+    it costs two short lines. If the page overflows instead, cut "shufin" first.
+    NEVER ON THE PAGE: Mandarin. The posting calls it a must. LANGS stays exactly as it is."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Professional Experience")
+    role(r, C.ACQ, C.ACQ_B["deep"])
+    role(r, C.WOW, C.WOW_B["closed"])
+    role(r, C.AUCTUS, C.AUCTUS_B["full"][:2])
+    if "alt" not in drop:
+        role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    if "shufin" not in drop:
+        role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
+    r.section("Extracurricular Activities & Projects")
+    role(r, C.STILLMAN, C.STILLMAN_B["markets"])
+    role(r, C.FOMC, C.FOMC_B["two"])
+    role(r, C.HSF, C.HSF_B["markets"])
+    role(r, C.P72, C.P72_B["short"])
+    if "hfc" not in drop:
+        role(r, C.HFC, C.HFC_B["short"])
+    if "tfloor" not in drop:
+        role(r, C.TFLOOR, C.TFLOOR_B["two"])
+    skills(r, C.SKILLS_MKD)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - MARKETS (Bank of China).docx"))
+
+
+def scotia_ib(pt=FIT_DEFAULT, drop=("alt", "wow", "shufin", "eclub")):
+    """IB page tailored to Scotiabank's 2027 Summer Intern, Investment Banking (New York).
+    Built 2026-11-11, Kenneth 11-11: "create me resumes for each of these job postings"
+    (os/career/postings/2026-11-11/scotiabank-ib-summer-2027.md). The posting describes a
+    generalist IB intern who supports client pitches, builds financial and valuation models,
+    pro-forma statements and comps, sources the data behind them, and prepares client and
+    marketing presentations, with placements across Energy, Technology, Real Estate, Power
+    and Utilities, Infrastructure and M&A groups.
+
+    Keeps BANKING's deal-process shape: Professional Experience, then Extracurricular
+    Activities & Projects, then Leadership. SAME APPROVED TEXT, NEW READ ORDER: every list
+    is an existing content.py list. The one addition is SKILLS_IB, a reorder of tokens that
+    are already on SKILLS_TECHNICAL / SKILLS_PE. Changes against BANKING:
+      1. Acquisition Network still leads as "deep". 300+ targets through CIMs, P&Ls and full
+         statements, plus the sector view, answer "sourcing the data required to perform
+         financial analysis" and "analysis of companies and industries". Its title already
+         says Investment Banking Intern.
+      2. The Unity Executive Assistant seat goes in second (UNITY_MASTER, UNITY_MASTER_B,
+         the MASTER split). It carries the 2 partnership decks for Fortune 100 / Fortune 500
+         companies, which is the page's only employer-side "marketing materials and
+         presentations" fact. Its triage bullet is the posting's "time management ...
+         through prioritization" line almost word for word. Auctus stays FULL, third: its
+         sourcing engine and its real-estate and M&A systems speak to the Real Estate and
+         Technology groups.
+      3. High Finance Club runs its "buyside" list, not "full". ExxonMobil / Pioneer is the
+         Energy and M&A credential BANKING already led with. The second bullet swaps
+         "networking" for financial modeling, pitch-deck construction and presentation
+         delivery, which are the posting's first and last responsibilities.
+      4. PITCHES replaces Point72. Its second bullet IS the Li Auto three-statement / DCF /
+         comps work, so nothing is lost. It adds the STRL pitch (comps, estimates, valuation;
+         Sterling Infrastructure is the Infrastructure group's name) and the GE Vernova pitch
+         (Power and Utilities). That covers "client pitches", "valuation models" and
+         "comparable company analysis" in one entry.
+      5. Leadership adds the Unity Founding Father / President entry under Hall Street Fund
+         (Co-VP, run "short"). The posting asks for "excellent leadership capabilities" and
+         "outstanding achievement in ... extracurricular activities", and BANKING answered
+         that with one officer seat. The chapter is still NOT chartered, and UNITY_LEAD_B
+         already says so.
+      6. SKILLS_IB replaces SKILLS_TECHNICAL. Excel leads, because it is the only tool the
+         posting names ("especially within MS Excel"). Valuation and modeling follow. The
+         accounts payable clause and equity research are dropped. PowerPoint / MS Office is
+         NOT claimed: no page carries it. Add it only if Kenneth states it.
+    OFF by default: WOW Brand, Alt. Ego, Accounts Payable and the Entrepreneurship Club.
+    Primerica, Stillman, Crowe, FOMC and Trading Floor have no `if` block here: no IB group
+    reads them. If the fitter reports white (more than 0.75"), add `wow` back first. Its
+    "master" list ("presenting ... and assessing each business's needs") is the closest
+    approved text to "evaluating and analyzing the financial needs of corporate clients".
+    Then `eclub` (leadership, communication), then `alt` (Technology group)."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Professional Experience")
+    role(r, C.ACQ, C.ACQ_B["deep"])
+    role(r, C.UNITY_MASTER, C.UNITY_MASTER_B)
+    role(r, C.AUCTUS, C.AUCTUS_B["full"])
+    if "wow" not in drop:
+        role(r, C.WOW, C.WOW_B["master"])
+    if "alt" not in drop:
+        role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    if "shufin" not in drop:
+        role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
+    r.section("Extracurricular Activities & Projects")
+    role(r, C.HFC, C.HFC_B["buyside"])
+    role(r, C.PITCHES, C.PITCHES_B)
+    r.section("Leadership")
+    role(r, C.HSF, C.HSF_B["short"])
+    if "unity_lead" not in drop:
+        role(r, C.UNITY_LEAD, C.UNITY_LEAD_B)
+    if "eclub" not in drop:
+        role(r, C.ECLUB, C.ECLUB_B)
+    skills(r, C.SKILLS_IB)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - IB (Scotiabank).docx"))
+
+
+def bnp_gcm(pt=FIT_DEFAULT, drop=("alt", "p72")):
+    """S&T page tailored to BNP Paribas' Global Banking / Global Capital Markets Summer
+    Internship (New York; program year not stated in the paste, the Winter 2028 - Spring 2029
+    grad window implies Summer 2028). Built 2026-11-11, Kenneth 11-11: "create me resumes for
+    each of these job postings". Posting: os/career/postings/2026-11-11/bnp-paribas-gcm-summer-2028.md.
+    Placement is one of three desks: DCM/LCM (bond and loan financing for investment-grade
+    issuers), IG Syndicate (executing bond deals, keeping a running dialogue with the market),
+    or Corporate Sales (helping corporate treasuries hedge rates, FX and commodities, rotating
+    Rates / FX / Commodities). It asks for a strong academic story, analytical and
+    quantitative skill, strong writing, Excel and MS Office, and "a strong and preferably
+    demonstrable interest in Capital Markets".
+
+    Keeps MARKETS' employer-first shape (Kenneth 09-21: don't reverse it without asking).
+    The closest precedent is rbc_conduit (another origination/funding seat that prices off the
+    short end). Same approved text in a new read order. The only addition is SKILLS_GCM, a
+    reselection of tokens already in SKILLS_TECHNICAL / SKILLS_BUYSIDE / SKILLS_FUNDING.
+    Changes against MARKETS:
+      1. WOW goes on as "closed" (Kenneth's $3M+, 11-02), second under Acquisition Network.
+         Payment processing is a treasury / cash-management product. Global Banking sells cash
+         management, and Corporate Sales cross-sells "other treasury and banking products" to
+         the same CFOs. It is the one closed client number on any page.
+      2. Acquisition Network stays "deep" and leads. Earnings durability, customer
+         concentration and full financial statements are the credit read behind an IG
+         bond or loan, which is the DCM/LCM "financial analysis and modeling" line.
+      3. The FOMC engine leads the second section ("two"). Rates is the first Corporate Sales
+         desk, every IG bond prices as a spread to the curve, and benchmarking against the
+         fed funds futures strip is exactly the "demonstrable interest in Capital Markets" ask.
+      4. Stillman Exchange comes BACK ("markets"), directly under Hall Street Fund. The posting
+         asks for "strong writing skills", and Syndicate's job is to "maintain an active
+         dialogue with the market and provide updates to internal and external clients".
+         Weekly research on rate decisions, earnings and policy is the closest thing on any
+         page to that. NOTE: Kenneth took Stillman off MARKETS on 09-21 by direct instruction.
+         This page puts it back for this reader only. It is behind "stillman" and is his call.
+      5. Hall Street Fund runs "markets" (3 bullets): an officer seat, research pitched to a
+         committee, and views defended against challenge. That is "articulate ideas well to
+         clients and colleagues".
+      6. The Trading Floor sim drops to last and runs "two". Its execution seat answers
+         "contributing to trade execution", but that is the narrowest of the three desks.
+      7. SKILLS_GCM leads with Excel (asked for twice) and puts the equity-and-rates line
+         ahead of valuation. M&A accretion/dilution and accounts payable come off.
+    OFF by default: Alt. Ego (a consumer app, no capital-markets reader weight) and Point72.
+    Primerica, Accounts Payable and High Finance Club stay off, as on MARKETS (an all-stock
+    M&A retrospective carries no financing read).
+    If the fitter reports more than 0.75" of white, add back P72 first: a three-statement
+    model, DCF and comps is the DCM "financial analysis and modeling" line. Alt. Ego is
+    second. If the page overflows or sits at the floor, drop "tfloor" first, then "stillman"."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Professional Experience")
+    role(r, C.ACQ, C.ACQ_B["deep"])
+    role(r, C.WOW, C.WOW_B["closed"])
+    role(r, C.AUCTUS, C.AUCTUS_B["short"])
+    if "alt" not in drop:
+        role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    r.section("Extracurricular Activities & Projects")
+    if "fomc" not in drop:
+        role(r, C.FOMC, C.FOMC_B["two"])
+    role(r, C.HSF, C.HSF_B["markets"])
+    if "stillman" not in drop:
+        role(r, C.STILLMAN, C.STILLMAN_B["markets"])
+    if "p72" not in drop:
+        role(r, C.P72, C.P72_B["short"])
+    if "tfloor" not in drop:
+        role(r, C.TFLOOR, C.TFLOOR_B["two"])
+    skills(r, C.SKILLS_GCM)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - CAPITAL MARKETS (BNP Paribas).docx"))
+
+
 # Tailored one-off pages. NOT in VARIANTS, so fit.py's standing seven-page run is
 # unchanged; build one with: py -3 bin/resume/fit_one.py buyside_pe
 TAILORED = dict(buyside_pe=buyside_pe, strategy=strategy, rbc_conduit=rbc_conduit,
                 evercore_isi=evercore_isi,
                 bbva_gtb=bbva_gtb,
-                rbc_gm_2028=rbc_gm_2028)
+                rbc_gm_2028=rbc_gm_2028,
+                trillium=trillium,
+                boc_mkd=boc_mkd,
+                scotia_ib=scotia_ib,
+                bnp_gcm=bnp_gcm)
 
 
 # FINANCE stays. It is no longer the markets page or the banking page, but 20 roles

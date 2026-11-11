@@ -660,6 +660,40 @@ SKILLS_DATA_AI = ("Technical: ", "Python, Postgres/Supabase, Excel; multi-agent 
 # payable, M&A accretion/dilution, AI prompt engineering. Word, PowerPoint and Outlook are NOT
 # claimed (the posting asks; Kenneth has not stated them): add only on his statement.
 SKILLS_RBC_GM = ("Technical: ", "Sector and macro analysis across equity and rates asset classes; equity research and single-name thesis writing; valuation (DCF, comps); three-statement modeling; financial statement analysis; Excel; Python; TypeScript; Node; Postgres.")
+# reselection only, Kenneth 11-11 tailoring
+# SKILLS_TRILLIUM -- added 2026-11-11 (OUTCRY) for the Trillium Trading Equity Trader Intern tailoring.
+# NO NEW CLAIM and NO NEW TOKEN: a pure reorder of SKILLS_FUNDING (same eight items, same words), so
+# it wraps exactly as that line does on the RBC page. Programming leads because Trillium builds its
+# trading technology in-house; TypeScript is evidenced on the same page by TFLOOR_B, Python by FOMC_B.
+# Options, Canadian/OTC equities and any trading-platform name are NOT claimed: none is evidenced.
+SKILLS_TRILLIUM = ("Technical: ", "Python; TypeScript; Excel; sector and macro analysis across equity and rates asset classes; financial statement analysis; three-statement modeling; valuation (DCF, comps); AI prompt engineering and LLM workflow design.")
+# reselection only, Kenneth 11-11 tailoring
+# SKILLS_MKD -- added 2026-11-11 (OUTCRY) for the Bank of China MKD Product Team tailoring. NO NEW
+# CLAIM: every item is lifted verbatim from SKILLS_BUYSIDE, SKILLS_TECHNICAL or SKILLS_FUNDING and
+# reordered so the posting's two musts, macro knowledge and writing, read first. Three-statement
+# modeling and M&A accretion/dilution are dropped (no MKD reader weight). The accounts payable
+# clause is kept because the Accounts Payable entry is on this page. Mandarin is NOT a skill here
+# and NOT on LANGS: the posting says it is a must, and nothing on file says he speaks it.
+SKILLS_MKD = ("Technical: ", "Sector and macro analysis across equity and rates asset classes; equity research and single-name thesis writing; financial statement analysis; valuation (DCF, comps); accounts payable (Banner Finance, Unimarket); Excel; Python; AI prompt engineering and LLM workflow design.")
+# reselection only, Kenneth 11-11 tailoring
+# SKILLS_IB -- added 2026-11-11 (OUTCRY) for the Scotiabank IB tailoring (scotia_ib). NO NEW CLAIM:
+# every item is lifted verbatim from SKILLS_TECHNICAL / SKILLS_PE and only reordered. Excel leads
+# because it is the one tool the posting names ("Strong knowledge of Microsoft Office especially
+# within MS Excel"); valuation and modeling follow, matching its valuation-model / comps asks.
+# Dropped for this reader: accounts payable (AP is off the page) and equity research (sell-side
+# IB, and the pitches entry already carries it). PowerPoint / MS Office is still NOT claimed (see
+# the SKILLS_PE note): add it only if Kenneth states it. Shorter than SKILLS_PE, so it cannot
+# cost a wrap line.
+SKILLS_IB = ("Technical: ", "Excel; valuation (DCF, comps, precedent transactions); three-statement modeling; financial statement analysis; M&A accretion/dilution; Python; AI prompt engineering and LLM workflow design.")
+# reselection only, Kenneth 11-11 tailoring
+# SKILLS_GCM -- added 2026-11-11 (OUTCRY) for the BNP Paribas Global Capital Markets tailoring.
+# NO NEW CLAIM: every item is lifted verbatim from SKILLS_TECHNICAL / SKILLS_BUYSIDE and only
+# reordered. Excel leads because the posting asks for it twice ("Excel skills preferred", MS Office);
+# the equity-and-rates line moves ahead of valuation because Rates is the first Corporate Sales desk.
+# Dropped for this reader: M&A accretion/dilution and accounts payable. Word and PowerPoint are
+# still NOT claimed (see the SKILLS_PE note): add them only if Kenneth states them. FX and
+# commodities are NOT claimed -- no evidence exists for either.
+SKILLS_GCM = ("Technical: ", "Excel; financial statement analysis; three-statement modeling; sector and macro analysis across equity and rates asset classes; valuation (DCF, comps, precedent transactions); Python; AI prompt engineering and LLM workflow design.")
 # FORAGE TRIMMED 4 -> 2, 2026-09-21 (Kenneth: weight everything, keep what separates
 # him). Nothing here is a credential a reader competes for -- Forage programs are free,
 # open to anyone, and take an afternoon, so a list of four reads as volume, and volume

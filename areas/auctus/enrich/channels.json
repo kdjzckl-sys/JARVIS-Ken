@@ -567,8 +567,8 @@
       "last_run": "2026-08-28"
     },
     "ed-ryan-real-estate-group": {
-      "attempts": 1,
-      "last_run": "2026-09-01",
+      "attempts": 2,
+      "last_run": "2026-11-11",
       "channels": {
         "social": {
           "value": "https://www.linkedin.com/in/paige-ryan-527110189/",
@@ -577,6 +577,17 @@
           "sources": [
             "https://www.linkedin.com/in/paige-ryan-527110189/"
           ]
+        },
+        "email": {
+          "value": "eryan@edryanrealestategroup.com",
+          "confidence": "verified",
+          "method": "Printed on firm homepage/contact block beside Edmond P. Ryan, Licensed NYS Real Estate Broker",
+          "sources": [
+            "https://edryanrealestategroup.com/"
+          ],
+          "person": "Edmond P. Ryan, Licensed NYS Real Estate Broker (firm principal)",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
         }
       },
       "not_found": [
@@ -3416,6 +3427,430 @@
         }
       },
       "last_run": "2026-11-11"
-    }
-  }
-}
+    },
+    "archer-greiner-pc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "ksherlock@archerlaw.com",
+          "confidence": "verified",
+          "method": "Kate A. Sherlock, Partner, own firm profile page contact link (address base64-encoded in page, decodes to this); also printed on Archer publications",
+          "sources": [
+            "https://www.archerlaw.com/en/people/kate-a-sherlock"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "cuddy-feder-llp": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "agioffre@cuddyfeder.com",
+          "confidence": "verified",
+          "method": "listed directly beneath heading Anthony B. Gioffre III on firm bio page",
+          "sources": [
+            "https://cuddyfeder.com/?p=162"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "core-real-estate": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "sosher@corenyc.com",
+          "confidence": "verified",
+          "method": "Decoded Cloudflare-protected email in contact section of Shaun Osher, Founder & CEO agent page on firm site",
+          "sources": [
+            "https://corenyc.com/agent/shaun-osher"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "falcon-rappaport-berkman-llp": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "cwarren@frblaw.com",
+          "confidence": "verified",
+          "method": "Christopher D. Warren, Partner, contact details and mailto on own firm profile",
+          "sources": [
+            "https://frblaw.com/professionals/christopher-d-warren/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "sax-advisory-group": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "jdamiano@saxadvisorygroup.com",
+          "confidence": "verified",
+          "method": "Joseph Damiano profile on TAG Alliances member directory (firm: Sax Advisory Group); domain is the firm's current domain",
+          "sources": [
+            "https://www.tagalliances.com/component/mtree/accountant-profiles/12660-damiano-joseph"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "mns-real-estate": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "asb@mns.com",
+          "confidence": "verified",
+          "method": "mailto link beside Andrew Barrocas CEO title, and bio text 'Contact him at asb@mns.com'",
+          "sources": [
+            "https://www.mns.com/team"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "highline-residential": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "bilal@hlresidential.com",
+          "confidence": "verified",
+          "method": "Bilal Khan, President / Broker, team card mail link (Cloudflare-protected, decoded) on firm team page",
+          "sources": [
+            "https://www.hlres.com/team"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "coastal-title-agency-inc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "rfa@coastaltitleagency.com",
+          "confidence": "verified",
+          "method": "Listed under 'Robert F. Agel, Ext 14, President/Senior Title Officer' on firm contact page",
+          "sources": [
+            "https://coastaltitleagency.com/contact.html"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "mortgage-xpress-llc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "paris@mtgxpress.com",
+          "confidence": "verified",
+          "method": "Site's staff data lists PARIS PETRITSIS III, Co-Owner, emailAddress paris@mtgxpress.com (also emailAlt on company record)",
+          "sources": [
+            "https://www.mtgxpress.com/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "title-agency-of-new-jersey-inc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "patrick@taofnj.net",
+          "confidence": "verified",
+          "method": "Our Team: 'Email Patrick' mailto link under Patrick Santosuosso, President and Senior Title Officer",
+          "sources": [
+            "https://www.taofnj.net/about/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "thalle-industries-inc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "glennjpacc@thalleindustries.com",
+          "confidence": "verified",
+          "method": "Contact mailto link under 'Glenn Pacchiana, President / CEO' on company page",
+          "sources": [
+            "https://thalleindustries.com/about-thalle-industries/company/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "investment-title": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "briant@investmenttitle.com",
+          "confidence": "verified",
+          "method": "email icon on Brian Teel's own contact page on firm site",
+          "sources": [
+            "https://investmenttitle.com/contact/brian-teel/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "on-track-realty": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "sanjeev@ontrackrealty.com",
+          "confidence": "verified",
+          "method": "published on firm homepage as accessibility contact; local part is DM's first name; Sanjeev Aneja is principal and sahil@ is a different person",
+          "sources": [
+            "https://www.ontrackrealty.com"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "brightwire-loans-llc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "todd@brightwireloans.com",
+          "confidence": "verified",
+          "method": "mailto link in Todd Harrington, President bio block on About Us page",
+          "sources": [
+            "https://brightwireloans.com/AboutUs"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "giner-realty-giner-real-estate-inc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "peter@ginerrealty.com",
+          "confidence": "verified",
+          "method": "Firm's published contact email in homepage structured data (RealEstateAgent schema); local part is owner Peter T. Giner Jr.'s first name; firm is owner-led",
+          "sources": [
+            "https://ginerrealty.com/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "allied-title-llc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "mtyoung@allied-title.com",
+          "confidence": "verified",
+          "method": "listed 'Mark Young, Title: President, Email:' on firm Meet Our Staff page",
+          "sources": [
+            "https://www.allied-title.com/why-allied-title/meet-our-staff/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "dwell-realty-corp": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "miriam@dwellrealtynj.com",
+          "confidence": "verified",
+          "method": "published as the contact email in the site contact block (Cloudflare-protected, decoded); local part is the first name of Miriam Lebovits, Broker of Record, the only Miriam on the team page",
+          "sources": [
+            "https://www.dwellrealtynj.com/team"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "kika-abstract-llc": {
+      "attempts": 3,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "blue-island-homes": {
+      "attempts": 2,
+      "channels": {
+        "email": {
+          "value": "jennie@blueislandhomesny.com",
+          "confidence": "verified",
+          "method": "Same sponsored profile: 'or Jennie at jennie@blueislandhomesny.com'",
+          "sources": [
+            "https://behindthehedges.com/blue-island-homes-real-estate-long-island"
+          ],
+          "person": "Jennie Katz, President/co-founder",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "exit-realty-lucky-associates": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "luis.nogueira@luckyrealty.com",
+          "confidence": "verified",
+          "method": "'Email Me' mailto link on Luis Nogueira's profile block of firm Our Team page (Broker of Record & CEO)",
+          "sources": [
+            "https://www.luckyrealty.com/our-team"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "southern-united-title-agency-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "salem-oak-title-agency-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "myny-real-estate": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "unify-real-estate-team": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "accord-real-estate-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "sterling-property-solutions": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "invictus-management": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "stevens-property-management": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "hudson-premium-realty": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "premier-homes": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "central-property-realtors": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "fox-and-foxx-realty-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "inspiria-outdoor-advertising": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "oxford-title-services-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "commonwealth-title-monmouth-agency-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "tower-management-service-lp": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "
