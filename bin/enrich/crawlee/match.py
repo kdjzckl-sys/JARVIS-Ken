@@ -34,6 +34,7 @@ from seeds import ROLE  # noqa: E402
 FREE = {"gmail.com", "yahoo.com", "aol.com", "outlook.com", "hotmail.com", "icloud.com", "msn.com",
         "verizon.net", "optonline.net", "comcast.net", "me.com", "live.com", "att.net", "optimum.net"}
 SUFFIX = {"jr", "sr", "ii", "iii", "iv", "esq", "cfa", "asa", "cpa", "mba", "dr", "phd", "md", "ctp", "cpm", "gri", "crs", "abr"}
+GENERIC_SUFFIX = {"realestate", "realty", "homes", "group", "re", "nj", "ny", "broker", "team", "sells", "sold", "law", "cpa", "esq"}
 STOP = {"inc", "llc", "the", "group", "realty", "real", "estate", "co", "company", "corp", "agency", "and",
         "of", "properties", "property", "management", "llp", "pc", "partners", "associates"}
 
@@ -66,9 +67,21 @@ def rule_for(email: str, ctx: str, via: str, firsts, lasts, firm_tokens):
     c = fold(ctx or "")
     if not L or ROLE.match(local) or ROLE.match(L):
         return None
+    if not re.match(r"[a-z]", local.lower()):
+        return None  # text extraction glued a phone number onto it; the address is not trustworthy
     for last in lasts:
         if len(last) >= 4 and last in L:
-            return "name"
+            # The part before the surname must be THIS person's first name or initial (+ middle
+            # initial). In family firms the surname alone matches relatives: johnddefelice@ is
+            # not Carol DeFelice, darline.tafur@ is not Fernando Tafur.
+            i = L.find(last)
+            pre, suf = L[:i], L[i + len(last):]
+            pre_ok = pre == "" or any(pre in (f, f[0]) or (len(pre) == len(f) + 1 and pre.startswith(f))
+                                      or (len(pre) == 2 and pre[0] == f[0]) for f in firsts)
+            suf_ok = suf == "" or bool(pre) or any(suf in (f, f[0]) for f in firsts) or suf in GENERIC_SUFFIX
+            if pre_ok and suf_ok:
+                return "name"
+            continue
         if len(last) == 3 and any(L in (f[0] + last, f + last, last + f[0]) for f in firsts):
             return "name"
     for f in firsts:

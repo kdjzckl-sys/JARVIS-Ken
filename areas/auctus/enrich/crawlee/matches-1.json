@@ -1,0 +1,119 @@
+[
+ {
+  "lead_id": "the-modlin-group",
+  "title": "The Modlin Group",
+  "dm": "Adam Modlin",
+  "email": "adam@modlingroup.com",
+  "page": "https://www.modlingroup.com/",
+  "via": "mailto",
+  "rule": "first+ctx"
+ },
+ {
+  "lead_id": "kleier-residential",
+  "title": "Kleier Residential",
+  "dm": "Michele Kleier",
+  "email": "kleier@kleiers.com",
+  "page": "https://www.kleiers.com/",
+  "via": "text",
+  "rule": "name"
+ },
+ {
+  "lead_id": "mirador-real-estate",
+  "title": "Mirador Real Estate",
+  "dm": "Karla Saladino",
+  "email": "k.saladino@miradorny.com",
+  "page": "https://miradorrealestate.com/agents/karla-saladino",
+  "via": "cloudflare",
+  "rule": "name"
+ },
+ {
+  "lead_id": "glen-kelly-real-estate-llc",
+  "title": "Glen Kelly Real Estate LLC",
+  "dm": "Glen Kelly",
+  "email": "glenkellyrealestate@aol.com",
+  "page": "https://www.glenkelly.com/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "defelice-realty-group-llc",
+  "title": "DeFelice Realty Group LLC",
+  "dm": "Carol DeFelice",
+  "email": "carol@defelicerealtygroup.com",
+  "page": "https://defelicerealtygroup.com/ocean-county/four-season-lakewood/",
+  "via": "cloudflare",
+  "rule": "first+ctx"
+ },
+ {
+  "lead_id": "atlantic-coast-abstract-company-inc",
+  "title": "Atlantic Coast Abstract Company Inc",
+  "dm": "Paul Hourihan",
+  "email": "paulhourihan@atlanticcoastabstract.com",
+  "page": "https://www.atlanticcoastabstract.com/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "russo-real-estate",
+  "title": "Russo Real Estate",
+  "dm": "Robert A. Russo",
+  "email": "rrusso@russorealestate.com",
+  "page": "https://www.russorealestate.com/agents/robert-a-russo/",
+  "via": "html",
+  "rule": "name"
+ },
+ {
+  "lead_id": "costanza-realtors-inc",
+  "title": "Costanza Realtors Inc",
+  "dm": "Ben Costanza",
+  "email": "costanzarealestate@gmail.com",
+  "page": "https://www.costanzarealtors.com/",
+  "via": "html",
+  "rule": "name"
+ },
+ {
+  "lead_id": "triumph-group-real-estate",
+  "title": "Triumph Group Real Estate",
+  "dm": "Mohamed Eisa",
+  "email": "eisa@triumphbrokerage.com",
+  "page": "https://www.triumphbrokerage.com/agents/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "donovan-realty-development-inc",
+  "title": "Donovan Realty & Development Inc",
+  "dm": "Thomas Donovan",
+  "email": "tdonovan@donovanrealtygroup.com",
+  "page": "https://donovanrealtygroup.com/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "twill-realty-llc",
+  "title": "Twill Realty LLC",
+  "dm": "George Twill",
+  "email": "gtwill@twillrealty.com",
+  "page": "https://twillrealty.com/",
+  "via": "mailto",
+  "rule": "name"
+ },
+ {
+  "lead_id": "all-ways-lending",
+  "title": "All Ways Lending",
+  "dm": "Ryan Murray",
+  "email": "ryanmurray30@gmail.com",
+  "page": "https://www.allwayslending.com/",
+  "via": "html",
+  "rule": "name"
+ },
+ {
+  "lead_id": "century-21-viewpoint-realty",
+  "title": "Century 21 Viewpoint Realty",
+  "dm": "Carla Von Byrden",
+  "email": "carla@portliberte.com",
+  "page": "https://www.portliberte.com/",
+  "via": "mailto",
+  "rule": "first+ctx"
+ }
+]

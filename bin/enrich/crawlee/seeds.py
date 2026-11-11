@@ -28,7 +28,8 @@ ROLE = re.compile(r"^(info|office|sales|contact|hello|admin|hiring|success|team|
                   r"appointments?|book|booking|schedule|customerservice|cs|leads|development|letsmeet)$", re.I)
 EMAIL = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$")
 TEMPLATE = re.compile(r"(firstname|lastname|first[._]?last|firstinitial|\{|\[|example\.com)", re.I)
-NOT_A_PERSON = re.compile(r"^\(?no dm|^owner$|^office manager|^principal$|team$|^the |^\d|identified", re.I)
+NOT_A_PERSON = re.compile(r"^\(?no dm|^owner$|^office manager|^principal$|team$|^the |^\d|identified|"
+                          r"^(vp|svp|evp|director|manager|head|chief|president|ceo|coo|cfo)\b", re.I)
 AWARENESS = re.compile(r"AWARENESS", re.I)
 HOST_OK = re.compile(r"https://[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,24}")
 

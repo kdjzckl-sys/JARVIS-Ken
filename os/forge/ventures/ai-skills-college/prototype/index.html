@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Build Your Path (prototype)</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] } } } };
+</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/framer-motion@10.18.0/dist/framer-motion.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+<style> body { background: #08070c; } </style>
+</head>
+<body class="text-zinc-100 antialiased">
+<div id="root"></div>
+<script>
+  Babel.registerPreset('tsx', { presets: [[Babel.availablePresets['typescript'], { allExtensions: true, isTSX: true }]] });
+</script>
+<script type="text/babel" data-presets="tsx,react">
+const { useState } = React;
+const { motion, AnimatePresence } = (window as any).Motion;
+
+// Sample paths only. The curriculum hasn't been designed; these show the shape of the moment.
+const PATHS: Record<string, { emoji: string; stages: string[] }> = {
+  'Music production': { emoji: '🎧', stages: ['Produce a 3-track EP with AI-assisted mixing and stems', 'Score a 60-second short for a sample brief', 'Build and run a release plan for your own track', 'Portfolio review + job placement'] },
+  'Film & video': { emoji: '🎬', stages: ['Shoot and cut a 60-second short with AI-assisted editing', 'Storyboard and pre-visualize a scene with image models', 'Deliver a sample client spot on a deadline', 'Portfolio reel + job placement'] },
+  'Game design': { emoji: '🎮', stages: ['Ship a one-level game with an AI coding copilot', 'Design characters and assets with generative tools', 'Playtest with strangers and iterate twice', 'Portfolio build + job placement'] },
+  'Fashion': { emoji: '🧵', stages: ['Design a 5-piece capsule with AI moodboards', 'Prototype one piece and shoot the lookbook', 'Run a sample drop: pricing, page, launch', 'Portfolio review + job placement'] },
+  'Sports media': { emoji: '🏀', stages: ['Cut a highlight package with AI clipping tools', 'Build a stats-driven story from public data', 'Run a sample team account for two weeks', 'Portfolio reel + job placement'] },
+  'Visual design': { emoji: '🎨', stages: ['Build a brand identity with AI-assisted exploration', 'Design a full app screen set from a sample brief', 'Present and defend it to a mock client', 'Portfolio review + job placement'] },
+  'Writing & stories': { emoji: '✍️', stages: ['Write and publish a 6-part serialized story', 'Adapt it into a script with an AI writing partner', 'Pitch it in 90 seconds to a mock panel', 'Portfolio review + job placement'] },
+  'Content creation': { emoji: '📱', stages: ['Launch a channel and post 20 pieces with AI workflows', 'Read your analytics and cut what doesn\'t work', 'Deliver a sample brand deal end to end', 'Portfolio review + job placement'] },
+};
+
+function Illus() {
+  return <span className="ml-1 align-middle rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-zinc-400">illustrative</span>;
+}
+
+function Placeholder({ label }: { label: string }) {
+  return (
+    <span className="inline-block rounded-md border border-dashed border-amber-500/50 bg-amber-500/5 px-2 py-0.5 text-sm text-amber-300">
+      PLACEHOLDER · {label}
+    </span>
+  );
+}
+
+function Pick({ onBuild }: { onBuild: (picks: string[]) => void }) {
+  const [picks, setPicks] = useState<string[]>([]);
+  const toggle = (k: string) =>
+    setPicks((p) => (p.includes(k) ? p.filter((x) => x !== k) : p.length < 2 ? [...p, k] : [p[1], k]));
+
+  return (
+    <motion.div key="pick" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.35 }}>
+      <div className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300/80">No federal aid · no student debt · you choose</div>
+      <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+        What do you actually <span className="bg-gradient-to-r from-violet-300 to-cyan-300 bg-clip-text text-transparent">want to make?</span>
+      </h1>
+      <p className="mt-3 max-w-xl text-zinc-400">Pick up to two. We build your path around it: skills that matter in the age of AI, learned by making real things, not sitting through lectures.</p>
+
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {Object.entries(PATHS).map(([k, v]) => {
+          const on = picks.includes(k);
+          return (
+            <motion.button key={k} whileTap={{ scale: 0.96 }} whileHover={{ y: -2 }} onClick={() => toggle(k)}
+              className={`rounded-2xl border p-4 text-left transition ${on ? 'border-violet-400 bg-violet-500/15 shadow-[0_0_30px_-8px_rgba(167,139,250,0.6)]' : 'border-zinc-800 bg-zinc-900/60 hover:border-zinc-700'}`}>
+              <div className="text-2xl">{v.emoji}</div>
+              <div className="mt-2 text-sm font-medium">{k}</div>
+            </motion.button>
+          );
+        })}
+      </div>
+
+      <motion.button whileTap={{ scale: 0.98 }} disabled={picks.length === 0} onClick={() => onBuild(picks)}
+        className="mt-8 w-full rounded-2xl bg-gradient-to-r from-violet-400 to-cyan-300 py-4 text-lg font-semibold text-zinc-950 transition disabled:cursor-not-allowed disabled:from-zinc-800 disabled:to-zinc-800 disabled:text-zinc-500">
+        {picks.length ? `Build my path → ${picks.join(' + ')}` : 'Pick at least one'}
+      </motion.button>
+    </motion.div>
+  );
+}
+
+function Path({ picks, onReset }: { picks: string[]; onReset: () => void }) {
+  const main = picks[0];
+  const stages = PATHS[main].stages.map((s, i) =>
+    i === 2 && picks[1] ? `${s} (with a ${picks[1].toLowerCase()} angle)` : s);
+
+  return (
+    <motion.div key="path" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
+      <div className="text-xs font-medium uppercase tracking-[0.2em] text-cyan-300/80">Your path · sample <Illus /></div>
+      <h2 className="mt-3 text-3xl font-semibold tracking-tight">{PATHS[main].emoji} {picks.join(' + ')}</h2>
+      <p className="mt-1 text-sm text-zinc-500">Sample stages only. The curriculum hasn't been designed yet.</p>
+
+      <ol className="mt-6 space-y-3">
+        {stages.map((s, i) => (
+          <motion.li key={i} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.12 * i + 0.1 }}
+            className="flex items-start gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-500/20 text-sm font-semibold text-violet-200">{i + 1}</div>
+            <div>
+              <div className="text-[15px] font-medium">{s}</div>
+              <div className="mt-0.5 text-xs text-zinc-500">You make something you keep · length <Placeholder label="not set" /></div>
+            </div>
+          </motion.li>
+        ))}
+      </ol>
+
+      <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.65 }}
+        className="mt-6 rounded-2xl border border-cyan-400/30 bg-gradient-to-br from-cyan-400/10 via-violet-500/10 to-transparent p-5">
+        <div className="text-[11px] uppercase tracking-wider text-cyan-200/80">The outcome</div>
+        <div className="mt-1 text-xl font-semibold">A guaranteed job in {main.toLowerCase()}</div>
+        <div className="mt-2 text-sm text-zinc-400">What backs this guarantee: <Placeholder label="not decided (employer partners, a refund, or something else)" /></div>
+      </motion.div>
+
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
+          <div className="text-[11px] uppercase tracking-wider text-zinc-500">Federal loans</div>
+          <div className="mt-1.5 font-medium">None. The school takes no federal aid.</div>
+        </div>
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
+          <div className="text-[11px] uppercase tracking-wider text-zinc-500">Who pays · tuition</div>
+          <div className="mt-1.5 font-medium">You or your parents</div>
+          <div className="mt-1"><Placeholder label="price not set" /></div>
+        </div>
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
+          <div className="text-[11px] uppercase tracking-wider text-zinc-500">Format · accreditation</div>
+          <div className="mt-1"><Placeholder label="not decided" /></div>
+        </div>
+      </div>
+
+      <button onClick={onReset} className="mt-6 text-sm text-zinc-400 underline-offset-4 hover:text-zinc-200 hover:underline">← Pick again</button>
+    </motion.div>
+  );
+}
+
+function App() {
+  const [picks, setPicks] = useState<string[] | null>(null);
+  return (
+    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.12),transparent_60%)]">
+      <div className="border-b border-amber-500/20 bg-amber-500/[0.06] px-4 py-2 text-center text-xs text-amber-200/90">
+        Prototype for the Pitch Council · sample content · every number is illustrative · nothing leaves this page
+      </div>
+      <main className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+        <AnimatePresence mode="wait">
+          {picks
+            ? <Path key="p" picks={picks} onReset={() => setPicks(null)} />
+            : <Pick key="k" onBuild={setPicks} />}
+        </AnimatePresence>
+      </main>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')!).render(<App />);
+</script>
+</body>
+</html>

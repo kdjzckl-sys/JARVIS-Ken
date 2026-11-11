@@ -11,7 +11,7 @@ Drafted 2026-11-05 by OUTCRY. Kenneth sends it himself from SHU Outlook. **Do no
 
 ---
 
-**Subject:** Nasdaq visit: student application (closes Fri, Nov 13)
+**Subject:** Nasdaq visit: student application (closes Tue, Nov 17)
 
 Hi all,
 
@@ -21,7 +21,7 @@ Seats are limited, so we're filling them through a short application instead of 
 
 https://forms.office.com/Pages/ResponsePage.aspx?id=InzwUbdT30S5fKEyYdcQdR2ePvdN5_pAivxt8WG-2ZFUMVZNNVc5RkQ5OU5TNlhYQjREREwxUjRIWC4u
 
-It takes about 15 minutes and needs a resume, which we'll use only to pick the group. There are no interviews. Applications close Friday, November 13 at 11:59 p.m., and everyone hears back by Monday, November 16.
+It takes about 15 minutes and needs a resume, which we'll use only to pick the group. There are no interviews. Applications close Tuesday, November 17 at 11:59 p.m., and everyone hears back by Friday, November 20.
 
 Thanks,
 Kenneth

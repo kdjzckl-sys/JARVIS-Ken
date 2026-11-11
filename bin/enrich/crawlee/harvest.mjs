@@ -37,7 +37,7 @@ const bare = (h) => h.toLowerCase().replace(/^www\./, '');
 const clean = (e) => e.toLowerCase().replace(/^mailto:/, '').replace(/[.,;:]+$/, '').trim();
 
 const crawler = new CheerioCrawler({
-  maxConcurrency: 5,
+  maxConcurrency: 8,
   maxRequestsPerMinute: 240,
   maxRequestRetries: 1,
   requestHandlerTimeoutSecs: 25,
@@ -109,7 +109,7 @@ const crawler = new CheerioCrawler({
   failedRequestHandler({ request }, err) {
     emit({ type: 'fail', lead_id: request.userData.lead_id, url: request.url, error: String(err && err.message || err).slice(0, 160) });
   },
-}, new Configuration({ persistStorage: false, memoryMbytes: 350 }));
+}, new Configuration({ persistStorage: false, memoryMbytes: 800 }));
 
 const start = [];
 for (const s of seeds) {
