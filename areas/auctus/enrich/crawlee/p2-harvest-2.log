@@ -76,3 +76,30 @@
     at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"sMnJjHEqndZ5SoO","url":"https://www.thetrompetergroup.com/contact","method":"GET","uniqueKey":"the-trompeter-group-at-serhant|https://www.thetrompetergroup.com/contact"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/contact-us
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND www.thetrompetergroup.com
+[90m {"id":"ppQxJdJ1NjEGrJe","url":"https://www.thetrompetergroup.com/contact-us","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://sloanesquarenyc.com/contact served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"VnxlGdrEpXGGP5R","url":"https://sloanesquarenyc.com/contact","method":"GET","uniqueKey":"sloane-square-nyc|https://sloanesquarenyc.com/contact"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/contact-us
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND www.thetrompetergroup.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"ppQxJdJ1NjEGrJe","url":"https://www.thetrompetergroup.com/contact-us","method":"GET","uniqueKey":"the-trompeter-group-at-serhant|https://www.thetrompetergroup.com/contact-us"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/about
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND www.thetrompetergroup.com
+[90m {"id":"xLKjXZnG30HOcf9","url":"https://www.thetrompetergroup.com/about","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.thetrompetergroup.com/about
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND www.thetrompetergroup.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"xLKjXZnG30HOcf9","url":"https://www.thetrompetergroup.com/about","method":"GET","uniqueKey":"the-trompeter-group-at-serhant|https://www.thetrompetergroup.com/about"}[39m

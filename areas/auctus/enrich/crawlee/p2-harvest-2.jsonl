@@ -114,3 +114,92 @@
 {"type":"email","lead_id":"shamco-management-shamah-properties","email":"info@shamcomanagement.com","url":"https://shamcomanagement.com/agents","via":"cloudflare","ctx":" Info "}
 {"type":"email","lead_id":"shamco-management-shamah-properties","email":"rentals@shamcomanagement.com","url":"https://shamcomanagement.com/agents","via":"cloudflare","ctx":" Rentals "}
 {"type":"email","lead_id":"shamco-management-shamah-properties","email":"manage@shamcomanagement.com","url":"https://shamcomanagement.com/agents","via":"cloudflare","ctx":" Management "}
+{"type":"page","lead_id":"greenway-mortgage","url":"https://greenwaymortgage.com/staff","depth":1}
+{"type":"page","lead_id":"mile-square-property-management","url":"https://www.milesquarepm.com/agents","depth":1}
+{"type":"page","lead_id":"hudson-view-realty","url":"https://hudsonviewrealty.com/our-agents","depth":1}
+{"type":"page","lead_id":"value-companies","url":"https://www.valuecompanies.com/contact-us","depth":1}
+{"type":"page","lead_id":"sjp-properties","url":"https://sjpproperties.com/our-team","depth":1}
+{"type":"email","lead_id":"sjp-properties","email":"info@sjpproperties.com","url":"https://sjpproperties.com/our-team","via":"mailto","ctx":" info@sjpproperties.com "}
+{"type":"page","lead_id":"lumsden-mccormick-lumsden-mccormick-llp","url":"https://lumsdencpa.com/contact-us/","depth":1}
+{"type":"fail","lead_id":"sloane-square-nyc","url":"https://sloanesquarenyc.com/contact","error":"Resource https://sloanesquarenyc.com/contact served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml,"}
+{"type":"page","lead_id":"olshan-realty","url":"https://olshan.com/","depth":0}
+{"type":"page","lead_id":"mortgage-world-bankers","url":"https://steinwaystreet.org/about","depth":1}
+{"type":"email","lead_id":"mortgage-world-bankers","email":"info@steinwaystreet.org","url":"https://steinwaystreet.org/about","via":"text","ctx":"mail Address * Cancel 404 Home Error 404 44 Ooops, Ghost HERE The page you are looking for might have been removed or is temporarily unavailable.... 25-69 38th Street Astoria, NY 11103 (718) 721-8252 info@steinwaystreet.org Quick LinksShopping Our Neighborhood Business Resources Real Estate Events & NewsPrivacy Policy & Accessibility {\"prefetch\":[{\"source\":\"document\",\"where\":{\"and\":[{\"href_matches\":\"/*\"},{\"not\":{\"href_m"}
+{"type":"page","lead_id":"the-sutherlin-group","url":"https://sutherlingroup.com/agents","depth":1}
+{"type":"email","lead_id":"the-sutherlin-group","email":"diana@sutherlingroup.com","url":"https://sutherlingroup.com/agents","via":"cloudflare","ctx":" Email [email protected] "}
+{"type":"page","lead_id":"greenway-mortgage","url":"https://greenwaymortgage.com/about-us","depth":1}
+{"type":"page","lead_id":"mile-square-property-management","url":"https://www.milesquarepm.com/our-agents","depth":1}
+{"type":"page","lead_id":"hudson-view-realty","url":"https://hudsonviewrealty.com/staff","depth":1}
+{"type":"page","lead_id":"living-new-york","url":"https://www.livingny.com/","depth":0}
+{"type":"page","lead_id":"advance-realty","url":"https://advancere.com/our-team","depth":1}
+{"type":"page","lead_id":"mortgage-world-bankers","url":"https://steinwaystreet.org/about-us/","depth":1}
+{"type":"email","lead_id":"mortgage-world-bankers","email":"info@steinwaystreet.org","url":"https://steinwaystreet.org/about-us/","via":"text","ctx":", eyewear, hardware, to clothing and shoes for every age group and taste can be found within these five blocks for the ultimate shopping experience. 25-69 38th Street Astoria, NY 11103 (718) 721-8252 info@steinwaystreet.org Quick LinksShopping Our Neighborhood Business Resources Real Estate Events & NewsPrivacy Policy & Accessibility {\"prefetch\":[{\"source\":\"document\",\"where\":{\"and\":[{\"href_matches\":\"/*\"},{\"not\":{\"href_m"}
+{"type":"fail","lead_id":"the-trompeter-group-at-serhant","url":"https://www.thetrompetergroup.com/contact-us","error":"getaddrinfo ENOTFOUND www.thetrompetergroup.com"}
+{"type":"page","lead_id":"sjp-properties","url":"https://sjpproperties.com/agents","depth":1}
+{"type":"email","lead_id":"sjp-properties","email":"info@sjpproperties.com","url":"https://sjpproperties.com/agents","via":"mailto","ctx":" info@sjpproperties.com "}
+{"type":"page","lead_id":"new-heights-realty","url":"https://newheightsrealty.com/","depth":0}
+{"type":"page","lead_id":"advance-realty","url":"https://advancere.com/agents","depth":1}
+{"type":"page","lead_id":"town-title-agency","url":"https://towntitle.us/about-us/","depth":1}
+{"type":"email","lead_id":"town-title-agency","email":"mailbox@towntitle.us","url":"https://towntitle.us/about-us/","via":"mailto","ctx":"Ph: 201.996.1099 Fax: 201.996.1095 Email: mailbox@towntitle.us"}
+{"type":"page","lead_id":"the-sutherlin-group","url":"https://sutherlingroup.com/team","depth":1}
+{"type":"email","lead_id":"the-sutherlin-group","email":"diana@sutherlingroup.com","url":"https://sutherlingroup.com/team","via":"cloudflare","ctx":" Email [email protected] "}
+{"type":"email","lead_id":"the-sutherlin-group","email":"josie@sutherlingroup.com","url":"https://sutherlingroup.com/team","via":"html","ctx":""}
+{"type":"email","lead_id":"the-sutherlin-group","email":"kelly@sutherlingroup.com","url":"https://sutherlingroup.com/team","via":"html","ctx":""}
+{"type":"email","lead_id":"the-sutherlin-group","email":"john@sutherlingroup.com","url":"https://sutherlingroup.com/team","via":"html","ctx":""}
+{"type":"email","lead_id":"the-sutherlin-group","email":"david@sutherlingroup.com","url":"https://sutherlingroup.com/team","via":"html","ctx":""}
+{"type":"email","lead_id":"the-sutherlin-group","email":"amber@sutherlingroup.com","url":"https://sutherlingroup.com/team","via":"html","ctx":""}
+{"type":"email","lead_id":"the-sutherlin-group","email":"amberzhang@sutherlingroup.com","url":"https://sutherlingroup.com/team","via":"html","ctx":""}
+{"type":"page","lead_id":"shamco-management-shamah-properties","url":"https://shamcomanagement.com/about","depth":1}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"info@shamcomanagement.com","url":"https://shamcomanagement.com/about","via":"cloudflare","ctx":" Info "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"rentals@shamcomanagement.com","url":"https://shamcomanagement.com/about","via":"cloudflare","ctx":" Rentals "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"manage@shamcomanagement.com","url":"https://shamcomanagement.com/about","via":"cloudflare","ctx":" Management "}
+{"type":"page","lead_id":"hudson-view-realty","url":"https://hudsonviewrealty.com/meet-the-team","depth":1}
+{"type":"page","lead_id":"mile-square-property-management","url":"https://www.milesquarepm.com/staff","depth":1}
+{"type":"page","lead_id":"shamco-management-shamah-properties","url":"https://shamcomanagement.com/about-us","depth":1}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"info@shamcomanagement.com","url":"https://shamcomanagement.com/about-us","via":"cloudflare","ctx":" Info "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"rentals@shamcomanagement.com","url":"https://shamcomanagement.com/about-us","via":"cloudflare","ctx":" Rentals "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"manage@shamcomanagement.com","url":"https://shamcomanagement.com/about-us","via":"cloudflare","ctx":" Management "}
+{"type":"page","lead_id":"town-title-agency","url":"https://towntitle.us/team","depth":1}
+{"type":"email","lead_id":"town-title-agency","email":"mailbox@towntitle.us","url":"https://towntitle.us/team","via":"mailto","ctx":"Ph: 201.996.1099 Fax: 201.996.1095 Email: mailbox@towntitle.us"}
+{"type":"page","lead_id":"greenway-mortgage","url":"https://greenwaymortgage.com/team","depth":1}
+{"type":"page","lead_id":"sjp-properties","url":"https://sjpproperties.com/our-agents","depth":1}
+{"type":"email","lead_id":"sjp-properties","email":"info@sjpproperties.com","url":"https://sjpproperties.com/our-agents","via":"mailto","ctx":" info@sjpproperties.com "}
+{"type":"page","lead_id":"advance-realty","url":"https://advancere.com/our-agents","depth":1}
+{"type":"page","lead_id":"the-sutherlin-group","url":"https://sutherlingroup.com/staff","depth":1}
+{"type":"email","lead_id":"the-sutherlin-group","email":"diana@sutherlingroup.com","url":"https://sutherlingroup.com/staff","via":"cloudflare","ctx":" Email [email protected] "}
+{"type":"page","lead_id":"value-companies","url":"https://www.valuecompanies.com/about","depth":1}
+{"type":"page","lead_id":"town-title-agency","url":"https://towntitle.us/our-agents","depth":1}
+{"type":"email","lead_id":"town-title-agency","email":"mailbox@towntitle.us","url":"https://towntitle.us/our-agents","via":"mailto","ctx":"Ph: 201.996.1099 Fax: 201.996.1095 Email: mailbox@towntitle.us"}
+{"type":"page","lead_id":"lumsden-mccormick-lumsden-mccormick-llp","url":"https://lumsdencpa.com/about/","depth":1}
+{"type":"page","lead_id":"mortgage-world-bankers","url":"https://steinwaystreet.org/team","depth":1}
+{"type":"email","lead_id":"mortgage-world-bankers","email":"info@steinwaystreet.org","url":"https://steinwaystreet.org/team","via":"text","ctx":"mail Address * Cancel 404 Home Error 404 44 Ooops, Ghost HERE The page you are looking for might have been removed or is temporarily unavailable.... 25-69 38th Street Astoria, NY 11103 (718) 721-8252 info@steinwaystreet.org Quick LinksShopping Our Neighborhood Business Resources Real Estate Events & NewsPrivacy Policy & Accessibility {\"prefetch\":[{\"source\":\"document\",\"where\":{\"and\":[{\"href_matches\":\"/*\"},{\"not\":{\"href_m"}
+{"type":"fail","lead_id":"the-trompeter-group-at-serhant","url":"https://www.thetrompetergroup.com/about","error":"getaddrinfo ENOTFOUND www.thetrompetergroup.com"}
+{"type":"page","lead_id":"sjp-properties","url":"https://sjpproperties.com/staff","depth":1}
+{"type":"email","lead_id":"sjp-properties","email":"info@sjpproperties.com","url":"https://sjpproperties.com/staff","via":"mailto","ctx":" info@sjpproperties.com "}
+{"type":"page","lead_id":"greenway-mortgage","url":"https://greenwaymortgage.com/our-team","depth":1}
+{"type":"page","lead_id":"the-sutherlin-group","url":"https://sutherlingroup.com/meet-the-team","depth":1}
+{"type":"email","lead_id":"the-sutherlin-group","email":"diana@sutherlingroup.com","url":"https://sutherlingroup.com/meet-the-team","via":"cloudflare","ctx":" Email [email protected] "}
+{"type":"page","lead_id":"advance-realty","url":"https://advancere.com/staff","depth":1}
+{"type":"page","lead_id":"mortgage-world-bankers","url":"https://steinwaystreet.org/our-team","depth":1}
+{"type":"email","lead_id":"mortgage-world-bankers","email":"info@steinwaystreet.org","url":"https://steinwaystreet.org/our-team","via":"text","ctx":"mail Address * Cancel 404 Home Error 404 44 Ooops, Ghost HERE The page you are looking for might have been removed or is temporarily unavailable.... 25-69 38th Street Astoria, NY 11103 (718) 721-8252 info@steinwaystreet.org Quick LinksShopping Our Neighborhood Business Resources Real Estate Events & NewsPrivacy Policy & Accessibility {\"prefetch\":[{\"source\":\"document\",\"where\":{\"and\":[{\"href_matches\":\"/*\"},{\"not\":{\"href_m"}
+{"type":"page","lead_id":"shamco-management-shamah-properties","url":"https://shamcomanagement.com/team","depth":1}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"info@shamcomanagement.com","url":"https://shamcomanagement.com/team","via":"cloudflare","ctx":" Info "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"rentals@shamcomanagement.com","url":"https://shamcomanagement.com/team","via":"cloudflare","ctx":" Rentals "}
+{"type":"email","lead_id":"shamco-management-shamah-properties","email":"manage@shamcomanagement.com","url":"https://shamcomanagement.com/team","via":"cloudflare","ctx":" Management "}
+{"type":"page","lead_id":"town-title-agency","url":"https://towntitle.us/about-us/our-team/","depth":1}
+{"type":"email","lead_id":"town-title-agency","email":"joe@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":""}
+{"type":"email","lead_id":"town-title-agency","email":"chris@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":""}
+{"type":"email","lead_id":"town-title-agency","email":"josh@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":""}
+{"type":"email","lead_id":"town-title-agency","email":"liz@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":""}
+{"type":"email","lead_id":"town-title-agency","email":"thomas@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":""}
+{"type":"email","lead_id":"town-title-agency","email":"tlobue@able-title.com","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":""}
+{"type":"email","lead_id":"town-title-agency","email":"derek@kellytitlegroup.com","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":""}
+{"type":"email","lead_id":"town-title-agency","email":"neworders@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":"NewOrders@towntitle.us"}
+{"type":"email","lead_id":"town-title-agency","email":"policydepartment@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":"PolicyDepartment@towntitle.us"}
+{"type":"email","lead_id":"town-title-agency","email":"compliance@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":"Compliance@towntitle.us"}
+{"type":"email","lead_id":"town-title-agency","email":"financedept@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":"FinanceDept@towntitle.us"}
+{"type":"email","lead_id":"town-title-agency","email":"postclosingdept@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":"PostClosingDept@towntitle.us"}
+{"type":"email","lead_id":"town-title-agency","email":"settlementdepartment@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":"SettlementDepartment@towntitle.us"}
+{"type":"email","lead_id":"town-title-agency","email":"deedprep@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":"DeedPrep@towntitle.us"}
+{"type":"email","lead_id":"town-title-agency","email":"nationaltitle@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":"NationalTitle@towntitle.us"}
+{"type":"email","lead_id":"town-title-agency","email":"mailbox@towntitle.us","url":"https://towntitle.us/about-us/our-team/","via":"mailto","ctx":"Ph: 201.996.1099 Fax: 201.996.1095 Email: mailbox@towntitle.us"}
