@@ -63,3 +63,4 @@
 - 2026-11-03 12:46 | [audit mode] Mini-audit (Wire 2): the attack class 'prototype-pollution-object-m | slug: audit-mode-mini-audit-wire-2-the-attack-class-pr
 - 2026-11-04 04:52 | [audit mode] Mini-audit (Wire 2): the attack class 'file-upload-security-sniffin | slug: audit-mode-mini-audit-wire-2-the-attack-class-fi
 - 2026-11-08 04:50 | [audit mode] Mini-audit (Wire 2): the attack class 'passkeys-totp-account-recove | slug: audit-mode-mini-audit-wire-2-the-attack-class-pa
+- 2026-11-11 18:03 | [audit mode] Mini-audit (Wire 2): the attack class 'agent-runtime-data-at-rest-e | slug: audit-mode-mini-audit-wire-2-the-attack-class-ag
