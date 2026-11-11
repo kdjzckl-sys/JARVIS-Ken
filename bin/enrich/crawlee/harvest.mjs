@@ -117,6 +117,14 @@ for (const s of seeds) {
     try { new URL(r); } catch { emit({ type: 'fail', lead_id: s.lead_id, url: r, error: 'invalid seed url' }); continue; }
     if (!/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,24}\/?$/i.test(r)) { emit({ type: 'fail', lead_id: s.lead_id, url: r, error: 'invalid seed url' }); continue; }
     start.push({ url: r, uniqueKey: s.lead_id + '|' + r, userData: { lead_id: s.lead_id, depth: 0 } });
+    // DEEP=1: also hit the usual contact/team paths directly. Small-firm sites often build their nav
+    // in JavaScript, so Cheerio sees no links to follow and pass 1 stops at the homepage.
+    if (process.env.DEEP === '1') {
+      for (const p of ['/contact', '/contact-us', '/about', '/about-us', '/team', '/our-team', '/agents', '/our-agents', '/staff', '/meet-the-team']) {
+        const u = r.replace(/\/$/, '') + p;
+        start.push({ url: u, uniqueKey: s.lead_id + '|' + u, userData: { lead_id: s.lead_id, depth: 1 } });
+      }
+    }
   }
 }
 const t0 = Date.now();

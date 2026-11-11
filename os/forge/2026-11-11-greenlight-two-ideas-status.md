@@ -5,7 +5,7 @@ Kenneth pitched two ideas in one /greenlight. Each gets its own council run.
 | venture | run dir | state |
 |---|---|---|
 | re-fund | os/forge/ventures/re-fund/council/2026-11-11/ | PITCH · prototype · FACTS.md done (36 cited, 12 UNSOURCED). R1 not started: all 7 seats pending |
-| ai-skills-college | os/forge/ventures/ai-skills-college/council/2026-11-11/ | PITCH · prototype · FACTS.md (47 cited, 3 UNSOURCED). R1 filed: jobs, andreessen, hoffman. Pending: graham, thiel, bezos, musk, refused twice by ram-floor (2nd try 1,177-1,233 MB; box idle at 1,214 MB / 95% with 0 agents running) |
+| ai-skills-college | os/forge/ventures/ai-skills-college/council/2026-11-11/ | PITCH · prototype · FACTS.md (47 cited, 3 UNSOURCED). R1 filed: jobs, andreessen, hoffman. Pending: graham, thiel, bezos, musk, refused 3x by ram-floor (3rd try on Kenneth's "ok continue": 755-766 MB free) |
 
 - Kenneth chose to keep every remaining pitch gap as UNKNOWN ("keep them unknowm because i dont have the answers").
 - **Prototype deviation:** the ram-floor hook refused both stark launches (1,122 MB and 1,351 MB free, floor 1,500). ANVIL, the chair, built both prototypes inline on Kenneth's "continue". Both verdicts must say so. The check: brackets balanced, all 5 CDN scripts pinned (the same pins as autism-dating-app). Not render-tested, because a headless browser can't run under the RAM floor.

@@ -10,7 +10,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-c3",
    "state": "alive",
-   "lastSeen": "2026-11-11T16:58:47"
+   "lastSeen": "2026-11-11T17:01:30"
   },
   "7f1895bc-2fde-4d61-9b69-eeb7e8d76d95": {
    "pid": 16356,
@@ -22,19 +22,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "jarvis-b0",
    "state": "alive",
-   "lastSeen": "2026-11-11T16:58:47"
-  },
-  "b743312a-091a-4246-95c1-7cdc3829ec54": {
-   "pid": 14160,
-   "start": "2026-11-11T16:41:39",
-   "shellPid": 13740,
-   "shellStart": "2026-11-11T16:41:35",
-   "type": "tab",
-   "sessionId": "b743312a-091a-4246-95c1-7cdc3829ec54",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-18",
-   "state": "alive",
-   "lastSeen": "2026-11-11T16:58:47"
+   "lastSeen": "2026-11-11T17:01:30"
   },
   "0573707e-3665-447d-820d-f01bd15982d1": {
    "pid": 22820,
@@ -46,7 +34,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "OUTCRY",
    "state": "alive",
-   "lastSeen": "2026-11-11T16:58:47"
+   "lastSeen": "2026-11-11T17:01:30"
   },
   "b9680e20-44aa-45e6-ba17-fe17bb16972e": {
    "pid": 3528,
@@ -58,7 +46,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "ANVIL",
    "state": "alive",
-   "lastSeen": "2026-11-11T16:58:47"
+   "lastSeen": "2026-11-11T17:01:30"
   },
   "ANVIL-NEW": {
    "pid": 27460,
@@ -75,7 +63,7 @@
    "lastSeen": "2026-11-11T16:09:35",
    "diedAround": "2026-11-11T16:09:35",
    "cause": "reboot",
-   "ramWait": 5
+   "ramWait": 3
   },
   "1727b7e0-d1c6-42c3-85b0-9d81ff2d97d2": {
    "pid": 31548,
@@ -87,7 +75,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "TORQUE",
    "state": "alive",
-   "lastSeen": "2026-11-11T16:58:47"
+   "lastSeen": "2026-11-11T17:01:30"
   },
   "3937bf30-fb4e-4e70-8e35-2f74764f8f35": {
    "pid": 28360,
@@ -99,7 +87,7 @@
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
    "name": "ANVIL-new",
    "state": "alive",
-   "lastSeen": "2026-11-11T16:58:47"
+   "lastSeen": "2026-11-11T17:01:30"
   }
  },
  "history": {
@@ -141,5 +129,5 @@
   "15781c99-7315-4310-8105-5138c0372064",
   "1c77601b-1c48-44d6-96cf-dd75cb3653a7"
  ],
- "lastTick": "2026-11-11T16:58:47"
+ "lastTick": "2026-11-11T17:01:30"
 }
