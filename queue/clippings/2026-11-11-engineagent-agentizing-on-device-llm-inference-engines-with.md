@@ -2,7 +2,7 @@
 source_id: 2026-11-11-engineagent-agentizing-on-device-llm-inference-engines-with
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-11-engineagent-agentizing-on-device-llm-inference-engines-with.md
 queued: 2026-11-11 14:12:58
-status: pending
+status: ingested
 ---
 
 File operations require permissions that aren't granted in this session. I've completed the required output:
