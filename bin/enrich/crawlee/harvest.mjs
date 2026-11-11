@@ -81,7 +81,11 @@ const crawler = new CheerioCrawler({
       const i = m.index || 0;
       add(m[0], 'text', norm.slice(Math.max(0, i - 200), i + m[0].length + 200));
     }
-    const raw = String(body || '');
+    // Addresses inside JSON/schema blocks are often escaped (@, &#64;, &#x40;); bosch found
+    // several DM addresses this way that pass 1 missed (2026-11-11).
+    const raw = String(body || '')
+      .replace(/\\u0040/gi, '@').replace(/&#0*64;/g, '@').replace(/&#x0*40;/gi, '@')
+      .replace(/\\u002e/gi, '.').replace(/&#0*46;/g, '.');
     for (const m of raw.matchAll(EMAIL_RE)) add(m[0], 'html', '');
     for (const [email, v] of found) emit({ type: 'email', lead_id, email, url: page, via: v.via, ctx: v.ctx });
 

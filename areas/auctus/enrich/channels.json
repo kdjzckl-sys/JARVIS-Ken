@@ -3754,16 +3754,16 @@
       "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
     },
     "blue-island-homes": {
-      "attempts": 2,
+      "attempts": 3,
       "channels": {
         "email": {
-          "value": "jennie@blueislandhomesny.com",
+          "value": "mark@blueislandhomesny.com",
           "confidence": "verified",
-          "method": "Same sponsored profile: 'or Jennie at jennie@blueislandhomesny.com'",
+          "method": "Sponsored profile of the firm on Behind the Hedges: 'You may also email Mark at mark@blueislandhomesny.com' (Mark Stempel, owner/broker). Also published there: jennie@blueislandhomesny.com for Jennie Katz, President",
           "sources": [
             "https://behindthehedges.com/blue-island-homes-real-estate-long-island"
           ],
-          "person": "Jennie Katz, President/co-founder",
+          "person": "",
           "harvested_by": "bosch via bin/enrich/record_email.py",
           "harvested_on": "2026-11-11"
         }
