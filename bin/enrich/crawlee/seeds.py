@@ -30,6 +30,7 @@ EMAIL = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$")
 TEMPLATE = re.compile(r"(firstname|lastname|first[._]?last|firstinitial|\{|\[|example\.com)", re.I)
 NOT_A_PERSON = re.compile(r"^\(?no dm|^owner$|^office manager|^principal$|team$|^the |^\d|identified", re.I)
 AWARENESS = re.compile(r"AWARENESS", re.I)
+HOST_OK = re.compile(r"https://[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,24}")
 
 
 def dm_name(subtitle: str) -> str:
@@ -91,6 +92,10 @@ def main() -> int:
             if not p.netloc or phones.is_directory(p.netloc) or phones.host_of(u) in blocked:
                 continue
             r = f"https://{p.netloc.lower()}"
+            # deals.json email fields sometimes carry prose ("x.com; address not published"),
+            # which survives urlparse as a junk netloc. Only a clean hostname may seed.
+            if not HOST_OK.fullmatch(r):
+                continue
             if r not in roots:
                 roots.append(r)
         if not roots:

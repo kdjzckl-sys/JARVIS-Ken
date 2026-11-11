@@ -1,6 +1,6 @@
 {
   "_about": "Every startup project and idea Kenneth has, one entry each. The venture wheel (bin/wheel/venture-wheel.ps1) reads this live; /greenlight writes `council` back via tally.py --apply. Facts only: every status line cites its source. Stages: idea, research, prototype, validating, building, beta, live, parked, killed. `owner` is the OS whose console opens when Kenneth enters it from the wheel; a venture another OS owns opens THERE, not in ANVIL. Add one: new entry here + a folder os/forge/ventures/<id>/ (or pick '+ new idea' on the wheel).",
-  "updated": "2026-11-06",
+  "updated": "2026-11-11",
   "ventures": [
     {
       "id": "warrant",
@@ -615,6 +615,40 @@
         "fact": "Logged from Kenneth's ask. Nothing built, no research run, $0. WF-B staged behind the RAM/disk gate.",
         "source": "os/forge/ventures/ai-job-security-channel/BRIEF.md; inbox/routed/2026-11-06-overnight-three-workflows.md"
       }
+    },
+    {
+      "id": "re-fund",
+      "name": "Real Estate Fund (working name)",
+      "one_liner": "Invest in real estate properties through a fund we fundraise for",
+      "owner": "forge",
+      "stage": "idea",
+      "home": [
+        "os/forge/ventures/re-fund/"
+      ],
+      "status": {
+        "date": "2026-11-11",
+        "fact": "Logged from Kenneth's /greenlight ask. Nothing built, no research run, nothing contacted, $0. Council intake open; pitch questions pending.",
+        "source": "Kenneth, /greenlight"
+      },
+      "kill_check": null,
+      "council": null
+    },
+    {
+      "id": "ai-skills-college",
+      "name": "AI-Age Education (working name)",
+      "one_liner": "Affordable education without the government-funded college model: learners choose what to learn, skills that matter in the age of AI, not boring",
+      "owner": "forge",
+      "stage": "idea",
+      "home": [
+        "os/forge/ventures/ai-skills-college/"
+      ],
+      "status": {
+        "date": "2026-11-11",
+        "fact": "Logged from Kenneth's /greenlight ask. Nothing built, no research run, nothing contacted, $0. Council intake open; pitch questions pending. Adjacent: holdfast (college retention, sold to universities).",
+        "source": "Kenneth, /greenlight"
+      },
+      "kill_check": null,
+      "council": null
     }
   ]
 }
