@@ -1,26 +1,26 @@
 ---
 employer: BBVA
-role: "2027 Structured Trade Finance Summer Internship"
+role: "2027 Structured Trade Finance Solutions Summer Internship"
 lane: fit-other
-status: unverified
+status: open
 term: Summer 2027
-class_years: "stated: not read yet"
-eligible: unclear
+class_years: "Undergraduate or graduate student with a strong academic record and an interest in corporate and investment banking."
+eligible: yes
 location: New York, NY
 seat: nyc
 seat_note: "New York"
 housing: unverified
 housing_note: ""
-work_mode: unverified
-pay: unverified
-pay_note: "stated: not read yet"
+work_mode: in-person
+pay: paid
+pay_note: "With respect to this position in our New York Office, the expected hourly rate is $35/hour."
 opens: ""
 closes: ""
 date_confidence: estimated
-score: 0
-score_note: "unscored lead: needs the posting read (title verbatim, eligibility, pay, work mode)"
-apply_url: ""
-source_urls: []
+score: 70
+score_note: "Origination/structuring/execution of trade finance; wants three-statement models, AI, Excel/PPT; no grad window. CIB, not Markets"
+apply_url: "https://www.linkedin.com/jobs/view/4485758900/ (LinkedIn Easy Apply, posted by BBVA)"
+source_urls: ["https://www.linkedin.com/jobs/view/4485758900/"]
 lead_urls: ["https://www.linkedin.com/jobs/view/4485758900/"]
 crm_link: ""
 packet: none
@@ -41,4 +41,5 @@ Not read first-party yet. LinkedIn job 4485758900 is a lead (JARVIS jarvis-b4 re
 See os/career/2026-11-11-bbva-gm-2027-advocates.md (Denzel Boateng, Allan Garcia).
 
 ## Log
+- 2026-11-11: posting read by OUTCRY in Kenneth's logged-in LinkedIn (read-only). BBVA-posted Easy Apply, NY on-site; eligibility, pay and duties copied from the posting. Status open.
 - 2026-11-11: filed as an unverified lead by OUTCRY from JARVIS's LinkedIn read. Verify on BBVA's posting before scoring or packeting.

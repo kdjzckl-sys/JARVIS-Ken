@@ -1,0 +1,64 @@
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://schunkrealty.com
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.alljerseyhomes.net
+[33mWARN[39m [33m CheerioCrawler:[39m Some requests were skipped because they were disallowed based on the robots.txt file[90m {"skipped":["https://ready2mov.com","https://www.orangekeyrealty.com","https://fauxny.com","https://www.wdrcpa.com","https://www.cdllp.net"]}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"32K8u7GK4Tyz3Da","url":"https://kwjerseycity.kw.com","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://schunkrealty.com
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND schunkrealty.com
+[90m {"id":"7NWgWqvRKEcg4R2","url":"https://schunkrealty.com","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Request blocked - received 403 status code.
+    at CheerioCrawler._throwOnBlockedRequest (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:954:19)
+    at CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:324:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"32K8u7GK4Tyz3Da","url":"https://kwjerseycity.kw.com","method":"GET","uniqueKey":"kw-city-life-jc-second-team|https://kwjerseycity.kw.com"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://schunkrealty.com
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND schunkrealty.com
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"7NWgWqvRKEcg4R2","url":"https://schunkrealty.com","method":"GET","uniqueKey":"schunk-realty-group|https://schunkrealty.com"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.alljerseyhomes.net
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. getaddrinfo ENOTFOUND www.alljerseyhomes.net
+[90m {"id":"0tf3JYFGRRIEF97","url":"https://www.alljerseyhomes.net","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.alljerseyhomes.net
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: getaddrinfo ENOTFOUND www.alljerseyhomes.net
+    at Request._beforeError (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:198:21)
+    at Request.flush (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:187:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)[90m {"id":"0tf3JYFGRRIEF97","url":"https://www.alljerseyhomes.net","method":"GET","uniqueKey":"all-jersey-realty-inc|https://www.alljerseyhomes.net"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"BlB34ugAHZVZamy","url":"https://njlta.org","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"NUEcMXdztUv7gQo","url":"https://easyaerial.com","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Some requests were skipped because they were disallowed based on the robots.txt file[90m {"skipped":["https://berkerynoyes.com/about-us/contact-us/"]}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Request blocked - received 403 status code.
+    at CheerioCrawler._throwOnBlockedRequest (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:954:19)
+    at CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:324:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"NUEcMXdztUv7gQo","url":"https://easyaerial.com","method":"GET","uniqueKey":"easy-aerial-inc|https://easyaerial.com"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"g7VHXSDQ7Pmm9eq","url":"https://www.libertyrealty.com","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. request timed out after 20 seconds.[90m {"id":"g7VHXSDQ7Pmm9eq","url":"https://www.libertyrealty.com","method":"GET","uniqueKey":"liberty-realty-now-corcoran-ss|https://www.libertyrealty.com"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"45ZTy2K4x4w15zO","url":"https://www.premiumrealty.realestate/team-member/doris%20ortiz","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"CQHjbu5oYTA4oKz","url":"https://njlta.org/events/EventDetails.aspx?id=2072861","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"Mt5thLlJkAcVaP7","url":"https://berkerynoyes.com/industries/human-capital-management/","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"bDwVD7GQuvr3tBY","url":"https://onkossurgical.com/eleos-with-biogrip-3d-printed-technology/","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"lUoy0Jyyb3KAdbE","url":"https://www.crownaffair.com/pages/build-your-ritual","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"qQnlVtbvAu2Ubdl","url":"https://njlta.org/page/CTPDesignation","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. request timed out after 20 seconds.[90m {"id":"Mt5thLlJkAcVaP7","url":"https://berkerynoyes.com/industries/human-capital-management/","method":"GET","uniqueKey":"berkery-noyes-co-llc|https://berkerynoyes.com/industries/human-capital-management/"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"pUa13k62afzSn3W","url":"https://rbj.net/event/womens-leadership-summit/","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"xQXFMoFb3eyRyJR","url":"https://civiciq.com/use-cases/founders","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"Mo6RBapEa3TK13n","url":"https://rbj.net/contact-us/","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"w1ClyglYvzCTAdO","url":"https://rbj.net/event/leaders-in-construction-and-real-estate/","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"8IcfPBbS00eCydj","url":"https://rbj.net/category/people/power-list/","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"wOSesscnfPJ4yzE","url":"https://rbj.net/data-center/","retryCount":1}[39m
+{"seeds":98,"start":99,"secs":532}

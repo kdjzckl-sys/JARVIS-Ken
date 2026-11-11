@@ -1,0 +1,24 @@
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.artisanrealtyvt.com
+[33mWARN[39m [33m CheerioCrawler:[39m Some requests were skipped because they were disallowed based on the robots.txt file[90m {"skipped":["https://jegi-leonis.com"]}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. New streams cannot be created after receiving a GOAWAY
+[90m {"id":"HDkXiNoNF46If8A","url":"https://www.artisanrealtyvt.com","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. RequestError: Requested origin https://www.artisanrealtyvt.com does not match server undefined
+    at ClientRequest.<anonymous> (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got/dist/source/core/index.js:868:107)
+    at Object.onceWrapper (node:events:623:26)
+    at ClientRequest.emit (node:events:520:35)
+    at request.emit (file:///C:/Users/lionelke/Downloads/JARVIS/bin/enrich/crawlee/node_modules/got-scraping/dist/index.js:711:14)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+    at ClientHttp2Session.<anonymous> (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\http2-wrapper\source\agent.js:625:23)
+    at Object.onceWrapper (node:events:623:26)
+    at ClientHttp2Session.emit (node:events:508:28)
+    at Http2Session.onSettings (node:internal/http2/core:633:11)[90m {"id":"HDkXiNoNF46If8A","url":"https://www.artisanrealtyvt.com","method":"GET","uniqueKey":"artisan-realty-inc|https://www.artisanrealtyvt.com"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"Euc0RCyNVpwKrT8","url":"https://mastergrouphvac.com","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Request blocked - received 403 status code.
+    at CheerioCrawler._throwOnBlockedRequest (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:954:19)
+    at CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:324:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"Euc0RCyNVpwKrT8","url":"https://mastergrouphvac.com","method":"GET","uniqueKey":"master-group-hvac-master-group-heating-cooling-plumbing|https://mastergrouphvac.com"}[39m

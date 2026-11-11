@@ -1,0 +1,24 @@
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.barefootrealestate.com
+[33mWARN[39m [33m CheerioCrawler:[39m Some requests were skipped because they were disallowed based on the robots.txt file[90m {"skipped":["https://www.homesteadtitle.com","https://www.cassrealtors.com"]}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"7z27lDch1Gvr3wZ","url":"https://njbiz.com","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Request blocked - received 403 status code.
+    at CheerioCrawler._throwOnBlockedRequest (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:954:19)
+    at CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:324:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"7z27lDch1Gvr3wZ","url":"https://njbiz.com","method":"GET","uniqueKey":"bogota-savings-bank-bogota-financial-corp|https://njbiz.com"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"GOYCPtrDppHuuvS","url":"https://uniontitle.com","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"YRmONrJLu3e42gO","url":"https://www.astorbrokerage.com","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"ZSZgLkjeSTnWl7V","url":"https://njrealtycenter.com","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"jhxX7IJFoz5cQUE","url":"https://www.daunnorealty.com","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. requestHandler timed out after 55 seconds (a527jDOhGi8VONS).[90m {"id":"a527jDOhGi8VONS","url":"https://sackmanrealty.com","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.barefootrealestate.com
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Parse Error: Expected HTTP/, RTSP/ or ICE/
+[90m {"id":"h68qJEOWeVijOD2","url":"https://www.barefootrealestate.com","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Failed to fetch robots.txt for request https://www.barefootrealestate.com
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. request timed out after 20 seconds.[90m {"id":"h68qJEOWeVijOD2","url":"https://www.barefootrealestate.com","method":"GET","uniqueKey":"barefoot-real-estate|https://www.barefootrealestate.com"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"gDppdsBlSLSPJ40","url":"https://www.rfkinsurance.com/our-approach","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"4GjTd8Xfvsdn7HC","url":"https://www.rfkinsurance.com/errors-and-omissions-insurance","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"eytnOWX2qFOjC5b","url":"https://www.executivebiz.com/articles/brian-kesecker-named-venntel-vp-national-security","retryCount":1}[39m

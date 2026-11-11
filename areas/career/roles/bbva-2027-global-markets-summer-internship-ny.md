@@ -2,7 +2,7 @@
 employer: BBVA
 role: 2027 Global Markets Summer Internship
 lane: s-and-t
-status: open
+status: applied
 term: Summer 2027
 class_years: "Currently pursuing a Bachelor's degree and expected to graduate between December 2027 and June 2028." (verbatim, BBVA's LinkedIn posting 4485766680)
 eligible: no
@@ -26,7 +26,7 @@ crm_link: "areas/network/contacts/denzel-boateng.md"
 packet: drafted
 cv_variant: "S&T"
 sourced: 2026-11-11
-applied: ""
+applied: 2026-11-11
 revisit: ""
 program: not-insight
 ---
@@ -63,3 +63,4 @@ Rates / macro first, then FX. That's where my Fed project points. I'm open to ro
 ## Log
 - 2026-11-11: sourced by OUTCRY on Kenneth's ask (find advocates for this application). The aggregator deadline is 11-13 (ZipRecruiter validThrough). Not on BBVA's main Workday. Kenneth confirmed it's live via the Apply link. Packet drafted inline (no agents: RAM floor). Claims traced to the S&T PDF text.
 - 2026-11-11: JARVIS (jarvis-b4) read BBVA's public LinkedIn posting 4485766680 logged out. Posted 11-02, still accepting, "Over 200 applicants", 10-week Summer Analyst program, $35/hr NY, eligibility text verbatim above. No close date stated, so `closes` is cleared. The 10-30 date was an older listing. Kenneth checks where Apply lands while logged in.
+- 2026-11-11: SUBMITTED via LinkedIn Easy Apply by OUTCRY on Kenneth's direct instruction ("submit it for me"). 4 pages: contact (lionelke@shu.edu, 9177031115), resume = Lionel, Kenneth Resume - S&T.pdf (the 10/1 upload on LinkedIn; the 11-04 file couldn't be uploaded because it needs the native file picker), sponsorship = No (LinkedIn's saved answer, matches profile.yml). No essays, no GPA or grad-date field. LinkedIn confirmed "Application submitted". Next: Denzel Boateng ask (draft in outbox).

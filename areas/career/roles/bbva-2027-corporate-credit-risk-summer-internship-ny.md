@@ -2,25 +2,25 @@
 employer: BBVA
 role: "2027 Corporate Credit Risk Summer Internship"
 lane: fit-other
-status: unverified
+status: open
 term: Summer 2027
-class_years: "stated: not read yet"
-eligible: unclear
+class_years: "Candidates should be currently pursuing a bachelor's degree, preferably in Finance, Accounting, Economics, Business, or a related quantitative discipline, with an expected graduation date following completion of the internship."
+eligible: yes
 location: New York, NY
 seat: nyc
 seat_note: "New York"
 housing: unverified
 housing_note: ""
-work_mode: unverified
-pay: unverified
-pay_note: "stated: not read yet"
+work_mode: in-person
+pay: paid
+pay_note: "expected hourly rate is $35/hour (New York)"
 opens: ""
 closes: ""
 date_confidence: estimated
-score: 0
-score_note: "unscored lead: needs the posting read (title verbatim, eligibility, pay, work mode)"
-apply_url: ""
-source_urls: []
+score: 64
+score_note: "Credit underwriting/portfolio monitoring; eligible as written (May 2029 is after the internship); furthest from the markets/AI story"
+apply_url: "https://www.linkedin.com/jobs/view/4485775263/ (LinkedIn Easy Apply, posted by BBVA)"
+source_urls: ["https://www.linkedin.com/jobs/view/4485775263/"]
 lead_urls: ["https://www.linkedin.com/jobs/view/4485775263/"]
 crm_link: ""
 packet: none
@@ -41,4 +41,5 @@ Not read first-party yet. LinkedIn job 4485775263 is a lead (JARVIS jarvis-b4 re
 See os/career/2026-11-11-bbva-gm-2027-advocates.md (Denzel Boateng, Allan Garcia).
 
 ## Log
+- 2026-11-11: posting read by OUTCRY in Kenneth's logged-in LinkedIn (read-only). BBVA-posted Easy Apply, NY on-site; eligibility, pay and duties copied from the posting. Status open.
 - 2026-11-11: filed as an unverified lead by OUTCRY from JARVIS's LinkedIn read. Verify on BBVA's posting before scoring or packeting.
