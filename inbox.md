@@ -463,3 +463,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-11 17:25] kenny ran — areas\personal\kenny\podcast-brief.md (turns=9, cost=$0.7528)
 
 - [morning-digest] JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-11.md — overnight fleet rollup
+[2026-11-11 17:46] chairman ran — JARVIS/wiki/raw/agents/chairman/morning-digest-2026-11-11.md (turns=22, cost=$0.7578)

@@ -195,7 +195,7 @@
       "last_run": "2026-08-28"
     },
     "henry-j-austin-health-center": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {
         "phone": {
           "value": "(609) 278-5900",
@@ -207,7 +207,8 @@
           "harvested_by": "bin/enrich/phones.py"
         }
       },
-      "last_run": "2026-08-28"
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "vanguard-medical-group": {
       "attempts": 1,
@@ -597,8 +598,8 @@
       "notes": "Firm confirmed to have no reachable website (independently re-checked, corroborates bmw's prior finding) and no email surfaces anywhere -- NY DOS eAccessNY and LIBOR listings carry no contact emails. New detail not previously in deals.json: Paige Ryan's actual title is 'Digital Marketing Manager', not broker of record -- her seniority (LIBOR board) is real but she is not confirmed as the signing decision-maker. Flag for bmw: broker-of-record still unconfirmed; Ed Ryan himself may be the correct DM."
     },
     "atlantic-westchester-inc": {
-      "attempts": 1,
-      "last_run": "2026-09-01",
+      "attempts": 2,
+      "last_run": "2026-11-11",
       "channels": {
         "email": {
           "value": "bud@atlanticwestchester.com",
@@ -613,18 +614,20 @@
         "social",
         "referral"
       ],
-      "notes": "Firm's own about/contact pages list no staff by name. Tom McCarthy's 2021 VP hire is announced on the firm's own news page and ACHR News (403 to fetch) but neither publishes an email."
+      "notes": "Firm's own about/contact pages list no staff by name. Tom McCarthy's 2021 VP hire is announced on the firm's own news page and ACHR News (403 to fetch) but neither publishes an email.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "bright-energy-services": {
-      "attempts": 1,
-      "last_run": "2026-09-01",
+      "attempts": 2,
+      "last_run": "2026-11-11",
       "channels": {},
       "not_found": [
         "email",
         "social",
         "referral"
       ],
-      "notes": "No individual staff directory on the firm site (only role info@BrightEnergyServices.com); Peter Arbeeny and Bonnie Hagen appear only in redacted third-party listings (ZoomInfo/RocketReach) with no readable address. LinkedIn direct fetch not attempted (bot-blocked, would require login for anything beyond a public search snippet, and none was found)."
+      "notes": "No individual staff directory on the firm site (only role info@BrightEnergyServices.com); Peter Arbeeny and Bonnie Hagen appear only in redacted third-party listings (ZoomInfo/RocketReach) with no readable address. LinkedIn direct fetch not attempted (bot-blocked, would require login for anything beyond a public search snippet, and none was found).",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "costanza-realtors-inc": {
       "attempts": 1,
@@ -649,19 +652,20 @@
       "notes": "Firm's own site lists 9 agents (Maria Alba, Julian Nakar, Ivan Negado, Dylan Gordon, Peter Halecky, Katherine Carranza, Michael Giacalone, Andrew Diaz, Sarah Pimentel) but no Ben/Susan/Michael/Kathleen Costanza and no individual emails -- only a general Costanzarealestate@gmail.com (note: differs from the info@costanzarealtors.com role address already on file in deals.json)."
     },
     "damario-management-inc": {
-      "attempts": 2,
-      "last_run": "2026-10-19",
+      "attempts": 3,
+      "last_run": "2026-11-11",
       "channels": {},
       "not_found": [
         "email",
         "referral",
         "social"
       ],
-      "notes": "No page found (firm site or third-party) that names Gina D'Amario-Aubin with an individual email; only the existing role office@damarioproperties.net surfaces anywhere. | bosch 10-19 coo: Site has no emails; office@ role inbox only."
+      "notes": "No page found (firm site or third-party) that names Gina D'Amario-Aubin with an individual email; only the existing role office@damarioproperties.net surfaces anywhere. | bosch 10-19 coo: Site has no emails; office@ role inbox only.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "hauss-dwell-real-estate": {
-      "attempts": 2,
-      "last_run": "2026-10-19",
+      "attempts": 3,
+      "last_run": "2026-11-11",
       "channels": {
         "email": {
           "value": "Julio.gallardo@haussdwell.com",
@@ -677,7 +681,8 @@
         "referral",
         "social"
       ],
-      "notes": "Could not reach haussdwell.com at all (SSL cert mismatch on every path tried) so the firm's own team page could not corroborate the Yelp-caught address. | bosch 10-19 coo: haussdwell.com 404; info@ role inbox only."
+      "notes": "Could not reach haussdwell.com at all (SSL cert mismatch on every path tried) so the firm's own team page could not corroborate the Yelp-caught address. | bosch 10-19 coo: haussdwell.com 404; info@ role inbox only.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "joseph-a-del-forno-inc": {
       "attempts": 1,
@@ -699,8 +704,8 @@
       "notes": "Same page also lists Vito Del Forno (Broker of Record, Vito@DelFornoRealEstate.com) and 8 other family/staff emails, all firstname@delfornorealestate.com or personal gmail -- no single consistent domain pattern, so no pattern-matched inference drawn for anyone else."
     },
     "mig-real-estate": {
-      "attempts": 1,
-      "last_run": "2026-09-01",
+      "attempts": 2,
+      "last_run": "2026-11-11",
       "channels": {
         "email": {
           "value": "anthony@mig.properties",
@@ -715,7 +720,8 @@
         "social",
         "referral"
       ],
-      "notes": "Same firm/DM/phone as lead id mig-real-estate-marin-investment-group in this queue -- appears to be a duplicate company record under two different lead ids. Flagging per instructions rather than merging (queue was not re-scoped)."
+      "notes": "Same firm/DM/phone as lead id mig-real-estate-marin-investment-group in this queue -- appears to be a duplicate company record under two different lead ids. Flagging per instructions rather than merging (queue was not re-scoped).",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "prestige-title-agency-inc": {
       "attempts": 1,
@@ -775,26 +781,28 @@
       "notes": "This confirms, on a citable firm page, the same address a gatekeeper had already given by phone per bmw's 2026-08-19 call note in deals.json -- independently corroborated here rather than taken on the call note alone."
     },
     "all-jersey-title-llc": {
-      "attempts": 1,
-      "last_run": "2026-09-01",
+      "attempts": 2,
+      "last_run": "2026-11-11",
       "channels": {},
       "not_found": [
         "email",
         "social",
         "referral"
       ],
-      "notes": "Both known domains for this firm are currently unreachable: alljerseytitle.com does not resolve (DNS NXDOMAIN) and alljerseytitlellc.com returns a server error (HTTP 525/500). Could not confirm Scott Lever's email on any firm surface; third-party listings (ZoomInfo) show only that an email field exists, no readable value. Re-check site liveness on next pass before retrying enrichment."
+      "notes": "Both known domains for this firm are currently unreachable: alljerseytitle.com does not resolve (DNS NXDOMAIN) and alljerseytitlellc.com returns a server error (HTTP 525/500). Could not confirm Scott Lever's email on any firm surface; third-party listings (ZoomInfo) show only that an email field exists, no readable value. Re-check site liveness on next pass before retrying enrichment.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "bond-new-york": {
-      "attempts": 1,
-      "last_run": "2026-09-01",
+      "attempts": 2,
+      "last_run": "2026-11-11",
       "channels": {},
       "not_found": [
         "email",
         "social",
         "referral"
       ],
-      "notes": "bondnewyork.com blocks direct fetch on individual agent-bio pages (HTTP 403) for Bruno Ricciotti and Brian Stern. Third-party listings (RocketReach, Apollo, Datanyze) show only redacted email forms (b**@bondnewyork.com, n******@bondnewyork.com) -- no readable value caught anywhere."
+      "notes": "bondnewyork.com blocks direct fetch on individual agent-bio pages (HTTP 403) for Bruno Ricciotti and Brian Stern. Third-party listings (RocketReach, Apollo, Datanyze) show only redacted email forms (b**@bondnewyork.com, n******@bondnewyork.com) -- no readable value caught anywhere.",
+      "email_skip": "No DM-owned address published first-party; only role inbox/none found"
     },
     "coleman-real-estate": {
       "attempts": 1,
@@ -815,15 +823,16 @@
       ]
     },
     "group-twenty-six-llc": {
-      "attempts": 1,
-      "last_run": "2026-09-01",
+      "attempts": 2,
+      "last_run": "2026-11-11",
       "channels": {},
       "not_found": [
         "email",
         "social",
         "referral"
       ],
-      "notes": "Firm's own contact page (grouptwentysix.com/contact/) lists only the role info@grouptwentysix.com, no individual staff directory found for Richard Capac on any reachable firm page. Third-party sources (ZoomInfo, LeadIQ) claim a firstname@grouptwentysix.com pattern but show no readable caught value -- not corroborated by 2+ actual caught addresses, so no pattern-matched entry recorded."
+      "notes": "Firm's own contact page (grouptwentysix.com/contact/) lists only the role info@grouptwentysix.com, no individual staff directory found for Richard Capac on any reachable firm page. Third-party sources (ZoomInfo, LeadIQ) claim a firstname@grouptwentysix.com pattern but show no readable caught value -- not corroborated by 2+ actual caught addresses, so no pattern-matched entry recorded.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "kleier-residential": {
       "attempts": 1,
@@ -884,15 +893,16 @@
       "notes": "DUPLICATE COMPANY: same firm, same DM (Anthony Marin), same phone (973-771-5170) as lead id mig-real-estate in this same queue. Flagging for dyno/bmw to dedupe rather than re-scoping the queue myself -- both ids carry identical findings here."
     },
     "michael-cervelli-real-estate-llc-north-bergen-brokerage-offi": {
-      "attempts": 1,
-      "last_run": "2026-09-01",
+      "attempts": 2,
+      "last_run": "2026-11-11",
       "channels": {},
       "not_found": [
         "email",
         "social",
         "referral"
       ],
-      "notes": "realestatenj.com timed out (ETIMEOUT/DNS) on every one of 3 separate fetch attempts across different paths (root, /our-team/, /agents) despite search results confirming the site exists and has dedicated pages for Michael Cervelli (realestatenj.com/member/michael-cervelli/, realestatenj.com/our-team/). Connectivity issue on this pass, not a defunct site -- worth a direct retry."
+      "notes": "realestatenj.com timed out (ETIMEOUT/DNS) on every one of 3 separate fetch attempts across different paths (root, /our-team/, /agents) despite search results confirming the site exists and has dedicated pages for Michael Cervelli (realestatenj.com/member/michael-cervelli/, realestatenj.com/our-team/). Connectivity issue on this pass, not a defunct site -- worth a direct retry.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "mirador-real-estate": {
       "attempts": 1,
@@ -916,15 +926,16 @@
       "notes": "This is the same address already sitting in deals.json's notes field (bmw wrote it there, unstructured) -- recording it here structured, at pattern-matched rather than verified, since bosch could not independently read the obfuscated plaintext."
     },
     "national-integrity-title-agency": {
-      "attempts": 1,
-      "last_run": "2026-09-01",
+      "attempts": 2,
+      "last_run": "2026-11-11",
       "channels": {},
       "not_found": [
         "email",
         "social",
         "referral"
       ],
-      "notes": "Firm's own team pages (nationalintegritytitle.com/our-team/, /our_team/george-duffield/, /our_team/fran-turchi/) list names and titles only, no emails anywhere. Third-party sources show inconsistent domain guesses for the same two people (myintegritytitle.com vs integritynj.com vs nationalintegritytitle.com) with no readable value on any -- too unreliable to record even as guessed."
+      "notes": "Firm's own team pages (nationalintegritytitle.com/our-team/, /our_team/george-duffield/, /our_team/fran-turchi/) list names and titles only, no emails anywhere. Third-party sources show inconsistent domain guesses for the same two people (myintegritytitle.com vs integritynj.com vs nationalintegritytitle.com) with no readable value on any -- too unreliable to record even as guessed.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "nicholas-real-estate-agency": {
       "attempts": 1,
@@ -965,26 +976,28 @@
       "notes": "Same page also directly lists TomC@pvts.com (Tom Campanile, VP), NancyW@pvts.com (Nancy Withers, Chief Title Officer/VP) and MaryK@pvts.com (Mary Kuepfer, Closing Dept Head) -- all firstname+initial@pvts.com, a clean corroborated pattern, kept here as context since Dave Pietkiewicz (President) is the DM deals.json already names."
     },
     "platinum-forbes-global-properties": {
-      "attempts": 1,
-      "last_run": "2026-09-01",
+      "attempts": 2,
+      "last_run": "2026-11-11",
       "channels": {},
       "not_found": [
         "email",
         "social",
         "referral"
       ],
-      "notes": "Firm's own team page (platinumfgp.com/team) and Dezireh Eyn's own bio page (platinumfgp.com/agent/dezireh-eyn) both confirm an email field exists under her name but render only Cloudflare-obfuscated placeholder text, unreadable by the fetch tool. No third-party corroboration found either."
+      "notes": "Firm's own team page (platinumfgp.com/team) and Dezireh Eyn's own bio page (platinumfgp.com/agent/dezireh-eyn) both confirm an email field exists under her name but render only Cloudflare-obfuscated placeholder text, unreadable by the fetch tool. No third-party corroboration found either.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "riverfront-realty-corp": {
-      "attempts": 1,
-      "last_run": "2026-09-01",
+      "attempts": 2,
+      "last_run": "2026-11-11",
       "channels": {},
       "not_found": [
         "email",
         "social",
         "referral"
       ],
-      "notes": "FLAG for bmw/dyno: firm's own current site (rfrnj.com, both root and /contact-form/) does NOT list Carolyn Criscitiello as staff at all. Current listed staff are Audrey Tanz (Agent/Owner) and Brian Tanz (Broker of Record) only. deals.json's DM (Criscitiello, sourced from a ZoomInfo record) may be stale/turned over -- worth a bmw re-verify before further outreach. Still in-footprint (Guttenberg, NJ), not a removal flag."
+      "notes": "FLAG for bmw/dyno: firm's own current site (rfrnj.com, both root and /contact-form/) does NOT list Carolyn Criscitiello as staff at all. Current listed staff are Audrey Tanz (Agent/Owner) and Brian Tanz (Broker of Record) only. deals.json's DM (Criscitiello, sourced from a ZoomInfo record) may be stale/turned over -- worth a bmw re-verify before further outreach. Still in-footprint (Guttenberg, NJ), not a removal flag.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "renaissance-real-estate-of-hoboken-inc": {
       "attempts": 1,
@@ -1160,7 +1173,7 @@
       "last_miss": "no phone pattern on page"
     },
     "zufall-health-center": {
-      "attempts": 4,
+      "attempts": 5,
       "channels": {
         "phone": {
           "value": "(973) 328-3344",
@@ -1172,7 +1185,8 @@
           "harvested_by": "bosch via bin/enrich/record.py"
         }
       },
-      "last_run": "2026-09-11"
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "newark-community-health-centers-inc": {
       "attempts": 5,
@@ -1713,11 +1727,12 @@
       "site": "https://citisidepropertymanagement.com/"
     },
     "carolinas-dynamic-realty": {
-      "attempts": 2,
+      "attempts": 3,
       "channels": {},
-      "last_run": "2026-09-11",
+      "last_run": "2026-11-11",
       "last_miss": "no phone pattern on page",
-      "site": "https://carolinasdynamicrealty.com/"
+      "site": "https://carolinasdynamicrealty.com/",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
     },
     "out-fast-property-management-llc": {
       "attempts": 3,
@@ -2567,76 +2582,84 @@
       "last_run": "2026-10-19"
     },
     "atl-partners": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: ldibartolomeo@atlpartners.com is GK-given only; not on firm team/contact pages. Not first-party verified."
+      "notes": "bosch 10-19 coo: ldibartolomeo@atlpartners.com is GK-given only; not on firm team/contact pages. Not first-party verified.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "oceansound-partners": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: Firm publishes only info@/bizdev@ role inboxes; no Bumber address."
+      "notes": "bosch 10-19 coo: Firm publishes only info@/bizdev@ role inboxes; no Bumber address.",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
     },
     "bohemia-realty-group": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: Site publishes office inboxes only (harlem@, wash@); no personal address for Saltzberg."
+      "notes": "bosch 10-19 coo: Site publishes office inboxes only (harlem@, wash@); no personal address for Saltzberg.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "siebert-williams-shank-co": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: Leadership pages render no emails."
+      "notes": "bosch 10-19 coo: Leadership pages render no emails.",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
     },
     "graycliff-partners-lp": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: Bio page has no email."
+      "notes": "bosch 10-19 coo: Bio page has no email.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "hudson-hill-capital": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: Team page has no email."
+      "notes": "bosch 10-19 coo: Team page has no email.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "intandem-capital-partners": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: Only info@ published."
+      "notes": "bosch 10-19 coo: Only info@ published.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "garnett-station-partners": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: Site publishes no emails."
+      "notes": "bosch 10-19 coo: Site publishes no emails.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "vss-capital-partners": {
       "attempts": 1,
@@ -2712,7 +2735,7 @@
       "last_run": "2026-10-19"
     },
     "exit-realty-urban-living": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {
         "email": {
           "value": "sunil@exitrealtyurbanliving.com",
@@ -2723,61 +2746,68 @@
           ]
         }
       },
-      "last_run": "2026-10-19"
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "modera-wealth-management": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: moderawealth.com returns 403 to fetch; search shows no published address. Kapoor named COO Jul 2026 (press only)."
+      "notes": "bosch 10-19 coo: moderawealth.com returns 403 to fetch; search shows no published address. Kapoor named COO Jul 2026 (press only).",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "nexphase-capital-lp": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: Team page lists no individual emails."
+      "notes": "bosch 10-19 coo: Team page lists no individual emails.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "cma-carl-marks-advisors": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: Site redirects to thecmagroup.com, 403 to fetch."
+      "notes": "bosch 10-19 coo: Site redirects to thecmagroup.com, 403 to fetch.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "conversant-capital-llc": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: Site renders no emails."
+      "notes": "bosch 10-19 coo: Site renders no emails.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "realty-executives-elite-homes": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: Site not fetchable; no published address found."
+      "notes": "bosch 10-19 coo: Site not fetchable; no published address found.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "a-neumann-associates-llc": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {},
-      "last_run": "2026-10-19",
+      "last_run": "2026-11-11",
       "not_found": [
         "email"
       ],
-      "notes": "bosch 10-19 coo: Firm site not located; no published address found."
+      "notes": "bosch 10-19 coo: Firm site not located; no published address found.",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "jcity-realty-llc": {
       "attempts": 1,
@@ -3853,4 +3883,605 @@
       "last_run": "2026-11-11",
       "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
     },
-    "
+    "homestead-title-agency-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "spiralny": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "hometown-title-agency-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "sk-capital-partners": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "the-dak-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "wiss-company-llp": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "primepoint-hrms-payroll": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "moreys-piers-beachfront-water-parks-resorts": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "stage-left-steak-catherine-lombardi": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "level-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "olshan-realty": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "new-heights-realty": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "living-new-york": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "mission-realty": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "resources-real-estate-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "brokers-3-realtors-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "lette-management-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "hallmark-realtors": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "great-realty": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "atlantic-management-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "orange-key-realty": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "enterprise-search-abstract-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "keyvest-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "platinum-abstract-company-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "action-title-research-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "tarvin-realtors": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "hudson-digs-realty-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "pollock-properties-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "r2m-realty-inc-ready-to-move": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "veno-properties": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "city-standard-data-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "carollo-management": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "scott-title-services-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "r-new-york": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "rho-residential": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "r2m-realty-ready-to-move": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "harbourview-equity-partners-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "joyce-realty-corp": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "star-mountain-capital": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "fast-track-real-estate-co-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "primary-venture-partners": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "levitt-fuirst-associates-ltd": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "manhattan-boutique-real-estate": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "tompkins-excavating-corp": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "exr": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "murphy-brothers-contracting-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "allstate-title-agency-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "thompson-bender": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "vera-nechama-realty-v-and-n-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "ny-hospitality-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "daunno-realty-services-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "albert-palancia-insurance-agency-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "davis-realtors-davis-realty-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "sutton-equity-sutton-property-management": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "smolin-lupin-co": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "richard-i-wood-agency": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "schunk-realty-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "leconte-realty-corporation": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "chatham-asset-management-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "top-vine-mortgage-services-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "bms-apartment-management": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "bsg-management-company": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "monarch-title-agency-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "bond-street-mortgage-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "smart-realty-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "rvn-management-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "special-properties-brook-hollow-group-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "scarpato-real-estate": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "varnnin-services-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "elite-county-abstract-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "mid-state-abstract-company": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "the-agency-rutherford": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "block-financial-resources-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "smith-hanten-properties-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "tverdov-housing": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "brick-mortar-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "prestige-property-group-montclair": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "victor-capital-partners": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "landmark-hospitality": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "foya-hospitality-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "tkr-property-services-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "value-companies-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "sloane-square-nyc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "bmg-abstracting-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "san-philip-real-estate-agency-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "gem-abstracting-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "faze-one-funding-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no DM address on firm pages read via WebFetch/raw HTML or in public search; site JS-rendered, unreachable, or role inbox only (2026-11-11)"
+    },
+    "accutrack-title-research": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "presidential-title-agency-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "greater-realty-management": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "bertelsen-realty-management-co": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "hudson-property-services": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "tishler-realty-group": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "keyrenter-north-jersey": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "jj-elek-realty-co": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "lmc-lmc-advisors": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "real-new-york": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "fox-foxx-realty": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "gemini-abstract-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    },
+    "essex-abstracting-associates-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
+    }
+  }
+}
