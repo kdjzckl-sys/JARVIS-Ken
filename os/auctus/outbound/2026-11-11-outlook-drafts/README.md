@@ -1,0 +1,225 @@
+# Auctus first touches saved to SHU Outlook Drafts (2026-11-11)
+
+Kenneth asked TORQUE to draft every pipeline email to decision-makers into his Outlook, goal = booked calls.
+Saved via classic Outlook COM into kenneth.lionel@student.shu.edu Drafts, category "Auctus outreach". Nothing sent; .Send() is never called.
+
+## Counts
+- Drafted: 130 (address published on the firm site per bosch = 14, dyno provenance pass only = 116; contacted 49, sourced 81)
+- Held: 46
+- Pipeline leads with no usable email at all: 1,000 (phone/LinkedIn only); 180 more hold a placeholder or junk value.
+
+## Copy
+Oct-20 shape: identity first, one plain fact about them, a 20-minute phone ask naming a Fri/Sat free-call slot, Calendly link (utm_source=outlook), "Best, Kenneth", CAN-SPAM footer. 3 wording variants x 7 slots. 130/130 pass human_voice.check_voice; batch boilerplate median 0.84 (template structure), fine for hand-sends spread over days.
+
+## Bounce risk (read before sending)
+Only 14 addresses carry proof they are published on the firm site. The other 116 passed dyno provenance only, the same check that let 5 of 7 bounce on 10-20 (4 of those 5 were role inboxes, now excluded). Send the bosch-verified ones first (they sit at the top of Drafts) and watch for "Address not found" before sending the rest.
+
+## Held (46)
+- 9: no named decision-maker
+- 6: BMW tagged awareness-only, not a cold target
+- 4: held for OUTCRY (S&T collision list)
+- 2: notes say verify role before outreach
+- 1: wrong domain (corrected to tlc-loans.com, which is pattern-guessed)
+- 1: team inbox, no named person
+- 1: broker associate, not the decision-maker
+- 1: notes say verify he is still president before outreach
+- 1: role inbox (leads@), no named person
+- 1: decision-maker unconfirmed (verify BoR)
+- 1: pattern-guessed address, notes say verify before send
+- 1: pattern-guessed address (RocketReach pattern)
+- 1: domain has no MX record, mail would bounce
+- 1: role inbox (leads@)
+- 1: pattern-guessed address (firm pattern, hers never observed)
+- 1: pattern-guessed address (hers never observed)
+- 1: second contact at Team Francesco, Francesco gets the email
+- 1: role inbox (development@)
+- 1: decision-maker title unresolved
+- 1: pattern-guessed address (flagged 10-20)
+- 1: decision-maker name unparsed
+- 1: template address (first_last@), not real
+- 1: template address (firstinitiallast@), not real
+- 1: website disabled, business may be closed
+- 1: address belongs to a different person than the named DM
+- 1: trading firm, held so it never collides with S&T recruiting
+- 1: notes say the published address may be stale
+- 1: role inbox (services@)
+- 1: role inbox (LetsMeet@)
+
+- Ruiz Realty LLC / (no DM identified) / ruizrealtynj@gmail.com: no named decision-maker
+- Exit Golden Realty Group / (no DM identified) / alex@exitgolden.com: no named decision-maker
+- Lighthouse Realty of NJ / (no DM identified) / VincentAlu@aol.com: no named decision-maker
+- TLC Loans / John V. Fornino / john@tlcloans.com: wrong domain (corrected to tlc-loans.com, which is pattern-guessed)
+- Compass NJ (JC team-branded entities) / The Bolcar Team / thebolcarteam@compass.com: team inbox, no named person
+- Prominent Properties Sotheby's - Weehawken / Lisa M. Cataldi / lisa.cataldi@prominentproperties.com: broker associate, not the decision-maker
+- Cushman & Wakefield East Rutherford - Multifamily Advisory Group / Niko Nicolaou / niko.nicolaou@cushwake.com: BMW tagged awareness-only, not a cold target
+- Cushman & Wakefield East Rutherford - Investment Sales Group / Andy (Andrew J.) Merin / andrew.merin@cushwake.com: BMW tagged awareness-only, not a cold target
+- Cushman & Wakefield East Rutherford - Industrial / Stan Danzig / stan.danzig@cushwake.com: BMW tagged awareness-only, not a cold target
+- CBRE Saddle Brook - Newport leasing team / Howard Fiddle / howard.fiddle@cbre.com: BMW tagged awareness-only, not a cold target
+- JLL Morristown - Northeast Industrial / David Knee / david.knee@jll.com: BMW tagged awareness-only, not a cold target
+- Newmark NJ Rutherford / Al Petrillo / al.petrillo@nmrk.com: BMW tagged awareness-only, not a cold target
+- Pierson Commercial / Jason Pierson / jason@piersonre.com: notes say verify he is still president before outreach
+- Levin Management Corporation / Matthew Harding / matthew.harding@levinmgt.com: notes say verify role before outreach
+- Welco Realty Inc / Jeffrey Howard / jeffrey.howard@welcorealty.com: notes say verify role before outreach
+- Greenway Mortgage Funding Corp / Owner / leads@greenwaylending.com: role inbox (leads@), no named person
+- Howard Hanna Rand Realty - Jersey City Journal Square / Office Manager / anthony.armagno@randrealty.com: decision-maker unconfirmed (verify BoR)
+- TLC Loans (Trinity Lending Company) / John Fornino / JFornino@tlc-loans.com: pattern-guessed address, notes say verify before send
+- CHEMED Health Center / Dr. Dovid Friedman / dfriedman@chemedhealth.org: pattern-guessed address (RocketReach pattern)
+- Barry's Auto Body /  / barrysautobody@gmail.com: no named decision-maker
+- Deluxe Detailing NYC /  / Mike@DeluxeDetailingNyc.com: no named decision-maker
+- LIT Long Island Tire /  / litire389@gmail.com: no named decision-maker
+- Salerno Service Station /  / SalernoSS1959@gmail.com: no named decision-maker
+- YP Auto Detail /  / yp.autodetail@gmail.com: no named decision-maker
+- Fresh Details /  / DouglasP@freshdetails.net: no named decision-maker
+- All Island Property Options / Jason Romaniello / jason@rentaloptionsmgmt.com: domain has no MX record, mail would bounce
+- Lette Management Group / Nicolette Viscusi / leads@lettegrp.com: role inbox (leads@)
+- HomeQuest Realty Group, LLC / Rachele Jeanlouis / rachelejeanlouis@homequestgrp.com: pattern-guessed address (firm pattern, hers never observed)
+- Q Home Sales / Kayla Wiederman / Kayla.Wiederman@qhomesales.com: pattern-guessed address (hers never observed)
+- Team Francesco / Christie's IRE Group Hoboken / Robert Harris / robert@teamfrancesco.com: second contact at Team Francesco, Francesco gets the email
+- Foya Hospitality Group / Adenah Bayoh / development@foyagroup.us: role inbox (development@)
+- Municipal Credit Union (MCU) / Stuart Salembier / ssalembier@nymcu.org: decision-maker title unresolved
+- CoreTitle / David Dannheim / ddannheim@coretitle.com: pattern-guessed address (flagged 10-20)
+- Lumsden McCormick (Lumsden & McCormick, LLP) / 2026-01-07) / swilkinson@LumsdenCPA.com: decision-maker name unparsed
+- Princeton NuEnergy, Inc. / Peng Zhao / first_last@pnecycle.com: template address (first_last@), not real
+- Onkos Surgical, Inc. / Gordon Ballard / firstinitiallast@onkossurgical.com: template address (firstinitiallast@), not real
+- Camassa Agency, Inc. / Frank P. Camassa Jr. / frank@camassaagency.com: website disabled, business may be closed
+- East Coast Capital Corp. / Seth Fass / pbrowning@eastcoastcap.com: address belongs to a different person than the named DM
+- Themis Trading LLC / Joseph Saluzzi / jsaluzzi@ThemisTrading.com: trading firm, held so it never collides with S&T recruiting
+- Chelsea Financial Services / John Thomas Pisapia / jpisapia@chfs.com: held for OUTCRY (S&T collision list)
+- Herold & Lantern Investments, Inc. / Keith Michael Lanton / klanton@heroldlantern.com: held for OUTCRY (S&T collision list)
+- Vanderbilt Securities, LLC / Heidi Distante / hdistante@vanderbiltsecurities.com: held for OUTCRY (S&T collision list)
+- IBN Financial Services, Inc. / Richard James Carlesco Jr. / rcarlesco@ibrokernet.com: held for OUTCRY (S&T collision list)
+- Matthew Adam Properties / Ira M. Meister / imeister@matthewadam.com: notes say the published address may be stale
+- William Travisano Plumbing and Heating LLC / William E. Travisano / services@wtplumbingheating.com: role inbox (services@)
+- NextStopNY (NEXT STOP NY) / Craig Roth / LetsMeet@NextStopNY.com: role inbox (LetsMeet@)
+
+## Drafted (130)
+- Leslie J. Garfield & Co / Jed Garfield / jhg@lesliegarfield.com / contacted / verified
+- Coleman Real Estate / Matthew Coleman / matt@colemanrealestate.com / contacted / verified
+- HQM Loans (High Quality Mortgage) / John V. Fornino / jfornino@hqmloans.com / contacted / dyno-pass
+- Keller Williams Park Views (Secaucus MC) / Keith Duffy / keith.duffy@kw.com / contacted / dyno-pass
+- Rosa Agency Inc (Neno-Rosa) / Augusto (Augie) Neno / RosaAgencyHomes@gmail.com / contacted / verified
+- Joseph A. Del Forno Inc / Paul Del Forno / pauldelforno@gmail.com / contacted / verified
+- Boyne Realty / Brian Henry / brian@boynerealtyjc.com / contacted / dyno-pass
+- RE/MAX 1st Advantage - Dekanski Home Selling Team / Robert Dekanski / robert@dekanski.com / contacted / dyno-pass
+- Coccia Realty Inc (Better Homes & Gardens) / Jan R. Kwapniewski / jan@cocciarealty.com / contacted / dyno-pass
+- Elysian Realty / Robert Brennan / elysianrealty@gmail.com / contacted / dyno-pass
+- Douglas Elliman of NJ LLC / Lisa Poggi / lisa.poggi@elliman.com / sourced / verified
+- R.E.M. Residential / Rick Elezi / rick@remny.com / sourced / dyno-pass
+- MD Squared Property Group / Michael Mintz / michael@mdsquaredpropertygroup.com / sourced / dyno-pass
+- Fortune Title Agency / Nick Timpanaro; Nicole Timpanaro / nicole@fortunetitle.com / sourced / dyno-pass
+- First Bergen Title Agency / Allen Meccia Jr. / ameccia@firstbergentitle.com / sourced / dyno-pass
+- Acres Land Title Agency / Peter A. Uzzolino / puzzolino@acrestitle.com / sourced / dyno-pass
+- Compass NJ (JC office) / Joelle Chilazi / joelle.chilazi@compass.com / sourced / dyno-pass
+- Compass NJ (Hoboken office) / Matt Perasso / matt.perasso@compass.com / sourced / dyno-pass
+- Coldwell Banker Realty - Hoboken / Jill Biggs / jill.biggs@coldwellbankermoves.com / contacted / verified
+- Keller Williams City Life Realty Hoboken / Paige Wilgocki / paige.wilgocki@kw.com / contacted / dyno-pass
+- Team Francesco / Christie's International Real Estate Group Hoboken / Francesco Mazzaferro / francesco@teamfrancesco.com / sourced / dyno-pass
+- Century 21 Semiao & Associates - Secaucus / Frank DeMaria / frank.demaria@century21.com / sourced / dyno-pass
+- Century 21 Semiao & Associates - Kearny / Oscar Alban / oscar.alban@century21.com / contacted / dyno-pass
+- RE/MAX On The Hudson Hoboken / Sean Shallis / sean.shallis@remax.net / sourced / dyno-pass
+- Realmart Realty LLC / Gary Ragusa / gary@realmart.com / sourced / dyno-pass
+- Kislak Company / Davis Briones / davis.briones@kislakrealty.com / sourced / dyno-pass
+- Gebroe-Hammer Associates / Greg Pine / gpine@gebroehammer.com / sourced / dyno-pass
+- Bussel Realty Corp / Steve Bussel / steve@bussel.com / sourced / dyno-pass
+- Mile Square Property Management LLC / Steve / steve@milesquarepm.com / sourced / dyno-pass
+- Story Residential (Compass) / Padraic Gallagher / padraic.gallagher@compass.com / sourced / dyno-pass
+- Access Homes Realty / Gustavo Santacruz / gustavo@accessrealtynj.com / sourced / dyno-pass
+- Exit On The Hudson Realty / Annette Rubin / annetterubin@exitonthehudson.com / sourced / dyno-pass
+- The Property Shop Inc / Vicky Sucato / vickysucato@aol.com / sourced / dyno-pass
+- Able Title Agency LLC / Thomas Lobue / t.lobue@able-title.com / sourced / dyno-pass
+- Harper Management / Bob Harper / bob@harpermgt.com / contacted / dyno-pass
+- Golden Mortgage Corporation / Ted W. Ark / tark@goldmortgage.com / contacted / dyno-pass
+- AMS Mortgage Services Inc. / Manny Morgado / mmorgado@amsmtg.com / contacted / dyno-pass
+- Independence Search & Abstract Co. Inc. / Sanal Perveev / independenceabst@aol.com / contacted / dyno-pass
+- AFRM Title & Abstract LLC / Carrie Cooper / cooper@afrmtitle.com / contacted / dyno-pass
+- Power Realty Group / Brian Morgenweck / bmorgenweck@gmail.com / contacted / dyno-pass
+- Salmon Real Estate / Christine DeHart / christine@salmonrealestate.com / contacted / dyno-pass
+- Nicholas Real Estate Agency / Nicholas Tselepis / Nick@NicholasRealEstate.Com / contacted / verified
+- Lattimer Realty / Jeffrey Lattimer Sr. / jeffreyslattimer@aol.com / contacted / dyno-pass
+- KZA Realty Group, Inc. / Kathy Zamechansky / kzama@aol.com / contacted / dyno-pass
+- Prestige Title Agency Inc / Raymond Loffredo / ray@prestigetitle.net / contacted / verified
+- Prime Mortgage Company / Brian Chung / brianchung@primemtgusa.com / contacted / dyno-pass
+- Passaic Valley Title Service Inc / Dave Pietkiewicz / DaveP@pvts.com / contacted / verified
+- Quintessential Mortgage Group LLC / Ashley Ramos / aramos@qmgllc.com / contacted / dyno-pass
+- Shore View Property Management / Brian Johnson / brian@shoreviewpm.com / sourced / dyno-pass
+- MEM Property Management / Martin Laderman / martin.laderman@memproperty.com / sourced / dyno-pass
+- Rondinelli Real Estate / Vincent Rondinelli / rondinellire@gmail.com / sourced / dyno-pass
+- Richmond Property Management / Matthew Nichol / matthew@richmondpm.com / contacted / dyno-pass
+- Hudson Heritage Realty, Inc. / Carole M. McCann / Carole@HudsonHeritageRealty.com / contacted / dyno-pass
+- Briante Realty Group, LLC / Angela J. Briante / abriante@brianterealtygroup.com / contacted / dyno-pass
+- Fischer Real Estate Brokers (Richard C. Fischer Inc.) / Thomas M. Fischer / tom@fischerbrokers.com / sourced / dyno-pass
+- The Gallery Residential Brokerage / John Meechan / meechanbroker@gmail.com / contacted / dyno-pass
+- Robert A. McCaffrey Realty, Inc. / Bill Hussung / bhussung@mccaffreyrealty.com / sourced / dyno-pass
+- GoodBuy Homes NJ Realty (GBHNJ) / Malik Crichlow / mrmalikcrichlow@gmail.com / sourced / dyno-pass
+- Lois Schneider Realtor / Karen Schneider / kschneider@lsrnj.com / sourced / dyno-pass
+- David Realty Group / David Barbosa / dbarbosa@davidrealtygroup.com / contacted / dyno-pass
+- Michelle David Realty Group / Michelle David / michelle@michelledavidgroup.com / sourced / dyno-pass
+- Leesa Byrnes Realty / Leesa Byrnes / lbyrnes@leesabrealty.com / contacted / dyno-pass
+- Kerrigan Country Realty / Denise 'Dee' Kerrigan Perfido / dee@kerriganrealty.com / contacted / dyno-pass
+- Hamptons Realty Associates / Denise E. Rosko / drosko@hamptonsrealtyassoc.com / sourced / dyno-pass
+- Simon Harrison Real Estate / Simon C. Harrison / SimonTheBroker@aol.com / sourced / dyno-pass
+- Netter Real Estate Inc. / James A. Netter / jan@netterrealestate.com / sourced / dyno-pass
+- Premium Group Realty (P Realty NY) / Diego Rodriguez / drodriguez@prealtyny.com / sourced / dyno-pass
+- Wardell Realty Inc. / Joseph A. Pinto / joseph.pinto@wardellrealty.com / contacted / dyno-pass
+- Driftwood Real Estate Group / Susan Ashmore Montanti / susanmontanti@gmail.com / contacted / dyno-pass
+- Blue Wolf Capital Partners LLC / Vanessa Generelli / vanessa@bluewolfcapital.com / contacted / verified
+- Stone-Goff Partners / Dave DeFelice / dave@stonegoff.com / contacted / dyno-pass
+- O'Neill Logistics / Stephen Reilly / sreilly@oneilllogistics.com / contacted / dyno-pass
+- MidCap Advisors, LLC / Douglas T. Hendrickson / douglas.hendrickson@midcapadvisors.com / contacted / dyno-pass
+- CSG Partners, LLC / Patrick Fallon / pfallon@csgpartners.com / contacted / verified
+- Clarion Capital Partners, LLC / Jonathan Haas / jhaas@clarion-capital.com / contacted / verified
+- RRBB (Rosenberg Rich Baker Berman) / Dave Roth / droth@rrbb.com / contacted / dyno-pass
+- Botwinick & Company LLC / Steven Botwinick / SteveB@Botwinick.com / contacted / dyno-pass
+- Young America Capital, LLC / Peter Formanek / peter@yacapital.com / contacted / dyno-pass
+- DBD Investment Bank / Iliya P. Zogovic / iliya@dbdinvestmentbank.com / contacted / verified
+- Empire Valuation Consultants, LLC / Chris Payne / cpayne@empireval.com / contacted / dyno-pass
+- VSS Capital Partners / Jacqueline (Jackie) Jacobs / jacobsj@vss.com / contacted / verified
+- North Star Title Agency LLC / Dave Rickenbach / dave@northstartitle.com / sourced / dyno-pass
+- Mega Title LLC / Samah Ghabour / samah@megatitle.com / sourced / dyno-pass
+- BST & Co. CPAs, LLP (now BST Gallagher Flynn) / Ronald L. Guzior / rguzior@bstco.com / sourced / dyno-pass
+- Corporate Fuel Advisors / John C. Simons / john@corporatefuel.com / sourced / dyno-pass
+- Management Planning, Inc. (MPI) / Daniel M. Kerrigan, CFA, ASA / dkerrigan@mpival.com / sourced / dyno-pass
+- Librett Real Estate Group / Steve Librett / Steve@Librett.com / contacted / dyno-pass
+- Our Shore Real Estate / Joseph E. Haberl / jhaberl@ourshorerealestate.net / sourced / dyno-pass
+- Metro Title Agency, Inc. / Samuel Adams / sadams@metrotitle.net / sourced / dyno-pass
+- Forescene Title Agency, LLC / Trudy Grimaldi / trudy@forescenetitle.com / sourced / dyno-pass
+- FinePrint Settlements, LLC / Jennifer Biddulph / jennifer@fpstitle.com / sourced / dyno-pass
+- e-Title Solutions, LLC / Rosemarie Fedak / rosemary@e-titlesolutions.com / sourced / dyno-pass
+- Jamie Pavlis Real Estate, Inc. / Jamie Pavlis / jpavlis732@aol.com / sourced / dyno-pass
+- Katora Realty / Katora Yim / Katora@KatoraRealty.com / sourced / dyno-pass
+- Pasch Real Estate / Mark Pasch / mark@paschrealestate.com / sourced / dyno-pass
+- Penzone Realty, LLC / Joseph Penzone / jpenzone@penzonerealty.com / sourced / dyno-pass
+- Cornell Pace Inc. / Celeste Vasquez / cvasquez@cornellpace.com / sourced / dyno-pass
+- GuardHill Financial LLC / Alan Rosenbaum / AR@guardhill.com / sourced / dyno-pass
+- Premium Mortgage Corporation / Mike Donoghue / MDonoghue@PremiumMortgage.com / sourced / dyno-pass
+- Meadowbrook Financial Mortgage Bankers Corp. / Erica Wetherall / EWetherall@mfmbankers.com / sourced / dyno-pass
+- Lynx Mortgage Bank LLC / Zahra Jafri / zjafri@lynxmortgageny.com / sourced / dyno-pass
+- Silvera Realty Co. / Esther Silvera / esther@silverarealtyco.com / sourced / dyno-pass
+- Partners Realty Group / Dan Lombardi / danl@njhomepartners.com / sourced / dyno-pass
+- Rise Real Estate / Debra Brus / dbrus@riserealestatenj.com / sourced / dyno-pass
+- Fleetwood Realty / Linda Rose / LRose@fleetwoodrealty.com / sourced / dyno-pass
+- Double C Realty / Carmela Ceraolo / doublecrealty@aol.com / sourced / dyno-pass
+- Shaw Properties / Duwayne Shaw / shawsold@gmail.com / sourced / dyno-pass
+- Dalling & Dalling Real Estate Inc / Trevor Dalling / dallingrealestate@gmail.com / sourced / dyno-pass
+- JonCar Realty Inc / Jonathan Miller / joncarrealty@yahoo.com / sourced / dyno-pass
+- Berardi Realty / Greg Berardi / gregberardi@berardirealty.com / sourced / dyno-pass
+- Amodio Real Estate and Properties LLC / Eliana Amodio / amodiorealestate@gmail.com / sourced / dyno-pass
+- Kaled Management Corporation / Jordan Platt / jordan@kaled.com / sourced / dyno-pass
+- Gumley Haft / Daniel J. Wollman / dwollman@gumleyhaft.com / sourced / dyno-pass
+- Blue Owl Management LLC / Dion Fotopoulos / dion@blueowlglobal.com / sourced / dyno-pass
+- Abstracts, Incorporated / Sal J. Turano / sturano@abstractsinc.com / sourced / dyno-pass
+- Integrated Coverage Group / Gregg Knepper / gknepper@icgrisk.com / sourced / dyno-pass
+- AEC Advisors / Tom Pomponio / tpomponio@aecadvisors.com / sourced / dyno-pass
+- Fasten Halberstam LLP / Efroim Fasten / efasten@fhllp.com / sourced / dyno-pass
+- MSPC Certified Public Accountants and Advisors P.C. / Jon S. Gagliardi / jgagliardi@mspc.cpa / sourced / dyno-pass
+- DDK & Company LLP / Jeffrey S. Feinman / jfeinman@ddkcpas.com / sourced / dyno-pass
+- Lanzo Plumbing & Sewer, LLC / Douglas F. Lanzo / doug@lanzoplumbingandsewer.com / sourced / dyno-pass
+- Houdini Plumbing Service LLC / Vincent Parise / houdinihomeimprovements@gmail.com / sourced / dyno-pass
+- Flood Watch Plumbing / Angel L. Cartagena / floodwatchnj@yahoo.com / sourced / dyno-pass
+- Curcio Plumbing & Heating / Vince (Vincent) Curcio / curcioplumbing@gmail.com / sourced / dyno-pass
+- Continental Plumbers, LLC / Elpidio Figueroa / continentalplumbers@gmail.com / sourced / dyno-pass
+- Above and Beyond Plumbing and Heating LLC / Matthew S. Dealaman / aboveandbeyondtowaco@gmail.com / sourced / dyno-pass
+- E.F. Hutton & Co. LLC / Joseph T. Rallo / jrallo@efhutton.com / sourced / dyno-pass
+- Silversons Realty LLC / Michele Silverman Bedell / michele@silversons.com / sourced / dyno-pass
+- Homes By Mara Realty / Mara Navaretta / mara@homesbymara.com / sourced / dyno-pass
+- John Savoretti Realty / John Savoretti / JohnSavoretti@optonline.net / sourced / dyno-pass
