@@ -444,3 +444,15 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-10 09:02] kenny ran — areas\personal\kenny\podcast-brief.md (turns=11, cost=$0.6228)
 [2026-11-10 09:49] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-10-extro-daily.md (turns=30, cost=$2.524)
 [2026-11-10 09:49] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-10-extro-daily.md at 7/20, retry skipped (cap=2 median=2.71) - weakest: specificity (The brief names no contacts and gives no last-touched CRM dates, only role descriptions like 'Citi control SVP' and 'commodities trader, Stevens/Hoboken pocket', with names deliberately left in the CRM.)
+[2026-11-10 11:12] vision FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
+[2026-11-10 11:21] bmw FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
+[2026-11-10 11:26] inbox-processor FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
+[2026-11-10 11:31] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
+[2026-11-10 14:56] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
+[2026-11-10 15:11] dyno FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
+[2026-11-10 15:16] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
+[2026-11-10 15:23] lambo FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
+- [2026-11-11 11:19] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-11-11 11:31] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
+[2026-11-11 13:41] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
+[2026-11-11 14:02] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed

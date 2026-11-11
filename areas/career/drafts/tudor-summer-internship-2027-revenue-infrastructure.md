@@ -11,7 +11,7 @@ apply_url: https://job-boards.greenhouse.io/tudorgroup/jobs/8103095
 cv_variant: "BUYSIDE-SELLSIDE"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf"
 source_role_file: areas/career/roles/tudor-summer-internship-2027-revenue-infrastructure.md
-generated: 2026-11-09
+generated: 2026-11-10
 review: pending
 reviewed_on: ""
 submitted: ""

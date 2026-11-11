@@ -1,52 +1,16 @@
 {
  "kept": {
-  "7f1895bc-2fde-4d61-9b69-eeb7e8d76d95": {
-   "pid": 19736,
-   "start": "2026-11-09T16:00:37",
-   "shellPid": 20364,
-   "shellStart": "2026-11-09T16:00:30",
+  "e827ecae-f164-4333-b15f-d99caf6aa40c": {
+   "pid": 43120,
+   "start": "2026-11-11T14:08:44",
+   "shellPid": 9904,
+   "shellStart": "2026-11-11T14:08:05",
    "type": "tab",
-   "sessionId": "7f1895bc-2fde-4d61-9b69-eeb7e8d76d95",
+   "sessionId": "e827ecae-f164-4333-b15f-d99caf6aa40c",
    "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-11",
+   "name": "jarvis-b4",
    "state": "alive",
-   "lastSeen": "2026-11-10T11:03:27"
-  },
-  "b9680e20-44aa-45e6-ba17-fe17bb16972e": {
-   "pid": 27284,
-   "start": "2026-11-09T16:48:21",
-   "shellPid": 7044,
-   "shellStart": "2026-11-09T16:48:20",
-   "type": "tab",
-   "sessionId": "b9680e20-44aa-45e6-ba17-fe17bb16972e",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "ANVIL",
-   "state": "alive",
-   "lastSeen": "2026-11-10T11:03:27"
-  },
-  "0573707e-3665-447d-820d-f01bd15982d1": {
-   "pid": 26096,
-   "start": "2026-11-09T16:50:23",
-   "shellPid": 31544,
-   "shellStart": "2026-11-09T16:50:21",
-   "type": "tab",
-   "sessionId": "0573707e-3665-447d-820d-f01bd15982d1",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "OUTCRY",
-   "state": "alive",
-   "lastSeen": "2026-11-10T11:03:27"
-  },
-  "b743312a-091a-4246-95c1-7cdc3829ec54": {
-   "pid": 16784,
-   "start": "2026-11-10T08:48:12",
-   "shellPid": 26376,
-   "shellStart": "2026-11-10T08:48:10",
-   "type": "tab",
-   "sessionId": "b743312a-091a-4246-95c1-7cdc3829ec54",
-   "cwd": "C:\\Users\\lionelke\\Downloads\\JARVIS",
-   "name": "jarvis-9d",
-   "state": "alive",
-   "lastSeen": "2026-11-10T11:03:27"
+   "lastSeen": "2026-11-11T14:15:33"
   }
  },
  "history": {
@@ -76,5 +40,5 @@
   "15781c99-7315-4310-8105-5138c0372064",
   "1c77601b-1c48-44d6-96cf-dd75cb3653a7"
  ],
- "lastTick": "2026-11-10T11:03:27"
+ "lastTick": "2026-11-11T14:15:33"
 }

@@ -1,12 +1,12 @@
 {
- "date": "2026-11-10",
- "generated": "2026-11-10T08:44:42",
+ "date": "2026-11-11",
+ "generated": "2026-11-11T11:32:01",
  "moves": [
   {
-   "id": "aleksi-aaltonen",
-   "name": "Aleksi Aaltonen",
-   "firm": "Stevens Institute of Technology",
-   "role": "Stevens Business + AI Lab",
+   "id": "david-rosenthal",
+   "name": "David A. Rosenthal",
+   "firm": "Seton Hall University",
+   "role": "Faculty, Stillman School of Business (accounting)",
    "tier": "",
    "lane": "faculty",
    "rung": "known",
@@ -20,10 +20,10 @@
    "open_draft": false
   },
   {
-   "id": "angela-lee",
-   "name": "Angela Lee",
-   "firm": "Columbia Business School",
-   "role": "Professor, Columbia Business School",
+   "id": "kathy-naasz",
+   "name": "Kathy Naasz",
+   "firm": "NJIT",
+   "role": "NJIT Center for Student Entrepreneurship",
    "tier": "",
    "lane": "faculty",
    "rung": "known",
@@ -32,17 +32,15 @@
    "owner": "extro",
    "evidence": "status: replied",
    "hooks": [],
-   "gives": [
-    "auctus_build"
-   ],
+   "gives": [],
    "in_crm": true,
    "open_draft": false
   },
   {
-   "id": "ashok-kumar-muthusamy",
-   "name": "Ashok Kumar Muthusamy",
+   "id": "sandeep-sadineni",
+   "name": "Sandeep Sadineni",
    "firm": "Lazard Asset Management",
-   "role": "Senior Quant Researcher / Senior Vice President",
+   "role": "Director, FX Advisory & Cash Mgmt",
    "tier": "vp",
    "lane": "s-and-t",
    "rung": "intro",
@@ -58,94 +56,94 @@
    "open_draft": false
   },
   {
-   "id": "debra-lee-surface",
-   "name": "Debra Lee Surface",
-   "firm": "Seton Hall University, Stillman School of Business, Department of Marketing",
-   "role": "Assistant Professor of Marketing, Stillman School of Business, Seton Hall University",
+   "id": "james-calechman",
+   "name": "James Calechman",
+   "firm": "Seton Hall University, Department of Housing and Residence Life",
+   "role": "Director of Residence Life, Seton Hall University",
    "tier": "",
    "lane": "faculty",
    "rung": "institution",
    "move": "office_hours",
    "do": "Walk in. Office hours or after class, one question about their path. No cold email.",
    "owner": "extro",
-   "evidence": "Assistant Professor of Marketing, Stillman School of Business, Seton Hall University Seton H",
+   "evidence": "network: faculty, Seton Hall",
    "hooks": [],
    "gives": [],
    "in_crm": true,
    "open_draft": true
   },
   {
-   "id": "samuel-kihuguru",
-   "name": "Samuel Kihuguru",
-   "firm": "J.P. Morgan Securities LLC",
-   "role": "Public Finance Products Data Analyst, J.P. Morgan Securities",
-   "tier": "analyst",
+   "id": "cheryl-glory",
+   "name": "Cheryl Lynn Glory",
+   "firm": "Morgan Stanley & Co. LLC",
+   "role": "Registered representative, Morgan Stanley & Co. LLC — FINRA CRD 2274444, status Active; branch 1585 Broadway, New York, NY 10036",
+   "tier": "",
    "lane": "s-and-t",
    "rung": "institution",
    "move": "exchange_feature",
    "do": "Ask to feature their path in the Stillman Exchange. It is a real publication, they get the profile, and the interview is the conversation.",
    "owner": "extro",
-   "evidence": "ched through the alum door instead of a cold MD. SHU news Source URL https://www.shu.edu/business/",
+   "evidence": "--- --- Full name Cheryl Lynn Glory (listed on Seton Hall's page as \"Cheryl Glory '91\") Current firm Mo",
    "hooks": [
-    "knows someone at J.P. Morgan Securities LLC (anthony-rizzo, daniel-rossi, nicholas-nelson) - a question to them, not an intro"
+    "knows someone at Morgan Stanley & Co. LLC (michelle-tong) - a question to them, not an intro"
    ],
    "gives": [
-    "fomc"
+    "tempo"
    ],
    "in_crm": true,
-   "open_draft": true
-  },
-  {
-   "id": "li:ike-george",
-   "name": "Ike George",
-   "firm": "SMBC Group",
-   "role": "Associate",
-   "tier": "associate",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 13 May 2026; NEVER-MESSAGED",
-   "hooks": [],
-   "gives": [],
-   "in_crm": false,
    "open_draft": false
   },
   {
-   "id": "li:nick-naples",
-   "name": "Nick Naples",
-   "firm": "JPMorgan Chase & Co.",
-   "role": "Vice President",
-   "tier": "vp",
-   "lane": "finance",
-   "rung": "connected",
-   "move": "linkedin_note",
-   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
-   "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 19 Feb 2026; NEVER-MESSAGED",
-   "hooks": [
-    "knows someone at JPMorgan Chase & Co. (anthony-rizzo, daniel-rossi, nicholas-nelson) - a question to them, not an intro"
-   ],
-   "gives": [],
-   "in_crm": false,
-   "open_draft": false
-  },
-  {
-   "id": "li:palak-bhagat",
-   "name": "Palak Bhagat",
+   "id": "li:robert-janish",
+   "name": "Robert Janish",
    "firm": "Citi",
-   "role": "Senior Vice President | Banking & International IBRC",
+   "role": "Senior Vice President - Financial Planning and Analysis",
    "tier": "vp",
    "lane": "finance",
    "rung": "connected",
    "move": "linkedin_note",
    "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
    "owner": "extro",
-   "evidence": "LinkedIn 1st-degree since 20 Feb 2026; NEVER-MESSAGED",
+   "evidence": "LinkedIn 1st-degree since 23 Feb 2026; NEVER-MESSAGED",
    "hooks": [
     "knows someone at Citi (gideon-zvulon) - a question to them, not an intro"
    ],
+   "gives": [],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "li:sandy-leavy",
+   "name": "Sandy Leavy, CFA",
+   "firm": "Citi",
+   "role": "Vice President Investment Banking",
+   "tier": "vp",
+   "lane": "finance",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 12 Apr 2026; NEVER-MESSAGED",
+   "hooks": [
+    "knows someone at Citi (gideon-zvulon) - a question to them, not an intro"
+   ],
+   "gives": [],
+   "in_crm": false,
+   "open_draft": false
+  },
+  {
+   "id": "li:britni-ihle",
+   "name": "Britni Ihle",
+   "firm": "BlackRock",
+   "role": "Artificial Intelligence, BlackRock Global Markets",
+   "tier": "",
+   "lane": "s-and-t",
+   "rung": "connected",
+   "move": "linkedin_note",
+   "do": "Hand-sent LinkedIn message, under 60 words, one question about their seat.",
+   "owner": "extro",
+   "evidence": "LinkedIn 1st-degree since 03 Jan 2026; NEVER-MESSAGED",
+   "hooks": [],
    "gives": [],
    "in_crm": false,
    "open_draft": false
@@ -162,7 +160,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-09-28",
-   "days_overdue": 31
+   "days_overdue": 32
   },
   {
    "id": "clara-may-bradbury",
@@ -174,7 +172,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 14
+   "days_overdue": 15
   },
   {
    "id": "brandon-vazquez",
@@ -186,7 +184,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 14
+   "days_overdue": 15
   },
   {
    "id": "ashley-teti",
@@ -198,7 +196,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 14
+   "days_overdue": 15
   },
   {
    "id": "david-fritz",
@@ -210,7 +208,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 14
+   "days_overdue": 15
   },
   {
    "id": "volodymyr-kmetyk",
@@ -222,7 +220,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 14
+   "days_overdue": 15
   },
   {
    "id": "lila-barker",
@@ -234,7 +232,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 14
+   "days_overdue": 15
   },
   {
    "id": "phil-mackintosh",
@@ -246,7 +244,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 14
+   "days_overdue": 15
   },
   {
    "id": "toby-shea",
@@ -258,7 +256,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-21",
-   "days_overdue": 14
+   "days_overdue": 15
   },
   {
    "id": "alejandro-cuadrado",
@@ -270,7 +268,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-19",
-   "days_overdue": 16
+   "days_overdue": 17
   },
   {
    "id": "matthew-raskin",
@@ -282,7 +280,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-29",
-   "days_overdue": 8
+   "days_overdue": 9
   },
   {
    "id": "michael-gormally",
@@ -294,7 +292,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-29",
-   "days_overdue": 8
+   "days_overdue": 9
   },
   {
    "id": "michael-perilli",
@@ -306,7 +304,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-29",
-   "days_overdue": 8
+   "days_overdue": 9
   },
   {
    "id": "mitchell-barnes",
@@ -318,7 +316,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-29",
-   "days_overdue": 8
+   "days_overdue": 9
   },
   {
    "id": "laurie-mcmullen",
@@ -330,7 +328,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-10-29",
-   "days_overdue": 8
+   "days_overdue": 9
   },
   {
    "id": "deen-hussain",
@@ -342,7 +340,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-04",
-   "days_overdue": 4
+   "days_overdue": 5
   },
   {
    "id": "jenny-xia",
@@ -354,7 +352,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-04",
-   "days_overdue": 4
+   "days_overdue": 5
   },
   {
    "id": "ken-freeman",
@@ -366,7 +364,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-03",
-   "days_overdue": 5
+   "days_overdue": 6
   },
   {
    "id": "petter-kolm",
@@ -378,7 +376,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-03",
-   "days_overdue": 5
+   "days_overdue": 6
   },
   {
    "id": "yelena-shulyatyeva",
@@ -390,7 +388,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-03",
-   "days_overdue": 5
+   "days_overdue": 6
   },
   {
    "id": "loop-capital-recruiting",
@@ -402,7 +400,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-03",
-   "days_overdue": 5
+   "days_overdue": 6
   },
   {
    "id": "siebert-williams-shank-recruiting",
@@ -414,7 +412,7 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-03",
-   "days_overdue": 5
+   "days_overdue": 6
   },
   {
    "id": "stifel-institutional-recruiting",
@@ -426,8 +424,8 @@
    "state": "due",
    "next_step": "followup-t1",
    "due": "2026-11-03",
-   "days_overdue": 5
+   "days_overdue": 6
   }
  ],
- "note": "extro drafts every `owner: extro` move into drafts/2026-11-10.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
+ "note": "extro drafts every `owner: extro` move into drafts/2026-11-11.md before anything else. `in_crm: false` = a LinkedIn connection: create the contact file first. `open_draft: true` = a draft already exists in the contact file: review it, do not write a second."
 }

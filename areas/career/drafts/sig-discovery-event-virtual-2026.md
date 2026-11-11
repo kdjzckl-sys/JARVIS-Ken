@@ -11,7 +11,7 @@ apply_url: https://careers-sig.icims.com/jobs/11571/discovery-event%3a--high-sch
 cv_variant: "S&T"
 cv_file: "C:\Users\lionelke\Downloads\resume-2026-08\Lionel, Kenneth Resume - S&T.pdf"
 source_role_file: areas/career/roles/sig-discovery-event-virtual-2026.md
-generated: 2026-11-09
+generated: 2026-11-10
 review: pending
 reviewed_on: ""
 submitted: ""
