@@ -31,6 +31,13 @@ pirate_handoff_pending: "Jason Lane - CCO, Santander US Capital Markets. JD Seto
 
 # Network
 
+## DAILY 2026-11-11 (extro): 4 sourced (vp 3, unmapped 1, 0 md), 3 drafts filed, 2 held at the gate
+- Queue (8 moves): 1 drafted (britni-ihle), 1 fixed in place (kathy-naasz: report-back now says Sepehr said yes), 2 held at the gate (robert-janish, sandy-leavy: the export title is the only fact on file, ANCHOR hard-fail in file mode), 4 held on real blockers (rosenthal: no news; sadineni: Al first; calechman: Arocho first and no posted hours; cheryl-glory: pirate's lane, queue defect flagged).
+- Sourced: sebastian-tudor (JPM Credit Algo Trading VP, Hanlon FSC first-party), plus the 3 export files. The junior end (analyst/associate) got 0 again. Rejected: Khang Sek Lee (HK desk), Zhiyuan Yao (no seat), Kai Liang (undated, no rank).
+- Part B: sebastian-tudor cold note; michael-formisano last-touch re-engage (market-read question).
+- Followups: 23, all already staged, no new text. The bottleneck is still sending.
+- Drafts: `areas/network/connect/drafts/2026-11-11.md`. Nothing sent.
+
 ## DAILY 2026-11-06 (extro): 3 sourced (analyst/associate/vp, 0 md), 5 drafts, and the sending is still the bottleneck
 
 **Queue (8 moves + 23 follow-ups, `connect/drafts/2026-11-06.md`).** Two drafts fixed in place, because their call days had passed unsent. **Topczewski**: thread re-read, nothing since 03-17, so the 10-27 draft never went out; it now goes Mon 11-09 with calls offered Tue 11/17 or Thu 11/19. **Allan Garcia**: trimmed under 60 words, and the 10-minute ask the gate called a CLICHE is now a one-line question; goes Mon 11-09. **Zanzalari**: the intro move was refused again; the direct email is unchanged and re-dated to Tue 11-10. **Held:** Couch (the report-back depends on the Kahn email, which is still staged, not sent), Morgan Stanley inbox (window closed; Michelle Tong is the real door, 11-16), Brugueras and Owens (no desk on file, so Kenneth reads it off their profiles), and Zychowicz (still behind Freeman). **The 23 follow-ups all already have text on the 11-04 sheet and show 0 sent. Thayyar is 29 days overdue after 9 re-issues.**

@@ -53,3 +53,4 @@ Cut "2008" if his profile shows he started after it. No second apology. If no re
 Tenure in the opener ("almost 2 decades") is what he ribbed. Lead with the desk or a specific deal instead.
 
 - 2026-10-12: Gone-quiet ledger. The recovery got no reply by 10-12, so it rests per the rule above. Next touch 2026-11-09, only with new information (an Early Insights result or a real market read), never a nudge. Nothing sent.
+- 2026-11-11 - extro daily: re-engage drafted per this file's 11-09 rule (new information only: a real market read, framed as a question). Text in `connect/drafts/2026-11-11.md` Part B. Send Thu 2026-11-12. This is the last touch: no reply in 14 days, status goes to quiet and the thread closes. Nothing sent.
