@@ -1,0 +1,9 @@
+{
+  "name": "auctus-crawlee-email-harvest",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic decision-maker email harvest from firms' own sites, on Apify's open-source Crawlee (github.com/apify/crawlee). Runs locally; no Apify cloud, no token, no LLM.",
+  "dependencies": {
+    "@crawlee/cheerio": "3.18.2"
+  }
+}
