@@ -25,8 +25,8 @@
   "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=74"
  },
  "same_firm_in_scope": 1,
- "skip": false,
- "skip_reason": "",
+ "skip": true,
+ "skip_reason": "already emailed: SENT by Kenneth 2026-11-10 19:54Z (restyled draft) to jparker@investdavenport.com",
  "body_v1": "Hi Justin,\n\nYou started at MicroVentures, a venture startup in Austin, and since 2019 you've traded and underwritten municipal bonds at Davenport. What from the startup side still shows up in how you handle a muni deal?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'd like to start on a fixed income desk. Is there a Monday, Wednesday or Friday when a call would suit you? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "line_note": "",
  "style": "oct20-brief/desk",

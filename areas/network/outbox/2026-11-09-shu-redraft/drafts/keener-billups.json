@@ -25,8 +25,8 @@
   "notes": "No personal bio on any first-party page; hook is the desk/firm, not his path. scorer: ANCHOR line ignored (stdin artifact).  words=75"
  },
  "same_firm_in_scope": 1,
- "skip": false,
- "skip_reason": "",
+ "skip": true,
+ "skip_reason": "already emailed: SENT by Kenneth 2026-11-10 18:43Z (restyled draft) to kbillups@wileybros.com",
  "body_v1": "Hi Keener,\n\nWiley Bros. has been in the Tennessee market for more than eighty years and is one of the state's larger utility bond underwriters. When a utility district comes to your desk, what decides whether you price it or pass?\n\nI'm a Mathematical Finance sophomore at Seton Hall and I want to start on a municipal bond desk. Could we set up a call on a Monday, Wednesday or Friday? I'll fit your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "line_note": "Firm-level facts only. No personal bio exists for him.",
  "style": "oct20-brief/desk",

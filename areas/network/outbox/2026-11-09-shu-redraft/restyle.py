@@ -38,6 +38,13 @@ SENT = {
     "matthew-raskin": "SHU Sent 2026-10-22 first email to matthew.raskin@db.com; follow-up not drafted",
     "michael-gormally": "SHU Sent 2026-10-22 first email to michael.gormally@pgim.com; follow-up not drafted",
     "michael-perilli": "SHU Sent 2026-10-22 first email to michael.perilli@mackayshields.com; follow-up not drafted",
+    # Kenneth sent these restyled drafts himself on 2026-11-10 (SHU Sent Items, read 2026-11-11)
+    "justin-dillon": "SENT by Kenneth 2026-11-10 19:55Z (restyled draft) to jdillon@jwkorth.com",
+    "justin-parker": "SENT by Kenneth 2026-11-10 19:54Z (restyled draft) to jparker@investdavenport.com",
+    "keener-billups": "SENT by Kenneth 2026-11-10 18:43Z (restyled draft) to kbillups@wileybros.com",
+    "kevin-mcpartland": "SENT by Kenneth 2026-11-10 18:38Z (restyled draft) to kevin@kevinonthestreet.com",
+    "kiernan-mccloskey": "SENT by Kenneth 2026-11-10 18:36Z (restyled draft) to Kiernan.M.McCloskey@chartwellip.com",
+    "kevin-mclaverty": "SENT by Kenneth 2026-11-10 18:41Z (restyled draft) to kevin.mclaverty@penserra.com",
 }
 
 # Kenneth's own wording, from the Oct 20 sends, varied the way he varied it.
@@ -169,6 +176,14 @@ def build(closer: str) -> None:
     print("rebuilt", built, "| missing line", missing)
 
 
+# Subjects changed on disk 2026-11-10 for drafts already in Outlook: the Outlook copy keeps the old subject
+# until subjects.js replaces it, so the in-place editor must find the row by the old one.
+OUTLOOK_SUBJECT = {
+    "owen-engbretson": "A question on your repo paper",
+    "christopher-gerne": "One credit question for Hudson Edge",
+}
+
+
 def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
 
@@ -209,7 +224,9 @@ def edit_queue(start: int, n: int) -> None:
             continue
         v1 = d.get("body_v1") or ""
         after = v1.split(NL, 1)[1] if NL in v1 else v1
-        todo.append({"id": i, "subject": d["subject"], "pv": norm(after)[:45], "body": plan[i]["body"]})
+        # the row in Outlook still carries the subject it was loaded with until subjects.js runs
+        subj = OUTLOOK_SUBJECT.get(i, d["subject"])
+        todo.append({"id": i, "subject": subj, "pv": norm(after)[:45], "body": plan[i]["body"]})
     part = todo[start:start + n]
     print(json.dumps(part, ensure_ascii=True, separators=(",", ":")))
     print("CHECK count=%d bodychars=%d remaining_after=%d" % (len(part), sum(len(x["body"]) for x in part), max(0, len(todo) - start - n)))

@@ -25,8 +25,8 @@
   "notes": "Seat/desk listing NOT re-verified today (Sucuri block). Third-party sites call him an investment adviser rep in Lansing; desk claim rests on 10-22 first-party read. Kenneth should glance at the page in a browser before sending. scorer: ANCHOR line ignored (stdin artifact).  words=72"
  },
  "same_firm_in_scope": 1,
- "skip": false,
- "skip_reason": "",
+ "skip": true,
+ "skip_reason": "already emailed: SENT by Kenneth 2026-11-10 19:55Z (restyled draft) to jdillon@jwkorth.com",
  "body_v1": "Hi Justin,\n\nYou trade both corporates and municipals at J W Korth, a firm built on finding bonds worth more than the offer. How do you decide that a bond is worth more than the price in front of you?\n\nI'm a Seton Hall sophomore in Mathematical Finance and want to start on a bond desk. Would a call on a Monday, Wednesday or Friday work? I can fit your trading day.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "line_note": "No title printed. The listing comes from a 10-22 CRM read and was not re-fetched (the site sits behind a Sucuri challenge).",
  "style": "oct20-brief/desk",

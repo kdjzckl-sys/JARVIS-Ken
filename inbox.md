@@ -458,3 +458,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-11 14:02] kenny FAILED — API unknown: Failed to authenticate: OAuth session expired and could not be refreshed
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-11): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 - [2026-11-11 14:12] clipping ingested (auto): **EngineAgent: Agentizing On-Device LLM Inference Engines with Inference Stack Hierarchy Awareness and Hardware Abilities**
+- [2026-11-11 14:21] clipping ingested (auto): **Causal Concept Explanations for Deep Neural Models**

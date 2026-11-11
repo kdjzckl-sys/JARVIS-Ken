@@ -2,9 +2,9 @@
 title: Alignment–Interpretability Trade-off
 type: concept
 created: 2026-09-02
-last_updated: 2026-09-02
-sources: [2026-09-02-mechanism-design-for-alignment-and-control]
-tags: [ai-safety, alignment, interpretability, mechanism-design]
+last_updated: 2026-11-11
+sources: [2026-09-02-mechanism-design-for-alignment-and-control, 2026-11-11-causal-concept-explanations-for-deep-neural-models]
+tags: [ai-safety, alignment, interpretability, mechanism-design, xai, causal]
 status: stub
 ---
 
@@ -23,9 +23,14 @@ The substitution relationship means you cannot naively optimize both simultaneou
 
 Abstract only. The formal claim (substitute-in-instrument, complement-in-value) is stated without the proof machinery here; the full characterization is in the paper.
 
+## Advancing the interpretability side: causal vs. correlational
+
+CCW-Net (arXiv:2611.14407, 2026-11-11-causal-concept-explanations-for-deep-neural-models) advances the interpretability instrument from correlational to causal via interventional mediation analysis. Standard concept-based explanations can appear correct while being neither necessary nor sufficient for the model's output; CCW-Net enforces necessity, sufficiency, and independence as formal training criteria. This strengthens the value-complementarity claim: a causal interpretability instrument is worth more as a substitution mechanism than a merely correlational one. See [[causal-concept-explanation]].
+
 ## Connections
 
 - [[mechanism-design-alignment]] — the formal framework that surfaces this trade-off
 - [[activation-steering]] — runtime interpretability mechanism; this trade-off is relevant to how much alignment oversight the interpretability mechanism can substitute for
+- [[causal-concept-explanation]] — CCW-Net: a causal interpretability method, advancing the instrument from correlational
 - [[auctus-systems-and-ops]] — Auctus client deliverables face this trade-off when choosing between interpretable-but-weaker models and aligned-but-opaque models
 - [[jarvis]] — agent fleet design: corrigibility vs interpretability as instrument choices

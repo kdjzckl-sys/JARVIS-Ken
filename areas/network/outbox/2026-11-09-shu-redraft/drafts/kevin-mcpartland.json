@@ -25,8 +25,8 @@
   "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=67"
  },
  "same_firm_in_scope": 1,
- "skip": false,
- "skip_reason": "",
+ "skip": true,
+ "skip_reason": "already emailed: SENT by Kenneth 2026-11-10 18:38Z (restyled draft) to kevin@kevinonthestreet.com",
  "body_v1": "Hi Kevin,\n\nYou studied computer science at RPI and ended up testifying on Dodd-Frank before the Senate Banking Committee. How has a computer science background changed the way you read a market structure rule?\n\nI'm a Mathematical Finance sophomore at Seton Hall hoping to start on a trading desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "line_note": "Evidence is the fetch tool's paraphrase of his bio, not verbatim text.",
  "style": "oct20-brief/desk",

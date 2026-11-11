@@ -25,8 +25,8 @@
   "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=68"
  },
  "same_firm_in_scope": 1,
- "skip": false,
- "skip_reason": "",
+ "skip": true,
+ "skip_reason": "already emailed: SENT by Kenneth 2026-11-10 18:41Z (restyled draft) to kevin.mclaverty@penserra.com",
  "body_v1": "Hi Kevin,\n\nYou traded special situations and structured products at Susquehanna, and now you run global equity trading at an agency-only broker. What does running an agency desk ask of you that those roles did not?\n\nI'm a Seton Hall sophomore studying Mathematical Finance, aiming for an equity trading desk. Would you be open to a call on a Monday, Wednesday or Friday? I'll work around your calendar.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "line_note": "The Susquehanna specialty is a fetch-tool paraphrase, not verbatim. The 2023 head role is a CRM quote.",
  "style": "oct20-brief/desk",

@@ -1,6 +1,6 @@
 # Gate report, 2026-11-09 SHU redraft
 
-209 draft files, 21 skipped by research, 179 pass every gate, 9 held for a fix.
+209 draft files, 27 skipped by research, 173 pass every gate, 9 held for a fix.
 
 ## Held (fix, then re-run assemble.py)
 
@@ -31,6 +31,12 @@
 | jody-parker | Seat unconfirmed (stale_seat): Nothing first-party confirms the person or seat: today's search found no Executive Director Jody Parker at JPM, only an unverified registered-rep listing (Jody B. Parker) that may be a different person. Honorific also unknown. Kenneth's sheet note is unsourced. No draft. |
 | joseph-bracco | Cannot tie a Joseph Bracco to JPMC. Two searches (JPMorgan ED / St. Jude) surfaced only a Joseph Bracco who is EVP, Global Head of Sales at MIAX (earlier Cantor/eSpeed/BGC and BATS); MIAX press release fetched, no mention of JPMorgan or St. Jude. Kenneth's sheet note (does fundraising for St. Jude's) is unverified. A draft would risk writing to the wrong person's career. Needs Kenneth to confirm which Joseph Bracco he meant. |
 | julia-grugan | Seat not confirmable and likely gone: FINRA BrokerCheck fetched today shows her Santander registration ENDED 9/23/2026 with no current employer. Web search found no first-party page naming her at Santander. Title was only ever aggregator-sourced. CRM also blocks her behind seven other 437 Madison doors and says never construct a Santander pattern. Revisit only if she resurfaces at a named firm. |
+| justin-dillon | already emailed: SENT by Kenneth 2026-11-10 19:55Z (restyled draft) to jdillon@jwkorth.com |
+| justin-parker | already emailed: SENT by Kenneth 2026-11-10 19:54Z (restyled draft) to jparker@investdavenport.com |
+| keener-billups | already emailed: SENT by Kenneth 2026-11-10 18:43Z (restyled draft) to kbillups@wileybros.com |
+| kevin-mclaverty | already emailed: SENT by Kenneth 2026-11-10 18:41Z (restyled draft) to kevin.mclaverty@penserra.com |
+| kevin-mcpartland | already emailed: SENT by Kenneth 2026-11-10 18:38Z (restyled draft) to kevin@kevinonthestreet.com |
+| kiernan-mccloskey | already emailed: SENT by Kenneth 2026-11-10 18:36Z (restyled draft) to Kiernan.M.McCloskey@chartwellip.com |
 | larry-tabb | already emailed: SHU Sent 2026-10-22 'Liquidity gets liquidity, and the overnight session' to ltabb@bloomberg.net |
 | lauren-steiner | already emailed: SHU Sent 2026-10-22 'Netflix's bridge' to lauren.steiner@us.hsbc.com |
 | laurie-mcmullen | already emailed: SHU Sent 2026-10-22 first email to laurie.mcmullen@clking.com; follow-up not drafted |

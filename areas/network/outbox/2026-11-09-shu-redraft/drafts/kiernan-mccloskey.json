@@ -25,8 +25,8 @@
   "notes": " scorer: ANCHOR line ignored (stdin artifact).  words=67"
  },
  "same_firm_in_scope": 1,
- "skip": false,
- "skip_reason": "",
+ "skip": true,
+ "skip_reason": "already emailed: SENT by Kenneth 2026-11-10 18:36Z (restyled draft) to Kiernan.M.McCloskey@chartwellip.com",
  "body_v1": "Hi Kiernan,\n\nYou did real estate advisory at Duff & Phelps before joining Chartwell in 2021, and now you research and trade fixed income. What from valuing real estate carries into pricing a bond?\n\nI'm a sophomore at Seton Hall studying Mathematical Finance, and I'd like to start on a bond desk. Would a call on a Monday, Wednesday or Friday work? I'll fit around your schedule.\n\nBest regards,\nKenneth Lionel\n\nSeton Hall University | Stillman School of Business\nB.S. Mathematical Finance, Class of 2029",
  "line_note": "",
  "style": "oct20-brief/desk",
