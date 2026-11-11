@@ -850,10 +850,156 @@ def evercore_isi(pt=FIT_DEFAULT, drop=("alt",)):
     return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T (Evercore ISI).docx"))
 
 
+def bbva_gtb(pt=FIT_DEFAULT, drop=("cyc", "p72")):
+    """AI FOUNDER page tailored to BBVA's 2027 GTB Advisory Data & AI Summer Internship
+    (Corporate & Investment Banking, New York, $35/hr; LinkedIn 4485772562). Built 2026-11-11,
+    Kenneth 11-11: "create me resumes for each of these job postings". The seat supports
+    the Data & AI pillar of Global Transaction Banking Advisory: large datasets, dashboards,
+    forecasting and predictive models, pipelines and scripts, and generative-AI prototypes,
+    with Working Capital Advisory and Sustainability as the side pillars.
+
+    Base is AI FOUNDER because its read order is already a builder's: Auctus "tech" (agent
+    systems, the sourcing and verification pipeline, the scoring gate, Python and Postgres)
+    is the closest thing on any page to "design and implement AI-enabled solutions".
+    This isn't a markets page, so MARKETS' employer-first shape doesn't apply.
+
+    SAME APPROVED TEXT, NEW READ ORDER. Every list is an existing content.py list. The only
+    addition is SKILLS_DATA_AI, a pure reorder of SKILLS_BUILD's own tokens.
+      1. Projects moves up from last to second, right under Founded Companies, and the
+         FOMC engine runs FULL. An ordered-logit model fitted on 36 years of decisions and
+         scored walk-forward is the posting's "forecasting and predictive models using
+         historical and current data". The third bullet (point-in-time vintages, baselines
+         fixed first) is its "attention to detail ... with data, code".
+      2. The Trading Floor sim follows ("short"). It was calibrated against 1.2 million real
+         NASDAQ messages, and the tape falsified 5 parameters. That is the posting's "large and
+         complex datasets" and "develop prototypes ... evaluate their effectiveness".
+         Crowe stays off, as on the base.
+      3. Acquisition Network leads the internships, moved up from last. "Investment Banking
+         Intern" reads first in a CIB division, and CIMs, P&Ls and full financial statements
+         are the posting's "experience with financial datasets ... corporate finance".
+      4. WOW runs "closed" instead of "full" (Kenneth's $3M+, 11-02). Payments are what
+         transaction banking sells. The second bullet keeps the 61 -> 1,100+ verified-record
+         dataset build.
+      5. Accounts Payable is BACK ON (the base drops it). 70-100 vendor invoices a day through
+         Unimarket and Banner Finance is the payables side of working capital, which is
+         GTB Advisory's Working Capital pillar and the posting's "treasury" plus.
+      6. Leadership is Hall Street Fund alone ("short"). Pitching to an investment committee
+         is the posting's "translate complex analytical findings into clear, concise business
+         communication". CYC is off by default.
+      7. SKILLS_DATA_AI replaces SKILLS_BUILD: the same tokens with Python, Postgres/Supabase
+         and Excel first (the posting says "Python and SQL preferred" and asks for "advanced
+         proficiency in Excel"), then LLM systems and API integration, then the web stack, then finance.
+         SQL, Google Apps Script, Tableau/Data Studio, dashboards, ML/NLP and cloud are NOT
+         claimed anywhere in content.py, so they aren't on this page.
+    OFF by default: CYC and Point72. If the fitter reports more than 0.75" of white, add back
+    CYC first (`--add cyc`). "Turning qualitative findings into frameworks and data-informed
+    decisions" is the posting's "partner with stakeholders ... translate business challenges
+    into data ... solutions". Point72 is second (three-statement model and DCF, corporate-finance
+    weight only). Never on this page: Primerica, Stillman, High Finance Club, Crowe, Unity, E-Club.
+    If it OVERFLOWS at the floor, pass drop=("cyc", "p72", "hsf") first. That removes the
+    Leadership heading as a whole block, and HSF is the least data-shaped entry left on the page.
+    Not measured yet."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Founded Companies")
+    role(r, C.AUCTUS, C.AUCTUS_B["tech"])
+    role(r, C.ALTEGO, C.ALTEGO_B["full"])
+    r.section("Projects")
+    role(r, C.FOMC, C.FOMC_B["full"])
+    if "tfloor" not in drop:
+        role(r, C.TFLOOR, C.TFLOOR_B["short"])
+    if "p72" not in drop:
+        role(r, C.P72, C.P72_B["short"])
+    r.section("Internships & Part-Time Experience")
+    role(r, C.ACQ, C.ACQ_B["short"])
+    role(r, C.WOW, C.WOW_B["closed"])
+    if "shufin" not in drop:
+        role(r, C.SHU_FIN, C.SHU_FIN_B["short"])
+    if "hsf" not in drop or "cyc" not in drop:
+        r.section("Leadership")
+        if "hsf" not in drop:
+            role(r, C.HSF, C.HSF_B["short"])
+        if "cyc" not in drop:
+            role(r, C.CYC, C.CYC_B["full"])
+    skills(r, C.SKILLS_DATA_AI)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - DATA & AI (BBVA GTB).docx"))
+
+
+def rbc_gm_2028(pt=FIT_DEFAULT, drop=("alt", "hfc", "stillman")):
+    """S&T page tailored to RBC Capital Markets' Summer 2028 Global Markets Summer Program,
+    Sales & Trading (Brookfield Place, New York; 10-week rotation across Global Equities, Fixed
+    Income, and Currencies & Commodities). Built 2026-11-11 from
+    os/career/postings/2026-11-11/rbc-gm-sales-trading-2028.md. Kenneth 11-11: "create me
+    resumes for each of these job postings". This is the flagship NY S&T rotation, NOT the
+    Wilmington Conduit Finance seat rbc_conduit() was built for; do not attach that page here.
+
+    Base page: MARKETS. Keeps its employer-first shape (Kenneth 09-21: don't reverse it without
+    asking). SAME APPROVED TEXT, NEW READ ORDER: every bullet list is an existing content.py
+    list, and SKILLS_RBC_GM reorders and subsets tokens already on existing SKILLS_* lines.
+    Changes against MARKETS:
+      1. WOW goes on second as "closed" (Kenneth's $3M+, 11-02). The rotation includes "client
+         feedback reports" and "Corporate and Analyst marketing data", so it has a client side,
+         and the second bullet (manual prospecting rebuilt into a systematic sourcing process)
+         is the posting's "identify ways to add value and improve practices".
+      2. Auctus runs "tech"[:2] instead of "short": the founding line plus the outbound system
+         architected on Next.js, Node, and Postgres. That answers "engineering tools and
+         streamline processes to aid efficiency" and "programming/coding languages preferred".
+      3. Hall Street Fund LEADS the second section, ahead of the FOMC engine. The posting's first
+         rotation line is "analyzing and developing trade ideas in equity and fixed income
+         products", and the Merck allocation is the one idea on any page that was pitched and
+         taken. Its third bullet (sector views from filings, sell-side estimates, and macro data)
+         is "aggregating sector/market news flow", and the Co-VP seat is the leadership ask.
+      4. FOMC follows at "two": the fixed-income half of that first line, and "analyzing data to
+         form summaries of overall changes in market positions" (scored against what the futures
+         strip priced). The methodology bullet folds into the first, as on MARKETS.
+      5. The Trading Floor sim runs "two": the market-making and execution seats cover the
+         trading half of the rotation and the "engineering tools" line a second time.
+      6. Point72 stays ON: the Li Auto Buy-rated pitch is a second equity trade idea, and a
+         team of four is the posting's "key role as a team member".
+      7. SKILLS_RBC_GM replaces SKILLS_TECHNICAL: sector and macro across equity and rates
+         leads ("basic market knowledge"), programming closes it (Python, TypeScript, Node,
+         Postgres, the posting's preferred qualification). Accounts payable, M&A
+         accretion/dilution and the AI-prompting clause are dropped for this reader.
+         Word, PowerPoint and Outlook are NOT claimed: they are on no page, and the posting
+         asking for them is not evidence. Excel is the only Office tool on the line.
+    OFF by default: Alt. Ego (consumer app, no GM-desk weight), High Finance Club (an M&A
+    retrospective), Stillman Exchange (off S&T on Kenneth's 09-21 instruction; gated here, not
+    added). Primerica and Accounts Payable are not on this page at all.
+    If the fitter reports white past 0.75", add back "stillman" first: weekly equity and macro
+    research on rate decisions, earnings, and policy is the closest line he has to "aggregating
+    sector/market news flow". It came off S&T on Kenneth's direct instruction, so confirm with
+    him before shipping it; without his OK, add "alt" instead. If the page overflows, drop
+    "p72" first (Hall Street Fund still carries the equity trade idea)."""
+    r = _r(pt)
+    r.header(C.NAME, C.CONTACT)
+    education(r)
+    r.section("Professional Experience")
+    role(r, C.ACQ, C.ACQ_B["deep"])
+    role(r, C.WOW, C.WOW_B["closed"])
+    role(r, C.AUCTUS, C.AUCTUS_B["tech"][:2])
+    if "alt" not in drop:
+        role(r, C.ALTEGO, C.ALTEGO_B["short"])
+    r.section("Extracurricular Activities & Projects")
+    role(r, C.HSF, C.HSF_B["markets"])
+    role(r, C.FOMC, C.FOMC_B["two"])
+    role(r, C.TFLOOR, C.TFLOOR_B["two"])
+    if "p72" not in drop:
+        role(r, C.P72, C.P72_B["short"])
+    if "stillman" not in drop:
+        role(r, C.STILLMAN, C.STILLMAN_B["markets"])
+    if "hfc" not in drop:
+        role(r, C.HFC, C.HFC_B["short"])
+    skills(r, C.SKILLS_RBC_GM)
+    return r.save(os.path.join(OUT, "Lionel, Kenneth Resume - S&T (RBC GM 2028).docx"))
+
+
 # Tailored one-off pages. NOT in VARIANTS, so fit.py's standing seven-page run is
 # unchanged; build one with: py -3 bin/resume/fit_one.py buyside_pe
 TAILORED = dict(buyside_pe=buyside_pe, strategy=strategy, rbc_conduit=rbc_conduit,
-                evercore_isi=evercore_isi)
+                evercore_isi=evercore_isi,
+                bbva_gtb=bbva_gtb,
+                rbc_gm_2028=rbc_gm_2028)
 
 
 # FINANCE stays. It is no longer the markets page or the banking page, but 20 roles

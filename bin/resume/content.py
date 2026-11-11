@@ -644,6 +644,22 @@ SKILLS_FUNDING = ("Technical: ", "Financial statement analysis; three-statement 
 SKILLS_BUILD = ("Technical: ", "Next.js, React, TypeScript, Node, Python, Postgres/Supabase; multi-agent LLM system design; prompt engineering; API integration; Excel; financial statement analysis and valuation (DCF, comps).")
 SKILLS_SALES = ("Sales: ", "Outbound prospecting and list building; decision-maker research and verification; cold email sequencing and call scripts; discovery and qualification; pipeline management and CRM hygiene; positioning, pricing, and proposal writing.")
 SKILLS_SALES_TECH = ("Technical: ", "Excel; CRM and pipeline systems; AI prompt engineering and LLM workflow design; financial statement analysis; Next.js, Node, and Postgres.")
+# reselection only, Kenneth 11-11 tailoring
+# SKILLS_DATA_AI -- added 2026-11-11 (OUTCRY) for the BBVA GTB Advisory Data & AI tailoring.
+# NO NEW CLAIM: the exact token set of SKILLS_BUILD, reordered so Python, Postgres/Supabase and
+# Excel read first (posting: "Python and SQL knowledge is preferred", "Advanced proficiency in Excel").
+# SQL, Google Apps Script, Tableau/Data Studio, ML/NLP and cloud are NOT claimed anywhere in this
+# file, so they are not here. Add them only if Kenneth states them and the evidence is written down.
+SKILLS_DATA_AI = ("Technical: ", "Python, Postgres/Supabase, Excel; multi-agent LLM system design; prompt engineering; API integration; Next.js, React, TypeScript, Node; financial statement analysis and valuation (DCF, comps).")
+# reselection only, Kenneth 11-11 tailoring
+# SKILLS_RBC_GM -- added 2026-11-11 (OUTCRY) for the RBC Global Markets Summer 2028 S&T tailoring.
+# NO NEW CLAIM: every item is lifted verbatim from SKILLS_BUYSIDE / SKILLS_FUNDING / SKILLS_PE
+# (sector and macro, equity research, valuation, modeling, statements, Excel, Python, TypeScript)
+# and SKILLS_BUILD / SKILLS_SALES_TECH (Node, Postgres), reordered so market knowledge leads and
+# programming (the posting's preferred qualification) closes. Dropped for this reader: accounts
+# payable, M&A accretion/dilution, AI prompt engineering. Word, PowerPoint and Outlook are NOT
+# claimed (the posting asks; Kenneth has not stated them): add only on his statement.
+SKILLS_RBC_GM = ("Technical: ", "Sector and macro analysis across equity and rates asset classes; equity research and single-name thesis writing; valuation (DCF, comps); three-statement modeling; financial statement analysis; Excel; Python; TypeScript; Node; Postgres.")
 # FORAGE TRIMMED 4 -> 2, 2026-09-21 (Kenneth: weight everything, keep what separates
 # him). Nothing here is a credential a reader competes for -- Forage programs are free,
 # open to anyone, and take an afternoon, so a list of four reads as volume, and volume

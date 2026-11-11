@@ -1,0 +1,67 @@
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. requestHandler timed out after 55 seconds (a527jDOhGi8VONS).[90m {"id":"a527jDOhGi8VONS","url":"https://sackmanrealty.com","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. requestHandler timed out after 55 seconds (WTdztyGFWrSUkQO).[90m {"id":"WTdztyGFWrSUkQO","url":"https://www.pollockpropertiesgroup.com","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"OqKmwW9T5yuK2SO","url":"https://thejubateam.com","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"XPhbsXRZzgai2uQ","url":"https://thompson-bender.com","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://carolinasdynamicrealty.com/contact-us served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"wO9nJn1SR9n9Za0","url":"https://carolinasdynamicrealty.com/contact-us","method":"GET","uniqueKey":"carolinas-dynamic-realty|https://carolinasdynamicrealty.com/contact-us"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://tishlerrealtygroup.com/contact-us served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"FqmxcvNiKnlaJyr","url":"https://tishlerrealtygroup.com/contact-us","method":"GET","uniqueKey":"tishler-realty-group|https://tishlerrealtygroup.com/contact-us"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"PiHxh64Owg09uJf","url":"https://www.hamilton-square.com/contact-us","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. request timed out after 20 seconds.[90m {"id":"OqKmwW9T5yuK2SO","url":"https://thejubateam.com","method":"GET","uniqueKey":"the-juba-team-realty|https://thejubateam.com"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"6tL0WmazLPOPlud","url":"https://gilsenan.net/about-us","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"5DtcRnVHnwnBpLB","url":"https://stevensproperty.com/about","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://carolinasdynamicrealty.com/about-us served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"vJ3JS2efNFprbQa","url":"https://carolinasdynamicrealty.com/about-us","method":"GET","uniqueKey":"carolinas-dynamic-realty|https://carolinasdynamicrealty.com/about-us"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://tishlerrealtygroup.com/about-us served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"U1suqCF1dtLR6o1","url":"https://tishlerrealtygroup.com/about-us","method":"GET","uniqueKey":"tishler-realty-group|https://tishlerrealtygroup.com/about-us"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"TvIRCXpbLdoUZGz","url":"https://www.daunnorealty.com/team","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. request timed out after 20 seconds.[90m {"id":"PiHxh64Owg09uJf","url":"https://www.hamilton-square.com/contact-us","method":"GET","uniqueKey":"hamilton-square-silverman|https://www.hamilton-square.com/contact-us"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"xGPfIQXJO0C6Qtl","url":"https://thejubateam.com/contact","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. request timed out after 20 seconds.[90m {"id":"0VgkoH3xwrEDjMS","url":"https://foxandfoxxrealty.com/contact","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. request timed out after 20 seconds.[90m {"id":"xGPfIQXJO0C6Qtl","url":"https://thejubateam.com/contact","method":"GET","uniqueKey":"the-juba-team-realty|https://thejubateam.com/contact"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://carolinasdynamicrealty.com/our-team served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"pHMPNrhnlT9kOst","url":"https://carolinasdynamicrealty.com/our-team","method":"GET","uniqueKey":"carolinas-dynamic-realty|https://carolinasdynamicrealty.com/our-team"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Resource https://tishlerrealtygroup.com/our-team served Content-Type application/octet-stream, but only text/html, text/xml, application/xhtml+xml, application/xml, application/json are allowed. Skipping resource.
+    at CheerioCrawler._abortDownloadOfBody (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:618:19)
+    at HttpCrawler.postNavigationHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:256:45)
+    at CheerioCrawler._executeHooks (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:1404:23)
+    at CheerioCrawler._handleNavigation (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:398:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:303:13)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"PbVHf1qkrNja0Ud","url":"https://tishlerrealtygroup.com/our-team","method":"GET","uniqueKey":"tishler-realty-group|https://tishlerrealtygroup.com/our-team"}[39m

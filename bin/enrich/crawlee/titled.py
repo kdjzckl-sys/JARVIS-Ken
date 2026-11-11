@@ -33,7 +33,7 @@ from match import FREE, fold  # noqa: E402
 NAME = re.compile(r"\b([A-Z][a-z]{1,15}(?:\s+[A-Z]\.)?(?:\s+(?:[A-Z][a-z]+[A-Z]?[a-z']*|[A-Z][a-z]*-[A-Z][a-z]+)){1,2})\b")
 TITLE = re.compile(
     r"broker\s*/\s*owner|broker[- ]owner|owner\s*/\s*broker|broker of record|principal broker|managing broker|"
-    r"\bowner\b|co-?owner|\bpresident\b|\bceo\b|chief executive|founder|co-?founder|managing partner|managing member|"
+    r"\bowner\b|co-?owner|(?<!vice )(?<!vice-)\bpresident\b|\bceo\b|chief executive|founder|co-?founder|managing partner|managing member|"
     r"\bcoo\b|chief operating|\bcfo\b|chief financial|director of operations|vp,? operations|vice president of operations|"
     r"\bprincipal\b|managing director|chief administrative", re.I)
 NOT_DM = re.compile(r"vice president of sales|sales associate|salesperson|assistant to|executive assistant|"
@@ -92,9 +92,17 @@ def main() -> int:
                 continue
             if epos >= 0 and abs(nm.start() - epos) > 140:
                 continue
-            win = ctx[max(0, nm.start() - 60): nm.end() + 90]
-            t = TITLE.search(win)
-            if not t or NOT_DM.search(win):
+            # The title must belong to THIS name: right after it (within 40 chars, before any other
+            # capitalised full name) or immediately before it. A wider window attributed a colleague's
+            # "Vice President" to Peter Conzola at DFW Capital (2026-11-11).
+            after = ctx[nm.end(): nm.end() + 40]
+            other = NAME.search(after)
+            if other:
+                after = after[: other.start()]
+            before = ctx[max(0, nm.start() - 30): nm.start()]
+            win = before + " " + nm.group(1) + " " + after
+            t = TITLE.search(after) or TITLE.search(before)
+            if not t or NOT_DM.search(win) or re.search(r"vice[\s-]+president", win, re.I) and not re.search(r"operations", win, re.I):
                 continue
             rank = next(k for rx, k in RANK if rx.search(t.group(0)))
             known = fold(s.get("dm") or "")

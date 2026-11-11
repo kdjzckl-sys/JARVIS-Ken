@@ -1,0 +1,767 @@
+[
+ {
+  "id": "ed-ryan-real-estate-group",
+  "firm": "Ed Ryan Real Estate Group",
+  "dm": "Paige Ryan",
+  "role": "Paige Ryan · LIBOR 2027 Secretary/Treasurer-elect; firm role not published (broker of reco",
+  "phone": "631-647-4100",
+  "current_email": "",
+  "notes": "ADJUDICATED CONFLICT: one sweep cut this firm as 'no reachable website', another passed it at 19 DOS licensees and read the absent web presence AS the signal. I PASS it - no website is a sourcing obstacle, not a liveness disqualifier, and two primary sources agree: NY DOS shows an active Real Estate Principal Office (#10991203878, 145 Higbie Lane, West Islip) and LIBOR independently publishes the "
+ },
+ {
+  "id": "henry-j-austin-health-center",
+  "firm": "Henry J. Austin Health Center",
+  "dm": "Nora Brown",
+  "role": "Nora Brown · Director of Patient Access",
+  "phone": "",
+  "current_email": "first.last@henryjaustin.org",
+  "notes": "Primary DM for the wedge. Secondary contacts: Jennifer Valentin (Director of Operations); Sehrish Mazhar MHA (Director of Finance & Revenue Cycle) for Appeal Engine expansion; Merkle Cherry (COO) for budget escalation. CEO Charles L. Davis II. · Signal: 16 open jobs incl. Call Center Patient Service Rep with explicit appointment-scheduling automation duty (May 2026) · src: henryjaustin.org careers"
+ },
+ {
+  "id": "mission-realty",
+  "firm": "Mission Realty",
+  "dm": "Amy Werner",
+  "role": "Amy Werner · Broker/Managing Partner",
+  "phone": "201-359-5843",
+  "current_email": "info@myrealestatemission.com",
+  "notes": "Best-corroborated firm in the Bergen set: roster page + about page + BOTH principals' personal LinkedIn profiles published. Second DM = Ronald Pruiksma, Broker Owner, direct 201-835-4193, https://www.linkedin.com/in/ronpruiksma/. Main line 201-891-8200. Already invests in content marketing = receptive to tooling. Bergen = 70 municipalities, the densest TownDesk case in the footprint. · Signal: nam"
+ },
+ {
+  "id": "zufall-health-center",
+  "firm": "Zufall Health Center",
+  "dm": "Annette Gonzalez DHA MPA",
+  "role": "Annette Gonzalez DHA MPA · Chief Operating Officer",
+  "phone": "",
+  "current_email": "first.last@zufallhealth.org",
+  "notes": "Gonzalez has bought volume-driven ops tooling at H+H scale before. Verified primary contact. CEO Fran Palm (also serving as CFO since 2024 â€ finance attention is split, ops DM owns the call). · Signal: 45+ Glassdoor / 61+ ZipRecruiter open positions incl. Patient Rep and Call Center Rep roles. New COO joined May 2023 from NYC Health+Hospitals managing 47 practices (May 2026) · src: Glassdoor / Zi"
+ },
+ {
+  "id": "lette-management-group",
+  "firm": "Lette Management Group",
+  "dm": "Nicolette Viscusi",
+  "role": "Nicolette Viscusi · Owner/Operator",
+  "phone": "518-952-0991",
+  "current_email": "leads@lettegrp.com",
+  "notes": "Founded 2019, Capital Region, growing. Alt line 518-362-7883. Leasing-heavy - highest structural FrontDesk fit. · Signal: Leasing-first full-service PM (advertising to lead-eval to showings to screening) - the exact top-of-funnel FrontDesk automates; owner-operated · src: lettegrp.com (2026) · BMW fit 5 / signal 3 / reach 4 · Rotterdam, NY Got an email, send email or call back; in a meeting, call "
+ },
+ {
+  "id": "hauss-dwell-real-estate",
+  "firm": "Hauss & Dwell Real Estate",
+  "dm": "Julio Gallardo",
+  "role": "Julio Gallardo · Broker / Founder",
+  "phone": "201-877-5815",
+  "current_email": "info@haussdwell.com",
+  "notes": "50 Harrison St Ste 205 Hoboken 07030. Tech-forward + active recruiting double-signal. Strongest warm-buyer profile on the list. · Signal: TIER-1: Live JOB TODAY posting (Mar 2026) actively hiring buy-side + list-side agents; job copy self-describes \"blends modern technology and AI-driven lead generation\" = self-qualified AI buyer + headcount growth = back-office break window (2026-03) · src: https"
+ },
+ {
+  "id": "mig-real-estate",
+  "firm": "MIG Real Estate",
+  "dm": "Anthony Marin",
+  "role": "Anthony Marin · CEO / Founder",
+  "phone": "973-771-5170",
+  "current_email": "info@mig.properties",
+  "notes": "Founder-led (2016) Ironbound multifamily PM+brokerage. 112 Jabez St Newark. Named CEO + LinkedIn verified. · Signal: Newark requires registration of ALL rental units; no rent increase approved for any landlord non-compliant with rent control ordinance. · src: newarknj.gov news + tapinto.net Apr-2023 ordinance + ecode360 Newark Ch.19:2 · BMW fit 5 / signal 5 / reach 5 · Newark, NJ [merged 1 duplica"
+ },
+ {
+  "id": "blue-island-homes",
+  "firm": "Blue Island Homes",
+  "dm": "Mark Stempel",
+  "role": "Mark Stempel · Owner / CEO, Licensed Real Estate Broker",
+  "phone": "(646) 678-2875",
+  "current_email": "",
+  "notes": "2 offices (Bellmore HQ + Greenvale). 12 named Nassau/Suffolk communities incl. New Hyde Park, Freeport, Massapequa Park, Hewlett, Hempstead, East Meadow, Merrick, Baldwin, Seaford. Nassau has no county building dept - every village runs its own permit/CO office, so this is the sharpest Gap 1 + Gap 5 fit in the run. Secondary DM: Jennie Katz, President, (516) 319-0505 verified. · Signal: Greenvale "
+ },
+ {
+  "id": "orange-key-realty",
+  "firm": "Orange Key Realty",
+  "dm": "Michael Matthews",
+  "role": "Michael Matthews · Broker/Owner (NJ lic. 0338854)",
+  "phone": "732-742-2570",
+  "current_email": "",
+  "notes": "NET-NEW this run. 863 Georges Rd, Monmouth Junction 08852. Co-owner: Ofir Hillel, Broker/Owner (NJ lic. 0235299), cell 908-720-2303 verified. Office main 732-853-1896. LONGEST published farm list ever recorded by BMW: 137 named municipalities across Middlesex/Monmouth/Somerset/Union - the single best Permit Sweep qualifier in the corpus, because 137 towns is 137 independently authored resale regim"
+ },
+ {
+  "id": "keyvest-llc",
+  "firm": "KeyVest LLC",
+  "dm": "Thomas M Santoro Jr",
+  "role": "Thomas M Santoro Jr · Broker Manager/Owner",
+  "phone": "732-597-1840",
+  "current_email": "",
+  "notes": "732-597-1840 is published as Santoro's own agent line on keyvestre.com/agents = direct. Firm main 877-662-7540. Published service list: New Brunswick, Highland Park, Long Branch, Middletown, Red Bank, Freehold, Neptune, Asbury Park. Offices Burlington + Brielle + Palmyra. Only a firm-generic email (service@keyvestre.com) is published - no DM address, left blank for bosch. · Signal: Long Branch (a "
+ },
+ {
+  "id": "action-title-research-llc",
+  "firm": "Action Title Research LLC",
+  "dm": "Christopher Leonard",
+  "role": "Christopher Leonard · Chief Executive Officer",
+  "phone": "(201) 288-0010",
+  "current_email": "firstinitiallastname@actiontitleresearch.com",
+  "notes": "Gap 6 (Title Examiner Assist) + Gap 7 (FinCEN Filer). New automation-minded CEO = warmest title account on the list. Headcount 59-60 (Crustdata/LeadIQ Mar-Apr 2026) at top of envelope but ops-heavy. Person-level LI confirmed. NET-NEW. · Signal: Tech-veteran CEO Christopher Leonard named May 1 2025 with explicit mandate to scale the MaestroX automation platform; PE-backed (Strattam), acquisitive (L"
+ },
+ {
+  "id": "hudson-digs-realty-llc",
+  "firm": "Hudson Digs Realty LLC",
+  "dm": "Michael Dibi",
+  "role": "Michael Dibi · Broker of Record",
+  "phone": "703-217-1659",
+  "current_email": "hiring@hudsondigsrealty.com",
+  "notes": "9 Ave at Port Imperial WNY 07093. hiring@hudsondigsrealty.com is verified. Job posting names the pain = strongest possible signal. Lofty CRM cohort. · Signal: TIER-1: Active job posting (Glassdoor/LinkedIn/Indeed, listed Q1 2026) for licensed agents; posting EXPLICITLY requires \"proficiency with real estate software, CRM platforms, and MLS systems\" = names the back-office tooling pain; runs Lofty "
+ },
+ {
+  "id": "exit-realty-urban-living",
+  "firm": "EXIT Realty Urban Living",
+  "dm": "Sunil Chillar",
+  "role": "Sunil Chillar · Broker / Owner",
+  "phone": "201-954-0292",
+  "current_email": "success@joinexitrealtyurbanliving.com",
+  "notes": "157A First St Suite 341 JC 07302. Office 201-380-4200; owner cell 201-954-0292 (verified). Active recruiting = scaling ops. · Signal: TIER-1: Two live recruiting funnels (joinexitrealtyurbanliving.com + dexsellsre.com/career) actively recruiting agents on EXIT 10/7/5 model; headcount growth = scaling back-office (2026-Q1) · src: https://www.dexsellsre.com/career/ · BMW fit 5 / signal 4 / reach 5 ·"
+ },
+ {
+  "id": "damario-management-inc",
+  "firm": "D'Amario Management Inc.",
+  "dm": "Gina D'Amario-Aubin",
+  "role": "Gina D'Amario-Aubin · Owner / Principal",
+  "phone": "973-345-7117",
+  "current_email": "office@damarioproperties.net",
+  "notes": "Long-running family-owned PM at 200 E 25th St Paterson. Single-source LinkedIn not found - DM corroborated via firm site + simplifyem + Manta. mark single-source on LinkedIn only. · Signal: Paterson rent-leveling ordinance active; Paterson is a rent-control town with registration/leveling board. · src: ecode360 + Paterson rent leveling; firm in target town · BMW fit 5 / signal 4 / reach 5 · Paters"
+ },
+ {
+  "id": "city-standard-data-inc",
+  "firm": "City Standard Data Inc.",
+  "dm": "Victor Ng",
+  "role": "Victor Ng · Principal (DOBI registrant)",
+  "phone": "732-318-9565",
+  "current_email": "",
+  "notes": "NJ-wide title searcher, $500k E&O, locally-based-searchers model. Prior Ocean/Monmouth/Burlington role rolled to a Hunterdon/Mercer role - they cycle field researchers continuously. Indeed individual job URLs session-gated; confirm live posting on indeed.com/cmp/City-Standard-Data before referencing. Open: 'Saw you're hiring another title researcher - before you add a searcher's salary, worth seei"
+ },
+ {
+  "id": "scott-title-services-llc",
+  "firm": "Scott Title Services LLC",
+  "dm": "Richard Scott",
+  "role": "Richard Scott · Principal / Owner",
+  "phone": "732-842-9900",
+  "current_email": "",
+  "notes": "SWAPPED IN (replaces E&R Abstracts). Est 2002, 9000+ transactions, NJDOBI Lic #0216925; Richard Scott principal (NJ DOBI #8933999, 35+ yrs) CONFIRMED on About page. Phone 732-842-9900 confirmed on site. ~5 core staff (Robin Wizansky office mgr, Shelly Scott BD, Karin Vizzone, Kelly Bonadonna). Confirm exact email pattern on contact page before send. Open: 'Your June review shows the pipeline's hot"
+ },
+ {
+  "id": "rho-residential",
+  "firm": "RHO Residential",
+  "dm": "Brenda Cioce",
+  "role": "Brenda Cioce · Founder & President",
+  "phone": "973-852-1690",
+  "current_email": "",
+  "notes": "Founder/Pres Brenda Cioce (ex-AvalonBay/Roseland, 40yr). DATED growth signal. Top automation-leverage lead. office line. Net-new vs master. · Signal: Tapped to manage former Veris Residential 6,000+ unit NJ portfolio; 600+ units leased by midyear + record growth = scaling ops under load = Landlord-Ops/leasing automation (2024-04-18) · src: re-nj.com + roi-nj.com + rhoresidential.com · BMW fit 5 / "
+ },
+ {
+  "id": "realty-executives-elite-homes",
+  "firm": "Realty Executives Elite Homes",
+  "dm": "Matthew De Fede",
+  "role": "Matthew De Fede · Broker/Owner",
+  "phone": "862-228-0554",
+  "current_email": "",
+  "notes": "Realty-Executives-franchise but owner-operated dominant Nutley office. Direct 862-228-0554; office 973-846-0065. DATED press signal. Essex=master-light. Net-new vs master. · Signal: Set 2024 record for highest-priced Nutley home sale; #1 Nutley office - dominant volume x new buyer-rep paperwork mandate = Deal Desk (2024-12-19) · src: PRNewswire 2024-12-19 + elitehomesnutley.com · BMW fit 5 / signa"
+ },
+ {
+  "id": "joyce-realty-corp",
+  "firm": "Joyce Realty Corp",
+  "dm": "Kevin P. Joyce",
+  "role": "Kevin P. Joyce · President and Principal Broker",
+  "phone": "914-393-0100",
+  "current_email": "",
+  "notes": "Freshest operational trigger in the batch: new office plus two businesses (brokerage + mortgage) to re-integrate. Main line 845-735-7100. NO EMAIL FOUND - do NOT use pete.sambets@randrealty.com, that is a competitor address left on a stale Joyce-branded page. Serves NY / Hudson Valley / Northern NJ so both TownDesk and Fair Housing Ledger apply to one buyer. · Signal: Relocated HQ after 34 years a"
+ },
+ {
+  "id": "fast-track-real-estate-co-llc",
+  "firm": "Fast Track Real Estate Co. LLC",
+  "dm": "Marie Kahvajian",
+  "role": "Marie Kahvajian · Broker / Owner",
+  "phone": "201-445-2000",
+  "current_email": "",
+  "notes": "NET-NEW this run. 50 N Franklin Turnpike Ste 209, Ho-Ho-Kus 07423 - RELOCATED from 24 Wyckoff Ave, Waldwick; the Ho-Ho-Kus address first appears in a Wayback snapshot 2026-02-13, but the exact move date could NOT be pinned so it is not sold as the signal. DM names re-confirmed by BMW on the live homepage 2026-08-12: \"Marie Kahvajian | Broker | Owner\" and \"Nicole Kahvajian | Broker Manager\". Founde"
+ },
+ {
+  "id": "atlantic-westchester-inc",
+  "firm": "Atlantic Westchester, Inc.",
+  "dm": "Bud Hammer",
+  "role": "Bud Hammer · President",
+  "phone": "(914) 666-2268",
+  "current_email": "info@atlanticwestchester.com",
+  "notes": "264 Adams Street, Bedford Hills NY 10507. Commercial HVAC for business, institutions and local government since 1961; owned by the Hammer family since 1979 and run as a husband-and-wife team - Bud Hammer President, Lisa Hammer Corporate Secretary. Thomas J. McCarthy joined as VP of Business Operations (the ops seat, and the likelier technical buyer). BEST SHAPE IN THE BATCH: field-service dispatch"
+ },
+ {
+  "id": "levitt-fuirst-associates-ltd",
+  "firm": "Levitt-Fuirst Associates, Ltd.",
+  "dm": "Ken Fuirst",
+  "role": "Ken Fuirst · Co-President (with Jason Schiciano, Co-President)",
+  "phone": "914-457-4200",
+  "current_email": "",
+  "notes": "520 White Plains Road, 2nd Floor, Tarrytown NY 10591 (after-hours line 866-504-8264). Founded 1969 by V. David Levitt and Alan J. Fuirst; now run by co-presidents Ken Fuirst and Jason Schiciano, with Darryl Friedricks VP. Heavy construction/contractor book. GLBA-COVERED FINANCIAL INSTITUTION - same FTC Safeguards Rule 16 CFR 314.4(f) service-provider contract gate as the 217 title/mortgage/insuran"
+ },
+ {
+  "id": "thalle-industries-inc",
+  "firm": "Thalle Industries, Inc.",
+  "dm": "Glenn Pacchiana",
+  "role": "Glenn Pacchiana · President & CEO",
+  "phone": "(845) 896-5156",
+  "current_email": "",
+  "notes": "172 Route 9, Fishkill NY 12524, plus an Elmsford (Westchester) products operation. Family-owned granite quarry, aggregates and asphalt supplier to the construction industry; runs its own asphalt plant. HEAVIEST PHYSICAL OPS IN THE COHORT: quarry + plant + haul fleet + seasonal paving demand means dispatch, load scheduling, plant utilization and demand forecasting are all live workflow surfaces. Pa"
+ },
+ {
+  "id": "tompkins-excavating-corp",
+  "firm": "Tompkins Excavating Corp.",
+  "dm": "Stacey Tompkins",
+  "role": "Stacey Tompkins · President & Owner",
+  "phone": "(845) 528-8513",
+  "current_email": "",
+  "notes": "27 Morrissey Dr, Putnam Valley NY 10579. Putnam County - NY state, so in footprint; serves Westchester and the Hudson Valley. Stacey Tompkins became President and Owner in Feb 2013; Kevin Tompkins is General Manager & Chief Estimator (the second seat, and the one who owns estimating - the densest AI surface in site work). Full-service excavation: estimating, bid takeoff, equipment scheduling and j"
+ },
+ {
+  "id": "murphy-brothers-contracting-inc",
+  "firm": "Murphy Brothers Contracting, Inc.",
+  "dm": "Christopher H. Murphy",
+  "role": "Christopher H. Murphy · President (with Sean P. Murphy, Vice President)",
+  "phone": "(914) 777-5777",
+  "current_email": "",
+  "notes": "416 Waverly Ave, Mamaroneck NY 10543 (CT line 203-629-1291). Brother-owned and operated, 40+ years, serving Westchester, the Lower Hudson Valley and southern Fairfield County CT. Construction is one of BMW's four standing Auctus industries and is almost absent from the current pipeline. Estimating, change orders, submittals, scheduling and job costing are the workflow surface. Two brothers = the w"
+ },
+ {
+  "id": "thompson-bender",
+  "firm": "Thompson & Bender",
+  "dm": "Geoff Thompson",
+  "role": "Geoff Thompson · Partner / Principal (with Elizabeth Bracken-Thompson and Dean Bender)",
+  "phone": "(914) 762-1900",
+  "current_email": "",
+  "notes": "1192 Pleasantville Road, Briarcliff Manor NY 10510. Founded 1986; three-principal executive team - Geoff Thompson, Elizabeth Bracken-Thompson, Dean Bender - across PR, marketing, advertising and social. THE NY TWIN OF EFK GROUP (Trenton NJ) from the 2026-08-27 morning batch: same size, same agency shape, same AI-operations motive. If the EFK conversation lands, this is the identical pitch with a W"
+ },
+ {
+  "id": "bright-energy-services",
+  "firm": "Bright Energy Services",
+  "dm": "Peter Arbeeny",
+  "role": "Peter Arbeeny · President & CEO (also President, All HVAC Service Co., Inc., the parent)",
+  "phone": "(914) 304-4033",
+  "current_email": "info@BrightEnergyServices.com",
+  "notes": "White Plains office 75 South Broadway, 4th Floor, NY 10601 (alt line 347-470-7090); parent/HQ in Brooklyn NY - both in footprint. A division of All HVAC Service Company, Inc. Second seat: Bonnie Hagen, COO. Energy is one of BMW's four standing Auctus industries and is effectively absent from the current pipeline. THE ANGLE IS REGULATORY, NOT TECHNOLOGICAL: they sell NYC Local Law 97 compliance wor"
+ },
+ {
+  "id": "ny-hospitality-group",
+  "firm": "NY Hospitality Group",
+  "dm": "Peter Herrero",
+  "role": "Peter Herrero · Owner",
+  "phone": "914-949-3543",
+  "current_email": "",
+  "notes": "54 Gedney Way, White Plains NY 10605. Three businesses under one owner since 1986: Sam's of Gedney Way (restaurant), Caperberry Events and The Great American BBQ Co. (two catering divisions). Grown from 17 to 47 full-time staff. Peter and Karen Herrero run it together - husband-and-wife owner-operators, one decision seat. VALIDATES THE HOSPITALITY THESIS FROM THE NJ ROUND-2 BATCH: catering is even"
+ },
+ {
+  "id": "albert-palancia-insurance-agency-inc",
+  "firm": "Albert Palancia Insurance Agency, Inc.",
+  "dm": "Benjamin J. Palancia",
+  "role": "Benjamin J. Palancia · Agency Principal (third generation; co-owners Joseph, Mark and Benj",
+  "phone": "(914) 698-1373",
+  "current_email": "",
+  "notes": "116 Mamaroneck Ave, Mamaroneck NY 10543. Three generations, 75+ years. Independent agency placing through Nationwide, Liberty Mutual, Travelers and Progressive; commercial lines specialise in CONSTRUCTION and RESTAURANTS - which means it is also a referral node into the other two verticals in this same batch. GLBA-COVERED: the FTC Safeguards Rule 16 CFR 314.4(f) service-provider clause gates the c"
+ },
+ {
+  "id": "modera-wealth-management",
+  "firm": "Modera Wealth Management",
+  "dm": "Shelly Kapoor",
+  "role": "Shelly Kapoor · Chief Operating Officer",
+  "phone": "(201) 768-4600",
+  "current_email": "",
+  "notes": "Best lead in the batch. A brand-new COO whose prior job was business integrations, sitting in Westwood NJ, at an acquisitive 19-office RIA. The integration backlog is the pitch - they are buying firms faster than they can merge the ops. Tom Orecchio is CEO/principal. Fee-only fiduciary, NAPFA member. 56 Jefferson Ave. Call the Westwood main line and ask for Kapoor by name. || ENRICHED 2026-08-27: "
+ },
+ {
+  "id": "alma-bank",
+  "firm": "Alma Bank",
+  "dm": "Michael P. Psyllos",
+  "role": "Michael P. Psyllos · President & Chief Executive Officer",
+  "phone": "(718) 726-4800",
+  "current_email": "",
+  "notes": "A bank merger means two core systems, two branch-ops manuals and two compliance stacks to reconcile. HQ 2831 31st St, Astoria NY. Greek-American community bank with no in-house AI function on record. GLBA-covered - bank data never leaves the boundary, so lead with on-prem / retrieval framing, never 'upload your customer list'. · Signal: Definitive merger agreement to acquire American Community Ban"
+ },
+ {
+  "id": "smolin-lupin-co",
+  "firm": "Smolin Lupin & Co.",
+  "dm": "Paul Fried",
+  "role": "Paul Fried · Chief Executive Officer",
+  "phone": "(973) 439-7200",
+  "current_email": "",
+  "notes": "Cleanest size fit in the batch - $20.1M revenue sits mid-band, 75-year-old firm, four offices, no in-house tech function. Ted Dudek is Managing Member and is the second DM if Fried screens. The tuck-in cadence means recurring onboarding pain: new client files, new workpaper conventions, new staff on a different system. || ENRICHED 2026-08-27: no DM email published. Firm general inbox is info@smoli"
+ },
+ {
+  "id": "schunk-realty-group",
+  "firm": "Schunk Realty Group",
+  "dm": "James W. Schunk",
+  "role": "James W. Schunk · LLC Broker / Founder",
+  "phone": "914-557-1202",
+  "current_email": "",
+  "notes": "Office 914-788-6339. Family firm (William Schunk, Nicholas Schunk also on roster). Site publishes 40+ municipality area pages spanning Westchester, Putnam, Dutchess, Rockland, Orange + Fairfield CT. CAVEAT: that is marketing surface, not confirmed transaction footprint - do not quote it back to them as fact. Even discounted, the widest declared multi-town footprint in the run. · Signal: Live We're"
+ },
+ {
+  "id": "bond-new-york",
+  "firm": "BOND New York",
+  "dm": "Bruno Ricciotti",
+  "role": "Bruno Ricciotti · CEO & Co-Founder / Principal Broker",
+  "phone": "(212) 582-2009",
+  "current_email": "firstname.lastname@bondnewyork.com",
+  "notes": "Self-described largest independent full-service NYC firm; co-founder Noah Freedman also principal broker; Brian Stern = Director of Operations (ops buyer). Headcount estimate (inference) from multi-office footprint. 810 Seventh Ave. · Signal: FARE Act (LL119, eff 6/11/2025) shifts broker-fee compliance to landlord side; DCWP enforcing 1400+ complaints/~50 summonses â€ largest indie NYC rental shop"
+ },
+ {
+  "id": "platinum-forbes-global-properties",
+  "firm": "Platinum Forbes Global Properties",
+  "dm": "Dezireh Eyn",
+  "role": "Dezireh Eyn · CEO & Co-Founder",
+  "phone": "212-825-0050",
+  "current_email": "firstname@platinumpropertiesnyc.com",
+  "notes": "Co-founder Dezireh Eyn took CEO Jan 2026; Khashy Eyn now Chairman. 100 Wall St. Forbes is a referral-network affiliation, not a controlling franchise â€ founder-controlled ops, in-shape. Founded 2005. · Signal: DATED: rebranded as exclusive NYC Forbes Global Properties affiliate Apr 21 2026 â€ active brand/ops transition + Khashy moved to chairman to build commercial arm = org in motion, prime tim"
+ },
+ {
+  "id": "bohemia-realty-group",
+  "firm": "Bohemia Realty Group",
+  "dm": "Sarah Saltzberg",
+  "role": "Sarah Saltzberg · Co-Founder / Co-Owner / Principal Broker",
+  "phone": "(212) 663-6215",
+  "current_email": "firstname@bohemiarealtygroup.com",
+  "notes": "Co-founders Sarah Saltzberg (mobile 917-496-5154) + Jon Goodell. Main line 212-663-6215. 256 W 116th St. Founded 2011, rental-dominant Upper Manhattan. · Signal: FARE Act hits Upper Manhattan rental-heavy shop hardest (Harlem/Washington Heights/Inwood rentals) = top rental-compliance retooling target · src: rebny.com FARE Act + bohemiarealtygroup.com · BMW fit 5 / signal 4 / reach 4 · New York, NY"
+ },
+ {
+  "id": "group-twenty-six-llc",
+  "firm": "Group Twenty Six LLC",
+  "dm": "Richard Capac",
+  "role": "Richard Capac · Partner / Broker",
+  "phone": "201-969-2626",
+  "current_email": "info@grouptwentysix.com",
+  "notes": "HQ 115 River Rd Pier 103 Edgewater 07020. Main 201-969-2626. New Hudson office = install window. Multi-office coordination load. · Signal: TIER-1: Website lists a NEW Hudson County office as \"Coming Soon\" (live on grouptwentysix.com/our-offices as of Apr 2026) on top of Edgewater HQ + Tenafly + Nutley + NY = active multi-office build-out = ops rebuild window (2026-04) · src: https://grouptwentysix"
+ },
+ {
+  "id": "bsg-management-company",
+  "firm": "BSG Management Company",
+  "dm": "Raymond Eshaghoff",
+  "role": "Raymond Eshaghoff · Principal / Broker",
+  "phone": "201-869-1155",
+  "current_email": "info@bsgmanagement.com",
+  "notes": "6305 Kennedy Blvd North Bergen 07047. Phone 201-869-1155. Alfred Sedaght also broker. 700+ units managed = strongest standing landlord-ops account. · Signal: TIER-1 DOUBLE-WEDGE: Directly manages 700+ residential units + 400k sqft commercial across NY/NJ (own portfolio) = active landlord at scale + brokerage + development = quadruple-wedge; manages own rent-regulated inventory (2026-Q1) · src: htt"
+ },
+ {
+  "id": "michael-cervelli-real-estate-llc-north-bergen-brokerage-offi",
+  "firm": "Michael Cervelli Real Estate LLC (North Bergen brokerage office)",
+  "dm": "Michael Cervelli",
+  "role": "Michael Cervelli · Founder / Broker",
+  "phone": "201-868-6300",
+  "current_email": "info@realestatenj.com",
+  "notes": "North Bergen office 201-868-6300. NB brokerage office distinct from PM arm. Chris Cervelli active. Multifamily mgmt = landlord-ops overlap. · Signal: DOUBLE-WEDGE: 42-yr Hudson multifamily+commercial operator w/ management arm; NB/Union City rent-leveling exposure on managed multifamily (2026-Q1) · src: https://www.realestatenj.com/ · BMW fit 5 / signal 3 / reach 5 · North Bergen, NJ [merged 7 dup"
+ },
+ {
+  "id": "smart-realty-inc",
+  "firm": "Smart Realty Inc",
+  "dm": "Lennard Schwartz Charles",
+  "role": "Lennard Schwartz Charles · Broker / Owner",
+  "phone": "201-886-0800",
+  "current_email": "info@smart-realty.com",
+  "notes": "Weehawken + 986 River Rd Edgewater 07020. Phone 201-886-0800 / 201-566-8999. Owner-operator multi-town Gold Coast. · Signal: 30-yr Gold Coast specialist across Weehawken/WNY/NB/Hoboken/JC; multi-municipality rental volume = buyer-rep + multi-town rent-reg complexity (2026) · src: http://smart-realty.com/aboutsmart.html · BMW fit 5 / signal 3 / reach 5 · Weehawken, NJ"
+ },
+ {
+  "id": "r-fiore-real-estate-llc",
+  "firm": "R. Fiore Real Estate LLC",
+  "dm": "Raymond J. Fiore",
+  "role": "Raymond J. Fiore · Broker / Owner",
+  "phone": "201-963-0088",
+  "current_email": "info@rfiore.com",
+  "notes": "513 Washington St Hoboken 07030. Phone 201-963-0088. Owner-operator. Hoboken registration window. · Signal: CALENDAR: Established Hoboken independent = Hoboken Jun 30 2026 rent registration exposure on any managed/owned units; buyer-rep mandate (2026-06-30) · src: https://www.rfiore.com/ · BMW fit 5 / signal 3 / reach 5 · Hoboken, NJ"
+ },
+ {
+  "id": "scarpato-real-estate",
+  "firm": "Scarpato Real Estate",
+  "dm": "Salvatore Scarpato",
+  "role": "Salvatore Scarpato · Broker / Owner",
+  "phone": "201-868-7300",
+  "current_email": "info@scarpatorealestate.com",
+  "notes": "7216 Bergenline Ave 2nd Fl North Bergen 07047. Phone 201-868-7300. Owner-operator legacy firm. · Signal: Legacy NB Bergenline independent; NB rent-leveling + buyer-rep exposure on rental-heavy Bergenline corridor; owner=BoR (2026) · src: https://www.zoominfo.com/p/Salvatore-Scarpato/9307831713 · BMW fit 5 / signal 3 / reach 5 · North Bergen, NJ"
+ },
+ {
+  "id": "national-integrity-title-agency",
+  "firm": "National Integrity Title Agency",
+  "dm": "George E. Duffield Sr. & Fran Turchi",
+  "role": "George E. Duffield Sr. & Fran Turchi · Owners/Partners",
+  "phone": "(856) 427-4343",
+  "current_email": "firstname@nationalintegritytitle.com",
+  "notes": "REUSED. Dual-owner; lead with Duffield (named owner). 40+ team = upper edge of micro-shop scope but still privately-owned independent, no enterprise parent, no in-house AI. Main line may hit reception. · Signal: 10-yr leadership milestone (Mar 2015 takeover) + multi-state expansion to Philadelphia & Palm Beach Gardens FL + new Northfield satellite + prior Dir-of-Ops/Dir-of-Marketing hires = active"
+ },
+ {
+  "id": "mid-state-abstract-company",
+  "firm": "Mid-State Abstract Company",
+  "dm": "Charles F. Arbachesky",
+  "role": "Charles F. Arbachesky · President",
+  "phone": "732-244-3000",
+  "current_email": "",
+  "notes": "Est 1972, ~19-25 staff, First American agent, all-21-county. Largest in-shape shop = deepest examiner workflow. DM-NAME RESOLVED: Charles F. Arbachesky is the real President (Buzzfile + D&B + myHomePro all name him as the only titled contact; prior CSV's 'Kenneth M. Solakian' appears ONLY in ZoomInfo's scraped directory as an untitled 'key employee' - NOT the principal). Shipped Arbachesky this ru"
+ },
+ {
+  "id": "the-agency-rutherford",
+  "firm": "The Agency Rutherford",
+  "dm": "Jennifer Darby Metzger",
+  "role": "Jennifer Darby Metzger · Owner / Managing Partner",
+  "phone": "(201) 939-7500",
+  "current_email": "",
+  "notes": "46 Chestnut St, Rutherford 07070. Independently owned franchise office (owner-operated). DATED firm trigger. Bergen=master-light. Net-new vs master. · Signal: Launched The Agency's first independently-owned-and-operated NJ office (30+ agents) - new shop building processes in a buyer-rep-mandate year = Deal Desk/Compliance wedge (2025-02-12) · src: ROI-NJ + PRWeb + theagencyre.com · BMW fit 4 / sig"
+ },
+ {
+  "id": "smith-hanten-properties-llc",
+  "firm": "Smith Hanten Properties LLC",
+  "dm": "Peter McGuire",
+  "role": "Peter McGuire · Owner / Principal Broker",
+  "phone": "718-834-0300",
+  "current_email": "",
+  "notes": "Owner Peter McGuire. 40+yr Boerum/Cobble Hill boutique, rental+landlord heavy = FARE Act bullseye. DATED regulatory trigger. office line. Brooklyn=NOT in master. Net-new vs master. · Signal: NYC FARE Act (LL119) flipped rental broker-fee liability to landlords, DCWP enforcing ($2k/violation, upheld); 1-yr anniversary Jun 11 2026 - rental-desk fee/disclosure retooling (2025-06-11) · src: DCWP + Col"
+ },
+ {
+  "id": "brick-mortar-llc",
+  "firm": "Brick&Mortar LLC",
+  "dm": "Rolan Sereny",
+  "role": "Rolan Sereny · Principal Broker & Founder",
+  "phone": "(718) 599-0869",
+  "current_email": "",
+  "notes": "Founder Rolan Sereny (LinkedIn). Williamsburg rental-heavy. DATED regulatory trigger. office line. Net-new vs master. · Signal: NYC FARE Act (eff Jun 11 2025) - Williamsburg rental-heavy boutique = FARE Act ground zero; automate landlord-pays fee paperwork before DCWP complaint (2025-06-11) · src: DCWP + REBNY + brickandmortar.com · BMW fit 5 / signal 4 / reach 4 · Brooklyn, NY"
+ },
+ {
+  "id": "exit-realty-lucky-associates",
+  "firm": "Exit Realty Lucky Associates",
+  "dm": "Luis Nogueira",
+  "role": "Luis Nogueira · Broker of Record & CEO",
+  "phone": "973-817-7700",
+  "current_email": "",
+  "notes": "EXIT-franchise but owner-operated multilingual Ironbound shop. Multifamily-investor focus. DATED regulatory trigger. Elizabeth office 908-289-7746. Newark=master-light. Net-new vs master. · Signal: Newark P.L. 2025 c.085 - every rented unit must register within 120 days or be denied increases; Newark/Elizabeth multifamily-investor book = registration filer (2025-01-01) · src: Newark ordinance + lu"
+ },
+ {
+  "id": "title-agency-of-new-jersey-inc",
+  "firm": "Title Agency of New Jersey Inc",
+  "dm": "Patrick Santosuosso",
+  "role": "Patrick Santosuosso · President & Senior Title Officer",
+  "phone": "(973) 253-2399",
+  "current_email": "mail@taofnj.net",
+  "notes": "NET-NEW. Incorporated 1987, 30+ yr independent, Clifton (Passaic). Team: Lourdes Santosuosso + Maryann Cisternino Licensed Title Producers. Entry: Gap 17 + Gap 6 · Signal: Second-generation family transition (founder David Santosuosso retired to of-counsel, Patrick now President) = stack-modernization window, same pattern as First Bergen · src: https://www.taofnj.net/about/ · BMW fit 5 / signal 3 "
+ },
+ {
+  "id": "giner-realty-giner-real-estate-inc",
+  "firm": "Giner Realty (Giner Real Estate Inc)",
+  "dm": "Peter T. Giner Jr.",
+  "role": "Peter T. Giner Jr. · Owner / Corporate Broker",
+  "phone": "(914) 263-0345",
+  "current_email": "",
+  "notes": "Main (914) 401-9700. Live listings observed across 13+ municipalities in 3 counties + Fairfield CT: Katonah, Putnam Valley, Goldens Bridge, Cortlandt Manor, Mount Kisco, South Salem, Stanfordville, Yorktown Heights, Somers, Peekskill, Mahopac, Brewster, Carmel. Top of the 8-60 band. Best multi-town footprint on the NY side. · Signal: No dated event found. Standing hook: firm runs an in-house Closi"
+ },
+ {
+  "id": "prestige-property-group-montclair",
+  "firm": "Prestige Property Group Montclair",
+  "dm": "Joseph Aziz",
+  "role": "Joseph Aziz · Owner / Operator",
+  "phone": "201-708-5067",
+  "current_email": "",
+  "notes": "Broker of Record is partner Richard Van Houten (cell 201-566-6142, verified) - Aziz listed here because he carries both a verified cell and a verified personal LinkedIn. Either is a valid entry point. Pulls IDX from FOUR MLSes (Garden State, NJMLS, Hudson County, Monmouth AOR) with live listings in Livingston, Upper Saddle River, Passaic - widest multi-county exposure in NJ on this list, though th"
+ },
+ {
+  "id": "mig-real-estate-marin-investment-group",
+  "firm": "MIG Real Estate (Marin Investment Group)",
+  "dm": "Anthony Marin",
+  "role": "Anthony Marin · Founder / Broker",
+  "phone": "973-771-5170",
+  "current_email": "info@mig.properties",
+  "notes": "single-source on DM (Anthony Marin from search - VERIFY). 'Technology-forward' = high AI-receptivity. DATED regulatory trigger. Net-new vs master. · Signal: Newark P.L. 2025 c.085 rent-control registration + self-billed 'technology-forward' Ironbound multifamily PM = the build that proves the positioning (2025-01-01) · src: Newark ordinance + mig.properties + expertise.com · BMW fit 5 / signal 4 /"
+ },
+ {
+  "id": "garnett-station-partners",
+  "firm": "Garnett Station Partners",
+  "dm": "William Gadsden",
+  "role": "William Gadsden · Partner and Chief Operating Officer",
+  "phone": "(917) 671-9731",
+  "current_email": "",
+  "notes": "DEEPEST OPS BENCH ON THE LIST and the only firm here carrying BOTH a titled COO and a titled Head of Value Creation. Gadsden is Partner and COO; Rob Espinosa is CFO; Chris Kozina is Head of the Value Creation Team and Operating Partner; Jordan Newell is Operating Partner and Head of Talent; Mihir Kurani is Director of Finance; Alison Gregory is VP of Administration. Single-office New York firm - t"
+ },
+ {
+  "id": "a-neumann-associates-llc",
+  "firm": "A Neumann & Associates, LLC",
+  "dm": "Achim Neumann",
+  "role": "Achim Neumann · President and Founder",
+  "phone": "(732) 872-6777",
+  "current_email": "",
+  "notes": "CARRIED FORWARD UNCHANGED - re-verified this run and still clean. DEAL VELOCITY IS THE OPENER: eight closings in seven months across a 10-MD regional network is exactly the pattern the lane note describes, origination outrunning execution capacity. Each closing is a separate CIM, buyer list and diligence workstream, and the firm has NO ops-titled seat anywhere on its team page - 10 regional Managi"
+ },
+ {
+  "id": "cma-carl-marks-advisors",
+  "firm": "CMA (Carl Marks Advisors)",
+  "dm": "Evan Tomaskovic",
+  "role": "Evan Tomaskovic · Managing Partner",
+  "phone": "212.909.8400",
+  "current_email": "",
+  "notes": "A REBRAND IS A RE-PLATFORMING DECISION, WHICH IS THE OPENING. The firm consolidated Carl Marks Advisors into CMA in January, shipped a new site, and spent 2026 unifying investment banking and restructuring under one integrated advisory platform - an explicit standing-workload decision, not a deal. Eleven dated 2026 items on the firm's own news index is the densest publishing cadence on this list. "
+ },
+ {
+  "id": "graycliff-partners-lp",
+  "firm": "Graycliff Partners LP",
+  "dm": "Greg Olson",
+  "role": "Greg Olson · Operating Partner",
+  "phone": "(212) 300-2900",
+  "current_email": "",
+  "notes": "DEAL VELOCITY IS THE OPENER - ten announcements in four months across both the equity and credit books, carried by a five-person Operations Team. Olson is the only titled Operating Partner; the other four (Jonathan Bamberger, Jason Caporrino, Hugh Quigley, Dan Rubin) are Operating Advisors, i.e. a part-time bench. Three of the ten 2026 deals are add-ons under existing platforms (WeChem and Nyco un"
+ },
+ {
+  "id": "atl-partners",
+  "firm": "ATL Partners",
+  "dm": "Lauren DiBartolomeo",
+  "role": "Lauren DiBartolomeo · Chief Operating Officer",
+  "phone": "(646) 926-5841",
+  "current_email": "",
+  "notes": "A CAO-to-COO promotion at a 14-person sponsor is a scope expansion, not a title bump - the firm-operations function just got wider and got an owner. She is the only non-investment seat on the entire roster besides two executive assistants, which means every operational workflow at the firm routes through one person. That absence of an ops bench IS the pitch. DATE DISCREPANCY, DISCLOSED: the Busine"
+ },
+ {
+  "id": "landmark-hospitality",
+  "firm": "Landmark Hospitality",
+  "dm": "Anthony Bucco",
+  "role": "Anthony Bucco · Senior VP, Culinary Operations (and Vice Chair, NJ Restaurant & Hospitalit",
+  "phone": "(201) 761-0025",
+  "current_email": "",
+  "notes": "HQ 537 North Ave, Plainfield NJ 07060. ~12 venues plus Crave Events Group (off-premise catering) and Landmark Destination Weddings: Liberty House + Hudson House (Jersey City), Stone House at Stirling Ridge (Warren), Ryland Inn (Whitehouse Station), Felina (Ridgewood), DJBK (Plainfield), Boathouse at Mercer Lake (West Windsor), Village Hall (South Orange), plus three PA properties. Multi-venue even"
+ },
+ {
+  "id": "foya-hospitality-group",
+  "firm": "Foya Hospitality Group",
+  "dm": "Adenah Bayoh",
+  "role": "Adenah Bayoh · Founder & CEO",
+  "phone": "(201) 273-7400",
+  "current_email": "development@foyagroup.us",
+  "notes": "1212 Springfield Ave, Irvington NJ 07111 (published on her own site with a direct business line and email - the cleanest contact data in this batch). Owner-operator of IHOP franchises in Newark (915 Broad St, a mixed-income building she co-developed), Paterson and Irvington; co-founder of Kapwood LLC, an urban real-estate development firm. TWO BUSINESSES, ONE OWNER: multi-unit QSR ops AND real-est"
+ },
+ {
+  "id": "tkr-property-services-inc",
+  "firm": "TKR Property Services, Inc.",
+  "dm": "Howard L. Mandel",
+  "role": "Howard L. Mandel · President",
+  "phone": "(718) 788-7900",
+  "current_email": "",
+  "notes": "9920 4th Ave, Brooklyn 11209. President per Habitat management roundtable. NY DOS corporate broker licence for TKR Property Services is in his name. Second office line (718) 788-7880. A search snippet names Marc Kurs as President (unconfirmed); HPD contact Jordan Kurs may be family. Stack: Concierge Plus portal + ClickPay. Generic info@tkrmgmt.com. (no DM email found) · Signal: NYC HPD: the firm i"
+ },
+ {
+  "id": "core-real-estate",
+  "firm": "CORE Real Estate",
+  "dm": "Shaun Osher",
+  "role": "Shaun Osher · Founder & CEO",
+  "phone": "(212) 726-0778",
+  "current_email": "firstname@corenyc.com",
+  "notes": "Boutique new-dev marketing+sales leader; founded 2005 w/ Jack Cayre. 4 NYC offices. Email pattern unverified. · Signal: NAR settlement buyer-rep written-agreement mandate live for REBNY members since 1/13/2025 â€ new-dev sales shop (40+ projects, $14B) faces per-deal compliance paperwork = Deal Desk wedge · src: rebny via streeteasy.com/blog/nar-settlement-nyc + corenyc.com · BMW fit 5 / signal 3 "
+ },
+ {
+  "id": "value-companies-inc",
+  "firm": "Value Companies Inc",
+  "dm": "Andrew \"Andy\" Abramson",
+  "role": "Andrew \"Andy\" Abramson · President / CEO",
+  "phone": "(973) 779-9100",
+  "current_email": "firstinitiallastname@valuecompanies.com",
+  "notes": "Gap 1 (Leasing Concierge) + Gap 3 (Work-Order Triage) + Gap 14 (Rent-Setter). Passaic (Clifton HQ). 36 employees (RocketReach) managing 3,200 units = very high doors-per-head = automation leverage. CEO Andy Abramson (Cornell, NJ/NY broker) person-level LI confirmed. NET-NEW. · Signal: Family-run (since 1952) owner-operator self-managing 3,200+ multifamily units across 18 buildings in NJ/NY; launch"
+ },
+ {
+  "id": "coastal-title-agency-inc",
+  "firm": "Coastal Title Agency Inc",
+  "dm": "Robert F. Agel",
+  "role": "Robert F. Agel · President",
+  "phone": "(732) 431-1099",
+  "current_email": "firstinitiallastname@coastaltitleagency.com",
+  "notes": "Gap 6/7. Monmouth. Founded 1987. Named bench: Michael O'Connell EVP, Matt McGuire VP â€ examiner-workflow buyers. Person-level LI. NET-NEW. · Signal: FinCEN residential real-estate reporting rule effective Mar 1 2026, vacated Mar 19 2026, appeal live â€ names title settlement agent as default reporter on entity/all-cash NJ closings · BMW fit 5 / signal 3 / reach 4 · Freehold, NJ"
+ },
+ {
+  "id": "all-jersey-title-llc",
+  "firm": "All Jersey Title LLC",
+  "dm": "Scott Lever",
+  "role": "Scott Lever · President",
+  "phone": "(973) 618-0303",
+  "current_email": "firstname@alljerseytitle.com",
+  "notes": "Gap 6/7. Essex. Founded 2007, 7 employees (D&B). Single named principal Scott (Scot) Lever â€ clean DM. Company LI page (DM named here). NET-NEW. · Signal: FinCEN reporting rule (eff. Mar 1 2026, vacated Mar 19 2026, appeal live) makes the title agent the default all-cash/entity-purchase reporter â€ NJ heavy LLC-buyer volume · BMW fit 5 / signal 3 / reach 4 · West Caldwell, NJ"
+ },
+ {
+  "id": "san-philip-real-estate-agency-inc",
+  "firm": "San Philip Real Estate Agency Inc",
+  "dm": "Tony San Philip",
+  "role": "Tony San Philip · Broker / Owner",
+  "phone": "201-339-7500",
+  "current_email": "info@sanphiliprealtors.com",
+  "notes": "584 Avenue C Bayonne 07002. Family legacy firm; owner-operator. Phone needs verify. · Signal: Legacy Bayonne independent; buyer-rep mandate + Bayonne rental volume = compliance load; owner=BoR (2026) · src: https://www.realty.com/office/210039/san_philip_realtors · BMW fit 5 / signal 3 / reach 4 · Bayonne, NJ"
+ },
+ {
+  "id": "riverfront-realty-corp",
+  "firm": "Riverfront Realty Corp",
+  "dm": "Carolyn Criscitiello",
+  "role": "Carolyn Criscitiello · Owner / Broker",
+  "phone": "201-868-2828",
+  "current_email": "info@riverfrontrealty.com",
+  "notes": "Guttenberg / Galaxy Towers (rfrnj.com). Condo-association volume. Owner-operator. Phone needs verify. · Signal: Galaxy Towers condo specialist = high condo-association doc/closing volume + buyer-rep mandate; owns Guttenberg brokerage density (2026) · src: https://www.zoominfo.com/p/Carolyn-Criscitiello/1125953658 · BMW fit 5 / signal 3 / reach 4 · Guttenberg, NJ"
+ },
+ {
+  "id": "accutrack-title-research",
+  "firm": "AccuTrack Title Research",
+  "dm": "William Jacob",
+  "role": "William Jacob · Title Searcher / Owner (DOBI registrant)",
+  "phone": "732-580-5536",
+  "current_email": "",
+  "notes": "Liveness CONFIRMED via accutracktitle.com. Stale-tech now carries a HARD date (last Wix edit 2024-08-30) - upgraded from soft inference to FS-dated. DM title inferred from DOBI searcher-of-record role. Open: 'Your back office hasn't seen a tech refresh in a couple years - that's actually the ideal starting point; an examiner-assist layer needs no IT team, it sits on top of how you already work.' ·"
+ },
+ {
+  "id": "presidential-title-agency-inc",
+  "firm": "Presidential Title Agency Inc.",
+  "dm": "Cynthia M. Carlamere",
+  "role": "Cynthia M. Carlamere · Owner (David F. Carlamere = President)",
+  "phone": "856-232-1900",
+  "current_email": "",
+  "notes": "Licensed/incorporated NJ 1981, ~9-20 emp, deepest examiner desk to compress (Gap 6). LEADERSHIP RESOLVED: David F. Carlamere = President; Cynthia 'Cindy' Carlamere = Owner (distinct people, both at firm - shipped Cindy as owner-DM). 1546 Blackwood Clementon Rd. No dated event exists (zero Wayback footprint = the tell, not a dated event). Open: 'A 14-person desk running since '81 is the deepest wor"
+ },
+ {
+  "id": "greater-realty-management",
+  "firm": "Greater Realty Management",
+  "dm": "Mark Greenfeld",
+  "role": "Mark Greenfeld · Founder & CEO",
+  "phone": "973-373-1116",
+  "current_email": "",
+  "notes": "Founder/CEO Mark Greenfeld (search-corroborated). ~$4M rev. Essex multifamily PM = rent-control bullseye. DATED regulatory trigger. office line. Net-new vs master. · Signal: Newark/Irvington/Paterson/East Orange portfolio - all under live 2024-25 rent-control ordinances (Newark c.085, East Orange Ch.218, Irvington Ch.472); one registration+rent-setter engine covers the book (2025-01-01) · src: mun"
+ },
+ {
+  "id": "bertelsen-realty-management-co",
+  "firm": "Bertelsen Realty & Management Co.",
+  "dm": "Nils H. Bertelsen",
+  "role": "Nils H. Bertelsen · Broker/Owner (CRB CRS)",
+  "phone": "201-772-4505",
+  "current_email": "info@bertelsenrealty.com",
+  "notes": "Office 201-567-0880, cell 201-772-4505=direct. NJMLS corroborates (multi-source). Dual wedge. NAME-ONLY. Net-new vs master. · Signal: name-only (no signal) - brokerage+rental PM since 1961 Englewood/Tenafly/Teaneck; rent-control segment tailwind · src: njmls.com #4033 + bertelsenrealty.com · BMW fit 5 / signal 2 / reach 5 · Englewood, NJ"
+ },
+ {
+  "id": "hudson-property-services",
+  "firm": "Hudson Property Services",
+  "dm": "Matthew Cave",
+  "role": "Matthew Cave · Owner",
+  "phone": "845-345-4477",
+  "current_email": "",
+  "notes": "Licensed brokerage, SFR-focused, est 2013. Owner LinkedIn confirmed. Clean FrontDesk wedge. · Signal: Single-family scatter-portfolio leasing across Hudson Valley - high inbound call/text volume, owner-run, no after-hours coverage · src: hpshomes.com + LinkedIn (2026) · BMW fit 5 / signal 3 / reach 4 · Poughkeepsie, NY Dialed twice, went to voicemail"
+ },
+ {
+  "id": "tishler-realty-group",
+  "firm": "Tishler Realty Group",
+  "dm": "Aaron Tishler",
+  "role": "Aaron Tishler · Owner/Broker",
+  "phone": "732-739-0007",
+  "current_email": "",
+  "notes": "A+ BBB, owner-run. Alt line 732-284-3888. Dead-center band and fit. · Signal: Manages 4-100-plus unit residential across Monmouth/Middlesex; SFR plus small-multi - after-hours leasing gap · src: aarontishler.com (2026) · BMW fit 5 / signal 3 / reach 4 · Hazlet, NJ Pricilla - gk, Aaron will call back because she took down information"
+ },
+ {
+  "id": "keyrenter-north-jersey",
+  "firm": "Keyrenter North Jersey",
+  "dm": "Ayelet Wiedermann",
+  "role": "Ayelet Wiedermann · Owner (franchisee)",
+  "phone": "201-242-2423",
+  "current_email": "",
+  "notes": "Keyrenter franchise, independently owned; Marc + Ayelet Wiedermann. SFR + multi + portfolios. New-office growth signal. · Signal: New franchise (incorporated 2023) ramping in Passaic/Bergen/Essex/Hudson - building leasing pipeline from zero, prime for FrontDesk · src: BBB + keyrenternorthjersey.com (2026) · BMW fit 5 / signal 3 / reach 4 · Clifton, NJ dialed twice, went to voicemail"
+ },
+ {
+  "id": "jj-elek-realty-co",
+  "firm": "J.J. Elek Realty Co.",
+  "dm": "James J. Elek",
+  "role": "James J. Elek · Founder / Broker of Record",
+  "phone": "732-634-9100",
+  "current_email": "",
+  "notes": "Roster verified by BMW directly 2026-08-11: 6 named staff on /staff (Elek BoR, Constance Elek President, Felix Santana Manager/Broker Assoc, + 3 ops) and ~26 producing agents on /agents. 117 Main St, Woodbridge 07095. Non-franchise. Middlesex County. Secondary DM: Constance Elek, President. Ops user: Diana Acevedo, Controller. No email found on site - Hunter/Apollo enrichment required before any e"
+ },
+ {
+  "id": "intandem-capital-partners",
+  "firm": "InTandem Capital Partners",
+  "dm": "Chris Latino",
+  "role": "Chris Latino · Chief Financial Officer and Chief Compliance Officer",
+  "phone": "(646) 930-1530",
+  "current_email": "",
+  "notes": "CARRIED FORWARD UNCHANGED. THE BUYER IS NOT THE DEAL TEAM. Latino is CFO AND CCO of a 27-person firm running a $715M healthcare-services fund - one person carrying fund accounting, management-company finance and the entire compliance function, with only a Controller and an Assistant Controller under him. That is the addressable ops load, and his own history is evidence of it: he joined in 2019 as "
+ },
+ {
+  "id": "conversant-capital-llc",
+  "firm": "Conversant Capital LLC",
+  "dm": "Jason Lawrence Rubin",
+  "role": "Jason Lawrence Rubin · Chief Operating Officer",
+  "phone": "908-466-5010",
+  "current_email": "",
+  "notes": "BEST-SHAPED NJ LEAD ON THE LIST. A 19-person firm in Summit NJ running $3.1B with a $1.8B portfolio-company merger closing in March - the integration load is real, dated and disproportionate to the bench. Rubin is COO since 01/2024 per SEC Form ADV Schedule A AND appears as COO on the firm's own team page: TWO INDEPENDENT SOURCES, one of them a regulator filing, which is the strongest DM corrobora"
+ },
+ {
+  "id": "nexphase-capital-lp",
+  "firm": "NexPhase Capital LP",
+  "dm": "Bobby Narvaez",
+  "role": "Bobby Narvaez · Director of Finance and Operations",
+  "phone": "(212) 878-6000",
+  "current_email": "",
+  "notes": "STRONGEST COMBINATION OF CLEAN GATES AND A DEDICATED OPS TITLE. Narvaez's title - Director of Finance and Operations - is the most literal ops-seat match in the entire net-new cohort, and he sits inside a six-person fund-administration group under CFO Andrew Goldfarb, alongside a Controller (Boyi Dong), an Assistant Controller (Mike Koziarz) and a Principal, Portfolio Ops (Kerri Chiu). A firm that"
+ },
+ {
+  "id": "hudson-hill-capital",
+  "firm": "Hudson Hill Capital",
+  "dm": "Becca Schneider",
+  "role": "Becca Schneider · Director of Operations",
+  "phone": "(212) 551-4690",
+  "current_email": "",
+  "notes": "THE STRUCTURE IS THE TELL. Hudson Hill's own team page splits into an Investment Team (4), a six-person PORTFOLIO TRANSFORMATION GROUP, a Strategic Advisory Board (7), and a two-person OPERATIONS TEAM - Schneider as Director of Operations and Robert V. Castro as CFO. Two people carry accounting, day-to-day administration, office management and general operations for a $518M book with a six-person "
+ },
+ {
+  "id": "lmc-lmc-advisors",
+  "firm": "LMC (LMC Advisors)",
+  "dm": "Richard Di Palma, CPA",
+  "role": "Richard Di Palma, CPA · Partner (Springfield office)",
+  "phone": "973-921-1250",
+  "current_email": "",
+  "notes": "Springfield NJ office 211 Mountain Ave 07081 (973-921-1250); NYC HQ 1370 Broadway Fl 3 (212-967-2300); Melville NY 35 Pinelawn Rd (631-212-5574) - NJ and NY offices, in-footprint on both. Actively rolling up NJ firms (integrated Stephen A. Kepniss & Associates July 2025, the firm Di Palma founded in 1994) - roll-up acquirers carry recurring post-merger systems-integration pain, which is the durabl"
+ },
+ {
+  "id": "real-new-york",
+  "firm": "REAL New York",
+  "dm": "Louis Adler",
+  "role": "Louis Adler · Co-Founder / Co-CEO / Principal",
+  "phone": "(212) 688-1000",
+  "current_email": "firstname@realnyproperties.com",
+  "notes": "Co-founders Louis Adler + Robert Rahmanian (both Principal/Co-CEO). Est 2013. 164 Ludlow St LES. Phone (212) 688-1000 is the R New York shared-building line at 641 Lexington â€ REAL NY direct line not cleanly isolated, marked guessed. Headcount 140-150 per ZoomInfo/press. · Signal: FARE Act rental-fee shift hits high-rental-mix indie hard â€ 150-agent shop with heavy rentals desk = top rental-comp"
+ },
+ {
+  "id": "brightwire-loans-llc",
+  "firm": "Brightwire Loans LLC",
+  "dm": "Todd Harrington",
+  "role": "Todd Harrington · President / Owner / Founder",
+  "phone": "(973) 453-2472",
+  "current_email": "firstname@brightwireloans.com",
+  "notes": "Gap 8 (LO Intake Concierge). Bergen (River Edge). Founder/Pres/Owner Todd Harrington (ex-Cisco â€ unusually tech-forward DM). Company LI page (DM named here). NET-NEW. · Signal: NJ-ONLY independent broker (founded 2013, NMLS 1074453), ex-Cisco sales-engineer founder, growing team (named Ops Mgr + 2 LOs hired 2020-22) â€ lean tech-literate shop scaling LO count = textbook intake-automation buyer · "
+ },
+ {
+  "id": "mortgage-xpress-llc",
+  "firm": "Mortgage Xpress LLC",
+  "dm": "Paris Petritsis III",
+  "role": "Paris Petritsis III · Co-Founder / CEO / Owner",
+  "phone": "(973) 363-3630",
+  "current_email": "firstname@mtgx.loan",
+  "notes": "Gap 8 (LO Intake Concierge). Morris (Parsippany). Co-Founder/CEO/Owner Paris Petritsis III (NMLS 202276), co-owner Daniel Jimenez. 16 employees (ZoomInfo). Person LI: paris-petritsis-iii-a369528. Company LI page named. NET-NEW. · Signal: Independent broker shop, 16 employees with named ops bench (VP Sales Sean Brennan, Co-Owner Daniel Jimenez, Processing Mgr Tara Keay) â€ multi-LO intake + process"
+ },
+ {
+  "id": "fox-foxx-realty",
+  "firm": "Fox & Foxx Realty",
+  "dm": "Robert Foxx",
+  "role": "Robert Foxx · Co-Founder / Principal Broker",
+  "phone": "(732) 486-3444",
+  "current_email": "firstinitiallastname@foxandfoxxrealty.com",
+  "notes": "Gap 2 (Deal Desk) + Gap 4 (Compliance Co-Pilot); affiliated title arm = Gap 6/7 cross-sell. Middlesex (Edison/Clara Barton). Co-founders Robert Foxx + Steven Fox (licensed since 1987/1990). 20+ staff across family of cos. Company LI (development entity â€ confirm brokerage-specific page). NET-NEW. · Signal: Independent full-service brokerage (launched 2015) part of a Fox & Foxx family of cos (Surv"
+ },
+ {
+  "id": "gemini-abstract-llc",
+  "firm": "Gemini Abstract LLC",
+  "dm": "Danielle Grillon-Jones",
+  "role": "Danielle Grillon-Jones · Owner / Title Searcher",
+  "phone": "(973) 226-2424",
+  "current_email": "firstname@geminiabstractllc.com",
+  "notes": "Gap 6. Essex (searches Essex County exclusively). Solo owner-operator = single DM, exactly the 'AI for the title shop without IT' buyer. Person-level LI. NET-NEW. · Signal: FinCEN reporting rule live appeal (eff. Mar 1 2026, vacated Mar 19 2026) + Essex County all-cash LLC volume = ready-to-file standby pitch · BMW fit 5 / signal 2 / reach 4 · West Caldwell, NJ"
+ },
+ {
+  "id": "essex-abstracting-associates-llc",
+  "firm": "Essex Abstracting Associates LLC",
+  "dm": "Michael Piperato",
+  "role": "Michael Piperato · Principal",
+  "phone": "(732) 744-0770",
+  "current_email": "firstinitiallastname@essexabstracting.com",
+  "notes": "Gap 6. Middlesex (HQ Edison; name 'Essex' is legacy). Principal Michael Piperato â€ person-level LI. Examiner shop, no IT team. NET-NEW. · Signal: FinCEN reporting rule appeal live (eff. Mar 1 2026, vacated Mar 19 2026) â€ entity/all-cash purchase reporting falls to title/settlement agent · BMW fit 5 / signal 2 / reach 4 · Edison, NJ"
+ }
+]
