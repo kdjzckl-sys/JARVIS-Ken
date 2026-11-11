@@ -7671,3 +7671,86 @@ Weekdays checked by script: 11-18 Wed, 11-19 Thu, 12-03 Thu, 12-07 Mon, 12-17 Th
 Weekdays checked with Python datetime: Fri 11-20, Mon 11-23, Fri 12-04, Mon 12-07, Fri 12-18, Mon 12-21, Mon 2027-01-25, Thu 2027-02-11, Thu 2027-02-18.
 
 ### Long-horizon observation: none. Handoffs to extro: none.
+
+## 2026-11-11: ZERO NET-NEW VERIFIED (~11 SEARCHES + 2 FETCHES, DIRECT, NO WORKERS: BOX AT ~2.2 GB FREE, 90% COMMIT). ONE NEAR-MISS (AHMED, UBS) TO UNVERIFIED. DRAFTS DI2 / DJ2 / DK2 (FOLLOW-UPS FOR THIS WEEK'S THREE LIVE SENDS)
+
+**Verdict on sourcing: zero. That's the result, not padding.** The 11-10 brief said the next door had to be a different *source type*, since the IAPD/ADV vein is exhausted for the semester. This pass tried seven source types that aren't ADV:
+
+| Door | What was run | Result |
+|---|---|---|
+| Hire / appointment press releases that print education | 2 searches ("graduate of Seton Hall University" + MD / PM / joins, 2025-26) | **1 hit: Francis Ahmed, UBS.** Fails on class year. Logged to `unverified.md` |
+| Sell-side research analyst bios | 1 search ("B.S. in Finance from Seton Hall University" + equity research) | 0. Bylines still have no public route (see the 10-xx note in `unverified.md`) |
+| 2026 conference speaker lists (Hedgeweek US, Milken Global, DeVoe M&A+, PEI, SCG) | 1 search | Taboada (Invesco). **Already in the pipeline.** 0 new |
+| 2026 O'Brien Colloquium speaker-bio PDF, `https://www.shu.edu/documents/jim-judy-o-brien-capital-markets-colloquium-bios.pdf` | fetched (3 pp., 8,855 chars), grepped | Every SHU tie is already in the CRM (Glory '91 and the BlackRock panel). 0 new |
+| Hall Street Fund alumni outcomes | 1 search | No public roster exists. The fund's own LinkedIn and blog print no member outcomes |
+| FPA-NJ Fall Forum at Seton Hall | 1 search | No 2026 speaker lineup published. 0 |
+| 2026 "named head of trading / research / fixed income" announcements | 1 search | O'Brien '82 and Keim are both already in the CRM. The TRADE 2026 Rising Stars list shows no SHU tie in the results. 0 |
+
+**Why zero:** the search tool can't do the one thing this vein needs, which is a phrase match on "Seton Hall" inside the body of a hire release. Every SHU-owned page that prints class years was closed on 11-04. The only door still unread is the one named on 11-04 and 11-05: **JS-rendered firm bios through the playwright MCP** (firm pages only, never LinkedIn), in order Blaney (vcm.com), Hieken and Conway (Focus Partners), Sullivan (PGIM PDF). **It was skipped again because the box is under the RAM floor guidance.** The first pass with more than 3 GB free should run it.
+
+### DRAFTS WRITTEN: DI2 (Cipriano), DJ2 (Vecchio), DK2 (Leanza). All three are follow-ups, because the pipeline needs follow-ups more than new names
+
+**Why these three.** `events.md` shows spring fully asked (Feb 4, 11 and 18, 9 seats) and every fall evening asked, so a new cold first touch has no seat to point at. DI, DJ and DK go out this week (Wed 11-11, Mon 11-16, Tue 11-17), and each row names a follow-up trigger, but **none had follow-up text written** (grep: DI2 = 0, DJ2 = 0, DK2 = 0; DL2, DM2 and DO2 already exist). Writing them now means nothing new has to be drafted when the triggers fire on 11-30, 12-01 and 12-02.
+
+**Two rules for all three:**
+1. **Send a follow-up only if its parent actually went out.** Check the Sent folder; the file is not proof. This is the DA/DD precedent from 11-05: if the parent didn't go, the follow-up is void and does not get re-dated.
+2. **The spring dates are still unconfirmed with the fund.** DI goes today and names Thu 2-04, so the fund has to confirm Feb 4 / 11 / 18 before DI is sent. If a date moves, re-date the parent and its follow-up together, once, and keep the text.
+
+### DRAFT DI2: Paul M. Cipriano · Cipriano Wealth Management (ex-MD Prime Finance Sales, Credit Suisse) · FOLLOW-UP, in thread · email to paul@ciprianowealth.com · send **Mon 2026-11-30**
+
+- **Trigger:** DI was sent Wed 11-11 (Sent folder confirms it) and there's been no reply by Mon 11-30.
+- **Ask:** unchanged. Spring Zoom 2, **Thu 2027-02-04, 6:45pm ET, 30 min, two Hall Street Fund analysts.** **Fallback:** 15 min by phone, the week of Mon 1-25. **Out:** a one-line no, and this is the last touch.
+- **Guardrails:** no class year, no "currently at Credit Suisse," no Auctus, no Alt. Ego. One follow-up only.
+- **After:** quiet by **Wed 12-09** marks him `quiet`; next touch is fall 2027.
+
+> **Subject:** Re: Hall Street Fund: 30 minutes on prime finance sales, Thu Feb 4
+>
+> Mr. Cipriano,
+>
+> Following up once on Thursday, February 4: 30 minutes on Zoom at 6:45pm ET with two Hall Street Fund analysts, on how prime finance sales works and what that desk looks for. Most of our analysts are aiming at S&T, and nobody else we're hearing from this year has worked prime services.
+>
+> If an evening is hard, 15 minutes by phone the week of January 25 works just as well. If it's a no, a one-line reply is plenty and I won't follow up again.
+>
+> Kenneth Lionel
+> Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+### DRAFT DJ2: Joseph E. Vecchio · Shore Financial Planning (ex-Director of Equity Trading, Biltmore International) · FOLLOW-UP, in thread · email to joe@shorefp.com · send **Tue 2026-12-01**
+
+- **Trigger:** DJ was sent Mon 11-16 (Sent folder confirms it) and there's been no reply by Tue 12-01.
+- **Ask:** unchanged. Spring Zoom 3, **Thu 2027-02-11, 6:00pm ET, 30 min, two analysts.** **Fallback:** 15 min by phone, the week of Mon 1-25. **Out:** a one-line no.
+- **Guardrails:** no class year (the printed "1994 - 1995" is a range), no tenure figure quoted back, no Auctus, no Alt. Ego.
+- **After:** quiet by **Tue 12-15** marks him `quiet`; next touch is fall 2027.
+
+> **Subject:** Re: Hall Street Fund: 30 minutes on the equity trading desk, Thu Feb 11
+>
+> Mr. Vecchio,
+>
+> One follow-up on Thursday, February 11: 30 minutes on Zoom at 6:00pm ET with two Hall Street Fund analysts. Our analysts pitch and size positions but have never heard from someone who ran the execution side, and your years directing equity trading at Biltmore are that view.
+>
+> If the evening doesn't work, 15 minutes by phone the week of January 25 is the smaller version. A one-line no is completely fine, and this is my last note.
+>
+> Kenneth Lionel
+> Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+### DRAFT DK2: Michael P. Leanza · The GenWealth Group, President & CEO (Maplewood) · FOLLOW-UP, in thread · email to michael@thegenwealthgroup.com · send **Wed 2026-12-02**
+
+- **Trigger:** DK was sent Tue 11-17 (Sent folder confirms it) and there's been no reply by Wed 12-02.
+- **Ask:** unchanged. Spring Zoom 3, **Thu 2027-02-11, 6:45pm ET, 30 min, two analysts.** **Fallback:** 15 min by phone, the week of Mon 1-25. **Out:** a one-line no. **Hold the in-person ask for fall 2027.** Don't upgrade it here.
+- **Guardrails:** no class year, no "Pirates Helping Pirates" tagline, no claim that he founded the firm, no use of Cherie Leanza as a door, no Auctus, no Alt. Ego.
+- **After:** quiet by **Wed 12-16** marks him `quiet`; next touch is fall 2027.
+
+> **Subject:** Re: Hall Street Fund: 30 minutes on going independent, Thu Feb 11
+>
+> Mr. Leanza,
+>
+> Following up once on Thursday, February 11: 30 minutes on Zoom at 6:45pm ET with two Hall Street Fund analysts, on going from a Wall Street start to running an independent firm ten minutes from campus. Most of our analysts only see the bank path, and you're the other one.
+>
+> If an evening is hard, 15 minutes by phone the week of January 25 works too. If it's a no, one line is plenty and I'll leave it there.
+>
+> Kenneth Lionel
+> Portfolio Manager, Hall Street Fund
+> Stillman School of Business, Seton Hall University
+
+**Long-horizon observation:** none. **Handoffs to extro:** none.

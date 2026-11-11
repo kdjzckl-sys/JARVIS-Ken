@@ -3076,3 +3076,24 @@ status: all three seats asked. at risk: (1) the send verb; (2) the date is uncon
 **Spring capacity is now fully asked:** Feb 4 (Mortensen HELD, Cipriano, overflow), Feb 11 (3 of 3), Feb 18 (3 of 3). A yes beyond capacity goes to a Spring Zoom 5 only after the fund confirms Feb 4-18. Don't open a fifth unconfirmed Thursday.
 
 Weekdays: Thu 2027-02-11 and Thu 2027-02-18 (checked by script).
+
+## 2026-11-11: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb, and today it's the spring calendar too: DI goes Wed 11-11 and names Thu 2-04, and the fund hasn't confirmed Feb 4, 11 or 18.** No event is short on asks. This pass added no names and wrote the follow-ups for the three sends due this week (DI2, DJ2, DK2).
+
+```
+### Spring Zoom 2 — 2027-02-04 (Thu), 6pm ET   [UPDATED 2026-11-11]
+6:45pm ET: Cipriano (DI, email, send Wed 11-11) → DI2 in-thread follow-up Mon 11-30 (only if DI went out, no reply). Quiet by Wed 12-09.
+at risk: (1) DI goes today on an unconfirmed date; (2) the send verb
+
+### Spring Zoom 3 — 2027-02-11 (Thu), 6pm ET   [UPDATED 2026-11-11]
+6:00pm ET: Vecchio (DJ, send Mon 11-16) → DJ2 follow-up Tue 12-01. Quiet by Tue 12-15.
+6:45pm ET: Leanza (DK, send Tue 11-17) → DK2 follow-up Wed 12-02. Quiet by Wed 12-16.
+7:30pm ET: Nguyen (DN, LinkedIn, send Fri 11-20)   [UNCHANGED]
+
+### Spring Zoom 4 (2-18), Zoom evenings A / B / C, B overflow 12-08, Spring Zoom (O'Brien) 1-28   [UNCHANGED from 11-10]
+```
+
+Every spring seat now has both a first touch and a follow-up written except Mortensen (HELD). The follow-ups are void if their parent didn't go out (check the Sent folder; the file is not proof). Don't open a fifth Thursday.
+
+Weekdays: Mon 11-30, Tue 12-01, Wed 12-02, Wed 12-09, Tue 12-15, Wed 12-16 (from Wed 11-11, +7n days); Thu 2027-02-04, Thu 2027-02-11, Mon 2027-01-25 (carried from prior script checks).

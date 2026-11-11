@@ -202,3 +202,5 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 2 -->
 - 2026-11-10 08:48 | sourced 0 / drafted 2 (DN Nguyen LinkedIn 288/300 Fri 11-20, Spring Zoom 3 7:30pm; DO Keller email Mon 11-23, Spring Zoom 4 7:30pm); 983 firms / 1,105 brochures (mid-size NJ/NY/CT + PA/Hudson Valley/outer-CT/FL small RIAs), 0 alumni, IAPD vein exhausted | slug: pirate-alumni
 <!-- draft-count: 2 -->
+- 2026-11-11 18:37 | sourced 0 / drafted 3 (DI2 Cipriano email Mon 11-30; DJ2 Vecchio email Tue 12-01; DK2 Leanza email Wed 12-02; follow-ups for this week's three live sends, void if the parent unsent); door = 7 non-ADV source types (hire releases, analyst bios, 2026 speaker lists, 2026 Colloquium bios PDF, HSF alumni, FPA-NJ, head-of-desk announcements), ~11 searches + 2 fetches; 1 near-miss to unverified (Ahmed/UBS, no class year); playwright firm-bio door still skipped on RAM | slug: pirate-alumni
+<!-- draft-count: 3 -->
