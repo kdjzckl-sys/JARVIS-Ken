@@ -2,8 +2,8 @@
 title: MLLM Spatial Reasoning
 type: concept
 created: 2026-08-11
-last_updated: 2026-11-06
-sources: [2026-11-06-can-linguistic-reasoning-vectors-enhance-multimodal-reasonin, 2026-11-03-fine-tuning-vlm-for-enhancing-ais-spatial-intelligence-under, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason, 2026-08-19-ha-vln-2-0-an-open-benchmark-and-leaderboard-for-human-aware]
+last_updated: 2026-11-11
+sources: [2026-11-11-mmcomet-a-large-scale-multimodal-commonsense-knowledge-graph, 2026-11-06-can-linguistic-reasoning-vectors-enhance-multimodal-reasonin, 2026-11-03-fine-tuning-vlm-for-enhancing-ais-spatial-intelligence-under, 2026-08-11-lego-puzzles-how-good-are-mllms-at-multi-step-spatial-reason, 2026-08-19-ha-vln-2-0-an-open-benchmark-and-leaderboard-for-human-aware]
 tags: [mllm, spatial-reasoning, benchmarking, planning]
 status: stub
 ---
@@ -48,6 +48,16 @@ Proposed fix: LIFT (Language-side reasonIng Facilitation and Transfer — [[lift
 
 Source: [[2026-11-06-can-linguistic-reasoning-vectors-enhance-multimodal-reasonin]].
 
+## Commonsense grounding axis (2026-11-11)
+
+arXiv:2603.01055 (MMCOMET) adds a third distinct failure axis: text-only commonsense knowledge graphs are architecturally mismatched to multimodal reasoning because they lack visual grounding. Using them causes "semantically related but visually misaligned knowledge" retrieval — the system finds conceptually related facts but ones that don't fit the visual context.
+
+MMCOMET addresses this by extending ATOMIC2020 with 900K+ visually grounded tuples across 19 relation types. The key empirical claim: multimodal grounding outperforms text-only KGs and LLM-generated knowledge on reasoning-intensive vision-language tasks, but naive knowledge integration degrades perception-dominated tasks. An adaptive knowledge router is required to decide per-task whether to inject or bypass the external knowledge.
+
+**Scope distinction from prior axes**: this is not about the model's internal spatial or reasoning capabilities — it's about the external knowledge source quality. Even a spatially capable model suffers if the retrieved commonsense is visually misaligned. See [[adaptive-knowledge-routing]] for the router pattern and [[mmcomet]] for the dataset.
+
+Source: [[2026-11-11-mmcomet-a-large-scale-multimodal-commonsense-knowledge-graph]].
+
 ## Connections
 
 - [[agentic-evaluation]] — D14 (NeSy-Route) and D24 (LEGO-Puzzles) are the primary evaluation anchors
@@ -59,3 +69,5 @@ Source: [[2026-11-06-can-linguistic-reasoning-vectors-enhance-multimodal-reasoni
 - [[google-deepmind]] — Gemma-4 MoE as evaluated remediation substrate (rotation sub-task)
 - [[vlm-reasoning-degradation]] — adjacent failure axis: reasoning degradation during multimodal alignment
 - [[lift-method]] — vector-injection method for recovering degraded VLM reasoning
+- [[mmcomet]] — multimodal commonsense KG; founding source for commonsense grounding axis
+- [[adaptive-knowledge-routing]] — task-conditional knowledge bypass pattern

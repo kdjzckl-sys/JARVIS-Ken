@@ -1,6 +1,6 @@
 # Who backs first-time managers
 
-Research angle 03 of the re-fund depth study (2026-11-11). Public web only, nobody contacted. Every figure carries a source number from the list at the bottom. "computed" means arithmetic on cited figures, with the working shown. "(snippet)" means the figure was seen only in a search-result summary and the page itself wasn't opened. UNSOURCED means no source was found. This note goes past FACTS.md and doesn't repeat it (Preqin 2024, Sample Gates, the March 2025 506(c) letter). It is not legal or investment advice: rules are stated as written and cited.
+Angle 03 of the re-fund depth study (2026-11-11). Public web only, nobody contacted. Bracketed numbers point to Sources. "computed" means arithmetic on cited figures; "(snippet)" means seen in a search summary only, page not opened. Goes past FACTS.md (Preqin 2024, Sample Gates, the 2025 506(c) letter) without repeating it. Not legal or investment advice: rules are stated as written.
 
 ## Answer first
 
@@ -10,7 +10,7 @@ Research angle 03 of the re-fund depth study (2026-11-11). Public web only, nobo
 - **Institutions reach new managers through a ladder, not a Fund I check.** The ladder runs deal-by-deal (GP 1.0), then programmatic joint venture (GP 2.0), then fund manager (GP 3.0). Joint-venture equity typically splits 90/10 or 95/5 between LP and GP [21]. Seeders and programs ask for an attributable track record, a team that has worked together, and evidence of returning capital to partners [4].
 - **The lender, not the LP, often forces the co-GP.** Freddie Mac's small-balance term sheet requires borrower net worth equal to the loan amount, plus liquidity equal to 9 months of principal and interest [24]. A sponsor without that balance sheet brings in a key principal.
 - **Under 506(b), the investor list has to exist before the offering starts.** The SEC staff says the relationship must be formed "prior to the commencement of the securities offering." There is no minimum waiting period, the quality of the relationship is the most important factor, and a checked box isn't enough [11]. Since Jan 2026 the staff has also said that people first reached through a 506(c) solicitation can be sold to under 506(b) only if a substantive relationship was formed before the 506(b) offering began [11].
-- **Two legal side doors exist: university and angel-group events, and the institution as wrapper.** Rule 148 says a communication at a qualifying seminar or meeting is not general solicitation when the event is sponsored by a university, angel group, incubator or nonprofit and the issuer's offering content is limited to four items [17]. Every student real estate fund found raised behind its institution: IU's investors are "mostly" alumni [25], Wisconsin's fund is "mainly from alumni" [26], and UT Austin's was seeded with $10M donated [27].
+- **Two legal side doors exist: university and angel-group events, and the institution as wrapper.** Rule 148 says a communication at a qualifying seminar or meeting is not general solicitation when the event is sponsored by a university, angel group, incubator or nonprofit and the issuer's offering content is limited to four items [17]. Every student real estate fund found raised behind its institution: IU's investors were mostly alumni [25], Wisconsin's fund is "mainly from alumni" [26], and UT Austin's was seeded with $10M donated [27].
 
 ## 1. The LP map
 
@@ -49,7 +49,7 @@ What this works out to for a $5–10MM fund (computed): LAFPP's 20% cap allows a
 | H1 2026 | Final closes | **95**, down 60% year on year | [8] |
 | Historical | Emerging (Fund I–II) share of capital | 41% (2011) to 10% (2016). Investors open to emerging managers: 72% (2009) to 36% (2017) | [9][10] (trade news citing Preqin, 2017) |
 
-The 2025 totals disagree: PERE says $222.2B [5], while Preqin says $155B and With Intelligence $172bn (FACTS.md §2 and its search notes). The vendors measure different things. No 2025 count of first-time *closes*, and no first-time-specific median time to close, was found on an open page. One PitchBook-attributed blog claims 17.5 months for first-time managers (snippet, unverified).
+The 2025 totals disagree (PERE $222.2B [5]; Preqin $155B, FACTS.md §2) because the vendors count differently. No open page gave a 2025 count of first-time *closes* or a first-time median time to close; one PitchBook-attributed blog claims 17.5 months (snippet, unverified).
 
 **Below the institutional line: the syndication market (Form D data).**
 - Real estate Form Ds, 2009 to Jul 2022: 34,455 offerings, with a median maximum offering of $3M and a **median of 18 investors**, the most investors per offering of any industry [18] (economic consultancy, analysis of SEC data).
@@ -76,7 +76,7 @@ The 2025 totals disagree: PERE says $222.2B [5], while Preqin says $155B and Wit
 - Angel-network introductions are judged on the facts. The more impersonal and non-selective the contacts, the more likely they are general solicitation (256.27, 2025-03-12).
 - Rule 152 (148.01, 2026-01-23): people first reached through a 506(c) solicitation can be sold to under 506(b) only if a substantive relationship was formed with them before the 506(b) offering began. That relationship can't come from the passage of time or a short accreditation questionnaire. Existing or prior investors, and friends and family of control persons, can qualify.
 
-**Rule 148 events** [17] (regulation text). Qualifying sponsors are colleges, universities and other higher-education institutions, governments, nonprofits, angel groups, incubators and accelerators. The sponsor may not recommend investments, negotiate them, or be paid for introductions. The issuer may say only that it is offering securities, the type and amount, the use of proceeds, and the unsubscribed amount. Online attendance is limited to the sponsor's members, people believed to be accredited, or invitees selected on industry or investment experience.
+**Rule 148 events** [17]. Qualifying sponsors: higher-education institutions, governments, nonprofits, angel groups, incubators, accelerators. The sponsor can't recommend, negotiate, or be paid for introductions. The issuer may state only that it is offering, the type and amount, use of proceeds, and the unsubscribed amount. Online attendance is limited to members, believed-accredited people, or experience-selected invitees.
 
 **Paying someone to find investors.** In Oct 2020 the SEC proposed a conditional exemption that would let unregistered "finders" take transaction-based pay [30] (snippet, law-firm alert). Whether it was ever adopted wasn't confirmed: UNSOURCED. Form D data shows 24% of 2025–26 syndications reporting payments to related persons [19].
 
