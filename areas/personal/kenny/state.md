@@ -472,3 +472,4 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-11 18:15 | podcast read: claim-vs-instrument structural read unchanged — Venice -50%/Binance MiCA/EF treasury opacity, 51st consecutive stale Spotify pull, Gaps updated | slug: markets-podcast
 
 - 2026-11-11 18:15 | podcast read: 52nd consecutive stale pull confirmed — 6 Blockworks episodes (Jun 22–Jul 6 ceiling), regulatory-veto claim-structure read carries into GEV moratorium and AI platform equities | slug: markets-podcast
+- 2026-11-12 11:55 | midday read: NVDA -11% Jensen Huang resignation drives split tape, 10Y back at 5.00% on hot Oct CPI (+0.4%/+0.3% core), Dec 9 hike 86-95% consensus | fed-odds-correction | slug: markets-midday
