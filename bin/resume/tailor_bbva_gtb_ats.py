@@ -31,7 +31,7 @@ NAME = "bbva_gtb_ats"
 OUT_NAME = "Lionel, Kenneth Resume - BBVA GTB.docx"
 
 AUCTUS_B = [
-    "Founded an AI implementation consultancy that builds AI agent systems and process automation for clients in M&A, real estate, capital markets, and consumer products, paid as a build fee plus a monthly retainer.",
+    "Founded an AI implementation consultancy that builds AI-enabled solutions, mostly agent systems and process automation, for clients in M&A, real estate, capital markets, and consumer products, paid as a build fee plus a monthly retainer.",
     "Built the company's outbound data pipeline on Next.js, Node, and Postgres (SQL). It finds and checks every lead before routing it, and has produced 970+ verified targets, with 210+ moved into active outreach.",
     "Wrote a rules-based scoring step that filters every lead before contact, and a ranking layer that orders the pipeline by observed buying signals instead of company size and industry.",
     "Shipped 8 working systems so far, including an M&A deal-origination platform, a real-estate distress-scoring engine, a client portal with Stripe billing, and an AI agent layer with keyword and embedding search, on Node, Python, and Postgres.",
@@ -42,7 +42,7 @@ ALTEGO_B = [
 ]
 FOMC_META = dict(C.FOMC, sub="Predictive Model of Federal Reserve Rate Decisions (Python)")
 FOMC_B = [
-    "Built an ordered-logit forecasting model of Fed rate decisions in Python, fitted on 36 years of historical data and tested walk-forward across 233 scheduled meetings: 84.6% directional accuracy vs. a 68.7% always-hold baseline (log loss 0.494, mean absolute error 6.76 bp).",
+    "Developed an ordered-logit forecasting model of Fed rate decisions in Python, fitted on 36 years of historical data and tested walk-forward across 233 scheduled meetings: 84.6% directional accuracy vs. a 68.7% always-hold baseline (log loss 0.494, mean absolute error 6.76 bp).",
     "Compared it against the fed funds futures strip and published the result even though the market won, pricing moves 18.5 points better at equal false-alarm cost.",
     "Used point-in-time ALFRED data vintages and refit the model at every step, with baselines fixed before any results, so the accuracy figures are not inflated.",
 ]
@@ -69,6 +69,7 @@ HSF_B = [
     "Run the fund's pitch process and general meetings and interview new analysts with the Presidents; also organize its speaker events, office visits and networking nights.",
     "Write healthcare equity research and pitch ideas to the investment committee; wrote the thesis behind a 200-share allocation to Merck & Co.",
 ]
+CERTS = (C.CERTS[0], C.CERTS[1].replace(" — ", ": "))
 SKILLS = ("Technical: ", "Python, SQL (Postgres/Supabase), Excel; data pipelines, dashboards, and forecasting models; generative AI and multi-agent LLM systems; prompt engineering; API integration; Next.js, React, TypeScript, Node; financial statement analysis and valuation (DCF, comps).")
 
 
@@ -88,7 +89,7 @@ def build(pt=M.FIT_DEFAULT):
     M.role(r, C.SHU_FIN, SHU_FIN_B)
     r.section("Leadership")
     M.role(r, C.HSF, HSF_B)
-    M.skills(r, SKILLS)
+    M.skills(r, SKILLS, certs=CERTS)
     return r.save(os.path.join(M.OUT, OUT_NAME))
 
 

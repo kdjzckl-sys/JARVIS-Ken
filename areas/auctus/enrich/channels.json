@@ -406,7 +406,7 @@
       "last_run": "2026-08-28"
     },
     "karen-demarco-real-estate": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {
         "phone": {
           "value": "(201) 776-6762",
@@ -416,9 +416,20 @@
             "https://karendemarco.com"
           ],
           "harvested_by": "bin/enrich/phones.py"
+        },
+        "email": {
+          "value": "karen@karendemarco.com",
+          "confidence": "verified",
+          "method": "mailto link next to her name/cell in homepage contact block (Karen DeMarco, Realtor-Associate; own site)",
+          "sources": [
+            "https://karendemarco.com/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
         }
       },
-      "last_run": "2026-08-28"
+      "last_run": "2026-11-11"
     },
     "skye-management": {
       "attempts": 6,
@@ -4584,6 +4595,22 @@
         }
       },
       "last_run": "2026-11-11"
-    }
-  }
-}
+    },
+    "hudson-realty-group-bhs-nj": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "pcossio@bhsusa.com",
+          "confidence": "verified",
+          "method": "schema.org Person block in his bio on team homepage (Broker, Team Leader)",
+          "sources": [
+            "https://hudsonrealtygroup.com/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "
