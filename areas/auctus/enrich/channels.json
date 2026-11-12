@@ -5452,6 +5452,244 @@
         }
       },
       "last_run": "2026-11-11"
+    },
+    "chasan-lamparello-mallon-cappuzzo": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "rlamparello@chasanlaw.com",
+          "confidence": "verified",
+          "method": "printed beside Ralph J. Lamparello (Co-Managing Partner) on the firm page; found by bmw 2026-11-12, re-fetched by TORQUE",
+          "sources": [
+            "https://www.chasanlaw.com/professional/ralph-lamparello/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "peckar-abramson": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "scharney@pecklaw.com",
+          "confidence": "verified",
+          "method": "printed beside Steven M. Charney (Chair) on the firm page; found by bmw 2026-11-12, re-fetched by TORQUE",
+          "sources": [
+            "https://www.pecklaw.com/attorney/steve-charney/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "wilentz-goldman-spitzer": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "acifaldi@wilentz.com",
+          "confidence": "verified",
+          "method": "printed beside Angelo J. Cifaldi (President and Managing Director) on the firm page; found by bmw 2026-11-12, re-fetched by TORQUE",
+          "sources": [
+            "https://www.wilentz.com/professionals/angelo-j-cifaldi"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "jordano-electric": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "rob.sheehan@jordanoelectric.com",
+          "confidence": "verified",
+          "method": "printed beside Robert Sheehan (President) on the firm page; found by bmw 2026-11-12, re-fetched by TORQUE",
+          "sources": [
+            "https://jordanoelectric.com/contact-us/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "barr-barr": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "kstanisce@barrandbarr.com",
+          "confidence": "verified",
+          "method": "printed beside Keith W. Stanisce (Chairman & Chief Executive Officer) on the firm page; found by bmw 2026-11-12, re-fetched by TORQUE",
+          "sources": [
+            "https://www.barrandbarr.com/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "park-pictures": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "jackie@parkpictures.com",
+          "confidence": "verified",
+          "method": "printed beside Jackie Kelman Bisbee (Co-Founder / Executive Producer) on the firm page; found by bmw 2026-11-12, re-fetched by TORQUE",
+          "sources": [
+            "https://parkpictures.com/contact"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "seward-kissel": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "bresler@sewkis.com",
+          "confidence": "verified",
+          "method": "printed beside Daniel Bresler (Managing Partner) on the firm page; found by bmw 2026-11-12, re-fetched by TORQUE",
+          "sources": [
+            "https://www.sewkis.com/people/daniel-bresler/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "sharp-decisions": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "kross@sharpdecisions.com",
+          "confidence": "verified",
+          "method": "printed beside Karen Ross (President & CEO) on the firm page; found by bmw 2026-11-12, re-fetched by TORQUE",
+          "sources": [
+            "https://sharpdecisions.com/our-team/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "morrison-cohen": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "scooperman@morrisoncohen.com",
+          "confidence": "verified",
+          "method": "printed beside Steven M. Cooperman (Managing Partner) on the firm page; found by bmw 2026-11-12, re-fetched by TORQUE",
+          "sources": [
+            "https://www.morrisoncohen.com/leadership-team"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "chelsea-lighting": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "syoon@chelsealighting.com",
+          "confidence": "verified",
+          "method": "printed beside Suzanne Yoon (Executive Chairwoman) on the firm leadership page; found by bmw 2026-11-12, re-fetched by TORQUE",
+          "sources": [
+            "https://www.chelsealighting.com/leadership-and-culture/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "allegro-sanitation": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "smilano@allegrosanitation.com",
+          "confidence": "verified",
+          "method": "mailto on Steven J. Milano's own team page (President)",
+          "sources": [
+            "https://www.allegrosanitation.com/our-team/steven-j-milano/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "major-products": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "dderose3@majorproducts.com",
+          "confidence": "verified",
+          "method": "mailto on Dan DeRose's own team page (President)",
+          "sources": [
+            "https://majorproducts.com/about/our-team/dan-derose/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "tpg-architecture": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "jphillips@tpgarchitecture.com",
+          "confidence": "verified",
+          "method": "printed on James G. Phillips's leadership bio (Managing Executive)",
+          "sources": [
+            "https://www.tpgarchitecture.com/leadership/2"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
+    },
+    "phyton-talent-advisors": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "john.costa@phytontalent.com",
+          "confidence": "verified",
+          "method": "printed under 'John Costa Managing Partner' on his own page",
+          "sources": [
+            "https://phytontalent.com/john-costa/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-12"
+        }
+      },
+      "last_run": "2026-11-12"
     }
   }
 }

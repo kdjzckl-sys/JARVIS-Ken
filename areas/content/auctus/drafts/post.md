@@ -1,41 +1,49 @@
 # Auctus post draft
 
 **Platform:** LinkedIn
-**Date:** 2026-11-10
-**CTA keyword:** BOXES
+**Date:** 2026-11-12
+**CTA keyword:** HALFTIME
 
 ---
 
-A $240,000 rent payment to your landlord's LLC is not due to the IRS until March 31. An $800 check to the freelancer who rebuilt your website is due January 31. Fifty-nine extra days for the payment three hundred times the size.
+A $2,000 Christmas check to every person on your floor can leave your overtime liability exactly where it was this morning. A $300 perfect-attendance bonus to one picker reprices every overtime hour she worked for the last thirteen weeks.
 
-26 CFR 1.6041-6. Two sentences, and neither one looks at the amount.
+29 CFR 778. The amount is not the variable.
 
-Paragraph (a) excludes itself in its first four words - "Except as provided in paragraph (b) of this section" - and then sets the date everyone has in their head: these returns "shall be filed on or before February 28 (March 31 if filed electronically) of the following year." Paragraph (b) is one sentence long. "Returns made on Form 1099 reporting nonemployee compensation shall be filed on or before January 31 of the year following the calendar year to which such returns relate."
+Start with which way the rule points. Section 7(e), quoted in 778.108, "requires inclusion in the 'regular rate' of 'all remuneration for employment paid to, or on behalf of, the employee' except payments specifically excluded by paragraphs (1) through (7) of that subsection." Inclusion is the default. Every exclusion is an exception you have to earn against quoted text.
 
-Your AP system sorts by vendor and by dollar amount. The rule sorts by what the money was for.
+The holiday check earns one. Under 778.212(c), a bonus paid at Christmas "in the amount of two weeks' salary to all employees and an equal additional amount for each 5 years of service with the firm" is excludable, and stays excludable "even though it is paid with regularity so that the employees are led to expect it" - so long as the amounts "are not measured by or directly dependent upon hours worked, production, or efficiency."
 
-Run the same inputs through it twice and change only that.
+The attendance bonus does not. 778.211(c): "Most attendance bonuses, individual or group production bonuses, bonuses for quality and accuracy of work, bonuses contingent upon the employee's continuing in employment until the time the payment is to be made and the like are in this category; in such circumstances they must be included in the regular rate of pay." Same method below, applied to $300: $30.00 of back overtime, per person.
 
-$9,500, paid in the same calendar year, to a payee that is a corporation either way.
+Now run one fact pattern through the exclusion twice.
 
-Round one: $9,500 to a supply company that happens to be an Inc., for materials. No information return at all. Section 1.6041-3 exempts "payments of bills for merchandise" under (c), and (p)(1) exempts a corporate payee outright.
+A $1,200 quarterly bonus. Same employee, $24 an hour, 50 hours a week, thirteen weeks. Change only when you told her.
 
-Round two: $9,500 to a law firm that is also a P.C., for legal work. Reportable - because (p)(1) carves a hole in its own exemption: "except with respect to payments made to a corporation after December 31, 1997 for attorneys' fees, and except a corporation engaged in providing medical and health care services." That payment is nonemployee compensation, so paragraph (b) governs, and the date is January 31.
+Round one: you announced it in January. 778.211(b): "if an employer announces to his employees in January that he intends to pay them a bonus in June, he has thereby abandoned his discretion regarding the fact of payment by promising a bonus to his employees. Such a bonus would not be excluded from the regular rate." In.
 
-Same entity type. Same amount. One generates nothing; the other is due two months earlier than the date your tracker is tuned to. "We don't 1099 corporations" is a rule with two named holes in the text.
+Round two: no announcement, no promise, both the payment and the figure decided at quarter end. 7(e)(3)(a), quoted in 778.211(a), excludes sums where "both the fact that payment is to be made and the amount of the payment are determined at the sole discretion of the employer at or near the end of the period and not pursuant to any prior contract, agreement, or promise causing the employee to expect such payments regularly." Out.
 
-Then the workaround gets removed. Form 8809 buys an automatic 30-day extension, and 1.6081-8(a)(1) lists what it covers. Read the table entry: "Form 1099 series (except forms reporting nonemployee compensation)." The one form with the earliest deadline is the one cut out of the automatic path. Under (b), a filer of a form reporting nonemployee compensation "may only request one non-automatic 30-day extension," which under (c)(2) means indicating "at least one of the criteria set forth in the forms, instructions, or other guidance" and signing the application "under penalties of perjury." No button. A request, on the record, that can be denied.
+Same money. Same hours. Same quarter. The announcement is the rule.
 
-Now the threshold, which moved the other way from how most people remember it. The number in everyone's memory is 250. The text of 301.6011-2(c)(1): "No person is required to file information returns electronically in a calendar year unless the person is required to file at least 10 returns during that calendar year." And (c)(4)(i) aggregates: all the covered returns "required to be filed during the calendar year are counted in the aggregate."
+Worked, round one, by the method in 778.209. She worked 650 hours, 130 of them statutory overtime. 778.209(a): when the amount can be ascertained, "it must be apportioned back over the workweeks of the period during which it may be said to have been earned." 778.209(b) gives the per-hour way to do that - divide "the total bonus by the number of hours worked by the employee during the period for which it is paid" - then multiply the overtime hours by "one-half this hourly increase." $1,200 over 650 hours is $1.846. Half of that, times 130 hours, is $120.00.
 
-Worked: six Forms 1099-NEC and three Forms 1099-MISC is nine. Paper is still legal. Hire one part-time employee in December and the Form W-2 is the tenth return, and now all ten must be filed electronically - the NECs and the MISCs included. The W-2 is not a 1099 and it still counts, because (c)(4)(i) aggregates the returns in (b)(1) and (b)(2), and (b)(2) is the W-2 series. One hire, nine returns that were compliant on paper, and a filing-medium violation under (f), where a paper return filed when electronic was required means "the person is deemed to have failed to file the return."
+Then change the hours and nothing else. A coworker on the identical plan, same $1,200, who worked 44-hour weeks: 572 hours, 52 of them overtime. $1,200 over 572 is $2.098; half of that times 52 is $54.55.
 
-Illustrative, not a client result: the check Auctus builds reads the AP ledger by what each payment was for rather than by payee type, assigns the due date paragraph (a) or (b) actually produces, counts the aggregate covered-return volume against ten before the year closes, and stays silent where the regulation says no return exists - a merchandise invoice from a corporate supplier is exempt under 1.6041-3(c) and (p)(1), so it never reaches the list at all.
+778.109 says why the two differ: the regular rate is "determined by dividing his total remuneration for employment (except statutory exclusions) in any workweek by the total number of hours actually worked by him in that workweek for which such compensation was paid." Hours actually worked. Not 40, and not what the schedule said.
 
-Two more obligations that a calendar tuned to the famous dates loses.
+Your payroll system posted that bonus as a flat line item and produced $0 for both.
 
-First, the extension you did get does nothing downstream. 1.6081-8(e): "An extension of time to file an information return under this section does not extend the time for furnishing a statement to the person with respect to whom the information is required to be reported." Filing and furnishing are two deadlines, and only one of them moved.
+The usual workaround is to write "discretionary" on the plan document. 778.211(d) closes it in one sentence: "The label assigned to a bonus does not conclusively determine whether a bonus is discretionary under section 7(e)(3)." And 778.108 closes the contract door behind it - the regular rate "cannot be left to a declaration by the parties as to what is to be treated as the regular rate for an employee; it must be drawn from what happens under the employment contract" - quoting the Supreme Court in Walling v. Youngerman-Reynolds Hardwood Co., 325 U.S. 419, that the computation's "result ... is unaffected by any designation of a contrary 'regular rate' in the wage contracts."
 
-Second, a deadline that moves later, which is the kind no tracker is built to expect. Payments to attorneys run under 1.6045-5, and (a)(3)(ii)(B) says "any statement that otherwise must be furnished on or before January 31 must be furnished on or before February 15 if it is furnished in the consolidated reporting statement." A system hard-coded to January 31 flags the compliant case as late. And the trigger itself is wider than the invoice file: (a)(1) reaches payments "aggregating $600 or more during a calendar year to an attorney in connection with legal services (whether or not the services are performed for the payor)." The lawyer on the other side of a settlement is in scope, and (a)(1)(ii) says that holds "whether or not ... other information returns are required with respect to some or all of a payment."
+Illustrative, not a client result: the check Auctus builds reads the bonus register against the hours file, tests each payment for the one thing 7(e)(3)(a) actually measures - whether the fact and the amount were committed before the end of the period - allocates the included ones per 778.209(b) across hours actually worked, and stays silent where the regulation says nothing is owed. A holiday gift not measured by hours, production or efficiency is excluded under 778.212(c) and never reaches the list, however large it is.
 
-Comment BOXES and I'll send the one-pager: both due dates with the (a)/(b) self-exclusion quoted, the $9,500 corporate-payee case worked each way, the Form 8809 table language that cuts nonemployee compensation out of the automatic extension, the nine-to-ten aggregation worked with a single W-2, and the February 15 consolidated-statement sentence in full.
+Two deadlines a calendar tuned to the bonus payroll date drops.
+
+First, the back pay itself has a due date, and it is not the next audit. 778.106: "Payment may not be delayed for a period longer than is reasonably necessary for the employer to compute and arrange for payment of the amount due and in no event may payment be delayed beyond the next payday after such computation can be made." The clock starts when the bonus becomes computable.
+
+Second, the one nobody tracks, because it reads like good news: a raise. 778.303: "Where a retroactive pay increase is awarded to employees as a result of collective bargaining or otherwise, it operates to increase the regular rate of pay of the employees for the period of its retroactivity. Thus, if an employee is awarded a retroactive increase of 10 cents per hour, he is owed, under the Act, a retroactive increase of 15 cents for each overtime hour he has worked during the period, no matter what the agreement of the parties may be." A lump-sum version is handled identically - "must be prorated back over the hours of the period to which it is allocable ... in precisely the same manner as a lump sum bonus." Backdate a raise eight weeks and you have created overtime you have not run.
+
+Illustrative arithmetic off that same method: 60 hourly people on the $1,200 plan at 50-hour weeks is $7,200 of unrun overtime in one quarter, generated by a payment your ledger already shows as settled.
+
+Comment HALFTIME and I'll send the one-pager: the 7(e) inclusion sentence with its (1)-(7) carve-out, the January-announcement sentence from 778.211(b) in full, the $1,200 bonus worked both ways at 650 and 572 hours, the 778.211(d) label sentence, and the 778.106 next-payday language.

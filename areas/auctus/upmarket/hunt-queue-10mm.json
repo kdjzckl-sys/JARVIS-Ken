@@ -1,0 +1,422 @@
+[
+ {
+  "id": "kuehne-company",
+  "firm": "Kuehne Company",
+  "dm": "Zach Kuehne",
+  "site": "https://www.kuehnecompany.com/about/",
+  "current_email": ""
+ },
+ {
+  "id": "dg3-diversified-global-graphics-group",
+  "firm": "DG3 (Diversified Global Graphics Group)",
+  "dm": "Joe Lindfeldt",
+  "site": "https://dg3.com/about/key-business-information/",
+  "current_email": ""
+ },
+ {
+  "id": "i-halper-paper-supplies",
+  "firm": "I. Halper Paper & Supplies",
+  "dm": "Matthew Halper",
+  "site": "https://www.ihalper.com/ourowners",
+  "current_email": ""
+ },
+ {
+  "id": "eastern-millwork",
+  "firm": "Eastern Millwork",
+  "dm": "Andrew Campbell",
+  "site": "https://easternmillwork.com/about-us/our-team/",
+  "current_email": ""
+ },
+ {
+  "id": "national-packaging-services-nps",
+  "firm": "National Packaging Services (NPS)",
+  "dm": "John Vernieri",
+  "site": "https://natpack.com/about-us/",
+  "current_email": ""
+ },
+ {
+  "id": "liberty-science-center",
+  "firm": "Liberty Science Center",
+  "dm": "Paul Hoffman",
+  "site": "https://lsc.org/executive-staff/lsc-executive-staff",
+  "current_email": ""
+ },
+ {
+  "id": "white-toque",
+  "firm": "White Toque",
+  "dm": "Didier Amiel",
+  "site": "https://www.whitetoque.com/about-us/",
+  "current_email": ""
+ },
+ {
+  "id": "debragga",
+  "firm": "DeBragga",
+  "dm": "Marc John Sarrazin",
+  "site": "https://www.debragga.com/the-company/",
+  "current_email": ""
+ },
+ {
+  "id": "heliflite",
+  "firm": "HeliFlite",
+  "dm": "Kurt E. Carlson",
+  "site": "https://www.heliflite.com/our-people/",
+  "current_email": ""
+ },
+ {
+  "id": "anadata",
+  "firm": "AnaData",
+  "dm": "Lal Vaghji",
+  "site": "https://www.anadata.com/leadership",
+  "current_email": ""
+ },
+ {
+  "id": "allegro-sanitation",
+  "firm": "Allegro Sanitation",
+  "dm": "Steven J. Milano",
+  "site": "https://www.allegrosanitation.com/our-team/",
+  "current_email": ""
+ },
+ {
+  "id": "soltage",
+  "firm": "Soltage",
+  "dm": "Jesse Grossman",
+  "site": "https://www.soltage.com/about/our-team",
+  "current_email": ""
+ },
+ {
+  "id": "bayonne-dry-dock-repair",
+  "firm": "Bayonne Dry Dock & Repair",
+  "dm": "Kevin Sullivan",
+  "site": "https://www.bayonnedrydock.com/about-us/",
+  "current_email": ""
+ },
+ {
+  "id": "hudson-river-moving-storage",
+  "firm": "Hudson River Moving & Storage",
+  "dm": "Dan Belmonte",
+  "site": "https://www.hudsonrivermoving.com/about",
+  "current_email": ""
+ },
+ {
+  "id": "general-glass-international-ggi",
+  "firm": "General Glass International (GGI)",
+  "dm": "David Balik",
+  "site": "https://www.generalglass.com/about/",
+  "current_email": ""
+ },
+ {
+  "id": "p-b-intermodal",
+  "firm": "P&B Intermodal",
+  "dm": "John Picinic",
+  "site": "https://www.pbintermodal.com/about/our-team/",
+  "current_email": ""
+ },
+ {
+  "id": "langer-transport",
+  "firm": "Langer Transport",
+  "dm": "David Langer",
+  "site": "https://www.langertransport.com/about",
+  "current_email": ""
+ },
+ {
+  "id": "rainforest-distribution",
+  "firm": "Rainforest Distribution",
+  "dm": "Alexander Ridings",
+  "site": "https://www.rainforestdistribution.com/contact-us/",
+  "current_email": ""
+ },
+ {
+  "id": "showfab-showman-fabricators",
+  "firm": "ShowFab (Showman Fabricators)",
+  "dm": "Bob Usdin",
+  "site": "https://showfab.com/aboutus/teams/",
+  "current_email": ""
+ },
+ {
+  "id": "headzup",
+  "firm": "Headzup",
+  "dm": "Edward J. Alicea",
+  "site": "https://www.headzup.com/the-team",
+  "current_email": ""
+ },
+ {
+  "id": "yama-seafood",
+  "firm": "Yama Seafood",
+  "dm": "Nobu Yamanashi",
+  "site": "https://www.yamaseafood.com/about",
+  "current_email": ""
+ },
+ {
+  "id": "bokara-rug-company",
+  "firm": "Bokara Rug Company",
+  "dm": "Jan Soleimani",
+  "site": "https://bokara.com/pages/who-we-are",
+  "current_email": ""
+ },
+ {
+  "id": "dykes-lumber-company",
+  "firm": "Dykes Lumber Company",
+  "dm": "Charles Kreyer",
+  "site": "https://www.dykeslumber.com/contact-us",
+  "current_email": ""
+ },
+ {
+  "id": "pat-lafrieda-meat-purveyors",
+  "firm": "Pat LaFrieda Meat Purveyors",
+  "dm": "Pat LaFrieda Jr.",
+  "site": "https://www.lafrieda.com/pages/about-us",
+  "current_email": ""
+ },
+ {
+  "id": "hudson-county-motors",
+  "firm": "Hudson County Motors",
+  "dm": "Ben Bellini",
+  "site": "https://www.volvotrucks.us/news-and-stories/press-releases/2022/may/hudson-county-motors-becomes-first-volvo-trucks-certified-ev-dealer-in-new-jersey/",
+  "current_email": ""
+ },
+ {
+  "id": "uncommon-carrier",
+  "firm": "Uncommon Carrier",
+  "dm": "Tim Shea",
+  "site": "https://uncommoncarrier.com/about-us/leadership-team/",
+  "current_email": ""
+ },
+ {
+  "id": "michael-aram",
+  "firm": "Michael Aram",
+  "dm": "Michael Aram",
+  "site": "https://michaelaram.com/pages/the-world-of-michael-aram",
+  "current_email": ""
+ },
+ {
+  "id": "mac-products",
+  "firm": "MAC Products",
+  "dm": "Eddie Russnow",
+  "site": "https://www.macproducts.net/about-us",
+  "current_email": ""
+ },
+ {
+  "id": "rajbhog-foods",
+  "firm": "Rajbhog Foods",
+  "dm": "Sanjiv Mody",
+  "site": "https://www.rajbhog.com/company-news/",
+  "current_email": ""
+ },
+ {
+  "id": "vericon-construction",
+  "firm": "Vericon Construction",
+  "dm": "Stephen Mellett, Sr.",
+  "site": "https://vericon.com/leadership/",
+  "current_email": ""
+ },
+ {
+  "id": "versa-products",
+  "firm": "VERSA Products",
+  "dm": "Jan Larsson",
+  "site": "https://www.versa-valves.com/versas-team",
+  "current_email": ""
+ },
+ {
+  "id": "armistead-mechanical",
+  "firm": "Armistead Mechanical",
+  "dm": "Kevin T. Armistead",
+  "site": "https://www.armisteadmechanical.com/about/our-team/",
+  "current_email": ""
+ },
+ {
+  "id": "vrh-construction",
+  "firm": "VRH Construction",
+  "dm": "Vic Wortmann, Jr.",
+  "site": "https://www.vrhconstruction.com/our-team",
+  "current_email": ""
+ },
+ {
+  "id": "maxlite",
+  "firm": "MaxLite",
+  "dm": "Yon W. Sung",
+  "site": "https://www.maxlite.com/about-us/leadership",
+  "current_email": ""
+ },
+ {
+  "id": "burgess-steel",
+  "firm": "Burgess Steel",
+  "dm": "Timothy Guerin",
+  "site": "https://burgesssteel.com/who-we-are",
+  "current_email": ""
+ },
+ {
+  "id": "allen-flavors",
+  "firm": "Allen Flavors",
+  "dm": "Ira Steinberg",
+  "site": "https://www.allenflavors.com/about/leadership",
+  "current_email": ""
+ },
+ {
+  "id": "depasquale-salon-systems",
+  "firm": "DePasquale Salon Systems",
+  "dm": "Carmen DePasquale",
+  "site": "https://www.depasqualesalonsystems.com/about-us",
+  "current_email": ""
+ },
+ {
+  "id": "tucs-cleaning-service",
+  "firm": "Tucs Cleaning Service",
+  "dm": "David Colin",
+  "site": "https://www.tucscleaning.com/about-us/",
+  "current_email": ""
+ },
+ {
+  "id": "verrex",
+  "firm": "Verrex",
+  "dm": "Bill Chamberlin",
+  "site": "https://www.verrex.com/leadership-team",
+  "current_email": ""
+ },
+ {
+  "id": "major-products",
+  "firm": "Major Products",
+  "dm": "Dan DeRose",
+  "site": "https://majorproducts.com/about/our-team/",
+  "current_email": ""
+ },
+ {
+  "id": "hillmann-consulting",
+  "firm": "Hillmann Consulting",
+  "dm": "Matt Kamin",
+  "site": "https://www.hillmannconsulting.com/our-team/",
+  "current_email": ""
+ },
+ {
+  "id": "comrise",
+  "firm": "Comrise",
+  "dm": "Stephanie Ye",
+  "site": "https://comrise.com/about/our-team/",
+  "current_email": ""
+ },
+ {
+  "id": "woodmont-properties",
+  "firm": "Woodmont Properties",
+  "dm": "Eric Witmondt",
+  "site": "https://www.woodmontproperties.com/",
+  "current_email": ""
+ },
+ {
+  "id": "tanis-concrete",
+  "firm": "Tanis Concrete",
+  "dm": "Anthony Dellechiaie (Tony Dell)",
+  "site": "https://www.tanisconcrete.com/about-us",
+  "current_email": ""
+ },
+ {
+  "id": "unique-photo",
+  "firm": "Unique Photo",
+  "dm": "Alexander Sweetwood",
+  "site": "https://www.uniquephoto.com/staff",
+  "current_email": ""
+ },
+ {
+  "id": "coyne-pr",
+  "firm": "Coyne PR",
+  "dm": "Tom Coyne",
+  "site": "https://www.coynepr.com/about/",
+  "current_email": ""
+ },
+ {
+  "id": "sciame-construction",
+  "firm": "Sciame Construction",
+  "dm": "Frank J. Sciame, Jr.",
+  "site": "https://sciame.com/about/",
+  "current_email": ""
+ },
+ {
+  "id": "kleinfeld-bridal",
+  "firm": "Kleinfeld Bridal",
+  "dm": "Ronnie Rothstein",
+  "site": "https://kleinfeldbridal.com/pages/the-history-of-kleinfeld",
+  "current_email": ""
+ },
+ {
+  "id": "robert-am-stern-architects-ramsa",
+  "firm": "Robert A.M. Stern Architects (RAMSA)",
+  "dm": "Lisa M. Matkovic",
+  "site": "https://www.ramsa.com/people",
+  "current_email": ""
+ },
+ {
+  "id": "crossmedia",
+  "firm": "Crossmedia",
+  "dm": "Kamran Asghar",
+  "site": "https://www.xmedia.com/people/",
+  "current_email": ""
+ },
+ {
+  "id": "nemo-tile-stone",
+  "firm": "Nemo Tile + Stone",
+  "dm": "Matt Karlin",
+  "site": "https://nemotile.com/about",
+  "current_email": ""
+ },
+ {
+  "id": "juice-generation",
+  "firm": "Juice Generation",
+  "dm": "Eric Helms",
+  "site": "https://www.juicegeneration.com/about",
+  "current_email": ""
+ },
+ {
+  "id": "tpg-architecture",
+  "firm": "TPG Architecture",
+  "dm": "James G. Phillips",
+  "site": "https://www.tpgarchitecture.com/about",
+  "current_email": ""
+ },
+ {
+  "id": "time-equities",
+  "firm": "Time Equities",
+  "dm": "Francis Greenburger",
+  "site": "https://timeequities.com/team",
+  "current_email": ""
+ },
+ {
+  "id": "wb-wood",
+  "firm": "WB Wood",
+  "dm": "Richard Mines",
+  "site": "https://wbwood.com/about/",
+  "current_email": ""
+ },
+ {
+  "id": "levelup-hcs",
+  "firm": "LevelUP HCS",
+  "dm": "Curtis Grajeda",
+  "site": "https://www.leveluphcs.com/team",
+  "current_email": ""
+ },
+ {
+  "id": "icon-interiors",
+  "firm": "Icon Interiors",
+  "dm": "Robert Frankenberry",
+  "site": "https://iconinteriors.com/our-firm/our-leadership/",
+  "current_email": ""
+ },
+ {
+  "id": "phyton-talent-advisors",
+  "firm": "Phyton Talent Advisors",
+  "dm": "John Costa",
+  "site": "https://phytontalent.com/team/",
+  "current_email": ""
+ },
+ {
+  "id": "breakaway-courier",
+  "firm": "Breakaway Courier",
+  "dm": "Robert Kotch",
+  "site": "https://www.breakawaycourier.com/about-breakaway",
+  "current_email": ""
+ },
+ {
+  "id": "globetax",
+  "firm": "GlobeTax",
+  "dm": "Martin S. Foont",
+  "site": "https://www.globetax.com/our-team/",
+  "current_email": ""
+ }
+]
