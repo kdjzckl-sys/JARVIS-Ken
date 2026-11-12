@@ -214,6 +214,11 @@ What TORQUE (the auctus OS AI) has learned. Written by TORQUE only; one dated fa
   - v2 (fixes + A/B close) landed on the 22 still in Drafts. ab-arms.json lists arms for all 60, but only the drafts that actually went out as v2 count toward the A/B.
   - LESSON: check the Outbox and Sent Items before a bulk rewrite. Kenneth may be sending live from the same folder.
   - This is the FIRST real Auctus send from SHU, and the reply baseline for the new shape starts here.
+- 2026-11-12: UPDATE to the bullet above. None of those 49 had actually gone out: Outlook was cached-DISCONNECTED (ExchangeConnectionMode 400; ns.Offline still reads False), and Sent Items held only 2 personal emails today.
+  - Kenneth chose "Pull all, fix, pace". pull_back.ps1 moved the 40 batch emails back to Drafts. Submitted items can LOSE their category, so match on subjects too.
+  - v2 was applied to all 60. Archer & Greiner and Kislak went to hold. The 60 were split into Drafts > Auctus send 1-4, 15 each, one folder per day, events first and regulatory last.
+  - 11 non-batch emails stay in the Outbox (call follow-ups and other runs' drafts).
+  - Detail: os/auctus/outbound/2026-11-12-value-rewrite/README.md. A/B arms are in ab-arms.json (30 call / 30 offer).
 - 2026-11-12: TLC Loans (Trinity Lending, NMLS 2762052, Wayne NJ, John Fornino) stack read from outside: ARIVE = LOS+POS+PPE (Apply Now -> tlc-loans.my1003app.com, ~6 originator seats), Vendasta forms (forms-prod.apigateway.co) via agency SocialJack, M365 email. ARIVE Zapier (Pro+) exposes New Lead / New Loan / Loan Status Updated. Teardown: os/auctus/2026-11-12-tlc-loans-teardown.md.
 - 2026-11-12: my1003app.com subdomain = ARIVE borrower app (bundle carries ARIVE ToS + support@arive.com). apigateway.co + "AG-" namespace = Vendasta. Use both as LOS/CRM fingerprints on future mortgage prospects.
 - 2026-11-12: TLC's "Keith" on the main line = Keith Corsi, VP / Head of Loan Operations (ex-HQM): a second buyer, not a gatekeeper. hqmloans.com resolves but does not respond (11-12). deals.json carries 3 rows for Fornino (tlc-loans wrong domain, TLC row, dead HQM row); unmerged.
