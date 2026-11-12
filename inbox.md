@@ -440,3 +440,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - 2026-11-12 email-them: Christina Gibbons Group: the note says to email them, but there's no real address on file (firstname@christinagibbonsgroup.com is a template). Put the address in the deal note and save; the draft writes itself.
 
 - 2026-11-12 email-them: Henry J. Austin Health Center: the note says to email them, but there's no real address on file (first.last@henryjaustin.org is a template). Put the address in the deal note and save; the draft writes itself.
+[2026-11-12 15:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-12-markets-preclose.md (turns=20, cost=$1.5745)

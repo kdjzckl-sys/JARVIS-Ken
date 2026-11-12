@@ -474,3 +474,5 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-11 18:15 | podcast read: 52nd consecutive stale pull confirmed — 6 Blockworks episodes (Jun 22–Jul 6 ceiling), regulatory-veto claim-structure read carries into GEV moratorium and AI platform equities | slug: markets-podcast
 - 2026-11-12 11:55 | midday read: NVDA -11% Jensen Huang resignation drives split tape, 10Y back at 5.00% on hot Oct CPI (+0.4%/+0.3% core), Dec 9 hike 86-95% consensus | fed-odds-correction | slug: markets-midday
 - 2026-11-12 14:01 | midday read: NVDA -5.2% (Huang out/DOJ probes) + 10Y 5.11% breaks threshold, AVGO/AMD +5% rotation bid | slug: markets-midday-2
+
+- 2026-11-12 15:16 | preclose read: NVDA -5.5% (Huang ousted) + 10Y 5.10% +10bp + WTI $89 +2.9% — succession vacuum trade (AMD +5.5%/AVGO +5.3%) vs rate/oil shock | slug: markets-preclose
