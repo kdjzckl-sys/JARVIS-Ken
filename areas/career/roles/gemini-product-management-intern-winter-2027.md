@@ -66,21 +66,23 @@ See frontmatter `cv_variant` / `ats`.
 - Co-Vice President, Hall Street Fund (student-managed investment fund): set the agenda for general meetings, oversee the pitch process and interview incoming analysts alongside the Presidents.
 - Built an ordered-logit model of Federal Reserve decisions and benchmarked it against the fed funds futures strip, publishing the result where the market won.
 
-### Cover letter (227 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
+### Cover letter (~180 words)
 
-Dear Gemini Recruiting Team,
+*SUBMITTED with this text (the version before the 2026-11-11 playbook rebuild). It stays as sent so interview prep matches what the reader saw. Don't paste it anywhere else; new letters follow `os/career/cover-letters/PLAYBOOK.md`.*
+Your posting asks for someone who will "drive the group toward a shared goal without needing the title." I've spent
+this year deciding what to build and then shipping it, as a founder rather than as a PM.
 
-Your posting asks for someone who will "drive the group toward a shared goal without needing the title." I'm a Mathematical Finance sophomore at Seton Hall, and I've spent this year deciding what to build and then shipping it, as a founder rather than as a PM.
+I founded Alt. Ego, a consumer identity-intelligence platform, and own its product strategy and AI workflow design. I
+architected the stack and shipped a V1 web app whose AI mentor uses tool calls to schedule a user's focus blocks and
+regenerate their weekly plan. I also founded Auctus, an AI implementation consultancy, and have shipped eight working
+systems for it, from an M&A deal-origination platform to a client portal with Stripe billing.
 
-I founded Alt. Ego, a consumer identity-intelligence platform, and own its product strategy and AI workflow design. I architected the stack and shipped a V1 web app whose AI mentor uses tool calls to schedule a user's focus blocks and regenerate their weekly plan. I also founded Auctus, an AI implementation consultancy, and have shipped eight working systems for it, from an M&A deal-origination platform to a client portal with Stripe billing. The meeting-running half of the job I do at the Hall Street Fund, Seton Hall's student-managed investment fund, where as Co-Vice President I set the agenda for general meetings and oversee the pitch process.
+The meeting-running half I do at the Hall Street Fund, Seton Hall's student-managed investment fund, where as
+Co-Vice President I set the agenda for general meetings and run the pitch process.
 
-I'd like to learn product management where the product moves people's money and a bad decision has a real cost, and Gemini is that kind of product. Shipping as a founder taught me to decide fast. A PM seat would teach me to decide with a team.
-
-During the semester I can only work hybrid or remote. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+I'm a Mathematical Finance sophomore at Seton Hall. During the semester I can only work hybrid or remote.
 
 Kenneth Lionel
-
-*("Run the pitch process" is now "oversee", which matches the HSF officer scope.)*
 
 ### Short-answer bank
 **Why Gemini?** You're building products where a mistake moves real money, and your posting puts AI and compliance in
