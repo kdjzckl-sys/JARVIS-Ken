@@ -457,3 +457,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-12T11:08:36] [P1] chairman escalation — career: Dow Jones closes TOMORROW 11-13. Evercore ISI S&T (score 90) + ER + SC close 11-15. Submit today and by Sat 11-14.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md
 [2026-11-12T11:08:36] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT Day 103 + Pagani SILENT 34d. Alt. Ego content chain fully dark.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md
 [2026-11-12T11:08:36] [P2] chairman escalation — jarvis: Clipper: 327 of 328 runs erroring in 7d. UNMAPPED: reel-studio-judge/anvil-probe/app-bridge.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md
+[2026-11-12 11:10] chairman ran — JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md (turns=27, cost=$1.6465)
