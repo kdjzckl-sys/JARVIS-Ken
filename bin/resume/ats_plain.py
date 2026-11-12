@@ -78,8 +78,8 @@ GTB_SKILLS = "Python, SQL (Postgres/Supabase), Excel; data pipelines, dashboards
 # target -> (make_all builder, output label, Technical skills line, {needle: posting-specific line})
 TARGETS = {
     "stfs": ("banking", "BBVA STFS",
-             "Excel; PowerPoint; three-statement modeling; financial statement analysis and financial reporting; credit and transaction analysis; valuation (DCF, comparable company analysis, precedent transactions); M&A accretion/dilution; accounts payable (Banner Finance, Unimarket); AI (LLM workflow design, prompt engineering); Python.",
-             {"earnings durability, and acquisition fit": "Screened 300+ lower middle-market targets in manufacturing, automotive, transportation, and legacy industrials, analyzing CIMs, P&Ls, and full financial statements to judge business quality, earnings durability, and risk before acquisition fit."}),
+             "Excel; PowerPoint; three-statement modeling; financial statement analysis and financial reporting; transaction and risk analysis; valuation (DCF, comparable company analysis, precedent transactions); M&A accretion/dilution; accounts payable (Banner Finance, Unimarket); AI (LLM workflow design, prompt engineering); Python.",
+             {}),
     "bnp": ("bnp_gcm", "BNP Paribas GCM",
             "Excel, PowerPoint, Word; financial statement analysis; three-statement modeling; sector and macro analysis across equity and rates (interest rate) markets; valuation (DCF, comparable company analysis, precedent transactions); Python; AI prompt engineering and LLM workflow design.",
             {}),
