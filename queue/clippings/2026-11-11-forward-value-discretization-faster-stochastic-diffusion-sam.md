@@ -2,7 +2,7 @@
 source_id: 2026-11-11-forward-value-discretization-faster-stochastic-diffusion-sam
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-11-forward-value-discretization-faster-stochastic-diffusion-sam.md
 queued: 2026-11-11 20:28:06
-status: pending
+status: ingest-error
 ---
 
 # Brief: Forward-Value Discretization for Diffusion Sampling

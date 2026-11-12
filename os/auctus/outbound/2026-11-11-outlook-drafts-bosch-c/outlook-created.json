@@ -1,0 +1,50 @@
+﻿[
+    {
+        "to":  "karen@karendemarco.com",
+        "title":  "Karen DeMarco Real Estate",
+        "subject":  "Quick call, Karen?",
+        "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD4D40000"
+    },
+    {
+        "to":  "DanielL@ccm.com",
+        "title":  "CrossCountry Mortgage Hoboken",
+        "subject":  "Quick call about CrossCountry Hoboken",
+        "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD4D50000"
+    },
+    {
+        "to":  "Mark.Trompeter@serhant.com",
+        "title":  "Trompeter Real Estate (SERHANT)",
+        "subject":  "Quick call about Trompeter Real Estate",
+        "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD4D60000"
+    },
+    {
+        "to":  "pcossio@bhsusa.com",
+        "title":  "Hudson Realty Group (BHS NJ)",
+        "subject":  "Quick call about Hudson Realty Group",
+        "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD4D70000"
+    },
+    {
+        "to":  "diana@sutherlingroup.com",
+        "title":  "JC Brokerage - Sutherlin Group (Compass)",
+        "subject":  "Quick call, Diana?",
+        "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD4D80000"
+    },
+    {
+        "to":  "eric.leventhal@compass.com",
+        "title":  "The Pinto Group (Compass)",
+        "subject":  "Quick call about The Pinto Group",
+        "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD4D90000"
+    },
+    {
+        "to":  "ralph@counsellorstitle.com",
+        "title":  "Counsellors Title Agency",
+        "subject":  "Quick call about Counsellors Title",
+        "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD4DA0000"
+    },
+    {
+        "to":  "tina@getheritageloans.com",
+        "title":  "Heritage Financial Corporation",
+        "subject":  "Quick call about Heritage Financial",
+        "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD4DB0000"
+    }
+]

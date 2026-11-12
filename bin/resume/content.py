@@ -13,10 +13,14 @@ CONTACT = "Hoboken, NJ  |  917-703-1115  |  lionelke@shu.edu  |  linkedin.com/in
 
 EDU = dict(
     left="Seton Hall University, Stillman School of Business  |  South Orange, NJ",
-    right="Expected May 2029",
+    right="",   # was "Expected May 2029"; see the GRAD YEAR note below
     sub="Bachelor of Science in Mathematical Finance  |  Expected GPA: 3.8 / 4.0",
     honors="Business and Service Leadership Scholarship; 2x High School Chess Champion",
 )
+# GRAD YEAR -- Kenneth, 2026-11-11 (JARVIS session): "remove my grad year from it all of the
+# resumes for now". OFF on every page, MASTER included. "For now" = temporary: restore
+# right="Expected May 2029" when he says so. Forms that ask the grad date still get the true
+# answer (May 2029 / Spring 2029); the page simply omits it. Never write a different year.
 # GPA -- Kenneth, 2026-11-04 (OUTCRY seat): "for my resumes all of them put expected gpa of 3.8".
 # ALL variants, MASTER included. Supersedes 2026-11-03 "just for the master put 3.7" and the old
 # 3.9 on every other variant. EDU_MASTER is kept as a name so make_all.py needs no change.

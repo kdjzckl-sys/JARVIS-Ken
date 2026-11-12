@@ -119,7 +119,7 @@ Only for `score >= 70` roles that are open now. This is the actual product — e
 <!-- FROZEN:START -->
 3. **Tailored resume bullets** — 3–5, drawn *only* from things he has actually done, re-angled for this posting's language. Never invent a metric. If you don't know a number, write the bullet without one.
 <!-- FROZEN:END -->
-4. **Cover letter / statement of interest** — complete, in his voice, ~200 words unless the posting specifies otherwise. Direct, specific, no filler. Ready to paste.
+4. **Cover letter / statement of interest** — complete, in his voice, ready to paste. **Read and follow `os/career/cover-letters/PLAYBOOK.md` first** (four-paragraph shape, 250–320 words or the posting's cap, identity by sentence two, P3 must pass the swap test, run its §8 pre-ship checklist and report the result in the packet). Paste-box statements of interest: 150–200 words.
 5. **Short-answer bank** — the questions this application will ask, each answered in full. "Why us," "why this role," "tell us about something you built," "what's a company you'd invest in and why." These are the real time sink and the reason he doesn't apply. Pre-answer them.
 6. **The referral angle** — **cross-reference `areas/network/contacts/` before every packet.** If the CRM has anyone at that firm, in that ecosystem, or one degree away, say so, name the file, and hand it to extro to draft the intro ask. A referral is worth more than the application itself, and nothing in the system currently makes this connection.
 7. **The CV variant + its ATS result** — which of the four resume files to attach, and the one-line verdict from the ATS text-layer check (below). Not "attach your resume."
