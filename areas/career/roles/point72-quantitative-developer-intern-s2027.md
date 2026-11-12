@@ -14,7 +14,7 @@ closes: ""
 date_confidence: stated
 score: 46
 score_note: "No class-year gate, NYC, Summer 2027, so timing and logistics are full. Capped because it is an engineering seat: the desirable list is production-grade Python, Docker/orchestration and Unix, building an automated equities trading application and real-time analytics. Python and Postgres are real on the resume (8 shipped systems), but Docker/orchestration is not, and a quant-dev process will screen with a coding test, not a story. Same family as the Cubist research-technology developer seat killed 10-16 at 46; held at watch rather than killed only because the rubric puts 46 in the 40-69 band and the posting names no hard requirement he fails."
-apply_url: https://boards.greenhouse.io/point72/jobs/7609197002?gh_jid=7609197002
+apply_url: https://job-boards.greenhouse.io/point72/jobs/7609197002?gh_jid=7609197002
 source_urls:
   - https://boards-api.greenhouse.io/v1/boards/point72/jobs/7609197002
 lead_urls:
@@ -27,7 +27,7 @@ reviewed: ""
 sourced: 2026-10-20
 applied: ""
 revisit: ""
-last_verified: 2026-11-04
+last_verified: 2026-11-12
 ---
 
 # Point72 — Quantitative Developer Intern (Summer 2027, New York)
@@ -53,3 +53,4 @@ seat takes non-CS profiles. Neither exists today.
   point72 job 7609197002 (HTTP 200, updated 2026-10-20T09:24). Class year: none stated. Scored 46,
   watch. CRM: not checked for a packet (below the packet gate). Not submitted.
 - 2026-11-04 hunter-daily: Greenhouse point72/7609197002 live (updated 10-30). Watch 46 unchanged.
+- 2026-11-12 — Drift resolved (sweep MOVED, case 1: same posting, new canonical host). boards.greenhouse.io/point72/jobs/7609197002 now 301s to job-boards.greenhouse.io/point72/jobs/7609197002?gh_jid=7609197002, HTTP 200. boards-api.greenhouse.io/v1/boards/point72/jobs/7609197002 returns HTTP 200 with title "Quantitative Developer Intern", updated_at 2026-11-09T22:51:55-05:00. apply_url is updated to the job-boards.greenhouse.io URL. source_urls (the API) is unchanged. Watch 46 unchanged.

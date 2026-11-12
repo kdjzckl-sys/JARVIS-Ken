@@ -2,7 +2,7 @@
 employer: Melius
 role: Software Engineering Intern [Fall/Winter 2026]
 lane: ai
-status: "closed"
+status: closed
 term: Fall/Winter 2026
 class_years: "stated: none on class year. BUT a degree gate IS stated: \"Are pursuing a degree in CS (or equivalent)\". Also a demonstrated-artifact bar: \"have built something real: a side project people actually used, open source contributions, a previous internship where you shipped.\""
 eligible: unclear
@@ -85,3 +85,4 @@ own logistics disqualify it.
   runway, but the semester conflict is structural and will likely recur.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (In-person in NYC).
 - 2026-10-27 — hunter daily (late re-fire): CLOSED: apply URL 404s (06:30 sweep) and the posting is absent from the Melius Ashby board API on re-check. The Fall/Winter 2026 term is under way; no successor posting.
+- 2026-11-12 — Sweep FAIL 404 (case 2, already closed). Re-confirmed: jobs.ashbyhq.com/melius/6a944911-dbbf-44c7-ba52-7866f7b433cf returns HTTP 404. api.ashbyhq.com/posting-api/job-board/melius lists 5 jobs: Member of Technical Staff, Member of Growth Staff, Member of Creative Staff, Account Executive and Sales Development Rep. There is no SWE intern among them. The sweep kept flagging this closed role because its status was written as `"closed"` with quotes, and boards.py `cmd_verify` compares the raw token, so `"closed"` != `closed` and the role was never skipped. I unquoted it to `status: closed`, which is the same YAML value. No packet was drafted (packet: none).

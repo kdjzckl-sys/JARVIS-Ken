@@ -2,7 +2,7 @@
 employer: "Nasdaq"
 role: "Intelligent Automation Intern - 2027 Summer Internship"
 lane: "ai"
-status: "watch"
+status: "closed"
 term: "Summer 2027"
 class_years: "stated: 'Currently pursuing a degree in Finance, Computer Science, Information Systems, Business Administration, Mathematics or related field'"
 eligible: "yes"
@@ -25,10 +25,11 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-11-11"
+revisit: ""
 program: "not-insight"
 pay: "unverified (not stated in the posting)"
 work_mode: "hybrid"
+drop_reason: "Posting pulled: R0027113 no longer listed on Nasdaq's own Workday search (2026-11-12). Never applied. Re-open only if the requisition reappears first-party."
 ---
 
 # Nasdaq — Intelligent Automation Intern - 2027 Summer Internship
@@ -48,3 +49,4 @@ None. HELD on unstated pay. If Kenneth accepts 'Nasdaq interns are paid' without
 ## Log
 - 2026-10-20 — Sourced and verified first-party (Workday R0027113, posted ~6 days ago). Watch 70, held on pay.
 - 2026-11-04 hunter-daily: Overdue revisit: Workday CXS returned 403 to the automated read; pay still unconfirmed, so the $20/hr-floor hold stands at watch 70. Kenneth: one look in a real browser settles pay. Re-dated 11-11.
+- 2026-11-12 — KILLED as closed (watch 70 -> closed, revisit cleared): the posting is gone from Nasdaq's own board. Nasdaq Workday CXS job search (HTTP 200) returns total=0 for "R0027113"; "Intelligent Automation" (18 hits) and "2027 Summer Internship" (4 hits: Technical Research Intern R0027292, two Sweden SWE interns, Copenhagen BA) do not include it. The detail endpoint returns 403 for R0027113, while a live req (R0027292) returns 200 and a made-up req returns 404, so the 403 reads as a pulled posting rather than a bot wall (inference; the search absence is the evidence). Pay was never confirmed. Re-open if it reappears. https://nasdaq.wd1.myworkdayjobs.com/wday/cxs/nasdaq/Global_External_Site/jobs

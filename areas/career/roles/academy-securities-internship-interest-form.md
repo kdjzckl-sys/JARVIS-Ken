@@ -17,10 +17,10 @@ closes: rolling
 date_confidence: stated
 score: 66
 score_note: "Eligibility 28/35: 'all interested candidates', but the form is built for DoD SkillBridge (veteran priority). Edge 8/25: no essay, no resume upload, so nothing in his profile gets read. Vector 13/20: agency-execution broker-dealer with equity and fixed income desks in NY. Timing 9/10: rolling. Logistics 8/10: NY office; pay unstated. Below the packet bar: it's an interest form, not a role. The answers are written below because the form takes ~5 minutes."
-apply_url: https://forms.office.com/r/68Ehn1ECN9
+apply_url: https://forms.cloud.microsoft/pages/responsepage.aspx?id=vhWLkFfgaEWPbdvVZuA-70o7C0eVPe5AqqSzY-XvtBBUNkE5R0wxVU0wQVBURDZPOTdPVTVKVzdVRy4u&route=shorturl
 source_urls:
   - https://academysecurities.com/careers/
-  - https://forms.office.com/r/68Ehn1ECN9
+  - https://forms.cloud.microsoft/pages/responsepage.aspx?id=vhWLkFfgaEWPbdvVZuA-70o7C0eVPe5AqqSzY-XvtBBUNkE5R0wxVU0wQVBURDZPOTdPVTVKVzdVRy4u&route=shorturl
 lead_urls: []
 crm_link: "areas/network/contacts/peter-tchir.md"
 packet: none
@@ -85,3 +85,4 @@ lines: who you are, and that you submitted the interest form on <date>.
 - 2026-10-15 — Sourced into a role file in the Lane A packet pass, from `os/career/small-firm-2027/firms.md` (#12). **First-party:** academysecurities.com/careers returned 403 to curl. WebFetch read it: "SkillBridge Program and Internship application available here." and "Military veterans and all interested candidates are encouraged to join our applicant database." The form's short link 301s to forms.office.com responsepage. A read-only GET of the form definition returned title "Internship Interest Form", status Active, 15 questions (listed above). No pay, dates or class year. Score 66 -> watch. Form answers written, no packet. CRM: peter-tchir, chris-bury, nothing sent.
 - 2026-10-16 - hunter (OUTCRY apply-board dispatch, 15:30 ET re-verify): academysecurities.com/careers HTTP 200: "SkillBridge Program and Internship application available here". Unchanged; stays watch (pay unverified).
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=nyc (form offers New York, Chicago, San Diego: select New York).
+- 2026-11-12 — Drift resolved (sweep MOVED, case 1: same form, new canonical host). The short link forms.office.com/r/68Ehn1ECN9 now 301s to forms.office.com/pages/responsepage.aspx, which 301s again to forms.cloud.microsoft (Microsoft's domain move). Final URL is HTTP 200, and the form id is unchanged. A read-only GET of the form definition (forms.cloud.microsoft/handlers/ResponsePageStartup.ashx) returned title "Internship Interest Form" and status "Active", form last modified 2026-08-20. apply_url and the form entry in source_urls are updated to https://forms.cloud.microsoft/pages/responsepage.aspx?id=vhWLkFfgaEWPbdvVZuA-70o7C0eVPe5AqqSzY-XvtBBUNkE5R0wxVU0wQVBURDZPOTdPVTVKVzdVRy4u&route=shorturl. Stays watch 66. Nothing filled.

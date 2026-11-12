@@ -25,7 +25,7 @@ resume_as_of: 2026-11-04
 cv_variant: "BUYSIDE-SELLSIDE"
 sourced: 2026-09-03
 applied: ""
-revisit: 2026-11-12
+revisit: 2026-11-26
 ---
 
 # Tulane University — Summer Investment Analyst, Investment Management Office (Summer 2027)
@@ -120,3 +120,4 @@ below is used.
 - 2026-10-30 (hunter daily): overdue revisit actioned. Oracle HCM REST req 1838 HTTP 200: 1 item(s), title 'Summer Investment Analyst - Investment Management Office', ExternalPostedEndDate None. Whether a non-Tulane student can apply is still not answerable first-party; held unverified, no promotion. Revisit 11-12.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
+- 2026-11-12 — KEEP unverified 74, revisit 11-12 -> 11-26. Oracle HCM REST req 1838 HTTP 200, 1 item: "Summer Investment Analyst - Investment Management Office", White Plains, NY, ExternalPostedStartDate 2026-09-02, ExternalPostedEndDate None (no deadline). Flex fields verbatim: "Type of Student Employment: Any student may apply", "Length of Employment: June-August 2027". The body adds "If you are a current student employee please apply through your WaveWorks Opportunity Marketplace", which still does not say whether a non-Tulane student may apply. No pay is stated anywhere in the requisition. Blockers unchanged and none is resolvable first-party: the eligibility email to the hiring manager (drafted in Step 0, Kenneth sends), the unofficial transcript, and seat=ask (White Plains). Two-week revisit since no end date is posted. https://tulane-ibqejb.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=%221838%22,siteNumber=CX_2

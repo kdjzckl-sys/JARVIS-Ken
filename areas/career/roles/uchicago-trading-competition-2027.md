@@ -15,10 +15,10 @@ work_mode: in-person
 pay: unverified
 pay_note: "n/a - competition. Prizes not stated."
 opens: 2026-11-11
-closes: ""
-date_confidence: estimated
-score: 62
-score_note: "Eligibility 25/35 (sophomores explicitly eligible, but a team of 3-4 with a Python programmer does not exist yet). Edge 15/25. Vector 16/20 (S&T simulation, 15th year, sponsors not listed on the pages read). Timing 4/10 (opens in 3 days, close date unknown, team to assemble). Logistics 2/10 (Chicago, mid-semester, housing and travel not stated)."
+closes: 2027-01-15
+date_confidence: stated
+score: 66
+score_note: "Eligibility 25/35 (sophomores explicitly eligible, but a team of 3-4 with a Python programmer does not exist yet). Edge 15/25. Vector 16/20 (S&T simulation, 15th year, sponsors not listed in text on the pages read). Timing 8/10 (open now; 'The deadline to apply is 11:59 PM January 15, 2027'; team still to assemble). Logistics 2/10 (Chicago, mid-semester, housing and travel not stated; the $200 hotel-credit FAQ line is commented out of the page). Held at watch: score under 70 and seat=away with housing unverified."
 apply_url: https://tradingcompetition.uchicago.edu/application.html
 source_urls:
   - https://tradingcompetition.uchicago.edu/application.html
@@ -31,7 +31,7 @@ ats: ""
 reviewed: ""
 sourced: 2026-11-08
 applied: ""
-revisit: "2026-11-11"
+revisit: "2026-11-26"
 program: not-insight
 track_class: st
 st_track: "Trading competition (markets simulation), not a seat"
@@ -53,3 +53,4 @@ None. Team-based; no packet applies until a team exists.
 
 ## Log
 - 2026-11-08 - Sourced and verified first-party (application page and home page fetched). Applications open Nov 11 (3 days); not yet live. Gate: ask (Chicago, housing unstated; Kenneth also needs 2-3 teammates incl. a Python programmer). Watch 62. Revisit 11-11 to read the live form's close date, fees and sponsors. Nothing submitted.
+- 2026-11-12 — KEEP watch, rescored 62 -> 66 (timing 4 -> 8), revisit 11-11 -> 11-26. Application page re-read (200), verbatim: "Applications for the 2027 UChicago Trading Competition are now open!" and "The deadline to apply is 11:59 PM January 15, 2027." closes set 2027-01-15, date_confidence estimated -> stated. Qualifications unchanged ("restricted to freshmen and sophomores", teams of 3-4, one Python programmer); new line: "Priority will be given to teams that do not have prior work experience in trading." Housing still unverified: the student FAQ's "credit of at least $200 for hotel costs" sits inside an HTML comment, so it is not rendered and not treated as stated. Contradiction on the page: "available starting in the afternoon on Friday, April 10, 2026" vs the home page's "Friday, April 9-Saturday, April 10, 2027" (stale line; home page governs). Sponsors page lists 2026 sponsors as logos only. Fees not read (the Wufoo form was not opened). Stays watch: under 70 and seat=away/housing unverified is Kenneth's call; the team is the real blocker, so revisit in two weeks with 9 weeks to the deadline. https://tradingcompetition.uchicago.edu/application.html

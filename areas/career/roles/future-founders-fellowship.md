@@ -265,3 +265,4 @@ matches. No ask generated; extro is 23 drafts deep unsent.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=remote (mostly virtual).
 - 2026-11-01 20:55 hunter-daily: Sweep drift FAIL (RemoteDisconnected, 10-30) cleared: /fellowship-interest/ now returns HTTP 200. It's an interest page with no dates. The site nav leads with middle and high school programs. Held at watch 63.
 - 2026-11-04 hunter-daily: Drift FAIL cleared: interest page returns 200.
+- 2026-11-12 — Sweep FAIL RemoteDisconnected (case 4: transient). Retried once. /fellowship-interest/ returned HTTP 202 with a meta-refresh to `/.well-known/sgcaptcha/?r=%2Ffellowship-interest%2F`, which is SiteGround's bot challenge. A browser UA got the same, and /fellowship/ got the same challenge. That is a bot wall, not closure evidence, and the page content was not retrieved today. Logged as transient. Status watch 63, apply_url and closes unchanged.

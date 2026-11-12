@@ -430,3 +430,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-12 13:34] lambo ran — (no wiki brief — see C:\Users\lionelke\Downloads\JARVIS\runtime\agents\lambo\2026-11-12T12-20-38.log) (turns=13, cost=$1.4834)
 [2026-11-12 13:34] dyno ran — JARVIS/wiki/raw/agents/dyno/routing-2026-11-12-1220.md (turns=28, cost=$3.858)
 - [2026-11-12 13:34] feed-puller dropped 5 new clipping(s) into the triage queue
+[2026-11-12 14:05] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-12-extro-daily-refire.md (turns=30, cost=$3.821)

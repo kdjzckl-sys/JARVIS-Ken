@@ -2,7 +2,7 @@
 employer: Bridgewater Associates, LP
 role: Investment Associate Intern - 2027
 lane: s-and-t
-status: open
+status: closed
 term: Eight weeks, summer 2027
 class_years: "stated: none - no graduation year, class year, GPA or work-authorization bar appears anywhere in the posting"
 eligible: unclear
@@ -70,3 +70,4 @@ year in writing.
 - 2026-10-16 - seat gate (Kenneth 10-16, NY only): seat=ask (Westport, CT (CT commuter ring)).
 - 2026-10-20 — seat RESOLVED: both 2027 Investment Associate Intern reqs (bridgewater89 8395041002 and bridgewatercampusrecruiting 8457683002) carry Greenhouse location 'New York City' today, so the Westport ASK is moot (seat nyc). Promoted watch -> open under the 09-03 class-year rule: the 64 was a convention-block on class year, which the rule says never routes a role to watch. PACKET OWED next pass ($71,000 for 8 weeks plus housing, no close stated).
 - 2026-11-08 (hunter): Bridgewater's own 2028 sibling reqs tie the 'Summer 2028 Investment Internship' to 'students graduating in 2029'. By the same cycle logic this Summer 2027 req is the class-of-2028 seat (inferred, not stated on this page). His real seat is now bridgewater-investment-associate-intern-2028. eligible field left unchanged.
+- 2026-11-12 — CLOSED (sweep MOVED, case 2: posting removed). job-boards.greenhouse.io/bridgewatercampusrecruiting/jobs/8457683002 now 302s to /bridgewatercampusrecruiting?error=true, Greenhouse's generic board page. The public API says the same thing: boards-api.greenhouse.io/v1/boards/bridgewatercampusrecruiting/jobs/8457683002 returns HTTP 404 `{"status":404,"error":"Job not found"}`. The sibling 2027 req bridgewater89/8395041002 also returns 404 "Job not found". The live boards now list only 2028 reqs: bridgewatercampusrecruiting has 8779957002 "2028 Investment Associate Intern" plus three 2028 Immersion reqs (8916615002, 8916600002, 8916612002), and bridgewater89 has 8937917002 "2028 Investment Associate Intern". No packet was ever drafted (packet: none, owed since 10-20, never built), so nothing was left unsubmitted. His live seat is bridgewater-investment-associate-intern-2028.

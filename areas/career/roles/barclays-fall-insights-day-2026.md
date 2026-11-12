@@ -14,7 +14,7 @@ closes: ""
 date_confidence: stated
 score: 83
 score_note: "Eligibility 35/35: 'current sophomores' stated. Edge 12/25: a registration form, no essays, so the profile barely shows; the edge is that he picks Sales & Trading and the AI-in-Global-Markets session. Vector 16/20: Barclays Markets contact in the sophomore window, S&T chosen as the area of interest. Timing 10/10: ~5 min, but first-come allotment and the first session is 10-27. Logistics 10/10: virtual, 45 minutes at lunch on a Tuesday. No stated close: 'space is limited, and allotments will be offered on a first-come, first-served basis'."
-apply_url: https://eu.eventscloud.com/ereg/newreg.php?eventid=200303038
+apply_url: https://eu.eventscloud.com/ereg/inactive.php?eventid=200303038
 source_urls:
   - https://eu.eventscloud.com/ereg/newreg.php?eventid=200303038
 lead_urls:
@@ -90,3 +90,4 @@ None asked. The form has no free-text questions.
   three virtual Tuesdays (10-27, 11-3, 11-10), 12:15-1:00 PM, "limited to current sophomores", first-come allotment,
   CV upload required (an earlier summary said no CV field; the raw page has "Please Upload your CV *"). Score 83, packet drafted.
 - 2026-10-20 — reviewer: clean.
+- 2026-11-12 — Drift resolved (sweep MOVED; status applied, so only the URL changes). The registration link eu.eventscloud.com/ereg/newreg.php?eventid=200303038 now 302s to /ereg/inactive.php?eventid=200303038, HTTP 200. That page renders `<body class="inactive">` and `<h1 aria-label="Inactive">` above the same "Barclays Fall Insights Day" title and the "Join Barclays for three virtual sessions" copy. Registration is shut, which is expected: the last of the three sessions was Tue 11-10. apply_url now points at the inactive page so the sweep stops flagging it. source_urls keeps the original newreg.php page, because that is where the facts were read on 10-20. Status stays applied.

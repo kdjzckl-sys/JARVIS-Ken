@@ -17,9 +17,9 @@ closes: ""
 date_confidence: stated
 score: 53
 score_note: "Eligibility 0/35: the window is Spring 2028 grads verbatim; he is May 2029. Routed to open with a packet under the class-year rule (Kenneth 2026-09-03). Edge 17/25: cash equities and US options prop, the posting's first responsibility is 'researching market microstructure patterns for inefficiencies' and he built a NASDAQ-calibrated order book; it also asks for entrepreneurial spirit and competitiveness (two companies, 2x chess champion). Vector 17/20: direct pipeline into a full-time equity trader seat. Timing 9/10: no close stated; the firm expects the class filled by January 2027. Logistics 10/10: NYC, six weeks, paid."
-apply_url: https://www.trlm.com/apply/5076003007?gh_jid=5076003007
+apply_url: https://www.trlm.com/apply/?gh_jid=5076003007
 source_urls:
-  - https://www.trlm.com/apply/5076003007?gh_jid=5076003007
+  - https://www.trlm.com/apply/?gh_jid=5076003007
   - https://boards-api.greenhouse.io/v1/boards/trillium/jobs/5076003007?questions=true&pay_transparency=true
 lead_urls:
   - https://www.tradermath.org/firms/trillium-trading/jobs/summer-2027-equity-trader-internship-in-nyc-351058
@@ -112,3 +112,4 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 - 2026-11-04 hunter-daily: Greenhouse trillium/5076003007 live ('Summer 2027 Discretionary Trading Internship', NYC, updated 10-22).
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:30 hunter daily: GPA rebuilt 3.9 -> 3.8 (2 lines) to match every regenerated PDF (content.py line 17). Only stale reason on file was the GPA; packet -> drafted, resume_as_of 2026-11-04.
+- 2026-11-12 — Drift resolved (sweep MOVED, case 1: same req, canonical URL). trlm.com/apply/5076003007?gh_jid=5076003007 now 301s to https://www.trlm.com/apply/?gh_jid=5076003007, HTTP 200. That page ("Apply Today - Trillium") loads the Greenhouse embed (greenhouse.io/embed/job_board/js?for=trillium), which picks up the req from gh_jid. boards-api.greenhouse.io/v1/boards/trillium/jobs/5076003007 returns HTTP 200 with title "Summer 2027 Discretionary Trading Internship", location "NYC", updated_at 2026-10-22T12:18:59-04:00. apply_url and source_urls[0] are updated to the redirect target. Status open, packet drafted, closes still blank.

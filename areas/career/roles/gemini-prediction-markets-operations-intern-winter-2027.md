@@ -14,7 +14,7 @@ closes: ""
 date_confidence: stated
 score: 81
 score_note: "Eligibility 35/35: any current degree student. Edge 17/25: contract research, authoritative resolution sources and pre-launch QA; his Fed model (point-in-time vintages, futures benchmark), the Auctus evidence gate and 70-100 invoices a day in SHU Accounts Payable are the same discipline. Vector 14/20: event contracts are a markets product and the team works with liquidity partners, but this is operations, not trading. Timing 9/10: no close stated, posted 10-02. Logistics 6/10: NYC hybrid at $40/hr, but 3 office days a week plus a light evening/weekend rotation during the spring semester; his spring timetable is unconfirmed."
-apply_url: https://boards.greenhouse.io/embed/job_app?for=gemini&token=8240204
+apply_url: https://job-boards.greenhouse.io/embed/job_app?for=gemini&token=8240204
 source_urls:
   - https://boards-api.greenhouse.io/v1/boards/gemini/jobs/8240204
 lead_urls: []
@@ -133,3 +133,4 @@ verified escalation example on file. Do not use the Fed-model loss here: publish
   invoice work (70-100/day) and WOW verified records the posting's process emphasis asked for.
 - 2026-10-28 (hunter via JARVIS): live. boards-api.greenhouse.io/v1/boards/gemini/jobs/8240204 HTTP 200, "Prediction Markets Operations Intern (Winter 2027)", first_published 2026-10-02, "January to April 2027", 3 days/week NYC; no deadline stated. Start is ~9 weeks out, so selection likely runs through November.
 - 2026-11-04 hunter-daily: Greenhouse 8240204 live via API (sweep MOVED = embed redirect).
+- 2026-11-12 — Drift resolved (sweep MOVED, case 1: same posting, new canonical host). boards.greenhouse.io/embed/job_app?for=gemini&token=8240204 now 301s to job-boards.greenhouse.io/embed/job_app?for=gemini&token=8240204, HTTP 200. boards-api.greenhouse.io/v1/boards/gemini/jobs/8240204 returns HTTP 200 with title "Prediction Markets Operations Intern (Winter 2027)", updated_at 2026-10-02T18:12:16-04:00. apply_url is updated to the job-boards.greenhouse.io URL. source_urls (the API) is unchanged. Status open, packet drafted, closes still blank (no deadline stated).

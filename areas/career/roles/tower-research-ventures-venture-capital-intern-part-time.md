@@ -25,7 +25,7 @@ ats: ""
 reviewed: ""
 sourced: "2026-10-20"
 applied: ""
-revisit: "2026-11-10"
+revisit: "2026-11-19"
 program: "not-insight"
 pay: "$500-$1,000/week for 20 hrs/week = $25-50/hr (stated: 'Anticipated weekly base salary range $500-$1000')"
 work_mode: "unverified"
@@ -48,3 +48,4 @@ None. HELD at watch until the work mode is confirmed (ask a Tower recruiter, or 
 ## Log
 - 2026-10-20 — Sourced and verified first-party (Greenhouse 7368106, first published 2025-10-30, updated 2026-10-12). Watch 72, held on mode.
 - 2026-10-27 — hunter daily (late re-fire): Re-read first-party (Greenhouse 7368106, updated 10-12): 'part-time, 20 hours per week', $500-$1000/week, New York; work mode still never stated. Stays watch 72, held on Kenneth's 10-20 in-semester hybrid/remote rule.
+- 2026-11-12 — KEEP watch 72, revisit 11-10 -> 11-19. Overdue revisit actioned: Greenhouse API 200, still live, updated_at unchanged (2026-10-12), location 'New York'. Verbatim: "This internship will be part-time, 20 hours per week. Anticipated weekly base salary range $500-$1000." The body names the FiDi HQ and says nothing on hybrid or remote, so the in-semester mode hold stands; only a Tower recruiter or a posting update resolves it. https://boards-api.greenhouse.io/v1/boards/towerresearchcapital/jobs/7368106
