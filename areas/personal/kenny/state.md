@@ -470,3 +470,5 @@ One line per autonomous run. Newest at bottom.
 - 2026-11-10 18:15 | podcast read: claim-vs-instrument question persists — Venice -50%/Binance MiCA/EF treasury opacity, same 5 episodes, 50th stale Spotify pull | slug: markets-podcast
 
 - 2026-11-11 18:15 | podcast read: claim-vs-instrument structural read unchanged — Venice -50%/Binance MiCA/EF treasury opacity, 51st consecutive stale Spotify pull, Gaps updated | slug: markets-podcast
+
+- 2026-11-11 18:15 | podcast read: 52nd consecutive stale pull confirmed — 6 Blockworks episodes (Jun 22–Jul 6 ceiling), regulatory-veto claim-structure read carries into GEV moratorium and AI platform equities | slug: markets-podcast

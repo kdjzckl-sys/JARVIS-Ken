@@ -429,3 +429,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-11 18:36] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-11-extro-daily.md (turns=29, cost=$2.7391)
 [2026-11-11 18:36] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-11-extro-daily.md at 9/20, retry skipped (cap=2 median=2.72) - weakest: actionability (The brief contains no draft message text, only slugs and a file path, so it is impossible to check whether any draft can be sent as-is or carries a hook specific to the recipient beyond one-line hints like 'market-read question'.)
 [2026-11-11 18:37] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-11-pirate-alumni.md (turns=29, cost=$2.1246)
+[2026-11-11 19:09] kenny ran — areas\personal\kenny\podcast-brief.md (turns=10, cost=$0.8337)
