@@ -7756,3 +7756,59 @@ Weekdays checked with Python datetime: Fri 11-20, Mon 11-23, Fri 12-04, Mon 12-0
 **Long-horizon observation:** none. **Handoffs to extro:** none.
 
 - 2026-11-12 (from extro): **Harry Moumdjian**, Seton Hall B.S. Finance, MD and Head of Sales, BNY Global Markets Trading (https://delex.delbarton.org/hosts/bank-of-new-york-mellon). A natural HSF speaker. Extro holds the 1:1 (`contacts/harry-moumdjian.md`, send 11-24). **No pirate approach before 2026-12-22.** If he answers extro, the speaker ask goes through that thread.
+
+
+## 2026-11-12: THREE VERIFIED (NET-NEW, FROM A VEIN NO RUN HAD TOUCHED: WIREHOUSE ADVISOR TEAM PAGES). DRAFTS DP (BAUER), DQ (DEMARZO), DR (PIGOTT) OPEN SPRING ZOOM 5 (WEALTH SEATS)
+
+**Verdict on sourcing: 3 net-new verified against a 5-10 target.** That's below target, and the count is what the gate let through, not padding. Fourteen more Seton Hall ties from the same vein failed on class year and went to `unverified.md`.
+
+**The door.** Before this pass, `advisor.morganstanley.com`, `advisor.ml.com` / `fa.ml.com`, `advisors.ubs.com`, `fa.wellsfargoadvisors.com`, `us.rbcwealthmanagement.com` and `wealthpartners.jpmorgan.com` had **0 mentions** across `pipeline.md` and `unverified.md`. Wirehouse advisor pages print education in the advisor's own words, and some print the year. Method: 9 domain-restricted searches, then direct fetches of 26 pages (Python, declared browser UA, firm pages only, never LinkedIn). **Merrill and J.P. Morgan pages fetch cleanly. Morgan Stanley closes the connection on every fetch (urllib and curl). Wells Fargo and some UBS pages return 403.** So the MS names below are search-snippet only and stay in `unverified.md` until Kenneth opens the page in a browser.
+
+**Seat fit.** All three are tier 3 in the agent file: wealth at a large NJ shop, 20-25 minutes from South Orange. None is S&T. They're added because they clear the gate and they're local, not because they outrank the S&T rows.
+
+| Name | Firm | Title / seat | Seton Hall tie | Source (fetched 2026-11-12) | Status |
+|---|---|---|---|---|---|
+| **Joseph Bauer** | Merrill Wealth Management (Bank of America), Iselin NJ (Metro Park); Bauer Dammann Palumbo & Malewski Group | **Senior Vice President, Wealth Management Advisor.** CPWA. Series 7, 9, 10, 24, 31, 63, 65. Advises on concentrated stock positions, company stock options, alternatives. In the industry since 1995, at Merrill since early 2009 | **B.S. Finance, Seton Hall University, 1995** (*"I earned my B.S. degree in Finance from Seton Hall University in 1995."*) | https://advisor.ml.com/sites/nj/metro-park-nj/joseph_bauer | drafted (DP) |
+| **Joseph DeMarzo** | Merrill Wealth Management, Florham Park NJ (100 Campus Drive) | **Senior Vice President, Wealth Management Advisor** | **MBA, Seton Hall University, 2010.** B.S. Fairfield University 2005 (*"a Master of Business Administration from Seton Hall University in 2010"*) | https://advisor.ml.com/sites/nj/morristown-nj/josephdemarzo | drafted (DQ) |
+| **Bernie Pigott** | Merrill Wealth Management, Westfield NJ; The BNP Group | **Financial Advisor, Senior Portfolio Advisor.** Focus: wealth management and business retirement strategies for business owners, executives and individuals | **Seton Hall graduate, 1994** (*"Bernie graduated from Seton Hall University in 1994."*). **The page doesn't print the degree type.** Don't name a degree in any draft | https://advisor.ml.com/sites/nj/westfield-nj/the-bnp-group/bernie.pigott | drafted (DR) |
+
+**No emails are printed on any of the three pages. None was guessed.** Each draft is a LinkedIn connection note. If Kenneth can't find the profile, the same text goes in the "Get in touch" form on the Merrill page.
+
+### DRAFTS WRITTEN: DP, DQ, DR. Three cold first touches on a new evening, Spring Zoom 5 (Thu 2027-02-25), because spring Feb 4 / 11 / 18 is fully asked
+
+**Why new first touches, not follow-ups:** follow-up text already exists for every live send through 12-02 (DG, DH, DI2, DJ2, DK2, DL2, DM2, DO2). These three rows are new and local, and none has a seat yet. `events.md` now carries **Spring Zoom 5, Thu 2027-02-25**, three 30-minute seats at 6:00, 6:45 and 7:30pm ET, same format as Spring Zoom 2-4.
+
+**Two rules for all three:**
+1. **Feb 25 isn't confirmed with the fund, and Spring Zoom 5 is HELD.** `events.md` (11-10) says "Don't open a fifth unconfirmed Thursday," so DP/DQ/DR are written but **none goes out until the fund confirms Feb 4-18 and Feb 25.** No confirmation by **Wed 12-02** → hold all three and re-date them together, once, to the first spring date the fund confirms. Keep the text.
+2. **Warm sends go first.** CV (Advancement), DE (Glory) and DF (Gaudenzi, due today, Thu 11-12) outrank all three.
+
+### DRAFT DP: Joseph Bauer · Merrill, SVP, Wealth Management Advisor (Iselin) · COLD FIRST TOUCH · LinkedIn connection note (278/300) · send **Thu 2026-12-03**
+
+- **Ask:** Spring Zoom 5, **Thu 2027-02-25, 6:00pm ET, 30 min, two Hall Street Fund analysts.** **Fallback:** a 15-min call. **Out:** "a no is fine."
+- **Why him:** his page names concentrated stock positions and company stock options. The fund's analysts size positions in a book. They have never heard how a single-stock position gets unwound for a client.
+- **Guardrails:** no class year in the copy, no BofA product talk, no Auctus, no Alt. Ego.
+- **Follow-up trigger:** accepted and no reply by **Thu 12-17** → one nudge (not yet written). Quiet by **Fri 2027-01-08** → `quiet`, next touch fall 2027.
+
+> Mr. Bauer: I'm a PM at Hall Street Fund, Seton Hall's student-run fund. Would you do 30 min on Zoom with two of our analysts, Thu Feb 25 at 6pm ET? None of us has seen concentrated-stock advice up close, and you give it. A 15-min call works too, and a no is fine. Kenneth Lionel
+
+### DRAFT DQ: Joseph DeMarzo · Merrill, SVP, Wealth Management Advisor (Florham Park) · COLD FIRST TOUCH · LinkedIn connection note (290/300) · send **Fri 2026-12-04**
+
+- **Ask:** Spring Zoom 5, **Thu 2027-02-25, 6:45pm ET, 30 min, two analysts.** **Fallback:** a 15-min call. **Out:** "a no is fine."
+- **Why him:** the closest thing to a near-peer in this batch. His Seton Hall MBA is printed as 2010, and he's an SVP at Merrill now. He's also the only one of the three whose tie is the graduate school.
+- **Guardrails:** don't say he did the MBA while working (not printed). No class year, no Auctus, no Alt. Ego.
+- **Follow-up trigger:** accepted and no reply by **Fri 12-18** → one nudge. Quiet by **Fri 2027-01-08**.
+
+> Mr. DeMarzo: I'm a PM at Hall Street Fund, Seton Hall's student-run fund. Would you do 30 min on Zoom with two of our analysts, Thu Feb 25 at 6:45pm ET? You took a Seton Hall MBA into wealth management at Merrill, the side we see least. A 15-min call works too; a no is fine. Kenneth Lionel
+
+### DRAFT DR: Bernie Pigott · Merrill, Financial Advisor, Senior Portfolio Advisor (Westfield) · COLD FIRST TOUCH · LinkedIn connection note (291/300) · send **Mon 2026-12-07**
+
+- **Ask:** Spring Zoom 5, **Thu 2027-02-25, 7:30pm ET, 30 min, two analysts.** **Fallback:** a 15-min call. **Out:** "a no is fine."
+- **Why him:** business retirement strategy for owners and executives. That's institutional money run for a business, a seat none of the spring asks covers.
+- **Guardrails:** **name no degree** (the page prints only the year). No class year in the copy, no Auctus, no Alt. Ego.
+- **Follow-up trigger:** accepted and no reply by **Mon 12-21** → one nudge. Quiet by **Fri 2027-01-08**.
+
+> Mr. Pigott: I'm a PM at Hall Street Fund, Seton Hall's student-run fund. Would you do 30 min on Zoom with two of our analysts, Thu Feb 25 at 7:30pm ET? You work with business owners on retirement strategy, a side of markets we don't see. A 15-min call works too; a no is fine. Kenneth Lionel
+
+**Next door from this vein:** open the Morgan Stanley pages in a real browser (Kenneth, interactive, firm pages only): McNamee (Finance '97 per the snippet), Moretti, Scavelli, DaCunha, DeMarco, the Riccas, Manuelian. Read the year off the page, and any that print one get promoted. Merrill has more NJ offices than this pass searched (Red Bank, Princeton, Paramus, Morristown). A Merrill-only sweep by office is the cheapest next pass.
+
+**Long-horizon observation:** none. **Handoffs to extro:** none.

@@ -204,3 +204,5 @@ CRM lives at `areas/network/alumni/`. Briefs at `JARVIS/wiki/raw/agents/pirate/`
 <!-- draft-count: 2 -->
 - 2026-11-11 18:37 | sourced 0 / drafted 3 (DI2 Cipriano email Mon 11-30; DJ2 Vecchio email Tue 12-01; DK2 Leanza email Wed 12-02; follow-ups for this week's three live sends, void if the parent unsent); door = 7 non-ADV source types (hire releases, analyst bios, 2026 speaker lists, 2026 Colloquium bios PDF, HSF alumni, FPA-NJ, head-of-desk announcements), ~11 searches + 2 fetches; 1 near-miss to unverified (Ahmed/UBS, no class year); playwright firm-bio door still skipped on RAM | slug: pirate-alumni
 <!-- draft-count: 3 -->
+- 2026-11-12 10:30 | sourced 3 / drafted 3 (DP Bauer LinkedIn 278/300 Thu 12-03; DQ DeMarzo LinkedIn 290/300 Fri 12-04; DR Pigott LinkedIn 291/300 Mon 12-07; all Spring Zoom 5 Thu 2027-02-25, gated on fund calendar); door = wirehouse advisor team pages (Merrill/MS/UBS/WF/RBC/JPM), 9 searches + 26 fetches, 14 near-misses to unverified (MS blocks fetch, WF 403) | slug: pirate-alumni
+<!-- draft-count: 3 -->

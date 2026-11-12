@@ -2748,3 +2748,28 @@ Note: the Alumni Leaders entry "Brian Fitzpatrick, M.B.A. '03, President and CEO
 
 - **Francis Ahmed**: **UBS Global Wealth Management US, Private Wealth Advisor, Florham Park, NJ** (hire announced 2026-09-16). Prior seats: J.P. Morgan Private Bank, and two years at Boston Consulting Group. **SHU tie:** B.S. Finance, magna cum laude, Seton Hall University. She also sits on the **Buccino Leadership Institute Advisory Council** and the **Alberto Italian Studies Institute advisory council**, both at SHU. **Sources:** https://www.nasdaq.com/press-release/francis-ahmed-will-join-ubs-florham-park-new-jersey-2026-09-16 (fetched 11-11, 200) and https://www.citybiz.co/?p=904653 (search result, not fetched). **Missing: class year.** Neither source prints one, and none is derived here. **What would promote her:** a printed year on a Buccino council page or an SHU Advancement listing, or Kenneth reading it off her LinkedIn by hand. **Tier:** 3 (private wealth, NJ). She's institutionally warm because she already serves two SHU councils, which makes her a good fit for the first fall 2027 near-peer Zoom. **No draft until she's promoted.** Don't record her town of residence. (The second source prints it; it isn't a work location.)
 - **Checked and already in the CRM (not net-new):** Jennifer Taboada (Invesco, DeVoe M&A+ Summit 2026 bio), Cheryl Glory '91 (2026 Colloquium bios PDF), Jim O'Brien '82, James Keim.
+
+
+## 2026-11-12: pirate daily pass (wirehouse advisor team pages: Merrill, Morgan Stanley, UBS, Wells Fargo, RBC, J.P. Morgan). 14 near-misses
+
+All of these print a Seton Hall tie on a firm page but no class year, unless noted. **MS** = Morgan Stanley: the page blocks automated fetch, so the line is from the search snippet only, and Kenneth reads the page in a browser to promote. **WF** = Wells Fargo, 403 on fetch.
+
+| Name | Firm / seat | SHU tie as printed | Missing | Source |
+|---|---|---|---|---|
+| **Brett E. McNamee** | Morgan Stanley, The McNamee Group (NJ) | Finance degree, Seton Hall, **1997** (snippet) | Fetched page. Title | https://advisor.morganstanley.com/brett.e.mcnamee (MS) |
+| Patrick Doran | Merrill, SVP, Wealth Management Advisor, Short Hills NJ. CFP, CRPC | "Bachelor's degree from Seton Hall University" | Year | https://advisor.ml.com/sites/nj/short-hillsnj/patrickdoran |
+| Clint Factor | Merrill, Wealth Management Advisor, SVP, Florham Park NJ (The Factor Group, 30 yrs) | "Seton Hall University, Bachelor's Degree" | Year | https://advisor.ml.com/clinton-factor |
+| Michael Campbell | Merrill, Short Hills NJ. Career covers sovereign wealth funds, mutual funds, hedge funds and pension clients. At Merrill since 1982 | MBA International Business, Seton Hall (BA Iona) | MBA year. Current title | https://advisor.ml.com/sites/nj/short-hills-nj/michael.p.campbell |
+| Frederick Woods | Merrill, SVP, Senior Financial Advisor, Kingston NY (at Merrill since 1985) | BS Business Administration, Seton Hall | Year | https://fa.ml.com/new-york/kingston/fpw |
+| William "Bill" Ryan | J.P. Morgan Wealth Management, Executive Director, Wealth Advisor, Morristown NJ (The Spartan Group) | "A graduate of Seton Hall University" | Year, degree | https://wealthpartners.jpmorgan.com/morristown/the-spartan-group/william-ryan |
+| Carlos M. Raimundo, CFP | UBS, Wealth Strategy Associate, The Feldman Group, NYC | "Seton Hall, M.B.A." | Year | https://advisors.ubs.com/feldmangroup/meet-the-team.htm |
+| Cain Stranges | RBC Wealth Management, Cornerstone Wealth Strategies Group (Long Island) | "a degree in Finance from Seton Hall University" | Year, title | https://us.rbcwealthmanagement.com/cornerstonewsg/about-us?lang=en_US |
+| Nicholas Moretti | Morgan Stanley, The Bernards Group (NJ) | Undergrad + MBA, Stillman (snippet) | Year, title | https://advisor.morganstanley.com/the-bernards-group (MS) |
+| Dominick R. Scavelli | Morgan Stanley, The Scavelli Kempner Group | Dual bachelor's, Finance + ITM, Stillman (snippet) | Year, title | https://advisor.morganstanley.com/the-scavelli-kempner-group (MS) |
+| Jason DaCunha | Morgan Stanley, The Willowwood Group (Florham Park) | Finance + Economics, Seton Hall (snippet) | Year, title | https://advisor.morganstanley.com/the-willowwood-group (MS) |
+| Peter J. DeMarco | Morgan Stanley, The D and L Group | B.S. Finance, Seton Hall (snippet) | Year, title | https://advisor.morganstanley.com/the-d-and-l-group (MS) |
+| George Manuelian | Morgan Stanley, PWM East, 235 Market (NJ). **Guest-lectures at Seton Hall's business school** (snippet), which makes him the warmest name in this batch | Finance bachelor's, Seton Hall (snippet) | Year, title | https://advisor.morganstanley.com/new-york-pwm-east-235-market (MS) |
+| Peter Bruno, CFP; Tom Maltese; Mark Lebida, CFA | Wells Fargo Advisors (Bridgehaven; Orca; 1776 Financial Mgmt Group, Short Hills) | B.S. Finance (Bruno, Maltese); MBA Finance (Lebida) (snippet) | Year. Bruno and Lebida each have 2 earlier mentions in these files; check them before working | WF team pages (403) |
+
+**Re-checked, no change:** Jeffrey Gravenhorst (UBS G2G, Paramus). The page still prints "a graduate of Seton Hall University with a degree in finance" and no year.
+**Excluded, logged so nobody re-derives them:** Peter Gelwarg (MS Taxation, tax seat), Gregory Shanaphy (Seton Hall Law JD), Michael Ricca / Susanne Ricca (MBA, MS, snippet only), Mike Anderson (RBC, Albuquerque NM, out of geography), Richard Cantwell (UBS, Boston), Joseph Ramondini and Michael Barna (Merrill pages 404), Alexandra Bock / Martin Walsh / Angie Pasa / Irene Warner / Trisha Napolitano / Alexandra Vanegas (non-finance degree or support seat).

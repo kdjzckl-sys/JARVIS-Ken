@@ -17,6 +17,27 @@ at risk: <what breaks this>
 
 ## Events
 
+## 2026-11-12: THE BINDING CONSTRAINT, IN ONE LINE
+
+**Still the send verb, then the spring calendar.** DF (Gaudenzi) is due **today, Thu 11-12**. No dated event is short on asks. This pass opened one new spring evening for the three new verified wealth rows, so they don't crowd Feb 4 / 11 / 18.
+
+```
+### Spring Zoom 5 (wealth seats) — 2027-02-25 (Thu), 6pm ET   [NEW 2026-11-12 · HELD]
+HELD under the 11-10 rule further down this file ("Don't open a fifth unconfirmed Thursday").
+DP/DQ/DR stay drafted. None goes out until the fund confirms Feb 4-18 AND Feb 25.
+No confirmation by Wed 12-02 → hold all three, then re-date them together, once, to the first spring date the fund confirms.
+format: 30-min Zoom per alum · two Hall Street Fund analysts each · 3 sequential seats
+6:00pm ET: Bauer '95, Merrill SVP (Iselin)    DP, LinkedIn, send Thu 12-03
+6:45pm ET: DeMarzo MBA '10, Merrill SVP (Florham Park)    DQ, LinkedIn, send Fri 12-04
+7:30pm ET: Pigott '94, Merrill (Westfield)    DR, LinkedIn, send Mon 12-07
+fallback named in all three: a 15-min call
+at risk: (1) the send verb; (2) Feb 25 isn't confirmed with the fund (same open item as 1-28, 2-04, 2-11, 2-18)
+
+### Every other evening   [UNCHANGED]
+```
+
+Weekdays checked with Python datetime: Thu 12-03, Fri 12-04, Mon 12-07, Thu 12-17, Fri 12-18, Mon 12-21, Fri 2027-01-08, Thu 2027-02-25.
+
 ## 2026-11-06: THE BINDING CONSTRAINT, IN ONE LINE
 
 **Still the send verb: 0 sent.** No dated event is short on asks. This pass wrote follow-up text for two live sends (DG, DH) and added no names.
