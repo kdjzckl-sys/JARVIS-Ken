@@ -1,0 +1,134 @@
+export const meta = {
+  name: 'outcry-common-ground',
+  description: 'Find people at S&T firms who share Kenneth\'s hobbies and interests (chess, basketball, lacrosse, sprint/strength, Tamil, Indian film/music, philosophy/psychology, school ties), verify each against a source, dedupe vs the CRM, file contacts and draft openers. Drafts only.',
+  whenToUse: 'OUTCRY seat when Kenneth wants shared-interest networking leads at banks and S&T firms (Kenneth 11-11/11-12: "find people that have common hobbies or interests as me in each of those companies and S&T companies", "create a workflow for this"). Public web only; LinkedIn logged-in searching stays with extro interactively.',
+  phases: [
+    { title: 'Sweep', detail: 'interest lanes x firms, public web only' },
+    { title: 'Verify', detail: 'source shows the interest, current seat, CRM dedupe' },
+    { title: 'File', detail: 'board section + CRM contacts + draft openers' },
+  ],
+}
+
+// args: { today: 'YYYY-MM-DD', board: 'os/career/<date>-common-ground.md', max_parallel?: 3, extra_firms?: [] }
+const A = args || {}
+const TODAY = A.today
+const BOARD = A.board || 'os/career/2026-11-11-common-ground.md'
+if (!TODAY) throw new Error('pass args.today as YYYY-MM-DD')
+const MAXP = A.max_parallel || 3
+async function par(thunks) {
+  const out = new Array(thunks.length).fill(null)
+  let next = 0
+  const worker = async () => { while (next < thunks.length) { const k = next++; try { out[k] = await thunks[k]() } catch (e) { out[k] = null } } }
+  await Promise.all(Array.from({ length: Math.min(MAXP, thunks.length) }, worker))
+  return out
+}
+const X = { agentType: 'extro', model: 'opus' }
+
+const APPLIED = ['BBVA', 'BNP Paribas', 'RBC Capital Markets', 'Scotiabank', 'Trillium Trading', 'Bank of China (US)', 'Kalshi', 'Gemini']
+const BANKS = ['JPMorgan (north star: JPM and JPM Asset Management S&T)', 'Goldman Sachs', 'Morgan Stanley', 'Citi', 'Bank of America', 'Barclays', 'Deutsche Bank', 'UBS', 'Wells Fargo', 'Jefferies', 'Mizuho', 'MUFG', 'SMBC', 'Nomura', 'HSBC', 'Societe Generale', 'Natixis', 'BMO', 'TD Securities', 'CIBC', 'BNY', 'State Street']
+const PROP = ['Jane Street', 'SIG', 'Optiver', 'IMC', 'DRW', 'Citadel Securities', 'Hudson River Trading', 'Flow Traders', 'Virtu', 'Jump Trading', 'Two Sigma', 'BlackRock (trading)', 'Balyasny']
+const FIRMS = [...APPLIED, ...BANKS, ...PROP, ...(A.extra_firms || [])]
+
+const KENNETH = `Kenneth's interests, the ONLY ones to match on: competitive chess (2x high-school chess champion); basketball (plays; Houston Cougars and Minnesota Timberwolves fan); lacrosse (plays); sprint and strength training; Indian film and music; fluent Tamil; philosophy and psychology. School tie: Seton Hall / Stillman, BS Mathematical Finance (class of 2029).`
+
+const RULES = `Rules: public web only (WebSearch/WebFetch, firm pages, league and athletics sites, press). Do NOT log in to or automate LinkedIn; a public LinkedIn URL found through search may be cited. Every person needs a URL that shows BOTH the firm and the shared interest (or two URLs, one each). NEVER infer an interest, a language or a heritage from a name, photo, school or ethnicity: no source, no row. Prefer New York seats in sales, trading, markets, or trading-adjacent roles; record the seat verbatim. Record the source year; anything older than 2023 is "old: confirm seat". Names already on ${BOARD} or in areas/network/contacts / areas/network/alumni are skipped (check with grep before returning them). Write nothing.`
+
+const CAND = {
+  type: 'object',
+  properties: {
+    people: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          name: { type: 'string' }, firm: { type: 'string' }, seat: { type: 'string', description: 'verbatim title/desk, or "not stated"' },
+          city: { type: 'string' },
+          interest: { type: 'string', enum: ['chess', 'basketball', 'lacrosse', 'sprint_strength', 'tamil', 'indian_film_music', 'philosophy', 'psychology', 'houston_minnesota', 'seton_hall', 'other'] },
+          evidence: { type: 'string', description: 'short quote or fact from the source showing the interest' },
+          source_url: { type: 'string' }, firm_url: { type: 'string', description: 'second URL for the firm if the interest source does not show it' },
+          source_year: { type: 'string' }, linkedin_url: { type: 'string' },
+        },
+        required: ['name', 'firm', 'seat', 'interest', 'evidence', 'source_url', 'source_year'],
+      },
+    },
+    channels: { type: 'array', items: { type: 'string' }, description: 'recurring events/leagues/programs where Kenneth could meet these people (name, date, URL)' },
+    zero_firms: { type: 'array', items: { type: 'string' }, description: 'firms searched with nothing found' },
+  },
+  required: ['people', 'channels', 'zero_firms'],
+}
+
+const LANES = [
+  ['chess', `Corporate chess: North American Corporate Chess League recaps (chess.com Charlotte Chess Center blog, nacclnews.chess.stream), NYC Corporate Chess League write-ups (ChessBase India, chess.com, US Chess), FIDE World Corporate Chess Championship team pages (worldcorporate.fide.com), the IEX traders' tournament, firm chess clubs, US Chess/FIDE titled players whose bios name a firm. Find the players by firm, with board/team evidence.`],
+  ['athletics', `Former college or pro athletes in basketball, lacrosse, and track (sprint) now at these firms: college athletics "where are they now" and alumni-career-day pages, Premier Lacrosse League / MLL day-job features, charity basketball tournaments (Net Gain at NYU, Fintech Takes 3v3), Business Insider "best X players on Wall Street" lists, firm careers profiles. University of Houston and University of Minnesota alumni in S&T count as the Cougars/Timberwolves tie.`],
+  ['culture_mind', `Tamil / South Indian and Indian film or music, and philosophy or psychology: bank ERG and heritage-month events that NAME speakers (South Asian networks), Tamils in Finance and the Canadian Tamil Professionals Association panels (strong for RBC and Scotiabank), FeTNA and NJ/NY Tamil Sangam boards listing a finance employer, Carnatic or Indian-music performers whose bios name a bank, philosophy/psychology alumni spotlights at colleges naming a trading seat. A Tamil or Indian tie must be self-stated in the source.`],
+  ['applied_firms', `Depth on the firms Kenneth has applied or is applying to: ${APPLIED.join(', ')}. Every interest above, every source type above, plus firm press releases, team pages and employee stories. For each of these firms, either return people or list it in zero_firms with what you searched.`],
+]
+
+phase('Sweep')
+const swept = await par(LANES.map(([key, how]) => () =>
+  agent(`Find people who share an interest with Kenneth at S&T firms.\n${KENNETH}\nFirms: ${FIRMS.join('; ')}.\nLane "${key}": ${how}\n${RULES}\nQuality over count: 10 sourced people beat 30 thin ones. Today is ${TODAY}.`,
+    { ...X, effort: 'medium', label: `sweep:${key}`, phase: 'Sweep', schema: CAND })))
+const ok = swept.filter(Boolean)
+if (ok.length < LANES.length) log(`${LANES.length - ok.length} sweep lane(s) returned nothing`)
+
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z]+/g, ' ').trim()
+const seen = new Map()
+for (const p of ok.flatMap(r => r.people)) {
+  const k = norm(p.name) + '|' + norm(p.firm).split(' ')[0]
+  if (!seen.has(k)) seen.set(k, p)
+}
+const people = [...seen.values()]
+const channels = [...new Set(ok.flatMap(r => r.channels))]
+const zero = [...new Set(ok.flatMap(r => r.zero_firms))]
+log(`${people.length} unique people, ${channels.length} channels, ${zero.length} zero-firm notes`)
+if (!people.length) return { people: 0, channels, zero }
+
+const VER = {
+  type: 'object',
+  properties: {
+    rows: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          name: { type: 'string' }, firm: { type: 'string' }, seat: { type: 'string' }, city: { type: 'string' }, interest: { type: 'string' },
+          evidence: { type: 'string' }, source_url: { type: 'string' }, source_year: { type: 'string' }, linkedin_url: { type: 'string' },
+          verdict: { type: 'string', enum: ['keep', 'keep_old', 'drop'] }, reason: { type: 'string' },
+        },
+        required: ['name', 'firm', 'interest', 'source_url', 'verdict', 'reason'],
+      },
+    },
+  },
+  required: ['rows'],
+}
+const batches = []
+for (let i = 0; i < people.length; i += 12) batches.push(people.slice(i, i + 12))
+phase('Verify')
+const ver = await par(batches.map((b, i) => () =>
+  agent(`Adversarially verify these ${b.length} shared-interest leads for Kenneth. For each: open source_url (and firm_url) and confirm the page names this person, the firm, and the interest. Drop it if the interest is inferred rather than stated, if the page doesn't name the person, or if grep finds the name already in ${BOARD}, areas/network/contacts or areas/network/alumni. keep_old = sourced but older than 2023 or seat unconfirmed. Correct the seat if the page says otherwise. Assume at least a quarter of these are wrong until shown otherwise.\n${KENNETH}\nRows: ${JSON.stringify(b)}`,
+    { ...X, effort: 'high', label: `verify:${i + 1}/${batches.length}`, phase: 'Verify', schema: VER })))
+const rows = ver.filter(Boolean).flatMap(v => v.rows)
+const kept = rows.filter(r => r.verdict !== 'drop')
+log(`${kept.length} kept of ${rows.length} checked (${rows.filter(r => r.verdict === 'drop').length} dropped)`)
+if (ver.some(v => !v)) log(`${ver.filter(v => !v).length} verify batch(es) failed; their leads are not filed`)
+
+phase('File')
+const filed = await agent(`File these verified shared-interest leads for Kenneth. Drafts only; nothing sends.
+1. APPEND a new section "## Sweep ${TODAY} (workflow)" to ${BOARD} (do not rewrite the existing sections). One table per interest: Firm | Person | Seat | Evidence | Source | Status (keep / keep_old: confirm seat). Then "Channels" (events and leagues to show up at) and "Zero" (firms with nothing, one line each).
+2. For each "keep" row at a firm with S&T, create areas/network/contacts/<slug>.md per areas/network/CRM-SPEC.md with status: cold, source: common-ground-workflow, the shared interest and URL in the personal-hook field. Skip any slug that already exists. Do not create files for keep_old rows.
+3. Under each new contact, a draft first message in Kenneth's Oct 20 cold shape: who he is first (Seton Hall Mathematical Finance sophomore recruiting for S&T), ONE plain line on the shared interest (his side: 2x high-school chess champion / plays basketball / plays lacrosse ...), the ask for a 10-minute call, signed "Best, Kenneth". No em-dashes, no flattery. Never claim a heritage or language tie the source doesn't state.
+Return a short summary: counts per interest and per firm, files created.
+${KENNETH}
+Rows: ${JSON.stringify(kept)}
+Channels: ${JSON.stringify(channels)}
+Zero: ${JSON.stringify(zero)}`,
+  { ...X, effort: 'medium', label: 'file', phase: 'File' })
+
+return {
+  board: BOARD,
+  counts: { swept: people.length, checked: rows.length, kept: kept.length, keep_old: kept.filter(r => r.verdict === 'keep_old').length },
+  by_interest: Object.entries(kept.reduce((m, r) => (m[r.interest] = (m[r.interest] || 0) + 1, m), {})),
+  channels,
+  zero,
+  filed,
+}

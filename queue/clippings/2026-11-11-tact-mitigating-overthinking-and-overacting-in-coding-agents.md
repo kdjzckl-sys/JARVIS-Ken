@@ -2,7 +2,7 @@
 source_id: 2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents.md
 queued: 2026-11-11 21:15:23
-status: pending
+status: ingested
 ---
 
 # Brief: TACT—Agent Drift Mitigation via Activation Steering
