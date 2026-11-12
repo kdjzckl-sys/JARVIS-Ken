@@ -1,138 +1,30 @@
 [
  {
-  "id": "fortune-title-agency",
-  "title": "Fortune Title Agency",
-  "instruction": "11/12: Left voicemail, follow-up tomorrow or email her",
-  "key": "fortune-title-agency:0516f3e049",
+  "id": "christina-gibbons-group",
+  "title": "Christina Gibbons Group",
+  "instruction": "call another time or email them",
+  "key": "christina-gibbons-group:01ef29bec8",
   "considered": [
-   "nicole@fortunetitle.com"
+   "firstname@christinagibbonsgroup.com"
   ],
-  "to": "nicole@fortunetitle.com",
-  "why": "deal's channels.email; decision-maker's own address",
-  "subject": "Following up on my voicemail",
-  "voice": "ok",
-  "flags": [
-   "generic value line (no LINE entry): read before sending"
-  ],
-  "status": "DRAFT"
- },
- {
-  "id": "team-francesco-christies-international-real-estate-group-hob",
-  "title": "Team Francesco / Christie's International Real Estate Group Hoboken",
-  "instruction": "info@teamfrancesco.com email her 11/12",
-  "key": "team-francesco-christies-international-real-estate-group-hob:8fa7e81ff1",
-  "considered": [
-   "info@teamfrancesco.com",
-   "francesco@teamfrancesco.com"
-  ],
-  "to": "info@teamfrancesco.com",
-  "why": "given on the call; in the deal notes; shared inbox",
-  "subject": "Following up on today's call",
+  "to": "christina@christinagibbonsgroup.com",
+  "why": "decision-maker's address, published on the firm's site (https://christinagibbonsgroup.com)",
+  "subject": "$240M last year from one team",
   "voice": "ok",
   "flags": [],
   "status": "DRAFT"
  },
  {
-  "id": "the-agency-rutherford",
-  "title": "The Agency Rutherford",
-  "instruction": "Spoke to Maria gk email them: justinassociates@theagencyre.com, call back later today.",
-  "key": "the-agency-rutherford:6304ab6b36",
+  "id": "henry-j-austin-health-center",
+  "title": "Henry J. Austin Health Center",
+  "instruction": "10/19-Email them",
+  "key": "henry-j-austin-health-center:7a45ef8be4",
   "considered": [
-   "justinassociates@theagencyre.com"
+   "first.last@henryjaustin.org"
   ],
-  "to": "justinassociates@theagencyre.com",
-  "why": "given on the call; in the deal notes",
-  "subject": "After speaking with Maria",
-  "voice": "ok",
-  "flags": [],
-  "status": "DRAFT"
- },
- {
-  "id": "tarvin-realtors",
-  "title": "Tarvin Realtors",
-  "instruction": "Email them, the email is on their website",
-  "key": "tarvin-realtors:220b558047",
-  "considered": [
-   "contact@tarvinrealtors.com"
-  ],
-  "to": "contact@tarvinrealtors.com",
-  "why": "deal's channels.email; shared inbox",
-  "subject": "Passaic rent control and your rentals",
-  "voice": "ok",
-  "flags": [],
-  "status": "DRAFT"
- },
- {
-  "id": "zona-properties",
-  "title": "Zona Properties",
-  "instruction": "Email him",
-  "key": "zona-properties:0430f1f185",
-  "considered": [
-   "dick.zona@zonaproperties.com"
-  ],
-  "to": "dick.zona@zonaproperties.com",
-  "why": "deal's channels.email; decision-maker's own address",
-  "subject": "After-hours leasing calls",
-  "voice": "ok",
-  "flags": [],
-  "status": "DRAFT"
- },
- {
-  "id": "all-island-property-options",
-  "title": "All Island Property Options",
-  "instruction": "Mya-gk passing my info to Jason, will call back, jason@rentaloptionsmgmt.com is his email. email him, expect call back from him.",
-  "key": "all-island-property-options:8691656406",
-  "considered": [
-   "jason@rentaloptionsmgmt.com"
-  ],
-  "to": "jason@rentaloptionsmgmt.com",
-  "why": "given on the call; in the deal notes; decision-maker's own address",
-  "subject": "After speaking with Mya",
-  "voice": "ok",
-  "flags": [],
-  "status": "DRAFT"
- },
- {
-  "id": "young-america-capital-llc",
-  "title": "Young America Capital, LLC",
-  "instruction": "9/8/2026- Called, not a fit but email him for the intern program",
-  "key": "young-america-capital-llc:cf175dc94f",
-  "considered": [
-   "peter@yacapital.com"
-  ],
-  "to": "peter@yacapital.com",
-  "why": "in the deal notes; deal's channels.email; decision-maker's own address",
-  "subject": "Your intern program",
-  "voice": "ok",
-  "flags": [],
-  "status": "DRAFT"
- },
- {
-  "id": "atl-partners",
-  "title": "ATL Partners",
-  "instruction": "9/1: email her ldibartolomeo@atlpartners.com, she on pto; will be in the office after labor day",
-  "key": "atl-partners:91cf011374",
-  "considered": [
-   "ldibartolomeo@atlpartners.com"
-  ],
-  "to": "ldibartolomeo@atlpartners.com",
-  "why": "given on the call; in the deal notes; decision-maker's own address",
-  "subject": "Your first year as COO",
-  "voice": "ok",
-  "flags": [],
-  "status": "DRAFT"
- },
- {
-  "id": "librett-real-estate-group",
-  "title": "Librett Real Estate Group",
-  "instruction": "11/10: He's in a meeting; steve@librett.com email him, draft it in my outlook @shu.edu",
-  "key": "librett-real-estate-group:785c6e54f9",
-  "considered": [
-   "steve@librett.com"
-  ],
-  "to": "steve@librett.com",
-  "why": "given on the call; in the deal notes; deal's channels.email; decision-maker's own address",
-  "subject": "New Rochelle's lead certificate rule",
+  "to": "info@henryjaustin.org",
+  "why": "firm's office inbox, published on its site (https://henryjaustin.org); the decision-maker's own isn't listed",
+  "subject": "Scheduling at the call center",
   "voice": "ok",
   "flags": [],
   "status": "DRAFT"

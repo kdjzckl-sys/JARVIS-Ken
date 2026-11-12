@@ -436,8 +436,6 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-12 14:27] hunter ran — JARVIS/wiki/raw/agents/hunter/2026-11-12-hunter-daily.md (turns=27, cost=$30.7699)
 
 - 2026-11-12 email-them: Monarch Title Agency Inc: the note says to email them, but there's no real address on file (firstname@monarchtitlenj.com is a template). Put the address in the deal note and save; the draft writes itself.
-
-- 2026-11-12 email-them: Christina Gibbons Group: the note says to email them, but there's no real address on file (firstname@christinagibbonsgroup.com is a template). Put the address in the deal note and save; the draft writes itself.
-
-- 2026-11-12 email-them: Henry J. Austin Health Center: the note says to email them, but there's no real address on file (first.last@henryjaustin.org is a template). Put the address in the deal note and save; the draft writes itself.
 [2026-11-12 15:24] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-12-markets-preclose.md (turns=20, cost=$1.5745)
+- [2026-11-12 15:47] I have a real word for it. No? And it's a... No? It's a... No. No. It's all right. It's all right. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No.
+[2026-11-12 16:37] kenny ran — JARVIS/wiki/raw/agents/kenny/2026-11-12-markets-close.md (turns=29, cost=$1.6622)

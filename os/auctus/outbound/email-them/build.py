@@ -58,8 +58,8 @@ LINE = {
     "team-francesco-christies-international-real-estate-group-hob": "Teams your size spend a lot of time on listing paperwork, transaction files and client follow-ups, and that's the kind of work we set AI up to take off the staff.",
     "the-agency-rutherford": "A new office is the easiest time to set up how listings, transaction files and agent questions get handled, and AI can run a lot of that from day one.",
     "tarvin-realtors": "With Passaic's rent control rules covering the rentals you manage, there are a lot of notices and dates to track, and we set up AI that tracks them and drafts the paperwork.",
-    "christina-gibbons-group": "At $240M a year from one team, there's a lot of transaction paperwork and client follow-up, and that's the kind of work we set AI up to take off the staff.",
-    "henry-j-austin-health-center": "I saw you're hiring a call center patient service rep, and appointment scheduling is one of the first things we set AI up to handle so the team can focus on patients.",
+    "christina-gibbons-group": "With $240M in sales last year from one team, there's a lot of transaction paperwork and client follow-up, and that's the kind of work we set AI up to take off the staff.",
+    "henry-j-austin-health-center": "I saw you were hiring call center patient service reps this year, and appointment scheduling is one of the first things we set AI up to handle so the team can focus on patients.",
     "zona-properties": "With buildings from 1 to 100 units, a lot of leasing calls come in after hours, and we set up AI that answers them and books showings so none go to voicemail.",
     "all-island-property-options": "Every missed call from an owner or tenant costs a management company, and we set up AI that answers, logs and routes those calls when the office is busy.",
     "atl-partners": "Congrats on the COO role. At a 14-person firm the ops seat carries a lot of reporting and back and forth, and I can show you two or three pieces AI could take over first.",
@@ -70,8 +70,8 @@ SUBJECT = {
     "team-francesco-christies-international-real-estate-group-hob": "Following up on today's call",
     "the-agency-rutherford": "After speaking with Maria",
     "tarvin-realtors": "Passaic rent control and your rentals",
-    "christina-gibbons-group": "$240M a year from one team",
-    "henry-j-austin-health-center": "Before you fill the call center role",
+    "christina-gibbons-group": "$240M last year from one team",
+    "henry-j-austin-health-center": "Scheduling at the call center",
     "zona-properties": "After-hours leasing calls",
     "all-island-property-options": "After speaking with Mya",
     "young-america-capital-llc": "Your intern program",
@@ -143,21 +143,50 @@ def pick(deal: dict, seg: str) -> tuple[str, str, list]:
     return "", "", []
 
 
+SITE_PATHS = ["", "/contact", "/contact-us", "/about", "/about-us", "/team", "/our-team", "/staff", "/leadership"]
+
+
 def site_lookup(deal: dict) -> tuple[str, str]:
-    """Only templates on file: read the firm's own site for the DM's real address."""
+    """Only templates on file: read the firm's own site (home, contact/about/team pages and the
+    links to them) for an address the firm itself publishes. The decision-maker's own address wins;
+    else the firm's published office inbox (info@, contact@ ...). Another staffer's address is never
+    used, and nothing is ever built from a pattern."""
+    import urllib.parse
+    import profile_hunt as PH  # stdlib only; robots-respecting; a 403/429 is a no
+
     tmpl = str((deal.get("channels") or {}).get("email") or "")
     dom = tmpl.split("@")[-1] if "@" in tmpl else ""
     m = re.search(r"src:\s*([a-z0-9.-]+\.[a-z]{2,24})", deal.get("notes", ""), re.I)
     site = "https://" + (dom or (m.group(1) if m else ""))
     if site == "https://":
         return "", "no site on file"
-    import profile_hunt as PH  # stdlib only; robots-respecting; a 403/429 is a no
-    name = re.split(r"\s*[·|,]\s*", deal.get("subtitle", ""))[0].strip()
-    res = PH.hunt({"id": deal["id"], "firm": deal["title"], "dm": name, "site": site, "current_email": tmpl})
-    for h in res.get("hits", []):
-        if h.get("own_domain") and h.get("rule") == "name":
-            return h["email"], f"decision-maker's address on the firm's site ({h['page']})"
-    return "", f"site read, no named address found ({res.get('pages', 0)} pages)"
+    host = PH.bare(site)
+    _, toks = dm_names(deal.get("subtitle", ""))
+    home = PH.fetch(site) if PH.allowed(site, site) else ""
+    links = []
+    for a in re.finditer(r"<a\b[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", home or "", re.I | re.S):
+        u = urllib.parse.urljoin(site, a.group(1))
+        if PH.bare(u) == host and re.search(r"contact|about|team|staff|leader|people|agents?\b", u + PH.TAG.sub(" ", a.group(2)), re.I):
+            links.append(u.split("#")[0])
+    found, pages = {}, 0
+    for u in list(dict.fromkeys([site + p for p in SITE_PATHS] + links))[:16]:
+        if u != site and not PH.allowed(PH.root_of(u), u):
+            continue
+        pg = home if u == site else PH.fetch(u)
+        if not pg:
+            continue
+        pages += 1
+        for e, _via, _ctx in PH.extract(pg):
+            d = e.split("@")[-1]
+            if (d == host or d.endswith("." + host)) and valid(e):
+                found.setdefault(e.lower(), u)
+    named = [e for e in found if any(t in e.split("@")[0] for t in toks)]
+    if named:
+        return named[0], f"decision-maker's address, published on the firm's site ({found[named[0]]})"
+    inbox = [e for e in found if GENERIC.match(e.split("@")[0])]
+    if inbox:
+        return inbox[0], f"firm's office inbox, published on its site ({found[inbox[0]]}); the decision-maker's own isn't listed"
+    return "", f"site read, no usable address published ({pages} pages)"
 
 
 def note_date(seg: str) -> dt.date | None:
@@ -283,6 +312,8 @@ def main() -> int:
         if not to:
             row["status"] = "NO ADDRESS: " + (why or "only a template on file") + ". Not guessed."
             report.append(row)
+            if "--no-web" in sys.argv:
+                continue  # the site was never read: not a verdict, so nothing is recorded or sent to the inbox
             # Tell Kenneth once per instruction, in the inbox /morning reads. Add the address to the note
             # and save again: the key changes and the lead drafts.
             done[key] = {"status": "no-address", "at": dt.datetime.now().isoformat(timespec="seconds")}

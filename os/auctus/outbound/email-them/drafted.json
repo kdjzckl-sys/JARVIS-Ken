@@ -1,77 +1,83 @@
 {
- "monarch-title-agency-inc:c946b88955": {
-  "status": "no-address",
-  "at": "2026-11-12T14:39:24"
- },
- "christina-gibbons-group:01ef29bec8": {
-  "status": "no-address",
-  "at": "2026-11-12T14:39:25"
- },
- "henry-j-austin-health-center:7a45ef8be4": {
-  "status": "no-address",
-  "at": "2026-11-12T14:39:25"
- },
- "fortune-title-agency:0516f3e049": {
-  "subject": "Following up on my voicemail",
-  "status": "drafted",
-  "to": "nicole@fortunetitle.com",
-  "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5100000",
-  "at": "2026-11-12T14:45:36"
- },
- "team-francesco-christies-international-real-estate-group-hob:8fa7e81ff1": {
-  "subject": "Following up on today's call",
-  "status": "drafted",
-  "to": "info@teamfrancesco.com",
-  "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5110000",
-  "at": "2026-11-12T14:45:37"
- },
- "the-agency-rutherford:6304ab6b36": {
-  "subject": "After speaking with Maria",
-  "status": "drafted",
-  "to": "justinassociates@theagencyre.com",
-  "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5120000",
-  "at": "2026-11-12T14:45:37"
- },
- "tarvin-realtors:220b558047": {
-  "subject": "Passaic rent control and your rentals",
-  "status": "drafted",
-  "to": "contact@tarvinrealtors.com",
-  "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5130000",
-  "at": "2026-11-12T14:45:37"
- },
- "zona-properties:0430f1f185": {
-  "subject": "After-hours leasing calls",
-  "status": "drafted",
-  "to": "dick.zona@zonaproperties.com",
-  "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5140000",
-  "at": "2026-11-12T14:45:37"
- },
- "all-island-property-options:8691656406": {
-  "subject": "After speaking with Mya",
-  "status": "drafted",
-  "to": "jason@rentaloptionsmgmt.com",
-  "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5150000",
-  "at": "2026-11-12T14:45:37"
- },
- "young-america-capital-llc:cf175dc94f": {
-  "subject": "Your intern program",
-  "status": "drafted",
-  "to": "peter@yacapital.com",
-  "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5160000",
-  "at": "2026-11-12T14:45:37"
- },
- "atl-partners:91cf011374": {
-  "subject": "Your first year as COO",
-  "status": "drafted",
-  "to": "ldibartolomeo@atlpartners.com",
-  "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5170000",
-  "at": "2026-11-12T14:45:37"
- },
- "librett-real-estate-group:785c6e54f9": {
-  "subject": "New Rochelle's lead certificate rule",
-  "status": "drafted",
-  "to": "steve@librett.com",
-  "entry_id": "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5180000",
-  "at": "2026-11-12T14:45:37"
- }
+    "monarch-title-agency-inc:c946b88955":  {
+                                                "status":  "no-address",
+                                                "at":  "2026-11-12T14:39:24"
+                                            },
+    "fortune-title-agency:0516f3e049":  {
+                                            "subject":  "Following up on my voicemail",
+                                            "status":  "drafted",
+                                            "to":  "nicole@fortunetitle.com",
+                                            "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5100000",
+                                            "at":  "2026-11-12T14:45:36"
+                                        },
+    "team-francesco-christies-international-real-estate-group-hob:8fa7e81ff1":  {
+                                                                                    "subject":  "Following up on today\u0027s call",
+                                                                                    "status":  "drafted",
+                                                                                    "to":  "info@teamfrancesco.com",
+                                                                                    "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5110000",
+                                                                                    "at":  "2026-11-12T14:45:37"
+                                                                                },
+    "the-agency-rutherford:6304ab6b36":  {
+                                             "subject":  "After speaking with Maria",
+                                             "status":  "drafted",
+                                             "to":  "justinassociates@theagencyre.com",
+                                             "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5120000",
+                                             "at":  "2026-11-12T14:45:37"
+                                         },
+    "tarvin-realtors:220b558047":  {
+                                       "subject":  "Passaic rent control and your rentals",
+                                       "status":  "drafted",
+                                       "to":  "contact@tarvinrealtors.com",
+                                       "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5130000",
+                                       "at":  "2026-11-12T14:45:37"
+                                   },
+    "zona-properties:0430f1f185":  {
+                                       "subject":  "After-hours leasing calls",
+                                       "status":  "drafted",
+                                       "to":  "dick.zona@zonaproperties.com",
+                                       "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5140000",
+                                       "at":  "2026-11-12T14:45:37"
+                                   },
+    "all-island-property-options:8691656406":  {
+                                                   "subject":  "After speaking with Mya",
+                                                   "status":  "drafted",
+                                                   "to":  "jason@rentaloptionsmgmt.com",
+                                                   "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5150000",
+                                                   "at":  "2026-11-12T14:45:37"
+                                               },
+    "young-america-capital-llc:cf175dc94f":  {
+                                                 "subject":  "Your intern program",
+                                                 "status":  "drafted",
+                                                 "to":  "peter@yacapital.com",
+                                                 "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5160000",
+                                                 "at":  "2026-11-12T14:45:37"
+                                             },
+    "atl-partners:91cf011374":  {
+                                    "subject":  "Your first year as COO",
+                                    "status":  "drafted",
+                                    "to":  "ldibartolomeo@atlpartners.com",
+                                    "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5170000",
+                                    "at":  "2026-11-12T14:45:37"
+                                },
+    "librett-real-estate-group:785c6e54f9":  {
+                                                 "subject":  "New Rochelle\u0027s lead certificate rule",
+                                                 "status":  "drafted",
+                                                 "to":  "steve@librett.com",
+                                                 "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5180000",
+                                                 "at":  "2026-11-12T14:45:37"
+                                             },
+    "christina-gibbons-group:01ef29bec8":  {
+                                               "subject":  "$240M last year from one team",
+                                               "status":  "drafted",
+                                               "to":  "christina@christinagibbonsgroup.com",
+                                               "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD5190000",
+                                               "at":  "2026-11-12T15:58:01"
+                                           },
+    "henry-j-austin-health-center:7a45ef8be4":  {
+                                                    "subject":  "Scheduling at the call center",
+                                                    "status":  "drafted",
+                                                    "to":  "info@henryjaustin.org",
+                                                    "entry_id":  "00000000FA1B524171B3FE4E8343C53498ED25B107001A97520129364042A38A86C7B42D10BB00000000010F00001A97520129364042A38A86C7B42D10BB000018ADD51A0000",
+                                                    "at":  "2026-11-12T15:58:01"
+                                                }
 }
