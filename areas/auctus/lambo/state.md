@@ -2487,3 +2487,6 @@ Contacted tier (overdue, ranked by days x fit):
 Ongoing ambiguities carried forward (not new):
 - **EFK Group**: log 2026-11-06 "stage-change,lost,meeting" vs deals.json stage=meeting. Board inflated by 1 until deals.json corrected.
 - **Brown Harris Stevens NJ - Hoboken**: conflicting log entries 2026-11-06 (lost then meeting to proposal). Net stage unknown; last real contact 2026-08-20.
+- 2026-11-12 11:11 | [Context from JARVIS/wiki/raw/agents/rolls/2026-11-08-auctus-rollup.md]
+---
+agen | slug: context-from-jarviswikirawagentsrolls2026-11-08
