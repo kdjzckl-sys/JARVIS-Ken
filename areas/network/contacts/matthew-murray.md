@@ -12,16 +12,16 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-23
 first_touch: ""
-planned_first_touch: 2026-10-28
+planned_first_touch: ""
 last_touch: ""
-next_touch: 2026-10-28
+next_touch: ""
 priority: medium
 pirate_overlap: false
 email: ""
 linkedin: ""
 channel: linkedin
 channel_verified: unverified
-blocked_by: ""
+blocked_by: katelyn-igneri.md
 source_urls:
   - https://www.hsbc.com/careers/students-and-graduates/university-students-and-graduates/trading
 ---
@@ -54,6 +54,7 @@ He's an associate on an FX desk at a house with a NY rotational S&T graduate pro
 ## Touchpoints
 
 - 2026-10-23 | extro: sourced from HSBC's trading-careers page. First touch drafted.
+- 2026-11-12: No longer the HSBC door. Under the door swap (Kenneth 2026-11-12: the shared-interest person goes first where the door was never sent; os/career/common-ground/door-release.md), this first touch (planned 2026-10-28) was never sent, so `katelyn-igneri.md` goes first. `blocked_by: katelyn-igneri.md`; planned_first_touch and next_touch cleared (were 2026-10-28). Draft kept for when that thread resolves. Nothing sent.
 
 ## Notes
 

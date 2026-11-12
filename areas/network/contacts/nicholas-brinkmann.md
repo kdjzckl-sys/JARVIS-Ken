@@ -13,12 +13,12 @@ status: cold
 source: common-ground-workflow
 sourced: 2026-11-12
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: 2027-03-22
 last_touch: ""
-next_touch: ""
+next_touch: 2027-03-22
 priority: low
 pirate_overlap: false
-blocked_by: devang-patel.md
+blocked_by: ""
 personal_hook: "chess: 'Nicholas Brinkmann won two of his three games' for Susquehanna in NACCL Season 13 week 6 as SIG clinched a playoff spot https://www.chess.com/blog/charlottechesscenter/naccl-playoff-matchups-set-week-6-recap"
 email: ""
 linkedin: ""
@@ -60,7 +60,7 @@ Junior SIG trader. The Kevin Carl loss claim from the relay is struck (not on th
 
 Character count: 199 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
 
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at Susquehanna International Group; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `devang-patel.md` (the open Susquehanna International Group door): set a date only after that thread replies or parks.
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at Susquehanna International Group; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) ~~Blocked by `devang-patel.md` (the open Susquehanna International Group door): set a date only after that thread replies or parks.~~ Door swap 2026-11-12: `devang-patel.md` was never sent, and Kenneth picked the shared-interest person, so this file is now the Susquehanna International Group door. Send date 2027-03-22. At send time no other first touch at Susquehanna International Group may be open; if one is, move this date and log why.
 
 ## Long version
 
@@ -82,6 +82,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a Susquehanna I
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (chess lane); source page and BrokerCheck CRD 7772155 retrieved by extro. Draft written. Nothing sent.
 - 2026-11-12: note trimmed to 199 chars (free LinkedIn 200 cap); long version kept.
+- 2026-11-12: Became the Susquehanna International Group door under the door swap (Kenneth 2026-11-12: the shared-interest person goes first where the door was never sent; os/career/common-ground/door-release.md): `devang-patel.md` was planned 2026-10-29 and never sent. `blocked_by` cleared; planned_first_touch and next_touch set to 2027-03-22, the next free slot after the sendable tail (6-day minimum gap, weekday, no other touch that day). Hook date check vs 2027-03-22: "as SIG clinched the playoffs" carries no date. Pass. Nothing sent.
 
 ## Notes
-- One door per house: `devang-patel.md` holds the open first touch at Susquehanna International Group, so this file carries `blocked_by` and no date.
+- One door per house: `devang-patel.md` holds the open first touch at Susquehanna International Group, so this file carries `blocked_by` and no date. Superseded 2026-11-12: this file is now the Susquehanna International Group door; dated 2027-03-22.

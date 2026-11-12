@@ -11,9 +11,10 @@ how_kenneth_knows: ""
 status: cold
 sourced: 2026-10-04
 first_touch: ""
-planned_first_touch: 2026-10-20
+planned_first_touch: ""
 last_touch: ""
-next_touch: 2026-10-20
+next_touch: ""
+blocked_by: brendan-krebs.md
 crm: st
 priority: high
 pirate_overlap: false
@@ -46,6 +47,7 @@ He's an analyst-tier seat on a markets desk (rates), the tier the README says to
 ## Touchpoints
 - 2026-10-04: Sourced by extro (RBC first-party archive + BrokerCheck currency check). Draft below. Nothing sent.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Tue 10/27 or Thu 10/29). Old draft retired, not deleted. Send 2026-10-20 -> 2026-10-20. Gate: SEND (analyst). Nothing sent.
+- 2026-11-12: No longer the RBC Capital Markets door. Under the door swap (Kenneth 2026-11-12: the shared-interest person goes first where the door was never sent; os/career/common-ground/door-release.md), this first touch (planned 2026-10-20) was never sent, so `brendan-krebs.md` goes first. `blocked_by: brendan-krebs.md`; planned_first_touch and next_touch cleared (were 2026-10-20). Draft kept for when that thread resolves. Nothing sent.
 
 ## Draft (retired 2026-10-15, superseded by the call-ask draft below): LinkedIn connection note (send Tue 2026-10-20)
 

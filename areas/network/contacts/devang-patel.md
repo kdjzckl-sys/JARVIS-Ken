@@ -10,9 +10,10 @@ how_kenneth_knows: "LinkedIn 1st-degree since 2026-03-26 (Kenneth's own export).
 status: cold
 sourced: 2026-10-01
 first_touch: ""
-planned_first_touch: 2026-10-29
+planned_first_touch: ""
 last_touch: ""
-next_touch: 2026-10-29
+next_touch: ""
+blocked_by: nicholas-brinkmann.md
 priority: medium
 pirate_overlap: false
 email: ""
@@ -62,6 +63,7 @@ Call days are tied to send date 2026-10-29. If it goes out later, swap in the ne
 - 2026-10-01 — Entered from the connect queue (linkedin_note). Draft staged 2026-10-12.
 - 2026-10-03 -- Gap fix. The 2026-10-01 kenneth-t1 redraft of the connect queue silently dropped this contact's draft (it existed only in the superseded `2026-10-01.v1-old-format.md`). Rewritten in the current format and re-scored: `py -3 os/career/outreach/cli.py score --stdin --level analyst` -> MASS 28 / SIGNAL 64, SEND. Live draft now in `areas/network/connect/drafts/2026-10-03.md`. `next_touch` unchanged (2026-10-12). Nothing sent.
 - 2026-10-15 — Call-push rewrite (OUTCRY dispatch): first touch now ends in a 10-minute call ask (Wed 11/4 or Thu 11/5). Old draft retired, not deleted. Send 2026-10-12 -> 2026-10-29. Gate: SEND. Nothing sent.
+- 2026-11-12: No longer the Susquehanna International Group door. Under the door swap (Kenneth 2026-11-12: the shared-interest person goes first where the door was never sent; os/career/common-ground/door-release.md), this first touch (planned 2026-10-29) was never sent, so `nicholas-brinkmann.md` goes first. `blocked_by: nicholas-brinkmann.md`; planned_first_touch and next_touch cleared (were 2026-10-29). Draft kept for when that thread resolves. He is already a 1st-degree LinkedIn connection (Kenneth's export), the reason Jefferies and BMO kept their connected doors; flagged to Kenneth, his call stands. Nothing sent.
 
 ## Notes
 - Seat is self-reported on LinkedIn and five weeks old at entry. Nothing about this person beyond the export row is known; nothing may be invented. Draft lives in `areas/network/connect/drafts/2026-10-03.md` (the 2026-10-01.md pointer went stale when that file's redraft dropped this contact -- see Touchpoints 2026-10-03).

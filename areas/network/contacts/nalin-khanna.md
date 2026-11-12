@@ -18,7 +18,7 @@ last_touch: ""
 next_touch: ""
 priority: low
 pirate_overlap: false
-blocked_by: devang-patel.md
+blocked_by: nicholas-brinkmann.md
 personal_hook: "chess: Susquehanna's 'second board' in NACCL Season 13 week 6 (page updated 2026-05-28); the SIG link is from the surrounding Susquehanna paragraph https://www.chess.com/blog/charlottechesscenter/naccl-playoff-matchups-set-week-6-recap"
 email: ""
 linkedin: ""
@@ -60,7 +60,7 @@ Junior SIG trader. No win to cite, so the hook is the board, never a result.
 
 Character count: 195 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
 
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at Susquehanna International Group; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `devang-patel.md` (the open Susquehanna International Group door): set a date only after that thread replies or parks.
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at Susquehanna International Group; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `nicholas-brinkmann.md` (re-pointed 2026-11-12 from `devang-patel.md`, which was the open Susquehanna International Group door): set a date only after that thread replies or parks.
 
 ## Long version
 
@@ -82,7 +82,8 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a Susquehanna I
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (chess lane); source page and BrokerCheck CRD 7805705 retrieved by extro. Draft written. Nothing sent.
 - 2026-11-12: note trimmed to 195 chars (free LinkedIn 200 cap); long version kept.
+- 2026-11-12: `blocked_by` re-pointed from `devang-patel.md` to `nicholas-brinkmann.md` (the new Susquehanna International Group door) under the door swap (Kenneth 2026-11-12: the shared-interest person goes first where the door was never sent; os/career/common-ground/door-release.md). Still no date. Nothing sent.
 
 ## Notes
 - Tej Lalvani has the strongest SIG chess hook but no confirmed seat (keep_old). Inside SIG this sweep: Brinkmann first, Khanna second.
-- One door per house: `devang-patel.md` holds the open first touch at Susquehanna International Group, so this file carries `blocked_by` and no date.
+- One door per house: `devang-patel.md` holds the open first touch at Susquehanna International Group, so this file carries `blocked_by` and no date. Superseded 2026-11-12: the Susquehanna International Group door is now `nicholas-brinkmann.md`.

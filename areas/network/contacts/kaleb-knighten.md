@@ -14,12 +14,12 @@ status: cold
 source: common-ground-workflow
 sourced: 2026-11-12
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: 2027-02-02
 last_touch: ""
-next_touch: ""
+next_touch: 2027-02-02
 priority: high
 pirate_overlap: false
-blocked_by: adeel-quraish.md
+blocked_by: ""
 personal_hook: "lacrosse: played collegiate lacrosse at Southwestern — https://www.southwestern.edu/live/news/17230-video-kaleb-knighten-25-reflects-on-his-journey"
 email: ""
 linkedin: ""
@@ -62,7 +62,7 @@ The junior rung at Morgan Stanley's fixed income markets floor, ten months into 
 
 Character count: 199 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
 
-**Pre-send checks:** (1) Confirm on his LinkedIn that he is still on the MS fixed income e-trading desk; if not, cut the desk clause and re-count. (2) The "I play lacrosse too" line must be true at send time (Kenneth plays). (3) Blocked by `adeel-quraish.md` (open MS markets door, first touch 2026-10-06): set a date only after that thread replies or parks.
+**Pre-send checks:** (1) Confirm on his LinkedIn that he is still on the MS fixed income e-trading desk; if not, cut the desk clause and re-count. (2) The "I play lacrosse too" line must be true at send time (Kenneth plays). (3) ~~Blocked by `adeel-quraish.md` (open MS markets door, first touch 2026-10-06): set a date only after that thread replies or parks.~~ Released 2026-11-12 under the door-release rule: send date 2027-02-02. At send time no other first touch at Morgan Stanley may be open; if one is, move this date and log why.
 
 ## Long version
 
@@ -84,6 +84,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a Morgan Stanle
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (lacrosse lane), source page re-fetched by extro. Draft written. Nothing sent.
 - 2026-11-12: note trimmed to 199 chars (free LinkedIn 200 cap); long version kept.
+- 2026-11-12: Door released under the door-release rule (os/career/common-ground/door-release.md, ratified by Kenneth 2026-11-12; staged in extro-fixes.md): `adeel-quraish.md` had its conversation (logged 2026-10-06, status active). `blocked_by` cleared; planned_first_touch and next_touch set to 2027-02-02, the next free slot after the sendable tail (6-day minimum gap, weekday, no other touch that day). Hook date check vs 2027-02-02: Southwestern piece is undated in the note and reads the same then. Pass. Nothing sent.
 
 ## Notes
 - Morgan Stanley house holds 9 other files; `adeel-quraish.md` (QIS trader, active) is the open markets door, so this file carries `blocked_by` and no date.

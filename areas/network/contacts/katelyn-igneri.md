@@ -13,12 +13,12 @@ status: cold
 source: common-ground-workflow
 sourced: 2026-11-12
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: 2027-03-29
 last_touch: ""
-next_touch: ""
+next_touch: 2027-03-29
 priority: medium
 pirate_overlap: false
-blocked_by: matthew-murray.md
+blocked_by: ""
 personal_hook: "lacrosse: Brown women's lacrosse, class of 2021; senior Q&A lists 'Plans after graduation: Sales and Trading at HSBC in NYC' https://brownbears.com/news/2021/5/10/womens-lacrosse-bruno-catch-up-katelyn-igneri-womens-lacrosse.aspx"
 email: ""
 linkedin: ""
@@ -60,7 +60,7 @@ A five-year HSBC S&T junior who went straight from a varsity lacrosse team to th
 
 Character count: 193 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
 
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at HSBC; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `matthew-murray.md` (the open HSBC door): set a date only after that thread replies or parks.
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at HSBC; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) ~~Blocked by `matthew-murray.md` (the open HSBC door): set a date only after that thread replies or parks.~~ Door swap 2026-11-12: `matthew-murray.md` was never sent, and Kenneth picked the shared-interest person, so this file is now the HSBC door. Send date 2027-03-29. At send time no other first touch at HSBC may be open; if one is, move this date and log why.
 
 ## Long version
 
@@ -82,6 +82,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a HSBC sophomor
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (lacrosse lane); source page and BrokerCheck CRD 7384220 retrieved by extro. Draft written. Nothing sent.
 - 2026-11-12: note trimmed to 193 chars (free LinkedIn 200 cap); long version kept.
+- 2026-11-12: Became the HSBC door under the door swap (Kenneth 2026-11-12: the shared-interest person goes first where the door was never sent; os/career/common-ground/door-release.md): `matthew-murray.md` was planned 2026-10-28 and never sent. `blocked_by` cleared; planned_first_touch and next_touch set to 2027-03-29, the next free slot after the sendable tail (6-day minimum gap, weekday, no other touch that day). Hook date check vs 2027-03-29: Brown's 2021 senior Q&A is cited in the past tense. Pass. Nothing sent.
 
 ## Notes
-- One door per house: `matthew-murray.md` holds the open first touch at HSBC, so this file carries `blocked_by` and no date.
+- One door per house: `matthew-murray.md` holds the open first touch at HSBC, so this file carries `blocked_by` and no date. Superseded 2026-11-12: this file is now the HSBC door; dated 2027-03-29.

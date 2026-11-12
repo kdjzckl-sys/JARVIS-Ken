@@ -10,7 +10,7 @@ role: "Registered with Merrill Lynch, Pierce, Fenner & Smith, New York, since 20
 firm: "Bank of America (Merrill Lynch)"
 how_met: cold
 how_kenneth_knows: ""
-status: cold
+status: dropped
 source: common-ground-workflow
 sourced: 2026-11-12
 first_touch: ""
@@ -19,7 +19,7 @@ last_touch: ""
 next_touch: ""
 priority: low
 pirate_overlap: false
-blocked_by: sarah-kouch.md
+blocked_by: ""
 personal_hook: "lacrosse: Penn State lacrosse alum '92; listed as \"Sean O'Brien '92 (Bank of America Merrill Lynch)\" at Penn State men's lacrosse's 2024 career information day in New York https://gopsusports.com/news/2024/12/6/mens-lacrosse-players-travel-to-new-york-city-for-annual-career-information-day"
 email: ""
 linkedin: ""
@@ -34,7 +34,7 @@ source_urls:
 
 # Sean O'Brien
 
-## Gate fields: five recorded, current seat contested (markets vs wealth)
+## Gate fields: five recorded, current seat contested (markets vs wealth), closed 2026-11-12: wealth seat
 
 | Field | Value | Source |
 |---|---|---|
@@ -47,7 +47,7 @@ source_urls:
 ## Why this person matters
 A thirty-year markets career (NYSE specialist, Banc of America Specialist, GETCO, then Merrill with trader licenses) and a Penn State lacrosse alum who already spends time briefing college players on finance careers, so the ask fits what he does. The open question is his seat today: the 2021 Series 65 and adviser registration, plus the wealth-management session at the 2024 event, could mean he now sits in Merrill wealth management. That is the same pattern that closed joshua-sheng.md, so the LinkedIn check below decides whether this stays an S&T door.
 
-## Draft — first touch (LinkedIn connection note)
+## Draft — first touch (LinkedIn connection note), RETIRED 2026-11-12: wealth seat, do not send
 
 **Channel:** LinkedIn connection note.
 
@@ -83,6 +83,7 @@ Character count: 159. Park after that. Re-open no earlier than 2027-03-01, and o
 ## Touchpoints
 - 2026-11-12: Filed from os/career/common-ground/extro-fixes.md item 4 (OUTCRY found the second fact: CRD 2157067 entered the industry 1994, two years after the Penn State '92 class). extro re-retrieved the source page and BrokerCheck CRD 2157067 the same day and found the Series 65 / adviser registration and the wealth-management session, recorded above as a seat caveat. Draft written. Nothing sent.
 - 2026-11-12: note trimmed to 199 chars (free LinkedIn 200 cap); long version kept.
+- 2026-11-12: Closed, status dropped. Reason: wealth-management seat, not S&T. BrokerCheck CRD 2157067 holds an active investment-adviser registration at Merrill since 2021-06-17 (Series 65 passed 2021-06-16), and the Penn State source lists him on the Wealth Management & Private Banking session: the joshua-sheng.md pattern. OUTCRY's audit (extro-fixes.md item 5) agrees with extro's re-check. Draft retired, `blocked_by` cleared (he is out of the Bank of America queue, not because a door opened), file kept. Reopen only if a dated public bio or his LinkedIn shows a markets desk. Nothing sent.
 
 ## Notes
 - COMMON NAME. A BrokerCheck name search (2026-11-12) returns 27 Sean O'Brien / OBrien records; CRD 2157067 is the only one currently at Merrill Lynch. A second Sean Thomas O'Brien (CRD 4338565, FEF Distributors, Sausalito CA / Gaithersburg MD) is NOT him. The Penn State '92 match on LinkedIn is what ties the source page to this CRD.

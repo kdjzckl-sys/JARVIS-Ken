@@ -18,7 +18,7 @@ last_touch: ""
 next_touch: ""
 priority: medium
 pirate_overlap: false
-blocked_by: izaac-brook.md
+blocked_by: brendan-krebs.md
 personal_hook: "lacrosse: Gettysburg lacrosse co-captain and All-American defenseman (1989, 1990), Gettysburg Athletic Hall of Fame 2009; coached lacrosse 11 years and co-founded the Alcatraz Outlaws travel program https://bouldercrest.org/person/braden-edwards/"
 email: ""
 linkedin: ""
@@ -60,7 +60,7 @@ An equity S&T MD who has spent years coaching young lacrosse players: the most n
 
 Character count: 193 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
 
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at RBC Capital Markets; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `izaac-brook.md` (the open RBC Capital Markets door): set a date only after that thread replies or parks.
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at RBC Capital Markets; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `brendan-krebs.md` (re-pointed 2026-11-12 from `izaac-brook.md`, which was the open RBC Capital Markets door): set a date only after that thread replies or parks.
 
 ## Long version
 
@@ -82,7 +82,8 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a RBC Capital M
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (lacrosse lane); source page and BrokerCheck CRD 3214754 retrieved by extro. Draft written. Nothing sent.
 - 2026-11-12: note trimmed to 193 chars (free LinkedIn 200 cap); long version kept.
+- 2026-11-12: `blocked_by` re-pointed from `izaac-brook.md` to `brendan-krebs.md` (the new RBC Capital Markets door) under the door swap (Kenneth 2026-11-12: the shared-interest person goes first where the door was never sent; os/career/common-ground/door-release.md). Still no date. Nothing sent.
 
 ## Notes
 - San Francisco office per BrokerCheck; any call time is Pacific.
-- One door per house: `izaac-brook.md` holds the open first touch at RBC Capital Markets, so this file carries `blocked_by` and no date.
+- One door per house: `izaac-brook.md` holds the open first touch at RBC Capital Markets, so this file carries `blocked_by` and no date. Superseded 2026-11-12: the RBC Capital Markets door is now `brendan-krebs.md`.

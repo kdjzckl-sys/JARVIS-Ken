@@ -18,7 +18,7 @@ last_touch: ""
 next_touch: ""
 priority: low
 pirate_overlap: false
-blocked_by: sarah-hart.md
+blocked_by: asuka-nakamura.md
 personal_hook: "chess: played board 3 for the JPMC team led by NM Asuka Nakamura in the NYC Corporate Chess League (2023) https://www.chess.com/blog/Alisa_Melekhina/nyc-corporate-chess-league-returns-as-deutsche-bank-prevails-in-mega-summer-knock-out-championships"
 email: ""
 linkedin: ""
@@ -60,7 +60,7 @@ Second JPM chess name. Queued behind Nakamura inside the house as well as behind
 
 Character count: 195 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
 
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at JPMorgan Chase; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `sarah-hart.md` (the open JPMorgan Chase door): set a date only after that thread replies or parks.
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at JPMorgan Chase; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `asuka-nakamura.md` (re-pointed 2026-11-12 from `sarah-hart.md`, which was the open JPMorgan Chase door): set a date only after that thread replies or parks.
 
 ## Long version
 
@@ -82,7 +82,8 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a JPMorgan Chas
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (chess lane); source page and BrokerCheck CRD 4461247 retrieved by extro. Draft written. Nothing sent.
 - 2026-11-12: note trimmed to 195 chars (free LinkedIn 200 cap); long version kept.
+- 2026-11-12: `blocked_by` re-pointed from `sarah-hart.md` to `asuka-nakamura.md` (the new JPMorgan Chase door) under the door-release rule (os/career/common-ground/door-release.md, ratified by Kenneth 2026-11-12; staged in extro-fixes.md). Still no date. Nothing sent.
 
 ## Notes
 - Second in the JPM chess queue after asuka-nakamura.md.
-- One door per house: `sarah-hart.md` holds the open first touch at JPMorgan Chase, so this file carries `blocked_by` and no date.
+- One door per house: `sarah-hart.md` holds the open first touch at JPMorgan Chase, so this file carries `blocked_by` and no date. Superseded 2026-11-12: the JPMorgan Chase door is now `asuka-nakamura.md`.

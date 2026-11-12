@@ -13,12 +13,12 @@ status: cold
 source: common-ground-workflow
 sourced: 2026-11-12
 first_touch: ""
-planned_first_touch: ""
+planned_first_touch: 2027-03-01
 last_touch: ""
-next_touch: ""
+next_touch: 2027-03-01
 priority: medium
 pirate_overlap: false
-blocked_by: sarah-hart.md
+blocked_by: ""
 personal_hook: "chess: NM; JPMorgan Chase team captain in the NYC Corporate Chess League (2023) and one of three JPMC players with 9.5+ points in the 2026 NACCL https://www.chess.com/blog/charlottechesscenter/the-naccl-playoff-chase-intensifies-week-4-recap"
 email: ""
 linkedin: ""
@@ -60,16 +60,16 @@ JPMorgan's long-time chess captain, 18 years in the industry with a supervisory 
 
 Character count: 198 (len(), no em dashes). Fits the free LinkedIn 200-char note limit.
 
-**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at JPMorgan Chase; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) Blocked by `sarah-hart.md` (the open JPMorgan Chase door): set a date only after that thread replies or parks.
+**Prerequisites:** (1) Confirm on LinkedIn that this is the same person and that they are still at JPMorgan Chase; if not, stop and log it. (2) The shared-interest line from Kenneth's side must be true at send time. (3) ~~Blocked by `sarah-hart.md` (the open JPMorgan Chase door): set a date only after that thread replies or parks.~~ Released 2026-11-12 under the door-release rule: send date 2027-03-01. At send time no other first touch at JPMorgan Chase may be open; if one is, move this date and log why.
 
 ## Long version
 
 The original 2026-11-12 note, kept verbatim from before the free-account trim. Send it as a DM once they accept the invite (messages to connections have no 200-character limit).
 
-> Hi Asuka, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I saw you lead JPMorgan Chase's team in the corporate chess leagues, including this year's NACCL; I was a two-time high-school chess champion. Would you have 10 minutes for a call?
+> Hi Asuka, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I saw you lead JPMorgan Chase's team in the corporate chess leagues, including the 2026 NACCL; I was a two-time high-school chess champion. Would you have 10 minutes for a call?
 > Best, Kenneth
 
-Length: 291 characters (len()).
+Length: 288 characters (len()).
 
 ## Follow-up trigger
 14 days after the note is accepted with no reply, send one DM, then stop:
@@ -82,6 +82,7 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a JPMorgan Chas
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (chess lane); source page and BrokerCheck CRD 5571584 retrieved by extro. Draft written. Nothing sent.
 - 2026-11-12: note trimmed to 198 chars (free LinkedIn 200 cap); long version kept.
+- 2026-11-12: Door released under the door-release rule (os/career/common-ground/door-release.md, ratified by Kenneth 2026-11-12; staged in extro-fixes.md): `sarah-hart.md` had its conversation (call held, logged 2026-10-07). `blocked_by` cleared; planned_first_touch and next_touch set to 2027-03-01, the next free slot after the sendable tail (6-day minimum gap, weekday, no other touch that day). Hook date check vs 2027-03-01: short note is undated; long version "this year's NACCL" changed to "the 2026 NACCL" and recounted. Nothing sent.
 
 ## Notes
-- One door per house: `sarah-hart.md` holds the open first touch at JPMorgan Chase, so this file carries `blocked_by` and no date.
+- One door per house: `sarah-hart.md` holds the open first touch at JPMorgan Chase, so this file carries `blocked_by` and no date. Superseded 2026-11-12: released under the door-release rule; dated 2027-03-01.
