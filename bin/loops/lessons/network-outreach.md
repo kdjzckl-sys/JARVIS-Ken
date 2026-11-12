@@ -1,6 +1,6 @@
 # Lessons
 
-<!-- reflect-artifact: 2026-09-04-daily-networking-pass.md|14737|20260906010100 -->
+<!-- reflect-artifact: 2026-09-05-daily-networking-pass.md|21133|20260906010100 -->
 ## Lessons (newest first)
 - [les-00098] helpful=0 harmful=0 seen=2026-11-12 [2026-11-12] Every new draft in a brief must carry a deterministic, per-draft "Prerequisites" line, and any send-time check Kenneth must do by hand (e.g., "confirm 'MacKay Shields' on the profile before sending") must be named there, so the draft can't ship against an unverified profile fact.
 - [les-00097] helpful=0 harmful=0 seen=2026-11-11 [2026-11-11] A draft that makes a first-person claim Kenneth must satisfy (e.g., "reading Academy's macro notes") must carry a named pre-send honesty condition, with the specific action and deadline, and must forbid asserting any Kenneth-side fact the CRM does not record (age, customers, revenue). Evidence: the Tchir draft says "reading Academy's macro notes", with the condition "read at least two before 2026-10-26, or cut the clause and re-count". The Rabe draft says "roughly where I'm standing" and bars stating his age because the CRM does not record it. The Van Ter Sluis draft asserts no customer, contract, revenue or case study, and its follow-up DM is gated on the write-up existing first.
