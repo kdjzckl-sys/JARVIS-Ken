@@ -82,7 +82,12 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         "-Only",
         slug, // literal argv entry — validated kebab token, never a shell string
       ],
-      { cwd: repo, detached: true, stdio: "ignore", windowsHide: true, shell: false },
+      // NOT detached. On Windows `detached` = DETACHED_PROCESS (no console), and when the cockpit was
+      // started from a Claude session a console child launched that way never runs: powershell exits 0
+      // having done nothing, cmd exits 1 (measured 2026-11-12 by JARVIS and ANVIL; a detached node
+      // child is fine). So "run now" was a silent no-op. A plain child still outlives this request
+      // and a server restart: Stop-Process kills one pid, never the tree.
+      { cwd: repo, stdio: "ignore", windowsHide: true, shell: false },
     );
     child.unref(); // let it outlive this request
   } catch (e) {
