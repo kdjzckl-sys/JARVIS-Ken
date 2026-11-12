@@ -25,7 +25,7 @@ crm_link: ""
 packet: drafted
 cv_variant: "S&T"
 sourced: 2026-08-08
-last_verified: 2026-11-04
+last_verified: 2026-11-12
 applied: ""
 revisit: ""
 program: insight
@@ -176,3 +176,4 @@ None in the CRM. A grep of `areas/network/contacts/` and `areas/network/alumni/`
 - 2026-11-05 08:30 hunter daily: Re-verified: jobs.standardchartered.com req 63952 returns 200, title "Spring Insight Programme 2027 - US", unpaid workshop line present. Close 2026-11-15 (Posting End Date 15/11/2026) holds. closes 2026-11-15.
 - 2026-11-06 - Re-verified first-party: 'Posting Start Date: 16/10/2026 Posting End Date: 15/11/2026', req 63952, New York. 9 days.
 - 2026-11-06 - GPA wording aligned to the PDF ('Expected GPA: 3.8 / 4.0'): every packet '3.8' now reads 'expected'. No other text changed.
+- 2026-11-12 — 13:45 deadline re-verify (https://jobs.standardchartered.com/job/Spring-Insight-Programme-2027-US/63952-en_GB): HTTP 200, 'Requisition Number: 63952', 'Apply now' present, verbatim 'Posting Start Date: 16/10/2026 Posting End Date: 15/11/2026'; 'Sophomore students'. Close unchanged at 2026-11-15 (Sunday); last safe evening Sat 11-14.

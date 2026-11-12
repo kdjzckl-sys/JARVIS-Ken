@@ -5,7 +5,7 @@ crm: st
 crm_secondary: []
 tier: md
 entry: sourced
-role: "Trader (Series 57), Jefferies LLC, New York (BrokerCheck); title not stated"
+role: "Equity trader with supervisory licenses (Series 7, 24, 55, 57, 63), Jefferies LLC, New York, since 2008-04-18, no earlier firm (BrokerCheck CRD 5503994); title not stated"
 firm: "Jefferies"
 how_met: cold
 how_kenneth_knows: ""
@@ -44,7 +44,7 @@ source_urls:
 | Source URL | https://friars.com/news/2019/1/14/mens-lacrosse-friar-lacrosse-travels-to-nyc-for-networking-day | retrieved 2026-11-12 |
 
 ## Why this person matters
-A Jefferies trader who already hosts lacrosse players on the floor, so the ask fits what he does. Very common name: identity must be matched before any touch.
+A Jefferies trader who already hosts lacrosse players on the floor, so the ask fits what he does. Common name, identity cleared 2026-11-12: Providence 2019 places a Brian McCarthy '00 on the Jefferies floor, and CRD 5503994 is the only Brian McCarthy registered at Jefferies.
 
 ## Draft — first touch (LinkedIn connection note)
 
@@ -72,7 +72,9 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a Jefferies sop
 
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (lacrosse lane); source page and BrokerCheck CRD 5503994 retrieved by extro. Draft written. Nothing sent.
+- 2026-11-12: Common-name prerequisite cleared (OUTCRY, extro-fixes.md item 2; re-checked by extro on BrokerCheck the same day). Second fact: Providence 2019-01-14 names him a host on the Jefferies trading floor, and CRD 5503994 is the only Brian McCarthy registered at Jefferies (the other close match, CRD 1374446, is an RBC wealth rep in Danvers MA). Only the standard LinkedIn same-person check remains. Nothing sent.
 
 ## Notes
-- COMMON NAME. BrokerCheck has one exact record at Jefferies; match Providence '00 on LinkedIn before sending. Matt Pymm (keep_old, no seat) is the other Jefferies lacrosse name.
+- Identity: common name, CLEARED 2026-11-12 (see Touchpoints). The "match Providence '00 on LinkedIn before sending" prerequisite is retired; Prerequisites (1), the normal LinkedIn same-person check, still applies. Matt Pymm (keep_old, no seat) is the other Jefferies lacrosse name.
+- Never use the 1999-2000 Providence "MAAC Goaltender of the Week" pages in a message. Likely him, but no page states it is the same person.
 - One door per house: `john-rohe.md` holds the open first touch at Jefferies, so this file carries `blocked_by` and no date.

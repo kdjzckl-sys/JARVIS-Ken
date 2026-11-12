@@ -17,7 +17,7 @@ closes: 2026-11-15
 date_confidence: stated
 score: 90
 score_note: "RAISED 87 -> 90 on 2026-09-10. Eligibility 35/35, up from 32 - the graduation window is no longer inferred from the 2027 requisition, it is QUOTED from the live 2028 one and contains his May 2029. Career vector 20/20 - the only pure Sales and Trading seat on the board at a firm he would actually want, and S&T is the literal compass north star. Edge fit 15/25 - S&T intern recruiting selects on markets fluency, mental math and story; founder is a talking point, not a qualification. Timing 10/10, logistics 10/10 (NYC). HIGHEST-SCORING DATED OPEN ROLE ON THE BOARD."
-apply_url: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
+apply_url: https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
 source_urls:
   - https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/xf-99abffff1473/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB
   - https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-ext/brand-6/xf-a28300251ee1/candidate/jobboard/vacancy/2/adv/
@@ -34,7 +34,7 @@ reviewed: 2026-10-27
 sourced: 2026-09-08
 applied: ""
 revisit: ""
-last_verified: 2026-11-08
+last_verified: 2026-11-12
 ---
 
 # Evercore ISI — Equities: Sales & Trading Summer Intern Program (2028 cycle)
@@ -448,3 +448,4 @@ itself flags as imprecise, and `nayeem-azan.md` mentions it about a **different 
 - 2026-11-07 07:09 hunter daily: cut the short-answer sentence citing the Stillman Exchange (true in content.py, but NOT printed on the S&T PDF this packet attaches; same defect the 10-27 v2 note removed from the letter). Nothing added.
 - 2026-11-07 15:46 hunter re-fire claims scan (pdftotext of the attached `S&T (Evercore ISI).pdf`, plus the generic S&T page): the 07:09 cut missed five more Stillman Exchange claims. Neither PDF prints them. All five are now cut, in the role file and in the queue copy: the 09-12 one-liner's 'and a weekly macro and policy column'; the 'Staff Writer, Stillman Exchange' bullet; 'and a column every week' in the sales-or-trading answer; the market-view answer now builds off the Hall Street Fund healthcare coverage instead of 'the beat you already write on for the Stillman Exchange'; and 'I have a weekly macro and policy column' in the sophomore answer. Nothing was added. WOW Brand '$3M+ in payment processing' checked: it's printed on the tailored PDF. Close is unchanged at 2026-11-15 (re-read 07:09 today).
 - 2026-11-08 hunter scan: re-verified first-party, tal.net opp 3260 rendered (no bot wall). Verbatim: 'Applications open September 9, 2026, and close November 15, 2026'; 'Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029'; 'Expected Base Salary Range: $115,000 - $115,000'; 'Students may submit a maximum of two applications'. Deadline unchanged, eligible yes, gate pass. 7 days. `revisit` cleared: the check it was set for is done; nothing left to revisit before the close. Packet text untouched this pass.
+- 2026-11-12 — 13:45 deadline re-verify: the stored apply_url (carrying session token xf-99abffff1473) now redirects to https://evercore.tal.net/vx/lang-en-GB/mobile-0/appcentre-1/brand-6/candidate/so/pm/1/pl/2/opp/3260-2028-Equities-Sales-Trading-Summer-Intern-Program-New-York/en-GB (HTTP 200, rendered first try, no bot wall). SAME POSTING: opp 3260, same title, same graduation window ('Pursuing an undergraduate degree with a graduation date between December 2028 and June 2029'), Apply form present (opp/3260/apply). The token was a stale session key, not a new requisition. apply_url updated to the tokenless canonical URL. Verbatim: 'Applications open September 9, 2026, and close November 15, 2026'; 'Applications will not be reviewed on a rolling basis.' Close unchanged.

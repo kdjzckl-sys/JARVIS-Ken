@@ -5,7 +5,7 @@ crm: st
 crm_secondary: []
 tier: analyst
 entry: sourced
-role: "Registered rep (Series 7), RBC Capital Markets, New York (BrokerCheck, since 2025-12-24); listed as Analyst in Jan 2024; desk not stated"
+role: "Registered rep (Series 7 + 63), RBC Capital Markets, New York (BrokerCheck CRD 7609861, since 2025-12-24); listed as Analyst and Professional PLL Player in Jan 2024; desk not stated"
 firm: "RBC Capital Markets"
 how_met: cold
 how_kenneth_knows: ""
@@ -39,7 +39,7 @@ source_urls:
 |---|---|---|
 | Full name | Brendan Krebs | https://brokercheck.finra.org/individual/summary/7609861 |
 | Current firm | RBC Capital Markets | BrokerCheck CRD 7609861 (retrieved 2026-11-12) |
-| Current seat | Series 7 (top-off) at RBC Capital Markets, LLC, New York, since 2025-12-24 (BrokerCheck CRD 7609861, Brendan Luke Krebs); Manhattan College 2024 list: "Analyst - RBC Capital Markets" | BrokerCheck + source page |
+| Current seat | Series 7 + 63 at RBC Capital Markets, LLC, New York, since 2025-12-24 (BrokerCheck CRD 7609861, Brendan Luke Krebs); Manhattan College 2024 list: "Analyst - RBC Capital Markets & Professional PLL Player" | BrokerCheck + source page |
 | Why-them | Shared interest (lacrosse): Manhattan College lacrosse class of 2021, listed for the Jaspers' 2024 Alumni Networking Night as "Analyst - RBC Capital Markets & Professional PLL Player" | https://gojaspers.com/news/2024/1/11/mens-lacrosse-hosts-alumni-networking-night |
 | Source URL | https://gojaspers.com/news/2024/1/11/mens-lacrosse-hosts-alumni-networking-night | retrieved 2026-11-12 |
 
@@ -53,7 +53,7 @@ The junior rung at RBC Capital Markets and a pro lacrosse player. His new Series
 **Evidence:**
 
 - interest — Manhattan College lacrosse class of 2021, listed for the Jaspers' 2024 Alumni Networking Night as "Analyst - RBC Capital Markets & Professional PLL Player" — https://gojaspers.com/news/2024/1/11/mens-lacrosse-hosts-alumni-networking-night (retrieved 2026-11-12)
-- firm — Series 7 (top-off) at RBC Capital Markets, LLC, New York, since 2025-12-24 (BrokerCheck CRD 7609861, Brendan Luke Krebs); Manhattan College 2024 list: "Analyst - RBC Capital Markets" — https://brokercheck.finra.org/individual/summary/7609861 (retrieved 2026-11-12)
+- firm — Series 7 + 63 at RBC Capital Markets, LLC, New York, since 2025-12-24 (BrokerCheck CRD 7609861, Brendan Luke Krebs); Manhattan College 2024 list: "Analyst - RBC Capital Markets" — https://brokercheck.finra.org/individual/summary/7609861 (retrieved 2026-11-12)
 
 > Hi Brendan, I'm Kenneth Lionel, a Mathematical Finance sophomore at Seton Hall recruiting for S&T. I saw Manhattan's alumni night list you as an RBC Capital Markets analyst and PLL player; I play lacrosse too. Would you have 10 minutes for a call?
 > Best, Kenneth
@@ -72,7 +72,9 @@ Park after that. Re-open no earlier than 2027-03-01, and only on a RBC Capital M
 
 ## Touchpoints
 - 2026-11-12: Sourced by the common-ground workflow (lacrosse lane); source page and BrokerCheck CRD 7609861 retrieved by extro. Draft written. Nothing sent.
+- 2026-11-12: CRD and pro-lacrosse fact recorded (OUTCRY, extro-fixes.md item 3; re-checked by extro on BrokerCheck the same day). He is CRD 7609861: RBC Capital Markets NY, Series 7 + 63, registered 2025-12-24. CRD 3204375 is a different man (RBC, Boston/Hartford/Wakefield, adviser-registered). The 2024 Manhattan College source lists "2021: Analyst - RBC Capital Markets & Professional PLL Player". The draft already names the PLL fact, so it was left unchanged. blocked_by unchanged. Nothing sent.
 
 ## Notes
-- Identity: two Brendan Krebs records at RBC on BrokerCheck. CRD 3204375 (Boston/Hartford, older) is NOT him; CRD 7609861 (New York, 2025) fits a 2021 grad. Confirm on LinkedIn before sending. The draft must not say S&T: the desk is unknown.
+- Identity: two Brendan Krebs records at RBC on BrokerCheck. CRD 3204375 (Boston/Hartford, older; OUTCRY: RBC wealth, in industry since 2000) is NOT him; CRD 7609861 (New York, Series 7 + 63, 2025-12-24) is the analyst. Confirm on LinkedIn before sending. The draft must not say S&T: the desk is unknown.
+- Possible RBC door ahead of izaac-brook.md: near-peer, pro lacrosse. Kenneth's call.
 - One door per house: `izaac-brook.md` holds the open first touch at RBC Capital Markets, so this file carries `blocked_by` and no date.

@@ -27,7 +27,7 @@ sourced: 2026-10-12
 applied: ""
 revisit: "2026-11-15"
 resume_as_of: 2026-11-04
-last_verified: 2026-11-04
+last_verified: 2026-11-12
 ---
 
 # Fox Corporation — Summer 2027 Internship Program, Ad Sales
@@ -146,3 +146,4 @@ talent" as a top-candidate trait. Answer from what you actually watch.
 - 2026-11-04 23:50 hunter claims sweep: packet cites a 3.9 GPA (1x); every resume variant now prints 'Expected GPA: 3.8 / 4.0' (Kenneth 11-04). drafted -> drafted-stale until the GPA line is rebuilt.
 - 2026-11-05 08:20 hunter daily: GPA rebuilt 3.9 -> 3.8 (1 packet lines) to match every regenerated PDF ("Expected GPA: 3.8 / 4.0", bin/resume/content.py line 17). packet -> drafted, resume_as_of 2026-11-04. cv_route claims clean for this file.
 - 2026-11-05 08:30 hunter daily: Re-verified first-party: foxcareers R50034000 "Deadline: January 10, 2027". 66 days remaining.
+- 2026-11-12 — deadline re-verify (https://www.foxcareers.com/Search/JobDetail/R50034000/summer-2027-fox-corporation-internship-program-ad-sales-fox-corporation?pageLanguage=en-US): HTTP 200, 'Apply Now' live, 'Job Posting Date: September 28, 2026', verbatim 'General Application Deadline: Sunday, January 10, 2027'; 'Current class standing of sophomore, (second-year college student) or above'; '$20.00 per hour'. Unchanged, 59 days.

@@ -26,8 +26,8 @@ ats: "pass (2026-10-27)"
 reviewed: 2026-10-27
 sourced: 2026-08-09
 applied: ""
-revisit: 2026-11-10
-last_verified: 2026-11-04
+revisit: 2026-11-19
+last_verified: 2026-11-12
 ---
 
 # Thrive Capital — Thrive Capital Summer Fellowship
@@ -173,3 +173,4 @@ Name · `lionelke@shu.edu` · 917-703-1115 · Seton Hall University · Mathemati
 - 2026-11-04 hunter-daily: Re-read first-party: 'Application Deadline December 11, 2026', interviews begin January 2027. 37 days.
 - 2026-11-05 08:30 hunter daily: Re-verified first-party: fellows.thrivecap.com "Deadline ... December 11, 2026". 36 days remaining.
 - 2026-11-06 - Re-verified first-party: 'Application Deadline December 11, 2026', 'Interviews Begin January 2027'. 35 days. Deferred above the cap behind five closes inside 10 days.
+- 2026-11-12 — overdue revisit (due 11-10) done (https://fellows.thrivecap.com/): HTTP 200, title 'Thrive Capital Summer Fellowship 2027', Apply button live, verbatim 'Application Deadline December 11, 2026', 'Interviews Begin January 2027', 'Fellows Selected February 2027'. Unchanged, 29 days. revisit 2026-11-10 -> 2026-11-19 (weekly re-verify until inside 14 days, then daily passes carry it).

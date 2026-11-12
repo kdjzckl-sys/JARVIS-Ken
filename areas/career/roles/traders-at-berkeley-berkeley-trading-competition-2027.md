@@ -54,3 +54,4 @@ None. Application is a Google Form; its fields were not read (no account, no aut
 
 ## Log
 - 2026-11-08 - Sourced and verified first-party (traders.studentorg.berkeley.edu/competition/ HTTP 200, text read twice). Deadline, dates, eligibility, travel/accommodation, individual format, prize pool and partner list recorded verbatim above. Form not opened. Gate: PASS. Status open, packet pending.
+- 2026-11-12 — deadline re-verify on the public page (apply link is a login-walled Google Form, not opened): https://traders.studentorg.berkeley.edu/competition/ HTTP 200, verbatim 'Applications for BTC 2027 are open. Apply by December 6, 2026 at 11:59 PM PST.' and FAQ 'Applications for BTC 2027 are open through December 6, 2026 at 11:59 PM PST.' Unchanged, 24 days. Clock is Pacific (11:59 PM PST = 2:59 AM ET Dec 7); 12-06 stays the bar.

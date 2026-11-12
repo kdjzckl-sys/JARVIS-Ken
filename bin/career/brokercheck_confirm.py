@@ -6,7 +6,8 @@
 
 Verdicts (written to the store's status/seat/note):
   confirmed     an exact-name BrokerCheck record is currently registered at the stored firm (seat = registration type)
-  held          confirmed at the firm, but the registration is IB (Series 79) or research only: not an S&T seat
+  held          confirmed at the firm, but the registration is IB (Series 79) or research only, or carries a wealth
+                signal (active investment-adviser registration or Series 65/66): not an S&T seat until a bio says so
   confirm_seat  no record (quants and tech staff often aren't registered: absence is NOT evidence of a move),
                 or the name is ambiguous. A possible move is written to `note`, never applied automatically.
 """
@@ -79,9 +80,16 @@ def check(lead):
         ex = exams(s["ind_source_id"])
         seat = next((label for code, label in SEAT if code in ex), "registered (no product exam listed)")
         st = "held" if (("79" in ex or "86" in ex or "87" in ex) and "57" not in ex and "7" not in ex) else "confirmed"
+        # Wealth signal (2026-11-12, Sheng + O'Brien slipped through as "confirmed"): an active investment-adviser
+        # registration or a Series 65/66 means a wealth/advisory seat at a wirehouse branch, whatever 7/57 history
+        # sits beside it. Held until a dated public bio shows a markets desk.
+        wealth = s.get("ind_ia_scope") == "Active" or "65" in ex or "66" in ex
+        if wealth:
+            st, seat = "held", "investment-adviser rep / wealth (IA %s, exams %s)" % (s.get("ind_ia_scope", "?"), "+".join(e for e in ex if e in ("65", "66")) or "none")
         return {"verdict": st, "seat": "%s at %s, %s (BrokerCheck, in industry since %s)" % (
                     seat, emp.get("firm_name", "").title(), (emp.get("branch_city") or "").title(), s.get("ind_industry_cal_date", "")[:4]),
-                "note": "BrokerCheck CRD %s; exams %s" % (s["ind_source_id"], ",".join(ex) or "none"),
+                "note": "BrokerCheck CRD %s; exams %s%s" % (s["ind_source_id"], ",".join(ex) or "none",
+                        "; WEALTH SIGNAL: IA-registered or Series 65/66, a markets seat needs a dated public bio" if wealth else ""),
                 "source_url": None, "crd": s["ind_source_id"]}
     if len(at) > 1:
         return {"verdict": "confirm_seat", "note": "BrokerCheck: %d people with this name at the firm, ambiguous" % len(at)}
