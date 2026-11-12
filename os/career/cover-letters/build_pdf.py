@@ -13,7 +13,7 @@ rasterized to a PNG next to the scratch output so a person can LOOK at it, becau
 miss layout defects (see the resume-variant lessons). Previews land in resume-2026-08/previews/.
 """
 import re, sys, shutil, datetime, pathlib
-import fitz  # PyMuPDF
+import pymupdf as fitz
 
 REPO = pathlib.Path(__file__).resolve().parents[3]
 OUTDIR = pathlib.Path.home() / "Downloads" / "resume-2026-08"
