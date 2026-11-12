@@ -177,3 +177,4 @@ Three tactics from Spotter 10-26 FDE wave decode, to be woven into the next Auct
 2. **"We don't do pilots"** — frame the first 30-day engagement as the pilot that goes live, pre-empting the POC objection. Modeled on Microsoft Frontier positioning.
 3. **Knowledge-handoff deliverable** — "Operations Handoff Package" as a scope add-on: per-agent runbook + 60-min walkthrough. Pre-empts vendor-dependency objection. Sureflow and peers don't publish one.
 These are positioning/copy tasks for Aston, not research tasks for Mercedes.
+Conroy kill check 2026-11-17: if Kenneth provides client name + written spec by then, prep national UCC-led re-spec. No spec by 11-17 = record as quoted-unspecified, stop building. [chairman 2026-11-12]

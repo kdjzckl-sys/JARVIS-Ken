@@ -450,3 +450,10 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-12 10:31] pirate ran — JARVIS/wiki/raw/agents/pirate/2026-11-12-pirate-alumni.md (turns=40, cost=$2.9924)
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-12)
+[2026-11-12T11:08:22] [P1] chairman escalation — self: Gym 21d+ unconfirmed — 3+ consecutive weeks against 4x/wk non-negotiable. Outranks every business gap.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md
+[2026-11-12T11:08:24] [P1] chairman escalation — jarvis: 5 OSes simultaneously live-erring + clipper 327/328 errors in 7d. Fleet health P1.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md
+[2026-11-12T11:08:36] [P1] chairman escalation — auctus: Conroy kill check 2026-11-17 (5d): no client name, no written spec, no deposit. Must get all three in writing or close deal as quoted-unspecified.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md
+[2026-11-12T11:08:36] [P1] chairman escalation — auctus: Email batch: 185 messages unblocked (DMARC PASS, physical_address SET). Kenneth must run send command.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md
+[2026-11-12T11:08:36] [P1] chairman escalation — career: Dow Jones closes TOMORROW 11-13. Evercore ISI S&T (score 90) + ER + SC close 11-15. Submit today and by Sat 11-14.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md
+[2026-11-12T11:08:36] [P1] chairman escalation — alt-ego: Midas PERM LOCKOUT Day 103 + Pagani SILENT 34d. Alt. Ego content chain fully dark.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md
+[2026-11-12T11:08:36] [P2] chairman escalation — jarvis: Clipper: 327 of 328 runs erroring in 7d. UNMAPPED: reel-studio-judge/anvil-probe/app-bridge.  Brief: JARVIS/wiki/raw/agents/chairman/2026-11-12-executive-brief.md
