@@ -6,6 +6,22 @@ require_checklist: true
 status: active
 review: weekly
 
+## Status note (2026-11-12, stark, 70th pass)
+**No increment — re-verified, still blocked, unchanged from the 69th pass.** Lessons ledgers
+named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/
+stark-content.md`) still do not exist at those paths — `ls bin/loops/lessons/` lists the same 22
+files, neither name among them. Checklist grep (`^- \[[ x]\]`) confirms the same single unchecked
+item — `Postgres parity for new workspaces` (line 1494), 14/15 checked. `mcp__neon__list_projects
+(search: "wall-street")` → zero results, still no Neon project to run migration 0008 against.
+Worktree (`wso-worktree-stark`) confirmed clean (`git status --short` empty) on
+`feat/accounts-connectors` @ `689c13b` (unchanged since the 50th pass's R2 commit) — no
+concurrent writer. Session opened under a handoff pulse warning (2652MB free, floor 1500, commit
+94%, battery 46%) instructing no subagents/workflows/renders until it clears — kept verification
+to git/grep/MCP-read only, ran no build/typecheck/gate commands and started no subagents, moot
+anyway since the sole remaining checklist item has no database to migrate against. **Nothing
+moves here until Kenneth provisions a Postgres host (new Neon/Supabase project, or reuse an
+existing one) and hands over `DATABASE_URL` + `WSO_ORG_ID`.**
+
 ## Status note (2026-11-12, stark, 69th pass)
 **No increment — re-verified, still blocked, unchanged from the 68th pass.** Lessons ledgers
 named in this run's brief (`bin/loops/lessons/wall-street-os.md`, `bin/loops/lessons/
