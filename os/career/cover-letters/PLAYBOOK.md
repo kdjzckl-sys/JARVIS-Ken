@@ -28,7 +28,7 @@ S&T interviewers often read the letter during market hours, between up to ten in
 | Type | Same font and size as the attached resume (11–12pt) | Match the resume's style (Jeff Su via eFC). The resume generator uses Garamond. |
 | Salutation | Named person > "Dear [Firm] Recruiting Team," > "To Whom It May Concern:" | Career-office samples (Wharton, Vanderbilt, Kellogg) all name the addressee. salesandtrading.org accepts TWIMC for S&T. The middle option is JARVIS's call, not a source's. |
 | Contact | Name, school email and phone at the bottom | "In case the cover letter gets separated from your resume" (Wharton). |
-| File | PDF, named `Lionel, Kenneth Cover Letter - <Firm>.pdf` | Matches the existing Graham Capital file in `Downloads/resume-2026-08/`. |
+| File | PDF, named `Lionel, Kenneth Cover Letter - <Firm>.pdf` | Build it, don't hand-make it: `python os/career/cover-letters/build_pdf.py <role-slug>`. It reads the letter from the role file, uses the resume's Garamond and contact line, fits the type to one page, archives any older PDF, and writes a PNG preview to `resume-2026-08/previews/`. Look at the preview. |
 
 ---
 
@@ -142,7 +142,7 @@ Checked the draft text in `areas/career/drafts/graham-capital-summer-internship-
 2. **No salutation and no close.** The draft goes hook → sign-off with no thanks, availability or contact line.
 3. **No person named.** That's correct if he hasn't spoken to anyone at Graham. Don't add one that didn't happen.
 
-The PDF was built at 20:11. If it has already been submitted, leave it alone and apply these fixes to the next letter.
+**Fixed the same night.** On Kenneth's "redo them," every live letter was rebuilt to this file (16 rewritten in place). Three were already submitted (both Gemini roles, Kalshi), so they were left exactly as sent and tagged, because interview prep has to match what the reader saw. The rebuild caught three claims no file backs: a "carried a quota in door-to-door field sales" line (Loop Taxable), Alt. Ego "on Supabase" (it moved to Neon on 08-17, Auctor), and "in-person" Primerica appointments (Rilla). **Re-verifying claims is part of a rewrite, not a separate job.**
 
 ---
 

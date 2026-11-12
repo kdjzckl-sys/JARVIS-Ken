@@ -83,7 +83,7 @@ Labels use Kenneth's two framings. When a thesis fits neither cleanly, the label
 
 **9. Rescue equity.**
 - **For:** 93% of new CMBS distress is maturity-driven [7]. The bridge loans assumed 2021-22 rent growth [8], and the four metros are among the weakest Yardi rent forecasts [16].
-- **Against:** Pref equity behind a defaulted sponsor is junior capital in the weakest rent markets [16]. FACTS.md §3 records Tides' original investors being wiped out by exactly this kind of injection.
+- **Against:** Pref equity behind a defaulted sponsor is junior capital in the weakest rent markets [16]. FACTS.md §3 records a preferred-equity injection at Tides that "may wipe out" its original investors.
 
 ## What this opens or closes for the idea
 

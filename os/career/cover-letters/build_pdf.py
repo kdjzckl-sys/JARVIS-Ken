@@ -66,39 +66,56 @@ def letter_paragraphs(slug):
     return out
 
 
+REG = fitz.Font(fontfile=FONT)
+BOLD = fitz.Font(fontfile=FONT_B)
+
+
+def wrap(text, fs, width, font=REG):
+    """Greedy word wrap measured with the real font, so line breaks and spacing are exact."""
+    lines, cur = [], ""
+    for w in text.split():
+        trial = f"{cur} {w}" if cur else w
+        if font.text_length(trial, fontsize=fs) <= width:
+            cur = trial
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
 def layout(page, paras, size, draw):
     """Lay the letter out at `size`. Returns the y where the text ends, or None on overflow."""
-    lh = size * 1.22
+    lh = size * 1.25
+    width = W - 2 * MX
     y = MY
-    def box(text, fs, font, align=fitz.TEXT_ALIGN_LEFT, file=FONT):
+
+    def put(line, fs, font, fname, ffile, center=False):
         nonlocal y
-        r = fitz.Rect(MX, y, W - MX, H - MY)
-        target = page if draw else scratch_page
-        rc = target.insert_textbox(r, text, fontsize=fs, fontname=font, fontfile=file, align=align, lineheight=1.22)
-        if rc < 0:
-            return False
-        y += (r.height - rc)
-        return True
-    global scratch_page
-    scratch = fitz.open(); scratch_page = scratch.new_page(width=W, height=H)
-    ok = box("Kenneth Lionel", 17, "garab", fitz.TEXT_ALIGN_CENTER, FONT_B)
+        if draw:
+            x = (W - font.text_length(line, fontsize=fs)) / 2 if center else MX
+            page.insert_text((x, y + fs * 0.92), line, fontsize=fs, fontname=fname, fontfile=ffile)
+        y += fs * 1.25
+
+    put("Kenneth Lionel", 17, BOLD, "garab", FONT_B, center=True)
+    put(contact_line(), 10.5, REG, "gara", FONT, center=True)
     y += 2
-    ok = ok and box(contact_line(), 10.5, "gara", fitz.TEXT_ALIGN_CENTER)
-    y += 6
     if draw:
         page.draw_line(fitz.Point(MX, y), fitz.Point(W - MX, y), width=0.6)
-    y += 16
-    ok = ok and box(datetime.date.today().strftime("%B %-d, %Y") if sys.platform != "win32"
-                    else datetime.date.today().strftime("%B %#d, %Y"), size, "gara")
+    y += 18
+    today = datetime.date.today()
+    put(f"{today:%B} {today.day}, {today.year}", size, REG, "gara", FONT)
     y += lh * GAP
     for i, para in enumerate(paras):
         if para == "Kenneth Lionel" and i > 0 and paras[i - 1] in ("Sincerely,", "Best,", "Regards,"):
             y -= lh * GAP  # signature sits directly under the valediction
-        ok = ok and box(para, size, "gara")
-        if not ok:
-            scratch.close(); return None
+        for line in wrap(para, size, width):
+            put(line, size, REG, "gara", FONT)
         y += lh * GAP
-    scratch.close()
+        if y > H - MY:
+            return None
     return y
 
 
