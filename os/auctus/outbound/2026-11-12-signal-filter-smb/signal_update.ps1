@@ -17,11 +17,15 @@ if (-not $hold -and $Apply) { $hold = $drafts.Folders.Add($holdName) }
 $upd = @{}; foreach ($u in $spec.update) { $upd[$u.to.ToLower()] = $u }
 $hl = @{}; foreach ($h in $spec.hold) { $hl[$h.ToLower()] = $true }
 $items = @(); foreach ($it in $drafts.Items) { if ($it.Categories -eq 'Auctus outreach') { $items += $it } }
-$nu = 0; $nh = 0
+$nu = 0; $nh = 0; $nk = 0
+function Flat([string]$t) { return (($t -replace '\s+', ' ').Trim()) }
 foreach ($it in $items) {
   # unresolved draft recipients carry an empty .Address; the plain .To string holds the SMTP address
   $to = ([string]$it.To).Trim().Trim("'").ToLower()
   if ($upd.ContainsKey($to)) {
+    # `expect` = the line being replaced. If it's gone, Kenneth edited the draft by hand: leave it alone.
+    $exp = [string]$upd[$to].expect
+    if ($exp -and -not (Flat $it.Body).Contains((Flat $exp))) { Write-Output "skip (hand-edited): $to"; $nk++; continue }
     if ($Apply) { $it.Subject = $upd[$to].subject; $it.Body = $upd[$to].body; $it.Save() }
     $nu++
   } elseif ($hl.ContainsKey($to)) {
@@ -29,6 +33,6 @@ foreach ($it in $items) {
     $nh++
   }
 }
-Write-Output ("rewritten: $nu  moved to hold: $nh  (apply=" + [bool]$Apply + ")")
+Write-Output ("rewritten: $nu  moved to hold: $nh  skipped hand-edited: $nk  (apply=" + [bool]$Apply + ")")
 Write-Output ("Auctus drafts left in Drafts: " + (@($drafts.Items | Where-Object { $_.Categories -eq 'Auctus outreach' })).Count)
 Write-Output ("outbox: " + $ns.GetDefaultFolder(4).Items.Count)
