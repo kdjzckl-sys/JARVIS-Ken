@@ -1,0 +1,243 @@
+# Strong-signal filter on the SMB Auctus drafts (2026-11-12)
+
+Kenneth: "make sure for the leads there is a strong signal" -> "yes do that" for the 227 earlier SMB drafts (batches 11-11 first/crawlee/bosch/bosch-c and 11-12 hunt).
+
+Rule: a firm-specific dated event since ~May 2025 (merger/acquisition, new office, new fund, C-suite hire, open ops/admin role, AI-program enrollment, documented call-handling complaints), or a dated LOCAL rule that obligates the firm itself (lead-paint/CO/rental-registry ordinances in its town, lapsed HPD registrations).
+Not strong: awards, association seats, rankings, undated succession talk, PE deal announcements, statewide/NYC-wide rules alone.
+
+Result: 48 keep (22 event / 18 regulatory / 8 found by bin/auctus/signal_scan.py on their own careers/news pages) and 179 moved to the SHU Outlook folder Drafts > Auctus hold - no signal via signal_update.ps1. Each deal note got a SIGNAL CHECK line, and log.csv has 179 draft-held rows. Reversible: drag a draft back to Drafts.
+
+## Kept: firm-specific event
+- KZA Realty Group, Inc. / kzama@aol.com / Bronx CRE brokerage+consulting expanding into Westchester = growth; past BMAR president; NYC FARE Act (LL119, eff 6/11/2025) flipped rental 
+- Blue Wolf Capital Partners LLC / vanessa@bluewolfcapital.com / Named Chief Financial Officer - a brand-new CFO roughly eight weeks into the seat as of this run. Third senior operations/finance appointmen
+- O'Neill Logistics / sreilly@oneilllogistics.com / Signed to deploy 24 Robust.AI 'Carter' collaborative mobile robots across its Monroe NJ and Savannah GA distribution centers, go-live Q4 202
+- CSG Partners, LLC / pfallon@csgpartners.com / CSG launched an expanded suite of post-transaction services supporting employee-owned companies across the full ESOP lifecycle, and appointe
+- RRBB (Rosenberg Rich Baker Berman) / droth@rrbb.com / Gail Rosen CPA PC joined RRBB in a Somerset County tie-up, with Roth quoted in the announcement. The firm also announced two new Somerset pa
+- Botwinick & Company LLC / steveb@botwinick.com / Welcomed Abrams & McKeever CPAs LLC to the firm in early 2026, expanded the Rochelle Park office to seat the new partners and associates, an
+- Mega Title LLC / samah@megatitle.com / Open req naming AccuTitle as the incumbent production system - 'Experience with AccuTitle or other title production software' - posted ~2026
+- BST & Co. CPAs, LLP (now BST Gallagher Flynn) / rguzior@bstco.com / Merger with Gallagher Flynn & Co. (South Burlington VT) closed effective 2026-08-05; combined 230+ professionals, 4 offices (NY, VT, NH, Ind
+- Lanzo Plumbing & Sewer, LLC / doug@lanzoplumbingandsewer.com / 3 BBB complaints Aug-Oct 2025 on phone staff and responsiveness ('no response from him'); office hours Mon-Fri 9-5 only (2025-08-26) 
+- E.F. Hutton & Co. LLC / jrallo@efhutton.com / Promoted Geoffrey D. Liddy to COO to build out operations and the compliance framework as part of an expansion push (2026-06-01) 
+- Hertz Herson CPA LLP / james.pellen@hertzherson.com / Buyer-side merger: merged in Coopersmith Simon & Vogel (Uniondale NY) effective 2026-01-01; CSV team relocating to a new Garden City LI offi
+- Park Madison Partners LLC / jsweeney@parkmadisonpartners.com / Park Madison Partners Accelerates Growth of Capital Advisory Under Brian Di Salvo's Leadership - press release Jul 15 2026, following a Jun 
+- Cuddy & Feder LLP / agioffre@cuddyfeder.com / Enrolled in the FIRST cohort (25 organizations) of the Business Council of Westchester's 'AI Intensive 2026' - a hands-on professional-devel
+- Falcon Rappaport & Berkman LLP / cwarren@frblaw.com / Opened a Newark NJ office at 3 Gateway Center in May 2026 explicitly to run as the firm's AI-Native incubator, hiring Warren to launch it an
+- SAX Advisory Group / jdamiano@saxadvisorygroup.com / Acquired Scheidel, Sullivan & Lanni CPA and Sierra Financial Advisors effective 2026-01-04, then bought Owen J. Flanagan & Co. in NYC announ
+- Thalle Industries, Inc. / glennjpacc@thalleindustries.com / Enrolled in the FIRST cohort (25 organizations) of the Business Council of Westchester's 'AI Intensive 2026' - a hands-on program supported 
+- Blue Island Homes / mark@blueislandhomesny.com / Greenvale (North Shore) office opened 2026-05-07; Commercial Division launched 2026-07-22; Best Boutique RE Agency LI 2025-01-10 
+- CB Title Group LLC / cbernstein@cbtitlegroup.com / Runs TitleFusion as its production system (named on its own careers page, NJ Title Production & Settlement Specialist req) AND is ALTA Best 
+- FustCharles, LLP / tknych@fustcharles.com / Stephen J Flood, CPA, PLLC of Latham NY joined the firm effective Jan 1 2026 - a sole-practitioner book acquisition that ALSO opened a new C
+- Soundcore Capital Partners / azuckerman@soundcorecap.com / Fund III closed oversubscribed at $450M Feb 2026; Michael Khutorsky promoted to Partner 2026-05-07 as firm expands buy-and-build strategy; t
+- TruArc Partners / amantel@truarcpartners.com / Closed TruArc Partners Fund V at $1.2B, exceeding its $1.1B target, for specialty-manufacturing and business-services investing (2026-07-21)
+- Modera Wealth Management / skapoor@moderawealth.com / Named COO July 2026 - joined from Coldstream where they ran business integrations; CIO Gaurav Mallik named the same week. Firm also closed t
+
+## Kept: local regulatory deadline
+- Jamie Pavlis Real Estate, Inc. / jpavlis732@aol.com / HEADQUARTERED IN EATONTOWN, the town that repealed and replaced its entire Certificate of Occupancy chapter on 2026-08-26 (Ord. 17-2026). Se
+- Katora Realty / katora@katorarealty.com / Bradley Beach adopted Ord. 2026-25 on 2026-05-05, creating a BRAND-NEW Chapter 274 'Lead-Based Paint Inspections' (a supplement, not an amen
+- Pasch Real Estate / mark@paschrealestate.com / Bradley Beach Ord. 2026-25, adopted 2026-05-05, creates a new Chapter 274 'Lead-Based Paint Inspections'. Sec.274-2(D): 'The owner, landlord
+- Cornell Pace Inc. / cvasquez@cornellpace.com / HQ at 542 Main Street sits inside ZIP 10801 - one of only four ZIPs the NY State Lead Rental Registry covers in Westchester (Mount Vernon 10
+- Silvera Realty Co. / esther@silverarealtyco.com / Firm farms Eatontown and Long Branch. Eatontown Ord. 17-2026 (adopted 2026-08-26) rewrote all 14 sections of Ch. 116 Certificates of Occupan
+- Rise Real Estate / dbrus@riserealestatenj.com / South Amboy Ord. 2026-10 (adopted 2026-06-17) added Ch. 116 Lead-Based Paint Inspections - inspection at every tenant turnover, 'owner, land
+- Fleetwood Realty / lrose@fleetwoodrealty.com / NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit r
+- Double C Realty / doublecrealty@aol.com / NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Yonkers to register every pre-1980 2+ unit rental
+- Shaw Properties / shawsold@gmail.com / NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Yonkers to register every pre-1980 2+ unit rental
+- Dalling & Dalling Real Estate Inc / dallingrealestate@gmail.com / NYS Lead Rental Registry: Westchester County press release (2026-08-12) tells landlords in Mount Vernon to register every pre-1980 2+ unit r
+- JonCar Realty Inc / joncarrealty@yahoo.com / City of Beacon is a Good Cause Eviction opt-in (345% FMR threshold) in DHCR's notice updated 2026-05-04. Landlords there need a stated good 
+- Berardi Realty / gregberardi@berardirealty.com / City of Kingston is a NYS Lead Rental Registry community (2+ unit pre-1980 rentals, lead certificate every 3 years from 2026) and a Good Cau
+- Amodio Real Estate and Properties LLC / amodiorealestate@gmail.com / City of Kingston is a NYS Lead Rental Registry community (lead certificate every 3 years from 2026) and a Good Cause Eviction opt-in at a 30
+- Kaled Management Corporation / jordan@kaled.com / NYC HPD: the firm is managing agent of record on 52 buildings; 2 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to
+- Gumley Haft / dwollman@gumleyhaft.com / NYC HPD: the firm is managing agent of record on 58 buildings; 1 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to
+- Blue Owl Management LLC / dion@blueowlglobal.com / NYC HPD: the firm is managing agent of record on 46 buildings; 1 of them have a registration that expired 1-3 years ago (ended 2023-09-01 to
+- First Flag Realty Inc / johnvarghese@firstflagrealty.com / Village of New Hyde Park L.L. 4-2026 and L.L. 5-2026, both passed 2026-08-20. L.L. 4 bars any rental occupancy permit for a transient rental
+- McNiff Real Estate Ltd / edmcniffjr@mcniffrealestate.com / City of Poughkeepsie (12601) NYS Lead Rental Registry community: pre-1980 2+ unit rentals register and renew a lead-safety certificate every
+
+## Kept: found on own site
+- GuardHill Financial LLC / ar@guardhill.com / Open Processor + Underwriter roles (careers page, live 2026-11-12)
+- MSPC Certified Public Accountants and Advisors P.C. / jgagliardi@mspc.cpa / Open Staff Accountant (3+ yrs) role (careers page, live 2026-11-12)
+- Signature Premier Properties / pmorris@signaturepremier.com / Opened 23rd Long Island office, Roslyn (May 21, 2026)
+- Two Rivers Title (Cohen direct) / mcohen@tworiverstitle.com / Open Order Entry Coordinator + Disbursement Officer/Bookkeeper roles (careers page, live 2026-11-12)
+- Protegrity Advisors / gschor@protegrityadvisors.com / Relocated HQ (June 2026) + open Research Analyst/Corporate Paralegal role
+- Archer & Greiner P.C. / ksherlock@archerlaw.com / Open Legal Administrative Assistant roles, Princeton + Voorhees (careers page, live 2026-11-12)
+- Investment Title / briant@investmenttitle.com / Open closing/customer-service role on job-opportunities page (live 2026-11-12)
+- Kreinces Rollins & Shanker LLC (KRS CPAs) / mrollins@krscpas.com / Open Bookkeeper role on its BambooHR job board (live 2026-11-12)
+
+## Held (179)
+- Leslie J. Garfield & Co / jhg@lesliegarfield.com
+- Coleman Real Estate / matt@colemanrealestate.com
+- HQM Loans (High Quality Mortgage) / jfornino@hqmloans.com
+- Keller Williams Park Views (Secaucus MC) / keith.duffy@kw.com
+- Rosa Agency Inc (Neno-Rosa) / rosaagencyhomes@gmail.com
+- Joseph A. Del Forno Inc / pauldelforno@gmail.com
+- Boyne Realty / brian@boynerealtyjc.com
+- RE/MAX 1st Advantage - Dekanski Home Selling Team / robert@dekanski.com
+- Coccia Realty Inc (Better Homes & Gardens) / jan@cocciarealty.com
+- Elysian Realty / elysianrealty@gmail.com
+- Douglas Elliman of NJ LLC / lisa.poggi@elliman.com
+- R.E.M. Residential / rick@remny.com
+- MD Squared Property Group / michael@mdsquaredpropertygroup.com
+- Fortune Title Agency / nicole@fortunetitle.com
+- First Bergen Title Agency / ameccia@firstbergentitle.com
+- Acres Land Title Agency / puzzolino@acrestitle.com
+- Compass NJ (JC office) / joelle.chilazi@compass.com
+- Compass NJ (Hoboken office) / matt.perasso@compass.com
+- Coldwell Banker Realty - Hoboken / jill.biggs@coldwellbankermoves.com
+- Keller Williams City Life Realty Hoboken / paige.wilgocki@kw.com
+- Team Francesco / Christie's International Real Estate Group Hoboken / francesco@teamfrancesco.com
+- Century 21 Semiao & Associates - Secaucus / frank.demaria@century21.com
+- Century 21 Semiao & Associates - Kearny / oscar.alban@century21.com
+- RE/MAX On The Hudson Hoboken / sean.shallis@remax.net
+- Realmart Realty LLC / gary@realmart.com
+- Kislak Company / davis.briones@kislakrealty.com
+- Gebroe-Hammer Associates / gpine@gebroehammer.com
+- Bussel Realty Corp / steve@bussel.com
+- Mile Square Property Management LLC / steve@milesquarepm.com
+- Story Residential (Compass) / padraic.gallagher@compass.com
+- Access Homes Realty / gustavo@accessrealtynj.com
+- Exit On The Hudson Realty / annetterubin@exitonthehudson.com
+- The Property Shop Inc / vickysucato@aol.com
+- Able Title Agency LLC / t.lobue@able-title.com
+- Harper Management / bob@harpermgt.com
+- Golden Mortgage Corporation / tark@goldmortgage.com
+- AMS Mortgage Services Inc. / mmorgado@amsmtg.com
+- Independence Search & Abstract Co. Inc. / independenceabst@aol.com
+- AFRM Title & Abstract LLC / cooper@afrmtitle.com
+- Power Realty Group / bmorgenweck@gmail.com
+- Salmon Real Estate / christine@salmonrealestate.com
+- Nicholas Real Estate Agency / nick@nicholasrealestate.com
+- Lattimer Realty / jeffreyslattimer@aol.com
+- Prestige Title Agency Inc / ray@prestigetitle.net
+- Prime Mortgage Company / brianchung@primemtgusa.com
+- Passaic Valley Title Service Inc / davep@pvts.com
+- Quintessential Mortgage Group LLC / aramos@qmgllc.com
+- Shore View Property Management / brian@shoreviewpm.com
+- MEM Property Management / martin.laderman@memproperty.com
+- Rondinelli Real Estate / rondinellire@gmail.com
+- Richmond Property Management / matthew@richmondpm.com
+- Hudson Heritage Realty, Inc. / carole@hudsonheritagerealty.com
+- Briante Realty Group, LLC / abriante@brianterealtygroup.com
+- Fischer Real Estate Brokers (Richard C. Fischer Inc.) / tom@fischerbrokers.com
+- The Gallery Residential Brokerage / meechanbroker@gmail.com
+- Robert A. McCaffrey Realty, Inc. / bhussung@mccaffreyrealty.com
+- GoodBuy Homes NJ Realty (GBHNJ) / mrmalikcrichlow@gmail.com
+- Lois Schneider Realtor / kschneider@lsrnj.com
+- David Realty Group / dbarbosa@davidrealtygroup.com
+- Michelle David Realty Group / michelle@michelledavidgroup.com
+- Leesa Byrnes Realty / lbyrnes@leesabrealty.com
+- Kerrigan Country Realty / dee@kerriganrealty.com
+- Hamptons Realty Associates / drosko@hamptonsrealtyassoc.com
+- Simon Harrison Real Estate / simonthebroker@aol.com
+- Netter Real Estate Inc. / jan@netterrealestate.com
+- Premium Group Realty (P Realty NY) / drodriguez@prealtyny.com
+- Wardell Realty Inc. / joseph.pinto@wardellrealty.com
+- Driftwood Real Estate Group / susanmontanti@gmail.com
+- Stone-Goff Partners / dave@stonegoff.com
+- MidCap Advisors, LLC / douglas.hendrickson@midcapadvisors.com
+- Clarion Capital Partners, LLC / jhaas@clarion-capital.com
+- Young America Capital, LLC / peter@yacapital.com
+- DBD Investment Bank / iliya@dbdinvestmentbank.com
+- Empire Valuation Consultants, LLC / cpayne@empireval.com
+- VSS Capital Partners / jacobsj@vss.com
+- North Star Title Agency LLC / dave@northstartitle.com
+- Corporate Fuel Advisors / john@corporatefuel.com
+- Management Planning, Inc. (MPI) / dkerrigan@mpival.com
+- Librett Real Estate Group / steve@librett.com
+- Our Shore Real Estate / jhaberl@ourshorerealestate.net
+- Metro Title Agency, Inc. / sadams@metrotitle.net
+- Forescene Title Agency, LLC / trudy@forescenetitle.com
+- FinePrint Settlements, LLC / jennifer@fpstitle.com
+- e-Title Solutions, LLC / rosemary@e-titlesolutions.com
+- Penzone Realty, LLC / jpenzone@penzonerealty.com
+- Premium Mortgage Corporation / mdonoghue@premiummortgage.com
+- Meadowbrook Financial Mortgage Bankers Corp. / ewetherall@mfmbankers.com
+- Lynx Mortgage Bank LLC / zjafri@lynxmortgageny.com
+- Partners Realty Group / danl@njhomepartners.com
+- Abstracts, Incorporated / sturano@abstractsinc.com
+- Integrated Coverage Group / gknepper@icgrisk.com
+- AEC Advisors / tpomponio@aecadvisors.com
+- Fasten Halberstam LLP / efasten@fhllp.com
+- DDK & Company LLP / jfeinman@ddkcpas.com
+- Houdini Plumbing Service LLC / houdinihomeimprovements@gmail.com
+- Flood Watch Plumbing / floodwatchnj@yahoo.com
+- Curcio Plumbing & Heating / curcioplumbing@gmail.com
+- Continental Plumbers, LLC / continentalplumbers@gmail.com
+- Above and Beyond Plumbing and Heating LLC / aboveandbeyondtowaco@gmail.com
+- Silversons Realty LLC / michele@silversons.com
+- Homes By Mara Realty / mara@homesbymara.com
+- John Savoretti Realty / johnsavoretti@optonline.net
+- The Modlin Group / adam@modlingroup.com
+- Kleier Residential / kleier@kleiers.com
+- Mirador Real Estate / k.saladino@miradorny.com
+- Glen Kelly Real Estate LLC / glenkellyrealestate@aol.com
+- DeFelice Realty Group LLC / carol@defelicerealtygroup.com
+- Atlantic Coast Abstract Company Inc / paulhourihan@atlanticcoastabstract.com
+- Russo Real Estate / rrusso@russorealestate.com
+- Costanza Realtors Inc / costanzarealestate@gmail.com
+- Triumph Group Real Estate / eisa@triumphbrokerage.com
+- Donovan Realty & Development Inc / tdonovan@donovanrealtygroup.com
+- Twill Realty LLC / gtwill@twillrealty.com
+- All Ways Lending / ryanmurray30@gmail.com
+- Century 21 Viewpoint Realty / carla@portliberte.com
+- Northshore Properties Realty / gina@northshorepropertiesrealty.com
+- Agency on the Ave / renee@agencyontheave.com
+- Patrick Parker Realty / pparker@patrickparkerrealty.com
+- Option 1 Realty Group LLC / azaccone@option1realtygroup.com
+- Spire Abstract / tricia@spireabstract.com
+- Concourse Land Transfer LLC / srutkay@concourselt.com
+- Tamarix Capital Partners / astupakevich@tamarixcapital.com
+- Benchmark Title Agency, LLC / plaporta@benchmarkta.com
+- Jeffrey Burke Plumbing & Heating, LLC / jburkeplumbing@optimum.net
+- NextStopNY (NEXT STOP NY) / croth@nextstopny.com
+- Astor Brokerage Ltd / chanitateitz@yahoo.com
+- Ruane Realty Inc. / ruaneaidan@yahoo.com
+- Brewster Realtors / jguzman@brewsterrealtors.com
+- Fahey Realtors / cfahey@fahey-realtors.com
+- Lacerda REALTORS / cristinalacerda01@gmail.com
+- Evident Title Agency Inc / mtcarella@evidenttitle.com
+- Kinderhook Industries, LLC / laurelio@kinderhook.com
+- Leeds Equity Partners / annie.shick@leedsequity.com
+- Oberon Securities, LLC / adam@oberonsecurities.com
+- RBSM LLP / pstefanou@rbsmllp.com
+- Eidman Agency Inc / scott@eidmanagency.com
+- Newbrook Insurance Agency / david@newbrookins.com
+- Americana Mortgage Group / rflower@americanamortgage.com
+- Ed Ryan Real Estate Group / eryan@edryanrealestategroup.com
+- CORE Real Estate / sosher@corenyc.com
+- MNS Real Estate / asb@mns.com
+- Highline Residential / bilal@hlresidential.com
+- Coastal Title Agency Inc / rfa@coastaltitleagency.com
+- Mortgage Xpress LLC / paris@mtgxpress.com
+- Title Agency of New Jersey Inc / patrick@taofnj.net
+- On Track Realty / sanjeev@ontrackrealty.com
+- Brightwire Loans LLC / todd@brightwireloans.com
+- Giner Realty (Giner Real Estate Inc) / peter@ginerrealty.com
+- Allied Title LLC / mtyoung@allied-title.com
+- Dwell Realty Corp / miriam@dwellrealtynj.com
+- Exit Realty Lucky Associates / luis.nogueira@luckyrealty.com
+- The Pinto Group (Compass) / eric.leventhal@compass.com
+- JC Brokerage - Sutherlin Group (Compass) / diana@sutherlingroup.com
+- Heritage Financial Corporation / tina@getheritageloans.com
+- Counsellors Title Agency / ralph@counsellorstitle.com
+- CrossCountry Mortgage Hoboken / daniell@ccm.com
+- Karen DeMarco Real Estate / karen@karendemarco.com
+- Hudson Realty Group (BHS NJ) / pcossio@bhsusa.com
+- Trompeter Real Estate (SERHANT) / mark.trompeter@serhant.com
+- Ridgeco Properties Inc. / william@ridgecoproperties.com
+- Walter R. Breyer Real Estate Co., Inc. / sbreyer@breyerrealty.com
+- Story Residential - Alli / farah.alli@compass.com
+- FloroStone Realty Inc. / grisela@florostone.com
+- Bogle Agency Insurance / prbogle@bogleagency.com
+- Frontier Abstract & Research Services / tosullivan@frontierabstract.com
+- Station Cities / ben.oconnell@stationcities.com
+- TAG Financial Institutions Group / snigro@tagfingroup.com
+- Sackman Realty / morgan@sackmanrealty.com
+- Hudson Atlantic Realty / adam@hudsonatlantic.com
+- NY Empire Real Estate / yakubovalla7@gmail.com
+- Realty Performance Group / robert.marvin@realtyperformanceadvisors.com
+- Migrate Realty LLC / rob@migraterealty.com
+- Court Square Capital Partners / cbloise@courtsquare.com
+- Stella Point Capital / weiss@stellapoint.com
+- Berkshire Global Advisors / jmitchell@berkshireglobal.com
+- The Beekman Group / vaiello@thebeekmangroup.com
+- Premier Homes / george@premierprosnj.com
+- R New York / sberkin@wernewyork.com
+- Hudson Gold Team / nader@hudsongold.com

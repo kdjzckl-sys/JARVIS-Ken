@@ -1379,7 +1379,8 @@
   ],
   "pre": "generic",
   "sig_date": "",
-  "tier": "none"
+  "tier": "scan",
+  "scan_signal": "Open Processor + Underwriter roles (careers page, live 2026-11-12)"
  },
  {
   "id": "premium-mortgage-corporation",
@@ -1673,7 +1674,8 @@
   ],
   "pre": "generic",
   "sig_date": "",
-  "tier": "none"
+  "tier": "scan",
+  "scan_signal": "Open Staff Accountant (3+ yrs) role (careers page, live 2026-11-12)"
  },
  {
   "id": "ddk-company-llp",
@@ -2205,7 +2207,8 @@
   ],
   "pre": "generic",
   "sig_date": "2026-06",
-  "tier": "none"
+  "tier": "scan",
+  "scan_signal": "Opened 23rd Long Island office, Roslyn (May 21, 2026)"
  },
  {
   "id": "two-rivers-title-cohen-direct",
@@ -2219,7 +2222,8 @@
   ],
   "pre": "generic",
   "sig_date": "",
-  "tier": "none"
+  "tier": "scan",
+  "scan_signal": "Open Order Entry Coordinator + Disbursement Officer/Bookkeeper roles (careers page, live 2026-11-12)"
  },
  {
   "id": "brewster-realtors",
@@ -2331,7 +2335,8 @@
   ],
   "pre": "generic",
   "sig_date": "",
-  "tier": "none"
+  "tier": "scan",
+  "scan_signal": "Relocated HQ (June 2026) + open Research Analyst/Corporate Paralegal role"
  },
  {
   "id": "park-madison-partners-llc",
@@ -2457,7 +2462,8 @@
   ],
   "pre": "other",
   "sig_date": "2026-06",
-  "tier": "none"
+  "tier": "scan",
+  "scan_signal": "Open Legal Administrative Assistant roles, Princeton + Voorhees (careers page, live 2026-11-12)"
  },
  {
   "id": "cuddy-feder-llp",
@@ -2611,7 +2617,8 @@
   ],
   "pre": "event-undated",
   "sig_date": "",
-  "tier": "none"
+  "tier": "scan",
+  "scan_signal": "Open closing/customer-service role on job-opportunities page (live 2026-11-12)"
  },
  {
   "id": "on-track-realty",
@@ -2925,7 +2932,8 @@
   ],
   "pre": "generic",
   "sig_date": "2026-09",
-  "tier": "none"
+  "tier": "scan",
+  "scan_signal": "Open Bookkeeper role on its BambooHR job board (live 2026-11-12)"
  },
  {
   "id": "bogle-agency-insurance",
