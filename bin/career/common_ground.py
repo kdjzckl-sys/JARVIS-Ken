@@ -134,9 +134,10 @@ def seed():
             src_cell = col("source")
             m = URL_RE.search(src_cell)
             source = m.group(0) if m else src_cell
-            if src_cell.lower().startswith("same") and not m:
-                source = last_source  # "same" = the row above's source
-            last_source = source
+            if src_cell.lower().startswith("same"):
+                source = last_source  # "same" = the row above's source; a second link in the cell is extra, not primary
+            else:
+                last_source = source
             st = col("status").lower()
             status = ("filed" if "filed" in st else "held" if "gate hold" in st else
                       "confirm_seat" if ("keep_old" in st or "confirm" in st or not st) else "confirm_seat")

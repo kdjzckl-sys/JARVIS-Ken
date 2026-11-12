@@ -1,4 +1,4 @@
-# Workbook -> ledger reconcile (2026-10-16)
+# Workbook -> ledger reconcile (2026-11-12)
 
 The north star (live recruiting conversations per week) reads only `areas/network/learning/outcomes.jsonl`. These rows are marked Yes in the workbook but aren't in the ledger. Run each line from the repo root.
 

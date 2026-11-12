@@ -443,3 +443,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 
 - [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-12)
 - [2026-11-11 21:15] clipping ingested (auto): **TACT: Mitigating Overthinking and Overacting in Coding Agents via Activation Steering**
+[2026-11-12 09:19] bmw FAILED — API max_turns: max_turns

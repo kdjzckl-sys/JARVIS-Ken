@@ -246,6 +246,7 @@ INPUTS = {  # sheet: (key column, yellow input columns)
     "Question Intel": (2, [11, 12, 13]),
     "Banks - Interview Intel": (1, [15, 16]),
     "Small Firm 2027": (3, [16, 17, 18, 19]),
+    "Common Ground": (1, [12, 13]),
 }
 
 
@@ -603,6 +604,39 @@ def crm_map(wb, crm, assign, sf_keys):
     ws.auto_filter.ref = "A1:N%d" % last
     ws["F1"].comment = Comment("Computed by the /network tab's own classifier (jarvis-ui/apps/web/lib/network-crm.mjs) plus your "
                                "overrides in areas/network/crm-overrides.json. Unclassified = the tab's Unclassified desk: assign them there.", "OUTCRY")
+    return last
+
+
+def common_ground(wb):
+    """People at S&T firms who share an interest with Kenneth (os/career/common-ground/leads.json, kept by
+    bin/career/common_ground.py and the weekly OUTCRY common-ground run). Rows with status filed / in_crm are
+    S&T CRM contacts, so they are also on the Outreach Tracker. Added 2026-11-12."""
+    path = os.path.join(REPO, "os", "career", "common-ground", "leads.json")
+    rows = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
+    ws = wb.create_sheet("Common Ground")
+    cols = ["Key", "Person", "Firm", "Seat", "Shared interest", "Evidence", "Source", "Status", "CRM file",
+            "First seen", "Last checked", "Reached out?", "Notes"]
+    header(ws, 1, cols, [26, 22, 26, 30, 14, 48, 40, 13, 24, 11, 11, 12, 30])
+    order = {"filed": 0, "in_crm": 1, "confirm_seat": 2, "held": 3, "moved": 4, "dropped": 5}
+    rows.sort(key=lambda r: (order.get(r.get("status"), 9), r.get("interest", ""), r.get("firm", ""), r.get("name", "")))
+    for i, r in enumerate(rows, 2):
+        vals = [(r.get("name", "") + "|" + r.get("firm", "")).strip(),
+                ((r.get("title", "") + " ") if r.get("title") else "") + r.get("name", ""),
+                r.get("firm", ""), r.get("seat", ""), r.get("interest", ""), r.get("evidence", ""),
+                r.get("source_url", ""), r.get("status", ""), r.get("contact_slug", ""),
+                r.get("first_seen", ""), r.get("last_checked", "")]
+        for col, v in enumerate(vals, 1):
+            ws.cell(row=i, column=col, value=v)
+        if str(vals[6]).startswith("http"):
+            ws.cell(row=i, column=7).hyperlink = vals[6]
+    last = max(len(rows) + 1, 2)
+    body(ws, 2, last, len(cols), wrap_cols=(4, 6), input_cols=(12, 13))
+    dv_list(ws, "L2:L%d" % last, ["Yes", "No"])
+    ws.freeze_panes = "C2"
+    ws.auto_filter.ref = "A1:M%d" % last
+    ws["H1"].comment = Comment("filed / in_crm = in the S&T CRM, also on the Outreach Tracker. confirm_seat = the interest and "
+                               "firm are sourced but the current seat isn't confirmed: check LinkedIn first. held = seat "
+                               "found but it isn't S&T. Refreshed weekly by the OUTCRY common-ground run.", "OUTCRY")
     return last
 
 
@@ -1080,6 +1114,7 @@ def main():
     last = outreach(wb, crm, drafts, in_gmail, threads, assign, outcomes, sf_keys)
     sf_last = small_firms(wb, firms, last)
     cm_last = crm_map(wb, crm, assign, sf_keys)
+    common_ground(wb)
     dashboard(wb, last, cm_last)
     ncon = connections(wb, graph, crm, threads, queue)
     playbook(wb)

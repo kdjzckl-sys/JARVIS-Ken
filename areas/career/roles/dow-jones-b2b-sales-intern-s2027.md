@@ -32,7 +32,7 @@ ats: "pass (2026-11-05) - exit 0, SALES PDF vs live 55863 text; 20.0% coverage"
 reviewed: 2026-11-07
 sourced: 2026-11-05
 applied: ""
-revisit: 2026-11-12
+revisit: 2026-11-13
 ---
 
 # Dow Jones & Company — Summer 2027 Internship Program – B2B Sales Intern
@@ -119,3 +119,4 @@ The posting fixes the summer: *"You must be available to work full-time, in-offi
 - 2026-11-06 - Re-verified first-party (Workday CXS): 'Application Deadline: November 13, 2026', 'Graduating in Dec 2027 - July 2029', 'Base Pay Range: $28.00 - $28.00', canApply true. 7 days. Reviewer still NOT run (RAM floor, 1325 MB free).
 - 2026-11-07 07:09 hunter daily: re-verified first-party (Workday CXS 200): 'Application Deadline: November 13, 2026', canApply true, 'Graduating in Dec 2027 - July 2029'. 6 days.
 - 2026-11-07 07:09 reviewer (fresh-context general-purpose subagent, posting + SALES PDF text + packet + ATS only): NOT READY. Unsupported claims: 'nobody asked me to rebuild' (unassigned-work claim not on the page); rejection answer ran Primerica (Aug 2026) -> WOW (May-Aug 2026) cause-and-effect backwards; 'how much each conversation is worth' implied a conversion result the page doesn't show; HSF 'investment committee that challenges it' (SALES PDF says only Co-VP oversight); 'Before that' overlapped Acquisition Network with Auctus. Revised once: opener now leads with outbound; 'Before that' -> dated Acquisition Network line; product-admission line -> follow-up line; why-DJ rewritten (no 'without a brand' contradiction); rejection answer re-ordered WOW -> Primerica, result claim cut; initiative example -> Auctus (on the page), HSF team line uses PDF wording only. Gaps logged for Kenneth: Word/PowerPoint not on PDF; no closed sale on the page. Defect in drafting: two inferred claims ('nobody asked', 'committee challenges') written past the PDF text.
+- 2026-11-12 hunter daily: re-verified first-party (Workday CXS JSON, direct curl to req 55863): `canApply: true`, "Application Deadline: November 13, 2026" verbatim, unchanged, "Posted 10 Days Ago". **Closes tomorrow — today is the last safe evening.** revisit -> 2026-11-13 (post-close check: did it get submitted or did the req disappear). No packet changes this pass.

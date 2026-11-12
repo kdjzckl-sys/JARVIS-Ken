@@ -1,7 +1,7 @@
 ---
 area: career
 owner: hunter
-generated: 2026-11-08 ~07:15 ET (hunter daily. Same five; every close re-read first-party today. Two packets outside the cap close first: JPM Markets SA Research TONIGHT, Citi Markets S&T SA 11-13. Both class-year misses, both now packeted.)
+generated: 2026-11-08 ~07:15 ET (hunter daily. Same five; every close re-read first-party today. Two packets outside the cap close first: JPM Markets SA Research TONIGHT, Citi Markets S&T SA 11-13. Both class-year misses, both now packeted.) | re-verified 2026-11-12 ~? ET: Dow Jones (item 1) and Citi Markets S&T SA (outside cap) both re-read first-party on their own Workday CXS JSON, both unchanged (canApply true, deadline still "November 13, 2026" / "Anticipated Posting Close Date: Nov 13, 2026"). TODAY, 11-12, is the last safe evening for both — they close tomorrow.
 method: packets extracted VERBATIM from areas/career/roles/ (## Packet section) by build_queue.py on 2026-11-06. Order = close date. SIG 11259 carries an ESTIMATED close (its sibling 11148's stated 2026-11-16), labelled in the role file.
 cap: 5
 ---
@@ -26,6 +26,8 @@ Days are counted from **Sunday 11-08**. Where a packet's own wording differs, th
 > **TONIGHT ONLY, outside the cap: JPMorgan Chase, 2027 Markets Summer Analyst Program, Research (score 44).** The requisition's own end date is `2026-11-09T05:00Z`, which is **midnight ET tonight**. It's a class-year miss: the req wants Dec 2027 to June 2028 grads, and you're May 2029. So it's a long shot at the compass firm. It costs **~20 min to apply, plus a required HireVue video and math test** afterward. The full packet (form answers, statement, five short answers, math prep) is in `areas/career/drafts/` and in the role file `jpmorganchase-markets-summer-analyst-research-2027.md`. Apply: https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210690282. Skipping it is a legitimate call. Nothing else on this page moves if you do.
 >
 > **Also outside the cap, closes before 4 of the 5 below: Citi Markets S&T Summer Analyst 2027 (score 46, class-year miss).** *"Anticipated Posting Close Date: Nov 13, 2026"* (**5 days**, an estimate because Citi says "anticipated"). The packet was rebuilt today: three Stillman Exchange claims are cut, and two claims the S&T PDF doesn't print are fixed. ~15 min. The role file still holds the open question: does a rejection here shadow the Citi Early ID application? Hunter can't verify Citi's policy.
+>
+> **RE-VERIFIED 2026-11-12, first-party, both unchanged.** Dow Jones (item 1 below, req 55863): Workday CXS JSON, `canApply: true`, "Application Deadline: November 13, 2026" verbatim, still posted ("Posted 10 Days Ago"). Citi Markets S&T SA (boxed above): Workday CXS JSON, `canApply: true`, "Anticipated Posting Close Date: Nov 13, 2026" verbatim, reposted 2026-11-06 still live. **Both close tomorrow, 11-13 — today, 11-12, is the last safe evening for both.** Nothing else re-read this pass.
 
 | # | Role | Close | Last safe evening | Days | Mode | Pay | Attach | Time |
 |---|---|---|---|---|---|---|---|---|
