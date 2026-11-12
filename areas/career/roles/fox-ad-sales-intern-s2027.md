@@ -79,28 +79,21 @@ name, the session dates and media vocabulary he doesn't have, so nothing gets ad
 - **Co-Vice President, Hall Street Fund** — run the student-managed fund's speaker events, office visits and
   networking nights; interview incoming analysts alongside the Presidents.
 
-### Cover letter — save as PDF and upload
+### Cover letter — save as PDF and upload (251 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
 > Dear FOX Internship Recruiting Team,
 >
-> I'm applying to the Ad Sales program because I've spent this year on the part of selling that happens before the
-> pitch: finding the right buyer and earning the meeting. The part I haven't done is pricing and selling inventory
-> at the scale of FOX Sports, FOX News and Tubi, and that is what I want to learn next summer.
+> I've spent this year on the part of selling that happens before the pitch: finding the right buyer and earning the meeting. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and I'm applying to the Summer 2027 Ad Sales program to learn the part I haven't done, which is pricing and selling inventory at the scale of FOX Sports, FOX News and Tubi.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8. At Auctus Systems & Ops, the AI consultancy I
-> founded, I own every stage of the sale, from positioning and pricing through discovery calls and proposals. As a
-> business development intern at WOW Brand in New York, I rebuilt the team's prospecting into a systematic process
-> and grew its verified pool of small-business owners from 61 to more than 1,100. As Co-Vice President of our
-> student-managed fund, I run its speaker events and office visits, so hosting senior professionals is already part
-> of the job.
+> At Auctus Systems & Ops, the AI consultancy I founded, I own every stage of the sale, from positioning and pricing through discovery calls and proposals. As a business development intern at WOW Brand in New York, I rebuilt the team's prospecting into a systematic process and grew its verified pool of small-business owners from 61 to more than 1,100. As Co-Vice President of our student-managed fund, I organize its speaker events and office visits, so hosting senior professionals is already part of my week.
 >
-> My top areas of interest, in order: Pricing & Planning / Digital Yield, because pricing perishable inventory
-> against demand is where my math training applies directly; Ad Sales; and Business Development.
+> My top areas of interest, in order, are Pricing & Planning / Digital Yield, Ad Sales, and Business Development. Pricing comes first because pricing perishable inventory against demand is where my math training applies directly. An unsold spot is gone once it airs, and I'd like to learn how your team decides what it's worth before then.
 >
-> I live in Hoboken, so on-site in New York is a PATH ride, and I can commit to the full length of either summer
-> session.
+> I live in Hoboken, so on-site in New York is a PATH ride, and I can commit to the full length of either summer session. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
 > Kenneth Lionel
+
+*("Run its speaker events" is now "organize", which matches the HSF officer scope.)*
 
 ### Short answers — the interview screen
 

@@ -89,28 +89,21 @@ CV: `Lionel, Kenneth Resume - AI FOUNDER.pdf`
 - **BS Mathematical Finance, Seton Hall University** (Stillman School of Business), class of
   2029 — 3.8 GPA.
 
-### Cover letter — paste
+### Cover letter — paste (269 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
-> I sell what you build, so I already know where it breaks.
+> Dear Auctor team,
 >
-> I run Auctus Systems & Ops, an AI consulting practice that implements AI infrastructure into
-> small and mid-market operations. Most of that work is exactly your problem statement:
-> documentation nobody maintains, discovery that lives in one person's head, and decisions that
-> get made slowly because the context is scattered across systems. I've watched what actually
-> fails in production, and it's almost never the model — it's retrieval returning the wrong
-> chunk, prompts that hold until a document is formatted differently, and output nobody can
-> verify against a source.
+> I sell what you build, so I already know where it breaks. I'm a Mathematical Finance sophomore at Seton Hall, applying for the Software Engineering internship in New York.
 >
-> On the engineering side I built Alt. Ego myself, front to back — Next.js and TypeScript on the
-> client, Node and Supabase behind it, Python services and LLM-backed analysis doing the real
-> work — and I'm carrying it to beta. Python and TypeScript are my daily stack, not a course.
+> I run Auctus Systems & Ops, an AI consulting practice that implements AI infrastructure into small and mid-market operations. The problems I pitch to prospects are your problem statement: documentation nobody maintains, discovery that lives in one person's head, and decisions that get made slowly because the context is scattered across systems. In the eight systems I've shipped, what fails is almost never the model. It's retrieval returning the wrong chunk, prompts that hold until a document is formatted differently, and output nobody can verify against a source. On the engineering side I built Alt. Ego myself, front to back: Next.js and TypeScript on the client, Node and Postgres behind it, Python services and LLM-backed analysis doing the real work. I'm carrying it to beta. Python and TypeScript are my daily stack, not a course.
 >
-> I'm a Math Finance sophomore rather than a CS major. What I'd trade for the coursework is a
-> production system I architected and shipped end to end and a client-facing AI practice I run. "Hack first, polish
-> second" is how both of those got built.
+> I'm a Math Finance major rather than CS. What I'd trade for the coursework is a production system I architected and shipped end to end and an AI practice I run. "Hack first, polish second" is how both got built, and it's why Auctor reads like the team I'd learn fastest on.
 >
-> One question I'd ask up front: the posting lists 10–12 weeks but no season. I'd want to know
-> which term you're hiring for.
+> The summer is full time and in person; during the academic semester I can work hybrid or remote only. Your posting lists 10–12 weeks but no season, so I'd like to confirm which term you're hiring for. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+>
+> Kenneth Lionel
+
+*(FIXED: Alt. Ego's backend is Postgres on Neon since 2026-08-17, not Supabase. "Most of that work is your problem statement" is now "the problems I pitch to prospects", and "client-facing AI practice" is now "an AI practice I run", because no client has signed yet. Availability line added. Confirm the summer seat before you paste: the posting wants 5 days a week on-site in NYC.)*
 
 ### Short answers — paste
 

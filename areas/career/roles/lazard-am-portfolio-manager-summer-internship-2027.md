@@ -82,17 +82,21 @@ that he lost - that is attribution discipline - then the fund and the models.
 - Built a three-statement model, DCF and comparable company analysis on Li Auto (NASDAQ: LI) in a four-person Point72 equity research case study; delivered a Buy-rated pitch with an explicit risk/reward case.
 - Screened 300+ lower middle-market companies at Acquisition Network through CIMs, P&Ls and full financial statements; advanced 100+ to pre-LOI against mandate criteria.
 
-### Cover letter - paste if the form offers a field (~200 words)
+### Cover letter - paste if the form offers a field (275 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
-I built a model of Federal Reserve policy decisions, tested it against the fed funds futures market, and published that the market won. That habit - measure against the benchmark that can beat you, and report the result either way - is why I want to learn portfolio management on the Equity Advantage team, where a quantitative process still answers to a benchmark and a mandate.
+Dear Lazard Asset Management Recruiting Team,
 
-The model is an ordered-logit fit in Python, scored walk-forward across 233 FOMC meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Against the futures strip it lost by 18.5 points at equal false-alarm cost, and that is the result I published.
+I built a model of Federal Reserve policy decisions, tested it against the fed funds futures market, and published that the market won. I'm a Mathematical Finance sophomore at Seton Hall graduating in 2029, and that habit, measuring against the benchmark that can beat you and reporting the result either way, is why I'm applying to the 2027 Portfolio Manager Summer Internship on the Equity Advantage team.
 
-On the fundamental side, I am Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, where I wrote the thesis behind the fund's 200-share Merck position and pitched it to the investment committee. I built the three-statement model, DCF and comps on Li Auto for a Point72 equity research case, and at Acquisition Network I screened 300+ lower middle-market companies from CIMs and full financials.
+The model is an ordered-logit fit in Python, scored walk-forward across 233 FOMC meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Against the futures strip it lost by 18.5 points at equal false-alarm cost, and that's the result I published. On the fundamental side, I'm Co-Vice President of the Hall Street Fund, Seton Hall's student-managed fund, where I wrote the thesis behind the fund's 200-share Merck position and pitched it to the investment committee. On a four-person Point72 equity research case I worked on the three-statement model, DCF and comps on Li Auto, and at Acquisition Network I screened 300+ lower middle-market companies from CIMs and full financials.
 
-I study Mathematical Finance, graduate in 2029, and can be in New York June 7 to August 13, 2027.
+Equity Advantage is where I want to learn portfolio management because it's a quantitative process that still answers to a benchmark and a mandate. That's the discipline my own work has been missing: a model I can test is not the same as a portfolio someone is accountable for.
+
+I can be in New York June 7 to August 13, 2027. The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 
 Kenneth Lionel
+
+*(Point72 now uses the resume's "four-person team" wording, replacing the old "I built". Availability line added.)*
 
 ### Short-answer bank - paste
 

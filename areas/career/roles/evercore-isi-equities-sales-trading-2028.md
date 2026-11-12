@@ -276,8 +276,9 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 > notes that Institutional Investor ranked the firm #1 in US equity research. I'd rather learn how a
 > view gets sold where the research is the business, not an input to something else.
 >
-> Thank you for your time. I'd welcome the chance to talk about the Merck thesis and how I'd pitch it
-> to a client today. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+> The summer is full time and in person; during the academic semester I can work hybrid or remote
+> only. Thank you for your time. I'd welcome the chance to talk about the Merck thesis and how I'd
+> pitch it to a client today. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
 > Kenneth Lionel
 

@@ -68,22 +68,17 @@ See frontmatter `cv_variant` / `ats`.
 - Built a two-sided limit order book simulator in TypeScript with market-making and execution seats, calibrated against 1.2 million messages of real NASDAQ data.
 - Built an ordered-logit model of Fed decisions and benchmarked it against the fed funds futures strip; the market priced moves 18.5 points better at equal false-alarm cost, and I published that.
 
-### Note / cover letter (~190 words)
-"Founder energy, whatever it takes" is the line that made me apply. I founded Auctus, an AI implementation consultancy,
-this year, and I've had to find every prospect it has myself.
+### Note / cover letter (257 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
-Four pieces of evidence. I built Auctus's outbound engine myself, a multi-agent pipeline on Next.js, Node and Postgres
-that has produced 970+ verified targets and moved 210+ into active outreach. At WOW Brand I grew a verified prospect
-pool from 61 to 1,100+, each with a researched first touch, which is the affiliate-recruiting motion at a smaller scale.
-On liquidity, I built a limit order book simulator with a market-making seat, calibrated to 1.2 million NASDAQ
-order-book messages. And I built a model of Fed decisions and benchmarked it against fed funds futures: the market
-priced moves 18.5 points better at equal false-alarm cost, which is the best argument for prediction markets I've
-personally run.
+Dear Kalshi team,
 
-The AI markets I'd list first: who ships the next frontier model and when, leaderboard positions on a named
-benchmark by a set date, and whether a named lab announces a new flagship model by quarter-end.
+"Founder energy, whatever it takes" is the line in your posting that made me apply. I'm a Mathematical Finance sophomore at Seton Hall, and this year I founded Auctus, an AI implementation consultancy, where I've had to find every prospect myself.
 
-I'm a Mathematical Finance sophomore at Seton Hall and a full-time student, and I'm upfront about that.
+I built Auctus's outbound engine myself, a multi-agent pipeline on Next.js, Node and Postgres that has produced 970+ verified targets and moved 210+ into active outreach. At WOW Brand I grew a verified prospect pool from 61 to 1,100+, each with a researched first touch, which is the affiliate-recruiting motion at a smaller scale. On the market side, I built a limit order book simulator with a market-making seat, calibrated to 1.2 million NASDAQ order-book messages. And I built a model of Fed decisions and benchmarked it against fed funds futures: the market priced moves 18.5 points better at equal false-alarm cost, which is the best argument for prediction markets I've personally run.
+
+That last result is why Kalshi and not another growth seat. I've already watched a market beat my model, so I'd like to help put more questions in front of one. The AI markets I'd list first: who ships the next frontier model and when, leaderboard positions on a named benchmark by a set date, and whether a named lab announces a new flagship model by quarter-end.
+
+I'm a full-time student, and I'm upfront about that; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 
 Kenneth Lionel
 

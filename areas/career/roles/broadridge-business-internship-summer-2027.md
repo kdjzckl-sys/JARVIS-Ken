@@ -70,24 +70,21 @@ See frontmatter `cv_variant` / `ats`.
 - Investment Banking Intern (Deal Sourcing), Acquisition Network: screened 300+ lower middle-market targets through CIMs, P&Ls and full financial statements; advanced 100+ to the pre-LOI stage.
 - Student Intern Worker, Seton Hall Accounts Payable: processed 70-100 vendor invoices per day in Unimarket and Banner Finance and ran document control for the invoice cycle.
 
-### Cover letter (~190 words)
-Your posting asks for generative-AI fluency and initiative shown outside class. I founded Auctus, an AI implementation
-consultancy, and have shipped eight working systems for it, including an M&A deal-origination platform and a client
-portal with Stripe billing.
+### Cover letter (239 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
-The rest of my record is the detail and teamwork side. At Seton Hall's Accounts Payable office I processed 70 to 100
-vendor invoices a day through Unimarket and Banner Finance. As an investment banking intern at Acquisition Network I
-screened 300+ lower middle-market companies from their CIMs and financial statements. And in a four-person team I built
-the three-statement model, DCF and comps behind a Buy-rated pitch on Li Auto for Point72's equity research case study.
+Dear Broadridge Recruiting Team,
 
-Broadridge interests me because it runs the investor communications and trade processing that the rest of the market
-takes for granted, and the internship puts AI work inside that business. I'd most like to be placed in Innovation and
-Strategy or Sales.
+Your posting asks for generative-AI fluency and initiative shown outside class. I founded Auctus, an AI implementation consultancy, and have shipped eight working systems for it, including an M&A deal-origination platform and a client portal with Stripe billing. I'm a Mathematical Finance sophomore at Seton Hall, expected to graduate in May 2029, applying for the Summer 2027 Business Internship Program.
 
-I'm a Mathematical Finance sophomore at Seton Hall, expected to graduate in May 2029. The summer is full time and in
-person; during the academic semester I can work hybrid or remote only.
+The rest of my record is the detail and teamwork side. At Seton Hall's Accounts Payable office I processed 70 to 100 vendor invoices a day through Unimarket and Banner Finance, where one wrong field means a wrong payment. As an investment banking intern at Acquisition Network, I screened 300+ lower middle-market companies from their CIMs and financial statements. And on a four-person Point72 equity research case, I worked on the three-statement model, DCF and comps behind a Buy-rated pitch on Li Auto.
+
+Broadridge interests me because it runs the investor communications and trade processing that the rest of the market takes for granted, and this internship puts AI work inside that business. That's the problem I work on at Auctus: putting AI into operations where accuracy matters more than novelty. I'd most like to be placed in Innovation and Strategy or Sales.
+
+The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 
 Kenneth Lionel
+
+*(Point72 now uses the resume's "four-person team" wording, replacing the old "I built".)*
 
 ### Short-answer bank
 **Why Broadridge?** You run the investor communications and trade processing that markets depend on. I want to learn

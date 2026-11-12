@@ -145,7 +145,7 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 >
 > Citi is where I've already spent the most time looking at how a Markets business works. I've completed your Markets & Securities Services programme and the Citi Markets Quantitative Analysis virtual programme. A rotational summer is what I'm after, because I haven't earned an opinion yet on which product fits me, and rotating is how I'd form one.
 >
-> If the graduation window is firm, I'd rather be told no by Citi this year than wait a year to find out. Thank you for considering it. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+> If the graduation window is firm, I'd rather be told no by Citi this year than wait a year to find out. The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for considering it. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
 > Kenneth Lionel
 
