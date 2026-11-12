@@ -93,6 +93,8 @@ and the non-investment departments.
 
 ### Cover letter — paste into a doc, save as PDF, attach (240 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
+*SUBMITTED 2026-11-11 (drafts frontmatter). If you attached the PDF built late on 11-11, this is the text the reader saw. If you attached the earlier 20:11 PDF, the sent version is `resume-2026-08/archive/Lionel, Kenneth Cover Letter - Graham Capital (2026-11-11 2011).pdf`. That one has no greeting or close, and your school and year only appear at the end. Don't edit this section further.*
+
 > Dear Graham Capital Recruiting Team,
 >
 > In September I built a model of the Federal Reserve's reaction function, then published the test it failed. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and by June I'll have completed the two years your program requires.
