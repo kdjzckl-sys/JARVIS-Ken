@@ -24,7 +24,9 @@ EDU = dict(
 # GPA -- Kenneth, 2026-11-04 (OUTCRY seat): "for my resumes all of them put expected gpa of 3.8".
 # ALL variants, MASTER included. Supersedes 2026-11-03 "just for the master put 3.7" and the old
 # 3.9 on every other variant. EDU_MASTER is kept as a name so make_all.py needs no change.
-EDU_MASTER = dict(EDU)
+# 2026-11-12 (Kenneth, JARVIS session): "put the gpa on master as 3.9, remove expected". MASTER
+# ONLY; every other variant still reads "Expected GPA: 3.8 / 4.0" until he says otherwise.
+EDU_MASTER = dict(EDU, sub="Bachelor of Science in Mathematical Finance  |  GPA: 3.9 / 4.0")
 
 AUCTUS = dict(left="Auctus Systems & Ops  |  Hoboken, NJ", right="Jan 2026 – Present", sub="Founder")
 # 2026-09-02, Kenneth: "Stanton is lost, I didn't sign my first client yet." The closed-client
@@ -771,9 +773,13 @@ ML = dict(
     "Built a 69-contact pipeline of founders and operators for the club's AI-for-startups speaker event.",
     "Ran the outreach from a tracked CRM: 45 invitations and follow-ups sent.",
   ],
+  # 2026-11-12 (Kenneth): add the goal ("get underrepresented students access to fortune 100/500
+  # companies"), "I planned the Soho House event", and "have a Nasdaq office visit planned for the
+  # club" (Nasdaq MarketSite, Wed Dec 2 2026, per the Erica Bartsch thread). Two-bullet rule, so
+  # the six-seat officer board bullet came off. Still NOT chartered: keep the in-progress wording.
   unity_lead=[
-    "Leading the program's first chapter through Seton Hall's chartering process.",
-    "Designed a six-seat officer board, consolidating eight proposed roles and adding a Head of Communications.",
+    "Leading the first chapter of a program giving underrepresented students access to Fortune 100/500 companies; chartering in progress.",
+    "Planned Unity's Soho House event; organized the chapter's Nasdaq MarketSite office visit for Dec 2026.",
   ],
   pitches=[
     # Kenneth 2026-11-03 tried names-only ("for Balyasny: sterling infra & point 72: li auto"),
