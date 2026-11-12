@@ -1118,6 +1118,17 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       instruction — this is the first unchecked objective and it is blocked. Kenneth: this session flagged itself
       at risk of being killed (795 MB free at pulse time, now 620 MB); worth arming the handoff lifeboat
       (`py -3 os/forge/keeper/handoff.py arm self`) or freeing RAM before any further pass on this goal.
+      **RE-CHECKED 2026-11-12 (stark, third pass same day):** lessons ledgers re-confirmed absent, nothing to
+      apply. `py -3 -I bin/agents/ram-floor.py --check` reported 980 MB free against the 1500 MB floor — still
+      BELOW (this session's own handoff pulse separately flagged the thread critical: 596 MB free, floor 1500,
+      commit 93%). `DECISIONS.md` tail re-read — still ends at R3 (2026-11-02), Kenneth has not answered the
+      three-way lender-list question. Main checkout confirmed via `git branch --show-current` still on
+      `goal/2026-10-28-masterpiece`, untouched. Both blocking conditions from this same day's two prior
+      re-checks are unchanged. Did not touch any file under the worktree, did not touch the network, did not
+      start the Coverage report script, made no commit. Stopping here per instruction — the first unchecked
+      objective is blocked on something only Kenneth can do (plus this box's RAM, now worse than either
+      earlier check today). Not logging further near-duplicate detail; next pass should check for an actual
+      change in one of: Kenneth's answer, RAM clearing the floor, or several more days having passed.
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
