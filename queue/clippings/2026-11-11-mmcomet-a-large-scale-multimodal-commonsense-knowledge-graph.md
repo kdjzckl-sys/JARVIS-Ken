@@ -2,7 +2,7 @@
 source_id: 2026-11-11-mmcomet-a-large-scale-multimodal-commonsense-knowledge-graph
 clipping_path: C:\Users\lionelke\Downloads\JARVIS\JARVIS\wiki\raw\web\2026-11-11-mmcomet-a-large-scale-multimodal-commonsense-knowledge-graph.md
 queued: 2026-11-11 20:48:02
-status: pending
+status: ingested
 ---
 
 # Brief: MMCOMET—Multimodal Commonsense Knowledge Grounding
