@@ -7,12 +7,13 @@ import { getVaultPath } from "./vault";
  * email" / "it should automatically draft it when the note saves".
  *
  * A pipeline save whose note says to email the lead fires os/auctus/outbound/email-them/run.ps1 for
- * that one lead, detached. The script picks the best address (one given on the call, then the
+ * that one lead in the background. The script picks the best address (one given on the call, then the
  * decision-maker's own, never a firstname@ template), writes the draft, and saves it to SHU Outlook
  * Drafts. It never sends. It keeps a ledger, so re-saving the same note drafts nothing new.
  *
- * Same spawn shape as /api/goals/[slug]/run: argument array, shell:false, validated id. The id is the
- * only value that crosses into the process, and it must be a kebab slug.
+ * Spawn shape follows /api/goals/[slug]/run (argument array, shell:false, validated id) minus
+ * `detached`, see below. The id is the only value that crosses into the process, and it must be a
+ * kebab slug.
  */
 
 // Keep in step with INSTR in os/auctus/outbound/email-them/build.py.
@@ -29,10 +30,14 @@ export function startEmailDraft(id: string): boolean {
   const repo = getVaultPath();
   const runner = path.join(repo, "os", "auctus", "outbound", "email-them", "run.ps1");
   try {
+    // NOT detached. On Windows `detached` means "give the child its own new console", and a server
+    // started from a sandboxed session can't create one: measured 2026-11-12, a detached powershell.exe
+    // exited 0 without running even a one-line -Command, while this same spawn without `detached` ran
+    // the script. A Windows child outlives its parent either way, so detached bought nothing here.
     const child = spawn(
       "powershell.exe",
       ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", runner, "-Id", id],
-      { cwd: repo, detached: true, stdio: "ignore", windowsHide: true, shell: false },
+      { cwd: repo, stdio: "ignore", windowsHide: true, shell: false },
     );
     child.on("error", () => {}); // a failed launch must never fail the save
     child.unref();
