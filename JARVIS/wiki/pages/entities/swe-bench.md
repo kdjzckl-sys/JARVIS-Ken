@@ -2,8 +2,8 @@
 title: SWE-Bench
 type: entity
 created: 2026-08-28
-last_updated: 2026-11-06
-sources: [2026-11-06-openjiuwen-beyond-static-harnesses-for-long-horizon-coding-a, 2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age, 2026-08-28-swe-prime-fewer-trajectories-better-performance, 2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng]
+last_updated: 2026-11-11
+sources: [2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents, 2026-11-06-openjiuwen-beyond-static-harnesses-for-long-horizon-coding-a, 2026-10-27-terminus-4b-can-a-smaller-model-replace-frontier-llms-at-age, 2026-08-28-swe-prime-fewer-trajectories-better-performance, 2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng]
 tags: [benchmark, coding-agents, software-engineering, evaluation]
 status: stub
 ---
@@ -20,6 +20,7 @@ SWE-Bench is the primary evaluation surface for repository-level code generation
 
 ## Sources
 
+- (2026-11-11-tact-mitigating-overthinking-and-overacting-in-coding-agents) — TACT (arXiv:2605.05980v3): test-time activation steering reduces agent drift; SWE-bench Verified used as evaluation surface alongside Terminal-Bench 2.0 and CLAW-Eval; TACT improves resolve rate on SWE-bench Verified without retraining. D132 in [[agentic-evaluation]]. Abstract only.
 - (2026-11-06-openjiuwen-beyond-static-harnesses-for-long-horizon-coding-a) — openJiuwen (arXiv:2608.27969v2): open-source coding agent harness; achieves 82.6% on SWE-bench Verified (+3.4pp over prior leaderboard leader); Rail-based composability + Runtime Adaptivity design; abstract only
 - (2026-08-28-swe-prime-fewer-trajectories-better-performance) — SWE-Prime trains on SWE-Bench trajectories; 10% quality-filtered subset outperforms full resolved dataset by up to 12.2% (Pro) / 24.2% (Verified); abstract only
 - (2026-10-12-swe-bench-pro-verified-a-reliable-benchmark-for-software-eng) — SWE-Bench Pro Verified: documents two reliability failure modes in SWE-Bench Pro (reward hacking via gold-solution leakage + task quality issues); hardened version shows some models perform substantially worse than previously reported; abstract only
