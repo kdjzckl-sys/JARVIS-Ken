@@ -116,7 +116,8 @@ def main() -> int:
             stats["site_unreachable"] += 1
             continue
         firsts, lasts = name_parts(s["dm"])
-        hosts = {phones.host_of(r) for r in s["roots"]}
+        # refetch seeds carry exact `pages` instead of `roots`; their hosts are the firm's hosts
+        hosts = {phones.host_of(r) for r in (s.get("roots") or s.get("pages") or [])}
         firm_tokens = [t for t in re.split(r"[^a-z]+", fold(s["title"])) if len(t) >= 4 and t not in STOP]
         best = None
         any_email = False
