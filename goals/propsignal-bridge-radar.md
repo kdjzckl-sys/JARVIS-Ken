@@ -1144,6 +1144,12 @@ Reuse, don't fork: `connectors/acris.py` (SODA helpers, budgets, BBL handling), 
       floor). Kenneth: this thread itself flagged near-critical memory this pass (928 MB free at pulse time,
       1410 MB on direct check moments later) — worth arming the handoff lifeboat
       (`py -3 os/forge/keeper/handoff.py arm self`) or freeing RAM before the next pass on this goal.
+      **RE-CHECKED 2026-11-12 (stark, fifth pass same day):** lessons ledgers re-confirmed absent. Direct
+      `ram-floor.py --check`: 715 MB free, floor 1500 — BELOW, same stop condition as every pass today.
+      `DECISIONS.md` re-read in full: still ends at R3, unchanged — Kenneth has not answered the three-way
+      lender-list question. No file touched, no network call, no commit. Holding per the standing stopping
+      rule; this session's own handoff pulse separately flagged critical RAM (419 MB free, commit 97%,
+      battery 59%) — Kenneth, consider arming the lifeboat (`py -3 os/forge/keeper/handoff.py arm self`).
 - [ ] **Coverage report script**: reproduces the 11-02 funnel (monthly MTGE volume, private share, entity share,
       still open, named via HPD) for any month, counts only; result written to `docs/goal-2026-10-28/BRIDGE-RADAR.md`.
 - [ ] **Ultron audit** of the branch (Class A egress, no-name-in-URL, flag default off, gate clauses) - GO before
