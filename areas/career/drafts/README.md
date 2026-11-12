@@ -22,13 +22,13 @@ Set `review:` and `submitted:` in the draft's frontmatter; those fields and your
 | none | none stated | Five Rings LLC - LINK 2027: Software Development Intensive Program | yes | 83 | S&T | pending | no | [five-rings-link](five-rings-link.md) |
 | none | none stated | Tudor Investment Corporation (Tudor Group) - Summer Internship 2027 (Revenue and Infrastructure) | yes | 82 | BUYSIDE-SELLSIDE | pending | no | [tudor-summer-internship-2027-revenue-infrastructure](tudor-summer-internship-2027-revenue-infrastructure.md) |
 | none | none stated | Mercatus Center at George Mason University - Emergent Ventures | yes | 81 | AI FOUNDER | pending | no | [emergent-ventures](emergent-ventures.md) |
-| none | none stated | Gemini - Prediction Markets Operations Intern (Winter 2027) | yes | 81 | AI FOUNDER | pending | no | [gemini-prediction-markets-operations-intern-winter-2027](gemini-prediction-markets-operations-intern-winter-2027.md) |
+| none | none stated | Gemini - Prediction Markets Operations Intern (Winter 2027) | yes | 81 | AI FOUNDER | approved | yes | [gemini-prediction-markets-operations-intern-winter-2027](gemini-prediction-markets-operations-intern-winter-2027.md) |
 | none | none stated | SpaceXAI (xAI) - Summer 2027 Business Operations Internship/Co-op | yes | 81 | AI FOUNDER | pending | no | [xai-business-operations-intern-s2027](xai-business-operations-intern-s2027.md) |
 | none | none stated | Susquehanna International Group, LLP (SIG) - Discovery Event:  High School + First Year College Students  | yes | 80 | S&T | pending | no | [sig-discovery-event-virtual-2026](sig-discovery-event-virtual-2026.md) |
-| none | none stated | Kalshi - GTM - AI | yes | 78 | AI FOUNDER | pending | no | [kalshi-gtm-ai](kalshi-gtm-ai.md) |
+| none | none stated | Kalshi - GTM - AI | yes | 78 | AI FOUNDER | approved | yes | [kalshi-gtm-ai](kalshi-gtm-ai.md) |
 | none | none stated | Simular - GTM Intern, Growth Operations | yes | 78 | SALES | pending | no | [simular-gtm-intern-growth-ops](simular-gtm-intern-growth-ops.md) |
 | none | none stated | Robert W. Baird & Co. - Institutional Equities Sales & Trading Shadow Week (May 2027 | yes | 76 | S&T | pending | no | [baird-institutional-equities-st-shadow-week-may-2027](baird-institutional-equities-st-shadow-week-may-2027.md) |
-| none | none stated | Gemini - Product Management Intern (Winter 2027) | yes | 75 | AI FOUNDER | pending | no | [gemini-product-management-intern-winter-2027](gemini-product-management-intern-winter-2027.md) |
+| none | none stated | Gemini - Product Management Intern (Winter 2027) | yes | 75 | AI FOUNDER | approved | yes | [gemini-product-management-intern-winter-2027](gemini-product-management-intern-winter-2027.md) |
 | none | none stated | Loop Capital Markets LLC - Municipal Sales & Trading 2027 Summer Intern | yes | 74 | S&T | pending | no | [loop-capital-municipal-sales-trading-intern-2027](loop-capital-municipal-sales-trading-intern-2027.md) |
 | none | none stated | Revise Robotics - Business Development Intern – Summer/Fall 2026 | yes | 74 | SALES | pending | no | [revise-robotics-bd-intern](revise-robotics-bd-intern.md) |
 | none | none stated | Rilla - Generalist Intern, 2027 | yes | 74 | SALES | pending | no | [rilla-generalist-intern-2027](rilla-generalist-intern-2027.md) |

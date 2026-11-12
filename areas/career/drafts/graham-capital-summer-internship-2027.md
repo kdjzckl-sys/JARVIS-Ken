@@ -91,17 +91,21 @@ macro book uses. The order-book simulator is execution and market-making work, w
 covers. Leave out Systematic Alpha Generation (signal research is where the master's and PhD applicants concentrate)
 and the non-investment departments.
 
-### Cover letter — paste into a doc, save as PDF, attach (204 words)
+### Cover letter — paste into a doc, save as PDF, attach (240 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
-> In September I built a model of the Federal Reserve's reaction function, then published the test it failed.
+> Dear Graham Capital Recruiting Team,
 >
-> It is an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 scheduled meetings on point-in-time ALFRED data: 84.6% directional accuracy against a 68.7% always-hold baseline. The number I care about is the other one. On the meetings where the Fed actually moved, the fed funds futures strip caught 18.5 points more of them than my model did, at the same false-alarm rate. I put that loss on the front page of the project.
+> In September I built a model of the Federal Reserve's reaction function, then published the test it failed. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and by June I'll have completed the two years your program requires.
 >
-> That result is why I'm applying to Graham. Your trend-following programs start from price. My model starts from the Fed's inputs, and it lost to price. I want to spend a summer where both approaches run under one roof and learn when each one earns its edge, whether in Economic Research, Discretionary Portfolio Management, or Quant Trading & Operations. My limit order book simulator, calibrated against 1.2 million NASDAQ messages, is the part of my work that seat would use.
+> The model is an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 scheduled meetings on point-in-time ALFRED data: 84.6% directional accuracy against a 68.7% always-hold baseline. The number I care about is the other one. On the meetings where the Fed actually moved, the fed funds futures strip caught 18.5 points more of them than my model did, at the same false-alarm rate. I put that loss on the front page of the project.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and by June I'll have completed the two years the program requires.
+> That result is why I'm applying to Graham. Your trend-following programs start from price. My model starts from the Fed's inputs, and it lost to price. I want to spend a summer where both approaches run under one roof and learn when each one earns its edge, whether in Economic Research, Discretionary Portfolio Management, or Quant Trading & Operations. For the quant seat, the closer piece of my work is a limit order book simulator I calibrated against 1.2 million NASDAQ messages.
+>
+> The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
 > Kenneth Lionel
+
+*(Changes per the playbook audit: identity moved from the last paragraph to sentence two, greeting and close added, availability line added. Same facts as before. The PDF in `Downloads/resume-2026-08/` is the OLD text until it's rebuilt.)*
 
 ### Short-answer bank (phone screen / first round)
 

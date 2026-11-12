@@ -93,17 +93,21 @@ chars; name, email, phone, LinkedIn all parse; section order intact).
 - **Certifications:** Markets & Securities Services (Citi); Citi Markets Quantitative Analysis and
   Bank of America Global Markets S&T virtual programmes.
 
-### Cover letter — paste if a field appears; otherwise the spine for the screen
+### Cover letter — paste if a field appears; otherwise the spine for the screen (268 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
-> I'm applying a year early, and I'd rather say so in the first line than have you find it on the transcript.
+*Changed from the old version: dropped "one PATH stop from the floor", because Hoboken to 388 Greenwich isn't one stop. Acquisition Network and Auctus come off the letter but stay on the S&T PDF, so the letter goes deep on two things instead of listing five.*
+
+> Dear Citi Markets Recruiting Team,
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, graduating May 2029. Your posting asks for Fall 2027 or Spring 2028 graduates. I'm applying anyway because the work described — rotating across products, pitching trade ideas, the research and marketing of securities to institutional clients — is the work I already choose to do, and I'd rather be told no by Citi than wait a year to find out.
+> I'm applying a year early, and I'd rather say so in the first line than have you find it on the transcript. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, graduating May 2029, and your posting asks for Fall 2027 or Spring 2028 graduates.
 >
-> On the Hall Street Fund, our student-managed fund, I'm Co-Vice President: I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share Merck position, then defended it to a committee whose job was to find the hole. At Acquisition Network I screened 300+ lower middle-market companies through CIMs, P&Ls and full financial statements and moved 100+ to pre-LOI. On my own time I built a two-sided limit order book simulator and calibrated it against 1.2 million messages of real NASDAQ order-book data; the tape falsified five of my parameters, which was the point. I've also done Citi's Markets & Securities Services programme and the Citi Markets Quantitative Analysis virtual programme, so this isn't my first look at how your Markets business works.
+> I'm applying anyway because the work it describes, rotating across products, pitching trade ideas, and researching and marketing securities to institutional clients, is the work I already choose to do. On my own time I built a two-sided limit order book simulator with a market-making seat in it and calibrated it against 1.2 million messages of real NASDAQ order-book data. The tape falsified five of my parameters, which was the point: I wanted the market to tell me where my model was wrong. As Co-Vice President of the Hall Street Fund, our student-managed fund, I oversee the pitch process, cover healthcare, and wrote the thesis behind our 200-share Merck position, then defended it to a committee whose job was to find the hole.
 >
-> I also run an AI implementation consultancy, Auctus Systems & Ops, with eight working systems shipped on Node and Postgres backends.
+> Citi is where I've already spent the most time looking at how a Markets business works. I've completed your Markets & Securities Services programme and the Citi Markets Quantitative Analysis virtual programme. A rotational summer is what I'm after, because I haven't earned an opinion yet on which product fits me, and rotating is how I'd form one.
 >
-> I'm in Hoboken, one PATH stop from the floor, and I wanted the application on file.
+> If the graduation window is firm, I'd rather be told no by Citi this year than wait a year to find out. The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for considering it. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+>
+> Kenneth Lionel
 
 ### Short answers — for the recruiter screen or HireVue
 

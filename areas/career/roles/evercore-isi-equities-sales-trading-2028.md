@@ -257,8 +257,8 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 
 > Dear Evercore ISI Recruiting Team,
 >
-> I've written a pitch and defended it to a committee that could vote it down. I've never said a view
-> out loud to someone who can trade against it in the next minute. I'm a Mathematical Finance
+> I've written a pitch and defended it to a committee that could vote it down, but I've never said a
+> view out loud to someone who can trade against it in the next minute. I'm a Mathematical Finance
 > sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029, and that gap is why I'm applying
 > for the 2028 Equities Sales & Trading program.
 >

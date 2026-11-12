@@ -5193,6 +5193,193 @@
         }
       },
       "last_run": "2026-11-11"
+    },
+    "sackman-realty": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "morgan@sackmanrealty.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto (EMAIL:) on Morgan Sackman's own agent page, decoded",
+          "sources": [
+            "https://sackmanrealty.com/agent/morgan-sackman"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "hudson-atlantic-realty": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "adam@hudsonatlantic.com",
+          "confidence": "verified",
+          "method": "printed under 'Adam Zweibel President/Broker of Record' on his own bio page",
+          "sources": [
+            "https://hudsonatlantic.com/our-company/adam-zweibel/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "ny-empire-real-estate": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "yakubovalla7@gmail.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto on the firm's own homepage, decoded; local part = Yakubov + Alla",
+          "sources": [
+            "https://nyempirerealestate.com"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "realty-performance-group": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "robert.marvin@realtyperformanceadvisors.com",
+          "confidence": "verified",
+          "method": "mailto on the firm's own homepage; local part = Robert Marvin (sister-company domain)",
+          "sources": [
+            "https://realtyperformancegroup.com"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "migrate-realty-llc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "rob@migraterealty.com",
+          "confidence": "verified",
+          "method": "mailto on Robert 'Rob' Ferrara's own agent page",
+          "sources": [
+            "https://migraterealty.com/agent/robert-ferrara/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "soundcore-capital-partners": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "azuckerman@soundcorecap.com",
+          "confidence": "verified",
+          "method": "'Contact azuckerman@soundcorecap.com' on Art Zuckerman's own team page",
+          "sources": [
+            "https://soundcorecap.com/cpt_team/art-zuckerman/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "truarc-partners": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "amantel@truarcpartners.com",
+          "confidence": "verified",
+          "method": "'Contact Alan at amantel@truarcpartners.com' on his own bio page",
+          "sources": [
+            "https://truarcpartners.com/alan-mantel"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "court-square-capital-partners": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "cbloise@courtsquare.com",
+          "confidence": "verified",
+          "method": "mailto on Christopher Bloise's own team page (President & Managing Partner)",
+          "sources": [
+            "https://www.courtsquare.com/team/christopher-bloise"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "stella-point-capital": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "weiss@stellapoint.com",
+          "confidence": "verified",
+          "method": "printed on Howard Weiss's own team page (CFO & CCO)",
+          "sources": [
+            "https://stellapoint.com/team_member/howard-weiss/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "berkshire-global-advisors": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "jmitchell@berkshireglobal.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto on Julie Mitchell's own team page, decoded",
+          "sources": [
+            "https://berkshireglobal.com/our-team/julie-mitchell/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "the-beekman-group": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "vaiello@thebeekmangroup.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto on Vincent Aiello's own team page (CFO), decoded",
+          "sources": [
+            "https://thebeekmangroup.com/team/vincent-aiello/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
     }
   }
 }

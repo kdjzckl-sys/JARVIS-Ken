@@ -78,20 +78,22 @@ Lionel · lionelke@shu.edu · 917-703-1115 · linkedin.com/in/kenneth-lionel73 �
 sponsorship: **No** · expected graduation **May 2029**. If a "how did you hear" field appears: the Loop Capital careers
 page. If the form doesn't ask for a cover letter, attach it anyway wherever it takes "additional documents".
 
-### Cover letter — save as PDF (~200 words)
+### Cover letter — save as PDF (283 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
 > Dear Loop Capital Recruiting Team,
 >
-> I've built a trading desk in miniature: a limit order book simulator where a market-making seat quotes inventory against an execution seat, calibrated against 1.2 million messages of real NASDAQ order-book data. I'd like to spend next summer learning the real version on your Taxable Sales & Trading desk in New York.
+> I've built a trading desk in miniature: a limit order book simulator where a market-making seat quotes inventory against an execution seat, calibrated against 1.2 million messages of real NASDAQ order-book data. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, a rising junior next summer, and I'd like to spend it learning the real version on your Taxable Sales & Trading desk in New York.
 >
-> My closest work to rates is a model of the Federal Reserve's reaction function: an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 meetings, with 84.6% directional accuracy against a 68.7% always-hold baseline. When I benchmarked it against the fed funds futures strip, the market was better on the meetings where the Fed moved, and I published that. A desk that prices bonds every day is where I'd learn why.
+> My closest work to rates is a model of the Federal Reserve's reaction function: an ordered logit fitted on 36 years of FOMC decisions and scored walk-forward across 233 meetings, with 84.6% directional accuracy against a 68.7% always-hold baseline. When I benchmarked it against the fed funds futures strip, the market was better on the meetings where the Fed moved, and I published that. A desk that prices bonds every day is where I'd learn why. At Acquisition Network I read CIMs, P&Ls and full financial statements for more than 300 lower middle-market companies, which is the same statement work a view on an issuer starts from.
 >
-> The sales half of the seat isn't abstract to me either. I've carried a quota in door-to-door field sales. And at Acquisition Network I read CIMs, P&Ls and full financial statements for more than 300 lower middle-market companies, which is the same statement work a view on an issuer starts from.
+> What draws me to this seat is where your posting puts the intern: supporting "the interactions between Sales and Trading," moving data between each group, and monitoring desk inventory and product spreads. In my simulator, inventory is what the market-making seat has to manage on every tick. I want to see how a real desk watches it, and how a client request turns into a trade on the other side.
 >
-> I'm a Mathematical Finance sophomore at Seton Hall with a 3.8, and I'll be a rising junior next summer.
+> The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
 > Sincerely,
 > Kenneth Lionel
+
+*(REMOVED "I've carried a quota in door-to-door field sales". No resume line or log backs it (`content.py` has no D2D entry, and the D2D log is empty). The why-Loop paragraph now quotes the posting's between-the-desks wording. Availability line added.)*
 
 ### Short-answer bank (phone screen)
 

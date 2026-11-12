@@ -55,16 +55,20 @@ _(write here - this section is yours and survives every regeneration)_
 
 **Attach:** `Lionel, Kenneth Resume - BUYSIDE-SELLSIDE.pdf`. It leads with "Investment Experience": the Merck thesis, then Li Auto, so the research is the first thing an ER reader sees. The S&T (Evercore ISI) page leads with sales, which is right for the S&T application and wrong for this one.
 
-### Cover letter / statement of interest (paste)
-> I cover healthcare for the Hall Street Fund, Seton Hall's student-managed investment fund, and I wrote the thesis behind its 200-share Merck & Co. position. I build those views from company filings, sell-side estimates and macro data, then defend them to an investment committee that can vote them down. I want to learn to do that work at the standard of a firm whose research is the product.
+### Cover letter / statement of interest (paste; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
+> Dear Evercore ISI Recruiting Team,
 >
-> I am a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, graduating May 2029. On a Point72 equity research case I built the three-statement model, DCF and comparable company analysis behind a Buy-rated pitch on Li Auto. As a deal-sourcing intern at Acquisition Network, I read CIMs, P&Ls and full financial statements on more than 300 lower middle-market companies. Reading a business from its statements is routine for me.
+> I cover healthcare for the Hall Street Fund, Seton Hall's student-managed investment fund, and I wrote the thesis behind its 200-share Merck & Co. position. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8 expected GPA, graduating May 2029, and I'm applying for the 2028 Equity Research Summer Intern Program.
 >
-> I also hold myself to the market. I built a model of the Federal Reserve's reaction function, benchmarked it against the fed funds futures strip, and published that the market beat it. A research view is only worth something if it says what consensus is missing, and I would rather find out early when mine isn't.
+> I build my views from company filings, sell-side estimates and macro data, then defend them to an investment committee that can vote them down. On a four-person Point72 equity research case, I worked on the three-statement model, DCF and comps behind a Buy-rated pitch on Li Auto. As a deal-sourcing intern at Acquisition Network, I read CIMs, P&Ls and full financial statements on more than 300 lower middle-market companies, so reading a business from its statements is routine for me. I also hold my own work to the market. I built a model of the Federal Reserve's reaction function, benchmarked it against the fed funds futures strip, and published that the market beat it. A research view is only worth something if it says what consensus is missing, and I'd rather find out early when mine doesn't.
 >
-> Evercore ISI's coverage includes healthcare, the sector I already follow. The summer ends in a stock pitch, which is the work I want to be measured on.
+> Evercore ISI is where I want to learn that standard, because the research is the product, not an input to something else being sold. Your coverage includes healthcare, the sector I already follow, and the summer ends in a stock pitch, which is the work I want to be measured on.
+>
+> The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'd welcome the chance to walk through the Merck thesis and what I'd change in it now. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+>
+> Kenneth Lionel
 
-*(~230 words. Every figure is on the attached BUYSIDE-SELLSIDE page, which carries Hall Street Fund, Point72, the FOMC engine, Acquisition Network and the 3.8 per bullet_check 2026-11-02.)*
+*(About 285 words. Point72 uses the resume's "four-person team" wording, not the old "I built". Every figure is on the attached BUYSIDE-SELLSIDE page, which carries Hall Street Fund, Point72, the FOMC engine, Acquisition Network and the 3.8 per bullet_check 2026-11-02. You're applying to both Evercore programs. The two letters share the Merck story and argue different seats, which is fine, but don't paste the S&T letter here.)*
 
 ### Short-answer bank
 **Why equity research?**

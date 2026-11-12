@@ -82,17 +82,21 @@ Paste as the last line of the cover letter or the "anything else" box. Summer se
 >
 > My other markets work has all been judged by other people, and that is the part of trade review I expect to matter most. On the Hall Street Fund, Seton Hall's student-managed investment fund, I'm Co-Vice President. I authored the thesis behind the fund's 200-share allocation to Merck and defend sector views against committee challenge. In the Point72 equity research case study I built the model and pitch on Li Auto with a four-person team.
 
-### Cover letter (optional) — attach it
+### Cover letter (optional) — attach it (249 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
-> Trillium builds its trading technology in-house and pairs every intern with a trader mentor for daily trade review. I build my own tools too, and I want my decisions reviewed by someone who trades for a living.
+> Dear Trillium Recruiting Team,
 >
-> I study Mathematical Finance at Seton Hall with a 3.8. My simulator taught me how little a model knows until real flow checks it. What I don't have yet is the other half: making the call quickly, then having someone with a P&L take it apart afterwards. That is what a keyboard platform and a mentor would give me, and it is why I'm applying to a prop desk rather than to a research seat.
+> Trillium builds its trading technology in-house and pairs every intern with a trader mentor for daily trade review. I'm a Mathematical Finance sophomore at Seton Hall with a 3.8. I build my own tools too, and I want my decisions reviewed by someone who trades for a living.
+>
+> My limit order book simulator taught me how little a model knows until real flow checks it. I calibrated it against 1.2 million NASDAQ messages, and the tape falsified five of my parameters. What I don't have yet is the other half: making the call quickly, then having someone with a P&L take it apart afterwards. That's what a keyboard platform and a mentor would give me, and it's why I'm applying to a prop desk rather than a research seat.
 >
 > On competitiveness and an entrepreneurial streak: I founded two companies this year. Auctus Systems & Ops, an AI implementation consultancy, has shipped eight working systems and runs on an outbound pipeline of 970+ targets I built from nothing. Alt. Ego is a consumer platform heading to beta. Before either, I was a two-time high school chess champion. Chess is a decision under a clock that you review afterwards, which is the closest thing I've done to your six weeks.
 >
-> I'd like the NYC seat.
+> I'd like the NYC seat. The summer is full time and in person; during the academic semester I can work hybrid or remote only. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
 > Kenneth Lionel
+
+*(Chess champion is on the resume's honors line (`content.py`). Availability line added.)*
 
 ### What's missing — you must supply
 - **High school and its location.**

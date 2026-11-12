@@ -1,0 +1,1269 @@
+[
+ {
+  "id": "pinnacle-real-estate-group-llc",
+  "firm": "Pinnacle Real Estate Group LLC",
+  "dm": "Davielier Turner",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "jda-group-llc",
+  "firm": "JDA Group LLC",
+  "dm": "Gregory Dell'Aquila",
+  "hits": [],
+  "pages": 3,
+  "cands": 3
+ },
+ {
+  "id": "the-pinto-group",
+  "firm": "The Pinto Group",
+  "dm": "Eric Leventhal",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "realty-collective",
+  "firm": "Realty Collective",
+  "dm": "Victoria Alexander",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "new-jersey-mortgage-services",
+  "firm": "New Jersey Mortgage Services",
+  "dm": "Tom Altieri",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "priority-search-services-llc",
+  "firm": "Priority Search Services LLC",
+  "dm": "Clyde T. Kopchak",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "riverside-abstract-llc",
+  "firm": "Riverside Abstract LLC",
+  "dm": "Brian Getts",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "union-title-company-llc",
+  "firm": "Union Title Company LLC",
+  "dm": "Michael Dineen",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "century-21-venture-real-estate",
+  "firm": "Century 21 Venture Real Estate",
+  "dm": "Fernando Semiao",
+  "hits": [],
+  "pages": 5,
+  "cands": 5
+ },
+ {
+  "id": "signature-realty-nj-llc",
+  "firm": "Signature Realty NJ LLC",
+  "dm": "Michelle Pais",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "nj-realty-center",
+  "firm": "NJ Realty Center",
+  "dm": "Mary Ann Sgobba",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "cass-inc-realtors",
+  "firm": "Cass Inc. Realtors",
+  "dm": "Tekeste Ghebremicael",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "sackman-realty",
+  "firm": "Sackman Realty",
+  "dm": "Morgan Sackman",
+  "hits": [
+   {
+    "email": "morgan@sackmanrealty.com",
+    "via": "cloudflare",
+    "rule": "first+ctx",
+    "page": "https://sackmanrealty.com/agent/morgan-sackman",
+    "ctx": "ction.lp-cdn.com/cdn-cgi/image/format=auto%2Cquality=85/https://media-production.lp-cdn.com/media/95efb524-a682-4fe4-ac99-7ea7a42cb003 500w\" alt=\"Morgan Sackman, real estate broker, wearing a blue blazer.\" class=\"portrait\" loading=\"lazy\"> Agent EMAIL: [email&#160;protected] MOBILE: (848) 217-5117 <l",
+    "own_domain": true
+   }
+  ],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "barefoot-real-estate",
+  "firm": "Barefoot Real Estate",
+  "dm": "Kim Surowicz",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "home-sweet-home-properties-inc",
+  "firm": "Home Sweet Home Properties Inc.",
+  "dm": "Theresa Bruno",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "hudson-atlantic-realty",
+  "firm": "Hudson Atlantic Realty",
+  "dm": "Adam Zweibel",
+  "hits": [
+   {
+    "email": "adam@hudsonatlantic.com",
+    "via": "mailto",
+    "rule": "first+ctx",
+    "page": "https://hudsonatlantic.com/our-company/adam-zweibel/",
+    "ctx": "ner\"> Adam Zweibel President/Broker of Record adam@hudsonatlantic.com 201.953.9532 Adam Zweibel Adam consistently ranks ",
+    "own_domain": true
+   }
+  ],
+  "pages": 3,
+  "cands": 3
+ },
+ {
+  "id": "gilsenan-company",
+  "firm": "Gilsenan & Company",
+  "dm": "William F. Gilsenan Jr.",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "ny-empire-real-estate",
+  "firm": "NY Empire Real Estate",
+  "dm": "Alla Yakubov",
+  "hits": [
+   {
+    "email": "yakubovalla7@gmail.com",
+    "via": "cloudflare",
+    "rule": "name",
+    "page": "https://nyempirerealestate.com",
+    "ctx": "3242  [email&#160;protected] <img decoding=\"",
+    "own_domain": false
+   }
+  ],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "advanced-property-management-inc",
+  "firm": "Advanced Property Management Inc",
+  "dm": "Katherine Bankuti",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "blue-hill-realty",
+  "firm": "Blue Hill Realty",
+  "dm": "Josh Pfeifer",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "citiside-property-management",
+  "firm": "Citiside Property Management",
+  "dm": "Johnny Voyles",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "out-fast-property-management-llc",
+  "firm": "Out Fast Property Management LLC",
+  "dm": "Jeremy Kloter",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "service-star-realty",
+  "firm": "Service Star Realty",
+  "dm": "Dora Pinter RMP/MPM/CRPM",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "peak-property-management",
+  "firm": "Peak Property Management",
+  "dm": "Stephen Glover",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "essential-property-management",
+  "firm": "Essential Property Management",
+  "dm": "Shen Rajcooar",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "landlord-management",
+  "firm": "Landlord Management",
+  "dm": "Colette Ford",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "gateway-arms-realty",
+  "firm": "Gateway Arms Realty",
+  "dm": "Robert Fitzsimmons",
+  "hits": [],
+  "pages": 5,
+  "cands": 6
+ },
+ {
+  "id": "realty-performance-group",
+  "firm": "Realty Performance Group",
+  "dm": "Robert F. Marvin",
+  "hits": [
+   {
+    "email": "robert.marvin@realtyperformanceadvisors.com",
+    "via": "mailto",
+    "rule": "name",
+    "page": "https://realtyperformancegroup.com",
+    "ctx": "ner_container clearfix\"> Pay Online Request a Proposal Submit a Work Order <li id=\"menu-item-3421\" class=\"et_pb_menu_page_id",
+    "own_domain": false
+   }
+  ],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "citadel-property-management",
+  "firm": "Citadel Property Management",
+  "dm": "Michael J. Crespo",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "migrate-realty-llc",
+  "firm": "Migrate Realty LLC",
+  "dm": "Robert 'Rob' Ferrara",
+  "hits": [
+   {
+    "email": "rob@migraterealty.com",
+    "via": "mailto",
+    "rule": "first+ctx",
+    "page": "https://migraterealty.com/agent/robert-ferrara/",
+    "ctx": "ding.default\"> Robert Ferrara <path d=\"M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 ",
+    "own_domain": true
+   }
+  ],
+  "pages": 2,
+  "cands": 2
+ },
+ {
+  "id": "fortune-realty-group",
+  "firm": "Fortune Realty Group",
+  "dm": "Fortunato Campesi",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "whitley-realty",
+  "firm": "Whitley Realty",
+  "dm": "Roberta Gomez",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "proper-estates-inc",
+  "firm": "Proper Estates, Inc.",
+  "dm": "Brian Kim",
+  "hits": [],
+  "pages": 4,
+  "cands": 4
+ },
+ {
+  "id": "the-juba-team-realty",
+  "firm": "The Juba Team Realty",
+  "dm": "Nicolaus T. Juba",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "silverman",
+  "firm": "Silverman",
+  "dm": "Vanessa Imme",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "jersey-success-realty",
+  "firm": "Jersey Success Realty",
+  "dm": "Jeff Denholtz, GRI",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "arcadia-realtors",
+  "firm": "Arcadia REALTORS",
+  "dm": "Richard Leonard",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "triple-t-hospitality",
+  "firm": "Triple T Hospitality",
+  "dm": "Tim Selcov",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "princeton-equity-group",
+  "firm": "Princeton Equity Group",
+  "dm": "Jeremy Wright",
+  "hits": [],
+  "pages": 2,
+  "cands": 2
+ },
+ {
+  "id": "palladium-equity-partners-llc",
+  "firm": "Palladium Equity Partners LLC",
+  "dm": "Adam Shebitz",
+  "hits": [],
+  "pages": 3,
+  "cands": 3
+ },
+ {
+  "id": "maxim-group-llc",
+  "firm": "Maxim Group LLC",
+  "dm": "Clifford A. Teller",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "academy-securities-inc",
+  "firm": "Academy Securities Inc.",
+  "dm": "Chance Mims",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "wandering-bear-coffee-wandering-bear-inc",
+  "firm": "Wandering Bear Coffee (Wandering Bear Inc.)",
+  "dm": "Matthew Bachmann",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "cleanfiber-inc",
+  "firm": "CleanFiber Inc.",
+  "dm": "Sami Rahman",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "pax-health",
+  "firm": "PAX Health",
+  "dm": "Anthony DeSena",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "yuvo-health-yuvo-inc",
+  "firm": "Yuvo Health (Yuvo, Inc.)",
+  "dm": "Cesar Herrera",
+  "hits": [],
+  "pages": 8,
+  "cands": 8
+ },
+ {
+  "id": "obrien-title-agency",
+  "firm": "O'Brien Title Agency",
+  "dm": "Kerrin O'Brien",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "turnspire-capital-partners-llc",
+  "firm": "Turnspire Capital Partners LLC",
+  "dm": "Vijay Joshi",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "branford-castle-partners",
+  "firm": "Branford Castle Partners",
+  "dm": "James Reddington",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "tailwind-capital",
+  "firm": "Tailwind Capital",
+  "dm": "Syed O. Mohsin, CPA",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "dfw-capital-partners",
+  "firm": "DFW Capital Partners",
+  "dm": "Cheri E. Lieberman",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "odyssey-investment-partners-llc",
+  "firm": "Odyssey Investment Partners, LLC",
+  "dm": "Douglas M. (Doug) Hitchner",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "centre-lane-partners-llc",
+  "firm": "Centre Lane Partners, LLC",
+  "dm": "Upacala Mapatuna",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "cornell-capital",
+  "firm": "Cornell Capital",
+  "dm": "Jennifer (Jenn) Cattier",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "saw-mill-capital-llc",
+  "firm": "Saw Mill Capital L.L.C.",
+  "dm": "Brian O'Reilly, CPA",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "argand-partners-lp",
+  "firm": "Argand Partners, LP",
+  "dm": "David Faiman, CPA",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "bansk-group-llc",
+  "firm": "Bansk Group LLC",
+  "dm": "Ellan Ben-Hayon",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "edgemont-partners",
+  "firm": "Edgemont Partners",
+  "dm": "Alex Robson",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "spp-capital-partners-llc",
+  "firm": "SPP Capital Partners, LLC",
+  "dm": "Amy Lazarus",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "realty-direct-ny-inc",
+  "firm": "Realty Direct NY, Inc.",
+  "dm": "Amy Kernaghan",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "benjamin-realty-benjamin-of-forest-hills-realty-inc",
+  "firm": "Benjamin Realty (Benjamin Of Forest Hills Realty Inc.)",
+  "dm": "Dinko Grancaric",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "total-realty-associates-inc",
+  "firm": "Total Realty Associates, Inc.",
+  "dm": "Milagros (Millie) Martinez",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "contour-mortgage-corporation",
+  "firm": "Contour Mortgage Corporation",
+  "dm": "Richard Pregiato",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "approved-funding-corp",
+  "firm": "Approved Funding Corp.",
+  "dm": "Shmuel Shayowitz",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "alloy-silverstein",
+  "firm": "Alloy Silverstein",
+  "dm": "Reynold P. \"Ren\" Cicalese, CPA, PFS, CGMA",
+  "hits": [],
+  "pages": 5,
+  "cands": 5
+ },
+ {
+  "id": "grassi",
+  "firm": "Grassi",
+  "dm": "Louis C. Grassi, CPA, CFE",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "klatzkin",
+  "firm": "Klatzkin",
+  "dm": "Thomas H. \"Tom\" Martin, CPA",
+  "hits": [],
+  "pages": 4,
+  "cands": 4
+ },
+ {
+  "id": "cullari-carrico-llc",
+  "firm": "Cullari Carrico, LLC",
+  "dm": "Jason Cullari",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "medici-brands-inc-david-protein-hallpass",
+  "firm": "Medici Brands, Inc. (David Protein, HallPass)",
+  "dm": "Peter Rahal",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "willy-chavarria-inc",
+  "firm": "WILLY CHAVARRIA, INC.",
+  "dm": "David Ramirez",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "montclair-hospitality-group-ani-ramen-house-pasta-ramen-mm-b",
+  "firm": "Montclair Hospitality Group (Ani Ramen House, Pasta Ramen, MM by Morimoto, Mochinut, Fatto Con Amore)",
+  "dm": "Luck Sarabhayavanija",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "r-seelaus-co-llc",
+  "firm": "R. Seelaus & Co., LLC",
+  "dm": "Annie Seelaus",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "garden-state-securities-inc",
+  "firm": "Garden State Securities, Inc.",
+  "dm": "Steven D. Trigili",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "soundcore-capital-partners",
+  "firm": "Soundcore Capital Partners",
+  "dm": "Art Zuckerman",
+  "hits": [
+   {
+    "email": "azuckerman@soundcorecap.com",
+    "via": "mailto",
+    "rule": "name",
+    "page": "https://soundcorecap.com/cpt_team/art-zuckerman/",
+    "ctx": " Contact azuckerman@soundcorecap.com (212) 812-1182 <i class=\"",
+    "own_domain": true
+   }
+  ],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "zenyth-partners",
+  "firm": "Zenyth Partners",
+  "dm": "Charlie Choi",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "sperry-mitchell-company",
+  "firm": "Sperry, Mitchell & Company",
+  "dm": "Paul Sperry",
+  "hits": [],
+  "pages": 8,
+  "cands": 8
+ },
+ {
+  "id": "jegi-leonis",
+  "firm": "JEGI LEONIS",
+  "dm": "Doug Stowe",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "r-f-lafferty-co-inc",
+  "firm": "R. F. Lafferty & Co., Inc.",
+  "dm": "Robert Matthew Hackel",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "brean-capital-llc",
+  "firm": "Brean Capital, LLC",
+  "dm": "Robert Michael Fine",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "truarc-partners",
+  "firm": "TruArc Partners",
+  "dm": "Alan Mantel",
+  "hits": [
+   {
+    "email": "amantel@truarcpartners.com",
+    "via": "mailto",
+    "rule": "name",
+    "page": "https://truarcpartners.com/alan-mantel",
+    "ctx": "B.A. in Finance from the University of Chicago and a B.S. in Accounting from the State University of NY at Albany. Contact Alan at amantel@truarcpartners.com On the most rewarding part of his work with TruArc: “What I like most about the middle market and where we position ourselves is that our goal",
+    "own_domain": true
+   }
+  ],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "midocean-partners",
+  "firm": "MidOcean Partners",
+  "dm": "Ted Virtue",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "cortec-group",
+  "firm": "Cortec Group",
+  "dm": "Michael Najjar",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "court-square-capital-partners",
+  "firm": "Court Square Capital Partners",
+  "dm": "Christopher Bloise",
+  "hits": [
+   {
+    "email": "cbloise@courtsquare.com",
+    "via": "mailto",
+    "rule": "name",
+    "page": "https://www.courtsquare.com/team/christopher-bloise",
+    "ctx": "a-v-efb056e4> President & Managing Partner (212) 752-6264 (opens in new window) <path d=\"M29,6H3L2.92,6a.78.78,0,0,0-.21,0l-.17.07a.65.65,0,0,0-.15.1.67.67,",
+    "own_domain": true
+   }
+  ],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "rose-co-capital-advisors-llc",
+  "firm": "Rose & Co. Capital Advisors LLC",
+  "dm": "Robert Brinberg",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "jett-capital-advisors-llc",
+  "firm": "Jett Capital Advisors LLC",
+  "dm": "Joseph Riggio",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "corinthian-partners-llc",
+  "firm": "Corinthian Partners L.L.C.",
+  "dm": "Chad White",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "pickwick-capital-partners-llc",
+  "firm": "Pickwick Capital Partners LLC",
+  "dm": "Brad McGowan",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "westwood-capital-llc",
+  "firm": "Westwood Capital LLC",
+  "dm": "Daniel Alpert",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "american-capital-partners-llc",
+  "firm": "American Capital Partners LLC",
+  "dm": "Edward M. Cahill",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "bcb-bancorp-inc-bcb-community-bank",
+  "firm": "BCB Bancorp, Inc. (BCB Community Bank)",
+  "dm": "Ryan Blake",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "lawley",
+  "firm": "Lawley",
+  "dm": "Christopher D. Ross",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "ponce-financial-group-inc-ponce-bank",
+  "firm": "Ponce Financial Group, Inc. (Ponce Bank)",
+  "dm": "Luis Gerardo Gonzalez, Jr.",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "unity-bank-unity-bancorp",
+  "firm": "Unity Bank (Unity Bancorp)",
+  "dm": "George Boyan",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "jane-mosello-real-estate",
+  "firm": "Jane Mosello Real Estate",
+  "dm": "Jane Mosello",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "artisan-realty-inc",
+  "firm": "Artisan Realty Inc",
+  "dm": "Erin Connolly-Mathes",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "kfortuna-all-aspects-realty",
+  "firm": "KFortuna All Aspects Realty",
+  "dm": "Shawn Pitcher",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "impact-real-estate-management",
+  "firm": "Impact Real Estate Management",
+  "dm": "Gregory Cohen",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "cobble-hill-management",
+  "firm": "Cobble Hill Management",
+  "dm": "Alex Horn",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "choice-new-york-management",
+  "firm": "Choice New York Management",
+  "dm": "Adam Lichtenstein",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "ra-cohen-associates-inc",
+  "firm": "R.A. Cohen & Associates, Inc.",
+  "dm": "Ralph Della Cava",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "sunrise-real-estate-corp",
+  "firm": "Sunrise Real Estate Corp",
+  "dm": "Jon Poler",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "dawning-real-estate-inc",
+  "firm": "Dawning Real Estate Inc",
+  "dm": "Dawn M. Carpenter, CPM",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "mauser-tobin-co-inc",
+  "firm": "Mauser & Tobin Co Inc",
+  "dm": "Timothy Tobin",
+  "hits": [],
+  "pages": 1,
+  "cands": 2
+ },
+ {
+  "id": "gonzalez-company-insurance-agency",
+  "firm": "Gonzalez & Company Insurance Agency",
+  "dm": "Chris Gonzalez",
+  "hits": [],
+  "pages": 8,
+  "cands": 8
+ },
+ {
+  "id": "the-commercial-agency-inc",
+  "firm": "The Commercial Agency Inc.",
+  "dm": "Kenneth Cerullo, Esq.",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "centre-partners",
+  "firm": "Centre Partners",
+  "dm": "Bruce Pollack",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "everside-capital-partners",
+  "firm": "Everside Capital Partners",
+  "dm": "Ben Bresnahan",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "grant-avenue-capital",
+  "firm": "Grant Avenue Capital",
+  "dm": "Buddy Gumina",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "achieve-partners",
+  "firm": "Achieve Partners",
+  "dm": "Kevin Johnson",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "stella-point-capital",
+  "firm": "Stella Point Capital",
+  "dm": "Howard Weiss",
+  "hits": [
+   {
+    "email": "weiss@stellapoint.com",
+    "via": "text",
+    "rule": "name",
+    "page": "https://stellapoint.com/team_member/howard-weiss/",
+    "ctx": " CPA Hometown Brooklyn, NY Howard Weiss CFO & CCO weiss@stellapoint.com 212-235 0203 Professional Background Howard Weiss joined Stella Point in 2016 and is responsible for the finance, administration and compliance functions for Stella Point. He oversees all financial aspects of the Funds that Stel",
+    "own_domain": true
+   }
+  ],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "staple-street-capital",
+  "firm": "Staple Street Capital",
+  "dm": "Steve Burgermeister",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "core-title-services-llc",
+  "firm": "Core Title Services, LLC",
+  "dm": "Andrew Zankel",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "dominus-capital",
+  "firm": "Dominus Capital",
+  "dm": "E. Mac Bridger",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "astara-capital-partners",
+  "firm": "Astara Capital Partners",
+  "dm": "Chris Curti",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "bridge-growth-partners",
+  "firm": "Bridge Growth Partners",
+  "dm": "Alison Catchpole",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "dunes-point-capital",
+  "firm": "Dunes Point Capital",
+  "dm": "Bob Isaman",
+  "hits": [],
+  "pages": 0,
+  "cands": 1
+ },
+ {
+  "id": "radial-equity-partners",
+  "firm": "Radial Equity Partners",
+  "dm": "Josh Suchow",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "kain-capital",
+  "firm": "Kain Capital",
+  "dm": "Bret Cummings",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "otro-capital",
+  "firm": "Otro Capital",
+  "dm": "Nicholas Frasco",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "waldorf-risk-solutions",
+  "firm": "Waldorf Risk Solutions",
+  "dm": "Bill Waldorf / Stephen Waldorf",
+  "hits": [],
+  "pages": 8,
+  "cands": 8
+ },
+ {
+  "id": "strategic-insurance-partners-sip",
+  "firm": "Strategic Insurance Partners (SIP)",
+  "dm": "Dave Wildt (contact DB) / Mark Grossbard (search summary)",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "edible-garden-ag-inc",
+  "firm": "Edible Garden AG Inc.",
+  "dm": "Jim Kras",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "stripes-llc",
+  "firm": "Stripes, LLC",
+  "dm": "Sharon Rothstein",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "berkshire-global-advisors",
+  "firm": "Berkshire Global Advisors",
+  "dm": "Julie Mitchell",
+  "hits": [
+   {
+    "email": "jmitchell@berkshireglobal.com",
+    "via": "cloudflare",
+    "rule": "name",
+    "page": "https://berkshireglobal.com/our-team/julie-mitchell/",
+    "ctx": "lie-Mitchell_600x600-1-300x300.png 300w, https://berkshireglobal.com/wp-content/uploads/2024/06/Julie-Mitchell_600x600-1-150x150.png 150w\" sizes=\"(max-width: 600px) 100vw, 600px\" /> +1 212 207 1056 [email&#160;protected] LinkedIn ",
+    "own_domain": true
+   }
+  ],
+  "pages": 2,
+  "cands": 2
+ },
+ {
+  "id": "opengate-capital",
+  "firm": "OpenGate Capital",
+  "dm": "Samir Mohin",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "the-beekman-group",
+  "firm": "The Beekman Group",
+  "dm": "Vincent Aiello",
+  "hits": [
+   {
+    "email": "vaiello@thebeekmangroup.com",
+    "via": "cloudflare",
+    "rule": "name",
+    "page": "https://thebeekmangroup.com/team/vincent-aiello/",
+    "ctx": "ss=\"masthead--container\"> Team Email Vincent <path d=\"M256 352c-16.53 0-33.06-5.422-47.16-16.41L0 173.2V400C0 426.5 21.49 448 48 448h416c26.51 0 48-21.49 48-48V173.2l-208.8 162.5C289.1 346.6 272.5 352 256 352zM16.29 145.3l212.2 165.1c16.19 12.6 38.87 12.6",
+    "own_domain": true
+   }
+  ],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "broad-sky-partners",
+  "firm": "Broad Sky Partners",
+  "dm": "Sam Pawliger",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "sciens-water",
+  "firm": "Sciens Water",
+  "dm": "Tom Rooney",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "ascend-capital-partners",
+  "firm": "Ascend Capital Partners",
+  "dm": "Duwain Robinson",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "rhinebeck-bancorp-inc-rhinebeck-bank",
+  "firm": "Rhinebeck Bancorp, Inc. (Rhinebeck Bank)",
+  "dm": "Matthew J. Smith",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "coastline-wealth-management",
+  "firm": "Coastline Wealth Management",
+  "dm": "Garrett Taylor",
+  "hits": [],
+  "pages": 2,
+  "cands": 2
+ },
+ {
+  "id": "simon-quick-advisors-llc",
+  "firm": "Simon Quick Advisors, LLC",
+  "dm": "Christopher Moore",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "prelude-growth-partners",
+  "firm": "Prelude Growth Partners",
+  "dm": "Neda Daneshzadeh",
+  "hits": [],
+  "pages": 0,
+  "cands": 1
+ },
+ {
+  "id": "allure-plumbing-and-heating-llc",
+  "firm": "Allure Plumbing and Heating LLC",
+  "dm": "Anthony DiSanti",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "master-group-hvac-master-group-heating-cooling-plumbing",
+  "firm": "Master Group HVAC (Master Group Heating, Cooling & Plumbing)",
+  "dm": "Mohamad Chacha",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "rylee-home-services",
+  "firm": "Rylee Home Services",
+  "dm": "William Sowell",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "avatar-securities-llc",
+  "firm": "Avatar Securities, LLC",
+  "dm": "Omar Kathwari",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "t3-trading-group-llc",
+  "firm": "T3 Trading Group, LLC",
+  "dm": "Garret Marquis",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "seven-points-capital-llc",
+  "firm": "Seven Points Capital, LLC",
+  "dm": "Michael Mangieri",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "sidoti-company-llc",
+  "firm": "Sidoti & Company, LLC",
+  "dm": "Peter Sidoti",
+  "hits": [],
+  "pages": 8,
+  "cands": 8
+ },
+ {
+  "id": "cjs-securities-inc",
+  "firm": "CJS Securities, Inc.",
+  "dm": "Bob Labick",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "gordon-haskett-capital-corporation",
+  "firm": "Gordon, Haskett Capital Corporation",
+  "dm": "John Argenti",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "ra-nichols-home-services-ra-nichols-plumbing-heating-cooling",
+  "firm": "R.A. Nichols Home Services (R.A. Nichols Plumbing, Heating, Cooling & Drain Cleaning LLC)",
+  "dm": "Robert A. Nichols",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "northern-edge-advisors",
+  "firm": "Northern Edge Advisors",
+  "dm": "Paul Daitz",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "safanad",
+  "firm": "Safanad",
+  "dm": "Christopher Morris",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "delos-capital",
+  "firm": "Delos Capital",
+  "dm": "Matthew Constantino",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ }
+]

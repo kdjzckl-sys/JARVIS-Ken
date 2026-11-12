@@ -74,7 +74,7 @@ See frontmatter `cv_variant` / `ats`.
 
 Dear Broadridge Recruiting Team,
 
-Your posting asks for generative-AI fluency and initiative shown outside class. I founded Auctus, an AI implementation consultancy, and have shipped eight working systems for it, including an M&A deal-origination platform and a client portal with Stripe billing. I'm a Mathematical Finance sophomore at Seton Hall, expected to graduate in May 2029, applying for the Summer 2027 Business Internship Program.
+Your posting asks for generative-AI fluency and initiative shown outside class. I'm a Mathematical Finance sophomore at Seton Hall, expected to graduate in May 2029, and I founded Auctus, an AI implementation consultancy that has shipped eight working systems, including an M&A deal-origination platform and a client portal with Stripe billing. I'm applying for the Summer 2027 Business Internship Program.
 
 The rest of my record is the detail and teamwork side. At Seton Hall's Accounts Payable office I processed 70 to 100 vendor invoices a day through Unimarket and Banner Finance, where one wrong field means a wrong payment. As an investment banking intern at Acquisition Network, I screened 300+ lower middle-market companies from their CIMs and financial statements. And on a four-person Point72 equity research case, I worked on the three-statement model, DCF and comps behind a Buy-rated pitch on Li Auto.
 
