@@ -28,6 +28,7 @@ SWE-Bench is the primary evaluation surface for repository-level code generation
 
 ## Connections
 
+- [[agent-drift]] — TACT (D132) corrects overthinking/overacting drift on SWE-bench Verified via activation steering
 - [[openjiuwen]] — SOTA result: 82.6% on SWE-bench Verified (+3.4pp); arXiv:2608.27969v2; D127 in [[agentic-evaluation]]
 - [[repository-level-code-generation]] — SWE-Bench is the standard evaluation surface for this concept; paper #106 in JARVIS multi-agent cluster
 - [[anchored-supervised-fine-tuning]] — SWE-Prime's results set the data-quality bar for SFT on SWE-Bench trajectories; segment-level loss masking as the mechanism

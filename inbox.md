@@ -440,3 +440,5 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 - [P1] auto-commit NEEDS ATTENTION at git add (file skipped) (2026-11-11): git cannot index `areas/career/roles/gemini-prediction-markets-operations-intern-winter-2027.md` (a reserved Windows name like CON/PRN/AUX/NUL/COM1, or an unreadable path). Everything else committed. Rename or delete it. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
 - [2026-11-11 20:48] clipping ingested (auto): **MMCOMET: A Large-Scale Multimodal Commonsense Knowledge Graph for Visual Reasoning**
 - [P1] auto-commit NEEDS ATTENTION at control-byte gate (files held) (2026-11-12): 1 file(s) held out of the commit: `JARVIS/wiki/log.md`. Each has an invisible control byte, likely a collapsed backslash escape (memory project_shell_patch_escape_collapse). Full list with offsets in runtime/auto-commit.log. A file commits on the next turn once it's clean. Details in runtime/auto-commit.log. (memory project_autocommit_stop_hook)
+
+- [reels] Alt. Ego re-render COMPLETE: all 41 reels current, covers exported. Nothing is blocking a post. (2026-11-12)

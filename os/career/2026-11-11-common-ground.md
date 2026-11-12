@@ -23,6 +23,9 @@ Built by OUTCRY from the CRM plus a public-web pass. Every row has a link that s
 | **SIG** | Nan Zhao | quantitative researcher | SIG team, 3rd at WCCC 2024 | [Yahoo/Bloomberg](https://ca.finance.yahoo.com/news/wall-street-bankers-traders-beaten-143000927.html) |
 | **UBS** | Andrik Starke | not stated | UBS team, 4th at WCCC 2024 | [ChessBase](https://en.chessbase.com/post/chessify-wins-the-world-corporate-chess-championship) |
 
+| **BNP Paribas** (applied: GCM) | Dimitar Zurlev; Caesar Esfandiari | not stated | BNP team, NYC Corporate Chess League Summer Spritz, Aug 21 2026 (6.0 pts, tied with Deutsche) | [ChessBase India](https://www.chessbase.in/news/nyccl-summer-spritz-speed-chess-two-sigma-wins-2026) |
+| **Barclays** | Rich Tuhrim | Vice President | chess master; tournament director, NYC Corporate Chess League (2023 summer championship) | [US Chess](https://new.uschess.org/news/alisa-ny-corporate-chess-league-lessons-playing-organizing), [chess.com](https://www.chess.com/blog/Alisa_Melekhina/nyc-corporate-chess-league-returns-as-deutsche-bank-prevails-in-mega-summer-knock-out-championships) |
+| **Two Sigma** | NM Nithin Kavi; Philippe Suter | not stated | won the same NYCCL event | same |
 | **Wells Fargo** | GM Ashwin Jayaram; Patrick McCartney; David Stamper; Charlie Durham; Sampath Kumar | not stated (league is Charlotte-based) | Wells Fargo team, 2nd in NACCL Season 1 (2021); old, confirm still there | [NACCL news](https://nacclnews.chess.stream/category/season-1) |
 
 **Chess recruiting channels (apply as a player, not just network):** IMC runs a **US Chess Academy**: online Chess.com qualifier, finals at IMC Chicago, recruiting tied in ([IMC](https://www.imc.com/chess)); the 2026 edition was July 12-13, so watch for 2027. Optiver runs the **Optiver Chess Championship**, a recruiting event (Europe; [Optiver](https://optiver.com/recruitment-events/optiver-chess-championship/)).
@@ -41,10 +44,26 @@ Not found with chess teams (zero, said plainly): BBVA, BNP Paribas, RBC, Scotiab
 | **BTIG** (NYC) | Jon Onyiriuka | MD, US cash equities sales trading | college basketball, Rochester '08 | [U of Rochester](https://www.rochester.edu/newscenter/jon-onyiriuka-from-courtside-to-client-side-634452) |
 | **Balyasny** (ex-BofA 11 yrs equities, ex-GS, ex-JPM) | Stephen Peyser | Global Head of Trading & Capital Markets (since 2025) | **lacrosse**: Johns Hopkins, 2 national titles, 6 seasons pro (MLL New York Lizards); from Lloyd Harbor NY | [eFinancialCareers](https://www.efinancialcareers.com/news/stephen-peyser-balyasny-lacrosse), [Wikipedia](https://en.wikipedia.org/wiki/Stephen_Peyser) |
 | ICAP (ex-Barclays VP) | Mark Rubin | futures and options trader | **strength/fitness**: named Wall Street's "best athlete" 4 years running (2015; old) | [Business Insider](https://www.businessinsider.in/this-trader-is-wall-streets-undefeated-best-athlete-for-the-4th-year-in-a-row/articleshow/47678516.cms) |
+| **Goldman Sachs** | Madison Crutchfield | VP, equity derivatives sales | **lacrosse**: Duke; credits being a student-athlete for her S&T internships | [Business Insider via AOL](https://www.aol.com/articles/lacrosse-coach-taught-competing-goldman-090302807.html) |
+| **UBS** | Will Mangan | equity trader | **lacrosse**: Rutgers alum, spoke at the team's NYC career day | [Rutgers Athletics](https://scarletknights.com/news/2019/2/6/mens-lacrosse-heads-to-new-york-city-for-career-development-day) (2019; confirm) |
+| **Barclays** (Boston) | Jared Conners | securitized products sales | **lacrosse**: UVA All-American, 2 NCAA titles; 2023 PLL champion with the Archers | [UVA News](https://news.virginia.edu/node/363876), [SI](https://www.si.com/college/virginia/pro-hoos/matt-moore-jared-conners-win-pll-championship-with-archers) |
+| **JPMorgan** | lacrosse group on the S&T floor (one quoted: "Morse") | traders and salespeople | **lacrosse**: a desk "full of lacrosse players" in midtown | [USA Lacrosse 2022](https://www.usalacrosse.com/magazine/lacrosse-prepares-jp-morgan-staffers-daily-grind): read it for names |
+| Merrill Lynch (2002) | Scott Bacigalupo | director of equity trading (2002) | **lacrosse**: Princeton captain '94, national champion | [Daily Princetonian](https://www.dailyprincetonian.com/article/2002/11/from-the-field-to-the-trading-floor-alumni-links-help-athletes-find-jobs) (old) |
 | Redburn (equity sales, NYC) | Julian Lipinski | equity sales | St. Rose men's basketball star | [Saint Rose](https://www.strose.edu/?p=142978) |
 | **BMO** | Vail Hartman | | varsity track and field, Michigan: UNVERIFIED, don't use until read | CRM |
 
 Searched 11-12, still zero on the open web: BBVA, Scotiabank, Gemini, Bank of China. Kalshi: no named person shares an interest. Its affiliated trading arm hires people with competitive-games backgrounds such as poker ([eFinancialCareers](https://www.efinancialcareers.co.uk/news/prediction-markets-jobs-kalshi-polymarket)). These firms need the LinkedIn pass.
+
+**Basketball events where you'd meet them in person:** Net Gain Tournament, an annual Wall Street charity basketball tournament at NYU, hedge funds v private equity, 20 teams ([Bloomberg](https://www.bloomberg.com/news/articles/2011-03-11/hedge-funds-dunk-private-equity-in-wall-street-s-charity-hoops-showdown)). Fintech Takes 3v3 Classic at NY Fintech Week, Basketball City, Pier 36 ([Luma](https://luma.com/mxyptobn); check the date).
+
+## Philosophy / psychology
+| Firm | Person | Seat | Evidence | Source |
+|---|---|---|---|---|
+| **Citadel Securities** | "AJ" (first name only on the page) | quantitative trader | degree in finance, economics **and philosophy** (Drexel) | [Prosple](https://collawnz.prosple.com/graduate-employers/citadel-securities/graduate-stories/aj) |
+| **RBC** (Wealth Management) | Clifford Virgin III | SVP (advisor, not trading) | behavioral-sciences degree; says the psychology classes help with clients | [NYIT](https://site.nyit.edu/box/profiles/alumni_profile_clifford_virgin_iii) |
+| Wall Street (firm not named) | Gary Herman, DU '72 | trader, started as a floor runner | switched to a **psychology** major, credits it for his trading career | [Univ. of Denver](https://liberalarts.du.edu/news-events/all-articles/du-alumnus-applies-psychology-degree-wall-street) |
+
+Searched 11-12, nothing sourced: Carnatic/Indian-music traders at banks; University of Houston (Bauer) alumni in NY S&T; former sprinters at prop firms. These need LinkedIn.
 
 ## Tamil / South India
 - No sourced individual yet. Names are never used to guess heritage.
