@@ -69,17 +69,24 @@ the posting's own nouns, not claims to add.
 - Founder, Auctus Systems & Ops: built a deterministic evidence gate that scores and filters every lead before it can be contacted.
 - Business Development Intern, WOW Brand: grew the verified pool of NY small-business owners from 61 to 1,100+, every record carrying a named owner, a direct phone line and a sourced hook.
 
-### Cover letter (273 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
+### Cover letter (~200 words)
 
-Dear Gemini Recruiting Team,
+*SUBMITTED with this text (the version before the 2026-11-11 playbook rebuild). It stays as sent so interview prep matches what the reader saw. Don't paste it anywhere else; new letters follow `os/career/cover-letters/PLAYBOOK.md`.*
+I'm applying for the Prediction Markets Operations internship because the part of a market I care most about is the
+question it settles on.
 
-The part of a market I care most about is the question it settles on. I'm a Mathematical Finance sophomore at Seton Hall, applying for the Prediction Markets Operations internship for Winter 2027.
+This fall I built a model of Federal Reserve decisions as independent research. Most of the work was not the math. It
+was making sure every input was what the market could have known on that date: point-in-time data vintages, filtered by
+publication date, with the baselines fixed before I saw a result. Then I benchmarked it against the fed funds futures
+strip, which beat it, and I published that.
 
-This fall I built a model of Federal Reserve decisions as independent research. Most of the work wasn't the math. It was making sure every input was what the market could have known on that date: point-in-time data vintages, filtered by publication date, with the baselines fixed before I saw a result. Then I benchmarked it against the fed funds futures strip, which beat it, and I published that. Two other things I've done are closer to this job's daily work. At Seton Hall's Accounts Payable office I processed 70 to 100 vendor invoices a day and ran document control behind each payment, where one wrong field is a wrong payment. At WOW Brand I rebuilt our sourcing process and grew a verified pool of small-business owners from 61 to 1,100+, each record carrying a named owner, a direct line and a sourced detail.
+Two other things I've done are closer to this job's daily work. At Seton Hall's Accounts Payable office I processed 70 to
+100 vendor invoices a day and ran document control behind each payment, where one wrong field is a wrong payment. At
+WOW Brand I rebuilt our sourcing process and grew a verified pool of small-business owners from 61 to 1,100+, each record carrying a named owner, a direct line
+and a sourced detail, and I founded Auctus, an AI consultancy where I built a gate that checks every lead before it can
+be contacted.
 
-A prediction market is only as good as the rules it resolves on and the records behind them. That's the work I've been doing by hand, and I'd like to learn how Gemini does it at exchange scale. At Auctus, the AI consultancy I founded, I built a gate that checks every lead before it can be contacted, so building checks into a process is the habit I'd bring.
-
-During the semester I can only work hybrid or remote. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+I'm a Mathematical Finance sophomore at Seton Hall. During the semester I can only work hybrid or remote.
 
 Kenneth Lionel
 
