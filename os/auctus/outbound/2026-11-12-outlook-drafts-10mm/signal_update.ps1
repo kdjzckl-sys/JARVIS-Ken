@@ -19,8 +19,8 @@ $hl = @{}; foreach ($h in $spec.hold) { $hl[$h.ToLower()] = $true }
 $items = @(); foreach ($it in $drafts.Items) { if ($it.Categories -eq 'Auctus outreach') { $items += $it } }
 $nu = 0; $nh = 0
 foreach ($it in $items) {
-  $to = ''
-  foreach ($r in $it.Recipients) { $a = $r.Address; if ($a -notmatch '@') { try { $a = $r.PropertyAccessor.GetProperty($PR_SMTP) } catch {} }; $to = ([string]$a).ToLower() }
+  # unresolved draft recipients carry an empty .Address; the plain .To string holds the SMTP address
+  $to = ([string]$it.To).Trim().Trim("'").ToLower()
   if ($upd.ContainsKey($to)) {
     if ($Apply) { $it.Subject = $upd[$to].subject; $it.Body = $upd[$to].body; $it.Save() }
     $nu++

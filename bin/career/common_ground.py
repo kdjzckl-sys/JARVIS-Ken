@@ -8,6 +8,7 @@
 
 Store: os/career/common-ground/leads.json. Read by os/career/st-workbook/build.py ("Common Ground" tab).
 Statuses: filed (CRM contact written by the workflow) | in_crm (contact existed already) |
+          confirmed (current firm + seat type confirmed on BrokerCheck by bin/career/brokercheck_confirm.py; extro files it) |
           confirm_seat (interest + firm sourced, current seat not yet confirmed) | held (seat found but fails the S&T gate) |
           moved (left the firm) | dropped.
 A person with a contact file in areas/network/contacts is always filed/in_crm, whatever a row says.

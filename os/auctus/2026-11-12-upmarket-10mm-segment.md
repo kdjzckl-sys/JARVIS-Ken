@@ -20,6 +20,23 @@ Output:
 - `bin/auctus/upmarket_worklist.py` splits it into `areas/auctus/upmarket/worklist-{hudson,core,ring}.csv`: 301 / 5,675 / 5,142 net-new after dropping names already in deals.json, trading/FX firms (held clear of OUTCRY) and national-chain franchise units.
 - Each band is ordered $10-75M first, since those firms have no in-house IT team and can carry a retainer.
 
+## Strong-signal gate (Kenneth, 2026-11-12: "make sure for the leads there is a strong signal")
+A lead in this segment is worked only when it carries a STRONG, dated, cited buying signal from the last ~18 months. Strong means one of:
+- an open ops/admin/finance/customer-service/coordinator/estimator role,
+- an acquisition or merger (either direction),
+- a new location, office, facility or relocation,
+- a CEO / president / COO / CFO / managing-partner change,
+- a new practice or division with a hiring wave.
+
+Awards, promotions below the C-suite, project wins and director signings are context, not signals.
+
+Leads that clear the contact gate but have no strong signal are parked as RESERVE: `qual.disqualified` with a reason, reversible, and promoted the day a signal is found.
+- Deterministic first pass: `bin/auctus/signal_scan.py` reads own careers/news pages and public job-board APIs. Its careers-page text matches are noisy, so a human reviews every hit.
+- Then a news search for anything left.
+- Then `bin/auctus/signal_apply.py` writes the signals into the BMW CSV and parks the rest.
+
+**First application:** 13 of 70 strong, 57 parked. Of the 14 drafts, 5 were rewritten to open on the signal and 9 moved to the Outlook folder Drafts\Auctus hold - no signal. Future bmw briefs for this segment must make the signal a SHIP condition, not optional.
+
 ## How a lead gets into the pipeline
 bmw writes a standard BMW CSV to `JARVIS/wiki/raw/agents/bmw/2026-11-12-njny-10mm-<slice>.csv`. The board's intake (`jarvis-ui/apps/web/lib/bmwIngest.ts`) adds net-new companies at `sourced` on the next read, with the footprint gate and name dedupe, same as every other BMW lead.
 

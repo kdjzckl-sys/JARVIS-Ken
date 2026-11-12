@@ -22,6 +22,9 @@ function Get-Addrs($folder, $since) {
         if ($a -notmatch '@') { try { $a = $r.PropertyAccessor.GetProperty($PR_SMTP) } catch {} }
         if ($a) { [void]$set.Add($a.ToLower()) }
       }
+      # Unsent drafts carry unresolved recipients whose .Address is empty; the .To string holds the
+      # SMTP address (found 2026-11-12). Without this the Drafts duplicate check could not see them.
+      foreach ($x in ([string]$it.To -split ';')) { $x = $x.Trim().Trim("'"); if ($x -match '@') { [void]$set.Add($x.ToLower()) } }
     } catch {}
   }
   Write-Output ("scanned {0} items in {1}" -f $n, $folder.Name) | Out-Host

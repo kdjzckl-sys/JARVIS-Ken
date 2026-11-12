@@ -617,7 +617,7 @@ def common_ground(wb):
     cols = ["Key", "Person", "Firm", "Seat", "Shared interest", "Evidence", "Source", "Status", "CRM file",
             "First seen", "Last checked", "Reached out?", "Notes"]
     header(ws, 1, cols, [26, 22, 26, 30, 14, 48, 40, 13, 24, 11, 11, 12, 30])
-    order = {"filed": 0, "in_crm": 1, "confirm_seat": 2, "held": 3, "moved": 4, "dropped": 5}
+    order = {"filed": 0, "in_crm": 1, "confirmed": 2, "confirm_seat": 3, "held": 4, "moved": 5, "dropped": 6}
     rows.sort(key=lambda r: (order.get(r.get("status"), 9), r.get("interest", ""), r.get("firm", ""), r.get("name", "")))
     for i, r in enumerate(rows, 2):
         vals = [(r.get("name", "") + "|" + r.get("firm", "")).strip(),
@@ -634,7 +634,9 @@ def common_ground(wb):
     dv_list(ws, "L2:L%d" % last, ["Yes", "No"])
     ws.freeze_panes = "C2"
     ws.auto_filter.ref = "A1:M%d" % last
-    ws["H1"].comment = Comment("filed / in_crm = in the S&T CRM, also on the Outreach Tracker. confirm_seat = the interest and "
+    ws["H1"].comment = Comment("filed / in_crm = in the S&T CRM, also on the Outreach Tracker. confirmed = current firm and seat "
+                               "type confirmed on FINRA BrokerCheck (Series 57 = trader, 7 = sales); next weekly run files them "
+                               "into the CRM. confirm_seat = the interest and "
                                "firm are sourced but the current seat isn't confirmed: check LinkedIn first. held = seat "
                                "found but it isn't S&T. Refreshed weekly by the OUTCRY common-ground run.", "OUTCRY")
     return last

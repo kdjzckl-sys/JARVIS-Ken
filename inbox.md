@@ -446,3 +446,4 @@ _Dump anything here. `/morning` routes it. `/capture <text>` adds with a routing
 [2026-11-12 09:19] bmw FAILED — API max_turns: max_turns
 [2026-11-12 09:24] ferrari ran — JARVIS/wiki/raw/agents/ferrari/2026-11-12-purpose-founder-to-app-split.md (turns=37, cost=$2.1137)
 [2026-11-12 09:28] extro ran — JARVIS/wiki/raw/agents/extro/2026-11-12-extro-daily.md (turns=43, cost=$3.4767)
+[2026-11-12 09:28] ⚠️ extro shipped JARVIS/wiki/raw/agents/extro/2026-11-12-extro-daily.md at 11/20, retry skipped (cap=2 median=2.72) - weakest: voice_fit (The brief contains no draft text to judge for Kenneth's voice, and it never says outright that Kenneth sends each message by hand; 'sent: 0' and 'Kenneth has to open the thread' only imply it.)

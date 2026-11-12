@@ -942,3 +942,17 @@ autoresearch siblings. Verify with `Get-ScheduledTask -TaskName 'JARVIS-Agent-Ex
   `compass.md`/`memory.md`/`decisions/` untouched. Files written: `edward-graber.md`,
   `bin/loops/lessons/network-outreach.md` (les-00094 helpful counter), `goals/network-outreach.md`
   (this addendum).
+  **Re-confirmed fresh 2026-11-12 (goal-run).** No checklist box open (12/12). Gate started FAIL
+  (`draftsToday=0/2` — today's extro-daily batch had not yet been logged to `state.md` when this
+  pass began). Audited the unaudited 09:23 batch (`connect/drafts/2026-11-12.md`) against the
+  lessons ledger and found one real defect on `charles-stuckey.md`: a dangling, unnarrowed
+  "confirm before sending" caveat. Independently verified his current Morgan Stanley employment via
+  FINRA BrokerCheck and narrowed the caveat to the one fact that source can't settle (desk/title).
+  Fixed in `charles-stuckey.md` only. Full detail, including a self-caught duplicate-log near-miss
+  (the real pipeline concurrently wrote its own `state.md` entry mid-pass), in
+  `areas/network/extro/state.md`, 2026-11-12 entry. **Gate now reads PASS**
+  (`people=856/20, draftsToday=3/2`), driven by the concurrent extro-daily run's own legitimate
+  drafts, not by anything this pass added to the count. Nothing sent, queued, scheduled, or
+  automated on any channel; no LinkedIn action of any kind. `compass.md`/`memory.md`/`decisions/`
+  untouched. Files written: `charles-stuckey.md`, `areas/network/extro/state.md`,
+  `goals/network-outreach.md` (this addendum).
