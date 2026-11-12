@@ -5006,6 +5006,91 @@
       "channels": {},
       "last_run": "2026-11-11",
       "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "ridgeco-properties-inc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "william@ridgecoproperties.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto in William Broderick's block (Broker of Record) on the firm team page, decoded",
+          "sources": [
+            "https://ridgecoproperties.com/team/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "walter-r-breyer-real-estate-co-inc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "walterbreyer@icloud.com",
+          "confidence": "verified",
+          "method": "mailto on Walter R. Breyer's own profile page on the firm site",
+          "sources": [
+            "https://www.breyerrealty.com/walter-r-breyer"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "story-residential-alli": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "farah.alli@compass.com",
+          "confidence": "verified",
+          "method": "mailto under 'Agent Details Farah Alli' on her profile page on the team site",
+          "sources": [
+            "https://storyresidential.com/farah-alli"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "florostone-realty-inc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "grisela@florostone.com",
+          "confidence": "verified",
+          "method": "Cloudflare-encoded mailto in Grisela Flores's block (Broker of record - CEO) on the firm team page, decoded",
+          "sources": [
+            "https://florostone.com/team"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "cb-title-group-llc": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "cbernstein@cbtitlegroup.com",
+          "confidence": "verified",
+          "method": "mailto on Cliff Bernstein's own bio page (President) on the firm site",
+          "sources": [
+            "https://cbtitlegroup.com/cliff-bernstein-president/"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
     }
   }
 }

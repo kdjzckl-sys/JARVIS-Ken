@@ -113,15 +113,23 @@ Closes: undated.** Re-verified live 2026-10-14 (API HTTP 200, `applyable true`);
 - Built a two-sided limit order book in TypeScript with a market-making seat and an execution seat, calibrated against 1.2 million messages of real NASDAQ order-book data; the corrected model passes 59 of 60 stylized-fact checks across six names. *(Trading Floor)*
 - Founded an AI implementation consultancy; shipped 8 working systems and built a 970+ target outbound pipeline in-house. *(Auctus Systems & Ops, Founder)*
 
-### Statement of interest — ~200 words, for a "why SIG / additional information" field if the form has one; otherwise it is the cover note
+### Statement of interest — for a "why SIG / additional information" field if the form has one; otherwise it is the cover note (about 215 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
-> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages; the tape falsified five of my parameters. I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029.
+*If you're pasting into a short field, drop the greeting and the contact line. The body runs about 190 words.*
+
+> Dear SIG Recruiting Team,
 >
-> Most of what I've built points at markets. I also wrote an ordered-logit model of the Fed's reaction function in Python and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss: the market priced moves 18.5 points better at equal false-alarm cost.
+> This fall I built a limit order book with a market-making seat in it and calibrated it against 1.2 million real NASDAQ messages, and the tape falsified five of my parameters. I'm a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029, and I'm applying for the Discovery Program in Capital Markets.
 >
-> On the research side, I'm Co-Vice President of the Hall Street Fund, where I cover healthcare and authored the thesis behind a 200-share allocation to Merck. As an investment banking intern at Acquisition Network I screened 300+ lower middle-market targets and moved 100+ to pre-LOI. I also founded an AI consultancy and built its 970+ target outbound pipeline myself, so I know the prospecting end of selling and not yet the client end.
+> Most of what I build points at markets. I also wrote an ordered-logit model of the Fed's reaction function and scored it walk-forward across 233 meetings: 84.6% directional accuracy against a 68.7% always-hold baseline. Then I benchmarked it against the fed funds futures strip and published the loss. The market priced moves 18.5 points better at equal false-alarm cost. As Co-Vice President of the Hall Street Fund, I cover healthcare and wrote the thesis behind our 200-share Merck allocation.
 >
-> I'd like to learn the difference between research written about a market and research a market maker sells.
+> I want to see how Susquehanna's Sell Side Research, Derivatives Sales and ETF Sales teams think about the same market from the client side, before the Summer 2028 cycle asks me to pick one. Everything I've built so far is research written about a market. I'd like to learn what changes when a market maker is the one selling it.
+>
+> Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+>
+> Kenneth Lionel
+
+*(Acquisition Network and Auctus come off the statement and stay on the S&T PDF, so the statement goes deep on two markets builds instead of listing five things.)*
 
 ### Short-answer bank — pre-written for the prompts a program form of this kind asks
 

@@ -1,0 +1,680 @@
+[
+ {
+  "id": "jill-guzman-realty-inc",
+  "firm": "Jill Guzman Realty Inc.",
+  "dm": "Jill Guzman",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "newark-community-health-centers-inc",
+  "firm": "Newark Community Health Centers, Inc.",
+  "dm": "Leroy Boone",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "vanguard-medical-group",
+  "firm": "Vanguard Medical Group",
+  "dm": "Vanessa Marrero",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "metropolitan-family-health-network",
+  "firm": "Metropolitan Family Health Network",
+  "dm": "Scott Carey, MSW MS",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "bergen-medical-associates",
+  "firm": "Bergen Medical Associates",
+  "dm": "Donna D. Spring",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "saint-james-health-inc",
+  "firm": "Saint James Health, Inc.",
+  "dm": "Nicole Fields",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "alliance-community-healthcare",
+  "firm": "Alliance Community Healthcare",
+  "dm": "Marilyn Cintron",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "completecare-health-network",
+  "firm": "CompleteCare Health Network",
+  "dm": "James Curtis Edwards",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "monmouth-family-health-center",
+  "firm": "Monmouth Family Health Center",
+  "dm": "Paul McCloud",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "the-connolly-agency",
+  "firm": "The Connolly Agency",
+  "dm": "Brenda Connolly",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "exclusive-properties-realty",
+  "firm": "Exclusive Properties Realty",
+  "dm": "Monis Young",
+  "hits": [],
+  "pages": 3,
+  "cands": 3
+ },
+ {
+  "id": "ridgeco-properties-inc",
+  "firm": "Ridgeco Properties Inc.",
+  "dm": "William Broderick",
+  "hits": [
+   {
+    "email": "william@ridgecoproperties.com",
+    "via": "cloudflare",
+    "rule": "first+ctx",
+    "page": "https://ridgecoproperties.com/team/",
+    "ctx": "a-production.lp-cdn.com/media/feaf609d-293d-4ad2-aad5-42c843cdfc61 1500w\" alt=\"Ridgeco Properties\" sizes=\"(min-width: 991px) 33vw, (min-width: 769px) 50vw, 100vw\" class=\"portrait\" loading=\"lazy\"> William Broderick Broker of Record (201) 615-0716 [email&#160;protected] <a href=\"/agents/michael-broder",
+    "own_domain": true
+   }
+  ],
+  "pages": 2,
+  "cands": 2
+ },
+ {
+  "id": "walter-r-breyer-real-estate-co-inc",
+  "firm": "Walter R. Breyer Real Estate Co., Inc.",
+  "dm": "Walter R. Breyer",
+  "hits": [
+   {
+    "email": "walterbreyer@icloud.com",
+    "via": "mailto",
+    "rule": "name",
+    "page": "https://www.breyerrealty.com/walter-r-breyer",
+    "ctx": "xui-rich-text__text\">(201) 262-5100 ext 15 (201) 262-5170 fax (201) 522-1826 mobile &nbsp; walterbreyer@icloud.com <a data-testid=\"linkElement\" href=\"https://www.facebook.com/pages/Walter-R-Breyer-Real-Estate/151629731530287\" target=\"_blank\" class=\"twXk19\" aria-label=\"Wi",
+    "own_domain": false
+   },
+   {
+    "email": "sbreyer@breyerrealty.com",
+    "via": "mailto",
+    "rule": "inbox+ctx",
+    "page": "https://www.breyerrealty.com/scott-a-breyer",
+    "ctx": "k Rd. Oradell, NJ 07649 (201) 262-5100 ext 26 (201) 314-4163 mobile (201) 262-5170 fax &nbsp; sbreyer@breyerrealty.com <a data-testid=\"linkElement\" href=\"https://www.facebook.com/pages/Walter-R-Breyer-Real-Estate/151629731530287\" target=\"_blank\" class=\"twXk19\" aria-label=\"",
+    "own_domain": true
+   }
+  ],
+  "pages": 5,
+  "cands": 5
+ },
+ {
+  "id": "abdy-realty-group",
+  "firm": "Abdy Realty Group",
+  "dm": "Kenneth C. Abdy",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "river-realty-services-inc",
+  "firm": "River Realty Services, Inc.",
+  "dm": "Lee A. Raphael",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "ramsay-realtors-eric-g-ramsay-jr-associates-llc",
+  "firm": "Ramsay Realtors (Eric G. Ramsay Jr. Associates LLC)",
+  "dm": "Eric G. Ramsay III",
+  "hits": [],
+  "pages": 1,
+  "cands": 6
+ },
+ {
+  "id": "cornerstone-properties-of-long-island",
+  "firm": "Cornerstone Properties of Long Island",
+  "dm": "Kerri Murphy-Schlomann",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "jolie-powell-realty",
+  "firm": "Jolie Powell Realty",
+  "dm": "Jolie Powell",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "hampton-estates-realty",
+  "firm": "Hampton Estates Realty",
+  "dm": "Craig J. Amodemo",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "cervelli-real-estate-property-management",
+  "firm": "Cervelli Real Estate & Property Management",
+  "dm": "Michael Cervelli",
+  "hits": [],
+  "pages": 8,
+  "cands": 8
+ },
+ {
+  "id": "cervelli-real-estate-pm-bayonne",
+  "firm": "Cervelli Real Estate & PM (Bayonne)",
+  "dm": "Chris Cervelli",
+  "hits": [],
+  "pages": 8,
+  "cands": 8
+ },
+ {
+  "id": "silverman-building",
+  "firm": "Silverman Building",
+  "dm": "Eric Silverman",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "jc-brokerage-jcity-realty",
+  "firm": "JC Brokerage - JCity Realty",
+  "dm": "Lisa Yamamoto",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "story-residential-alli",
+  "firm": "Story Residential - Alli",
+  "dm": "Farah Alli",
+  "hits": [
+   {
+    "email": "farah.alli@compass.com",
+    "via": "mailto",
+    "rule": "name",
+    "page": "https://storyresidential.com/farah-alli",
+    "ctx": "ass=\"lux-ag1-img-wrap\"> Agent Details Farah Alli Compass Real Estate Agent Email farah.alli@compass.com Phone (201) 994-9244 <span cl",
+    "own_domain": false
+   }
+  ],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "hudson-realty-group-page",
+  "firm": "Hudson Realty Group - Page",
+  "dm": "Westley Page",
+  "hits": [
+   {
+    "email": "wpage@bhsusa.com",
+    "via": "html",
+    "rule": "name",
+    "page": "https://hudsonrealtygroup.com/team",
+    "ctx": "",
+    "own_domain": false
+   }
+  ],
+  "pages": 0,
+  "cands": 5
+ },
+ {
+  "id": "hudson-realty-group-sullivan-beier",
+  "firm": "Hudson Realty Group - Sullivan-Beier",
+  "dm": "Kim Sullivan-Beier",
+  "hits": [],
+  "pages": 0,
+  "cands": 1
+ },
+ {
+  "id": "provident-legacy-realtors-hanna",
+  "firm": "Provident Legacy Realtors - Hanna",
+  "dm": "Hanna Musharbash",
+  "hits": [],
+  "pages": 4,
+  "cands": 4
+ },
+ {
+  "id": "group-twenty-six-real-estate",
+  "firm": "Group Twenty Six Real Estate",
+  "dm": "Jeanne Stefonetti",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "sunnyside-title-angela-v",
+  "firm": "Sunnyside Title - Angela V",
+  "dm": "Angela Viggiano",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "joelle-chilazi-group-compass",
+  "firm": "Joelle Chilazi Group (Compass)",
+  "dm": "Joelle Chilazi",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "kre-group-schenkman",
+  "firm": "KRE Group (Schenkman)",
+  "dm": "Eugene Schenkman",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "madison-cervelli-north-bergen-retail",
+  "firm": "Madison Cervelli (North Bergen retail)",
+  "dm": "Michael Cervelli",
+  "hits": [],
+  "pages": 8,
+  "cands": 8
+ },
+ {
+  "id": "heritage-financial-tina-cell",
+  "firm": "Heritage Financial - Tina cell",
+  "dm": "Tina Shah",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "cervelli-bayonne-avenue-b",
+  "firm": "Cervelli Bayonne (Avenue B)",
+  "dm": "Michael Cervelli",
+  "hits": [],
+  "pages": 8,
+  "cands": 8
+ },
+ {
+  "id": "kw-city-life-hoboken-second-team",
+  "firm": "KW City Life Hoboken second team",
+  "dm": "Joachim Horvitz",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "kw-city-life-jc-second-team",
+  "firm": "KW City Life JC second team",
+  "dm": "Nicholas Silveira",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "sothebys-weehawken-second-team",
+  "firm": "Sotheby's Weehawken second team",
+  "dm": "Michael Hern",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "cervelli-bayonne-second-office",
+  "firm": "Cervelli Bayonne second office",
+  "dm": "Chris Cervelli",
+  "hits": [],
+  "pages": 8,
+  "cands": 8
+ },
+ {
+  "id": "two-rivers-title-hudson-office",
+  "firm": "Two Rivers Title Hudson office",
+  "dm": "Ralph Powell",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "hudson-realty-group-bhs",
+  "firm": "Hudson Realty Group (BHS)",
+  "dm": "Peter Cossio",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "provident-legacy-realtors-musharbash-i",
+  "firm": "Provident Legacy Realtors - Musharbash I",
+  "dm": "Issa Musharbash",
+  "hits": [],
+  "pages": 2,
+  "cands": 2
+ },
+ {
+  "id": "vri-homes",
+  "firm": "VRI Homes",
+  "dm": "Lawrence Vecchio",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "liberty-realty-now-corcoran-ss",
+  "firm": "Liberty Realty (now Corcoran SS)",
+  "dm": "Joseph Covello",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "salt-cedar-properties",
+  "firm": "Salt + Cedar Properties",
+  "dm": "Katherine 'Katie' Reynolds",
+  "hits": [],
+  "pages": 2,
+  "cands": 2
+ },
+ {
+  "id": "hudson-valley-home-connection-llc",
+  "firm": "Hudson Valley Home Connection LLC",
+  "dm": "Melissa M. Forsyth",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "fortune-title-agency-inc",
+  "firm": "Fortune Title Agency Inc.",
+  "dm": "Nicholas P. Timpanaro",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "davis-realtors-davis-realty-group-inc",
+  "firm": "Davis Realtors (Davis Realty Group, Inc.)",
+  "dm": "Stuart Davis",
+  "hits": [],
+  "pages": 5,
+  "cands": 5
+ },
+ {
+  "id": "rosa-agency-realty-devore-rosa",
+  "firm": "Rosa Agency Realty (Devore-Rosa)",
+  "dm": "Manuel Rosa Sr.",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "florostone-realty-inc",
+  "firm": "FloroStone Realty Inc.",
+  "dm": "Grisela Flores",
+  "hits": [
+   {
+    "email": "grisela@florostone.com",
+    "via": "cloudflare",
+    "rule": "first+ctx",
+    "page": "https://florostone.com/team",
+    "ctx": "ead-to-waist portrait of a smiling woman in a white vest and pants standing against a light abstract background\" sizes=\"(min-width: 991px) 33vw, (min-width: 769px) 50vw, 100vw\" class=\"portrait\" loading=\"lazy\"> Grisela Flores License #792631 Broker of record - CEO 908-220-7865 [email&#160;protected] ",
+    "own_domain": true
+   }
+  ],
+  "pages": 2,
+  "cands": 2
+ },
+ {
+  "id": "all-jersey-realty-inc",
+  "firm": "All Jersey Realty, Inc.",
+  "dm": "Manuela Carvalho",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "app-realty-nj-app-realty-llc",
+  "firm": "APP Realty NJ (APP Realty LLC)",
+  "dm": "Ernest 'Ernie' Polej",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "hills-realty",
+  "firm": "Hills Realty",
+  "dm": "Peter Cagnassola",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "two-river-realty-llc",
+  "firm": "Two River Realty LLC",
+  "dm": "Philip VonSchondorf",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "cfo-consulting-partners-llc",
+  "firm": "CFO Consulting Partners, LLC",
+  "dm": "David P. DeMuth",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "cb-title-group-llc",
+  "firm": "CB Title Group LLC",
+  "dm": "Cliff Bernstein",
+  "hits": [
+   {
+    "email": "cbernstein@cbtitlegroup.com",
+    "via": "mailto",
+    "rule": "name",
+    "page": "https://cbtitlegroup.com/cliff-bernstein-president/",
+    "ctx": "egroup.com Cliff Bernstein is the President of CB Title. He is a graduate of Hofstra University School of Law and a member of the bar of the States of New York and New Jersey.&nbsp; He received a B.S. in accounting from the State University at Albany. He is also a licensed title producer in New Jers",
+    "own_domain": true
+   }
+  ],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "pittman-title-escrow",
+  "firm": "Pittman Title & Escrow",
+  "dm": "Stephen Pittman",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "heritage-abstract-company",
+  "firm": "Heritage Abstract Company",
+  "dm": "Mike Harris Esq.",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "criterion-title-agency-llc",
+  "firm": "Criterion Title Agency LLC",
+  "dm": "Dawn A. Lagowski CTP",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "simplicity-title-llc",
+  "firm": "Simplicity Title LLC",
+  "dm": "Luke Tyler",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "olde-school-title-services-llc",
+  "firm": "Olde School Title Services LLC",
+  "dm": "Roseann Chanley",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "capital-title-agency-inc",
+  "firm": "Capital Title Agency Inc",
+  "dm": "Debra C. Massimo",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "guardian-title-services-llc",
+  "firm": "Guardian Title Services LLC",
+  "dm": "Ken Tuosto",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "grandview-title-agency-of-bergen-county",
+  "firm": "Grandview Title Agency of Bergen County",
+  "dm": "Wayne A. Stahlmann Esq.",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "interstate-1st-title-agency-llc",
+  "firm": "Interstate 1st Title Agency LLC",
+  "dm": "Carolyn Ruffilo",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "clear-skies-title-agency-llc",
+  "firm": "Clear Skies Title Agency LLC",
+  "dm": "Victor Liu",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "vintage-title-services-llc",
+  "firm": "Vintage Title Services LLC",
+  "dm": "Jason D. Dombrowski CTP",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "cortes-hay-title-agency-inc",
+  "firm": "Cortes & Hay Title Agency Inc",
+  "dm": "David Hay",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "university-title-insurance-agency-inc",
+  "firm": "University Title Insurance Agency Inc",
+  "dm": "Tara Guld",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "founders-title-agency-llc",
+  "firm": "Founders Title Agency LLC",
+  "dm": "Maratib Kazmi",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "american-title-abstract-corp-of-new-jersey",
+  "firm": "American Title Abstract Corp. of New Jersey",
+  "dm": "Scott Newman",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "prysm-capital-lp",
+  "firm": "Prysm Capital, L.P.",
+  "dm": "Julia Choi",
+  "hits": [],
+  "pages": 1,
+  "cands": 1
+ },
+ {
+  "id": "berkery-noyes-co-llc",
+  "firm": "Berkery, Noyes & Co., LLC",
+  "dm": "Joseph W. Berkery",
+  "hits": [],
+  "pages": 8,
+  "cands": 8
+ },
+ {
+  "id": "eclipse-specialty-emergency-pet-care-evms-holdco-llc",
+  "firm": "Eclipse Specialty & Emergency Pet Care (EVMS Holdco, LLC)",
+  "dm": "Steve Baker",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "easy-aerial-inc",
+  "firm": "Easy Aerial Inc.",
+  "dm": "Shahar Abuhazira",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "team-car-wash-holdings-llc-team-car-wash",
+  "firm": "Team Car Wash Holdings LLC (Team Car Wash)",
+  "dm": "Thomas M. Fuller",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "podium-automation",
+  "firm": "Podium Automation",
+  "dm": "Jamie Niu",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ },
+ {
+  "id": "x-l-plastics",
+  "firm": "X-L Plastics",
+  "dm": "Melvin Fischman",
+  "hits": [],
+  "pages": 0,
+  "cands": 0
+ }
+]

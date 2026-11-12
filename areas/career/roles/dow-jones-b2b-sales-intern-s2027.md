@@ -66,17 +66,19 @@ The posting fixes the summer: *"You must be available to work full-time, in-offi
 - **Founder, Auctus Systems & Ops** (Jan 2026 – Present). Built the outbound engine end to end, producing **970+ verified NJ/NY targets** and advancing **210+** into active outreach. Owns every stage of the sale: positioning, pricing, cold email sequences and call scripts, discovery calls, and proposals. Has carried self-sourced leads through to proposal.
 - **Investment Banking Intern – Deal Sourcing, Acquisition Network** (Oct 2025 – Mar 2026). Screened **300+** lower middle-market targets through CIMs, P&Ls and full financial statements, and advanced **100+** to the pre-LOI stage.
 
-### Cover letter — paste, or save as PDF and upload (~215 words; revised 2026-11-07 after the reviewer pass)
+### Cover letter — paste, or save as PDF and upload (283 words; rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
-> Outbound is most of my week. I'm a Mathematical Finance sophomore at Seton Hall applying for the Summer 2027 B2B Sales internship on the Risk Sales team.
+*Before you paste: the third paragraph says Dow Jones publishes the Wall Street Journal and Barron's, which is public fact. The posting never says what Risk Sales sells, so the letter doesn't claim to know. If you've looked at the Risk & Compliance product pages, one line about what you saw there would strengthen it.*
+
+> Dear Dow Jones Recruiting Team,
 >
-> This summer, as a business development intern at WOW Brand, I rebuilt guest acquisition from manual prospecting into a systematic sourcing process and grew the verified pool of New York small-business owners from 61 to 1,100+, each with a named owner, a direct phone line and a sourced hook. Since August I've been a financial services representative at Primerica, generating my own appointment flow at 100+ outbound contacts a week and running 10–15 appointments.
+> Most of my week is outbound: finding the right person, earning the first conversation, and following up until something moves. I'm a Mathematical Finance sophomore at Seton Hall, and I'm applying for the Summer 2027 B2B Sales internship on the Risk Sales team (req 55863).
 >
-> I also founded Auctus Systems & Ops, an AI implementation consultancy. I built its outbound engine end to end, with 970+ verified NJ/NY targets and 210+ in active outreach, and I own the sale from positioning and pricing through discovery calls and proposals. I run it alongside Primerica and my role as Co-Vice President of the Hall Street Fund, so prioritizing several projects without someone setting my week is normal for me.
+> Since August I've worked as a financial services representative at Primerica, where I generate my own appointment flow at 100+ outbound contacts a week and run 10–15 appointments. This past summer, as a business development intern at WOW Brand, I rebuilt guest acquisition from manual prospecting into a sourcing process and grew the verified pool of New York small-business owners from 61 to 1,100+. Every record had a named owner, a direct line and a reason to call. I also founded Auctus Systems & Ops, an AI implementation consultancy, and built its outbound engine myself: 970+ verified NJ/NY targets, 210+ in active outreach, and every stage of the sale from pricing to proposal. I run Auctus alongside Primerica and my seat as Co-Vice President of the Hall Street Fund, so managing several projects without someone setting my week is normal for me.
 >
-> As a deal-sourcing intern at Acquisition Network, from October 2025 to March 2026, I screened 300+ lower middle-market companies through CIMs, P&Ls and financial statements, so reading a business before the first call is familiar work. Selling Dow Jones's products would be new to me. Finding the right person, earning the first conversation and following up until something moves is not.
+> Dow Jones would be a different sale from anything I've done. You publish the Wall Street Journal and Barron's, so the name is trusted before the call starts, and the job is turning that trust into a meeting. The posting puts interns right alongside your sales reps on live campaigns. That's what I want: to learn how a team selling to sophisticated buyers runs its pipeline, and to bring my own prospecting habits to it.
 >
-> I'm available full time and in office June 7 to August 13, 2027.
+> I'm available full time and in office June 7 to August 13, 2027. Thank you for your time. I'm reachable at 917-703-1115 or lionelke@shu.edu.
 >
 > Kenneth Lionel
 

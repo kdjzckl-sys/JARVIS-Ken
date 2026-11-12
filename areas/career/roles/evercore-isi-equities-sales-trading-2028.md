@@ -253,28 +253,35 @@ own name and page furniture** - `evercore`, `evercore isi`, `isi`, `trading york
 > retrospective on a closed 2023 deal, pointed at a desk that trades cash, electronic, options and
 > program, spends a slot it does not earn. It is still on the attached PDF, so nothing is hidden.
 
-#### Cover letter / statement of interest - paste
+#### Cover letter / statement of interest - paste (rebuilt 2026-11-11 to `os/career/cover-letters/PLAYBOOK.md`)
 
-> I have written the pitch and defended it to a committee that could vote it down. What I have never
-> done is say a view out loud to someone who can trade against it in the next minute. That gap is why
-> I want a Sales and Trading seat, and why I want it at a research firm rather than a bank.
+> Dear Evercore ISI Recruiting Team,
 >
-> I am a Mathematical Finance sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029. As Co-Vice President
-> of the Hall Street Fund I cover healthcare, authored the thesis behind our 200-share Merck
-> position, and build sector views out of filings, sell-side estimates and macro data that I then
-> have to hold under challenge. I also run the fund's pitch process and its external programming -
-> speaker events, office visits, networking nights - so the half of this desk that is talking to
-> people is the half I already do every week. On a Point72 case I owned the valuation build and the
-> sensitivity work on Li Auto.
+> I've written a pitch and defended it to a committee that could vote it down. I've never said a view
+> out loud to someone who can trade against it in the next minute. I'm a Mathematical Finance
+> sophomore at Seton Hall, 3.8 expected GPA, graduating May 2029, and that gap is why I'm applying
+> for the 2028 Equities Sales & Trading program.
 >
-> Straight about the gap: two real pitches, not dozens, and no trading experience at all. What I am
-> offering is the research half done properly and a year of having to say it in a room. Evercore ISI's
-> product is the view itself - Institutional Investor ranked it #1 in US equity research last year -
-> and I would rather learn that standard where the research is the business than where it is an input
-> to something else being sold.
+> As Co-Vice President of the Hall Street Fund, our student-managed fund, I cover healthcare and wrote
+> the thesis behind our 200-share Merck position. I build those views from filings, sell-side
+> estimates and macro data, then have to hold them when the committee pushes back. I also oversee the
+> fund's pitch process and organize its speaker events, office visits and networking nights, so the
+> half of this desk that is talking to people is the half I already do every week. On a four-person
+> Point72 equity research case, I worked on the three-statement model, DCF and comps behind a
+> Buy-rated pitch on Li Auto.
+>
+> To be straight about the gap: two real pitches, not dozens, and no trading experience. What I bring
+> is the research half done carefully and a year of having to defend it in a room. That's why I want
+> to learn this at Evercore ISI and not at a bank. Your product is the view itself, and your posting
+> notes that Institutional Investor ranked the firm #1 in US equity research. I'd rather learn how a
+> view gets sold where the research is the business, not an input to something else.
+>
+> Thank you for your time. I'd welcome the chance to talk about the Merck thesis and how I'd pitch it
+> to a client today. I'm reachable at 917-703-1115 or lionelke@shu.edu.
+>
+> Kenneth Lionel
 
-*(~245 words. Every figure traces to the attached FINANCE PDF; the II ranking is quoted from
-Evercore's own posting.)*
+*(About 300 words. Point72 now uses the resume's own wording, "three-statement model, DCF and comps... in a four-person team", in place of the old "owned the valuation build", which no file backs. "Run the pitch process" is now "oversee", which matches the HSF officer scope. The II ranking is quoted from Evercore's own posting. Check every line against the tailored `S&T (Evercore ISI).pdf` named at the top of this packet before you paste.)*
 
 #### Short-answer bank
 
