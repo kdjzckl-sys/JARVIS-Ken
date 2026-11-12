@@ -69,6 +69,10 @@ HSF_B = [
     "Run the fund's pitch process and general meetings and interview new analysts with the Presidents; also organize its speaker events, office visits and networking nights.",
     "Write healthcare equity research and pitch ideas to the investment committee; wrote the thesis behind a 200-share allocation to Merck & Co.",
 ]
+CYC_B = [
+    "Structure client analysis for the Cramer Connect engagement, turning qualitative findings into frameworks and data-informed decisions.",
+    "Build the brand-strategy recommendations behind that engagement, the consulting work that led directly to founding Auctus.",
+]
 CERTS = (C.CERTS[0], C.CERTS[1].replace(" — ", ": "))
 SKILLS = ("Technical: ", "Python, SQL (Postgres/Supabase), Excel; data pipelines, dashboards, and forecasting models; generative AI and multi-agent LLM systems; prompt engineering; API integration; Next.js, React, TypeScript, Node; financial statement analysis and valuation (DCF, comps).")
 
@@ -89,13 +93,14 @@ def build(pt=M.FIT_DEFAULT):
     M.role(r, C.SHU_FIN, SHU_FIN_B)
     r.section("Leadership")
     M.role(r, C.HSF, HSF_B)
+    M.role(r, C.CYC, CYC_B)
     M.skills(r, SKILLS, certs=CERTS)
     return r.save(os.path.join(M.OUT, OUT_NAME))
 
 
 def text():
     """Every line this page adds, for the slop scorer."""
-    rows = AUCTUS_B + ALTEGO_B + FOMC_B + TFLOOR_B + ACQ_B + WOW_B + SHU_FIN_B + HSF_B + [SKILLS[1]]
+    rows = CYC_B + AUCTUS_B + ALTEGO_B + FOMC_B + TFLOOR_B + ACQ_B + WOW_B + SHU_FIN_B + HSF_B + [SKILLS[1]]
     return "\n".join(rows)
 
 

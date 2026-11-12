@@ -1,0 +1,28 @@
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"CQHjbu5oYTA4oKz","url":"https://njlta.org/events/EventDetails.aspx?id=2072861","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"sluANs0djVX77bE","url":"https://rbj.net/contact-us/","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"aSdsyGVTZj1DOhq","url":"https://civiciq.com/case-studies/govably","retryCount":1}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Request blocked - received 403 status code.
+    at CheerioCrawler._throwOnBlockedRequest (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:954:19)
+    at CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:324:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"CQHjbu5oYTA4oKz","url":"https://njlta.org/events/EventDetails.aspx?id=2072861","method":"GET","uniqueKey":"vintage-title-services-llc|https://njlta.org/events/EventDetails.aspx?id=2072861"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Request blocked - received 403 status code.
+    at CheerioCrawler._throwOnBlockedRequest (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:954:19)
+    at CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:324:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"sluANs0djVX77bE","url":"https://rbj.net/contact-us/","method":"GET","uniqueKey":"flaherty-salmin-cpas|https://rbj.net/contact-us/"}[39m
+[31mERROR[39m[33m CheerioCrawler:[39m Request failed and reached maximum retries. Error: Request blocked - received 403 status code.
+    at CheerioCrawler._throwOnBlockedRequest (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\basic\internals\basic-crawler.js:954:19)
+    at CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\http\internals\http-crawler.js:324:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async CheerioCrawler._runRequestHandler (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@crawlee\cheerio\internals\cheerio-crawler.js:155:9)
+    at async wrap (C:\Users\lionelke\Downloads\JARVIS\bin\enrich\crawlee\node_modules\@apify\timeout\cjs\index.cjs:56:21)[90m {"id":"aSdsyGVTZj1DOhq","url":"https://civiciq.com/case-studies/govably","method":"GET","uniqueKey":"buffamante-whipple-buttafaro-pc|https://civiciq.com/case-studies/govably"}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"f0waCcoCRT5fTQa","url":"https://www.allureplumbingandheating.com/","retryCount":1}[39m
+[33mWARN[39m [33m CheerioCrawler:[39m Reclaiming failed request back to the list or queue. Request blocked - received 403 status code.
+[90m {"id":"w1ClyglYvzCTAdO","url":"https://rbj.net/event/leaders-in-construction-and-real-estate/","retryCount":1}[39m

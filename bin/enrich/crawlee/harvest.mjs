@@ -119,12 +119,12 @@ const start = [];
 for (const s of seeds) {
   // REFETCH mode: a seed may carry `pages` (exact URLs an earlier pass already read). They start at
   // depth 2, so nothing new is enqueued; used to re-read pages after an extractor fix.
-  for (const p of s.pages || []) {
+  (s.pages || []).forEach((p, ord) => {
     let u;
-    try { u = new URL(p); } catch { emit({ type: 'fail', lead_id: s.lead_id, url: p, error: 'invalid page url' }); continue; }
-    if (!/^https?:$/.test(u.protocol)) continue;
-    start.push({ url: u.href, uniqueKey: s.lead_id + '|' + u.href, userData: { lead_id: s.lead_id, depth: 2 } });
-  }
+    try { u = new URL(p); } catch { emit({ type: 'fail', lead_id: s.lead_id, url: p, error: 'invalid page url' }); return; }
+    if (!/^https?:$/.test(u.protocol)) return;
+    start.push({ url: u.href, uniqueKey: s.lead_id + '|' + u.href, userData: { lead_id: s.lead_id, depth: 2 }, ord });
+  });
   for (const r of s.roots || []) {
     try { new URL(r); } catch { emit({ type: 'fail', lead_id: s.lead_id, url: r, error: 'invalid seed url' }); continue; }
     if (!/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,24}\/?$/i.test(r)) { emit({ type: 'fail', lead_id: s.lead_id, url: r, error: 'invalid seed url' }); continue; }
@@ -139,6 +139,10 @@ for (const s of seeds) {
     }
   }
 }
+// Round-robin across leads: same-host pages queued back to back stall on sameDomainDelaySecs
+// (2026-11-11 refetch ran 38 pages/min that way). Stable sort by per-lead position interleaves them.
+start.sort((a, b) => (a.ord || 0) - (b.ord || 0));
+for (const r of start) delete r.ord;
 const t0 = Date.now();
 await crawler.run(start);
 out.end();

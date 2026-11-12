@@ -29,7 +29,7 @@
       "last_run": "2026-11-11"
     },
     "hallmark-real-estate-services-inc": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {
         "phone": {
           "value": "(201) 392-8200",
@@ -41,7 +41,8 @@
           "harvested_by": "bin/enrich/phones.py"
         }
       },
-      "last_run": "2026-08-28"
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "the-chen-agency-port-imperial-real-estate-studio": {
       "attempts": 1,
@@ -1011,7 +1012,7 @@
       "email_skip": "No DM-owned address published first-party; re-fetched firm pages (cfemail-decoded) and targeted search found only role inboxes or nothing; some sites blocked or dead"
     },
     "renaissance-real-estate-of-hoboken-inc": {
-      "attempts": 1,
+      "attempts": 2,
       "channels": {
         "phone": {
           "value": "(201) 533-1800",
@@ -1023,7 +1024,8 @@
           "harvested_by": "bin/enrich/phones.py"
         }
       },
-      "last_run": "2026-09-11"
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "galaxy-realty-hudson-one-realty": {
       "attempts": 5,
@@ -1032,10 +1034,11 @@
       "last_miss": "only a toll-free number (likely the site vendor's, not the firm's)"
     },
     "nexthome-prime": {
-      "attempts": 4,
+      "attempts": 5,
       "channels": {},
-      "last_run": "2026-09-11",
-      "last_miss": "no phone pattern on page"
+      "last_run": "2026-11-11",
+      "last_miss": "no phone pattern on page",
+      "email_skip": "no individual first-party email found"
     },
     "park-lane-realty": {
       "attempts": 4,
@@ -1044,16 +1047,18 @@
       "last_miss": "no firm-owned website found; number (862-343-9264) appears only on directories (homes.com, chamberofcommerce.com, realty.com)"
     },
     "devine-real-estate-llc": {
-      "attempts": 5,
+      "attempts": 6,
       "channels": {},
-      "last_run": "2026-09-11",
-      "last_miss": "site blocks automated reads (bot challenge)"
+      "last_run": "2026-11-11",
+      "last_miss": "site blocks automated reads (bot challenge)",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "building-equity-management": {
-      "attempts": 5,
+      "attempts": 6,
       "channels": {},
-      "last_run": "2026-09-11",
-      "last_miss": "site blocks automated reads (bot challenge)"
+      "last_run": "2026-11-11",
+      "last_miss": "site blocks automated reads (bot challenge)",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "md-squared-property-group": {
       "attempts": 4,
@@ -4612,5 +4617,165 @@
         }
       },
       "last_run": "2026-11-11"
+    },
+    "trompeter-real-estate-serhant": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "mark.trompeter@serhant.com",
+          "confidence": "verified",
+          "method": "email field in his SERHANT agent profile data (Lead Agent)",
+          "sources": [
+            "https://serhant.com/agents/mark-trompeter"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "trompeter-real-estate-napoles": {
+      "attempts": 1,
+      "channels": {
+        "email": {
+          "value": "enrique.napoles@serhant.com",
+          "confidence": "verified",
+          "method": "email field in his SERHANT agent profile data (Lead Agent)",
+          "sources": [
+            "https://serhant.com/agents/enrique-napoles"
+          ],
+          "person": "",
+          "harvested_by": "bosch via bin/enrich/record_email.py",
+          "harvested_on": "2026-11-11"
+        }
+      },
+      "last_run": "2026-11-11"
+    },
+    "hudson-property-management-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "abacus-avenue-property-management-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "jp-management-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "viza-property-management": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "urban-property-managers-llc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "silverman-building-paul-s": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "panepinto-properties": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "ironstate-development-properties": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "bijou-properties": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "manhattan-building-company": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "lefrak-organization-newport-jersey-city": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "veris-residential-inc": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "mill-creek-residential-jersey-city-regional": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "151-bay-street-sales": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "boutique-realty-jc-office": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "boutique-realty-hoboken-office": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "christies-international-real-estate-group-hoboken": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "keller-williams-city-life-jc-realty": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "hudson-place-realty-now-corcoran-ss": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "provident-legacy-realtors": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
+    },
+    "vri-homes-bayonne-office": {
+      "attempts": 1,
+      "channels": {},
+      "last_run": "2026-11-11",
+      "email_skip": "no individual first-party email found (role inbox, unattributed, or none)"
     },
     "
