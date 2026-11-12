@@ -25,16 +25,30 @@ interface ScriptBody {
 const NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
 // Default for every channel = the live id the other cockpit NVIDIA routes use. History: on 2026-07-08
 // meta/llama-3.3-70b-instruct hung on this key and the 8B (meta/llama-3.1-8b-instruct) was the one that
-// served; on 2026-11-06 BOTH return 410 Gone (NVIDIA retired them). A model pin is perishable: env
+// served; on 2026-11-06 BOTH return 410 Gone (NVIDIA retired them); on 2026-11-12 diffusiongemma-26b
+// did too (decisions/2026-11-12-cockpit-nvidia-ultra.md). A model pin is perishable: env
 // (NVIDIA_SCRIPT_MODEL / NVIDIA_OUTREACH_MODEL) wins, and this default only has to be alive. Cold email/SMS
 // format discipline is handled in-prompt + by the deterministic guards (value model, SMS consent banner),
 // NOT by leaning on a heavier model.
-const NVIDIA_CALL_MODEL = process.env.NVIDIA_SCRIPT_MODEL || "google/diffusiongemma-26b-a4b-it";
-const NVIDIA_WRITE_MODEL = process.env.NVIDIA_OUTREACH_MODEL || "google/diffusiongemma-26b-a4b-it";
+const NVIDIA_CALL_MODEL = process.env.NVIDIA_SCRIPT_MODEL || "nvidia/nemotron-3-ultra-550b-a55b";
+const NVIDIA_WRITE_MODEL = process.env.NVIDIA_OUTREACH_MODEL || "nvidia/nemotron-3-ultra-550b-a55b";
 function modelFor(channel: Channel): string {
   return channel === "call" ? NVIDIA_CALL_MODEL : NVIDIA_WRITE_MODEL;
 }
 const NVIDIA_MAX_TOKENS = Number(process.env.NVIDIA_SCRIPT_MAX_TOKENS) || 900;
+
+// Thinking OFF by default. nemotron-3-ultra is a THINKING model and streams reasoning_content before any
+// content. ANVIL probe 2026-11-12, this route's exact prompts at the 900 cap: the call script spent ALL 900
+// tokens thinking 1 run in 4 ("The model returned an empty script") and was cut off mid-script
+// (finish=length) on the other 3; email went empty 1 in 2. With enable_thinking:false: 3/3 call scripts
+// complete in 477-601 tokens, first text in ~1 s instead of 9-12 s, email ~150 tokens in <4 s. Nothing here
+// needs the model to reason: every number is computed in code (lib/valueModel) and handed over.
+// NVIDIA_SCRIPT_THINKING=on sends nothing extra (for a pin whose chat template rejects the kwarg, which
+// would surface as "NVIDIA API returned 400", never as a silent empty).
+const SCRIPT_THINKING = process.env.NVIDIA_SCRIPT_THINKING === "on";
+
+/** Appended when the upstream stops at the token cap mid-answer, so a truncated script never reads as whole. */
+const CUT_OFF_NOTE = "\n\n[Cut off at the token cap. Reopen the panel to redraft before you use this.]";
 
 /**
  * Do-not-contact detector. Mirrors the strongest NEGATIVE_SIGNAL in
@@ -394,6 +408,7 @@ export async function POST(req: Request) {
         temperature: 0.55,
         max_tokens: NVIDIA_MAX_TOKENS,
         stream: true, // token-by-token — the script renders as it's written
+        ...(SCRIPT_THINKING ? {} : { chat_template_kwargs: { enable_thinking: false } }),
       }),
       cache: "no-store",
     });
@@ -423,8 +438,10 @@ export async function POST(req: Request) {
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
+      let sent = 0; // content chars forwarded (reasoning_content is never forwarded)
+      let finish: string | null = null;
       try {
-        for (;;) {
+        read: for (;;) {
           const { done, value } = await reader.read();
           if (done) break;
           buffer += decoder.decode(value, { stream: true });
@@ -434,16 +451,18 @@ export async function POST(req: Request) {
             const t = line.trim();
             if (!t.startsWith("data:")) continue;
             const payload = t.slice(5).trim();
-            if (payload === "[DONE]") {
-              controller.close();
-              return;
-            }
+            if (payload === "[DONE]") break read;
             try {
               const json = JSON.parse(payload) as {
-                choices?: { delta?: { content?: unknown } }[];
+                choices?: { delta?: { content?: unknown }; finish_reason?: unknown }[];
               };
-              const delta = json.choices?.[0]?.delta?.content;
-              if (typeof delta === "string" && delta) controller.enqueue(encoder.encode(delta));
+              const choice = json.choices?.[0];
+              if (typeof choice?.finish_reason === "string") finish = choice.finish_reason;
+              const delta = choice?.delta?.content;
+              if (typeof delta === "string" && delta) {
+                sent += delta.length;
+                controller.enqueue(encoder.encode(delta));
+              }
             } catch {
               // partial / keep-alive line — ignore
             }
@@ -452,7 +471,14 @@ export async function POST(req: Request) {
       } catch {
         // upstream hiccup mid-stream — close with whatever we have
       } finally {
-        controller.close();
+        // Close exactly once. (The old [DONE] branch closed here AND in finally, and the second
+        // close threw.) A client that already cancelled makes enqueue/close throw too: ignore it.
+        try {
+          if (finish === "length" && sent > 0) controller.enqueue(encoder.encode(CUT_OFF_NOTE));
+          controller.close();
+        } catch {
+          // stream already cancelled by the client
+        }
       }
     },
     cancel() {

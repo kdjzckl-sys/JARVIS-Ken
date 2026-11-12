@@ -220,10 +220,21 @@ def compose(deal: dict, seg: str, to: str) -> tuple[str, str, list]:
     return subj, body, flags
 
 
+def read_ledger() -> dict:
+    return json.loads(LEDGER.read_text(encoding="utf-8").lstrip("﻿")) if LEDGER.exists() else {}
+
+
+def write_ledger(ledger: dict) -> None:
+    tmp = LEDGER.with_suffix(".tmp")
+    tmp.write_text(json.dumps(ledger, indent=1, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(LEDGER)
+
+
 def main() -> int:
+    only = sys.argv[sys.argv.index("--id") + 1] if "--id" in sys.argv else ""
     raw = DEALS.read_text(encoding="utf-8").lstrip("﻿")
-    deals = json.loads(raw)["deals"]
-    done = json.loads(LEDGER.read_text(encoding="utf-8")) if LEDGER.exists() else {}
+    deals = [d for d in json.loads(raw)["deals"] if not only or d["id"] == only]
+    done = read_ledger()
     out, report = [], []
     for d in deals:
         if (d.get("qual") or {}).get("disqualified") or d.get("stage") in ("won", "lost"):
@@ -232,7 +243,10 @@ def main() -> int:
         if not segs:
             continue
         seg = segs[-1]  # the latest instruction
-        key = d["id"] + ":" + hashlib.sha1(seg.encode()).hexdigest()[:10]
+        # The key covers the instruction AND every usable address on the deal, so typing the real address
+        # into the note later (after a NO ADDRESS) re-runs the lead, while re-saving the same note doesn't.
+        addrs = sorted({a.lower() for a in EMAIL.findall(d.get("notes", "") + " " + str((d.get("channels") or {}).get("email") or "")) if valid(a)})
+        key = d["id"] + ":" + hashlib.sha1((seg + "|" + ",".join(addrs)).encode()).hexdigest()[:10]
         if key in done:
             continue
         to, why, ranked = pick(d, seg)
@@ -243,14 +257,33 @@ def main() -> int:
         if not to:
             row["status"] = "NO ADDRESS: " + (why or "only a template on file") + ". Not guessed."
             report.append(row)
+            # Tell Kenneth once per instruction, in the inbox /morning reads. Add the address to the note
+            # and save again: the key changes and the lead drafts.
+            done[key] = {"status": "no-address", "at": dt.datetime.now().isoformat(timespec="seconds")}
+            with open(R / "inbox.md", "a", encoding="utf-8") as fh:
+                fh.write(f"\n- {TODAY.isoformat()} email-them: {d['title']}: the note says to email them, but there's no real "
+                         f"address on file ({', '.join(row['considered']) or 'none'} is a template). Put the address in the "
+                         f"deal note and save; the draft writes itself.\n")
             continue
         subj, body, flags = compose(d, seg, to)
         bad = check_voice(subj, body.split(NL + "--" + NL)[0])
         row.update(to=to, why=why, subject=subj, voice=bad or "ok", flags=flags, status="DRAFT")
         report.append(row)
-        out.append({"id": d["id"], "title": d["title"], "key": key, "to": to, "subject": subj, "body": body})
-    (HERE / "drafts.json").write_text(json.dumps({"built": TODAY.isoformat(), "drafts": out}, indent=1, ensure_ascii=False), encoding="utf-8")
-    (HERE / "report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+        dm = re.split(r"\s*[·|,]\s*", d.get("subtitle", ""))[0].strip()
+        out.append({"id": d["id"], "title": d["title"], "dm": dm, "key": key, "to": to, "subject": subj, "body": body})
+    write_ledger(done)
+    payload = json.dumps({"built": TODAY.isoformat(), "drafts": out}, indent=1, ensure_ascii=False)
+    if only:
+        # one file per lead, so two saves a second apart can't overwrite each other's draft
+        pend = HERE / "pending" / f"{only}.json"
+        pend.parent.mkdir(exist_ok=True)
+        if out:
+            pend.write_text(payload, encoding="utf-8")
+        elif pend.exists():
+            pend.unlink()
+    else:
+        (HERE / "drafts.json").write_text(payload, encoding="utf-8")
+        (HERE / "report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
     for r in report:
         print(f"{r['status'][:9]:9} {r['title'][:44]:44} -> {r.get('to', '-'):38} | {r.get('why', r['status'])[:90]}"
               + (f" | VOICE {r['voice']}" if r.get("voice") not in (None, "ok") else ""))

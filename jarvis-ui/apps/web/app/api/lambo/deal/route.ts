@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { upsertDeal, deleteDeal } from "@/lib/deals";
 import { isPipelineKey, type Deal } from "@/config/pipelines";
 import { requireCockpitRequest } from "@/lib/cockpitGuard";
+import { startEmailDraft, wantsEmailDraft } from "@/lib/emailThem";
 
 export const dynamic = "force-dynamic";
 
@@ -48,5 +49,8 @@ export async function POST(req: Request) {
   }
   const deal = await upsertDeal(pipeline, body.deal);
   if (!deal) return NextResponse.json({ ok: false, error: "could not save deal" }, { status: 400 });
-  return NextResponse.json({ ok: true, deal });
+  // A note that says "email them/her/him" drafts that email in SHU Outlook, detached, after the save
+  // has landed. Draft only, never a send. See lib/emailThem.ts.
+  const drafting = pipeline === "auctus" && wantsEmailDraft(deal.notes) ? startEmailDraft(deal.id) : false;
+  return NextResponse.json({ ok: true, deal, drafting });
 }
