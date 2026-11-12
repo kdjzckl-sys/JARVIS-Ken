@@ -1,18 +1,18 @@
 {
-  "updated": "2026-11-12T14:12:07.792Z",
+  "updated": "2026-11-12T14:40:22.491Z",
   "window": {
     "stages": [
       "sourced",
       "contacted"
     ],
-    "leads_in_window": 1521
+    "leads_in_window": 1524
   },
-  "verified": 546,
-  "blocked": 975,
+  "verified": 541,
+  "blocked": 983,
   "handed_to_lambo": 0,
   "routed": {
     "cruise": {
-      "count": 401,
+      "count": 396,
       "leads": [
         "bond-new-york",
         "core-real-estate",
@@ -23219,7 +23219,7 @@
     {
       "lead_id": "kuehne-company",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23229,12 +23229,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "dg3-diversified-global-graphics-group",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23244,12 +23244,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "i-halper-paper-supplies",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23259,12 +23259,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "eastern-millwork",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23274,12 +23274,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "national-packaging-services-nps",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23289,12 +23289,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "liberty-science-center",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23304,12 +23304,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "white-toque",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23319,12 +23319,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "debragga",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23334,7 +23334,7 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "heliflite",
@@ -23354,7 +23354,7 @@
     {
       "lead_id": "anadata",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23364,12 +23364,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "allegro-sanitation",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23379,7 +23379,7 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "soltage",
@@ -23399,7 +23399,7 @@
     {
       "lead_id": "bayonne-dry-dock-repair",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23409,12 +23409,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "hudson-river-moving-storage",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23424,12 +23424,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "general-glass-international-ggi",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23439,12 +23439,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "p-b-intermodal",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23454,12 +23454,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "langer-transport",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23469,7 +23469,7 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "rainforest-distribution",
@@ -23489,7 +23489,7 @@
     {
       "lead_id": "showfab-showman-fabricators",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23499,12 +23499,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "headzup",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23514,12 +23514,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "yama-seafood",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23529,7 +23529,7 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "chasan-lamparello-mallon-cappuzzo",
@@ -23551,7 +23551,7 @@
     {
       "lead_id": "bokara-rug-company",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23561,7 +23561,7 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "dykes-lumber-company",
@@ -23581,7 +23581,7 @@
     {
       "lead_id": "pat-lafrieda-meat-purveyors",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23591,12 +23591,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "hudson-county-motors",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23606,7 +23606,7 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "uncommon-carrier",
@@ -23626,7 +23626,7 @@
     {
       "lead_id": "michael-aram",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23636,12 +23636,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "mac-products",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23651,12 +23651,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "rajbhog-foods",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23666,12 +23666,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "vericon-construction",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23681,12 +23681,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "versa-products",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23696,12 +23696,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "armistead-mechanical",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23711,12 +23711,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "vrh-construction",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23726,7 +23726,7 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "maxlite",
@@ -23795,7 +23795,7 @@
     {
       "lead_id": "allen-flavors",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23805,12 +23805,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "depasquale-salon-systems",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23820,12 +23820,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "tucs-cleaning-service",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23835,7 +23835,7 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "verrex",
@@ -23855,7 +23855,7 @@
     {
       "lead_id": "major-products",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23865,12 +23865,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "hillmann-consulting",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23880,12 +23880,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "comrise",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23895,12 +23895,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "woodmont-properties",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23910,29 +23910,27 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "jordano-electric",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "pass",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "tanis-concrete",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23942,12 +23940,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "unique-photo",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23957,12 +23955,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "coyne-pr",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23972,12 +23970,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "sciame-construction",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -23987,29 +23985,27 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "barr-barr",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "pass",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "kleinfeld-bridal",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24019,12 +24015,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "robert-am-stern-architects-ramsa",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24034,29 +24030,27 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "park-pictures",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "pass",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "crossmedia",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24066,12 +24060,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "nemo-tile-stone",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24081,7 +24075,7 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "seward-kissel",
@@ -24103,7 +24097,7 @@
     {
       "lead_id": "juice-generation",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24113,12 +24107,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "tpg-architecture",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24128,12 +24122,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "time-equities",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24143,46 +24137,42 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "sharp-decisions",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "pass",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "chelsea-lighting",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "pass",
         "phone": "pass",
         "social": "fail",
         "compliance": "pass"
       },
       "referral": false,
-      "verified": true,
-      "channels": [
-        "cruise"
-      ],
+      "verified": false,
+      "channels": [],
       "followup": false,
-      "blocked_reason": null
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "wb-wood",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24192,12 +24182,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "levelup-hcs",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24207,12 +24197,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "icon-interiors",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24222,12 +24212,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "phyton-talent-advisors",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24237,12 +24227,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "breakaway-courier",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24252,12 +24242,12 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "globetax",
       "checks": {
-        "icp": "pass",
+        "icp": "fail",
         "email": "fail",
         "phone": "pass",
         "social": "fail",
@@ -24267,7 +24257,7 @@
       "verified": false,
       "channels": [],
       "followup": false,
-      "blocked_reason": "unreachable"
+      "blocked_reason": "icp"
     },
     {
       "lead_id": "morrison-cohen",
@@ -24285,13 +24275,58 @@
       ],
       "followup": false,
       "blocked_reason": null
+    },
+    {
+      "lead_id": "galaxy-service-partners-holdings-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "brenton-point-capital-partners-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
+    },
+    {
+      "lead_id": "berenson-company-llc",
+      "checks": {
+        "icp": "pass",
+        "email": "fail",
+        "phone": "pass",
+        "social": "fail",
+        "compliance": "pass"
+      },
+      "referral": false,
+      "verified": false,
+      "channels": [],
+      "followup": false,
+      "blocked_reason": "unreachable"
     }
   ],
   "_engine": {
     "mode": "heuristic-local",
     "blocked_reasons": {
-      "icp": 412,
-      "unreachable": 560,
+      "icp": 469,
+      "unreachable": 511,
       "compliance": 3
     },
     "note": "Heuristic gate from deal channels/qual/notes — no live deliverability/identity/consent verification (needs enrichment). Nothing was sent."
